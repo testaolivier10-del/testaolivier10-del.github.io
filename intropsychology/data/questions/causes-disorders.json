@@ -1,0 +1,599 @@
+{
+ "stimuli": {
+  "causes-disorders-s1": {
+   "kind": "quantitative",
+   "title": "Twins in Denmark",
+   "text": "Researchers used national records on 31,524 pairs of twins. When one twin had schizophrenia, how often did the other have it, too?",
+   "source": "Hilker and colleagues, Biological Psychiatry, 2018 (Danish Twin Register)",
+   "table": {
+    "caption": "Twins of a person with schizophrenia",
+    "cols": [
+     "Pair",
+     "Other twin affected"
+    ],
+    "rows": [
+     [
+      "Identical",
+      "33%"
+     ],
+     [
+      "Fraternal (not identical)",
+      "7%"
+     ]
+    ]
+   }
+  },
+  "causes-disorders-s2": {
+   "kind": "quantitative",
+   "title": "Tendency and load",
+   "text": "Researchers follow 800 adults for five years. Half of them have close relatives with depression. In each half, some went through a very hard year.",
+   "invented": true,
+   "table": {
+    "caption": "Share who became depressed (invented data for practice)",
+    "cols": [
+     "",
+     "No hard year",
+     "A very hard year"
+    ],
+    "rows": [
+     [
+      "No close relative with depression",
+      "5%",
+      "12%"
+     ],
+     [
+      "Close relative with depression",
+      "8%",
+      "32%"
+     ]
+    ]
+   }
+  },
+  "causes-disorders-s3": {
+   "kind": "text",
+   "title": "Money from outside",
+   "text": "",
+   "source": "Our summary of Costello and colleagues, JAMA, 2003",
+   "passage": "<p>In the 1990s, researchers in the mountains of North Carolina were already following about 1,400 children year after year when something unplanned happened. A casino opened on the land of the Eastern Band of Cherokee Indians, and part of the profit went to each member of the tribe, whether the person was rich or poor, ill or well. Some Cherokee families rose out of poverty. Others had not been poor before, and some stayed poor. Families who were not Cherokee received nothing.</p><p>Children whose families had left poverty soon showed fewer problems such as aggression and breaking rules, down to about the level of children who had never been poor. Anxiety and depression changed little. Parents who had left poverty said that they had more time to keep an eye on their children.</p>"
+  },
+  "causes-disorders-s4": {
+   "kind": "text",
+   "title": "A night in the emergency room",
+   "text": "",
+   "source": "Invented passage for practice",
+   "passage": "<p>Marisol, 47, grew up in Puerto Rico. At her brother’s funeral she began to shout, wept, trembled and felt heat rise into her head. For a while she did not answer. Afterward she felt relieved. A cousin says calmly that this was an <i>ataque de nervios</i>, an attack of nerves, such as an aunt had when her house burned down. A young doctor on duty, who has never heard of it, is about to write down a serious mental illness.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-causes-disorders-1",
+   "unit": "psychological-disorders",
+   "topic": "causes-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as often was the other twin affected in identical pairs as in fraternal pairs?",
+   "stimulus": "causes-disorders-s1",
+   "why": {
+    "correct": "$33/7 = 4.7$ times as often."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        33,
+        7
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        33,
+        7
+       ]
+      },
+      "why": "You subtracted. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-causes-disorders-2",
+   "unit": "psychological-disorders",
+   "topic": "causes-disorders",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the 33 percent tell us?",
+   "stimulus": "causes-disorders-s1",
+   "options": [
+    "One third of identical twins have schizophrenia",
+    "Genes play no part, since most were not affected",
+    "One third of the disorder comes from genes",
+    "Genes matter, but they do not settle it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What makes the difference in the other two thirds? Life before and after birth, and chance in how a brain develops.",
+    "options": [
+     "The number holds for twins of a person who has it. Most twins have no such brother or sister.",
+     "Then identical and fraternal pairs would be alike.",
+     "The percent of affected twins is not the heritability. The authors estimated that at 79 percent.",
+     "Right: identical twins share their genes, and still two out of three of the other twins were not affected."
+    ]
+   }
+  },
+  {
+   "id": "ips-causes-disorders-3",
+   "unit": "psychological-disorders",
+   "topic": "causes-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ana’s identical twin has schizophrenia. A friend tells Ana, \"The heritability is 79 percent, so you have a 79 percent chance.\" What is wrong?",
+   "stimulus": "causes-disorders-s1",
+   "options": [
+    "Nothing is wrong, since identical twins share their genes",
+    "Heritability holds for plants and animals but not for people",
+    "Heritability explains differences in a group, not one person’s chance",
+    "Heritability should be doubled for identical twins"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You met this point in the chapter on the brain: heritability is about a population.",
+    "options": [
+     "Then nearly 79 percent of the other twins should have been affected. It was 33.",
+     "It can be worked out for people as well.",
+     "Right: from these data, Ana’s chance is nearer to one in three.",
+     "There is no such rule."
+    ]
+   }
+  },
+  {
+   "id": "ips-causes-disorders-4",
+   "unit": "psychological-disorders",
+   "topic": "causes-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In people with an affected relative, by how many percentage points was the share higher after a very hard year?",
+   "stimulus": "causes-disorders-s2",
+   "why": {
+    "correct": "$32 - 8 = 24$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      32,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        12,
+        5
+       ]
+      },
+      "why": "That is the difference for people without an affected relative."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        32,
+        12
+       ]
+      },
+      "why": "You compared the two family groups after a hard year."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-causes-disorders-5",
+   "unit": "psychological-disorders",
+   "topic": "causes-disorders",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which model does the table fit?",
+   "stimulus": "causes-disorders-s2",
+   "options": [
+    "Diathesis-stress",
+    "Medical model with one cause",
+    "Stress alone",
+    "Genes alone, with stress as a result of being ill"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The model holds for many disorders. It does not say which tendency or which stress.",
+    "options": [
+     "Right: the tendency adds 3 points without a hard year and 20 points with one. The two together do the damage.",
+     "No single cause explains the pattern. It takes both.",
+     "Then the two rows would look alike.",
+     "Then the two columns would look alike in each row."
+    ]
+   }
+  },
+  {
+   "id": "ips-causes-disorders-6",
+   "unit": "psychological-disorders",
+   "topic": "causes-disorders",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How large is the group that shows why \"it runs in my family\" is no verdict?",
+   "stimulus": "causes-disorders-s2",
+   "options": [
+    "68 percent of those with both risks stayed well",
+    "5 percent of those with neither risk became ill",
+    "8 percent became ill with the family risk alone",
+    "12 percent became ill after a hard year alone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What protected them? Perhaps friends, work, sleep, help at the right time, or other genes.",
+    "options": [
+     "Right: $100 - 32 = 68$. Even with a tendency and a hard year, most people did not become depressed.",
+     "This shows that a disorder can come without these two risks. It is a different point.",
+     "This is the share who became ill. The question asks who did not.",
+     "This is about people without the family risk."
+    ]
+   }
+  },
+  {
+   "id": "ips-causes-disorders-7",
+   "unit": "psychological-disorders",
+   "topic": "causes-disorders",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the word \"relative\" in this table not yet prove that genes are at work?",
+   "stimulus": "causes-disorders-s2",
+   "options": [
+    "Genes have no effect on mood",
+    "Depression is too rare to run in families",
+    "Families share homes, money and habits as well as genes",
+    "Relatives are the ones who fill in the questionnaire"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Runs in the family\" and \"is in the genes\" are two claims, and the second needs better evidence.",
+    "options": [
+     "Twin studies show that they do.",
+     "It is common, and it does run in families.",
+     "Right: to separate them, one needs twins or people who were adopted.",
+     "Nothing in the text says so."
+    ]
+   }
+  },
+  {
+   "id": "ips-causes-disorders-8",
+   "unit": "psychological-disorders",
+   "topic": "causes-disorders",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What kind of study is this?",
+   "stimulus": "causes-disorders-s3",
+   "options": [
+    "A true experiment",
+    "A survey at one point in time",
+    "A case study",
+    "A quasi-experiment"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such a \"natural experiment\" is precious, since nobody could ethically make families poor to see what happens.",
+    "options": [
+     "The researchers did not give out the money and did not assign it at random.",
+     "The children were followed over years.",
+     "More than a thousand children took part.",
+     "Right: the change came from outside, and nobody assigned families to groups by chance."
+    ]
+   }
+  },
+  {
+   "id": "ips-causes-disorders-9",
+   "unit": "psychological-disorders",
+   "topic": "causes-disorders",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is it stronger evidence than a simple link between poverty and problem behavior?",
+   "stimulus": "causes-disorders-s3",
+   "options": [
+    "Income changed for a reason that had nothing to do with the children",
+    "The families were asked how they liked the money",
+    "It has more children than most surveys in the field",
+    "It was done in the mountains, away from city life"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The direction of the arrow is the old question of correlation. Here the first push came from a casino.",
+    "options": [
+     "Right: so one cannot say that the children’s behavior had made the family poor.",
+     "This is not what separates cause from effect.",
+     "Size helps, but a large link is still a link.",
+     "The place does not make the evidence stronger."
+    ]
+   }
+  },
+  {
+   "id": "ips-causes-disorders-10",
+   "unit": "psychological-disorders",
+   "topic": "causes-disorders",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which path from money to behavior does the last sentence suggest?",
+   "stimulus": "causes-disorders-s3",
+   "options": [
+    "Genes that change when a family has more money",
+    "Better schools, paid for by the casino",
+    "Less strain on parents, more time for the child",
+    "Children who were told to behave in return for money"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is a good example of a cause outside the person that works through relationships.",
+    "options": [
+     "No evidence of that kind is given.",
+     "The passage does not mention schools.",
+     "Right: poverty wears parents down, and time is one of the things it takes.",
+     "The money came without conditions."
+    ]
+   }
+  },
+  {
+   "id": "ips-causes-disorders-11",
+   "unit": "psychological-disorders",
+   "topic": "causes-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is an <i>ataque de nervios</i> in the language of this topic?",
+   "stimulus": "causes-disorders-s4",
+   "options": [
+    "A polygenic risk",
+    "A cultural concept of distress",
+    "A protective factor against grief",
+    "A false belief that the doctor should correct"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The DSM-5-TR describes several such concepts, so that clinicians recognize them.",
+    "options": [
+     "Nothing is said about genes.",
+     "Right: the family knows it, names it and sees it as an answer to great grief.",
+     "She felt relief, but the term names a way of suffering.",
+     "Marisol and her family are describing what happened, in words they share."
+    ]
+   }
+  },
+  {
+   "id": "ips-causes-disorders-12",
+   "unit": "psychological-disorders",
+   "topic": "causes-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What should the doctor do next?",
+   "stimulus": "causes-disorders-s4",
+   "options": [
+    "Write the diagnosis first and ask later",
+    "Ask what the event means to her and her family",
+    "Send her home, since culture explains it",
+    "Speak with the cousin and leave Marisol out of it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two errors are possible: calling a custom an illness, and missing an illness by calling it a custom.",
+    "options": [
+     "A wrong label is hard to remove.",
+     "Right: whether it is expected in her setting, whether it has happened before, and whether she is in trouble apart from it.",
+     "An ataque can also come along with a disorder. Asking is still needed.",
+     "She is an adult, and it is her experience."
+    ]
+   }
+  },
+  {
+   "id": "ips-causes-disorders-13",
+   "unit": "psychological-disorders",
+   "topic": "causes-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which view would ask first what in her surroundings brings on and shapes such an attack?",
+   "stimulus": "causes-disorders-s4",
+   "options": [
+    "Cognitive",
+    "Psychodynamic, with a focus on early childhood",
+    "Biological",
+    "Sociocultural"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Trembling, heat, thoughts about loss, a funeral: each view holds one piece.",
+    "options": [
+     "It would ask how she interpreted what was happening.",
+     "It would look for old, hidden conflicts.",
+     "It would ask about genes, hormones and brain circuits.",
+     "Right: it looks at culture, family, roles and hard conditions."
+    ]
+   }
+  },
+  {
+   "id": "ips-causes-disorders-14",
+   "unit": "psychological-disorders",
+   "topic": "causes-disorders",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are protective factors? Select all that apply.",
+   "options": [
+    "An aunt who listens and can be called at night",
+    "Knowing how to calm down after a quarrel",
+    "Losing one’s apartment",
+    "Having a parent with an anxiety disorder",
+    "Sleeping four hours a night for months",
+    "Feeling shut out because of one’s accent"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Protective factors explain why two people with the same load end up in different places.",
+    "options": [
+     "Right: a steady, caring person is among the strongest protections known.",
+     "Right: skills for handling feelings lower the risk.",
+     "This is a load.",
+     "This raises the chance somewhat.",
+     "Short sleep raises the risk.",
+     "Discrimination is a source of stress."
+    ]
+   }
+  },
+  {
+   "id": "ips-causes-disorders-15",
+   "unit": "psychological-disorders",
+   "topic": "causes-disorders",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A company sells a gene test \"that tells you if you will become depressed.\" Why can it not keep this promise?",
+   "options": [
+    "Genes can be tested in animals but not yet in humans",
+    "Depression has nothing to do with genes",
+    "The gene for depression has been found but is secret",
+    "Thousands of variants each add a tiny bit"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such scores can be useful in research on large groups. For one person they say little.",
+    "options": [
+     "Human genes are tested daily.",
+     "Twin studies find a moderate genetic part.",
+     "There is no single such gene.",
+     "Right: the risk is polygenic, and life counts as well. A score shifts the odds a little."
+    ]
+   }
+  },
+  {
+   "id": "ips-causes-disorders-16",
+   "unit": "psychological-disorders",
+   "topic": "causes-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A study finds that adults who had four or more adverse childhood experiences have depression more often. Lena had five. What can she take from this?",
+   "options": [
+    "The study does not concern her, because it is about averages",
+    "She should find out which of the five did the harm",
+    "Her odds are higher, and her future is open",
+    "She will become depressed sooner or later"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Such lists count events. They say nothing about the good things that happened as well.",
+    "options": [
+     "It does tell her that her risk is higher, so early help may be worth it.",
+     "The number and mix matter more than any single event, and this cannot be sorted out for one person.",
+     "Right: the link is real on average, many such adults are well, and help works for those who are not.",
+     "A higher chance is not a certainty."
+    ]
+   }
+  },
+  {
+   "id": "ips-causes-disorders-17",
+   "unit": "psychological-disorders",
+   "topic": "causes-disorders",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Finish the explanation for Jonah.",
+   "why": {
+    "correct": "Tendency, load and support together explain why it happened, and why it passed."
+   },
+   "specific": {
+    "frame": "Jonah has always been easily alarmed, and his father is the same: this is {a}. After a robbery at his shop, which is {b}, he cannot sleep or work. His sister moves in for a month and he recovers: this is {c}.",
+    "slots": {
+     "a": {
+      "label": "The father’s side",
+      "options": [
+       "a diathesis",
+       "a stressor",
+       "a protective factor"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It was there long before anything happened.",
+       "2": "Being easily alarmed does not protect him here."
+      }
+     },
+     "b": {
+      "label": "The robbery",
+      "options": [
+       "a stressor",
+       "a diathesis",
+       "a polygenic risk"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It came from outside, on one day.",
+       "2": "An event is not a gene variant."
+      }
+     },
+     "c": {
+      "label": "The sister",
+      "options": [
+       "a protective factor",
+       "a second stressor",
+       "a cultural concept of distress"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Her visit made things easier.",
+       "2": "She helped him. She did not name his suffering."
+      }
+     }
+    },
+    "model": "It is a diathesis. The robbery is a stressor. His sister is a protective factor."
+   }
+  }
+ ]
+}
