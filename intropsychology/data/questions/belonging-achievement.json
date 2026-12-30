@@ -1,0 +1,604 @@
+{
+ "stimuli": {
+  "belonging-achievement-s1": {
+   "kind": "quantitative",
+   "title": "Left out of the game",
+   "text": "In an online game, three players toss a ball. In truth the other two are run by a program. Half of the volunteers get the ball one time in three. The others stop getting it after two tosses. Some are told that the players are real people, others that they are computers. Afterward everyone rates how much they feel that they belong, from 1 to 9.",
+   "invented": true,
+   "table": {
+    "caption": "Average feeling of belonging after five minutes (invented data for practice)",
+    "cols": [
+     "The others are said to be",
+     "Included",
+     "Left out"
+    ],
+    "rows": [
+     [
+      "Real people",
+      "7.2",
+      "3.4"
+     ],
+     [
+      "Computers",
+      "6.8",
+      "3.6"
+     ]
+    ]
+   }
+  },
+  "belonging-achievement-s2": {
+   "kind": "quantitative",
+   "title": "A lesson on how the brain grows",
+   "text": "A US study randomly assigned more than 12,000 ninth graders in 65 schools to two short online lessons. One version taught that the brain can grow stronger, like a muscle. The other taught facts about the brain. The table is for students with lower grades.",
+   "source": "Yeager and colleagues, Nature, 2019 (National Study of Learning Mindsets)",
+   "table": {
+    "caption": "Lower-achieving students",
+    "cols": [
+     "Measure at the end of ninth grade",
+     "Result"
+    ],
+    "rows": [
+     [
+      "Difference in grade average",
+      "0.10 points higher"
+     ],
+     [
+      "Share with a D or F average, without the lesson",
+      "46%"
+     ],
+     [
+      "Share with a D or F average, with the lesson",
+      "41%"
+     ],
+     [
+      "Time needed",
+      "Two sessions of about 25 minutes"
+     ]
+    ]
+   }
+  },
+  "belonging-achievement-s3": {
+   "kind": "quantitative",
+   "title": "Which route do they pick?",
+   "text": "Climbers at an indoor wall choose among routes that they expect to finish with a certain chance. A test had measured their achievement motivation beforehand.",
+   "invented": true,
+   "table": {
+    "caption": "Share of climbers who choose each kind of route (invented data for practice)",
+    "cols": [
+     "Achievement motivation",
+     "Easy (90% chance)",
+     "Medium (50% chance)",
+     "Nearly impossible (5% chance)"
+    ],
+    "rows": [
+     [
+      "High",
+      "14%",
+      "72%",
+      "14%"
+     ],
+     [
+      "Low",
+      "42%",
+      "24%",
+      "34%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-belonging-achievement-1",
+   "unit": "motivation-emotion",
+   "topic": "belonging-achievement",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many points does being left out by \"real people\" lower the feeling of belonging?",
+   "stimulus": "belonging-achievement-s1",
+   "why": {
+    "correct": "$7.2 - 3.4 = 3.8$ points on a scale of 9."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      7.2,
+      3.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3.2,
+      "why": "That is the drop for computers, $6.8 - 3.6$."
+     },
+     {
+      "value": 0.4,
+      "why": "You compared the two rows. Compare included with left out."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-belonging-achievement-2",
+   "unit": "motivation-emotion",
+   "topic": "belonging-achievement",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is most striking in the second row?",
+   "stimulus": "belonging-achievement-s1",
+   "options": [
+    "Computers include people more often than people do",
+    "Volunteers like computers more than people",
+    "Being left out hurts even when no person does it",
+    "Being left out hurts more when a computer does it than when a person does it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The alarm seems to go off first and to ask questions later. Studies with this kind of game have found the same.",
+    "options": [
+     "The number of tosses was set by the researchers.",
+     "The two rows are about equal.",
+     "Right: the drop is 3.2 points, nearly as large as with people.",
+     "The drop is 3.8 points with people and 3.2 with computers."
+    ]
+   }
+  },
+  {
+   "id": "ips-belonging-achievement-3",
+   "unit": "motivation-emotion",
+   "topic": "belonging-achievement",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did the researchers have a program toss the ball?",
+   "stimulus": "belonging-achievement-s1",
+   "options": [
+    "So that nobody can be left out",
+    "So that the volunteers can win more often",
+    "So that each group gets the same treatment",
+    "So that the study needs no ethical review"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Control is why a dull little game can teach something about life outside.",
+    "options": [
+     "Leaving people out was the point of the study.",
+     "Nobody wins or loses in this game.",
+     "Right: real players would differ in how they include and leave out.",
+     "It does. People are misled and may feel bad, so they have to be told the truth afterward."
+    ]
+   }
+  },
+  {
+   "id": "ips-belonging-achievement-4",
+   "unit": "motivation-emotion",
+   "topic": "belonging-achievement",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent was the share of students with a D or F average lower, relative to the group without the lesson?",
+   "stimulus": "belonging-achievement-s2",
+   "why": {
+    "correct": "$(46 - 41)/46 = 0.109$, about 11%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        46,
+        41
+       ]
+      },
+      46
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the gap in percentage points. Divide it by the starting share, 46."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          46,
+          41
+         ]
+        },
+        41
+       ]
+      },
+      "why": "Divide by the share without the lesson, 46."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-belonging-achievement-5",
+   "unit": "motivation-emotion",
+   "topic": "belonging-achievement",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which headline is fair?",
+   "stimulus": "belonging-achievement-s2",
+   "options": [
+    "Belief decides who succeeds at school",
+    "Mindset lessons raise intelligence",
+    "Mindset lessons are useless, a large study with thousands of students shows",
+    "Short lesson on mindset has a small effect"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A small average can matter when a method is cheap and reaches millions.",
+    "options": [
+     "Then the gap would be far larger than 0.10 points.",
+     "The study measured grades. It gave no intelligence tests.",
+     "A small gain that shows up in a careful study is not nothing.",
+     "Right: a tenth of a grade point is small. For 50 minutes of work, it is still worth having."
+    ]
+   }
+  },
+  {
+   "id": "ips-belonging-achievement-6",
+   "unit": "motivation-emotion",
+   "topic": "belonging-achievement",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The gains were larger in schools where classmates also welcomed hard tasks. What does this suggest?",
+   "stimulus": "belonging-achievement-s2",
+   "options": [
+    "The lesson works in rich schools and nowhere else",
+    "The students in those schools were not randomly assigned",
+    "Friends were the cause of the whole effect",
+    "A belief needs a setting in which it can be used"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Other studies have found no gain at all. Where, and for whom, is the question now.",
+    "options": [
+     "The finding is about what classmates value, not about money.",
+     "They were assigned at random within each school.",
+     "The lesson was compared with another lesson in the same school.",
+     "Right: a seed needs soil. A lesson cannot replace teaching or support."
+    ]
+   }
+  },
+  {
+   "id": "ips-belonging-achievement-7",
+   "unit": "motivation-emotion",
+   "topic": "belonging-achievement",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do climbers with high achievement motivation prefer?",
+   "stimulus": "belonging-achievement-s3",
+   "options": [
+    "The hardest task on the wall",
+    "The task with the surest success",
+    "Each kind of task equally",
+    "A task of medium difficulty"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An easy win says nothing about your skill, and neither does an impossible one that you lose.",
+    "options": [
+     "They choose it in 14 percent of cases.",
+     "They choose it in 14 percent of cases as well.",
+     "The numbers are far from equal.",
+     "Right: 72 percent choose it. Success is possible and means something."
+    ]
+   }
+  },
+  {
+   "id": "ips-belonging-achievement-8",
+   "unit": "motivation-emotion",
+   "topic": "belonging-achievement",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why might someone who fears failure pick a route that is nearly impossible?",
+   "stimulus": "belonging-achievement-s3",
+   "options": [
+    "Failing there is not embarrassing",
+    "It is the least tiring choice",
+    "People who fear failure overrate their skill",
+    "It gives the best chance to show skill to the others at the wall"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Very easy and very hard tasks have one thing in common: they protect you from learning how good you are.",
+    "options": [
+     "Right: everybody fails on it, so it says nothing bad about you.",
+     "Hard routes are more tiring.",
+     "The table does not measure this, and the fear suggests rather the opposite.",
+     "With a 5 percent chance, there is little to show."
+    ]
+   }
+  },
+  {
+   "id": "ips-belonging-achievement-9",
+   "unit": "motivation-emotion",
+   "topic": "belonging-achievement",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two climbers pick the medium route. Mei says, \"I want to learn that move.\" Tom says, \"I want to be the first in our group to do it.\" Which goals do they have?",
+   "stimulus": "belonging-achievement-s3",
+   "options": [
+    "Both have mastery goals",
+    "Mei has a performance goal, Tom a mastery goal",
+    "Both have extrinsic goals",
+    "Mei has a mastery goal, Tom a performance goal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Performance goals can spur people on. When things go badly, a mastery goal holds up better.",
+    "options": [
+     "Being first is about other people.",
+     "It is the other way around.",
+     "Learning a move for its own sake is intrinsic.",
+     "Right: she compares herself with yesterday, he compares himself with others."
+    ]
+   }
+  },
+  {
+   "id": "ips-belonging-achievement-10",
+   "unit": "motivation-emotion",
+   "topic": "belonging-achievement",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the summary of the table.",
+   "stimulus": "belonging-achievement-s3",
+   "why": {
+    "correct": "A medium task is where effort makes the biggest difference, so it gives the clearest news about your skill."
+   },
+   "specific": {
+    "frame": "People high in achievement motivation avoid the easy route because {a}, and they avoid the nearly impossible one because {b}.",
+    "slots": {
+     "a": {
+      "label": "Easy route",
+      "options": [
+       "success there means little",
+       "they are afraid of it",
+       "it takes too long"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A 90 percent chance of success frightens few people.",
+       "2": "The table says nothing about time."
+      }
+     },
+     "b": {
+      "label": "Impossible route",
+      "options": [
+       "effort there changes little",
+       "failing there would shame them",
+       "others have done it before"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Everybody fails there, so there is little shame.",
+       "2": "Hardly anybody has, with a 5 percent chance."
+      }
+     }
+    },
+    "model": "They avoid the easy route because success there means little, and the nearly impossible one because effort there changes little."
+   }
+  },
+  {
+   "id": "ips-belonging-achievement-11",
+   "unit": "motivation-emotion",
+   "topic": "belonging-achievement",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between being alone and being lonely?",
+   "options": [
+    "Alone lasts longer than lonely",
+    "They mean the same, since one leads to the other",
+    "Alone concerns friends, lonely concerns family",
+    "Alone is a fact, lonely is a feeling"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What counts is the gap between the relationships you have and the ones you want.",
+    "options": [
+     "Either can be short or long.",
+     "Many people enjoy time by themselves.",
+     "Either can concern both.",
+     "Right: you can be lonely at a party and content in a cabin."
+    ]
+   }
+  },
+  {
+   "id": "ips-belonging-achievement-12",
+   "unit": "motivation-emotion",
+   "topic": "belonging-achievement",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rosa moves to a new city. She has 900 followers online and talks to nobody about what matters to her. What would the idea of a need to belong predict?",
+   "options": [
+    "She will look for new followers rather than friends",
+    "She will be fine, since 900 is far more than anyone needs",
+    "She will feel that something is missing",
+    "She will lose the need after some weeks"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Roy Baumeister and Mark Leary put the idea forward in 1995. A few good ties are enough for most people.",
+    "options": [
+     "Perhaps, but the idea predicts what would satisfy her: a few close people.",
+     "It is quality and care that count, not the number.",
+     "Right: the need is for lasting and caring ties, and followers are neither.",
+     "A need does not vanish because it is unmet."
+    ]
+   }
+  },
+  {
+   "id": "ips-belonging-achievement-13",
+   "unit": "motivation-emotion",
+   "topic": "belonging-achievement",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Loneliness is linked with poorer health. A friend concludes, \"So loneliness makes you ill.\" What is the best reply?",
+   "options": [
+    "Yes, since the link was found in many countries and in thousands of people",
+    "No, feelings have no way to affect the body",
+    "No, a link means that illness causes loneliness",
+    "Perhaps, but illness can also make people lonely"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You will meet the evidence again in the chapter on stress and health.",
+    "options": [
+     "A large sample makes a link certain, not its direction.",
+     "They do, for example through stress hormones and sleep.",
+     "This picks the other direction without evidence.",
+     "Right: and poverty may lead to both. Studies that follow people over years help to sort this out."
+    ]
+   }
+  },
+  {
+   "id": "ips-belonging-achievement-14",
+   "unit": "motivation-emotion",
+   "topic": "belonging-achievement",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In early studies, children who waited for a second marshmallow later did better at school. In a larger and more varied sample, the link was much weaker, and it shrank further when family background was considered. What follows?",
+   "options": [
+    "The early studies were made up",
+    "Waiting causes success at school, as first thought",
+    "Self-control has no use in life",
+    "Waiting is partly a sign of a child’s circumstances"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The study by Tyler Watts and colleagues appeared in 2018.",
+    "options": [
+     "They were real, but small, and most of the children came from one university’s preschool.",
+     "The link got weaker once background was held constant.",
+     "This test of a few minutes is not all there is to self-control.",
+     "Right: a child who has learned that promises are broken is wise to eat now."
+    ]
+   }
+  },
+  {
+   "id": "ips-belonging-achievement-15",
+   "unit": "motivation-emotion",
+   "topic": "belonging-achievement",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do critics say about the idea of grit? Select all that apply.",
+   "options": [
+    "It overlaps with being hard-working and organized",
+    "It is too vague for a questionnaire",
+    "It has been shown to lower grades",
+    "Sticking to a goal can be a mistake"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Angela Duckworth made the word popular. It names something real. Whether it is something new is in doubt.",
+    "options": [
+     "Right: a large review found that the grit scale measures mostly this older trait.",
+     "It is measured with one, though people may flatter themselves.",
+     "The link with grades is positive but modest.",
+     "Right: sometimes it is wiser to change a plan that does not work."
+    ]
+   }
+  },
+  {
+   "id": "ips-belonging-achievement-16",
+   "unit": "motivation-emotion",
+   "topic": "belonging-achievement",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which feedback fits best with a growth mindset? Select all that apply.",
+   "options": [
+    "\"Your first plan did not work. Which other one could you try?\"",
+    "\"Try harder\" and nothing else",
+    "\"You are a natural\"",
+    "\"Not everyone can be good at this\""
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Useful feedback names something that a person can do next.",
+    "options": [
+     "Right: it points to a strategy that can be changed.",
+     "Effort without a better method often leads nowhere, and the person may conclude that they lack talent.",
+     "This praises a gift. What will the person think after a failure?",
+     "It says that ability is fixed."
+    ]
+   }
+  },
+  {
+   "id": "ips-belonging-achievement-17",
+   "unit": "motivation-emotion",
+   "topic": "belonging-achievement",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A manager wants a team to finish a hard project. Research on goals and belonging suggests which message?",
+   "options": [
+    "\"This is easy, so there is no excuse\"",
+    "\"The weakest one will be named at the end\"",
+    "\"Do whatever you like, it will be fine\"",
+    "\"It is hard, you have the skills, and we will help\""
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "People take on hard things when failing would not cost them their place in the group.",
+    "options": [
+     "Failure at something easy hurts most, and success earns no pride.",
+     "This stirs the fear of failure and threatens belonging.",
+     "Friendly, but without a standard there is nothing to achieve.",
+     "Right: high standards, confidence and support together."
+    ]
+   }
+  }
+ ]
+}
