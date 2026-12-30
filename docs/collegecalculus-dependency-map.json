@@ -1056,7 +1056,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5,
+    6
    ],
    "searchPhrase": "area and riemann sums explained"
   },
@@ -4328,6 +4331,74 @@
    "taughtIn": "sigma-notation",
    "dependsOn": [
     "sigma-notation"
+   ]
+  },
+  {
+   "id": "subinterval",
+   "term": "subinterval",
+   "aliases": [
+    "subintervals"
+   ],
+   "taughtIn": "area-riemann-sums",
+   "dependsOn": []
+  },
+  {
+   "id": "sample-point",
+   "term": "sample point",
+   "aliases": [
+    "sample points"
+   ],
+   "taughtIn": "area-riemann-sums",
+   "dependsOn": [
+    "subinterval"
+   ]
+  },
+  {
+   "id": "riemann-sum",
+   "term": "Riemann sum",
+   "aliases": [
+    "Riemann sums"
+   ],
+   "taughtIn": "area-riemann-sums",
+   "dependsOn": [
+    "sample-point",
+    "sigma-notation"
+   ]
+  },
+  {
+   "id": "left-right-sum",
+   "term": "left sum",
+   "aliases": [
+    "right sum",
+    "left sums",
+    "right sums",
+    "left endpoint sum",
+    "right endpoint sum"
+   ],
+   "taughtIn": "area-riemann-sums",
+   "dependsOn": [
+    "riemann-sum"
+   ]
+  },
+  {
+   "id": "midpoint-sum",
+   "term": "midpoint sum",
+   "aliases": [
+    "midpoint sums"
+   ],
+   "taughtIn": "area-riemann-sums",
+   "dependsOn": [
+    "riemann-sum"
+   ]
+  },
+  {
+   "id": "area-as-limit",
+   "term": "area as a limit of sums",
+   "aliases": [],
+   "taughtIn": "area-riemann-sums",
+   "dependsOn": [
+    "riemann-sum",
+    "limit-at-infinity"
    ]
   }
  ],
