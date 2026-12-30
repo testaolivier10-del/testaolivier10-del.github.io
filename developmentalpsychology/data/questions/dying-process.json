@@ -1,0 +1,576 @@
+{
+ "stimuli": {
+  "dying-process-s1": {
+   "kind": "quantitative",
+   "title": "Things people say",
+   "text": "A hospital chaplain writes down sentences from patients who know that they will die soon.",
+   "invented": true,
+   "table": {
+    "caption": "Four sentences (invented data for practice)",
+    "cols": [
+     "Patient",
+     "Sentence"
+    ],
+    "rows": [
+     [
+      "Fabrizio",
+      "\"They have mixed up the scans. I feel fine.\""
+     ],
+     [
+      "Wilhelmina",
+      "\"If I can only see my grandson's first day of school, I will ask for nothing more.\""
+     ],
+     [
+      "Silvio",
+      "\"Why me? My brother smoked all his life, and he plays tennis.\""
+     ],
+     [
+      "Sieglinde",
+      "\"I am ready. Will you open the window? I like to hear the street.\""
+     ]
+    ]
+   }
+  },
+  "dying-process-s2": {
+   "kind": "quantitative",
+   "title": "Does the order hold?",
+   "text": "Researchers visit 90 dying people three times and note the strongest response at each visit. They ask whether the order of the visits fits the order of the five stages.",
+   "invented": true,
+   "table": {
+    "caption": "Three visits (invented data for practice)",
+    "cols": [
+     "Pattern over three visits",
+     "People"
+    ],
+    "rows": [
+     [
+      "Fits the order of the stages",
+      "18"
+     ],
+     [
+      "Goes backward at least once",
+      "43"
+     ],
+     [
+      "Same response at each visit",
+      "29"
+     ]
+    ]
+   }
+  },
+  "dying-process-s3": {
+   "kind": "text",
+   "title": "Nobody says it",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>Zdenka's cancer has spread. The doctor tells her husband Florin in the corridor, and he asks that she not be told. In her room he says, “In spring we will go to the lake.” “Yes,” says Zdenka, “in spring.” She looks at the tree outside, which is turning yellow.</p><p>At night she asks the nurse, “Will you see to it that he eats, afterward?” The nurse sits down. “After what, Zdenka?” “Oh, you know. He knows too. We are both being very brave.” The next morning the nurse says to both, “You are each carrying this alone. Would you like to carry it together?”</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-dying-process-1",
+   "unit": "death-dying",
+   "topic": "dying-process",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which response in Kübler-Ross's list does Wilhelmina's sentence show?",
+   "stimulus": "dying-process-s1",
+   "options": [
+    "Denial",
+    "Anger",
+    "Bargaining",
+    "Depression, since she thinks about something that she will probably not live to see"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fabrizio's sentence shows denial, Silvio's anger, and Sieglinde's acceptance.",
+    "options": [
+     "She knows what is coming.",
+     "She is not blaming anybody.",
+     "Right: a wish for more time, with something offered in return.",
+     "She speaks of hope rather than of sadness."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dying-process-2",
+   "unit": "death-dying",
+   "topic": "dying-process",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The next day Sieglinde says angrily, \"It is not fair.\" A student nurse writes, \"Has fallen back from stage 5 to stage 2.\" What is wrong with this note?",
+   "stimulus": "dying-process-s1",
+   "options": [
+    "Anger is stage 3",
+    "Feelings come and go; they are no ladder that one climbs or falls from",
+    "Sieglinde was not in acceptance before",
+    "Nurses are not trained to notice feelings and ought to leave such notes to the chaplain or a doctor"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Kübler-Ross herself wrote that the responses overlap, and she said later that they had been misread as neat packages.",
+    "options": [
+     "In the list it comes second.",
+     "Right: people move among them, feel several at once and skip some.",
+     "She was, yesterday. Today is another day.",
+     "Noticing them is part of good nursing."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dying-process-3",
+   "unit": "death-dying",
+   "topic": "dying-process",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the most helpful answer to Silvio's \"Why me?\"",
+   "stimulus": "dying-process-s1",
+   "options": [
+    "\"It makes you angry. Do you want to tell me about it?\"",
+    "\"You should not be angry with your brother.\"",
+    "\"The anger is just a stage. It will pass.\"",
+    "\"One in three people gets this illness, so that the answer is simply a matter of statistics.\""
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A list of responses is useful if it makes listeners ready for them. It harms when it takes the place of listening.",
+    "options": [
+     "Right: it hears the feeling and leaves the door open.",
+     "This tells him what to feel.",
+     "This files him away.",
+     "He is not asking for a number."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dying-process-4",
+   "unit": "death-dying",
+   "topic": "dying-process",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the patients fit the order?",
+   "stimulus": "dying-process-s2",
+   "why": {
+    "correct": "$\\frac{18}{90} = 20\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      18,
+      90
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        43,
+        90
+       ]
+      },
+      "why": "These are the ones who went backward."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        18,
+        72
+       ]
+      },
+      "why": "Divide by all 90, not by the others."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-dying-process-5",
+   "unit": "death-dying",
+   "topic": "dying-process",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would a supporter of a fixed order have to show?",
+   "stimulus": "dying-process-s2",
+   "options": [
+    "That each of the five responses occurs in dying people",
+    "That most people feel sad at some time",
+    "That the patients liked the chaplain and thought that they were in good hands at the hospital",
+    "That far more people follow the order than chance would produce"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Even the 29 who stayed the same do not support a path through stages.",
+    "options": [
+     "This is granted. The order is in question.",
+     "It says nothing about an order.",
+     "This is about care.",
+     "Right: some will fit by accident, so 20% is no support by itself."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dying-process-6",
+   "unit": "death-dying",
+   "topic": "dying-process",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of Kübler-Ross's contributions still stands?",
+   "stimulus": "dying-process-s2",
+   "options": [
+    "The proof that each person reaches acceptance",
+    "The exact length of each stage",
+    "She sat down with dying people, asked them, and taught hospitals to do the same",
+    "The rule that patients should be helped to move on to the next stage as soon as possible"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A theory can be weak and a book can still have changed the world for the better.",
+    "options": [
+     "Many do not, and nobody has to.",
+     "She gave none.",
+     "Right: in 1969 many patients were not even told that they were dying.",
+     "This is a misuse of her book."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dying-process-7",
+   "unit": "death-dying",
+   "topic": "dying-process",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Barney Glaser and Anselm Strauss described kinds of awareness on hospital wards. Which one do Zdenka and Florin live in?",
+   "stimulus": "dying-process-s3",
+   "options": [
+    "Closed awareness: she does not know",
+    "Mutual pretense: both know, and both act as if they did not",
+    "Open awareness: both know and talk about it",
+    "No awareness on either side, since people who are close to each other do not see what is happening"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pretense can protect for a while. It also costs the chance to say things.",
+    "options": [
+     "She knows, as she shows at night.",
+     "Right: \"He knows too.\"",
+     "This may begin the next morning.",
+     "Both see it very well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dying-process-8",
+   "unit": "death-dying",
+   "topic": "dying-process",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the pretense cost them? Select all that apply.",
+   "stimulus": "dying-process-s3",
+   "options": [
+    "She cannot tell him what she worries about",
+    "Her illness grows faster because of it",
+    "They cannot say thank you, sorry or goodbye to each other",
+    "He will not be allowed to stay with her"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "In some cultures families are expected to shield the ill person from the news. The best way is to ask the patient early: \"How much do you want to know, and whom should we tell?\"",
+    "options": [
+     "Correct: she tells the nurse and not him.",
+     "There is no evidence for this.",
+     "Correct: many families name this later as their greatest regret.",
+     "The hospital does not stop him."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dying-process-9",
+   "unit": "death-dying",
+   "topic": "dying-process",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes the nurse's second sentence good?",
+   "stimulus": "dying-process-s3",
+   "options": [
+    "She tells them the truth about the illness",
+    "She decides for them that it is time to talk",
+    "She takes the husband's side, as he was the first to know and carries the greater burden",
+    "She names what she sees and offers a choice"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Zdenka had opened the door herself, with \"afterward.\" Listening for such words is a skill.",
+    "options": [
+     "She tells them nothing new.",
+     "She asks.",
+     "She speaks to both alike.",
+     "Right: they may say yes or no."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dying-process-10",
+   "unit": "death-dying",
+   "topic": "dying-process",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a dying trajectory?",
+   "options": [
+    "The course of a person's abilities over the time before death",
+    "The way from the ward to the operating room",
+    "A plan for the funeral",
+    "The order of the five feelings that each patient goes through on the way to a peaceful death"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It matters for families, since each course calls for different help.",
+    "options": [
+     "Right: it may drop suddenly, fall steadily, go up and down, or dwindle slowly.",
+     "The word is a picture for a course over time.",
+     "This comes afterward.",
+     "This is the idea of stages, and it does not hold as an order."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dying-process-11",
+   "unit": "death-dying",
+   "topic": "dying-process",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Umut, 79, has had heart failure for years. Three times he was taken to the hospital and nearly died. Each time he came home, a little weaker. Which course is this, and what is hard about it?",
+   "options": [
+    "A steady fall: one can plan each week",
+    "A sudden death: nobody could prepare",
+    "Ups and downs: one cannot tell which crisis will be the last",
+    "A slow dwindling as in severe dementia, in which hardly any change is seen from one year to the next"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is typical of diseases of the heart and lungs.",
+    "options": [
+     "There is no steady line here.",
+     "He has been ill for years.",
+     "Right: so the talks about wishes have to take place in a good phase.",
+     "His course has sharp drops and partial recoveries."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dying-process-12",
+   "unit": "death-dying",
+   "topic": "dying-process",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do people name most often when they are asked about a good death?",
+   "options": [
+    "Dying as late as possible, at any price",
+    "Little pain, being with those they love, having a say, not being a burden",
+    "A large funeral",
+    "That the doctors have tried each treatment that exists, whatever it does to the last weeks of life"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Patients also name being clear in mind and having settled things. Doctors tend to underrate how much these matter to them.",
+    "options": [
+     "For many, time is not the first thing.",
+     "Right: these come back in many studies, though the order differs between people and cultures.",
+     "Some care about it. It is seldom first.",
+     "Some want this, and it should be respected. Most weigh it against comfort."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dying-process-13",
+   "unit": "death-dying",
+   "topic": "dying-process",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the last days of life the body changes. Which are usual? Select all that apply.",
+   "options": [
+    "Sleeping most of the day",
+    "A sudden wish for sports",
+    "High pain in each case",
+    "Little wish to eat or drink, and breathing with pauses"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Relatives can moisten the lips, hold a hand and speak. Hearing may last a long time. Nurses can explain what comes next, and that takes away much fear.",
+    "options": [
+     "Correct: strength is fading, and waking times get short.",
+     "Strength is going, not coming.",
+     "Many people have little pain, and pain can mostly be eased.",
+     "Correct: the body needs less. It is a part of dying and not its cause."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dying-process-14",
+   "unit": "death-dying",
+   "topic": "dying-process",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In dignity therapy a trained person asks someone who is dying questions such as \"When did you feel most alive?\" The talk is written down and given to the family. Which earlier idea is this closest to?",
+   "options": [
+    "Life review",
+    "Token rewards",
+    "The Strange Situation",
+    "Exposure to what one fears most, repeated until the fear has gone down by itself"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Harvey Chochinov developed it. In trials most patients found it helpful. Effects on distress were small where distress was low to begin with.",
+    "options": [
+     "Right: looking back, giving meaning, handing something on.",
+     "Nothing is being rewarded.",
+     "That is a test of attachment at one year.",
+     "The questions are about what mattered, not about fears."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dying-process-15",
+   "unit": "death-dying",
+   "topic": "dying-process",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "For two years Eudora has watched her husband fade. She cries when she sees his handwriting on old lists, though he is sitting beside her. What is this called?",
+   "options": [
+    "Denial",
+    "Closed awareness",
+    "A depressive illness that has to be treated before he dies, so that she can grieve in the right way later on",
+    "Anticipatory grief"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It does not use up the sadness in advance. People who have been through it still feel the death.",
+    "options": [
+     "She sees very clearly.",
+     "This is about who knows of a coming death.",
+     "It may be exhausting, but by itself it is no illness.",
+     "Right: sadness over losses that are happening, and over the one that is coming."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dying-process-16",
+   "unit": "death-dying",
+   "topic": "dying-process",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Interviews with families after a death find that most people died \"peacefully.\" Which limit should one keep in mind?",
+   "options": [
+    "Families are not allowed to take part in studies",
+    "It is the view of the family, some time later, and not that of the person who died",
+    "Peaceful deaths are not worth studying",
+    "The word \"peacefully\" has the same meaning for each family, so that the results are too alike to be of use"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Better studies also ask people while they are still living, as far as strength allows.",
+    "options": [
+     "They are, if they agree.",
+     "Right: relatives judge mood and wishes less well than things one can see, such as breathing.",
+     "They teach what helps.",
+     "It rather means different things to different families."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dying-process-17",
+   "unit": "death-dying",
+   "topic": "dying-process",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the summary.",
+   "why": {
+    "correct": "Hope, humor, relief and boredom are missing from the list, and dying people know these as well."
+   },
+   "specific": {
+    "frame": "Kübler-Ross described ___. Later research found ___. For someone at the bedside the best use of her work is to ___.",
+    "slots": {
+     "a": {
+      "label": "She described",
+      "options": [
+       "five common responses to dying",
+       "five causes of death"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She wrote about feelings, not about causes."
+      }
+     },
+     "b": {
+      "label": "Research",
+      "options": [
+       "no fixed order",
+       "that nobody feels them"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The feelings themselves are common."
+      }
+     },
+     "c": {
+      "label": "Use",
+      "options": [
+       "be ready for any of them, and listen",
+       "lead the patient to the next one"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nobody has to move on."
+      }
+     }
+    },
+    "model": "Kübler-Ross described five common responses to dying. Later research found no fixed order. For someone at the bedside the best use of her work is to be ready for any of them, and listen."
+   }
+  }
+ ]
+}
