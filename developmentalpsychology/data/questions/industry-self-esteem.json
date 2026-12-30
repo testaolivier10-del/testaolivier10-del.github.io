@@ -1,0 +1,639 @@
+{
+ "stimuli": {
+  "industry-self-esteem-s1": {
+   "kind": "quantitative",
+   "title": "Four answers",
+   "text": "Children in an after-school club rate themselves from 1 (not at all like me) to 4 (very much like me). Each number is an average of several statements.",
+   "invented": true,
+   "table": {
+    "caption": "Self-ratings of three children (invented data for practice)",
+    "cols": [
+     "Child",
+     "Schoolwork",
+     "Sport",
+     "Friends",
+     "I like who I am"
+    ],
+    "rows": [
+     [
+      "Zofia",
+      "2.0",
+      "3.6",
+      "3.4",
+      "3.5"
+     ],
+     [
+      "Malik",
+      "3.8",
+      "2.0",
+      "2.2",
+      "2.1"
+     ],
+     [
+      "Ingrid",
+      "3.0",
+      "3.0",
+      "3.2",
+      "3.1"
+     ]
+    ]
+   }
+  },
+  "industry-self-esteem-s2": {
+   "kind": "quantitative",
+   "title": "How good are you at drawing?",
+   "text": "Forty children rate their own drawing from 1 to 10. A teacher who does not know the ratings scores a drawing by each child on the same scale.",
+   "invented": true,
+   "table": {
+    "caption": "Average ratings at three ages (invented data for practice)",
+    "cols": [
+     "Age",
+     "Children's own rating",
+     "Teacher's score"
+    ],
+    "rows": [
+     [
+      "5 years",
+      "9.1",
+      "4.3"
+     ],
+     [
+      "8 years",
+      "6.9",
+      "5.4"
+     ],
+     [
+      "11 years",
+      "6.2",
+      "6.0"
+     ]
+    ]
+   }
+  },
+  "industry-self-esteem-s3": {
+   "kind": "quantitative",
+   "title": "Two kinds of praise",
+   "text": "In an invented study 160 children fill in a scale of self-esteem and copy a painting. By lot half get inflated praise (\"You made an incredibly beautiful drawing!\"), half get simple praise (\"You made a beautiful drawing!\"). Then each may choose an easy or a hard picture to copy next.",
+   "invented": true,
+   "table": {
+    "caption": "Children who chose the hard picture (invented data for practice)",
+    "cols": [
+     "Self-esteem",
+     "Simple praise",
+     "Inflated praise"
+    ],
+    "rows": [
+     [
+      "Low",
+      "26 of 40",
+      "12 of 40"
+     ],
+     [
+      "High",
+      "22 of 40",
+      "28 of 40"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-industry-self-esteem-1",
+   "unit": "middle-childhood-social",
+   "topic": "industry-self-esteem",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main task of the school years for Erikson?",
+   "options": [
+    "To trust that care will come",
+    "To plan and start things of one's own without too much guilt about it",
+    "To feel able through real work",
+    "To settle who one is"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Every culture gives children of this age something to learn that counts, in school or at work beside adults.",
+    "options": [
+     "This is the task of the first year.",
+     "This is initiative, the task of the preschool years.",
+     "Right: he called it industry versus inferiority.",
+     "This comes in the teenage years."
+    ]
+   }
+  },
+  {
+   "id": "dvp-industry-self-esteem-2",
+   "unit": "middle-childhood-social",
+   "topic": "industry-self-esteem",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the average of Zofia's ratings in the three single areas?",
+   "stimulus": "industry-self-esteem-s1",
+   "why": {
+    "correct": "$\\frac{2.0 + 3.6 + 3.4}{3} = 3.0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "average",
+     "args": [
+      [
+       2.0,
+       3.6,
+       3.4
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "average",
+       "args": [
+        [
+         2.0,
+         3.6,
+         3.4,
+         3.5
+        ]
+       ]
+      },
+      "why": "The last column asks about the whole person. Leave it out here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-industry-self-esteem-3",
+   "unit": "middle-childhood-social",
+   "topic": "industry-self-esteem",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Malik has the best rating in schoolwork and the lowest liking for himself. What does this suggest?",
+   "stimulus": "industry-self-esteem-s1",
+   "options": [
+    "School counts less for him than sport or friends",
+    "He has misread the statements",
+    "His marks are in fact bad",
+    "Ratings of single areas and of the whole person have no link with each other"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Susan Harter found that a weak area hurts most when the child, or people who matter to the child, finds it important.",
+    "options": [
+     "Right: global self-esteem follows the areas that matter to the child.",
+     "Nothing suggests this. The pattern is a common one.",
+     "The table shows how he sees himself, and he feels able in school.",
+     "In Zofia and Ingrid the two lie close together, and in studies they are linked."
+    ]
+   }
+  },
+  {
+   "id": "dvp-industry-self-esteem-4",
+   "unit": "middle-childhood-social",
+   "topic": "industry-self-esteem",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A coach wants to help Malik like himself more. Which plan fits the table best?",
+   "stimulus": "industry-self-esteem-s1",
+   "options": [
+    "Tell him each day that he is wonderful",
+    "Advise him to care more about marks, since he is good at them",
+    "Remove him from the club",
+    "Teach him a skill that lets him join a game"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Harter named two roads: more real skill where it matters, and more support from people who matter.",
+    "options": [
+     "Praise without a cause wears off quickly.",
+     "His rating for schoolwork is already high, and it has not helped.",
+     "This would leave him with even fewer friends.",
+     "Right: it works on an area that is low and seems to count."
+    ]
+   }
+  },
+  {
+   "id": "dvp-industry-self-esteem-5",
+   "unit": "middle-childhood-social",
+   "topic": "industry-self-esteem",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many points does the gap between own rating and teacher's score shrink from 5 to 11 years?",
+   "stimulus": "industry-self-esteem-s2",
+   "why": {
+    "correct": "The gap is $9.1 - 4.3 = 4.8$ at 5 years and $6.2 - 6.0 = 0.2$ at 11. It shrinks by $4.8 - 0.2 = 4.6$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        9.1,
+        4.3
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        6.2,
+        6.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        9.1,
+        6.2
+       ]
+      },
+      "why": "This is how far the own rating falls. Find the gap at each age first."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        9.1,
+        4.3
+       ]
+      },
+      "why": "This is the gap at 5 years. Subtract the gap at 11."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-industry-self-esteem-6",
+   "unit": "middle-childhood-social",
+   "topic": "industry-self-esteem",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the own rating fall while the drawings get better?",
+   "stimulus": "industry-self-esteem-s2",
+   "options": [
+    "They have lost their joy in drawing",
+    "Older children compare themselves with others",
+    "Teachers become stricter with age",
+    "The youngest children have better drawings than adults think"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A falling average is mostly a sign of better judgment, not of harm.",
+    "options": [
+     "Joy was not measured, and it would not explain a rating of skill.",
+     "Right: a class shows every day who draws better.",
+     "The teacher's scores rise.",
+     "The scores were given on one scale, and the youngest have the lowest."
+    ]
+   }
+  },
+  {
+   "id": "dvp-industry-self-esteem-7",
+   "unit": "middle-childhood-social",
+   "topic": "industry-self-esteem",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Each age group consists of different children. What does this leave open?",
+   "stimulus": "industry-self-esteem-s2",
+   "options": [
+    "Whether 11-year-olds rate themselves lower than 5-year-olds",
+    "Whether the average drawings differ in quality between the ages",
+    "Whether one and the same child changes this way",
+    "Whether children can use a scale"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A longitudinal study would ask the same children again at each age.",
+    "options": [
+     "The table answers this.",
+     "The scores answer this for these children.",
+     "Right: a cross-sectional design shows age groups, not changes in a person.",
+     "They did use it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-industry-self-esteem-8",
+   "unit": "middle-childhood-social",
+   "topic": "industry-self-esteem",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many percentage points fewer children with low self-esteem chose the hard picture after inflated praise?",
+   "stimulus": "industry-self-esteem-s3",
+   "why": {
+    "correct": "$\\frac{26}{40} = 65\\%$ and $\\frac{12}{40} = 30\\%$. The difference is 35 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        26,
+        40
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        12,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        26,
+        12
+       ]
+      },
+      "why": "This is the difference in children. Turn both numbers into percents of 40."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        12,
+        40
+       ]
+      },
+      "why": "This is the share after inflated praise. Subtract it from the share after simple praise."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-industry-self-esteem-9",
+   "unit": "middle-childhood-social",
+   "topic": "industry-self-esteem",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How might inflated praise lead a child with low self-esteem to the easy picture?",
+   "stimulus": "industry-self-esteem-s3",
+   "options": [
+    "It sets a bar that the child fears to miss",
+    "The child did not understand the words",
+    "The child feels so proud that there is no need for more practice",
+    "Hard pictures are less beautiful"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Adults give inflated praise most often to the children it helps least.",
+    "options": [
+     "Right: next time it would have to be incredible again.",
+     "Then there would be no difference between the kinds of praise.",
+     "The children with high self-esteem went the other way.",
+     "All children saw the same pictures."
+    ]
+   }
+  },
+  {
+   "id": "dvp-industry-self-esteem-10",
+   "unit": "middle-childhood-social",
+   "topic": "industry-self-esteem",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why were the children assigned by lot to the kinds of praise?",
+   "stimulus": "industry-self-esteem-s3",
+   "options": [
+    "So that each child got what suited it",
+    "So that more children would take the hard picture",
+    "So that the results hold for children in other countries as well",
+    "So that the groups were alike before the praise"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Self-esteem was measured, not assigned. So the study cannot say what causes low self-esteem.",
+    "options": [
+     "A lot takes no account of what suits a child.",
+     "Assignment does not push a choice.",
+     "This depends on who takes part, not on how they are assigned.",
+     "Right: a later difference then points to the words."
+    ]
+   }
+  },
+  {
+   "id": "dvp-industry-self-esteem-11",
+   "unit": "middle-childhood-social",
+   "topic": "industry-self-esteem",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Joaquín, 9, says, \"I am okay if I win the spelling round. If I lose, I am nothing.\" What describes this best?",
+   "options": [
+    "A low sense of industry",
+    "Contingent self-worth",
+    "High global self-esteem that has been tested by a strong rival",
+    "Social comparison without any effect on how he feels"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Such self-esteem swings up and down. What helps is warmth that does not depend on the result.",
+    "options": [
+     "He works hard. The trouble is what he makes of the result.",
+     "Right: his worth hangs on one condition.",
+     "High and steady self-esteem would survive a lost round.",
+     "The effect on his feelings is large."
+    ]
+   }
+  },
+  {
+   "id": "dvp-industry-self-esteem-12",
+   "unit": "middle-childhood-social",
+   "topic": "industry-self-esteem",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these supports a sense of industry? Select all that apply.",
+   "options": [
+    "A task that is hard but can be done",
+    "A prize for each child each week",
+    "Showing a child what has improved since last month",
+    "Reading out the marks from best to worst"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The feeling of being able has to be earned, and adults can arrange that it can be.",
+    "options": [
+     "Correct: success then says something about the child.",
+     "If everyone gets it for nothing, it says nothing.",
+     "Correct: it compares the child with herself.",
+     "It turns work into a ranking, and most children cannot be first."
+    ]
+   }
+  },
+  {
+   "id": "dvp-industry-self-esteem-13",
+   "unit": "middle-childhood-social",
+   "topic": "industry-self-esteem",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which child needs a closer look from an adult? Select all that apply.",
+   "options": [
+    "Bram says, \"I am bad at singing\", and laughs",
+    "Hana is sad for an evening after losing a match",
+    "Osei has called himself useless for weeks and has given up things that he liked",
+    "Pilar likes herself less at 9 than at 5"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Ask how long, how broad and how much it disturbs daily life.",
+    "options": [
+     "He judges one area soberly.",
+     "A strong feeling that passes is normal.",
+     "Correct: it has lasted, it covers the whole person, and it changes his life.",
+     "On average children judge themselves more soberly in the school years."
+    ]
+   }
+  },
+  {
+   "id": "dvp-industry-self-esteem-14",
+   "unit": "middle-childhood-social",
+   "topic": "industry-self-esteem",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Children with high self-esteem have somewhat better marks. In several long studies earlier marks predict later self-esteem at least as well as the reverse. What follows for schools?",
+   "options": [
+    "Self-esteem has no link with marks",
+    "Programs that raise self-esteem are sure to raise marks",
+    "Better teaching may do more than praise alone",
+    "Schools should ignore how children feel about themselves, because it is a private matter"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A correlation has two directions. Studies over time help to weigh them.",
+    "options": [
+     "There is a link, though a modest one.",
+     "Reviews found little effect of such programs on marks.",
+     "Right: skill feeds self-esteem as much as the other way around.",
+     "Feeling worthless is a burden in itself, whatever the marks are."
+    ]
+   }
+  },
+  {
+   "id": "dvp-industry-self-esteem-15",
+   "unit": "middle-childhood-social",
+   "topic": "industry-self-esteem",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which description of herself is most typical of a 10-year-old?",
+   "options": [
+    "\"I am good at math but not so patient\"",
+    "\"I have a red bike and I can jump\"",
+    "\"I am the best at everything\"",
+    "\"I am one person with friends and another at home, and I wonder which is real\""
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Between 7 and 11 children join single skills into traits and see that they can be good in one area and weak in another.",
+    "options": [
+     "Right: it names traits, and good and weak sides together.",
+     "Things and acts are typical of about age 4.",
+     "This rosy view belongs to the preschool years.",
+     "Such doubts are typical of the middle teenage years."
+    ]
+   }
+  },
+  {
+   "id": "dvp-industry-self-esteem-16",
+   "unit": "middle-childhood-social",
+   "topic": "industry-self-esteem",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two classes have the same average self-esteem, 3.0 of 4. In one the ratings run from 2.8 to 3.2, in the other from 1.4 to 4.0. What should the school do with this?",
+   "options": [
+    "Nothing, since the averages are equal",
+    "Run a program for the first class, where nobody reaches 4.0",
+    "Add the two classes together and report one average for both of them",
+    "Look at single children in the second class"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An average says where the middle is. For care of single children you need the spread.",
+    "options": [
+     "Equal averages can hide very different children.",
+     "Nobody there is low, so the need is smaller.",
+     "This would hide the low ratings even better.",
+     "Right: the average hides some who like themselves very little."
+    ]
+   }
+  },
+  {
+   "id": "dvp-industry-self-esteem-17",
+   "unit": "middle-childhood-social",
+   "topic": "industry-self-esteem",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a farming village 8-year-olds look after goats and are proud of it. Few of them can read. Does Erikson's idea fit?",
+   "options": [
+    "No, because industry means school marks",
+    "Yes, industry is about work that counts there",
+    "No, because children should not feel pride until they are grown up",
+    "It fits if the goats belong to the school"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This does not mean that reading is unimportant. It says what gives a child of this age the feeling of being able.",
+    "options": [
+     "Erikson named tools and tasks of the culture, and school is one of them.",
+     "Right: each society has its own useful skills.",
+     "Pride in one's work is the heart of the idea.",
+     "Where the goats are does not matter."
+    ]
+   }
+  }
+ ]
+}
