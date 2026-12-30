@@ -1,0 +1,699 @@
+{
+ "stimuli": {
+  "labor-market-s1": {
+   "kind": "quantitative",
+   "title": "Work in Quill Harbor",
+   "text": "An invented town has 10,000 adults.",
+   "invented": true,
+   "table": {
+    "caption": "Adults by work (invented data for practice)",
+    "cols": [
+     "Group",
+     "Adults"
+    ],
+    "rows": [
+     [
+      "Work full time",
+      "5,100"
+     ],
+     [
+      "Work part time but want full-time work",
+      "600"
+     ],
+     [
+      "No job, looked for one in the past four weeks",
+      "300"
+     ],
+     [
+      "Want a job, stopped looking since they think there is none",
+      "200"
+     ],
+     [
+      "Not working and not looking for other reasons",
+      "3,800"
+     ]
+    ]
+   }
+  },
+  "labor-market-s2": {
+   "kind": "quantitative",
+   "title": "Who gets benefits at work?",
+   "text": "The table shows the share of workers in private industry who were offered each benefit in March 2026.",
+   "source": "Bureau of Labor Statistics, Employee Benefits in the United States, March 2026 (September 25, 2026)",
+   "table": {
+    "caption": "Access to benefits, private industry, United States",
+    "cols": [
+     "Workers",
+     "Retirement plan",
+     "Medical care"
+    ],
+    "rows": [
+     [
+      "Lowest-paid quarter",
+      "48%",
+      "39%"
+     ],
+     [
+      "Highest-paid quarter",
+      "92%",
+      "94%"
+     ],
+     [
+      "Part time",
+      "44%",
+      "23%"
+     ],
+     [
+      "Full time",
+      "81%",
+      "87%"
+     ],
+     [
+      "Not in a union",
+      "70%",
+      "69%"
+     ],
+     [
+      "In a union",
+      "91%",
+      "92%"
+     ]
+    ]
+   }
+  },
+  "labor-market-s3": {
+   "kind": "text",
+   "title": "Two people at the Grand Hotel",
+   "text": "Read about two people in one invented hotel. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Clara</b> plans events. She was hired after a trade course, has a yearly raise in her contract, and two of her former bosses began at her desk. When her son was ill, she worked from home.<br><b>Ines</b> cleans sixteen rooms a day. She is paid by an agency that also supplies the airport. Her hours come by text message on Sunday night. Last year 31 of 40 cleaners left. In spring those who remained signed cards, elected three speakers and sat down with the agency. They asked for fourteen rooms and for hours a month ahead. The agency said that it would lose the hotel if its price went up."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-labor-market-1",
+   "unit": "economy-work",
+   "topic": "labor-market",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Who belongs to the labor force?",
+   "options": [
+    "People with a job and people looking for one",
+    "People who have a job",
+    "Adults of working age, whatever they do",
+    "People who do heavy work with their hands"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A parent who cares for children at home works hard and is outside the labor force. The term counts paid work and the search for it.",
+    "options": [
+     "Right: both groups are offering their work.",
+     "This leaves out those who are looking.",
+     "Many of them study, care for others or are ill, and are not looking.",
+     "The term covers each kind of paid work."
+    ]
+   }
+  },
+  {
+   "id": "sgy-labor-market-2",
+   "unit": "economy-work",
+   "topic": "labor-market",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the official unemployment rate?",
+   "stimulus": "labor-market-s1",
+   "why": {
+    "correct": "Labor force: $5100 + 600 + 300 = 6000$. Rate: $\\frac{300}{6000} = 5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      300,
+      6000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        300,
+        10000
+       ]
+      },
+      "why": "You divided by all adults. Use the labor force."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        300,
+        5700
+       ]
+      },
+      "why": "The labor force includes the 300 who are looking."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-labor-market-3",
+   "unit": "economy-work",
+   "topic": "labor-market",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A wider measure adds those who stopped looking and those stuck in part-time work. It divides by the labor force plus those who stopped looking. What is it?",
+   "stimulus": "labor-market-s1",
+   "why": {
+    "correct": "$\\frac{300 + 200 + 600}{6000 + 200} = \\frac{1100}{6200} = 17.7\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1100,
+      6200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        500,
+        6200
+       ]
+      },
+      "why": "You left out the 600 who are stuck in part-time work."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1100,
+        6000
+       ]
+      },
+      "why": "Add the 200 who stopped looking to the bottom as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-labor-market-4",
+   "unit": "economy-work",
+   "topic": "labor-market",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Next month 100 of the 300 give up the search. No one finds a job. What happens to the official rate?",
+   "stimulus": "labor-market-s1",
+   "options": [
+    "It rises, since things have become worse",
+    "It falls, although no one is better off",
+    "It stays the same, since no one found a job",
+    "It can no longer be worked out"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why the Bureau of Labor Statistics publishes six measures. In November 2026 the official rate was 4.0% and the widest one 7.5%.",
+    "options": [
+     "The rate counts people who are looking, and there are fewer of them.",
+     "Right: those who stop looking are no longer counted.",
+     "The 100 leave the labor force, and both parts of the fraction change.",
+     "It is 200 out of 5,900, or about 3.4%."
+    ]
+   }
+  },
+  {
+   "id": "sgy-labor-market-5",
+   "unit": "economy-work",
+   "topic": "labor-market",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Pavel, one of the 200, says, \"There is nothing out there for a man of 58.\" Which question links his case to social structure?",
+   "stimulus": "labor-market-s1",
+   "options": [
+    "How do employers here treat older applicants?",
+    "Why has he lost the will to work, after so many years?",
+    "Did he sleep well before his last interview?",
+    "Would he be happier in retirement?"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Discouraged workers are often older, or live where plants have closed, or belong to groups that meet discrimination in hiring.",
+    "options": [
+     "Right: it looks at the market that he faces.",
+     "This looks for the cause in his character.",
+     "It might matter once. It does not explain 200 people.",
+     "He wants a job, as the table says."
+    ]
+   }
+  },
+  {
+   "id": "sgy-labor-market-6",
+   "unit": "economy-work",
+   "topic": "labor-market",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points does access to medical care differ between the highest-paid and the lowest-paid quarter?",
+   "stimulus": "labor-market-s2",
+   "why": {
+    "correct": "$94 - 39 = 55$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      94,
+      39
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        92,
+        48
+       ]
+      },
+      "why": "That is the gap for retirement plans."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        87,
+        23
+       ]
+      },
+      "why": "That is the gap between full-time and part-time workers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-labor-market-7",
+   "unit": "economy-work",
+   "topic": "labor-market",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which idea do the first four rows support?",
+   "stimulus": "labor-market-s2",
+   "options": [
+    "Compensating pay: poor benefits are made up for by higher wages",
+    "The informal economy",
+    "A dual labor market",
+    "Structural mobility"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A wage tells half of the story. For job quality look at security, hours, safety, benefits and the chance to move up as well.",
+    "options": [
+     "The lowest-paid have the fewest benefits, so nothing is made up for.",
+     "These are jobs on the books, in private firms.",
+     "Right: pay, hours and benefits come together in good jobs and are missing together in poor ones.",
+     "That is about moving between classes when the mix of jobs changes."
+    ]
+   }
+  },
+  {
+   "id": "sgy-labor-market-8",
+   "unit": "economy-work",
+   "topic": "labor-market",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Workers in a union have more benefits. Why does the table alone not prove that the union is the cause?",
+   "stimulus": "labor-market-s2",
+   "options": [
+    "Unions are against benefits as a rule",
+    "Union jobs may be in large firms that offer more anyway",
+    "The difference is too small to matter",
+    "Workers in a union were not asked"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare like with like: the same trade, region and size of firm. Studies that do so find a smaller gap, but still a gap.",
+    "options": [
+     "They bargain for them.",
+     "Right: size of firm and kind of work differ too.",
+     "It is 21 points for retirement and 23 for medical care.",
+     "They are in the last row."
+    ]
+   }
+  },
+  {
+   "id": "sgy-labor-market-9",
+   "unit": "economy-work",
+   "topic": "labor-market",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "In terms of the dual labor market, where do the two women work?",
+   "stimulus": "labor-market-s3",
+   "options": [
+    "Clara in the primary, Ines in the secondary part",
+    "Clara in the secondary, Ines in the primary part",
+    "Both in the primary part, since the hotel is the same",
+    "Neither, since the idea is about countries"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Not the person but the job is good or bad. If Clara and Ines changed places, the ladder would stay with the desk.",
+    "options": [
+     "Right: one has a ladder, the other a revolving door.",
+     "This turns them around.",
+     "The building is the same. The employers, contracts and chances are not.",
+     "It is about kinds of jobs within a labor market."
+    ]
+   }
+  },
+  {
+   "id": "sgy-labor-market-10",
+   "unit": "economy-work",
+   "topic": "labor-market",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the three speakers and the agency do in spring?",
+   "stimulus": "labor-market-s3",
+   "options": [
+    "They hold a strike",
+    "They set up an informal economy",
+    "They practice emotional labor",
+    "They bargain collectively"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A single cleaner who asks for fourteen rooms can be replaced by Monday. Forty who ask together are harder to replace. That is the idea of a labor union.",
+    "options": [
+     "No one has stopped work.",
+     "The jobs are on the books, and so are the talks.",
+     "That is showing the feelings that a job asks for.",
+     "Right: elected speakers deal for all the cleaners at once."
+    ]
+   }
+  },
+  {
+   "id": "sgy-labor-market-11",
+   "unit": "economy-work",
+   "topic": "labor-market",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How would a conflict theorist and an economist who trusts markets explain Ines's low pay?",
+   "stimulus": "labor-market-s3",
+   "options": [
+    "First: many people can do the job. Second: weak bargaining power",
+    "First: Ines is lazy. Second: Clara works harder",
+    "First: weak bargaining power. Second: many people can do the job",
+    "First: hotels are useless. Second: hotels are useful"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The two can be tested in part. If pay rises where cleaners organize and nothing else changes, that speaks for the first.",
+    "options": [
+     "These are swapped.",
+     "Neither explains pay by laziness, and sixteen rooms a day is hard work.",
+     "Right: each names something that may be at work.",
+     "The question is about pay and not about hotels."
+    ]
+   }
+  },
+  {
+   "id": "sgy-labor-market-12",
+   "unit": "economy-work",
+   "topic": "labor-market",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which piece of information would help most to judge the agency's claim that it would lose the hotel?",
+   "stimulus": "labor-market-s3",
+   "options": [
+    "How long Clara's trade course lasted and what it cost",
+    "What other agencies charge and pay",
+    "Whether Ines likes her job",
+    "How many stars the hotel has"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Claims about what a firm can afford come up in most talks. Both sides choose their numbers, so ask to see the books or a comparison.",
+    "options": [
+     "It has no bearing on the price of cleaning.",
+     "Right: then one can see if there is room to move.",
+     "It matters to Ines and says nothing on the contract.",
+     "It may hint at its income, but it tells little on rival bids."
+    ]
+   }
+  },
+  {
+   "id": "sgy-labor-market-13",
+   "unit": "economy-work",
+   "topic": "labor-market",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2025, 57.9% of the world's workers were in informal employment (United Nations, 2026). There were about 3.6 billion workers. How many million worked informally?",
+   "why": {
+    "correct": "$3.6$ billion is 3,600 million. $0.579 \\times 3600 \\approx 2084$ million, or about 2.1 billion."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3600,
+      0.579
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "tol": 20,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3600,
+        0.421
+       ]
+      },
+      "why": "That is the number with formal jobs."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.6,
+        0.579
+       ]
+      },
+      "why": "That is in billions. The question asks for millions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-labor-market-14",
+   "unit": "economy-work",
+   "topic": "labor-market",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Kofi sells phone cards at a crossroads, Mrs. Lam sews at home for a trader, and Bo picks fruit for cash. What do the three share?",
+   "options": [
+    "They are unemployed",
+    "They commit crimes for a living",
+    "They are in the primary labor market",
+    "Their work is outside contracts and social insurance"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In countries with low incomes nearly nine in ten workers are in this position. A low unemployment rate there says little about how people fare.",
+    "options": [
+     "All three work. In many poor countries few can afford not to.",
+     "Informal is not the same as criminal. What they do and sell is legal.",
+     "They have no security, no benefits and no ladder.",
+     "Right: this is what makes work informal."
+    ]
+   }
+  },
+  {
+   "id": "sgy-labor-market-15",
+   "unit": "economy-work",
+   "topic": "labor-market",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who counts as unemployed in the official US statistics? Select all that apply.",
+   "options": [
+    "Dee, laid off in May, who sent out four applications last week",
+    "Sam, a retired teacher who paints",
+    "Lou, who works ten hours a week and wants forty",
+    "Ari, a student who is not looking for work"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "One hour of paid work in the week of the survey is enough to count as employed.",
+    "options": [
+     "Right: no job, available, and looking.",
+     "Not right: Sam is not looking for a job and is outside the labor force.",
+     "Not right: Lou has a job, so Lou is employed. The wider measure would count Lou.",
+     "Not right: outside the labor force, too."
+    ]
+   }
+  },
+  {
+   "id": "sgy-labor-market-16",
+   "unit": "economy-work",
+   "topic": "labor-market",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences about three workers.",
+   "why": {
+    "correct": "None of the three shows up in the official unemployment rate."
+   },
+   "specific": {
+    "frame": "An engineer who drives a taxi for lack of other work is ___. A cook who has given up looking is a ___ worker. A union that agrees on pay for all nurses in a hospital has used collective ___.",
+    "slots": {
+     "a": {
+      "label": "The engineer",
+      "options": [
+       "underemployed",
+       "unemployed",
+       "retired"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The engineer has a job, though not one that uses the training.",
+       "2": "The engineer is working."
+      }
+     },
+     "b": {
+      "label": "The cook",
+      "options": [
+       "discouraged",
+       "temporary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The cook has no job at the moment, not even a short one."
+      }
+     },
+     "c": {
+      "label": "The union",
+      "options": [
+       "bargaining",
+       "efficacy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Collective efficacy is about neighbors who trust one another and step in."
+      }
+     }
+    },
+    "model": "An engineer who drives a taxi for lack of other work is underemployed. A cook who has given up looking is a discouraged worker. A union that agrees on pay for all nurses in a hospital has used collective bargaining."
+   }
+  },
+  {
+   "id": "sgy-labor-market-17",
+   "unit": "economy-work",
+   "topic": "labor-market",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In the United States the widest measure of missing work was 8.7% in November 2025 and 7.5% in November 2026 (Bureau of Labor Statistics). The official rate fell from 4.5% to 4.0%. By how many points more did the widest measure fall?",
+   "why": {
+    "correct": "Widest: $8.7 - 7.5 = 1.2$. Official: $4.5 - 4.0 = 0.5$. Difference: $1.2 - 0.5 = 0.7$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        8.7,
+        7.5
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        4.5,
+        4.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "tol": 0.04,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        8.7,
+        7.5
+       ]
+      },
+      "why": "That is the fall of the widest measure alone. Take off the fall of the official rate."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        7.5,
+        4.0
+       ]
+      },
+      "why": "That is the gap between the two measures in 2026."
+     }
+    ]
+   }
+  }
+ ]
+}
