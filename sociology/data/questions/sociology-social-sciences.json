@@ -1,0 +1,602 @@
+{
+ "stimuli": {
+  "sociology-social-sciences-s1": {
+   "kind": "quantitative",
+   "title": "More crime than last year?",
+   "text": "Gallup asks Americans whether there is more crime in the country than a year ago. The Bureau of Justice Statistics (BJS) asks a large number of households whether they were victims of a crime.",
+   "source": "Pew Research Center, April 24, 2024, using Gallup, BJS and FBI figures",
+   "table": {
+    "caption": "What people say and what is counted",
+    "cols": [
+     "Measure",
+     "Result"
+    ],
+    "rows": [
+     [
+      "Gallup surveys since 1993 in which at least 60% said there was more crime than the year before",
+      "23 of 27"
+     ],
+     [
+      "Change in the violent crime rate, 1993 to 2022, BJS household survey",
+      "down 71%"
+     ],
+     [
+      "Change in the violent crime rate, 1993 to 2022, FBI reports from police",
+      "down 49%"
+     ]
+    ]
+   }
+  },
+  "sociology-social-sciences-s2": {
+   "kind": "text",
+   "title": "One closed hospital, five notebooks",
+   "text": "A hospital in a rural county closed last year. Five researchers visit. Here is one line from each notebook.",
+   "source": "Invented passage for practice",
+   "passage": "<b>1.</b> \"The hospital lost money on each birth. What would it have to charge to stay open?\"<br><b>2.</b> \"Families who own a car now drive to the next county. Those without one, mostly on the reservation and in the trailer park, go without checkups.\"<br><b>3.</b> \"How do nurses who lost their jobs cope with the stress?\"<br><b>4.</b> \"Which votes in the state capital led to the cut?\"<br><b>5.</b> \"I have lived here for eight months. For the older women, a birth in the county ties a child to the land.\""
+  },
+  "sociology-social-sciences-s3": {
+   "kind": "quantitative",
+   "title": "Does the reminder help?",
+   "text": "A job center wants more people to come to their first appointment. It sends a text message reminder to half of them, picked by a coin flip. An applied sociologist reads the result.",
+   "invented": true,
+   "table": {
+    "caption": "First appointments (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Came to the appointment"
+    ],
+    "rows": [
+     [
+      "Got a reminder",
+      "400",
+      "292"
+     ],
+     [
+      "No reminder",
+      "400",
+      "228"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-sociology-social-sciences-1",
+   "unit": "sociological-perspective",
+   "topic": "sociology-social-sciences",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do the social sciences have in common?",
+   "options": [
+    "They look for a cure for each social problem",
+    "They study people with systematic evidence",
+    "They use the same method for each question they ask",
+    "They study the past more than the present"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Sociology, psychology, economics, political science and anthropology are the ones you will meet most often.",
+    "options": [
+     "Some research helps with problems. Finding cures is not what defines the fields.",
+     "Right: they differ in the questions they ask and the scale they look at.",
+     "Methods range from laboratory tests to years of living in a village.",
+     "That describes history."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-social-sciences-2",
+   "unit": "sociological-perspective",
+   "topic": "sociology-social-sciences",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In what percent of these Gallup surveys did at least 60% say that crime had gone up?",
+   "stimulus": "sociology-social-sciences-s1",
+   "why": {
+    "correct": "$\\frac{23}{27} = 0.852$, about 85%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      23,
+      27
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4,
+        27
+       ]
+      },
+      "why": "That is the share of surveys in which fewer than 60% said so."
+     },
+     {
+      "value": 60,
+      "why": "60% is the cutoff inside one survey. The question asks about the share of surveys."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-social-sciences-3",
+   "unit": "sociological-perspective",
+   "topic": "sociology-social-sciences",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that the BJS rate in 1993 is set to 100. What is it in 2022 on that scale?",
+   "stimulus": "sociology-social-sciences-s1",
+   "why": {
+    "correct": "A fall of 71% leaves $100 - 71 = 29$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      71
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 71,
+      "why": "That is how much it fell. Subtract it from 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-social-sciences-4",
+   "unit": "sociological-perspective",
+   "topic": "sociology-social-sciences",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the three rows show when you put them together?",
+   "stimulus": "sociology-social-sciences-s1",
+   "options": [
+    "People lied to Gallup about what they thought of crime",
+    "Crime rose in 23 years and fell in four of them",
+    "Most people sensed a rise while the rates fell",
+    "The police and the households counted the same events"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What seems obvious to most people can still be wrong. That is why claims are checked.",
+    "options": [
+     "They can be sincere and mistaken.",
+     "The surveys record beliefs. They do not count crimes.",
+     "Right: in 23 of 27 surveys a large majority said \"more\", and both counts fell by about half or more.",
+     "Many crimes are not reported to the police. That is one reason why the two figures differ."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-social-sciences-5",
+   "unit": "sociological-perspective",
+   "topic": "sociology-social-sciences",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would a sociologist find most interesting to explain next?",
+   "stimulus": "sociology-social-sciences-s1",
+   "options": [
+    "Why Gallup keeps asking a question with a wrong answer",
+    "Why so many people believe that crime keeps rising",
+    "Which people are foolish enough to believe it",
+    "How to make crime fall by another 71%"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "News, talk and fear shape beliefs. That can be studied too.",
+    "options": [
+     "The question measures belief, and it does that well.",
+     "Right: the gap between belief and count is a social pattern with causes of its own.",
+     "A majority shares the belief. Insults do not explain a pattern.",
+     "That is a goal. The table is about a belief and two counts."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-social-sciences-6",
+   "unit": "sociological-perspective",
+   "topic": "sociology-social-sciences",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which notebook is most clearly a sociologist's?",
+   "stimulus": "sociology-social-sciences-s2",
+   "options": [
+    "Notebook 2",
+    "Notebook 1",
+    "Notebook 3",
+    "Notebook 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look at the question asked, not at the topic. All five are about the same hospital.",
+    "options": [
+     "Right: it compares groups and links their chances to where and how they live.",
+     "It asks about costs and prices, as an economist would.",
+     "It asks how individuals cope, as a psychologist would.",
+     "It asks about votes and government, as a political scientist would."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-social-sciences-7",
+   "unit": "sociological-perspective",
+   "topic": "sociology-social-sciences",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What points to an anthropologist in notebook 5?",
+   "stimulus": "sociology-social-sciences-s2",
+   "options": [
+    "A question about how the county spends its money",
+    "The attention that the notes give to older women",
+    "A guess about how the nurses feel after losing a job",
+    "A long stay and an interest in local meaning"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sociologists use long visits too. The border between the two fields is open.",
+    "options": [
+     "That is not in notebook 5.",
+     "Any of the five might talk with older women.",
+     "That is notebook 3.",
+     "Right: anthropologists are known for living with a community and learning how it sees the world."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-social-sciences-8",
+   "unit": "sociological-perspective",
+   "topic": "sociology-social-sciences",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A state team hires all five researchers. What is the best reason for that?",
+   "stimulus": "sociology-social-sciences-s2",
+   "options": [
+    "The five will agree more quickly than two would",
+    "The one with the best answer can then be chosen",
+    "Each sees a part that the others leave out",
+    "Five notebooks are longer than a single one"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Research that joins several fields is called interdisciplinary.",
+    "options": [
+     "More fields often mean more disagreement at first.",
+     "They answer different questions, so there is no single winner.",
+     "Right: money, care, stress, votes and meaning all bear on what to do.",
+     "Length is not insight."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-social-sciences-9",
+   "unit": "sociological-perspective",
+   "topic": "sociology-social-sciences",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of those with a reminder came?",
+   "stimulus": "sociology-social-sciences-s3",
+   "why": {
+    "correct": "$\\frac{292}{400} = 73\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      292,
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        292,
+        800
+       ]
+      },
+      "why": "You divided by both groups. Use the 400 who got a reminder."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-social-sciences-10",
+   "unit": "sociological-perspective",
+   "topic": "sociology-social-sciences",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many more people would come for each 100 reminders sent?",
+   "stimulus": "sociology-social-sciences-s3",
+   "why": {
+    "correct": "73% against $\\frac{228}{400} = 57\\%$ is a difference of 16 in each 100."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        292,
+        400
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        228,
+        400
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        292,
+        228
+       ]
+      },
+      "why": "That is the difference for 400 people. The question asks for 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-social-sciences-11",
+   "unit": "sociological-perspective",
+   "topic": "sociology-social-sciences",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the coin flip matter?",
+   "stimulus": "sociology-social-sciences-s3",
+   "options": [
+    "It makes sure that more people get a reminder than not",
+    "It keeps the staff from knowing the result",
+    "It shows that chance decides who finds a job",
+    "It makes the two groups alike before the reminders"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If people had signed up for reminders themselves, the keener ones might have done so.",
+    "options": [
+     "It gives each person the same chance either way.",
+     "They can still count who came.",
+     "The coin decided who got a text. Nothing here is about finding a job.",
+     "Right: so a gap afterward is most likely due to the reminder."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-social-sciences-12",
+   "unit": "sociological-perspective",
+   "topic": "sociology-social-sciences",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "108 people with a reminder still did not come. What would a sociologist ask that a better text message cannot fix?",
+   "stimulus": "sociology-social-sciences-s3",
+   "options": [
+    "Why they are so careless about their own future",
+    "How to write the message in larger letters",
+    "What stands in their way, such as shifts or bus times",
+    "Which of them should lose their place in the program"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Applied work starts with \"does it work?\" and goes on to \"for whom, and why not for the rest?\"",
+    "options": [
+     "That assumes the answer. Ask before you judge.",
+     "That is a better message again.",
+     "Right: the obstacles may lie in arrangements, not in memory.",
+     "That is a decision about them, not a question about causes."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-social-sciences-13",
+   "unit": "sociological-perspective",
+   "topic": "sociology-social-sciences",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about evidence.",
+   "why": {
+    "correct": "An empirical claim can be false. It is still empirical."
+   },
+   "specific": {
+    "frame": "A claim is empirical when it can be checked by ___. \"Taxes should be lower\" is ___. \"Towns with lower taxes gained more shops\" is ___.",
+    "slots": {
+     "a": {
+      "label": "How it is checked",
+      "options": [
+       "observing the world",
+       "asking what is fair"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fairness is a question of values. Observation alone cannot settle it."
+      }
+     },
+     "b": {
+      "label": "First claim",
+      "options": [
+       "a value judgment",
+       "an empirical claim"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "\"Should\" states what ought to be."
+      }
+     },
+     "c": {
+      "label": "Second claim",
+      "options": [
+       "an empirical claim",
+       "a value judgment"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You could count shops and compare towns, and the claim might turn out false."
+      }
+     }
+    },
+    "model": "A claim is empirical when it can be checked by observing the world. \"Taxes should be lower\" is a value judgment. \"Towns with lower taxes gained more shops\" is an empirical claim."
+   }
+  },
+  {
+   "id": "sgy-sociology-social-sciences-14",
+   "unit": "sociological-perspective",
+   "topic": "sociology-social-sciences",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are good reasons to test what \"everybody knows\"? Select all that apply.",
+   "options": [
+    "Common sayings often contradict each other",
+    "Ordinary people are wrong about most things",
+    "People see mostly those who are like them",
+    "A finding counts as science once it surprises us"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Testing works both ways. Sometimes common sense wins.",
+    "options": [
+     "Right: \"opposites attract\" and \"birds of a feather flock together\" cannot both be the rule.",
+     "Not right: they are often right. The point is that we cannot tell without checking.",
+     "Right: our own circle is a poor picture of a whole society.",
+     "Not right: a finding that confirms common sense is worth just as much."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-social-sciences-15",
+   "unit": "sociological-perspective",
+   "topic": "sociology-social-sciences",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which job is the clearest case of applied sociology? Select all that apply.",
+   "options": [
+    "Finding out for a city why few tenants use its rent aid",
+    "Writing a history of the word \"society\"",
+    "Treating one client for fear of flying",
+    "Setting the price of a new phone"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Applied work has a client or a problem, and it uses sociological evidence.",
+    "options": [
+     "Right: it uses research on people to solve a practical problem.",
+     "Not right: that is scholarship about ideas. It may be fine work with no practical aim.",
+     "Not right: that is the work of a clinical psychologist.",
+     "Not right: that is a business decision."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-social-sciences-16",
+   "unit": "sociological-perspective",
+   "topic": "sociology-social-sciences",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two studies look at friendship. One tests how a warm drink changes one person's mood toward a stranger. The other asks why workers in open offices have fewer friends at work. How do they differ?",
+   "options": [
+    "The first is scientific and the second is a matter of taste",
+    "The first is about one feeling, the second about no feelings",
+    "The first starts from the mind, the second from the setting",
+    "The first belongs to history and the second to economics"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Social psychology sits right on the border, and both fields claim it.",
+    "options": [
+     "Both can be tested with evidence.",
+     "The second study involves feelings too. It looks for causes elsewhere.",
+     "Right: psychology often looks inside the person, and sociology looks at the arrangement between people.",
+     "Neither is about the past or about prices."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-social-sciences-17",
+   "unit": "sociological-perspective",
+   "topic": "sociology-social-sciences",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is an empirical claim, whether or not it is true?",
+   "options": [
+    "Neighbors ought to look after one another more than they do",
+    "Tenants who know a neighbor complain less often",
+    "A good neighbor is worth more than a good lock",
+    "Landlords should answer complaints within a day"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask what you would have to observe. If you can say it, the claim is empirical.",
+    "options": [
+     "\"Ought\" states a value. Counting cannot settle it.",
+     "Right: you could compare tenants and count complaints, and it might turn out false.",
+     "\"Worth more\" is a judgment about what matters.",
+     "\"Should\" sets a standard. It does not describe what happens."
+    ]
+   }
+  }
+ ]
+}
