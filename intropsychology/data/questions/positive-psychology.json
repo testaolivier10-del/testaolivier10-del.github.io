@@ -1,0 +1,589 @@
+{
+ "stimuli": {
+  "positive-psychology-s1": {
+   "kind": "quantitative",
+   "title": "Does the curve go flat?",
+   "text": "People report several times a day how they feel, from 0 (very bad) to 100 (very good). They are sorted into the least happy, the middle and the happiest, and then by household income.",
+   "invented": true,
+   "table": {
+    "caption": "Average feeling, 0 to 100 (invented data for practice)",
+    "cols": [
+     "Yearly income",
+     "Least happy",
+     "Middle",
+     "Happiest"
+    ],
+    "rows": [
+     [
+      "30,000 dollars",
+      "36",
+      "60",
+      "74"
+     ],
+     [
+      "60,000 dollars",
+      "42",
+      "64",
+      "77"
+     ],
+     [
+      "100,000 dollars",
+      "46",
+      "67",
+      "80"
+     ],
+     [
+      "200,000 dollars",
+      "46",
+      "71",
+      "87"
+     ]
+    ]
+   }
+  },
+  "positive-psychology-s2": {
+   "kind": "quantitative",
+   "title": "The new balcony",
+   "text": "Renters who move to an apartment with a large balcony rate their satisfaction with life from 0 to 10. A second group moves away from a street with loud night traffic.",
+   "invented": true,
+   "table": {
+    "caption": "Average satisfaction with life (invented data for practice)",
+    "cols": [
+     "Time",
+     "New balcony",
+     "No more night traffic"
+    ],
+    "rows": [
+     [
+      "Month before the move",
+      "6.4",
+      "5.6"
+     ],
+     [
+      "First month",
+      "7.5",
+      "6.9"
+     ],
+     [
+      "Six months",
+      "6.8",
+      "6.8"
+     ],
+     [
+      "One year",
+      "6.5",
+      "6.8"
+     ]
+    ]
+   }
+  },
+  "positive-psychology-s3": {
+   "kind": "text",
+   "title": "Three evenings of chess",
+   "text": "",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Monday.</b> Ravi plays against his eight-year-old niece. He wins each time. After half an hour he is looking at his phone.</p><p><b>Wednesday.</b> He sits across from a former national champion. After six moves he has no idea what is going on. His hands are wet, and he wants to go home.</p><p><b>Friday.</b> His opponent is about as good as he is, perhaps a little better. When someone says that the club is closing, he looks up. It is eleven. He thought that it was nine.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-positive-psychology-1",
+   "unit": "stress-health",
+   "topic": "positive-psychology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In the middle group, how many points higher is the feeling at 200,000 than at 30,000 dollars?",
+   "stimulus": "positive-psychology-s1",
+   "why": {
+    "correct": "$71 - 60 = 11$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      71,
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the gain of the least happy, $46 - 36$."
+     },
+     {
+      "value": 13,
+      "why": "That is the gain of the happiest, $87 - 74$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-positive-psychology-2",
+   "unit": "stress-health",
+   "topic": "positive-psychology",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For whom does more income stop going along with better feelings?",
+   "stimulus": "positive-psychology-s1",
+   "options": [
+    "For the happiest, above 100,000 dollars",
+    "For the least happy, above 100,000 dollars",
+    "For everyone, above 100,000 dollars",
+    "For nobody"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A real study with this pattern appeared in 2023. Two researchers who had disagreed, Daniel Kahneman and Matthew Killingsworth, wrote it together with a third.",
+    "options": [
+     "They rise from 80 to 87, more than in the steps before.",
+     "Right: the number stays at 46. Money no longer reaches what troubles them.",
+     "The middle and the happiest go on rising.",
+     "The least happy are at 46 twice."
+    ]
+   }
+  },
+  {
+   "id": "ips-positive-psychology-3",
+   "unit": "stress-health",
+   "topic": "positive-psychology",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the first three rows tell us about the least happy?",
+   "stimulus": "positive-psychology-s1",
+   "options": [
+    "More income goes along with less misery",
+    "Money has nothing to do with how they feel",
+    "They would be as happy as the middle group if they had 100,000 dollars",
+    "More income goes along with more misery"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Money does not buy happiness\" is easier to say for people who have some.",
+    "options": [
+     "Right: from 36 to 46. Debts, cold rooms and fear of bills weigh on them.",
+     "Ten points on this scale are a lot.",
+     "At that income they are at 46 and the middle group is at 67.",
+     "The numbers go up, and up means better."
+    ]
+   }
+  },
+  {
+   "id": "ips-positive-psychology-4",
+   "unit": "stress-health",
+   "topic": "positive-psychology",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "From 100,000 to 200,000 dollars, income doubles and the middle group gains 4 points. From 30,000 to 60,000 it doubles too, and the gain is 4. What does this suggest?",
+   "stimulus": "positive-psychology-s1",
+   "options": [
+    "People with high incomes answer less honestly",
+    "Each extra dollar brings the same gain",
+    "Income above 60,000 dollars brings no gain in how people feel",
+    "What counts is the percent by which income grows"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You met a similar rule with weights and lights: the change you notice depends on where you start.",
+    "options": [
+     "Nothing in the data points to this.",
+     "Then the step of 100,000 dollars would bring over three times as much as the step of 30,000.",
+     "The group rises from 64 to 71.",
+     "Right: 30,000 dollars more mean a lot at the bottom and little at the top."
+    ]
+   }
+  },
+  {
+   "id": "ips-positive-psychology-5",
+   "unit": "stress-health",
+   "topic": "positive-psychology",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the pattern in the balcony group called?",
+   "stimulus": "positive-psychology-s2",
+   "options": [
+    "Relative deprivation",
+    "Extinction",
+    "Hedonic adaptation",
+    "A flow state"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "After a year the balcony is just the place where the bikes are.",
+    "options": [
+     "No comparison with other people is described.",
+     "No conditioned response has faded here.",
+     "Right: up at first, and then back toward the usual level.",
+     "That is about being absorbed in a task."
+    ]
+   }
+  },
+  {
+   "id": "ips-positive-psychology-6",
+   "unit": "stress-health",
+   "topic": "positive-psychology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the balcony group’s first gain is left after one year?",
+   "stimulus": "positive-psychology-s2",
+   "why": {
+    "correct": "First gain: $7.5 - 6.4 = 1.1$. Left: $6.5 - 6.4 = 0.1$. So $0.1/1.1 = 0.09$, about 9%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        6.5,
+        6.4
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        7.5,
+        6.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        6.5,
+        7.5
+       ]
+      },
+      "why": "You compared the ratings themselves. The gain is what lies above 6.4."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1,
+        1.1
+       ]
+      },
+      "why": "That is the part of the gain that is gone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-positive-psychology-7",
+   "unit": "stress-health",
+   "topic": "positive-psychology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The people who left the noise kept most of their gain. What does this tell us?",
+   "stimulus": "positive-psychology-s2",
+   "options": [
+    "Noise makes people happy",
+    "Adaptation takes exactly one year for each kind of change",
+    "The second group had more money",
+    "We do not adapt to everything equally"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Older books said that people adapt to nearly anything. Studies that follow people for years are more careful.",
+    "options": [
+     "They were at 5.6 while they lived with it.",
+     "The balcony group was nearly back after six months.",
+     "The table says nothing about income.",
+     "Right: some strains, such as noise, pain or losing work, go on hurting, so being rid of them goes on helping."
+    ]
+   }
+  },
+  {
+   "id": "ips-positive-psychology-8",
+   "unit": "stress-health",
+   "topic": "positive-psychology",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was missing on Monday for flow?",
+   "stimulus": "positive-psychology-s3",
+   "options": [
+    "Enough skill",
+    "A reward",
+    "A clear goal",
+    "Enough of a challenge"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Mihaly Csikszentmihalyi, who described flow, found it when challenge and skill are both high and in balance.",
+    "options": [
+     "He had more than enough.",
+     "He won each game. Flow does not come from winning.",
+     "In chess the goal is always clear.",
+     "Right: his skill was far above the task, and that means boredom."
+    ]
+   }
+  },
+  {
+   "id": "ips-positive-psychology-9",
+   "unit": "stress-health",
+   "topic": "positive-psychology",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What could turn Wednesday into an evening like Friday?",
+   "stimulus": "positive-psychology-s3",
+   "options": [
+    "A promise that the game will be over soon",
+    "A large prize for the winner",
+    "A second champion who watches",
+    "A handicap: the champion plays without the queen"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Too hard: lower the challenge or raise the skill. Too easy: do the reverse.",
+    "options": [
+     "He would still be lost for as long as it lasts.",
+     "Higher stakes would add to the tension.",
+     "This adds pressure, not balance.",
+     "Right: this lowers the challenge to a level that he can just about meet."
+    ]
+   }
+  },
+  {
+   "id": "ips-positive-psychology-10",
+   "unit": "stress-health",
+   "topic": "positive-psychology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On Friday Ravi did not notice the time. Which other sign of flow would you look for?",
+   "stimulus": "positive-psychology-s3",
+   "options": [
+    "He was not thinking about how he looked",
+    "He was relaxed and half asleep",
+    "He was thinking about his work at the same time",
+    "He was happy at each move"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Asked during flow, people say \"I was just playing\". Afterward they say \"That was great\".",
+    "options": [
+     "Right: in flow, worry about oneself fades along with the sense of time.",
+     "Flow is a state of high attention.",
+     "Flow leaves no room for a second task.",
+     "People in flow often feel little at the time. The good feeling comes afterward."
+    ]
+   }
+  },
+  {
+   "id": "ips-positive-psychology-11",
+   "unit": "stress-health",
+   "topic": "positive-psychology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does subjective well-being consist of?",
+   "options": [
+    "Pleasure at each moment",
+    "What friends say about how a person is doing",
+    "Health, income, schooling and a safe place to live",
+    "Life satisfaction, many good and few bad feelings"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ed Diener, who studied it for decades, brought the term into use.",
+    "options": [
+     "A good life has bad days.",
+     "\"Subjective\" means that the person judges.",
+     "These are conditions. They can affect well-being, but they are not it.",
+     "Right: a judgment and a balance of feelings."
+    ]
+   }
+  },
+  {
+   "id": "ips-positive-psychology-12",
+   "unit": "stress-health",
+   "topic": "positive-psychology",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Hana gets a raise of 5 percent and is pleased. Then she hears that her coworkers got 9 percent. Now she is upset. What explains the change?",
+   "options": [
+    "Relative deprivation",
+    "Hedonic adaptation",
+    "Loss of flow",
+    "Broadening of attention"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Whom we compare ourselves with is partly up to us. Screens full of other people’s vacations do not help.",
+    "options": [
+     "Right: her pay is the same as an hour ago. The comparison has changed.",
+     "That takes weeks, and it would lead back to normal and not below it.",
+     "She was not absorbed in a task.",
+     "This comes with good feelings."
+    ]
+   }
+  },
+  {
+   "id": "ips-positive-psychology-13",
+   "unit": "stress-health",
+   "topic": "positive-psychology",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Critics of positive psychology make several points. Which are fair? Select all that apply.",
+   "options": [
+    "Advice to be positive can become a way of blaming people",
+    "It rests on opinions instead of research",
+    "It denies that bad feelings exist",
+    "Some exercises have smaller effects than was first claimed"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The question \"What goes right in people?\" is a good one. The answers have to be tested like any others.",
+    "options": [
+     "Right: someone who is poor or ill needs more than a better attitude.",
+     "It has a large body of studies, of mixed quality.",
+     "Serious researchers do not. Sadness and anger have their uses.",
+     "Right: a gratitude diary or acts of kindness help a little on average, and some studies had weak comparisons."
+    ]
+   }
+  },
+  {
+   "id": "ips-positive-psychology-14",
+   "unit": "stress-health",
+   "topic": "positive-psychology",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is an example of resilience? Select all that apply.",
+   "options": [
+    "A man has had an easy life without any trouble",
+    "A student gets the best grade in an easy course",
+    "A year after a fire, a family has a new home and laughs at supper again",
+    "A woman shows no feelings at her mother’s funeral"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Resilience is common. It grows from support, a sense of control and sometimes luck. It is not a rare gift of heroes.",
+    "options": [
+     "Without hardship we cannot know.",
+     "No adversity is described.",
+     "Right: hardship, and then doing well.",
+     "Hiding feelings is not the same as doing well."
+    ]
+   }
+  },
+  {
+   "id": "ips-positive-psychology-15",
+   "unit": "stress-health",
+   "topic": "positive-psychology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After a severe accident, many people say, \"I have grown through this.\" What should a careful reader keep in mind?",
+   "options": [
+    "People compare with a past self that they only remember",
+    "Everyone who does not grow has failed",
+    "Such statements are lies that people tell to impress their friends",
+    "Growth means that there was no suffering"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Studies that measured people before and after a crisis found less growth than people report.",
+    "options": [
+     "Right: memory is rebuilt, so the reported growth and the measured change can differ.",
+     "Nobody owes anyone growth after a disaster.",
+     "People mean them. The question is how well they match the change.",
+     "Both can be there at the same time."
+    ]
+   }
+  },
+  {
+   "id": "ips-positive-psychology-16",
+   "unit": "stress-health",
+   "topic": "positive-psychology",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a study, people were given a small sum in the morning. By chance, some had to spend it on themselves and others on someone else. In the evening the second group was in a slightly better mood. What makes this evidence stronger than a survey on giving?",
+   "options": [
+    "Who gave was decided by chance",
+    "The sum was small",
+    "People could keep the money if they wished",
+    "It measured mood just once"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Elizabeth Dunn and colleagues published work like this in 2008. The effect has been found again, though it is modest.",
+    "options": [
+     "Right: in a survey, happy people might simply give more.",
+     "This matters for the cost, not for the logic.",
+     "They were told how to spend it.",
+     "One measure is rather a weakness."
+    ]
+   }
+  },
+  {
+   "id": "ips-positive-psychology-17",
+   "unit": "stress-health",
+   "topic": "positive-psychology",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the broaden-and-build theory say good feelings are for?",
+   "options": [
+    "They are a reward without further use",
+    "They bring the body back into homeostasis",
+    "They narrow attention to the most urgent danger",
+    "They open the mind and build lasting resources"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Fear asks \"How do I get out?\" Joy asks \"What else is there?\"",
+    "options": [
+     "The theory was made to answer this very claim.",
+     "This is how drive-reduction theory describes relief.",
+     "That is what fear does.",
+     "Right: joy makes you play and explore, and the skills and friends stay when the joy has gone."
+    ]
+   }
+  }
+ ]
+}
