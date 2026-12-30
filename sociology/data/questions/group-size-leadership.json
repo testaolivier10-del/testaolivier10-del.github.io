@@ -1,0 +1,609 @@
+{
+ "stimuli": {
+  "group-size-leadership-s1": {
+   "kind": "quantitative",
+   "title": "A street party grows",
+   "text": "Neighbors plan a street party. Each week more of them join the planning group. A pair of members who talk to each other directly counts as one tie.",
+   "invented": true,
+   "table": {
+    "caption": "Four weeks of planning (invented data for practice)",
+    "cols": [
+     "Week",
+     "Members",
+     "Possible ties",
+     "Members who spoke at the meeting"
+    ],
+    "rows": [
+     [
+      "1",
+      "3",
+      "3",
+      "3"
+     ],
+     [
+      "2",
+      "6",
+      "15",
+      "6"
+     ],
+     [
+      "3",
+      "12",
+      "66",
+      "7"
+     ],
+     [
+      "4",
+      "20",
+      "?",
+      "8"
+     ]
+    ]
+   }
+  },
+  "group-size-leadership-s2": {
+   "kind": "quantitative",
+   "title": "How loud is a crowd?",
+   "text": "In an experiment published in 1979, students were asked to cheer and clap as loudly as they could, alone or in groups. The researchers compared the noise that each person made with what the same person could do alone.",
+   "source": "Latané, Williams and Harkins, 1979",
+   "table": {
+    "caption": "Noise per person",
+    "cols": [
+     "People making noise together",
+     "Average effort per person, as a percent of the effort alone"
+    ],
+    "rows": [
+     [
+      "1",
+      "100"
+     ],
+     [
+      "2",
+      "71"
+     ],
+     [
+      "4",
+      "51"
+     ],
+     [
+      "6",
+      "40"
+     ]
+    ]
+   }
+  },
+  "group-size-leadership-s3": {
+   "kind": "text",
+   "title": "Who runs the stage crew?",
+   "text": "Read the notes of a student who joined a theater stage crew. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Monday.</b> Pilar runs the scene change with a stopwatch. ‘Sofa left, lamp right, eight seconds.' She does not ask for opinions. We make it in nine.<br><b>Tuesday.</b> Pilar is ill. Mr. Oyelaran sits in the back and says: ‘You know what to do.' We do not. Two people move the sofa, four look at their phones. Twenty-six seconds.<br><b>Wednesday.</b> Jun asks us to plan the change together. We argue for half an hour. Then it takes ten seconds, and it still does when Jun goes out for coffee.<br><b>All week.</b> Whenever somebody is snapped at, old Bea finds them, hands them a biscuit and gets them to laugh."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-group-size-leadership-1",
+   "unit": "groups-organizations",
+   "topic": "group-size-leadership",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What can happen in a group of three that cannot happen in a group of two?",
+   "options": [
+    "One member can leave the group",
+    "Two members can side against one",
+    "Members can disagree about what the group should do",
+    "Members can feel close to each other"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Georg Simmel made this point more than a century ago: the third person changes everything.",
+    "options": [
+     "That can happen in a pair as well, and it ends the pair.",
+     "Right: a majority needs at least three people.",
+     "Two people can quarrel very well.",
+     "Closeness is often greatest between two."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-size-leadership-2",
+   "unit": "groups-organizations",
+   "topic": "group-size-leadership",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many ties are possible among the 20 members in week 4?",
+   "stimulus": "group-size-leadership-s1",
+   "why": {
+    "correct": "Each of 20 people can tie with 19 others, and each tie is counted twice: $\\frac{20 \\times 19}{2} = 190$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        20,
+        19
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        20,
+        19
+       ]
+      },
+      "why": "You counted each tie twice, once from each end. Divide by 2."
+     },
+     {
+      "value": 20,
+      "why": "That is the number of people. Count the pairs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-size-leadership-3",
+   "unit": "groups-organizations",
+   "topic": "group-size-leadership",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the members spoke in week 4?",
+   "stimulus": "group-size-leadership-s1",
+   "why": {
+    "correct": "$\\frac{8}{20} = 40\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      8,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is the number who spoke. Divide it by 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-size-leadership-4",
+   "unit": "groups-organizations",
+   "topic": "group-size-leadership",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which sentence sums up what the table shows as the group grows?",
+   "stimulus": "group-size-leadership-s1",
+   "options": [
+    "Ties and members grow at the same pace",
+    "More members speak, so each one has more of a say than before",
+    "Ties shoot up, and the share who speak falls",
+    "The group falls apart once it has more than six members"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "More people bring more hands and ideas. They also bring more ties to look after.",
+    "options": [
+     "From week 1 to week 3 members grew 4 times over and ties 22 times over.",
+     "The count rises slowly while the share drops from 100% to 40%.",
+     "Right: 12 members have 66 possible ties, and 7 of them speak.",
+     "It kept meeting. The table shows how it changed."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-size-leadership-5",
+   "unit": "groups-organizations",
+   "topic": "group-size-leadership",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In week 4 twelve people sit silent. What would a sociologist suggest looking at first?",
+   "stimulus": "group-size-leadership-s1",
+   "options": [
+    "Whether the twelve are shy by nature",
+    "The size of the meeting",
+    "Whether the twelve dislike parties",
+    "The number of hours each of them sleeps"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When behavior changes with the size of a group, start with the size and not with the persons.",
+    "options": [
+     "All six members of week 2 spoke. The same people may have fallen silent since.",
+     "Right: with 20 people in one talk, there is time for a few voices.",
+     "They came to four planning meetings.",
+     "Nothing links sleep to the pattern in the table."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-size-leadership-6",
+   "unit": "groups-organizations",
+   "topic": "group-size-leadership",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Six people cheer together. How many people cheering at full force would make the same noise?",
+   "stimulus": "group-size-leadership-s2",
+   "why": {
+    "correct": "Six people at 40% each: $6 \\times 0.40 = 2.4$ people's worth."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      0.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That would be right if each one cheered as hard as when alone."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6,
+        0.51
+       ]
+      },
+      "why": "51% belongs to groups of four. For six, use 40%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-size-leadership-7",
+   "unit": "groups-organizations",
+   "topic": "group-size-leadership",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A student says: \"So a crowd of six is quieter than one person.\" Is that right?",
+   "stimulus": "group-size-leadership-s2",
+   "options": [
+    "Yes, because 40 is less than 100",
+    "Yes, because loafing cancels out the extra voices",
+    "No, since each person cheered harder in a crowd",
+    "No, six still made more noise than one"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The whole grows while each part shrinks.",
+    "options": [
+     "Those are efforts per person. Multiply by the number of people.",
+     "It cancels part of them. The total still rose.",
+     "Each one cheered less hard. The total rose because there were more of them.",
+     "Right: 2.4 persons' worth is more than 1. It is the effort per head that fell."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-size-leadership-8",
+   "unit": "groups-organizations",
+   "topic": "group-size-leadership",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change to the task would you expect to reduce the loafing most?",
+   "stimulus": "group-size-leadership-s2",
+   "options": [
+    "Make the groups larger so that there is more energy",
+    "Hold the test in a hotter room to keep people awake",
+    "Give each person a microphone and post the results",
+    "Tell people before the test that cheering is easy"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Later studies found less loafing when each share could be seen and when people cared about the task.",
+    "options": [
+     "The table points the other way.",
+     "Heat is not linked to the effect here.",
+     "Right: effort drops when nobody can tell who did what.",
+     "That gives them no new reason to push."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-size-leadership-9",
+   "unit": "groups-organizations",
+   "topic": "group-size-leadership",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which style of leadership does Mr. Oyelaran show?",
+   "stimulus": "group-size-leadership-s3",
+   "options": [
+    "Authoritarian",
+    "Laissez-faire",
+    "Democratic",
+    "Instrumental, since he wants the job done"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The French words mean roughly \"let them do as they like\".",
+    "options": [
+     "That is Pilar, who decides alone.",
+     "Right: he leaves the crew to run itself.",
+     "He does not invite the crew into a decision. He makes none.",
+     "Wanting it is not the same as steering people toward it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-size-leadership-10",
+   "unit": "groups-organizations",
+   "topic": "group-size-leadership",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What part does Bea play?",
+   "stimulus": "group-size-leadership-s3",
+   "options": [
+    "Expressive leader",
+    "Instrumental leader",
+    "Out-group member",
+    "Democratic leader who shares out the decisions"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A group can have two leaders at once: one for the task and one for the people.",
+    "options": [
+     "Right: she looks after the mood and the ties in the crew.",
+     "That is the part of the one with the stopwatch.",
+     "She is one of them, and much liked.",
+     "She does not deal with decisions at all. She deals with feelings."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-size-leadership-11",
+   "unit": "groups-organizations",
+   "topic": "group-size-leadership",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which result in the notes speaks for the democratic style?",
+   "stimulus": "group-size-leadership-s3",
+   "options": [
+    "The crew argued for half an hour about the plan",
+    "The time on Wednesday was better than on Monday",
+    "Jun was better liked than the other two leaders",
+    "The change still took ten seconds when Jun was out"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Classic experiments with boys' clubs in the 1930s found a similar pattern: work under orders slowed when the leader left the room.",
+    "options": [
+     "That is the price of the style.",
+     "It was one second slower, ten against nine.",
+     "The notes do not say who was liked.",
+     "Right: the crew had made the plan its own."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-size-leadership-12",
+   "unit": "groups-organizations",
+   "topic": "group-size-leadership",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A fire breaks out backstage. Which style would most people want from the leader, and why?",
+   "stimulus": "group-size-leadership-s3",
+   "options": [
+    "Democratic, since it is the best style in each situation",
+    "Laissez-faire, since the crew knows the building",
+    "Authoritarian, since quick action matters more than agreement",
+    "Expressive, since people will be frightened"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Which style works depends on the task, the time and what people in that culture expect of a leader.",
+    "options": [
+     "No style fits each situation. Half an hour of argument would be deadly here.",
+     "Tuesday showed what happens when no one directs.",
+     "Right: there is no time to plan together.",
+     "Comfort helps, but someone must first get them out."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-size-leadership-13",
+   "unit": "groups-organizations",
+   "topic": "group-size-leadership",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Three friends rent an apartment. Two of them start to settle things in the kitchen before the third comes home. What has formed?",
+   "options": [
+    "A dyad in place of the triad",
+    "A coalition",
+    "A secondary group with a clear goal",
+    "An aggregate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In a triad anyone can end up as the odd one out. That is why triads shift so often.",
+    "options": [
+     "Three people still live there. The pair is a part of the group.",
+     "Right: two members act together to outvote one.",
+     "The three friends are still a small, personal circle.",
+     "They are bound by more than a shared place."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-size-leadership-14",
+   "unit": "groups-organizations",
+   "topic": "group-size-leadership",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Simmel called the dyad the most intense group and also the most fragile. Why both?",
+   "options": [
+    "Each member holds the whole group in their hands",
+    "Two people have more ties to look after than larger groups do",
+    "Two people know each other for a shorter time",
+    "Two people can be outvoted by the others in the group"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "No one can hide in a pair, and nobody can take a missing member's place.",
+    "options": [
+     "Right: all attention goes to one person, and if one leaves, nothing is left.",
+     "A pair has one tie, the fewest of any group.",
+     "Many pairs last a lifetime.",
+     "In a pair there is nobody to be outvoted by."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-size-leadership-15",
+   "unit": "groups-organizations",
+   "topic": "group-size-leadership",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which steps would you expect to lower social loafing in a class project? Select all that apply.",
+   "options": [
+    "Each student signs the part that they wrote",
+    "The team is made larger so that the work is lighter",
+    "The team picks a question that its members care about",
+    "One mark is given to the team, with no look at who did what"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Think back to the free rider: a person who gains without giving. Loafing is often less deliberate than that.",
+    "options": [
+     "Right: effort can be seen and traced.",
+     "Not right: in larger teams each share is easier to hide.",
+     "Right: people loaf less when the result matters to them.",
+     "Not right: that removes the link between effort and result."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-size-leadership-16",
+   "unit": "groups-organizations",
+   "topic": "group-size-leadership",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which leader is acting as an instrumental leader? Select all that apply.",
+   "options": [
+    "Ravi hands out the tasks for the day and checks the clock",
+    "Ines notices that a new member is close to tears and sits with her",
+    "Tom tells jokes when a meeting gets tense",
+    "Mei stays out of it and lets the others sort things out"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Task or feelings? Instrumental means that something serves as a tool for a goal.",
+    "options": [
+     "Right: he steers the work.",
+     "Not right: that is expressive leadership.",
+     "Not right: he eases the mood, which is expressive.",
+     "Not right: that is the laissez-faire style."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-size-leadership-17",
+   "unit": "groups-organizations",
+   "topic": "group-size-leadership",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the account of group size.",
+   "why": {
+    "correct": "Small groups can run on trust and habit. Larger ones need an agenda."
+   },
+   "specific": {
+    "frame": "When a group grows from four to eight members, the number of possible ties rises from 6 to ___. Each member's share of the talk tends to ___. The group usually needs more ___.",
+    "slots": {
+     "a": {
+      "label": "Ties among eight",
+      "options": [
+       "28",
+       "12"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Doubling the people more than doubles the pairs: 8 × 7 ÷ 2."
+      }
+     },
+     "b": {
+      "label": "Share of the talk",
+      "options": [
+       "shrink",
+       "stay the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The same hour is now shared by eight."
+      }
+     },
+     "c": {
+      "label": "What it needs",
+      "options": [
+       "formal rules and roles",
+       "friends in each pair"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That gets harder as the pairs multiply."
+      }
+     }
+    },
+    "model": "When a group grows from four to eight members, the number of possible ties rises from 6 to 28. Each member's share of the talk tends to shrink. The group usually needs more formal rules and roles."
+   }
+  }
+ ]
+}
