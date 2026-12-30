@@ -1,0 +1,623 @@
+{
+ "stimuli": {
+  "environmental-justice-s1": {
+   "kind": "quantitative",
+   "title": "Who makes the dirty air, and who breathes it?",
+   "text": "Fine particles in the air come from making the things that people buy. The table compares the exposure of each group with the exposure caused by what that group buys.",
+   "source": "Tessum and colleagues, Proceedings of the National Academy of Sciences, 2019 (fine particles, United States, 2003 to 2015)",
+   "table": {
+    "caption": "Causing pollution and breathing it",
+    "cols": [
+     "Group",
+     "Exposure compared with what its buying causes"
+    ],
+    "rows": [
+     [
+      "White, not Hispanic",
+      "17% less"
+     ],
+     [
+      "Black",
+      "56% more"
+     ],
+     [
+      "Hispanic",
+      "63% more"
+     ]
+    ]
+   }
+  },
+  "environmental-justice-s2": {
+   "kind": "quantitative",
+   "title": "Which came first?",
+   "text": "In 1985 an invented state opened 20 waste plants. The table shows the areas within one mile of them and all other areas of the state.",
+   "invented": true,
+   "table": {
+    "caption": "Areas around waste plants (invented data for practice)",
+    "cols": [
+     "Residents of color",
+     "Areas with a plant",
+     "Other areas"
+    ],
+    "rows": [
+     [
+      "1980, before",
+      "34%",
+      "16%"
+     ],
+     [
+      "1990",
+      "36%",
+      "17%"
+     ],
+     [
+      "2010",
+      "41%",
+      "22%"
+     ]
+    ]
+   }
+  },
+  "environmental-justice-s3": {
+   "kind": "text",
+   "title": "The hearing about the asphalt plant",
+   "text": "Read two accounts of one evening in an invented town. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "From the town's record: ‘A public hearing was held on Tuesday at 10 a.m. in the courthouse. Notice had been given in the newspaper. Six people attended. No objections were filed in time. The plant on Cane Road was approved.’ From a letter by Luisa Prado, Cane Road: ‘On Tuesday at 10 we were at work. The notice was in English, on page 14. The courthouse is two buses away. There are already a scrap yard and a highway on our road. On the Hill they stopped a plant like this in three weeks. Two of the people there are lawyers.’"
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-environmental-justice-1",
+   "unit": "population-environment",
+   "topic": "environmental-justice",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which two things does environmental justice ask for?",
+   "options": [
+    "Clean air in the parks and lower taxes for those who live near them",
+    "A fair share of burdens and a say in decisions",
+    "Trials for each person who pollutes",
+    "Equal amounts of trash in each home"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In both parts ask: who decides, who gains, who breathes it?",
+    "options": [
+     "These may be pleasant. They are not what defines it.",
+     "Right: it is about results and about how they come about.",
+     "Courts can play a part, and the idea is wider.",
+     "It is about harm and voice, not equal trash."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-justice-2",
+   "unit": "population-environment",
+   "topic": "environmental-justice",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the buying of a group causes exposure of 10 units for each person, how many units does a Hispanic person breathe, going by the table?",
+   "stimulus": "environmental-justice-s1",
+   "why": {
+    "correct": "$10 \\times (1 + 0.63) = 16.3$ units."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      1.63
+     ]
+    },
+    "prob": false,
+    "unit": "units",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10,
+        0.63
+       ]
+      },
+      "why": "63% more means the 10 and 6.3 on top."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10,
+        0.83
+       ]
+      },
+      "why": "That is the row for White people: 17% less."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-justice-3",
+   "unit": "population-environment",
+   "topic": "environmental-justice",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table compare?",
+   "stimulus": "environmental-justice-s1",
+   "options": [
+    "How dirty the air is in each state",
+    "How much each group spends on cleaning products and on filters for the air at home",
+    "Which group works in the dirtiest factories",
+    "Each group's exposure with the harm its buying does"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same study found that exposure fell by about half for all three groups between 2002 and 2015. The air got better, and the inequality stayed.",
+    "options": [
+     "States do not appear in the table.",
+     "The figures are about particles in the air.",
+     "Work may be a part of the story and is not measured here.",
+     "Right: one group breathes less than it causes, two breathe more."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-justice-4",
+   "unit": "population-environment",
+   "topic": "environmental-justice",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"It is income, not race,\" says a reader. What would you look at to test this?",
+   "stimulus": "environmental-justice-s1",
+   "options": [
+    "The average income of each group",
+    "The number of factories that were built last year",
+    "Exposure of groups with the same income",
+    "Whether people in each group would prefer to breathe clean air"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Studies that did this have found gaps by race at each level of income. Income matters as well.",
+    "options": [
+     "This shows a gap in income. It does not test the claim.",
+     "It says nothing about who lives nearby.",
+     "Right: if gaps remain at equal income, income alone does not explain them.",
+     "Everyone would."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-justice-5",
+   "unit": "population-environment",
+   "topic": "environmental-justice",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did the two kinds of area differ in 1980?",
+   "stimulus": "environmental-justice-s2",
+   "why": {
+    "correct": "$34 - 16 = 18$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      34,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        41,
+        22
+       ]
+      },
+      "why": "That is 2010. The question asks about the time before the plants."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        34,
+        16
+       ]
+      },
+      "why": "That is a ratio. Subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-justice-6",
+   "unit": "population-environment",
+   "topic": "environmental-justice",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some say, \"The plants came first, and then people of color moved in because homes were cheap.\" What does the table say?",
+   "stimulus": "environmental-justice-s2",
+   "options": [
+    "The gap was there before the plants",
+    "The claim is right, since the share rose from 34% to 41%",
+    "The claim is right, since cheap homes draw people",
+    "The table is of no help, since its figures begin after the plants had been opened"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "National studies that follow places over time mostly find the same: plants were put where poor people and people of color already lived. Some moving came later, too.",
+    "options": [
+     "Right: it was 18 points in 1980 and 19 points in 2010.",
+     "It rose about as much elsewhere.",
+     "This may be true in general. Here the gap did not grow.",
+     "The first row is from before."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-justice-7",
+   "unit": "population-environment",
+   "topic": "environmental-justice",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why might a firm choose such places without any wish to harm people of color?",
+   "stimulus": "environmental-justice-s2",
+   "options": [
+    "The law orders plants to be built there",
+    "The people there had asked for a plant to be put close to their homes and schools",
+    "Waste does less harm in poor areas",
+    "Land is cheap, and few residents can fight back"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why many scholars look at results and structures and not just at motives. Critics of the word racism here want proof of intent, or point to market prices.",
+    "options": [
+     "No such law is named.",
+     "The text gives no sign of it.",
+     "It does as much or more.",
+     "Right: unequal power leads to an unequal result."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-justice-8",
+   "unit": "population-environment",
+   "topic": "environmental-justice",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which part of environmental justice does the letter deal with most?",
+   "stimulus": "environmental-justice-s3",
+   "options": [
+    "What asphalt is made of",
+    "How much the plant will cost the town",
+    "Who gets a real say",
+    "Whether roads are needed in a town where people go to work by bus"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "By the record each rule was kept. Procedural justice, which you met in Chapter 8, asks for more than that.",
+    "options": [
+     "The letter has no word on this.",
+     "This is not mentioned.",
+     "Right: time, language, place and notice kept those affected away.",
+     "She does not argue against roads."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-justice-9",
+   "unit": "population-environment",
+   "topic": "environmental-justice",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the case of the Hill show, and what is the risk in it?",
+   "stimulus": "environmental-justice-s3",
+   "options": [
+    "Climate justice, which can raise the price of asphalt",
+    "NIMBY success, which can push the plant to weaker places",
+    "A sacrifice zone, since the Hill has to do without a plant",
+    "Free riding, as the people on the Hill did not go to the hearing about Cane Road"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The activists' answer is \"not in anybody's back yard\": make less waste, and make the process cleaner.",
+    "options": [
+     "The case is local and about siting.",
+     "Right: what the Hill refuses lands on Cane Road.",
+     "A sacrifice zone carries the burden. The Hill shed it.",
+     "They were not told that it concerned them."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-justice-10",
+   "unit": "population-environment",
+   "topic": "environmental-justice",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The firm proves that the plant's fumes stay below the legal limit. Why is this not the full answer for Cane Road?",
+   "stimulus": "environmental-justice-s3",
+   "options": [
+    "The limit counts one source, and people breathe all of them",
+    "Legal limits are the same as no limits",
+    "Fumes can be smelled before they are measured",
+    "The firm measured in winter, when the wind blows from the north and takes the fumes out to sea"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is cumulative impact. New Jersey passed a law in 2020 that makes officials look at the total burden before they permit a new plant in areas that carry a lot already.",
+    "options": [
+     "Right: scrap yard, highway and plant add up.",
+     "Limits have cleaned the air a good deal.",
+     "Smell is not the point of the argument.",
+     "The text does not say this."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-justice-11",
+   "unit": "population-environment",
+   "topic": "environmental-justice",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 1982 a mostly Black and poor county in North Carolina was chosen for a dump of soil with toxic PCBs. More than 500 people were arrested as they blocked the trucks. Why is Warren County so often named?",
+   "options": [
+    "The protest stopped the dump",
+    "It was the first time that anyone in the country had protested against pollution",
+    "It showed that the soil was harmless",
+    "It helped to start a national movement"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A church study followed in 1987. It found that race was the strongest predictor of where hazardous waste sites stood, stronger than income.",
+    "options": [
+     "The dump was built. It was cleaned up about twenty years later.",
+     "There had been many protests before.",
+     "It was toxic.",
+     "Right: civil rights and environmental protest met there."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-justice-12",
+   "unit": "population-environment",
+   "topic": "environmental-justice",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Around an invented refinery 48 of 6,000 children went to the hospital with asthma in one year. In the rest of the state it was 3 of each 1,000. How many times the state's rate is this?",
+   "why": {
+    "correct": "$\\frac{48}{6000} \\times 1000 = 8$ for each 1,000. $\\frac{8}{3} \\approx 2.7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ratePer",
+       "args": [
+        48,
+        6000,
+        1000
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.07,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        48,
+        3
+       ]
+      },
+      "why": "You compared a count with a rate. Work out the rate first."
+     },
+     {
+      "from": {
+       "fn": "ratePer",
+       "args": [
+        48,
+        6000,
+        1000
+       ]
+      },
+      "why": "That is the local rate. Compare it with 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-justice-13",
+   "unit": "population-environment",
+   "topic": "environmental-justice",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What should you check before you say that the refinery causes this asthma?",
+   "options": [
+    "Whether the children like living there",
+    "Smoking, housing and income near it",
+    "Whether the refinery's owner lives in the state",
+    "Whether the rate is higher than zero"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Then look at distance: does the rate fall street by street as you move away? Does it drop when the plant shuts down for repairs?",
+    "options": [
+     "This has no bearing on their lungs.",
+     "Right: damp homes and smoke raise asthma, too, and may be more common there.",
+     "It does not change the fumes.",
+     "It is above the state's rate, which is what matters."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-justice-14",
+   "unit": "population-environment",
+   "topic": "environmental-justice",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "An island state with 100,000 people has released almost no carbon dioxide. The sea is taking its fields. Which question does climate justice put first?",
+   "options": [
+    "Who should pay for the harm",
+    "How warm the sea will be in 2100",
+    "Whether the islanders should have farmed the higher ground from the start",
+    "How many tourists visit in a year"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Rich countries agreed on a fund for \"loss and damage\" in 2022. How much, by whom, and whether large emerging economies should pay as well are open quarrels.",
+    "options": [
+     "Right: those who caused least are among the first to lose.",
+     "This is a question for natural science.",
+     "This puts the burden on those harmed.",
+     "It leaves the main issue out."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-justice-15",
+   "unit": "population-environment",
+   "topic": "environmental-justice",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Darnell, 12, misses school with asthma three times a winter. His family lives between a bus depot and a highway. \"We are just a sickly family,\" says his grandmother. What does this leave out?",
+   "options": [
+    "That Darnell may be pretending",
+    "That his family should drive less, as cars are to blame for the bad air on their street",
+    "That asthma can be inherited",
+    "Where they could afford to live, and why roads run there"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Highways were often built through Black neighborhoods in the 1950s and 1960s. History, housing and health meet on one street.",
+    "options": [
+     "Nothing suggests this.",
+     "The traffic belongs mostly to others.",
+     "It can. This would support the grandmother's view.",
+     "Right: an address can get into the lungs."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-justice-16",
+   "unit": "population-environment",
+   "topic": "environmental-justice",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are examples of environmental injustice? Select all that apply.",
+   "options": [
+    "A town sends its trash to a poor village and pays the mayor, but not the villagers",
+    "Rain ruins a picnic in a rich suburb",
+    "Broken water pipes are repaired in one week on one side of town and in one year on the other",
+    "A volcano covers fields that belong to rich and poor alike"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "In Flint, Michigan, a mostly Black city, lead got into the drinking water in 2014 after the source was changed to save money. Residents complained for more than a year before officials gave in.",
+    "options": [
+     "Right: the burden and the gain go to different people.",
+     "Not right: this is bad luck.",
+     "Right: protection is unequal.",
+     "Not right: the event is natural. How the relief is shared could become an injustice."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-justice-17",
+   "unit": "population-environment",
+   "topic": "environmental-justice",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on burdens and places.",
+   "why": {
+    "correct": "The three belong together: refusal in one place adds to the total in another."
+   },
+   "specific": {
+    "frame": "A place whose people bear heavy pollution for the gain of others is a ___ zone. \"Not in my back yard\" is shortened to ___. The total burden from many sources is the ___ impact.",
+    "slots": {
+     "a": {
+      "label": "Bears it for others",
+      "options": [
+       "sacrifice",
+       "comfort"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Few people there would use this word."
+      }
+     },
+     "b": {
+      "label": "Not here",
+      "options": [
+       "NIMBY",
+       "NIBRS"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is a way of counting crimes."
+      }
+     },
+     "c": {
+      "label": "All sources",
+      "options": [
+       "cumulative",
+       "latent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Latent means not intended."
+      }
+     }
+    },
+    "model": "A place whose people bear heavy pollution for the gain of others is a sacrifice zone. \"Not in my back yard\" is shortened to NIMBY. The total burden from many sources is the cumulative impact."
+   }
+  }
+ ]
+}
