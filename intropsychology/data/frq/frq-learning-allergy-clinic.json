@@ -1,0 +1,194 @@
+{
+ "id": "frq-learning-allergy-clinic",
+ "type": "problem",
+ "points": 10,
+ "title": "The smell of the allergy clinic",
+ "units": [
+  "learning"
+ ],
+ "topics": [
+  "classical-conditioning",
+  "classical-processes",
+  "reinforcement-punishment"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A year of shots",
+  "invented": true,
+  "text": "Kasia, 30, has a strong allergy to wasp stings and gets a shot against it every few weeks. The shot stings. The treatment room smells of a lemon cleaner. After some visits her heart begins to race as soon as she smells it. The nurses try something new: before each shot, Kasia sits in the room for a while with the lemon smell and nothing happens. The table shows her heart rate at the smell. A resting rate for her is 70 beats a minute.",
+  "table": {
+   "caption": "Kasia’s heart rate when she enters the room (invented data for practice)",
+   "cols": [
+    "Moment",
+    "Beats a minute"
+   ],
+   "rows": [
+    [
+     "First visit",
+     "70"
+    ],
+    [
+     "Sixth visit, before the new plan",
+     "110"
+    ],
+    [
+     "After four quiet sessions",
+     "78"
+    ],
+    [
+     "Next visit, six weeks later",
+     "92"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Name the unconditioned stimulus, the unconditioned response, the conditioned stimulus and the conditioned response in Kasia’s case.",
+   "rubric": [
+    {
+     "point": "Unconditioned stimulus: the painful shot. Unconditioned response: the racing heart (fear, tension) at the pain.",
+     "accept": [
+      "the sting of the needle",
+      "the pain of the injection"
+     ]
+    },
+    {
+     "point": "Conditioned stimulus: the lemon smell. Conditioned response: the racing heart at the smell alone.",
+     "accept": [
+      "smell of the cleaner",
+      "heart racing at the smell"
+     ]
+    }
+   ],
+   "sample": "The painful shot is the unconditioned stimulus, and the racing heart at the pain is the unconditioned response. The lemon smell was neutral and became the conditioned stimulus. The racing heart at the smell, before any shot, is the conditioned response."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How do the first two rows of the table show that something was learned?",
+   "rubric": [
+    {
+     "point": "At first the smell had no effect: 70 is her resting rate, so the smell was neutral.",
+     "accept": [
+      "the first visit is the baseline"
+     ]
+    },
+    {
+     "point": "After it had come before several shots, the same smell raised her heart rate to 110.",
+     "accept": [
+      "a rise of 40 beats after the pairings"
+     ]
+    }
+   ],
+   "sample": "On the first visit her heart beat 70 times a minute, her resting rate, so the smell did nothing. After it had come before the shots several times, the same smell raised the rate to 110. The change came with experience."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The rise above rest was 40 beats before the new plan. What percent of this rise was gone after the four quiet sessions? Name the process.",
+   "rubric": [
+    {
+     "point": "The rise fell from 40 to 8 beats, so 32/40 = 80% was gone.",
+     "accept": [
+      "80 percent"
+     ]
+    },
+    {
+     "point": "Extinction: the smell came without the shot.",
+     "accept": [
+      "the conditioned response was extinguished"
+     ]
+    }
+   ],
+   "sample": "After four quiet sessions the rise was $78 - 70 = 8$ beats. So $(40 - 8)/40 = 0.80$, or 80% of it was gone. This is extinction: the smell came again and again without a shot.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         40,
+         8
+        ]
+       },
+       40
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 20,
+       "why": "That is the part that is left: 8 of 40 beats. The question asks for the part that is gone."
+      },
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         32,
+         110
+        ]
+       },
+       "why": "You divided by the heart rate. The question asks about the rise above rest, 40 beats."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Six weeks later the rate is 92. A nurse says, \"So the quiet sessions were a waste.\" Name what happened and answer the nurse.",
+   "rubric": [
+    {
+     "point": "Spontaneous recovery: the response returned after a break without a new shot.",
+     "accept": [
+      "recovery after a rest"
+     ]
+    },
+    {
+     "point": "It is weaker than before (a rise of 22 against 40) and will fade faster, so the sessions did help and should go on.",
+     "accept": [
+      "92 is well below 110",
+      "extinction does not erase the link"
+     ]
+    }
+   ],
+   "sample": "This is spontaneous recovery. After a break the response comes back for a while, because extinction does not erase the link. But the rise is 22 beats and not 40, and it will fade more quickly with further quiet sessions. The work was not wasted."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Kasia has begun to cancel appointments. Each time she cancels, she feels relief. Name the kind of reinforcement and explain what canceling does to her fear.",
+   "rubric": [
+    {
+     "point": "Negative reinforcement: the fear is removed, and canceling becomes more likely.",
+     "accept": [
+      "relief reinforces canceling",
+      "avoidance learning"
+     ]
+    },
+    {
+     "point": "Because she does not meet the smell in safety, the fear is not extinguished.",
+     "accept": [
+      "avoidance keeps the fear going"
+     ]
+    }
+   ],
+   "sample": "It is negative reinforcement: canceling takes the fear away, so she will cancel more often. It also keeps the fear alive. She no longer meets the smell without a shot, so extinction cannot take place."
+  }
+ ]
+}
