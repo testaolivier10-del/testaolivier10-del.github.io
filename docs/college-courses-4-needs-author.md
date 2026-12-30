@@ -9,3 +9,7 @@ Doubts for a person, one line each.
 - Developmental Psychology 2.3: confirm in the 1943 paper that Maslow gives 85, 70, 50, 40 and 10 percent as his example.
 - Sociology 4.5: the Amish are keyed as a subculture "for most writers". Some textbooks print them as a counterculture. Keep both named?
 - Sociology 3.8 and 4.7: Laud Humphreys' covert study (3.8) and cultural appropriation (4.7) are told neutrally, without a verdict. Please read the wording once.
+- Introductory Psychology 5.8: how many Vietnam veterans became addicted to heroin again (sources give 5% to 12%, over different times); the page says about one in ten.
+- Introductory Psychology 5.7: hallucinogens "are being tested as treatments": check current FDA decisions before launch. 5.7 and 5.8 use 2025 US figures that change every year.
+- Introductory Psychology chapter 5: facts written from memory are listed in `college-courses-4-reviews/intropsychology-consciousness-self.md`.
+- Introductory Psychology `sensation-perception`: facts written from memory are listed in `college-courses-4-reviews/intropsychology-sensation-perception-self.md`; the visual cliff counts come from a secondary page.

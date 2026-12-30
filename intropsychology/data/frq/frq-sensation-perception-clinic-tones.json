@@ -1,0 +1,181 @@
+{
+ "id": "frq-sensation-perception-clinic-tones",
+ "type": "problem",
+ "points": 9,
+ "title": "A noisy workshop",
+ "units": [
+  "sensation-perception"
+ ],
+ "topics": [
+  "sensing-thresholds",
+  "hearing"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Hearing in a wood workshop",
+  "invented": true,
+  "text": "A wood workshop tests the hearing of two workers. Each hears 80 short recordings of machine noise. Forty contain a faint warning beep, and forty do not. The worker presses a button for \"beep\". Both also have a hearing test, in which up to about 20 decibels counts as typical.",
+  "table": {
+   "caption": "Results of two workers (invented data for practice)",
+   "cols": [
+    "Worker",
+    "\"Beep\" when there was one (of 40)",
+    "\"Beep\" when there was none (of 40)",
+    "Tone through air (dB)",
+    "Tone through bone (dB)"
+   ],
+   "rows": [
+    [
+     "Rosa",
+     "36",
+     "14",
+     "15",
+     "15"
+    ],
+    [
+     "Finn",
+     "26",
+     "4",
+     "50",
+     "50"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the hit rate of each worker, and say what a hit is.",
+   "rubric": [
+    {
+     "point": "Rosa: 36/40 = 90%.",
+     "accept": [
+      "90 percent"
+     ]
+    },
+    {
+     "point": "Finn: 26/40 = 65%.",
+     "accept": [
+      "65 percent",
+      "a hit is saying \"beep\" when there was one"
+     ]
+    }
+   ],
+   "sample": "A hit is saying \"beep\" when there was a beep. Rosa: $36/40 = 90\\%$. Finn: $26/40 = 65\\%$."
+  },
+  {
+   "label": "b",
+   "points": 1,
+   "prompt": "How many of the 80 recordings did Rosa judge correctly?",
+   "rubric": [
+    {
+     "point": "36 hits + 26 correct rejections = 62.",
+     "accept": [
+      "62",
+      "40 − 14 = 26 correct rejections"
+     ]
+    }
+   ],
+   "sample": "Rosa had 36 hits. She was also right about $40 - 14 = 26$ recordings without a beep. Together $36 + 26 = 62$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       36,
+       {
+        "fn": "sub",
+        "args": [
+         40,
+         14
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "value": 36,
+       "why": "These are the hits. Saying nothing when there is no beep is correct as well."
+      },
+      {
+       "value": 50,
+       "why": "You added the 14 false alarms. They are errors."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "A manager says, \"Rosa's higher hit rate proves that her ears are better.\" Use signal detection theory to explain why the hit rate alone cannot prove this.",
+   "rubric": [
+    {
+     "point": "Rosa also has more false alarms (14 against 4), so part of her lead may come from saying yes more readily.",
+     "accept": [
+      "she is more willing to say \"beep\"",
+      "a different criterion"
+     ]
+    },
+    {
+     "point": "Detection depends both on how well a person senses the signal and on how willing they are to say yes.",
+     "accept": [
+      "sensitivity and decision are separate"
+     ]
+    }
+   ],
+   "sample": "According to signal detection theory, a yes depends on how well a person can sense the signal and on how ready the person is to say yes. Rosa has more hits, but also 14 false alarms against 4 for Finn. A part of her lead may come from saying \"beep\" more readily, so hits alone do not settle it."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "What kind of hearing loss do the last two columns suggest for Finn? Give the evidence and one likely cause in this workplace.",
+   "rubric": [
+    {
+     "point": "Sensorineural hearing loss.",
+     "accept": [
+      "damage to hair cells or the nerve"
+     ]
+    },
+    {
+     "point": "Evidence: the results through air and through bone are equally poor, so the problem is not in the outer or middle ear.",
+     "accept": [
+      "bone and air are both 50"
+     ]
+    },
+    {
+     "point": "Likely cause: years of loud machine noise that damaged hair cells.",
+     "accept": [
+      "noise"
+     ]
+    }
+   ],
+   "sample": "Finn probably has sensorineural hearing loss. He hears tones equally poorly through air and through bone, so skipping the eardrum and the tiny bones does not help. The problem lies in the hair cells or the nerve. Years of loud machines are a likely cause."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "The workshop wants fewer missed beeps. Suggest one change to the warning signal, based on what you know about the senses, and explain it.",
+   "rubric": [
+    {
+     "point": "A fitting change with a reason, for example a much louder or lower-pitched beep, or a flashing light or vibration as well, because the signal must be well above threshold or reach a sense that works.",
+     "accept": [
+      "add a light",
+      "use a lower tone, since high tones are lost first",
+      "raise it far above threshold"
+     ]
+    }
+   ],
+   "sample": "The workshop could add a flashing light to the beep. The light reaches Finn through a sense that works well, and it does not have to compete with the noise. The beep alone lies near threshold, so many people will miss it at times."
+  }
+ ]
+}
