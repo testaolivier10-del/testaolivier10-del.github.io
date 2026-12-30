@@ -1,0 +1,72 @@
+{
+ "topic": "vector-functions-plane",
+ "hook": "A plant called the squirting cucumber shoots its seeds several meters away. How far exactly? The seed moves to the side and up at the same time. Treat the two motions as one vector that changes with time, and a few lines of calculus give the answer.",
+ "prereq": [
+  {
+   "q": "What is the magnitude of $\\left\\langle 6, 8 \\right\\rangle $?",
+   "options": [
+    "10",
+    "14",
+    "100"
+   ],
+   "correct": 0,
+   "why": "$\\sqrt{36 + 64} = 10$.",
+   "review": "plane-vectors"
+  },
+  {
+   "q": "A ball has $y'' = -9.8$ and $y'(0) = 8$. What is $y'(t)$?",
+   "options": [
+    "$8 - 9.8t$",
+    "$8t - 4.9t^2$",
+    "$-9.8t$"
+   ],
+   "correct": 0,
+   "why": "Integrate once and use the starting velocity.",
+   "review": "initial-value-motion"
+  }
+ ],
+ "figure": {
+  "figure": "vector-functions-plane-throw",
+  "caption": "At the top the vertical part of the velocity is 0. The horizontal part is there all the time."
+ },
+ "chain": [
+  {
+   "cause": "Give each coordinate a function of t",
+   "effect": "you have a vector function r(t)"
+  },
+  {
+   "cause": "Differentiate each component",
+   "effect": "you get the velocity, an arrow along the tangent"
+  },
+  {
+   "cause": "Differentiate again",
+   "effect": "you get the acceleration"
+  },
+  {
+   "cause": "Start from the acceleration and integrate twice",
+   "effect": "you get back to the position, if you know the start"
+  }
+ ],
+ "ideas": [
+  "$\\mathbf{r} = \\left\\langle x(t), y(t) \\right\\rangle $, $\\mathbf{v} = \\mathbf{r}' = \\left\\langle x', y' \\right\\rangle $, $\\mathbf{a} = \\mathbf{r}''$.",
+  "Speed: $|\\mathbf{v}| = \\sqrt{(x')^2 + (y')^2}$. Its integral is the distance traveled.",
+  "Integrate each component. Each one gets its own constant, and you find it from the start.",
+  "Projectile from the ground: $x = (v\\cos\\theta)t$, $y = (v\\sin\\theta)t - \\frac{1}{2}gt^2$.",
+  "A constant speed does not mean that the acceleration is zero."
+ ],
+ "misconception": {
+  "wrong": "At its highest point a thrown ball has the speed 0.",
+  "right": "Only the vertical component is 0 there. The ball still moves sideways, as fast as at the start of the throw."
+ },
+ "check": [
+  "ccl-vector-functions-plane-14",
+  "ccl-vector-functions-plane-1",
+  "ccl-vector-functions-plane-2",
+  "ccl-vector-functions-plane-3",
+  "ccl-vector-functions-plane-9",
+  "ccl-vector-functions-plane-10",
+  "ccl-vector-functions-plane-11",
+  "ccl-vector-functions-plane-16"
+ ],
+ "summary": "A vector function gives a position for each time. Its derivative is the velocity vector, which lies along the tangent and has the speed as its magnitude. The second derivative is the acceleration. All rules work component by component, also for integrals. With the constant acceleration of gravity you get the parabola of a throw."
+}

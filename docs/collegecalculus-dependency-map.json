@@ -2199,7 +2199,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "vector functions and plane motion explained"
   },
@@ -8235,6 +8238,78 @@
    "dependsOn": [
     "vector-magnitude",
     "scalar-quantity"
+   ]
+  },
+  {
+   "id": "vector-function",
+   "term": "vector function",
+   "aliases": [
+    "vector functions",
+    "vector-valued function",
+    "vector-valued functions"
+   ],
+   "taughtIn": "vector-functions-plane",
+   "dependsOn": [
+    "vector-quantity",
+    "parametric-equations"
+   ]
+  },
+  {
+   "id": "position-vector",
+   "term": "position vector",
+   "aliases": [
+    "position vectors"
+   ],
+   "taughtIn": "vector-functions-plane",
+   "dependsOn": [
+    "vector-function"
+   ]
+  },
+  {
+   "id": "velocity-vector",
+   "term": "velocity vector",
+   "aliases": [
+    "velocity vectors"
+   ],
+   "taughtIn": "vector-functions-plane",
+   "dependsOn": [
+    "position-vector"
+   ]
+  },
+  {
+   "id": "acceleration-vector",
+   "term": "acceleration vector",
+   "aliases": [
+    "acceleration vectors"
+   ],
+   "taughtIn": "vector-functions-plane",
+   "dependsOn": [
+    "velocity-vector"
+   ]
+  },
+  {
+   "id": "integral-of-a-vector-function",
+   "term": "integral of a vector function",
+   "aliases": [
+    "integrals of vector functions"
+   ],
+   "taughtIn": "vector-functions-plane",
+   "dependsOn": [
+    "vector-function",
+    "constant-of-integration"
+   ]
+  },
+  {
+   "id": "projectile-motion",
+   "term": "projectile motion",
+   "aliases": [
+    "projectile",
+    "projectiles"
+   ],
+   "taughtIn": "vector-functions-plane",
+   "dependsOn": [
+    "integral-of-a-vector-function",
+    "free-fall"
    ]
   }
  ],

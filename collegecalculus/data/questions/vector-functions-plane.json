@@ -1,0 +1,562 @@
+{
+ "stimuli": {
+  "vector-functions-plane-s1": {
+   "kind": "visual",
+   "title": "Seeds from a cucumber",
+   "text": "The squirting cucumber throws out its seeds. Suppose that one leaves the fruit at ground level with the velocity $\\left\\langle 6, 8 \\right\\rangle $ in m/s. Leave out the resistance of the air and use $g = 9.8$ m/s².",
+   "source": "Invented numbers for practice",
+   "figure": "vector-functions-plane-throw"
+  },
+  "vector-functions-plane-s2": {
+   "kind": "quantitative",
+   "title": "A toy car on a round track",
+   "text": "A toy car has the position $\\mathbf{r}(t) = \\left\\langle 5\\cos 2t, 5\\sin 2t \\right\\rangle $, in meters, with $t$ in seconds.",
+   "invented": true,
+   "table": {
+    "caption": "A toy car on a round track (invented data for practice)",
+    "cols": [
+     "$t$ (s)",
+     "0",
+     "$\\frac{\\pi}{4}$",
+     "$\\frac{\\pi}{2}$"
+    ],
+    "rows": [
+     [
+      "Position (m)",
+      "$\\left\\langle 5, 0 \\right\\rangle $",
+      "$\\left\\langle 0, 5 \\right\\rangle $",
+      "$\\left\\langle -5, 0 \\right\\rangle $"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-vector-functions-plane-1",
+   "unit": "conics-vectors",
+   "topic": "vector-functions-plane",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the vertical component of the velocity after $t$ seconds.",
+   "stimulus": "vector-functions-plane-s1",
+   "why": {
+    "correct": "The acceleration is $\\left\\langle 0, -9.8 \\right\\rangle $. Integrate and start with 8: $y'(t) = 8 - 9.8t$."
+   },
+   "expr": {
+    "answer": "8-9.8t",
+    "lhs": "y'(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0,
+     1.6
+    ],
+    "mistakes": [
+     {
+      "expr": "8t-4.9t^2",
+      "why": "That is the height $y(t)$, not the velocity."
+     },
+     {
+      "expr": "6-9.8t",
+      "why": "The vertical component starts with 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-vector-functions-plane-2",
+   "unit": "conics-vectors",
+   "topic": "vector-functions-plane",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How high does the seed get, in meters? Round to one decimal.",
+   "stimulus": "vector-functions-plane-s1",
+   "why": {
+    "correct": "$y' = 0$ at $t = \\frac{8}{9.8} \\approx 0.816$ s. Then $y = 8t - 4.9t^2 \\approx 3.3$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      64,
+      19.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 6.5,
+      "why": "You left out the part $-4.9t^2$."
+     },
+     {
+      "value": 5.1,
+      "why": "Only the vertical component of 8 m/s counts, not the speed of 10 m/s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-vector-functions-plane-3",
+   "unit": "conics-vectors",
+   "topic": "vector-functions-plane",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far away does it land, in meters? Round to one decimal.",
+   "stimulus": "vector-functions-plane-s1",
+   "why": {
+    "correct": "$8t - 4.9t^2 = 0$ at $t = \\frac{8}{4.9} \\approx 1.633$ s. Then $x = 6 \\cdot 1.633 \\approx 9.8$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      {
+       "fn": "div",
+       "args": [
+        16,
+        9.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 4.9,
+      "why": "That is where the seed is highest. The way down takes as long as the way up."
+     },
+     {
+      "value": 16.3,
+      "why": "You used the whole speed of 10 m/s. Sideways it is 6 m/s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-vector-functions-plane-4",
+   "unit": "conics-vectors",
+   "topic": "vector-functions-plane",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the speed of the seed at its highest point?",
+   "stimulus": "vector-functions-plane-s1",
+   "options": [
+    "0, since it stops for a moment",
+    "10 m/s, as at the start",
+    "6 m/s",
+    "8 m/s"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "No force acts sideways, so the horizontal component does not change.",
+    "options": [
+     "It stops rising. It still moves sideways.",
+     "The speed is 10 m/s again when it lands.",
+     "Right: the vertical component is 0 there, but the horizontal one is still 6.",
+     "That is the vertical component at the start."
+    ]
+   }
+  },
+  {
+   "id": "ccl-vector-functions-plane-5",
+   "unit": "conics-vectors",
+   "topic": "vector-functions-plane",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the speed of the car in m/s.",
+   "stimulus": "vector-functions-plane-s2",
+   "why": {
+    "correct": "$\\mathbf{v} = \\left\\langle -10\\sin 2t, 10\\cos 2t \\right\\rangle $. $|\\mathbf{v}| = \\sqrt{100\\sin^2 2t + 100\\cos^2 2t} = 10$."
+   },
+   "expr": {
+    "answer": "10",
+    "mistakes": [
+     {
+      "expr": "5",
+      "why": "The chain rule gives a factor 2."
+     },
+     {
+      "expr": "0",
+      "why": "The speed is constant, but the car does move."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-vector-functions-plane-6",
+   "unit": "conics-vectors",
+   "topic": "vector-functions-plane",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the magnitude of the acceleration in m/s².",
+   "stimulus": "vector-functions-plane-s2",
+   "why": {
+    "correct": "$\\mathbf{a} = \\left\\langle -20\\cos 2t, -20\\sin 2t \\right\\rangle $, and its magnitude is 20."
+   },
+   "expr": {
+    "answer": "20",
+    "mistakes": [
+     {
+      "expr": "0",
+      "why": "A constant speed does not mean a constant velocity. The direction changes."
+     },
+     {
+      "expr": "10",
+      "why": "Differentiate the velocity once more. That gives another factor 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-vector-functions-plane-7",
+   "unit": "conics-vectors",
+   "topic": "vector-functions-plane",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which direction does the acceleration point?",
+   "stimulus": "vector-functions-plane-s2",
+   "options": [
+    "Forward, along the track",
+    "Away from the center",
+    "To the center of the track",
+    "It has no direction, since it is zero"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The part of the acceleration that changes only the direction points to the inside of the curve.",
+    "options": [
+     "Then the car would get faster. Its speed is constant.",
+     "The minus sign turns it inward.",
+     "Right: $\\mathbf{a} = -4\\mathbf{r}$, so it points against the position vector.",
+     "It has the magnitude 20."
+    ]
+   }
+  },
+  {
+   "id": "ccl-vector-functions-plane-8",
+   "unit": "conics-vectors",
+   "topic": "vector-functions-plane",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the slope of the track where the position vector has the slope $m \\ne 0$?",
+   "stimulus": "vector-functions-plane-s2",
+   "options": [
+    "$-\\frac{1}{m}$",
+    "$m$",
+    "$-m$",
+    "0"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "On a circle, the tangent is perpendicular to the radius.",
+    "options": [
+     "Right: the position has the slope $\\frac{\\sin 2t}{\\cos 2t}$, the velocity $\\frac{\\cos 2t}{-\\sin 2t}$. So they are perpendicular.",
+     "Then the car would drive straight away from the center.",
+     "Compare the two quotients: one is the reciprocal of the other, with a minus sign.",
+     "That holds only at the top and at the bottom of the track."
+    ]
+   }
+  },
+  {
+   "id": "ccl-vector-functions-plane-9",
+   "unit": "conics-vectors",
+   "topic": "vector-functions-plane",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For $\\mathbf{r}(t) = \\left\\langle t^3, t^2 \\right\\rangle $, find the first component of the unit vector that points along the path at $t = 1$. Give the exact value.",
+   "why": {
+    "correct": "$\\mathbf{r}'(1) = \\left\\langle 3, 2 \\right\\rangle $ has the magnitude $\\sqrt{13}$. The unit vector is $\\frac{1}{\\sqrt{13}}\\left\\langle 3, 2 \\right\\rangle $."
+   },
+   "expr": {
+    "answer": "3/sqrt(13)",
+    "mistakes": [
+     {
+      "expr": "3",
+      "why": "That vector is $\\sqrt{13}$ long. Divide by its magnitude."
+     },
+     {
+      "expr": "1/sqrt(2)",
+      "why": "That uses the position $\\left\\langle 1, 1 \\right\\rangle $. The direction of motion is given by the derivative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-vector-functions-plane-10",
+   "unit": "conics-vectors",
+   "topic": "vector-functions-plane",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A point has the velocity $\\mathbf{v}(t) = \\left\\langle 2t, e^t \\right\\rangle $ and starts at $\\mathbf{r}(0) = \\left\\langle 1, 0 \\right\\rangle $. Find the $y$-component of its position.",
+   "why": {
+    "correct": "$y = e^t + C$ with $y(0) = 1 + C = 0$, so $C = -1$."
+   },
+   "expr": {
+    "answer": "e^t-1",
+    "lhs": "y(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     -1,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "e^t",
+      "why": "At $t = 0$ this gives 1, but the point starts with $y = 0$."
+     },
+     {
+      "expr": "e^t+1",
+      "why": "That adds the start of the $x$-component."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-vector-functions-plane-11",
+   "unit": "conics-vectors",
+   "topic": "vector-functions-plane",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A drone has the acceleration $\\mathbf{a}(t) = \\left\\langle 0, 6t \\right\\rangle $, the starting velocity $\\left\\langle 2, -1 \\right\\rangle $ and the starting position $\\left\\langle 0, 4 \\right\\rangle $. Find $y(t)$.",
+   "why": {
+    "correct": "$y' = 3t^2 - 1$ and $y = t^3 - t + 4$."
+   },
+   "expr": {
+    "answer": "t^3-t+4",
+    "lhs": "y(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "t^3+4",
+      "why": "The starting velocity $-1$ gives the term $-t$."
+     },
+     {
+      "expr": "t^3+2t+4",
+      "why": "Use the second component of the starting velocity, $-1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-vector-functions-plane-12",
+   "unit": "conics-vectors",
+   "topic": "vector-functions-plane",
+   "type": "expr",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A ball leaves the ground with the speed $v$ at the angle $\\theta$. Without air it lands at the distance $\\frac{v^2\\sin 2\\theta}{g}$. For which angle is this largest? Give the exact value in radians.",
+   "why": {
+    "correct": "$\\sin 2\\theta$ is at most 1, and it is 1 for $2\\theta = \\frac{\\pi}{2}$. So $\\theta = \\frac{\\pi}{4}$, which is 45 degrees."
+   },
+   "expr": {
+    "answer": "pi/4",
+    "lhs": "\\theta =",
+    "mistakes": [
+     {
+      "expr": "pi/2",
+      "why": "Then the ball goes straight up and lands where it started."
+     },
+     {
+      "expr": "45",
+      "why": "That is the angle in degrees. Give radians."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-vector-functions-plane-13",
+   "unit": "conics-vectors",
+   "topic": "vector-functions-plane",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the first component of $\\int_0^{\\pi} \\left\\langle \\sin t, \\cos t \\right\\rangle \\,dt$.",
+   "why": {
+    "correct": "$\\int_0^{\\pi} \\sin t\\,dt = \\left[-\\cos t\\right]_0^{\\pi} = 1 + 1 = 2$. The second component is 0."
+   },
+   "expr": {
+    "answer": "2",
+    "mistakes": [
+     {
+      "expr": "0",
+      "why": "That is the second component, the integral of the cosine."
+     },
+     {
+      "expr": "-2",
+      "why": "The antiderivative of $\\sin t$ is $-\\cos t$, and $-\\cos\\pi = 1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-vector-functions-plane-14",
+   "unit": "conics-vectors",
+   "topic": "vector-functions-plane",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A car drives through a curve, and the speedometer shows 50 km/h all the time. What do you know about its acceleration vector?",
+   "options": [
+    "It is zero, because the speed is constant",
+    "It points forward",
+    "It has the magnitude 50 km/h",
+    "It is not zero, because the direction of the velocity changes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Acceleration is the derivative of the velocity vector, not of the speed.",
+    "options": [
+     "The velocity vector changes, since its direction does.",
+     "Then the speedometer would rise.",
+     "That is the magnitude of the velocity.",
+     "Right: that is why you feel a push to the side."
+    ]
+   }
+  },
+  {
+   "id": "ccl-vector-functions-plane-15",
+   "unit": "conics-vectors",
+   "topic": "vector-functions-plane",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "From the edge of a table one coin is pushed off to the side, and at the same moment another one just falls. Which coin hits the floor first, if air plays no part?",
+   "options": [
+    "The one that falls straight down, because its way is shorter",
+    "Both at the same time",
+    "The one that was pushed, because it has a higher speed",
+    "It depends on how hard the first one was pushed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The time of a fall is decided by the vertical component alone.",
+    "options": [
+     "Its path is shorter, but the other coin is faster along its path.",
+     "Right: the vertical components are the same: start 0, acceleration $-g$, same height.",
+     "The extra speed points sideways and does not help it down.",
+     "The push changes how far away the coin lands, not when."
+    ]
+   }
+  },
+  {
+   "id": "ccl-vector-functions-plane-16",
+   "unit": "conics-vectors",
+   "topic": "vector-functions-plane",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which rules hold for a differentiable vector function $\\mathbf{r}(t)$? Select all that apply.",
+   "options": [
+    "$\\mathbf{r}'(t)$ is found by differentiating each component",
+    "$|\\mathbf{r}(t)|' = |\\mathbf{r}'(t)|$",
+    "$\\left(f(t)\\mathbf{r}(t)\\right)' = f'(t)\\mathbf{r}(t) + f(t)\\mathbf{r}'(t)$ for a number function $f$",
+    "If $|\\mathbf{r}(t)|$ is constant, then $\\mathbf{r}'(t)$ is zero"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Test each rule with uniform motion on a circle.",
+    "options": [
+     "Right: the limit can be taken in each component.",
+     "On a circle around the origin the left side is 0 and the right side is not.",
+     "Right: this is the product rule in each component.",
+     "The point may move on a circle."
+    ]
+   }
+  },
+  {
+   "id": "ccl-vector-functions-plane-17",
+   "unit": "conics-vectors",
+   "topic": "vector-functions-plane",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How are position, velocity and acceleration connected?",
+   "why": {
+    "correct": "All of it works component by component."
+   },
+   "specific": {
+    "frame": "The velocity vector is the ___ of the position vector. It points along the ___. Its magnitude is the ___. To go back from the acceleration to the position, integrate twice and use the starting velocity and the starting position.",
+    "slots": {
+     "a": {
+      "label": "Operation",
+      "options": [
+       "derivative",
+       "integral"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The integral of the velocity gives the change of the position."
+      }
+     },
+     "b": {
+      "label": "Direction",
+      "options": [
+       "tangent to the path",
+       "line from the origin to the point"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the direction of the position vector."
+      }
+     },
+     "c": {
+      "label": "Magnitude",
+      "options": [
+       "speed",
+       "distance from the origin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the magnitude of the position vector."
+      }
+     }
+    },
+    "model": "The velocity vector is the derivative of the position vector. It points along the tangent to the path. Its magnitude is the speed. To go back from the acceleration to the position, integrate twice and use the starting velocity and the starting position."
+   }
+  }
+ ]
+}
