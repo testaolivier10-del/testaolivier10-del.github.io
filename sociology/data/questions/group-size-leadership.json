@@ -50,7 +50,7 @@
     "caption": "Noise per person",
     "cols": [
      "People making noise together",
-     "Average effort per person, as a percent of the effort alone"
+     "Average noise per person, as a percent of the noise alone"
     ],
     "rows": [
      [
@@ -60,10 +60,6 @@
      [
       "2",
       "71"
-     ],
-     [
-      "4",
-      "51"
      ],
      [
       "6",
@@ -274,10 +270,10 @@
        "fn": "mul",
        "args": [
         6,
-        0.51
+        0.71
        ]
       },
-      "why": "51% belongs to groups of four. For six, use 40%."
+      "why": "71% belongs to groups of two. For six, use 40%."
      }
     ]
    }
@@ -300,12 +296,12 @@
    ],
    "correct": 3,
    "why": {
-    "correct": "The whole grows while each part shrinks.",
+    "correct": "The whole grows while each part shrinks. Part of the drop is lost effort, and part is voices that do not blend in time.",
     "options": [
-     "Those are efforts per person. Multiply by the number of people.",
+     "Those are figures per person. Multiply by the number of people.",
      "It cancels part of them. The total still rose.",
-     "Each one cheered less hard. The total rose because there were more of them.",
-     "Right: 2.4 persons' worth is more than 1. It is the effort per head that fell."
+     "Each one made less noise. The total rose because there were more of them.",
+     "Right: 2.4 persons' worth is more than 1. It is the noise per head that fell."
     ]
    }
   },
