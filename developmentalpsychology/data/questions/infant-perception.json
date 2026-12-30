@@ -1,0 +1,609 @@
+{
+ "stimuli": {
+  "infant-perception-s1": {
+   "kind": "quantitative",
+   "title": "A table with a drop",
+   "text": "Eleanor Gibson and Richard Walk put 36 babies, 6½ to 14 months old, on a board in the middle of a table with a strong glass top. On one side a checkered cloth lay right under the glass. On the other it lay on the floor, more than a meter below. The mothers called from each side.",
+   "source": "Gibson and Walk, Scientific American, 1960",
+   "table": {
+    "caption": "36 babies who could crawl",
+    "cols": [
+     "What the baby did",
+     "Babies"
+    ],
+    "rows": [
+     [
+      "Did not leave the board",
+      "9"
+     ],
+     [
+      "Crawled to the shallow side",
+      "27"
+     ],
+     [
+      "Of these 27, also crawled out over the deep side",
+      "3"
+     ]
+    ]
+   }
+  },
+  "infant-perception-s2": {
+   "kind": "quantitative",
+   "title": "Steep or safe?",
+   "text": "Babies are placed at the top of a ramp that can be tilted. Trained helpers catch them if they fall. The table shows how often they tried to go down a slope that was too steep for them.",
+   "invented": true,
+   "table": {
+    "caption": "Attempts on a slope that is too steep (invented data for practice)",
+    "cols": [
+     "Group",
+     "Tried to go down the steep slope"
+    ],
+    "rows": [
+     [
+      "New crawlers",
+      "75%"
+     ],
+     [
+      "The same babies after 10 more weeks of crawling",
+      "20%"
+     ],
+     [
+      "The same babies in their first week of walking",
+      "72%"
+     ],
+     [
+      "After 10 more weeks of walking",
+      "18%"
+     ]
+    ]
+   }
+  },
+  "infant-perception-s3": {
+   "kind": "quantitative",
+   "title": "Sounds from far away",
+   "text": "Babies from homes where English is spoken learn to turn their head when a repeated speech sound changes. The table shows how many notice a change between two English sounds and between two sounds from a language that they have never heard.",
+   "invented": true,
+   "table": {
+    "caption": "Babies who notice the change (invented data for practice)",
+    "cols": [
+     "Age (months)",
+     "English sounds",
+     "Sounds of the unknown language"
+    ],
+    "rows": [
+     [
+      "6 to 8",
+      "81%",
+      "79%"
+     ],
+     [
+      "8 to 10",
+      "85%",
+      "55%"
+     ],
+     [
+      "10 to 12",
+      "90%",
+      "22%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-infant-perception-1",
+   "unit": "infancy-physical",
+   "topic": "infant-perception",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between sensation and perception?",
+   "options": [
+    "Sensation is learned, and perception is inborn",
+    "Sensation concerns touch, and perception concerns sight",
+    "They are two words for one thing",
+    "Sensation picks up, perception makes sense of it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The eye of a newborn picks up a face. Weeks later the baby sees that it is Mother's.",
+    "options": [
+     "Both start before birth, and both change with experience.",
+     "Each sense has both.",
+     "They name two steps.",
+     "Right: light on the eye, then \"that is a cup\"."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-perception-2",
+   "unit": "infancy-physical",
+   "topic": "infant-perception",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the babies who left the board went out over the deep side?",
+   "stimulus": "infant-perception-s1",
+   "why": {
+    "correct": "$\\frac{3}{27} = 11\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3,
+      27
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3,
+        36
+       ]
+      },
+      "why": "Nine babies never left the board. Divide by the 27 who did."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-perception-3",
+   "unit": "infancy-physical",
+   "topic": "infant-perception",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the result show?",
+   "stimulus": "infant-perception-s1",
+   "options": [
+    "Babies are born with a fear of heights",
+    "Crawling babies see the drop and mostly avoid it",
+    "Babies trust what their hands feel on the glass more than their eyes",
+    "Babies do not see depth until they walk"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To say something about birth, one would have to test babies who cannot crawl yet.",
+    "options": [
+     "They were at least six months old and had weeks of crawling behind them.",
+     "Right: that is all the design allows us to say.",
+     "Most of them did not trust the glass, even when they patted it.",
+     "They crawled and did not walk."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-perception-4",
+   "unit": "infancy-physical",
+   "topic": "infant-perception",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Later, Joseph Campos lowered babies of two months onto the deep side. Their hearts beat <i>slower</i>, as they do when a baby is interested. In crawling babies the heart sped up. What is the best conclusion?",
+   "stimulus": "infant-perception-s1",
+   "options": [
+    "Seeing the drop comes before fear of it",
+    "Two-month-old babies are blind to the drop, since their eyes do not yet work together",
+    "Two-month-old babies are braver than older ones",
+    "Fear at the edge is present at birth and fades"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Heart rate is one more way of asking a baby who cannot answer.",
+    "options": [
+     "Right: with a few weeks of crawling, the drop becomes something to avoid.",
+     "Then the heart would not have reacted differently on the two sides.",
+     "A slower heart shows interest and not courage.",
+     "It is the other way round."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-perception-5",
+   "unit": "infancy-physical",
+   "topic": "infant-perception",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is surprising in the third row?",
+   "stimulus": "infant-perception-s2",
+   "options": [
+    "Babies walk later than they crawl",
+    "Walkers fall less often than crawlers",
+    "What crawlers had learned was gone",
+    "The babies had grown afraid of slopes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Karen Adolph found this pattern in the 1990s. Babies learn what <i>this body moving in this way</i> can do.",
+    "options": [
+     "That is expected.",
+     "The table is about attempts and not about falls.",
+     "Right: they rush down the slope again, as if it were new.",
+     "They tried the steep slope more often, not less."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-perception-6",
+   "unit": "infancy-physical",
+   "topic": "infant-perception",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did attempts fall during ten weeks of walking?",
+   "stimulus": "infant-perception-s2",
+   "why": {
+    "correct": "$72 - 18 = 54$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      72,
+      18
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        75,
+        20
+       ]
+      },
+      "why": "That is the change during ten weeks of crawling."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-perception-7",
+   "unit": "infancy-physical",
+   "topic": "infant-perception",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement uses the idea of affordance correctly?",
+   "stimulus": "infant-perception-s2",
+   "options": [
+    "The slope is steep, so it frightens each child who looks down it",
+    "The slope is 24 degrees steep",
+    "The baby has strong legs",
+    "The slope lets one child walk down but not another"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A chair affords sitting to an adult, pulling up to a baby and hiding under to a cat.",
+    "options": [
+     "Fear is not the point, and children differ.",
+     "That is a fact about the slope alone.",
+     "That is a fact about the baby alone.",
+     "Right: an affordance links a body and a place."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-perception-8",
+   "unit": "infancy-physical",
+   "topic": "infant-perception",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How should the change from 6 to 12 months be described?",
+   "stimulus": "infant-perception-s3",
+   "options": [
+    "Hearing gets worse",
+    "Hearing tunes itself to the home language",
+    "Babies lose interest in speech",
+    "Babies learn the unknown language and later forget it again"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Janet Werker and Richard Tees found this in 1984 with sounds from Hindi and from a Salish language of British Columbia.",
+    "options": [
+     "They notice English sounds more often than before.",
+     "Right: one column rises while the other falls.",
+     "Then both columns would fall.",
+     "They had never heard it before the test."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-perception-9",
+   "unit": "infancy-physical",
+   "topic": "infant-perception",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would you expect from a baby of 11 months who hears both languages at home every day?",
+   "stimulus": "infant-perception-s3",
+   "options": [
+    "It notices both changes",
+    "It notices neither",
+    "It notices just the English one",
+    "It has stopped listening to speech"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is experience that decides, not age by itself.",
+    "options": [
+     "Right: what is used is kept.",
+     "Two languages do not confuse the ear.",
+     "That is the pattern for babies who hear English alone.",
+     "Nothing points to that."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-perception-10",
+   "unit": "infancy-physical",
+   "topic": "infant-perception",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In another study, American babies of 9 months played with a Mandarin speaker in twelve sessions and kept the ability to hear Mandarin sounds. Others saw the same speaker on a screen and did not. What does this add?",
+   "stimulus": "infant-perception-s3",
+   "options": [
+    "Mandarin is easier to hear than Hindi",
+    "Screens damage the ear",
+    "Contact with a person matters, not just the sound",
+    "Babies need twelve months to learn a sound"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Patricia Kuhl and colleagues reported this in 2003.",
+    "options": [
+     "The two languages were not compared.",
+     "No damage was found, just no learning.",
+     "Right: the sound was the same in both groups.",
+     "A few weeks were enough here."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-perception-11",
+   "unit": "infancy-physical",
+   "topic": "infant-perception",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are examples of intermodal perception? Select all that apply.",
+   "options": [
+    "A baby looks at the one of two faces whose lips fit the voice",
+    "A baby looks longer at a knobby pacifier that it had in its mouth in the dark",
+    "A baby prefers red to gray",
+    "A baby turns away from a bitter taste"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Much of the world comes through several senses at once, and babies use that very early.",
+    "options": [
+     "Sight and hearing are matched.",
+     "Touch and sight are matched.",
+     "That stays within one sense.",
+     "One sense again."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-perception-12",
+   "unit": "infancy-physical",
+   "topic": "infant-perception",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which cue to depth is used first by babies? Select all that apply.",
+   "options": [
+    "Shading and overlap in pictures",
+    "Things that come closer and grow larger",
+    "The slightly different view from each eye",
+    "Knowing how large a car is"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Order: motion, then two eyes, then the cues that painters use.",
+    "options": [
+     "These come at about 5 to 7 months.",
+     "First: babies only weeks old blink or draw back when something looms.",
+     "This starts to work at about 3 to 5 months, when the eyes team up.",
+     "That needs knowledge, which comes later still."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-perception-13",
+   "unit": "infancy-physical",
+   "topic": "infant-perception",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mother walks to the door. Her image in the baby's eye shrinks to half. The baby does not act as if she had become a tiny woman. What is this called?",
+   "options": [
+    "Perceptual narrowing",
+    "Size constancy",
+    "Preferential looking",
+    "An affordance"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Studies suggest that it is there in a simple form in the first days.",
+    "options": [
+     "That is about faces and sounds a baby does not meet.",
+     "Right: the size seems to stay the same at any distance.",
+     "That is a method of research.",
+     "That is about what a place allows."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-perception-14",
+   "unit": "infancy-physical",
+   "topic": "infant-perception",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A study shows two films side by side while one sound track plays. Four-month-old babies look at the matching film for 26 of the 40 seconds in which they look at either. What percent of their looking goes to the match?",
+   "why": {
+    "correct": "$\\frac{26}{40} = 65\\%$, clearly above the 50% that chance would give."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      26,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          40,
+          26
+         ]
+        },
+        40
+       ]
+      },
+      "why": "That is the share for the other film."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        26,
+        {
+         "fn": "sub",
+         "args": [
+          40,
+          26
+         ]
+        }
+       ]
+      },
+      "why": "That compares the two films. Divide by all the looking, 40 seconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-perception-15",
+   "unit": "infancy-physical",
+   "topic": "infant-perception",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A baby of ten months still crosses one eye toward the nose for much of the day. Which skill is most at risk, and is this typical?",
+   "options": [
+    "Hearing speech sounds; yes, it is typical",
+    "Seeing motion; yes, it is typical until about age two",
+    "Size constancy; no, but it passes without help",
+    "Depth from two eyes; no, it needs a check"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The brain needs matching pictures from both eyes in the first years to build this skill.",
+    "options": [
+     "Hearing does not depend on the eyes.",
+     "One eye is enough to see motion.",
+     "It may not pass, and this is not the skill that needs two eyes most.",
+     "Right: a little crossing is common in the first months, not at ten."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-perception-16",
+   "unit": "infancy-physical",
+   "topic": "infant-perception",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about faces.",
+   "why": {
+    "correct": "Olivier Pascalis and colleagues showed this in 2002."
+   },
+   "specific": {
+    "frame": "At 6 months, babies can tell apart faces of people and also faces of ___. At 9 months they are better with ___. This change is called ___.",
+    "slots": {
+     "a": {
+      "label": "At 6 months",
+      "options": [
+       "monkeys",
+       "nobody else"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They do surprisingly well with another species."
+      }
+     },
+     "b": {
+      "label": "At 9 months",
+      "options": [
+       "the kind of faces they see each day",
+       "monkey faces"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They lose this unless they see such faces often."
+      }
+     },
+     "c": {
+      "label": "Name",
+      "options": [
+       "perceptual narrowing",
+       "intermodal perception"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That joins several senses."
+      }
+     }
+    },
+    "model": "At 6 months, babies can tell apart faces of people and also of monkeys. At 9 months they are better with the kind of faces they see each day. This is perceptual narrowing."
+   }
+  }
+ ]
+}
