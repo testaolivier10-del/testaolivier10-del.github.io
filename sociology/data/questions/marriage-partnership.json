@@ -1,0 +1,638 @@
+{
+ "stimuli": {
+  "marriage-partnership-s1": {
+   "kind": "quantitative",
+   "title": "Who marries whom?",
+   "text": "Clerks in an invented city noted whether each partner in 1,000 new marriages had a four-year college degree.",
+   "invented": true,
+   "table": {
+    "caption": "New marriages by schooling (invented data for practice)",
+    "cols": [
+     "",
+     "Husband has a degree",
+     "Husband has none",
+     "All wives"
+    ],
+    "rows": [
+     [
+      "Wife has a degree",
+      "320",
+      "120",
+      "440"
+     ],
+     [
+      "Wife has none",
+      "80",
+      "480",
+      "560"
+     ],
+     [
+      "All husbands",
+      "400",
+      "600",
+      "1,000"
+     ]
+    ]
+   }
+  },
+  "marriage-partnership-s2": {
+   "kind": "text",
+   "title": "How they met",
+   "text": "Two cousins write to each other about finding a partner.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Meher.</b> My aunt made a list of eleven men. Same language, same kind of schooling, families she knows of. I crossed out eight. I had coffee with three. I said no twice, and then I met Arjun. Yes, my parents were in the next room.<br><b>Zubin.</b> I could not live like that! I choose for myself. I set the app to people near me, aged 27 to 33, with a degree, who want children. It gave me forty faces. My friends voted on the photos.<br><b>Meher.</b> So your aunt is a machine."
+  },
+  "marriage-partnership-s3": {
+   "kind": "quantitative",
+   "title": "Living together first",
+   "text": "Researchers followed 1,500 invented couples for ten years after their wedding and noted how they had begun.",
+   "invented": true,
+   "table": {
+    "caption": "Divorce by how the couple moved in (invented data for practice)",
+    "cols": [
+     "How the couple began",
+     "Couples",
+     "Divorced within ten years"
+    ],
+    "rows": [
+     [
+      "Moved in after the wedding",
+      "300",
+      "66"
+     ],
+     [
+      "Moved in after they had decided to marry",
+      "600",
+      "132"
+     ],
+     [
+      "Moved in before they had decided",
+      "600",
+      "192"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-marriage-partnership-1",
+   "unit": "family",
+   "topic": "marriage-partnership",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A clan forbids marriage between its own members. What is this rule?",
+   "options": [
+    "Exogamy",
+    "Endogamy",
+    "Homogamy",
+    "Neolocal residence"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Most societies have both kinds of rule at once: outside the close family, inside some larger group.",
+    "options": [
+     "Right: partners have to come from outside.",
+     "That is the rule or habit of marrying inside the group.",
+     "That is likeness between partners, for example in schooling.",
+     "That says where a couple lives, not whom one may marry."
+    ]
+   }
+  },
+  {
+   "id": "sgy-marriage-partnership-2",
+   "unit": "family",
+   "topic": "marriage-partnership",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In what percent of the marriages do the partners have the same level of schooling?",
+   "stimulus": "marriage-partnership-s1",
+   "why": {
+    "correct": "Both have a degree or neither has: $320 + 480 = 800$, and $\\frac{800}{1000} = 80\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        320,
+        480
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        320,
+        1000
+       ]
+      },
+      "why": "You counted couples with two degrees. Couples without any are alike as well."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        200,
+        1000
+       ]
+      },
+      "why": "That is the share of mixed couples."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-marriage-partnership-3",
+   "unit": "family",
+   "topic": "marriage-partnership",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose partners had been matched by lottery. In how many of the 1,000 marriages would both have a degree?",
+   "stimulus": "marriage-partnership-s1",
+   "why": {
+    "correct": "$0.44 \\times 0.40 = 0.176$, so about 176 couples. The real number is 320."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.44,
+        0.4
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          0.44,
+          0.4
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "You added the shares. For two things to happen together by chance, multiply."
+     },
+     {
+      "value": 400,
+      "why": "That is the number of husbands with a degree. By lottery, just 44% of their wives would have one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-marriage-partnership-4",
+   "unit": "family",
+   "topic": "marriage-partnership",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the gap between 320 and 176 show?",
+   "stimulus": "marriage-partnership-s1",
+   "options": [
+    "That a degree makes people want to marry, whoever the partner is",
+    "Homogamy by schooling",
+    "Exogamy by schooling",
+    "That couples with two degrees are happier"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Campuses and offices bring like people together, so part of the sorting happens before anyone falls in love.",
+    "options": [
+     "The table holds married people, so it is silent about who stays single.",
+     "Right: people with degrees marry each other far more often than chance would bring about.",
+     "That would be the reverse: more mixed couples than chance.",
+     "Nothing in the table is about happiness."
+    ]
+   }
+  },
+  {
+   "id": "sgy-marriage-partnership-5",
+   "unit": "family",
+   "topic": "marriage-partnership",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does this pattern matter to people who study inequality between households?",
+   "stimulus": "marriage-partnership-s1",
+   "options": [
+    "Two high incomes end up under one roof",
+    "Couples with degrees refuse to pay taxes",
+    "It lowers the pay of each person who has a degree",
+    "Mixed couples are banned from saving"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Researchers debate how large the effect is. It is one force among several, next to pay gaps themselves.",
+    "options": [
+     "Right: and two low incomes under another, so gaps between homes grow.",
+     "Nothing of the kind is known or needed.",
+     "Pay is set at work. The pattern concerns how pay is combined at home.",
+     "They may save as they like."
+    ]
+   }
+  },
+  {
+   "id": "sgy-marriage-partnership-6",
+   "unit": "family",
+   "topic": "marriage-partnership",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What kind of marriage does Meher describe?",
+   "stimulus": "marriage-partnership-s2",
+   "options": [
+    "A forced marriage",
+    "A marriage by exogamy, since the families did not know each other",
+    "Cohabitation",
+    "An arranged marriage with a veto"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In a forced marriage one of the two cannot refuse. Many countries treat that as a crime.",
+    "options": [
+     "She turned down ten of eleven men, so her consent counted.",
+     "The list holds people of the same language and schooling, so it leans to endogamy.",
+     "The two do not live together unmarried.",
+     "Right: relatives make the list and she has the last word."
+    ]
+   }
+  },
+  {
+   "id": "sgy-marriage-partnership-7",
+   "unit": "family",
+   "topic": "marriage-partnership",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the point of Meher's last line?",
+   "stimulus": "marriage-partnership-s2",
+   "options": [
+    "An app loves its users as an aunt loves her niece",
+    "Zubin's friends should have made the list",
+    "Free choice also passes through filters",
+    "Arranged marriages last longer than others"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sociologists find homogamy where families choose and where couples do. The filter is sometimes a person and sometimes a neighborhood.",
+    "options": [
+     "She is teasing him about sorting, not about love.",
+     "She says nothing about what they should do.",
+     "Right: the app sorted by place, age and schooling before he saw a face.",
+     "No claim about how long they last appears in the letters."
+    ]
+   }
+  },
+  {
+   "id": "sgy-marriage-partnership-8",
+   "unit": "family",
+   "topic": "marriage-partnership",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How would an exchange theorist describe Zubin's search?",
+   "stimulus": "marriage-partnership-s2",
+   "options": [
+    "A ritual that renews the unity of the group",
+    "A market where each side weighs offers",
+    "A struggle between owners and workers",
+    "A script that people act out front stage"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The picture of a market is useful and limited. People also fall in love with someone whom no filter would have let through.",
+    "options": [
+     "That is closer to a functionalist reading of a wedding.",
+     "Right: he looks for what he values and is weighed by others too.",
+     "That is Marx's subject. Class may shape the search, but the two sides here are not classes.",
+     "That borrows from dramaturgy and leaves out the weighing of offers."
+    ]
+   }
+  },
+  {
+   "id": "sgy-marriage-partnership-9",
+   "unit": "family",
+   "topic": "marriage-partnership",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the couples who moved in before they had decided to marry were divorced within ten years?",
+   "stimulus": "marriage-partnership-s3",
+   "why": {
+    "correct": "$\\frac{192}{600} = 32\\%$. In the other two groups it was 22%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      192,
+      600
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        132,
+        600
+       ]
+      },
+      "why": "That is the group who had already decided."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        192,
+        390
+       ]
+      },
+      "why": "You divided by all divorces. Divide by the couples in this group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-marriage-partnership-10",
+   "unit": "family",
+   "topic": "marriage-partnership",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which finding speaks against the idea that living together before the wedding is itself what leads to divorce?",
+   "stimulus": "marriage-partnership-s3",
+   "options": [
+    "The first group is smaller than the others",
+    "Some couples in the first group divorced as well",
+    "The rate in the third group is higher",
+    "Couples who had decided first did no worse"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The timing of the decision seems to matter more than the shared address.",
+    "options": [
+     "Size affects how sure we are, not which way the evidence points.",
+     "That shows other causes exist. It does not separate the two ideas.",
+     "On its own this would support the idea.",
+     "Right: they too lived together before marriage, and their rate is 22%."
+    ]
+   }
+  },
+  {
+   "id": "sgy-marriage-partnership-11",
+   "unit": "family",
+   "topic": "marriage-partnership",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A writer explains the third group's rate like this: \"Some slide into marriage because the lease, the dog and the furniture are shared.\" What else could explain it?",
+   "stimulus": "marriage-partnership-s3",
+   "options": [
+    "The researchers followed the couples for ten years",
+    "Divorce was counted in years and not in days",
+    "The group may have differed from the start",
+    "The writer's idea has been shown to be false by the table"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a selection effect, as with friends in chapter 6. To test it, compare couples alike in age, income and schooling.",
+    "options": [
+     "Each group was followed equally long.",
+     "That would not create a gap between groups.",
+     "Right: for example by being younger or poorer, which goes with more divorce.",
+     "The table fits the idea. It fits other ideas too."
+    ]
+   }
+  },
+  {
+   "id": "sgy-marriage-partnership-12",
+   "unit": "family",
+   "topic": "marriage-partnership",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A husband in 1950 says, \"She runs the home, I bring the pay, and we are the best of friends.\" Which type of marriage does he describe?",
+   "options": [
+    "Individualized",
+    "Companionate",
+    "Arranged",
+    "Endogamous, since both live in one home"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ernest Burgess wrote in 1945 of a move \"from institution to companionship\".",
+    "options": [
+     "There the partners would work out the roles for themselves and stress each one's growth.",
+     "Right: friendship and affection within fixed roles.",
+     "The remark does not say who chose.",
+     "Endogamy is about marrying inside a group."
+    ]
+   }
+  },
+  {
+   "id": "sgy-marriage-partnership-13",
+   "unit": "family",
+   "topic": "marriage-partnership",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Andrew Cherlin says that marriage in the United States has turned from a foundation into a capstone. What does he mean?",
+   "options": [
+    "People marry after settling, not in order to settle",
+    "Weddings now take place on a hill",
+    "Marriage has lost its meaning for most young adults",
+    "Couples now build houses together before they are allowed to marry"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If marriage is a prize for being settled, people with unsteady work may wait for it for a long time.",
+    "options": [
+     "Right: the wedding crowns a life that already has work, a home and perhaps children.",
+     "A capstone is the last stone set on top of a building. It is an image.",
+     "He argues the reverse: it has become a mark of success.",
+     "No rule of this kind exists."
+    ]
+   }
+  },
+  {
+   "id": "sgy-marriage-partnership-14",
+   "unit": "family",
+   "topic": "marriage-partnership",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the 1960s Americans with and without college degrees married at similar rates. Today those with degrees are more likely to be married. Which explanation points to social structure?",
+   "options": [
+    "People without degrees value marriage less",
+    "Each person decides alone, so no pattern needs explaining",
+    "Colleges require students to marry before they finish",
+    "Steady, well-paid jobs without a degree became scarce"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Kathryn Edin and Maria Kefalas heard this from poor mothers in Philadelphia: they honored marriage, and so they put it off.",
+    "options": [
+     "Surveys and interviews find that they value it highly.",
+     "A gap this regular calls for an explanation beyond single choices.",
+     "No such rule exists.",
+     "Right: many couples wait for a security that does not come."
+    ]
+   }
+  },
+  {
+   "id": "sgy-marriage-partnership-15",
+   "unit": "family",
+   "topic": "marriage-partnership",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are examples of endogamy? Select all that apply.",
+   "options": [
+    "Parents hope that their son will marry within their faith",
+    "A law forbids marriage between brother and sister",
+    "Members of a caste marry within that caste",
+    "A villager has to find a wife from another village"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Endogamy keeps property, faith or rank inside. Exogamy builds ties to others.",
+    "options": [
+     "Right: the partner should come from inside the group.",
+     "Not right: this rule sends people outside the close family: exogamy.",
+     "Right: this is a strict and well-known case.",
+     "Not right: the rule sends him outside."
+    ]
+   }
+  },
+  {
+   "id": "sgy-marriage-partnership-16",
+   "unit": "family",
+   "topic": "marriage-partnership",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a small town the young women leave for college and most of the young men stay to work in the mine. Which idea helps to explain why many of the men stay single?",
+   "options": [
+    "The rule of patrilocal residence",
+    "The local marriage market",
+    "The men's low opinion of marriage",
+    "Companionate marriage"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Numbers matter elsewhere too: war, prison and migration can take many men or women out of a place.",
+    "options": [
+     "It says where a couple would live. Here the couples are missing.",
+     "Right: the number and kind of people who are around shapes who marries.",
+     "It may exist in some, and the case gives a simpler reason.",
+     "It describes a kind of marriage, not the chance of one."
+    ]
+   }
+  },
+  {
+   "id": "sgy-marriage-partnership-17",
+   "unit": "family",
+   "topic": "marriage-partnership",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on choosing a partner and sharing a home.",
+   "why": {
+    "correct": "Endo means inside, exo outside, homo alike, mono one."
+   },
+   "specific": {
+    "frame": "Marrying within one's own group is ___. Marriage between people of like schooling is ___. Living together as a couple without a wedding is ___.",
+    "slots": {
+     "a": {
+      "label": "Inside the group",
+      "options": [
+       "endogamy",
+       "exogamy",
+       "polygamy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That sends people outside a group.",
+       "2": "That is about the number of spouses."
+      }
+     },
+     "b": {
+      "label": "Like schooling",
+      "options": [
+       "homogamy",
+       "monogamy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is one spouse at a time."
+      }
+     },
+     "c": {
+      "label": "No wedding",
+      "options": [
+       "cohabitation",
+       "chosen family"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a wider word for friends who act as relatives."
+      }
+     }
+    },
+    "model": "Marrying within one's own group is endogamy. Marriage between people of like schooling is homogamy. Living together as a couple without a wedding is cohabitation."
+   }
+  }
+ ]
+}
