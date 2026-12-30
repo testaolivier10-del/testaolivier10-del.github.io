@@ -1,0 +1,676 @@
+{
+ "stimuli": {
+  "metabolism-overview-s1": {
+   "kind": "quantitative",
+   "title": "Build or break?",
+   "text": "A student sorts five things that happen in cells.",
+   "invented": true,
+   "table": {
+    "caption": "Five reactions (invented data for practice)",
+    "cols": [
+     "Reaction",
+     "What goes in",
+     "What comes out",
+     "ATP"
+    ],
+    "rows": [
+     [
+      "1",
+      "Glucose units",
+      "Glycogen",
+      "Used"
+     ],
+     [
+      "2",
+      "Triglyceride",
+      "Fatty acids and glycerol",
+      "Not made at this step"
+     ],
+     [
+      "3",
+      "Amino acids",
+      "A muscle protein",
+      "Used"
+     ],
+     [
+      "4",
+      "Fatty acids and oxygen",
+      "Carbon dioxide and water",
+      "Made"
+     ],
+     [
+      "5",
+      "Glycogen",
+      "Glucose units",
+      "Not made at this step"
+     ]
+    ]
+   }
+  },
+  "metabolism-overview-s2": {
+   "kind": "quantitative",
+   "title": "Liver cells in four dishes",
+   "text": "Liver cells with plenty of fuel sit in four dishes for 10 minutes. A lab measures their ATP and how much protein they build. Each value is a percent of the first dish.",
+   "invented": true,
+   "table": {
+    "caption": "What cells do without oxygen or with a drug (invented data for practice)",
+    "cols": [
+     "Dish",
+     "ATP level",
+     "Protein building"
+    ],
+    "rows": [
+     [
+      "Oxygen, no drug",
+      "100",
+      "100"
+     ],
+     [
+      "No oxygen",
+      "35",
+      "12"
+     ],
+     [
+      "Oxygen, and a drug that stops ribosomes",
+      "104",
+      "2"
+     ],
+     [
+      "Oxygen, and a drug that blocks ATP making in mitochondria",
+      "30",
+      "10"
+     ]
+    ]
+   }
+  },
+  "metabolism-overview-s3": {
+   "kind": "quantitative",
+   "title": "A choir warms a room",
+   "text": "Forty singers rehearse in a cold hall. Each uses 150 kcal of fuel an hour. Of this energy, 40% is caught in ATP at first and the rest is lost as heat at once.",
+   "invented": true,
+   "table": {
+    "caption": "Energy use of a choir (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Singers",
+      "40"
+     ],
+     [
+      "Fuel used by each singer in an hour",
+      "150 kcal"
+     ],
+     [
+      "Caught in ATP at first",
+      "40%"
+     ],
+     [
+      "Given off as heat at once",
+      "60%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-metabolism-overview-1",
+   "unit": "metabolism",
+   "topic": "metabolism-overview",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is metabolism?",
+   "options": [
+    "How fast a person burns food after a meal",
+    "The breaking down of food in the gut",
+    "The sum of the chemical reactions in the body",
+    "The storage of extra energy as fat"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "People often use the word for speed alone. In science it means all the reactions.",
+    "options": [
+     "That is one measure of it, the rate. The word covers much more.",
+     "That is digestion. It happens before nutrients enter the cells.",
+     "Right: building, breaking and changing molecules all count.",
+     "That is one small part of it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-metabolism-overview-2",
+   "unit": "metabolism",
+   "topic": "metabolism-overview",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which two reactions are anabolic?",
+   "stimulus": "metabolism-overview-s1",
+   "options": [
+    "Reactions 1 and 3",
+    "Reactions 1 and 5",
+    "Reactions 2 and 4",
+    "Reactions 3 and 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look at size: small to large is building.",
+    "options": [
+     "Right: both join small units into a large molecule and use ATP.",
+     "These are opposites. Number 5 takes glycogen apart.",
+     "Both make smaller molecules out of larger ones.",
+     "Number 3 builds. Number 4 burns fatty acids down to carbon dioxide and water."
+    ]
+   }
+  },
+  {
+   "id": "ntr-metabolism-overview-3",
+   "unit": "metabolism",
+   "topic": "metabolism-overview",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Reactions 1 and 5 run in opposite directions. When does a liver cell do mostly number 5?",
+   "stimulus": "metabolism-overview-s1",
+   "options": [
+    "Just after a large bowl of rice",
+    "When it has no enzymes left",
+    "When there is no water in the cell",
+    "Early in the morning, before breakfast"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Hormones decide which direction wins. Here it is glucagon.",
+    "options": [
+     "Then insulin is high and the liver stores glucose.",
+     "Without enzymes neither reaction would run at a useful speed.",
+     "Cells are mostly water at all times.",
+     "Right: the liver takes glycogen apart to keep blood glucose up."
+    ]
+   }
+  },
+  {
+   "id": "ntr-metabolism-overview-4",
+   "unit": "metabolism",
+   "topic": "metabolism-overview",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where does the energy for reaction 3 come from?",
+   "stimulus": "metabolism-overview-s1",
+   "options": [
+    "From the amino acids, which burn as they join",
+    "From ATP made in reactions like number 4",
+    "From heat that the muscle takes from the blood",
+    "From oxygen that is stored in the protein"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "ATP links the two halves of metabolism.",
+    "options": [
+     "They become part of the protein. They are not burned here.",
+     "Right: breaking down fuel pays for building.",
+     "Cells cannot run on heat at an even temperature.",
+     "Oxygen is used in number 4. It is not an energy store."
+    ]
+   }
+  },
+  {
+   "id": "ntr-metabolism-overview-5",
+   "unit": "metabolism",
+   "topic": "metabolism-overview",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cell loses the enzyme for reaction 4 and nothing else. What builds up first?",
+   "stimulus": "metabolism-overview-s1",
+   "options": [
+    "Glycogen",
+    "Carbon dioxide",
+    "Fatty acids",
+    "Muscle protein"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "When one step of a pathway stops, what comes before it piles up and what comes after it runs short.",
+    "options": [
+     "Its own reactions still work.",
+     "Less of it is made, since it is a product of the lost step.",
+     "Right: they still arrive from reaction 2 and are not used up.",
+     "Less ATP would slow its building."
+    ]
+   }
+  },
+  {
+   "id": "ntr-metabolism-overview-6",
+   "unit": "metabolism",
+   "topic": "metabolism-overview",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points does ATP fall when oxygen is missing?",
+   "stimulus": "metabolism-overview-s2",
+   "why": {
+    "correct": "$100 - 35 = 65$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      35
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 35,
+      "why": "That is what is left. Subtract it from 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-metabolism-overview-7",
+   "unit": "metabolism",
+   "topic": "metabolism-overview",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Protein building nearly stops without oxygen. What is the best explanation?",
+   "stimulus": "metabolism-overview-s2",
+   "options": [
+    "Oxygen is one of the building blocks of ribosomes",
+    "Building needs ATP, and ATP is short",
+    "The cells have run out of fuel",
+    "The amino acids have been burned"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The fourth dish supports this: another way to lower ATP gives the same result.",
+    "options": [
+     "The third dish has oxygen and still builds no protein. The link is energy.",
+     "Right: ATP falls to 35, and building falls with it.",
+     "The dishes have plenty of fuel. What is missing is oxygen to burn it.",
+     "Nothing in the table shows that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-metabolism-overview-8",
+   "unit": "metabolism",
+   "topic": "metabolism-overview",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which dish shows that low protein building does not lower ATP?",
+   "stimulus": "metabolism-overview-s2",
+   "options": [
+    "The dish with oxygen and no drug",
+    "The dish with no oxygen",
+    "The dish with the ribosome drug",
+    "The dish with the mitochondria drug"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "So the arrow points from ATP to building, and not the other way.",
+    "options": [
+     "Building is at 100 there. It is the comparison.",
+     "There both are low, so it cannot tell which one came first.",
+     "Right: building falls to 2, and ATP stays at about 100.",
+     "There both are low as well."
+    ]
+   }
+  },
+  {
+   "id": "ntr-metabolism-overview-9",
+   "unit": "metabolism",
+   "topic": "metabolism-overview",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the dish with no oxygen, how many percent lower is protein building than in the first dish of the table?",
+   "stimulus": "metabolism-overview-s2",
+   "why": {
+    "correct": "$\\frac{100 - 12}{100} \\times 100 = 88\\%$ lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "pctChange",
+       "args": [
+        100,
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is what is left of the building. The question asks how much lower it is."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-metabolism-overview-10",
+   "unit": "metabolism",
+   "topic": "metabolism-overview",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many kilocalories does one singer give off as heat at once in an hour? Write the calculation.",
+   "stimulus": "metabolism-overview-s3",
+   "why": {
+    "correct": "$150 \\times 0.60 = 90$ kcal."
+   },
+   "setup": {
+    "answer": "150 * 0.60",
+    "mistakes": [
+     {
+      "expr": "150 * 0.40",
+      "why": "That is the part that is caught in ATP. The heat is the other 60%."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       150,
+       0.6
+      ]
+     },
+     "prob": false,
+     "unit": "kcal",
+     "askUnit": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "ntr-metabolism-overview-11",
+   "unit": "metabolism",
+   "topic": "metabolism-overview",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many kilocalories of heat do all 40 singers give off at once in 2 hours?",
+   "stimulus": "metabolism-overview-s3",
+   "why": {
+    "correct": "$90 \\times 40 \\times 2 = 7200$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      40,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "mul",
+         "args": [
+          150,
+          0.6
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 20,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        {
+         "fn": "mul",
+         "args": [
+          150,
+          0.6
+         ]
+        }
+       ]
+      },
+      "why": "That is for 1 hour. The rehearsal lasts 2."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          150
+         ]
+        }
+       ]
+      },
+      "why": "You counted all the fuel. The part given off at once is 60% of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-metabolism-overview-12",
+   "unit": "metabolism",
+   "topic": "metabolism-overview",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What happens to most of the energy that was caught in ATP?",
+   "stimulus": "metabolism-overview-s3",
+   "options": [
+    "It ends as heat a little later",
+    "It stays in ATP until the next day",
+    "It leaves the body in the urine",
+    "It turns into new protein"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why the heat given off by a resting body can be used to measure how much energy it uses.",
+    "options": [
+     "Right: when ATP does its work, moving and building, the energy ends as heat in the body and the room.",
+     "A cell uses its ATP again within about a minute or two.",
+     "ATP is not excreted. It is used and made again.",
+     "A small part is held in new molecules. Most of it is not."
+    ]
+   }
+  },
+  {
+   "id": "ntr-metabolism-overview-13",
+   "unit": "metabolism",
+   "topic": "metabolism-overview",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the cycle.",
+   "why": {
+    "correct": "ADP and ATP go around in a circle, thousands of times a day."
+   },
+   "specific": {
+    "frame": "When fuel is broken down, a phosphate group is added to ___, which makes ___. When the cell does work, the phosphate comes off and energy is ___.",
+    "slots": {
+     "a": {
+      "label": "Before",
+      "options": [
+       "ADP",
+       "glycogen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glycogen stores glucose. It does not carry phosphate for the cell."
+      }
+     },
+     "b": {
+      "label": "After",
+      "options": [
+       "ATP",
+       "DNA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "DNA holds information. It is not the energy carrier."
+      }
+     },
+     "c": {
+      "label": "Energy is",
+      "options": [
+       "released",
+       "stored"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Energy is stored when the phosphate goes on. It comes free when it is taken off."
+      }
+     }
+    },
+    "model": "When fuel is broken down, a phosphate group is added to ADP, which makes ATP. When the cell does work, the phosphate comes off and energy is released."
+   }
+  },
+  {
+   "id": "ntr-metabolism-overview-14",
+   "unit": "metabolism",
+   "topic": "metabolism-overview",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drink is sold as \"B vitamins for more energy\". Which statement is right?",
+   "options": [
+    "B vitamins hold about 4 kcal per gram",
+    "B vitamins turn into ATP inside the mitochondria of cells",
+    "B vitamins take the place of enzymes",
+    "B vitamins help enzymes release energy from fuel"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The claim mixes up the fuel and the tools.",
+    "options": [
+     "They are vitamins and give no energy.",
+     "The energy in ATP comes from carbohydrate, fat, protein or alcohol.",
+     "They help enzymes. They do not replace them.",
+     "Right: many become coenzymes. A person who has enough gains no extra energy from more."
+    ]
+   }
+  },
+  {
+   "id": "ntr-metabolism-overview-15",
+   "unit": "metabolism",
+   "topic": "metabolism-overview",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about ATP are right? Select all that apply.",
+   "options": [
+    "It is made and used in the same cell",
+    "It is the main long-term energy store of the body",
+    "It is made again from ADP",
+    "It is released from food during digestion"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Think of ATP as cash and of fat as savings.",
+    "options": [
+     "Right: cells do not send ATP to each other as fuel. They send glucose and fatty acids.",
+     "Not right: the body holds very little. Fat is the long-term store.",
+     "Right: the same molecule is used over and over.",
+     "Not right: digestion makes glucose, fatty acids and amino acids. ATP is made in the cells."
+    ]
+   }
+  },
+  {
+   "id": "ntr-metabolism-overview-16",
+   "unit": "metabolism",
+   "topic": "metabolism-overview",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a pathway, A turns into B and B turns into C. The enzyme for the second step is missing. Which results follow? Select all that apply.",
+   "options": [
+    "More C is made",
+    "B builds up",
+    "A is made from C",
+    "The first step needs no enzyme any more"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Some inherited diseases work this way. You will meet one in the topic on amino acids for energy.",
+    "options": [
+     "Not right: C comes from the missing step.",
+     "Right: it is still made, and it is not used.",
+     "Not right: nothing in the pathway does that.",
+     "Not right: each step still needs its own enzyme."
+    ]
+   }
+  },
+  {
+   "id": "ntr-metabolism-overview-17",
+   "unit": "metabolism",
+   "topic": "metabolism-overview",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has a high fever and eats little for a week. The body breaks down more than it builds. Which name fits this week?",
+   "options": [
+    "A catabolic state",
+    "An anabolic state",
+    "A state without metabolism",
+    "A state without ATP"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both sides run all the time. The name tells which one is ahead.",
+    "options": [
+     "Right: breaking down is ahead, and body protein and fat are used.",
+     "Then building would be ahead, as in growth.",
+     "A fever means more reactions per hour, not none.",
+     "A body without ATP is dead within minutes."
+    ]
+   }
+  }
+ ]
+}
