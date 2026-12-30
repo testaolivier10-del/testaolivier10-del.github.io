@@ -1,0 +1,650 @@
+{
+ "stimuli": {
+  "childbirth-s1": {
+   "kind": "quantitative",
+   "title": "Talia's first birth",
+   "text": "A midwife notes how far the cervix has opened during the birth of Talia's first child. Regular contractions began at 9:00 in the evening. The baby was born at 11:20 the next morning, and the placenta came out at 11:35.",
+   "invented": true,
+   "table": {
+    "caption": "Notes from one labor (invented data for practice)",
+    "cols": [
+     "Time",
+     "Opening of the cervix (cm)"
+    ],
+    "rows": [
+     [
+      "21:00",
+      "2"
+     ],
+     [
+      "01:00",
+      "4"
+     ],
+     [
+      "05:00",
+      "6"
+     ],
+     [
+      "07:00",
+      "8"
+     ],
+     [
+      "09:00",
+      "9"
+     ],
+     [
+      "10:00",
+      "10"
+     ]
+    ]
+   }
+  },
+  "childbirth-s2": {
+   "kind": "quantitative",
+   "title": "Cesarean births over three decades",
+   "text": "The table gives the share of US births by cesarean in four years.",
+   "source": "National Center for Health Statistics, birth data for the years shown",
+   "table": {
+    "caption": "US cesarean birth rate",
+    "cols": [
+     "Year",
+     "Cesarean births (% of all births)"
+    ],
+    "rows": [
+     [
+      "1996",
+      "20.7"
+     ],
+     [
+      "2009",
+      "32.9"
+     ],
+     [
+      "2019",
+      "31.7"
+     ],
+     [
+      "2024",
+      "32.4"
+     ]
+    ]
+   }
+  },
+  "childbirth-s3": {
+   "kind": "text",
+   "title": "Three births, one mother",
+   "source": "Invented case for practice",
+   "passage": "Wanda has three children. With Nils, contractions went on for most of a day. \"I pushed for two hours,\" she says. With Gita, she was at the hospital for less than three hours before the birth, and she pushed for ten minutes. At 38 weeks with her third, a scan showed the baby sitting upright, bottom down, as if in a chair. A doctor tried to turn the baby by pressing on her belly, and the baby turned back. \"So they planned the surgery,\" says Wanda. \"I was awake. I heard him cry before I saw him.\""
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-childbirth-1",
+   "unit": "birth-newborn",
+   "topic": "childbirth",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What marks the end of the first stage of labor?",
+   "options": [
+    "The waters break",
+    "The baby is born",
+    "The cervix is fully open",
+    "The placenta has come out"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Open, push, placenta: one word for each stage.",
+    "options": [
+     "The sac can break before labor, during it, or late in it. It marks no stage.",
+     "That ends the second stage.",
+     "Right: at about 10 cm, pushing can begin.",
+     "That ends the third stage."
+    ]
+   }
+  },
+  {
+   "id": "dvp-childbirth-2",
+   "unit": "birth-newborn",
+   "topic": "childbirth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many hours did the first stage last?",
+   "stimulus": "childbirth-s1",
+   "why": {
+    "correct": "From 21:00 to midnight is 3 hours, and from midnight to 10:00 is 10 hours: $3 + 10 = 13$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        24,
+        21
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "hours",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        21,
+        10
+       ]
+      },
+      "why": "Count forward through midnight: 3 hours before it and 10 hours after it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-childbirth-3",
+   "unit": "birth-newborn",
+   "topic": "childbirth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many minutes did the second stage last?",
+   "stimulus": "childbirth-s1",
+   "why": {
+    "correct": "It runs from full opening at 10:00 to the birth at 11:20: 80 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      60,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "minutes",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 95,
+      "why": "That includes the third stage, which ends at 11:35."
+     },
+     {
+      "value": 15,
+      "why": "That is the third stage, from the birth to the placenta."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-childbirth-4",
+   "unit": "birth-newborn",
+   "topic": "childbirth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Between 21:00 and 05:00 the cervix opened 4 cm. How many times as fast, in cm per hour, did it open between 05:00 and 07:00?",
+   "stimulus": "childbirth-s1",
+   "why": {
+    "correct": "First stretch: $4/8 = 0.5$ cm an hour. Second stretch: $2/2 = 1$ cm an hour. That is 2 times as fast."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        2,
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        4,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is the speed in the second stretch. Divide it by the speed in the first, 0.5 cm an hour."
+     },
+     {
+      "value": 0.5,
+      "why": "That is the first speed (or the ratio upside down). Divide the later speed by the earlier one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-childbirth-5",
+   "unit": "birth-newborn",
+   "topic": "childbirth",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 01:00 Talia worried: four hours, and only 4 cm. What is the best reading?",
+   "stimulus": "childbirth-s1",
+   "options": [
+    "Slow opening is common this early in a first labor",
+    "Her labor had stopped, since a healthy cervix opens at one steady speed",
+    "She had already reached the second stage",
+    "The baby was probably lying bottom down"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Typical times are wide. Staff look at the mother, the baby's heartbeat and the trend, not at one number.",
+    "options": [
+     "Right: the first few centimeters often take many hours, and the pace usually picks up at around 6 cm.",
+     "The pace is uneven. It is slow at first and faster later.",
+     "The second stage starts at about 10 cm.",
+     "Nothing in the notes speaks to the baby's position."
+    ]
+   }
+  },
+  {
+   "id": "dvp-childbirth-6",
+   "unit": "birth-newborn",
+   "topic": "childbirth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the rate rise from 1996 to 2009?",
+   "stimulus": "childbirth-s2",
+   "why": {
+    "correct": "$\\frac{32.9 - 20.7}{20.7} = 59\\%$ higher."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      20.7,
+      32.9
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        32.9,
+        20.7
+       ]
+      },
+      "why": "That is the change in percentage points. Divide it by the starting rate."
+     },
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        32.9,
+        20.7
+       ]
+      },
+      "why": "That divides by the later rate and goes backward. Start from 1996."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-childbirth-7",
+   "unit": "birth-newborn",
+   "topic": "childbirth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "There were about 3.63 million US births in 2024. About how many million were cesarean births?",
+   "stimulus": "childbirth-s2",
+   "why": {
+    "correct": "$0.324 \\times 3.63 = 1.18$ million, close to one birth in three."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3.63,
+      0.324
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.63,
+        0.676
+       ]
+      },
+      "why": "That is the number born through the vagina."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-childbirth-8",
+   "unit": "birth-newborn",
+   "topic": "childbirth",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A reader concludes: \"Births must have become far more dangerous between 1996 and 2009.\" Why does the table not show that?",
+   "stimulus": "childbirth-s2",
+   "options": [
+    "Rates in the table come from different hospitals",
+    "The rate fell again after 2009",
+    "Cesarean births are too rare for a trend to mean anything",
+    "Rates also depend on decisions, not just on danger"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A count of operations shows what was done. It does not show how many were needed.",
+    "options": [
+     "They cover all US births in each year.",
+     "A small later fall says nothing about the reason for the rise.",
+     "They are about a third of births.",
+     "Right: hospital habits, older mothers, repeat surgery and worry about lawsuits all moved the rate."
+    ]
+   }
+  },
+  {
+   "id": "dvp-childbirth-9",
+   "unit": "birth-newborn",
+   "topic": "childbirth",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which extra information would help most to judge whether a hospital does too many cesareans?",
+   "stimulus": "childbirth-s2",
+   "options": [
+    "How many babies are born there on each day of the week",
+    "How its rate compares among low-risk first births",
+    "Whether the hospital is in a large city",
+    "How long the average stay after surgery is"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Hospitals that take high-risk pregnancies will have higher rates for good reasons. Compare like with like.",
+    "options": [
+     "Useful for planning staff, but it does not show need.",
+     "Right: comparing similar mothers removes much of the difference in risk.",
+     "Location by itself does not show need.",
+     "That describes care after the operation."
+    ]
+   }
+  },
+  {
+   "id": "dvp-childbirth-10",
+   "unit": "birth-newborn",
+   "topic": "childbirth",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the difference between Wanda's first two births illustrate?",
+   "stimulus": "childbirth-s3",
+   "options": [
+    "Girls are born faster than boys",
+    "Later labors are usually shorter",
+    "Labor gets shorter as a mother gets older",
+    "Hospital births take less time than others"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is a typical pattern. Some second labors are longer than the first.",
+    "options": [
+     "Two births cannot show that, and sex is not the main reason.",
+     "Right: the cervix and the birth canal have stretched before.",
+     "What counts here is the earlier birth. Age does not speed labor.",
+     "Both births ended in a hospital."
+    ]
+   }
+  },
+  {
+   "id": "dvp-childbirth-11",
+   "unit": "birth-newborn",
+   "topic": "childbirth",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the third baby's position called?",
+   "stimulus": "childbirth-s3",
+   "options": [
+    "Head down",
+    "Fully dilated",
+    "Engaged",
+    "Breech"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Turning the baby from outside works in about half of the tries.",
+    "options": [
+     "That is the position of most babies near the end.",
+     "That describes the cervix, not the baby.",
+     "That word means that the head has settled into the pelvis.",
+     "Right: bottom or feet first. About 3 or 4 in 100 babies lie this way at the end of pregnancy."
+    ]
+   }
+  },
+  {
+   "id": "dvp-childbirth-12",
+   "unit": "birth-newborn",
+   "topic": "childbirth",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which stage or stages of labor did Wanda not go through with her third child?",
+   "stimulus": "childbirth-s3",
+   "options": [
+    "The first and the second",
+    "The third stage alone",
+    "The third stage and the second, since surgery stops both",
+    "The second stage alone, since the cervix opens by itself at 38 weeks"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Other cesareans are decided during labor, after hours of the first stage.",
+    "options": [
+     "Right: the baby was lifted out before the cervix had to open and before any pushing.",
+     "The placenta still has to come out. The surgeon removes it.",
+     "The placenta still has to leave the uterus, so there is a third stage of a kind. The opening of the cervix is what did not happen.",
+     "Most of the opening happens in labor."
+    ]
+   }
+  },
+  {
+   "id": "dvp-childbirth-13",
+   "unit": "birth-newborn",
+   "topic": "childbirth",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Contractions press the baby's head on the cervix. This causes the release of more oxytocin, which causes stronger contractions. What kind of process is this?",
+   "options": [
+    "A process that keeps the body in balance, as sweating does",
+    "A learned response, as in classical conditioning",
+    "A loop that strengthens itself until the birth",
+    "A chain that weakens with each contraction"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Most loops in the body calm things down. This one builds up to an event and stops there.",
+    "options": [
+     "Sweating brings temperature back down. Here each step makes the next one larger.",
+     "No signal is being learned.",
+     "Right: this is called positive feedback. It ends when the pressure is gone.",
+     "Contractions grow stronger, not weaker."
+    ]
+   }
+  },
+  {
+   "id": "dvp-childbirth-14",
+   "unit": "birth-newborn",
+   "topic": "childbirth",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are signs that labor has probably begun? Select all that apply.",
+   "options": [
+    "One tightening that goes away after a rest",
+    "Contractions that come regularly and get closer together",
+    "The baby moves less than usual",
+    "Fluid runs from the vagina as the sac breaks"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Practice contractions are also called Braxton Hicks contractions.",
+    "options": [
+     "Practice contractions come and go without a pattern.",
+     "A sign of labor: the pattern is what matters.",
+     "That is no sign of labor. It is a reason to call a doctor or midwife at once.",
+     "A sign that labor has started or will start soon."
+    ]
+   }
+  },
+  {
+   "id": "dvp-childbirth-15",
+   "unit": "birth-newborn",
+   "topic": "childbirth",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about hormones at birth is accurate? Select all that apply.",
+   "options": [
+    "Stress hormones of the baby help its lungs to clear fluid",
+    "Labor starts when the mother decides that she is ready",
+    "Oxytocin relaxes the uterus",
+    "Hormones stop acting once the baby is out"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Birth is hard on the baby, and the hormones it releases are part of getting ready for air.",
+    "options": [
+     "Accurate: the squeeze of labor raises them, which readies the baby to breathe.",
+     "Signals from the baby, the placenta and the mother start it.",
+     "It makes the uterus contract.",
+     "Oxytocin goes on working: it helps the uterus to shrink and slows bleeding."
+    ]
+   }
+  },
+  {
+   "id": "dvp-childbirth-16",
+   "unit": "birth-newborn",
+   "topic": "childbirth",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about the end of a birth.",
+   "why": {
+    "correct": "The third stage usually takes less than half an hour."
+   },
+   "specific": {
+    "frame": "After the baby is born, the uterus keeps ___. This pushes out ___, which ends the ___ stage.",
+    "slots": {
+     "a": {
+      "label": "Uterus",
+      "options": [
+       "contracting",
+       "growing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It begins to shrink back at once."
+      }
+     },
+     "b": {
+      "label": "What comes out",
+      "options": [
+       "the placenta",
+       "the cervix",
+       "the pelvis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The cervix is part of the uterus and stays.",
+       "2": "That is bone, and it stays in place."
+      }
+     },
+     "c": {
+      "label": "Stage",
+      "options": [
+       "third",
+       "second"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The second stage ends with the birth itself."
+      }
+     }
+    },
+    "model": "After the baby is born, the uterus keeps contracting. This pushes out the placenta, which ends the third stage."
+   }
+  },
+  {
+   "id": "dvp-childbirth-17",
+   "unit": "birth-newborn",
+   "topic": "childbirth",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do many hospitals now wait half a minute or more before they clamp the umbilical cord of a healthy newborn?",
+   "options": [
+    "The cord has to dry before it can be cut",
+    "Blood still flows from the placenta to the baby",
+    "The baby feels less pain when the cord is cut later",
+    "The mother needs the time to push out the placenta first"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is a small change in routine with a benefit that has been tested in trials.",
+    "options": [
+     "It is clamped and cut while it is still moist.",
+     "Right: this extra blood adds to the baby's store of iron.",
+     "The cord has no nerves for pain, so timing makes no difference to that.",
+     "The placenta usually comes later, and the cord is clamped before."
+    ]
+   }
+  }
+ ]
+}
