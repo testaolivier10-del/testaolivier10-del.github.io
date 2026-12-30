@@ -141,17 +141,17 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "By how many percentage points does home broadband differ between the lowest and the highest income group?",
+   "q": "By how many percentage points does the share with a phone only differ between the lowest and the highest income group?",
    "stimulus": "digital-divide-s1",
    "why": {
-    "correct": "$94 - 54 = 40$ percentage points."
+    "correct": "$34 - 4 = 30$ percentage points."
    },
    "numeric": {
     "from": {
      "fn": "sub",
      "args": [
-      94,
-      54
+      34,
+      4
      ]
     },
     "prob": false,
@@ -163,8 +163,8 @@
       "from": {
        "fn": "div",
        "args": [
-        94,
-        54
+        34,
+        4
        ]
       },
       "why": "That is a ratio. Subtract to get percentage points."
@@ -174,10 +174,10 @@
        "fn": "sub",
        "args": [
         94,
-        75
+        54
        ]
       },
-      "why": "You used the second group."
+      "why": "That is the gap in home broadband. Use the last column."
      }
     ]
    }
@@ -190,10 +190,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What percent of the lowest income group has neither home broadband nor a smartphone?",
+   "q": "What percent of the group from \\$30,000 to \\$69,999 has neither home broadband nor a smartphone?",
    "stimulus": "digital-divide-s1",
    "why": {
-    "correct": "$54 + 34 = 88$. $100 - 88 = 12\\%$."
+    "correct": "$75 + 19 = 94$. $100 - 94 = 6\\%$."
    },
    "numeric": {
     "from": {
@@ -203,8 +203,8 @@
       {
        "fn": "add",
        "args": [
-        54,
-        34
+        75,
+        19
        ]
       }
      ]
@@ -219,17 +219,17 @@
        "fn": "sub",
        "args": [
         100,
-        54
+        75
        ]
       },
-      "why": "This includes people with a smartphone. Take off the 34% as well."
+      "why": "This includes people with a smartphone. Take off the 19% as well."
      },
      {
       "from": {
        "fn": "sub",
        "args": [
         100,
-        34
+        19
        ]
       },
       "why": "This includes people with broadband at home."
@@ -704,10 +704,10 @@
    "practice": "3",
    "level": "analyze",
    "diff": 3,
-   "q": "A city office shuts its counter and moves its forms online. It reports savings of 9%. What does the report leave out?",
+   "q": "A city office shuts its counter and moves its forms online. It reports savings of 9%. Which cost does this figure hide?",
    "options": [
     "The price of the paper that the office no longer has to buy for its forms",
-    "The number of staff who worked there",
+    "The pay of the staff who worked there",
     "The costs passed on to residents",
     "The speed of the city's own connection"
    ],
@@ -716,7 +716,7 @@
     "correct": "A saving for one side can be an externality for the other. Ask who used the counter.",
     "options": [
      "This is a saving, and probably part of the 9%.",
-     "It may be in the report, and it does not touch the main gap.",
+     "That pay is no longer due, so it is part of the saving.",
      "Right: trips to a library, help from a grandchild and lost benefits do not show up in the city's books.",
      "Residents' connections matter more here."
     ]
