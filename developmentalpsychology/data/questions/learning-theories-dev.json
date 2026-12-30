@@ -1,0 +1,570 @@
+{
+ "stimuli": {
+  "learning-theories-dev-s1": {
+   "kind": "text",
+   "title": "The elevator chime",
+   "source": "Invented case for practice",
+   "passage": "The elevator in Leopold's building chimes and then starts with a hard jerk. The jerk has made Leopold, 18 months, startle and cling to his father since the first ride. After two weeks he clings as soon as he hears the chime, before the elevator moves. One day he clings when a phone chimes in a shop. In spring a new motor is put in, and the jerk is gone. A month later the chime no longer bothers him."
+  },
+  "learning-theories-dev-s2": {
+   "kind": "quantitative",
+   "title": "Hands up",
+   "text": "A teacher of 7-year-olds counts how often children raise a hand instead of calling out. In weeks 3 to 6 each raised hand earns a turn to speak at once. In weeks 7 to 9 raised hands get no special response.",
+   "invented": true,
+   "table": {
+    "caption": "Class average (invented data for practice)",
+    "cols": [
+     "Weeks",
+     "What follows a raised hand",
+     "Raised hands a day"
+    ],
+    "rows": [
+     [
+      "1 and 2",
+      "Nothing special",
+      "6"
+     ],
+     [
+      "3 and 4",
+      "A turn at once",
+      "15"
+     ],
+     [
+      "5 and 6",
+      "A turn at once",
+      "21"
+     ],
+     [
+      "7 to 9",
+      "Nothing special",
+      "9"
+     ]
+    ]
+   }
+  },
+  "learning-theories-dev-s3": {
+   "kind": "text",
+   "title": "The inflated doll",
+   "source": "Based on Bandura, Ross and Ross (1961)",
+   "passage": "In 1961 Albert Bandura, Dorothea Ross and Sheila Ross worked with 72 children of about 3 to 6 from a university nursery school. One third watched an adult hit and shout at an inflated doll in unusual ways. One third watched an adult who played quietly. One third saw no adult. Later all of the children were mildly frustrated and then left with toys, among them the doll. Children who had seen the aggressive adult copied many of the same unusual acts and words. In the other two groups such acts were rare. No child had been rewarded for copying."
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-learning-theories-dev-1",
+   "unit": "development-theories",
+   "topic": "learning-theories-dev",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do positive and negative reinforcement have in common?",
+   "options": [
+    "Both make an act less likely",
+    "Both add something to the situation",
+    "Both make an act more likely",
+    "Both give the person something pleasant to keep"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Reinforcement strengthens. Positive means adding, and negative means taking away.",
+    "options": [
+     "That is punishment.",
+     "Negative reinforcement takes something away.",
+     "Right: that is what reinforcement means.",
+     "Negative reinforcement ends something unpleasant."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-theories-dev-2",
+   "unit": "development-theories",
+   "topic": "learning-theories-dev",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Name the parts of this example of classical conditioning.",
+   "stimulus": "learning-theories-dev-s1",
+   "why": {
+    "correct": "Unconditioned means not learned. Find first what worked without any learning."
+   },
+   "specific": {
+    "frame": "The jerk is the ___. The chime becomes the ___. Clinging at the sound of the chime is the ___.",
+    "slots": {
+     "a": {
+      "label": "The jerk",
+      "options": [
+       "unconditioned stimulus",
+       "conditioned stimulus",
+       "conditioned response"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a signal whose power is learned. The jerk worked from the first ride.",
+       "2": "That is a reaction, and the jerk is an event."
+      }
+     },
+     "b": {
+      "label": "The chime",
+      "options": [
+       "conditioned stimulus",
+       "unconditioned stimulus",
+       "unconditioned response"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The chime did nothing at first. Its power was learned.",
+       "2": "That is a reaction, and the chime is an event."
+      }
+     },
+     "c": {
+      "label": "Clinging at the chime",
+      "options": [
+       "conditioned response",
+       "unconditioned response",
+       "unconditioned stimulus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is clinging at the jerk itself, which needed no learning.",
+       "2": "That is an event, and clinging is a reaction."
+      }
+     }
+    },
+    "model": "The jerk is the unconditioned stimulus. The chime becomes the conditioned stimulus. Clinging at the sound of the chime is the conditioned response."
+   }
+  },
+  {
+   "id": "dvp-learning-theories-dev-3",
+   "unit": "development-theories",
+   "topic": "learning-theories-dev",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Leopold clings when a phone chimes in a shop. What does this show?",
+   "stimulus": "learning-theories-dev-s1",
+   "options": [
+    "Extinction, because the shop has no elevator",
+    "The reaction has spread to a similar sound",
+    "Observational learning from other people in the shop",
+    "Negative reinforcement by the ringing phone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What is learned to one signal often spreads to signals that resemble it.",
+    "options": [
+     "Extinction is a fading, and here the reaction appears.",
+     "Right: psychologists call this generalization.",
+     "Nobody showed him the reaction.",
+     "No act was followed by a relief."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-theories-dev-4",
+   "unit": "development-theories",
+   "topic": "learning-theories-dev",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why did the chime stop bothering him after the new motor was put in?",
+   "stimulus": "learning-theories-dev-s1",
+   "options": [
+    "The chime came again and again without the jerk",
+    "He was punished for clinging to his father",
+    "He had grown too old for conditioning",
+    "His father reinforced him with praise for standing still"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without the pairing, the learned reaction fades.",
+    "options": [
+     "Right: that is extinction. The signal no longer announced anything.",
+     "The case says nothing of the kind.",
+     "Conditioning works at every age.",
+     "The case mentions no praise."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-theories-dev-5",
+   "unit": "development-theories",
+   "topic": "learning-theories-dev",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as many hands were raised in weeks 5 and 6 as in weeks 1 and 2?",
+   "stimulus": "learning-theories-dev-s2",
+   "why": {
+    "correct": "$\\frac{21}{6} = 3.5$ times as many."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      21,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the difference. Divide to find how many times as many."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-theories-dev-6",
+   "unit": "development-theories",
+   "topic": "learning-theories-dev",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was a turn to speak for these children?",
+   "stimulus": "learning-theories-dev-s2",
+   "options": [
+    "A punishment, since the counts went up",
+    "A negative reinforcer, since it ended the lesson",
+    "A conditioned stimulus for raising a hand",
+    "A positive reinforcer, since it was added and the act increased"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Judge by the effect on behavior and not by whether it sounds nice.",
+    "options": [
+     "A punishment lowers the behavior.",
+     "Nothing says that the lesson ended.",
+     "The turn came after the act and not before it.",
+     "Right: the counts rose from 6 to 21 when turns were given."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-theories-dev-7",
+   "unit": "development-theories",
+   "topic": "learning-theories-dev",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do weeks 7 to 9 add to the evidence?",
+   "stimulus": "learning-theories-dev-s2",
+   "options": [
+    "They show that children of 7 lose interest in talking after a few weeks of school",
+    "They make it less likely that the rise came from growing older",
+    "They show that the children were punished in those weeks",
+    "They show that the turns had no effect"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Bringing the condition in and taking it out again is a way to test it with one group.",
+    "options": [
+     "The change came with the change in the teacher's response.",
+     "Right: if age were the reason, the count would not have dropped.",
+     "No special response is not a punishment.",
+     "Counts rose with the turns and fell without them."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-theories-dev-8",
+   "unit": "development-theories",
+   "topic": "learning-theories-dev",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why was it useful that the adult hit the doll in <i>unusual</i> ways?",
+   "stimulus": "learning-theories-dev-s3",
+   "options": [
+    "Unusual acts frighten children less than usual ones",
+    "Unusual acts are easier for children of this age to carry out with a doll",
+    "Children who did the same had probably learned it from the adult",
+    "Unusual acts are more harmful than ordinary hitting"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A rare act works like a marked coin: if it turns up, you know where it came from.",
+    "options": [
+     "Nothing suggests that, and it is not the reason.",
+     "They were not chosen for being easy.",
+     "Right: ordinary hitting could have come from anywhere.",
+     "The aim was to trace copying, not to cause harm."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-theories-dev-9",
+   "unit": "development-theories",
+   "topic": "learning-theories-dev",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why was this study a problem for a strict behaviorist?",
+   "stimulus": "learning-theories-dev-s3",
+   "options": [
+    "The children learned without being reinforced",
+    "The children were too young to be conditioned in any way",
+    "The researchers did not record any behavior",
+    "The children learned aggression from their parents"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Bandura kept the careful counting and added what goes on in the watcher's mind.",
+    "options": [
+     "Right: watching was enough. Strict behaviorism ties learning to what follows one's own acts.",
+     "Children of this age can be conditioned.",
+     "They counted acts, as a behaviorist would.",
+     "The parents were not part of the study."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-theories-dev-10",
+   "unit": "development-theories",
+   "topic": "learning-theories-dev",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conclusion goes beyond the study?",
+   "stimulus": "learning-theories-dev-s3",
+   "options": [
+    "Children can pick up new acts by watching an adult",
+    "Seeing a calm adult did not teach the unusual acts",
+    "Copying can happen without a reward",
+    "Children who watch aggression will become violent adults"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Short-term copying in a playroom is not long-term violence toward people.",
+    "options": [
+     "That is the main result.",
+     "Such acts were rare in that group.",
+     "Nobody rewarded the children.",
+     "Right: the test followed soon after, with a doll that is made to be hit."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-theories-dev-11",
+   "unit": "development-theories",
+   "topic": "learning-theories-dev",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are examples of negative reinforcement? Select all that apply.",
+   "options": [
+    "A boy loses screen time after he hits, and he hits less",
+    "A father gives in to whining, the whining stops, and he gives in sooner next time",
+    "A girl puts on her seat belt to stop the beeping, and soon does it at once",
+    "A baby is scolded for pulling hair, and pulls less"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Two questions: did the act become more likely? Was something taken away?",
+    "options": [
+     "Not one: something pleasant is taken away and the act falls. That is punishment.",
+     "Right: his giving in is strengthened because an unpleasant noise ends.",
+     "Right: the act grows because it ends the beep.",
+     "Not one: something unpleasant is added and the act falls. That is punishment."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-theories-dev-12",
+   "unit": "development-theories",
+   "topic": "learning-theories-dev",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about self-efficacy is right? Select all that apply.",
+   "options": [
+    "A girl who has mastered hard climbs is more likely to try a harder one",
+    "It means that a person likes herself as a whole",
+    "It is inherited and hardly changes with experience",
+    "It matters less than ability, so it does not affect behavior"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The belief \"I can do this\" decides whether a child starts, and how long the child keeps trying.",
+    "options": [
+     "Right: success at the task itself is the strongest source of the belief.",
+     "Not right: it is about a certain task. One can have it for cooking and not for singing.",
+     "Not right: it grows and shrinks with success, models and encouragement.",
+     "Not right: people who doubt themselves try less and give up sooner."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-theories-dev-13",
+   "unit": "development-theories",
+   "topic": "learning-theories-dev",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Each time Odalys, 3, screams in the store, her uncle buys her a toy car. Screaming becomes more frequent. The uncle also finds that buying the car ends the noise. What is happening?",
+   "options": [
+    "Odalys and the uncle are both being punished, one by noise and one by cost",
+    "Each is reinforcing the other: she gets a car and he gets quiet",
+    "Odalys is conditioned and the uncle is free of influence",
+    "The car is a conditioned stimulus for the uncle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Adults and children shape each other. Look at both sides.",
+    "options": [
+     "Both behaviors grow, so neither is punished.",
+     "Right: positive reinforcement for her, negative for him.",
+     "His buying grows as well, because it brings relief.",
+     "The car is a result of the screaming and not a signal."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-theories-dev-14",
+   "unit": "development-theories",
+   "topic": "learning-theories-dev",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Wanda, 11, wants to quit the swim team after one bad race. Which step would do most for her self-efficacy, according to Bandura?",
+   "options": [
+    "Telling her that swimming is not important anyway",
+    "Telling her that she is the best swimmer in the world",
+    "Letting her master a slightly harder distance in training",
+    "Letting her watch an adult champion break a record"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Success first, then similar models, then honest encouragement.",
+    "options": [
+     "That lowers the value of the goal and not the doubt.",
+     "Praise that she knows to be false has little weight.",
+     "Right: success at the task itself is the strongest source.",
+     "A model helps more when she is similar, such as a teammate."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-theories-dev-15",
+   "unit": "development-theories",
+   "topic": "learning-theories-dev",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A boy who fears dogs meets the neighbor's calm old dog each day, and nothing bad happens. His fear fades. Which idea explains this best?",
+   "options": [
+    "Positive punishment",
+    "Observational learning",
+    "Negative reinforcement",
+    "Extinction"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many treatments for fears are built on this: meet the signal safely, in small steps.",
+    "options": [
+     "No unpleasant result is added to weaken an act.",
+     "He learns from his own meetings, not from watching someone.",
+     "That would strengthen an act that ends something unpleasant, such as running away.",
+     "Right: the signal, a dog, comes again and again without anything bad."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-theories-dev-16",
+   "unit": "development-theories",
+   "topic": "learning-theories-dev",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A child has watched her older brother set the table each night. She has never done it. Which facts would make it more likely that she does it tonight? Select all that apply.",
+   "options": [
+    "She remembers where the forks go",
+    "She was asleep when he did it on most evenings",
+    "She is too short to reach the plates",
+    "Her brother gets thanked warmly when he does it"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Notice, remember, be able, want.",
+    "options": [
+     "Right: remembering is one of the four steps.",
+     "Then she did not notice the act.",
+     "Then she is not able to carry it out.",
+     "Right: seeing it pay off for the model gives her a reason."
+    ]
+   }
+  },
+  {
+   "id": "dvp-learning-theories-dev-17",
+   "unit": "development-theories",
+   "topic": "learning-theories-dev",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With praise for each try, a child practices on 18 of 24 days. Without praise she practiced on 9 of 30 days. By how many percentage points is the first rate higher? Write the setup, then the number.",
+   "why": {
+    "correct": "$\\frac{18}{24} = 75\\%$ and $\\frac{9}{30} = 30\\%$: 45 points higher."
+   },
+   "setup": {
+    "answer": "18/24*100 - 9/30*100",
+    "mistakes": [
+     {
+      "expr": "(18 - 9)/30*100",
+      "why": "The two stretches differ in length. Turn each count into a percent of its own days."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "pct",
+        "args": [
+         18,
+         24
+        ]
+       },
+       {
+        "fn": "pct",
+        "args": [
+         9,
+         30
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "points",
+     "askUnit": false,
+     "tol": 0.3
+    }
+   }
+  }
+ ]
+}
