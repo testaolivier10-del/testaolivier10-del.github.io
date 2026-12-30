@@ -512,15 +512,27 @@
     "mistakes": [
      {
       "expr": "sqrt(-x-4)",
-      "why": "You put the 4 next to $-x$. Replace $x$ itself by $x - 4$, in brackets."
+      "why": "You put the 4 next to $-x$. Replace $x$ itself by $x - 4$, in brackets.",
+      "domain": [
+       -9,
+       -4.2
+      ]
      },
      {
       "expr": "sqrt(x-4)",
-      "why": "The flip is missing. Replace $x$ by $-x$ first."
+      "why": "The flip is missing. Replace $x$ by $-x$ first.",
+      "domain": [
+       4.2,
+       9
+      ]
      },
      {
       "expr": "-sqrt(x-4)",
-      "why": "A minus sign outside flips the graph upside down."
+      "why": "A minus sign outside flips the graph upside down.",
+      "domain": [
+       4.2,
+       9
+      ]
      }
     ]
    }
