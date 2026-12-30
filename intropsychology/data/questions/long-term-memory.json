@@ -1,0 +1,572 @@
+{
+ "stimuli": {
+  "long-term-memory-s1": {
+   "kind": "quantitative",
+   "title": "Five things in one head",
+   "text": "Each sentence is about something that Hugo has in long-term memory.",
+   "invented": true,
+   "table": {
+    "caption": "Five things in one head (invented data for practice)",
+    "cols": [
+     "No.",
+     "What Hugo has"
+    ],
+    "rows": [
+     [
+      "1",
+      "He knows that whales are mammals."
+     ],
+     [
+      "2",
+      "He remembers the evening when he missed the last ferry and slept at the harbor."
+     ],
+     [
+      "3",
+      "He can whistle through two fingers."
+     ],
+     [
+      "4",
+      "His hands get damp when he smells the floor polish of his old school."
+     ],
+     [
+      "5",
+      "He knows that he has to call the plumber at three."
+     ]
+    ]
+   }
+  },
+  "long-term-memory-s2": {
+   "kind": "quantitative",
+   "title": "Finish the word",
+   "text": "Eight people with amnesia after brain damage and eight healthy people read a list with words such as \"garlic\". Half an hour later they do two tasks. First they are asked to say the words from the list. Then they see beginnings, such as \"gar...\", and write down the first word that comes to mind. For words that were not on the list, people wrote the target word 12% of the time.",
+   "invented": true,
+   "table": {
+    "caption": "Finish the word (invented data for practice)",
+    "cols": [
+     "Group",
+     "Words named from the list",
+     "Beginnings completed with a list word"
+    ],
+    "rows": [
+     [
+      "People with amnesia",
+      "8%",
+      "45%"
+     ],
+     [
+      "Healthy people",
+      "62%",
+      "47%"
+     ]
+    ]
+   }
+  },
+  "long-term-memory-s3": {
+   "kind": "text",
+   "title": "The man who knew his house and no day in it",
+   "text": "",
+   "source": "Invented case, modeled on the patient K.C., who was studied by Endel Tulving",
+   "passage": "<p>Walter injured his head in an accident. Psychologists have tested him many times since. He can still play cards and the accordion. He knows what he learned at school, and he can explain the technical words of his old job. He knows that his family has a summer house and where it is, and he can find it on a map.</p><p>But he cannot remember a single visit to it. He cannot recall any event from his life as something that he lived through, not even his own wedding, although he knows that he is married. When he is asked what he will be doing tomorrow, he says that his mind is blank.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-long-term-memory-1",
+   "unit": "memory",
+   "topic": "long-term-memory",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which one is an episodic memory?",
+   "stimulus": "long-term-memory-s1",
+   "options": [
+    "Whistling through two fingers",
+    "The damp hands at the smell of polish",
+    "Whales are mammals",
+    "The missed ferry"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An episode is something you can travel back to in your mind.",
+    "options": [
+     "This is a skill, so it is procedural.",
+     "This is a conditioned response, one kind of implicit memory.",
+     "This is a fact. He probably cannot say when he learned it.",
+     "Right: it is an event with a time and a place, and he was there."
+    ]
+   }
+  },
+  {
+   "id": "ips-long-term-memory-2",
+   "unit": "memory",
+   "topic": "long-term-memory",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are kinds of implicit memory? Select all that apply.",
+   "stimulus": "long-term-memory-s1",
+   "options": [
+    "The missed ferry",
+    "Whistling through two fingers",
+    "The damp hands at the smell of polish",
+    "Whales are mammals"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Ask: does it show in what he says, or in what he does or feels?",
+    "options": [
+     "He can tell the story, so it is explicit.",
+     "Right: it shows in the doing. Try to explain it in words.",
+     "Right: classical conditioning leaves a trace that acts by itself.",
+     "He can state it, so it is explicit."
+    ]
+   }
+  },
+  {
+   "id": "ips-long-term-memory-3",
+   "unit": "memory",
+   "topic": "long-term-memory",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At three o’clock Hugo is reading, and the call slips his mind. In the evening he says at once, \"The plumber! At three!\" What failed?",
+   "stimulus": "long-term-memory-s1",
+   "options": [
+    "Procedural memory",
+    "Semantic memory",
+    "Encoding of the plan",
+    "Prospective memory"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A plan tied to an event (\"when I put the kettle on\") is easier to keep than one tied to a clock time.",
+    "options": [
+     "He knows how to use a phone.",
+     "He knew the facts, as the evening shows.",
+     "Then he could not have recalled it in the evening.",
+     "Right: he had stored what to do. He failed to think of it at the right moment."
+    ]
+   }
+  },
+  {
+   "id": "ips-long-term-memory-4",
+   "unit": "memory",
+   "topic": "long-term-memory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How large is the priming effect in people with amnesia, in percentage points? Compare with words that were not on the list.",
+   "stimulus": "long-term-memory-s2",
+   "why": {
+    "correct": "$45 - 12 = 33$ percentage points. Having read \"garlic\" made it more likely to come up."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      45,
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "Some of these would have come up without the list. Subtract the 12%."
+     },
+     {
+      "value": 37,
+      "why": "You subtracted the 8% that they could name. The comparison is with words that were not on the list."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-long-term-memory-5",
+   "unit": "memory",
+   "topic": "long-term-memory",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the pattern in the table show?",
+   "stimulus": "long-term-memory-s2",
+   "options": [
+    "Implicit memory can survive the loss of explicit memory",
+    "People with amnesia have lost each trace of the list that they read",
+    "Completing words is just an easier version of naming words",
+    "Healthy people do both tasks by naming words on purpose"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Elizabeth Warrington and Lawrence Weiskrantz found this kind of result around 1970. It changed how memory is divided up.",
+    "options": [
+     "Right: the list left a trace that acts in the word task and cannot be called up on purpose.",
+     "Then beginnings would be completed at the 12% level.",
+     "Then people with amnesia should be worse than healthy people in both. In the second task they are not.",
+     "If so, naming and completing should give similar gaps between the groups."
+    ]
+   }
+  },
+  {
+   "id": "ips-long-term-memory-6",
+   "unit": "memory",
+   "topic": "long-term-memory",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the instructions say \"write down the first word that comes to mind\" and not \"use the list\"?",
+   "stimulus": "long-term-memory-s2",
+   "options": [
+    "To keep the researchers blind to who had amnesia",
+    "To make the task harder for the healthy people",
+    "To test memory without asking people to remember",
+    "To save time, since the list was long"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With \"use the list\", the task turns into one of explicit memory, and people with amnesia do much worse.",
+    "options": [
+     "The wording of a task does not do that.",
+     "It is the same for both groups and quite easy.",
+     "Right: this is what makes it a test of implicit memory.",
+     "Speed is not the reason."
+    ]
+   }
+  },
+  {
+   "id": "ips-long-term-memory-7",
+   "unit": "memory",
+   "topic": "long-term-memory",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which kind of memory has Walter lost?",
+   "stimulus": "long-term-memory-s3",
+   "options": [
+    "Episodic memory",
+    "Procedural memory",
+    "Semantic memory",
+    "Sensory memory"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "He knew about his past in the way you know about the past of a famous person.",
+    "options": [
+     "Right: events that he had lived through were out of reach.",
+     "He still plays the accordion.",
+     "He knew facts about the world and even about his own life.",
+     "Nothing in the report concerns the first second after an event."
+    ]
+   }
+  },
+  {
+   "id": "ips-long-term-memory-8",
+   "unit": "memory",
+   "topic": "long-term-memory",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Walter knows that his family owns a summer house but cannot remember being there. What does this contrast show?",
+   "stimulus": "long-term-memory-s3",
+   "options": [
+    "Facts about one’s own life can survive without the events",
+    "Facts are stored more deeply since they are more important",
+    "He had not been to the house before his accident",
+    "His semantic memory for places was damaged"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Autobiographical memory is built from both kinds. In Walter one of the two is missing.",
+    "options": [
+     "Right: \"we own a house\" is semantic, \"that rainy week in July\" is episodic.",
+     "His wedding is important too, and the event is gone.",
+     "The report says that he could not remember visits, not that there were none.",
+     "He could find the house on a map."
+    ]
+   }
+  },
+  {
+   "id": "ips-long-term-memory-9",
+   "unit": "memory",
+   "topic": "long-term-memory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A real patient, known as K.C., gave the same blank answer about the next day. Why did it interest researchers so much?",
+   "stimulus": "long-term-memory-s3",
+   "options": [
+    "It shows that he had not understood the question",
+    "It suggests that we imagine the future with the help of episodic memory",
+    "It proves that he was depressed",
+    "It shows that one patient is enough to prove a theory"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Brain scans of healthy people point the same way: remembering and imagining use many of the same areas.",
+    "options": [
+     "He answered that his mind was blank, which fits the question.",
+     "Right: to picture tomorrow, you seem to reuse pieces of past days.",
+     "Nothing in the report supports this.",
+     "One case can suggest an idea. It takes more people to test it."
+    ]
+   }
+  },
+  {
+   "id": "ips-long-term-memory-10",
+   "unit": "memory",
+   "topic": "long-term-memory",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Sort the two kinds of explicit memory.",
+   "why": {
+    "correct": "Many facts begin as episodes. You once learned what a passport is on a certain day, and the day has dropped away."
+   },
+   "specific": {
+    "frame": "Knowing what a passport is belongs to ___ memory. Remembering the morning when you lost yours belongs to ___ memory.",
+    "slots": {
+     "a": {
+      "label": "What a passport is",
+      "options": [
+       "semantic",
+       "episodic",
+       "procedural"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be an event with a time and a place.",
+       "2": "That is for skills."
+      }
+     },
+     "b": {
+      "label": "The morning you lost it",
+      "options": [
+       "episodic",
+       "semantic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is for facts and meanings."
+      }
+     }
+    },
+    "model": "Knowing what a passport is belongs to semantic memory. Remembering the morning when you lost yours belongs to episodic memory."
+   }
+  },
+  {
+   "id": "ips-long-term-memory-11",
+   "unit": "memory",
+   "topic": "long-term-memory",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A tennis player serves perfectly in practice. In the final she tells herself each step (\"toss, bend, turn the wrist\") and serves badly. Why?",
+   "options": [
+    "Pressure wipes out a skill that took years to build",
+    "Her semantic memory for the rules of tennis fails",
+    "She has not encoded the serve well enough",
+    "She disturbs a procedural memory with words"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is one explanation of choking under pressure. Beginners, by contrast, do need the steps.",
+    "options": [
+     "It is back the next day. Its use was disturbed.",
+     "The rules do not make a serve.",
+     "In practice it is perfect.",
+     "Right: a practiced skill runs best without step by step control."
+    ]
+   }
+  },
+  {
+   "id": "ips-long-term-memory-12",
+   "unit": "memory",
+   "topic": "long-term-memory",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "You read the word \"yellow\". A moment later you spot the word \"banana\" in a jumble of letters faster than \"bicycle\". What is this?",
+   "options": [
+    "Maintenance rehearsal",
+    "Priming",
+    "Prospective memory",
+    "Chunking"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It fits the idea of memory as a web of links: pull at one thread and its neighbors move.",
+    "options": [
+     "You did not repeat anything.",
+     "Right: one idea has made a related one easier to find.",
+     "That is about remembering to do something later.",
+     "You have not grouped items into a unit."
+    ]
+   }
+  },
+  {
+   "id": "ips-long-term-memory-13",
+   "unit": "memory",
+   "topic": "long-term-memory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a famous study of 1996, students who had worked on words linked with old age then walked more slowly down the corridor. Larger studies later failed to repeat this. What is a fair view of priming?",
+   "options": [
+    "Priming of words is solid; such effects on behavior are in doubt",
+    "The first study is right, since the later ones were larger",
+    "Priming controls most of what people do each day",
+    "Priming has been disproved, since one study failed to replicate"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Do not throw out a whole idea because of its boldest claim, and do not trust the boldest claim because the idea is sound.",
+    "options": [
+     "Right: that related words speed each other up has been found countless times. Large hidden effects on what we do have not held up well.",
+     "Larger studies are usually the better guide.",
+     "The evidence for strong effects on behavior is weak.",
+     "One kind of priming is in doubt. Others are among the most reliable effects in the field."
+    ]
+   }
+  },
+  {
+   "id": "ips-long-term-memory-14",
+   "unit": "memory",
+   "topic": "long-term-memory",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Ask Osman when the Second World War ended and he says \"1945\" at once. Ask him when he learned this and he has no idea. How did he most likely get here?",
+   "options": [
+    "He learned it by procedural memory",
+    "He was never taught it and has guessed the right year",
+    "The fact stayed while the episodes of learning it faded",
+    "He has amnesia for his years at school"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the usual path from episodic to semantic memory.",
+    "options": [
+     "A date is something you can say. It is not a skill.",
+     "A guess would not come at once and be right.",
+     "Right: he met it in classes, films and books. What they shared has remained.",
+     "Forgetting when you learned a fact is normal."
+    ]
+   }
+  },
+  {
+   "id": "ips-long-term-memory-15",
+   "unit": "memory",
+   "topic": "long-term-memory",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Older adults without any illness often name fewer words from a list than young adults, but they know more words and ride a bike as before. What does this say about aging and memory?",
+   "options": [
+    "Aging affects some kinds of memory more than others",
+    "Young adults have better semantic memory",
+    "Older adults have a disease if they forget words from a list",
+    "Aging affects all kinds of memory to about the same degree"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Is her memory good?\" has no single answer. Ask which kind you mean.",
+    "options": [
+     "Right: episodic memory tends to decline earliest. Semantic and procedural memory hold up well.",
+     "They usually know fewer words.",
+     "Some decline is normal. Disease shows in daily life and gets worse.",
+     "Vocabulary often grows until late in life."
+    ]
+   }
+  },
+  {
+   "id": "ips-long-term-memory-16",
+   "unit": "memory",
+   "topic": "long-term-memory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a clinic, 50 patients are told to take a tablet \"at 8 pm\" and 50 others \"when you brush your teeth in the evening\". On an average night 31 and 43 of them remember. By how many percentage points does the second instruction do better?",
+   "why": {
+    "correct": "$43/50 = 86\\%$ and $31/50 = 62\\%$, a gap of 24 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        43,
+        50
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        31,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the gap in people. Turn each count into a percent of 50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-long-term-memory-17",
+   "unit": "memory",
+   "topic": "long-term-memory",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A pianist gets amnesia after an illness. She plays a new piece for an hour each day and says each time that she has never seen it. Which results would show that she is learning it? Select all that apply.",
+   "options": [
+    "She makes fewer mistakes from day to day",
+    "She can name the composer when she sees his name on the page",
+    "She says on day 5 that the piece looks new to her",
+    "She needs less time to get through the piece"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Her fingers know something that she does not. H.M., whom you will meet in Topic 7.8, showed the same.",
+    "options": [
+     "Right: this is procedural memory at work.",
+     "She only has to read it.",
+     "This shows that the explicit memory is missing.",
+     "Right: speed is another sign of a growing skill."
+    ]
+   }
+  }
+ ]
+}
