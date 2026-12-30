@@ -1,0 +1,776 @@
+{
+ "stimuli": {
+  "sugars-s1": {
+   "kind": "quantitative",
+   "title": "Sugar in four foods",
+   "text": "A food lab measures the sugars in 100 g of four foods.",
+   "invented": true,
+   "table": {
+    "caption": "Sugars in 100 g (invented data for practice)",
+    "cols": [
+     "Food",
+     "Glucose (g)",
+     "Fructose (g)",
+     "Sucrose (g)",
+     "Lactose (g)"
+    ],
+    "rows": [
+     [
+      "Pear",
+      "2.8",
+      "6.2",
+      "0.8",
+      "0"
+     ],
+     [
+      "Honey",
+      "36",
+      "41",
+      "1",
+      "0"
+     ],
+     [
+      "Beet, cooked",
+      "0.2",
+      "0.1",
+      "7.7",
+      "0"
+     ],
+     [
+      "Plain yogurt",
+      "0",
+      "0",
+      "0",
+      "4.5"
+     ]
+    ]
+   }
+  },
+  "sugars-s2": {
+   "kind": "quantitative",
+   "title": "How sweet?",
+   "text": "A panel of tasters compares sugars in water. Sucrose is set at 100.",
+   "invented": true,
+   "table": {
+    "caption": "Sweetness of equal weights (invented data for practice)",
+    "cols": [
+     "Sugar",
+     "Sweetness",
+     "Energy (kcal per g)"
+    ],
+    "rows": [
+     [
+      "Fructose",
+      "120",
+      "4"
+     ],
+     [
+      "Sucrose",
+      "100",
+      "4"
+     ],
+     [
+      "Glucose",
+      "70",
+      "4"
+     ],
+     [
+      "Maltose",
+      "40",
+      "4"
+     ],
+     [
+      "Lactose",
+      "20",
+      "4"
+     ]
+    ]
+   }
+  },
+  "sugars-s3": {
+   "kind": "quantitative",
+   "title": "From nectar to honey",
+   "text": "A beekeeper follows one batch. Bees add an enzyme and then dry the nectar in the comb.",
+   "invented": true,
+   "table": {
+    "caption": "Three stages (invented data for practice)",
+    "cols": [
+     "Stage",
+     "Water (g per 100 g)",
+     "Sucrose (g per 100 g)",
+     "Glucose + fructose (g per 100 g)"
+    ],
+    "rows": [
+     [
+      "Nectar",
+      "70",
+      "24",
+      "6"
+     ],
+     [
+      "Half ripe",
+      "40",
+      "13",
+      "46"
+     ],
+     [
+      "Honey",
+      "18",
+      "1",
+      "80"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-sugars-1",
+   "unit": "carbohydrates",
+   "topic": "sugars",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which sugars make up sucrose?",
+   "options": [
+    "Two units of glucose",
+    "Glucose and galactose",
+    "Glucose and fructose",
+    "Fructose and galactose"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Every common double sugar holds at least one glucose. The partner is what differs.",
+    "options": [
+     "That is maltose.",
+     "That is lactose, the sugar of milk.",
+     "Right: one unit of each, linked together.",
+     "No common food sugar is built from this pair."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sugars-2",
+   "unit": "carbohydrates",
+   "topic": "sugars",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "All the sucrose in 100 g of cooked beet is split into its two halves. About how many grams of fructose are there then in total? Take half of the sucrose as fructose.",
+   "stimulus": "sugars-s1",
+   "why": {
+    "correct": "Half of 7.7 g is 3.85 g. With the 0.1 g already there, that makes 3.95 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        7.7,
+        2
+       ]
+      },
+      0.1
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7.7,
+        2
+       ]
+      },
+      "why": "You left out the free fructose that the beet had from the start."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        7.7,
+        0.1
+       ]
+      },
+      "why": "Only one half of a sucrose is fructose. The other half is glucose."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-sugars-3",
+   "unit": "carbohydrates",
+   "topic": "sugars",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which food is sweetened almost entirely by single sugars?",
+   "stimulus": "sugars-s1",
+   "options": [
+    "Cooked beet",
+    "Honey",
+    "Plain yogurt",
+    "Beet and yogurt to the same degree"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Bees add an enzyme that splits the sucrose of nectar. That is why honey holds so little of it.",
+    "options": [
+     "Nearly all of its sugar is sucrose, a double sugar.",
+     "Right: 77 of its 78 g of sugar are glucose and fructose.",
+     "Its sugar is lactose, a double sugar.",
+     "Both hold mostly double sugars."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sugars-4",
+   "unit": "carbohydrates",
+   "topic": "sugars",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the sugar in the pear is fructose in its free form?",
+   "stimulus": "sugars-s1",
+   "why": {
+    "correct": "The pear holds $2.8 + 6.2 + 0.8 = 9.8$ g of sugar. $\\frac{6.2}{9.8} \\times 100 = 63\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      6.2,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          2.8,
+          6.2
+         ]
+        },
+        0.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 6.2,
+      "why": "That is the percent of the whole pear, water included. Divide by the total sugar."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        6.2,
+        {
+         "fn": "add",
+         "args": [
+          2.8,
+          6.2
+         ]
+        }
+       ]
+      },
+      "why": "Count the sucrose in the total as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-sugars-5",
+   "unit": "carbohydrates",
+   "topic": "sugars",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table show about where lactose comes from?",
+   "stimulus": "sugars-s1",
+   "options": [
+    "It forms when fruit ripens",
+    "It is made by bees from nectar",
+    "It builds up when a root is cooked",
+    "Mammals make it in their milk"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A plant food has lactose if milk has been added to it.",
+    "options": [
+     "The pear has none.",
+     "The honey has none.",
+     "The cooked beet has none.",
+     "Right: lactose is made in the milk glands of mammals."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sugars-6",
+   "unit": "carbohydrates",
+   "topic": "sugars",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many grams of glucose taste as sweet as 14 g of sucrose?",
+   "stimulus": "sugars-s2",
+   "why": {
+    "correct": "Glucose has 0.70 of the sweetness, so you need more: $\\frac{14}{0.70} = 20$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        14,
+        100
+       ]
+      },
+      70
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        14,
+        0.7
+       ]
+      },
+      "why": "That would be less sugar. Glucose is less sweet, so more is needed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-sugars-7",
+   "unit": "carbohydrates",
+   "topic": "sugars",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A dairy adds lactase drops, which split all the lactose in milk. The label still shows the same grams of sugar. How does the milk taste?",
+   "stimulus": "sugars-s2",
+   "options": [
+    "Sweeter, since glucose and galactose are sweeter than lactose",
+    "Less sweet, since the drops have destroyed part of the sugar in the milk",
+    "The same, since the grams of sugar are the same",
+    "Sour, since free sugars turn into acid at once"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Lactose has a sweetness near 20, glucose near 70. Lactose-free milk really does taste sweeter.",
+    "options": [
+     "Right: the weight of sugar hardly changes, and the taste does.",
+     "It has been split in two. It is still there.",
+     "Equal grams of different sugars differ in sweetness.",
+     "Bacteria can make acid from sugar over time. The drops do not."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sugars-8",
+   "unit": "carbohydrates",
+   "topic": "sugars",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Fructose is sweeter, so it must have more Calories.\" What does the table say?",
+   "stimulus": "sugars-s2",
+   "options": [
+    "It supports this, since fructose has the top score",
+    "It supports this for fructose, the sweetest one, but not for lactose",
+    "All five have the same energy per gram",
+    "It leaves this open, since tasters differ"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A sweeter sugar can save energy in one way: you may need fewer grams of it.",
+    "options": [
+     "The top score is for taste. The energy column is a separate thing.",
+     "All five have the same energy.",
+     "Right: taste depends on how a sugar fits the tongue, not on its energy.",
+     "The energy column does not depend on tasters."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sugars-9",
+   "unit": "carbohydrates",
+   "topic": "sugars",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What did the enzyme do?",
+   "stimulus": "sugars-s3",
+   "options": [
+    "It turned water into sugar",
+    "It split sucrose into glucose and fructose",
+    "It linked single sugars into sucrose",
+    "It turned glucose into lactose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Splitting a double sugar with water is hydrolysis, the same reaction your own gut uses.",
+    "options": [
+     "Water left by drying. It did not become sugar.",
+     "Right: sucrose falls while the single sugars rise.",
+     "Then sucrose would rise.",
+     "Lactose is made by mammals and is not in the table."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sugars-10",
+   "unit": "carbohydrates",
+   "topic": "sugars",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor did the total sugar in 100 g rise from nectar to honey?",
+   "stimulus": "sugars-s3",
+   "why": {
+    "correct": "Nectar: $24 + 6 = 30$ g. Honey: $1 + 80 = 81$ g. $\\frac{81}{30} = 2.7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        1,
+        80
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        24,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        80,
+        6
+       ]
+      },
+      "why": "That compares the single sugars alone. Add the sucrose on both sides."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-sugars-11",
+   "unit": "carbohydrates",
+   "topic": "sugars",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Nectar spoils within days, and honey keeps for years. Which change in the table explains this best?",
+   "stimulus": "sugars-s3",
+   "options": [
+    "Sucrose fell to almost nothing",
+    "Glucose and fructose are toxic to most microbes",
+    "The energy in 100 g went down",
+    "Little water is left for microbes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Jam keeps for the same reason. Honey can still carry spores of a germ that is dangerous for babies, so it is not given in the first year of life.",
+    "options": [
+     "Table sugar keeps for years and is pure sucrose.",
+     "Microbes grow well on both when there is enough water.",
+     "It went up, since there is more sugar.",
+     "Right: microbes need free water to grow."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sugars-12",
+   "unit": "carbohydrates",
+   "topic": "sugars",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Name the parts.",
+   "why": {
+    "correct": "\"Mono\" is one and \"di\" is two."
+   },
+   "specific": {
+    "frame": "Milk sugar is called ___. When it is split, it gives glucose and ___. It is a ___.",
+    "slots": {
+     "a": {
+      "label": "Name",
+      "options": [
+       "lactose",
+       "maltose",
+       "sucrose"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Maltose is two linked glucose units.",
+       "2": "Sucrose is table sugar, from cane or beets."
+      }
+     },
+     "b": {
+      "label": "Partner",
+      "options": [
+       "galactose",
+       "fructose"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fructose is the partner in sucrose."
+      }
+     },
+     "c": {
+      "label": "Class",
+      "options": [
+       "disaccharide",
+       "monosaccharide"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "\"Mono\" means one unit. This one has two."
+      }
+     }
+    },
+    "model": "Milk sugar is called lactose. When it is split, it gives glucose and galactose. It is a disaccharide."
+   }
+  },
+  {
+   "id": "ntr-sugars-13",
+   "unit": "carbohydrates",
+   "topic": "sugars",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A jam label lists 13 g of sugars in a tablespoon. How many kcal come from the sugar?",
+   "why": {
+    "correct": "$13 \\times 4 = 52$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      13,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        13,
+        9
+       ]
+      },
+      "why": "9 kcal per gram is for fat."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-sugars-14",
+   "unit": "carbohydrates",
+   "topic": "sugars",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A bakery replaces 90 g of sucrose in a syrup with fructose and keeps the sweetness the same. Fructose is 1.2 times as sweet. How many kcal does this save?",
+   "why": {
+    "correct": "Fructose needed: $\\frac{90}{1.2} = 75$ g. Saved: $15 \\times 4 = 60$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        90,
+        {
+         "fn": "div",
+         "args": [
+          90,
+          1.2
+         ]
+        }
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        90,
+        {
+         "fn": "div",
+         "args": [
+          90,
+          1.2
+         ]
+        }
+       ]
+      },
+      "why": "Those are the grams saved. Multiply by 4 kcal per gram."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            90,
+            1.2
+           ]
+          },
+          90
+         ]
+        },
+        4
+       ]
+      },
+      "why": "A sweeter sugar means fewer grams, so divide by 1.2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-sugars-15",
+   "unit": "carbohydrates",
+   "topic": "sugars",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are monosaccharides? Select all that apply.",
+   "options": [
+    "Sucrose",
+    "Galactose",
+    "Fructose",
+    "Maltose"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Three to remember as single: glucose, fructose, galactose. Three as double: sucrose, lactose, maltose.",
+    "options": [
+     "Not right: it has two units.",
+     "Right: one unit.",
+     "Right: one unit.",
+     "Not right: it is two linked glucose units."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sugars-16",
+   "unit": "carbohydrates",
+   "topic": "sugars",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about honey and table sugar are right? Select all that apply.",
+   "options": [
+    "Both end up as glucose and fructose in the body",
+    "Honey has enough vitamins to help meet daily needs",
+    "The sugar in honey has fewer kcal per gram",
+    "Honey stirred into tea is not an added sugar"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Honey has its own flavor. As a source of sugar, the body treats it much like sucrose.",
+    "options": [
+     "Right: honey is mostly split already, and enzymes in the gut split table sugar.",
+     "Not right: a spoonful has only traces.",
+     "Not right: sugars have about 4. A gram of honey has less because it holds water.",
+     "Not right: it counts as added when a person or a factory adds it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sugars-17",
+   "unit": "carbohydrates",
+   "topic": "sugars",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two people drink the same amount of glucose. One gets it from grapes, the other from a glucose tablet. What is the same?",
+   "options": [
+    "The fiber and water that come with it",
+    "The time it takes to chew and swallow",
+    "The molecule that enters the blood",
+    "The vitamins that come along"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The molecule is the same. The package it comes in is what sets foods apart.",
+    "options": [
+     "The grapes bring both, and the tablet does not.",
+     "Grapes take longer.",
+     "Right: a glucose molecule is the same from any source.",
+     "Grapes bring some. The tablet may have none."
+    ]
+   }
+  }
+ ]
+}

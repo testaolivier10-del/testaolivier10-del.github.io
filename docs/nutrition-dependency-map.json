@@ -610,7 +610,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "simple carbohydrates explained"
   },
@@ -4087,6 +4091,98 @@
    "taughtIn": "digestive-disorders",
    "dependsOn": [
     "nutrient-absorption"
+   ]
+  },
+  {
+   "id": "simple-carbohydrate",
+   "term": "simple carbohydrate",
+   "aliases": [
+    "simple carbohydrates"
+   ],
+   "taughtIn": "sugars",
+   "dependsOn": [
+    "carbohydrate"
+   ]
+  },
+  {
+   "id": "monosaccharide",
+   "term": "monosaccharide",
+   "aliases": [
+    "monosaccharides",
+    "single sugar",
+    "single sugars"
+   ],
+   "taughtIn": "sugars",
+   "dependsOn": [
+    "simple-carbohydrate",
+    "molecule"
+   ]
+  },
+  {
+   "id": "disaccharide",
+   "term": "disaccharide",
+   "aliases": [
+    "disaccharides",
+    "double sugar",
+    "double sugars"
+   ],
+   "taughtIn": "sugars",
+   "dependsOn": [
+    "monosaccharide"
+   ]
+  },
+  {
+   "id": "fructose",
+   "term": "fructose",
+   "aliases": [],
+   "taughtIn": "sugars",
+   "dependsOn": [
+    "monosaccharide"
+   ]
+  },
+  {
+   "id": "galactose",
+   "term": "galactose",
+   "aliases": [],
+   "taughtIn": "sugars",
+   "dependsOn": [
+    "monosaccharide"
+   ]
+  },
+  {
+   "id": "sucrose",
+   "term": "sucrose",
+   "aliases": [
+    "table sugar"
+   ],
+   "taughtIn": "sugars",
+   "dependsOn": [
+    "disaccharide",
+    "glucose",
+    "fructose"
+   ]
+  },
+  {
+   "id": "lactose",
+   "term": "lactose",
+   "aliases": [
+    "milk sugar"
+   ],
+   "taughtIn": "sugars",
+   "dependsOn": [
+    "disaccharide",
+    "glucose",
+    "galactose"
+   ]
+  },
+  {
+   "id": "maltose",
+   "term": "maltose",
+   "aliases": [],
+   "taughtIn": "sugars",
+   "dependsOn": [
+    "disaccharide",
+    "glucose"
    ]
   }
  ],
