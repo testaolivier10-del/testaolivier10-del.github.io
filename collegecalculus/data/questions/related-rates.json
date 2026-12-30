@@ -1,0 +1,731 @@
+{
+ "stimuli": {
+  "related-rates-s1": {
+   "kind": "visual",
+   "title": "An elevator and a walker",
+   "text": "A glass elevator rises from the ground at 2 m/s. A person walks straight away from its base at 1 m/s. At one instant the elevator is $y = 20$ m up and the person is $x = 15$ m away.",
+   "invented": true,
+   "figure": "related-rates-elevator"
+  },
+  "related-rates-s2": {
+   "kind": "visual",
+   "title": "Filling a trough",
+   "text": "A trough is 3 m long. Its ends are triangles with the point down, 0.8 m wide at the top and 0.6 m deep. Water runs in at 0.06 m³ per minute. $h$ is the depth and $w$ the width of the water surface.",
+   "invented": true,
+   "figure": "related-rates-trough"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-related-rates-1",
+   "unit": "derivative-applications",
+   "topic": "related-rates",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which equation links $x$, $y$ and the distance $z$ between them at every moment?",
+   "stimulus": "related-rates-s1",
+   "options": [
+    "$z = 25$",
+    "$x^2 + y^2 = z^2$",
+    "$x + y = z$",
+    "$x^2 + 20^2 = z^2$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The relation has to hold during the whole process, not just now.",
+    "options": [
+     "That is true at one instant. The distance keeps changing.",
+     "Right: the triangle always has its right angle at the base.",
+     "That would be the way along the ground and up the building.",
+     "The 20 is the height at one instant. Keep the letter until you have differentiated."
+    ]
+   }
+  },
+  {
+   "id": "ccl-related-rates-2",
+   "unit": "derivative-applications",
+   "topic": "related-rates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast is the distance between them growing at that instant, in m/s?",
+   "stimulus": "related-rates-s1",
+   "why": {
+    "correct": "$2x\\frac{dx}{dt} + 2y\\frac{dy}{dt} = 2z\\frac{dz}{dt}$ with $z = 25$: $\\frac{dz}{dt} = \\frac{15 \\cdot 1 + 20 \\cdot 2}{25} = 2.2$ m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          15,
+          1
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          20,
+          2
+         ]
+        }
+       ]
+      },
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Speeds in different directions do not simply add."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        5
+       ]
+      },
+      "why": "That is the longest side of a triangle with the legs 1 and 2. The rates are linked by the differentiated equation."
+     },
+     {
+      "value": 55,
+      "why": "You forgot to divide by the distance $z = 25$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-related-rates-3",
+   "unit": "derivative-applications",
+   "topic": "related-rates",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The person looks up at the elevator at the angle $\\theta$ with $\\tan\\theta = \\frac{y}{x}$. How fast does $\\theta$ change at that instant, in radians per second? Give three decimals.",
+   "stimulus": "related-rates-s1",
+   "why": {
+    "correct": "$\\sec^2\\theta\\frac{d\\theta}{dt} = \\frac{y'x - yx'}{x^2} = \\frac{30 - 20}{225}$. Here $\\sec^2\\theta = \\frac{z^2}{x^2} = \\frac{625}{225}$, so $\\frac{d\\theta}{dt} = \\frac{10}{625} = 0.016$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          15
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          20,
+          1
+         ]
+        }
+       ]
+      },
+      625
+     ]
+    },
+    "prob": false,
+    "tol": 0.0005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10,
+        225
+       ]
+      },
+      "why": "Divide by $\\sec^2\\theta = \\frac{625}{225}$ as well."
+     },
+     {
+      "value": 0.08,
+      "why": "The quotient rule has a minus sign: $30 - 20$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-related-rates-4",
+   "unit": "derivative-applications",
+   "topic": "related-rates",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose the person stands still instead. What happens to the rate of the distance at this instant?",
+   "stimulus": "related-rates-s1",
+   "options": [
+    "It becomes 2 m/s, the speed of the elevator",
+    "It stays 2.2 m/s",
+    "It becomes 0",
+    "It drops to 1.6 m/s"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Put $\\frac{dx}{dt} = 0$ into the same equation.",
+    "options": [
+     "The elevator moves up, not straight away from the person.",
+     "The term $15 \\cdot 1$ disappears when $\\frac{dx}{dt} = 0$.",
+     "The elevator still moves, and the distance grows with it.",
+     "Right: $\\frac{20 \\cdot 2}{25} = 1.6$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-related-rates-5",
+   "unit": "derivative-applications",
+   "topic": "related-rates",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the volume of the water as a function of $h$ alone.",
+   "stimulus": "related-rates-s2",
+   "why": {
+    "correct": "Similar triangles: $\\frac{w}{h} = \\frac{0.8}{0.6} = \\frac{4}{3}$, so $w = \\frac{4}{3}h$. The volume is $3 \\cdot \\frac{1}{2}wh = \\frac{3}{2} \\cdot \\frac{4}{3}h^2 = 2h^2$."
+   },
+   "expr": {
+    "answer": "2h^2",
+    "lhs": "V =",
+    "vars": [
+     "h"
+    ],
+    "domain": [
+     0.05,
+     0.6
+    ],
+    "mistakes": [
+     {
+      "expr": "4h^2",
+      "why": "The area of a triangle has a factor $\\frac{1}{2}$."
+     },
+     {
+      "expr": "1.2h",
+      "why": "The water surface gets wider as it rises. $w$ is not 0.8 all the time."
+     },
+     {
+      "expr": "9h^2/8",
+      "why": "The ratio is $\\frac{w}{h} = \\frac{0.8}{0.6}$, not the other way round."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-related-rates-6",
+   "unit": "derivative-applications",
+   "topic": "related-rates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast does the water level rise when the water is 0.3 m deep? Answer in meters per minute.",
+   "stimulus": "related-rates-s2",
+   "why": {
+    "correct": "$\\frac{dV}{dt} = 4h\\frac{dh}{dt}$, so $0.06 = 1.2\\frac{dh}{dt}$ and $\\frac{dh}{dt} = 0.05$ m per minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.06,
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        0.3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/min",
+    "askUnit": false,
+    "tol": 0.0005,
+    "mistakes": [
+     {
+      "value": 0.072,
+      "why": "Divide 0.06 by 1.2. Do not multiply."
+     },
+     {
+      "value": 0.3333333,
+      "why": "You divided the inflow by the volume. Differentiate $2h^2$ with respect to time and solve."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-related-rates-7",
+   "unit": "derivative-applications",
+   "topic": "related-rates",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The water runs in at a steady rate. How does the level rise?",
+   "stimulus": "related-rates-s2",
+   "options": [
+    "Slower and slower",
+    "Faster and faster",
+    "At a steady rate too",
+    "Steadily, then faster near the top"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The rate of the level is the inflow divided by the area of the water surface.",
+    "options": [
+     "Right: $\\frac{dh}{dt} = \\frac{0.015}{h}$ shrinks as $h$ grows.",
+     "The surface gets wider, so the same water makes a thinner layer.",
+     "That happens in a tank with upright walls.",
+     "The formula has $h$ in the bottom throughout."
+    ]
+   }
+  },
+  {
+   "id": "ccl-related-rates-8",
+   "unit": "derivative-applications",
+   "topic": "related-rates",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The trough also leaks. At a depth of 0.4 m the level rises at just 0.02 m per minute. How much water leaks out, in m³ per minute?",
+   "stimulus": "related-rates-s2",
+   "why": {
+    "correct": "$\\frac{dV}{dt} = 4 \\cdot 0.4 \\cdot 0.02 = 0.032$. This is the inflow minus the leak, so the leak is $0.06 - 0.032 = 0.028$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0.06,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          0.4
+         ]
+        },
+        0.02
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.0005,
+    "mistakes": [
+     {
+      "value": 0.032,
+      "why": "That is the net gain. Subtract it from the inflow."
+     },
+     {
+      "value": 0.092,
+      "why": "The leak takes water away, so the net gain is smaller than the inflow."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-related-rates-9",
+   "unit": "derivative-applications",
+   "topic": "related-rates",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In a related rates problem, when do you put in the numbers of the given instant?",
+   "options": [
+    "Before you write the equation",
+    "Right after you write the equation",
+    "After you have differentiated",
+    "After you have solved for each letter"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Lengths that stay fixed may be numbers from the start. Changing ones may not.",
+    "options": [
+     "Then changing quantities look like constants.",
+     "A number has the derivative 0, and its rate would be lost.",
+     "Right: the equation holds at all times, the numbers at one instant.",
+     "You do not need to solve for each letter."
+    ]
+   }
+  },
+  {
+   "id": "ccl-related-rates-10",
+   "unit": "derivative-applications",
+   "topic": "related-rates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A baker rolls a round piece of dough. Its volume stays the same. When the radius is 15 cm it grows at 0.5 cm/s, and the dough is 1.2 cm thick. How fast does the thickness change, in cm/s?",
+   "why": {
+    "correct": "$\\pi r^2 h$ is constant, so $2rh\\frac{dr}{dt} + r^2\\frac{dh}{dt} = 0$ and $\\frac{dh}{dt} = -\\frac{2h}{r} \\cdot \\frac{dr}{dt} = -\\frac{2.4}{15} \\cdot 0.5 = -0.08$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            1.2
+           ]
+          },
+          0.5
+         ]
+        },
+        15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm/s",
+    "askUnit": false,
+    "tol": 0.0005,
+    "mistakes": [
+     {
+      "value": 0.08,
+      "why": "The dough gets thinner, so the rate is negative."
+     },
+     {
+      "value": -0.04,
+      "why": "The derivative of $r^2$ is $2r\\frac{dr}{dt}$. The 2 is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-related-rates-11",
+   "unit": "derivative-applications",
+   "topic": "related-rates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A cube of ice melts evenly, and each edge shrinks by 0.2 cm per hour. How fast does the volume change when an edge is 5 cm long, in cm³ per hour?",
+   "why": {
+    "correct": "$V = s^3$ gives $\\frac{dV}{dt} = 3s^2\\frac{ds}{dt} = 3 \\cdot 25 \\cdot (-0.2) = -15$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        25
+       ]
+      },
+      -0.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "The ice melts, so the volume falls. The rate is negative."
+     },
+     {
+      "value": -5,
+      "why": "The derivative of $s^3$ is $3s^2\\frac{ds}{dt}$. The 3 is missing."
+     },
+     {
+      "value": -0.008,
+      "why": "You cubed the rate. Differentiate the equation for the volume first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-related-rates-12",
+   "unit": "derivative-applications",
+   "topic": "related-rates",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "At a fixed temperature the pressure and the volume of a gas satisfy $PV = 6000$ (kilopascals times liters). The volume is 60 L and is pressed together at 3 L per minute. How fast does the pressure rise, in kilopascals per minute?",
+   "why": {
+    "correct": "$P = \\frac{6000}{60} = 100$. From $\\frac{dP}{dt}V + P\\frac{dV}{dt} = 0$: $60\\frac{dP}{dt} = 100 \\cdot 3$, so $\\frac{dP}{dt} = 5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        3
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": -5,
+      "why": "The volume falls, so $\\frac{dV}{dt} = -3$, and the pressure rises."
+     },
+     {
+      "value": 0.05,
+      "why": "The pressure at this instant, 100 kilopascals, has to be a factor."
+     },
+     {
+      "value": 2000,
+      "why": "You divided 6000 by the rate. Use the product rule on $PV$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-related-rates-13",
+   "unit": "derivative-applications",
+   "topic": "related-rates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A camera stands 40 m from a straight running track and turns to follow a runner. The runner moves at 8 m/s and is 30 m past the point closest to the camera. How fast does the camera turn, in radians per second? Give three decimals.",
+   "why": {
+    "correct": "$\\tan\\theta = \\frac{x}{40}$ gives $\\sec^2\\theta\\frac{d\\theta}{dt} = \\frac{1}{40}\\frac{dx}{dt}$. The distance to the runner is 50 m, so $\\sec^2\\theta = \\frac{2500}{1600}$ and $\\frac{d\\theta}{dt} = \\frac{8}{40} \\cdot \\frac{1600}{2500} = 0.128$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        8,
+        40
+       ]
+      },
+      2500
+     ]
+    },
+    "prob": false,
+    "tol": 0.0006,
+    "mistakes": [
+     {
+      "value": 0.2,
+      "why": "That is the rate at the closest point. Here you also divide by $\\sec^2\\theta$."
+     },
+     {
+      "value": 0.16,
+      "why": "$\\sec\\theta$ is squared. It is $\\frac{50}{40}$, so its square is $\\frac{2500}{1600}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-related-rates-14",
+   "unit": "derivative-applications",
+   "topic": "related-rates",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cylinder has $V = \\pi r^2h$, and both $r$ and $h$ change. Write $\\frac{dV}{dt}$ with $a$ for $\\frac{dr}{dt}$ and $b$ for $\\frac{dh}{dt}$.",
+   "why": {
+    "correct": "Product rule, with the chain rule for $r^2$: $\\pi\\left(2rh\\frac{dr}{dt} + r^2\\frac{dh}{dt}\\right)$."
+   },
+   "expr": {
+    "answer": "pi*(2*r*h*a+r^2*b)",
+    "lhs": "\\frac{dV}{dt} =",
+    "vars": [
+     "r",
+     "h",
+     "a",
+     "b"
+    ],
+    "domain": {
+     "r": [
+      1,
+      3
+     ],
+     "h": [
+      1,
+      3
+     ],
+     "a": [
+      -1,
+      1
+     ],
+     "b": [
+      -1,
+      1
+     ]
+    },
+    "mistakes": [
+     {
+      "expr": "pi*2*r*a*b",
+      "why": "A product of rates does not come out of the product rule. Each factor takes its turn."
+     },
+     {
+      "expr": "pi*2*r*h*a",
+      "why": "That holds if $h$ is fixed. Here $h$ changes too."
+     },
+     {
+      "expr": "pi*(2*r*h+r^2)",
+      "why": "Each term needs the rate of the quantity that you differentiated."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-related-rates-15",
+   "unit": "derivative-applications",
+   "topic": "related-rates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student solves the elevator problem like this: \"At the instant $z = 25$, so $x^2 + y^2 = 625$, and $2x\\frac{dx}{dt} + 2y\\frac{dy}{dt} = 0$.\" What went wrong?",
+   "options": [
+    "The term $2z$ should be on the left side",
+    "A quantity that changes was replaced by its value now",
+    "The theorem of Pythagoras does not hold for moving things",
+    "The factors 2 should have been canceled first"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The two terms on the left are both positive here, so their sum cannot be 0. That is a warning sign.",
+    "options": [
+     "The side does not matter. The term is missing altogether.",
+     "Right: with $z$ fixed at 25 its rate becomes 0, although $z$ is growing.",
+     "It holds at each instant, since the angle stays a right angle.",
+     "Canceling a common factor is optional."
+    ]
+   }
+  },
+  {
+   "id": "ccl-related-rates-16",
+   "unit": "derivative-applications",
+   "topic": "related-rates",
+   "type": "specific",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A lamp hangs 6 m above a path. A person 1.8 m tall walks away from the point below it at 1.4 m/s. How fast does the shadow grow?",
+   "why": {
+    "correct": "The relation is linear, so the rate is the same at each distance."
+   },
+   "specific": {
+    "frame": "Let $x$ be the distance walked and $s$ the length of the shadow. Similar triangles give {a}. Solved for $s$ this is {b}. So the shadow grows at {c}.",
+    "slots": {
+     "a": {
+      "label": "Similar triangles",
+      "options": [
+       "$\\frac{6}{x + s} = \\frac{1.8}{s}$",
+       "$\\frac{6}{x} = \\frac{1.8}{s}$",
+       "$\\frac{6}{s} = \\frac{1.8}{x + s}$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The large triangle reaches from the lamp to the tip of the shadow, so its base is $x + s$.",
+       "2": "Match the lamp with the long base and the person with the short one."
+      }
+     },
+     "b": {
+      "label": "The shadow",
+      "options": [
+       "$s = \\frac{3}{7}x$",
+       "$s = \\frac{3}{10}x$",
+       "$s = \\frac{7}{3}x$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Clear the fractions: $6s = 1.8x + 1.8s$. Bring $1.8s$ to the left.",
+       "2": "$4.2s = 1.8x$, so divide 1.8 by 4.2."
+      }
+     },
+     "c": {
+      "label": "The rate",
+      "options": [
+       "0.6 m/s",
+       "2 m/s",
+       "1.4 m/s"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is how fast the tip of the shadow moves along the path: 1.4 plus the growth of the shadow.",
+       "2": "That is the speed of the person."
+      }
+     }
+    },
+    "model": "$6s = 1.8(x + s)$ gives $s = \\frac{3}{7}x$, and $\\frac{ds}{dt} = \\frac{3}{7} \\cdot 1.4 = 0.6$ m/s."
+   }
+  },
+  {
+   "id": "ccl-related-rates-17",
+   "unit": "derivative-applications",
+   "topic": "related-rates",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Air is pumped into a round balloon at a steady rate, so $\\frac{dV}{dt}$ is constant. $V = \\frac{4}{3}\\pi r^3$. What is true? Select all that apply.",
+   "options": [
+    "The radius grows, but more and more slowly",
+    "The radius grows at a steady rate",
+    "When the radius doubles, $\\frac{dr}{dt}$ drops to half",
+    "When the radius doubles, $\\frac{dr}{dt}$ drops to a quarter",
+    "$\\frac{dr}{dt}$ is the cube root of $\\frac{dV}{dt}$"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The new air forms a thin layer on the surface. Its thickness is the added volume divided by the area.",
+    "options": [
+     "Right: $\\frac{dr}{dt} = \\frac{1}{4\\pi r^2} \\cdot \\frac{dV}{dt}$, and $r$ is in the bottom.",
+     "The same amount of air is spread over a larger and larger surface.",
+     "The radius is squared in the bottom, so the rate drops to a quarter.",
+     "Right: $4\\pi(2r)^2 = 4 \\cdot 4\\pi r^2$.",
+     "Rates are linked by the differentiated equation, not by the first one."
+    ]
+   }
+  }
+ ]
+}

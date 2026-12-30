@@ -1,0 +1,59 @@
+<p>Blow up a balloon and several things grow at once: its radius, its surface, its volume. They do not grow at the same rate, but they are not independent either. The shape ties them together. If you know one rate, the others follow. Problems of this kind are called <b>related rates</b>.</p>
+
+<h2>Differentiate with respect to time</h2>
+<p>Think of each changing quantity as a function of the time $t$. An equation that links them holds at each moment, so you can differentiate both sides with respect to $t$. This is implicit differentiation again, with $t$ in the background. Every letter that changes brings its own rate as a factor:</p>
+<p>$$V = s^3 \quad \Rightarrow \quad \frac{dV}{dt} = 3s^2\frac{ds}{dt}$$</p>
+<p>The first equation is the <b>constraint equation</b>. It links the quantities. The second links their rates. To use it, you need the size $s$ at the moment in question. An ice cube whose edges shrink steadily loses water quickly while it is large and slowly when it is small.</p>
+
+<h2>A plan that works</h2>
+<ol>
+<li><b>Draw</b> the situation at a typical moment. Give letters to everything that changes. Write numbers on fixed lengths.</li>
+<li><b>List</b> the rates you know, with signs, and the rate you want.</li>
+<li><b>Relate</b> the letters in one equation that holds at all times. Geometry helps: Pythagoras, areas, volumes, trig, similar triangles.</li>
+<li><b>Differentiate</b> both sides with respect to $t$.</li>
+<li><b>Substitute</b> the values of the instant, and solve. You may first need the constraint equation to find a missing length.</li>
+<li><b>Answer</b> in a sentence with units, and ask if the sign makes sense.</li>
+</ol>
+<figure id="fig-elevator" data-fig="related-rates-elevator"><figcaption>All three sides of this triangle change, so all three get a letter. The right angle is what stays the same.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: reeling in.</b> The tip of a fishing rod is 3 m above the water. A float on the surface is pulled in as the line is wound up at 0.5 m/s. How fast does the float move when 5 m of straight line are still out?</p>
+<p><b>1. Letters:</b> $z$ is the length of the line and $x$ the distance along the water from the point below the tip to the float. The 3 m stay fixed.</p>
+<p><b>2. Rates:</b> $\frac{dz}{dt} = -0.5$, since the line gets shorter. We want $\frac{dx}{dt}$.</p>
+<p><b>3. Relate:</b> $x^2 + 9 = z^2$.</p>
+<p><b>4. Differentiate:</b> $2x\frac{dx}{dt} = 2z\frac{dz}{dt}$. The 9 is a constant and drops out.</p>
+<p><b>5. Substitute:</b> at $z = 5$ we have $x = \sqrt{25 - 9} = 4$. So $4\frac{dx}{dt} = 5 \cdot (-0.5)$, which gives $\frac{dx}{dt} = -0.625$.</p>
+<p><b>6. Answer:</b> the float comes closer at about 0.63 m/s. That is faster than the line is wound up, and it gets faster still as the float approaches.</p>
+</div>
+
+<h2>One letter too many</h2>
+<p>For water in a cone the volume is $V = \frac{1}{3}\pi r^2h$. If you know nothing about $\frac{dr}{dt}$, you have one letter too many. Look for a second relation that lets you replace it. In tanks and shadows this relation usually comes from <b>similar triangles</b>: triangles with the same angles have sides in the same ratio.</p>
+<div class="worked">
+<p><b>Worked problem: a paper cone.</b> A paper cup is a cone with its tip down, 10 cm deep, with a radius of 4 cm at the top. Water runs in at 25 cm³ per second. How fast does the level rise when the water is 5 cm deep?</p>
+<p><b>1. Relate:</b> the water is a smaller cone with the same angles, so $\frac{r}{h} = \frac{4}{10}$ and $r = 0.4h$.</p>
+<p><b>2. One letter:</b> $V = \frac{1}{3}\pi(0.4h)^2h = \frac{0.16\pi}{3}h^3$.</p>
+<p><b>3. Differentiate:</b> $\frac{dV}{dt} = 0.16\pi h^2\frac{dh}{dt}$.</p>
+<p><b>4. Substitute:</b> $25 = 0.16\pi \cdot 25 \cdot \frac{dh}{dt}$, so $\frac{dh}{dt} = \frac{1}{0.16\pi} \approx 1.99$ cm per second.</p>
+<p><b>5. Check:</b> the surface has the area $\pi \cdot 2^2 \approx 12.6$ cm², and $\frac{25}{12.6} \approx 1.99$. Inflow divided by surface: it fits.</p>
+</div>
+<figure id="fig-trough" data-fig="related-rates-trough"><figcaption>Here too the water has the shape of the whole end piece, just smaller, so $\frac{w}{h} = \frac{0.8}{0.6}$.</figcaption></figure>
+
+<h2>Which equation?</h2>
+<table class="compare">
+<thead><tr><th>Situation</th><th>Usual link</th><th>After differentiating</th></tr></thead>
+<tbody>
+<tr><th>Distances at a right angle</th><td>$x^2 + y^2 = z^2$</td><td>$x\frac{dx}{dt} + y\frac{dy}{dt} = z\frac{dz}{dt}$</td></tr>
+<tr><th>An angle of view</th><td>$\tan\theta = \frac{y}{x}$</td><td>$\sec^2\theta\frac{d\theta}{dt} = \ldots$ by the quotient rule</td></tr>
+<tr><th>A sphere</th><td>$V = \frac{4}{3}\pi r^3$</td><td>$\frac{dV}{dt} = 4\pi r^2\frac{dr}{dt}$</td></tr>
+<tr><th>A fixed product</th><td>$PV = k$</td><td>$\frac{dP}{dt}V + P\frac{dV}{dt} = 0$</td></tr>
+</tbody>
+</table>
+<p>Look at the sphere. The factor $4\pi r^2$ is the surface area. New volume is laid on as a thin skin, so its size is "surface times thickness". Checks like this one catch many mistakes.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Putting numbers in too early.</b> If a length changes, keep its letter until you have differentiated.</li>
+<li><b>Losing a minus sign.</b> Shrinking, draining, coming closer: these rates are negative.</li>
+<li><b>Forgetting the rate factor.</b> The derivative of $r^2$ with respect to $t$ is $2r\frac{dr}{dt}$.</li>
+<li><b>Using degrees.</b> Rates of angles come out in radians per unit of time.</li>
+<li><b>Mixing units.</b> Liters and cubic meters, minutes and seconds: convert before you start.</li>
+</ul>

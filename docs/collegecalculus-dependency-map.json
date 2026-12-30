@@ -804,7 +804,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "related rates explained"
   },
@@ -866,7 +869,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5,
+    6
    ],
    "searchPhrase": "rolle's theorem and the mean value theorem explained"
   },
@@ -3552,6 +3558,34 @@
    ]
   },
   {
+   "id": "related-rates",
+   "term": "related rates",
+   "aliases": [
+    "related rate"
+   ],
+   "taughtIn": "related-rates",
+   "dependsOn": [
+    "implicit-differentiation",
+    "chain-rule"
+   ]
+  },
+  {
+   "id": "constraint-equation",
+   "term": "constraint equation",
+   "aliases": [],
+   "taughtIn": "related-rates",
+   "dependsOn": [
+    "related-rates"
+   ]
+  },
+  {
+   "id": "similar-triangles",
+   "term": "similar triangles",
+   "aliases": [],
+   "taughtIn": "related-rates",
+   "dependsOn": []
+  },
+  {
    "id": "absolute-maximum",
    "term": "absolute maximum",
    "aliases": [
@@ -3624,6 +3658,46 @@
    "dependsOn": [
     "extreme-value-theorem",
     "critical-number"
+   ]
+  },
+  {
+   "id": "rolles-theorem",
+   "term": "Rolle's theorem",
+   "aliases": [],
+   "taughtIn": "mean-value-theorem",
+   "dependsOn": [
+    "extreme-value-theorem",
+    "fermats-theorem"
+   ]
+  },
+  {
+   "id": "mean-value-theorem",
+   "term": "mean value theorem",
+   "aliases": [
+    "MVT"
+   ],
+   "taughtIn": "mean-value-theorem",
+   "dependsOn": [
+    "rolles-theorem",
+    "average-rate-of-change"
+   ]
+  },
+  {
+   "id": "zero-derivative-theorem",
+   "term": "zero derivative theorem",
+   "aliases": [],
+   "taughtIn": "mean-value-theorem",
+   "dependsOn": [
+    "mean-value-theorem"
+   ]
+  },
+  {
+   "id": "constant-difference",
+   "term": "functions with the same derivative",
+   "aliases": [],
+   "taughtIn": "mean-value-theorem",
+   "dependsOn": [
+    "zero-derivative-theorem"
    ]
   }
  ],

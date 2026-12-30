@@ -1,0 +1,71 @@
+{
+ "topic": "related-rates",
+ "hook": "A person walks away from a building while a glass elevator climbs. How fast does the distance between them grow? Neither 1 nor 2 nor 3 meters per second is right. The two motions are tied together by a triangle, and the triangle gives the answer.",
+ "prereq": [
+  {
+   "q": "$y$ is a function of $t$. What is $\\frac{d}{dt}\\left(y^2\\right)$?",
+   "options": [
+    "$2y\\frac{dy}{dt}$",
+    "$2y$",
+    "$\\left(\\frac{dy}{dt}\\right)^2$"
+   ],
+   "correct": 0,
+   "why": "The chain rule brings the rate of the inside.",
+   "review": "implicit-differentiation"
+  },
+  {
+   "q": "A water level falls by 3 cm per hour. What is $\\frac{dh}{dt}$?",
+   "options": [
+    "$-3$ cm/h",
+    "$3$ cm/h",
+    "$-\\frac{1}{3}$ cm/h"
+   ],
+   "correct": 0,
+   "why": "A quantity that falls has a negative rate.",
+   "review": "rates-of-change"
+  }
+ ],
+ "figure": {
+  "figure": "related-rates-elevator",
+  "caption": "$x$, $y$ and $z$ all change, but $x^2 + y^2 = z^2$ holds at each moment."
+ },
+ "chain": [
+  {
+   "cause": "Quantities are tied by an equation",
+   "effect": "the equation holds at each moment"
+  },
+  {
+   "cause": "Differentiate it with respect to time",
+   "effect": "you get an equation for the rates"
+  },
+  {
+   "cause": "Put in the values of one instant",
+   "effect": "one unknown rate is left"
+  },
+  {
+   "cause": "Solve for it",
+   "effect": "you have the rate at that instant"
+  }
+ ],
+ "ideas": [
+  "Draw, list the rates, relate, differentiate, substitute, answer. In this order.",
+  "Every letter that changes brings its rate: $\\frac{d}{dt}\\left(r^2\\right) = 2r\\frac{dr}{dt}$.",
+  "Too many letters? Similar triangles often remove one.",
+  "A shrinking quantity has a negative rate."
+ ],
+ "misconception": {
+  "wrong": "Put in all the numbers first, because that makes the equation simpler.",
+  "right": "Then the changing quantities turn into constants and their rates vanish. Differentiate first. After that, put in the numbers of the instant."
+ },
+ "check": [
+  "ccl-related-rates-9",
+  "ccl-related-rates-11",
+  "ccl-related-rates-1",
+  "ccl-related-rates-2",
+  "ccl-related-rates-3",
+  "ccl-related-rates-5",
+  "ccl-related-rates-6",
+  "ccl-related-rates-15"
+ ],
+ "summary": "Related rates problems are implicit differentiation with respect to time. Find an equation that holds during the whole process, differentiate it, and put in the values of the instant after that. Use similar triangles to get rid of an extra letter, and give rates a sign and a unit."
+}
