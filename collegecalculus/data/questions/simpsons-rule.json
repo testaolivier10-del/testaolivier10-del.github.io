@@ -1,0 +1,713 @@
+{
+ "stimuli": {
+  "simpsons-rule-s1": {
+   "kind": "quantitative",
+   "title": "One lap in a kart",
+   "text": "A kart starts a flying lap. Its logger saves the speed every 6 seconds. The lap takes 36 seconds.",
+   "invented": true,
+   "table": {
+    "caption": "One lap in a kart (invented data for practice)",
+    "cols": [
+     "Time (s)",
+     "0",
+     "6",
+     "12",
+     "18",
+     "24",
+     "30",
+     "36"
+    ],
+    "rows": [
+     [
+      "Speed (m/s)",
+      "12",
+      "18",
+      "22",
+      "14",
+      "20",
+      "24",
+      "12"
+     ]
+    ]
+   }
+  },
+  "simpsons-rule-s2": {
+   "kind": "visual",
+   "title": "A parabola in place of a curve",
+   "text": "The picture shows $y = \\frac{6}{x + 1}$ and the parabola through its points at $x = 0$, 1 and 2.",
+   "invented": true,
+   "figure": "simpsons-rule-one-parabola"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-simpsons-rule-1",
+   "unit": "numerical-improper",
+   "topic": "simpsons-rule",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Estimate the length of the lap in meters with Simpson's rule and all seven readings.",
+   "stimulus": "simpsons-rule-s1",
+   "why": {
+    "correct": "$\\frac{6}{3}\\big(12 + 4(18 + 14 + 24) + 2(22 + 20) + 12\\big) = 2(12 + 224 + 84 + 12) = 664$ meters."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "add",
+       "args": [
+        12,
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          56
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          42
+         ]
+        },
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "unit": "m",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 608,
+      "why": "The weights 4 and 2 are swapped. The readings at 6, 18 and 30 seconds get the 4."
+     },
+     {
+      "value": 660,
+      "why": "That is the trapezoidal estimate."
+     },
+     {
+      "value": 1992,
+      "why": "The factor in front is a third of the width: $\\frac{6}{3} = 2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-simpsons-rule-2",
+   "unit": "numerical-improper",
+   "topic": "simpsons-rule",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Use the estimate from Simpson's rule for the average speed on the lap, in meters per second. One decimal.",
+   "stimulus": "simpsons-rule-s1",
+   "why": {
+    "correct": "Distance over time: $\\frac{664}{36} \\approx 18.4$ meters per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      664,
+      36
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "unit": "m/s",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 17.43,
+      "why": "That is the plain average of the seven readings. The readings at the ends stand for less time."
+     },
+     {
+      "value": 110.7,
+      "why": "Divide by 36 seconds, not by the 6 seconds between readings."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-simpsons-rule-3",
+   "unit": "numerical-improper",
+   "topic": "simpsons-rule",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The logger of a second kart stops after 30 seconds, so there are only six readings. What is a sound way to use Simpson's rule?",
+   "stimulus": "simpsons-rule-s1",
+   "options": [
+    "Use the weights 1, 4, 2, 4, 2, 1 on the six readings",
+    "Add a seventh reading of 0 at the end",
+    "Leave out the reading at 12 seconds, so that an odd number is left",
+    "Use it on the first four strips and a trapezoid on the fifth"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "How many strips do six readings make?",
+    "options": [
+     "The parabolas need the strips in pairs, and five strips cannot be paired. This pattern fits no set of parabolas.",
+     "The kart was not standing. That would invent data.",
+     "Then the strips have different widths, and the rule needs equal ones.",
+     "Right: four strips make two pairs, and the last one is estimated by itself."
+    ]
+   }
+  },
+  {
+   "id": "ccl-simpsons-rule-4",
+   "unit": "numerical-improper",
+   "topic": "simpsons-rule",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The track is 672 meters long by the official map. What is the most likely reason for the gap to 664?",
+   "stimulus": "simpsons-rule-s1",
+   "options": [
+    "The rule was used with too many readings",
+    "Within 6 seconds the speed can rise and fall unseen",
+    "Simpson's rule gives values that are too small for a graph with several bends",
+    "The speed should be measured in kilometers per hour"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The rule knows seven moments out of 36 seconds.",
+    "options": [
+     "More readings would make the estimate better, not worse.",
+     "Right: a kart brakes and turns within a second or two.",
+     "It can be on either side.",
+     "The unit changes the numbers but not the distance."
+    ]
+   }
+  },
+  {
+   "id": "ccl-simpsons-rule-5",
+   "unit": "numerical-improper",
+   "topic": "simpsons-rule",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the equation of the parabola through $(0, 6)$, $(1, 3)$ and $(2, 2)$.",
+   "stimulus": "simpsons-rule-s2",
+   "why": {
+    "correct": "Write $y = Ax^2 + Bx + C$. At 0: $C = 6$. At 1: $A + B = -3$. At 2: $4A + 2B = -4$, so $2A + B = -2$. Therefore $A = 1$ and $B = -4$."
+   },
+   "expr": {
+    "answer": "x^2-4x+6",
+    "lhs": "y =",
+    "mistakes": [
+     {
+      "expr": "x^2+4x+6",
+      "why": "At $x = 1$ this gives 11. The points fall, so $B$ is negative."
+     },
+     {
+      "expr": "6-3x",
+      "why": "The line goes through the first two points, but at $x = 2$ it gives 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-simpsons-rule-6",
+   "unit": "numerical-improper",
+   "topic": "simpsons-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find Simpson's estimate $S_2$ for the area from 0 to 2. Two decimals.",
+   "stimulus": "simpsons-rule-s2",
+   "why": {
+    "correct": "$\\frac{1}{3}(6 + 4 \\cdot 3 + 2) = \\frac{20}{3} \\approx 6.67$. It is the exact area under the parabola."
+   },
+   "numeric": {
+    "from": {
+     "fn": "simpson",
+     "args": [
+      "6/(x+1)",
+      0,
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That is the trapezoidal estimate $T_2$."
+     },
+     {
+      "value": 20,
+      "why": "The factor $\\frac{h}{3} = \\frac{1}{3}$ is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-simpsons-rule-7",
+   "unit": "numerical-improper",
+   "topic": "simpsons-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how much is $S_2$ larger than the exact area? Three decimals.",
+   "stimulus": "simpsons-rule-s2",
+   "why": {
+    "correct": "The exact area is $6\\ln 3 \\approx 6.5917$. So the error is $6.6667 - 6.5917 \\approx 0.075$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "simpson",
+       "args": [
+        "6/(x+1)",
+        0,
+        2,
+        2
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        6,
+        {
+         "fn": "ln",
+         "args": [
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.0012,
+    "mistakes": [
+     {
+      "value": 0.408,
+      "why": "That is the error of the trapezoidal estimate, 7."
+     },
+     {
+      "value": -0.075,
+      "why": "The estimate is larger than the exact area, so the difference is positive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-simpsons-rule-8",
+   "unit": "numerical-improper",
+   "topic": "simpsons-rule",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One chord from $(0, 6)$ to $(2, 2)$ gives the estimate $T_1 = 8$, and one rectangle of height 3 gives $M_1 = 6$. How do you get $S_2$ from them?",
+   "stimulus": "simpsons-rule-s2",
+   "options": [
+    "$\\frac{2 \\cdot 6 + 8}{3}$, with double weight on $M_1$",
+    "$\\frac{6 + 8}{2}$, the plain average",
+    "$\\frac{6 + 2 \\cdot 8}{3}$, with twice the weight on the trapezoid",
+    "$8 - 6$, the difference of the two"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Which of the two is closer to the exact area, 6.59?",
+    "options": [
+     "Right: $\\frac{20}{3}$. The two errors have opposite signs and nearly cancel.",
+     "That is $T_2 = 7$. It ignores that the midpoint rule is off by only about half as much.",
+     "The trapezoid is the worse estimate, so it gets less weight.",
+     "The difference shows how uncertain you are, not the area."
+    ]
+   }
+  },
+  {
+   "id": "ccl-simpsons-rule-9",
+   "unit": "numerical-improper",
+   "topic": "simpsons-rule",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "For which numbers of strips can you use Simpson's rule on the whole interval? Select all that apply.",
+   "options": [
+    "5 strips",
+    "7 strips",
+    "10 strips",
+    "2 strips"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Each parabola covers two strips.",
+    "options": [
+     "One strip would be left without a partner.",
+     "Seven readings are fine, seven strips are not.",
+     "Right: five pairs.",
+     "Right: one pair, one parabola."
+    ]
+   }
+  },
+  {
+   "id": "ccl-simpsons-rule-10",
+   "unit": "numerical-improper",
+   "topic": "simpsons-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate $\\int_1^3 \\frac{e^x}{x}\\,dx$ with Simpson's rule and four strips. Two decimals.",
+   "why": {
+    "correct": "The heights at 1, 1.5, 2, 2.5 and 3 are 2.7183, 2.9878, 3.6945, 4.8730 and 6.6952. So $\\frac{0.5}{3}\\big(2.7183 + 4(2.9878 + 4.8730) + 2 \\cdot 3.6945 + 6.6952\\big) \\approx 8.04$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "simpson",
+     "args": [
+      "e^x/x",
+      1,
+      3,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 8.131,
+      "why": "That is the trapezoidal estimate."
+     },
+     {
+      "value": 24.12,
+      "why": "Divide the width by 3: the factor in front is $\\frac{0.5}{3}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-simpsons-rule-11",
+   "unit": "numerical-improper",
+   "topic": "simpsons-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate $\\int_0^2 \\sin(x^2)\\,dx$ with Simpson's rule and four strips, in radians. Two decimals.",
+   "why": {
+    "correct": "The heights are 0, 0.2474, 0.8415, 0.7781 and $-0.7568$. So $\\frac{0.5}{3}\\big(0 + 4(0.2474 + 0.7781) + 2 \\cdot 0.8415 - 0.7568\\big) \\approx 0.84$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "simpson",
+     "args": [
+      "sin(x^2)",
+      0,
+      2,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.008,
+    "mistakes": [
+     {
+      "value": 1.0903,
+      "why": "The last height, $\\sin 4$, is negative."
+     },
+     {
+      "value": 0.0465,
+      "why": "Your calculator is in degree mode."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-simpsons-rule-12",
+   "unit": "numerical-improper",
+   "topic": "simpsons-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For one integral $M_5 = 3.1$ and $T_5 = 3.7$. Find $S_{10}$.",
+   "why": {
+    "correct": "$S_{10} = \\frac{2M_5 + T_5}{3} = \\frac{6.2 + 3.7}{3} = 3.3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          3.1
+         ]
+        },
+        3.7
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3.4,
+      "why": "That is the plain average, which gives $T_{10}$."
+     },
+     {
+      "value": 3.5,
+      "why": "The weights are swapped. The midpoint rule counts twice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-simpsons-rule-13",
+   "unit": "numerical-improper",
+   "topic": "simpsons-rule",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cider barrel is 90 cm high inside. It is 60 cm across at the bottom and at the top, and 70 cm across in the middle. Estimate its volume in liters with one parabola for the area of the slice. (1 L is 1,000 cm³.)",
+   "why": {
+    "correct": "Slice areas: $\\pi \\cdot 30^2 \\approx 2827$ at the ends and $\\pi \\cdot 35^2 \\approx 3848$ in the middle. $V \\approx \\frac{90}{6}(2827 + 4 \\cdot 3848 + 2827) \\approx 315{,}700$ cm³, or about 316 liters."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        15,
+        {
+         "fn": "value",
+         "args": [
+          "2*pi*30^2+4*pi*35^2",
+          0
+         ]
+        }
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "unit": "L",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 1262.9,
+      "why": "You used the full widths 60 and 70 as radii. Take half of them."
+     },
+     {
+      "value": 300.4,
+      "why": "That is the average of the end area and the middle area. The middle counts four times."
+     },
+     {
+      "value": 631.5,
+      "why": "With one parabola there are two strips of 45 cm, so the factor is $\\frac{45}{3} = 15$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-simpsons-rule-14",
+   "unit": "numerical-improper",
+   "topic": "simpsons-rule",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Simpson's rule with two strips gives exactly 4 for $\\int_0^2 x^3\\,dx$, although the graph is no parabola. Why?",
+   "options": [
+    "Each graph looks like a parabola if you take strips as narrow as these",
+    "It is an accident of the limits 0 and 2",
+    "The parabola is too high on one half and equally too low on the other",
+    "The rule uses three points, and three points fix a cubic"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The parabola through $(0, 0)$, $(1, 1)$, $(2, 8)$ is $3x^2 - 2x$. Look at $x^3 - 3x^2 + 2x = x(x - 1)(x - 2)$.",
+    "options": [
+     "The strips are 1 wide here, and the graph clearly differs from the parabola.",
+     "It works for each cubic and each interval.",
+     "Right: the two errors are equal and cancel.",
+     "Three points fix a parabola. For a cubic you need four."
+    ]
+   }
+  },
+  {
+   "id": "ccl-simpsons-rule-15",
+   "unit": "numerical-improper",
+   "topic": "simpsons-rule",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two strips of width $h$ have the heights $p$, $q$ and $r$, from left to right. Write Simpson's estimate for the area.",
+   "why": {
+    "correct": "$\\frac{h}{3}(p + 4q + r)$. As a check: if all three heights are 1, the area must be $2h$, and $\\frac{h}{3} \\cdot 6 = 2h$."
+   },
+   "expr": {
+    "answer": "h(p+4q+r)/3",
+    "lhs": "S =",
+    "vars": [
+     "h",
+     "p",
+     "q",
+     "r"
+    ],
+    "domain": [
+     1,
+     5
+    ],
+    "mistakes": [
+     {
+      "expr": "h(p+2q+r)/2",
+      "why": "That is the trapezoidal rule with two strips."
+     },
+     {
+      "expr": "h(p+4q+r)/6",
+      "why": "The 6 belongs to the total width $2h$. With the strip width $h$ it is a 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-simpsons-rule-16",
+   "unit": "numerical-improper",
+   "topic": "simpsons-rule",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fill in Simpson's rule with six strips on an interval from 2 to 14.",
+   "why": {
+    "correct": "The inputs are 2, 4, 6, 8, 10, 12, 14. Heights in the middle of a pair get the 4."
+   },
+   "specific": {
+    "frame": "The strip width is ___. The factor in front of the bracket is ___. The heights in the bracket have the weights ___. The height at x = 6 gets the weight ___.",
+    "slots": {
+     "a": {
+      "label": "Strip width",
+      "options": [
+       "2",
+       "6"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the number of strips. The width is (14 − 2)/6."
+      }
+     },
+     "b": {
+      "label": "Factor",
+      "options": [
+       "2/3",
+       "1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The trapezoidal rule has half the width in front. Here it is a third of the width."
+      }
+     },
+     "c": {
+      "label": "Weights",
+      "options": [
+       "1, 4, 2, 4, 2, 4, 1",
+       "1, 2, 4, 2, 4, 2, 1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The heights next to the ends get the 4."
+      }
+     },
+     "d": {
+      "label": "Weight at 6",
+      "options": [
+       "2",
+       "4"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "x = 6 is the end of one parabola and the start of the next."
+      }
+     }
+    },
+    "model": "The strip width is 2. The factor in front of the bracket is 2/3. The heights in the bracket have the weights 1, 4, 2, 4, 2, 4, 1. The height at x = 6 gets the weight 2."
+   }
+  },
+  {
+   "id": "ccl-simpsons-rule-17",
+   "unit": "numerical-improper",
+   "topic": "simpsons-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For one integral $T_2 = 7.10$ and $T_4 = 6.80$. Find $S_4$.",
+   "why": {
+    "correct": "First find the midpoint estimate: $T_4 = \\frac{T_2 + M_2}{2}$, so $M_2 = 13.60 - 7.10 = 6.50$. Then $S_4 = \\frac{2M_2 + T_2}{3} = \\frac{13.00 + 7.10}{3} = 6.70$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          6.8
+         ]
+        },
+        7.1
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 6.95,
+      "why": "That is the average of the two. $S_4$ needs $M_2$, which you can get from $T_4$."
+     },
+     {
+      "value": 6.5,
+      "why": "That is $M_2$. Now mix it with $T_2$."
+     }
+    ]
+   }
+  }
+ ]
+}
