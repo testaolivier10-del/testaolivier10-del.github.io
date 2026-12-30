@@ -6,7 +6,7 @@
 
    runtime(slug?) loads the browser's pure tool code in a vm sandbox, the
    same files the tool page loads: collegecalculus/assets/ccl-expr.js
-   (CclExpr), ccl-math.js (CclTex), ccl-calc.js (CclCalc, every
+   (CclExpr), ccl-cas.js (CclCas, typed answers), ccl-math.js (CclTex), ccl-calc.js (CclCalc, every
    calculation recipe), ccl-grade.js (CclGrade), tools/ccl-tool-math.js
    (CclMath, the shared helpers) and tools/ccl-plot.js (CclPlot, its pure
    svg()) and tools/ccl-pedigree.js, then, given a slug, that tool's own model
@@ -30,7 +30,7 @@ export function runtime(slug) {
   if (slug) files.push(join(ROOT, 'collegecalculus', 'assets', 'tools', 'math', `${slug}.js`));
   for (const p of files) if (existsSync(p)) vm.runInContext(readFileSync(p, 'utf8'), ctx, { filename: p.slice(ROOT.length + 1) });
   const M = ctx.CclMath;
-  const out = { M, Expr: ctx.CclExpr, Tex: ctx.CclTex, Calc: ctx.CclCalc, Grade: ctx.CclGrade, Plot: ctx.CclPlot, Pedigree: ctx.CclPedigree, model: slug && M ? M[M.camel(slug)] : undefined };
+  const out = { M, Expr: ctx.CclExpr, Cas: ctx.CclCas, Tex: ctx.CclTex, Calc: ctx.CclCalc, Grade: ctx.CclGrade, Plot: ctx.CclPlot, Pedigree: ctx.CclPedigree, model: slug && M ? M[M.camel(slug)] : undefined };
   cache.set(key, out);
   return out;
 }

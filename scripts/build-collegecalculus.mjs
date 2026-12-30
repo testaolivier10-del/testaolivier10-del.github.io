@@ -782,7 +782,9 @@ ${tail({ depth, section: 'exams', extra: ['ccl-expr.js', 'ccl-cas.js', 'ccl-math
     // Shared helpers, then this tool's own model (CclMath.<camelSlug>),
     // then the framework and the tool (docs/collegecalculus-architecture.md, Tools).
     const lib = f => existsSync(join(ROOT, 'collegecalculus', 'assets', f)) ? [f] : [];
-    const extra = ['ccl-questions.js', ...lib('tools/ccl-tool-math.js'), ...lib(`tools/math/${t.slug}.js`), 'tools/ccl-tools.js', ...lib('tools/ccl-plot.js'), ...(scriptOk ? [`tools/${t.slug}.js`] : [])];
+    // libs in pages.json: files several tools share (ccl-quiz, ccl-solid), each assets/tools/<lib>.js with an optional .css.
+    const libs = t.libs || [];
+    const extra = ['ccl-questions.js', ...lib('tools/ccl-tool-math.js'), ...lib(`tools/math/${t.slug}.js`), 'tools/ccl-tools.js', ...lib('tools/ccl-plot.js'), ...libs.map(l => `tools/${l}.js`), ...(scriptOk ? [`tools/${t.slug}.js`] : [])];
     const body = `
 ${bodyOpen(` data-app="tool-${t.slug}"`)}
 ${toolBand({ key: 'collegecalculus', up: '../../', slug: t.slug, title: t.name, hand: esc(t.lede || t.tag || t.blurb), lede: esc(t.desc), backHref: '../tools.html',
@@ -795,7 +797,7 @@ ${toolBand({ key: 'collegecalculus', up: '../../', slug: t.slug, title: t.name, 
     : `<p class="ccl-soon">This tool arrives with its chapter. Meanwhile, read the <a href="../learn.html">free notes</a>.</p>`}</div>
 </main>
 ${footer(depth, `tool:${t.slug}`)}
-<link rel="stylesheet" href="${depth}assets/tools/ccl-tools.css">${existsSync(join(ROOT, 'collegecalculus', 'assets', 'tools', `${t.slug}.css`)) ? `\n<link rel="stylesheet" href="${depth}assets/tools/${t.slug}.css">` : ''}${t.studio ? `\n<link rel="stylesheet" href="${depth}../assets/course/tool-studio.css">` : ''}${t.kit2 ? `\n<link rel="stylesheet" href="${depth}../assets/course/tool-kit2.css">\n<link rel="stylesheet" href="${depth}../assets/course/scene-fx.css">` : ''}
+<link rel="stylesheet" href="${depth}assets/tools/ccl-tools.css">${libs.filter(l => lib(`tools/${l}.css`).length).map(l => `\n<link rel="stylesheet" href="${depth}assets/tools/${l}.css">`).join('')}${existsSync(join(ROOT, 'collegecalculus', 'assets', 'tools', `${t.slug}.css`)) ? `\n<link rel="stylesheet" href="${depth}assets/tools/${t.slug}.css">` : ''}${t.studio ? `\n<link rel="stylesheet" href="${depth}../assets/course/tool-studio.css">` : ''}${t.kit2 ? `\n<link rel="stylesheet" href="${depth}../assets/course/tool-kit2.css">\n<link rel="stylesheet" href="${depth}../assets/course/scene-fx.css">` : ''}
 ${tail({ depth, section: 'tools', extra, premium: true, site: t.studio ? ['course/tool-studio.js', ...(t.kit2 ? ['course/tool-kit2.js', 'course/scene-fx.js'] : [])] : [] })}
 </body>
 </html>

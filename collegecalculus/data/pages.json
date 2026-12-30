@@ -1,5 +1,5 @@
 {
- "about": "The app pages of collegecalculus/. scripts/build-collegecalculus.mjs writes each page's shell from this file; the page's behavior is its script in collegecalculus/assets/<script>, mounted into #app. premium names the Premium feature. tools[] is empty until the course has tools: a tool with \"premium\": \"tools\" is Premium, one without is free (docs/college-courses-4.md).",
+ "about": "The app pages of collegecalculus/. scripts/build-collegecalculus.mjs writes each page's shell from this file; the page's behavior is its script in collegecalculus/assets/<script>, mounted into #app. premium names the Premium feature. tools[]: a tool with \"premium\": \"tools\" is Premium, one without is free (docs/college-courses-4.md). libs names files several tools share (assets/tools/<lib>.js, .css).",
  "apps": [
   {
    "slug": "practice",
@@ -83,5 +83,21 @@
    "css": "pages/pages.css"
   }
  ],
- "tools": []
+ "tools": [
+  {
+   "slug": "epsilon-delta-lab",
+   "kind": "simulator",
+   "name": "Epsilon-Delta Lab",
+   "title": "Epsilon-Delta Lab",
+   "topic": "epsilon-delta",
+   "blurb": "Someone names the error. You answer with a gate that keeps the curve inside.",
+   "lede": "Someone names the error. You answer with a gate that keeps the curve inside.",
+   "desc": "See the epsilon-delta definition of a limit: take an allowed error, open a gate around a, and see exactly where the curve breaks the promise. Then solve problems.",
+   "studio": true,
+   "kit2": true,
+   "libs": [
+    "ccl-quiz"
+   ]
+  }
+ ]
 }

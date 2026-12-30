@@ -1,6 +1,22 @@
 # Tools plan: Calculus (`collegecalculus`, prefix `ccl`)
 
-Planned 2026-12-30. Eight picks in build order; the first is free, the rest Premium. Nothing is built yet.
+Planned 2026-12-30. Eight picks in build order; the first is free, the rest Premium.
+
+## Status (builder and reviewer write one line per tool)
+| Tool | State | Brief |
+|---|---|---|
+| `epsilon-delta-lab` | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-epsilon-delta-lab-brief.md` |
+
+## For the next builder on this course (first builder's notes, 2026-12-30)
+- The forked adapter `CclTools` works as it is: `T.mount`, `T.studioOf`, `T.record`, model `CclMath.<camelSlug>`. `CclCas` (typed answers) and `CclTex` are on every tool page. Fixed: the checks' `runtime(slug)` now
+  returns `Cas`; `scripts/preview-collegecalculus.sh` built nothing because the course has no path yet, and its default chapter was from Genetics. It prints that build-paths stopped at another
+  unpublished course: harmless, the tool, notes and lesson pages are built.
+- **Shared files are listed per tool** in `pages.json`: `"libs": ["ccl-quiz"]` loads `assets/tools/ccl-quiz.js` and `.css` before the tool's script.
+- **`ccl-quiz.js` is the whole Test yourself side** (typed answers with a live "Reads as", choices, lines to put in order, hints, answer, Next problem, records, `?seed=&type=`). A tool gives it its model
+  (`TYPES`, `generate`, `check`, `field`) and draws the picture. Its header is the reference; `epsilon-delta-lab.js` is the example.
+- The greek table of `CclCas` has no ε: `field()` in the Epsilon-Delta model turns ε, e and epsilon into a variable E first.
+- Give the scene `window.CclCheck` (see the end of `epsilon-delta-lab.js`) and run `node scripts/tools-v2/ccl-tools-sweep.mjs <page url>`: overlaps, overflow and errors at 7 sizes in both themes.
+- With motion off, `.tk2-cue`, `.tk2-tag` and `.tk2-knob` measure one frame late (a kit bug): copy the last rule of `epsilon-delta-lab.css`.
 The AP® Calculus tools already do limits by closing in, slope, rules, Riemann sums, accumulation, discs and washers, optimization, series, Taylor and polar well. These eight go where those stop.
 
 | # | Slug | Topic (also) | The one idea | Evidence |
