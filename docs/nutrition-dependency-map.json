@@ -2245,7 +2245,11 @@
    "tissue",
    "tissues",
    "amino acid",
-   "amino acids"
+   "amino acids",
+   "portion",
+   "portions",
+   "gluten",
+   "celiac disease"
   ]
  },
  "concepts": [
@@ -2988,6 +2992,71 @@
    ],
    "taughtIn": "dietary-guidelines",
    "dependsOn": []
+  },
+  {
+   "id": "food-group",
+   "term": "food group",
+   "aliases": [
+    "food groups"
+   ],
+   "taughtIn": "food-group-plans",
+   "dependsOn": [
+    "nutrient"
+   ]
+  },
+  {
+   "id": "portion",
+   "term": "portion",
+   "aliases": [
+    "portions",
+    "portion size",
+    "portion sizes"
+   ],
+   "taughtIn": "food-group-plans",
+   "dependsOn": []
+  },
+  {
+   "id": "serving-guideline",
+   "term": "standard serving",
+   "aliases": [
+    "standard servings"
+   ],
+   "taughtIn": "food-group-plans",
+   "dependsOn": [
+    "food-group",
+    "portion"
+   ]
+  },
+  {
+   "id": "food-guide-graphic",
+   "term": "food guide",
+   "aliases": [
+    "food guides",
+    "food pyramid"
+   ],
+   "taughtIn": "food-group-plans",
+   "dependsOn": [
+    "dietary-guidelines-for-americans",
+    "food-group"
+   ]
+  },
+  {
+   "id": "myplate",
+   "term": "MyPlate",
+   "aliases": [],
+   "taughtIn": "food-group-plans",
+   "dependsOn": [
+    "food-guide-graphic"
+   ]
+  },
+  {
+   "id": "plate-method",
+   "term": "plate method",
+   "aliases": [],
+   "taughtIn": "food-group-plans",
+   "dependsOn": [
+    "food-guide-graphic"
+   ]
   },
   {
    "id": "atom",
