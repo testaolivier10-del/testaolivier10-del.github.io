@@ -44,6 +44,7 @@ export function recheck(p, w, errs) {
   if (p.type === 'what') { if (verdictOf(t.out, t.in(0)) !== p.answer || !near(t.in(0), t.in(1))) bad(`says ${p.answer}, counted ${t.out} and ${t.in(0)}`); if (!p.text.startsWith(`${X.pc(t.pc(1, ''))} of the ${p.c.x1}`)) bad('the percents in the text'); }
   if (p.type === 'third' || p.type === 'story') { if (verdictOf(t.out, t.in(0)) !== 'gone' || t.out < 5) bad('the picture must show a gap that the third variable makes'); }
   if (p.type === 'third' && !p.text.includes(`${X.pc(t.pc(1, ''))} against ${X.pc(t.pc(0, ''))}`)) bad('the percents in the text');
+  if (p.type === 'third') { const t = k => p.options.find(o => o.key === k).t; if (!p.c.two.includes(t(p.answer)) || !p.c.a.includes(t('a')) || !p.c.b.includes(t('b')) || p.c.no !== t('no')) bad('the key is not tied to both things'); }
   if (p.type === 'story') { const lot = /\blots?\b|by lot/.test(p.text), sm = /Only \d+ |first survey had \d+ /.test(p.text), same = /come out the same|No gap was left/.test(p.text), want = lot ? 'cause' : sm ? 'chance' : same ? 'z' : 'back'; if (want !== p.answer) bad(`the clue says ${want}, the key ${p.answer}`); if (p.answer === 'chance' && !near(tally(X, p.after).out, 0)) bad('the second survey still has a gap'); if ((p.then === 'in') !== (p.answer === 'z')) bad('the halls open for the wrong story'); }
 }
 
