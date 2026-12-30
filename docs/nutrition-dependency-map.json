@@ -1366,7 +1366,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "medicines and surgery for obesity explained"
   },
@@ -1465,7 +1469,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "potassium explained"
   },
@@ -7685,6 +7693,68 @@
    ]
   },
   {
+   "id": "glp-1-medicine",
+   "term": "GLP-1 receptor agonist",
+   "aliases": [
+    "GLP-1 receptor agonists",
+    "GLP-1 medicine",
+    "GLP-1 medicines",
+    "semaglutide"
+   ],
+   "taughtIn": "obesity-treatment",
+   "dependsOn": [
+    "glp-1"
+   ]
+  },
+  {
+   "id": "tirzepatide",
+   "term": "tirzepatide",
+   "aliases": [],
+   "taughtIn": "obesity-treatment",
+   "dependsOn": [
+    "glp-1-medicine"
+   ]
+  },
+  {
+   "id": "metabolic-bariatric-surgery",
+   "term": "metabolic and bariatric surgery",
+   "aliases": [
+    "bariatric surgery",
+    "weight loss surgery"
+   ],
+   "taughtIn": "obesity-treatment",
+   "dependsOn": [
+    "small-intestine"
+   ]
+  },
+  {
+   "id": "sleeve-gastrectomy",
+   "term": "sleeve gastrectomy",
+   "aliases": [],
+   "taughtIn": "obesity-treatment",
+   "dependsOn": [
+    "metabolic-bariatric-surgery"
+   ]
+  },
+  {
+   "id": "gastric-bypass",
+   "term": "gastric bypass",
+   "aliases": [],
+   "taughtIn": "obesity-treatment",
+   "dependsOn": [
+    "metabolic-bariatric-surgery"
+   ]
+  },
+  {
+   "id": "dumping-syndrome",
+   "term": "dumping syndrome",
+   "aliases": [],
+   "taughtIn": "obesity-treatment",
+   "dependsOn": [
+    "gastric-bypass"
+   ]
+  },
+  {
    "id": "total-body-water",
    "term": "total body water",
    "aliases": [
@@ -7954,6 +8024,59 @@
    "aliases": [],
    "taughtIn": "sodium-chloride",
    "dependsOn": [
+    "sodium-chloride"
+   ]
+  },
+  {
+   "id": "sodium-potassium-pump",
+   "term": "sodium-potassium pump",
+   "aliases": [],
+   "taughtIn": "potassium",
+   "dependsOn": [
+    "active-transport",
+    "electrolyte"
+   ]
+  },
+  {
+   "id": "hypokalemia",
+   "term": "hypokalemia",
+   "aliases": [
+    "low blood potassium"
+   ],
+   "taughtIn": "potassium",
+   "dependsOn": [
+    "electrolyte"
+   ]
+  },
+  {
+   "id": "hyperkalemia",
+   "term": "hyperkalemia",
+   "aliases": [
+    "high blood potassium"
+   ],
+   "taughtIn": "potassium",
+   "dependsOn": [
+    "electrolyte"
+   ]
+  },
+  {
+   "id": "potassium-chloride",
+   "term": "potassium chloride",
+   "aliases": [],
+   "taughtIn": "potassium",
+   "dependsOn": [
+    "electrolyte"
+   ]
+  },
+  {
+   "id": "salt-substitute",
+   "term": "salt substitute",
+   "aliases": [
+    "salt substitutes"
+   ],
+   "taughtIn": "potassium",
+   "dependsOn": [
+    "potassium-chloride",
     "sodium-chloride"
    ]
   }

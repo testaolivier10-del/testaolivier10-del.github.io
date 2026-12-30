@@ -1,0 +1,708 @@
+{
+ "stimuli": {
+  "potassium-s1": {
+   "kind": "quantitative",
+   "title": "Potassium on a plate",
+   "text": "The table lists usual servings.",
+   "source": "NIH Office of Dietary Supplements, potassium fact sheet",
+   "table": {
+    "caption": "Potassium in five foods",
+    "cols": [
+     "Food",
+     "Serving",
+     "Potassium (mg)"
+    ],
+    "rows": [
+     [
+      "Lentils, cooked",
+      "1 cup",
+      "731"
+     ],
+     [
+      "Potato, baked",
+      "1 medium",
+      "610"
+     ],
+     [
+      "Banana",
+      "1 medium",
+      "422"
+     ],
+     [
+      "Milk, 1% fat",
+      "1 cup",
+      "366"
+     ],
+     [
+      "White bread",
+      "1 slice",
+      "37"
+     ]
+    ]
+   }
+  },
+  "potassium-s2": {
+   "kind": "quantitative",
+   "title": "Two spoons of white crystals",
+   "text": "A shopper compares table salt with two other products. All values are for a quarter teaspoon.",
+   "invented": true,
+   "table": {
+    "caption": "Salt and two replacements (invented data for practice)",
+    "cols": [
+     "Product",
+     "Sodium (mg)",
+     "Potassium (mg)"
+    ],
+    "rows": [
+     [
+      "Table salt",
+      "575",
+      "0"
+     ],
+     [
+      "Half-and-half blend",
+      "290",
+      "330"
+     ],
+     [
+      "Sodium-free substitute",
+      "0",
+      "640"
+     ]
+    ]
+   }
+  },
+  "potassium-s3": {
+   "kind": "quantitative",
+   "title": "Four blood tests",
+   "text": "The usual range for potassium in blood is about 3.6 to 5.0 mmol per liter. The people are invented.",
+   "invented": true,
+   "table": {
+    "caption": "Potassium in blood (invented data for practice)",
+    "cols": [
+     "Person",
+     "Potassium (mmol/L)",
+     "What we know"
+    ],
+    "rows": [
+     [
+      "Nadia",
+      "2.4",
+      "Vomiting and diarrhea for five days"
+     ],
+     [
+      "Karl",
+      "6.6",
+      "Kidney failure, missed two treatments"
+     ],
+     [
+      "Yusuf",
+      "4.2",
+      "Eats few vegetables"
+     ],
+     [
+      "Birgit",
+      "3.3",
+      "Takes a medicine that increases urine"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-potassium-1",
+   "unit": "water-electrolytes",
+   "topic": "potassium",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where is most of the potassium in the body?",
+   "options": [
+    "In blood plasma",
+    "Inside cells",
+    "In bones and teeth",
+    "In fat tissue"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Sodium is the opposite: most of it is outside cells.",
+    "options": [
+     "Plasma holds very little of it.",
+     "Right: the level there is about 30 times that outside.",
+     "That is where calcium is.",
+     "Fat cells hold little water and few minerals."
+    ]
+   }
+  },
+  {
+   "id": "ntr-potassium-2",
+   "unit": "water-electrolytes",
+   "topic": "potassium",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the Adequate Intake for women (2,600 mg) does a cup of lentils give?",
+   "stimulus": "potassium-s1",
+   "why": {
+    "correct": "$\\frac{731}{2600} \\times 100 = 28\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      731,
+      2600
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        731,
+        3400
+       ]
+      },
+      "why": "That is the AI for men."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        731,
+        4700
+       ]
+      },
+      "why": "That is the Daily Value on labels."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-potassium-3",
+   "unit": "water-electrolytes",
+   "topic": "potassium",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Bananas are the best source of potassium.\" What does the table show?",
+   "stimulus": "potassium-s1",
+   "options": [
+    "It is true for these five foods",
+    "Bananas hardly bring any",
+    "Other foods bring more",
+    "Beans and potatoes bring little"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Beans, potatoes, milk, vegetables and fruit all count.",
+    "options": [
+     "Lentils and the potato have more.",
+     "422 mg is a good amount.",
+     "Right: one potato has 610 mg.",
+     "Both bring more than the banana."
+    ]
+   }
+  },
+  {
+   "id": "ntr-potassium-4",
+   "unit": "water-electrolytes",
+   "topic": "potassium",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Someone eats a baked potato, a cup of lentils and two cups of the milk. How many milligrams of potassium is that?",
+   "stimulus": "potassium-s1",
+   "why": {
+    "correct": "$610 + 731 + 2 \\times 366 = 2073$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      610,
+      {
+       "fn": "add",
+       "args": [
+        731,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          366
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        610,
+        {
+         "fn": "add",
+         "args": [
+          731,
+          366
+         ]
+        }
+       ]
+      },
+      "why": "There are two cups of milk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-potassium-5",
+   "unit": "water-electrolytes",
+   "topic": "potassium",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does refined bread have so little potassium?",
+   "stimulus": "potassium-s1",
+   "options": [
+    "Wheat takes up no potassium from the soil",
+    "Baking burns the potassium",
+    "Potassium turns into sodium in the dough",
+    "The bran and germ, which hold most of it, were removed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Processing often takes potassium out and puts sodium in.",
+    "options": [
+     "Whole wheat has clearly more.",
+     "A mineral cannot be burned.",
+     "One mineral cannot become another.",
+     "Right: and enriching does not put potassium back."
+    ]
+   }
+  },
+  {
+   "id": "ntr-potassium-6",
+   "unit": "water-electrolytes",
+   "topic": "potassium",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cook uses a teaspoon of the blend in place of a teaspoon of table salt. How many milligrams of sodium does this save?",
+   "stimulus": "potassium-s2",
+   "why": {
+    "correct": "$575 - 290 = 285$ mg for a quarter teaspoon. $4 \\times 285 = 1140$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      {
+       "fn": "sub",
+       "args": [
+        575,
+        290
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 8,
+    "mistakes": [
+     {
+      "value": 285,
+      "why": "A teaspoon is four quarter teaspoons."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4,
+        290
+       ]
+      },
+      "why": "That is the sodium that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-potassium-7",
+   "unit": "water-electrolytes",
+   "topic": "potassium",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which person can the sodium-free product be dangerous?",
+   "stimulus": "potassium-s2",
+   "options": [
+    "A person with advanced kidney disease",
+    "A person with a sweet tooth",
+    "A person with lactose intolerance",
+    "A person who often eats potatoes and has healthy kidneys"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Some blood pressure medicines also hold potassium back. Such people should ask before using it.",
+    "options": [
+     "Right: the kidneys may not remove the extra potassium.",
+     "Taste is not the problem.",
+     "It has no milk sugar.",
+     "Healthy kidneys clear the extra."
+    ]
+   }
+  },
+  {
+   "id": "ntr-potassium-8",
+   "unit": "water-electrolytes",
+   "topic": "potassium",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In trials, a blend of the two salts lowered blood pressure. Can we say that potassium did it?",
+   "stimulus": "potassium-s2",
+   "options": [
+    "Yes, since potassium was added",
+    "No, since sodium went down at the same time",
+    "Yes, since blood pressure fell",
+    "No, since blood pressure depends on age and not on food"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To separate them, a trial must change one at a time.",
+    "options": [
+     "Something else changed as well.",
+     "Right: two things changed, and either could explain it.",
+     "The fall does not say which change caused it.",
+     "Age is one factor among many, and food counts too."
+    ]
+   }
+  },
+  {
+   "id": "ntr-potassium-9",
+   "unit": "water-electrolytes",
+   "topic": "potassium",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Who has hyperkalemia?",
+   "stimulus": "potassium-s3",
+   "options": [
+    "Nadia",
+    "Yusuf",
+    "Birgit",
+    "Karl"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Hyper\" is high, \"kal\" stands for potassium, \"emia\" means in the blood.",
+    "options": [
+     "Hers is low.",
+     "His is in the usual range.",
+     "Hers is a little low.",
+     "Right: 6.6 is far above 5.0."
+    ]
+   }
+  },
+  {
+   "id": "ntr-potassium-10",
+   "unit": "water-electrolytes",
+   "topic": "potassium",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which two people need care most urgently, and why?",
+   "stimulus": "potassium-s3",
+   "options": [
+    "Nadia and Karl: both extremes can upset the heartbeat",
+    "Birgit and Yusuf: their values are the closest to each other",
+    "Karl alone: low potassium is harmless",
+    "Nadia alone: high potassium shows a healthy diet"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The heart is a muscle that runs on these charges.",
+    "options": [
+     "Right: too low and too high are both dangerous.",
+     "Closeness is not a danger. Yusuf's value is fine.",
+     "At 2.4 muscles weaken, and the heart rhythm is at risk.",
+     "High potassium in blood is a sign that the kidneys fail to clear it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-potassium-11",
+   "unit": "water-electrolytes",
+   "topic": "potassium",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Yusuf eats little potassium, and his blood value is normal. What does this tell us?",
+   "stimulus": "potassium-s3",
+   "options": [
+    "He gets as much as he needs",
+    "The lab made a mistake",
+    "The blood value says little about intake",
+    "Potassium from food is not absorbed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The body protects the blood level first. You will see the same with calcium.",
+    "options": [
+     "Many people below the AI have a normal value.",
+     "The result is common.",
+     "Right: kidneys and cells keep it steady over a wide range of intakes.",
+     "About 85 to 90% is."
+    ]
+   }
+  },
+  {
+   "id": "ntr-potassium-12",
+   "unit": "water-electrolytes",
+   "topic": "potassium",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the sodium-potassium pump do?",
+   "options": [
+    "It moves both minerals into the cell",
+    "It moves sodium out and potassium in",
+    "It lets both drift to where there is less",
+    "It moves water from cell to cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In a body at rest, this pump alone uses a good part of the energy.",
+    "options": [
+     "Sodium goes the other way.",
+     "Right: and it uses ATP for that.",
+     "It pushes them the other way, uphill.",
+     "Water follows by osmosis."
+    ]
+   }
+  },
+  {
+   "id": "ntr-potassium-13",
+   "unit": "water-electrolytes",
+   "topic": "potassium",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Follow a nerve signal.",
+   "why": {
+    "correct": "Muscles, the heart among them, work with the same trick."
+   },
+   "specific": {
+    "frame": "At rest the inside of a nerve cell has much ___. When a signal comes, ___ rushes in. Then potassium flows out, and the ___ puts both back in place.",
+    "slots": {
+     "a": {
+      "label": "Inside at rest",
+      "options": [
+       "potassium",
+       "sodium"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sodium is mostly outside."
+      }
+     },
+     "b": {
+      "label": "Rushes in",
+      "options": [
+       "sodium",
+       "glucose"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glucose is a fuel and carries no charge."
+      }
+     },
+     "c": {
+      "label": "Restores",
+      "options": [
+       "pump",
+       "kidney"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The kidney works on the blood, not on one nerve cell."
+      }
+     }
+    },
+    "model": "At rest the inside of a nerve cell has much potassium. When a signal comes, sodium rushes in. Then potassium flows out, and the pump puts both back in place."
+   }
+  },
+  {
+   "id": "ntr-potassium-14",
+   "unit": "water-electrolytes",
+   "topic": "potassium",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An average US man takes in 3,016 mg of potassium a day from food. The AI is 3,400 mg. By what percent is he below the AI? Write the calculation.",
+   "why": {
+    "correct": "$\\frac{3400 - 3016}{3400} \\times 100 = 11\\%$."
+   },
+   "setup": {
+    "answer": "(3400 - 3016) / 3400 * 100",
+    "mistakes": [
+     {
+      "expr": "3016 / 3400 * 100",
+      "why": "That is the share he reaches, 89%. The question asks for the gap."
+     },
+     {
+      "expr": "(3400 - 3016) / 3016 * 100",
+      "why": "Compare with the AI, so divide by 3,400."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         3400,
+         3016
+        ]
+       },
+       3400
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "ntr-potassium-15",
+   "unit": "water-electrolytes",
+   "topic": "potassium",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented butcher's label gives fresh pork 60 mg of sodium and 360 mg of potassium per serving. The cured ham made from it has 1,200 mg of sodium and 320 mg of potassium. How many milligrams of potassium come with each milligram of sodium in the fresh pork?",
+   "why": {
+    "correct": "$\\frac{360}{60} = 6$. In the ham it is only $\\frac{320}{1200} = 0.27$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      360,
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        320,
+        1200
+       ]
+      },
+      "why": "That is the ham. The question asks about the fresh pork."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        360
+       ]
+      },
+      "why": "That is sodium for each milligram of potassium. Turn it around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-potassium-16",
+   "unit": "water-electrolytes",
+   "topic": "potassium",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these can lead to low potassium in the blood? Select all that apply.",
+   "options": [
+    "Long-lasting diarrhea",
+    "Medicines that increase urine",
+    "Kidney failure",
+    "Eating beans daily"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Low intake alone rarely causes it, because the kidneys hold on to potassium.",
+    "options": [
+     "Right: potassium is lost with the fluid.",
+     "Right: many of them carry potassium out.",
+     "Not right: it leads to high potassium.",
+     "Not right: beans add potassium."
+    ]
+   }
+  },
+  {
+   "id": "ntr-potassium-17",
+   "unit": "water-electrolytes",
+   "topic": "potassium",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person cooks peeled, cut potatoes in a lot of water and pours the water away. What happens? Select all that apply.",
+   "options": [
+    "The potassium is destroyed by the heat",
+    "The potatoes gain potassium from the water",
+    "Part of the potassium ends up in the water",
+    "The potatoes lose their starch and keep the minerals"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "People with kidney disease are sometimes taught this on purpose. For others, soup keeps it.",
+    "options": [
+     "Not right: minerals withstand heat.",
+     "Not right: it moves the other way.",
+     "Right: it dissolves, and it is poured away.",
+     "Not right: most of the starch stays."
+    ]
+   }
+  }
+ ]
+}
