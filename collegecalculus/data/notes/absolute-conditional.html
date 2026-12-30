@@ -1,0 +1,53 @@
+<p>Does $\sum_{n=1}^\infty \frac{\sin n}{n^2}$ converge? The signs go plus, plus, plus, minus, minus, minus, and later the pattern slips. The alternating series test does not apply. The comparison tests do not apply either, because some terms are negative. There is a simple way out: forget the signs for a moment.</p>
+
+<h2>Test the sizes</h2>
+<p>Look at $\sum |a_n|$, the series of the sizes. It has no negative terms, so all the tools for positive terms work. If it converges, we say that $\sum a_n$ <b>converges absolutely</b>. And then the series itself converges:</p>
+<p>$$\text{If } \sum |a_n| \text{ converges, then } \sum a_n \text{ converges.}$$</p>
+<p>That sounds plausible. If all steps together have a finite length, you cannot run away, whatever the directions are. The proof uses a small trick. The number $a_n + |a_n|$ is either 0 or $2|a_n|$, so</p>
+<p>$$0 \le a_n + |a_n| \le 2|a_n|$$</p>
+<p>By direct comparison $\sum (a_n + |a_n|)$ converges. Subtract the convergent series $\sum |a_n|$, and $\sum a_n$ is left.</p>
+<figure id="fig-sizes" data-fig="absolute-conditional-sizes"><figcaption>The terms here are cos(2.3n)/n^1.4, with signs that follow no simple pattern. When the orange sum can hardly grow any more, the green one can hardly move.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: irregular signs.</b> Does $\sum_{n=1}^\infty \frac{\sin n}{n^2}$ converge?</p>
+<p><b>1. Sizes:</b> $\left|\frac{\sin n}{n^2}\right| \le \frac{1}{n^2}$, because $|\sin n| \le 1$.</p>
+<p><b>2. Benchmark:</b> $\sum \frac{1}{n^2}$ converges, with $p = 2$.</p>
+<p><b>3. So</b> $\sum |a_n|$ converges by direct comparison.</p>
+<p><b>4. Conclusion:</b> the series converges absolutely, and therefore it converges.</p>
+</div>
+
+<h2>Convergence that needs its signs</h2>
+<p>The reverse is false. The alternating harmonic series converges, but its sizes give the harmonic series, which does not. If $\sum a_n$ converges and $\sum |a_n|$ diverges, we say that the series <b>converges conditionally</b>. Its condition is that the minus signs stay in the right places.</p>
+<table class="compare">
+<thead><tr><th>Series</th><th>Sizes</th><th>With signs</th><th>Result</th></tr></thead>
+<tbody>
+<tr><th>$\sum \frac{(-1)^n}{n^3}$</th><td>converge</td><td>converges</td><td>absolutely</td></tr>
+<tr><th>$\sum \frac{(-1)^n}{\sqrt[3]{n}}$</th><td>diverge</td><td>converges</td><td>conditionally</td></tr>
+<tr><th>$\sum (-1)^n\frac{n}{n + 7}$</th><td>diverge</td><td>diverges</td><td>divergent</td></tr>
+</tbody>
+</table>
+<p>There is no fourth case. Sizes that converge while the series diverges are ruled out by the theorem.</p>
+<div class="worked">
+<p><b>Worked problem: classify.</b> Does $\sum_{n=1}^\infty (-1)^{n+1}\frac{\sqrt{n}}{n + 3}$ converge absolutely, conditionally or not at all?</p>
+<p><b>1. Terms:</b> they go to 0, so the test for divergence is silent.</p>
+<p><b>2. Sizes:</b> $\frac{\sqrt{n}}{n + 3}$ behaves like $\frac{1}{\sqrt{n}}$. The quotient goes to 1, and $\sum \frac{1}{\sqrt{n}}$ diverges. So the convergence is not absolute.</p>
+<p><b>3. With signs:</b> $f(x) = \frac{\sqrt{x}}{x + 3}$ has $f'(x) = \frac{3 - x}{2\sqrt{x}(x + 3)^2}$, which is negative for $x \gt 3$. So the sizes fall to 0, and the alternating series test applies.</p>
+<p><b>4. Result:</b> the series converges conditionally.</p>
+</div>
+<p>A good habit: test the sizes first. If they converge, one step answers both questions. Only if they diverge do you need the signs.</p>
+
+<h2>Why the difference matters: the order of the terms</h2>
+<p>In a finite sum you may add in any order. In an infinite one that is not always so. A <b>rearrangement</b> uses the same terms, each exactly once, in a new order.</p>
+<figure id="fig-orders" data-fig="absolute-conditional-two-orders"><figcaption>If two positive terms come before each negative one, the plus side is always ahead. No term is lost, but the sum changes from ln 2 to 1.5 ln 2.</figcaption></figure>
+<p>If a series converges absolutely, each rearrangement has the same sum. If it converges only conditionally, you can reach any number you like. Bernhard Riemann proved this in the 19th century. The idea is simple. The positive terms alone add up to infinity, and so do the sizes of the negative ones. To reach 1.5, add positive terms until you are above 1.5. Then add negative terms until you are below, then positive ones again. You never run out of either kind, and the overshoot goes to 0 with the terms.</p>
+<p>So a conditionally convergent series does have a sum, but only in the order in which it is written. Absolute convergence is the better quality. Such series behave like ordinary sums: you may reorder them and group them.</p>
+
+<p>There is a practical side to this as well. Conditionally convergent series are slow. Their terms have to fall about like $\frac{1}{n}$ or even more slowly, so a computer needs very many terms for a few digits. If you can choose, work with a series that converges absolutely and fast. In the next chapter nearly all series are of this kind.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Stopping after the alternating series test.</b> It does not tell you which kind of convergence you have.</li>
+<li><b>Concluding divergence from the sizes.</b> If $\sum |a_n|$ diverges, $\sum a_n$ is still open.</li>
+<li><b>Putting the bars in the wrong place.</b> $\sum |a_n|$ and $\left|\sum a_n\right|$ are different things.</li>
+<li><b>Comparing terms with negative ones among them.</b> Take the sizes first.</li>
+<li><b>Calling a series with positive terms conditionally convergent.</b> That cannot happen.</li>
+</ul>

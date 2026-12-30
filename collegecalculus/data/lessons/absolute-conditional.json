@@ -1,0 +1,75 @@
+{
+ "topic": "absolute-conditional",
+ "hook": "Take the numbers 1, −1/2, 1/3, −1/4 and so on. Add them in this order and you get 0.693. Shuffle them, so that two positive ones come before each negative one, and you get 1.040. Same numbers, other sum. When is a sum safe from this?",
+ "prereq": [
+  {
+   "q": "Why does $\\sum \\frac{(-1)^n}{\\sqrt{n}}$ converge?",
+   "options": [
+    "The sizes fall to 0, and the signs alternate",
+    "$p = \\frac{1}{2}$ is larger than 0, so the sizes have a finite sum",
+    "The terms cancel in pairs"
+   ],
+   "correct": 0,
+   "why": "That is the alternating series test.",
+   "review": "alternating-series"
+  },
+  {
+   "q": "Why does $\\sum \\frac{3}{n^2 + 1}$ converge?",
+   "options": [
+    "It lies below $\\sum \\frac{3}{n^2}$",
+    "Its terms go to 0",
+    "It lies below $\\sum \\frac{3}{n}$"
+   ],
+   "correct": 0,
+   "why": "Below a convergent series there is convergence.",
+   "review": "comparison-tests"
+  }
+ ],
+ "figure": {
+  "figure": "absolute-conditional-two-orders",
+  "caption": "Both rows of dots use all the terms of the alternating harmonic series. Only the order is different."
+ },
+ "chain": [
+  {
+   "cause": "Take away the signs and test the sizes",
+   "effect": "a series without negative terms"
+  },
+  {
+   "cause": "The sizes converge",
+   "effect": "the series converges absolutely, and you are done"
+  },
+  {
+   "cause": "The sizes diverge",
+   "effect": "test the series with its signs"
+  },
+  {
+   "cause": "It converges with its signs",
+   "effect": "the convergence is conditional"
+  },
+  {
+   "cause": "It diverges too",
+   "effect": "the series diverges"
+  }
+ ],
+ "ideas": [
+  "Absolute: $\\sum |a_n|$ converges. Then $\\sum a_n$ converges, for any pattern of signs.",
+  "Conditional: $\\sum a_n$ converges, but $\\sum |a_n|$ does not.",
+  "For irregular signs, such as those of $\\sin n$, testing the sizes is often the only simple way.",
+  "Absolutely convergent series may be put in any order. Conditionally convergent ones may not."
+ ],
+ "misconception": {
+  "wrong": "The series passes the alternating series test, so it converges conditionally.",
+  "right": "The test shows convergence, not the kind. Look at the sizes as well. If they have a finite sum, the convergence is absolute."
+ },
+ "check": [
+  "ccl-absolute-conditional-9",
+  "ccl-absolute-conditional-1",
+  "ccl-absolute-conditional-2",
+  "ccl-absolute-conditional-3",
+  "ccl-absolute-conditional-4",
+  "ccl-absolute-conditional-10",
+  "ccl-absolute-conditional-13",
+  "ccl-absolute-conditional-16"
+ ],
+ "summary": "A series converges absolutely if the series of its sizes converges. This is the stronger property: it gives convergence for any signs and for any order of the terms. If a series converges, but the series of its sizes does not, it converges conditionally. Then it lives on the balance of its signs, and another order can change the sum."
+}
