@@ -1,0 +1,612 @@
+{
+ "stimuli": {
+  "contexts-culture-s1": {
+   "kind": "quantitative",
+   "title": "First steps in Tajikistan",
+   "text": "In parts of Tajikistan many babies spend hours of each day lying in a <i>gahvora</i>, a cradle in which the arms, legs and trunk are bound. Researchers visited 118 of these babies at 12, 16 and 20 months. The World Health Organization (WHO) column comes from its growth standards for healthy children.",
+   "source": "Karasik, Adolph and others, <i>Child Development</i>, 2023, Study 2; rounded percents",
+   "table": {
+    "caption": "Percent of babies who had started to walk",
+    "cols": [
+     "Age",
+     "Tajik babies who had walked",
+     "WHO standard"
+    ],
+    "rows": [
+     [
+      "12 months",
+      "9%",
+      "50%"
+     ],
+     [
+      "16 months",
+      "75%",
+      "97%"
+     ],
+     [
+      "20 months",
+      "93%",
+      "not listed here"
+     ]
+    ]
+   }
+  },
+  "contexts-culture-s2": {
+   "kind": "quantitative",
+   "title": "The year the mill closed",
+   "text": "In 1994 the paper mill in a town of 9,000 closed, and one job in three was gone. A historian interviews people from three cohorts.",
+   "invented": true,
+   "table": {
+    "caption": "Three cohorts and one event (invented data for practice)",
+    "cols": [
+     "Cohort",
+     "Born",
+     "What they remember most"
+    ],
+    "rows": [
+     [
+      "Older",
+      "1932",
+      "\"I got my pension early and felt useless.\""
+     ],
+     [
+      "Middle",
+      "1969",
+      "\"I had a baby and a mortgage, and I retrained as a welder.\""
+     ],
+     [
+      "Younger",
+      "1987",
+      "\"My father was home, and we ate a lot of soup.\""
+     ]
+    ]
+   }
+  },
+  "contexts-culture-s3": {
+   "kind": "text",
+   "title": "Two girls, one school",
+   "source": "Invented case for practice",
+   "passage": "Pilar and Quinn are both 8 and sit side by side. Pilar's parents have two years of school between them. They clean offices at night, and the family shares two rooms. A grandmother tells her long stories in Quechua. Quinn's parents are a pharmacist and an accountant. Quinn has her own room, a tutor and a yearly check-up. Last month a shop guard followed Pilar and her mother through the store and ignored the others. Pilar has started to say that she would rather stay at home."
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-contexts-culture-1",
+   "unit": "studying-development",
+   "topic": "contexts-culture",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a group of people a cohort?",
+   "options": [
+    "They are related by blood",
+    "They earn about the same income",
+    "They live on the same street or in the same town",
+    "They were born around the same time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A cohort shares birth years, and with them a piece of history.",
+    "options": [
+     "That is a family.",
+     "That is one part of socioeconomic status.",
+     "Neighbors may be of very different ages.",
+     "Right: so they meet the same events at the same ages."
+    ]
+   }
+  },
+  {
+   "id": "dvp-contexts-culture-2",
+   "unit": "studying-development",
+   "topic": "contexts-culture",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did the gap between the two groups shrink from 12 to 16 months?",
+   "stimulus": "contexts-culture-s1",
+   "why": {
+    "correct": "At 12 months the gap is $50 - 9 = 41$ points and at 16 months it is $97 - 75 = 22$. It shrank by $41 - 22 = 19$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        50,
+        9
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        97,
+        75
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 41,
+      "why": "That is the gap at 12 months. Subtract the gap at 16 months."
+     },
+     {
+      "value": 22,
+      "why": "That is the gap that remains at 16 months."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-contexts-culture-3",
+   "unit": "studying-development",
+   "topic": "contexts-culture",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A visitor sees a healthy Tajik 13-month-old from this region who does not walk yet and calls it a warning sign. What is the best reply?",
+   "stimulus": "contexts-culture-s1",
+   "options": [
+    "It is one, because half of babies walk by 12 months",
+    "Compared with local babies, this is typical",
+    "It is one, because cradling harms the muscles for life",
+    "Age of walking does not depend on daily life"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Before calling something late, ask: late compared with whom?",
+    "options": [
+     "That is the standard from other groups. Few babies here walk at 12 months.",
+     "Right: by 12 months 9% had walked, and by 20 months nearly all had.",
+     "Nearly all babies walked by 20 months.",
+     "The table shows that it does differ between groups."
+    ]
+   }
+  },
+  {
+   "id": "dvp-contexts-culture-4",
+   "unit": "studying-development",
+   "topic": "contexts-culture",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a separate check, children of 4 to 5 from the region were compared with US norms on 16 parts of running, jumping and similar skills. On 12 of the 16 there was no group difference. What percent is that?",
+   "stimulus": "contexts-culture-s1",
+   "why": {
+    "correct": "$\\frac{12}{16} = 75\\%$. The late start had mostly evened out, though some arm movements still differed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      12,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is the share of parts on which the groups did differ."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-contexts-culture-5",
+   "unit": "studying-development",
+   "topic": "contexts-culture",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The families decided how long to cradle their babies. Which claim goes beyond the evidence?",
+   "stimulus": "contexts-culture-s1",
+   "options": [
+    "Babies in this region start to walk later than the WHO standard",
+    "Walking age differs between groups with different daily habits",
+    "Cradling is the one cause of the later walking",
+    "Most of the babies walked by 20 months"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A difference between cultures is a starting point. It does not name the cause.",
+    "options": [
+     "That is what the table shows.",
+     "The two columns differ, so this is supported.",
+     "Right: food, climate, clothing and family habits may differ too, and nobody assigned the cradling.",
+     "The figure is 93%."
+    ]
+   }
+  },
+  {
+   "id": "dvp-contexts-culture-6",
+   "unit": "studying-development",
+   "topic": "contexts-culture",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How old were most people in the middle cohort when the mill closed?",
+   "stimulus": "contexts-culture-s2",
+   "why": {
+    "correct": "$1994 - 1969 = 25$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1994,
+      1969
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 62,
+      "why": "That is the age of the older cohort."
+     },
+     {
+      "value": 7,
+      "why": "That is the age of the younger cohort."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-contexts-culture-7",
+   "unit": "studying-development",
+   "topic": "contexts-culture",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "For the town, what kind of influence was the closing?",
+   "stimulus": "contexts-culture-s2",
+   "options": [
+    "A normative history-graded influence",
+    "A normative age-graded influence",
+    "A nonnormative influence",
+    "A biological influence"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Tied to a date: history-graded. Tied to an age: age-graded. Tied to neither: nonnormative.",
+    "options": [
+     "Right: one event at one time that reached a whole community.",
+     "It came at a date and not at a certain age.",
+     "It was not a private event in one life. The whole town went through it.",
+     "Closing a mill is an economic event."
+    ]
+   }
+  },
+  {
+   "id": "dvp-contexts-culture-8",
+   "unit": "studying-development",
+   "topic": "contexts-culture",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the three memories show about history-graded influences?",
+   "stimulus": "contexts-culture-s2",
+   "options": [
+    "They affect children less than they affect adults who have jobs",
+    "They have the same effect at each age",
+    "The same event means something else at 7, at 25 and at 62",
+    "They matter to those who are working at the time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An event meets each cohort at a different point in life.",
+    "options": [
+     "The child's home life changed as well.",
+     "Each cohort tells of a different effect.",
+     "Right: age decides which part of life the event hits.",
+     "The youngest and the retired people were affected too."
+    ]
+   }
+  },
+  {
+   "id": "dvp-contexts-culture-9",
+   "unit": "studying-development",
+   "topic": "contexts-culture",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which facts describe the socioeconomic status of the two families?",
+   "stimulus": "contexts-culture-s3",
+   "options": [
+    "Their languages and their stories",
+    "Their parents' schooling, jobs and living space",
+    "Their ages and their classroom",
+    "Their feelings about going to shops and to school"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "SES combines education, occupation and income.",
+    "options": [
+     "Those are part of culture and ethnicity.",
+     "Right: education, occupation and what money can buy.",
+     "These are the same for both girls.",
+     "That is a reaction to how they were treated."
+    ]
+   }
+  },
+  {
+   "id": "dvp-contexts-culture-10",
+   "unit": "studying-development",
+   "topic": "contexts-culture",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the shop event important for Pilar's development?",
+   "stimulus": "contexts-culture-s3",
+   "options": [
+    "It shows that her family has less money than Quinn's",
+    "It shows that her ethnic group brings up shy children",
+    "It is an age-graded influence on children of 8",
+    "Discrimination is a stress that can change what a child does and feels"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Income, ethnicity and discrimination often come together, but they are different things. Keep them apart when you explain.",
+    "options": [
+     "The guard followed them because of how they looked, not because of their bank account.",
+     "One reaction to unfair treatment says nothing about a group.",
+     "It does not come to most children at 8.",
+     "Right: she now avoids going out. Research links repeated unfair treatment with poorer health and mood."
+    ]
+   }
+  },
+  {
+   "id": "dvp-contexts-culture-11",
+   "unit": "studying-development",
+   "topic": "contexts-culture",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A teacher says, \"Children from poor homes have no language at home.\" What does the case suggest?",
+   "stimulus": "contexts-culture-s3",
+   "options": [
+    "Pilar hears rich language, in a form the school does not test",
+    "Pilar will learn to speak late because of the two rooms",
+    "Quinn hears more stories at home than Pilar does, thanks to her tutor",
+    "Language at home does not matter for school"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for strengths as well as risks. A gap in a school test is not a gap in the child.",
+    "options": [
+     "Right: long stories in Quechua are a strength that the school may miss.",
+     "She is 8 and speaks already.",
+     "The case does not say so.",
+     "It does matter. The point is to see what is there."
+    ]
+   }
+  },
+  {
+   "id": "dvp-contexts-culture-12",
+   "unit": "studying-development",
+   "topic": "contexts-culture",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are normative age-graded influences in the United States? Select all that apply.",
+   "options": [
+    "Starting school at about 5 or 6",
+    "Menopause at about 50",
+    "The moon landing of 1969",
+    "Losing a home in a fire"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Test: could you guess the age from the event alone?",
+    "options": [
+     "Right: most children do it at about the same age.",
+     "Right: biology can set an age-graded event too.",
+     "Not age-graded: it is tied to a date, so it is history-graded.",
+     "Not age-graded: it comes to few people and at no special age."
+    ]
+   }
+  },
+  {
+   "id": "dvp-contexts-culture-13",
+   "unit": "studying-development",
+   "topic": "contexts-culture",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which is the best example of a nonnormative influence? Select all that apply.",
+   "options": [
+    "Retiring at 66",
+    "Growing up during a pandemic",
+    "Becoming a famous singer at 11",
+    "Getting the first gray hairs in the late thirties"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Nonnormative does not mean bad. It means that few people have it, or that it comes at an unusual time.",
+    "options": [
+     "Not this one: most people retire at about that age.",
+     "Not this one: a whole cohort shares it.",
+     "Right: it happens to few people and at no expected age.",
+     "Not this one: that is common around that age."
+    ]
+   }
+  },
+  {
+   "id": "dvp-contexts-culture-14",
+   "unit": "studying-development",
+   "topic": "contexts-culture",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement is about ethnicity and not about socioeconomic status?",
+   "options": [
+    "The family speaks Hmong and keeps the New Year feast",
+    "The parents finished high school and then trained as electricians",
+    "The family owns its home and has some savings",
+    "The father works nights in a warehouse"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ancestry, language and tradition: ethnicity. Income, education and occupation: SES.",
+    "options": [
+     "Right: language and tradition belong to an ethnic group.",
+     "That is education and occupation, so SES.",
+     "That is about money, so SES.",
+     "That is occupation, so SES."
+    ]
+   }
+  },
+  {
+   "id": "dvp-contexts-culture-15",
+   "unit": "studying-development",
+   "topic": "contexts-culture",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In one town 18 of 240 children from families with low income have asthma, and 9 of 300 children from other families do. How many times as common is asthma in the first group? Write the setup, then the number.",
+   "why": {
+    "correct": "$\\frac{18}{240} = 7.5\\%$ and $\\frac{9}{300} = 3\\%$, so $\\frac{7.5}{3} = 2.5$ times. The groups differ in size, so compare rates and not counts."
+   },
+   "setup": {
+    "answer": "(18/240) / (9/300)",
+    "mistakes": [
+     {
+      "expr": "(18/300) / (9/240)",
+      "why": "You swapped the group sizes. The 18 children belong to the group of 240, and the 9 to the group of 300."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "riskRatio",
+      "args": [
+       18,
+       240,
+       9,
+       300
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "dvp-contexts-culture-16",
+   "unit": "studying-development",
+   "topic": "contexts-culture",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the United States the mean age of mothers at their first birth was 21.4 years in 1970 and 27.5 years in 2023 (National Center for Health Statistics). By how many years did it rise per decade, on average?",
+   "why": {
+    "correct": "The rise is $27.5 - 21.4 = 6.1$ years over 53 years, which is 5.3 decades: $\\frac{6.1}{5.3} = 1.15$ years per decade."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        27.5,
+        21.4
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          2023,
+          1970
+         ]
+        },
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "years/decade",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 6.1,
+      "why": "That is the whole rise. Divide by the 5.3 decades."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6.1,
+        53
+       ]
+      },
+      "why": "That is the rise in one year. Multiply by 10 for a decade."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-contexts-culture-17",
+   "unit": "studying-development",
+   "topic": "contexts-culture",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Most early studies of child development used children from cities in Europe and North America. What is the main risk?",
+   "options": [
+    "The children in these studies were too young to give good answers",
+    "A habit of one culture may be taken for a law of human growth",
+    "City children develop more slowly than others",
+    "The studies used too many children"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Researchers call such samples WEIRD: Western, educated, industrialized, rich and democratic. Say whom a finding describes.",
+    "options": [
+     "Age is not the problem here.",
+     "Right: what is typical in one place can be rare in another.",
+     "There is no such general rule.",
+     "More children is not a weakness."
+    ]
+   }
+  }
+ ]
+}
