@@ -1,0 +1,596 @@
+{
+ "stimuli": {
+  "deviance-control-s1": {
+   "kind": "quantitative",
+   "title": "Should it be legal?",
+   "text": "For more than fifty years a polling firm has asked American adults whether the use of marijuana should be legal.",
+   "source": "Gallup polls, 1969, 2000 and 2023",
+   "table": {
+    "caption": "Views on legal marijuana, United States",
+    "cols": [
+     "Year",
+     "Said yes"
+    ],
+    "rows": [
+     [
+      "1969",
+      "12%"
+     ],
+     [
+      "2000",
+      "31%"
+     ],
+     [
+      "2023",
+      "70%"
+     ]
+    ]
+   }
+  },
+  "deviance-control-s2": {
+   "kind": "quantitative",
+   "title": "Quiet hours",
+   "text": "A campsite wants quiet after 10 p.m. It tries three things, each for 100 nights, and counts the nights with loud noise.",
+   "invented": true,
+   "table": {
+    "caption": "Three ways to keep a campsite quiet (invented data for practice)",
+    "cols": [
+     "What was tried",
+     "Nights with loud noise",
+     "Of these, noise stopped within ten minutes"
+    ],
+    "rows": [
+     [
+      "A sign with the rule",
+      "48",
+      "12"
+     ],
+     [
+      "A ranger who can fine people",
+      "20",
+      "16"
+     ],
+     [
+      "Neighbors at the next tents greet each newcomer and mention the hour",
+      "15",
+      "12"
+     ]
+    ]
+   }
+  },
+  "deviance-control-s3": {
+   "kind": "text",
+   "title": "One laugh, three rooms",
+   "text": "Read the account. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Tuesday.</b> At a comedy club Noor laughs so hard that she snorts. The comedian bows to her. Her table claps.<br><b>Thursday.</b> At her uncle's funeral a chair squeaks, and the same laugh escapes her. Heads turn. Her mother grips her arm. For weeks a cousin does not call.<br><b>Saturday.</b> At the funeral of a neighbor from another tradition, the family tells funny stories about the dead man for an hour. Noor sits stone-faced, out of caution. Someone leans over: ‘It's all right. You're allowed to laugh. He would want it.'"
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-deviance-control-1",
+   "unit": "deviance-crime",
+   "topic": "deviance-control",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes an act deviant, in the sociological sense?",
+   "options": [
+    "It breaks a norm and people react against it",
+    "It harms another person, whether or not anyone objects",
+    "It breaks a written law of the country",
+    "It is rare, so that few people have ever done it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "No act carries the label \"deviant\" inside it. Ask: deviant for whom, where and when?",
+    "options": [
+     "Right: the judgment lies in the group, not in the act.",
+     "Much harm goes unnoticed or is accepted, and many deviant acts harm nobody.",
+     "That is crime. Much deviance is perfectly legal.",
+     "Climbing Everest is rare. It earns applause."
+    ]
+   }
+  },
+  {
+   "id": "sgy-deviance-control-2",
+   "unit": "deviance-crime",
+   "topic": "deviance-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did the share who said yes rise from 1969 to 2023?",
+   "stimulus": "deviance-control-s1",
+   "why": {
+    "correct": "$70 - 12 = 58$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      70,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        70,
+        12
+       ]
+      },
+      "why": "That is how many times as large it became. The question asks for the difference in points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-deviance-control-3",
+   "unit": "deviance-crime",
+   "topic": "deviance-control",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The drug is the same plant. What does the table show about deviance?",
+   "stimulus": "deviance-control-s1",
+   "options": [
+    "A growing number of adults used the drug in each of these years",
+    "Laws change first and opinions follow them later on",
+    "What counts as deviant can change within a lifetime",
+    "Norms no longer exist in the United States"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The table does not say which side is right. It shows that the line moved.",
+    "options": [
+     "The question was about the law, not about use.",
+     "The table has no laws in it, so it cannot show the order.",
+     "Right: the act stayed the same while the reaction to it moved.",
+     "People argue about this norm just because norms matter."
+    ]
+   }
+  },
+  {
+   "id": "sgy-deviance-control-4",
+   "unit": "deviance-crime",
+   "topic": "deviance-control",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Seven in ten Americans smoke marijuana.\" What is wrong with this reading?",
+   "stimulus": "deviance-control-s1",
+   "options": [
+    "The number should be 58 in 100",
+    "The poll asked about the law, not about what people do",
+    "Polls are of no use in the study of drugs",
+    "The poll left out people who oppose the drug"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read the question before you read the number.",
+    "options": [
+     "58 is the rise in points, not a share.",
+     "Right: one can want a thing to be legal and never touch it.",
+     "They can, if the question asked is the one that is reported.",
+     "They were asked too. They are the ones who did not say yes."
+    ]
+   }
+  },
+  {
+   "id": "sgy-deviance-control-5",
+   "unit": "deviance-crime",
+   "topic": "deviance-control",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which row is an example of informal social control?",
+   "stimulus": "deviance-control-s2",
+   "options": [
+    "The greeting by neighbors",
+    "The sign with the rule",
+    "The ranger who can fine people",
+    "The sign and the ranger together"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Most control in daily life is of this quiet kind.",
+    "options": [
+     "Right: ordinary people do it, with a smile and a hint.",
+     "A written rule put up by the managers is formal.",
+     "That is a person with a job to enforce a written rule.",
+     "Both rest on a written rule and an office."
+    ]
+   }
+  },
+  {
+   "id": "sgy-deviance-control-6",
+   "unit": "deviance-crime",
+   "topic": "deviance-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In what percent of the noisy nights with the ranger did the noise stop within ten minutes?",
+   "stimulus": "deviance-control-s2",
+   "why": {
+    "correct": "$\\frac{16}{20} = 80\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      16,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is the number of nights. Divide it by the 20 noisy ones."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        16,
+        100
+       ]
+      },
+      "why": "Only 20 nights were noisy. Compare with those."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-deviance-control-7",
+   "unit": "deviance-crime",
+   "topic": "deviance-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as many noisy nights were there with the sign as with the neighbors?",
+   "stimulus": "deviance-control-s2",
+   "why": {
+    "correct": "$\\frac{48}{15} = 3.2$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      48,
+      15
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 33,
+      "why": "That is the difference in nights. The question asks how many times as many."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        15,
+        48
+       ]
+      },
+      "why": "That is upside down. Divide the larger number by the smaller one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-deviance-control-8",
+   "unit": "deviance-crime",
+   "topic": "deviance-control",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the ranger's nights and the neighbors' nights have in common?",
+   "stimulus": "deviance-control-s2",
+   "options": [
+    "Both removed noise from the campsite for good",
+    "Both cut noise by more than half against the sign",
+    "Both relied on the threat of a fine",
+    "Both cost the campsite the same amount of money"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A rule on a board does little until somebody stands behind it.",
+    "options": [
+     "There were still 20 and 15 noisy nights.",
+     "Right: 20 and 15 nights against 48.",
+     "The neighbors had no such power.",
+     "The table says nothing about cost."
+    ]
+   }
+  },
+  {
+   "id": "sgy-deviance-control-9",
+   "unit": "deviance-crime",
+   "topic": "deviance-control",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "On which day was Noor's laugh an act of deviance?",
+   "stimulus": "deviance-control-s3",
+   "options": [
+    "Thursday",
+    "Tuesday",
+    "Saturday",
+    "On each of the three days"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Same sound, same person, different norms.",
+    "options": [
+     "Right: it broke the norm of that room, and people reacted.",
+     "There the laugh was just what the room wanted.",
+     "On that day she did not laugh. Her silence was what stood out.",
+     "The act was judged by the room each time, and the rooms differed."
+    ]
+   }
+  },
+  {
+   "id": "sgy-deviance-control-10",
+   "unit": "deviance-crime",
+   "topic": "deviance-control",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The grip on her arm and the cousin's silence are examples of what?",
+   "stimulus": "deviance-control-s3",
+   "options": [
+    "Formal negative sanctions",
+    "Informal positive sanctions",
+    "Folkways of the family",
+    "Informal negative sanctions"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Small sanctions from people we love can weigh more than a fine.",
+    "options": [
+     "Those come from officials, such as a fine or a suspension.",
+     "Those reward. A grip and a silence punish.",
+     "A folkway is the rule itself. These are reactions to breaking one.",
+     "Right: people close to her show, without any office or rule book, that she broke a norm."
+    ]
+   }
+  },
+  {
+   "id": "sgy-deviance-control-11",
+   "unit": "deviance-crime",
+   "topic": "deviance-control",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does Saturday add?",
+   "stimulus": "deviance-control-s3",
+   "options": [
+    "Funerals have no norms in that tradition",
+    "Noor had forgotten what happened on Thursday",
+    "Not joining in can break a norm as well",
+    "People from other traditions do not grieve"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Following the rules of one group can be deviant in another.",
+    "options": [
+     "They have one: share funny memories.",
+     "She was careful because she remembered it.",
+     "Right: her straight face drew a gentle correction.",
+     "They grieve in another way. Judging them by one's own norms would be ethnocentric."
+    ]
+   }
+  },
+  {
+   "id": "sgy-deviance-control-12",
+   "unit": "deviance-crime",
+   "topic": "deviance-control",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which act is a crime in many places and yet hardly deviant among most people there?",
+   "options": [
+    "Wearing pajamas to a job interview",
+    "Driving a little over the speed limit",
+    "Robbing a pharmacy with a knife",
+    "Holding a door open for a stranger"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Crime and deviance overlap, but neither one contains the other.",
+    "options": [
+     "That is deviant and legal.",
+     "Right: it breaks a law, and few passengers object.",
+     "That is both a crime and strongly deviant.",
+     "That is neither."
+    ]
+   }
+  },
+  {
+   "id": "sgy-deviance-control-13",
+   "unit": "deviance-crime",
+   "topic": "deviance-control",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which are examples of formal social control? Select all that apply.",
+   "options": [
+    "A judge orders a driver to give up a license",
+    "Coworkers stop inviting a man who mocks others",
+    "A college suspends a student under its code of conduct",
+    "A grandmother raises an eyebrow at the table"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Look for an office and a written rule.",
+    "options": [
+     "Right: an official acts under written law.",
+     "Not right: being left out is an informal sanction.",
+     "Right: an office applies a written rule.",
+     "Not right: it may work better than a law, and it is informal."
+    ]
+   }
+  },
+  {
+   "id": "sgy-deviance-control-14",
+   "unit": "deviance-crime",
+   "topic": "deviance-control",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which is an example of positive deviance? Select all that apply.",
+   "options": [
+    "A nurse gives a kidney to a stranger and is honored for it",
+    "A tax payer pays the exact amount on the exact day",
+    "A driver parks across two spaces",
+    "A teenager copies the haircut of friends"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Some sociologists prefer to keep the word deviance for what is disapproved. Say how you use it.",
+    "options": [
+     "Right: it goes far beyond what the norm asks, and people admire it.",
+     "Not right: that is following the norm.",
+     "Not right: that breaks a norm and annoys people.",
+     "Not right: that is conformity."
+    ]
+   }
+  },
+  {
+   "id": "sgy-deviance-control-15",
+   "unit": "deviance-crime",
+   "topic": "deviance-control",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A town has few police officers and little crime. People know each other, and shopkeepers scold children who are not their own. What does this suggest?",
+   "options": [
+    "The people of the town were born more honest than others",
+    "Police officers cause crime wherever they are sent",
+    "Much order comes from daily ties and not from the police",
+    "The town has no norms, so there is nothing to break"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Such control has a cost as well: little privacy, and gossip that can be cruel.",
+    "options": [
+     "Nothing in the account is about birth. It is about what people do.",
+     "Two facts about one town cannot show this.",
+     "Right: people watch, scold and praise each other all day.",
+     "A scolding is proof of a norm."
+    ]
+   }
+  },
+  {
+   "id": "sgy-deviance-control-16",
+   "unit": "deviance-crime",
+   "topic": "deviance-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How would a conflict theorist open a talk about deviance?",
+   "options": [
+    "\"What does deviance do for the unity of the group?\"",
+    "\"Who gets to decide which acts count?\"",
+    "\"What does the word mean to the person who is called deviant?\"",
+    "\"Which gene makes a person break the rules?\""
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The next three topics follow these openings.",
+    "options": [
+     "That is the functionalist opening.",
+     "Right: the line between normal and deviant is drawn by those with power.",
+     "That is the interactionist opening.",
+     "That looks inside the body and leaves the norm out."
+    ]
+   }
+  },
+  {
+   "id": "sgy-deviance-control-17",
+   "unit": "deviance-crime",
+   "topic": "deviance-control",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the summary.",
+   "why": {
+    "correct": "Keep the act, the rule and the reaction apart."
+   },
+   "specific": {
+    "frame": "Breaking a norm is ___. Breaking a law is ___. The ways a society gets people to follow its rules are called ___.",
+    "slots": {
+     "a": {
+      "label": "Breaking a norm",
+      "options": [
+       "deviance",
+       "a sanction"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A sanction is the reaction to it."
+      }
+     },
+     "b": {
+      "label": "Breaking a law",
+      "options": [
+       "a crime",
+       "a folkway"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A folkway is a mild everyday norm."
+      }
+     },
+     "c": {
+      "label": "How rules are upheld",
+      "options": [
+       "social control",
+       "positive deviance"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is going beyond a norm in an admired way."
+      }
+     }
+    },
+    "model": "Breaking a norm is deviance. Breaking a law is a crime. The ways a society gets people to follow its rules are called social control."
+   }
+  }
+ ]
+}
