@@ -445,6 +445,10 @@
       "expr": "-1/2",
       "why": "That is $\\sin\\frac{7\\pi}{6}$. For angles built on $\\frac{\\pi}{4}$ the size is $\\frac{\\sqrt{2}}{2}$."
      }
+    ],
+    "forbid": [
+     "sin",
+     "cos"
     ]
    }
   },
@@ -540,6 +544,12 @@
       "expr": "-8",
       "why": "8 is $\\tan^2\\theta$. Take the root."
      }
+    ],
+    "forbid": [
+     "tan",
+     "sin",
+     "cos",
+     "sec"
     ]
    }
   },
@@ -551,7 +561,7 @@
    "practice": "1",
    "level": "apply",
    "diff": 2,
-   "q": "Which equations are true for each angle $x$ where both sides have a value? Select all that apply.",
+   "q": "Which equations are true for all angles where both sides have a value? Select all that apply.",
    "options": [
     "$\\sin(x + y) = \\sin x + \\sin y$",
     "$1 + \\tan^2 x = \\sec^2 x$",
