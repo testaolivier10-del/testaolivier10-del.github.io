@@ -1,0 +1,575 @@
+{
+ "stimuli": {
+  "conception-infertility-s1": {
+   "kind": "quantitative",
+   "title": "Three cycles, three calendars",
+   "text": "The second half of the cycle is fairly steady: ovulation comes about 14 days before the next period. The first half varies. Three women note the length of their cycles. Day 1 is the first day of a period.",
+   "invented": true,
+   "table": {
+    "caption": "Cycle lengths (invented data for practice)",
+    "cols": [
+     "Woman",
+     "Usual cycle (days)"
+    ],
+    "rows": [
+     [
+      "Freya",
+      "28"
+     ],
+     [
+      "Hana",
+      "34"
+     ],
+     [
+      "Inez",
+      "25"
+     ]
+    ]
+   }
+  },
+  "conception-infertility-s2": {
+   "kind": "quantitative",
+   "title": "Who has trouble conceiving?",
+   "text": "The National Survey of Family Growth asked US women aged 15 to 49 about pregnancy. The table shows the percentage of married women who had tried for at least 12 months without success.",
+   "source": "CDC, National Survey of Family Growth, 2015 to 2019",
+   "table": {
+    "caption": "Infertility among married US women, 2015 to 2019",
+    "cols": [
+     "Age",
+     "No births so far",
+     "One birth or more"
+    ],
+    "rows": [
+     [
+      "15 to 29",
+      "12.6%",
+      "5.1%"
+     ],
+     [
+      "30 to 39",
+      "22.1%",
+      "5.7%"
+     ],
+     [
+      "40 to 49",
+      "26.8%",
+      "6.5%"
+     ]
+    ]
+   }
+  },
+  "conception-infertility-s3": {
+   "kind": "quantitative",
+   "title": "Whose egg?",
+   "text": "CDC collected results from US clinics on embryos placed in the uterus in 2018. Some embryos came from the patient's own eggs and some from the eggs of a younger donor.",
+   "source": "CDC, Assisted Reproductive Technology Surveillance, 2018",
+   "table": {
+    "caption": "Transfers that led to a live birth",
+    "cols": [
+     "Eggs",
+     "Youngest patients",
+     "Oldest patients"
+    ],
+    "rows": [
+     [
+      "Patient's own",
+      "51.7%",
+      "10.5%"
+     ],
+     [
+      "Donor",
+      "45% to 54% at all ages",
+      "45% to 54% at all ages"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-conception-infertility-1",
+   "unit": "prenatal",
+   "topic": "conception-infertility",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does fertilization usually take place?",
+   "options": [
+    "In the ovary, before the egg is released",
+    "In the uterus, once the lining is thick",
+    "In a fallopian tube",
+    "In the vagina, soon after intercourse"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The egg lives for a day at most, so the meeting takes place early on its path.",
+    "options": [
+     "The egg must leave the ovary first.",
+     "By the time it gets there, a zygote has already divided several times.",
+     "Right: sperm meet the egg on its way from the ovary to the uterus.",
+     "Sperm have to travel much farther."
+    ]
+   }
+  },
+  {
+   "id": "dvp-conception-infertility-2",
+   "unit": "prenatal",
+   "topic": "conception-infertility",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A couple under 35 has tried to conceive. After how long without a pregnancy is the usual definition of infertility met?",
+   "options": [
+    "3 months",
+    "12 months",
+    "24 months",
+    "5 years"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If the woman is 35 or older, doctors begin tests after 6 months.",
+    "options": [
+     "Most couples need longer than that.",
+     "Right: 12 months of regular intercourse without birth control.",
+     "Some countries waited this long. The usual definition is one year.",
+     "By then many options would have been lost to age."
+    ]
+   }
+  },
+  {
+   "id": "dvp-conception-infertility-3",
+   "unit": "prenatal",
+   "topic": "conception-infertility",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "On about which day of her cycle does Hana ovulate?",
+   "stimulus": "conception-infertility-s1",
+   "why": {
+    "correct": "Count back from the end: $34 - 14 = $ day 20."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      34,
+      14
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "Day 14 fits a 28-day cycle. Count back 14 days from the end of hers."
+     },
+     {
+      "value": 17,
+      "why": "Half of the cycle is not the rule. The second half is about 14 days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-conception-infertility-4",
+   "unit": "prenatal",
+   "topic": "conception-infertility",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sperm can live for up to 5 days. What is the first day of Inez's fertile window?",
+   "stimulus": "conception-infertility-s1",
+   "why": {
+    "correct": "She ovulates around day $25 - 14 = 11$. Five days earlier is day 6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        25,
+        14
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "That is the day of ovulation. The window opens 5 days before."
+     },
+     {
+      "value": 9,
+      "why": "You started from day 14. Her cycle is shorter, so ovulation comes earlier."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-conception-infertility-5",
+   "unit": "prenatal",
+   "topic": "conception-infertility",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the fertile window longer before ovulation than after it?",
+   "stimulus": "conception-infertility-s1",
+   "options": [
+    "Sperm live longer than the egg",
+    "The egg is released in several parts over five days",
+    "The uterus is closed to sperm after ovulation",
+    "Eggs live for five days and sperm for less than one"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Sperm that are already there when the egg arrives have the best chance.",
+    "options": [
+     "Right: sperm can wait for days, while the egg lasts 12 to 24 hours.",
+     "One egg is released at one time, as a rule.",
+     "The short life of the egg is what ends the window.",
+     "It is the other way around."
+    ]
+   }
+  },
+  {
+   "id": "dvp-conception-infertility-6",
+   "unit": "prenatal",
+   "topic": "conception-infertility",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Hana's phone app assumes a 28-day cycle for everyone. What is the likely result for her?",
+   "stimulus": "conception-infertility-s1",
+   "options": [
+    "Its prediction will be right, since the average woman has 28 days",
+    "It will place her ovulation a few days too late",
+    "It will double the length of her window",
+    "It will place her ovulation about 6 days too early"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cycles also vary from month to month in one woman, so any calendar is an estimate.",
+    "options": [
+     "An average says little about one person.",
+     "Hers comes on about day 20, later than day 14.",
+     "The window has the same length. It is in another place.",
+     "Right: it says day 14, and she ovulates around day 20."
+    ]
+   }
+  },
+  {
+   "id": "dvp-conception-infertility-7",
+   "unit": "prenatal",
+   "topic": "conception-infertility",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Among women with no births, how many times as high is the rate at 30 to 39 as at 15 to 29?",
+   "stimulus": "conception-infertility-s2",
+   "why": {
+    "correct": "$\\frac{22.1}{12.6} = 1.75$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      22.1,
+      12.6
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        22.1,
+        12.6
+       ]
+      },
+      "why": "That is the difference in percentage points. Divide to compare."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-conception-infertility-8",
+   "unit": "prenatal",
+   "topic": "conception-infertility",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A clinic expects 500 married patients aged 30 to 39 with no births to be typical of this survey. About how many would meet the definition?",
+   "stimulus": "conception-infertility-s2",
+   "options": [
+    "22",
+    "110",
+    "190",
+    "390"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A real clinic would see many more, because people come when they have trouble.",
+    "options": [
+     "That is the percentage. Take 22.1% of 500.",
+     "Right: $0.221 \\times 500 = 110$.",
+     "That is more than a third. The rate is about 22%.",
+     "That is about the number who would not meet it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-conception-infertility-9",
+   "unit": "prenatal",
+   "topic": "conception-infertility",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The rates in the right column are low at all ages. What is the main reason?",
+   "stimulus": "conception-infertility-s2",
+   "options": [
+    "Having a baby protects the ovaries from aging",
+    "These women are younger than the others",
+    "These women have already shown that they can conceive",
+    "Women with children do not try for another baby"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The two groups were sorted by the very thing being studied.",
+    "options": [
+     "The number of eggs keeps falling after a birth.",
+     "The rows compare women of the same age groups.",
+     "Right: many couples with a lasting problem stay in the first column.",
+     "Many do. The question is who has trouble when trying."
+    ]
+   }
+  },
+  {
+   "id": "dvp-conception-infertility-10",
+   "unit": "prenatal",
+   "topic": "conception-infertility",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the table say about the cause of the fall with age?",
+   "stimulus": "conception-infertility-s3",
+   "options": [
+    "It lies mainly in the age of the eggs",
+    "It lies mainly in the age of the uterus",
+    "It lies mainly in the partner's sperm",
+    "It is a matter of chance from clinic to clinic"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Eggs are as old as the woman. The supply was made before she was born.",
+    "options": [
+     "Right: with donor eggs, older patients do about as well as younger ones.",
+     "Then donor eggs would not help older patients.",
+     "The table compares eggs, and donor eggs remove the fall.",
+     "The figures cover clinics across the country."
+    ]
+   }
+  },
+  {
+   "id": "dvp-conception-infertility-11",
+   "unit": "prenatal",
+   "topic": "conception-infertility",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Out of 200 transfers with their own eggs, about how many in the oldest group would lead to a birth?",
+   "stimulus": "conception-infertility-s3",
+   "why": {
+    "correct": "$0.105 \\times 200 = 21$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      0.105
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        200,
+        0.517
+       ]
+      },
+      "why": "That is the youngest group."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        200,
+        21
+       ]
+      },
+      "why": "That is the number without a birth."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-conception-infertility-12",
+   "unit": "prenatal",
+   "topic": "conception-infertility",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Patients were not assigned to own or donor eggs by chance. Why is the comparison still useful?",
+   "stimulus": "conception-infertility-s3",
+   "options": [
+    "Donor eggs come from the same patients at a younger age",
+    "Clinics leave out the transfers that did not go well",
+    "It is not useful, since this was not an experiment with random assignment",
+    "The size of the gap is hard to explain in another way"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Large, consistent gaps backed by other facts can persuade without random assignment.",
+    "options": [
+     "They come from other, younger women.",
+     "They report all results, good and bad.",
+     "Other designs give evidence too, with more care.",
+     "Right: a jump from about 10% to about 50% is large, and egg age fits other evidence."
+    ]
+   }
+  },
+  {
+   "id": "dvp-conception-infertility-13",
+   "unit": "prenatal",
+   "topic": "conception-infertility",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A couple has not conceived after a year. Which statements are accurate? Select all that apply.",
+   "options": [
+    "The cause is on the woman's side in nearly every couple",
+    "Both partners should be examined",
+    "In some couples no cause is found",
+    "Relaxing is a proven cure"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Infertility is a condition of a couple more often than of one person.",
+    "options": [
+     "Causes on the man's side play a part in about a third of couples or more.",
+     "Accurate: a sperm count is simple and often comes first.",
+     "Accurate: this is called unexplained infertility.",
+     "Distress is common in infertility, but there is no good evidence that calming down cures it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-conception-infertility-14",
+   "unit": "prenatal",
+   "topic": "conception-infertility",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A clinic now places one embryo at a time where it used to place two. Which result do you expect? Select all that apply.",
+   "options": [
+    "More pregnancies with each transfer",
+    "More babies born small and early",
+    "Fewer twins",
+    "Fewer healthy single babies"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "In 2018, about 90% of US births after these treatments were single babies (CDC). Most clinics now advise one embryo for most patients.",
+    "options": [
+     "One embryo gives a somewhat lower chance per transfer.",
+     "Twins are born early far more often, and there will be fewer of them.",
+     "Expected: two embryos often gave two babies.",
+     "The share of single births goes up."
+    ]
+   }
+  },
+  {
+   "id": "dvp-conception-infertility-15",
+   "unit": "prenatal",
+   "topic": "conception-infertility",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about in vitro fertilization.",
+   "why": {
+    "correct": "Only the meeting is moved outside. The pregnancy itself is the same."
+   },
+   "specific": {
+    "frame": "Hormones help several ___ to ripen. They are taken from the ovary and joined with sperm in a ___. A few days later an embryo is placed in the ___.",
+    "slots": {
+     "a": {
+      "label": "Cells",
+      "options": [
+       "eggs",
+       "zygotes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A zygote forms only after a sperm joins an egg."
+      }
+     },
+     "b": {
+      "label": "Where",
+      "options": [
+       "dish",
+       "fallopian tube"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is where it happens without treatment. In vitro means in glass."
+      }
+     },
+     "c": {
+      "label": "Place",
+      "options": [
+       "uterus",
+       "ovary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The ovary makes eggs. The pregnancy grows in the uterus."
+      }
+     }
+    },
+    "model": "Hormones help several eggs to ripen. They are taken from the ovary and joined with sperm in a dish. A few days later an embryo is placed in the uterus."
+   }
+  }
+ ]
+}
