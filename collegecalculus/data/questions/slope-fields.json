@@ -1,0 +1,562 @@
+{
+ "stimuli": {
+  "slope-fields-s1": {
+   "kind": "visual",
+   "title": "A field with a hidden curve",
+   "text": "The picture shows the slope field of an equation $y' = F(x, y)$.",
+   "invented": true,
+   "figure": "slope-fields-hidden-parabola"
+  },
+  "slope-fields-s2": {
+   "kind": "visual",
+   "title": "A colony that needs company",
+   "text": "Seabirds breed well only in company. The size $y$ of a colony, in thousands of birds, follows $y' = \\frac{1}{4}y(y - 1)(4 - y)$, with $t$ in years. The picture shows the field and three solutions. (Invented for practice.)",
+   "invented": true,
+   "figure": "slope-fields-colony"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-slope-fields-1",
+   "unit": "differential-equations",
+   "topic": "slope-fields",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which equation belongs to it?",
+   "stimulus": "slope-fields-s1",
+   "options": [
+    "$y' = x^2 - y$",
+    "$y' = y - x$",
+    "$y' = y - x^2$",
+    "$y' = y + x^2$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look for the level segments first.",
+    "options": [
+     "At $(0, 2)$ this gives $-2$, but the segments there rise.",
+     "Then the level segments would lie on a line.",
+     "Right: the slope is 0 on the parabola $y = x^2$ and positive above it.",
+     "At $(1, 1)$ this gives 2, but the segment there is level."
+    ]
+   }
+  },
+  {
+   "id": "ccl-slope-fields-2",
+   "unit": "differential-equations",
+   "topic": "slope-fields",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Use the equation with the slope $y - x^2$. What is the slope at $(-1, 3)$?",
+   "stimulus": "slope-fields-s1",
+   "why": {
+    "correct": "$3 - (-1)^2 = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "$(-1)^2 = 1$ is subtracted from 3."
+     },
+     {
+      "value": -10,
+      "why": "You swapped the coordinates. Here $x = -1$ and $y = 3$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-slope-fields-3",
+   "unit": "differential-equations",
+   "topic": "slope-fields",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A solution starts at $(0, 1)$ and goes to the right. What happens where it meets the parabola $y = x^2$?",
+   "stimulus": "slope-fields-s1",
+   "options": [
+    "It is level there and falls after that",
+    "It breaks off, since the slope is 0",
+    "It follows the parabola from there on",
+    "It turns back up"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Which sign has $y - x^2$ on the two sides of the parabola?",
+    "options": [
+     "Right: below the parabola all slopes are negative.",
+     "A slope of 0 is a level tangent line and no obstacle.",
+     "The parabola has slopes $2x$, and the field asks for 0 there. So it is not a solution.",
+     "For that it would have to be above the parabola again."
+    ]
+   }
+  },
+  {
+   "id": "ccl-slope-fields-4",
+   "unit": "differential-equations",
+   "topic": "slope-fields",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "One solution of $y' = y - x^2$ is itself a parabola, $y = ax^2 + bx + c$. Find it.",
+   "stimulus": "slope-fields-s1",
+   "why": {
+    "correct": "$y' = 2ax + b$ has to equal $(a - 1)x^2 + bx + c$ for all $x$. So $a = 1$, then $b = 2a = 2$ and $c = b = 2$."
+   },
+   "expr": {
+    "answer": "x^2+2x+2",
+    "lhs": "y =",
+    "mistakes": [
+     {
+      "expr": "x^2",
+      "why": "On this curve the field has the slope 0, but the curve has the slope $2x$."
+     },
+     {
+      "expr": "x^2+2x",
+      "why": "Compare the constants: $b = c$, so $c = 2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-slope-fields-5",
+   "unit": "differential-equations",
+   "topic": "slope-fields",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which sizes stay the same forever in this model? Select all that apply.",
+   "stimulus": "slope-fields-s2",
+   "options": [
+    "500 birds",
+    "1,000 birds",
+    "2,500 birds",
+    "4,000 birds"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Set the right side equal to 0.",
+    "options": [
+     "For $y = 0.5$ the factor $y - 1$ is negative and the others are positive, so the colony shrinks.",
+     "Right: the factor $y - 1$ is 0.",
+     "For $y = 2.5$ all three factors are positive, so the colony grows. It is far from standing still.",
+     "Right: the factor $4 - y$ is 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-slope-fields-6",
+   "unit": "differential-equations",
+   "topic": "slope-fields",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A colony has 2,000 birds. How fast does it grow at that moment, in birds per year?",
+   "stimulus": "slope-fields-s2",
+   "why": {
+    "correct": "$y = 2$: $y' = \\frac{1}{4} \\cdot 2 \\cdot 1 \\cdot 2 = 1$, in thousands of birds per year. So 1,000 birds per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "value",
+       "args": [
+        "x*(x-1)*(4-x)/4",
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "unit": "birds/year",
+    "askUnit": false,
+    "units": [
+     "birds per year"
+    ],
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "The unit of $y$ is a thousand birds."
+     },
+     {
+      "value": 4000,
+      "why": "The factor $\\frac{1}{4}$ is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-slope-fields-7",
+   "unit": "differential-equations",
+   "topic": "slope-fields",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A storm leaves only 800 birds. What does the model predict?",
+   "stimulus": "slope-fields-s2",
+   "options": [
+    "The colony slowly returns to 4,000",
+    "The colony returns to 1,000, the nearest level",
+    "It stays at 800",
+    "It shrinks further and dies out"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Find the sign of $y'$ at $y = 0.8$.",
+    "options": [
+     "For that it would need more than 1,000 birds.",
+     "The slope at $y = 0.8$ is negative, so it moves away from 1.",
+     "Only 0, 1 and 4 (in thousands) stay the same.",
+     "Right: for $0 \\lt y \\lt 1$ the factor $y - 1$ is negative, so $y$ falls toward 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-slope-fields-8",
+   "unit": "differential-equations",
+   "topic": "slope-fields",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What kind of equilibrium is $y = 1$?",
+   "stimulus": "slope-fields-s2",
+   "options": [
+    "Stable, since the solution stays there",
+    "Unstable, since solutions on both sides move away",
+    "Semistable, since one side falls and the other rises",
+    "It is not an equilibrium, since no colony stays there for long"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the curves that start at 0.8 and at 1.2.",
+    "options": [
+     "Each equilibrium solution stays. The question is what the neighbors do.",
+     "Right: below 1 they fall, above 1 they rise.",
+     "Both sides move away. Semistable means that one side comes closer.",
+     "The constant 1 makes both sides 0, so it is one."
+    ]
+   }
+  },
+  {
+   "id": "ccl-slope-fields-9",
+   "unit": "differential-equations",
+   "topic": "slope-fields",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does one short segment in a slope field show?",
+   "options": [
+    "a small piece of the graph of $F$",
+    "the direction from that point to the origin",
+    "the slope of a solution through that point",
+    "the size of the error at that point"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The equation turns each point $(x, y)$ into a slope.",
+    "options": [
+     "The field shows values of $F$ as slopes, not as heights.",
+     "The slope comes from the equation.",
+     "Right: it is a piece of its tangent line.",
+     "Nothing is estimated here."
+    ]
+   }
+  },
+  {
+   "id": "ccl-slope-fields-10",
+   "unit": "differential-equations",
+   "topic": "slope-fields",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a slope field all segments in the same horizontal row are parallel, but the slope changes from row to row. Which equation fits?",
+   "options": [
+    "$y' = 3 - y$",
+    "$y' = 3 - x$",
+    "$y' = x - y$",
+    "$y' = 3$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Along a row $y$ stays the same.",
+    "options": [
+     "Right: the slope depends on $y$ only.",
+     "Here the segments in each vertical column would be parallel.",
+     "The slope changes along a row, since $x$ changes.",
+     "Then all rows would have the same slope."
+    ]
+   }
+  },
+  {
+   "id": "ccl-slope-fields-11",
+   "unit": "differential-equations",
+   "topic": "slope-fields",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the slope of the segment at $(3, -1)$ for $y' = xe^{y + 1}$.",
+   "why": {
+    "correct": "$3e^{-1 + 1} = 3e^0 = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 8.155,
+      "why": "The exponent is $y + 1 = 0$, and $e^0 = 1$."
+     },
+     {
+      "value": 0,
+      "why": "$e^0$ is 1, not 0. So the slope is $3 \\cdot 1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-slope-fields-12",
+   "unit": "differential-equations",
+   "topic": "slope-fields",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where do the segments of $y' = x^2 + y^2$ have the slope 4?",
+   "options": [
+    "on the parabola $y = 4 - x^2$",
+    "on the two lines $y = 4$ and $x = 4$",
+    "at the four points $(2, 0)$, $(0, 2)$, $(-2, 0)$ and $(0, -2)$ on the axes",
+    "on the circle around the origin with radius 2"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Set the right side equal to 4.",
+    "options": [
+     "Then $y = 4 - x^2$, without a square on $y$.",
+     "At $(4, 0)$ the slope is 16.",
+     "These belong to it, but there are more, such as $(\\sqrt{2}, \\sqrt{2})$.",
+     "Right: $x^2 + y^2 = 4$. It is an isocline."
+    ]
+   }
+  },
+  {
+   "id": "ccl-slope-fields-13",
+   "unit": "differential-equations",
+   "topic": "slope-fields",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "To which value does each solution of $y' = 3 - 0.5y$ tend as $x \\to \\infty$?",
+   "why": {
+    "correct": "$3 - 0.5y = 0$ gives $y = 6$. Below 6 the slope is positive, above 6 it is negative, so all solutions come closer to 6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Divide by 0.5 as well."
+     },
+     {
+      "value": 1.5,
+      "why": "$3 = 0.5y$ gives $y = \\frac{3}{0.5}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-slope-fields-14",
+   "unit": "differential-equations",
+   "topic": "slope-fields",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What kind of equilibrium is $y = 2$ for $y' = (y - 2)^2$?",
+   "options": [
+    "stable",
+    "semistable",
+    "unstable",
+    "there is no equilibrium, since a square is not negative"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The square is positive on both sides. So what do all solutions do?",
+    "options": [
+     "Solutions that start above 2 rise away from it.",
+     "Right: from below solutions rise toward 2, from above they rise away.",
+     "Solutions that start below 2 come closer.",
+     "At $y = 2$ the square is 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-slope-fields-15",
+   "unit": "differential-equations",
+   "topic": "slope-fields",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For $y' = \\sin y$, a solution starts at $y(0) = 1$. Can it ever reach the height 4?",
+   "options": [
+    "No, since it would have to cross the solution $y = \\pi$",
+    "Yes, since $\\sin y$ is positive at the start, and a positive slope means that it rises without end",
+    "Yes, but it takes a long time",
+    "No, since the sine is at most 1"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "$\\sin\\pi = 0$, so $y = \\pi$ is a constant solution.",
+    "options": [
+     "Right: two different solutions of such a smooth equation do not meet.",
+     "It rises, but the slope goes to 0 as $y$ comes close to $\\pi$.",
+     "The level $\\pi \\approx 3.14$ is in the way.",
+     "A slope of up to 1 would be enough to reach 4."
+    ]
+   }
+  },
+  {
+   "id": "ccl-slope-fields-16",
+   "unit": "differential-equations",
+   "topic": "slope-fields",
+   "type": "expr",
+   "practice": "5",
+   "level": "apply",
+   "diff": 3,
+   "q": "The equation is $y' = g(y)$ with $g(y) = y^3 - 9y$. Find $g'(y)$, whose sign tells you which equilibrium is stable.",
+   "why": {
+    "correct": "$g'(y) = 3y^2 - 9$. At $y = 0$ it is $-9$, so 0 is stable. At $y = 3$ and $y = -3$ it is 18, so these are unstable."
+   },
+   "expr": {
+    "answer": "3y^2-9",
+    "lhs": "g'(y) =",
+    "vars": [
+     "y"
+    ],
+    "domain": [
+     -4,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "3y^2",
+      "why": "The derivative of $-9y$ is $-9$."
+     },
+     {
+      "expr": "y^2-9",
+      "why": "The power rule brings down the 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-slope-fields-17",
+   "unit": "differential-equations",
+   "topic": "slope-fields",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fill in the description of the slope field of y′ = −x/2.",
+   "why": {
+    "correct": "If the right side contains only x, you can integrate directly, and the curves differ by vertical shifts."
+   },
+   "specific": {
+    "frame": "In each vertical column the segments are ___. On the y-axis they are ___. To the right of it they ___. The solution curves are ___.",
+    "slots": {
+     "a": {
+      "label": "Column",
+      "options": [
+       "parallel",
+       "all different"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The slope does not depend on y."
+      }
+     },
+     "b": {
+      "label": "On the y-axis",
+      "options": [
+       "level",
+       "vertical"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "At x = 0 the slope is 0."
+      }
+     },
+     "c": {
+      "label": "Right side",
+      "options": [
+       "fall",
+       "rise"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "For x > 0 the slope −x/2 is negative."
+      }
+     },
+     "d": {
+      "label": "Curves",
+      "options": [
+       "parabolas that open downward",
+       "circles"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Integrate −x/2. That gives −x²/4 + C."
+      }
+     }
+    },
+    "model": "In each vertical column the segments are parallel. On the y-axis they are level. To the right of it they fall. The solution curves are parabolas that open downward."
+   }
+  }
+ ]
+}

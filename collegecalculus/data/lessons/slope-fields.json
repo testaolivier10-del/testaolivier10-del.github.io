@@ -1,0 +1,71 @@
+{
+ "topic": "slope-fields",
+ "hook": "Sprinkle iron filings on a sheet of paper over a magnet. Each grain turns, and suddenly you see lines. A slope field does the same for an equation. At each point it draws a tiny piece of a tangent line. You have solved nothing, and still you can see where every solution goes.",
+ "prereq": [
+  {
+   "q": "$y' = x - y^2$. What is the slope of a solution at $(5, 2)$?",
+   "options": [
+    "1",
+    "3",
+    "−1"
+   ],
+   "correct": 0,
+   "why": "$5 - 2^2 = 1$.",
+   "review": "differential-equation-solutions"
+  },
+  {
+   "q": "$f'(x) \\lt 0$ on an interval. What does the graph do there?",
+   "options": [
+    "it falls",
+    "it lies below the axis",
+    "it bends downward"
+   ],
+   "correct": 0,
+   "why": "The sign of the first derivative decides about rising and falling.",
+   "review": "first-derivative-test"
+  }
+ ],
+ "figure": {
+  "figure": "slope-fields-two-curves",
+  "caption": "Each curve follows the segments. The dashed parabola is where the slope is 0, so the green curve is level at that point."
+ },
+ "chain": [
+  {
+   "cause": "The equation gives a slope at each point",
+   "effect": "draw a short segment there"
+  },
+  {
+   "cause": "Do this at many points",
+   "effect": "you see a field of tangent directions"
+  },
+  {
+   "cause": "Start at a point and follow the segments",
+   "effect": "you get a solution curve"
+  },
+  {
+   "cause": "Find where the right side is 0 for all inputs",
+   "effect": "you get the constant solutions, which other curves approach or leave"
+  }
+ ],
+ "ideas": [
+  "A slope field for $y' = F(x, y)$ shows $F$ as slopes.",
+  "If the right side contains only $x$, columns are parallel. If it contains only $y$, rows are parallel.",
+  "For $y' = g(y)$ the zeros of $g$ are equilibrium solutions.",
+  "Stable: neighbors come closer ($g$ changes from plus to minus). Unstable: they move away (from minus to plus)."
+ ],
+ "misconception": {
+  "wrong": "The level segments of a field lie along a solution.",
+  "right": "Only if they lie on a level line. In $y' = y - x^2$ the level segments lie on the parabola $y = x^2$, but a curve that follows the parabola would need the slope $2x$. The parabola is not a solution. It is where solutions have their peaks."
+ },
+ "check": [
+  "ccl-slope-fields-9",
+  "ccl-slope-fields-1",
+  "ccl-slope-fields-2",
+  "ccl-slope-fields-3",
+  "ccl-slope-fields-10",
+  "ccl-slope-fields-5",
+  "ccl-slope-fields-7",
+  "ccl-slope-fields-8"
+ ],
+ "summary": "A slope field draws the slope that an equation asks for at many points. Follow the segments from a starting point, and you see the solution without a formula. For equations y′ = g(y) the zeros of g are constant solutions. Whether the neighbors approach or leave them follows from the sign of g."
+}

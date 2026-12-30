@@ -1603,7 +1603,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "slope fields explained"
   },
@@ -1773,8 +1776,10 @@
    "chapter": "convergence-tests",
    "kind": "concept",
    "practices": [
-    1,
-    2
+    2,
+    3,
+    5,
+    6
    ],
    "searchPhrase": "the integral test and p-series explained"
   },
@@ -6119,6 +6124,66 @@
    ]
   },
   {
+   "id": "slope-field",
+   "term": "slope field",
+   "aliases": [
+    "slope fields",
+    "direction field"
+   ],
+   "taughtIn": "slope-fields",
+   "dependsOn": [
+    "differential-equation",
+    "tangent-line"
+   ]
+  },
+  {
+   "id": "isocline",
+   "term": "isocline",
+   "aliases": [
+    "isoclines"
+   ],
+   "taughtIn": "slope-fields",
+   "dependsOn": [
+    "slope-field"
+   ]
+  },
+  {
+   "id": "autonomous-equation",
+   "term": "autonomous equation",
+   "aliases": [
+    "autonomous equations",
+    "autonomous"
+   ],
+   "taughtIn": "slope-fields",
+   "dependsOn": [
+    "differential-equation"
+   ]
+  },
+  {
+   "id": "equilibrium-solution",
+   "term": "equilibrium solution",
+   "aliases": [
+    "equilibrium solutions"
+   ],
+   "taughtIn": "slope-fields",
+   "dependsOn": [
+    "autonomous-equation",
+    "solution-of-a-differential-equation"
+   ]
+  },
+  {
+   "id": "stable-equilibrium",
+   "term": "stable equilibrium",
+   "aliases": [
+    "unstable equilibrium",
+    "semistable equilibrium"
+   ],
+   "taughtIn": "slope-fields",
+   "dependsOn": [
+    "equilibrium-solution"
+   ]
+  },
+  {
    "id": "sequence",
    "term": "sequence",
    "aliases": [
@@ -6448,6 +6513,51 @@
    "taughtIn": "divergence-test",
    "dependsOn": [
     "series-laws"
+   ]
+  },
+  {
+   "id": "integral-test",
+   "term": "integral test",
+   "aliases": [],
+   "taughtIn": "integral-test-p-series",
+   "dependsOn": [
+    "convergent-series",
+    "improper-integral",
+    "monotone-convergence-theorem"
+   ]
+  },
+  {
+   "id": "p-series",
+   "term": "p-series",
+   "aliases": [],
+   "taughtIn": "integral-test-p-series",
+   "dependsOn": [
+    "integral-test",
+    "p-integral"
+   ]
+  },
+  {
+   "id": "remainder-of-a-series",
+   "term": "remainder of a series",
+   "aliases": [
+    "remainder of the series"
+   ],
+   "taughtIn": "integral-test-p-series",
+   "dependsOn": [
+    "tail-of-a-series",
+    "integral-test"
+   ]
+  },
+  {
+   "id": "remainder-bounds",
+   "term": "remainder bounds from integrals",
+   "aliases": [
+    "remainder bounds",
+    "integral bounds for the remainder"
+   ],
+   "taughtIn": "integral-test-p-series",
+   "dependsOn": [
+    "remainder-of-a-series"
    ]
   }
  ],
