@@ -1,0 +1,632 @@
+{
+ "stimuli": {
+  "menopause-midlife-sexuality-s1": {
+   "kind": "quantitative",
+   "title": "How long do hot flashes last?",
+   "text": "A US study followed women of different backgrounds through the change (the SWAN study). The table shows the median number of years with frequent hot flashes or night sweats, among the 1,449 women who had them often.",
+   "source": "Avis and colleagues, JAMA Internal Medicine, 2015",
+   "table": {
+    "caption": "How long do hot flashes last?",
+    "cols": [
+     "Group",
+     "Median years"
+    ],
+    "rows": [
+     [
+      "African American",
+      "10.1"
+     ],
+     [
+      "Hispanic",
+      "8.9"
+     ],
+     [
+      "White",
+      "6.5"
+     ],
+     [
+      "Chinese American",
+      "5.4"
+     ],
+     [
+      "Japanese American",
+      "4.8"
+     ],
+     [
+      "Everyone",
+      "7.4"
+     ]
+    ]
+   }
+  },
+  "menopause-midlife-sexuality-s2": {
+   "kind": "quantitative",
+   "title": "Three calendars",
+   "text": "Three women write down their periods. Today is the first of June.",
+   "invented": true,
+   "table": {
+    "caption": "Notes on periods (invented data for practice)",
+    "cols": [
+     "Woman",
+     "Age",
+     "What the calendar shows"
+    ],
+    "rows": [
+     [
+      "Nadezhda",
+      "52",
+      "Last period on the first of April of last year, nothing since"
+     ],
+     [
+      "Rukmini",
+      "48",
+      "Gaps of 24, 45, 31 and 60 days between the last periods"
+     ],
+     [
+      "Yolanda",
+      "50",
+      "Last period 8 months ago; hot flashes at night"
+     ]
+    ]
+   }
+  },
+  "menopause-midlife-sexuality-s3": {
+   "kind": "text",
+   "title": "Calls to the radio doctor",
+   "text": "Read four calls from one evening. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Ignatius, 57:</b> “For a year now erections have been a problem. And I get short of breath on the stairs. I suppose it is just age.”</p><p><b>Odile, 54:</b> “Sex has hurt since my periods stopped. My husband thinks that I do not want him.”</p><p><b>Percival, 58:</b> “My wife’s hormones dropped in a few years. When does it happen to me?”</p><p><b>Marguerite, 49:</b> “My mother said I would go mad. So far I sweat at night and laugh about it with my sister.”</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-menopause-midlife-sexuality-1",
+   "unit": "middle-adulthood",
+   "topic": "menopause-midlife-sexuality",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "When can one say that a woman has reached menopause?",
+   "options": [
+    "At the first hot flash",
+    "When periods become irregular",
+    "After twelve months without a period",
+    "On her fiftieth birthday, since the change comes to most women at that age"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Nobody knows on the day itself that this period was the last one.",
+    "options": [
+     "Hot flashes often begin years earlier.",
+     "This is perimenopause.",
+     "Right: the last period is then dated backward.",
+     "In the US the average is about 51 to 52, and the forties to late fifties are all usual."
+    ]
+   }
+  },
+  {
+   "id": "dvp-menopause-midlife-sexuality-2",
+   "unit": "middle-adulthood",
+   "topic": "menopause-midlife-sexuality",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many years longer did they last in the African American group than in the Japanese American group?",
+   "stimulus": "menopause-midlife-sexuality-s1",
+   "why": {
+    "correct": "$10.1 - 4.8 = 5.3$ years longer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      10.1,
+      4.8
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        10.1,
+        7.4
+       ]
+      },
+      "why": "That compares with the figure for everyone."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10.1,
+        4.8
+       ]
+      },
+      "why": "That is how many times as long."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-menopause-midlife-sexuality-3",
+   "unit": "middle-adulthood",
+   "topic": "menopause-midlife-sexuality",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does \"median 7.4 years\" say?",
+   "stimulus": "menopause-midlife-sexuality-s1",
+   "options": [
+    "Each woman had them for 7.4 years",
+    "Half had them for longer than that",
+    "They began at 7.4 years before menopause",
+    "Nobody in the study had them for more than about ten years, because the highest number is 10.1"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many women are told to expect a year or two. This study showed that it is often much more.",
+    "options": [
+     "A median says nothing about one woman.",
+     "Right: and half for a shorter time.",
+     "The table counts how long they lasted, not when they began.",
+     "10.1 is a median too, so half of that group went beyond it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-menopause-midlife-sexuality-4",
+   "unit": "middle-adulthood",
+   "topic": "menopause-midlife-sexuality",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What may one conclude about the reasons for the differences between groups?",
+   "stimulus": "menopause-midlife-sexuality-s1",
+   "options": [
+    "The cause is in the genes",
+    "Women in some groups complain more",
+    "Food explains it, because people in Japan eat more soy than people in the United States",
+    "The table alone does not tell"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The researchers found that stress and lower schooling also went with longer duration.",
+    "options": [
+     "The table does not measure genes.",
+     "Nothing in the data shows this.",
+     "Soy has been studied, with mixed results. The table does not settle it.",
+     "Right: stress, income, smoking, weight and health care differ as well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-menopause-midlife-sexuality-5",
+   "unit": "middle-adulthood",
+   "topic": "menopause-midlife-sexuality",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many months has it been since Nadezhda's last period?",
+   "stimulus": "menopause-midlife-sexuality-s2",
+   "why": {
+    "correct": "From April to April is 12 months, and April to June adds 2: 14 months."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      12,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "months",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Last April lies more than a year back. Add the 12 months."
+     },
+     {
+      "value": 12,
+      "why": "That is the line she had to cross. Two more months have gone by."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-menopause-midlife-sexuality-6",
+   "unit": "middle-adulthood",
+   "topic": "menopause-midlife-sexuality",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who has reached menopause?",
+   "stimulus": "menopause-midlife-sexuality-s2",
+   "options": [
+    "Nadezhda",
+    "Rukmini",
+    "Yolanda",
+    "Yolanda and Nadezhda, because both have gone for more than half a year without bleeding"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The rule of twelve months exists because long gaps are common before the end.",
+    "options": [
+     "Right: 14 months without a period. It is dated to last April.",
+     "She still has periods, with changing gaps.",
+     "Eight months is not yet twelve.",
+     "The rule asks for twelve months. After eight, a period can still come."
+    ]
+   }
+  },
+  {
+   "id": "dvp-menopause-midlife-sexuality-7",
+   "unit": "middle-adulthood",
+   "topic": "menopause-midlife-sexuality",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "Yolanda thinks that she no longer needs birth control. What is the problem?",
+   "stimulus": "menopause-midlife-sexuality-s2",
+   "options": [
+    "Birth control has no use after 45",
+    "Hot flashes prevent an egg from ripening",
+    "An egg can still ripen",
+    "Pregnancy at 50 is as likely as at 25, so the risk is the same as it has been in her whole adult life"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Doctors usually advise birth control until a year after the last period, and for longer if it comes before 50.",
+    "options": [
+     "Pregnancy is rare at 50, not impossible.",
+     "They do not.",
+     "Right: within the first months after a gap, ovulation may return.",
+     "It is much less likely. But less likely is not zero."
+    ]
+   }
+  },
+  {
+   "id": "dvp-menopause-midlife-sexuality-8",
+   "unit": "middle-adulthood",
+   "topic": "menopause-midlife-sexuality",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why should Ignatius see a doctor soon?",
+   "stimulus": "menopause-midlife-sexuality-s3",
+   "options": [
+    "At 57 sex is over for most men",
+    "It may be an early sign of vessel disease",
+    "Erectile dysfunction has no treatment, so the doctor should tell him to accept it",
+    "He may have passed his menopause"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Breathlessness on the stairs is a second sign that should not wait.",
+    "options": [
+     "Most men of 57 who have a partner are sexually active.",
+     "Right: the small vessels often show trouble before the heart does.",
+     "Several treatments work well.",
+     "Men have no such point."
+    ]
+   }
+  },
+  {
+   "id": "dvp-menopause-midlife-sexuality-9",
+   "unit": "middle-adulthood",
+   "topic": "menopause-midlife-sexuality",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the best answer to Odile?",
+   "stimulus": "menopause-midlife-sexuality-s3",
+   "options": [
+    "She has fallen out of love",
+    "Pain is normal at her age and has to be put up with",
+    "Her husband should wait until the change is over, since the problem goes away by itself",
+    "Less estrogen makes tissue thin and dry, which can be treated"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The body has an explanation and the couple needs to hear it. Silence makes both feel rejected.",
+    "options": [
+     "She speaks of pain, not of her feelings.",
+     "It is common, and it can be treated.",
+     "Dryness tends to stay or grow without treatment.",
+     "Right: creams, gels and local estrogen help, and so does an open talk."
+    ]
+   }
+  },
+  {
+   "id": "dvp-menopause-midlife-sexuality-10",
+   "unit": "middle-adulthood",
+   "topic": "menopause-midlife-sexuality",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What should Percival be told?",
+   "stimulus": "menopause-midlife-sexuality-s3",
+   "options": [
+    "Testosterone falls slowly in men, with no sudden end",
+    "It happens at 60, over about two years",
+    "Men have no hormones that change with age",
+    "It has already happened, and a man of 58 is no longer able to become a father"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Male menopause\" is a catchy name for something else: often poor sleep, illness, stress or low mood.",
+    "options": [
+     "Right: about 1% a year, and with large differences between men.",
+     "There is no such drop.",
+     "They do, but slowly.",
+     "Many men can father children in old age, though the quality of sperm falls."
+    ]
+   }
+  },
+  {
+   "id": "dvp-menopause-midlife-sexuality-11",
+   "unit": "middle-adulthood",
+   "topic": "menopause-midlife-sexuality",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does Marguerite's call illustrate?",
+   "stimulus": "menopause-midlife-sexuality-s3",
+   "options": [
+    "Night sweats do not disturb sleep",
+    "Her mother was right",
+    "Expectations shape how the change is lived",
+    "The change is purely a matter of attitude, and the body has little to do with how it feels"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The risk of depression does rise somewhat in perimenopause, above all in women who have had it before. It can be treated.",
+    "options": [
+     "They often do. She takes them well, though.",
+     "Most women do not have a mental illness in these years.",
+     "Right: a grim forecast can make it harder, and shared humor helps.",
+     "Hot flashes are real events in the body."
+    ]
+   }
+  },
+  {
+   "id": "dvp-menopause-midlife-sexuality-12",
+   "unit": "middle-adulthood",
+   "topic": "menopause-midlife-sexuality",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "In an invented trial, women have 50 hot flashes a week at the start. After 12 weeks it is 14 with estrogen and 36 with an empty pill. How many flashes a week does estrogen take away beyond the empty pill?",
+   "why": {
+    "correct": "Drop with estrogen: $50 - 14 = 36$. With the empty pill: $50 - 36 = 14$. Beyond it: $36 - 14 = 22$ a week."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        50,
+        14
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        50,
+        36
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "hot flashes a week",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        50,
+        14
+       ]
+      },
+      "why": "That is the whole drop. Part of it comes with the empty pill, too."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        50,
+        36
+       ]
+      },
+      "why": "That is the drop with the empty pill."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-menopause-midlife-sexuality-13",
+   "unit": "middle-adulthood",
+   "topic": "menopause-midlife-sexuality",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The large US trial of 2002 that frightened many women had an average age of 63. Why did this matter later?",
+   "options": [
+    "Women of 63 do not take part in trials honestly",
+    "Most users start around 50, soon after their periods end",
+    "At 63 hormone therapy has no effects of any kind",
+    "An average is not possible in a trial, because each woman in it has an age of her own"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A result holds for people like those studied. Going beyond them takes new evidence.",
+    "options": [
+     "Nothing suggests this.",
+     "Right: risks and benefits differ by age and time since menopause.",
+     "It has effects, and more of them are harmful than at 50.",
+     "An average can be found for any group."
+    ]
+   }
+  },
+  {
+   "id": "dvp-menopause-midlife-sexuality-14",
+   "unit": "middle-adulthood",
+   "topic": "menopause-midlife-sexuality",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is linked to the fall of estrogen around menopause? Select all that apply.",
+   "options": [
+    "Faster loss of bone",
+    "Loss of vocabulary",
+    "Thinner, drier tissue in the vagina",
+    "A need for reading glasses"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Hot flashes belong to this list as well. They are tied more to the change of estrogen than to its low level.",
+    "options": [
+     "Correct: for some years bone is lost more quickly.",
+     "Word knowledge does not depend on it.",
+     "Correct: this can make sex painful.",
+     "Presbyopia comes to men at the same age."
+    ]
+   }
+  },
+  {
+   "id": "dvp-menopause-midlife-sexuality-15",
+   "unit": "middle-adulthood",
+   "topic": "menopause-midlife-sexuality",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which is true of both women and men at midlife? Select all that apply.",
+   "options": [
+    "A last month of fertility within a few years",
+    "A sharp fall of the main sex hormone",
+    "Monthly cycles that become irregular",
+    "Interest in sex that varies widely from person to person"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Having a partner, being healthy and getting along well predict an active sex life better than age does.",
+    "options": [
+     "This holds for women.",
+     "In men it falls slowly.",
+     "Men have no such cycles.",
+     "Correct: health, partner, stress and past experience count for both."
+    ]
+   }
+  },
+  {
+   "id": "dvp-menopause-midlife-sexuality-16",
+   "unit": "middle-adulthood",
+   "topic": "menopause-midlife-sexuality",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In some studies women in rural Mexico and Japan reported few hot flashes. Which reading is the most careful?",
+   "options": [
+    "Body, daily life and words may each play a part",
+    "Women there do not reach menopause",
+    "Hot flashes are invented by Western companies",
+    "The women were not telling the truth, since the body works in the same way in each country"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Such studies are often small, and questions are hard to translate. Later studies in cities found more hot flashes.",
+    "options": [
+     "Right: diet, births, activity, meaning and even the word for it differ.",
+     "They do, and at a similar age.",
+     "They can be measured on the skin.",
+     "A report that differs from ours is not a lie."
+    ]
+   }
+  },
+  {
+   "id": "dvp-menopause-midlife-sexuality-17",
+   "unit": "middle-adulthood",
+   "topic": "menopause-midlife-sexuality",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences on the timeline.",
+   "why": {
+    "correct": "After surgery that removes both ovaries, menopause comes at once and at any age."
+   },
+   "specific": {
+    "frame": "The years of irregular periods are called ___. Menopause is dated after ___ without a period. In the United States the average age is about ___.",
+    "slots": {
+     "a": {
+      "label": "Years before",
+      "options": [
+       "perimenopause",
+       "puberty"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Puberty is the start of the fertile years."
+      }
+     },
+     "b": {
+      "label": "Wait",
+      "options": [
+       "12 months",
+       "3 months"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Gaps of three months are common in the years before."
+      }
+     },
+     "c": {
+      "label": "Age",
+      "options": [
+       "51 or 52",
+       "42"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be early. Before 45 doctors look for a cause."
+      }
+     }
+    },
+    "model": "The years of irregular periods are called perimenopause. Menopause is dated after 12 months without a period. In the United States the average age is about 51 or 52."
+   }
+  }
+ ]
+}
