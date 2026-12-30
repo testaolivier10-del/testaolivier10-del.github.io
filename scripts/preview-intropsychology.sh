@@ -3,11 +3,11 @@
 # Copies the site to a temp folder, builds it there with INTROPSYCHOLOGY_PUBLISHED set, and serves it.
 #
 #   scripts/preview-intropsychology.sh                              Chapter 2 on http://localhost:8123/intropsychology/
-#   scripts/preview-intropsychology.sh mendel-probability,pedigrees 8200
+#   scripts/preview-intropsychology.sh psychology-science,research-methods 8200
 #   BUILD_ONLY=1 scripts/preview-intropsychology.sh                 build and print the folder, no server
 set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-export INTROPSYCHOLOGY_PUBLISHED="${1:-mendel-probability}"
+export INTROPSYCHOLOGY_PUBLISHED="${1:-research-methods}"
 PORT="${2:-8123}"
 DIR="${PREVIEW_DIR:-${TMPDIR:-/tmp}/intropsychology-preview}"
 mkdir -p "$DIR"

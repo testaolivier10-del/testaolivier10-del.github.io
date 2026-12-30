@@ -86,3 +86,23 @@ From the first author (chapters 1 and 2). Nothing in the engine needed more than
 - Settings already used: marriage age, dining halls, unemployment, a closed child care center, Manchester, crime beliefs (Gallup and BJS), a farmers' market, a bakery, union membership, a beach path, weekly pay by race and
   gender, a shared garden, a pool, a cafeteria, a volunteer fire company, a night bus.
 - `written(...)` lists absolute words in wrong options: keep them at zero, since the bank limit is 2.4%. Its "longest" note may stay for at most 4 in 10 single items.
+
+## Notes for Introductory Psychology
+From the first author (chapters 1 and 2, 2026-12-30).
+- **Helper:** `scripts/college_psych.py` (header is the guide): `skills` sets the practices, `frq` writes a written problem, `done` saves and lists problems, and `person`, `arrow`, `circ` and others draw.
+- **What worked:** three or four sets of 3 or 4 items (10 to 14 of 17) and 5 to 7 items alone; 2 to 4 `num` a topic with `pct`, `pctChange`, `sub`, `div`, `mul`, `average`, `median`, `ratePer`, `zscore`; about
+  800 words of notes in short sections. A table of cases ("who said what") makes a good set with no arithmetic.
+- **Length of options:** first drafts fail the 40% rule. Write the right option short, and give one wrong option the extra words.
+- **Taught in chapters 1 and 2: use them, do not claim them again.** 1.1 behavior, mental processes, empirical evidence, levels of analysis, nature and nurture; 1.2 introspection, the seven schools, cognitive
+  revolution; 1.3 the seven perspectives, biopsychosocial approach; 1.4 basic and applied research, clinical, counseling, school, health and I-O psychologist, psychiatrist; 1.5 hindsight bias, overconfidence,
+  confirmation bias, anecdote, Barnum effect, pseudoscience, peer review; 2.1 theory, hypothesis, falsifiable, variable, operational definition; 2.2 case study, survey research, naturalistic observation, self-report,
+  social desirability bias, wording and observer effect; 2.3 population, sample, random and stratified sampling, convenience sample, sampling bias, WEIRD; 2.4 correlation, <i>r</i>, scatterplot, third variable,
+  directionality, illusory correlation; 2.5 independent and dependent variable, groups, random assignment, within-subjects design, quasi-experiment; 2.6 confound, placebo effect, demand characteristics, experimenter
+  bias, blinding, attrition, regression toward the mean; 2.7 central tendency, variability, standard deviation, normal and skewed curve, z score, percentile; 2.8 null hypothesis, <i>p</i> value, significance, effect
+  size, confidence interval, false positive and negative, power; 2.9 reliability, validity (internal, external), replication, publication bias, p-hacking, preregistration, meta-analysis; 2.10 IRB, informed consent,
+  assent, confidentiality, debriefing, Belmont Report, animal committee.
+- **Free for later chapters to claim:** test-retest and rater agreement, kinds of test validity, deception, unconscious processing (1.1 to 1.3 use "unconscious" or "outside awareness" in plain words), conditioning, ESP.
+- "Mean", "median", "mode" and "range" are not map terms, since the words have everyday uses; 2.7 defines them under central tendency and variability.
+- **Told already, so do not tell again at length:** H.M. (2.2, briefly: chapter 7 owns him), Milgram and the Stanford prison study (2.10, ethics only: chapter 13 owns the findings), facial feedback and ego depletion
+  (2.9: replication record with numbers), learning styles (1.5), Rosenthal's rats (2.6).
+- **Fixed in this course's files:** preview boxes were looked for under another course's class name; passages (`kind='text'`) were not read by the order check; the preview script's default chapter was a Genetics one.

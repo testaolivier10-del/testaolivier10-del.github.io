@@ -343,7 +343,7 @@ export function checkTopic(map, id, { glossary, figures }) {
     for (const [sid, s] of Object.entries(stimuli)) {
       if (!new RegExp(`^${id}-s\\d+$`).test(sid)) err(`stimulus ${sid}: id must be ${id}-s<n>`);
       checkStimulus(sid, s, figures, err);
-      texts.push([s.title, s.text, s.html, ...(s.table ? [s.table.caption, ...s.table.cols, ...s.table.rows.flat()] : [])].map(x => String(x ?? '')).join('\n'));
+      texts.push([s.title, s.text, s.html, s.passage, ...(s.table ? [s.table.caption, ...s.table.cols, ...s.table.rows.flat()] : [])].map(x => String(x ?? '')).join('\n'));
     }
     const ids = new Set();
     let higher = 0;
