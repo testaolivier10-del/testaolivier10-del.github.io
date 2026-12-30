@@ -2011,7 +2011,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "types of government explained"
   },
@@ -2023,7 +2027,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "voting and political participation explained"
   },
@@ -2159,7 +2167,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "how media shape what we see explained"
   },
@@ -2171,7 +2183,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "the digital divide explained"
   },
@@ -10521,6 +10537,192 @@
    ]
   },
   {
+   "id": "state-politics",
+   "term": "state (politics)",
+   "aliases": [],
+   "taughtIn": "government-types",
+   "dependsOn": [
+    "legitimacy"
+   ]
+  },
+  {
+   "id": "nation-politics",
+   "term": "nation (sociology)",
+   "aliases": [
+    "nation-state",
+    "nation-states"
+   ],
+   "taughtIn": "government-types",
+   "dependsOn": [
+    "ethnicity-term"
+   ]
+  },
+  {
+   "id": "nationalism",
+   "term": "nationalism",
+   "aliases": [
+    "nationalist",
+    "nationalists"
+   ],
+   "taughtIn": "government-types",
+   "dependsOn": [
+    "nation-politics"
+   ]
+  },
+  {
+   "id": "representative-democracy",
+   "term": "representative democracy",
+   "aliases": [
+    "direct democracy",
+    "liberal democracy"
+   ],
+   "taughtIn": "government-types",
+   "dependsOn": [
+    "state-politics"
+   ]
+  },
+  {
+   "id": "monarchy",
+   "term": "monarchy",
+   "aliases": [
+    "monarchies",
+    "constitutional monarchy",
+    "absolute monarchy"
+   ],
+   "taughtIn": "government-types",
+   "dependsOn": [
+    "state-politics",
+    "traditional-authority"
+   ]
+  },
+  {
+   "id": "authoritarian-government",
+   "term": "authoritarian government",
+   "aliases": [
+    "authoritarian rule",
+    "authoritarian state",
+    "dictatorship",
+    "dictatorships"
+   ],
+   "taughtIn": "government-types",
+   "dependsOn": [
+    "state-politics"
+   ]
+  },
+  {
+   "id": "totalitarianism",
+   "term": "totalitarianism",
+   "aliases": [
+    "totalitarian"
+   ],
+   "taughtIn": "government-types",
+   "dependsOn": [
+    "authoritarian-government"
+   ]
+  },
+  {
+   "id": "democratic-backsliding",
+   "term": "democratic backsliding",
+   "aliases": [
+    "backsliding"
+   ],
+   "taughtIn": "government-types",
+   "dependsOn": [
+    "representative-democracy"
+   ]
+  },
+  {
+   "id": "political-participation",
+   "term": "political participation",
+   "aliases": [],
+   "taughtIn": "voting-participation",
+   "dependsOn": [
+    "state-politics"
+   ]
+  },
+  {
+   "id": "voter-turnout",
+   "term": "voter turnout",
+   "aliases": [
+    "turnout"
+   ],
+   "taughtIn": "voting-participation",
+   "dependsOn": [
+    "political-participation"
+   ]
+  },
+  {
+   "id": "political-socialization",
+   "term": "political socialization",
+   "aliases": [],
+   "taughtIn": "voting-participation",
+   "dependsOn": [
+    "socialization",
+    "political-participation"
+   ]
+  },
+  {
+   "id": "political-party",
+   "term": "party (politics)",
+   "aliases": [],
+   "taughtIn": "voting-participation",
+   "dependsOn": [
+    "representative-democracy"
+   ]
+  },
+  {
+   "id": "proportional-representation",
+   "term": "proportional representation",
+   "aliases": [
+    "plurality voting",
+    "winner-take-all",
+    "two-party system"
+   ],
+   "taughtIn": "voting-participation",
+   "dependsOn": [
+    "political-party"
+   ]
+  },
+  {
+   "id": "gerrymandering",
+   "term": "gerrymandering",
+   "aliases": [
+    "gerrymander",
+    "gerrymandered"
+   ],
+   "taughtIn": "voting-participation",
+   "dependsOn": [
+    "proportional-representation"
+   ]
+  },
+  {
+   "id": "interest-group",
+   "term": "interest group",
+   "aliases": [
+    "interest groups",
+    "political action committee",
+    "political action committees",
+    "PAC",
+    "PACs"
+   ],
+   "taughtIn": "voting-participation",
+   "dependsOn": [
+    "political-party"
+   ]
+  },
+  {
+   "id": "voter-id-law",
+   "term": "voter ID law",
+   "aliases": [
+    "voter ID laws",
+    "felony disenfranchisement"
+   ],
+   "taughtIn": "voting-participation",
+   "dependsOn": [
+    "voter-turnout"
+   ]
+  },
+  {
    "id": "technological-determinism",
    "term": "technological determinism",
    "aliases": [
@@ -10589,6 +10791,138 @@
    "taughtIn": "technology-society",
    "dependsOn": [
     "externality"
+   ]
+  },
+  {
+   "id": "agenda-setting",
+   "term": "agenda-setting",
+   "aliases": [],
+   "taughtIn": "media-influence",
+   "dependsOn": [
+    "mass-media",
+    "gatekeeper"
+   ]
+  },
+  {
+   "id": "media-framing",
+   "term": "media framing",
+   "aliases": [
+    "news frame",
+    "news frames"
+   ],
+   "taughtIn": "media-influence",
+   "dependsOn": [
+    "agenda-setting"
+   ]
+  },
+  {
+   "id": "cultivation-theory",
+   "term": "cultivation theory",
+   "aliases": [],
+   "taughtIn": "media-influence",
+   "dependsOn": [
+    "mass-media"
+   ]
+  },
+  {
+   "id": "symbolic-annihilation",
+   "term": "symbolic annihilation",
+   "aliases": [],
+   "taughtIn": "media-influence",
+   "dependsOn": [
+    "mass-media",
+    "stereotype-soc"
+   ]
+  },
+  {
+   "id": "third-person-effect",
+   "term": "third-person effect",
+   "aliases": [],
+   "taughtIn": "media-influence",
+   "dependsOn": [
+    "mass-media"
+   ]
+  },
+  {
+   "id": "misinformation",
+   "term": "misinformation",
+   "aliases": [
+    "disinformation"
+   ],
+   "taughtIn": "media-influence",
+   "dependsOn": [
+    "mass-media"
+   ]
+  },
+  {
+   "id": "media-literacy",
+   "term": "media literacy",
+   "aliases": [],
+   "taughtIn": "media-influence",
+   "dependsOn": [
+    "media-framing",
+    "misinformation"
+   ]
+  },
+  {
+   "id": "digital-divide",
+   "term": "digital divide",
+   "aliases": [],
+   "taughtIn": "digital-divide",
+   "dependsOn": [
+    "socioeconomic-status"
+   ]
+  },
+  {
+   "id": "second-level-divide",
+   "term": "second-level digital divide",
+   "aliases": [],
+   "taughtIn": "digital-divide",
+   "dependsOn": [
+    "digital-divide",
+    "cultural-capital"
+   ]
+  },
+  {
+   "id": "third-level-divide",
+   "term": "third-level digital divide",
+   "aliases": [],
+   "taughtIn": "digital-divide",
+   "dependsOn": [
+    "second-level-divide"
+   ]
+  },
+  {
+   "id": "smartphone-dependence",
+   "term": "smartphone dependence",
+   "aliases": [
+    "smartphone-dependent"
+   ],
+   "taughtIn": "digital-divide",
+   "dependsOn": [
+    "digital-divide"
+   ]
+  },
+  {
+   "id": "homework-gap",
+   "term": "homework gap",
+   "aliases": [],
+   "taughtIn": "digital-divide",
+   "dependsOn": [
+    "digital-divide",
+    "opportunity-gap"
+   ]
+  },
+  {
+   "id": "knowledge-gap",
+   "term": "knowledge gap hypothesis",
+   "aliases": [
+    "knowledge gap"
+   ],
+   "taughtIn": "digital-divide",
+   "dependsOn": [
+    "mass-media",
+    "socioeconomic-status"
    ]
   }
  ],
