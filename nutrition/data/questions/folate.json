@@ -1,0 +1,716 @@
+{
+ "stimuli": {
+  "folate-s1": {
+   "kind": "quantitative",
+   "title": "Adding up two forms of folate",
+   "text": "For labels: mcg DFE = mcg of food folate + 1.7 × mcg of folic acid. The RDA for adults is 400 mcg DFE. The foods belong to one day of an invented student.",
+   "invented": true,
+   "table": {
+    "caption": "Folate in one day (invented data for practice)",
+    "cols": [
+     "Food",
+     "Food folate (mcg)",
+     "Folic acid (mcg)"
+    ],
+    "rows": [
+     [
+      "Lentil soup",
+      "180",
+      "0"
+     ],
+     [
+      "Spinach salad",
+      "60",
+      "0"
+     ],
+     [
+      "Pasta from enriched flour",
+      "15",
+      "100"
+     ],
+     [
+      "Orange",
+      "40",
+      "0"
+     ]
+    ]
+   }
+  },
+  "folate-s2": {
+   "kind": "quantitative",
+   "title": "A country changes its flour",
+   "text": "An invented country begins to add folic acid to flour in 2010. Health offices count births with a neural tube defect before and after.",
+   "invented": true,
+   "table": {
+    "caption": "Neural tube defects before and after (invented data for practice)",
+    "cols": [
+     "Years",
+     "Births",
+     "Births with a neural tube defect"
+    ],
+    "rows": [
+     [
+      "2006 to 2009",
+      "640,000",
+      "704"
+     ],
+     [
+      "2012 to 2015",
+      "600,000",
+      "432"
+     ]
+    ]
+   }
+  },
+  "folate-s3": {
+   "kind": "quantitative",
+   "title": "Three blood counts",
+   "text": "Three invented patients are tired and pale. MCV is the average size of a red blood cell. The usual range is 80 to 100 fL.",
+   "invented": true,
+   "table": {
+    "caption": "Blood counts of three patients (invented data for practice)",
+    "cols": [
+     "Patient",
+     "Hemoglobin (usual: 12 to 17 g/dL)",
+     "MCV (fL)",
+     "Folate in blood",
+     "Vitamin B12 in blood"
+    ],
+    "rows": [
+     [
+      "Oskar",
+      "9.1",
+      "118",
+      "Low",
+      "Normal"
+     ],
+     [
+      "Pilar",
+      "8.8",
+      "68",
+      "Normal",
+      "Normal"
+     ],
+     [
+      "Renzo",
+      "9.4",
+      "121",
+      "Normal",
+      "Low"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-folate-1",
+   "unit": "vitamins-overview",
+   "topic": "folate",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main work of folate?",
+   "options": [
+    "It carries oxygen in the blood",
+    "It helps cells to build DNA",
+    "It makes bones hard",
+    "It carries electrons for the making of ATP"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Blood cells, the lining of the gut and an embryo divide fastest.",
+    "options": [
+     "Hemoglobin does that.",
+     "Right: so dividing cells need it most.",
+     "That needs calcium and phosphorus.",
+     "That is the work of NAD and FAD, made from niacin and riboflavin."
+    ]
+   }
+  },
+  {
+   "id": "ntr-folate-2",
+   "unit": "vitamins-overview",
+   "topic": "folate",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many mcg DFE does the pasta give? Write the calculation.",
+   "stimulus": "folate-s1",
+   "why": {
+    "correct": "$15 + 1.7 \\times 100 = 185$ mcg DFE."
+   },
+   "setup": {
+    "answer": "15 + 1.7 * 100",
+    "mistakes": [
+     {
+      "expr": "15 + 100",
+      "why": "Folic acid is absorbed better, so it counts 1.7 times."
+     },
+     {
+      "expr": "1.7 * (15 + 100)",
+      "why": "Only the folic acid is multiplied by 1.7."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       15,
+       {
+        "fn": "mul",
+        "args": [
+         1.7,
+         100
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mcg",
+     "askUnit": false,
+     "tol": 1
+    },
+    "units": [
+     "mcg DFE"
+    ]
+   }
+  },
+  {
+   "id": "ntr-folate-3",
+   "unit": "vitamins-overview",
+   "topic": "folate",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the RDA does the student reach with all four foods?",
+   "stimulus": "folate-s1",
+   "why": {
+    "correct": "$180 + 60 + 185 + 40 = 465$ mcg DFE, and $\\frac{465}{400} \\times 100 = 116\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          180,
+          60
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          40,
+          185
+         ]
+        }
+       ]
+      },
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        395,
+        400
+       ]
+      },
+      "why": "That adds the two columns as they are. Multiply the folic acid by 1.7 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-folate-4",
+   "unit": "vitamins-overview",
+   "topic": "folate",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the day's DFE comes from the folic acid that was added to the flour?",
+   "stimulus": "folate-s1",
+   "why": {
+    "correct": "The folic acid gives $1.7 \\times 100 = 170$ mcg DFE, and $\\frac{170}{465} \\times 100 = 37\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      170,
+      465
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        185,
+        465
+       ]
+      },
+      "why": "That counts all of the pasta. 15 mcg were in the wheat by nature."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-folate-5",
+   "unit": "vitamins-overview",
+   "topic": "folate",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a microgram of folic acid count more than a microgram of food folate?",
+   "stimulus": "folate-s1",
+   "options": [
+    "It weighs more",
+    "It is natural, and food folate is not",
+    "It stays in the body for years",
+    "More of it is absorbed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Food folate is also more easily lost in cooking.",
+    "options": [
+     "A microgram is a microgram.",
+     "It is the other way around.",
+     "Neither form does.",
+     "Right: about 85% with food, against about half of food folate."
+    ]
+   }
+  },
+  {
+   "id": "ntr-folate-6",
+   "unit": "vitamins-overview",
+   "topic": "folate",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many cases were there for each 10,000 births before the change?",
+   "stimulus": "folate-s2",
+   "why": {
+    "correct": "$\\frac{704}{640000} \\times 10000 = 11.0$ for each 10,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratePer",
+     "args": [
+      704,
+      640000,
+      10000
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ratePer",
+       "args": [
+        432,
+        600000,
+        10000
+       ]
+      },
+      "why": "That is the time after the change."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-folate-7",
+   "unit": "vitamins-overview",
+   "topic": "folate",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By what percent did the rate fall? Give a positive number.",
+   "stimulus": "folate-s2",
+   "why": {
+    "correct": "After: $\\frac{432}{600000} \\times 10000 = 7.2$. The fall is $\\frac{11.0 - 7.2}{11.0} \\times 100 = 35\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        11,
+        7.2
+       ]
+      },
+      11
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          704,
+          432
+         ]
+        },
+        704
+       ]
+      },
+      "why": "That compares the counts. The number of births changed too, so compare the rates."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-folate-8",
+   "unit": "vitamins-overview",
+   "topic": "folate",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would make it more certain that the flour was the cause?",
+   "stimulus": "folate-s2",
+   "options": [
+    "A neighbor without the change and without a fall",
+    "A larger number of births in the first of the two periods alone",
+    "A survey on how much people like the bread",
+    "A count of the bakeries"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In this case trials had also shown the effect before any flour was changed.",
+    "options": [
+     "Right: it shows what would have happened without the flour.",
+     "That makes one number more exact and gives no comparison.",
+     "Taste says nothing about the cause.",
+     "That does not tell us about births."
+    ]
+   }
+  },
+  {
+   "id": "ntr-folate-9",
+   "unit": "vitamins-overview",
+   "topic": "folate",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does this country add it to flour and not just advise pregnant people to take a pill?",
+   "stimulus": "folate-s2",
+   "options": [
+    "Pills with folic acid do not work",
+    "Flour is the food that has the largest amount of natural folate",
+    "The tube closes before many know of the pregnancy",
+    "Pregnant people should not take pills"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "About half of all pregnancies are not planned.",
+    "options": [
+     "They do. In trials they prevented most cases.",
+     "Beans and leafy greens have far more.",
+     "Right: it is closed by about 28 days after conception.",
+     "They are advised to take folic acid."
+    ]
+   }
+  },
+  {
+   "id": "ntr-folate-10",
+   "unit": "vitamins-overview",
+   "topic": "folate",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who has large red blood cells?",
+   "stimulus": "folate-s3",
+   "options": [
+    "Pilar alone",
+    "Oskar and Renzo",
+    "Pilar and Renzo",
+    "Oskar and Pilar"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Large cells and low hemoglobin point to a lack of folate or of B12.",
+    "options": [
+     "Hers are small, at 68.",
+     "Right: 118 and 121 are above 100.",
+     "Pilar's are small.",
+     "Pilar's are small."
+    ]
+   }
+  },
+  {
+   "id": "ntr-folate-11",
+   "unit": "vitamins-overview",
+   "topic": "folate",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Without a B12 test, a doctor might treat Renzo with folic acid. What could happen?",
+   "stimulus": "folate-s3",
+   "options": [
+    "His blood would not change",
+    "His blood cells would get smaller than normal",
+    "The folic acid would turn into B12",
+    "The anemia gets better, and nerve damage goes on"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the reason for the upper limit of 1,000 mcg of folic acid a day.",
+    "options": [
+     "It would react, and that is the trap.",
+     "They would move toward normal.",
+     "One vitamin does not become another.",
+     "Right: folic acid can hide the sign in the blood while the nerves still lack B12."
+    ]
+   }
+  },
+  {
+   "id": "ntr-folate-12",
+   "unit": "vitamins-overview",
+   "topic": "folate",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why do cells get large when folate is short?",
+   "stimulus": "folate-s3",
+   "options": [
+    "They grow but cannot divide",
+    "They fill up with water",
+    "They store extra folate",
+    "They collect iron"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The lining of the gut and the tongue are affected in the same way.",
+    "options": [
+     "Right: the cell keeps growing while the division waits.",
+     "The size comes from growth that is not followed by division.",
+     "There is none to store.",
+     "Iron is not what makes them large."
+    ]
+   }
+  },
+  {
+   "id": "ntr-folate-13",
+   "unit": "vitamins-overview",
+   "topic": "folate",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Enriched flour in the US must have 140 mcg of folic acid in 100 g. How many mcg DFE come from the folic acid in 60 g of this flour?",
+   "why": {
+    "correct": "$140 \\times 0.60 = 84$ mcg of folic acid, and $84 \\times 1.7 = 143$ mcg DFE."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        140,
+        0.6
+       ]
+      },
+      1.7
+     ]
+    },
+    "prob": false,
+    "unit": "mcg",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        140,
+        0.6
+       ]
+      },
+      "why": "That is folic acid. Multiply by 1.7 for DFE."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        140,
+        1.7
+       ]
+      },
+      "why": "That is for 100 g of flour. The question asks about 60 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-folate-14",
+   "unit": "vitamins-overview",
+   "topic": "folate",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Tell the names apart.",
+   "why": {
+    "correct": "The name comes from the Latin word for leaf."
+   },
+   "specific": {
+    "frame": "The form in spinach is called ___. The form in pills and flour is called ___. The first one is ___ stable when food is cooked.",
+    "slots": {
+     "a": {
+      "label": "In spinach",
+      "options": [
+       "folate",
+       "retinol"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a form of vitamin A."
+      }
+     },
+     "b": {
+      "label": "In pills and flour",
+      "options": [
+       "folic acid",
+       "fatty acid"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fatty acids are parts of fat."
+      }
+     },
+     "c": {
+      "label": "How stable?",
+      "options": [
+       "less",
+       "more"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Heat and water destroy or remove much of it."
+      }
+     }
+    },
+    "model": "The form in spinach is called folate. The form in pills and flour is called folic acid. The first one is less stable when food is cooked."
+   }
+  },
+  {
+   "id": "ntr-folate-15",
+   "unit": "vitamins-overview",
+   "topic": "folate",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person takes methotrexate, a cancer drug that blocks the action of folate. Why does it hit cancer cells hard?",
+   "options": [
+    "Cancer cells store large amounts of folate",
+    "Cancer cells have no DNA",
+    "They divide fast and need new DNA",
+    "The drug turns folate into a poison"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "So patients should not add folic acid pills without asking their cancer team.",
+    "options": [
+     "That would protect them.",
+     "They have DNA, and copy it often.",
+     "Right: healthy cells that divide fast, as in the gut and hair, suffer too.",
+     "It blocks an enzyme."
+    ]
+   }
+  },
+  {
+   "id": "ntr-folate-16",
+   "unit": "vitamins-overview",
+   "topic": "folate",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who is more likely to run low in folate? Select all that apply.",
+   "options": [
+    "A person who drinks heavily and eats little",
+    "A person with untreated celiac disease",
+    "A vegan who eats beans and greens",
+    "A person who eats liver now and then"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Pregnancy raises the need as well: the RDA goes from 400 to 600 mcg DFE.",
+    "options": [
+     "Right: low intake and poor absorption come together.",
+     "Right: a damaged gut lining absorbs less.",
+     "Not right: these are among the best sources.",
+     "Not right: liver is very rich in folate."
+    ]
+   }
+  },
+  {
+   "id": "ntr-folate-17",
+   "unit": "vitamins-overview",
+   "topic": "folate",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"High homocysteine goes with heart disease, and folic acid lowers homocysteine.\" What do we know from trials? Select all that apply.",
+   "options": [
+    "Folic acid prevents most heart attacks",
+    "Homocysteine does not change with folic acid",
+    "Folic acid causes heart attacks",
+    "Lowering homocysteine did little for heart attacks"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "A small benefit for stroke was seen in some trials, above all where flour has no folic acid.",
+    "options": [
+     "Not right: large trials did not find this.",
+     "Not right: it falls clearly.",
+     "Not right: that was not found.",
+     "Right: a marker can change without the disease changing."
+    ]
+   }
+  }
+ ]
+}
