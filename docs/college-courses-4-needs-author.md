@@ -105,3 +105,5 @@ Doubts for a person, one line each.
 - Sociology 19.5: US rules on insurance aid and Medicaid were changing in 2026. Check the page on the day of launch.
 - Sociology 19.7 (mental health): a clinician should read it once, and 988 should be checked on the day of launch.
 - Sociology chapters 18 and 19: facts written from general knowledge are listed in the two self reports.
+- Developmental Psychology 4.4 to 4.7 (alcohol, medicines and smoking in pregnancy, preeclampsia, Rh, pregnancy loss, prenatal testing and disability): a clinician or genetic counselor should read them once.
+- Developmental Psychology 4.5: CDC says most babies with Down syndrome have mothers under 35, NICHD says about half. The question says "about half or more".

@@ -62,7 +62,7 @@
   {
    "label": "a",
    "points": 3,
-   "prompt": "Work out how many false positives and how many true positives there would be among the 100,000 pregnancies, and the percentage of positive results that are real. Show your work.",
+   "prompt": "Work out how many false positives and how many true positives there would be among the 100,000 pregnancies, and the percentage of positive results that are real. Show your work. (The number box checks the percentage.)",
    "rubric": [
     {
      "point": "About 40 false positives: 0.0004 × 99,870 = 40.",
@@ -145,27 +145,7 @@
      ]
     }
    ],
-   "sample": "Only chorionic villus sampling can be done this week, since amniocentesis starts at about 15 weeks. Waiting means roughly three more weeks without an answer, in exchange for a loss risk of about 1 in 900 instead of about 1 in 455.",
-   "check": {
-    "type": "numeric",
-    "numeric": {
-     "from": {
-      "fn": "div",
-      "args": [
-       455,
-       900
-      ]
-     },
-     "prob": false,
-     "tol": 0.02,
-     "mistakes": [
-      {
-       "value": 2,
-       "why": "Divide the two risks the right way round: 1/900 divided by 1/455 is 455/900."
-      }
-     ]
-    }
-   }
+   "sample": "Only chorionic villus sampling can be done this week, since amniocentesis starts at about 15 weeks. Waiting means roughly three more weeks without an answer, in exchange for a loss risk of about 1 in 900 instead of about 1 in 455."
   },
   {
    "label": "d",
