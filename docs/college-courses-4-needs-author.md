@@ -70,3 +70,7 @@ Doubts for a person, one line each.
 - Sociology 17.1: capitalism and socialism are told with supporters, critics and record (slavery and child labor; famines). Please read the balance once.
 - Sociology 17.4 and 17.5: employee or contractor, pay at the top (Economic Policy Institute, 2025 is a projection) and antitrust law are told as positions. Please read the wording once.
 - Sociology chapters 16 and 17: facts written from general knowledge are listed in the two self reports; the unemployment figures (November 2026) change every month.
+- Sociology 14.6 (violence and stress in families): no descriptive detail and help lines on the page. A person should read it once and call or open Childhelp 1-800-422-4453, 1-800-799-7233, 1-800-677-1116 and 988 before launch; the numbers were written from general knowledge.
+- Sociology 14.3, 14.4 and 14.7: one-parent homes, divorce and the family decline thesis are told as positions, no side taken. Please read the wording once. The 2023 divorce rate for ages 65 and over (6.1) was worked out from a gap in the source's text.
+- Sociology 15.4 and 15.6: school discipline by race, school choice, tests, lessons on race and gender. Please read the wording once; the count of choice programs (24 in 19 states, GAO, December 2026) comes from Education Week and changes fast.
+- Sociology chapters 14 and 15: facts written from general knowledge are listed in the two self reports.
