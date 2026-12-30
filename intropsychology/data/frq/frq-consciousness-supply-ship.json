@@ -1,0 +1,193 @@
+{
+ "id": "frq-consciousness-supply-ship",
+ "type": "problem",
+ "points": 10,
+ "title": "Keeping watch on a supply ship",
+ "units": [
+  "consciousness"
+ ],
+ "topics": [
+  "circadian-rhythms",
+  "sleep-stages",
+  "why-sleep"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two watch plans",
+  "invented": true,
+  "text": "A supply ship tests two ways to divide the night among its crew. In plan A a sailor sleeps in one block of 7 hours. In plan B the same 7 hours are split into two blocks, and the hours of sleep change from day to day. Twelve sailors follow each plan for ten days, and the captain decides who gets which. On the last day they wear sleep recorders and do a test in which they press a key when a light appears. A lapse is an answer that takes longer than half a second.",
+  "table": {
+   "caption": "Results on day 10 (invented data for practice)",
+   "cols": [
+    "Plan",
+    "Minutes slept",
+    "Minutes of N3",
+    "Minutes of REM sleep",
+    "Lapses in 10 minutes"
+   ],
+   "rows": [
+    [
+     "A",
+     "400",
+     "80",
+     "92",
+     "3"
+    ],
+    [
+     "B",
+     "320",
+     "72",
+     "48",
+     "12"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What percent of their sleep did the sailors on plan B spend in REM sleep? Compare it with plan A.",
+   "rubric": [
+    {
+     "point": "48/320 = 15%.",
+     "accept": [
+      "15 percent"
+     ]
+    },
+    {
+     "point": "Plan A had 92/400 = 23%, so plan B had a smaller share of REM sleep as well as fewer minutes.",
+     "accept": [
+      "23%",
+      "lower than plan A by 8 percentage points"
+     ]
+    }
+   ],
+   "sample": "On plan B, $48/320 = 0.15$, or 15% of sleep was REM sleep. On plan A it was $92/400 = 23\\%$. So plan B gave less REM sleep, both in minutes and as a share.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       48,
+       320
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "value": 48,
+       "why": "That is the number of minutes. Divide it by the 320 minutes of sleep."
+      },
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         92,
+         400
+        ]
+       },
+       "why": "That is plan A. Use the row for plan B."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Plan B cost the sailors much REM sleep but little N3. Explain this from the way a night of sleep is built.",
+   "rubric": [
+    {
+     "point": "N3 comes mostly in the first cycles, and the brain takes it first.",
+     "accept": [
+      "deep sleep is concentrated early",
+      "N3 depends on sleep pressure"
+     ]
+    },
+    {
+     "point": "REM periods grow longer toward the end of a long sleep, so short or badly timed blocks lose them.",
+     "accept": [
+      "REM sleep is most plentiful in later cycles",
+      "REM sleep follows the body clock"
+     ]
+    }
+   ],
+   "sample": "N3 is concentrated in the first cycles after falling asleep, so even a short block contains a good deal of it. REM periods are short at first and grow longer in later cycles, toward morning. A block that ends early, or that lies at the wrong time of day, loses mostly REM sleep."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "A sailor on plan B lies awake in the bunk at 2 pm although tired from the night. Explain this with the two forces that control sleep.",
+   "rubric": [
+    {
+     "point": "Sleep pressure is high, because the sailor has been awake for long.",
+     "accept": [
+      "adenosine has built up"
+     ]
+    },
+    {
+     "point": "The body clock still pushes the sailor to be awake in the afternoon, since daylight keeps it on ordinary time and the changing hours give it no chance to shift.",
+     "accept": [
+      "the circadian rhythm is out of step with the plan",
+      "the clock says day"
+     ]
+    }
+   ],
+   "sample": "The sailor has been awake for many hours, so sleep pressure is high. But the body clock still follows daylight and pushes the body to be awake at 2 pm. The two forces work against each other. Because the hours change from day to day, the clock cannot adjust."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "On day 10 a sailor on plan B says, \"I was tired at first, but now I am used to it.\" Use the table and what you know about sleep loss to answer.",
+   "rubric": [
+    {
+     "point": "The results do not fit: plan B has four times as many lapses (12 against 3).",
+     "accept": [
+      "performance is worse on plan B"
+     ]
+    },
+    {
+     "point": "With repeated short sleep, the feeling of sleepiness levels off while performance keeps getting worse, so feelings are a poor guide.",
+     "accept": [
+      "people misjudge their own sleep debt"
+     ]
+    }
+   ],
+   "sample": "The test says otherwise: 12 lapses against 3 on plan A. In studies of short sleep, people feel about as sleepy after ten days as after three, but their attention keeps getting worse. The sailor is used to the feeling and not to the loss."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Name one flaw in the design and explain how to repair it.",
+   "rubric": [
+    {
+     "point": "A real flaw: the captain chose the groups, so they may have differed from the start; or there was no test before the ten days; or two things (split and changing hours) differ at once.",
+     "accept": [
+      "no random assignment",
+      "no baseline",
+      "splitting and shifting are confounded"
+     ]
+    },
+    {
+     "point": "A repair that fits the flaw: assign sailors at random, test before and after, or add a plan that is split but has fixed hours.",
+     "accept": [
+      "random assignment",
+      "a test on day 0",
+      "a third group"
+     ]
+    }
+   ],
+   "sample": "The captain chose who got which plan, so the more alert sailors may have ended up on plan A. The ship should assign the sailors to the plans at random and test them once before the ten days as well."
+  }
+ ]
+}

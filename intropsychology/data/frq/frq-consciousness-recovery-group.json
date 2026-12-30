@@ -1,0 +1,189 @@
+{
+ "id": "frq-consciousness-recovery-group",
+ "type": "problem",
+ "points": 10,
+ "title": "A year after rehab",
+ "units": [
+  "consciousness"
+ ],
+ "topics": [
+  "drugs-behavior",
+  "substance-use-disorder",
+  "hypnosis-meditation"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Does a mindfulness course help people stay well?",
+  "invented": true,
+  "text": "A clinic treats adults with an alcohol use disorder. After the main treatment, 180 people are assigned at random to a mindfulness course of eight weeks or to a discussion group that meets just as often. Both groups keep their usual medical care. One year later the clinic counts how many have had a relapse. One of the patients is Ilse. She drank heavily for ten years and stopped under the care of doctors. She does well at home. When she walks past her old bar, she feels a strong urge to drink.",
+  "table": {
+   "caption": "After one year (invented data for practice)",
+   "cols": [
+    "Group",
+    "Started",
+    "Answered after a year",
+    "Had a relapse"
+   ],
+   "rows": [
+    [
+     "Mindfulness course",
+     "90",
+     "75",
+     "30"
+    ],
+    [
+     "Discussion group",
+     "90",
+     "80",
+     "44"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "To which class of drugs does alcohol belong? Explain how it changes signals at the synapse and why the name of the class misleads people.",
+   "rubric": [
+    {
+     "point": "It is a depressant. It strengthens the effect of GABA (or weakens that of glutamate), so neurons fire less.",
+     "accept": [
+      "slows the nervous system",
+      "GABA",
+      "glutamate"
+     ]
+    },
+    {
+     "point": "The name means that activity in the nervous system goes down, not that the drug makes people sad (or: people get lively at first because the brakes are slowed first).",
+     "accept": [
+      "depressant does not mean depression"
+     ]
+    }
+   ],
+   "sample": "Alcohol is a depressant. It strengthens GABA, the slow signal, and weakens glutamate, the go signal, so activity in the nervous system goes down. The name does not mean that alcohol makes people sad. Many get lively at first, because the areas that hold us back are slowed early."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Why did Ilse stop under the care of doctors? Use the terms physical dependence and withdrawal.",
+   "rubric": [
+    {
+     "point": "After years of heavy use her body had adjusted to alcohol, which is physical dependence, so stopping brings withdrawal.",
+     "accept": [
+      "the brain had adjusted"
+     ]
+    },
+    {
+     "point": "Withdrawal from alcohol can be life-threatening, for example through seizures.",
+     "accept": [
+      "dangerous withdrawal",
+      "seizures"
+     ]
+    }
+   ],
+   "sample": "After ten years of heavy drinking her body had adjusted to alcohol. This is physical dependence. When such a person stops, withdrawal follows, and with alcohol it can bring seizures and be life-threatening. Doctors can make it safe."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What does Ilse feel at the bar? Explain why it happens there and not at home.",
+   "rubric": [
+    {
+     "point": "It is craving.",
+     "accept": [
+      "a craving",
+      "a strong urge"
+     ]
+    },
+    {
+     "point": "The bar is linked with drinking and works as a signal for it, while her home is not.",
+     "accept": [
+      "a place tied to the drug sets off the urge"
+     ]
+    }
+   ],
+   "sample": "She feels craving. For years the bar went together with drinking, so seeing it sets off the urge. Her home has no such link."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Among the people who answered, what percent of the mindfulness group had a relapse? By how many percentage points is this lower than in the discussion group?",
+   "rubric": [
+    {
+     "point": "30/75 = 40%.",
+     "accept": [
+      "40 percent"
+     ]
+    },
+    {
+     "point": "44/80 = 55%, so the gap is 15 points.",
+     "accept": [
+      "15 percentage points"
+     ]
+    }
+   ],
+   "sample": "In the mindfulness group $30/75 = 40\\%$ had a relapse. In the discussion group it was $44/80 = 55\\%$. The gap is $55 - 40 = 15$ percentage points.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       30,
+       75
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         30,
+         90
+        ]
+       },
+       "why": "You divided by all who started. The question asks about those who answered, 75 people."
+      },
+      {
+       "value": 30,
+       "why": "That is the number of people. Divide it by 75."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Give one strength of this design, and one reason why the 15 points may be misleading.",
+   "rubric": [
+    {
+     "point": "A strength: random assignment, or a comparison group with the same amount of contact.",
+     "accept": [
+      "random assignment",
+      "the discussion group controls for attention and company"
+     ]
+    },
+    {
+     "point": "A reason for doubt: people who had a relapse may not have answered, and more are missing from the mindfulness group (15 against 10); or relapse was reported by the people themselves.",
+     "accept": [
+      "attrition",
+      "self-report"
+     ]
+    }
+   ],
+   "sample": "A strength is that chance decided who got which program, so the groups should have been alike at the start. A weakness is that 15 people are missing from the mindfulness group and 10 from the other. If those who drank again were less likely to answer, the true gap may be smaller."
+  }
+ ]
+}
