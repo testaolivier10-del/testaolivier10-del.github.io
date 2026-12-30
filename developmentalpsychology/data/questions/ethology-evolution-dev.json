@@ -1,0 +1,577 @@
+{
+ "stimuli": {
+  "ethology-evolution-dev-s1": {
+   "kind": "quantitative",
+   "title": "When do goslings follow?",
+   "text": "A breeder lets groups of 20 goslings meet a slowly moving green box for the first time at different ages. The next day each gosling can choose between the box and a goose.",
+   "invented": true,
+   "table": {
+    "caption": "Goslings that follow the box, out of 20 (invented data for practice)",
+    "cols": [
+     "Age at first meeting (hours)",
+     "Goslings that follow the box the next day"
+    ],
+    "rows": [
+     [
+      "4",
+      "7"
+     ],
+     [
+      "10",
+      "13"
+     ],
+     [
+      "16",
+      "17"
+     ],
+     [
+      "24",
+      "9"
+     ],
+     [
+      "36",
+      "2"
+     ]
+    ]
+   }
+  },
+  "ethology-evolution-dev-s2": {
+   "kind": "text",
+   "title": "Why does Milo bite?",
+   "source": "Invented case for practice",
+   "passage": "Milo is 20 months old. When another child takes his toy, he bites. Six people at his day care each have an explanation.<br>1. \"It works: the others drop the toy at once.\"<br>2. \"He saw his cousin do it last week.\"<br>3. \"Defending what you need helped small children to survive for a very long time.\"<br>4. \"He wants it now, and the part of him that keeps rules is hardly there yet.\"<br>5. \"His mother's new hours mean that he is here ten hours a day, and he is worn out.\"<br>6. \"He has no words for it yet. Let us stand beside him and say, 'My turn!' with him, until he can say it alone.\""
+  },
+  "ethology-evolution-dev-s3": {
+   "kind": "text",
+   "title": "The steps that vanish and return",
+   "source": "Based on Thelen, Fisher and Ridley-Johnson (1984)",
+   "passage": "Hold a newborn upright with the feet on a table, and the legs step. After about two months the stepping fades. For a long time this was put down to the growing brain. Esther Thelen and her colleagues noticed that in these weeks babies put on fat faster than muscle. They hung small weights on the legs of babies who still stepped, and the stepping dropped. They held babies who hardly stepped any longer in warm water up to the chest, and the stepping came back."
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-ethology-evolution-dev-1",
+   "unit": "development-theories",
+   "topic": "ethology-evolution-dev",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an ethologist want to know first about a behavior?",
+   "options": [
+    "Which reward keeps it going when it is studied in the laboratory",
+    "Which hidden wish it expresses",
+    "Which stage of thinking it belongs to",
+    "What it is good for in natural life"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Watch it where it happens, and ask what it is good for.",
+    "options": [
+     "That is a behaviorist's question.",
+     "That is a question from Freud's school.",
+     "That is a question in Piaget's style.",
+     "Right: how does it help the animal to survive and to raise young?"
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethology-evolution-dev-2",
+   "unit": "development-theories",
+   "topic": "ethology-evolution-dev",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the goslings that met the box at 16 hours followed it the next day?",
+   "stimulus": "ethology-evolution-dev-s1",
+   "why": {
+    "correct": "$\\frac{17}{20} = 85\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      17,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 17,
+      "why": "That is a number of goslings. Divide it by 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethology-evolution-dev-3",
+   "unit": "development-theories",
+   "topic": "ethology-evolution-dev",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How should the results be described?",
+   "stimulus": "ethology-evolution-dev-s1",
+   "options": [
+    "Imprinting peaks at about 16 hours and is weak at 36",
+    "Imprinting grows stronger with age, since older goslings see better",
+    "Imprinting is equally likely at each age in the first two days",
+    "Imprinting has to be taught by the mother goose"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Rise, peak, fall: this is what a window of time looks like in data.",
+    "options": [
+     "Right: the numbers rise to 17 of 20 and fall to 2.",
+     "The numbers fall after 16 hours.",
+     "They run from 2 to 17 of 20.",
+     "The goslings followed a box, and no goose taught them."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethology-evolution-dev-4",
+   "unit": "development-theories",
+   "topic": "ethology-evolution-dev",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some goslings that first met the box later came to follow a goose after weeks with other geese. What does this suggest about the period?",
+   "stimulus": "ethology-evolution-dev-s1",
+   "options": [
+    "It is a critical period, since the first bond lasts for the whole life of a goose",
+    "It has nothing to do with age, since the goslings changed later",
+    "It is a sensitive period, since later experience still has some effect",
+    "It is a myth, since geese follow whatever moves"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Imprinting used to be the textbook case of a strict critical period. Later work found it more flexible.",
+    "options": [
+     "The bond did change.",
+     "Age mattered a great deal in the first two days.",
+     "Right: the first hours are the best time but not the last word.",
+     "The data show a clear peak."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethology-evolution-dev-5",
+   "unit": "development-theories",
+   "topic": "ethology-evolution-dev",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match three of the explanations with a theory.",
+   "stimulus": "ethology-evolution-dev-s2",
+   "why": {
+    "correct": "Look for the key idea: results of the act, survival, shared speech that becomes one's own."
+   },
+   "specific": {
+    "frame": "Explanation 1 comes from ___. Explanation 3 comes from ___. Explanation 6 comes from ___.",
+    "slots": {
+     "a": {
+      "label": "It works",
+      "options": [
+       "operant conditioning",
+       "Piaget's theory",
+       "Bronfenbrenner's theory"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Piaget would ask how Milo understands the event.",
+       "2": "He would look at the settings around Milo."
+      }
+     },
+     "b": {
+      "label": "It helped survival",
+      "options": [
+       "evolutionary developmental psychology",
+       "observational learning",
+       "Freud's theory"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about a model he has seen, as in explanation 2.",
+       "2": "That is about wishes and rules, as in explanation 4."
+      }
+     },
+     "c": {
+      "label": "Say it with him",
+      "options": [
+       "Vygotsky's theory",
+       "classical conditioning",
+       "Maslow's hierarchy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No signal is paired with a reaction here.",
+       "2": "That would ask which need is unmet."
+      }
+     }
+    },
+    "model": "Explanation 1 comes from operant conditioning. Explanation 3 comes from evolutionary developmental psychology. Explanation 6 comes from Vygotsky's theory."
+   }
+  },
+  {
+   "id": "dvp-ethology-evolution-dev-6",
+   "unit": "development-theories",
+   "topic": "ethology-evolution-dev",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which explanation fits Bronfenbrenner's theory best?",
+   "stimulus": "ethology-evolution-dev-s2",
+   "options": [
+    "The cousin who bit last week",
+    "The mother's new working hours",
+    "The part of him that keeps rules",
+    "The others, who drop the toy"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for a setting that Milo is not part of.",
+    "options": [
+     "That is observational learning.",
+     "Right: a change in an exosystem reaches Milo through longer days.",
+     "That is Freud's superego.",
+     "That is a result of the act: operant conditioning."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethology-evolution-dev-7",
+   "unit": "development-theories",
+   "topic": "ethology-evolution-dev",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The director says, \"Several of these can be true at once. Let us use the ones that help us today.\" What is this position called?",
+   "stimulus": "ethology-evolution-dev-s2",
+   "options": [
+    "Ethological, because she watches the child where he lives",
+    "Behaviorist, because she wants to change what Milo does",
+    "Continuous, because she says nothing about stages in the development of biting",
+    "Eclectic, because she takes from several theories"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Most people who work with children think this way. The risk is to pick whatever is convenient. Good reasons and evidence have to guide the choice.",
+    "options": [
+     "She does more than watch. She combines explanations.",
+     "She does not limit herself to one view.",
+     "Nothing is said about stages.",
+     "Right: she picks what fits the question."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethology-evolution-dev-8",
+   "unit": "development-theories",
+   "topic": "ethology-evolution-dev",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of the six explanations would be easiest to test this week, and how?",
+   "stimulus": "ethology-evolution-dev-s2",
+   "options": [
+    "The first: count bites before and after biting stops getting him the toy",
+    "The third: compare him with children who lived 50,000 years ago",
+    "The fourth: measure how large the rule-keeping part of him is",
+    "The fifth: ask his mother's employer to change its values"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Theories differ in how easily they can be checked. This is one way to compare them.",
+    "options": [
+     "Right: if the result keeps the act going, removing the result should weaken it.",
+     "Nobody can observe them.",
+     "There is no agreed way to measure it.",
+     "That would take long, and it would change many things at once."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethology-evolution-dev-9",
+   "unit": "development-theories",
+   "topic": "ethology-evolution-dev",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the test in water show?",
+   "stimulus": "ethology-evolution-dev-s3",
+   "options": [
+    "That babies are born able to swim",
+    "That warm water makes the brain mature faster",
+    "That the legs were too heavy and the skill was still there",
+    "That stepping is learned by watching how adults and older children walk"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Change one part, here the weight, and the whole pattern changes.",
+    "options": [
+     "The babies were held, and they stepped.",
+     "A brain does not mature within minutes.",
+     "Right: water carries the weight, and the steps return at once.",
+     "Newborns step before they could have learned it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethology-evolution-dev-10",
+   "unit": "development-theories",
+   "topic": "ethology-evolution-dev",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement sums up the dynamic systems view of this case?",
+   "stimulus": "ethology-evolution-dev-s3",
+   "options": [
+    "The brain gives the order when it is ready, and the legs then carry it out",
+    "Stepping comes out of legs, weight, brain and surroundings together",
+    "Stepping is a reflex and has no link with later walking",
+    "Stepping depends on praise from the adults who hold the baby"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask what has changed anywhere in the system: body, goal, floor, helper.",
+    "options": [
+     "This is the view that the study questioned.",
+     "Right: no single part holds the whole plan.",
+     "The study suggests a link, since the pattern does not disappear.",
+     "Praise plays no part in the study."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethology-evolution-dev-11",
+   "unit": "development-theories",
+   "topic": "ethology-evolution-dev",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did the team test both more weight and less weight?",
+   "stimulus": "ethology-evolution-dev-s3",
+   "options": [
+    "To be sure that the babies were strong enough for the test",
+    "To find babies who would walk early",
+    "To make each baby step for the same length of time",
+    "To see whether stepping moves in both directions with the load"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A cause that works in both directions is more convincing than one that has been tried in one.",
+    "options": [
+     "The aim was not to measure strength.",
+     "They did not follow walking here.",
+     "They wanted the amount of stepping to vary.",
+     "Right: it fell with added weight and rose without it, which makes the explanation stronger."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethology-evolution-dev-12",
+   "unit": "development-theories",
+   "topic": "ethology-evolution-dev",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A magazine writes, \"Boys are made by evolution to be wild, so there is no point in teaching them to sit still.\" What is the main error?",
+   "options": [
+    "Evolution has had no influence on human behavior, so the first half is wrong",
+    "An evolved tendency is taken for something that cannot be influenced",
+    "The magazine should have written about girls in the same sentence",
+    "Sitting still is of no use, so nobody needs to teach it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two steps are mixed up: where a tendency may come from, and what can be done about it.",
+    "options": [
+     "There are good reasons to think that it has had some.",
+     "Right: tendencies differ from child to child and respond to teaching.",
+     "That would not repair the reasoning.",
+     "That is a judgment about schools and not an error in the argument."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethology-evolution-dev-13",
+   "unit": "development-theories",
+   "topic": "ethology-evolution-dev",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A baby makes 48 steps a minute when held upright, 20 with small weights on the legs, and 84 in water. By what percent do the weights lower the number of steps? Write the setup, then the number.",
+   "why": {
+    "correct": "$\\frac{48 - 20}{48} \\times 100 = 58\\%$ (invented numbers in the style of the study)."
+   },
+   "setup": {
+    "answer": "(48 - 20)/48*100",
+    "mistakes": [
+     {
+      "expr": "(48 - 20)/20*100",
+      "why": "You divided by the steps with weights. Compare with the steps without them."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         48,
+         20
+        ]
+       },
+       48
+      ]
+     },
+     "prob": false,
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "dvp-ethology-evolution-dev-14",
+   "unit": "development-theories",
+   "topic": "ethology-evolution-dev",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pair of theories disagrees most sharply on whether development comes in stages?",
+   "options": [
+    "Piaget and information processing",
+    "Freud and Erikson",
+    "Behaviorism and social cognitive theory",
+    "Piaget and Freud"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ramp or staircase is one of the big issues from the first chapter.",
+    "options": [
+     "Right: four stages of the whole mind against gradual gains in speed, room and strategies.",
+     "They disagree on the content, and both have stages.",
+     "Neither has stages.",
+     "Both describe a fixed series of stages in childhood."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethology-evolution-dev-15",
+   "unit": "development-theories",
+   "topic": "ethology-evolution-dev",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are sound uses of evolutionary thinking about children? Select all that apply.",
+   "options": [
+    "Asking whether a long childhood gives time to learn",
+    "Asking why infants everywhere fear being left alone",
+    "Concluding that whatever is inherited is good and should stay",
+    "Concluding that a behavior is fixed because it once helped people survive"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "\"It evolved\" is a claim about the past. It is not a rule for today.",
+    "options": [
+     "Right: humans depend on others for longer than other apes do, and this can be compared and tested.",
+     "Right: a wide spread across cultures is a hint that calls for more evidence.",
+     "Not sound: how something came about does not say whether it is right.",
+     "Not sound: evolved tendencies respond to the surroundings."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethology-evolution-dev-16",
+   "unit": "development-theories",
+   "topic": "ethology-evolution-dev",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which theory comes closest to a person whose development goes on through eight stages into old age? Select all that apply.",
+   "options": [
+    "Piaget's theory, with its four stages of thinking",
+    "Freud's theory, with its five stages",
+    "Erikson's theory, with its psychosocial crises",
+    "Behaviorism, with its rules of learning"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Compare theories by the same questions: stages or not, how long, active or passive, what drives change.",
+    "options": [
+     "Not this one: it ends with the teenage years.",
+     "Not this one: it ends with sexual maturity.",
+     "Right: from trust in the first year to integrity in late adulthood.",
+     "Not this one: it covers all ages but has no stages."
+    ]
+   }
+  },
+  {
+   "id": "dvp-ethology-evolution-dev-17",
+   "unit": "development-theories",
+   "topic": "ethology-evolution-dev",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Humans reach adult size at about 18 years and chimpanzees at about 13. If a human lives 80 years and a chimpanzee 40, what percent of a human life is spent growing up? Round to one decimal.",
+   "why": {
+    "correct": "$\\frac{18}{80} = 22.5\\%$. For the chimpanzee it is $\\frac{13}{40} = 32.5\\%$. In years human childhood is longer, but as a share of these two lives it is not. Say which one you mean."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      18,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        13,
+        40
+       ]
+      },
+      "why": "That is the share for the chimpanzee."
+     },
+     {
+      "value": 18,
+      "why": "That is a number of years. Divide it by the length of life."
+     }
+    ]
+   }
+  }
+ ]
+}

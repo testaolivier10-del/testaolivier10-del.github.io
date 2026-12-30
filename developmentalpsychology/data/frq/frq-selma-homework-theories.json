@@ -1,0 +1,175 @@
+{
+ "id": "frq-selma-homework-theories",
+ "type": "problem",
+ "points": 9,
+ "title": "Selma and the word problems",
+ "units": [
+  "development-theories"
+ ],
+ "topics": [
+  "learning-theories-dev",
+  "vygotsky",
+  "information-processing",
+  "bronfenbrenner",
+  "ethology-evolution-dev"
+ ],
+ "practices": [
+  "2",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Selma, 8, at the kitchen table",
+  "invented": true,
+  "text": "When Selma gets a page of word problems, she sighs and pushes it away. Her father then does the page for her so that dinner can start. Since January he works evenings four days a week, because his company changed its hours, and Selma pushes the page away more often. A tutor gives her 20 word problems in each of three ways.",
+  "table": {
+   "caption": "Word problems solved, out of 20 (invented data for practice)",
+   "cols": [
+    "Way of working",
+    "Solved"
+   ],
+   "rows": [
+    [
+     "Alone, reading the text herself",
+     "6"
+    ],
+    [
+     "Alone, with the text read aloud to her",
+     "13"
+    ],
+    [
+     "Reading herself, with a hint when she is stuck",
+     "15"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Use operant conditioning to explain why Selma pushes the page away more and more often. Name the kind of consequence exactly.",
+   "rubric": [
+    {
+     "point": "Pushing the page away ends the unpleasant work, since her father does it.",
+     "accept": [
+      "the task is taken away",
+      "she escapes the page"
+     ]
+    },
+    {
+     "point": "This is negative reinforcement: something unpleasant is removed and the act becomes more likely.",
+     "accept": [
+      "negative reinforcement with a correct reason"
+     ]
+    }
+   ],
+   "sample": "When Selma pushes the page away, her father does it and the unpleasant task is gone. Removing something unpleasant makes the act more likely, so this is negative reinforcement."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Vygotsky would look at two of the three rows. Say which two, and give the width of Selma's zone of proximal development in problems and as a percentage of the 20.",
+   "rubric": [
+    {
+     "point": "Alone (6) and with a hint (15): a width of 9 problems.",
+     "accept": [
+      "15 − 6 = 9"
+     ]
+    },
+    {
+     "point": "As a percentage: 9/20 = 45%.",
+     "accept": [
+      "45%",
+      "45 percentage points"
+     ]
+    }
+   ],
+   "sample": "The zone runs from what she solves alone, 6, to what she solves with a hint, 15. It is 9 problems wide, and 9/20 = 45%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         15,
+         6
+        ]
+       },
+       20
+      ]
+     },
+     "prob": false,
+     "tol": 0.3,
+     "unit": "%",
+     "askUnit": false,
+     "mistakes": [
+      {
+       "value": 75,
+       "why": "That is the share solved with a hint. Subtract the 6 problems that she solves alone."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The second row suggests an explanation from the information-processing approach. Give it, using working memory.",
+   "rubric": [
+    {
+     "point": "Reading the text takes up much of her attention or working memory.",
+     "accept": [
+      "reading is not yet automatic",
+      "decoding uses up the space"
+     ]
+    },
+    {
+     "point": "With the text read aloud, room is free for the mathematics, and she solves 13 instead of 6.",
+     "accept": [
+      "compares 13 with 6 and links it to freed capacity"
+     ]
+    }
+   ],
+   "sample": "Reading is not yet automatic for Selma, so it fills much of her working memory. When someone reads the text aloud, that room is free for the problem itself, and she solves 13 instead of 6."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Name the system in Bronfenbrenner's theory to which the father's company belongs for Selma, and trace how its decision reaches her.",
+   "rubric": [
+    {
+     "point": "Exosystem: Selma takes no part in the company.",
+     "accept": [
+      "exosystem with the reason that she is not in the setting"
+     ]
+    },
+    {
+     "point": "The new hours change the evenings at home, a microsystem: less time or patience, and her father does the page himself.",
+     "accept": [
+      "company → father's time → homework at the table"
+     ]
+    }
+   ],
+   "sample": "The company is part of the exosystem, since Selma is not in it. It changed her father's hours, so the evenings at home, her microsystem, became shorter, and he now does the page to save time."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Suggest one step for next week that fits an eclectic view, and name the two theories that it combines.",
+   "rubric": [
+    {
+     "point": "One concrete step, linked correctly with two theories.",
+     "accept": [
+      "father stays, reads the text aloud (information processing) and gives a hint that he later drops (Vygotsky)",
+      "a short page that is not taken away when she pushes it (operant) with the text read aloud (information processing)"
+     ]
+    }
+   ],
+   "sample": "Her father could read each problem aloud and give one hint when she is stuck, and use fewer hints each week. This combines information processing, which frees working memory, with Vygotsky's fading help."
+  }
+ ]
+}
