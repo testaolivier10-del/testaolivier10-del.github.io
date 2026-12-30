@@ -1,0 +1,606 @@
+{
+ "stimuli": {
+  "modern-perspectives-s1": {
+   "kind": "quantitative",
+   "title": "Afraid of the dentist",
+   "text": "Walter, 45, has not seen a dentist in nine years. Four people who work at a clinic explain why.",
+   "invented": true,
+   "table": {
+    "caption": "Four explanations (invented data for practice)",
+    "cols": [
+     "Speaker",
+     "Explanation"
+    ],
+    "rows": [
+     [
+      "Kim",
+      "A drill once hurt him badly. Each time he canceled a visit, the fear stopped, so he kept canceling."
+     ],
+     [
+      "Raj",
+      "He reads every twinge as proof that something terrible will be found."
+     ],
+     [
+      "Sol",
+      "His body reacts to threat more strongly than most, and some of that tendency is inherited."
+     ],
+     [
+      "Tess",
+      "Among his friends, admitting to pain is a joke, so nobody tells him that treatment has changed."
+     ]
+    ]
+   }
+  },
+  "modern-perspectives-s2": {
+   "kind": "quantitative",
+   "title": "Homesick in the first month",
+   "text": "A university asks 300 new students how homesick they are, from 0 (not at all) to 10 (very). It then compares students who differ on one thing at a time.",
+   "invented": true,
+   "table": {
+    "caption": "Homesickness, 0 to 10 (invented data for practice)",
+    "cols": [
+     "What was compared",
+     "Average, low group",
+     "Average, high group"
+    ],
+    "rows": [
+     [
+      "Hours of sleep a night",
+      "6.1",
+      "4.9"
+     ],
+     [
+      "Belief that \"everyone else is happy here\"",
+      "4.0",
+      "7.0"
+     ],
+     [
+      "Number of shared meals a week",
+      "6.8",
+      "4.3"
+     ]
+    ]
+   }
+  },
+  "modern-perspectives-s3": {
+   "kind": "quantitative",
+   "title": "Three programs for long-lasting back pain",
+   "text": "A pain clinic compares three programs. Each has 80 patients.",
+   "invented": true,
+   "table": {
+    "caption": "Results of three programs (invented data for practice)",
+    "cols": [
+     "Program",
+     "Patients much improved after 6 months"
+    ],
+    "rows": [
+     [
+      "Medicine only",
+      "20"
+     ],
+     [
+      "Medicine and training in coping with pain",
+      "34"
+     ],
+     [
+      "Medicine, coping training and a weekly support group",
+      "44"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-modern-perspectives-1",
+   "unit": "psychology-science",
+   "topic": "modern-perspectives",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which perspective does Kim use?",
+   "stimulus": "modern-perspectives-s1",
+   "options": [
+    "The cognitive perspective, because he remembers the drill",
+    "The behavioral perspective",
+    "The biological perspective, because pain is in the body",
+    "The psychodynamic perspective"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Behavioral explanations point to experiences and to what follows an action.",
+    "options": [
+     "Kim does not talk about his thoughts. Kim talks about what followed his actions.",
+     "Right: canceling was followed by relief, so he learned to cancel.",
+     "The pain was one event. Kim’s cause is what he learned from it.",
+     "Kim names no hidden conflict. Walter knows what he is afraid of."
+    ]
+   }
+  },
+  {
+   "id": "ips-modern-perspectives-2",
+   "unit": "psychology-science",
+   "topic": "modern-perspectives",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which speaker takes the cognitive perspective?",
+   "stimulus": "modern-perspectives-s1",
+   "options": [
+    "Kim, who mentions the canceled visits",
+    "Sol, who mentions a strong reaction to threat",
+    "Tess, who mentions what his friends joke about",
+    "Raj, who mentions how he reads a twinge"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cognitive explanations point to how a person interprets things.",
+    "options": [
+     "That is about learning from results.",
+     "That is about the body and what is inherited.",
+     "That is about his social group.",
+     "Right: Raj’s cause is an interpretation, a way of handling information."
+    ]
+   }
+  },
+  {
+   "id": "ips-modern-perspectives-3",
+   "unit": "psychology-science",
+   "topic": "modern-perspectives",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the match for the other two speakers.",
+   "stimulus": "modern-perspectives-s1",
+   "why": {
+    "correct": "Body for Sol, group for Tess."
+   },
+   "specific": {
+    "frame": "Sol takes the ___ perspective, and Tess takes the ___ perspective.",
+    "slots": {
+     "a": {
+      "label": "Sol",
+      "options": [
+       "biological",
+       "humanistic",
+       "sociocultural"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sol says nothing about choice or growth.",
+       "2": "Sol names the body, not other people."
+      }
+     },
+     "b": {
+      "label": "Tess",
+      "options": [
+       "sociocultural",
+       "evolutionary",
+       "biological"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Tess speaks of his friends today, not of our distant ancestors.",
+       "2": "A joke among friends is not a bodily cause."
+      }
+     }
+    },
+    "model": "Sol takes the biological perspective, and Tess takes the sociocultural perspective."
+   }
+  },
+  {
+   "id": "ips-modern-perspectives-4",
+   "unit": "psychology-science",
+   "topic": "modern-perspectives",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The clinic wants to help Walter. Which plan follows from Raj’s explanation?",
+   "stimulus": "modern-perspectives-s1",
+   "options": [
+    "Teach him to check his scary guesses against facts",
+    "Give him a medicine that calms the body",
+    "Invite his whole group of friends for a tour",
+    "Praise him each time he keeps a short visit"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A perspective is not only a story about causes. It also points to what might help.",
+    "options": [
+     "Right: if the cause is an interpretation, change the interpretation.",
+     "That follows from Sol’s explanation.",
+     "That follows from Tess’s explanation.",
+     "That follows from Kim’s explanation: change what comes after the action."
+    ]
+   }
+  },
+  {
+   "id": "ips-modern-perspectives-5",
+   "unit": "psychology-science",
+   "topic": "modern-perspectives",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which row fits a sociocultural explanation of homesickness?",
+   "stimulus": "modern-perspectives-s2",
+   "options": [
+    "Hours of sleep a night",
+    "Belief that \"everyone else is happy here\"",
+    "Number of shared meals a week",
+    "No row, since a university is not a culture"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Social explanations point to contact with others.",
+    "options": [
+     "Sleep is about the body, so this row fits a biological explanation.",
+     "A belief is a thought, which fits a cognitive explanation.",
+     "Right: eating together is contact with other people.",
+     "Social explanations include everyday groups, not just whole cultures."
+    ]
+   }
+  },
+  {
+   "id": "ips-modern-perspectives-6",
+   "unit": "psychology-science",
+   "topic": "modern-perspectives",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many points lower is the average for students who share many meals than for those who share few?",
+   "stimulus": "modern-perspectives-s2",
+   "why": {
+    "correct": "6.8 − 4.3 = 2.5 points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      6.8,
+      4.3
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.2,
+      "why": "That is the gap in the sleep row."
+     },
+     {
+      "value": 3,
+      "why": "That is the gap in the belief row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-modern-perspectives-7",
+   "unit": "psychology-science",
+   "topic": "modern-perspectives",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which reading of the whole table is best?",
+   "stimulus": "modern-perspectives-s2",
+   "options": [
+    "The belief row has the largest gap, so sleep has no effect",
+    "Shared meals prove that homesickness is a social problem",
+    "The rows contradict each other, so the survey failed",
+    "Homesickness goes along with bodily, mental and social things"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is what the biopsychosocial approach expects: several kinds of causes, side by side.",
+    "options": [
+     "The sleep row has a gap too: 1.2 points.",
+     "One gap does not rule out the other two.",
+     "The rows look at different things. All three can be so.",
+     "Right: each of the three rows shows a gap."
+    ]
+   }
+  },
+  {
+   "id": "ips-modern-perspectives-8",
+   "unit": "psychology-science",
+   "topic": "modern-perspectives",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A reporter writes, \"Sleeping less makes students homesick.\" What is the best reply?",
+   "stimulus": "modern-perspectives-s2",
+   "options": [
+    "True, since the low sleep group scored higher",
+    "Perhaps, but homesick students may sleep badly",
+    "False, since sleep belongs to biology and feelings to the mind",
+    "False, since 300 students are too few to compare"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two things that go together may be linked in either direction.",
+    "options": [
+     "The gap is real, but it does not show which came first.",
+     "Right: the table shows that the two go together. It cannot show which causes which.",
+     "Body and mind affect each other all the time.",
+     "The number of students is not the main problem here."
+    ]
+   }
+  },
+  {
+   "id": "ips-modern-perspectives-9",
+   "unit": "psychology-science",
+   "topic": "modern-perspectives",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of patients in the third program were much improved?",
+   "stimulus": "modern-perspectives-s3",
+   "why": {
+    "correct": "44 ÷ 80 = 0.55, or 55%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      44,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 44,
+      "why": "That is a number of people. Divide it by the 80 in the program."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-modern-perspectives-10",
+   "unit": "psychology-science",
+   "topic": "modern-perspectives",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points did the third program beat medicine alone?",
+   "stimulus": "modern-perspectives-s3",
+   "why": {
+    "correct": "55% − 25% = 30 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        44,
+        80
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        20,
+        80
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is 24 <i>people</i>. Turn both counts into percents of 80 first."
+     },
+     {
+      "value": 120,
+      "why": "That is the percent change from 20 to 44. The question asks for the gap between the two percents."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-modern-perspectives-11",
+   "unit": "psychology-science",
+   "topic": "modern-perspectives",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which approach does the third program follow?",
+   "stimulus": "modern-perspectives-s3",
+   "options": [
+    "The biopsychosocial approach",
+    "The behavioral perspective alone, since patients act",
+    "The biological perspective alone, since pain is physical",
+    "The psychodynamic perspective, since pain is hidden"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Bio, psycho, social: one word for three kinds of causes.",
+    "options": [
+     "Right: medicine for the body, coping for the mind, a group for the social side.",
+     "The program goes well beyond learning from results.",
+     "Medicine is one part of three.",
+     "Nothing in the program looks for hidden conflicts."
+    ]
+   }
+  },
+  {
+   "id": "ips-modern-perspectives-12",
+   "unit": "psychology-science",
+   "topic": "modern-perspectives",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A psychologist says, \"Babies who cried when left alone were more likely to survive, so crying at separation became common.\" Which perspective is this?",
+   "options": [
+    "Humanistic",
+    "Behavioral",
+    "Evolutionary",
+    "Sociocultural"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Listen for ancestors, survival and having children.",
+    "options": [
+     "That view deals with growth and free choice.",
+     "That view looks at what one baby has learned, not at many generations.",
+     "Right: it explains a tendency by its value for survival long ago.",
+     "No custom or group is named."
+    ]
+   }
+  },
+  {
+   "id": "ips-modern-perspectives-13",
+   "unit": "psychology-science",
+   "topic": "modern-perspectives",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A therapist tells a client, \"You pick partners who ignore you. Could you be repeating something from your early years without noticing?\" Which perspective is this?",
+   "options": [
+    "Psychodynamic",
+    "Humanistic",
+    "Biological",
+    "Cognitive"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The psychodynamic perspective grew out of Freud’s work, though most who use it today have changed much of it.",
+    "options": [
+     "Right: early relationships and motives outside awareness are the cause named.",
+     "That view would stress her choices and her growth now.",
+     "Neither brain nor genes come up.",
+     "The therapist asks about a pattern she has not noticed, rooted in childhood, not about her present thoughts."
+    ]
+   }
+  },
+  {
+   "id": "ips-modern-perspectives-14",
+   "unit": "psychology-science",
+   "topic": "modern-perspectives",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements describe the humanistic perspective? Select all that apply.",
+   "options": [
+    "Behavior is mostly the result of rewards from outside",
+    "People are able to choose and are not just pushed around",
+    "The best way to understand people is to study their genes",
+    "People want to grow toward their full potential"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Rogers and Maslow wanted a psychology of healthy growth.",
+    "options": [
+     "That is closer to the behavioral view.",
+     "Right: choice is at the center.",
+     "That is a biological idea.",
+     "Right: growth is the main motive in this view."
+    ]
+   }
+  },
+  {
+   "id": "ips-modern-perspectives-15",
+   "unit": "psychology-science",
+   "topic": "modern-perspectives",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two psychologists explain shyness. One points to an inherited, sensitive nervous system. The other points to a culture that values quiet children. What follows? Select all that apply.",
+   "options": [
+    "One of the two has made a mistake",
+    "The first is a scientist and the second is not",
+    "Each could be describing part of the cause",
+    "The question should be settled by a vote"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A perspective chooses where to look. It does not deny that there are other places to look.",
+    "options": [
+     "The two causes sit at different levels, so both can be right.",
+     "Culture can be studied with careful measurement too.",
+     "Right: the body and the culture can both contribute.",
+     "Evidence settles it, not votes."
+    ]
+   }
+  },
+  {
+   "id": "ips-modern-perspectives-16",
+   "unit": "psychology-science",
+   "topic": "modern-perspectives",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"She trains hard because every race she wins brings cheers\" and \"She trains hard because she sees herself as a champion.\" How do these two explanations differ?",
+   "options": [
+    "The first is biological and the second is behavioral",
+    "The first is behavioral and the second is cognitive",
+    "The first is humanistic and the second is evolutionary",
+    "The first is cognitive and the second is sociocultural"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask where the cause sits: in what happened around her, or in what she thinks.",
+    "options": [
+     "Cheers come from outside. They are not an event in the body.",
+     "Right: the first names what follows her actions, and the second names how she sees herself.",
+     "Neither one mentions free growth or our ancestors.",
+     "It is the other way around for thoughts: the second one is about how she thinks."
+    ]
+   }
+  },
+  {
+   "id": "ips-modern-perspectives-17",
+   "unit": "psychology-science",
+   "topic": "modern-perspectives",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a perspective in psychology?",
+   "options": [
+    "A law of behavior that has been proved",
+    "A rule about who may practice psychology",
+    "A list of facts about one part of the brain",
+    "A way of looking that guides which causes to study"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Think of a pair of glasses. Each pair makes some causes stand out.",
+    "options": [
+     "Perspectives are not proved or disproved as a whole. The explanations they suggest are tested.",
+     "Licensing rules are a separate matter.",
+     "That would be part of one perspective, the biological one.",
+     "Right: it directs attention and suggests questions."
+    ]
+   }
+  }
+ ]
+}
