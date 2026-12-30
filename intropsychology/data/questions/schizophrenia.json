@@ -1,0 +1,627 @@
+{
+ "stimuli": {
+  "schizophrenia-s1": {
+   "kind": "quantitative",
+   "title": "A sister’s notebook",
+   "text": "Ama is worried about her brother Kwesi, 22. She writes down what she sees over eight months.",
+   "invented": true,
+   "table": {
+    "caption": "From Ama’s notebook (invented data for practice)",
+    "cols": [
+     "Month",
+     "What Ama notes"
+    ],
+    "rows": [
+     [
+      "1",
+      "He has stopped going to class and to basketball"
+     ],
+     [
+      "3",
+      "His face stays still when he talks. He answers with single words"
+     ],
+     [
+      "5",
+      "He hears two men comment on what he does. Nobody is there"
+     ],
+     [
+      "6",
+      "He is sure that the bus company sends him orders through route numbers"
+     ],
+     [
+      "7",
+      "\"The rain is a letter, so I shoe the window\""
+     ],
+     [
+      "8",
+      "He agrees to go to a clinic"
+     ]
+    ]
+   }
+  },
+  "schizophrenia-s2": {
+   "kind": "quantitative",
+   "title": "Clinics for a first episode",
+   "text": "Thirty clinics take part in a study. By lot, half of them offer their usual care, and half offer a team: medicine at a low dose, talking treatment, help with work or school, and meetings with the family.",
+   "invented": true,
+   "table": {
+    "caption": "First episode of psychosis (invented data for practice)",
+    "cols": [
+     "After two years",
+     "Usual care",
+     "Team care"
+    ],
+    "rows": [
+     [
+      "People at the start",
+      "180",
+      "220"
+     ],
+     [
+      "Still in treatment",
+      "90",
+      "154"
+     ],
+     [
+      "Working or in school",
+      "63",
+      "121"
+     ]
+    ]
+   }
+  },
+  "schizophrenia-s3": {
+   "kind": "text",
+   "title": "Three beliefs about schizophrenia",
+   "text": "",
+   "source": "Invented passage for practice",
+   "passage": "<p>At a hearing on a new house for people with schizophrenia, three neighbors speak.</p><p><b>Mr. Falk:</b> \"These people have two personalities. You never know which one you will meet.\"</p><p><b>Ms. Oduya:</b> \"They are dangerous. It is on the news each month.\"</p><p><b>Mr. Rao:</b> \"My cousin has it. He takes his medicine, works in a library, and still hears a voice on bad days. Most evenings he feeds my cat.\"</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-schizophrenia-1",
+   "unit": "psychological-disorders",
+   "topic": "schizophrenia",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Give the notes their names.",
+   "stimulus": "schizophrenia-s1",
+   "why": {
+    "correct": "Perceiving, believing, speaking: each can lose its anchor."
+   },
+   "specific": {
+    "frame": "Month 5 shows {a}, month 6 shows {b}, and month 7 shows {c}.",
+    "slots": {
+     "a": {
+      "label": "Month 5",
+      "options": [
+       "hallucinations",
+       "delusions",
+       "negative symptoms"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A delusion is a belief. Here he hears something.",
+       "2": "Something is added here, not missing."
+      }
+     },
+     "b": {
+      "label": "Month 6",
+      "options": [
+       "a delusion",
+       "a hallucination",
+       "an obsession"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He does not hear or see it. He is sure of it.",
+       "2": "He does not fight the thought. He believes it."
+      }
+     },
+     "c": {
+      "label": "Month 7",
+      "options": [
+       "disorganized speech",
+       "a delusion",
+       "poetry"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is not a belief that one can state. The sentence itself falls apart.",
+       "2": "Ama might think so once. It goes together with all the rest."
+      }
+     }
+    },
+    "model": "Month 5 shows hallucinations, month 6 shows a delusion, and month 7 shows disorganized speech."
+   }
+  },
+  {
+   "id": "ips-schizophrenia-2",
+   "unit": "psychological-disorders",
+   "topic": "schizophrenia",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which notes show negative symptoms?",
+   "stimulus": "schizophrenia-s1",
+   "options": [
+    "Months 5 and 6",
+    "Months 6 and 7",
+    "Months 1 and 3",
+    "Month 8, since he needs help"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Negative\" means taken away and \"positive\" means added, just as with punishment and reinforcement.",
+    "options": [
+     "These add something: voices and a belief.",
+     "A belief and confused speech are added, so they are positive.",
+     "Right: drive, contact, expression and speech are missing.",
+     "Agreeing to go is a strength."
+    ]
+   }
+  },
+  {
+   "id": "ips-schizophrenia-3",
+   "unit": "psychological-disorders",
+   "topic": "schizophrenia",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Months 1 to 4 were seen as laziness. What does this teach?",
+   "stimulus": "schizophrenia-s1",
+   "options": [
+    "Basketball had protected him",
+    "Ama should have called the police in month 1",
+    "Lazy students get schizophrenia",
+    "The quiet signs often come first"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many regions have teams for the first episode of psychosis. They work with the person and the family together.",
+    "options": [
+     "Stopping was a sign and not the cause.",
+     "There was no danger. A talk and a doctor would be the way.",
+     "Most students who miss class have quite other reasons.",
+     "Right: withdrawal can start months or years before the first voices, and early help improves the outlook."
+    ]
+   }
+  },
+  {
+   "id": "ips-schizophrenia-4",
+   "unit": "psychological-disorders",
+   "topic": "schizophrenia",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the people in team care were still in treatment after two years?",
+   "stimulus": "schizophrenia-s2",
+   "why": {
+    "correct": "$154/220 = 0.70$, or 70%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      154,
+      220
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        90,
+        180
+       ]
+      },
+      "why": "This is the group with usual care."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        154,
+        400
+       ]
+      },
+      "why": "Divide by the people in team care, not by all."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-schizophrenia-5",
+   "unit": "psychological-disorders",
+   "topic": "schizophrenia",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points was the share in work or school higher with team care?",
+   "stimulus": "schizophrenia-s2",
+   "why": {
+    "correct": "$121/220 = 55\\%$ and $63/180 = 35\\%$. The gap is $55 - 35 = 20$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        121,
+        220
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        63,
+        180
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        121,
+        63
+       ]
+      },
+      "why": "The groups differ in size. Compare shares and not head counts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-schizophrenia-6",
+   "unit": "psychological-disorders",
+   "topic": "schizophrenia",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Clinics and not people were chosen by lot. What is the advantage?",
+   "stimulus": "schizophrenia-s2",
+   "options": [
+    "Team methods do not leak into usual care next door",
+    "It turns the study into a case study of thirty clinics",
+    "It needs fewer people",
+    "It keeps people from knowing that they are ill"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A large American study of this design was published in 2016 and also favored team care.",
+    "options": [
+     "Right: one staff cannot work in two ways at once without mixing them.",
+     "It is still an experiment, with clinics as the units.",
+     "It usually needs more.",
+     "This has nothing to do with the lot."
+    ]
+   }
+  },
+  {
+   "id": "ips-schizophrenia-7",
+   "unit": "psychological-disorders",
+   "topic": "schizophrenia",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which of the four parts of team care did the work?",
+   "stimulus": "schizophrenia-s2",
+   "options": [
+    "The medicine, since it is the strongest part",
+    "The family meetings, since the sick live at home",
+    "The help with work, since more people worked",
+    "The study cannot tell"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For a clinic the package is what counts. For science the next question is waiting.",
+    "options": [
+     "It may be, but nothing here shows it.",
+     "Not everybody lives at home, and the data do not separate the parts.",
+     "It is a good guess, but better health could also have led to work.",
+     "Right: the parts came as a package. To find out, one would have to compare packages with and without each part."
+    ]
+   }
+  },
+  {
+   "id": "ips-schizophrenia-8",
+   "unit": "psychological-disorders",
+   "topic": "schizophrenia",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What has Mr. Falk mixed up?",
+   "stimulus": "schizophrenia-s3",
+   "options": [
+    "A disorder and a crime",
+    "Positive and negative symptoms",
+    "Schizophrenia and a disorder with several identities",
+    "Hallucinations and dreams"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The other disorder has its own page next. It is rare.",
+    "options": [
+     "That comes closer to the next speaker.",
+     "He mentions no symptoms.",
+     "Right: \"schizo\" means split, and it meant a split from reality, not into persons.",
+     "He does not speak of either."
+    ]
+   }
+  },
+  {
+   "id": "ips-schizophrenia-9",
+   "unit": "psychological-disorders",
+   "topic": "schizophrenia",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best answer to Ms. Oduya?",
+   "stimulus": "schizophrenia-s3",
+   "options": [
+    "Nobody with schizophrenia has ever hurt anyone",
+    "A house of this kind should be built far away from everyone",
+    "The news invents such stories",
+    "Most people with it are not violent, and many are victims"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The availability heuristic is at work: what is on the news feels frequent.",
+    "options": [
+     "This is false, and it would cost trust.",
+     "This turns fear into policy and cuts people off.",
+     "The stories may be true. They are chosen because they are rare and shocking.",
+     "Right: the risk is raised somewhat, mainly with drugs and without treatment, and it explains a small part of all violence."
+    ]
+   }
+  },
+  {
+   "id": "ips-schizophrenia-10",
+   "unit": "psychological-disorders",
+   "topic": "schizophrenia",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does Mr. Rao’s cousin show?",
+   "stimulus": "schizophrenia-s3",
+   "options": [
+    "That the average person with schizophrenia works in a library",
+    "That medicine cures schizophrenia",
+    "One can live well with some symptoms left",
+    "That the voice is not real to him"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One story proves little, but it can correct a picture that holds no such people at all.",
+    "options": [
+     "One person cannot show an average.",
+     "He still hears a voice. Medicine helps many people and cures nobody.",
+     "Right: recovery often means a life with work and friends, and not the last voice gone.",
+     "He hears it. That others do not is another matter."
+    ]
+   }
+  },
+  {
+   "id": "ips-schizophrenia-11",
+   "unit": "psychological-disorders",
+   "topic": "schizophrenia",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Kwesi says, \"The two men are talking again. Do you hear them?\" Which answer helps most?",
+   "options": [
+    "\"I do not hear them, but it must be frightening\"",
+    "\"Let us talk about something else\"",
+    "\"There is nobody here, so stop this\"",
+    "\"Yes, I hear them, and I will tell them to stop\""
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Then ask what would make him feel safer right now, and help him to reach his care team.",
+    "options": [
+     "Right: honest about what you perceive, and close to what he feels.",
+     "This tells him that he had better keep it to himself.",
+     "For him the voices are as clear as yours. An argument leaves him alone with them.",
+     "Playing along makes the false world firmer, and he may stop trusting you later."
+    ]
+   }
+  },
+  {
+   "id": "ips-schizophrenia-12",
+   "unit": "psychological-disorders",
+   "topic": "schizophrenia",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a town of 60,000 adults, 0.4% are living with schizophrenia. How many people is this?",
+   "why": {
+    "correct": "$60{,}000 \\times 0.004 = 240$ people. Hardly anybody in town would guess that the number is so high."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      60000,
+      0.004
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 24000,
+      "why": "You took 40 percent. 0.4 percent is 0.004."
+     },
+     {
+      "value": 2400,
+      "why": "You took 4 percent. 0.4 percent is 0.004."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-schizophrenia-13",
+   "unit": "psychological-disorders",
+   "topic": "schizophrenia",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a hallucination?",
+   "options": [
+    "A false belief that resists evidence",
+    "A wrong reading of a real thing, such as a coat taken for a man",
+    "A lie to get attention",
+    "A perception with no outside source"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many healthy people have a brief one while falling asleep.",
+    "options": [
+     "This is a delusion.",
+     "This is an illusion.",
+     "The person truly perceives it.",
+     "Right: most often a voice, but it can also be seen, felt or smelled."
+    ]
+   }
+  },
+  {
+   "id": "ips-schizophrenia-14",
+   "unit": "psychological-disorders",
+   "topic": "schizophrenia",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is a delusion?",
+   "options": [
+    "\"The earth is flat\", says a man in a club of believers",
+    "\"My boss does not like me\"",
+    "\"My grandmother watches over me from heaven\"",
+    "\"My neighbor reads my mind with the oven\""
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why the definition mentions culture.",
+    "options": [
+     "It is false, but he shares it with a group.",
+     "It may be right or wrong, but it is an ordinary belief.",
+     "Many people in many cultures share this belief.",
+     "Right: impossible, firmly held, and shared by nobody around her."
+    ]
+   }
+  },
+  {
+   "id": "ips-schizophrenia-15",
+   "unit": "psychological-disorders",
+   "topic": "schizophrenia",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Drugs that block dopamine receptors reduce voices and delusions. Amphetamines raise dopamine and can bring them on. Why is the dopamine hypothesis still not the whole story?",
+   "options": [
+    "Negative symptoms hardly improve with these drugs",
+    "Amphetamines lower dopamine when taken often",
+    "The drugs work for people without schizophrenia, too",
+    "Dopamine is found in the gut and not in the brain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A good hypothesis can be partly right. This one explains one half of the symptoms better than the other.",
+    "options": [
+     "Right: and the drugs do not help everyone. Glutamate, genes and life events are part of the picture.",
+     "The short-term rise is what brings on psychosis.",
+     "That is no argument against a role of dopamine.",
+     "It is an important transmitter in the brain."
+    ]
+   }
+  },
+  {
+   "id": "ips-schizophrenia-16",
+   "unit": "psychological-disorders",
+   "topic": "schizophrenia",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these raise the chance of schizophrenia? Select all that apply.",
+   "options": [
+    "Trouble during pregnancy or birth, such as too little oxygen",
+    "Reading too many books about the mind",
+    "Having a parent with schizophrenia",
+    "Having an imaginary friend at age four",
+    "A cold and distant mother",
+    "Heavy use of strong cannabis in the teens"
+   ],
+   "correct": [
+    0,
+    2,
+    5
+   ],
+   "why": {
+    "correct": "Each factor alone changes the odds a little or some. Together with chance they shape how the brain matures.",
+    "options": [
+     "Right: it adds a little.",
+     "There is no evidence for this.",
+     "Right: the chance is roughly ten times higher than usual. About nine in ten such children never have it.",
+     "This is common and healthy.",
+     "This old theory was wrong, and it did much harm to families.",
+     "Right: many studies find a link, strongest in those who already carry a risk."
+    ]
+   }
+  },
+  {
+   "id": "ips-schizophrenia-17",
+   "unit": "psychological-disorders",
+   "topic": "schizophrenia",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do researchers call schizophrenia a disorder of development, although it begins in the late teens or twenties?",
+   "options": [
+    "Its roots reach back to brain growth before birth and in adolescence",
+    "It affects children first and goes away in adults",
+    "It is caused by the way in which children are raised",
+    "Adults who have it think like children"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Slight delays in movement or speech are more common in children who later have it. Most children with such delays never do.",
+    "options": [
+     "Right: early changes stay quiet until later pruning and stress bring them out.",
+     "It rarely begins before the teens.",
+     "Families do not cause it. A calm home can help later.",
+     "They do not. This is a hurtful idea."
+    ]
+   }
+  }
+ ]
+}
