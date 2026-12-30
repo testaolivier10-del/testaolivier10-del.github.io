@@ -458,6 +458,10 @@
      {
       "expr": "1-x^2/4",
       "why": "Do not multiply matching terms only. Each term meets each other one."
+     },
+     {
+      "expr": "e^x*cos(x)",
+      "why": "That is the function itself. Write the polynomial that stands in for it, with the powers the question asks for."
      }
     ]
    }
@@ -538,7 +542,7 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "For which task are the Maclaurin series of this chapter a good tool? Select all that apply.",
+   "q": "For which tasks are the Maclaurin series of this chapter a good tool? Select all that apply.",
    "options": [
     "$\\int_0^{0.3} e^{-x^2}\\,dx$ to six decimals",
     "$\\lim_{x \\to 2} \\frac{x^2 - 4}{x - 2}$",
@@ -645,7 +649,7 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Find the exact sum of $\\sum_{n=0}^\\infty \\frac{(-1)^n}{2n + 1}\\left(\\frac{1}{\\sqrt{3}}\\right)^{2n+1}$.",
+   "q": "Find the sum of $\\sum_{n=0}^\\infty \\frac{(-1)^n}{2n + 1}\\left(\\frac{1}{\\sqrt{3}}\\right)^{2n+1}$. Give a multiple of $\\pi$, without the arctangent.",
    "why": {
     "correct": "This is the series of the arctangent at $\\frac{1}{\\sqrt{3}}$, and $\\arctan\\frac{1}{\\sqrt{3}} = \\frac{\\pi}{6}$."
    },
@@ -660,6 +664,9 @@
       "expr": "pi/3",
       "why": "$\\tan\\frac{\\pi}{3} = \\sqrt{3}$, not $\\frac{1}{\\sqrt{3}}$."
      }
+    ],
+    "forbid": [
+     "tan"
     ]
    }
   }
