@@ -1,0 +1,71 @@
+{
+ "topic": "iron",
+ "hook": "Cut a steak and it is red. Cut a chicken breast and it is almost white. The color is iron at work, or rather the protein around it: muscles that work for hours store oxygen, and the store is red. You eat that iron, and your own body guards it like money.",
+ "prereq": [
+  {
+   "q": "What does bioavailability mean?",
+   "options": [
+    "The share of a nutrient that is absorbed and used",
+    "The amount printed on the label",
+    "The highest safe intake"
+   ],
+   "correct": 0,
+   "why": "For iron it runs from below 5% to above 25%.",
+   "review": "mineral-bioavailability"
+  },
+  {
+   "q": "What does hemoglobin do?",
+   "options": [
+    "It carries oxygen in red blood cells",
+    "It digests protein",
+    "It lowers blood glucose"
+   ],
+   "correct": 0,
+   "why": "It is a transport protein, and iron is its working part.",
+   "review": "protein-functions"
+  }
+ ],
+ "figure": {
+  "figure": "iron-loop",
+  "caption": "Follow the red ring. How much of the iron comes from food?"
+ },
+ "chain": [
+  {
+   "cause": "Old red blood cells are taken apart",
+   "effect": "their iron goes back to the marrow"
+  },
+  {
+   "cause": "A little iron is lost each day",
+   "effect": "food has to replace 1 to 2 mg"
+  },
+  {
+   "cause": "Stores fall",
+   "effect": "the liver makes less hepcidin, and the gut lets more iron in"
+  },
+  {
+   "cause": "Stores are full",
+   "effect": "hepcidin rises and the gate closes"
+  }
+ ],
+ "ideas": [
+  "Iron holds oxygen in <b>hemoglobin</b> and <b>myoglobin</b> and moves electrons in mitochondria.",
+  "<b>Heme iron</b> (meat, fish, poultry) is absorbed well. <b>Nonheme iron</b> (plants, eggs, fortified food) depends on the meal: vitamin C and meat help, phytate and tea hinder.",
+  "<b>Transferrin</b> carries iron, <b>ferritin</b> stores it, and <b>hepcidin</b> controls the gate.",
+  "RDA: 18 mg for women of 19 to 50, 8 mg for men and for women after 50, 27 mg in pregnancy."
+ ],
+ "misconception": {
+  "wrong": "We need a lot of iron from food because blood is made anew all the time.",
+  "right": "More than 20 mg of iron a day come from old red blood cells. Food only has to cover the small losses."
+ },
+ "check": [
+  "ntr-iron-1",
+  "ntr-iron-3",
+  "ntr-iron-4",
+  "ntr-iron-6",
+  "ntr-iron-7",
+  "ntr-iron-8",
+  "ntr-iron-10",
+  "ntr-iron-14"
+ ],
+ "summary": "Most of the 3 to 4 g of iron in an adult is in hemoglobin and is reused day after day. Food replaces the small losses. Heme iron from animal tissue is absorbed best, and the rest of the meal decides about nonheme iron. The body cannot throw extra iron out, so the hormone hepcidin guards the entrance: open when stores are low, closed when they are full."
+}
