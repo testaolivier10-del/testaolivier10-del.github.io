@@ -62,7 +62,7 @@ Doubts for a person, one line each.
 - Developmental Psychology 14.2: the note on Black girls being judged as older than they are. Please read the wording once.
 - Developmental Psychology chapters 13 and 14: which figures were read in a source and which come from memory is listed in the two self reports.
 - Developmental Psychology 15.2 (ethnic, gender and sexual identity), 15.5 (romance, consent) and 15.6 (depression and suicide prevention): a clinician or counselor should read all three once. 15.2 names the debate on medical care for transgender minors in one sentence.
-- Developmental Psychology 15 and 16: helpline numbers were written from memory (listed in the two self reports). Check each on the day of launch.
+- Developmental Psychology 15 and 16: the second reader compared the helpline numbers with CDC, HRSA and womenshealth.gov pages on December 30, 2026, and they agree. Check each again on the day of launch, and also that the US still has no national paid leave law (16.7).
 - Nutrition 12.6 (fluoride): benefit, harm and values are told without a verdict. Please read the wording once, and check the state laws, the EPA review and Poison Help (1-800-222-1222) on the day of launch.
 - Nutrition 11.7 (cancer and diet) and 12.7 (osteoporosis): a clinician should read both once. Facts written from memory in chapters 11 and 12 are listed in the two self reports.
 - Sociology 16.4: short portraits of eight religious traditions, written to be recognizable to members. Someone who knows each from inside should read them once.
