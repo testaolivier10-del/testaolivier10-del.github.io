@@ -1,0 +1,616 @@
+{
+ "stimuli": {
+  "neurodevelopmental-disorders-s1": {
+   "kind": "quantitative",
+   "title": "Counting autism",
+   "text": "In 2022 a CDC network checked health and school records of 8-year-olds in 16 areas of the United States.",
+   "source": "CDC, Autism and Developmental Disabilities Monitoring Network, MMWR, April 2025",
+   "table": {
+    "caption": "Autism spectrum disorder at age 8",
+    "cols": [
+     "Group",
+     "Per 1,000 children with autism"
+    ],
+    "rows": [
+     [
+      "All",
+      "32.2"
+     ],
+     [
+      "Boys",
+      "49.2"
+     ],
+     [
+      "Girls",
+      "14.3"
+     ],
+     [
+      "Lowest area",
+      "9.7"
+     ],
+     [
+      "Highest area",
+      "53.1"
+     ]
+    ]
+   }
+  },
+  "neurodevelopmental-disorders-s2": {
+   "kind": "quantitative",
+   "title": "Vaccines and autism",
+   "text": "Researchers in Denmark followed all children born there from 1999 through 2010 and compared those who had the vaccine against measles, mumps and rubella (MMR) with those who did not.",
+   "source": "Hviid and colleagues, Annals of Internal Medicine, 2019",
+   "table": {
+    "caption": "MMR vaccine and autism in Denmark",
+    "cols": [
+     "Item",
+     "Figure"
+    ],
+    "rows": [
+     [
+      "Children followed",
+      "657,461"
+     ],
+     [
+      "Diagnosed with autism",
+      "6,517"
+     ],
+     [
+      "Risk with vaccine compared with risk without (1 = equal)",
+      "0.93"
+     ],
+     [
+      "95% confidence interval",
+      "0.85 to 1.02"
+     ]
+    ]
+   }
+  },
+  "neurodevelopmental-disorders-s3": {
+   "kind": "quantitative",
+   "title": "Three adults look back",
+   "text": "Each was diagnosed after the age of 30.",
+   "invented": true,
+   "table": {
+    "caption": "Then and now (invented data for practice)",
+    "cols": [
+     "Person",
+     "In school",
+     "Now"
+    ],
+    "rows": [
+     [
+      "Bea",
+      "Lost her gloves weekly, blurted out answers, was called lazy",
+      "Brilliant in emergencies, forgets bills, has had nine jobs"
+     ],
+     [
+      "Cyrus",
+      "Read timetables for fun, was hurt by the noise in the cafeteria, had one friend",
+      "A respected archivist. After each meeting he lies in a dark room"
+     ],
+     [
+      "Dalia",
+      "Told wonderful stories, dreaded reading aloud, spelled the same word three ways",
+      "Runs a kitchen. Asks a colleague to read contracts"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-neurodevelopmental-disorders-1",
+   "unit": "psychological-disorders",
+   "topic": "neurodevelopmental-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "One child in how many had a diagnosis or signs of autism on record?",
+   "stimulus": "neurodevelopmental-disorders-s1",
+   "why": {
+    "correct": "$1{,}000/32.2 = 31.06$, about one child in 31."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1000,
+        32.2
+       ]
+      },
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 32.2,
+      "why": "This is the number per 1,000. Divide 1,000 by it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-neurodevelopmental-disorders-2",
+   "unit": "psychological-disorders",
+   "topic": "neurodevelopmental-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as often was autism recorded in boys as in girls?",
+   "stimulus": "neurodevelopmental-disorders-s1",
+   "why": {
+    "correct": "$49.2/14.3 = 3.44$ times as often."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        49.2,
+        14.3
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        49.2,
+        14.3
+       ]
+      },
+      "why": "You subtracted. \"Times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-neurodevelopmental-disorders-3",
+   "unit": "psychological-disorders",
+   "topic": "neurodevelopmental-disorders",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The highest area had more than five times the number of the lowest. Children there are hardly that different. What is the likely reason?",
+   "stimulus": "neurodevelopmental-disorders-s1",
+   "options": [
+    "How hard people look, and what help they can get",
+    "Autism spreads from child to child",
+    "Families of autistic children move to the lowest area",
+    "The water in the lowest area protects children"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same reason helps to explain much of the rise since 2000: wider definitions, more knowledge and more testing.",
+    "options": [
+     "Right: where there is early testing and trained staff, more children are found.",
+     "It is not an infection.",
+     "Then its number would be high.",
+     "No evidence points to anything like this."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurodevelopmental-disorders-4",
+   "unit": "psychological-disorders",
+   "topic": "neurodevelopmental-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion about girls is <i>not</i> safe?",
+   "stimulus": "neurodevelopmental-disorders-s1",
+   "options": [
+    "\"Girls are protected from autism\"",
+    "\"Autism is recorded more often in boys\"",
+    "\"Some girls may be overlooked\"",
+    "\"Tests developed on boys may fit girls less well\""
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The true ratio is probably smaller than the recorded one.",
+    "options": [
+     "Right: some girls are missed, since they hide their difficulties better or have interests that nobody finds odd.",
+     "This is what the table says.",
+     "Studies support this.",
+     "This is a real concern."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurodevelopmental-disorders-5",
+   "unit": "psychological-disorders",
+   "topic": "neurodevelopmental-disorders",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the result say?",
+   "stimulus": "neurodevelopmental-disorders-s2",
+   "options": [
+    "Vaccinated children did not have more autism",
+    "The vaccine raises the risk by 93 percent",
+    "The vaccine prevents autism",
+    "Seven percent of vaccinated children had autism"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The number was much the same in children with an autistic brother or sister.",
+    "options": [
+     "Right: 0.93 is close to 1, and the interval includes 1.",
+     "0.93 means a risk a little below that of the other group.",
+     "The interval includes 1, so a protective effect was not shown.",
+     "About 1 percent of all the children had a diagnosis."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurodevelopmental-disorders-6",
+   "unit": "psychological-disorders",
+   "topic": "neurodevelopmental-disorders",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is this study stronger than the story of a parent who saw the first signs soon after a vaccination?",
+   "stimulus": "neurodevelopmental-disorders-s2",
+   "options": [
+    "Parents have poor memories",
+    "It compares children with and without the vaccine",
+    "Danish children do not get autism",
+    "Researchers care more about children than parents do"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The 1998 report that started the fear was withdrawn by the journal, and its author lost his license.",
+    "options": [
+     "The parent may be quite right about the dates. Two things close in time need not be cause and effect.",
+     "Right: signs often become visible in the second year, when the vaccine is given as well. A comparison shows if the two are linked.",
+     "More than 6,500 did.",
+     "Care is not the question."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurodevelopmental-disorders-7",
+   "unit": "psychological-disorders",
+   "topic": "neurodevelopmental-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the fairest one-sentence summary of the research on this vaccine?",
+   "stimulus": "neurodevelopmental-disorders-s2",
+   "options": [
+    "One Danish study has settled each question about vaccines",
+    "Experts are split about half and half",
+    "Nobody has ever looked into it",
+    "Large studies in several countries found no link"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Public statements on this subject changed in the United States in 2025, and medical societies objected. The studies did not change.",
+    "options": [
+     "It is one large study about one vaccine. Its strength is that others agree.",
+     "They are not.",
+     "It is one of the best studied questions in child health.",
+     "Right: it names the kind of evidence and does not claim more."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurodevelopmental-disorders-8",
+   "unit": "psychological-disorders",
+   "topic": "neurodevelopmental-disorders",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match each person with a condition.",
+   "stimulus": "neurodevelopmental-disorders-s3",
+   "why": {
+    "correct": "Each had been judged by character in school: lazy, strange, careless."
+   },
+   "specific": {
+    "frame": "Bea: {a}. Cyrus: {b}. Dalia: {c}.",
+    "slots": {
+     "a": {
+      "label": "Bea",
+      "options": [
+       "ADHD",
+       "autism spectrum disorder",
+       "a tic disorder"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Her trouble is with attention and impulses, not with contact or senses.",
+       "2": "No sudden movements or sounds are described."
+      }
+     },
+     "b": {
+      "label": "Cyrus",
+      "options": [
+       "autism spectrum disorder",
+       "ADHD",
+       "social anxiety disorder"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He can stay with one subject for hours. Noise and meetings wear him out.",
+       "2": "He is worn out by meetings. He does not fear being judged."
+      }
+     },
+     "c": {
+      "label": "Dalia",
+      "options": [
+       "specific learning disorder in reading",
+       "low intelligence",
+       "ADHD"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Her stories and her kitchen say otherwise.",
+       "2": "Nothing points to inattention outside of reading."
+      }
+     }
+    },
+    "model": "Bea: ADHD. Cyrus: autism spectrum disorder. Dalia: specific learning disorder in reading."
+   }
+  },
+  {
+   "id": "ips-neurodevelopmental-disorders-9",
+   "unit": "psychological-disorders",
+   "topic": "neurodevelopmental-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cyrus smiles at the right moments because he counts to three after a joke. What is this, and what does it cost?",
+   "stimulus": "neurodevelopmental-disorders-s3",
+   "options": [
+    "Camouflaging, and it costs energy",
+    "A compulsion, and it costs time",
+    "A tic, and it costs attention",
+    "Empathy, and it costs him nothing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Heavy camouflaging goes along with exhaustion and depression in surveys of autistic adults.",
+    "options": [
+     "Right: he copies what others do without thinking. It hides the need for a rest, too.",
+     "He is not trying to calm an unwanted thought.",
+     "He does it on purpose.",
+     "He may feel a lot for others. Counting is not empathy."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurodevelopmental-disorders-10",
+   "unit": "psychological-disorders",
+   "topic": "neurodevelopmental-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A manager wants to keep Bea. Which change fits her best?",
+   "stimulus": "neurodevelopmental-disorders-s3",
+   "options": [
+    "A long speech about responsibility",
+    "A warning letter each time she forgets something",
+    "Short written tasks with near deadlines",
+    "A quiet job in which nothing happens"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Changing the surroundings is as much a help as changing the person.",
+    "options": [
+     "She knows what is expected. Knowing is not the hard part.",
+     "She has had such letters since second grade.",
+     "Right: what must be held in the head is put outside the head, and time becomes visible.",
+     "She shines when things move."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurodevelopmental-disorders-11",
+   "unit": "psychological-disorders",
+   "topic": "neurodevelopmental-disorders",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Spectrum\" is often drawn as a line from \"a little autistic\" to \"very autistic\". Why is a sound mixer with sliders a better picture?",
+   "options": [
+    "It shows that autism can be switched off",
+    "A line would need more than one color to be understood",
+    "Autism is about sound",
+    "Each person has their own mix of traits"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "So \"high functioning\" says little. A physicist may need help with shopping.",
+    "options": [
+     "A mixer has no such meaning here. Autism is lifelong for most people.",
+     "Color is not the trouble. One line has room for just one trait.",
+     "Hearing is one of many sliders.",
+     "Right: strong in one, weak in another, and it can shift with the place and the day."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurodevelopmental-disorders-12",
+   "unit": "psychological-disorders",
+   "topic": "neurodevelopmental-disorders",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a trial, children drank something sweet each day for weeks. Neither they, their parents nor the testers knew if it was sugar or sweetener. Behavior was the same. Yet parents at birthday parties \"see\" the sugar at work. What explains this?",
+   "options": [
+    "Sugar works at parties but not in a laboratory",
+    "The sweetener makes children wild, too",
+    "Expectation colors what they notice",
+    "The trial was too kind to the sugar industry"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is what blinding is for. You met it under confounds and bias.",
+    "options": [
+     "Sugar is the same in both places. The party is what differs.",
+     "Then both groups would have been wilder than usual, and they were not.",
+     "Right: and a party is loud and exciting with or without cake.",
+     "Nothing is known about this here, and the blinding speaks for the trial."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurodevelopmental-disorders-13",
+   "unit": "psychological-disorders",
+   "topic": "neurodevelopmental-disorders",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do the neurodevelopmental disorders have in common?",
+   "options": [
+    "They disappear at 18",
+    "They begin while the brain is developing",
+    "They come from poor parenting",
+    "They go along with low intelligence"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "They also overlap a lot: many autistic people have ADHD as well.",
+    "options": [
+     "Many go on into adult life, though they may change.",
+     "Right: they show in childhood, even if the name comes later.",
+     "Parenting does not cause them.",
+     "Some people also have an intellectual disability. Many do not."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurodevelopmental-disorders-14",
+   "unit": "psychological-disorders",
+   "topic": "neurodevelopmental-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Since a new game came out, Finn, 28, has not been able to focus at work. A quiz online says \"ADHD\". What speaks against it?",
+   "options": [
+    "It began last month and in one setting",
+    "People with ADHD do not play games",
+    "Adults do not have ADHD",
+    "He took a quiz"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Too little sleep, worry and a loud phone can look much like ADHD.",
+    "options": [
+     "Right: ADHD starts in childhood and shows in more than one part of life.",
+     "Many can focus very well on what grips them.",
+     "Many do.",
+     "A quiz is no diagnosis, but it is no evidence against it either."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurodevelopmental-disorders-15",
+   "unit": "psychological-disorders",
+   "topic": "neurodevelopmental-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "Twin studies put the heritability of ADHD at about 70 to 80 percent. Which conclusion is wrong?",
+   "options": [
+    "\"Genes explain much of the differences between children\"",
+    "\"Nothing in school or at home can help\"",
+    "\"Parents did not cause it by being too soft\"",
+    "\"Brothers and sisters have a raised chance\""
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Medicine, clear routines and training for parents all have good evidence.",
+    "options": [
+     "This is what the number means.",
+     "Right: a high heritability does not mean that help is useless. Glasses help with eyes that are weak through genes.",
+     "The evidence supports this.",
+     "They share genes, so this follows."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurodevelopmental-disorders-16",
+   "unit": "psychological-disorders",
+   "topic": "neurodevelopmental-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How do a tic and a compulsion differ?",
+   "options": [
+    "A tic is a movement, a compulsion is a thought",
+    "A tic follows an urge, a compulsion a feared thought",
+    "A tic is done on purpose, a compulsion is not",
+    "A tic is dangerous, a compulsion is harmless"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The two often occur in the same person. In Tourette disorder there are several movement tics and at least one sound for more than a year. Few people with it shout rude words.",
+    "options": [
+     "A tic can be a sound, and compulsions are acts.",
+     "Right: before a tic there is a feeling like before a sneeze. A compulsion is meant to prevent or calm something.",
+     "It is closer to the other way around.",
+     "Neither statement holds in general."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurodevelopmental-disorders-17",
+   "unit": "psychological-disorders",
+   "topic": "neurodevelopmental-disorders",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which statements would a supporter of neurodiversity and a doctor both be able to sign? Select all that apply.",
+   "options": [
+    "Autistic people should be asked what help they want",
+    "Someone who cannot speak needs support, whatever we call the condition",
+    "Autism is a tragedy that has to be wiped out",
+    "No autistic person needs any treatment"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The question \"difference or disorder?\" often has the answer \"both, and it depends on the person and the place\".",
+    "options": [
+     "Right: respect and good care meet here.",
+     "Right: difference and disability can both be real.",
+     "Supporters of neurodiversity reject this.",
+     "Many want help, for example with sleep, anxiety or speech."
+    ]
+   }
+  }
+ ]
+}
