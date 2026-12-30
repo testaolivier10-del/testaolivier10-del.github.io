@@ -1,0 +1,653 @@
+{
+ "stimuli": {
+  "selenium-s1": {
+   "kind": "quantitative",
+   "title": "Two wheat fields",
+   "text": "The same kind of wheat grows on two farms 900 km apart. A lab measures selenium. An adult in each village eats 300 g of flour a day and little else with selenium.",
+   "invented": true,
+   "table": {
+    "caption": "The same wheat on two soils (invented data for practice)",
+    "cols": [
+     "Farm",
+     "Selenium in soil",
+     "Selenium in flour (mcg per 100 g)",
+     "Protein in flour (g per 100 g)"
+    ],
+    "rows": [
+     [
+      "Village A",
+      "High",
+      "42",
+      "12"
+     ],
+     [
+      "Village B",
+      "Very low",
+      "4",
+      "12"
+     ]
+    ]
+   }
+  },
+  "selenium-s2": {
+   "kind": "quantitative",
+   "title": "Nuts by the count",
+   "text": "One Brazil nut holds 68 to 91 mcg of selenium. For adults the RDA is 55 mcg and the UL is 400 mcg a day.",
+   "source": "NIH Office of Dietary Supplements, selenium fact sheet for health professionals (October 2026)",
+   "table": {
+    "caption": "Selenium in five foods",
+    "cols": [
+     "Food",
+     "Serving",
+     "Selenium (mcg)"
+    ],
+    "rows": [
+     [
+      "Brazil nuts",
+      "1 oz",
+      "544"
+     ],
+     [
+      "Tuna, yellowfin",
+      "3 oz",
+      "92"
+     ],
+     [
+      "Shrimp",
+      "3 oz",
+      "42"
+     ],
+     [
+      "Turkey",
+      "3 oz",
+      "26"
+     ],
+     [
+      "Egg, hard-boiled",
+      "1 large",
+      "15"
+     ]
+    ]
+   }
+  },
+  "selenium-s3": {
+   "kind": "quantitative",
+   "title": "Label and lab",
+   "text": "After complaints about hair loss, an agency tests a liquid supplement. The label promises 100 mcg of selenium in a serving.",
+   "invented": true,
+   "table": {
+    "caption": "Selenium found in three batches (invented data for practice)",
+    "cols": [
+     "Batch",
+     "Found in one serving (mcg)"
+    ],
+    "rows": [
+     [
+      "Batch 1",
+      "105"
+     ],
+     [
+      "Batch 2",
+      "18,000"
+     ],
+     [
+      "Batch 3",
+      "98"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-selenium-1",
+   "unit": "antioxidants-vision",
+   "topic": "selenium",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main job of selenium in the body?",
+   "options": [
+    "It carries oxygen in red blood cells",
+    "It is a working part of certain enzymes",
+    "It hardens teeth and bones",
+    "It balances the water inside and outside cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Several of these enzymes clear reactive oxygen species. Others switch the thyroid hormone on.",
+    "options": [
+     "That is iron, as part of hemoglobin.",
+     "Right: without selenium these proteins cannot do their job.",
+     "Calcium, phosphorus and fluoride do that.",
+     "Sodium and potassium do that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-selenium-2",
+   "unit": "antioxidants-vision",
+   "topic": "selenium",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many micrograms of selenium does an adult in village B get from the flour in a day?",
+   "stimulus": "selenium-s1",
+   "why": {
+    "correct": "$300$ g is 3 times $100$ g: $3 \\times 4 = 12$ mcg a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "mcg",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        300,
+        4
+       ]
+      },
+      "why": "The 4 mcg are for 100 g of flour. The adult eats three times that amount."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-selenium-3",
+   "unit": "antioxidants-vision",
+   "topic": "selenium",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The adults in village B eat about 12 mcg of selenium a day. At least 20 mcg protects against Keshan disease, and the RDA is 55 mcg. What follows?",
+   "stimulus": "selenium-s1",
+   "options": [
+    "They get enough, since any amount above zero protects",
+    "They are at risk of selenium toxicity",
+    "They need more protein, not selenium",
+    "They are at risk of Keshan disease"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In parts of China with such soils, adding selenium to salt or giving tablets cut the disease sharply.",
+    "options": [
+     "The protective amount is about 20 mcg.",
+     "That needs hundreds of micrograms a day.",
+     "The flour has the same protein in both villages.",
+     "Right: 12 mcg is below even the lowest protective amount."
+    ]
+   }
+  },
+  {
+   "id": "ntr-selenium-4",
+   "unit": "antioxidants-vision",
+   "topic": "selenium",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the wheat in village B grow normally on such poor soil?",
+   "stimulus": "selenium-s1",
+   "options": [
+    "Wheat does not need selenium to grow",
+    "Wheat makes its own selenium",
+    "The wheat takes selenium from the air",
+    "Selenium is found in the water of the wheat"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So a healthy field can hide a missing nutrient.",
+    "options": [
+     "Right: the plant takes up what is there. People need it.",
+     "It is an element. No living thing can make it.",
+     "Plants get it through the roots.",
+     "Both farms have water, and the flour still differs tenfold."
+    ]
+   }
+  },
+  {
+   "id": "ntr-selenium-5",
+   "unit": "antioxidants-vision",
+   "topic": "selenium",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A food table lists wheat flour with one single value for selenium. Why should you be careful with it?",
+   "stimulus": "selenium-s1",
+   "options": [
+    "Flour loses its selenium within hours of milling",
+    "Food tables do not include minerals",
+    "The true value depends on where the wheat grew",
+    "The value changes with the hour of the day"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For most nutrients an average works well. For selenium in plants it can mislead.",
+    "options": [
+     "Selenium is an element and stays in the flour.",
+     "They do.",
+     "Right: here it differs by a factor of ten.",
+     "It depends on the soil, not on the clock."
+    ]
+   }
+  },
+  {
+   "id": "ntr-selenium-6",
+   "unit": "antioxidants-vision",
+   "topic": "selenium",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the UL is in 1 oz of Brazil nuts?",
+   "stimulus": "selenium-s2",
+   "why": {
+    "correct": "$\\frac{544}{400} \\times 100 = 136\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      544,
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        544,
+        55
+       ]
+      },
+      "why": "You compared with the RDA. The upper limit is 400 mcg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-selenium-7",
+   "unit": "antioxidants-vision",
+   "topic": "selenium",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Take 85 mcg for one Brazil nut. A person already gets 108 mcg a day from other foods. How many nuts a day would bring the total to the UL? Write the calculation.",
+   "stimulus": "selenium-s2",
+   "why": {
+    "correct": "$400 - 108 = 292$ mcg are left. $\\frac{292}{85} = 3.4$ nuts. A fourth nut passes the limit."
+   },
+   "setup": {
+    "answer": "(400 - 108) / 85",
+    "mistakes": [
+     {
+      "expr": "400 * 1/85",
+      "why": "The other foods already bring 108 mcg. Take them off first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         400,
+         108
+        ]
+       },
+       85
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "ntr-selenium-8",
+   "unit": "antioxidants-vision",
+   "topic": "selenium",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which meal reaches the RDA without passing the UL?",
+   "stimulus": "selenium-s2",
+   "options": [
+    "One hard-boiled egg",
+    "3 oz of tuna",
+    "1 oz of Brazil nuts",
+    "3 oz of turkey"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Seafood, meat and eggs give steady amounts, since animals keep their selenium level in a narrow range.",
+    "options": [
+     "It has 15 mcg, about a quarter of the RDA.",
+     "Right: 92 mcg is above 55 and far below 400.",
+     "It has 544 mcg, above the UL.",
+     "It has 26 mcg, about half the RDA."
+    ]
+   }
+  },
+  {
+   "id": "ntr-selenium-9",
+   "unit": "antioxidants-vision",
+   "topic": "selenium",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times the UL of 400 mcg is one serving of batch 2?",
+   "stimulus": "selenium-s3",
+   "why": {
+    "correct": "$\\frac{18000}{400} = 45$ times the UL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      18000,
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        18000,
+        100
+       ]
+      },
+      "why": "That compares with the label. The question asks about the UL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-selenium-10",
+   "unit": "antioxidants-vision",
+   "topic": "selenium",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which complaints fit weeks of batch 2?",
+   "stimulus": "selenium-s3",
+   "options": [
+    "Night blindness and dry eyes",
+    "Bleeding gums and open scars",
+    "Bone pain and legs that bend outward",
+    "Hair loss, brittle nails and garlic breath"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In 2008 this happened in the US: 201 people fell ill from a product with 200 times the selenium on its label.",
+    "options": [
+     "They fit a lack of vitamin A.",
+     "They fit a lack of vitamin C.",
+     "They fit a lack of vitamin D in children.",
+     "Right: this is the picture of selenosis."
+    ]
+   }
+  },
+  {
+   "id": "ntr-selenium-11",
+   "unit": "antioxidants-vision",
+   "topic": "selenium",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the case show about dietary supplements in the US?",
+   "stimulus": "selenium-s3",
+   "options": [
+    "They are not tested by the FDA before sale",
+    "They are safe when they contain natural elements such as this one",
+    "They are sold on prescription",
+    "They rarely hold what their labels promise"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Some independent groups test products and allow a seal on the label.",
+    "options": [
+     "Right: the makers answer for the content, and errors are found later.",
+     "Selenium is natural and toxic in excess.",
+     "Most are sold freely.",
+     "Two of the three batches did."
+    ]
+   }
+  },
+  {
+   "id": "ntr-selenium-12",
+   "unit": "antioxidants-vision",
+   "topic": "selenium",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the chain from soil to defense.",
+   "why": {
+    "correct": "This is why foods rich in protein are often rich in selenium."
+   },
+   "specific": {
+    "frame": "Plants take up selenium with their ___. We eat it bound to ___. The body builds it into enzymes, and one group of them turns hydrogen peroxide into ___.",
+    "slots": {
+     "a": {
+      "label": "Taken up through",
+      "options": [
+       "roots",
+       "leaves"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Leaves take in carbon dioxide. Minerals come through the roots."
+      }
+     },
+     "b": {
+      "label": "Eaten bound to",
+      "options": [
+       "protein",
+       "starch"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In food, selenium sits in amino acids."
+      }
+     },
+     "c": {
+      "label": "Hydrogen peroxide becomes",
+      "options": [
+       "water",
+       "vitamin E"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An enzyme cannot turn it into a vitamin."
+      }
+     }
+    },
+    "model": "Plants take up selenium with their roots. We eat it bound to protein. The body builds it into enzymes, and one group of them turns hydrogen peroxide into water."
+   }
+  },
+  {
+   "id": "ntr-selenium-13",
+   "unit": "antioxidants-vision",
+   "topic": "selenium",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about selenium and vitamin E are right? Select all that apply.",
+   "options": [
+    "Both are vitamins",
+    "Both protect membranes, in different ways",
+    "One can fully replace the other",
+    "Selenium works as a part of enzymes, vitamin E does not"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Partners on the same team, with different positions.",
+    "options": [
+     "Not right: selenium is a mineral, an element.",
+     "Right: vitamin E ends chains, and the enzyme clears the peroxides that start new ones.",
+     "Not right: each has jobs the other cannot do.",
+     "Right: vitamin E gives up electrons itself."
+    ]
+   }
+  },
+  {
+   "id": "ntr-selenium-14",
+   "unit": "antioxidants-vision",
+   "topic": "selenium",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes would lower the selenium in the blood of a population over some years? Select all that apply.",
+   "options": [
+    "Replacing wheat from rich soils with wheat from poor soils",
+    "Eating more seafood",
+    "Cooking meat at home instead of in restaurants",
+    "Drinking more water"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "For plant foods, ask where they grew.",
+    "options": [
+     "Right: this has happened in some countries when the source of imported wheat changed.",
+     "Not right: seafood is a rich source.",
+     "Not right: selenium is an element and does not break down.",
+     "Not right: water has little effect on it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-selenium-15",
+   "unit": "antioxidants-vision",
+   "topic": "selenium",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "In one small trial, selenium pills seemed to lower prostate cancer, though the trial was made to study skin cancer. In SELECT, with 35,533 men, they did not. Which result counts more?",
+   "options": [
+    "The small one, because it came first",
+    "The small one, because its effect on the men was larger",
+    "SELECT, which was built for this question",
+    "Neither, because men differ in diet and genes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A surprise in one trial is an idea to test. It is not yet an answer.",
+    "options": [
+     "Order in time says nothing about quality.",
+     "Small trials more often give large results by chance.",
+     "Right: it was large and planned for prostate cancer from the start.",
+     "Random assignment deals with differences between people."
+    ]
+   }
+  },
+  {
+   "id": "ntr-selenium-16",
+   "unit": "antioxidants-vision",
+   "topic": "selenium",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Low selenium can disturb the thyroid even when iodine is sufficient. Why?",
+   "options": [
+    "Selenium is part of the thyroid hormone itself",
+    "Selenium enzymes make the hormone active",
+    "Selenium carries iodine from the gut",
+    "The thyroid burns selenium for energy"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You will meet the thyroid hormone again with iodine in the next chapters.",
+    "options": [
+     "That is iodine.",
+     "Right: without them, less of the active form is made.",
+     "Iodine is absorbed without it.",
+     "Minerals give no energy."
+    ]
+   }
+  },
+  {
+   "id": "ntr-selenium-17",
+   "unit": "antioxidants-vision",
+   "topic": "selenium",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A patient fed only by vein gets no selenium. The body holds 13 mg and loses about 1% of it a day at first. How many micrograms is that on the first day?",
+   "why": {
+    "correct": "$13$ mg is $13000$ mcg, and $13000 \\times 0.01 = 130$ mcg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        13,
+        1000
+       ]
+      },
+      0.01
+     ]
+    },
+    "prob": false,
+    "unit": "mcg",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        13,
+        0.01
+       ]
+      },
+      "why": "That is the answer in milligrams, 0.13. Multiply by 1,000 to get micrograms."
+     }
+    ]
+   }
+  }
+ ]
+}
