@@ -381,13 +381,13 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "By this model the duckweed would cover 548 m² after 30 days. What do you conclude?",
+   "q": "By this model the duckweed would cover about 551 m² after 30 days. What do you conclude?",
    "stimulus": "growth-decay-s2",
    "options": [
-    "The student must have misread the photos",
+    "The student has probably misread the photos",
     "The model fails before then: the pond has 400 m²",
     "The pond will grow with the duckweed",
-    "The growth constant must have been too small"
+    "The growth constant was probably too small"
    ],
    "correct": 1,
    "why": {
@@ -756,6 +756,50 @@
      }
     },
     "model": "$q' = y'e^{-kt} - kye^{-kt} = kye^{-kt} - kye^{-kt} = 0$, so $q$ is a constant $C$ and $y = Ce^{kt}$."
+   }
+  },
+  {
+   "id": "ccl-growth-decay-17",
+   "unit": "derivative-applications",
+   "topic": "growth-decay",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many half-lives does it take until 1% of a sample is left? Give one decimal.",
+   "why": {
+    "correct": "$\\left(\\frac{1}{2}\\right)^n = 0.01$ gives $n = \\frac{\\ln 100}{\\ln 2} \\approx 6.6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        100
+       ]
+      },
+      {
+       "fn": "ln",
+       "args": [
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "The sample does not lose 2% steps. It halves each time."
+     },
+     {
+      "value": 2,
+      "why": "After two half-lives a quarter is left, not 1%."
+     }
+    ]
    }
   }
  ]
