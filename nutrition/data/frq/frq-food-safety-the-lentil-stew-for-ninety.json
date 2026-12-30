@@ -1,0 +1,201 @@
+{
+ "id": "frq-food-safety-the-lentil-stew-for-ninety",
+ "type": "problem",
+ "points": 9,
+ "title": "The lentil stew for ninety",
+ "units": [
+  "food-safety"
+ ],
+ "topics": [
+  "foodborne-illness",
+  "food-handling",
+  "food-regulation"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A supper after the harvest festival",
+  "invented": true,
+  "text": "Volunteers cook 60 liters of lentil stew with sausage at 2 pm. The big pot is taken off the stove at 3 pm and stands in the hall, covered, at 78 °F. At 7 pm it is warmed to 120 °F and served to 90 people. Between 5 am and 1 pm the next day many of them get cramps and diarrhea. Nobody has a fever, and hardly anyone vomits. All are well a day later.",
+  "table": {
+   "caption": "What the health department found (invented data for practice)",
+   "cols": [
+    "",
+    "Became ill",
+    "Stayed well"
+   ],
+   "rows": [
+    [
+     "Ate the stew",
+     "42",
+     "28"
+    ],
+    [
+     "Did not eat the stew",
+     "2",
+     "18"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the risk of illness for those who ate the stew and for those who did not, and the risk ratio. Type the risk ratio to check it.",
+   "rubric": [
+    {
+     "point": "Risks: $\\frac{42}{70} = 0.60$ and $\\frac{2}{20} = 0.10$.",
+     "accept": [
+      "60% and 10%"
+     ]
+    },
+    {
+     "point": "Risk ratio: $\\frac{0.60}{0.10} = 6$.",
+     "accept": [
+      "6 times"
+     ]
+    }
+   ],
+   "sample": "Of 70 people who ate the stew 42 became ill: 0.60. Of 20 who did not, 2 did: 0.10. The risk ratio is 6.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "riskRatio",
+      "args": [
+       42,
+       70,
+       2,
+       20
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         42,
+         2
+        ]
+       },
+       "why": "Those are counts. Divide each by the size of its group first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Which germ is the most likely cause? Give two findings that fit it, and one reason why the toxin of <i>Staphylococcus aureus</i> does not fit.",
+   "rubric": [
+    {
+     "point": "<i>Clostridium perfringens</i>.",
+     "accept": [
+      "C. perfringens"
+     ]
+    },
+    {
+     "point": "Two of: 10 to 18 hours until the illness, cramps and diarrhea without fever, a big pot with meat that cooled slowly, over within a day.",
+     "accept": [
+      "6 to 24 hours",
+      "large pot kept warm"
+     ]
+    },
+    {
+     "point": "The toxin of <i>S. aureus</i> acts within 30 minutes to 8 hours and causes vomiting.",
+     "accept": [
+      "too late for it",
+      "little vomiting"
+     ]
+    }
+   ],
+   "sample": "<i>Clostridium perfringens</i> fits: the illness began 10 to 18 hours after the meal, with cramps and diarrhea but no fever, after a big pot had cooled slowly. The toxin of <i>S. aureus</i> would have caused vomiting within 8 hours."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The stew had boiled for an hour. Explain how it could still make people ill.",
+   "rubric": [
+    {
+     "point": "Spores survive boiling.",
+     "accept": [
+      "bacterial spores are not killed"
+     ]
+    },
+    {
+     "point": "In the danger zone for hours they woke up and multiplied, and warming to 120 °F did not kill them.",
+     "accept": [
+      "120 °F is inside the danger zone"
+     ]
+    }
+   ],
+   "sample": "Boiling kills the living bacteria but not the spores. While the pot stood at temperatures from 40 to 140 °F, the spores woke up and multiplied. Warming to 120 °F is still inside the danger zone."
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "Suppose that one bacterium in each spoonful began to double every 15 minutes at 4 pm. How many would there be at 7 pm? Type the number to check it.",
+   "rubric": [
+    {
+     "point": "3 hours hold 12 doublings: $2^{12} = 4{,}096$.",
+     "accept": [
+      "4096",
+      "about 4,000"
+     ]
+    }
+   ],
+   "sample": "Three hours hold $3 \\times 4 = 12$ doublings. $2^{12} = 4{,}096$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       2,
+       12
+      ]
+     },
+     "prob": false,
+     "tol": 5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         2,
+         12
+        ]
+       },
+       "why": "Twelve doublings multiply by 2 twelve times: $2^{12}$, not $2 \\times 12$."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Write one critical control point with its critical limit that would have prevented the outbreak.",
+   "rubric": [
+    {
+     "point": "Cooling or hot holding, with a number: for example hold at 140 °F or above, or chill in shallow pans within 2 hours.",
+     "accept": [
+      "hold at 140 °F or above",
+      "cool to 40 °F fast in shallow pans"
+     ]
+    }
+   ],
+   "sample": "Holding: the stew stays at 140 °F or above from the stove to the plate, measured each half hour. Or cooling: it goes into shallow pans and into the refrigerator within 2 hours."
+  }
+ ]
+}
