@@ -1,0 +1,722 @@
+{
+ "stimuli": {
+  "fat-intake-s1": {
+   "kind": "quantitative",
+   "title": "One tablespoon each",
+   "text": "Fat in one tablespoon of five common fats.",
+   "source": "Rounded from USDA FoodData Central",
+   "table": {
+    "caption": "Three kinds of fatty acids",
+    "cols": [
+     "Fat",
+     "Saturated (g)",
+     "Monounsaturated (g)",
+     "Polyunsaturated (g)"
+    ],
+    "rows": [
+     [
+      "Olive oil",
+      "1.9",
+      "9.9",
+      "1.4"
+     ],
+     [
+      "Canola oil",
+      "1.0",
+      "8.9",
+      "3.9"
+     ],
+     [
+      "Soybean oil",
+      "2.1",
+      "3.1",
+      "7.8"
+     ],
+     [
+      "Butter",
+      "7.3",
+      "3.0",
+      "0.4"
+     ],
+     [
+      "Coconut oil",
+      "11.2",
+      "0.9",
+      "0.2"
+     ]
+    ]
+   }
+  },
+  "fat-intake-s2": {
+   "kind": "quantitative",
+   "title": "Ground beef, 4 ounces raw",
+   "text": "The label on ground beef gives the percent lean by weight.",
+   "source": "Rounded from USDA FoodData Central",
+   "table": {
+    "caption": "Three packs",
+    "cols": [
+     "Label",
+     "Energy (kcal)",
+     "Fat (g)",
+     "Saturated fat (g)"
+    ],
+    "rows": [
+     [
+      "80% lean",
+      "287",
+      "23",
+      "8.6"
+     ],
+     [
+      "93% lean",
+      "172",
+      "8",
+      "3.3"
+     ],
+     [
+      "97% lean",
+      "137",
+      "3.4",
+      "1.5"
+     ]
+    ]
+   }
+  },
+  "fat-intake-s3": {
+   "kind": "quantitative",
+   "title": "One day of an invented adult",
+   "text": "The person uses and eats 2,200 kcal on this day.",
+   "invented": true,
+   "table": {
+    "caption": "Fat through the day (invented data for practice)",
+    "cols": [
+     "Food",
+     "Fat (g)",
+     "Saturated fat (g)"
+    ],
+    "rows": [
+     [
+      "Oatmeal with milk and walnuts",
+      "19",
+      "3"
+     ],
+     [
+      "Cheese sandwich",
+      "22",
+      "11"
+     ],
+     [
+      "Apple and a croissant",
+      "14",
+      "8"
+     ],
+     [
+      "Lentil stew with olive oil, bread",
+      "17",
+      "2.5"
+     ],
+     [
+      "Ice cream",
+      "11",
+      "7"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-fat-intake-1",
+   "unit": "lipids",
+   "topic": "fat-intake",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do the Dietary Guidelines for Americans, 2025-2030 say about saturated fat?",
+   "options": [
+    "Keep it at or below 10% of energy",
+    "Keep it at or below 10 g for each meal",
+    "Replace it with trans fat",
+    "There is no limit any more"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For 2,000 kcal that is about 22 g a day.",
+    "options": [
+     "Right: the same limit as in earlier editions.",
+     "That form of limit is used there for added sugars.",
+     "Trans fat should be as low as possible.",
+     "The edition of January 2026 kept the limit."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-intake-2",
+   "unit": "lipids",
+   "topic": "fat-intake",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many tablespoons of olive oil hold as much saturated fat as one tablespoon of coconut oil?",
+   "stimulus": "fat-intake-s1",
+   "why": {
+    "correct": "$\\frac{11.2}{1.9} = 5.9$ tablespoons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      11.2,
+      1.9
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        11.2,
+        1.9
+       ]
+      },
+      "why": "That is the difference in grams. Divide to compare amounts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-intake-3",
+   "unit": "lipids",
+   "topic": "fat-intake",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A recipe swaps 2 tablespoons of butter for 2 tablespoons of canola oil. How many grams of saturated fat does it save?",
+   "stimulus": "fat-intake-s1",
+   "why": {
+    "correct": "$2 \\times (7.3 - 1.0) = 12.6$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "sub",
+       "args": [
+        7.3,
+        1.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        7.3,
+        1.0
+       ]
+      },
+      "why": "That is for one tablespoon. The recipe has two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-intake-4",
+   "unit": "lipids",
+   "topic": "fat-intake",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person wants to swap one fat for another that is mostly polyunsaturated. Which one in the table is it?",
+   "stimulus": "fat-intake-s1",
+   "options": [
+    "Olive oil",
+    "Canola oil",
+    "Soybean oil",
+    "Coconut oil"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sunflower and corn oil are usually of this kind too.",
+    "options": [
+     "It is mostly monounsaturated: 9.9 of about 13 g.",
+     "Monounsaturated fat leads there as well, 8.9 g.",
+     "Right: 7.8 g of about 13 g.",
+     "It has the least polyunsaturated fat of the five."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-intake-5",
+   "unit": "lipids",
+   "topic": "fat-intake",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A headline says: \"Coconut oil raises HDL cholesterol, so it is good for the heart.\" What does it leave out?",
+   "stimulus": "fat-intake-s1",
+   "options": [
+    "That coconut oil has more kcal than other oils",
+    "That it raises LDL cholesterol as well",
+    "That coconut oil is an animal fat",
+    "That HDL cholesterol has no link to heart disease"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A claim can be true in one part and mislead as a whole.",
+    "options": [
+     "All oils give about 120 kcal per tablespoon.",
+     "Right: in pooled trials LDL cholesterol was about 10 mg/dL higher than with other plant oils.",
+     "It comes from a plant.",
+     "People with more of it have less heart disease, but raising it has not been shown to protect."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-intake-6",
+   "unit": "lipids",
+   "topic": "fat-intake",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the energy in the 80% lean pack comes from fat?",
+   "stimulus": "fat-intake-s2",
+   "why": {
+    "correct": "$23 \\times 9 = 207$ kcal, and $\\frac{207}{287} \\times 100 = 72\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctKcal",
+     "args": [
+      23,
+      9,
+      287
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the share by weight. Most of the weight of raw meat is water, which has no kcal."
+     },
+     {
+      "from": {
+       "fn": "pctKcal",
+       "args": [
+        23,
+        4,
+        287
+       ]
+      },
+      "why": "Fat gives 9 kcal per gram."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-intake-7",
+   "unit": "lipids",
+   "topic": "fat-intake",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is \"80% lean\" easy to misread?",
+   "stimulus": "fat-intake-s2",
+   "options": [
+    "It gives the fat for the cooked meat",
+    "It counts protein as fat",
+    "It leaves out the saturated fat on purpose",
+    "It is a share of weight, while the kcal come mostly from fat"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare it with \"2% milk\", which is also a share of weight.",
+    "options": [
+     "It is for the raw meat.",
+     "It counts only fat as fat.",
+     "Saturated fat is on the label too, on its own line.",
+     "Right: 20% of the weight brings about 72% of the energy."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-intake-8",
+   "unit": "lipids",
+   "topic": "fat-intake",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change lowers saturated fat the most?",
+   "stimulus": "fat-intake-s2",
+   "options": [
+    "80% to 93% lean",
+    "93% to 97% lean",
+    "97% lean, half the amount",
+    "97% to 93% lean"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The first step down from a fatty choice often brings the most.",
+    "options": [
+     "Right: it saves $8.6 - 3.3 = 5.3$ g in 4 ounces.",
+     "That saves 1.8 g.",
+     "That saves about 0.8 g.",
+     "That adds 1.8 g."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-intake-9",
+   "unit": "lipids",
+   "topic": "fat-intake",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of energy came from fat?",
+   "stimulus": "fat-intake-s3",
+   "why": {
+    "correct": "$19 + 22 + 14 + 17 + 11 = 83$ g. $83 \\times 9 = 747$ kcal, and $\\frac{747}{2200} \\times 100 = 34\\%$, inside the range of 20 to 35%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctKcal",
+     "args": [
+      83,
+      9,
+      2200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pctKcal",
+       "args": [
+        83,
+        4,
+        2200
+       ]
+      },
+      "why": "Use 9 kcal per gram for fat."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        83,
+        2200
+       ]
+      },
+      "why": "Turn grams into kcal first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-intake-10",
+   "unit": "lipids",
+   "topic": "fat-intake",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many grams of saturated fat is this day above the limit of 10% of energy?",
+   "stimulus": "fat-intake-s3",
+   "why": {
+    "correct": "The limit is $\\frac{0.10 \\times 2200}{9} = 24.4$ g. The day has $3 + 11 + 8 + 2.5 + 7 = 31.5$ g, which is $7.1$ g more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      31.5,
+      {
+       "fn": "gramsFor",
+       "args": [
+        10,
+        2200,
+        9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 31.5,
+      "why": "That is the total of the day. Subtract the limit."
+     },
+     {
+      "from": {
+       "fn": "gramsFor",
+       "args": [
+        10,
+        2200,
+        9
+       ]
+      },
+      "why": "That is the limit itself. Compare it with the total of the day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-intake-11",
+   "unit": "lipids",
+   "topic": "fat-intake",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Total fat fits the range and saturated fat does not. What does this show about the day?",
+   "stimulus": "fat-intake-s3",
+   "options": [
+    "The day holds too few kcal",
+    "Much of the fat came from dairy and pastry",
+    "The walnuts and olive oil brought most of the saturated fat",
+    "The two limits are too strict to be met together on one day"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The total and the kind are two separate questions.",
+    "options": [
+     "Energy is matched to what the person uses.",
+     "Right: sandwich, croissant and ice cream bring 26 of the 31.5 g.",
+     "Those two meals have 5.5 g together.",
+     "They can. A few swaps would do it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-intake-12",
+   "unit": "lipids",
+   "topic": "fat-intake",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Same cut, three outcomes.",
+   "why": {
+    "correct": "If energy stays the same, less of one thing means more of another."
+   },
+   "specific": {
+    "frame": "When people cut saturated fat, the effect on LDL cholesterol depends on the ___. It falls most when ___ fat comes in. If white bread and sweets come in, the benefit for the heart is ___.",
+    "slots": {
+     "a": {
+      "label": "Key idea",
+      "options": [
+       "replacement nutrient",
+       "time of day"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "What is eaten in its place is what counts."
+      }
+     },
+     "b": {
+      "label": "Best swap",
+      "options": [
+       "polyunsaturated",
+       "trans"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would raise LDL cholesterol again."
+      }
+     },
+     "c": {
+      "label": "Benefit",
+      "options": [
+       "small or absent",
+       "the largest"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cohort studies saw little gain from this swap."
+      }
+     }
+    },
+    "model": "The effect depends on the replacement nutrient. LDL falls most when polyunsaturated fat comes in. With refined starch and sugar the benefit is small or absent."
+   }
+  },
+  {
+   "id": "ntr-fat-intake-13",
+   "unit": "lipids",
+   "topic": "fat-intake",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A yogurt is sold as \"fat free\". It has 18 g of added sugars, and the plain full-fat one has none. What is a fair comment?",
+   "options": [
+    "It has no kcal, since the fat is gone",
+    "It is better, since fat is the nutrient to avoid",
+    "It holds more fat than the label says",
+    "Read what came in as well as what went out"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The claim speaks about one line of the label.",
+    "options": [
+     "Sugar and protein still give kcal.",
+     "Fat is an essential part of the diet, and the kind matters.",
+     "Nothing here suggests that.",
+     "Right: fat went down and added sugars went up."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-intake-14",
+   "unit": "lipids",
+   "topic": "fat-intake",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which swaps lower saturated fat and raise unsaturated fat? Select all that apply.",
+   "options": [
+    "Nuts in place of a pastry snack",
+    "Coconut oil in place of canola oil",
+    "Jelly beans in place of cheese",
+    "Salmon in place of a fatty steak"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Foods are swapped as wholes, so protein, sodium and fiber change too.",
+    "options": [
+     "Right: nuts are rich in unsaturated fat, and pastry is often made with butter or palm oil.",
+     "Not right: this raises saturated fat more than tenfold.",
+     "Not right: saturated fat falls, but sugar comes in and no unsaturated fat.",
+     "Right: salmon also brings EPA and DHA."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-intake-15",
+   "unit": "lipids",
+   "topic": "fat-intake",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Fish advice from US agencies tells people who are or may become pregnant to eat 8 to 12 ounces a week from a list of fish. Which points are part of the reasoning? Select all that apply.",
+   "options": [
+    "Fish brings DHA, protein and iodine for the growing brain",
+    "Large hunting fish such as shark are the best choice",
+    "Fish raises LDL cholesterol, so there is an upper limit",
+    "Raw fish is preferred, since cooking destroys DHA"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Salmon, sardines and trout are high in EPA and DHA and low in mercury (FDA and EPA advice of 2021).",
+    "options": [
+     "Right: that is why the advice is to eat fish and not to avoid it.",
+     "Not right: they hold the most mercury, a harmful metal, and are on the list to avoid.",
+     "Not right: the upper limit is mostly about mercury.",
+     "Not right: raw fish can carry germs, and most DHA survives cooking."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-intake-16",
+   "unit": "lipids",
+   "topic": "fat-intake",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The American Heart Association advises less than 6% of energy from saturated fat for people who need to lower LDL cholesterol. How many grams is 6% of 2,100 kcal?",
+   "why": {
+    "correct": "$0.06 \\times 2100 = 126$ kcal, and $\\frac{126}{9} = 14$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gramsFor",
+     "args": [
+      6,
+      2100,
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 126,
+      "why": "That is in kcal. Divide by 9 kcal per gram."
+     },
+     {
+      "from": {
+       "fn": "gramsFor",
+       "args": [
+        10,
+        2100,
+        9
+       ]
+      },
+      "why": "That is the general limit of 10%. Here it is 6%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-intake-17",
+   "unit": "lipids",
+   "topic": "fat-intake",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A factory swaps the palm oil in a cookie for high-oleic sunflower oil and adds nothing else. The dough turns out soft. Why?",
+   "options": [
+    "The new oil has more kcal per gram than palm oil",
+    "The new oil holds a lot of water",
+    "Its fatty acids are bent and stay liquid",
+    "Its fatty acids are saturated and melt at once in the mouth"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the baker's problem: the firm fats are the ones rich in saturated fatty acids.",
+    "options": [
+     "Both give 9 kcal per gram.",
+     "Oils hold almost none.",
+     "Right: palm oil is half saturated and firm at room temperature.",
+     "Oleic acid has one double bond, and saturated ones would make it firmer."
+    ]
+   }
+  }
+ ]
+}
