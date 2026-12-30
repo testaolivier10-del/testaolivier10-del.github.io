@@ -1437,7 +1437,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "gender socialization explained"
   },
@@ -6749,6 +6753,70 @@
    "dependsOn": [
     "gender-soc",
     "impression-management"
+   ]
+  },
+  {
+   "id": "gender-role",
+   "term": "gender role",
+   "aliases": [
+    "gender roles"
+   ],
+   "taughtIn": "gender-socialization",
+   "dependsOn": [
+    "gender-soc",
+    "social-role"
+   ]
+  },
+  {
+   "id": "gender-stereotype",
+   "term": "gender stereotype",
+   "aliases": [
+    "gender stereotypes"
+   ],
+   "taughtIn": "gender-socialization",
+   "dependsOn": [
+    "gender-soc"
+   ]
+  },
+  {
+   "id": "gender-socialization",
+   "term": "gender socialization",
+   "aliases": [],
+   "taughtIn": "gender-socialization",
+   "dependsOn": [
+    "gender-role",
+    "socialization"
+   ]
+  },
+  {
+   "id": "gender-policing",
+   "term": "gender policing",
+   "aliases": [
+    "police gender"
+   ],
+   "taughtIn": "gender-socialization",
+   "dependsOn": [
+    "gender-role",
+    "sanction"
+   ]
+  },
+  {
+   "id": "borderwork",
+   "term": "borderwork",
+   "aliases": [],
+   "taughtIn": "gender-socialization",
+   "dependsOn": [
+    "gender-socialization",
+    "peer-group"
+   ]
+  },
+  {
+   "id": "gendered-wording",
+   "term": "gendered wording",
+   "aliases": [],
+   "taughtIn": "gender-socialization",
+   "dependsOn": [
+    "gender-stereotype"
    ]
   }
  ],

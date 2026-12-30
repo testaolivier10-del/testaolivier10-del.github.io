@@ -1,0 +1,635 @@
+{
+ "stimuli": {
+  "global-poverty-s1": {
+   "kind": "quantitative",
+   "title": "Under the line",
+   "text": "The World Bank counts people below its lines. The figures for 2026 are projections.",
+   "source": "World Bank, global poverty update of September 2026 and press release of October 26, 2026",
+   "table": {
+    "caption": "People below two poverty lines",
+    "cols": [
+     "Line (2021 PPP dollars)",
+     "Year",
+     "People below it",
+     "Share of the world"
+    ],
+    "rows": [
+     [
+      "\\$3.00 a day",
+      "2024",
+      "824 million",
+      "10.1%"
+     ],
+     [
+      "\\$3.00 a day",
+      "2026",
+      "811 million",
+      "9.8%"
+     ],
+     [
+      "\\$8.30 a day",
+      "2026",
+      "3.7 billion",
+      "nearly half"
+     ]
+    ]
+   }
+  },
+  "global-poverty-s2": {
+   "kind": "quantitative",
+   "title": "What four families lack",
+   "text": "A health worker checks nine basics in four homes in a hill district. In this simplified index a family counts as poor if it lacks a third or more of them.",
+   "invented": true,
+   "table": {
+    "caption": "Income and basics in four homes (invented data for practice)",
+    "cols": [
+     "Family",
+     "Income per person a day (PPP)",
+     "Basics it lacks"
+    ],
+    "rows": [
+     [
+      "Adel",
+      "\\$2.70",
+      "2: a floor other than earth, savings"
+     ],
+     [
+      "Bako",
+      "\\$3.40",
+      "5: clean water, toilet, power, school for a child, enough food"
+     ],
+     [
+      "Chandra",
+      "\\$2.60",
+      "4: toilet, power, enough food, savings"
+     ],
+     [
+      "Dembe",
+      "\\$5.10",
+      "1: savings"
+     ]
+    ]
+   }
+  },
+  "global-poverty-s3": {
+   "kind": "text",
+   "title": "The loan at the kiln",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>Farid's son fell ill in spring. A man who recruits for a brick kiln lent the family 12,000 rupees for the hospital. They would work it off, he said, in one season.</p><p>At the kiln Farid and his wife are paid 400 rupees a day together. The owner keeps back 250 for food and the hut, and 100 as interest. A guard holds their identity cards. When Farid spoke of leaving, the owner said that the police would come for the debt. The oldest daughter now carries bricks as well, so she has stopped going to school.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-global-poverty-1",
+   "unit": "global-inequality",
+   "topic": "global-poverty",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the World Bank's line for extreme poverty measure?",
+   "options": [
+    "Whether a person has less than half of the median income",
+    "Whether a person is poor by the rules of their own government",
+    "Whether a person can buy the barest basic needs",
+    "Whether a person feels poor when asked in a survey"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The line stands for the national poverty lines of the poorest countries.",
+    "options": [
+     "That is a relative line, used mostly inside rich countries.",
+     "National lines differ. This is one line for the world.",
+     "Right: it is a line for absolute poverty, set at \\$3.00 a day in 2021 PPP dollars.",
+     "It is worked out from spending or income."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-poverty-2",
+   "unit": "global-inequality",
+   "topic": "global-poverty",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use the 2024 row. How many people did the world have in this estimate, in millions?",
+   "stimulus": "global-poverty-s1",
+   "why": {
+    "correct": "824 million is 10.1% of the total: $\\frac{824}{0.101} \\approx 8{,}160$ million, a little over 8 billion."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      824,
+      0.101
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "tol": 20,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        824,
+        0.101
+       ]
+      },
+      "why": "You took 10.1% of the poor. 824 million is already the 10.1%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-poverty-3",
+   "unit": "global-inequality",
+   "topic": "global-poverty",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many million people lived on more than \\$3.00 but less than \\$8.30 a day in 2026?",
+   "stimulus": "global-poverty-s1",
+   "why": {
+    "correct": "$3{,}700 - 811 = 2{,}889$ million. They are above the lowest line and still have very little."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3700,
+      811
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "tol": 12,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 3700,
+      "why": "That counts the people below \\$3.00 too. Take them away."
+     },
+     {
+      "value": 4511,
+      "why": "The people below \\$3.00 are already among those below \\$8.30, so do not add them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-poverty-4",
+   "unit": "global-inequality",
+   "topic": "global-poverty",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A headline says, \"Poverty hardly matters now: nine in ten have escaped.\" What does the table say against it?",
+   "stimulus": "global-poverty-s1",
+   "options": [
+    "Extreme poverty rose between 2024 and 2026",
+    "The two lines show the same number of people",
+    "The figures come from rich countries",
+    "Nearly half are still below \\$8.30 a day"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The choice of line changes the story. A fair report names its line.",
+    "options": [
+     "It is projected to fall slightly, from 10.1% to 9.8%.",
+     "One shows 811 million, the other 3.7 billion.",
+     "They cover the world.",
+     "Right: that is about \\$3,000 a year at prices in the United States."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-poverty-5",
+   "unit": "global-inequality",
+   "topic": "global-poverty",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which family is poor by the index though its income is above the \\$3.00 line?",
+   "stimulus": "global-poverty-s2",
+   "options": [
+    "Adel",
+    "Chandra",
+    "Bako",
+    "Dembe"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A third of nine is three. Check each family against both rules.",
+    "options": [
+     "Adel is below the income line and lacks 2 of 9, less than a third.",
+     "Chandra is poor by both measures.",
+     "Right: it lacks 5 of 9 basics with \\$3.40 a day.",
+     "Dembe is above the line and lacks 1 of 9."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-poverty-6",
+   "unit": "global-inequality",
+   "topic": "global-poverty",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the nine basics does Chandra lack?",
+   "stimulus": "global-poverty-s2",
+   "why": {
+    "correct": "$\\frac{4}{9} = 44\\%$, more than the third that marks the limit."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      4,
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the number of basics. Divide it by nine."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        5,
+        9
+       ]
+      },
+      "why": "That is the share the family has."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-poverty-7",
+   "unit": "global-inequality",
+   "topic": "global-poverty",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Bako's income is higher than Adel's, yet Bako lacks more. Which explanation fits best with a sociological view?",
+   "stimulus": "global-poverty-s2",
+   "options": [
+    "Clean water and power depend on what a place provides",
+    "The Bakos have made poor choices with their money",
+    "The Adels are probably hiding some part of their income",
+    "Income has nothing to do with what a family lacks"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Multidimensional measures show what public services do or fail to do.",
+    "options": [
+     "Right: a family cannot buy a water system that is not there.",
+     "Nothing in the table is about choices, and pipes are not bought by one home.",
+     "There is no sign of it, and none is needed to explain the figures.",
+     "It matters. It does not decide alone."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-poverty-8",
+   "unit": "global-inequality",
+   "topic": "global-poverty",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which term names the family's situation?",
+   "stimulus": "global-poverty-s3",
+   "options": [
+    "Relative poverty",
+    "Microcredit",
+    "Chattel slavery",
+    "Debt bondage"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Debt bondage is one of the most common forms of modern slavery.",
+    "options": [
+     "They are poor, but the term does not capture that they cannot leave.",
+     "Such loans are meant to be repaid from a business, and nobody holds your papers.",
+     "That means owning a person by law as property. No law allows it today.",
+     "Right: a debt is used to hold them at work."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-poverty-9",
+   "unit": "global-inequality",
+   "topic": "global-poverty",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If 50 rupees a day go toward the 12,000 owed, how many days of work would pay it off?",
+   "stimulus": "global-poverty-s3",
+   "why": {
+    "correct": "$400 - 250 - 100 = 50$ rupees a day, so $\\frac{12{,}000}{50} = 240$ days. That is about eight months without a day off, for one hospital bill."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12000,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "tol": 1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "You used the whole wage of 400. The owner keeps back 350."
+     },
+     {
+      "value": 80,
+      "why": "You left out the interest of 100 a day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-poverty-10",
+   "unit": "global-inequality",
+   "topic": "global-poverty",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which two facts show most clearly that this is more than a bad job?",
+   "stimulus": "global-poverty-s3",
+   "options": [
+    "The pay is low, and the work is hard",
+    "Their cards are held, and they are threatened",
+    "The son was ill, and the hospital cost money",
+    "The kiln makes bricks, and it runs for one season"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask whether a person is free to walk away. That is the test used by the International Labour Organization.",
+    "options": [
+     "Many legal jobs are badly paid and hard.",
+     "Right: control over leaving is what makes work forced.",
+     "This explains why they borrowed.",
+     "These facts describe the trade."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-poverty-11",
+   "unit": "global-inequality",
+   "topic": "global-poverty",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How may this spring affect the next generation?",
+   "stimulus": "global-poverty-s3",
+   "options": [
+    "A daughter without schooling will have fewer jobs open to her",
+    "The daughter will gain from an early start in a trade",
+    "The debt will end by law when the father grows old",
+    "It will have little effect, since the season is short"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Poverty is passed on through paths like this one, not through a flaw in a family.",
+    "options": [
+     "Right: hardship now cuts her life chances later.",
+     "Carrying bricks teaches little that pays, and it costs her school.",
+     "In such systems debts are often passed on to children.",
+     "The debt outlasts the season, and lost years of school are hard to make up."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-poverty-12",
+   "unit": "global-inequality",
+   "topic": "global-poverty",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements are about the number of poor people and not about the rate? Select all that apply.",
+   "options": [
+    "There were 824 million people below the line in 2024",
+    "One person in ten lives below the line",
+    "The district has 4,000 fewer poor people than last year",
+    "The share below the line fell by half"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A rate can fall while the number rises, if the population grows quickly.",
+    "options": [
+     "Right: this is a count.",
+     "Not right: one in ten is a rate.",
+     "Right: this is a change in a count.",
+     "Not right: a share is a rate."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-poverty-13",
+   "unit": "global-inequality",
+   "topic": "global-poverty",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a growing country the poverty rate falls from 40% to 32% while the population rises from 50 million to 70 million. By how many million does the number of poor people change?",
+   "why": {
+    "correct": "Before: $0.40 \\times 50 = 20$ million. After: $0.32 \\times 70 = 22.4$ million. The number rises by 2.4 million although the rate falls."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.32,
+        70
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.4,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": -4,
+      "why": "You kept the population at 50 million. It has grown to 70 million."
+     },
+     {
+      "value": 8,
+      "why": "That is the fall in percentage points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-poverty-14",
+   "unit": "global-inequality",
+   "topic": "global-poverty",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Six careful experiments offered small loans in some places and not in others. On average people who were offered them started more small businesses, but household income hardly rose. What is the best reading?",
+   "options": [
+    "The loans made most of the borrowers poorer",
+    "The loans gave some freedom but did not end poverty",
+    "The experiments failed because income stayed the same",
+    "Poor people are not able to run a small business well"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Microcredit had been praised as a cure for poverty. The trials gave a more modest picture.",
+    "options": [
+     "Average income hardly changed. It did not collapse.",
+     "Right: this was the overall result of trials in six countries, published in 2015.",
+     "A result of no large effect is a finding.",
+     "Many already did. The gains were small on average."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-poverty-15",
+   "unit": "global-inequality",
+   "topic": "global-poverty",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two economists agree that a country is very poor. One says, \"It needs outside money to get off the ground.\" The other says, \"Money will go into the wrong hands until courts and officials work.\" What do they disagree about?",
+   "options": [
+    "What keeps the country poor",
+    "How many of its people are poor",
+    "Whether poverty is a problem worth solving",
+    "Whether rich countries exist"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Research finds some support for both. Aid has worked well for vaccines and less well as a general engine of growth.",
+    "options": [
+     "Right: one points to a lack of money, the other to weak institutions.",
+     "They agree that the country is very poor.",
+     "Both are speaking about how to end it.",
+     "Neither statement raises it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-poverty-16",
+   "unit": "global-inequality",
+   "topic": "global-poverty",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about where extreme poverty is found.",
+   "why": {
+    "correct": "China, and later India, account for much of the fall since 1990."
+   },
+   "specific": {
+    "frame": "In 1990 most people in extreme poverty lived in ___. Now most live in ___, where the population also grows fastest, and many live in countries with ___.",
+    "slots": {
+     "a": {
+      "label": "1990",
+      "options": [
+       "Asia",
+       "Europe"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Europe had a small share of the world's poorest people."
+      }
+     },
+     "b": {
+      "label": "Now",
+      "options": [
+       "Sub-Saharan Africa",
+       "Latin America"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its rate is far lower than that of Sub-Saharan Africa."
+      }
+     },
+     "c": {
+      "label": "A common condition",
+      "options": [
+       "armed conflict",
+       "very old populations"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Countries with old populations are mostly rich."
+      }
+     }
+    },
+    "model": "In 1990 most people in extreme poverty lived in Asia. Now most live in Sub-Saharan Africa, and many live in countries with armed conflict."
+   }
+  },
+  {
+   "id": "sgy-global-poverty-17",
+   "unit": "global-inequality",
+   "topic": "global-poverty",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A program pays mothers a small sum each month if their children attend school. How would a functionalist and a conflict theorist most likely differ about it?",
+   "options": [
+    "One says that the mothers gain money, and the other says that no money is ever paid to the mothers",
+    "One wants children in school, and the other wants them at work in the fields and kilns",
+    "One sees a link that serves society, the other a small gift from the top",
+    "One studies single families, and the other studies talk within a family"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A conflict theorist may welcome the payment and still ask why land and jobs are shared as they are.",
+    "options": [
+     "Both can see that money is paid.",
+     "Neither theory asks for child labor.",
+     "Right: the first looks at how parts fit, the second at who holds the wealth.",
+     "That would be a micro view. Both of these are macro perspectives."
+    ]
+   }
+  }
+ ]
+}
