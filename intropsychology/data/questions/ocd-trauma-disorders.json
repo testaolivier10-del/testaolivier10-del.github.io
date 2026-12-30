@@ -1,0 +1,654 @@
+{
+ "stimuli": {
+  "ocd-trauma-disorders-s1": {
+   "kind": "quantitative",
+   "title": "Ninety minutes at the door",
+   "text": "Emil, 38, leaves for work each day at seven. He writes down one morning.",
+   "invented": true,
+   "table": {
+    "caption": "Emil’s notes (invented data for practice)",
+    "cols": [
+     "Time",
+     "What happens",
+     "Distress (0 to 100)"
+    ],
+    "rows": [
+     [
+      "6:50",
+      "Thought: \"The iron is on. The house will burn, and it will be my fault\"",
+      "70"
+     ],
+     [
+      "6:52",
+      "Goes back, looks at the iron. It is off",
+      "25"
+     ],
+     [
+      "6:58",
+      "Thought: \"Did I really look?\"",
+      "75"
+     ],
+     [
+      "7:00",
+      "Goes back, touches the plug, counts to eight",
+      "20"
+     ],
+     [
+      "8:20",
+      "After eleven checks he leaves, late and ashamed",
+      "60"
+     ]
+    ]
+   }
+  },
+  "ocd-trauma-disorders-s2": {
+   "kind": "quantitative",
+   "title": "After the ferry fire",
+   "text": "A ferry caught fire on a lake, and 240 adults were rescued. A team asked them three times about signs of PTSD.",
+   "invented": true,
+   "table": {
+    "caption": "Survivors with strong signs, out of 240 (invented data for practice)",
+    "cols": [
+     "Time after the fire",
+     "People with strong signs"
+    ],
+    "rows": [
+     [
+      "1 month",
+      "84"
+     ],
+     [
+      "6 months",
+      "48"
+     ],
+     [
+      "2 years",
+      "30"
+     ]
+    ]
+   }
+  },
+  "ocd-trauma-disorders-s3": {
+   "kind": "quantitative",
+   "title": "What people around the world report",
+   "text": "Survey teams of the World Health Organization interviewed 71,083 adults in many countries.",
+   "source": "Koenen and colleagues, Psychological Medicine, 2017",
+   "table": {
+    "caption": "PTSD in the World Mental Health Surveys",
+    "cols": [
+     "Group",
+     "Figure"
+    ],
+    "rows": [
+     [
+      "Had PTSD at some time, all adults",
+      "3.9%"
+     ],
+     [
+      "Had PTSD at some time, adults who had lived through a terrible event",
+      "5.6%"
+     ],
+     [
+      "With PTSD, treated in the past year, high income countries",
+      "53.5%"
+     ],
+     [
+      "With PTSD, treated in the past year, poorer countries (low and lower middle income)",
+      "22.8%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-ocd-trauma-disorders-1",
+   "unit": "psychological-disorders",
+   "topic": "ocd-trauma-disorders",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Name the parts of Emil’s morning.",
+   "stimulus": "ocd-trauma-disorders-s1",
+   "why": {
+    "correct": "An obsession raises distress. A compulsion lowers it for a short while."
+   },
+   "specific": {
+    "frame": "The thought about the iron is {a}. Checking and counting is {b}.",
+    "slots": {
+     "a": {
+      "label": "Thought",
+      "options": [
+       "an obsession",
+       "a compulsion",
+       "a hallucination"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A compulsion is something that he does.",
+       "2": "He does not see or smell a fire. He fears one."
+      }
+     },
+     "b": {
+      "label": "Checking",
+      "options": [
+       "a compulsion",
+       "an obsession",
+       "a habit that he enjoys"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An obsession comes by itself. Checking is what he does against it.",
+       "2": "He is late and ashamed."
+      }
+     }
+    },
+    "model": "The thought about the iron is an obsession. Checking and counting is a compulsion."
+   }
+  },
+  {
+   "id": "ips-ocd-trauma-disorders-2",
+   "unit": "psychological-disorders",
+   "topic": "ocd-trauma-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many points did distress fall with the first check?",
+   "stimulus": "ocd-trauma-disorders-s1",
+   "why": {
+    "correct": "$70 - 25 = 45$ points in two minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      70,
+      25
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        75,
+        20
+       ]
+      },
+      "why": "That is the second check, at 7:00."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-ocd-trauma-disorders-3",
+   "unit": "psychological-disorders",
+   "topic": "ocd-trauma-disorders",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Checking lowers his distress each time. Why does he still have to do it eleven times?",
+   "stimulus": "ocd-trauma-disorders-s1",
+   "options": [
+    "He looks too briefly each time to be sure that it is off",
+    "The iron turns itself on again",
+    "He has a poor memory for objects",
+    "Brief relief rewards the checking"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Studies show that repeated checking makes a memory feel less vivid. The remedy adds to the doubt.",
+    "options": [
+     "Longer checking feeds the doubt as well.",
+     "It was off each time.",
+     "His memory is as good as others’. It is his trust in it that is low.",
+     "Right: six minutes later doubt is back, stronger than before. Negative reinforcement keeps the circle turning."
+    ]
+   }
+  },
+  {
+   "id": "ips-ocd-trauma-disorders-4",
+   "unit": "psychological-disorders",
+   "topic": "ocd-trauma-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the survivors had strong signs after one month?",
+   "stimulus": "ocd-trauma-disorders-s2",
+   "why": {
+    "correct": "$84/240 = 0.35$, or 35%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      84,
+      240
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        48,
+        240
+       ]
+      },
+      "why": "This is the figure after six months."
+     },
+     {
+      "value": 84,
+      "why": "This is the number of people. Divide it by 240."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-ocd-trauma-disorders-5",
+   "unit": "psychological-disorders",
+   "topic": "ocd-trauma-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of those with strong signs after one month, what percent no longer had them at two years? Assume that nobody new was added.",
+   "stimulus": "ocd-trauma-disorders-s2",
+   "why": {
+    "correct": "$84 - 30 = 54$ people. $54/84 = 0.643$, about 64%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        84,
+        30
+       ]
+      },
+      84
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          84,
+          30
+         ]
+        },
+        240
+       ]
+      },
+      "why": "Divide by the 84 people who had strong signs, not by all survivors."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        30,
+        84
+       ]
+      },
+      "why": "This is the share who still had them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-ocd-trauma-disorders-6",
+   "unit": "psychological-disorders",
+   "topic": "ocd-trauma-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement do the data support?",
+   "stimulus": "ocd-trauma-disorders-s2",
+   "options": [
+    "PTSD is the normal result of a disaster like this one",
+    "The survivors were given good treatment",
+    "Many people recover with time",
+    "Time heals this in each case"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Those who are still suffering after months should not be told to wait. Help works.",
+    "options": [
+     "At two years 210 of 240 had no strong signs.",
+     "Nothing is said about treatment.",
+     "Right: most survivors were not badly affected at any of the three times, and the number fell.",
+     "At two years 30 people were still badly affected."
+    ]
+   }
+  },
+  {
+   "id": "ips-ocd-trauma-disorders-7",
+   "unit": "psychological-disorders",
+   "topic": "ocd-trauma-disorders",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the second row say?",
+   "stimulus": "ocd-trauma-disorders-s3",
+   "options": [
+    "PTSD follows 56 percent of terrible events around the world",
+    "5.6 percent of adults have lived through a terrible event",
+    "People with PTSD have had 5.6 such events on average",
+    "PTSD after a terrible event is the exception"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The risk differs a lot by event. It is much higher after sexual violence than after an accident.",
+    "options": [
+     "Look at the decimal point: it is 5.6 percent of people.",
+     "The figure is the share with PTSD among them. Far more people have had such an event.",
+     "It is a percent and not a count.",
+     "Right: about 94 in 100 did not."
+    ]
+   }
+  },
+  {
+   "id": "ips-ocd-trauma-disorders-8",
+   "unit": "psychological-disorders",
+   "topic": "ocd-trauma-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as likely were people with PTSD to be treated in high income countries as in the poorer ones?",
+   "stimulus": "ocd-trauma-disorders-s3",
+   "why": {
+    "correct": "$53.5/22.8 = 2.35$ times as likely."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        53.5,
+        22.8
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        53.5,
+        22.8
+       ]
+      },
+      "why": "This is the gap in percentage points. \"Times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-ocd-trauma-disorders-9",
+   "unit": "psychological-disorders",
+   "topic": "ocd-trauma-disorders",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "People were asked about their whole lives. In which direction could this bend the figures?",
+   "stimulus": "ocd-trauma-disorders-s3",
+   "options": [
+    "It bends the figures for rich countries, but hardly those for poor ones",
+    "It has no effect in a sample this large",
+    "Too high, since each memory grows with time",
+    "Too low, since people forget or keep silent"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Self-report about the distant past is a rough tool. Following people over years is better and costly.",
+    "options": [
+     "Memory and shame exist everywhere.",
+     "A large sample does not cure a bias in what people report.",
+     "Some memories grow, but forgetting past episodes is the better known problem.",
+     "Right: old episodes are often left out, and shame keeps others quiet."
+    ]
+   }
+  },
+  {
+   "id": "ips-ocd-trauma-disorders-10",
+   "unit": "psychological-disorders",
+   "topic": "ocd-trauma-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A classmate says, \"I am so OCD, I sort my pens by color.\" What does she miss?",
+   "options": [
+    "OCD is about washing hands",
+    "Sorting is a sign of a different disorder",
+    "Pens are not among the objects of OCD",
+    "OCD torments people"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such jokes make it harder for people to say, \"I need help.\"",
+    "options": [
+     "Washing is one form. Others check, count, repeat or go over things in the mind.",
+     "Sorting pens for fun is no sign of a disorder.",
+     "Anything can be drawn in.",
+     "Right: she likes her order. A person with OCD feels driven and often hates it."
+    ]
+   }
+  },
+  {
+   "id": "ips-ocd-trauma-disorders-11",
+   "unit": "psychological-disorders",
+   "topic": "ocd-trauma-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A loving father has the sudden image of dropping his baby. He is horrified, hides from the child and prays for an hour. What should a clinician tell him?",
+   "options": [
+    "Thinking of it so often makes it more likely that he will do it",
+    "Prayer has caused the disorder",
+    "He should be kept away from his child",
+    "Such images are common and not wishes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Most people have odd, unwanted thoughts now and then and let them pass.",
+    "options": [
+     "This belief is part of what drives the circle.",
+     "Here prayer has become a compulsion. Faith is not the cause.",
+     "Hiding is part of the problem, and the baby needs him.",
+     "Right: the horror shows that the image goes against his wishes. In OCD people take the image as a danger."
+    ]
+   }
+  },
+  {
+   "id": "ips-ocd-trauma-disorders-12",
+   "unit": "psychological-disorders",
+   "topic": "ocd-trauma-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does hoarding disorder differ from collecting stamps?",
+   "options": [
+    "Things take over the rooms, and parting hurts",
+    "Collecting is mostly done by men, and hoarding is mostly done by women",
+    "Hoarders keep things that are worth nothing",
+    "Collectors spend less money on it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Clearing a home by force brings distress and often does not last. Learning to decide and to let go works better.",
+    "options": [
+     "Right: collectors choose, sort and show. In hoarding, beds and stoves disappear under things.",
+     "Both are found in all genders.",
+     "Value does not decide. The person may see great value.",
+     "Some collectors spend fortunes."
+    ]
+   }
+  },
+  {
+   "id": "ips-ocd-trauma-disorders-13",
+   "unit": "psychological-disorders",
+   "topic": "ocd-trauma-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do OCD and body dysmorphic disorder share?",
+   "options": [
+    "A strong wish to look better than other people",
+    "Sticky thoughts, and acts to calm them",
+    "Fear of having a serious illness",
+    "A terrible event at the start"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The DSM-5-TR puts them in one group, along with hoarding disorder.",
+    "options": [
+     "The person feels ugly and is ashamed. It is not vanity.",
+     "Right: \"My nose is monstrous\", and then the mirror, again and again.",
+     "That is a different disorder, two topics from here.",
+     "Neither needs one."
+    ]
+   }
+  },
+  {
+   "id": "ips-ocd-trauma-disorders-14",
+   "unit": "psychological-disorders",
+   "topic": "ocd-trauma-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Three years after a robbery, Noor crosses the street when she hears a motorcycle, dreams of the night, trusts nobody and jumps at each knock. Which sign is <i>not</i> in this list?",
+   "options": [
+    "Avoiding reminders",
+    "The event comes back",
+    "Doubt and checking",
+    "A body on guard"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Trusts nobody\" is the fourth group of signs in PTSD: dark mood and beliefs.",
+    "options": [
+     "She crosses the street.",
+     "It comes back in her dreams.",
+     "Right: this belongs to OCD.",
+     "She jumps at a knock."
+    ]
+   }
+  },
+  {
+   "id": "ips-ocd-trauma-disorders-15",
+   "unit": "psychological-disorders",
+   "topic": "ocd-trauma-disorders",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is an obsession in OCD?",
+   "options": [
+    "An act that is repeated to calm distress",
+    "A belief that strangers are plotting",
+    "A great love for a hobby or a famous person that fills the day",
+    "An unwanted thought that keeps breaking in"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In daily talk, \"obsessed\" can be a happy word. In OCD it is not.",
+    "options": [
+     "This is a compulsion.",
+     "This would be a sign of a different disorder.",
+     "This is the everyday meaning of the word.",
+     "Right: it comes against the person’s will."
+    ]
+   }
+  },
+  {
+   "id": "ips-ocd-trauma-disorders-16",
+   "unit": "psychological-disorders",
+   "topic": "ocd-trauma-disorders",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these raise the chance of PTSD after a terrible event? Select all that apply.",
+   "options": [
+    "Harm done on purpose by another person",
+    "Having a strong will",
+    "Being left alone afterward",
+    "Talking with friends when one feels ready"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Forced talks right after an event do not prevent PTSD, and they may even do harm. Calm, practical help is better.",
+    "options": [
+     "Right: violence by people leaves more PTSD than a storm of equal force.",
+     "Will has little to do with it. Trained soldiers get PTSD, too.",
+     "Right: lack of support is among the strongest known risks.",
+     "Support like this helps."
+    ]
+   }
+  },
+  {
+   "id": "ips-ocd-trauma-disorders-17",
+   "unit": "psychological-disorders",
+   "topic": "ocd-trauma-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two weeks after a landslide Pablo cannot sleep, relives it and avoids the valley. Why is it too early to speak of PTSD?",
+   "options": [
+    "A landslide is a natural event",
+    "PTSD needs more than a month",
+    "Avoiding is a healthy sign",
+    "He has no dreams about it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Too early for the label does not mean too early for help: safety, sleep, company, and a number to call.",
+    "options": [
+     "Natural disasters can lead to PTSD.",
+     "Right: before that, one speaks of acute stress disorder if the signs are strong. Many people get better in these weeks.",
+     "Avoiding is one of the signs that can keep it going.",
+     "Reliving it in the day counts as well."
+    ]
+   }
+  }
+ ]
+}
