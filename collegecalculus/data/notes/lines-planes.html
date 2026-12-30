@@ -1,0 +1,49 @@
+<p>In the plane, one equation in $x$ and $y$ of degree 1 is a line. In space, one equation of degree 1 is a plane. So lines need a different description, and vectors are the right tool for both.</p>
+
+<h2>Lines: a point and a direction</h2>
+<p>To describe a line in space, say how to get to it and how to go along it. Let $\mathbf{r}_0$ lead from the origin to one point of the line, and let $\mathbf{v}$ be a vector along the line, its <b>direction vector</b>. Then all points are</p>
+<p>$$\mathbf{r}(t) = \mathbf{r}_0 + t\mathbf{v},$$</p>
+<p>where $t$ is any real number. With $\mathbf{r}_0 = \left\langle x_0, y_0, z_0 \right\rangle $ and $\mathbf{v} = \left\langle a, b, c \right\rangle $ these are three parametric equations: $x = x_0 + at$, $y = y_0 + bt$, $z = z_0 + ct$.</p>
+<figure id="fig-line" data-fig="lines-planes-line"><figcaption>For t = 2 you go twice the direction vector. For t = −1 you go one step back.</figcaption></figure>
+<p>A line has many such descriptions, because you can start at any of its points and use any multiple of $\mathbf{v}$. Some books solve for $t$ and write $\frac{x - x_0}{a} = \frac{y - y_0}{b} = \frac{z - z_0}{c}$. These are called symmetric equations.</p>
+<p>Two lines in space can meet, be parallel or be the same. There is a fourth case that the plane does not have: they can pass each other like a bridge and the road below. Then they are called <b>skew</b>.</p>
+<div class="worked">
+<p><b>Worked problem: do they meet?</b> Look at $\left\langle 1 + 2t, 3 - t, 4t \right\rangle $ and $\left\langle 5 - s, 2s, 1 + 3s \right\rangle $.</p>
+<p><b>1. Parallel?</b> $\left\langle 2, -1, 4 \right\rangle $ is not a multiple of $\left\langle -1, 2, 3 \right\rangle $. No.</p>
+<p><b>2. Set $x$ and $y$ equal:</b> $1 + 2t = 5 - s$ and $3 - t = 2s$. From the first, $s = 4 - 2t$. Then $3 - t = 8 - 4t$, so $t = \frac{5}{3}$ and $s = \frac{2}{3}$.</p>
+<p><b>3. Test $z$:</b> $4t = \frac{20}{3}$, but $1 + 3s = 3$. They do not agree.</p>
+<p><b>4. Result:</b> not parallel and no common point, so the lines are skew.</p>
+</div>
+
+<h2>Planes: a point and a normal vector</h2>
+<p>A plane contains many directions. But only one direction is perpendicular to it. So the tilt of a plane is described by a <b>normal vector</b> $\mathbf{n}$. Let $P_0$ be a fixed point of the plane. A point $P$ lies in the plane exactly when the way from $P_0$ to $P$ is orthogonal to $\mathbf{n}$:</p>
+<p>$$\mathbf{n} \cdot (\mathbf{r} - \mathbf{r}_0) = 0$$</p>
+<p>With $\mathbf{n} = \left\langle a, b, c \right\rangle $ this is $a(x - x_0) + b(y - y_0) + c(z - z_0) = 0$. Multiply out, and bring the numbers to the right:</p>
+<p>$$ax + by + cz = d$$</p>
+<p>So you can read off a normal vector from the equation: it consists of the numbers in front of $x$, $y$ and $z$. The plane $3x - z = 5$ has the normal vector $\left\langle 3, 0, -1 \right\rangle $.</p>
+<div class="worked">
+<p><b>Worked problem: a plane through three points.</b> Find the plane through $P = (1, 0, 1)$, $Q = (2, 2, 1)$ and $R = (0, 1, 3)$.</p>
+<p><b>1. Two edges:</b> $\left\langle 1, 2, 0 \right\rangle $ and $\left\langle -1, 1, 2 \right\rangle $.</p>
+<p><b>2. Cross product:</b> $\left\langle 4 - 0,\ 0 - 2,\ 1 + 2 \right\rangle  = \left\langle 4, -2, 3 \right\rangle $.</p>
+<p><b>3. Right side:</b> put in $P$: $4 - 0 + 3 = 7$. So $4x - 2y + 3z = 7$.</p>
+<p><b>4. Check:</b> $Q$ gives $8 - 4 + 3 = 7$, and $R$ gives $0 - 2 + 9 = 7$.</p>
+</div>
+
+<h2>Lines and planes together</h2>
+<figure id="fig-mirror" data-fig="lines-planes-mirror"><figcaption>To find the hit point, put the three coordinates of the beam into the equation of the mirror.</figcaption></figure>
+<p>Put the line into the equation of the plane, and you get one equation for $t$. Usually it has one solution. If $t$ drops out, the line is parallel to the plane. This happens when $\mathbf{v} \cdot \mathbf{n} = 0$.</p>
+<p>The angle between two planes is the angle between their normal vectors (take the acute one). Two planes that are not parallel meet in a line. Its direction is perpendicular to both normal vectors, so it is $\mathbf{n}_1 \times \mathbf{n}_2$.</p>
+
+<h2>Distance from a plane</h2>
+<p>How far is a point $P_1 = (x_1, y_1, z_1)$ from a plane? Take the vector from any point of the plane to $P_1$, and project it onto the normal vector. This gives</p>
+<p>$$D = \frac{|ax_1 + by_1 + cz_1 - d|}{\sqrt{a^2 + b^2 + c^2}}.$$</p>
+<p>The top is easy to remember: put the point into the equation, with all terms on one side. If the result is 0, the point lies in the plane.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>One letter for two lines.</b> Each line has its own parameter. Use $t$ and $s$.</li>
+<li><b>Taking the normal vector for a direction in the plane.</b> It stands perpendicular on the plane.</li>
+<li><b>Forgetting to divide</b> by the magnitude of the normal vector in the distance.</li>
+<li><b>Angle to the normal vector or to the plane?</b> For a line and a plane the two add up to $90^\circ$.</li>
+<li><b>Stopping after two coordinates.</b> Test the third one before you say that two lines meet.</li>
+</ul>

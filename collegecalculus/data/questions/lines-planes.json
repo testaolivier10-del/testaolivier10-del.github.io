@@ -1,0 +1,584 @@
+{
+ "stimuli": {
+  "lines-planes-s1": {
+   "kind": "visual",
+   "title": "A laser and a mirror",
+   "text": "A laser at $(1, 2, 6)$ sends its beam along $\\left\\langle 2, 1, -2 \\right\\rangle $, so the beam is $\\mathbf{r}(t) = \\left\\langle 1 + 2t, 2 + t, 6 - 2t \\right\\rangle $, $t \\ge 0$. A flat mirror lies in the plane $x + y + z = 11$. The floor is $z = 0$. All lengths are in decimeters.",
+   "invented": true,
+   "figure": "lines-planes-mirror"
+  },
+  "lines-planes-s2": {
+   "kind": "quantitative",
+   "title": "A slanted roof",
+   "text": "A flat roof rests on three posts. Their tops are at $A = (0, 0, 3)$, $B = (4, 0, 5)$ and $C = (0, 6, 6)$, in meters.",
+   "invented": true,
+   "table": {
+    "caption": "Vectors in the roof (invented data for practice)",
+    "cols": [
+     "Vector",
+     "Components"
+    ],
+    "rows": [
+     [
+      "From $A$ to $B$",
+      "$\\left\\langle 4, 0, 2 \\right\\rangle $"
+     ],
+     [
+      "From $A$ to $C$",
+      "$\\left\\langle 0, 6, 3 \\right\\rangle $"
+     ],
+     [
+      "Cross product",
+      "$\\left\\langle -12, -12, 24 \\right\\rangle $"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-lines-planes-1",
+   "unit": "three-dimensions",
+   "topic": "lines-planes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Without the mirror, at which $x$ would the beam reach the floor?",
+   "stimulus": "lines-planes-s1",
+   "why": {
+    "correct": "$6 - 2t = 0$ gives $t = 3$. Then $x = 1 + 2 \\cdot 3 = 7$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the value of $t$. Put it into $x$."
+     },
+     {
+      "value": 5,
+      "why": "That is the $y$-coordinate of this point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-lines-planes-2",
+   "unit": "three-dimensions",
+   "topic": "lines-planes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which height $z$ does the beam hit the mirror?",
+   "stimulus": "lines-planes-s1",
+   "why": {
+    "correct": "$(1 + 2t) + (2 + t) + (6 - 2t) = 9 + t = 11$, so $t = 2$ and $z = 6 - 4 = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      6,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is the sum of the coordinates at the start."
+     },
+     {
+      "value": 4,
+      "why": "That is how far the beam has come down."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-lines-planes-3",
+   "unit": "three-dimensions",
+   "topic": "lines-planes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is the angle between the beam and the mirror, in degrees? Round to one decimal.",
+   "stimulus": "lines-planes-s1",
+   "why": {
+    "correct": "With the normal $\\mathbf{n} = \\left\\langle 1, 1, 1 \\right\\rangle $ and the direction $\\mathbf{v} = \\left\\langle 2, 1, -2 \\right\\rangle $: $\\cos\\alpha = \\frac{1}{3\\sqrt{3}} \\approx 0.192$, so the angle to the normal is $78.9^\\circ$. The angle to the mirror is $90^\\circ - 78.9^\\circ = 11.1^\\circ$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "arcsin(1/(3*sqrt(x)))*180/pi",
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 78.9,
+      "why": "That is the angle to the normal vector. The angle to the plane is what is missing to 90 degrees."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-lines-planes-4",
+   "unit": "three-dimensions",
+   "topic": "lines-planes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second mirror lies in the plane $x + 2y + 2z = 5$. Does the beam meet it?",
+   "stimulus": "lines-planes-s1",
+   "options": [
+    "Yes, since each line meets each plane",
+    "Yes, and it hits it at a right angle",
+    "No, because it hits the first mirror in the same place",
+    "No, the beam runs parallel to it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If the direction is orthogonal to the normal vector, the line keeps its distance from the plane.",
+    "options": [
+     "A line can be parallel to a plane.",
+     "A right angle needs a direction parallel to the normal vector.",
+     "The two planes are not the same.",
+     "Right: $\\left\\langle 2, 1, -2 \\right\\rangle  \\cdot \\left\\langle 1, 2, 2 \\right\\rangle  = 2 + 2 - 4 = 0$, and the starting point does not fit the equation: $1 + 4 + 12 = 17$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-lines-planes-5",
+   "unit": "three-dimensions",
+   "topic": "lines-planes",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which equation belongs to the roof?",
+   "stimulus": "lines-planes-s2",
+   "options": [
+    "$-x - y + 2z = 6$",
+    "$4x + 6y + 5z = 15$",
+    "$-12x - 12y + 24z = 6$",
+    "$x + y + 2z = 6$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Take a normal vector for the left side and any point of the plane for the right side. Then test the other points.",
+    "options": [
+     "Right: $\\left\\langle -1, -1, 2 \\right\\rangle $ is a multiple of the cross product, and $A$ gives $0 - 0 + 6 = 6$.",
+     "These are not the components of a normal vector.",
+     "The left side is fine, but with $A$ you get 72 on the right side.",
+     "This fits $A$, but not $B$: $4 + 0 + 10 = 14$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-lines-planes-6",
+   "unit": "three-dimensions",
+   "topic": "lines-planes",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the height $z$ of the roof as a function of $x$ and $y$.",
+   "stimulus": "lines-planes-s2",
+   "why": {
+    "correct": "$2z = 6 + x + y$, so $z = 3 + \\frac{x}{2} + \\frac{y}{2}$. It rises by 0.5 m for each meter in both directions."
+   },
+   "expr": {
+    "answer": "3+x/2+y/2",
+    "lhs": "z =",
+    "vars": [
+     "x",
+     "y"
+    ],
+    "domain": [
+     0,
+     5
+    ],
+    "mistakes": [
+     {
+      "expr": "6+x+y",
+      "why": "Divide by 2 as well."
+     },
+     {
+      "expr": "3-x/2-y/2",
+      "why": "Bring $-x - y$ to the other side: they become positive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-lines-planes-7",
+   "unit": "three-dimensions",
+   "topic": "lines-planes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A chimney stands at $x = 2$, $y = 4$. How high is the roof there, in meters?",
+   "stimulus": "lines-planes-s2",
+   "why": {
+    "correct": "$z = 3 + 1 + 2 = 6$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "3+x/2+2",
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "Divide $x + y$ by 2."
+     },
+     {
+      "value": 3,
+      "why": "That is the height at $A$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-lines-planes-8",
+   "unit": "three-dimensions",
+   "topic": "lines-planes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "A lamp hangs at $(2, 2, 1)$. How far is it from the roof along the shortest way, in meters? Round to two decimals.",
+   "stimulus": "lines-planes-s2",
+   "why": {
+    "correct": "$\\frac{|-2 - 2 + 2 \\cdot 1 - 6|}{\\sqrt{1 + 1 + 4}} = \\frac{8}{\\sqrt{6}} \\approx 3.27$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "8/sqrt(x)",
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "Divide by the magnitude of the normal vector."
+     },
+     {
+      "value": 4,
+      "why": "That is the distance straight up. The shortest way is perpendicular to the roof."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-lines-planes-9",
+   "unit": "three-dimensions",
+   "topic": "lines-planes",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "A line goes through $(1, -2, 0)$ for $t = 0$ and through $(4, 0, 5)$ for $t = 1$. Find $y(t)$.",
+   "why": {
+    "correct": "The direction is $\\left\\langle 3, 2, 5 \\right\\rangle $. So $y = -2 + 2t$."
+   },
+   "expr": {
+    "answer": "2t-2",
+    "lhs": "y(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     -2,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "-2t",
+      "why": "Start at $-2$ and add $2t$."
+     },
+     {
+      "expr": "-2-2t",
+      "why": "End minus start: $0 - (-2) = +2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-lines-planes-10",
+   "unit": "three-dimensions",
+   "topic": "lines-planes",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How do the lines $\\left\\langle t, 1 + t, 2t \\right\\rangle $ and $\\left\\langle 1 + s, 2 - s, 3 + s \\right\\rangle $ lie?",
+   "options": [
+    "They meet at $(1, 2, 2)$",
+    "They are parallel",
+    "They are skew",
+    "They are the same line"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Use two letters. Solve two of the equations and test the third.",
+    "options": [
+     "This point is on the first line. The second one is at $(1, 2, 3)$ there.",
+     "$\\left\\langle 1, 1, 2 \\right\\rangle $ is not a multiple of $\\left\\langle 1, -1, 1 \\right\\rangle $.",
+     "Right: $x$ and $y$ agree only for $t = 1$, $s = 0$. Then $z$ is 2 on the first and 3 on the second line.",
+     "They have different directions."
+    ]
+   }
+  },
+  {
+   "id": "ccl-lines-planes-11",
+   "unit": "three-dimensions",
+   "topic": "lines-planes",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far apart are the parallel planes $x + 2y - 2z = 3$ and $x + 2y - 2z = 12$?",
+   "why": {
+    "correct": "The normal vector has the magnitude $\\sqrt{1 + 4 + 4} = 3$. So the distance is $\\frac{|12 - 3|}{3} = 3$."
+   },
+   "expr": {
+    "answer": "3",
+    "mistakes": [
+     {
+      "expr": "9",
+      "why": "Divide the difference by the magnitude of the normal vector."
+     },
+     {
+      "expr": "1",
+      "why": "The magnitude is 3, not 9."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-lines-planes-12",
+   "unit": "three-dimensions",
+   "topic": "lines-planes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the acute angle between the planes $2x + y + 2z = 4$ and $x - 2y + 2z = 1$? Give degrees, rounded to one decimal.",
+   "why": {
+    "correct": "The angle between the planes is the angle between their normal vectors: $\\cos\\theta = \\frac{2 - 2 + 4}{3 \\cdot 3} = \\frac{4}{9}$, so $\\theta \\approx 63.6^\\circ$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "arccos(4/x)*180/pi",
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 26.4,
+      "why": "Use the arccosine here, not the arcsine."
+     },
+     {
+      "value": 27.3,
+      "why": "The dot product is $2 - 2 + 4 = 4$. Mind the sign in the middle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-lines-planes-13",
+   "unit": "three-dimensions",
+   "topic": "lines-planes",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "The plane $4x - y + 2z = d$ goes through $(2, -1, 3)$. Find $d$.",
+   "why": {
+    "correct": "$4 \\cdot 2 - (-1) + 2 \\cdot 3 = 8 + 1 + 6 = 15$."
+   },
+   "expr": {
+    "answer": "15",
+    "lhs": "d =",
+    "mistakes": [
+     {
+      "expr": "13",
+      "why": "$-y$ with $y = -1$ is $+1$."
+     },
+     {
+      "expr": "0",
+      "why": "That is right only for a plane through the origin."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-lines-planes-14",
+   "unit": "three-dimensions",
+   "topic": "lines-planes",
+   "type": "expr",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which $k$ is a line with the direction $\\left\\langle 1, k, 2 \\right\\rangle $ parallel to the plane $3x - y + z = 4$?",
+   "why": {
+    "correct": "The direction has to be orthogonal to the normal vector $\\left\\langle 3, -1, 1 \\right\\rangle $: $3 - k + 2 = 0$, so $k = 5$."
+   },
+   "expr": {
+    "answer": "5",
+    "lhs": "k =",
+    "mistakes": [
+     {
+      "expr": "-1/3",
+      "why": "You made the direction a multiple of the normal vector. Then the line would be perpendicular to the plane."
+     },
+     {
+      "expr": "1",
+      "why": "Collect the terms: $3 - k + 2 = 0$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-lines-planes-15",
+   "unit": "three-dimensions",
+   "topic": "lines-planes",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A line has the direction $\\mathbf{v}$, a plane the normal vector $\\mathbf{n}$. Which statements are true? Select all that apply.",
+   "options": [
+    "If $\\mathbf{v} \\cdot \\mathbf{n} \\ne 0$, the line meets the plane in one point",
+    "If $\\mathbf{v}$ is a multiple of $\\mathbf{n}$, the line is perpendicular to the plane",
+    "If $\\mathbf{v} \\cdot \\mathbf{n} = 0$, the line is perpendicular to the plane",
+    "If you double $\\mathbf{n}$ on the left side and leave $d$ as it is, the plane stays the same"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "$\\mathbf{n}$ is perpendicular to the plane, not parallel to it.",
+    "options": [
+     "Right: then the equation for $t$ has exactly one solution.",
+     "Right: it runs in the direction of the normal vector.",
+     "Then it is parallel to the plane, or it lies in it.",
+     "Then $d$ has to be doubled too."
+    ]
+   }
+  },
+  {
+   "id": "ccl-lines-planes-16",
+   "unit": "three-dimensions",
+   "topic": "lines-planes",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What fixes a plane in space? Select all that apply.",
+   "options": [
+    "Two points",
+    "A normal vector",
+    "Three points that are not on one line",
+    "Two skew lines"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "You need one point and the tilt.",
+    "options": [
+     "Infinitely many planes go through two points, like the pages of a book through its spine.",
+     "It fixes the tilt, but not the position. All parallel planes share it.",
+     "Right: they give two directions and, with the cross product, a normal vector.",
+     "There is no plane that contains both."
+    ]
+   }
+  },
+  {
+   "id": "ccl-lines-planes-17",
+   "unit": "three-dimensions",
+   "topic": "lines-planes",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How do you find the equation of a plane through three points?",
+   "why": {
+    "correct": "Then test the other two points as a check."
+   },
+   "specific": {
+    "frame": "Take two vectors from one of the points to the other two. Their ___ is perpendicular to the plane. Its components become ___. To find the right side, ___.",
+    "slots": {
+     "a": {
+      "label": "Product",
+      "options": [
+       "cross product",
+       "dot product"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The dot product is a number, not a vector."
+      }
+     },
+     "b": {
+      "label": "Left side",
+      "options": [
+       "the numbers in front of x, y and z",
+       "a point of the plane"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The normal vector is a direction, not a point."
+      }
+     },
+     "c": {
+      "label": "Right side",
+      "options": [
+       "put in one of the points",
+       "put in the normal vector"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Only a point of the plane fits the equation."
+      }
+     }
+    },
+    "model": "Take two vectors from one of the points to the other two. Their cross product is perpendicular to the plane. Its components become the numbers in front of x, y and z. To find the right side, put in one of the points."
+   }
+  }
+ ]
+}
