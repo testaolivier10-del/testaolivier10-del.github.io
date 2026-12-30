@@ -98,7 +98,7 @@
     var s = T.studioOf(app);
     if(!s || !K) return;
     load();
-    var PRE = [{ v: 'few', t: 'Too few jobs', J: 14, c: 0, n: 0 }, { v: 'cert', t: 'Jobs that need a certificate', J: 20, c: 8, n: 2 }, { v: 'both', t: 'Too few, and some need a certificate', J: 16, c: 6, n: 3 }, { v: 'close', t: 'A big shop closes', J: 20, c: 0, n: 0, then: 14 }, { v: 'enough', t: 'More jobs than people', J: 22, c: 0, n: 0 }];
+    var PRE = [{ v: 'few', t: 'Too few jobs', J: 14, c: 0, n: 0 }, { v: 'cert', t: 'Jobs that need a certificate', J: 20, c: 8, n: 2 }, { v: 'both', t: 'Both at once', J: 16, c: 6, n: 3 }, { v: 'close', t: 'A big shop closes', J: 20, c: 0, n: 0, then: 14 }, { v: 'enough', t: 'More jobs than people', J: 22, c: 0, n: 0 }];
     var TR0 = [16, 5, 11, 2, 8, 19, 13, 0, 7, 10, 4, 17]; // who has a certificate in a preset: spread along the line and over the looks
     function pre(v){ var p = PRE.filter(function(q){ return q.v === v; })[0]; return { J: p.J, c: p.c, tr: TR0.slice(0, p.n).sort(function(a, b){ return a - b; }), star: -1, name: '' }; }
     var EX = pre('few'), S = { mode: 'explore', q: null, st: EX }, G = null, dpr = 1, font = 'sans-serif', bg = null, ROOM = {}, P = [], B = [], backA = 0, now0 = 0, raf = 0, last = 0, seen = true, timer = 0;
@@ -198,7 +198,7 @@
     function run(){ if(!raf && seen && !document.hidden){ last = 0; raf = requestAnimationFrame(tick); } }
     function tick(t){
       raf = 0; if(!G || stage.hidden) return; var dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016, still = K.reduced(); last = t; if(!still) now0 += dt; P.forEach(function(p){ move(p, dt); }); if(!still) boothsTo(dt); if(S.q && S.q.grow != null && S.q.grow < 1) S.q.grow = still ? 1 : Math.min(1, S.q.grow + dt / 1.1);
-      paint(); if(seen && !document.hidden && (!still || P.some(function(p){ return p.fade < 1 || p.mark > 0; }))) raf = requestAnimationFrame(tick);
+      paint(); arrived(); if(seen && !document.hidden && (!still || P.some(function(p){ return p.fade < 1 || p.mark > 0; }))) raf = requestAnimationFrame(tick);
     }
 
     /* ================================================================ painting */
@@ -246,7 +246,8 @@
       if(G.wait){ var id = (p.id * 7) % 5, sw = K.reduced() ? 0 : Math.sin(now0 * 1.1 + p.id * 2) * 0.6 * G.u; person(c, p.id, id === 1 ? 'cross' : id === 3 ? 'phone' : 'stand', p.x + sw, p.y, h, { cert: tr }); return; }
       person(c, p.id, 'sit-w', p.x, p.y, h, { cert: tr, alpha: p.fade });
     }
-    function sign(c, n, q){ // the count of the people whose place is the bench
+    function seated(){ return P.filter(function(p){ return (!p.path || p.wait > 0) && p.y > G.y0 + G.h * 0.6; }).length; } // who sits on the bench right now
+    function sign(c, n, q){ // the count follows the bench, also in the middle of a change
       var w = G.sign, x = G.pad, y1 = G.H - G.foot - 10, h = clamp(G.h * 0.86, 58, 104), y = y1 - h - G.h * 0.2, zero = n === 0; c.fillStyle = '#48545B'; c.fillRect(x + w * 0.2, y + h, 5, y1 - y - h); c.fillRect(x + w * 0.76, y + h, 5, y1 - y - h); rr(c, x, y, w, h, 10); c.fillStyle = q ? '#46525A' : zero ? JOB : LEFT; c.fill(); c.lineWidth = 3; c.strokeStyle = '#fff'; c.stroke();
       c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 ' + Math.round(h * 0.5) + 'px ' + font; c.fillText(q ? '?' : String(n), x + w / 2, y + h * 0.37); c.font = '900 ' + (G.nar ? 12.5 : clamp(w * 0.155, 13, 17)) + 'px ' + font; c.fillText(q || n !== 1 ? 'left out' : 'left out', x + w / 2, y + h * 0.78);
     }
@@ -258,7 +259,7 @@
       furniture(c); if(!G.wait && backA > 0){ c.globalAlpha = backA; bench(c, true); c.globalAlpha = 1; } var row = P.filter(function(p){ return p.seat < 0 || p.path; }).sort(function(a, b){ return a.y - b.y || a.x - b.x; }), y1 = slotOf(0)[1], drawn = false;
       row.forEach(function(p){ if(!drawn && p.y > y1 - G.h * 0.15){ if(!G.wait) bench(c, false); drawn = true; } street(c, p); }); if(!drawn && !G.wait) bench(c, false);
       P.forEach(function(p){ if(p.mark > 0){ c.globalAlpha = Math.min(1, p.mark * 2); c.lineWidth = 3; c.strokeStyle = p.seat < 0 ? LEFT : JOB; c.beginPath(); c.ellipse(p.x + G.h * 0.06, p.y - G.h * 0.36, G.h * 0.3, G.h * 0.44, 0, 0, 7); c.stroke(); c.globalAlpha = 1; } });
-      sign(c, hall().left, G.wait); if(S.st.star >= 0) name(c, P[S.st.star]);
+      sign(c, seated(), G.wait); if(S.st.star >= 0) name(c, P[S.st.star]);
       if(G.knob){ var px = G.nar ? 14 : 16; text(c, 'Jobs open: ' + S.st.J, G.kx[0] - (G.nar ? 26 : 30), G.ky - 33, px, INK, 'left', 900); }
     }
     function boards(c){ // Trouble or issue: two boards on the street, counts first, people out of a hundred once it is answered
@@ -268,16 +269,19 @@
         c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 ' + 20 * f + 'px ' + font; c.fillText(String(d[0]), x + w / 2, y + 7 + 16 * f); c.fillStyle = INK; c.font = '900 ' + (nar ? 20 : 31) + 'px ' + font; c.fillText(fmt(d[1]) + ' of ' + fmt(d[2]), x + w / 2, y + (nar ? 54 : 70)); c.font = '800 ' + (nar ? 12.5 : 17) + 'px ' + font; c.fillText(b.who, x + w / 2, y + (nar ? 76 : 102)); c.fillText(b.what, x + w / 2, y + (nar ? 93 : 126));
         if(gr > 0.4){ var top = y + (nar ? 106 : 146), n = 100, cols = 25, dx = (w - 28) / cols, dy = dx * 1.85, i, on = Math.round(d[3]); for(i = 0; i < n; i++){ var px = x + 14 + (i % cols + 0.5) * dx, py = top + (Math.floor(i / cols) + 0.5) * dy, lit = i < on && gr > i / Math.max(1, on) * 0.8; c.globalAlpha = Math.min(1, (gr - 0.4) * 5); c.fillStyle = lit ? LEFT : '#B9C3C8'; c.beginPath(); c.arc(px, py - dy * 0.22, dx * 0.2, 0, 7); c.fill(); rr(c, px - dx * 0.28, py - dy * 0.03, dx * 0.56, dy * 0.42, dx * 0.2); c.fill(); } c.globalAlpha = 1; text(c, M.fixed(d[3], 1) + '%: about ' + on + ' in 100', x + w / 2, y + h - (nar ? 13 : 16), nar ? 12 : 16, LEFT, 'center', 900, false); }
       });
-      var ph = H * (nar ? 0.27 : 0.3), yf = H - 8 - G.foot; tree(c, W * 0.5, H * 0.79, H * 0.34, 1); if(!two){ tree(c, W * 0.1, H * 0.8, H * 0.4, 2); tree(c, W * 0.9, H * 0.8, H * 0.38, 5); } for(var i = 0; i < 4; i++){ var dir = i % 2 ? 1 : -1, sp = 22 + i * 5, x = ((rnd(i, 5) * W + now0 * sp) % (W + 80)) - 40; if(dir < 0) x = W - x; person(c, (S.q.seed + 5 * i + 3) % N, 'stand', x, yf - 16 - i * 3, ph * 0.86, { walk: K.reduced() ? null : (now0 * sp / (ph * 0.5)) % 1, flip: dir < 0 }); }
-      person(c, S.q.seed % N, 'stand', W / 2, yf, ph, {}); pill(c, S.q.p.person, W / 2, yf - ph * 1.02 - 12, '#5B2A86', '#fff', nar ? 13 : 15);
+      var yf = H - 8 - G.foot, ph = Math.min(H * (nar ? 0.27 : 0.3), (yf - y - h - 34) / 1.03); if(two) tree(c, W * 0.5, H * 0.79, Math.min(H * 0.34, (H * 0.79 - y - h) * 1.05), 1); else { tree(c, W * 0.1, H * 0.8, H * 0.4, 2); tree(c, W * 0.9, H * 0.8, H * 0.38, 5); } for(var i = 0; i < 4; i++){ var dir = i % 2 ? 1 : -1, sp = 22 + i * 5, x = ((rnd(i, 5) * W + now0 * sp) % (W + 80)) - 40; if(dir < 0) x = W - x; person(c, (S.q.seed + 5 * i + 3) % N, 'stand', x, yf - 16 - i * 3, ph * 0.86, { walk: K.reduced() ? null : (now0 * sp / (ph * 0.5)) % 1, flip: dir < 0 }); }
+      person(c, S.q.seed % N, 'stand', W / 2, yf, ph, {}); pill(c, S.q.p.person, W / 2, yf - ph * 1.02 - (nar ? 16 : 22), '#5B2A86', '#fff', nar ? 13 : 15);
     }
 
     /* ---- words */
+    var later = ''; function arrived(){ if(later && !S.q && settled()){ cause.say(later); later = ''; } }
     function words(what, a){
       var st = S.st, h = hall(), q = S.q, t = N + ' people look for work. ' + X.pl(st.J, 'job') + ' open, ' + h.c + ' of them for people with a certificate. ' + X.pl(h.T, 'person has', 'people have') + ' one.';
       if(q && q.p.type === 'case'){ var b = q.p.board; cv.setAttribute('aria-label', 'Boards on a street. ' + (b.y1 ? b.y1 + ': ' + b.a1 + ' of ' + b.n1 + ' ' + b.who + ' ' + b.what + '. ' : '') + b.y2 + ': ' + b.a2 + ' of ' + b.n2 + ' ' + b.who + ' ' + b.what + '.'); return; }
       if(!(q && q.p.wait && !q.done)) t += ' ' + X.pl(h.filled, 'job is', 'jobs are') + ' filled, ' + h.empty + ' empty, and ' + X.pl(h.left, 'person is', 'people are') + ' left out.'; cv.setAttribute('aria-label', 'An arcade of work places and a bench outside. ' + t); if(q) return;
-      var m = a && /train|cert/.test(what) ? X.after(a.h, h, !X.same(a.left, X.place(st.J, st.c, st.tr).left), what) : X.line(h); cause.say(m); say(X.plain(m)); refLater();
+      var m = a && /train|cert/.test(what) ? X.after(a.h, h, !X.same(a.left, X.place(st.J, st.c, st.tr).left), what) : X.line(h); say(X.plain(m)); refLater();
+      // the verdict waits until everybody has arrived; until then only what the student did
+      if(settled()){ later = ''; cause.say(m); } else { later = m; cause.say(a && /train|cert/.test(what) ? m.split(/[,.] /)[0].replace(/\.$/, '') + '.' : 'Now there are [[job|' + st.J + ' jobs]] for ' + N + ' people.'); }
     }
     function narrow(){ return window.innerWidth < 1000; }
     function seeTop(){ if(!narrow()) return; requestAnimationFrame(function(){ var d = scene.getBoundingClientRect().top - 64; if(d < 0) window.scrollBy({ top: d, behavior: K.reduced() ? 'auto' : 'smooth' }); }); }

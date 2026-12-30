@@ -43,7 +43,7 @@
     var V = { o: X.town(EX.town), t: 1 };
 
     /* ---- the stage */
-    var WHY = { town: 'The rarer the condition, the more positive results are false alarms', womb: 'A screen gives a chance. A diagnostic test gives an answer' };
+    var WHY = { town: 'The rarer the condition, the larger the share of false alarms', womb: 'A screen gives a chance. A diagnostic test gives an answer' };
     var stage = el('div', 'ps-stage'), head = K.head({ purpose: WHY.town, how: { label: 'Show me how', onClick: function(){ startTour(); } } });
     var tabs = K.tabs({ label: 'What to look at', big: true, value: 'town', items: [{ value: 'town', label: 'Who tests positive?', short: 'Positive?' }, { value: 'womb', label: 'What next?', short: 'What next?' }], onChange: function(v){ setTab(v); } });
     function group(cls, label, list, fn){ var g = el('div', cls); g.setAttribute('role', 'group'); g.setAttribute('aria-label', label); list.forEach(function(p){ var b = el('button', cls === 'ps-tog' ? 'ps-t' : 'ps-p', p[2] ? '<span class="ps-long">' + p[1] + '</span><span class="ps-short">' + p[2] + '</span>' : p[1]); b.type = 'button'; b.dataset.id = p[0]; b.setAttribute('aria-label', p[1]); b.addEventListener('click', function(){ fn(p[0]); }); g.appendChild(b); }); return g; }
@@ -94,8 +94,8 @@
         g.age = nar ? [38, y + 52, W - 38, y + 52] : [Math.max(236, W * 0.2), y + 31, Math.min(W - 70, W * 0.72), y + 31]; g.ageY = nar ? y + 20 : y + 31; kA.place(g.age); g.win = windows(g);
       } else if(st.view === 'two'){ var v2 = W < 700; g.rooms = v2 ? [[0, 0, W, H / 2 - 3], [0, H / 2 + 3, W, H / 2 - 3]] : [[0, 0, W / 2 - 4, H], [W / 2 + 4, 0, W / 2 - 4, H]]; }
       else {
-        g.foot = S.q ? 0 : nar ? 76 : 84; var side = W >= 900 && !S.q ? 250 : 0, cardW = nar || S.q && !S.q.done ? 0 : Math.min(230, W * 0.26), aw = W - side - cardW - 20, ah = H - g.foot - (nar ? (S.q ? 20 : 122) : 24); g.k = Math.min(aw / 640, ah / 440); g.wx = side + (aw - 640 * g.k) / 2 + 6; g.wy = (nar ? 8 : 14) + Math.max(0, (ah - 440 * g.k) / 2); g.side = side;
-        g.card = nar ? (S.q ? null : [12, H - g.foot - 106, W - 24, 98]) : [W - cardW - 16, Math.max(20, H * 0.14), cardW, Math.min(H - g.foot - 60, 270)]; g.wk = [nar ? 34 : 70, H - 40, W - (nar ? 34 : 70), H - 40]; kW.place(g.wk);
+        g.foot = S.q ? 0 : nar ? 76 : 84; var side = W >= 900 && !S.q ? 250 : 0, slipOn = !S.q || S.q.done && /cvs|amnio|scan/.test(st.pick), cardW = nar || !slipOn ? 0 : Math.min(230, W * 0.26), aw = W - side - cardW - 20, ah = H - g.foot - (nar ? (S.q ? 20 : 122) : 24); g.k = Math.min(aw / 640, ah / 440); g.wx = side + (aw - 640 * g.k) / 2 + 6; g.wy = (nar ? 8 : 14) + Math.max(0, (ah - 440 * g.k) / 2); g.side = side;
+        g.card = !slipOn ? null : nar ? (S.q ? null : [12, H - g.foot - 106, W - 24, 98]) : [W - cardW - 16, Math.max(20, H * 0.14), cardW, Math.min(H - g.foot - 60, 270)]; g.wk = [nar ? 34 : 70, H - 40, W - (nar ? 34 : 70), H - 40]; kW.place(g.wk);
       }
       G = g; scene.classList.toggle('is-day', st.view === 'womb'); bg = null; SPR = {}; sync(); paint(); if(cue.active()) cue.place();
     }

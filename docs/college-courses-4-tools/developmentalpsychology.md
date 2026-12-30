@@ -6,8 +6,8 @@ courses on the same idea. Each pick says who was tested. A builder repeats that 
 **Every tool:** invented people only; no box takes a reader's own (or their child's, or their pregnancy's) data; no diagnosis; no body, baby or age ranked as better.
 
 **Status (one line per tool).**
-- `growth-chart-lab`: Built 2026-12-30, waiting for review. `docs/tools-v2-growth-chart-lab-brief.md`.
-- `positive-screen-lab`: Built 2026-12-30, waiting for review. `docs/tools-v2-positive-screen-lab-brief.md`.
+- `growth-chart-lab`: Built 2026-12-30, reviewed 2026-12-30: PASS. `docs/tools-v2-growth-chart-lab-brief.md`.
+- `positive-screen-lab`: Built 2026-12-30, reviewed 2026-12-30: PASS (five small fixes; Snijders 1995 still not opened). `docs/tools-v2-positive-screen-lab-brief.md`.
 
 **For the next builder.** The forked adapter works unchanged: `DvpTools.mount`, `DvpMath.<camelSlug>`, page keys, records and the `developmentalpsychology-*` events (compared line by line with Evolution's on
 2026-12-30). What needed a fix was `scripts/preview-developmentalpsychology.sh`: it stopped because an unpublished course has no path file; it now starts from an empty one, and a line about

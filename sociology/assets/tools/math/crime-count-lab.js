@@ -41,7 +41,7 @@
 
   /* ================================================================ Test yourself */
   var TYPES = [{ value: 'log', label: 'Find the police count' }, { value: 'truth', label: 'Find the real number' }, { value: 'what', label: 'What really changed?' }, { value: 'source', label: 'Which source shows it?' }, { value: 'headline', label: 'Fix the headline' }, { value: 'make', label: 'Make it happen' }];
-  var TOPIC = 'crime-statistics', TOWNS = ['Marlow', 'Eastby', 'Westby', 'Norden', 'Halden', 'Brook', 'Ashton', 'Linden'], THINGS = ['bikes', 'parcels', 'bikes and parcels', 'garden tools'];
+  var TOPIC = 'crime-statistics', TOWNS = ['Marlow', 'Eastby', 'Westby', 'Norden', 'Halden', 'Brook', 'Ashton', 'Linden'], THINGS = ['bikes and parcels'];
   function base(type, o){ o.type = type; o.topic = TOPIC; return o; }
   function steps(L){ var a = []; for(var v = L[0]; v <= L[1]; v += L[2]) a.push(v); return a; }
   function slips(key, list, tol){ var seen = {}; return list.filter(function(m){ if(!isFinite(m.value) || Math.abs(m.value - key) <= 2 * (tol || 0.5) || seen[m.value]) return false; seen[m.value] = 1; return true; }); }

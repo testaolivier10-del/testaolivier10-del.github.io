@@ -1,7 +1,7 @@
 # Tools v2: Developmental Psychology Positive Screen Lab (brief and build notes)
 
 Status file for `developmentalpsychology/tools/positive-screen-lab.html` (Chapter 4, topic genetic-counseling, Premium). Standard:
-`docs/tools-v2-standard.md`. Plan: `docs/college-courses-4-tools/developmentalpsychology.md`, pick 2. Built 2026-12-30; waiting for the independent review.
+`docs/tools-v2-standard.md`. Plan: `docs/college-courses-4-tools/developmentalpsychology.md`, pick 2. Built 2026-12-30; reviewed the same day: PASS.
 
 ## The one main idea
 **How many positive results are real depends on how rare the condition is.** The test stays the same. Second tab: a screen gives a chance, a diagnostic test an answer.
@@ -48,8 +48,18 @@ Different texts in 1,500 draws: over 700 for the two counting kinds, over 300 fo
 - Chrome: real drag to both ends, keys, all presets, the counts against the sentence also in the middle of a change, both tabs, every kind of problem wrong then right, at 1440, 390 (also reduced
   motion), 844 by 390, 320, 768, 1024 and 1920. No page errors, no sideways scroll. Seen at 390, 768 and 1440, light and dark, beside the flagship.
 
+## Independent review (2026-12-30): PASS, after small fixes made by the reviewer
+- Opened at 390, 768 and 1440, light and dark (also 1024, 844 by 390, motion off), beside the flagship: real drags to both ends, keys, every preset, the tour, "?", and one problem of every kind answered wrong, then right (or shown). No page errors, no sideways scroll.
+- Counts redone from the words of the question: 4,000 seeds each of Count the results, How many are real?, Which number is it?, Which group? and Find the age, 0 wrong keys. Of A negative result only the missed count was
+  recomputed; the other wordings, and What next?, were read.
+- Fixed: (1) the purpose line said "the more positive results are false alarms", but their number stays at 40 and only the share grows; (2) Which number is it? could say that 99,864 of 99,864 negatives were right, which reads as
+  certainty; (3) an unrounded 29.8% was refused where whole pregnancies give 31%; (4) a finished What next? left a third of the picture empty when no slip came; (5) "Within 2" now says "2 of 100".
+- Sources opened (page summaries): AFP 2020 (every age, both tests, CVS, amniocentesis) and Gil 2017 (library record) match. Bramwell 2006: with percentages no midwife and 1 obstetrician was right; with counts 13 obstetricians were,
+  midwives still none. So counts did not help everyone.
+- **Open:** Snijders 1995 was not opened, so trisomy 18 and 13 by age still rest on the perinatology.com calculator alone.
+
 ## Open
-- The reviewer should read Snijders 1995 itself if it opens, and Bramwell 2006.
+- Snijders 1995 itself is still unread (see the review).
 - With the older test 4,973 people are a texture, not single figures. That is the point, but no one can count them.
 - On a phone on its side the room is below the fold. No real phone, screen reader or student.
 

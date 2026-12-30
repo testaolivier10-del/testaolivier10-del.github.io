@@ -1,7 +1,7 @@
 # Tools v2: Sociology Crime Count Lab (brief and build notes)
 
 Status file for `sociology/tools/crime-count-lab.html` (Chapter 8, topic `crime-statistics`, Premium). Standard: `docs/tools-v2-standard.md`.
-Plan and evidence: `docs/college-courses-4-tools/sociology.md`, pick 3. Built 2026-12-30; not reviewed yet.
+Plan and evidence: `docs/college-courses-4-tools/sociology.md`, pick 3. Built 2026-12-30; reviewed the same day: PASS.
 
 ## The one main idea
 **The police count is thefts × the share who call × the share written down. It can rise while crime stays the same or falls.**
@@ -46,6 +46,15 @@ in about 220 wordings. `?seed=33&type=what` opens one.
 - Node test and validator (300 problems of each kind solved again with separate code), `check-sociology-content.mjs`. The sentence and the headline checked against the counts for all 720 settings.
 - Chrome: real drag, keys to both ends, steppers to their ends, tour, mode switch, 72 problems solved on the page after a wrong choice where there are choices. Shots looked at: 390, 768, 1440, light and dark; also 320, 844 by 390, 1024, 1920 and
   motion off. No page errors, no sideways scroll. In software 45 to 60 frames a second up to 1024, 23 at 1920.
+
+## Independent review (2026-12-30): PASS, after one small fix made by the reviewer
+- Opened at 390, 768 and 1440, light and dark (also 1024, 844 by 390, motion off), beside the flagship: real drags to both ends, keys, every preset, the tour, "?", and one problem of every kind answered wrong, then right (or shown). No page errors, no sideways scroll.
+- Model redone from the words of the question: 4,000 seeds each of Find the police count, Find the real number and What really changed?, 0 disagreements. Fix the headline: the kind of change was recomputed. Make it happen: checked with
+  the tool's own checker that the model answer passes and the start does not. Which source shows it?: the eleven cases were read, not computed.
+- Fixed: some problems spoke of garden tools, or only of bikes, while the cards show bikes and parcels (rule 15). All now say bikes and parcels.
+- Sources opened (page summaries): BJS 2024 Table 4 (25.4% and 75.0%), HMIC (19%, burglary 11%, November 2012 to October 2013), ONS (+2%, −7%, and the reason given is better recording), The Nation's Two Crime Measures (what the
+  survey leaves out). All match.
+- Not blocking: Which source is thinner than the rest; the student evidence is thin on this exact point; on a phone on its side the desks are half hidden.
 
 ## Open
 - No real phone, screen reader or student. On a phone on its side the desks are only half visible at first.

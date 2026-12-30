@@ -1,8 +1,7 @@
 # Tools v2: Developmental Psychology Growth Chart Lab (brief and build notes)
 
 Status file for `developmentalpsychology/tools/growth-chart-lab.html` (Chapter 6, topic infant-growth, free: the course's first tool).
-Standard: `docs/tools-v2-standard.md`. Plan: `docs/college-courses-4-tools/developmentalpsychology.md`, pick 1. Built 2026-12-30; waiting for the
-independent review.
+Standard: `docs/tools-v2-standard.md`. Plan: `docs/college-courses-4-tools/developmentalpsychology.md`, pick 1. Built 2026-12-30; reviewed the same day: PASS.
 
 ## The one main idea
 **A percentile is a place in line, and the path says more than one dot.** It is not a grade.
@@ -49,6 +48,13 @@ Weight and length, Read the chart, Draw the path (six stories). At least 700 dif
 - 10 node tests; the validator solves 300 problems of each kind again with its own normal curve; `check-developmentalpsychology-content.mjs` passes.
 - Chrome: real drag to both ends, keys, Play, every kind of problem wrong then right, at 1440, 390 (also reduced motion), 844 by 390, 320, 1024 and 1920. No page
   errors, no sideways scroll. Seen at 390, 768 and 1440, light and dark, beside the flagship.
+
+## Independent review (2026-12-30): PASS
+- Opened at 390, 768 and 1440, light and dark (also 1024, 844 by 390, motion off), beside the flagship: real drags to both ends, keys, every preset, the tour, "?", and one problem of every kind answered wrong, then right (or shown). No page errors, no sideways scroll. The picture is at the flagship's level.
+- Model redone with separate code (own normal curve): every percentile 1 to 99, 13 months, both sexes, both measures agree. 4,000 seeds each of Place in line, Which path?, Read the chart (value and difference problems) and Draw the path solved
+  again: 0 disagreements. What it means: only the girl and boy comparison was recomputed. Weight and length was read and driven, not solved again.
+- Sources opened (page summaries): WHO weight tables, both sexes, at the six visit ages (L, M, S identical), NICE NG75 1.2.1, Cole 2016. The length tables were not reopened.
+- No change to the code. Not blocking: on a phone the babies are small; no real student has tried it.
 
 ## Open
 - No real phone, screen reader or student. On a phone on its side the floor is below the fold; chart and knob are on the first screen, the cue just reaches its foot.
