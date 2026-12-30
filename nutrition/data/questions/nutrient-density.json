@@ -1,0 +1,699 @@
+{
+ "stimuli": {
+  "nutrient-density-s1": {
+   "kind": "quantitative",
+   "title": "Four sources of calcium",
+   "text": "The table lists the energy and calcium in a normal helping of four foods (invented, with realistic numbers).",
+   "invented": true,
+   "table": {
+    "caption": "Calcium in four foods (invented data for practice)",
+    "cols": [
+     "Food",
+     "Helping",
+     "Energy (kcal)",
+     "Calcium (mg)"
+    ],
+    "rows": [
+     [
+      "Plain yogurt",
+      "170 g",
+      "105",
+      "310"
+     ],
+     [
+      "Cooked kale",
+      "130 g",
+      "45",
+      "175"
+     ],
+     [
+      "Cheddar",
+      "30 g",
+      "120",
+      "210"
+     ],
+     [
+      "Vanilla ice cream",
+      "130 g",
+      "270",
+      "170"
+     ]
+    ]
+   }
+  },
+  "nutrient-density-s2": {
+   "kind": "quantitative",
+   "title": "The same 200 kcal",
+   "text": "An invented class weighs out 200 kcal of five foods.",
+   "invented": true,
+   "table": {
+    "caption": "What 200 kcal looks like (invented data for practice)",
+    "cols": [
+     "Food",
+     "Weight of 200 kcal (g)",
+     "Water (%)"
+    ],
+    "rows": [
+     [
+      "Cucumber",
+      "1,330",
+      "95"
+     ],
+     [
+      "Orange",
+      "425",
+      "87"
+     ],
+     [
+      "Boiled potato",
+      "230",
+      "77"
+     ],
+     [
+      "Bread",
+      "75",
+      "37"
+     ],
+     [
+      "Walnuts",
+      "31",
+      "4"
+     ]
+    ]
+   }
+  },
+  "nutrient-density-s3": {
+   "kind": "quantitative",
+   "title": "Three days of Mira's food",
+   "text": "Mira is an invented woman of 24. A diet analysis averages three days of her food, 2,000 kcal a day, and lists the standards for women of 19 to 30.",
+   "source": "Standards: National Academies, DRI tables (2019 printing), and Dietary Guidelines for Americans, 2025-2030; Mira and the intakes are invented",
+   "table": {
+    "caption": "A diet analysis",
+    "cols": [
+     "Nutrient",
+     "Mira's intake",
+     "Standard"
+    ],
+    "rows": [
+     [
+      "Vitamin C",
+      "96 mg",
+      "RDA 75 mg"
+     ],
+     [
+      "Folate",
+      "310 mcg",
+      "RDA 400 mcg (EAR 320)"
+     ],
+     [
+      "Iron",
+      "9 mg",
+      "RDA 18 mg (EAR 8.1)"
+     ],
+     [
+      "Calcium",
+      "640 mg",
+      "RDA 1,000 mg (EAR 800)"
+     ],
+     [
+      "Fiber",
+      "14 g",
+      "AI 25 g"
+     ],
+     [
+      "Sodium",
+      "3,100 mg",
+      "CDRR 2,300 mg"
+     ],
+     [
+      "Saturated fat",
+      "26 g",
+      "10% of energy"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-nutrient-density-1",
+   "unit": "diet-planning",
+   "topic": "nutrient-density",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does nutrient density compare?",
+   "options": [
+    "The nutrients in a food with its price",
+    "The nutrients in a food with its weight",
+    "The nutrients in a food with its energy",
+    "The energy in a food with its weight"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Think of kilocalories as a budget. Nutrient density tells you what a food gives you for what it costs.",
+    "options": [
+     "That is value for money, a useful but different idea.",
+     "Nutrients per 100 g depend a lot on how much water the food holds.",
+     "Right: what you get for each 100 kcal.",
+     "That is energy density."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-density-2",
+   "unit": "diet-planning",
+   "topic": "nutrient-density",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the nutrient density of the yogurt, in mg of calcium per 100 kcal?",
+   "stimulus": "nutrient-density-s1",
+   "why": {
+    "correct": "$\\frac{310}{105} \\times 100 = 295$ mg per 100 kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "density",
+     "args": [
+      310,
+      105,
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "mg/100 kcal",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "density",
+       "args": [
+        310,
+        170,
+        100
+       ]
+      },
+      "why": "You divided by the weight, 170 g. Nutrient density divides by the energy."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        310,
+        105
+       ]
+      },
+      "why": "That is per 1 kcal. Multiply by 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-density-3",
+   "unit": "diet-planning",
+   "topic": "nutrient-density",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which food has the highest calcium density?",
+   "stimulus": "nutrient-density-s1",
+   "options": [
+    "Plain yogurt, with the most calcium in a helping",
+    "Cooked kale, with 389 mg in 100 kcal",
+    "Cheddar, with the most calcium for its weight",
+    "Vanilla ice cream, since it is made from milk"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Most in a helping\", \"most by weight\" and \"most for the energy\" can be three different foods.",
+    "options": [
+     "It has 295 mg in 100 kcal. One food does better for its energy.",
+     "Right: $\\frac{175}{45} \\times 100 = 389$. Few kilocalories, a fair amount of calcium.",
+     "By weight it leads. For its energy it has 175 mg per 100 kcal.",
+     "It has 63 mg in 100 kcal. Sugar and cream add energy without calcium."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-density-4",
+   "unit": "diet-planning",
+   "topic": "nutrient-density",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many kilocalories of ice cream would bring the same 310 mg of calcium as the yogurt?",
+   "stimulus": "nutrient-density-s1",
+   "why": {
+    "correct": "$\\frac{310}{170} = 1.82$ helpings, and $1.82 \\times 270 = 492$ kcal, against 105 kcal of yogurt."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        310,
+        170
+       ]
+      },
+      270
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 270,
+      "why": "That is one helping, with 170 mg. You need 1.82 helpings."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-density-5",
+   "unit": "diet-planning",
+   "topic": "nutrient-density",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A friend says: \"Then ice cream is a bad food.\" What does the table support?",
+   "stimulus": "nutrient-density-s1",
+   "options": [
+    "That is right, since its calcium density is the lowest",
+    "That is right, since a helping has more than 200 kcal",
+    "It is wrong, since ice cream has as much calcium as kale",
+    "It costs more energy for calcium; whether it fits depends on the day"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Density helps to compare foods for a purpose. It does not sort them into good and bad.",
+    "options": [
+     "The table compares one nutrient for its energy. It passes no sentence on a food.",
+     "Energy is not a fault. It has to come from somewhere.",
+     "A helping does. The point is what else comes along.",
+     "Right: diets are judged as a whole."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-density-6",
+   "unit": "diet-planning",
+   "topic": "nutrient-density",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A lentil soup holds 180 kcal in 300 g. What is its energy density in kcal per gram?",
+   "why": {
+    "correct": "$\\frac{180}{300} = 0.60$ kcal per gram."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      180,
+      300
+     ]
+    },
+    "prob": false,
+    "unit": "kcal/g",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        300,
+        180
+       ]
+      },
+      "why": "You divided the weight by the energy. Kilocalories go on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-density-7",
+   "unit": "diet-planning",
+   "topic": "nutrient-density",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the energy density of walnuts, in kcal per gram?",
+   "stimulus": "nutrient-density-s2",
+   "why": {
+    "correct": "$\\frac{200}{31} = 6.5$ kcal per gram."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      200,
+      31
+     ]
+    },
+    "prob": false,
+    "unit": "kcal/g",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        31,
+        200
+       ]
+      },
+      "why": "You divided grams by kilocalories. Turn it over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-density-8",
+   "unit": "diet-planning",
+   "topic": "nutrient-density",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What pattern links the last column to the energy density?",
+   "stimulus": "nutrient-density-s2",
+   "options": [
+    "More water goes with a lower energy density",
+    "More water goes with a higher energy density",
+    "Water and energy density have no clear link",
+    "More water goes with fewer nutrients of each kind"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Fat works the other way: at 9 kcal per gram it raises the energy density. Walnuts are low in water and high in fat.",
+    "options": [
+     "Right: water adds weight and no energy.",
+     "Cucumber has the most water and the least energy per gram.",
+     "The order is the same all the way down the table.",
+     "The table does not show nutrients, and oranges are rich in vitamin C."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-density-9",
+   "unit": "diet-planning",
+   "topic": "nutrient-density",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A hiker has to carry 3 days of food. A person on a ward feels full after a few bites. What do both need?",
+   "stimulus": "nutrient-density-s2",
+   "options": [
+    "Foods with a low energy density, such as soup",
+    "Foods with no fat, such as fruit and plain rice",
+    "Foods with a high energy density, such as nuts",
+    "Foods with the lowest nutrient density possible"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "High energy density is a help in some cases and a hindrance in others.",
+    "options": [
+     "The pack would be heavy, and the patient would be full too soon.",
+     "These hold less energy in each gram.",
+     "Right: more energy in less weight and volume.",
+     "Both still need vitamins, minerals and protein."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-density-10",
+   "unit": "diet-planning",
+   "topic": "nutrient-density",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Can a food have a high energy density and also a high nutrient density?",
+   "options": [
+    "No, because the two are opposites",
+    "Yes: nuts bring much energy, and many nutrients too",
+    "No, because energy leaves no room for vitamins",
+    "Yes, but just in foods made in a factory"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Energy density divides by weight. Nutrient density divides nutrients by energy.",
+    "options": [
+     "They answer different questions and can go together.",
+     "Right: magnesium, vitamin E, protein and fiber come with it.",
+     "Vitamins and minerals weigh next to nothing.",
+     "Seeds, nuts, eggs and oily fish are examples from nature."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-density-11",
+   "unit": "diet-planning",
+   "topic": "nutrient-density",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the RDA for calcium does Mira get?",
+   "stimulus": "nutrient-density-s3",
+   "why": {
+    "correct": "$\\frac{640}{1000} \\times 100 = 64\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      640,
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "That compares with the EAR of 800 mg. The question asks about the RDA."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-density-12",
+   "unit": "diet-planning",
+   "topic": "nutrient-density",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of her energy comes from saturated fat?",
+   "stimulus": "nutrient-density-s3",
+   "why": {
+    "correct": "$\\frac{26 \\times 9}{2000} \\times 100 = \\frac{234}{2000} \\times 100 = 11.7\\%$, just above 10%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctKcal",
+     "args": [
+      26,
+      9,
+      2000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pctKcal",
+       "args": [
+        26,
+        4,
+        2000
+       ]
+      },
+      "why": "You used 4 kcal per gram. Fat gives 9."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-density-13",
+   "unit": "diet-planning",
+   "topic": "nutrient-density",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For which nutrient is it most likely that Mira gets less than she needs?",
+   "stimulus": "nutrient-density-s3",
+   "options": [
+    "Vitamin C, since fruit was eaten on two days",
+    "Iron, since she has half of the RDA",
+    "Folate, since she is 90 mcg under the RDA",
+    "Calcium, since she is well below the EAR"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare with the EAR as well as the RDA: the further below the average need, the more likely a shortfall.",
+    "options": [
+     "Her average is above the RDA.",
+     "She is just above the EAR, so it is an open question.",
+     "She is close to the EAR of 320, so the odds are about even.",
+     "Right: 640 is far under the average need of 800."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-density-14",
+   "unit": "diet-planning",
+   "topic": "nutrient-density",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which one change would help calcium, fiber and folate, and add no saturated fat?",
+   "stimulus": "nutrient-density-s3",
+   "options": [
+    "Beans and leafy greens in one meal a day",
+    "A glass of whole milk with each meal",
+    "White toast with butter in the morning",
+    "A tablet with 1,000 mg of vitamin C"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Foods come as packages. One well chosen change can move several numbers.",
+    "options": [
+     "Right: these bring all three, with next to no saturated fat.",
+     "It helps calcium. It brings no fiber and adds saturated fat.",
+     "It brings little calcium or fiber and adds saturated fat.",
+     "She has enough vitamin C, and the tablet holds none of the three."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-density-15",
+   "unit": "diet-planning",
+   "topic": "nutrient-density",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Name the principle.",
+   "why": {
+    "correct": "Adequacy: enough. Balance: in proportion. Variety: different foods. Moderation: not too much."
+   },
+   "specific": {
+    "frame": "Kofi eats chicken, rice and broccoli each day of the week. His diet lacks ___. Lea eats from all groups, but her sodium is twice the limit. Hers lacks ___. Ben gets half the zinc he needs. His lacks ___.",
+    "slots": {
+     "a": {
+      "label": "Kofi",
+      "options": [
+       "variety",
+       "energy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nothing is said about how much he eats."
+      }
+     },
+     "b": {
+      "label": "Lea",
+      "options": [
+       "moderation",
+       "variety"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She eats from all the groups. The trouble is an excess."
+      }
+     },
+     "c": {
+      "label": "Ben",
+      "options": [
+       "adequacy",
+       "moderation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about too much. He gets too little."
+      }
+     }
+    },
+    "model": "Kofi's diet lacks variety. Lea's lacks moderation. Ben's lacks adequacy."
+   }
+  },
+  {
+   "id": "ntr-nutrient-density-16",
+   "unit": "diet-planning",
+   "topic": "nutrient-density",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What are the limits of ranking foods by one nutrient per 100 kcal? Select all that apply.",
+   "options": [
+    "A food can rank high for one nutrient and hold little of the others",
+    "The result depends on which kitchen scale is used",
+    "Foods with much water get an unfair boost, since water has energy",
+    "The top foods may be eaten in amounts too small to matter"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Scores that combine many nutrients exist, and scientists argue about how to build them. None replaces looking at the whole diet.",
+    "options": [
+     "Right: an orange leads for vitamin C and has next to no iron.",
+     "A good scale gives the same weight.",
+     "Water has no energy. Per 100 kcal it drops out of the sum.",
+     "Right: parsley scores very well, and few people eat 100 kcal of it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-density-17",
+   "unit": "diet-planning",
+   "topic": "nutrient-density",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cook stirs a cup of grated carrot and extra water into a pot of meat sauce, and nothing else changes. What happens to the sauce?",
+   "options": [
+    "Its energy density rises, since food was added",
+    "Its energy density stays the same, since the meat did not change",
+    "Its energy density falls, and it gains some vitamin A",
+    "Its nutrient density falls, since water has no nutrients"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This trick works with soups, stews and sauces, and the helping looks bigger.",
+    "options": [
+     "The carrot adds much weight and little energy.",
+     "The same energy is now spread over more grams.",
+     "Right: more weight, little energy, new nutrients.",
+     "Water also has no energy, so it leaves nutrients per kcal as they were."
+    ]
+   }
+  }
+ ]
+}
