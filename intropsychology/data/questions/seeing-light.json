@@ -1,0 +1,599 @@
+{
+ "stimuli": {
+  "seeing-light-s1": {
+   "kind": "quantitative",
+   "title": "Looking a little to the side",
+   "text": "Volunteers stare at a central point. In a bright room, small letters appear at different distances from that point, and they name them. In a dark room, faint spots of light appear, and they say when they see one. Distance is given as an angle from the point of gaze.",
+   "invented": true,
+   "table": {
+    "caption": "What is seen at and beside the point of gaze (invented data for practice)",
+    "cols": [
+     "Angle from gaze",
+     "Letters named in bright light (%)",
+     "Faint spots seen in the dark (%)"
+    ],
+    "rows": [
+     [
+      "0°",
+      "98",
+      "8"
+     ],
+     [
+      "5°",
+      "61",
+      "52"
+     ],
+     [
+      "10°",
+      "34",
+      "79"
+     ],
+     [
+      "20°",
+      "12",
+      "88"
+     ]
+    ]
+   }
+  },
+  "seeing-light-s2": {
+   "kind": "quantitative",
+   "title": "Three blurred views",
+   "text": "Light has to be focused exactly on the retina. An eye doctor notes where the image comes into focus for each of three invented adults when they look at a far sign.",
+   "invented": true,
+   "table": {
+    "caption": "Three visits (invented data for practice)",
+    "cols": [
+     "Person",
+     "Where a far sign comes into focus",
+     "What the person says"
+    ],
+    "rows": [
+     [
+      "Bo",
+      "In front of the retina",
+      "\"My phone is sharp. Street signs are not.\""
+     ],
+     [
+      "Carmen, 58",
+      "On the retina",
+      "\"Signs are fine. I hold menus at arm's length.\""
+     ],
+     [
+      "Dev, 71",
+      "On the retina, but the image is cloudy",
+      "\"Everything is hazy, and lamps have halos.\""
+     ]
+    ]
+   }
+  },
+  "seeing-light-s3": {
+   "kind": "quantitative",
+   "title": "Lamps at the observatory",
+   "text": "Visitors at an observatory wait in the dark for half an hour. Then they read a star map for five minutes by a lamp. The guide times how long it takes after that until they can see a certain faint star again.",
+   "invented": true,
+   "table": {
+    "caption": "Getting used to the dark again (invented data for practice)",
+    "cols": [
+     "Lamp used for the map",
+     "Mean time until the star is seen again (minutes)"
+    ],
+    "rows": [
+     [
+      "Bright white",
+      "24"
+     ],
+     [
+      "Dim white",
+      "15"
+     ],
+     [
+      "Dim deep red",
+      "3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-seeing-light-1",
+   "unit": "sensation-perception",
+   "topic": "seeing-light",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points does the naming of letters drop from 0° to 10°?",
+   "stimulus": "seeing-light-s1",
+   "why": {
+    "correct": "$98 - 34 = 64$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      98,
+      34
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 37,
+      "why": "That is the drop from 0° to 5°."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        64,
+        98
+       ]
+      },
+      "why": "That is the drop as a share of the start. The question asks for percentage points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-seeing-light-2",
+   "unit": "sensation-perception",
+   "topic": "seeing-light",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are letters named best at 0°?",
+   "stimulus": "seeing-light-s1",
+   "options": [
+    "The image falls on rods, which work best in bright light",
+    "The image falls on the fovea, which is full of cones",
+    "The image falls on the blind spot, where the most axons are gathered",
+    "The pupil is widest when you look straight at something"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You turn your eyes toward what you want to see sharply. That puts it on the fovea.",
+    "options": [
+     "Rods serve dim light and give little detail.",
+     "Right: cones there are packed tightly and give fine detail.",
+     "Nothing is seen at the blind spot.",
+     "The pupil changes with light and interest, not with the direction of a letter."
+    ]
+   }
+  },
+  {
+   "id": "ips-seeing-light-3",
+   "unit": "sensation-perception",
+   "topic": "seeing-light",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are faint spots seen best at 20°?",
+   "stimulus": "seeing-light-s1",
+   "options": [
+    "The lens bends more light toward the side of the eye",
+    "Cones are plentiful there, and they are the most sensitive to dim light",
+    "Rods are plentiful there, and they work in dim light",
+    "The optic nerve leaves the eye there and carries more signals"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The best spot depends on the light: the center for detail in brightness, the side for faint light.",
+    "options": [
+     "The lens focuses light. It does not favor the side.",
+     "Cones need more light than rods, and they crowd in the center.",
+     "Right: the center of the fovea has no rods, so a faint spot is lost when you look straight at it.",
+     "Where the nerve leaves, there are no receptors."
+    ]
+   }
+  },
+  {
+   "id": "ips-seeing-light-4",
+   "unit": "sensation-perception",
+   "topic": "seeing-light",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Imani is on a night walk and hears a rustle. She thinks she sees something pale beside the path. How should she look to see it best?",
+   "stimulus": "seeing-light-s1",
+   "options": [
+    "With one eye closed, so that the other one gets more light",
+    "Straight at it, after a quick look at her bright phone",
+    "A little to one side of it",
+    "Straight at it, with eyes wide open"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The second column of the table shows it: a faint light is easiest to see 10° to 20° off center.",
+    "options": [
+     "Closing an eye does not send more light into the other one.",
+     "The phone also undoes her adaptation to the dark.",
+     "Right: its image then falls on rods.",
+     "That puts the faint image on the fovea, where there are no rods in the center."
+    ]
+   }
+  },
+  {
+   "id": "ips-seeing-light-5",
+   "unit": "sensation-perception",
+   "topic": "seeing-light",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What best explains Bo's complaint?",
+   "stimulus": "seeing-light-s2",
+   "options": [
+    "The eyeball is too short for its focusing power, so near things blur",
+    "The eyeball is too long for its focusing power",
+    "The optic nerve sends the signals too slowly",
+    "The retina has too few cones for street signs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In nearsightedness, near things are clear. The name says what still works.",
+    "options": [
+     "That is farsightedness. Bo sees near things well.",
+     "Right: light from far away meets too early, before it reaches the retina. This is nearsightedness.",
+     "A slow nerve would not make near things sharp and far things blurred.",
+     "Then small print on the phone would be a problem too."
+    ]
+   }
+  },
+  {
+   "id": "ips-seeing-light-6",
+   "unit": "sensation-perception",
+   "topic": "seeing-light",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which part of Carmen's eyes has most likely changed with age?",
+   "stimulus": "seeing-light-s2",
+   "options": [
+    "The fovea, which has moved to the side of the retina",
+    "The cornea, which has slipped behind the pupil",
+    "The rods, which have turned into cones",
+    "The lens, which has grown stiffer"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Near focus needs a round lens. When the lens stiffens, near print has to go farther away.",
+    "options": [
+     "The fovea does not move, and signs are still sharp.",
+     "The cornea stays at the front of the eye.",
+     "One kind of receptor does not turn into the other.",
+     "Right: it can no longer get round enough for near print. This happens to nearly everyone from about the age of 40."
+    ]
+   }
+  },
+  {
+   "id": "ips-seeing-light-7",
+   "unit": "sensation-perception",
+   "topic": "seeing-light",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Dev has a cataract. Which part of the eye has turned cloudy?",
+   "stimulus": "seeing-light-s2",
+   "options": [
+    "The pupil",
+    "The lens",
+    "The retina",
+    "The optic nerve"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Haze and halos mean that light is scattered on the way to the retina.",
+    "options": [
+     "The pupil is an opening, so it has nothing that could cloud.",
+     "Right: a cloudy lens scatters the light. A surgeon can replace it with a clear plastic one.",
+     "It lies behind the cloudy part and may be healthy.",
+     "It carries signals, not light."
+    ]
+   }
+  },
+  {
+   "id": "ips-seeing-light-8",
+   "unit": "sensation-perception",
+   "topic": "seeing-light",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as long does it take after the bright white lamp as after the red one?",
+   "stimulus": "seeing-light-s3",
+   "why": {
+    "correct": "$24/3 = 8$. It takes 8 times as long."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      24,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "That is the difference in minutes. \"How many times\" asks you to divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-seeing-light-9",
+   "unit": "sensation-perception",
+   "topic": "seeing-light",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the red lamp cost so little time?",
+   "stimulus": "seeing-light-s3",
+   "options": [
+    "Red light does not enter the eye through the pupil",
+    "Rods hardly respond to deep red light",
+    "Cones rest in red light, so they are fresh for the star",
+    "Red light widens the pupils far more than darkness does"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Dark adaptation is mostly about the rods. Light that they cannot see does not reset them.",
+    "options": [
+     "It does. The visitors read the map by it.",
+     "Right: they stay adapted to the dark while the cones read the map.",
+     "Cones do the reading in red light, and rods find the star.",
+     "Pupils are already wide in the dark."
+    ]
+   }
+  },
+  {
+   "id": "ips-seeing-light-10",
+   "unit": "sensation-perception",
+   "topic": "seeing-light",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All visitors used the white lamp first, then the dim one, then the red one, on one night. What is the main problem with this order?",
+   "stimulus": "seeing-light-s3",
+   "options": [
+    "Each visitor should have tried one lamp, since eyes differ",
+    "Later trials may be faster because of practice",
+    "The visitors were not blind to the color of the light, so nothing can be learned",
+    "The star is real, so the results are not data"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In a within-subjects design, the order has to be mixed.",
+    "options": [
+     "Trying each lamp is a strength: every person is compared with themself.",
+     "Right: visitors learn where the star is. The order of the lamps should differ from person to person.",
+     "They cannot help seeing the color, and it could matter a little. The fixed order is the bigger flaw.",
+     "Time until it is seen can be measured."
+    ]
+   }
+  },
+  {
+   "id": "ips-seeing-light-11",
+   "unit": "sensation-perception",
+   "topic": "seeing-light",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Follow the light. Complete the statement.",
+   "why": {
+    "correct": "Window, opening, lens, retina."
+   },
+   "specific": {
+    "frame": "Light first passes the ___, then the opening called the ___. The lens focuses it on the ___.",
+    "slots": {
+     "a": {
+      "label": "Window",
+      "options": [
+       "cornea",
+       "fovea"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The fovea is at the back of the eye, in the retina."
+      }
+     },
+     "b": {
+      "label": "Opening",
+      "options": [
+       "pupil",
+       "blind spot"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The blind spot is where the optic nerve leaves."
+      }
+     },
+     "c": {
+      "label": "Screen",
+      "options": [
+       "retina",
+       "optic nerve"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The nerve carries signals. It does not catch the light."
+      }
+     }
+    },
+    "model": "Light first passes the cornea, then the pupil. The lens focuses it on the retina."
+   }
+  },
+  {
+   "id": "ips-seeing-light-12",
+   "unit": "sensation-perception",
+   "topic": "seeing-light",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Where does transduction take place in the eye?",
+   "options": [
+    "In the cornea and lens",
+    "In the occipital lobe",
+    "In the optic nerve",
+    "In the rods and cones"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Everything in front of the retina handles light. Everything after it handles neural signals.",
+    "options": [
+     "They bend light, but it stays light.",
+     "It interprets signals that arrive.",
+     "It carries signals that already exist.",
+     "Right: these receptors turn light into neural signals."
+    ]
+   }
+  },
+  {
+   "id": "ips-seeing-light-13",
+   "unit": "sensation-perception",
+   "topic": "seeing-light",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "You have a blind spot in each eye. Why do you not see two holes in the world?",
+   "options": [
+    "Each eye covers the other's gap, and the brain fills in the rest",
+    "The blind spots are filled with rods after about the age of two years",
+    "The lens sends the light around the blind spot",
+    "The blind spots lie outside the part of the view that we see"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What you see is the brain's best account of the signals, and it does not report missing data.",
+    "options": [
+     "Right: the two spots lie at different places in the view, and with one eye the brain guesses from the surroundings.",
+     "No receptors ever grow there.",
+     "Light does fall there. Nothing is there to catch it.",
+     "They lie well within it, about 15° to the side."
+    ]
+   }
+  },
+  {
+   "id": "ips-seeing-light-14",
+   "unit": "sensation-perception",
+   "topic": "seeing-light",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements fit cones rather than rods? Select all that apply.",
+   "options": [
+    "They are the more numerous receptors in the retina",
+    "They let you tell a green pepper from a red one",
+    "They let you read fine print",
+    "They let you find your way by starlight"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Cones: color, clarity, center. Rods: dim light, side view.",
+    "options": [
+     "Rods outnumber cones by about twenty to one.",
+     "Right: color vision depends on cones.",
+     "Right: cones in the fovea give the finest detail.",
+     "Rods do that."
+    ]
+   }
+  },
+  {
+   "id": "ips-seeing-light-15",
+   "unit": "sensation-perception",
+   "topic": "seeing-light",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the fovea, a cone often has its own line toward the brain. Farther out, many rods share one line. What follows for the rods?",
+   "options": [
+    "Less detail and less sensitive to weak light",
+    "More detail, less sensitive",
+    "More sensitive, less detail",
+    "More detail and also more sensitive to weak light"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Adding signals together catches faint light. Keeping them apart keeps the detail.",
+    "options": [
+     "The pooling makes a faint light easier to catch.",
+     "That fits the cones of the fovea with their private lines.",
+     "Right: weak signals from many rods add up, but the brain cannot tell which rod was hit.",
+     "Pooling helps with faint light, but it costs detail."
+    ]
+   }
+  },
+  {
+   "id": "ips-seeing-light-16",
+   "unit": "sensation-perception",
+   "topic": "seeing-light",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a sunny snowfield, what do the pupils do, and why?",
+   "options": [
+    "They widen, to protect the rods",
+    "They narrow, to let in less light",
+    "They widen, to let in more light",
+    "They narrow, to bend the light more"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The pupil works like the opening of a camera.",
+    "options": [
+     "A wider pupil would let in more light, not less.",
+     "Right: the iris closes around the opening.",
+     "That happens in dim light, or when you are excited.",
+     "The pupil controls the amount of light. The cornea and lens bend it."
+    ]
+   }
+  },
+  {
+   "id": "ips-seeing-light-17",
+   "unit": "sensation-perception",
+   "topic": "seeing-light",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "After an accident, Ilse's eyes are healthy, but the optic nerve from her right eye is cut. What does she notice?",
+   "options": [
+    "She sees nothing with the right eye",
+    "She sees with the right eye, but without color",
+    "She loses the right half of the view of both eyes",
+    "She sees blurred images with the right eye, as if she were nearsighted"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Light in the eye is not yet sight. The signals have to arrive.",
+    "options": [
+     "Right: the retina works, but its signals no longer reach the brain.",
+     "Signals about light and dark travel in the same nerve.",
+     "That happens with damage behind the point where the two nerves meet and partly cross.",
+     "Blur comes from poor focus. Here no signal arrives."
+    ]
+   }
+  }
+ ]
+}
