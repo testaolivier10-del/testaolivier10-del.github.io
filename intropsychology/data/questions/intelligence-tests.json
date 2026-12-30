@@ -1,0 +1,615 @@
+{
+ "stimuli": {
+  "intelligence-tests-s1": {
+   "kind": "quantitative",
+   "title": "From score to rank",
+   "text": "An intelligence test has a mean of 100 and a standard deviation of 15. The table gives the percentile of some scores.",
+   "source": "Computed from the normal curve",
+   "table": {
+    "caption": "Scores, z scores and percentiles",
+    "cols": [
+     "Score",
+     "<i>z</i> score",
+     "Percentile"
+    ],
+    "rows": [
+     [
+      "79",
+      "-1.4",
+      "8"
+     ],
+     [
+      "91",
+      "-0.6",
+      "27"
+     ],
+     [
+      "100",
+      "0",
+      "50"
+     ],
+     [
+      "109",
+      "0.6",
+      "73"
+     ],
+     [
+      "121",
+      "?",
+      "92"
+     ]
+    ]
+   }
+  },
+  "intelligence-tests-s2": {
+   "kind": "quantitative",
+   "title": "A test for bakery staff",
+   "text": "A chain of bakeries buys a test called \"Customer Sense\". A psychologist checks it with 120 employees.",
+   "invented": true,
+   "table": {
+    "caption": "Results of four checks (invented data for practice)",
+    "cols": [
+     "Check",
+     "Result"
+    ],
+    "rows": [
+     [
+      "Same people, tested again after a month",
+      "<i>r</i> = 0.90"
+     ],
+     [
+      "Odd questions compared with even questions",
+      "<i>r</i> = 0.86"
+     ],
+     [
+      "Test score and customer ratings one year later",
+      "<i>r</i> = 0.05"
+     ],
+     [
+      "Experts read the questions",
+      "40 of 50 are about baking, 10 about customers"
+     ]
+    ]
+   }
+  },
+  "intelligence-tests-s3": {
+   "kind": "text",
+   "title": "Two adults, two reports",
+   "text": "",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Marek, 24</b>, scored 66 on an intelligence test. As a child he learned to speak late and had support throughout school. He works in a hotel laundry and takes the bus alone. He needs help each week with money, letters from offices and planning meals.</p><p><b>Yara, 41</b>, also scored 66. She came to the country a year ago and took the test in its language, which she is still learning. In her old home she ran a shop with six employees and kept its books. She manages her daily life by herself.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-intelligence-tests-1",
+   "unit": "thinking-language",
+   "topic": "intelligence-tests",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What was the purpose of the first modern intelligence test, by Binet and Simon in 1905?",
+   "options": [
+    "To find schoolchildren who needed extra help",
+    "To compare the peoples of the world",
+    "To find the genes for intelligence",
+    "To choose officers for the French army from among young soldiers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Binet warned that a child's score could change with good teaching.",
+    "options": [
+     "Right: the test was made for the schools of Paris. Binet did not think that it measured a fixed amount of ability.",
+     "Others misused tests in this way. It was not Binet's aim.",
+     "Such work began many decades later.",
+     "Army testing on a large scale came later, in the United States in 1917."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-tests-2",
+   "unit": "thinking-language",
+   "topic": "intelligence-tests",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the <i>z</i> score for a score of 121?",
+   "stimulus": "intelligence-tests-s1",
+   "why": {
+    "correct": "$z = (121 - 100)/15 = 21/15 = 1.4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "zscore",
+     "args": [
+      121,
+      100,
+      15
+     ]
+    },
+    "prob": false,
+    "unit": "",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "That is the distance in points. Divide it by the standard deviation, 15."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-tests-3",
+   "unit": "thinking-language",
+   "topic": "intelligence-tests",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of people score between 91 and 109?",
+   "stimulus": "intelligence-tests-s1",
+   "why": {
+    "correct": "73% score below 109 and 27% below 91. Between them lie $73 - 27 = 46\\%$ (45% if you use unrounded values)."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      73,
+      27
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "You subtracted the scores. Subtract the percentiles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-tests-4",
+   "unit": "thinking-language",
+   "topic": "intelligence-tests",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Lena has a score of 121. What is a correct way to say this?",
+   "stimulus": "intelligence-tests-s1",
+   "options": [
+    "She will score 121 again on each test of this kind",
+    "She answered 92% of the questions correctly",
+    "She has 21% more intelligence than the average person",
+    "She did better than about 92% of people her age"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Good reports give a range, for example \"between 115 and 127\", and not one number.",
+    "options": [
+     "Another day might bring 117 or 125. Each score has some error.",
+     "A percentile compares people. It is not the share of right answers.",
+     "A score is a place in a ranking. \"21% more\" has no meaning here.",
+     "Right: this is what the percentile says."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-tests-5",
+   "unit": "thinking-language",
+   "topic": "intelligence-tests",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the first row show?",
+   "stimulus": "intelligence-tests-s2",
+   "options": [
+    "Good split-half reliability",
+    "Good predictive validity",
+    "Poor content validity",
+    "Good test-retest reliability"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Reliable means consistent. It does not yet mean useful.",
+    "options": [
+     "That is the second row, where two halves of the test are compared.",
+     "That would need a link with a later result such as customer ratings.",
+     "Content is judged in the last row.",
+     "Right: people keep their place from one month to the next."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-tests-6",
+   "unit": "thinking-language",
+   "topic": "intelligence-tests",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the questions are about customers?",
+   "stimulus": "intelligence-tests-s2",
+   "why": {
+    "correct": "$10/50 = 0.20$, or 20%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      10,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        10,
+        40
+       ]
+      },
+      "why": "Divide by all 50 questions, not by the 40 about baking."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-tests-7",
+   "unit": "thinking-language",
+   "topic": "intelligence-tests",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Should the chain use the test to choose staff for the counter?",
+   "stimulus": "intelligence-tests-s2",
+   "options": [
+    "No, it is consistent but does not predict how staff treat customers",
+    "Yes, since a correlation of 0.90 is close to perfect",
+    "Yes, if each person takes it twice",
+    "No, since a test at work is against research ethics"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A test can be reliable without being valid. The reverse does not work: a score that jumps about cannot predict anything well.",
+    "options": [
+     "Right: 0.05 is close to no link. Predictive validity is missing.",
+     "That number shows consistency. A test can measure the wrong thing very consistently.",
+     "Testing twice makes the score steadier. It still does not predict the result.",
+     "Tests at work are allowed when they are fair and measure what the job needs."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-tests-8",
+   "unit": "thinking-language",
+   "topic": "intelligence-tests",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row put in doubt?",
+   "stimulus": "intelligence-tests-s2",
+   "options": [
+    "Split-half reliability",
+    "Content validity",
+    "Test-retest reliability",
+    "The number of employees, which should have been larger"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It probably measures knowledge of baking. So its construct validity is poor too.",
+    "options": [
+     "This is high as well: 0.86.",
+     "Right: a test of customer sense should cover customers, and most of its questions are about baking.",
+     "This is high.",
+     "120 people are enough to see a problem as large as this."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-tests-9",
+   "unit": "thinking-language",
+   "topic": "intelligence-tests",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For whom does the report fit an intellectual disability?",
+   "stimulus": "intelligence-tests-s3",
+   "options": [
+    "Yara",
+    "Neither, since Marek has a job and takes the bus",
+    "Both, since the scores are equal",
+    "Marek"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The amount of support that a person needs matters more today than the number.",
+    "options": [
+     "Her score is low, but her everyday skills are strong and always were.",
+     "Most people with an intellectual disability can learn many skills, and many have a job.",
+     "A score alone is not enough.",
+     "Right: low test score, limits in everyday skills, and both since childhood."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-tests-10",
+   "unit": "thinking-language",
+   "topic": "intelligence-tests",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best explanation for Yara's score?",
+   "stimulus": "intelligence-tests-s3",
+   "options": [
+    "She did not learn arithmetic as a child",
+    "She has lost her intelligence through moving",
+    "The test has no norm group, because hardly any test has one",
+    "The test measured her command of the language as well"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A fair test would be given in her first language, or without words.",
+    "options": [
+     "She kept the books of a shop.",
+     "Nothing in her daily life suggests a loss.",
+     "Standard tests have norm groups. The trouble is that Yara differs from them in language.",
+     "Right: that is not what it is meant to measure, so its construct validity is poor for her."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-tests-11",
+   "unit": "thinking-language",
+   "topic": "intelligence-tests",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does Marek's report describe money, letters and meals?",
+   "stimulus": "intelligence-tests-s3",
+   "options": [
+    "To judge adaptive functioning",
+    "To find out his mental age",
+    "To see whether he is reliable",
+    "To raise his test score"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is also the most useful part, since it shows where help is needed.",
+    "options": [
+     "Right: this is how well someone handles daily life compared with others of the same age and culture.",
+     "Mental age comes from test results, and it is hardly used for adults.",
+     "Reliability here is a property of tests, not of people.",
+     "The score stays as it is."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-tests-12",
+   "unit": "thinking-language",
+   "topic": "intelligence-tests",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "In 1916 scores were still worked out as mental age divided by age, times 100. What would a child of 5 with a mental age of 6 have scored?",
+   "why": {
+    "correct": "$6/5 \\times 100 = 120$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        6,
+        5
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          5,
+          6
+         ]
+        },
+        100
+       ]
+      },
+      "why": "You turned the fraction around. Mental age goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-tests-13",
+   "unit": "thinking-language",
+   "topic": "intelligence-tests",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are IQ scores no longer worked out from mental age?",
+   "options": [
+    "The formula gave 100 for each child",
+    "Mental age could not be measured in girls",
+    "Division leads to numbers that are too exact for psychology",
+    "Abilities do not keep rising with age as a child's do"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The name \"quotient\" has stayed, although nothing is divided by age any more.",
+    "options": [
+     "It gave 100 when mental age and age were equal.",
+     "It was measured in the same way.",
+     "Modern scores are worked out as well, from the normal curve.",
+     "Right: a \"mental age of 60\" for someone of 40 would mean nothing. Today people are compared with others of their age."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-tests-14",
+   "unit": "thinking-language",
+   "topic": "intelligence-tests",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A test publisher gives a memory test on Monday to 200 people and once more three weeks later. High scorers stay high (<i>r</i> = 0.91), but the average rises from 100 to 105. What is the best reading?",
+   "options": [
+    "Not reliable, since the scores changed",
+    "Proof that memory grows by 5% in three weeks",
+    "Reliable, with a small gain from practice",
+    "Not valid, since the average should stay at exactly 100"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why the same test should not be given twice within a short time.",
+    "options": [
+     "Reliability is about who scores high and low. The order hardly changed.",
+     "The people had seen the tasks before.",
+     "Right: people keep their order, and most of them do a little better because the tasks are familiar.",
+     "A retest gain says nothing about what the test measures."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-tests-15",
+   "unit": "thinking-language",
+   "topic": "intelligence-tests",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"Rita was not picked for the gifted class, so she cannot be highly able.\" In her school, teachers name the children who will be tested. What is the best objection?",
+   "options": [
+    "Intelligence tests are not reliable",
+    "High ability is found in just one child in a thousand",
+    "Gifted children do not need tests, since they are unhappy in any class",
+    "Teachers may overlook able children, so many are never tested"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Before you read a result, ask who had the chance to take the test.",
+    "options": [
+     "Good ones are quite reliable. The trouble comes before the test.",
+     "A cutoff of 130 is reached by about 2 in 100.",
+     "On average they are doing well, and the claim about Rita is the issue.",
+     "Right: when a district tests each child, more children from poor families and more who are learning English are found."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-tests-16",
+   "unit": "thinking-language",
+   "topic": "intelligence-tests",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are achievement tests? Select all that apply.",
+   "options": [
+    "A test that should show who will do well in pilot training",
+    "A driving test on the rules of the road",
+    "A questionnaire about which jobs you would enjoy",
+    "A final exam in chemistry"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "The border is not sharp, since past learning is one of the best predictors of later learning.",
+    "options": [
+     "It is meant to predict, so it is an aptitude test.",
+     "Right: it checks knowledge that you were supposed to learn.",
+     "This measures interests. It tests neither learning nor ability.",
+     "Right: it asks what you have learned in the course."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-tests-17",
+   "unit": "thinking-language",
+   "topic": "intelligence-tests",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the description.",
+   "why": {
+    "correct": "Tests need a new norm group every ten to twenty years, because typical scores change."
+   },
+   "specific": {
+    "frame": "Before a new test is sold, a large group like the later users takes it, all in the same way. This is ___. A score of 100 then means ___. If the test is about reasoning but uses rare words, its ___ is in danger.",
+    "slots": {
+     "a": {
+      "label": "Step",
+      "options": [
+       "standardization",
+       "random assignment"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "People are not sorted into groups for an experiment here."
+      }
+     },
+     "b": {
+      "label": "Meaning",
+      "options": [
+       "average for that age",
+       "100% correct"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The number shows a place among others, not a share of right answers."
+      }
+     },
+     "c": {
+      "label": "Problem",
+      "options": [
+       "construct validity",
+       "split-half reliability"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The halves may agree well even if both depend on rare words."
+      }
+     }
+    },
+    "model": "Standardization shows what is typical, so 100 is the average. Rare words make the test measure vocabulary."
+   }
+  }
+ ]
+}
