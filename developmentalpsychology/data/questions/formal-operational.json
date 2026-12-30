@@ -1,0 +1,649 @@
+{
+ "stimuli": {
+  "formal-operational-s1": {
+   "kind": "quantitative",
+   "title": "Which glider flies longest?",
+   "text": "A class drops paper gliders from a stairwell. Each kind is dropped many times. The table shows the average time in the air.",
+   "invented": true,
+   "table": {
+    "caption": "Average time in the air (invented data for practice)",
+    "cols": [
+     "Test",
+     "Wings",
+     "Paper clip",
+     "Paper",
+     "Seconds"
+    ],
+    "rows": [
+     [
+      "1",
+      "long",
+      "one",
+      "thin",
+      "3.0"
+     ],
+     [
+      "2",
+      "short",
+      "one",
+      "thin",
+      "2.0"
+     ],
+     [
+      "3",
+      "long",
+      "two",
+      "thin",
+      "2.4"
+     ],
+     [
+      "4",
+      "short",
+      "two",
+      "thick",
+      "1.4"
+     ]
+    ]
+   }
+  },
+  "formal-operational-s2": {
+   "kind": "quantitative",
+   "title": "Does it follow?",
+   "text": "Students of 10 and 15 years judge arguments. They are told to take the first two sentences as true, even if they sound odd.",
+   "invented": true,
+   "table": {
+    "caption": "Judging three arguments (invented data for practice)",
+    "cols": [
+     "Argument",
+     "Follows?",
+     "Correct at 10",
+     "Correct at 15"
+    ],
+    "rows": [
+     [
+      "All birds have wings. A robin is a bird. So a robin has wings.",
+      "yes",
+      "92%",
+      "97%"
+     ],
+     [
+      "All stones float. A brick is a stone. So a brick floats.",
+      "yes",
+      "35%",
+      "74%"
+     ],
+     [
+      "All roses are plants. Some plants fade fast. So some roses fade fast.",
+      "no",
+      "30%",
+      "46%"
+     ]
+    ]
+   }
+  },
+  "formal-operational-s3": {
+   "kind": "quantitative",
+   "title": "Who solves it?",
+   "text": "In an invented study 16-year-olds and adults get a task of testing one thing at a time. Some versions use a science setting, others a setting from their own trade or hobby.",
+   "invented": true,
+   "table": {
+    "caption": "Share who tested one thing at a time (invented data for practice)",
+    "cols": [
+     "Group",
+     "Science setting",
+     "Own field"
+    ],
+    "rows": [
+     [
+      "Students with science classes",
+      "64%",
+      "70%"
+     ],
+     [
+      "Students without science classes",
+      "38%",
+      "66%"
+     ],
+     [
+      "Adult fishers, few years of school",
+      "22%",
+      "71%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-formal-operational-1",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "formal-operational",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is new in formal operational thought?",
+   "options": [
+    "Knowing that amounts stay the same",
+    "Using symbols, as in pretend play",
+    "Working logically with mere possibilities",
+    "Sorting objects by two features at the same time without help from others"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Piaget put its beginning at about 11 or 12.",
+    "options": [
+     "This is conservation, from the stage before.",
+     "This begins at about 2 years.",
+     "Right: what could be, and not just what is.",
+     "This is typical of concrete operations."
+    ]
+   }
+  },
+  {
+   "id": "dvp-formal-operational-2",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "formal-operational",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which two tests show the effect of wing length?",
+   "stimulus": "formal-operational-s1",
+   "options": [
+    "Tests 1 and 2",
+    "Tests 1 and 4",
+    "Tests 3 and 4",
+    "Tests 2 and 3, since the wings are short in one of them and long in the other"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One thing changes, and the rest stays the same: isolation of variables.",
+    "options": [
+     "Right: clip and paper are the same in both.",
+     "Here the clip and the paper differ as well.",
+     "Here the paper differs too.",
+     "The number of clips differs too."
+    ]
+   }
+  },
+  {
+   "id": "dvp-formal-operational-3",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "formal-operational",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many seconds does a second paper clip shorten the flight of a glider with long wings and thin paper?",
+   "stimulus": "formal-operational-s1",
+   "why": {
+    "correct": "Tests 1 and 3 differ in the clip alone: $3.0 - 2.4 = 0.6$ seconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3.0,
+      2.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        3.0,
+        1.4
+       ]
+      },
+      "why": "Test 4 differs from test 1 in three ways. Use a test that differs in the clip alone."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        3.0,
+        2.0
+       ]
+      },
+      "why": "This is the effect of the wings."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-formal-operational-4",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "formal-operational",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Fenna, 9, says, \"Test 4 is worst, so thick paper is bad.\" Which test would a student who reasons formally add?",
+   "stimulus": "formal-operational-s1",
+   "options": [
+    "Long wings, one clip, thick paper",
+    "Test 4 once more",
+    "A glider with no clip, painted blue, from a much higher staircase, to see more",
+    "Short wings, two clips, thin paper"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "She has noticed something real. Her test cannot say what caused it.",
+    "options": [
+     "It differs from test 4 in two more ways.",
+     "It shows how steady the result is, not why it is low.",
+     "Several things would change at once.",
+     "Right: it differs from test 4 in the paper alone."
+    ]
+   }
+  },
+  {
+   "id": "dvp-formal-operational-5",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "formal-operational",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Wings can be long or short, clips one or two, paper thin or thick. How many different gliders are possible?",
+   "stimulus": "formal-operational-s1",
+   "why": {
+    "correct": "$2 \\times 2 \\times 2 = 2^3 = 8$ gliders."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      2,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        3
+       ]
+      },
+      "why": "Each choice doubles the number. Multiply, do not add."
+     },
+     {
+      "value": 4,
+      "why": "These are the ones that were tested. Four are missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-formal-operational-6",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "formal-operational",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points do the ages differ on the second argument?",
+   "stimulus": "formal-operational-s2",
+   "why": {
+    "correct": "$74 - 35 = 39$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      74,
+      35
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        97,
+        92
+       ]
+      },
+      "why": "This is the first argument."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        46,
+        30
+       ]
+      },
+      "why": "This is the third argument."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-formal-operational-7",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "formal-operational",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the first argument easy even for 10-year-olds?",
+   "stimulus": "formal-operational-s2",
+   "options": [
+    "It is shorter",
+    "Its conclusion is also true in life",
+    "They have learned it by heart",
+    "Children of ten can already set aside what they know about the world"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To see logic at work, use sentences that clash with what is known.",
+    "options": [
+     "The second is about as short.",
+     "Right: one can be right without using the logic.",
+     "Nothing suggests this.",
+     "Then the second argument would be just as easy."
+    ]
+   }
+  },
+  {
+   "id": "dvp-formal-operational-8",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "formal-operational",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "More than half of the 15-year-olds accept the third argument. What misleads them?",
+   "stimulus": "formal-operational-s2",
+   "options": [
+    "They do not know what a rose is",
+    "The first two sentences are false",
+    "They believe the conclusion",
+    "They have not yet reached the age at which a person can reason about plants"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The fading plants could be others. This is belief bias, and it does not vanish with age.",
+    "options": [
+     "They surely do.",
+     "They are true. The conclusion still does not follow.",
+     "Right: some roses do fade fast, so it feels right.",
+     "Plants are not the problem. Adults make this error too."
+    ]
+   }
+  },
+  {
+   "id": "dvp-formal-operational-9",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "formal-operational",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the last two rows show?",
+   "stimulus": "formal-operational-s3",
+   "options": [
+    "People reason better in what they know",
+    "Fishers are unable to reason formally",
+    "Schooling has no effect",
+    "The task about their own field was surely easier for each of the groups"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Piaget himself came to think that people show this stage first in their own field.",
+    "options": [
+     "Right: the same logic works in one setting and fails in another.",
+     "In their own field 71% do.",
+     "In the science setting it seems to matter.",
+     "For students with science classes the settings differ little."
+    ]
+   }
+  },
+  {
+   "id": "dvp-formal-operational-10",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "formal-operational",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A visitor concludes, \"Only 22% of the fishers have reached the last stage.\" What is wrong with this?",
+   "stimulus": "formal-operational-s3",
+   "options": [
+    "22% is not the right number",
+    "Fishers are too old for stages",
+    "Stages can be found in people who live in cities, and not in others",
+    "One test setting is taken for the whole ability"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A test in an unfamiliar setting measures the setting too. You know this from tests of intelligence.",
+    "options": [
+     "It is in the table.",
+     "Age is not the point.",
+     "Nothing in the theory says so.",
+     "Right: in another setting most of them succeed."
+    ]
+   }
+  },
+  {
+   "id": "dvp-formal-operational-11",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "formal-operational",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points does the own field raise the share among students <i>without</i> science classes?",
+   "stimulus": "formal-operational-s3",
+   "why": {
+    "correct": "$66 - 38 = 28$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      66,
+      38
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        70,
+        64
+       ]
+      },
+      "why": "This is the row of students with science classes."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        71,
+        22
+       ]
+      },
+      "why": "This is the row of the fishers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-formal-operational-12",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "formal-operational",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which remarks need abstract thinking or a mere possibility? Select all that apply.",
+   "options": [
+    "\"What if no one could own land?\"",
+    "\"I have more marbles than you\"",
+    "\"Is a law fair if it treats unequal people alike?\"",
+    "\"The tall glass holds as much as the wide one\""
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "It is one reason why teenagers argue about rules, faith and politics with new force.",
+    "options": [
+     "Correct: it leaves the real world behind.",
+     "It can be seen and counted.",
+     "Correct: fairness itself is the topic.",
+     "This is conservation of things at hand."
+    ]
+   }
+  },
+  {
+   "id": "dvp-formal-operational-13",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "formal-operational",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lamp does not work. Ayşe thinks, \"If it is the bulb, another bulb will work. If it is the socket, another lamp will not work here either.\" What is she doing?",
+   "options": [
+    "Trial and error",
+    "Hypothetical-deductive reasoning",
+    "Class inclusion",
+    "Animism, since she speaks of the lamp as if it had a will of its own"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "First the possible causes, then the predictions, then one test for each.",
+    "options": [
+     "She thinks before she tries.",
+     "Right: she lists causes and what each would predict.",
+     "No groups inside groups are compared.",
+     "She does not."
+    ]
+   }
+  },
+  {
+   "id": "dvp-formal-operational-14",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "formal-operational",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ondřej, 14, asks at dinner why there should be countries at all and finds fault with each answer. How should his parents take it?",
+   "options": [
+    "As a sign of a disorder",
+    "As a lack of respect that calls for punishment",
+    "As a new tool that he is trying out",
+    "As proof that he thinks as an adult in each field and needs no more guidance"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Take the question seriously, and ask back: \"What would happen the day after?\" This leads from ideals to consequences.",
+    "options": [
+     "Nothing points to one: he is curious and takes part.",
+     "It would teach him not to think aloud.",
+     "Right: questioning the given order is typical now.",
+     "New skill in argument is not experience."
+    ]
+   }
+  },
+  {
+   "id": "dvp-formal-operational-15",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "formal-operational",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Later studies found that many adults do not solve Piaget's tasks for this stage. What does that mean for the theory?",
+   "options": [
+    "The last stage is not reached by itself",
+    "Adults lose the ability with time",
+    "The theory of the earlier stages is false too",
+    "The tasks were given in the wrong order, so that nothing can be concluded from them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With a few hints or good teaching even many 10-year-olds learn to test one thing at a time.",
+    "options": [
+     "Right: schooling and practice matter a great deal.",
+     "The tasks are hard for many young adults as well.",
+     "This would need other evidence.",
+     "The order does not explain the finding."
+    ]
+   }
+  },
+  {
+   "id": "dvp-formal-operational-16",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "formal-operational",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How would a typical 8-year-old and a typical 15-year-old look for the one right order of four colored buttons that opens a box?",
+   "options": [
+    "Both make a list",
+    "The first asks for logic, the second for luck",
+    "The first finds it sooner, since younger children are not held back by any plan",
+    "The first tries at random, the second makes a plan"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With four buttons there are 24 orders. A plan, such as fixing the first button, makes sure that none is missed.",
+    "options": [
+     "Few 8-year-olds do so without help.",
+     "It is rather the other way around.",
+     "Without a plan one repeats orders and leaves some out.",
+     "Right: the list keeps track of what is left."
+    ]
+   }
+  },
+  {
+   "id": "dvp-formal-operational-17",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "formal-operational",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do most researchers today say about thinking in the teenage years? Select all that apply.",
+   "options": [
+    "It improves a lot, and gradually",
+    "It works at the same level in each subject",
+    "It is complete at 12",
+    "It does not change after childhood"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Working memory, speed, knowledge and control all feed into it.",
+    "options": [
+     "Correct: there is no single jump at 11.",
+     "It depends on knowledge and practice.",
+     "It goes on improving into adulthood.",
+     "Tests of logic and planning show clear gains."
+    ]
+   }
+  }
+ ]
+}
