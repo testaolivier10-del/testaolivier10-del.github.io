@@ -1,0 +1,699 @@
+{
+ "stimuli": {
+  "carbohydrate-intake-s1": {
+   "kind": "quantitative",
+   "title": "Three flours",
+   "text": "Rounded values for 100 g of wheat flour.",
+   "source": "Rounded from USDA FoodData Central",
+   "table": {
+    "caption": "Four nutrients in three flours",
+    "cols": [
+     "Nutrient",
+     "Whole wheat",
+     "Refined, not enriched",
+     "Refined, enriched"
+    ],
+    "rows": [
+     [
+      "Fiber (g)",
+      "11",
+      "2.7",
+      "2.7"
+     ],
+     [
+      "Magnesium (mg)",
+      "137",
+      "22",
+      "22"
+     ],
+     [
+      "Iron (mg)",
+      "3.6",
+      "1.2",
+      "4.6"
+     ],
+     [
+      "Folate, all forms (mcg)",
+      "44",
+      "26",
+      "183"
+     ]
+    ]
+   }
+  },
+  "carbohydrate-intake-s2": {
+   "kind": "quantitative",
+   "title": "Sugar in the United States",
+   "text": "Average intake of added sugars in 2017 and 2018, in teaspoons a day. One teaspoon is about 4 g.",
+   "source": "CDC, Get the Facts: Added Sugars (page of December 2026, survey data of 2017 to 2018)",
+   "table": {
+    "caption": "Added sugars",
+    "cols": [
+     "Group",
+     "Teaspoons a day"
+    ],
+    "rows": [
+     [
+      "Men, 20 and older",
+      "19"
+     ],
+     [
+      "Women, 20 and older",
+      "15"
+     ],
+     [
+      "Boys, 2 to 19",
+      "18"
+     ],
+     [
+      "Girls, 2 to 19",
+      "15"
+     ]
+    ]
+   }
+  },
+  "carbohydrate-intake-s3": {
+   "kind": "quantitative",
+   "title": "The same candy, two ways",
+   "text": "Volunteers eat 40 g of hard candy a day, brush their teeth as usual and wear a small sensor on a tooth. Tooth mineral starts to dissolve below a pH of about 5.5.",
+   "invented": true,
+   "table": {
+    "caption": "Acid on the tooth (invented data for practice)",
+    "cols": [
+     "Pattern",
+     "Times a day",
+     "Minutes below pH 5.5 each time"
+    ],
+    "rows": [
+     [
+      "All with lunch",
+      "1",
+      "35"
+     ],
+     [
+      "One piece at a time",
+      "8",
+      "25"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-carbohydrate-intake-1",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-intake",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is lost when wheat is refined into white flour?",
+   "options": [
+    "The starch and the protein",
+    "The sugar, so that the flour keeps longer",
+    "The bran and the germ",
+    "The outer husk, which nobody eats"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What is left is the endosperm, which is mostly starch.",
+    "options": [
+     "Most of both stay in the endosperm.",
+     "Wheat has very little sugar.",
+     "Right: with them go most of the fiber, magnesium, vitamin E and some B vitamins.",
+     "The husk is removed from whole grain too."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-intake-2",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-intake",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the magnesium is lost when whole wheat becomes refined flour?",
+   "stimulus": "carbohydrate-intake-s1",
+   "why": {
+    "correct": "$\\frac{137 - 22}{137} \\times 100 = 84\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        137,
+        22
+       ]
+      },
+      137
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        22,
+        137
+       ]
+      },
+      "why": "That is the share that stays."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-intake-3",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-intake",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about enrichment fits the table?",
+   "stimulus": "carbohydrate-intake-s1",
+   "options": [
+    "It brings back whatever was lost",
+    "It adds more iron than was there",
+    "It turns refined flour into whole grain",
+    "It changes nothing that can be measured"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "US enrichment covers iron, thiamin, riboflavin, niacin and folic acid.",
+    "options": [
+     "Fiber and magnesium stay low.",
+     "Right: 4.6 mg against 3.6 mg in whole wheat.",
+     "The bran and the germ are still missing.",
+     "Iron and folate rise a lot."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-intake-4",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-intake",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Since 1998 the US has required folic acid in enriched flour, to prevent certain birth defects. What does the table add to the picture?",
+   "stimulus": "carbohydrate-intake-s1",
+   "options": [
+    "Whole wheat flour has far less folate than enriched flour",
+    "Refined flour that is not enriched is the best source",
+    "Whole wheat loses its folate in milling",
+    "Fiber and folate rise and fall together in flour"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So \"whole grain is better\" is true for most nutrients in this table and not for each one.",
+    "options": [
+     "Right: 44 against 183 mcg. Whole grain flour is usually not enriched.",
+     "It has the least, 26 mcg.",
+     "It is refined flour that loses it.",
+     "Enriched flour is high in folate and low in fiber."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-intake-5",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-intake",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many kcal a day did men get from added sugars on average?",
+   "stimulus": "carbohydrate-intake-s2",
+   "why": {
+    "correct": "$19 \\times 4 = 76$ g, and $76 \\times 4 = 304$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      19,
+      4,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        19,
+        4
+       ]
+      },
+      "why": "That is in grams. Multiply by 4 kcal per gram."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-intake-6",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-intake",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If women ate 1,800 kcal a day on average, what percent of energy came from added sugars?",
+   "stimulus": "carbohydrate-intake-s2",
+   "why": {
+    "correct": "$15 \\times 4 = 60$ g, which is 240 kcal. $\\frac{240}{1800} \\times 100 = 13\\%$. The guidelines of 2020 to 2025 asked for less than 10%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctKcal",
+     "args": [
+      60,
+      4,
+      1800
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        60,
+        1800
+       ]
+      },
+      "why": "Turn grams into kcal first."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        15,
+        1800
+       ]
+      },
+      "why": "Those are teaspoons. Turn them into grams and then into kcal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-intake-7",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-intake",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What can this table not tell you?",
+   "stimulus": "carbohydrate-intake-s2",
+   "options": [
+    "Which of the four groups had the highest average",
+    "That boys had more than girls on average",
+    "That the averages differ by a few teaspoons",
+    "How many people eat very little added sugar"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Leading sources were sweet drinks, desserts and sweet snacks, according to the same page.",
+    "options": [
+     "Men, with 19.",
+     "18 against 15.",
+     "They run from 15 to 19.",
+     "Right: an average hides the spread."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-intake-8",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-intake",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "For how many minutes a day is the tooth below pH 5.5 with one piece at a time?",
+   "stimulus": "carbohydrate-intake-s3",
+   "why": {
+    "correct": "$8 \\times 25 = 200$ minutes, more than 3 hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8,
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        8,
+        25
+       ]
+      },
+      "why": "Multiply the number of times by the minutes."
+     },
+     {
+      "value": 25,
+      "why": "That is for one piece. There are eight."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-intake-9",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-intake",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these data suggest about tooth decay?",
+   "stimulus": "carbohydrate-intake-s3",
+   "options": [
+    "The grams of sugar are the one thing that matters",
+    "How often sugar comes counts as well as how much",
+    "Candy with lunch is harmless to teeth",
+    "Brushing makes the pattern unimportant"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Saliva needs time to wash acid away and to put mineral back.",
+    "options": [
+     "The grams were equal, and the acid time was not.",
+     "Right: 200 minutes against 35 for the same 40 g.",
+     "It still brings 35 minutes of acid.",
+     "Both patterns had the same brushing."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-intake-10",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-intake",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fluoride toothpaste lowers decay without changing the sugar. Which step does fluoride mainly act on?",
+   "stimulus": "carbohydrate-intake-s3",
+   "options": [
+    "It keeps sugar from dissolving in saliva",
+    "It lowers the blood glucose that feeds the tooth",
+    "It makes the tooth surface harder to dissolve",
+    "It clears the bacteria from the mouth for good"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sugar, bacteria, time and the tooth itself all have a part. Changing any one of them helps.",
+    "options": [
+     "Sugar dissolves as before.",
+     "Decay starts from the outside of the tooth.",
+     "Right: it also helps mineral to return.",
+     "Bacteria grow back within hours."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-intake-11",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-intake",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Whole or free?",
+   "why": {
+    "correct": "Two systems, two lines. Say which one you use."
+   },
+   "specific": {
+    "frame": "The sugar in a whole orange is ___. The sugar in orange juice counts as ___ by the World Health Organization. On a US label, the sugar of plain 100% juice is ___.",
+    "slots": {
+     "a": {
+      "label": "Whole orange",
+      "options": [
+       "not a free sugar",
+       "a free sugar"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sugar inside the cells of a whole fruit is not counted as free."
+      }
+     },
+     "b": {
+      "label": "Juice, WHO",
+      "options": [
+       "free sugars",
+       "fiber"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Juice has hardly any fiber left."
+      }
+     },
+     "c": {
+      "label": "Juice, US label",
+      "options": [
+       "not an added sugar",
+       "an added sugar"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nothing was added to plain 100% juice, so the label counts it as total sugar."
+      }
+     }
+    },
+    "model": "The sugar in a whole orange is not a free sugar. The sugar in orange juice counts as free sugars by the World Health Organization. On a US label, the sugar of plain 100% juice is not an added sugar."
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-intake-12",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-intake",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which ingredient list belongs to a bread that is mostly whole grain?",
+   "options": [
+    "Enriched wheat flour, water, wheat bran, molasses",
+    "Wheat flour, water, seven grains, honey",
+    "Unbleached flour, water, sunflower seeds, oats",
+    "Whole wheat flour, water, yeast, salt"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Multigrain\", \"stone ground\" and a brown color prove nothing. Look for the word \"whole\" at the start of the list.",
+    "options": [
+     "Enriched flour is refined. Bran and molasses add color.",
+     "\"Wheat flour\" alone means refined flour.",
+     "Unbleached flour is refined as well.",
+     "Right: the first ingredient by weight is whole."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-intake-13",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-intake",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 20 oz bottle of soda has 65 g of added sugars. What percent of the Daily Value of 50 g is that?",
+   "why": {
+    "correct": "$\\frac{65}{50} \\times 100 = 130\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dailyValue",
+     "args": [
+      65,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        50,
+        65
+       ]
+      },
+      "why": "Upside down: divide the soda by the Daily Value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-intake-14",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-intake",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cereal label shows 31 g of total carbohydrate, 3 g of fiber and 11 g of total sugars, which include 9 g of added sugars. How many grams of the carbohydrate are neither fiber nor sugar?",
+   "why": {
+    "correct": "$31 - 3 - 11 = 17$ g, which is starch."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      31,
+      {
+       "fn": "add",
+       "args": [
+        3,
+        11
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        31,
+        {
+         "fn": "add",
+         "args": [
+          3,
+          11,
+          9
+         ]
+        }
+       ]
+      },
+      "why": "Added sugars are already inside the total sugars. Do not take them off twice."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        31,
+        11
+       ]
+      },
+      "why": "Take off the fiber as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-intake-15",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-intake",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A school kitchen replaces white rice with the same amount of brown rice. Which change is smallest?",
+   "options": [
+    "The fiber in the meal",
+    "The energy in the meal",
+    "The magnesium in the meal",
+    "The time needed for cooking"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The gain from whole grain is in what comes along with the starch.",
+    "options": [
+     "Brown rice has several times as much.",
+     "Right: the two are close, since both are mostly starch.",
+     "Much of it sits in the bran and the germ.",
+     "Brown rice takes about twice as long."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-intake-16",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-intake",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do studies look at sugary drinks separately from other sugar? Select all that apply.",
+   "options": [
+    "They fill people up less than solid food does",
+    "Their sugar is absorbed as fat",
+    "They have more kcal per gram of sugar",
+    "They are a leading source of added sugars"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Trials that swapped sugary drinks for drinks without sugar found less weight gain in children and adolescents.",
+    "options": [
+     "Right: people often do not eat less later to make up for it.",
+     "Not right: it is absorbed as glucose and fructose.",
+     "Not right: about 4, like other sugar.",
+     "Right: so a change there makes a large difference."
+    ]
+   }
+  },
+  {
+   "id": "ntr-carbohydrate-intake-17",
+   "unit": "carbohydrates",
+   "topic": "carbohydrate-intake",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about whole grains are supported? Select all that apply.",
+   "options": [
+    "They are free of starch",
+    "People who eat more of them have less heart disease in cohort studies",
+    "They have half the kcal of refined grains",
+    "Each whole grain food is low in added sugars"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "\"Whole grain\" describes the grain. The rest of the recipe is on the label.",
+    "options": [
+     "Not right: they are mostly starch, like refined grains.",
+     "Right: and trials show small gains in cholesterol and weight.",
+     "Not right: the energy per gram of flour is close.",
+     "Not right: many cereals and bars combine the two."
+    ]
+   }
+  }
+ ]
+}
