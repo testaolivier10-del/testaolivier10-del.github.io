@@ -1,0 +1,579 @@
+{
+ "stimuli": {
+  "attribution-s1": {
+   "kind": "text",
+   "title": "The late sofa",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>A sofa arrives four hours late. The customer tells a neighbor, \"These drivers are lazy people. They sit in a café and laugh at us.\"</p><p>The driver tells his partner, \"The bridge was closed, the address was wrong, and the elevator was broken.\"</p><p>A week later the driver waits two hours for a plumber. \"Unreliable man,\" he says. The plumber has just spent the morning in a flooded basement.</p>"
+  },
+  "attribution-s2": {
+   "kind": "quantitative",
+   "title": "Who complains about the software?",
+   "text": "A company has a new scheduling program. Three workers complain about it. To find out why, a manager collects three facts about each.",
+   "invented": true,
+   "table": {
+    "caption": "Three complaints (invented data for practice)",
+    "cols": [
+     "Worker",
+     "Coworkers who also complain",
+     "Does the worker complain about other programs?",
+     "Does the worker complain about this one each week?"
+    ],
+    "rows": [
+     [
+      "Ilse",
+      "9 of 10",
+      "No",
+      "Yes"
+     ],
+     [
+      "Omar",
+      "1 of 10",
+      "Yes, about 5 of 5",
+      "Yes"
+     ],
+     [
+      "Petra",
+      "1 of 10",
+      "No",
+      "No, just once, on a Monday with a power cut"
+     ]
+    ]
+   }
+  },
+  "attribution-s3": {
+   "kind": "quantitative",
+   "title": "Why did I get this grade?",
+   "text": "After a statistics exam, 90 students who did well and 60 who did poorly name the main reason for their result.",
+   "invented": true,
+   "table": {
+    "caption": "Reasons for an exam result (invented data for practice)",
+    "cols": [
+     "Result",
+     "Students",
+     "My ability or effort",
+     "The exam, the teacher or luck"
+    ],
+    "rows": [
+     [
+      "Did well",
+      "90",
+      "72",
+      "18"
+     ],
+     [
+      "Did poorly",
+      "60",
+      "15",
+      "45"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-attribution-1",
+   "unit": "social-psychology",
+   "topic": "attribution",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What kind of explanation does the driver give for his own delay?",
+   "stimulus": "attribution-s1",
+   "options": [
+    "One that blames his whole profession",
+    "A dispositional one",
+    "A situational one",
+    "One based on a just world"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Situational means: other people in the same place would have been late too.",
+    "options": [
+     "He says nothing about drivers in general.",
+     "That would name a quality of his, such as being slow.",
+     "Right: bridge, address, elevator. These lie outside of him.",
+     "He does not say that anyone deserved the delay."
+    ]
+   }
+  },
+  {
+   "id": "ips-attribution-2",
+   "unit": "social-psychology",
+   "topic": "attribution",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which error does the customer probably make?",
+   "stimulus": "attribution-s1",
+   "options": [
+    "A self-fulfilling prophecy",
+    "The base rate error",
+    "The self-serving bias",
+    "The fundamental attribution error"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The customer sees a late sofa. The closed bridge is out of view.",
+    "options": [
+     "Expecting the delay did not cause it.",
+     "No numbers about how common something is are ignored here.",
+     "That concerns our own success and failure.",
+     "Right: character is blamed, and possible circumstances are not even considered."
+    ]
+   }
+  },
+  {
+   "id": "ips-attribution-3",
+   "unit": "social-psychology",
+   "topic": "attribution",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the scene with the plumber add?",
+   "stimulus": "attribution-s1",
+   "options": [
+    "Plumbers are less reliable than drivers",
+    "Waiting makes people more careful in their judgments of others",
+    "The driver makes the same error when he is the one who waits",
+    "The driver was in fact sitting in a café"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Knowing about the error does not make us immune to it.",
+    "options": [
+     "One morning in a flooded basement says nothing of the kind.",
+     "He judges at once.",
+     "Right: he knows about hidden trouble from his own work and still does not think of it.",
+     "Nothing in the text supports this."
+    ]
+   }
+  },
+  {
+   "id": "ips-attribution-4",
+   "unit": "social-psychology",
+   "topic": "attribution",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How could the customer’s claim be tested fairly?",
+   "stimulus": "attribution-s1",
+   "options": [
+    "Ask ten other customers who are angry about a late delivery",
+    "Count how often this one driver is late",
+    "Compare the driver’s delays with those of other drivers on the same routes",
+    "Ask the driver whether he is lazy"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Same situation, other people: this comparison separates the two causes.",
+    "options": [
+     "They have seen the same small part of the story.",
+     "Without a comparison we cannot tell person from situation.",
+     "Right: if others are late there too, the route is the likely cause.",
+     "He has a reason to say no."
+    ]
+   }
+  },
+  {
+   "id": "ips-attribution-5",
+   "unit": "social-psychology",
+   "topic": "attribution",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the best explanation for Ilse’s complaint?",
+   "stimulus": "attribution-s2",
+   "options": [
+    "The program is bad",
+    "Ilse likes to complain",
+    "Ilse had a bad day",
+    "Ilse and the program do not fit, while others get along with it well"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "High agreement with others and a reaction to just this one thing point to the thing.",
+    "options": [
+     "Right: nearly everyone complains, and she complains about nothing else.",
+     "She has no complaints about other programs.",
+     "She complains each week.",
+     "Nine of ten coworkers do not get along with it either."
+    ]
+   }
+  },
+  {
+   "id": "ips-attribution-6",
+   "unit": "social-psychology",
+   "topic": "attribution",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which facts point to Omar himself as the cause?",
+   "stimulus": "attribution-s2",
+   "options": [
+    "Others are content, and he complains about every program",
+    "He is a man, and the two others are women",
+    "One coworker agrees with him",
+    "He complains each week"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Harold Kelley called these three facts consensus, distinctiveness and consistency.",
+    "options": [
+     "Right: the reaction follows him and not the program.",
+     "Nothing in the table suggests that this matters.",
+     "One of ten is little support for a bad program.",
+     "This is needed, but it holds for Ilse too."
+    ]
+   }
+  },
+  {
+   "id": "ips-attribution-7",
+   "unit": "social-psychology",
+   "topic": "attribution",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What should the manager do about Petra’s complaint?",
+   "stimulus": "attribution-s2",
+   "options": [
+    "Buy a new program",
+    "Wait and see, since a passing event is the likely cause",
+    "Ask her coworkers to stop complaining",
+    "Send her to a course on positive thinking and staying calm"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When a reaction is not consistent over time, look for something special about that day.",
+    "options": [
+     "For Ilse’s reason, perhaps, but not for Petra’s.",
+     "Right: one complaint on the day of the power cut.",
+     "Nine of ten did not complain.",
+     "One complaint does not show a trait."
+    ]
+   }
+  },
+  {
+   "id": "ips-attribution-8",
+   "unit": "social-psychology",
+   "topic": "attribution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the students who did poorly named the exam, the teacher or luck?",
+   "stimulus": "attribution-s3",
+   "why": {
+    "correct": "$45/60 = 0.75$, so 75%. Among those who did well it was 20%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      45,
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "unit": "%",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        18,
+        90
+       ]
+      },
+      "why": "That is the share among the students who did well."
+     },
+     {
+      "value": 45,
+      "why": "That is the number of students. Divide it by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-attribution-9",
+   "unit": "social-psychology",
+   "topic": "attribution",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is this pattern called?",
+   "stimulus": "attribution-s3",
+   "options": [
+    "The self-serving bias",
+    "The fundamental attribution error",
+    "The spotlight effect",
+    "The just-world belief"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It protects self-esteem. It also hides what could be done better next time.",
+    "options": [
+     "Right: credit for success, and excuses for failure.",
+     "That concerns how we explain what others do.",
+     "That is about how much others notice us.",
+     "That would lead to \"I got what I deserved\" in both rows."
+    ]
+   }
+  },
+  {
+   "id": "ips-attribution-10",
+   "unit": "social-psychology",
+   "topic": "attribution",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Could the students be right, with no bias at all?",
+   "stimulus": "attribution-s3",
+   "options": [
+    "Yes, since students know best why they did what they did",
+    "Partly: effort may truly explain more of the good results",
+    "No, since exams are fair",
+    "No, since 150 students is too small a sample"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A stronger study gives random feedback: told by chance that they did well or poorly, people still take the credit and refuse the blame.",
+    "options": [
+     "People are often wrong about the causes of what they do.",
+     "Right: without a measure of effort, we cannot separate bias from fact.",
+     "That is an assumption. The table does not show it.",
+     "The size is fine. The missing measure is the trouble."
+    ]
+   }
+  },
+  {
+   "id": "ips-attribution-11",
+   "unit": "social-psychology",
+   "topic": "attribution",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a dispositional attribution?",
+   "options": [
+    "An explanation by a person’s character or ability",
+    "An explanation by the circumstances",
+    "An attitude toward a person that somebody has had for years",
+    "A guess about the future"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Disposition is an old word for a lasting tendency.",
+    "options": [
+     "Right: \"She helped because she is kind.\"",
+     "That is a situational attribution.",
+     "An attitude is a judgment of good or bad, not an explanation.",
+     "Attributions explain what has happened."
+    ]
+   }
+  },
+  {
+   "id": "ips-attribution-12",
+   "unit": "social-psychology",
+   "topic": "attribution",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Students read an essay that praises a politician. They are told that a coach had <i>ordered</i> the writer to take this side. Still, they think that the writer likes the politician. What does this show?",
+   "options": [
+    "Behavior sways our view of a person even when the situation explains it",
+    "Writers believe whatever they are ordered to write",
+    "The students had not understood the instructions they were given",
+    "Politicians are popular"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Edward Jones and Victor Harris reported a result like this in 1967. The effect has been found many times since.",
+    "options": [
+     "Right: the order explains the essay, and people hardly correct for it.",
+     "The study measured the readers and not the writer.",
+     "In studies of this kind people recall the order and still judge.",
+     "One essay on demand says nothing about this."
+    ]
+   }
+  },
+  {
+   "id": "ips-attribution-13",
+   "unit": "social-psychology",
+   "topic": "attribution",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On average, how do explanations differ between the United States and East Asian countries?",
+   "options": [
+    "East Asian samples mention the situation more",
+    "American samples explain more by fate",
+    "The two do not differ, since the error is inborn",
+    "East Asian samples deny that people have traits"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A culture that sees the self as tied to others also sees more of the setting.",
+    "options": [
+     "Right: people there also use traits, and they give the context more weight.",
+     "They explain more by character.",
+     "The amount of the error differs across samples.",
+     "They use traits as well."
+    ]
+   }
+  },
+  {
+   "id": "ips-attribution-14",
+   "unit": "social-psychology",
+   "topic": "attribution",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"She was robbed? Well, why was she out so late?\" Which idea explains this reaction best?",
+   "options": [
+    "Regression toward the mean",
+    "The self-serving bias",
+    "A self-fulfilling prophecy",
+    "Belief in a just world"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The thought is comforting and unfair. The robber did it.",
+    "options": [
+     "No repeated measures are involved.",
+     "The speaker is not explaining a success or failure of his own.",
+     "His view did not bring the robbery about.",
+     "Right: if victims have made a mistake, then the speaker feels safe."
+    ]
+   }
+  },
+  {
+   "id": "ips-attribution-15",
+   "unit": "social-psychology",
+   "topic": "attribution",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Teachers’ expectations decide how clever children become.\" What does the evidence support?",
+   "options": [
+    "Expectations work through the thoughts of the teacher alone",
+    "Expectations have no effect in any classroom that was studied",
+    "Expectations matter more than teaching, home and earlier learning",
+    "Expectations have an effect, and it is mostly small"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A prediction can come true because it was well founded and not because it was made.",
+    "options": [
+     "They work through behavior: time, tips, warmth.",
+     "Small effects have been found many times.",
+     "No study shows an effect of this size.",
+     "Right: most of the link comes from teachers who judge their pupils correctly."
+    ]
+   }
+  },
+  {
+   "id": "ips-attribution-16",
+   "unit": "social-psychology",
+   "topic": "attribution",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are self-fulfilling prophecies? Select all that apply.",
+   "options": [
+    "You expect a new colleague to be cold, greet her coolly, and she stays away",
+    "You expect your team to win and it wins without you",
+    "You expect to fail, study hard out of fear, and pass",
+    "You expect rain, and it rains"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Three links are needed: an expectation, an act that follows from it, and a result that the act has caused.",
+    "options": [
+     "Right: your behavior brought about what you expected.",
+     "You did nothing that could have changed the result.",
+     "The expectation did not come true.",
+     "Clouds do not react to your expectation."
+    ]
+   }
+  },
+  {
+   "id": "ips-attribution-17",
+   "unit": "social-psychology",
+   "topic": "attribution",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences about Kofi, who does not say hello in the hallway.",
+   "why": {
+    "correct": "A question to ask: when would I do the same?"
+   },
+   "specific": {
+    "frame": "\"Kofi is arrogant\" is a {a} attribution. \"Kofi is on his way to the dentist\" is a {b} attribution. To avoid the common error, first look for {c}.",
+    "slots": {
+     "a": {
+      "label": "\"Arrogant\"",
+      "options": [
+       "dispositional",
+       "situational",
+       "self-serving"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Being arrogant is a quality of the person.",
+       "2": "You are not explaining your own success or failure."
+      }
+     },
+     "b": {
+      "label": "\"On his way to the dentist\"",
+      "options": [
+       "situational",
+       "dispositional",
+       "just-world"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The dentist is a circumstance and not a trait.",
+       "2": "Nobody claims that he deserves the dentist."
+      }
+     },
+     "c": {
+      "label": "What to look for first",
+      "options": [
+       "causes in the situation",
+       "causes in his childhood",
+       "someone who agrees with you"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You cannot see these, and they are still about the person.",
+       "2": "A second person may share your error."
+      }
+     }
+    },
+    "model": "\"Arrogant\" is a dispositional attribution and the dentist is a situational one. Look first for causes in the situation."
+   }
+  }
+ ]
+}
