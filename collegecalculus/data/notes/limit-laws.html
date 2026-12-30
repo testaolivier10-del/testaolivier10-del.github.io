@@ -1,0 +1,55 @@
+<p>Reading limits from tables is slow and never quite certain. This topic gives you rules that turn most limits into plain arithmetic. It also shows where the rules stop, which is where the interesting limits begin.</p>
+
+<h2>The idea behind the laws</h2>
+<p>Suppose that near $x = 2$, $f(x)$ is close to 2 and $g(x)$ is close to 5. What is $f(x) + g(x)$ close to? To 7, of course. And the product is close to 10. That is all the <b>limit laws</b> say, for each operation.</p>
+<figure id="fig-sum" data-fig="limit-laws-sum"><figcaption>Heights add, so the limits add.</figcaption></figure>
+<p>Let $\lim_{x \to a} f(x) = L$ and $\lim_{x \to a} g(x) = M$. Both have to exist. Then:</p>
+<table class="compare">
+<thead><tr><th>Law</th><th>Limit as $x \to a$</th><th>Condition</th></tr></thead>
+<tbody>
+<tr><th>Sum and difference</th><td>$f(x) \pm g(x) \to L \pm M$</td><td></td></tr>
+<tr><th>Constant factor</th><td>$c\,f(x) \to cL$</td><td></td></tr>
+<tr><th>Product</th><td>$f(x)\,g(x) \to LM$</td><td></td></tr>
+<tr><th>Quotient</th><td>$\frac{f(x)}{g(x)} \to \frac{L}{M}$</td><td>$M \ne 0$</td></tr>
+<tr><th>Power</th><td>$[f(x)]^n \to L^n$</td><td>$n$ a positive whole number</td></tr>
+<tr><th>Root</th><td>$\sqrt[n]{f(x)} \to \sqrt[n]{L}$</td><td>$L \gt 0$ if $n$ is even</td></tr>
+</tbody>
+</table>
+<p>The same laws hold for one-sided limits. They are not magic, and you can test any of them on a table. Near $x = 2$, take $f(x) = x^2$ and $g(x) = 5x$. At 2.01 the outputs are 4.0401 and 10.05, and the product is about 40.6. At 2.001 the product is about 40.06. It heads for $4 \cdot 10 = 40$, just as the product law says.</p>
+
+<h2>From laws to direct substitution</h2>
+<p>Two limits are clear at once: $\lim_{x \to a} c = c$ and $\lim_{x \to a} x = a$. Now build.</p>
+<div class="worked">
+<p><b>Worked problem: every step named, once.</b> Find $\lim_{x \to 3} \frac{2x^2 - x}{x + 7}$.</p>
+<p><b>1. Bottom:</b> by the sum law $x + 7 \to 3 + 7 = 10$. This is not 0, so the quotient law may be used.</p>
+<p><b>2. Top:</b> by the power, constant factor and difference laws $2x^2 - x \to 2 \cdot 9 - 3 = 15$.</p>
+<p><b>3. Quotient law:</b> the limit is $\frac{15}{10} = 1.5$.</p>
+</div>
+<p>In the end we just put 3 into the formula. That always works for polynomials, because they are made of sums and products. It works for rational functions where the bottom is not 0. It also works for roots, trig functions, exponentials and logarithms at points inside their domains. This is called <b>direct substitution</b>. From now on you may do it in one line, but check the bottom first.</p>
+<p>For a function inside a function, work from the inside out. In $\lim_{x \to 0} \cos(\pi e^x)$ the inside goes to $\pi$, so the limit is $\cos\pi = -1$. This is safe because the cosine is well behaved at $\pi$: inputs close to $\pi$ give outputs close to $\cos\pi$.</p>
+
+<h2>Three outcomes of substituting</h2>
+<ol>
+<li><b>You get a number.</b> Done. That includes $\frac{0}{5} = 0$.</li>
+<li><b>You get a nonzero number over 0,</b> such as $\frac{4}{0}$. The outputs are huge near $a$, so the limit is not a number. A later topic of this chapter looks at that case.</li>
+<li><b>You get $\frac{0}{0}$.</b> This tells you nothing yet. The limit may be any number, or may not exist. The next topic is about this case.</li>
+</ol>
+
+<h2>The condition is not decoration</h2>
+<p>Each law begins with "if both limits exist". When they do not, the law keeps silent. It does not say that the limit of the sum fails.</p>
+<figure id="fig-jumps" data-fig="limit-laws-two-graphs"><figcaption>At 2, $f$ jumps from 1 up to 3 and $g$ from 3 down to 1.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: two jumps that cancel.</b> Find $\lim_{x \to 2} [f(x) + g(x)]$ for the graphs above.</p>
+<p><b>1. The law does not apply:</b> neither function has a limit at 2.</p>
+<p><b>2. One side at a time, the laws do apply.</b> Left: $1 + 3 = 4$. Right: $3 + 1 = 4$.</p>
+<p><b>3. Compare:</b> both sides give 4, so the limit is 4.</p>
+</div>
+<p>You can also use the laws backward. If $f + g$ and $f$ both have limits, then so does $g$, because $g = (f + g) - f$.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Substituting without a look at the bottom.</b> $\frac{x + 5}{x - 5}$ at 5 is not "0".</li>
+<li><b>Writing $\frac{0}{0} = 1$ or $\frac{0}{0} = 0$.</b> It is neither. It means "not finished".</li>
+<li><b>Splitting off a limit that does not exist.</b> $\lim x \cdot \lim \sin\frac{1}{x}$ is not a valid step at 0.</li>
+<li><b>Substituting where the formula changes.</b> For pieces and absolute values, look at each side.</li>
+</ul>

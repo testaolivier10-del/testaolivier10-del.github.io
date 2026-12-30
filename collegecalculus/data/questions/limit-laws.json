@@ -1,0 +1,593 @@
+{
+ "stimuli": {
+  "limit-laws-s1": {
+   "kind": "quantitative",
+   "title": "Three known limits",
+   "text": "As $x \\to a$, three functions have these limits.",
+   "invented": true,
+   "table": {
+    "caption": "Known limits (invented data for practice)",
+    "cols": [
+     "Function",
+     "Limit as $x \\to a$"
+    ],
+    "rows": [
+     [
+      "$f(x)$",
+      "$4$"
+     ],
+     [
+      "$g(x)$",
+      "$-2$"
+     ],
+     [
+      "$h(x)$",
+      "$0$"
+     ]
+    ]
+   }
+  },
+  "limit-laws-s2": {
+   "kind": "visual",
+   "title": "Two jumps",
+   "text": "Neither $f$ nor $g$ has a limit at 2. For $x < 2$, $f(x) = \\frac{x}{2}$ and $g(x) = 3$. For $x > 2$, $f(x) = 3$ and $g(x) = x - 1$.",
+   "invented": true,
+   "figure": "limit-laws-two-graphs"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-limit-laws-1",
+   "unit": "limits",
+   "topic": "limit-laws",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the law for the limit of a quotient $\\frac{f(x)}{g(x)}$ need?",
+   "options": [
+    "That $f$ and $g$ have the same limit",
+    "That $f(a)$ and $g(a)$ exist",
+    "That the limit of $f$ is not 0",
+    "That both limits exist and the one below is not 0"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each law starts with \"if the limits exist\". The quotient law asks for one thing more.",
+    "options": [
+     "The limits may differ. Then the quotient of the limits is the answer.",
+     "Values at $a$ do not matter for a limit.",
+     "A top that goes to 0 is fine, as in $\\frac{0}{5} = 0$.",
+     "Right: then the limit of the quotient is the quotient of the limits."
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-laws-2",
+   "unit": "limits",
+   "topic": "limit-laws",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\lim_{x \\to a} \\left[3f(x) - g(x)^2\\right]$.",
+   "stimulus": "limit-laws-s1",
+   "why": {
+    "correct": "$3 \\cdot 4 - (-2)^2 = 12 - 4 = 8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        4
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "The square of −2 is 4, and it is subtracted."
+     },
+     {
+      "value": 14,
+      "why": "Square $g$. Do not double it or just subtract it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-laws-3",
+   "unit": "limits",
+   "topic": "limit-laws",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\lim_{x \\to a} \\frac{\\sqrt{f(x)} + h(x)}{g(x)}$.",
+   "stimulus": "limit-laws-s1",
+   "why": {
+    "correct": "$\\frac{\\sqrt{4} + 0}{-2} = -1$. The bottom does not go to 0, so the quotient law applies."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2,
+      -2
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": -2,
+      "why": "Take the root of 4 first."
+     },
+     {
+      "value": 1,
+      "why": "The limit of $g$ is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-laws-4",
+   "unit": "limits",
+   "topic": "limit-laws",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the laws say about $\\lim_{x \\to a} \\frac{f(x)}{h(x)}$ ?",
+   "stimulus": "limit-laws-s1",
+   "options": [
+    "The laws are silent, but the outputs grow, so it does not exist",
+    "It is 4, because dividing by a limit of 0 changes nothing",
+    "It is 0, because the limit of $h$ is 0",
+    "The laws are silent, so it could turn out to be any number you like"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If the bottom goes to 0 and the top does not, the limit does not exist as a number.",
+    "options": [
+     "Right: the quotient law does not apply. A top near 4 over a tiny bottom is huge, positive or negative.",
+     "Dividing by a tiny number makes the result huge.",
+     "That would be right for the product $f(x)h(x)$.",
+     "A top near 4 and a bottom near 0 cannot give outputs near a fixed number."
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-laws-5",
+   "unit": "limits",
+   "topic": "limit-laws",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What can you say about $\\lim_{x \\to a} \\frac{h(x)}{h(x)^2 + h(x)}$, if $h(x) \\ne 0$ near $a$ ?",
+   "stimulus": "limit-laws-s1",
+   "options": [
+    "It does not exist, because the bottom goes to 0",
+    "It is 0, because the top goes to 0",
+    "It is 1",
+    "It depends on the formula for $h$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "When top and bottom both go to 0, the law is silent. Rewrite the quotient and try again.",
+    "options": [
+     "The top goes to 0 as well, so more work is needed.",
+     "The bottom goes to 0 as well. Simplify first.",
+     "Right: cancel $h(x)$ to get $\\frac{1}{h(x) + 1}$, which heads for $\\frac{1}{0 + 1}$.",
+     "After canceling, only the limit of $h$ is needed."
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-laws-6",
+   "unit": "limits",
+   "topic": "limit-laws",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\lim_{x \\to 2} [f(x) + g(x)]$.",
+   "stimulus": "limit-laws-s2",
+   "why": {
+    "correct": "From the left: $1 + 3 = 4$. From the right: $3 + 1 = 4$. The sides agree, so the limit is 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Check each side separately: the left gives $1 + 3$ and the right gives $3 + 1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-laws-7",
+   "unit": "limits",
+   "topic": "limit-laws",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Does this break the law \"the limit of a sum is the sum of the limits\"?",
+   "stimulus": "limit-laws-s2",
+   "options": [
+    "Yes, so the law holds for formulas but not for graphs",
+    "No, because the law needs both limits to exist first",
+    "No, because the sum has no limit either",
+    "Yes, because $f$ and $g$ have no value at 2"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"If both exist, then ...\" says nothing about the case where they do not.",
+    "options": [
+     "The law holds for all functions that meet its condition.",
+     "Right: when they do not exist, the law promises nothing. The sum may still have a limit.",
+     "The sum heads for 4 from both sides.",
+     "Values at 2 have no part in this."
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-laws-8",
+   "unit": "limits",
+   "topic": "limit-laws",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\lim_{x \\to 1} \\frac{f(x)}{g(x)}$.",
+   "stimulus": "limit-laws-s2",
+   "why": {
+    "correct": "At $x = 1$ both graphs are simple: $f$ heads for $\\frac{1}{2}$ and $g$ for 3. The quotient is $\\frac{1/2}{3} = \\frac{1}{6} \\approx 0.167$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.5,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is $\\frac{g}{f}$. Put $f$ on top."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        3
+       ]
+      },
+      "why": "At $x = 1$ the height of $f$ is $\\frac{1}{2}$, not 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-laws-9",
+   "unit": "limits",
+   "topic": "limit-laws",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\lim_{x \\to -2} (x^3 - 2x^2 + 5)$.",
+   "why": {
+    "correct": "A polynomial allows direct substitution: $-8 - 8 + 5 = -11$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "x^3-2x^2+5",
+      -2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "$(-2)^3 = -8$ and $-2 \\cdot 4 = -8$. Both are negative."
+     },
+     {
+      "value": 21,
+      "why": "Watch the signs: $(-2)^3$ is −8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-laws-10",
+   "unit": "limits",
+   "topic": "limit-laws",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For $a > 0$, find $\\lim_{x \\to a} \\frac{x^2 + ax}{x + a}$ in simplest form.",
+   "why": {
+    "correct": "The bottom goes to $2a$, which is not 0, so substitute: $\\frac{a^2 + a^2}{2a} = \\frac{2a^2}{2a} = a$."
+   },
+   "expr": {
+    "answer": "a",
+    "vars": [
+     "a"
+    ],
+    "domain": [
+     0.5,
+     4
+    ],
+    "forbid": [
+     "/",
+     "^"
+    ],
+    "mistakes": [
+     {
+      "expr": "2a",
+      "why": "$a^2 + a \\cdot a = 2a^2$. Divide this by $2a$."
+     },
+     {
+      "expr": "a/2",
+      "why": "$a^2 + a^2 = 2a^2$, so the top is not $a^2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-laws-11",
+   "unit": "limits",
+   "topic": "limit-laws",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$\\lim_{x \\to 2} \\frac{3f(x) - x}{x^2} = 5$. Find $\\lim_{x \\to 2} f(x)$, assuming that it exists.",
+   "why": {
+    "correct": "Call it $L$. The laws give $\\frac{3L - 2}{4} = 5$, so $3L = 22$ and $L = \\frac{22}{3} \\approx 7.33$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      22,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20,
+        3
+       ]
+      },
+      "why": "Add the 2 to 20 before you divide by 3."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7,
+        3
+       ]
+      },
+      "why": "The bottom is $2^2 = 4$, so multiply 5 by 4 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-laws-12",
+   "unit": "limits",
+   "topic": "limit-laws",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\lim_{x \\to 0} \\cos\\left(\\pi e^x\\right)$.",
+   "why": {
+    "correct": "The inside goes to $\\pi e^0 = \\pi$, and $\\cos\\pi = -1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is $\\cos 0$. The inside does not go to 0, because $e^0 = 1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-laws-13",
+   "unit": "limits",
+   "topic": "limit-laws",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the exact value of $\\lim_{x \\to 3} \\sqrt{\\frac{x^2 + 1}{x - 1}}$.",
+   "why": {
+    "correct": "The bottom goes to 2, so substitute under the root: $\\sqrt{\\frac{10}{2}} = \\sqrt{5}$."
+   },
+   "expr": {
+    "answer": "sqrt(5)",
+    "mistakes": [
+     {
+      "expr": "5",
+      "why": "That is the limit of the inside. The root is still to come."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-laws-14",
+   "unit": "limits",
+   "topic": "limit-laws",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student writes $\\lim_{x \\to 0} x\\sin\\frac{1}{x} = \\lim_{x \\to 0} x \\cdot \\lim_{x \\to 0} \\sin\\frac{1}{x} = 0$. What is wrong?",
+   "options": [
+    "The answer: the limit does not exist",
+    "The step: the second limit does not exist, so the law cannot be used",
+    "The step: the law about splitting a limit holds for sums and not for products",
+    "The first limit: $x$ does not go to 0"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A right answer from a wrong step earns little. A later topic of this chapter gives a valid reason.",
+    "options": [
+     "The answer 0 happens to be right. The reason is not.",
+     "Right: $\\sin\\frac{1}{x}$ swings without settling. \"0 times something that does not exist\" has no meaning.",
+     "There is a product law. It has a condition.",
+     "It does."
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-laws-15",
+   "unit": "limits",
+   "topic": "limit-laws",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which limits may you use direct substitution? Select all that apply.",
+   "options": [
+    "$\\lim_{x \\to 5} \\frac{x - 5}{x + 5}$",
+    "$\\lim_{x \\to 5} \\frac{x + 5}{x - 5}$",
+    "$\\lim_{x \\to 0} \\frac{|x|}{x}$",
+    "$\\lim_{x \\to 1} \\frac{\\ln x}{x}$"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Substitute and look. A number means you are done. A 0 at the bottom means you have more to do.",
+    "options": [
+     "Allowed: the bottom goes to 10. The limit is 0.",
+     "Not allowed: the bottom goes to 0.",
+     "Not allowed: the bottom goes to 0, and the sides give −1 and 1.",
+     "Allowed: 1 is in the domain of both parts and the bottom goes to 1. The limit is 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-laws-16",
+   "unit": "limits",
+   "topic": "limit-laws",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose $\\lim_{x \\to a} [f(x) + g(x)]$ and $\\lim_{x \\to a} f(x)$ both exist. Which statement follows? Select all that apply.",
+   "options": [
+    "$f(a) + g(a)$ equals the first limit",
+    "$\\lim_{x \\to a} g(x) = 0$",
+    "$\\lim_{x \\to a} g(x)$ exists",
+    "$\\lim_{x \\to a} \\frac{f(x)}{g(x)}$ exists"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Write the unknown function with the known ones, and use a law on that.",
+    "options": [
+     "Does not follow: limits say nothing about values at $a$.",
+     "Does not follow: take $f(x) = 1$ and $g(x) = 2$.",
+     "Follows: $g = (f + g) - f$, and the difference law applies to the two known limits.",
+     "Does not follow: $g$ may go to 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-limit-laws-17",
+   "unit": "limits",
+   "topic": "limit-laws",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $f(x) = x^2 - 1$ for $x < 4$ and $f(x) = 2x + 7$ for $x > 4$. Find $\\lim_{x \\to 4} \\sqrt{f(x) + 1}$.",
+   "why": {
+    "correct": "Both sides of $f$ give 15: $16 - 1$ and $8 + 7$. So $f(x) + 1 \\to 16$, and the root goes to 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "sqrt(x)",
+      16
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is the limit under the root."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "value",
+         "args": [
+          "sqrt(x)",
+          15
+         ]
+        },
+        -1
+       ]
+      },
+      "why": "The 1 is added before the root is taken."
+     }
+    ]
+   }
+  }
+ ]
+}
