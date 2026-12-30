@@ -1,0 +1,681 @@
+{
+ "stimuli": {
+  "suburbs-gentrification-s1": {
+   "kind": "quantitative",
+   "title": "City and metro area, 2020 to 2025",
+   "text": "Change in population. The metro figure covers the city and the places around it.",
+   "source": "Census Bureau, May 2026 (population estimates, 2020 to 2025)",
+   "table": {
+    "caption": "Growth of four metro areas",
+    "cols": [
+     "Area",
+     "Central city",
+     "Whole metro area"
+    ],
+    "rows": [
+     [
+      "New York",
+      "-2.5%",
+      "+0.1%"
+     ],
+     [
+      "Dallas and Fort Worth",
+      "+1.9% (Dallas)",
+      "+11.0%"
+     ],
+     [
+      "Minneapolis and St. Paul",
+      "+0.1% (Minneapolis)",
+      "+2.7%"
+     ],
+     [
+      "Seattle and Tacoma",
+      "+6.5% (Seattle)",
+      "+3.6%"
+     ]
+    ]
+   }
+  },
+  "suburbs-gentrification-s2": {
+   "kind": "quantitative",
+   "title": "Miller Street, before and after",
+   "text": "Two neighborhoods of an invented city. In 2005 they were alike. Then a new tram line came to Miller Street.",
+   "invented": true,
+   "table": {
+    "caption": "Two neighborhoods, 15 years (invented data for practice)",
+    "cols": [
+     "Measure",
+     "Miller Street 2005",
+     "Miller Street 2020",
+     "Hart Road 2005",
+     "Hart Road 2020"
+    ],
+    "rows": [
+     [
+      "Median monthly rent",
+      "\\$700",
+      "\\$1,540",
+      "\\$700",
+      "\\$980"
+     ],
+     [
+      "Adults with a college degree",
+      "15%",
+      "47%",
+      "14%",
+      "18%"
+     ],
+     [
+      "Poor renters who move away in a year",
+      "9%",
+      "11%",
+      "9%",
+      "10%"
+     ],
+     [
+      "Poor households among those moving in",
+      "60%",
+      "18%",
+      "61%",
+      "57%"
+     ]
+    ]
+   }
+  },
+  "suburbs-gentrification-s3": {
+   "kind": "text",
+   "title": "Four voices at the block meeting",
+   "text": "Read what people say in an invented neighborhood. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "Mrs. Dade, renter: ‘When we asked for a crossing light, they said there was no money. Now there are flower boxes.’ Paul, new owner: ‘I bought a wreck and fixed it. Whom did I harm?’ Mr. Osei, owner since 1981: ‘My house is worth six times what I paid. My daughter can't afford the next block.’ A builder: ‘Rents here were 700 dollars. The land could bring in 2,000. Somebody was going to do it.’"
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-suburbs-gentrification-1",
+   "unit": "population-environment",
+   "topic": "suburbs-gentrification",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What defines gentrification?",
+   "options": [
+    "Poor people move into a rich area",
+    "An area is cleared by the city and stands empty for years",
+    "Better-off people and money move into a poorer area",
+    "A city takes in the villages around it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ruth Glass coined the word in 1964, about London. The \"gentry\" were the landed families of old England.",
+    "options": [
+     "This is the reverse.",
+     "That happened under urban renewal. Gentrification keeps many of the buildings.",
+     "Right: residents, rents and shops change with them.",
+     "This is a change of border."
+    ]
+   }
+  },
+  {
+   "id": "sgy-suburbs-gentrification-2",
+   "unit": "population-environment",
+   "topic": "suburbs-gentrification",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did the metro area around Dallas grow faster than Dallas itself?",
+   "stimulus": "suburbs-gentrification-s1",
+   "why": {
+    "correct": "$11.0 - 1.9 = 9.1$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      11.0,
+      1.9
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        11.0,
+        1.9
+       ]
+      },
+      "why": "\"How much faster\" asks for a difference."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        11.0,
+        1.9
+       ]
+      },
+      "why": "That is a ratio. Subtract to get percentage points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-suburbs-gentrification-3",
+   "unit": "population-environment",
+   "topic": "suburbs-gentrification",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "New York City lost people and its metro area grew slightly. What follows?",
+   "stimulus": "suburbs-gentrification-s1",
+   "options": [
+    "The area outside the city must have grown",
+    "People left the metro area in large numbers",
+    "The suburbs lost people as well",
+    "The city lost 2.5% of its land to New Jersey and to the towns in the north"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Check the parts against the whole. If the whole rises while one part falls, another part has to rise.",
+    "options": [
+     "Right: it made up for the loss and a little more.",
+     "The area as a whole did not shrink.",
+     "Then the whole would have shrunk.",
+     "The figures are about people."
+    ]
+   }
+  },
+  {
+   "id": "sgy-suburbs-gentrification-4",
+   "unit": "population-environment",
+   "topic": "suburbs-gentrification",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which area does not fit the pattern of growth at the outer edge?",
+   "stimulus": "suburbs-gentrification-s1",
+   "options": [
+    "Dallas",
+    "Minneapolis",
+    "New York",
+    "Seattle"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One pattern seldom holds everywhere. Jobs in the center, room to build and prices all differ.",
+    "options": [
+     "The city lagged far behind the whole.",
+     "0.1% against 2.7%: the edge grew faster.",
+     "The city lost people while the whole grew.",
+     "Right: the city grew faster than the metro area as a whole."
+    ]
+   }
+  },
+  {
+   "id": "sgy-suburbs-gentrification-5",
+   "unit": "population-environment",
+   "topic": "suburbs-gentrification",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the rent on Miller Street rise?",
+   "stimulus": "suburbs-gentrification-s2",
+   "why": {
+    "correct": "$\\frac{1540 - 700}{700} = 120\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      700,
+      1540
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        700,
+        980
+       ]
+      },
+      "why": "That is Hart Road, 40%."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1540,
+        700
+       ]
+      },
+      "why": "That is the new rent as a percent of the old. Subtract 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-suburbs-gentrification-6",
+   "unit": "population-environment",
+   "topic": "suburbs-gentrification",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Miller Street has far fewer poor households now. How did this come about, going by the last two rows?",
+   "stimulus": "suburbs-gentrification-s2",
+   "options": [
+    "Most of the poor renters were thrown out within a year",
+    "Few poor households moved in",
+    "The poor renters of 2005 have become rich",
+    "The number of homes on Miller Street has been cut in half since the tram came"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Researchers find this often. An area can change quickly although those who live there do not leave much faster than elsewhere. The door closes behind them.",
+    "options": [
+     "11% moved away in a year, against 10% on Hart Road.",
+     "Right: the share among newcomers fell from 60% to 18%, and moves away rose by just 2 points.",
+     "The table does not follow persons.",
+     "The table does not give the number of homes."
+    ]
+   }
+  },
+  {
+   "id": "sgy-suburbs-gentrification-7",
+   "unit": "population-environment",
+   "topic": "suburbs-gentrification",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A long-time renter stayed on Miller Street. Which loss would the table miss?",
+   "stimulus": "suburbs-gentrification-s2",
+   "options": [
+    "Friends, shops and a sense of belonging",
+    "The rise of her rent",
+    "The new neighbors' schooling",
+    "The tram line that now stops in front of her house and takes her to work"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "There may be gains as well: a better store, less crime, a safer park. Owners among the old residents gain most, and renters least.",
+    "options": [
+     "Right: people can feel pushed out without having moved.",
+     "The table gives rents, though not hers.",
+     "This is in the second row.",
+     "This is a gain, and the text names it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-suburbs-gentrification-8",
+   "unit": "population-environment",
+   "topic": "suburbs-gentrification",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Whose words describe Neil Smith's rent gap?",
+   "stimulus": "suburbs-gentrification-s3",
+   "options": [
+    "Mrs. Dade's",
+    "Paul's",
+    "Mr. Osei's, since the value of his house has gone up six times since he bought it",
+    "The builder's"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Smith wrote that gentrification is a move back to the city by capital, not by people. Others stress people's wish to live near work and cafés. Most scholars join the two.",
+    "options": [
+     "She speaks about who gets heard.",
+     "He speaks about what he did himself.",
+     "He speaks of a gain that has been made. The gap is what an investor sees beforehand.",
+     "Right: 700 now, 2,000 possible: the gap draws in money."
+    ]
+   }
+  },
+  {
+   "id": "sgy-suburbs-gentrification-9",
+   "unit": "population-environment",
+   "topic": "suburbs-gentrification",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is Mrs. Dade's point?",
+   "stimulus": "suburbs-gentrification-s3",
+   "options": [
+    "Flower boxes are ugly",
+    "The city has run out of money",
+    "The city listens when better-off people ask",
+    "New residents should wait for some years before they ask the city for flower boxes or lights"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a question of power as much as of money.",
+    "options": [
+     "Her complaint is about what came first and for whom.",
+     "There was money in the end.",
+     "Right: the needs were there before, and the answer came with the new residents.",
+     "She does not say this."
+    ]
+   }
+  },
+  {
+   "id": "sgy-suburbs-gentrification-10",
+   "unit": "population-environment",
+   "topic": "suburbs-gentrification",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Whom did I harm?\" asks Paul. How would a sociologist answer?",
+   "stimulus": "suburbs-gentrification-s3",
+   "options": [
+    "He is to blame for each rent increase on the block",
+    "One buyer changes little, and thousands make a pattern",
+    "Nobody is ever harmed when a house is repaired",
+    "His question makes no sense, as sociology does not deal with single people"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the sociological imagination. It also points to where something could be changed: rules on rent, building, and taxes.",
+    "options": [
+     "He is one of many, and prices follow the sum.",
+     "Right: rents rise through many choices that no one meant as harm.",
+     "Repairs are good, and rising prices can still push people out.",
+     "It links single people to patterns."
+    ]
+   }
+  },
+  {
+   "id": "sgy-suburbs-gentrification-11",
+   "unit": "population-environment",
+   "topic": "suburbs-gentrification",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "After 1945 the United States backed cheap home loans and built highways. Most loans went to White buyers for new houses outside the cities. What was the result?",
+   "options": [
+    "Suburbs that were mostly White, by policy as well as choice",
+    "Suburbs with a mix of people that was the same as in the cities",
+    "Cities that grew richer while the suburbs grew poor",
+    "An end to the car, because homes and work were now close"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You met redlining and covenants in Chapter 11. White flight added to it when Black families moved in and agents spread fear.",
+    "options": [
+     "Right: rules of lenders and builders kept others out.",
+     "Covenants and loan rules worked against this.",
+     "Money and taxes flowed the other way.",
+     "Suburbs made the car a need."
+    ]
+   }
+  },
+  {
+   "id": "sgy-suburbs-gentrification-12",
+   "unit": "population-environment",
+   "topic": "suburbs-gentrification",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented city loses 30% of its 800,000 people. The cost of its streets and pipes stays at \\$240 million a year. How many dollars does each remaining person pay a year?",
+   "why": {
+    "correct": "$800{,}000 \\times 0.70 = 560{,}000$ people. $\\frac{240{,}000{,}000}{560{,}000} \\approx 429$ dollars. Before it was 300."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      240,
+      {
+       "fn": "mul",
+       "args": [
+        0.8,
+        0.7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "tol": 2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 300,
+      "why": "That was the cost before people left. There are 560,000 now."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        240,
+        {
+         "fn": "mul",
+         "args": [
+          0.8,
+          0.3
+         ]
+        }
+       ]
+      },
+      "why": "You divided by those who left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-suburbs-gentrification-13",
+   "unit": "population-environment",
+   "topic": "suburbs-gentrification",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does urban decline tend to feed itself?",
+   "options": [
+    "Old buildings make people ill, and sick people move to warmer places",
+    "Cities are forbidden to borrow money",
+    "Fewer taxpayers mean worse services, so more people leave",
+    "People in shrinking cities vote for mayors who dislike cities"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Detroit had about 1.85 million people in 1950 and about 640,000 in 2020. In recent years it has gained a few again.",
+    "options": [
+     "Health may matter for some. It is not the main loop.",
+     "Many borrow a great deal.",
+     "Right: each step prepares the next.",
+     "Nothing supports this."
+    ]
+   }
+  },
+  {
+   "id": "sgy-suburbs-gentrification-14",
+   "unit": "population-environment",
+   "topic": "suburbs-gentrification",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A nurse's aide on Miller Street takes home 3,850 dollars a month and pays the median rent of 1,540. A friend on Hart Road has the same pay and pays 980. By how many percentage points does the share of pay that goes to rent differ?",
+   "why": {
+    "correct": "$\\frac{1540}{3850} = 40\\%$ and $\\frac{980}{3850} = 25.5\\%$. The gap is about $14.5$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        1540,
+        3850
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        980,
+        3850
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1540,
+        3850
+       ]
+      },
+      "why": "That is the share on Miller Street. Subtract the share on Hart Road."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        980,
+        1540
+       ]
+      },
+      "why": "That compares the two rents. Divide each rent by the pay."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-suburbs-gentrification-15",
+   "unit": "population-environment",
+   "topic": "suburbs-gentrification",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A city argues over a rule that would hold yearly rent increases to 3%. Which sentence states both sides at their best?",
+   "options": [
+    "It keeps tenants in place, and it may shrink the supply of homes",
+    "Tenants are lazy, and landlords are greedy",
+    "It has no effects, so the quarrel is about nothing",
+    "It helps the rich, who own most homes, and harms tenants, who would like to pay higher rents than they do now"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A study of San Francisco found both: covered tenants stayed longer, and owners took homes off the rental market (Diamond, McQuade and Qian, 2019).",
+    "options": [
+     "Right: each half names an effect that studies have found.",
+     "This calls names and gives no reasons.",
+     "Studies do find effects, on who stays and on supply.",
+     "This turns both arguments upside down."
+    ]
+   }
+  },
+  {
+   "id": "sgy-suburbs-gentrification-16",
+   "unit": "population-environment",
+   "topic": "suburbs-gentrification",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are typical of urban sprawl? Select all that apply.",
+   "options": [
+    "Homes, stores and work lie far apart",
+    "Tall buildings stand around a train station",
+    "New roads fill with traffic within a few years",
+    "Old houses in the center are repaired one by one"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Defenders say that people like a yard and that land at the edge is cheaper. Critics point to costs that others bear: roads, fumes, lost fields.",
+    "options": [
+     "Right: each trip becomes a drive.",
+     "Not right: this is dense building.",
+     "Right: distance breeds driving.",
+     "Not right: this may be gentrification."
+    ]
+   }
+  },
+  {
+   "id": "sgy-suburbs-gentrification-17",
+   "unit": "population-environment",
+   "topic": "suburbs-gentrification",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on three changes in the city.",
+   "why": {
+    "correct": "James Baldwin said that urban renewal meant the removal of Black people. A large share of those who lost their homes were Black."
+   },
+   "specific": {
+    "frame": "When homes and stores spread to the edge, we speak of ___. When the state cleared whole districts after 1949, it was called urban ___. When better-off people move into a poorer area, it is ___.",
+    "slots": {
+     "a": {
+      "label": "To the edge",
+      "options": [
+       "suburbanization",
+       "assimilation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Assimilation is about groups growing alike."
+      }
+     },
+     "b": {
+      "label": "Clearing",
+      "options": [
+       "renewal",
+       "diffusion"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Diffusion is the spread of ideas and things."
+      }
+     },
+     "c": {
+      "label": "Money moves in",
+      "options": [
+       "gentrification",
+       "deindustrialization"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the loss of factories."
+      }
+     }
+    },
+    "model": "When homes and stores spread to the edge, we speak of suburbanization. When the state cleared whole districts after 1949, it was called urban renewal. When better-off people move into a poorer area, it is gentrification."
+   }
+  }
+ ]
+}
