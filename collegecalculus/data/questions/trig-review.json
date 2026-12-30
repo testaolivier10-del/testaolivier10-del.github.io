@@ -1,0 +1,602 @@
+{
+ "stimuli": {
+  "trig-review-s1": {
+   "kind": "visual",
+   "title": "A point on the unit circle",
+   "text": "The radius at angle $\\theta$ ends at the point $(-0.8, 0.6)$ on the unit circle.",
+   "invented": true,
+   "figure": "trig-review-second-quadrant"
+  },
+  "trig-review-s2": {
+   "kind": "quantitative",
+   "title": "Quiet breathing",
+   "text": "The volume of air $V$ in the lungs of an invented adult at rest rises and falls like a cosine wave. One value was written down each second.",
+   "invented": true,
+   "table": {
+    "caption": "Lung volume (invented data for practice)",
+    "cols": [
+     "$t$ (s)",
+     "$V$ (liters)"
+    ],
+    "rows": [
+     [
+      "0",
+      "2.3"
+     ],
+     [
+      "1",
+      "2.6"
+     ],
+     [
+      "2",
+      "2.9"
+     ],
+     [
+      "3",
+      "2.6"
+     ],
+     [
+      "4",
+      "2.3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-trig-review-1",
+   "unit": "functions-review",
+   "topic": "trig-review",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an angle of 1 radian cut off on a circle?",
+   "options": [
+    "An arc that is $\\frac{1}{360}$ of the circle",
+    "An arc as long as the diameter",
+    "An arc as long as the radius",
+    "A quarter of the circle"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Radians compare the arc with the radius, so $s = r\\theta$ works without extra numbers.",
+    "options": [
+     "That is 1 degree.",
+     "That arc belongs to 2 radians.",
+     "Right: arc length divided by radius is the angle in radians.",
+     "A quarter turn is $\\frac{\\pi}{2}$, about 1.57 radians."
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-review-2",
+   "unit": "functions-review",
+   "topic": "trig-review",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is $\\tan\\theta$ ?",
+   "stimulus": "trig-review-s1",
+   "why": {
+    "correct": "$\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta} = \\frac{0.6}{-0.8} = -0.75$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.6,
+      -0.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        -0.8,
+        0.6
+       ]
+      },
+      "why": "That is cosine over sine, the cotangent. Tangent is sine over cosine."
+     },
+     {
+      "value": 0.75,
+      "why": "In this part of the plane the $x$-coordinate is negative, so the tangent is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-review-3",
+   "unit": "functions-review",
+   "topic": "trig-review",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is $\\cos(\\theta + \\pi)$ ?",
+   "stimulus": "trig-review-s1",
+   "why": {
+    "correct": "Adding $\\pi$ is a half turn. It takes the point to $(0.8, -0.6)$, so the cosine is 0.8."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0,
+      -0.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": -0.8,
+      "why": "That is $\\cos\\theta$. A half turn changes the sign of both coordinates."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-review-4",
+   "unit": "functions-review",
+   "topic": "trig-review",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$ to find $\\sin 2\\theta$.",
+   "stimulus": "trig-review-s1",
+   "why": {
+    "correct": "$2(0.6)(-0.8) = -0.96$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      0.6,
+      -0.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 1.2,
+      "why": "Doubling the angle does not double the sine. A sine is never above 1."
+     },
+     {
+      "value": 0.96,
+      "why": "The cosine here is negative, so the product is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-review-5",
+   "unit": "functions-review",
+   "topic": "trig-review",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Another angle has the same sine as $\\theta$ and lies between 0 and $\\frac{\\pi}{2}$. Which angle is it?",
+   "stimulus": "trig-review-s1",
+   "options": [
+    "$\\pi - \\theta$",
+    "$\\theta - \\pi$",
+    "$-\\theta$",
+    "$\\frac{\\pi}{2} - \\theta$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Same sine means same height. Each height between −1 and 1 belongs to two points of the circle.",
+    "options": [
+     "Right: it is the mirror image in the $y$-axis, the point $(0.8, 0.6)$, at the same height.",
+     "That is a half turn back, at height −0.6.",
+     "That is the mirror image in the $x$-axis, at height −0.6.",
+     "Here this is a negative angle, and its sine is $\\cos\\theta = -0.8$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-review-6",
+   "unit": "functions-review",
+   "topic": "trig-review",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the amplitude of the wave, in liters?",
+   "stimulus": "trig-review-s2",
+   "why": {
+    "correct": "Half of the distance from lowest to highest: $\\frac{2.9 - 2.3}{2} = 0.3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        2.9,
+        2.3
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "askUnit": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "That is the whole distance from lowest to highest. The amplitude is half of it."
+     },
+     {
+      "value": 2.6,
+      "why": "That is the middle value the wave swings around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-review-7",
+   "unit": "functions-review",
+   "topic": "trig-review",
+   "type": "expr",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write a formula for $V(t)$. Type pi for $\\pi$.",
+   "stimulus": "trig-review-s2",
+   "why": {
+    "correct": "The middle is 2.6 and the amplitude 0.3. One breath takes 4 s, so $\\frac{2\\pi}{B} = 4$ and $B = \\frac{\\pi}{2}$. The wave starts at its lowest point, so the cosine gets a minus sign."
+   },
+   "expr": {
+    "answer": "2.6 - 0.3cos(pi*t/2)",
+    "lhs": "V(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0,
+     8
+    ],
+    "mistakes": [
+     {
+      "expr": "2.6 + 0.3cos(pi*t/2)",
+      "why": "This starts at 2.9, the highest value. The table starts at the lowest."
+     },
+     {
+      "expr": "2.6 - 0.3cos(4t)",
+      "why": "4 is the period. The number inside is $\\frac{2\\pi}{4}$."
+     },
+     {
+      "expr": "2.6 - 0.3cos(pi*t/4)",
+      "why": "This wave takes 8 s. Use $B = \\frac{2\\pi}{4}$."
+     },
+     {
+      "expr": "2.6 + 0.3sin(pi*t/2)",
+      "why": "A sine starts in the middle. At $t = 0$ this gives 2.6, and the table says 2.3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-review-8",
+   "unit": "functions-review",
+   "topic": "trig-review",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "When does the volume first reach 2.75 liters? Give the time in seconds to two decimals.",
+   "stimulus": "trig-review-s2",
+   "why": {
+    "correct": "$2.6 - 0.3\\cos\\frac{\\pi t}{2} = 2.75$ gives $\\cos\\frac{\\pi t}{2} = -\\frac{1}{2}$. The first angle is $\\frac{2\\pi}{3}$, so $t = \\frac{4}{3} \\approx 1.33$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      "why": "That solves $\\cos\\frac{\\pi t}{2} = +\\frac{1}{2}$. Dividing 0.15 by −0.3 gives a negative number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-review-9",
+   "unit": "functions-review",
+   "topic": "trig-review",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "During exercise the same person takes a breath every 2 seconds. What happens to the number inside the cosine?",
+   "stimulus": "trig-review-s2",
+   "options": [
+    "It is cut in half, to $\\frac{\\pi}{4}$",
+    "It doubles, to $\\pi$",
+    "It stays the same, since the volume is what changes",
+    "It becomes 2, the new period"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Period and the number inside work against each other: $\\text{period} = \\frac{2\\pi}{B}$.",
+    "options": [
+     "A smaller number makes the wave slower.",
+     "Right: $B = \\frac{2\\pi}{2} = \\pi$. A shorter period needs a larger number inside.",
+     "The volume may change as well, but a new period always means a new $B$.",
+     "The period is $\\frac{2\\pi}{B}$, not $B$ itself."
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-review-10",
+   "unit": "functions-review",
+   "topic": "trig-review",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Change 150° to radians. Give the exact value.",
+   "why": {
+    "correct": "$150 \\cdot \\frac{\\pi}{180} = \\frac{5\\pi}{6}$."
+   },
+   "expr": {
+    "answer": "5pi/6",
+    "lhs": "\\theta =",
+    "mistakes": [
+     {
+      "expr": "5/6",
+      "why": "Multiply by $\\frac{\\pi}{180}$. The $\\pi$ stays in the answer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-review-11",
+   "unit": "functions-review",
+   "topic": "trig-review",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A pizza cutter with radius 5 cm rolls through an angle of 9 radians. How many centimeters of pizza does it cut?",
+   "why": {
+    "correct": "The arc that touches the pizza is $s = r\\theta = 5 \\cdot 9 = 45$ cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9,
+        5
+       ]
+      },
+      "why": "Arc length is radius times angle, not angle over radius."
+     },
+     {
+      "value": 90,
+      "why": "That uses the diameter. The formula $s = r\\theta$ takes the radius."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-review-12",
+   "unit": "functions-review",
+   "topic": "trig-review",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the exact value of $\\sin\\frac{5\\pi}{4}$.",
+   "why": {
+    "correct": "$\\frac{5\\pi}{4}$ is $\\frac{\\pi}{4}$ past a half turn, in the lower left. The size is $\\frac{\\sqrt{2}}{2}$, and heights there are negative."
+   },
+   "expr": {
+    "answer": "-sqrt(2)/2",
+    "mistakes": [
+     {
+      "expr": "sqrt(2)/2",
+      "why": "The size is right. Below the $x$-axis the sine is negative."
+     },
+     {
+      "expr": "-1/2",
+      "why": "That is $\\sin\\frac{7\\pi}{6}$. For angles built on $\\frac{\\pi}{4}$ the size is $\\frac{\\sqrt{2}}{2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-review-13",
+   "unit": "functions-review",
+   "topic": "trig-review",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write $\\sin x \\tan x + \\cos x$ as a single trig function.",
+   "why": {
+    "correct": "$\\frac{\\sin^2 x}{\\cos x} + \\frac{\\cos^2 x}{\\cos x} = \\frac{1}{\\cos x} = \\sec x$."
+   },
+   "expr": {
+    "answer": "sec(x)",
+    "domain": [
+     -1.3,
+     1.3
+    ],
+    "forbid": [
+     "+",
+     "tan"
+    ],
+    "mistakes": [
+     {
+      "expr": "csc(x)",
+      "why": "The common bottom is $\\cos x$, and one over cosine is the secant."
+     },
+     {
+      "expr": "1",
+      "why": "$\\sin^2 x + \\cos^2 x = 1$ is only the top. The bottom is $\\cos x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-review-14",
+   "unit": "functions-review",
+   "topic": "trig-review",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many solutions does $\\sin 2x = \\cos x$ have on $[0, 2\\pi)$ ?",
+   "why": {
+    "correct": "$2\\sin x\\cos x - \\cos x = \\cos x(2\\sin x - 1) = 0$. So $\\cos x = 0$ (at $\\frac{\\pi}{2}$ and $\\frac{3\\pi}{2}$) or $\\sin x = \\frac{1}{2}$ (at $\\frac{\\pi}{6}$ and $\\frac{5\\pi}{6}$). That is 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Dividing by $\\cos x$ throws away the solutions where $\\cos x = 0$. Factor instead."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-review-15",
+   "unit": "functions-review",
+   "topic": "trig-review",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$\\sec\\theta = -3$ and $\\theta$ lies between $\\frac{\\pi}{2}$ and $\\pi$. Find the exact value of $\\tan\\theta$.",
+   "why": {
+    "correct": "$\\tan^2\\theta = \\sec^2\\theta - 1 = 8$, so $\\tan\\theta = \\pm 2\\sqrt{2}$. Between $\\frac{\\pi}{2}$ and $\\pi$ the sine is positive and the cosine negative, so the tangent is negative."
+   },
+   "expr": {
+    "answer": "-2sqrt(2)",
+    "lhs": "\\tan\\theta =",
+    "mistakes": [
+     {
+      "expr": "2sqrt(2)",
+      "why": "Check the sign: between $\\frac{\\pi}{2}$ and $\\pi$ the tangent is negative."
+     },
+     {
+      "expr": "-sqrt(10)",
+      "why": "The identity is $\\tan^2\\theta = \\sec^2\\theta - 1$, with a minus."
+     },
+     {
+      "expr": "-8",
+      "why": "8 is $\\tan^2\\theta$. Take the root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-review-16",
+   "unit": "functions-review",
+   "topic": "trig-review",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which equations are true for each angle $x$ where both sides have a value? Select all that apply.",
+   "options": [
+    "$\\sin(x + y) = \\sin x + \\sin y$",
+    "$1 + \\tan^2 x = \\sec^2 x$",
+    "$\\sin(-x) = \\sin x$",
+    "$\\cos 2x = 1 - 2\\sin^2 x$"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "One angle that fails is enough to show that an equation is not an identity.",
+    "options": [
+     "Not true: with $x = y = \\frac{\\pi}{2}$ the left side is 0 and the right side is 2.",
+     "True: divide $\\cos^2 x + \\sin^2 x = 1$ by $\\cos^2 x$.",
+     "Not true: sine is odd, so $\\sin(-x) = -\\sin x$.",
+     "True: it is $\\cos^2 x - \\sin^2 x$ with $\\cos^2 x$ replaced by $1 - \\sin^2 x$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-review-17",
+   "unit": "functions-review",
+   "topic": "trig-review",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the period of $y = \\tan(3x)$ ?",
+   "options": [
+    "$\\frac{2\\pi}{3}$",
+    "$3\\pi$",
+    "$\\pi$",
+    "$\\frac{\\pi}{3}$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sine and cosine repeat every $2\\pi$. Tangent repeats every $\\pi$, because a half turn changes the sign of both coordinates and leaves their quotient the same.",
+    "options": [
+     "That is the period of $\\sin(3x)$. Tangent repeats twice as often.",
+     "A larger number inside makes the period shorter.",
+     "That is the period of $\\tan x$. The 3 squeezes the graph.",
+     "Right: $\\tan x$ repeats every $\\pi$, and the 3 inside divides that by 3."
+    ]
+   }
+  }
+ ]
+}

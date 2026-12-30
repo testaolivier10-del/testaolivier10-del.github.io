@@ -1,0 +1,71 @@
+{
+ "topic": "trig-review",
+ "hook": "Tides, heartbeats, the hours of daylight, the sound of a violin: many things go up, come down and repeat. Sine and cosine are the functions for that, and both come from one point walking around a circle.",
+ "prereq": [
+  {
+   "q": "A point moves so that $x^2 + y^2 = 1$. What does its path look like?",
+   "options": [
+    "A circle of radius 1",
+    "A parabola",
+    "A straight line"
+   ],
+   "correct": 0,
+   "why": "Its distance from the origin stays 1.",
+   "review": "function-basics"
+  },
+  {
+   "q": "Which change squeezes a graph to half its width?",
+   "options": [
+    "$f(2x)$",
+    "$2f(x)$",
+    "$f(x + 2)$"
+   ],
+   "correct": 0,
+   "why": "Multiplying the input by 2 uses up the inputs twice as fast.",
+   "review": "transform-combine"
+  }
+ ],
+ "figure": {
+  "figure": "trig-review-unit-circle",
+  "caption": "In radians, the angle, the arc and the two coordinates all fit in one picture."
+ },
+ "chain": [
+  {
+   "cause": "A point moves along the unit circle by an arc of length $\\theta$",
+   "effect": "its angle is $\\theta$ radians"
+  },
+  {
+   "cause": "You read off its two coordinates",
+   "effect": "you get $\\cos\\theta$ across and $\\sin\\theta$ up"
+  },
+  {
+   "cause": "The point goes all the way around",
+   "effect": "both functions repeat, with period $2\\pi$"
+  },
+  {
+   "cause": "The point stays at distance 1 from the center",
+   "effect": "$\\sin^2\\theta + \\cos^2\\theta = 1$, whatever the angle"
+  }
+ ],
+ "ideas": [
+  "$\\pi$ radians are 180°. Calculus uses radians, so set your calculator to RAD.",
+  "$\\tan = \\frac{\\sin}{\\cos}$, $\\cot = \\frac{\\cos}{\\sin}$, $\\sec = \\frac{1}{\\cos}$, $\\csc = \\frac{1}{\\sin}$.",
+  "For $y = A\\sin(Bx) + D$: amplitude $|A|$, period $\\frac{2\\pi}{B}$ (for $B > 0$), middle line $y = D$.",
+  "To solve a trig equation, bring all to one side and factor. Dividing by $\\cos x$ can lose solutions."
+ ],
+ "misconception": {
+  "wrong": "$\\sin^2 x$ means $\\sin(x^2)$.",
+  "right": "$\\sin^2 x$ is $(\\sin x)^2$: take the sine, then square. In $\\sin(x^2)$ the angle is squared first."
+ },
+ "check": [
+  "ccl-trig-review-2",
+  "ccl-trig-review-3",
+  "ccl-trig-review-4",
+  "ccl-trig-review-5",
+  "ccl-trig-review-10",
+  "ccl-trig-review-12",
+  "ccl-trig-review-14",
+  "ccl-trig-review-16"
+ ],
+ "summary": "An angle in radians is an arc length on the unit circle, and the point at that angle is (cos θ, sin θ). The four other functions are quotients of these two. The circle gives you the signs, the exact values and the Pythagorean identity. For a wave, read the middle, the amplitude and the period, and build the formula from them."
+}

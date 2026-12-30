@@ -331,7 +331,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    6
    ],
    "searchPhrase": "inverse functions explained"
   },
@@ -515,7 +517,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3
    ],
    "searchPhrase": "the derivative at a point explained"
   },
@@ -2206,6 +2209,51 @@
    ]
   },
   {
+   "id": "inverse-function",
+   "term": "inverse function",
+   "aliases": [
+    "inverse of a function"
+   ],
+   "taughtIn": "inverse-functions",
+   "dependsOn": [
+    "function",
+    "domain",
+    "range"
+   ]
+  },
+  {
+   "id": "one-to-one",
+   "term": "one-to-one",
+   "aliases": [
+    "one-to-one function"
+   ],
+   "taughtIn": "inverse-functions",
+   "dependsOn": [
+    "function"
+   ]
+  },
+  {
+   "id": "horizontal-line-test",
+   "term": "horizontal line test",
+   "aliases": [],
+   "taughtIn": "inverse-functions",
+   "dependsOn": [
+    "one-to-one"
+   ]
+  },
+  {
+   "id": "restricted-domain",
+   "term": "restricted domain",
+   "aliases": [
+    "restricting the domain"
+   ],
+   "taughtIn": "inverse-functions",
+   "dependsOn": [
+    "domain",
+    "one-to-one"
+   ]
+  },
+  {
    "id": "continuous-at-point",
    "term": "continuous at a point",
    "aliases": [
@@ -2335,6 +2383,46 @@
    "taughtIn": "intermediate-value-theorem",
    "dependsOn": [
     "intermediate-value-theorem"
+   ]
+  },
+  {
+   "id": "derivative-at-a-point",
+   "term": "derivative at a point",
+   "aliases": [
+    "derivative"
+   ],
+   "taughtIn": "derivative-at-point",
+   "dependsOn": [
+    "continuous-at-point"
+   ]
+  },
+  {
+   "id": "difference-quotient",
+   "term": "difference quotient",
+   "aliases": [],
+   "taughtIn": "derivative-at-point",
+   "dependsOn": [
+    "function"
+   ]
+  },
+  {
+   "id": "instantaneous-rate",
+   "term": "instantaneous rate of change",
+   "aliases": [
+    "instantaneous rates of change"
+   ],
+   "taughtIn": "derivative-at-point",
+   "dependsOn": [
+    "derivative-at-a-point"
+   ]
+  },
+  {
+   "id": "normal-line",
+   "term": "normal line",
+   "aliases": [],
+   "taughtIn": "derivative-at-point",
+   "dependsOn": [
+    "derivative-at-a-point"
    ]
   }
  ],
