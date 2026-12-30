@@ -1,0 +1,531 @@
+{
+ "stimuli": {
+  "newborn-senses-s1": {
+   "kind": "quantitative",
+   "title": "Stripes or gray?",
+   "text": "A baby sits before two cards. One is plain gray. The other has black and white stripes that, seen from afar, mix to the same gray. If the baby cannot make out the stripes, the cards look alike.",
+   "invented": true,
+   "table": {
+    "caption": "Share of looking time spent on the striped card (invented data for practice)",
+    "cols": [
+     "Width of each stripe (mm), seen from 30 cm",
+     "Age 1 week: looks at stripes",
+     "Age 3 months: looks at stripes"
+    ],
+    "rows": [
+     [
+      "8",
+      "74%",
+      "78%"
+     ],
+     [
+      "4",
+      "66%",
+      "77%"
+     ],
+     [
+      "2",
+      "52%",
+      "75%"
+     ],
+     [
+      "1",
+      "50%",
+      "68%"
+     ],
+     [
+      "0.5",
+      "51%",
+      "50%"
+     ]
+    ]
+   }
+  },
+  "newborn-senses-s2": {
+   "kind": "quantitative",
+   "title": "Whose voice?",
+   "text": "In a study by DeCasper and Fifer (1980), ten babies less than three days old wore headphones and sucked on a special pacifier. Long pauses between bursts of sucking turned on one recording, short pauses turned on another. One was the baby's mother reading a story, the other was the mother of another baby.",
+   "source": "DeCasper and Fifer, Science, 1980",
+   "table": {
+    "caption": "Ten newborns",
+    "cols": [
+     "Result",
+     "Babies"
+    ],
+    "rows": [
+     [
+      "Changed their sucking so as to hear their own mother more",
+      "8"
+     ],
+     [
+      "Did not",
+      "2"
+     ]
+    ]
+   }
+  },
+  "newborn-senses-s3": {
+   "kind": "text",
+   "title": "Do newborns copy faces?",
+   "source": "Our summary of Meltzoff and Moore, Science, 1977, and Oostenbroek and colleagues, Current Biology, 2016",
+   "passage": "In 1977, Andrew Meltzoff and Keith Moore reported that babies of two to three weeks stuck out their tongue more often when an adult did so, and opened their mouth more often when an adult opened his. Photographs of the study appeared in nearly every textbook. In 2016, Janine Oostenbroek and colleagues followed 106 babies at 1, 3, 6 and 9 weeks and showed them eleven actions, such as a tongue, a sad face, a pointing finger or a moving box. Babies stuck out their tongue just as often after other actions as after a tongue. The authors saw no sign of copying. Supporters of the first study replied that the test was too tiring and too short for such young babies."
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-newborn-senses-1",
+   "unit": "birth-newborn",
+   "topic": "newborn-senses",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which sense is the least developed at birth?",
+   "options": [
+    "Hearing",
+    "Vision",
+    "Touch",
+    "Smell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Order of start before birth: touch, then taste and smell, then hearing, and vision last.",
+    "options": [
+     "It has worked since before birth.",
+     "Right: there was almost nothing to see in the uterus.",
+     "It is the first of the senses to work before birth.",
+     "Newborns know their mother's scent within days."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-senses-2",
+   "unit": "birth-newborn",
+   "topic": "newborn-senses",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which is the finest pattern that the one-week-old babies seem to see?",
+   "stimulus": "newborn-senses-s1",
+   "options": [
+    "Stripes of 1 mm",
+    "Stripes of 2 mm",
+    "Stripes of 4 mm",
+    "Stripes of 8 mm"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "50% means no preference. Look for the row where the number falls to about 50%.",
+    "options": [
+     "They look at both cards equally: 50%.",
+     "52% is about what chance would give.",
+     "Right: 66% is clearly above 50%, and at 2 mm the preference is gone.",
+     "They see these, and the next finer pattern as well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-senses-3",
+   "unit": "birth-newborn",
+   "topic": "newborn-senses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The finest stripes seen at 3 months are 1 mm wide, at 1 week 4 mm. How many times finer is the detail seen at 3 months?",
+   "stimulus": "newborn-senses-s1",
+   "why": {
+    "correct": "$\\frac{4}{1} = 4$ times finer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        4,
+        1
+       ]
+      },
+      "why": "\"How many times\" asks for a ratio. Divide 4 by 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-senses-4",
+   "unit": "birth-newborn",
+   "topic": "newborn-senses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A baby looks at both cards equally long. Why can we <i>not</i> be sure that it sees no difference?",
+   "stimulus": "newborn-senses-s1",
+   "options": [
+    "It may see both and like both equally",
+    "Babies look at gray cards longer when they can see the stripes",
+    "Gray cards are brighter than striped ones",
+    "The baby may have learned the cards by heart"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Looking methods give clear answers when they find something. An empty result is hard to read.",
+    "options": [
+     "Right: a preference shows that a baby can tell. No preference leaves the question open.",
+     "The data show the opposite.",
+     "The stripes mix to the same gray, so brightness is equal.",
+     "That would not produce equal looking on a first trial."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-senses-5",
+   "unit": "birth-newborn",
+   "topic": "newborn-senses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The person who measures looking time stands behind a screen and does not know on which side the stripes are. Why?",
+   "stimulus": "newborn-senses-s1",
+   "options": [
+    "The baby would be afraid of a stranger",
+    "Light would fall on the cards unevenly",
+    "Two people are needed to hold the baby",
+    "Knowing the side could color the judgment"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Researchers call this a blind observer.",
+    "options": [
+     "Fear of strangers comes months later.",
+     "Light is not what the screen is for.",
+     "One parent is enough.",
+     "Right: an observer who expects a look to the left may see one."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-senses-6",
+   "unit": "birth-newborn",
+   "topic": "newborn-senses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the babies worked to hear their own mother?",
+   "stimulus": "newborn-senses-s2",
+   "why": {
+    "correct": "$\\frac{8}{10} = 80\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      8,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2,
+        8
+       ]
+      },
+      "why": "Divide the 8 babies by all 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-senses-7",
+   "unit": "birth-newborn",
+   "topic": "newborn-senses",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which kind of learning lets the researchers \"ask\" the babies?",
+   "stimulus": "newborn-senses-s2",
+   "options": [
+    "Classical conditioning: a voice is paired with milk",
+    "Operant conditioning: a voice as reward",
+    "Observational learning: babies copy a model",
+    "Imprinting: they follow the first voice they meet"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Sucking is one of the few things a newborn can control well, so it can serve as an answer.",
+    "options": [
+     "No milk was given.",
+     "Right: the result of the act changes how often it is done.",
+     "Nobody showed them how to suck.",
+     "The method rests on reward, whatever the cause of the preference."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-senses-8",
+   "unit": "birth-newborn",
+   "topic": "newborn-senses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Newborns did not show a preference for their father's voice in a later study, though many had heard it after birth. What does this suggest about the mother's voice?",
+   "stimulus": "newborn-senses-s2",
+   "options": [
+    "Babies dislike deep voices",
+    "Mothers speak more clearly than fathers do",
+    "Hearing it before birth matters",
+    "Fathers should not talk to newborns"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It fits the finding that newborns recognize a story read aloud before birth.",
+    "options": [
+     "They could tell the voices apart. No dislike was shown.",
+     "The recordings were equally clear.",
+     "Right: the mother's voice reaches the uterus best of all.",
+     "Nothing of the kind follows, and babies learn new voices fast."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-senses-9",
+   "unit": "birth-newborn",
+   "topic": "newborn-senses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What was the main strength of the 2016 study?",
+   "stimulus": "newborn-senses-s3",
+   "options": [
+    "Its results agreed with those of the first study",
+    "Many babies and many actions to compare",
+    "It was carried out by the same people as before",
+    "It showed that babies do not copy at any age in the first year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Babies stick out their tongues when they are excited by all sorts of things. A good study needs comparisons that rule this out.",
+    "options": [
+     "They did not.",
+     "Right: with eleven actions, one can see if a tongue brings out more tongues than anything else does.",
+     "A new team is an advantage in a repeat study.",
+     "It tested the first nine weeks."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-senses-10",
+   "unit": "birth-newborn",
+   "topic": "newborn-senses",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How should a textbook today describe newborn imitation?",
+   "stimulus": "newborn-senses-s3",
+   "options": [
+    "As proven, since the photographs show it",
+    "As a fraud by the first authors",
+    "As unimportant, since babies learn to copy later",
+    "As a claim that is in doubt"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Later in the first year, copying is well established. The dispute is about the first weeks.",
+    "options": [
+     "Pictures show single moments and not how often each act occurs.",
+     "An effect that fails to repeat is no sign of fraud.",
+     "It mattered a great deal for theories of what is inborn.",
+     "Right: a large careful study found nothing, and the debate goes on."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-senses-11",
+   "unit": "birth-newborn",
+   "topic": "newborn-senses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would help most to settle the matter?",
+   "stimulus": "newborn-senses-s3",
+   "options": [
+    "Several laboratories run one plan that both sides agreed on",
+    "One more small study by either side",
+    "A vote among experts",
+    "Asking parents if their baby copies them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Agreeing on the method before seeing the data is the strongest way out of such debates.",
+    "options": [
+     "Right: that removes the argument that the test was unfair.",
+     "Small studies led to the dispute in the first place.",
+     "Votes show opinions, not what babies do.",
+     "Parents notice the hits and forget the misses."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-senses-12",
+   "unit": "birth-newborn",
+   "topic": "newborn-senses",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Where should a grandmother hold her face so that a newborn sees it best?",
+   "options": [
+    "About 20 to 30 cm away",
+    "About 1 meter away",
+    "As close as possible, nose to nose",
+    "Straight above, at the height of the ceiling"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Hairline, eyes and mouth give the strongest contrast in a face.",
+    "options": [
+     "Right: about the distance from the breast to the mother's face.",
+     "At that distance a face is a blur for a newborn.",
+     "Too close is out of focus as well, and most of the face is out of view.",
+     "That is much too far."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-senses-13",
+   "unit": "birth-newborn",
+   "topic": "newborn-senses",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which findings about newborns are well supported? Select all that apply.",
+   "options": [
+    "Sweet tastes relax the face, and sour ones pucker it",
+    "They see small print from across a room",
+    "They hear no sounds until their second week",
+    "They turn toward the smell of their own mother's milk"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Smell and taste are well developed. They help the baby to find food and the person who gives it.",
+    "options": [
+     "Supported by films of babies in the first hours.",
+     "Their vision is blurred at any distance.",
+     "They react to sounds before birth.",
+     "Supported: within the first week they prefer it to another mother's."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-senses-14",
+   "unit": "birth-newborn",
+   "topic": "newborn-senses",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Up to the 1980s, many doctors operated on newborns with little pain relief, since they thought newborns feel little. Which observation speaks most clearly against that view? Select all that apply.",
+   "options": [
+    "Newborns sleep for about 16 hours a day",
+    "Stress hormones and heart rate jump during an operation",
+    "Newborns prefer some pictures to others",
+    "Newborns cry when they are hungry"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Research by K. J. S. Anand and others in the 1980s changed the practice.",
+    "options": [
+     "Sleep says nothing about pain.",
+     "Speaks against it: and with pain relief, babies recover better.",
+     "That is about vision.",
+     "Crying from hunger does not settle the question of pain."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-senses-15",
+   "unit": "birth-newborn",
+   "topic": "newborn-senses",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about how babies are studied.",
+   "why": {
+    "correct": "Robert Fantz worked this method out in the late 1950s and early 1960s."
+   },
+   "specific": {
+    "frame": "A baby looks longer at one of two pictures. This shows that it can ___. If it looks equally long at both, we ___. The method is called ___.",
+    "slots": {
+     "a": {
+      "label": "A longer look",
+      "options": [
+       "tell them apart",
+       "name them"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Looking shows that the pictures differ for the baby, nothing about words."
+      }
+     },
+     "b": {
+      "label": "Equal looks",
+      "options": [
+       "cannot tell whether it sees a difference",
+       "know that it is blind"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It may see both and like them equally."
+      }
+     },
+     "c": {
+      "label": "Name",
+      "options": [
+       "preferential looking",
+       "the sucking method"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That one uses a pacifier and sounds."
+      }
+     }
+    },
+    "model": "This shows that it can tell them apart. If it looks equally long at both, we cannot tell whether it sees a difference. The method is called preferential looking."
+   }
+  }
+ ]
+}
