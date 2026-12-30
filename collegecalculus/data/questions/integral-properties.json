@@ -1,0 +1,688 @@
+{
+ "stimuli": {
+  "integral-properties-s1": {
+   "kind": "quantitative",
+   "title": "Four known integrals",
+   "text": "All you know about the continuous functions $f$ and $g$ is in the table.",
+   "invented": true,
+   "table": {
+    "caption": "Four known integrals (invented data for practice)",
+    "cols": [
+     "Integral",
+     "$\\int_1^4 f(x)\\,dx$",
+     "$\\int_4^6 f(x)\\,dx$",
+     "$\\int_1^6 g(x)\\,dx$",
+     "$\\int_1^4 g(x)\\,dx$"
+    ],
+    "rows": [
+     [
+      "Value",
+      "7",
+      "−3",
+      "5",
+      "2"
+     ]
+    ]
+   }
+  },
+  "integral-properties-s2": {
+   "kind": "visual",
+   "title": "A number between two boxes",
+   "text": "Nobody can write down an antiderivative of $f(x) = \\sqrt{1 + x^3}$ with the usual functions. You can still trap $I = \\int_0^2 \\sqrt{1 + x^3}\\,dx$ between bounds.",
+   "invented": true,
+   "figure": "integral-properties-boxes"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-integral-properties-1",
+   "unit": "definite-integral",
+   "topic": "integral-properties",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\int_1^6 \\left(3f(x) - 2g(x)\\right)dx$.",
+   "stimulus": "integral-properties-s1",
+   "why": {
+    "correct": "First $\\int_1^6 f(x)\\,dx = 7 + (-3) = 4$. Then $3 \\cdot 4 - 2 \\cdot 5 = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        {
+         "fn": "sub",
+         "args": [
+          7,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "You used 7 for $f$. That covers just the part from 1 to 4."
+     },
+     {
+      "value": 20,
+      "why": "The second integral is −3. Add it, do not subtract it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-properties-2",
+   "unit": "definite-integral",
+   "topic": "integral-properties",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_6^4 g(x)\\,dx$. Mind the order of the limits.",
+   "stimulus": "integral-properties-s1",
+   "why": {
+    "correct": "$\\int_4^6 g(x)\\,dx = 5 - 2 = 3$. With the limits reversed the sign changes: $-3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the integral from 4 to 6. Here you go from 6 to 4."
+     },
+     {
+      "value": 7,
+      "why": "The integral from 1 to 6 already contains the part from 1 to 4. Subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-properties-3",
+   "unit": "definite-integral",
+   "topic": "integral-properties",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_1^4 (f(x) + 2)\\,dx$.",
+   "stimulus": "integral-properties-s1",
+   "why": {
+    "correct": "The 2 is a rectangle of height 2 and width $4 - 1 = 3$. So $7 + 6 = 13$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      7,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "The constant 2 is a whole rectangle. Multiply it by the length of the interval."
+     },
+     {
+      "value": 15,
+      "why": "The interval from 1 to 4 has the length 3, not 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-properties-4",
+   "unit": "definite-integral",
+   "topic": "integral-properties",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which integral can you <i>not</i> find from the table?",
+   "stimulus": "integral-properties-s1",
+   "options": [
+    "$\\int_4^6 (f(x) + g(x))\\,dx$",
+    "$\\int_4^1 5f(x)\\,dx$",
+    "$\\int_1^6 (f(x) - 1)\\,dx$",
+    "$\\int_1^4 f(x)g(x)\\,dx$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sums, constant factors and pieces of the interval have rules. Products have none.",
+    "options": [
+     "You can: $-3 + (5 - 2) = 0$.",
+     "You can: $-5 \\cdot 7 = -35$.",
+     "You can: $4 - 5 = -1$.",
+     "Right: there is no rule for a product. The answer 14 would be a guess."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-properties-5",
+   "unit": "definite-integral",
+   "topic": "integral-properties",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which lower bound for $I$ does the small box give?",
+   "stimulus": "integral-properties-s2",
+   "why": {
+    "correct": "On $[0, 2]$ the smallest output is $f(0) = 1$. So $I \\ge 1 \\cdot 2 = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "value",
+       "args": [
+        "sqrt(1+x^3)",
+        0
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is the smallest height. Multiply by the width 2."
+     },
+     {
+      "value": 6,
+      "why": "That is the large box, an upper bound."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-properties-6",
+   "unit": "definite-integral",
+   "topic": "integral-properties",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Now cut the interval at 1 and use a large box on each half. Which upper bound do you get? Round to two decimals.",
+   "stimulus": "integral-properties-s2",
+   "why": {
+    "correct": "$f$ increases, so the largest heights are $f(1) = \\sqrt{2}$ and $f(2) = 3$. Both widths are 1. So $I \\le \\sqrt{2} + 3 \\approx 4.41$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "value",
+       "args": [
+        "sqrt(1+x^3)",
+        1
+       ]
+      },
+      {
+       "fn": "value",
+       "args": [
+        "sqrt(1+x^3)",
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2.41,
+      "why": "Those are the small boxes, $1 + \\sqrt{2}$. You need the largest height on each half."
+     },
+     {
+      "value": 6,
+      "why": "That is one box for the whole interval. Cut it at 1 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-properties-7",
+   "unit": "definite-integral",
+   "topic": "integral-properties",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On $[0, 2]$ it is true that $\\sqrt{1 + x^3} \\le 1 + x$. Which upper bound for $I$ follows from this?",
+   "stimulus": "integral-properties-s2",
+   "why": {
+    "correct": "The integral of $1 + x$ from 0 to 2 is a rectangle with area 2 plus a triangle with area 2. So $I \\le 4$. That beats both bounds from boxes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          2
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the height of the line at 2. You need the area below the line."
+     },
+     {
+      "value": 6,
+      "why": "That is the large box. The line cuts off a corner of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-properties-8",
+   "unit": "definite-integral",
+   "topic": "integral-properties",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these values for $I$ is possible, given the bounds $2 \\le I \\le 4$ and the picture?",
+   "stimulus": "integral-properties-s2",
+   "options": [
+    "4.4, since the curve ends at height 3",
+    "3.2",
+    "2.0 exactly, since the box fits under the curve",
+    "1.7"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Good bounds are a check on every number a calculator shows you.",
+    "options": [
+     "That is above the bound 4.",
+     "Right: the region fills somewhat more than half of the large box, whose area is 6.",
+     "There is a region of positive area above the small box, so $I$ is larger than 2.",
+     "The small box alone has the area 2."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-properties-9",
+   "unit": "definite-integral",
+   "topic": "integral-properties",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is $\\int_3^3 f(x)\\,dx$ for an integrable function $f$?",
+   "options": [
+    "0",
+    "$f(3)$",
+    "$3f(3)$",
+    "It is undefined"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "No width, no area.",
+    "options": [
+     "Right: the interval has no width.",
+     "That is a height. The strip below it has width 0.",
+     "That would be a box that goes from 0 to 3.",
+     "It is defined, and we agree on 0. This fits the rule for cutting an interval."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-properties-10",
+   "unit": "definite-integral",
+   "topic": "integral-properties",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "$\\int_0^5 f(x)\\,dx = 8$ and $\\int_0^2 f(x)\\,dx = 11$. Find $\\int_2^5 f(x)\\,dx$.",
+   "why": {
+    "correct": "$11 + ? = 8$, so the missing piece is −3. It is negative, so $f$ must be below the axis somewhere between 2 and 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      8,
+      11
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Check by adding: $11 + 3$ is not 8."
+     },
+     {
+      "value": 19,
+      "why": "The interval $[0, 5]$ contains $[0, 2]$. Subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-properties-11",
+   "unit": "definite-integral",
+   "topic": "integral-properties",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "$\\int_0^4 f(x)\\,dx = 8$. For which constant $k$ is $\\int_0^4 (f(x) + k)\\,dx = 20$?",
+   "why": {
+    "correct": "The constant adds a box of width 4 and height $k$. So $8 + 4k = 20$ and $k = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        20,
+        8
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "The box has the width 4. Divide by it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-properties-12",
+   "unit": "definite-integral",
+   "topic": "integral-properties",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "$\\int_{-1}^{3} f(x)\\,dx = 4$ and $\\int_{-1}^{3} g(x)\\,dx = -2$. Find $\\int_3^{-1} (2f(x) - g(x))\\,dx$.",
+   "why": {
+    "correct": "From −1 to 3 you get $2 \\cdot 4 - (-2) = 10$. The limits are reversed, so the answer is −10."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "sub",
+       "args": [
+        8,
+        -2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "The integral runs from 3 back to −1."
+     },
+     {
+      "value": -6,
+      "why": "Subtracting a negative number adds: $8 - (-2) = 10$. Then reverse the sign."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-properties-13",
+   "unit": "definite-integral",
+   "topic": "integral-properties",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "$f(x) = 2$ for $x \\le 3$, and $f(x) = x - 1$ for $x \\gt 3$. Find $\\int_0^5 f(x)\\,dx$.",
+   "why": {
+    "correct": "Cut at 3, where the rule changes. From 0 to 3 there is a box, $2 \\cdot 3 = 6$. From 3 to 5 the line rises from 2 to 4. That is a box of 4 and a triangle of 2, in total 6. So the integral is 12."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      6,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            2,
+            4
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "The line keeps rising after 3. Add the triangle on top."
+     },
+     {
+      "value": 7.5,
+      "why": "That uses $x - 1$ on the whole interval. Up to 3 the function is 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-properties-14",
+   "unit": "definite-integral",
+   "topic": "integral-properties",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Order without computing: $A = \\int_0^1 x^2\\,dx$, $B = \\int_0^1 x^3\\,dx$, $C = \\int_0^1 \\sqrt{x}\\,dx$.",
+   "options": [
+    "$A \\lt B \\lt C$",
+    "$C \\lt A \\lt B$",
+    "$B \\lt A \\lt C$",
+    "$A = B = C$, since each goes from 0 to 1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the outputs at one input inside, such as $x = 0.25$.",
+    "options": [
+     "Between 0 and 1 a higher power is smaller: $0.5^3 \\lt 0.5^2$.",
+     "That is the order for numbers greater than 1.",
+     "Right: between 0 and 1, $x^3 \\lt x^2 \\lt \\sqrt{x}$, and the integrals follow.",
+     "Equal ends do not mean equal graphs between them."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-properties-15",
+   "unit": "definite-integral",
+   "topic": "integral-properties",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$\\int_0^4 f(x)\\,dx = \\int_0^4 g(x)\\,dx$ for two continuous functions. What follows?",
+   "options": [
+    "$f(x) = g(x)$ for each $x$ in $[0, 4]$",
+    "$f'(x) = g'(x)$ in $(0, 4)$",
+    "The integral of $f - g$ from 0 to 4 is 0",
+    "$f(0) = g(0)$ and $f(4) = g(4)$, but perhaps not between"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An integral squeezes a whole function into one number, and most of the information is lost.",
+    "options": [
+     "Different shapes can have equal areas: compare $x$ and the constant 2.",
+     "The integral does not tell you the slopes.",
+     "Right: that is what the two rules for sums and factors give.",
+     "Not even the ends have to agree."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-properties-16",
+   "unit": "definite-integral",
+   "topic": "integral-properties",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$f$ and $g$ are continuous on the number line. Which rules hold? Select all that apply.",
+   "options": [
+    "$\\int_a^b xf(x)\\,dx = x\\int_a^b f(x)\\,dx$",
+    "$\\int_a^b 5f(x)\\,dx = 5\\int_a^b f(x)\\,dx$",
+    "$\\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx = \\int_a^b f(x)\\,dx$, even if $c$ is outside $[a, b]$",
+    "$\\int_a^b (f(x) + 1)\\,dx = \\int_a^b f(x)\\,dx + 1$"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Test a doubtful rule with $f(x) = 1$.",
+    "options": [
+     "$x$ is not a constant here. The right side would even contain a variable that has been used up.",
+     "Right: a constant factor can be taken out.",
+     "Right: thanks to the sign rule for reversed limits it works for each order of the three numbers.",
+     "The 1 is a box with the area $b - a$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integral-properties-17",
+   "unit": "definite-integral",
+   "topic": "integral-properties",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Show why an integral lies between two boxes.",
+   "why": {
+    "correct": "You need this fact in the next topic, for the proof of the most important theorem of this course."
+   },
+   "specific": {
+    "frame": "On [a, b] the continuous function f has a smallest output m and a largest output M, by the ___ theorem. In a Riemann sum each term lies between ___. The widths add up to ___. So each sum, and also its limit, lies between ___.",
+    "slots": {
+     "a": {
+      "label": "Theorem",
+      "options": [
+       "extreme value",
+       "mean value"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That one is about slopes. Here you need a smallest and a largest output."
+      }
+     },
+     "b": {
+      "label": "Each term",
+      "options": [
+       "m · Δx and M · Δx",
+       "m and M"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A term is a height times a width."
+      }
+     },
+     "c": {
+      "label": "Widths",
+      "options": [
+       "b − a",
+       "Δx"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the width of one piece. Together the pieces fill the interval."
+      }
+     },
+     "d": {
+      "label": "Bounds",
+      "options": [
+       "m(b − a) and M(b − a)",
+       "m(a + b) and M(a + b)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The length of an interval is the difference of its ends."
+      }
+     }
+    },
+    "model": "On [a, b] the continuous function f has a smallest output m and a largest output M, by the extreme value theorem. In a Riemann sum each term lies between m · Δx and M · Δx. The widths add up to b − a. So each sum, and also its limit, lies between m(b − a) and M(b − a)."
+   }
+  }
+ ]
+}
