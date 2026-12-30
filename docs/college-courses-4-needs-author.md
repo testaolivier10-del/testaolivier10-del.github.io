@@ -99,7 +99,9 @@ Doubts for a person, one line each.
 - Nutrition 15.4: advice on HIV and breastfeeding is told in one line ("depends on treatment"), from memory; the AAP statement of 2022 that was read still advised against it. Check the current AAP and CDC wording.
 - Nutrition 16.3 (teenagers): general warning signs of eating disorders and 988, no numbers. A clinician should read it once. Nutrition 16.6 (medicines): a pharmacist should read it once.
 - Nutrition chapters 15 and 16: facts written from memory are listed in the two self reports.
-- Sociology 18.3: voter ID counts (36 states, 24 photo) are as of June 2025. Update them from a current page before launch; several states voted on such rules in 2026.
+- Sociology 18.3: voter ID counts (36 states, 24 photo) are as of August 2026 (Ballotpedia). Six states had voter ID measures on the ballot in 2026: check the results before launch.
+- Sociology 16.4 (portraits of eight traditions): a member of each should read the lines on their own tradition once.
+- Sociology chapters 16 to 18: what still comes from general knowledge is listed in the three accuracy reports.
 - Sociology chapter 18: democracy ratings, voter ID, power models, the word "terrorism" and state terror are told as positions, no side taken. Please read the wording once.
 - Sociology 19.4: racial gaps in infant deaths, weathering and mistrust are told with the evidence and against a genetic reading. Please read the wording once. The 2024 infant rates are now the final ones (June 2026).
 - Sociology 19.5: US rules on insurance aid and Medicaid were changing in 2026. Check the page on the day of launch.
