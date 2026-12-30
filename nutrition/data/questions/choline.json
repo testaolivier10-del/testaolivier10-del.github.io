@@ -1,0 +1,682 @@
+{
+ "stimuli": {
+  "choline-s1": {
+   "kind": "quantitative",
+   "title": "Choline in five foods",
+   "text": "The Adequate Intake is 550 mg a day for men and 425 mg for women.",
+   "source": "NIH Office of Dietary Supplements, choline fact sheet",
+   "table": {
+    "caption": "Choline in foods",
+    "cols": [
+     "Food",
+     "Serving",
+     "Choline (mg)"
+    ],
+    "rows": [
+     [
+      "Beef liver, pan-fried",
+      "3 oz",
+      "356"
+     ],
+     [
+      "Egg, hard-boiled",
+      "1 large",
+      "147"
+     ],
+     [
+      "Beef top round, braised",
+      "3 oz",
+      "117"
+     ],
+     [
+      "Soybeans, roasted",
+      "1/2 cup",
+      "107"
+     ],
+     [
+      "Chicken breast, roasted",
+      "3 oz",
+      "72"
+     ]
+    ]
+   }
+  },
+  "choline-s2": {
+   "kind": "quantitative",
+   "title": "Average and target",
+   "text": "A US survey of 2013 to 2014 measured the choline that adults get from food.",
+   "source": "NIH Office of Dietary Supplements (NHANES 2013 to 2014)",
+   "table": {
+    "caption": "Choline intake of US adults",
+    "cols": [
+     "Group",
+     "Average intake (mg a day)",
+     "Adequate Intake (mg a day)"
+    ],
+    "rows": [
+     [
+      "Men",
+      "402",
+      "550"
+     ],
+     [
+      "Women",
+      "278",
+      "425"
+     ]
+    ]
+   }
+  },
+  "choline-s3": {
+   "kind": "quantitative",
+   "title": "Six weeks with almost none",
+   "text": "In an invented study, 48 volunteers in a hospital ward eat a diet with very little choline. The team watches for fat in the liver or muscle damage and gives choline back as soon as either appears.",
+   "invented": true,
+   "table": {
+    "caption": "Signs of a lack within six weeks (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "With fat in the liver or muscle damage"
+    ],
+    "rows": [
+     [
+      "Men",
+      "24",
+      "17"
+     ],
+     [
+      "Women before menopause",
+      "12",
+      "5"
+     ],
+     [
+      "Women after menopause",
+      "12",
+      "9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-choline-1",
+   "unit": "vitamins-overview",
+   "topic": "choline",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is made from choline?",
+   "options": [
+    "Insulin",
+    "Glycogen",
+    "Acetylcholine, a nerve signal",
+    "Hydrochloric acid"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The larger part of choline goes into cell membranes.",
+    "options": [
+     "That is a protein.",
+     "That is a store of glucose.",
+     "Right: nerves use it to make muscles contract.",
+     "It is made from chloride in the stomach."
+    ]
+   }
+  },
+  {
+   "id": "ntr-choline-2",
+   "unit": "vitamins-overview",
+   "topic": "choline",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the AI for women do two eggs give?",
+   "stimulus": "choline-s1",
+   "why": {
+    "correct": "$\\frac{2 \\times 147}{425} \\times 100 = 69\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        147
+       ]
+      },
+      425
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        147,
+        425
+       ]
+      },
+      "why": "That is one egg. The question asks about two."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          147
+         ]
+        },
+        550
+       ]
+      },
+      "why": "That is the AI for men."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-choline-3",
+   "unit": "vitamins-overview",
+   "topic": "choline",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A vegan friend wants to use this table. What helps most?",
+   "stimulus": "choline-s1",
+   "options": [
+    "The table has nothing for vegans",
+    "Soybeans bring about as much as the beef",
+    "Vegans have no need for choline",
+    "Liver has the most, so it should be on the plate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Beans, broccoli, potatoes and quinoa add smaller amounts.",
+    "options": [
+     "Soybeans are in it.",
+     "Right: 107 next to 117 mg.",
+     "Everyone needs it.",
+     "A vegan does not eat liver."
+    ]
+   }
+  },
+  {
+   "id": "ntr-choline-4",
+   "unit": "vitamins-overview",
+   "topic": "choline",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A man eats 3 ounces of chicken breast, one egg and half a cup of roasted soybeans. How many milligrams are missing to his AI? Write the calculation.",
+   "stimulus": "choline-s1",
+   "why": {
+    "correct": "$72 + 147 + 107 = 326$ mg, and $550 - 326 = 224$ mg."
+   },
+   "setup": {
+    "answer": "550 - (72 + 147 + 107)",
+    "mistakes": [
+     {
+      "expr": "72 + 147 + 107",
+      "why": "That is what he got. The question asks for the gap to 550."
+     },
+     {
+      "expr": "425 - (72 + 147 + 107)",
+      "why": "425 mg is the AI for women."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       550,
+       326
+      ]
+     },
+     "prob": false,
+     "unit": "mg",
+     "askUnit": false,
+     "tol": 2
+    }
+   }
+  },
+  {
+   "id": "ntr-choline-5",
+   "unit": "vitamins-overview",
+   "topic": "choline",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Nearly all of the choline in an egg is in the yolk. Which fact explains this?",
+   "stimulus": "choline-s1",
+   "options": [
+    "The white is cooked faster",
+    "The yolk holds the water of the egg",
+    "Choline is a protein",
+    "The yolk is rich in phospholipids"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the lecithin that keeps mayonnaise from separating.",
+    "options": [
+     "Cooking speed does not decide it.",
+     "Most of the water is in the white.",
+     "It is a small molecule and not a protein.",
+     "Right: phosphatidylcholine is one of them, and it holds choline."
+    ]
+   }
+  },
+  {
+   "id": "ntr-choline-6",
+   "unit": "vitamins-overview",
+   "topic": "choline",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the AI does the average woman reach?",
+   "stimulus": "choline-s2",
+   "why": {
+    "correct": "$\\frac{278}{425} \\times 100 = 65\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      278,
+      425
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        278,
+        550
+       ]
+      },
+      "why": "That is the AI for men."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-choline-7",
+   "unit": "vitamins-overview",
+   "topic": "choline",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Average intake is below the AI, and signs of a lack are rare. How do these two facts fit together?",
+   "stimulus": "choline-s2",
+   "options": [
+    "An AI is a generous estimate",
+    "The survey was probably wrong by half",
+    "Choline has no job in the body",
+    "The signs are hidden by vitamin C"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "There was not enough data for an EAR and an RDA. That is why it is an AI.",
+    "options": [
+     "Right: being below an AI does not prove that a person has too little.",
+     "Nothing points to such a large error.",
+     "It has several.",
+     "Vitamin C has no part in this."
+    ]
+   }
+  },
+  {
+   "id": "ntr-choline-8",
+   "unit": "vitamins-overview",
+   "topic": "choline",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What else helps to explain why few people have clear signs?",
+   "stimulus": "choline-s2",
+   "options": [
+    "Choline is stored in bones for years",
+    "Water has enough choline",
+    "The liver makes some of its own",
+    "Choline is replaced by fiber"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why nobody called choline a vitamin for a long time.",
+    "options": [
+     "No such store is known.",
+     "It has none.",
+     "Right: how much depends on genes, sex and hormones.",
+     "Fiber cannot do its work."
+    ]
+   }
+  },
+  {
+   "id": "ntr-choline-9",
+   "unit": "vitamins-overview",
+   "topic": "choline",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the women before menopause had signs?",
+   "stimulus": "choline-s3",
+   "why": {
+    "correct": "$\\frac{5}{12} \\times 100 = 42\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      5,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        5,
+        48
+       ]
+      },
+      "why": "Divide by the people in this group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-choline-10",
+   "unit": "vitamins-overview",
+   "topic": "choline",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of all the volunteers had signs?",
+   "stimulus": "choline-s3",
+   "why": {
+    "correct": "$17 + 5 + 9 = 31$ of 48 people: $\\frac{31}{48} \\times 100 = 65\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      31,
+      48
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "average",
+       "args": [
+        [
+         70.8333,
+         41.6667,
+         75
+        ]
+       ]
+      },
+      "why": "The groups differ in size. Add up the people first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-choline-11",
+   "unit": "vitamins-overview",
+   "topic": "choline",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Women before and after menopause differ here. Which explanation fits best?",
+   "stimulus": "choline-s3",
+   "options": [
+    "Older women ate less of the test food",
+    "Estrogen helps the liver to make choline",
+    "Younger women need no choline at any time",
+    "Muscles do not use choline after menopause"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A common gene variant takes this help away in some younger women.",
+    "options": [
+     "All were on the same diet in the ward.",
+     "Right: after menopause there is less of this hormone, and the need for food choline rises.",
+     "5 of the 12 had signs.",
+     "They still do."
+    ]
+   }
+  },
+  {
+   "id": "ntr-choline-12",
+   "unit": "vitamins-overview",
+   "topic": "choline",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens in most of them when choline comes back?",
+   "stimulus": "choline-s3",
+   "options": [
+    "The fat in the liver goes away again",
+    "The liver turns the fat into protein",
+    "Nothing, since the damage is for life",
+    "Their need for choline drops to zero"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Such studies are done in a hospital so that it can be caught early.",
+    "options": [
+     "Right: with phosphatidylcholine the liver can send fat out in VLDL.",
+     "Fat has no nitrogen for that.",
+     "Early changes of this kind can be reversed.",
+     "The need stays."
+    ]
+   }
+  },
+  {
+   "id": "ntr-choline-13",
+   "unit": "vitamins-overview",
+   "topic": "choline",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Follow the fat in the liver.",
+   "why": {
+    "correct": "Alcohol and extra body weight are far more common causes of a fatty liver."
+   },
+   "specific": {
+    "frame": "The liver packs fat into ___ to send it out. The shell of this particle needs ___. If choline is missing, the fat ___ the liver.",
+    "slots": {
+     "a": {
+      "label": "Packed into",
+      "options": [
+       "VLDL",
+       "bile"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Bile helps digestion. It does not carry fat to tissues."
+      }
+     },
+     "b": {
+      "label": "The shell needs",
+      "options": [
+       "phosphatidylcholine",
+       "starch"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There is no starch in lipoproteins."
+      }
+     },
+     "c": {
+      "label": "Then fat",
+      "options": [
+       "stays in",
+       "leaves"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Without a shell it cannot get out."
+      }
+     }
+    },
+    "model": "The liver packs fat into VLDL to send it out. The shell of this particle needs phosphatidylcholine. If choline is missing, the fat stays in the liver."
+   }
+  },
+  {
+   "id": "ntr-choline-14",
+   "unit": "vitamins-overview",
+   "topic": "choline",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A headline: \"Choline in eggs turns into TMAO, which clogs arteries.\" What is the fairest reading?",
+   "options": [
+    "Proven: TMAO causes heart attacks",
+    "Nonsense: choline does not become TMAO",
+    "Eggs should be replaced by choline pills",
+    "High TMAO goes with heart disease, and the cause is not settled"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A link in a cohort is a reason to look closer. It is not a verdict.",
+    "options": [
+     "No trial has shown that.",
+     "It does. Gut bacteria start it.",
+     "Pills raise TMAO as well, and the effect on disease is unknown.",
+     "Right: poor kidneys also raise TMAO, and fish brings a lot of it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-choline-15",
+   "unit": "vitamins-overview",
+   "topic": "choline",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In pregnancy the AI is 450 mg. A woman eats 340 mg of choline a day, and her prenatal pill has 10 mg. How many milligrams is she below the AI?",
+   "why": {
+    "correct": "$340 + 10 = 350$ mg, and $450 - 350 = 100$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      450,
+      350
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        450,
+        340
+       ]
+      },
+      "why": "Count the 10 mg in the pill too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-choline-16",
+   "unit": "vitamins-overview",
+   "topic": "choline",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the body use choline for? Select all that apply.",
+   "options": [
+    "Building cell membranes",
+    "Carrying oxygen",
+    "Making a signal for muscles and memory",
+    "Hardening the enamel of teeth"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "It also gives small carbon groups to other reactions, as folate does.",
+    "options": [
+     "Right: as phosphatidylcholine.",
+     "Not right: hemoglobin does that.",
+     "Right: acetylcholine.",
+     "Not right: that takes minerals."
+    ]
+   }
+  },
+  {
+   "id": "ntr-choline-17",
+   "unit": "vitamins-overview",
+   "topic": "choline",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Very high doses of choline from pills: what is known? Select all that apply.",
+   "options": [
+    "They improve memory in healthy students",
+    "They can cause a fishy body smell, sweating and low blood pressure",
+    "They have no upper limit",
+    "They cure type 1 diabetes"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Eggs, fish and beans do not bring anyone near the upper limit.",
+    "options": [
+     "Not right: good evidence for this is missing.",
+     "Right: the UL for adults is 3,500 mg a day.",
+     "Not right: a UL has been set.",
+     "Not right: there is no such evidence."
+    ]
+   }
+  }
+ ]
+}
