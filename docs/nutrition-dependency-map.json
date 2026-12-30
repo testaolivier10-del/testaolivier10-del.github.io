@@ -1962,7 +1962,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "dietary supplements explained"
   },
@@ -10209,6 +10213,101 @@
    "dependsOn": [
     "essential-nutrient"
    ]
+  },
+  {
+   "id": "dshea",
+   "term": "Dietary Supplement Health and Education Act",
+   "aliases": [
+    "DSHEA"
+   ],
+   "taughtIn": "supplements",
+   "dependsOn": []
+  },
+  {
+   "id": "supplement-facts",
+   "term": "Supplement Facts panel",
+   "aliases": [
+    "Supplement Facts"
+   ],
+   "taughtIn": "supplements",
+   "dependsOn": [
+    "dshea"
+   ]
+  },
+  {
+   "id": "botanical-supplement",
+   "term": "botanical supplement",
+   "aliases": [
+    "botanical supplements",
+    "botanical",
+    "botanicals",
+    "herbal supplement",
+    "herbal supplements"
+   ],
+   "taughtIn": "supplements",
+   "dependsOn": [
+    "dshea"
+   ]
+  },
+  {
+   "id": "good-manufacturing-practice",
+   "term": "good manufacturing practice",
+   "aliases": [
+    "good manufacturing practices",
+    "GMP"
+   ],
+   "taughtIn": "supplements",
+   "dependsOn": [
+    "dshea"
+   ]
+  },
+  {
+   "id": "third-party-testing",
+   "term": "third-party testing",
+   "aliases": [
+    "third-party tested",
+    "third-party seal",
+    "third-party seals"
+   ],
+   "taughtIn": "supplements",
+   "dependsOn": [
+    "good-manufacturing-practice"
+   ]
+  },
+  {
+   "id": "tainted-supplement",
+   "term": "tainted supplement",
+   "aliases": [
+    "tainted supplements",
+    "tainted product",
+    "tainted products"
+   ],
+   "taughtIn": "supplements",
+   "dependsOn": [
+    "dshea"
+   ]
+  },
+  {
+   "id": "supplement-drug-interaction",
+   "term": "supplement and drug interaction",
+   "aliases": [
+    "supplement and drug interactions"
+   ],
+   "taughtIn": "supplements",
+   "dependsOn": [
+    "botanical-supplement"
+   ]
+  },
+  {
+   "id": "complementary-medicine",
+   "term": "complementary medicine",
+   "aliases": [
+    "integrative medicine",
+    "complementary approach",
+    "complementary approaches"
+   ],
+   "taughtIn": "supplements",
+   "dependsOn": []
   }
  ],
  "circularDependencies": []

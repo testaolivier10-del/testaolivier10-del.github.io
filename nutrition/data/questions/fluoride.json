@@ -1,0 +1,667 @@
+{
+ "stimuli": {
+  "fluoride-s1": {
+   "kind": "quantitative",
+   "title": "Two cities, one river",
+   "text": "In an invented region, city A has 0.7 mg of fluoride in a liter of water and city B has 0.1. Dentists examine 1,000 children of 8 years in each city.",
+   "invented": true,
+   "table": {
+    "caption": "Teeth of children in two cities (invented data for practice)",
+    "cols": [
+     "City",
+     "Children with tooth decay",
+     "Children with faint white marks on the teeth"
+    ],
+    "rows": [
+     [
+      "A (0.7 mg/L)",
+      "390",
+      "160"
+     ],
+     [
+      "B (0.1 mg/L)",
+      "520",
+      "70"
+     ]
+    ]
+   }
+  },
+  "fluoride-s2": {
+   "kind": "quantitative",
+   "title": "How much is a lot?",
+   "text": "The adequate intake (AI) and the upper limit (UL) for children of 1 to 3 years are 0.7 and 1.3 mg a day. A toddler of 12 kg lives in a home with tap water at 0.7 mg/L.",
+   "invented": true,
+   "table": {
+    "caption": "Sources of fluoride for a toddler (invented data for practice)",
+    "cols": [
+     "Source",
+     "Fluoride"
+    ],
+    "rows": [
+     [
+      "Tap water",
+      "0.7 mg in 1 L"
+     ],
+     [
+      "Toothpaste, a smear the size of a grain of rice",
+      "0.1 mg"
+     ],
+     [
+      "Toothpaste, a full strip on a brush",
+      "1.0 mg"
+     ]
+    ]
+   }
+  },
+  "fluoride-s3": {
+   "kind": "quantitative",
+   "title": "A question for the council",
+   "text": "A town council hears four speakers on ending water fluoridation.",
+   "invented": true,
+   "table": {
+    "caption": "Four statements (invented data for practice)",
+    "cols": [
+     "Speaker",
+     "Statement"
+    ],
+    "rows": [
+     [
+      "1",
+      "At 0.7 mg/L, studies find less tooth decay in children."
+     ],
+     [
+      "2",
+      "People should decide for themselves what is added to their water."
+     ],
+     [
+      "3",
+      "Reports find lower IQ in children where water has more than 1.5 mg/L."
+     ],
+     [
+      "4",
+      "Our town should follow what our neighbors do."
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-fluoride-1",
+   "unit": "bone-nutrients",
+   "topic": "fluoride",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does fluoride protect teeth most of the time?",
+   "options": [
+    "It kills the bacteria of the mouth like an antibiotic",
+    "It covers teeth with a layer of plastic",
+    "It helps enamel win back mineral",
+    "It neutralizes sugar"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Contact with the tooth matters more than what is swallowed.",
+    "options": [
+     "It slows them a little. That is not the main effect.",
+     "A dentist can put a sealant on, but that is not fluoride.",
+     "Right: at the surface of the tooth, day after day.",
+     "Sugar feeds the bacteria with or without fluoride."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluoride-2",
+   "unit": "bone-nutrients",
+   "topic": "fluoride",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent is the risk of decay lower in city A than in city B?",
+   "stimulus": "fluoride-s1",
+   "why": {
+    "correct": "$\\frac{390}{520} = 0.75$, so the risk is 25% lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "riskRatio",
+         "args": [
+          390,
+          1000,
+          520,
+          1000
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        130,
+        1000
+       ]
+      },
+      "why": "That is the difference in percentage points, 13. Compare it with the 52% of city B."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluoride-3",
+   "unit": "bone-nutrients",
+   "topic": "fluoride",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the price of the lower decay in this table?",
+   "stimulus": "fluoride-s1",
+   "options": [
+    "More children without teeth",
+    "More children with faint white marks",
+    "More broken bones",
+    "More sugar in the diet"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "At the levels of US water, nearly all fluorosis is of the mild kind.",
+    "options": [
+     "The table does not say that.",
+     "Right: this mild form of dental fluorosis is a matter of looks.",
+     "Bones were not examined.",
+     "Diet was not recorded."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluoride-4",
+   "unit": "bone-nutrients",
+   "topic": "fluoride",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The families of city A also have higher incomes and see a dentist more often. What does this do to the comparison?",
+   "stimulus": "fluoride-s1",
+   "options": [
+    "It makes it stronger",
+    "It has no effect, since 1,000 children were seen in each city",
+    "It proves that fluoride does nothing",
+    "Part of the difference may come from income and care"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Old studies of water fluoridation have such problems, and few new ones exist. This is why reviews call part of the evidence weak.",
+    "options": [
+     "A second difference makes it weaker.",
+     "A large number does not remove confounding.",
+     "It leaves open how much it does.",
+     "Right: these are confounders."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluoride-5",
+   "unit": "bone-nutrients",
+   "topic": "fluoride",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The toddler drinks 0.8 L of tap water and swallows two smears of toothpaste a day. How many milligrams is that? Write the calculation.",
+   "stimulus": "fluoride-s2",
+   "why": {
+    "correct": "$0.8 \\times 0.7 + 2 \\times 0.1 = 0.56 + 0.2 = 0.76$ mg, near the AI of 0.7."
+   },
+   "setup": {
+    "answer": "0.8 * 0.7 + 2 * 0.1",
+    "mistakes": [
+     {
+      "expr": "0.8 * 0.7 + 2 * 1.0",
+      "why": "You took full strips. A smear has 0.1 mg."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.8,
+         0.7
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         0.1
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mg",
+     "askUnit": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "ntr-fluoride-6",
+   "unit": "bone-nutrients",
+   "topic": "fluoride",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would the day be with two full strips swallowed in place of the smears?",
+   "stimulus": "fluoride-s2",
+   "why": {
+    "correct": "$0.56 + 2 \\times 1.0 = 2.56$ mg, about twice the UL of 1.3 mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.8,
+        0.7
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.8,
+          0.7
+         ]
+        },
+        1
+       ]
+      },
+      "why": "That is one strip. The toddler swallows two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluoride-7",
+   "unit": "bone-nutrients",
+   "topic": "fluoride",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best lesson for the family?",
+   "stimulus": "fluoride-s2",
+   "options": [
+    "Use a smear and teach the child to spit",
+    "Keep fluoride away from the teeth",
+    "Let the child swallow the paste for stronger bones",
+    "Give a full strip once a week instead"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "US dentists and pediatricians advise a smear up to age 3 and an amount like a pea from 3 to 6.",
+    "options": [
+     "Right: the teeth get contact, and little is swallowed.",
+     "The contact is what protects the teeth.",
+     "Swallowed paste adds the most to too much fluoride.",
+     "Daily small contact works better."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluoride-8",
+   "unit": "bone-nutrients",
+   "topic": "fluoride",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement is about values and cannot be settled by a study?",
+   "stimulus": "fluoride-s3",
+   "options": [
+    "Statement 1",
+    "Statement 2",
+    "Statement 3",
+    "Statements 1 and 3 together"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A good debate keeps the two kinds of statements apart.",
+    "options": [
+     "Decay can be counted.",
+     "Right: it is about freedom and common good. Facts inform it but do not decide it.",
+     "IQ and fluoride can be measured.",
+     "Both are about things that can be measured."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluoride-9",
+   "unit": "bone-nutrients",
+   "topic": "fluoride",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What has to be added to statement 3 to use it fairly in this town?",
+   "stimulus": "fluoride-s3",
+   "options": [
+    "That IQ is hard to measure in children",
+    "That the reports are about animals",
+    "That the town has 0.7 mg/L, less than half that level",
+    "That adults do not drink water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A finding at one dose does not carry over to another dose, in either direction.",
+    "options": [
+     "It is measured with some error, but this is not the main gap.",
+     "They are about children.",
+     "Right: the report did not find an answer for levels like this.",
+     "They do."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluoride-10",
+   "unit": "bone-nutrients",
+   "topic": "fluoride",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Statement 1 rests on studies, many of them old. What has changed since then?",
+   "stimulus": "fluoride-s3",
+   "options": [
+    "Water has become drier",
+    "Children no longer get tooth decay",
+    "Fluoride has lost its effect on enamel",
+    "Most people now use fluoride toothpaste"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Recent reviews still find a benefit, and a smaller one than in the 1970s.",
+    "options": [
+     "Water is water.",
+     "It is still the most common chronic disease of childhood.",
+     "The chemistry is the same.",
+     "Right: so the extra gain from water is smaller than it was."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluoride-11",
+   "unit": "bone-nutrients",
+   "topic": "fluoride",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two children eat the same 60 g of candy in a day. One eats it at once after lunch, the other a piece every half hour all afternoon. Whose teeth lose more mineral?",
+   "options": [
+    "Those of the first child, since the sugar comes in one load",
+    "It is the same, since the grams are the same",
+    "Neither, as long as the water has fluoride",
+    "Those of the second child"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Time under acid decides. Fluoride and pauses both help the repair side.",
+    "options": [
+     "One acid attack follows, and then saliva repairs.",
+     "The number of attacks counts, not just the grams.",
+     "Fluoride helps, but it does not stop a long attack.",
+     "Right: acid is made again and again, and saliva has no time to bring mineral back."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluoride-12",
+   "unit": "bone-nutrients",
+   "topic": "fluoride",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A city of 80,000 people spends 60,000 dollars a year on fluoridation. Suppose each year it prevents 4,000 fillings at 150 dollars. How many dollars are saved for each dollar spent?",
+   "why": {
+    "correct": "Fillings: $4000 \\times 150 = 600000$ dollars. $\\frac{600000}{60000} = 10$ dollars for each dollar."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4000,
+        150
+       ]
+      },
+      60000
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60000,
+        {
+         "fn": "mul",
+         "args": [
+          4000,
+          150
+         ]
+        }
+       ]
+      },
+      "why": "You divided cost by savings. Savings go on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluoride-13",
+   "unit": "bone-nutrients",
+   "topic": "fluoride",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which findings would be the best evidence on whether 0.7 mg/L affects the brain? Select all that apply.",
+   "options": [
+    "A study of villages with 6 mg/L in their wells",
+    "A long study of many children at 0.3 to 1.0 mg/L, with income and lead measured",
+    "A story about one child who drank tap water and has trouble in school",
+    "A survey of what parents believe about fluoride"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The right dose, many people and known confounders: that is what to look for.",
+    "options": [
+     "Not right: that is another dose.",
+     "Right: right dose, and confounders are taken into account.",
+     "Not right: one story cannot show a cause.",
+     "Not right: beliefs are not measurements of the brain."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluoride-14",
+   "unit": "bone-nutrients",
+   "topic": "fluoride",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the tug of war at the tooth.",
+   "why": {
+    "correct": "Each snack with sugar starts a new round."
+   },
+   "specific": {
+    "frame": "Bacteria turn sugar into ___, which pulls mineral out of enamel. Between meals, ___ brings mineral back. With fluoride, the new crystals are ___ to dissolve.",
+    "slots": {
+     "a": {
+      "label": "Bacteria make",
+      "options": [
+       "acid",
+       "fluoride"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They do not make elements."
+      }
+     },
+     "b": {
+      "label": "Mineral comes back from",
+      "options": [
+       "saliva",
+       "bile"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It flows into the small intestine."
+      }
+     },
+     "c": {
+      "label": "The new crystals are",
+      "options": [
+       "harder",
+       "easier"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then fluoride would do harm."
+      }
+     }
+    },
+    "model": "Bacteria turn sugar into acid, which pulls mineral out of enamel. Between meals, saliva brings mineral back. With fluoride, the new crystals are harder to dissolve."
+   }
+  },
+  {
+   "id": "ntr-fluoride-15",
+   "unit": "bone-nutrients",
+   "topic": "fluoride",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are real effects of too much fluoride? Select all that apply.",
+   "options": [
+    "White marks or stains on teeth that were forming",
+    "Scurvy",
+    "Tooth decay",
+    "Stiff, painful bones after many years of very high intake"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Adults cannot get dental fluorosis, because their enamel is finished.",
+    "options": [
+     "Right: dental fluorosis starts before the teeth come through.",
+     "Not right: this is a lack of vitamin C.",
+     "Not right: decay comes from acid and sugar.",
+     "Right: skeletal fluorosis occurs where well water has very high natural levels."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluoride-16",
+   "unit": "bone-nutrients",
+   "topic": "fluoride",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these add much fluoride to a diet? Select all that apply.",
+   "options": [
+    "A glass of cow's milk",
+    "A slice of bread",
+    "Several cups of black tea a day",
+    "A teaspoon of sugar"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Water with natural fluoride can add even more. Labels do not list it.",
+    "options": [
+     "Not right: milk has very little.",
+     "Not right: it has very little.",
+     "Right: tea plants collect it from the soil, up to 1.5 mg in a cup.",
+     "Not right: sugar feeds decay and has no fluoride."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluoride-17",
+   "unit": "bone-nutrients",
+   "topic": "fluoride",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does fluoride have an adequate intake (AI) and no RDA?",
+   "options": [
+    "No average requirement could be worked out",
+    "It is a medicine and not a mineral",
+    "People need more than an RDA allows",
+    "It is found in toothpaste rather than in food and water"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Whether fluoride is essential for life is not clear. Its effect on teeth is.",
+    "options": [
+     "Right: the AI rests on intakes that go along with less decay.",
+     "It is a mineral, and the AI is for nutrition.",
+     "An RDA sets no maximum.",
+     "Water and tea have it too."
+    ]
+   }
+  }
+ ]
+}
