@@ -42,3 +42,9 @@ Doubts for a person, one line each.
 - Sociology 12.1, 12.5 and 12.6: gender identity, same-sex marriage and queer theory are told as positions, no side taken. Please read the wording once. The counts of countries in 12.5 change often.
 - Sociology 13.2 and 13.4: one short paragraph on help in dying (with 988), and one line on sterilization laws. Please read the wording once.
 - Sociology chapters 12 and 13: theorists' dates and findings written from general knowledge are listed in the two self reports.
+- Introductory Psychology chapter 9: facts written from general knowledge are listed in `college-courses-4-reviews/intropsychology-development-self.md`; the classic studies (Piaget, Harlow, Ainsworth, Kohlberg, Erikson, Marcia, Elkind, Arnett, Carstensen, Kubler-Ross) were not confirmed on a page.
+- Introductory Psychology 9.8: the Alzheimer's rates (2025), the ACTIVE 20-year follow-up (February 2026) and the caregiver hours change each year; check before launch.
+- Introductory Psychology 9.9: the Gallup LGBTQ+ figures are for 2025 and are published every February; check the year and the shares before launch.
+- Introductory Psychology 9.9: sexual orientation, gender identity and intersex are taught as three separate questions, and attempts to change orientation are called ineffective and linked with harm. Please read the wording once.
+- Introductory Psychology 9.8: grief is taught with three courses from a 2018 review, with no method and no case material. A clinician should read the page once.
+- Introductory Psychology 9.2: the page says no safe amount of alcohol in pregnancy is known and that blame is out of place. Please read the wording once.
