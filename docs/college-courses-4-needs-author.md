@@ -19,3 +19,5 @@ Doubts for a person, one line each.
 - Developmental Psychology 6.7: the US vaccine schedule changed in 2026 and was in court. Check the paragraph and the table on the day of launch.
 - Developmental Psychology chapters 5 and 6: no statistic could be read in a source (search gave titles only). The two self reports list each one to check.
 - Developmental Psychology 6.6: sharing a bed with a baby. The page gives the US advice (never) and the UK advice (avoid the dangerous situations). Please read the wording once.
+- Sociology chapters 7 and 8: web search gave titles without text, so the real figures (Asch, Milgram, Granovetter, FBI, BJS, Pew, World Prison Brief) come from general knowledge of the named sources. Check the lists in the two self reports before launch.
+- Sociology 8.8 and 8.9: police reform, bail, and Alexander's argument with Forman's reply are told as positions. Please read the wording once.
