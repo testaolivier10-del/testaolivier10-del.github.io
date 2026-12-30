@@ -1,0 +1,55 @@
+<p>On the last page you drew parametric curves and turned some of them into an equation in $x$ and $y$. Often that is not possible, or not worth the trouble. The good news: for slopes and areas you do not need it. You can work with $t$ from start to end.</p>
+
+<h2>The slope</h2>
+<p>Suppose $x$ and $y$ both depend on $t$. Along the curve, $y$ also changes with $x$. The chain rule connects the three rates:</p>
+<p>$$\frac{dy}{dt} = \frac{dy}{dx} \cdot \frac{dx}{dt}$$</p>
+<p>Solve for the one you want:</p>
+<p>$$\frac{dy}{dx} = \frac{dy/dt}{dx/dt} \qquad \text{if } \frac{dx}{dt} \ne 0$$</p>
+<p>In words: climbing rate divided by sideways rate. If a drone rises 3 m each second while it moves 2 m to the right, its path has the slope $\frac{3}{2}$. How fast the clock runs does not matter, because it cancels.</p>
+<p>The rule needs derivatives of $x$ and $y$ that are continuous, and $\frac{dx}{dt} \ne 0$. What if one of them is 0?</p>
+<table class="compare">
+<thead><tr><th></th><th>$\frac{dx}{dt} \ne 0$</th><th>$\frac{dx}{dt} = 0$</th></tr></thead>
+<tbody>
+<tr><th>$\frac{dy}{dt} \ne 0$</th><td>slanted tangent</td><td>vertical tangent</td></tr>
+<tr><th>$\frac{dy}{dt} = 0$</th><td>horizontal tangent</td><td>not decided: take a limit</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: all tangents of a loop.</b> Study $x = t^2 - 2$, $y = t^3 - 4t$.</p>
+<p><b>1. Slope:</b> $\frac{dy}{dx} = \frac{3t^2 - 4}{2t}$.</p>
+<p><b>2. Horizontal:</b> $3t^2 = 4$, so $t = \pm\frac{2}{\sqrt{3}} \approx \pm 1.15$. There $x = -\frac{2}{3}$ and $y \approx \mp 3.08$.</p>
+<p><b>3. Vertical:</b> $2t = 0$, so $t = 0$, at the point $(-2, 0)$. The top of the fraction is $-4$ there, not 0.</p>
+<p><b>4. The crossing:</b> $y = t(t^2 - 4) = 0$ for $t = 0, 2, -2$. For $t = 2$ and $t = -2$ you get the same point $(2, 0)$. The slopes there are $\frac{8}{4} = 2$ and $\frac{8}{-4} = -2$.</p>
+</div>
+<figure id="fig-loop" data-fig="parametric-calculus-loop"><figcaption>Blue: horizontal and vertical tangents. Orange: the two tangents at the crossing.</figcaption></figure>
+
+<p>Always look for values of $t$ first, and find the points afterward. If someone asks for the tangent "at the point $(2, 0)$", your first job is to find each $t$ that leads there. Here there are two. If you miss one, you miss a tangent. And if someone asks for the tangent line, you still need a point and a slope, just as for a graph: put $t$ into $x$ and $y$ for the point, and into the quotient for the slope.</p>
+
+<h2>Back to the rolling wheel</h2>
+<p>For the cycloid $x = t - \sin t$, $y = 1 - \cos t$ the slope is $\frac{\sin t}{1 - \cos t}$. At $t = 0$ both parts are 0. With L'Hôpital's rule, the limit from the right is that of $\frac{\cos t}{\sin t}$, and it is infinite. So the curve leaves the ground vertically. That is why the arches meet in sharp points. At the top, $t = \pi$, the slope is 0, as you would expect.</p>
+
+<h2>The second derivative</h2>
+<p>The rule for the slope works for any quantity on the curve: to get its rate per step in $x$, differentiate by $t$ and divide by $\frac{dx}{dt}$. Use this on the slope:</p>
+<p>$$\frac{d^2y}{dx^2} = \frac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{\frac{dx}{dt}}$$</p>
+<p>For the loop, write the slope as $\frac{3t}{2} - \frac{2}{t}$. Its derivative by $t$ is $\frac{3}{2} + \frac{2}{t^2}$. Divide by $2t$: $\frac{d^2y}{dx^2} = \frac{3}{4t} + \frac{1}{t^3}$. This is positive for $t \gt 0$ and negative for $t \lt 0$. So the branch with $t \gt 0$ is concave up, and the other one concave down. Compare this with the picture.</p>
+
+<h2>Area</h2>
+<p>The area under a curve above the $x$-axis is $\int y\,dx$. With $x = f(t)$ and $y = g(t)$ you have $dx = f'(t)\,dt$. This is just a substitution:</p>
+<p>$$A = \int_{\alpha}^{\beta} g(t)\,f'(t)\,dt$$</p>
+<p>You do not have to solve for $y$ in terms of $x$ at any time. The limits change together with the variable, as in every substitution. Here $\alpha$ belongs to the left end and $\beta$ to the right end, even if $\alpha$ is the larger number. For a closed curve that is run once, integrate over one full round and take the absolute value.</p>
+<div class="worked">
+<p><b>Worked problem: the area under one arch.</b> A wheel with the radius $r$ draws $x = r(t - \sin t)$, $y = r(1 - \cos t)$ for $0 \le t \le 2\pi$.</p>
+<p><b>1. Set up:</b> $\frac{dx}{dt} = r(1 - \cos t)$, so $A = \int_0^{2\pi} r^2(1 - \cos t)^2\,dt$.</p>
+<p><b>2. Expand:</b> $1 - 2\cos t + \cos^2 t = \frac{3}{2} - 2\cos t + \frac{1}{2}\cos 2t$.</p>
+<p><b>3. Integrate:</b> the two cosine parts give 0 over a full period. So $A = r^2 \cdot \frac{3}{2} \cdot 2\pi = 3\pi r^2$.</p>
+<p><b>4. Compare:</b> the area under one arch is exactly three times the area of the wheel.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>The quotient upside down.</b> The $y$ part is on top, as in $\frac{dy}{dx}$.</li>
+<li><b>Stopping too early.</b> The derivative of the slope by $t$ is not yet $\frac{d^2y}{dx^2}$. Divide by $\frac{dx}{dt}$ once more.</li>
+<li><b>Dividing two second derivatives.</b> $\frac{d^2y}{dt^2}$ over $\frac{d^2x}{dt^2}$ is not $\frac{d^2y}{dx^2}$.</li>
+<li><b>Forgetting $\frac{dx}{dt}$ in an area.</b> $\int y\,dt$ is not an area under the curve.</li>
+<li><b>Calling a point vertical too fast.</b> If $\frac{dx}{dt} = 0$, look at $\frac{dy}{dt}$ as well.</li>
+</ul>

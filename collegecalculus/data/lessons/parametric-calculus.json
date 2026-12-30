@@ -1,0 +1,72 @@
+{
+ "topic": "parametric-calculus",
+ "hook": "A drone draws a loop in the air and films straight ahead. At each moment you know how fast it moves to the right and how fast it climbs. In which direction does the camera look? You only have to compare two rates.",
+ "prereq": [
+  {
+   "q": "If $y$ depends on $x$ and $x$ on $t$, what is $\\frac{dy}{dt}$?",
+   "options": [
+    "$\\frac{dy}{dx} \\cdot \\frac{dx}{dt}$",
+    "$\\frac{dy}{dx} + \\frac{dx}{dt}$",
+    "$\\frac{dy}{dx} \\div \\frac{dx}{dt}$"
+   ],
+   "correct": 0,
+   "why": "This is the chain rule: rates multiply.",
+   "review": "chain-rule"
+  },
+  {
+   "q": "What does $x = 2 + \\cos t$, $y = \\sin t$ describe?",
+   "options": [
+    "A circle around $(2, 0)$",
+    "A circle around the origin",
+    "A parabola"
+   ],
+   "correct": 0,
+   "why": "$(x - 2)^2 + y^2 = 1$.",
+   "review": "parametric-curves"
+  }
+ ],
+ "figure": {
+  "figure": "parametric-calculus-loop",
+  "caption": "One curve, all cases: two horizontal tangents, one vertical one, and a crossing with two tangents."
+ },
+ "chain": [
+  {
+   "cause": "Both coordinates change with t",
+   "effect": "you know dx/dt and dy/dt"
+  },
+  {
+   "cause": "Divide dy/dt by dx/dt",
+   "effect": "you get the slope of the curve"
+  },
+  {
+   "cause": "Do the same with the slope itself",
+   "effect": "you get the second derivative"
+  },
+  {
+   "cause": "Write dx as (dx/dt) dt",
+   "effect": "an area becomes an integral in t"
+  }
+ ],
+ "ideas": [
+  "Slope: $\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}$.",
+  "Horizontal tangent: $\\frac{dy}{dt} = 0$ and $\\frac{dx}{dt} \\ne 0$. Vertical tangent: the other way around. Both 0: take a limit.",
+  "$\\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt}\\left(\\frac{dy}{dx}\\right)}{\\frac{dx}{dt}}$",
+  "Area: $\\int y\\,\\frac{dx}{dt}\\,dt$. The limits are values of $t$. A minus sign tells you that the curve is run from right to left.",
+  "At a point where the curve crosses itself, each $t$ has its own tangent."
+ ],
+ "misconception": {
+  "wrong": "The second derivative is $\\frac{d^2y}{dt^2}$ divided by $\\frac{d^2x}{dt^2}$.",
+  "right": "Test it with $x = t^2$, $y = t^4$, which is $y = x^2$. The true value is 2. The wrong rule gives $\\frac{12t^2}{2} = 6t^2$."
+ },
+ "check": [
+  "ccl-parametric-calculus-14",
+  "ccl-parametric-calculus-1",
+  "ccl-parametric-calculus-2",
+  "ccl-parametric-calculus-3",
+  "ccl-parametric-calculus-9",
+  "ccl-parametric-calculus-11",
+  "ccl-parametric-calculus-10",
+  "ccl-parametric-calculus-16"
+ ],
+ "summary": "The slope of a parametric curve is dy/dt divided by dx/dt. For the second derivative, differentiate the slope by t and divide by dx/dt again. For an area, integrate y times dx/dt over t and take care of the sign. All of this comes from the chain rule and the substitution rule."
+}

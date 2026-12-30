@@ -1,0 +1,554 @@
+{
+ "stimuli": {
+  "parametric-calculus-s1": {
+   "kind": "visual",
+   "title": "A curve with a loop",
+   "text": "The curve $x = t^2 - 2$, $y = t^3 - 4t$ crosses itself. The picture shows it with some of its tangents.",
+   "source": "Computed for practice",
+   "figure": "parametric-calculus-loop"
+  },
+  "parametric-calculus-s2": {
+   "kind": "visual",
+   "title": "A drop-shaped earring",
+   "text": "The outline of an earring is $x = 4\\cos t$, $y = 2\\sin t\\,(1 + \\cos t)$ for $0 \\le t \\le 2\\pi$, in centimeters.",
+   "source": "Computed for practice",
+   "figure": "parametric-calculus-drop"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-parametric-calculus-1",
+   "unit": "parametric-polar",
+   "topic": "parametric-calculus",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the slope $\\frac{dy}{dx}$ as a function of $t$.",
+   "stimulus": "parametric-calculus-s1",
+   "why": {
+    "correct": "$\\frac{dy}{dt} = 3t^2 - 4$ and $\\frac{dx}{dt} = 2t$. The slope is their quotient, for $t \\ne 0$."
+   },
+   "expr": {
+    "answer": "(3t^2-4)/(2t)",
+    "lhs": "\\frac{dy}{dx} =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0.5,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "2t/(3t^2-4)",
+      "why": "That is $\\frac{dx}{dy}$. The $y$ part belongs on top."
+     },
+     {
+      "expr": "3t^2-4",
+      "why": "That is $\\frac{dy}{dt}$. Divide it by $\\frac{dx}{dt}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-calculus-2",
+   "unit": "parametric-polar",
+   "topic": "parametric-calculus",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which tangents does the curve have at the point $(2, 0)$?",
+   "stimulus": "parametric-calculus-s1",
+   "options": [
+    "One, with the slope 2, because a curve has one tangent at each point",
+    "Two, with the slopes 2 and $-2$",
+    "One, with the slope 0, since $y = 0$ there",
+    "No tangent, because the curve crosses itself"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "At a crossing, first find all $t$ that lead there: $t^2 - 2 = 2$ gives $t = \\pm 2$.",
+    "options": [
+     "That holds for a smooth graph $y = f(x)$. This curve passes the point twice.",
+     "Right: the curve comes through at $t = 2$ and at $t = -2$. Put both into the slope formula.",
+     "The height is 0, not the slope.",
+     "Each of the two branches is smooth and has its own tangent."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-calculus-3",
+   "unit": "parametric-polar",
+   "topic": "parametric-calculus",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where are the tangents horizontal? Both points have the same $x$. Type this $x$.",
+   "stimulus": "parametric-calculus-s1",
+   "why": {
+    "correct": "$3t^2 - 4 = 0$ gives $t^2 = \\frac{4}{3}$, and there $\\frac{dx}{dt} \\ne 0$. So $x = \\frac{4}{3} - 2 = -\\frac{2}{3}$."
+   },
+   "expr": {
+    "answer": "-2/3",
+    "mistakes": [
+     {
+      "expr": "4/3",
+      "why": "That is $t^2$. Now subtract 2."
+     },
+     {
+      "expr": "-2",
+      "why": "That is where the tangent is vertical, at $t = 0$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-calculus-4",
+   "unit": "parametric-polar",
+   "topic": "parametric-calculus",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find the area inside the loop. Give the exact value.",
+   "stimulus": "parametric-calculus-s1",
+   "why": {
+    "correct": "$\\int_{-2}^{2} y\\,\\frac{dx}{dt}\\,dt = \\int_{-2}^{2} (t^3 - 4t) \\cdot 2t\\,dt = 2\\left[\\frac{t^5}{5} - \\frac{4t^3}{3}\\right]_{-2}^{2} = -\\frac{256}{15}$. The area is $\\frac{256}{15} \\approx 17.1$. The minus sign only shows the direction in which the loop is run."
+   },
+   "expr": {
+    "answer": "256/15",
+    "mistakes": [
+     {
+      "expr": "0",
+      "why": "You integrated $y\\,dt$. The area needs $y\\,dx = y\\,\\frac{dx}{dt}\\,dt$."
+     },
+     {
+      "expr": "128/15",
+      "why": "That is only the upper or the lower half."
+     },
+     {
+      "expr": "-256/15",
+      "why": "An area is positive. Take the absolute value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-calculus-5",
+   "unit": "parametric-polar",
+   "topic": "parametric-calculus",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the slope of the outline at $t = \\frac{\\pi}{2}$.",
+   "stimulus": "parametric-calculus-s2",
+   "why": {
+    "correct": "$\\frac{dy}{dt} = 2\\cos t\\,(1 + \\cos t) - 2\\sin^2 t$, which is $-2$ at $\\frac{\\pi}{2}$. $\\frac{dx}{dt} = -4\\sin t = -4$. The slope is $\\frac{-2}{-4} = \\frac{1}{2}$."
+   },
+   "expr": {
+    "answer": "1/2",
+    "mistakes": [
+     {
+      "expr": "-2",
+      "why": "Divide by $\\frac{dx}{dt}$ as well."
+     },
+     {
+      "expr": "2",
+      "why": "The quotient is upside down."
+     },
+     {
+      "expr": "-1/2",
+      "why": "Two minus signs give a plus. In the picture the outline rises to the right at $(0, 2)$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-calculus-6",
+   "unit": "parametric-polar",
+   "topic": "parametric-calculus",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How high is the earring from the lowest to the highest point, in centimeters? Round to two decimals.",
+   "stimulus": "parametric-calculus-s2",
+   "why": {
+    "correct": "With $\\sin^2 t = 1 - \\cos^2 t$ the condition $\\frac{dy}{dt} = 0$ becomes $2\\cos^2 t + \\cos t - 1 = 0$, so $\\cos t = \\frac{1}{2}$ (or $-1$, the tip). At $t = \\frac{\\pi}{3}$, $y = 2 \\cdot \\frac{\\sqrt{3}}{2} \\cdot \\frac{3}{2} \\approx 2.598$. The shape is symmetric, so the height is $5.196 \\approx 5.20$ cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "value",
+       "args": [
+        "2*sin(x)*(1+cos(x))",
+        {
+         "fn": "value",
+         "args": [
+          "pi/3",
+          0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2.598,
+      "why": "That is the upper half only."
+     },
+     {
+      "value": 4,
+      "why": "The highest point is not at $t = \\frac{\\pi}{2}$. There the outline still rises to the right."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-calculus-7",
+   "unit": "parametric-polar",
+   "topic": "parametric-calculus",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "How much metal sheet does the earring need, in square centimeters? Give the exact value.",
+   "stimulus": "parametric-calculus-s2",
+   "why": {
+    "correct": "Area $= \\left|\\int_0^{2\\pi} y\\,\\frac{dx}{dt}\\,dt\\right| = \\int_0^{2\\pi} 8\\sin^2 t\\,(1 + \\cos t)\\,dt$. Here $\\int_0^{2\\pi} \\sin^2 t\\,dt = \\pi$ and $\\int_0^{2\\pi} \\sin^2 t\\cos t\\,dt = 0$. So the area is $8\\pi \\approx 25.1$."
+   },
+   "expr": {
+    "answer": "8pi",
+    "mistakes": [
+     {
+      "expr": "4pi",
+      "why": "That is the upper half. The outline runs from 0 to $2\\pi$."
+     },
+     {
+      "expr": "-8pi",
+      "why": "The sign comes from the direction. An area is positive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-calculus-8",
+   "unit": "parametric-polar",
+   "topic": "parametric-calculus",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At the tip, $t = \\pi$, both derivatives are 0. What do you do to find the direction of the outline there?",
+   "stimulus": "parametric-calculus-s2",
+   "options": [
+    "Nothing: the tangent has to be vertical, as dx/dt is 0",
+    "Nothing: the tangent has to be horizontal, as dy/dt is 0",
+    "Divide the second derivative of $y$ by $x$",
+    "Take the limit of the slope as $t \\to \\pi$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If both derivatives vanish, the quotient says nothing yet. The curve may have a sharp point there, as it does here.",
+    "options": [
+     "That conclusion needs $\\frac{dy}{dt} \\ne 0$.",
+     "That conclusion needs $\\frac{dx}{dt} \\ne 0$. It happens to come out here, but the reason is not valid.",
+     "L'Hôpital differentiates top and bottom, each with respect to $t$.",
+     "Right: the slope $\\frac{dy/dt}{dx/dt}$ is a zero over zero form, so use the rule of L'Hôpital. The limit is 0: the tip points along the $x$-axis."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-calculus-9",
+   "unit": "parametric-polar",
+   "topic": "parametric-calculus",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\frac{dy}{dx}$ for $x = \\ln t$, $y = t^2 + t$.",
+   "why": {
+    "correct": "$\\frac{dy}{dt} = 2t + 1$, $\\frac{dx}{dt} = \\frac{1}{t}$. Dividing by $\\frac{1}{t}$ is multiplying by $t$: $2t^2 + t$."
+   },
+   "expr": {
+    "answer": "2t^2+t",
+    "lhs": "\\frac{dy}{dx} =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0.5,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "(2t+1)/t",
+      "why": "You multiplied by $\\frac{1}{t}$. You have to divide by it."
+     },
+     {
+      "expr": "2t+1",
+      "why": "That is $\\frac{dy}{dt}$ alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-calculus-10",
+   "unit": "parametric-polar",
+   "topic": "parametric-calculus",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the tangent to $x = e^t$, $y = e^{-2t}$ at $t = 0$. Type the right side of $y = \\dots$",
+   "why": {
+    "correct": "The point is $(1, 1)$. $\\frac{dy}{dt} = -2e^{-2t} = -2$ and $\\frac{dx}{dt} = 1$, so the slope is $-2$: $y = 1 - 2(x - 1) = 3 - 2x$."
+   },
+   "expr": {
+    "answer": "3-2x",
+    "lhs": "y =",
+    "mistakes": [
+     {
+      "expr": "1-2x",
+      "why": "The line has to go through $(1, 1)$, not through $(0, 1)$."
+     },
+     {
+      "expr": "-2x",
+      "why": "That line misses the point $(1, 1)$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-calculus-11",
+   "unit": "parametric-polar",
+   "topic": "parametric-calculus",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For $x = e^t$, $y = te^t$ the slope is $\\frac{dy}{dx} = 1 + t$. Find $\\frac{d^2y}{dx^2}$ as a function of $t$.",
+   "why": {
+    "correct": "Differentiate the slope with respect to $t$: that gives 1. Then divide by $\\frac{dx}{dt} = e^t$: $\\frac{1}{e^t}$."
+   },
+   "expr": {
+    "answer": "e^(-t)",
+    "lhs": "\\frac{d^2y}{dx^2} =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     -1,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "1",
+      "why": "That is the derivative with respect to $t$. Divide by $\\frac{dx}{dt}$ again."
+     },
+     {
+      "expr": "(t+2)",
+      "why": "That is $\\frac{d^2y}{dt^2}$ divided by $\\frac{d^2x}{dt^2}$. There is no such rule."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-calculus-12",
+   "unit": "parametric-polar",
+   "topic": "parametric-calculus",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At some $t$ a curve has the slope $\\frac{dy}{dx} = 3 - t$, and $\\frac{dx}{dt} = -2$ for all $t$. What is its concavity?",
+   "options": [
+    "Concave up everywhere",
+    "Concave down everywhere, because the slope falls as $t$ grows",
+    "Concave up for $t \\lt 3$, concave down for $t \\gt 3$",
+    "You need $y(t)$ to decide"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Concavity is about the slope as a function of $x$, not of $t$.",
+    "options": [
+     "Right: $\\frac{d^2y}{dx^2} = \\frac{-1}{-2} = \\frac{1}{2} \\gt 0$.",
+     "As $t$ grows, $x$ falls. Seen from left to right, the slope rises.",
+     "That is where the curve rises or falls in $x$, not its concavity.",
+     "The slope and $\\frac{dx}{dt}$ are enough."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-calculus-13",
+   "unit": "parametric-polar",
+   "topic": "parametric-calculus",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find the area between the $x$-axis and the curve $x = t^2$, $y = e^t$ for $0 \\le t \\le 1$.",
+   "why": {
+    "correct": "$\\int_0^1 y\\,\\frac{dx}{dt}\\,dt = \\int_0^1 2te^t\\,dt$. By parts: $\\left[2te^t - 2e^t\\right]_0^1 = 0 - (-2) = 2$."
+   },
+   "expr": {
+    "answer": "2",
+    "mistakes": [
+     {
+      "expr": "e-1",
+      "why": "You left out $\\frac{dx}{dt} = 2t$."
+     },
+     {
+      "expr": "1",
+      "why": "The factor 2 from $\\frac{dx}{dt} = 2t$ is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-calculus-14",
+   "unit": "parametric-polar",
+   "topic": "parametric-calculus",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why is $\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}$?",
+   "options": [
+    "Because $dy$ and $dx$ are both equal to $dt$",
+    "It is the quotient rule for derivatives",
+    "It is the chain rule, solved for one factor",
+    "It is a definition that has nothing to do with the usual slope"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Leibniz notation makes the rule look like a fraction that is reduced. The chain rule is what makes it true.",
+    "options": [
+     "Then every slope would be 1.",
+     "The quotient rule is about the derivative of $\\frac{y}{x}$.",
+     "Right: $\\frac{dy}{dt} = \\frac{dy}{dx} \\cdot \\frac{dx}{dt}$. Divide by $\\frac{dx}{dt}$, if it is not 0.",
+     "It is the usual slope of the curve. For $x = t$ you get $y'(t)$ back."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-calculus-15",
+   "unit": "parametric-polar",
+   "topic": "parametric-calculus",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which $t$ does $x = \\cos t$, $y = \\sin 2t$ have a horizontal tangent? Select all that apply.",
+   "options": [
+    "$t = \\frac{\\pi}{4}$",
+    "$t = \\frac{\\pi}{2}$",
+    "$t = 0$",
+    "$t = \\frac{3\\pi}{4}$"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Solve $\\frac{dy}{dt} = 0$, then check that $\\frac{dx}{dt} \\ne 0$.",
+    "options": [
+     "Right: $\\frac{dy}{dt} = 2\\cos\\frac{\\pi}{2} = 0$, and $\\frac{dx}{dt} = -\\sin\\frac{\\pi}{4} \\ne 0$.",
+     "$\\frac{dy}{dt} = 2\\cos\\pi = -2$. The slope is $\\frac{-2}{-1} = 2$.",
+     "Here $\\frac{dx}{dt} = 0$ and $\\frac{dy}{dt} = 2$. The tangent is vertical.",
+     "Right: $2\\cos\\frac{3\\pi}{2} = 0$, and $\\frac{dx}{dt} \\ne 0$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-calculus-16",
+   "unit": "parametric-polar",
+   "topic": "parametric-calculus",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A curve is run backward: $t$ is replaced by $-t$. What stays the same? Select all that apply.",
+   "options": [
+    "The sign of $\\frac{dx}{dt}$",
+    "The sign of $\\int y\\,\\frac{dx}{dt}\\,dt$ from the start to the end",
+    "The slope at each point",
+    "The starting point"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The slope belongs to the curve. The two derivatives belong to the way in which it is run.",
+    "options": [
+     "It changes, since $x$ now runs the other way.",
+     "It changes. That is why you take the absolute value for an area.",
+     "Right: both derivatives change their sign, so the quotient does not.",
+     "Start and end are swapped."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-calculus-17",
+   "unit": "parametric-polar",
+   "topic": "parametric-calculus",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Describe how to find the second derivative.",
+   "why": {
+    "correct": "It is the same rule as for the slope, used on the slope instead of on y."
+   },
+   "specific": {
+    "frame": "First find the slope as a function of t. Then differentiate it with respect to ___. Because you want a rate per step in x, divide by ___. If the result is positive, the curve is ___ there.",
+    "slots": {
+     "a": {
+      "label": "Variable",
+      "options": [
+       "t",
+       "x"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The slope is written with t, so you can only differentiate it by t."
+      }
+     },
+     "b": {
+      "label": "Divide by",
+      "options": [
+       "dx/dt",
+       "d²x/dt²"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The step from t to x needs the first derivative of x."
+      }
+     },
+     "c": {
+      "label": "Shape",
+      "options": [
+       "concave up",
+       "increasing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what a positive first derivative tells you."
+      }
+     }
+    },
+    "model": "First find the slope as a function of t. Then differentiate it with respect to t. Because you want a rate per step in x, divide by dx/dt. If the result is positive, the curve is concave up there."
+   }
+  }
+ ]
+}
