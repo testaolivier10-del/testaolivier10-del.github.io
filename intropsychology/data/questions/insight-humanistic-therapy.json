@@ -1,0 +1,615 @@
+{
+ "stimuli": {
+  "insight-humanistic-therapy-s1": {
+   "kind": "quantitative",
+   "title": "Four moments in one therapy",
+   "text": "Greta, 36, sees a psychodynamic therapist, Dr. Amari, because her relationships keep failing.",
+   "invented": true,
+   "table": {
+    "caption": "From the therapist’s notes (invented data for practice)",
+    "cols": [
+     "Session",
+     "What happens"
+    ],
+    "rows": [
+     [
+      "3",
+      "When asked about her father she tells a long story about her car"
+     ],
+     [
+      "6",
+      "She is furious: \"You are bored with me!\" Dr. Amari had glanced at the clock once"
+     ],
+     [
+      "7",
+      "It turns out that her father read the newspaper whenever she spoke"
+     ],
+     [
+      "12",
+      "\"I leave men as soon as they look away for a second. I never saw it that way\""
+     ]
+    ]
+   }
+  },
+  "insight-humanistic-therapy-s2": {
+   "kind": "quantitative",
+   "title": "Sixteen sessions about people",
+   "text": "Eighty adults with depression are assigned by chance to interpersonal psychotherapy or to usual care by a family doctor. A score from 0 to 40 measures depression.",
+   "invented": true,
+   "table": {
+    "caption": "Depression scores (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Average before",
+     "Average after 16 weeks"
+    ],
+    "rows": [
+     [
+      "Interpersonal psychotherapy",
+      "40",
+      "24",
+      "12"
+     ],
+     [
+      "Usual care",
+      "40",
+      "24",
+      "18"
+     ]
+    ]
+   }
+  },
+  "insight-humanistic-therapy-s3": {
+   "kind": "quantitative",
+   "title": "One sentence, three replies",
+   "text": "A client says, \"My sister got the house, and of course I said that it was fine.\"",
+   "invented": true,
+   "table": {
+    "caption": "Three replies (invented data for practice)",
+    "cols": [
+     "Therapist",
+     "Reply"
+    ],
+    "rows": [
+     [
+      "Kim",
+      "\"You said it was fine, and something in you did not agree\""
+     ],
+     [
+      "Lou",
+      "\"You should have hired a lawyer\""
+     ],
+     [
+      "Mo",
+      "\"Was it like this when you were children, that you gave in first?\""
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-insight-humanistic-therapy-1",
+   "unit": "treatment",
+   "topic": "insight-humanistic-therapy",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Name the moments.",
+   "stimulus": "insight-humanistic-therapy-s1",
+   "why": {
+    "correct": "Avoid, repeat, understand: this order is typical."
+   },
+   "specific": {
+    "frame": "Session 3 shows {a}. Session 6 shows {b}. Session 12 shows {c}.",
+    "slots": {
+     "a": {
+      "label": "Session 3",
+      "options": [
+       "resistance",
+       "active listening",
+       "insight"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is something that the therapist does.",
+       "2": "She does not see anything yet. She steers away."
+      }
+     },
+     "b": {
+      "label": "Session 6",
+      "options": [
+       "transference",
+       "resistance",
+       "empathy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She does not steer away. Strong old feelings come up.",
+       "2": "She is angry and does not feel with him."
+      }
+     },
+     "c": {
+      "label": "Session 12",
+      "options": [
+       "insight",
+       "transference",
+       "free association"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She now sees the pattern from outside.",
+       "2": "She states a clear thought about her life."
+      }
+     }
+    },
+    "model": "Session 3 shows resistance. Session 6 shows transference. Session 12 shows insight."
+   }
+  },
+  {
+   "id": "ips-insight-humanistic-therapy-2",
+   "unit": "treatment",
+   "topic": "insight-humanistic-therapy",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does Dr. Amari not simply say, \"I was not bored\"?",
+   "stimulus": "insight-humanistic-therapy-s1",
+   "options": [
+    "A therapist is not allowed to answer questions",
+    "He was in fact bored",
+    "The feeling shows a pattern worth looking at",
+    "He wants to make her angrier"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What happens between two people in the room is a sample of what happens outside.",
+    "options": [
+     "He may answer. He may also ask what made her think so.",
+     "Nothing says so.",
+     "Right: the anger belongs partly to her father. Here it can be seen live and talked about.",
+     "He uses what is there. He does not stir it up for its own sake."
+    ]
+   }
+  },
+  {
+   "id": "ips-insight-humanistic-therapy-3",
+   "unit": "treatment",
+   "topic": "insight-humanistic-therapy",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How would a client-centered therapist answer in session 6?",
+   "stimulus": "insight-humanistic-therapy-s1",
+   "options": [
+    "\"Next time, count to ten before you get angry\"",
+    "\"You felt that I did not care\"",
+    "\"This is about your father\"",
+    "\"What is the evidence that I was bored?\""
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Rogers trusted that a person who feels understood will find the next step alone.",
+    "options": [
+     "This is advice for behavior.",
+     "Right: he gives back the feeling and does not explain it.",
+     "This is an interpretation, as a psychodynamic therapist might offer it.",
+     "This is how a cognitive therapist would ask."
+    ]
+   }
+  },
+  {
+   "id": "ips-insight-humanistic-therapy-4",
+   "unit": "treatment",
+   "topic": "insight-humanistic-therapy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many points did the average fall in the therapy group?",
+   "stimulus": "insight-humanistic-therapy-s2",
+   "why": {
+    "correct": "$24 - 12 = 12$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      24,
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        24,
+        18
+       ]
+      },
+      "why": "This is the fall under usual care."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-insight-humanistic-therapy-5",
+   "unit": "treatment",
+   "topic": "insight-humanistic-therapy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many points did the therapy group improve <i>more</i> than usual care did?",
+   "stimulus": "insight-humanistic-therapy-s2",
+   "why": {
+    "correct": "$12 - 6 = 6$ points. People under usual care improved as well, and this part does not belong to the therapy."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        24,
+        12
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        24,
+        18
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "This is the whole improvement. Take away what happened under usual care."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-insight-humanistic-therapy-6",
+   "unit": "treatment",
+   "topic": "insight-humanistic-therapy",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Usual care also brought 6 points. Which explanation is <i>not</i> likely?",
+   "stimulus": "insight-humanistic-therapy-s2",
+   "options": [
+    "The lot had put the healthier people there",
+    "Some were given medicine by their doctor",
+    "Very low moods tend to be followed by better ones",
+    "Many episodes ease with time"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A study without the second row would have given the therapy credit for all 12 points.",
+    "options": [
+     "Right: both groups began at 24.",
+     "This is part of usual care.",
+     "This is regression toward the mean.",
+     "They do, and this is one reason for a control group."
+    ]
+   }
+  },
+  {
+   "id": "ips-insight-humanistic-therapy-7",
+   "unit": "treatment",
+   "topic": "insight-humanistic-therapy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Who uses active listening in Rogers’s sense?",
+   "stimulus": "insight-humanistic-therapy-s3",
+   "options": [
+    "Nobody",
+    "Kim",
+    "Lou",
+    "Mo"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You can try it with a friend tonight. It is harder than it looks.",
+    "options": [
+     "One reply names the hidden feeling without judging it.",
+     "Right: Kim gives back the words and the feeling beneath them, and adds nothing.",
+     "This is advice, and it says that the client was wrong.",
+     "Mo looks for an old pattern. This is psychodynamic."
+    ]
+   }
+  },
+  {
+   "id": "ips-insight-humanistic-therapy-8",
+   "unit": "treatment",
+   "topic": "insight-humanistic-therapy",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "On what does Mo’s question rest?",
+   "stimulus": "insight-humanistic-therapy-s3",
+   "options": [
+    "Early relationships shape later ones",
+    "Thoughts cause feelings",
+    "Rewards keep behavior going",
+    "People grow when they are accepted"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Modern psychodynamic therapists care more about such patterns than about hidden drives.",
+    "options": [
+     "Right: the pattern may have begun at the children’s table.",
+     "This is the cognitive view.",
+     "This is the behavioral view.",
+     "This is Rogers."
+    ]
+   }
+  },
+  {
+   "id": "ips-insight-humanistic-therapy-9",
+   "unit": "treatment",
+   "topic": "insight-humanistic-therapy",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What risk do Mo’s questions carry that Kim’s reply does not?",
+   "stimulus": "insight-humanistic-therapy-s3",
+   "options": [
+    "They can make the client laugh",
+    "They take more time than the client has",
+    "They can suggest a past that was not so",
+    "They break confidentiality"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You know the reason from the chapter on memory. Good therapists offer such ideas as guesses.",
+    "options": [
+     "This would do no harm.",
+     "One question takes no longer than another.",
+     "Right: memory is rebuilt, and a leading question can shape it. \"Was it like this?\" is safer than \"It was like this.\"",
+     "Nothing leaves the room."
+    ]
+   }
+  },
+  {
+   "id": "ips-insight-humanistic-therapy-10",
+   "unit": "treatment",
+   "topic": "insight-humanistic-therapy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Halfway through a session about his divorce, Ravi says, \"By the way, is that a new lamp?\" His therapist smiles and says, \"We were at a hard place.\" What has she noticed?",
+   "options": [
+    "A tic",
+    "Resistance",
+    "Attention to detail, a sign of recovery from the divorce",
+    "Transference"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "She does not push. Naming it gives him the choice to go back.",
+    "options": [
+     "He made a remark. It was no sudden movement or sound.",
+     "Right: he stepped away from something painful, and she names it without blame.",
+     "The moment matters more than the lamp.",
+     "He is not treating her like someone from his past."
+    ]
+   }
+  },
+  {
+   "id": "ips-insight-humanistic-therapy-11",
+   "unit": "treatment",
+   "topic": "insight-humanistic-therapy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Your roommate says, \"I failed chemistry, I am done.\" Which reply is active listening?",
+   "options": [
+    "\"Chemistry is not so important\"",
+    "\"You should have started earlier\"",
+    "\"You worked for it, and now it feels hopeless\"",
+    "\"I failed math once, let me tell you about it\""
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If you got it wrong, they will correct you, and that helps, too.",
+    "options": [
+     "This makes the feeling smaller.",
+     "This is blame.",
+     "Right: it names the effort and the feeling, and leaves the next word to them.",
+     "Now the talk is about you."
+    ]
+   }
+  },
+  {
+   "id": "ips-insight-humanistic-therapy-12",
+   "unit": "treatment",
+   "topic": "insight-humanistic-therapy",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements fit interpersonal psychotherapy better than psychoanalysis? Select all that apply.",
+   "options": [
+    "It looks for meaning in dreams",
+    "It has a fixed number of sessions",
+    "It asks who is in your life now",
+    "The patient lies on a couch several times a week",
+    "It takes years as a rule"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "A clear length made it easy to test in trials, and this is one reason why the evidence is good.",
+    "options": [
+     "This belongs to psychoanalysis.",
+     "Right: about 12 to 16.",
+     "Right: the present is where the work is done.",
+     "This is the classical setting of psychoanalysis.",
+     "It lasts some months."
+    ]
+   }
+  },
+  {
+   "id": "ips-insight-humanistic-therapy-13",
+   "unit": "treatment",
+   "topic": "insight-humanistic-therapy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What did Freud’s patients do in free association?",
+   "options": [
+    "Link a bell with food",
+    "Name a color for each word",
+    "Say whatever came to mind",
+    "Join a group of their choice"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Freud took gaps and sudden changes of subject as signs of something hidden.",
+    "options": [
+     "This is conditioning.",
+     "Such a task belongs to a test.",
+     "Right: even if it seemed silly, rude or beside the point.",
+     "This would be a different kind of association."
+    ]
+   }
+  },
+  {
+   "id": "ips-insight-humanistic-therapy-14",
+   "unit": "treatment",
+   "topic": "insight-humanistic-therapy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which three things did Rogers ask of a therapist?",
+   "options": [
+    "Being neutral, silent and hidden from view",
+    "Being famous, older and medically trained",
+    "Being genuine, accepting and empathic",
+    "Being strict, quick and full of advice"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Studies have since found that clients of empathic therapists do better on average, in each school of therapy.",
+    "options": [
+     "This is closer to classical psychoanalysis.",
+     "None of this mattered to him.",
+     "Right: he thought that these are what lets a person grow.",
+     "He gave hardly any advice."
+    ]
+   }
+  },
+  {
+   "id": "ips-insight-humanistic-therapy-15",
+   "unit": "treatment",
+   "topic": "insight-humanistic-therapy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do psychodynamic and humanistic therapy share, and where do they part?",
+   "options": [
+    "Both seek insight, one in the past, one in the present",
+    "Both use rewards, one large, one small",
+    "Both need a couch, one in a clinic, one at home",
+    "Both avoid feelings, one by talk, one by silence"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why both are called insight therapies.",
+    "options": [
+     "Right: the first looks for old, partly hidden patterns. The second trusts the person’s own growth now.",
+     "Neither works with rewards.",
+     "Chairs do very well.",
+     "Feelings are at the center of both."
+    ]
+   }
+  },
+  {
+   "id": "ips-insight-humanistic-therapy-16",
+   "unit": "treatment",
+   "topic": "insight-humanistic-therapy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone says, \"Freud has been refuted, so psychodynamic therapy cannot work.\" What is wrong?",
+   "options": [
+    "Trials are not possible with talking treatments",
+    "Freud has been proved right in each point",
+    "The therapy and Freud have no link",
+    "A therapy can help even if its first theory was partly wrong"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It has been tested less than cognitive behavioral therapy, which comes up soon.",
+    "options": [
+     "Hundreds have been done.",
+     "He has not.",
+     "It grew out of his work and changed a lot.",
+     "Right: many of Freud’s claims failed or cannot be tested. Whether the modern, shorter therapy helps is a question for trials, and they show benefits for depression and some other problems."
+    ]
+   }
+  },
+  {
+   "id": "ips-insight-humanistic-therapy-17",
+   "unit": "treatment",
+   "topic": "insight-humanistic-therapy",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which problems does interpersonal psychotherapy work on? Select all that apply.",
+   "options": [
+    "Hidden wishes from the first year of life",
+    "Voices that nobody else hears",
+    "A fear of spiders",
+    "Grief that has become stuck",
+    "A lasting quarrel with a partner",
+    "A new role, such as retiring or becoming a parent"
+   ],
+   "correct": [
+    3,
+    4,
+    5
+   ],
+   "why": {
+    "correct": "It was developed in the 1970s for depression and is one of the best tested treatments for it.",
+    "options": [
+     "It stays with present relationships.",
+     "This needs other care first.",
+     "Another method works faster here.",
+     "Right: loss is one of its four areas.",
+     "Right: conflict between roles is another.",
+     "Right: a change of role is the third. The fourth is being too much alone."
+    ]
+   }
+  }
+ ]
+}
