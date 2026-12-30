@@ -1,0 +1,205 @@
+{
+ "id": "frq-a-positive-screen-at-twelve-weeks",
+ "type": "problem",
+ "points": 10,
+ "title": "A positive screen at twelve weeks",
+ "units": [
+  "prenatal"
+ ],
+ "topics": [
+  "genetic-counseling",
+  "germinal-embryonic",
+  "teratogens"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A screening result and what comes next",
+  "invented": true,
+  "text": "Noor is 29 and 12 weeks pregnant by her doctor's count. A cell-free DNA screening test comes back positive for trisomy 21. The counselor gives her the figures below. Imagine 100,000 pregnancies in women of her age: about 130 are affected, the test finds 99.7% of them, and it gives a positive result in 0.04% of the pregnancies that are not affected.",
+  "table": {
+   "caption": "Options after a positive screen (invented figures for the table rows, based on published ranges)",
+   "cols": [
+    "Option",
+    "When it can be done",
+    "What it gives",
+    "Risk of pregnancy loss"
+   ],
+   "rows": [
+    [
+     "Nothing further",
+     "-",
+     "no new information",
+     "none"
+    ],
+    [
+     "Detailed ultrasound",
+     "18 to 22 weeks",
+     "features linked to the condition, no answer",
+     "none known"
+    ],
+    [
+     "Chorionic villus sampling",
+     "10 to 13 weeks",
+     "an answer",
+     "about 1 in 455"
+    ],
+    [
+     "Amniocentesis",
+     "from 15 weeks",
+     "an answer",
+     "about 1 in 900"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Work out how many false positives and how many true positives there would be among the 100,000 pregnancies, and the percentage of positive results that are real. Show your work.",
+   "rubric": [
+    {
+     "point": "About 40 false positives: 0.0004 × 99,870 = 40.",
+     "accept": [
+      "40 false positives"
+     ]
+    },
+    {
+     "point": "About 130 true positives: 0.997 × 130 = 130.",
+     "accept": [
+      "about 130 true positives"
+     ]
+    },
+    {
+     "point": "About 76% of positives are real: 130 / 170.",
+     "accept": [
+      "roughly three quarters"
+     ]
+    }
+   ],
+   "sample": "Unaffected pregnancies: 100,000 - 130 = 99,870, and 0.0004 × 99,870 = 40 false positives. True positives: 0.997 × 130 = 129.6, about 130. Positives in all: 170. Real share: 130/170 = 76%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       129.6,
+       169.6
+      ]
+     },
+     "prob": false,
+     "tol": 1,
+     "unit": "%",
+     "askUnit": false,
+     "mistakes": [
+      {
+       "value": 99.7,
+       "why": "That is the share of affected pregnancies the test finds. The question asks what share of positive results are real."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Explain to Noor, in two or three sentences, what her result means and what it does not mean.",
+   "rubric": [
+    {
+     "point": "Her risk is now much higher than before the test.",
+     "accept": [
+      "the risk went up a lot"
+     ]
+    },
+    {
+     "point": "It is a screening result, so about one positive in four at her age is not confirmed, and only a diagnostic test can answer.",
+     "accept": [
+      "not a diagnosis; roughly a quarter are false"
+     ]
+    }
+   ],
+   "sample": "The test has raised your risk a great deal, from about 1 in 770 to roughly three chances in four. It is still a screening test, so about one positive result in four at your age turns out not to be trisomy 21. Only a test of the cells, such as CVS or amniocentesis, can answer the question."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Noor asks which of the two diagnostic tests she could still have this week, and what she would give up by waiting for the other. Answer using the table.",
+   "rubric": [
+    {
+     "point": "CVS is possible at 12 weeks; amniocentesis is not done before about 15 weeks.",
+     "accept": [
+      "CVS now, amniocentesis from 15 weeks"
+     ]
+    },
+    {
+     "point": "Waiting for amniocentesis means about three more weeks of not knowing, and a lower risk of loss, about 1 in 900 against 1 in 455.",
+     "accept": [
+      "later but about half the loss risk"
+     ]
+    }
+   ],
+   "sample": "Only chorionic villus sampling can be done this week, since amniocentesis starts at about 15 weeks. Waiting means roughly three more weeks without an answer, in exchange for a loss risk of about 1 in 900 instead of about 1 in 455.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       455,
+       900
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "value": 2,
+       "why": "Divide the two risks the right way round: 1/900 divided by 1/455 is 455/900."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Noor remembers taking a cold medicine in week 5 of her pregnancy and asks whether it caused the result. Answer, using what sets the timing of a trisomy and what a teratogen can and cannot do.",
+   "rubric": [
+    {
+     "point": "An extra chromosome 21 is present from conception, usually after a pair failed to separate in meiosis.",
+     "accept": [
+      "it dates from the egg or sperm, before week 5"
+     ]
+    },
+    {
+     "point": "A teratogen can harm parts that are forming; it does not add a chromosome.",
+     "accept": [
+      "medicines do not cause trisomy"
+     ]
+    }
+   ],
+   "sample": "Trisomy 21 comes from an extra chromosome that was already there at conception, nearly always because a pair of chromosomes did not separate when the egg or sperm was made. A medicine taken in week 5 can affect parts that are forming at the time, but nothing taken after conception adds a chromosome."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "State one thing the counselor should do whichever option Noor chooses, and why.",
+   "rubric": [
+    {
+     "point": "Give balanced, current information about life with Down syndrome and support whatever she decides, because the decision is hers and families are often given outdated information.",
+     "accept": [
+      "non-directive support and up-to-date information"
+     ]
+    }
+   ],
+   "sample": "The counselor should give current, balanced information about what life with Down syndrome is like today, and make clear that the decision is Noor's. Families often report being given outdated or one-sided information at this moment."
+  }
+ ]
+}
