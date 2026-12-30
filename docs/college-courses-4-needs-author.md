@@ -74,3 +74,8 @@ Doubts for a person, one line each.
 - Sociology 14.3, 14.4 and 14.7: one-parent homes, divorce and the family decline thesis are told as positions, no side taken. Please read the wording once. The 2023 divorce rate for ages 65 and over (6.1) was worked out from a gap in the source's text.
 - Sociology 15.4 and 15.6: school discipline by race, school choice, tests, lessons on race and gender. Please read the wording once; the count of choice programs (24 in 19 states, GAO, December 2026) comes from Education Week and changes fast.
 - Sociology chapters 14 and 15: facts written from general knowledge are listed in the two self reports.
+- Nutrition 13.3, 13.5 and 13.8: iron poisoning, hemochromatosis, Wilson disease and the table of herbs and medicines. A clinician should read these lines once, and the Poison Control number (1-800-222-1222) should be checked before launch.
+- Nutrition 13.5: copper RDA while breastfeeding is given as 1,300 mcg from general knowledge; a page summary said 1,000. Look at the NIH table.
+- Nutrition 13.7: US and European panels disagree on whether chromium is essential. The page gives both, without a verdict. Please read the wording once.
+- Nutrition 14.5 and 14.6: heat illness and low energy availability (written without intake numbers; 988 is named). A sports doctor should read both once.
+- Nutrition chapters 13 and 14: facts written from memory are listed in `college-courses-4-reviews/nutrition-trace-minerals-self.md` and `nutrition-sports-nutrition-self.md`.
