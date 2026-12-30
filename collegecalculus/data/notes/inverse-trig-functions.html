@@ -1,0 +1,51 @@
+<p>A ramp climbs 0.5 m over a floor length of 6 m. What is its angle? You know $\tan\theta = \frac{0.5}{6}$, and you need to get from the tangent back to the angle. For that you need the inverse of a trig function. There is one obstacle first.</p>
+
+<h2>The obstacle: trig functions repeat</h2>
+<p>Which angle has the sine $\frac{1}{2}$? $\frac{\pi}{6}$ does. So does $\frac{5\pi}{6}$, and so does each of these plus $2\pi$, $4\pi$ and so on. Sine is far from one-to-one, so on its whole domain it has no inverse.</p>
+<p>The way out is the one from Inverse functions: restrict the domain. Keep a piece on which sine takes each value from −1 to 1 exactly once. Everybody has agreed on the piece from $-\frac{\pi}{2}$ to $\frac{\pi}{2}$, because it contains the acute angles and is in one part.</p>
+<figure id="fig-piece" data-fig="inverse-trig-functions-sine-piece"><figcaption>The green climb is the part that is kept. Below, the same climb read backward.</figcaption></figure>
+
+<h2>Three inverse functions</h2>
+<p>The inverse of that piece is <b>arcsine</b>. In words: $\arcsin x$ is the angle from $-\frac{\pi}{2}$ to $\frac{\pi}{2}$ whose sine is $x$. Cosine and tangent get their own pieces.</p>
+<table class="compare">
+<thead><tr><th>Function</th><th>Accepts</th><th>Gives an angle in</th></tr></thead>
+<tbody>
+<tr><th>$\arcsin x$ or $\sin^{-1} x$</th><td>$[-1, 1]$</td><td>$[-\frac{\pi}{2}, \frac{\pi}{2}]$</td></tr>
+<tr><th>$\arccos x$ or $\cos^{-1} x$</th><td>$[-1, 1]$</td><td>$[0, \pi]$</td></tr>
+<tr><th>$\arctan x$ or $\tan^{-1} x$</th><td>all real numbers</td><td>$(-\frac{\pi}{2}, \frac{\pi}{2})$</td></tr>
+</tbody>
+</table>
+<p>Why does <b>arccosine</b> get a different interval? From $-\frac{\pi}{2}$ to $\frac{\pi}{2}$ the cosine goes up and comes down again, and it is never negative. From 0 to $\pi$ it falls steadily from 1 to −1, so each value comes up once.</p>
+<p>The angle a calculator gives is called the <b>principal value</b>. And $\sin^{-1} x$ is not $\frac{1}{\sin x}$. The books are not consistent here: $\sin^2 x$ is a power, but $\sin^{-1} x$ is an inverse. If it bothers you, write $\arcsin x$.</p>
+<p>Look at the ends of the table too. Sine and cosine reach their ends, so arcsine and arccosine include them. Tangent climbs without end as the angle comes near $\frac{\pi}{2}$, so <b>arctangent</b> gets close to $\frac{\pi}{2}$ for large inputs and does not reach it. For an input of 1000 it gives about 1.5698, and $\frac{\pi}{2}$ is about 1.5708.</p>
+<p>You may also meet arcsecant, the inverse of secant. Books choose different intervals for it, so look up the one your class uses.</p>
+
+<h2>Exact values</h2>
+<p>Turn the question around. For $\arccos\left(-\frac{\sqrt{2}}{2}\right)$ ask: which angle between 0 and $\pi$ has the cosine $-\frac{\sqrt{2}}{2}$? The size belongs to $\frac{\pi}{4}$, and the minus sign puts the point in the left half. So the angle is $\pi - \frac{\pi}{4} = \frac{3\pi}{4}$.</p>
+<div class="worked">
+<p><b>Worked problem: undoing that does not undo.</b> Find $\arccos\left(\cos\frac{5\pi}{4}\right)$.</p>
+<p><b>1. Check the interval:</b> $\frac{5\pi}{4}$ is more than $\pi$, so the answer is not $\frac{5\pi}{4}$.</p>
+<p><b>2. Inside first:</b> $\cos\frac{5\pi}{4} = -\frac{\sqrt{2}}{2}$.</p>
+<p><b>3. Go back:</b> the angle from 0 to $\pi$ with that cosine is $\frac{3\pi}{4}$.</p>
+</div>
+<p>The other order is safe. $\sin(\arcsin x) = x$ for each $x$ that arcsine accepts.</p>
+
+<h2>From trig to algebra with a triangle</h2>
+<p>Expressions such as $\cos(\arcsin x)$ look hard and are not. Give the angle a name, draw a right triangle, and find the third side.</p>
+<figure id="fig-triangle" data-fig="inverse-trig-functions-triangle"><figcaption>$\sin\theta = x$ means opposite side $x$, longest side 1. The third side comes from the theorem of Pythagoras.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: two trig functions, no trig in the answer.</b> Write $\sec(\arctan 3x)$ without trig functions.</p>
+<p><b>1. Name the angle:</b> $\theta = \arctan 3x$, so $\tan\theta = \frac{3x}{1}$.</p>
+<p><b>2. Label:</b> opposite side $3x$, adjacent side 1.</p>
+<p><b>3. Longest side:</b> $\sqrt{1 + 9x^2}$.</p>
+<p><b>4. Read off:</b> $\sec\theta$ is the longest side over the adjacent side, so the answer is $\sqrt{1 + 9x^2}$.</p>
+<p><b>5. Sign:</b> arctangent gives angles where the cosine is positive, so this holds for negative $x$ too.</p>
+</div>
+<p>This trick comes back twice: when you study how fast these functions change, and again in the second half of the course.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Giving a right sine from a wrong interval.</b> $\frac{4\pi}{3}$ has the sine $-\frac{\sqrt{3}}{2}$, but $\arcsin\left(-\frac{\sqrt{3}}{2}\right)$ is $-\frac{\pi}{3}$.</li>
+<li><b>Stopping at one solution.</b> $\sin x = \frac{1}{4}$ has two solutions in each full turn: $\arcsin\frac{1}{4}$ and $\pi - \arcsin\frac{1}{4}$.</li>
+<li><b>Putting in an impossible number.</b> $\arcsin 2$ does not exist, since no sine is 2.</li>
+</ul>

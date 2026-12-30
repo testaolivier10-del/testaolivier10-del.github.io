@@ -546,7 +546,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5
    ],
    "searchPhrase": "where a derivative fails to exist explained"
   },
@@ -2566,6 +2568,58 @@
    "taughtIn": "derivative-function",
    "dependsOn": [
     "derivative-function"
+   ]
+  },
+  {
+   "id": "differentiable",
+   "term": "differentiable",
+   "aliases": [
+    "differentiability"
+   ],
+   "taughtIn": "differentiability",
+   "dependsOn": [
+    "derivative-at-a-point"
+   ]
+  },
+  {
+   "id": "one-sided-derivative",
+   "term": "one-sided derivative",
+   "aliases": [
+    "left-hand derivative",
+    "right-hand derivative"
+   ],
+   "taughtIn": "differentiability",
+   "dependsOn": [
+    "differentiable"
+   ]
+  },
+  {
+   "id": "graph-corner",
+   "term": "corner (of a graph)",
+   "aliases": [],
+   "taughtIn": "differentiability",
+   "dependsOn": [
+    "one-sided-derivative"
+   ]
+  },
+  {
+   "id": "cusp",
+   "term": "cusp",
+   "aliases": [],
+   "taughtIn": "differentiability",
+   "dependsOn": [
+    "one-sided-derivative"
+   ]
+  },
+  {
+   "id": "vertical-tangent",
+   "term": "vertical tangent line",
+   "aliases": [
+    "vertical tangent"
+   ],
+   "taughtIn": "differentiability",
+   "dependsOn": [
+    "differentiable"
    ]
   }
  ],

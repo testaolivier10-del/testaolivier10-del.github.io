@@ -1,0 +1,71 @@
+{
+ "topic": "inverse-trig-functions",
+ "hook": "You know how high a ramp climbs and how long it is. You want its angle. Sine, cosine and tangent turn an angle into a number. Now you need to go the other way, from the number back to the angle.",
+ "prereq": [
+  {
+   "q": "When does a function have an inverse?",
+   "options": [
+    "When it is one-to-one",
+    "When it is even",
+    "When it passes through 0"
+   ],
+   "correct": 0,
+   "why": "Each output has to come from a single input.",
+   "review": "inverse-functions"
+  },
+  {
+   "q": "What is $\\sin\\frac{\\pi}{6}$ ?",
+   "options": [
+    "$\\frac{1}{2}$",
+    "$\\frac{\\sqrt{3}}{2}$",
+    "$\\frac{\\sqrt{2}}{2}$"
+   ],
+   "correct": 0,
+   "why": "At $\\frac{\\pi}{6}$ the point on the unit circle is at height one half.",
+   "review": "trig-review"
+  }
+ ],
+ "figure": {
+  "figure": "inverse-trig-functions-sine-piece",
+  "caption": "The sine wave reaches the height one half again and again. In the green part it happens once, so there the way back is clear."
+ },
+ "chain": [
+  {
+   "cause": "Sine repeats its values",
+   "effect": "on its whole domain it has no inverse"
+  },
+  {
+   "cause": "You keep only the angles from $-\\frac{\\pi}{2}$ to $\\frac{\\pi}{2}$",
+   "effect": "each value from −1 to 1 comes up exactly once"
+  },
+  {
+   "cause": "You read this part backward",
+   "effect": "you get arcsine: number in, angle out"
+  },
+  {
+   "cause": "An equation such as $\\sin x = \\frac{1}{4}$ has more solutions",
+   "effect": "arcsine gives one, and the unit circle gives the others"
+  }
+ ],
+ "ideas": [
+  "$\\arcsin x$: inputs $[-1, 1]$, outputs $[-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$.",
+  "$\\arccos x$: inputs $[-1, 1]$, outputs $[0, \\pi]$.",
+  "$\\arctan x$: all real inputs, outputs between $-\\frac{\\pi}{2}$ and $\\frac{\\pi}{2}$, ends not included.",
+  "For $\\cos(\\arcsin x)$ and the like, draw a right triangle and label two sides."
+ ],
+ "misconception": {
+  "wrong": "$\\arcsin(\\sin x) = x$ for every angle.",
+  "right": "That is true only from $-\\frac{\\pi}{2}$ to $\\frac{\\pi}{2}$. For $x = \\pi$, $\\sin\\pi = 0$ and $\\arcsin 0 = 0$, not $\\pi$."
+ },
+ "check": [
+  "ccl-inverse-trig-functions-1",
+  "ccl-inverse-trig-functions-2",
+  "ccl-inverse-trig-functions-3",
+  "ccl-inverse-trig-functions-4",
+  "ccl-inverse-trig-functions-5",
+  "ccl-inverse-trig-functions-10",
+  "ccl-inverse-trig-functions-11",
+  "ccl-inverse-trig-functions-13"
+ ],
+ "summary": "Sine, cosine and tangent repeat, so each gets an inverse only after its domain is cut down to one piece. Arcsine and arctangent give angles around 0, and arccosine gives angles from 0 to π. A right triangle turns expressions such as cos(arcsin x) into algebra. To solve an equation completely, add the other angles from the unit circle."
+}

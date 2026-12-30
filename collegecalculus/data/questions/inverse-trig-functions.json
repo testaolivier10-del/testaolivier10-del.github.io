@@ -1,0 +1,592 @@
+{
+ "stimuli": {
+  "inverse-trig-functions-s1": {
+   "kind": "visual",
+   "title": "A triangle for an angle",
+   "text": "Let $\\theta = \\arcsin x$ with $0 < x < 1$. In the triangle the side opposite $\\theta$ is $x$ and the longest side is 1.",
+   "invented": true,
+   "figure": "inverse-trig-functions-triangle"
+  },
+  "inverse-trig-functions-s2": {
+   "kind": "quantitative",
+   "title": "Three ramps",
+   "text": "A theater has three wheelchair and cart ramps. For each one the crew lists the height it climbs and the floor length it covers.",
+   "invented": true,
+   "table": {
+    "caption": "Ramp measurements (invented data for practice)",
+    "cols": [
+     "Ramp",
+     "Height (m)",
+     "Floor length (m)"
+    ],
+    "rows": [
+     [
+      "Loading dock",
+      "0.90",
+      "5.4"
+     ],
+     [
+      "Garden door",
+      "0.50",
+      "6.0"
+     ],
+     [
+      "Stage",
+      "0.60",
+      "4.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-inverse-trig-functions-1",
+   "unit": "functions-review",
+   "topic": "inverse-trig-functions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does $\\sin^{-1} x$ mean?",
+   "options": [
+    "The angle from $-\\frac{\\pi}{2}$ to $\\frac{\\pi}{2}$ whose sine is $x$",
+    "The number $\\frac{1}{\\sin x}$",
+    "The sine of the angle $\\frac{1}{x}$",
+    "Any angle whose sine is $x$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Input: a number from −1 to 1. Output: an angle.",
+    "options": [
+     "Right: it is the inverse function, also written $\\arcsin x$.",
+     "That is $\\csc x$, or $(\\sin x)^{-1}$. The −1 on the function name means \"undo\".",
+     "The −1 does not act on the input.",
+     "There are many such angles. A function gives one, so the interval has to be fixed."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-functions-2",
+   "unit": "functions-review",
+   "topic": "inverse-trig-functions",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write $\\cos(\\arcsin x)$ without trig functions.",
+   "stimulus": "inverse-trig-functions-s1",
+   "why": {
+    "correct": "The side next to $\\theta$ is $\\sqrt{1 - x^2}$ and the longest side is 1, so $\\cos\\theta = \\sqrt{1 - x^2}$."
+   },
+   "expr": {
+    "answer": "sqrt(1-x^2)",
+    "domain": [
+     0.02,
+     0.98
+    ],
+    "forbid": [
+     "sin",
+     "cos"
+    ],
+    "mistakes": [
+     {
+      "expr": "1-x",
+      "why": "A root of a difference does not split: $\\sqrt{1 - x^2}$ is not $1 - x$."
+     },
+     {
+      "expr": "1-x^2",
+      "why": "That is $\\cos^2\\theta$. Take the root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-functions-3",
+   "unit": "functions-review",
+   "topic": "inverse-trig-functions",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write $\\tan(\\arcsin x)$ without trig functions.",
+   "stimulus": "inverse-trig-functions-s1",
+   "why": {
+    "correct": "Opposite over adjacent: $\\frac{x}{\\sqrt{1 - x^2}}$."
+   },
+   "expr": {
+    "answer": "x/sqrt(1-x^2)",
+    "domain": [
+     0.02,
+     0.95
+    ],
+    "forbid": [
+     "sin",
+     "tan"
+    ],
+    "mistakes": [
+     {
+      "expr": "sqrt(1-x^2)/x",
+      "why": "That is adjacent over opposite, the cotangent."
+     },
+     {
+      "expr": "x*sqrt(1-x^2)",
+      "why": "Tangent is a quotient of the two sides."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-functions-4",
+   "unit": "functions-review",
+   "topic": "inverse-trig-functions",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write $\\sin(2\\arcsin x)$ without trig functions.",
+   "stimulus": "inverse-trig-functions-s1",
+   "why": {
+    "correct": "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2x\\sqrt{1 - x^2}$."
+   },
+   "expr": {
+    "answer": "2x*sqrt(1-x^2)",
+    "domain": [
+     0.02,
+     0.98
+    ],
+    "forbid": [
+     "sin"
+    ],
+    "mistakes": [
+     {
+      "expr": "2x",
+      "why": "Doubling the angle does not double the sine. Use $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-functions-5",
+   "unit": "functions-review",
+   "topic": "inverse-trig-functions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Is $\\cos(\\arcsin x) = \\sqrt{1 - x^2}$ also right for negative $x$ ?",
+   "stimulus": "inverse-trig-functions-s1",
+   "options": [
+    "No, because the cosine changes its sign whenever $x$ changes its sign",
+    "No, because a triangle has no negative side",
+    "Yes, because $\\arcsin x$ lies where cosine is not negative",
+    "Yes, because $\\arcsin(-x)$ equals $\\arcsin x$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The interval chosen for arcsine decides the sign of the root.",
+    "options": [
+     "For $-\\frac{\\pi}{2} \\le \\theta \\le 0$ the cosine is still 0 or positive.",
+     "The triangle is a picture for positive $x$. The result can be checked on the unit circle.",
+     "Right: from $-\\frac{\\pi}{2}$ to $\\frac{\\pi}{2}$ the unit circle is in its right half.",
+     "Arcsine is odd: $\\arcsin(-x) = -\\arcsin x$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-functions-6",
+   "unit": "functions-review",
+   "topic": "inverse-trig-functions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What angle does the garden door ramp make with the floor, in radians? Give four decimals.",
+   "stimulus": "inverse-trig-functions-s2",
+   "why": {
+    "correct": "$\\tan\\theta = \\frac{0.50}{6.0}$, so $\\theta = \\arctan 0.0833 = 0.0831$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "arctan(x)",
+      {
+       "fn": "div",
+       "args": [
+        0.5,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "rad",
+    "units": [
+     "radians"
+    ],
+    "askUnit": false,
+    "tol": 0.0002,
+    "mistakes": [
+     {
+      "value": 4.764,
+      "why": "That is in degrees. Set the calculator to radians."
+     },
+     {
+      "from": {
+       "fn": "value",
+       "args": [
+        "arctan(x)",
+        12
+       ]
+      },
+      "why": "You divided length by height. Tangent is opposite over adjacent: height over floor length."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-functions-7",
+   "unit": "functions-review",
+   "topic": "inverse-trig-functions",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which ramp is the steepest, and how can you tell without a calculator?",
+   "stimulus": "inverse-trig-functions-s2",
+   "options": [
+    "The stage, because it covers the shortest floor length of the three",
+    "The garden door, because it covers the most floor",
+    "It is impossible to tell without computing each arctangent",
+    "The loading dock, since height over length is largest"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Arctangent keeps the order of its inputs. To compare angles, compare tangents.",
+    "options": [
+     "Its height is smaller as well: $\\frac{0.60}{4.0} = 0.15$, less than $\\frac{0.90}{5.4} \\approx 0.167$.",
+     "A long floor makes a ramp flatter.",
+     "No need: arctan climbs all the way, so the order of the quotients is the order of the angles.",
+     "Right: about 0.167, against 0.15 and 0.083, and a larger tangent means a larger angle here."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-functions-8",
+   "unit": "functions-review",
+   "topic": "inverse-trig-functions",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The crew plans a new ramp that climbs 0.75 m over a floor length of $L$ meters. Write its angle $\\theta$ in terms of $L$.",
+   "stimulus": "inverse-trig-functions-s2",
+   "why": {
+    "correct": "$\\tan\\theta = \\frac{0.75}{L}$, so $\\theta = \\arctan\\frac{0.75}{L}$."
+   },
+   "expr": {
+    "answer": "arctan(0.75/L)",
+    "lhs": "\\theta =",
+    "vars": [
+     "L"
+    ],
+    "domain": [
+     2,
+     20
+    ],
+    "mistakes": [
+     {
+      "expr": "arctan(L/0.75)",
+      "why": "Tangent is height over floor length."
+     },
+     {
+      "expr": "arcsin(0.75/L)",
+      "why": "Sine would need the length of the ramp surface. $L$ is measured on the floor."
+     },
+     {
+      "expr": "tan(0.75/L)",
+      "why": "You know the tangent and want the angle, so use the inverse."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-functions-9",
+   "unit": "functions-review",
+   "topic": "inverse-trig-functions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to this angle as $L$ gets very large?",
+   "stimulus": "inverse-trig-functions-s2",
+   "options": [
+    "It gets close to $\\frac{\\pi}{2}$",
+    "It gets close to 0",
+    "It gets close to 0.75",
+    "It becomes negative"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at the input of arctangent first, and then at the output.",
+    "options": [
+     "That would happen if $\\frac{0.75}{L}$ grew without end, for a very small $L$.",
+     "Right: $\\frac{0.75}{L}$ shrinks toward 0, and $\\arctan 0 = 0$. The ramp becomes almost flat.",
+     "The height does not change, but it is not an angle.",
+     "The height and the length are positive, so the angle is too."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-functions-10",
+   "unit": "functions-review",
+   "topic": "inverse-trig-functions",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the exact value of $\\arcsin\\left(-\\frac{\\sqrt{3}}{2}\\right)$.",
+   "why": {
+    "correct": "$\\sin\\frac{\\pi}{3} = \\frac{\\sqrt{3}}{2}$, and arcsine is odd, so the angle is $-\\frac{\\pi}{3}$."
+   },
+   "expr": {
+    "answer": "-pi/3",
+    "mistakes": [
+     {
+      "expr": "4pi/3",
+      "why": "Its sine is right, but arcsine gives angles from $-\\frac{\\pi}{2}$ to $\\frac{\\pi}{2}$."
+     },
+     {
+      "expr": "5pi/3",
+      "why": "Its sine is right, but arcsine gives angles from $-\\frac{\\pi}{2}$ to $\\frac{\\pi}{2}$. Subtract $2\\pi$."
+     },
+     {
+      "expr": "pi/3",
+      "why": "The sine of this angle is positive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-functions-11",
+   "unit": "functions-review",
+   "topic": "inverse-trig-functions",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the exact value of $\\arccos\\left(-\\frac{1}{2}\\right)$.",
+   "why": {
+    "correct": "Arccosine gives an angle from 0 to $\\pi$. In that interval the cosine is $-\\frac{1}{2}$ at $\\frac{2\\pi}{3}$."
+   },
+   "expr": {
+    "answer": "2pi/3",
+    "mistakes": [
+     {
+      "expr": "-pi/3",
+      "why": "$\\cos\\left(-\\frac{\\pi}{3}\\right) = +\\frac{1}{2}$. Cosine is even, so a minus sign on the angle does not help."
+     },
+     {
+      "expr": "4pi/3",
+      "why": "The cosine is right, but the angle has to lie between 0 and $\\pi$."
+     },
+     {
+      "expr": "-2pi/3",
+      "why": "The cosine is right, but arccosine does not give negative angles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-functions-12",
+   "unit": "functions-review",
+   "topic": "inverse-trig-functions",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find the exact value of $\\arcsin\\left(\\sin\\frac{6\\pi}{7}\\right)$.",
+   "why": {
+    "correct": "$\\frac{6\\pi}{7}$ is outside the interval of arcsine. The angle with the same sine inside it is $\\pi - \\frac{6\\pi}{7} = \\frac{\\pi}{7}$."
+   },
+   "expr": {
+    "answer": "pi/7",
+    "mistakes": [
+     {
+      "expr": "6pi/7",
+      "why": "Arcsine undoes sine only for angles from $-\\frac{\\pi}{2}$ to $\\frac{\\pi}{2}$. This one is larger."
+     },
+     {
+      "expr": "-pi/7",
+      "why": "That angle has a negative sine, and $\\sin\\frac{6\\pi}{7}$ is positive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-functions-13",
+   "unit": "functions-review",
+   "topic": "inverse-trig-functions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\sin\\left(\\arccos\\frac{5}{13}\\right)$.",
+   "why": {
+    "correct": "In a right triangle with adjacent side 5 and longest side 13, the opposite side is $\\sqrt{169 - 25} = 12$. The sine is $\\frac{12}{13} \\approx 0.923$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      13
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8,
+        13
+       ]
+      },
+      "why": "The missing side is $\\sqrt{13^2 - 5^2} = 12$, not $13 - 5$."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5,
+        12
+       ]
+      },
+      "why": "That is adjacent over opposite. Sine is opposite over the longest side."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-functions-14",
+   "unit": "functions-review",
+   "topic": "inverse-trig-functions",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the domain of $\\arccos(2x - 5)$ ?",
+   "options": [
+    "$[-1, 1]$",
+    "$[2, 3]$",
+    "$[-7, -3]$",
+    "$[0, \\pi]$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The inside has to lie between −1 and 1. Write that as a double inequality and solve it.",
+    "options": [
+     "The input of arccosine is $2x - 5$, not $x$.",
+     "Right: $-1 \\le 2x - 5 \\le 1$ gives $4 \\le 2x \\le 6$.",
+     "That puts −1 and 1 into $2x - 5$. Solve for $x$ instead.",
+     "That is where the outputs of arccosine lie."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-functions-15",
+   "unit": "functions-review",
+   "topic": "inverse-trig-functions",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find the inverse of $f(x) = 2 + 3\\arctan x$.",
+   "why": {
+    "correct": "$\\frac{y - 2}{3} = \\arctan x$, so $x = \\tan\\frac{y - 2}{3}$."
+   },
+   "expr": {
+    "answer": "tan((x-2)/3)",
+    "lhs": "f^{-1}(x) =",
+    "domain": [
+     -1.5,
+     5.5
+    ],
+    "mistakes": [
+     {
+      "expr": "tan(x-2)/3",
+      "why": "Divide by 3 first, inside the tangent."
+     },
+     {
+      "expr": "arctan((x-2)/3)",
+      "why": "Undo arctangent with tangent."
+     },
+     {
+      "expr": "2+3tan(x)",
+      "why": "Undo each step, in reverse order: subtract 2, divide by 3, take the tangent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-functions-16",
+   "unit": "functions-review",
+   "topic": "inverse-trig-functions",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which angles solve $4\\sin x = 1$ and lie between 0 and $2\\pi$ ? Select all that apply.",
+   "options": [
+    "$\\arcsin\\frac{1}{4}$",
+    "$2\\pi - \\arcsin\\frac{1}{4}$",
+    "$\\pi + \\arcsin\\frac{1}{4}$",
+    "$\\pi - \\arcsin\\frac{1}{4}$"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Arcsine gives one solution. The circle gives you the second one.",
+    "options": [
+     "Right: about 0.253, the angle the calculator gives.",
+     "The sine there is $-\\frac{1}{4}$: it is the mirror image below the axis.",
+     "A half turn changes the sign of the sine.",
+     "Right: about 2.889, at the same height on the other side."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-functions-17",
+   "unit": "functions-review",
+   "topic": "inverse-trig-functions",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about arctangent is right? Select all that apply.",
+   "options": [
+    "Its inputs run from −1 to 1",
+    "$\\arctan x = \\frac{\\arcsin x}{\\arccos x}$",
+    "Its outputs stay between $-\\frac{\\pi}{2}$ and $\\frac{\\pi}{2}$",
+    "$\\arctan(-1) = \\frac{3\\pi}{4}$"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Arctangent accepts all numbers and squeezes them into an interval of length $\\pi$.",
+    "options": [
+     "Not right: tangent takes on each real value, so arctangent accepts every real number.",
+     "Not right: at $x = 0$ this works, but at $x = 1$ it would divide by 0, and $\\arctan 1 = \\frac{\\pi}{4}$.",
+     "Right: it comes as close to these as you like, but does not reach them.",
+     "Not right: the tangent there is −1, but the angle is too large. The answer is $-\\frac{\\pi}{4}$."
+    ]
+   }
+  }
+ ]
+}
