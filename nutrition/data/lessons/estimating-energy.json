@@ -1,0 +1,71 @@
+{
+ "topic": "estimating-energy",
+ "hook": "An app asks four questions and tells you, to the last kilocalorie, how much energy you need. How could it know? And how do scientists find out what a person in daily life really uses, without locking them in a room?",
+ "prereq": [
+  {
+   "q": "What are the three parts of energy out?",
+   "options": [
+    "Resting metabolism, handling food, movement",
+    "Heart, lungs, brain",
+    "Fat, protein, water"
+   ],
+   "correct": 0,
+   "why": "The first is the largest.",
+   "review": "energy-expenditure"
+  },
+  {
+   "q": "What is an RDA set to cover?",
+   "options": [
+    "The need of nearly all healthy people in a group",
+    "The average need",
+    "The need of the sick"
+   ],
+   "correct": 0,
+   "why": "For energy this idea does not work.",
+   "review": "dietary-reference-intakes"
+  }
+ ],
+ "figure": {
+  "figure": "estimating-energy-water",
+  "caption": "Which label has two ways out of the body? Why does that help?"
+ },
+ "chain": [
+  {
+   "cause": "Energy use is measured in many people",
+   "effect": "doubly labeled water gives the true values"
+  },
+  {
+   "cause": "Age, height, weight and activity are compared with these values",
+   "effect": "an equation is fitted"
+  },
+  {
+   "cause": "The equation is used for a new person",
+   "effect": "it gives an average for people like them"
+  },
+  {
+   "cause": "That person differs from the average",
+   "effect": "the estimate can be off by hundreds of kilocalories"
+  }
+ ],
+ "ideas": [
+  "<b>EER</b> is an average need. There is no RDA for energy, since a margin would mean a surplus.",
+  "<b>Doubly labeled water</b> is the best measure of energy use in daily life.",
+  "<b>PAL</b> = total energy use ÷ basal rate. About 1.4 when sitting much, 2 and more in heavy work.",
+  "Food diaries are often 10 to 30% too low."
+ ],
+ "misconception": {
+  "wrong": "An online calculator tells me what I need.",
+  "right": "It gives the average of people with the same few traits. A single person can differ by several hundred kilocalories in either direction."
+ },
+ "check": [
+  "ntr-estimating-energy-1",
+  "ntr-estimating-energy-2",
+  "ntr-estimating-energy-3",
+  "ntr-estimating-energy-6",
+  "ntr-estimating-energy-8",
+  "ntr-estimating-energy-9",
+  "ntr-estimating-energy-12",
+  "ntr-estimating-energy-13"
+ ],
+ "summary": "Energy use in daily life is measured with doubly labeled water. From such data, equations predict the average need from age, sex, height, weight and activity. This is the Estimated Energy Requirement. It works well for groups, and one person can differ by hundreds of kilocalories. Food diaries usually show less than was eaten."
+}

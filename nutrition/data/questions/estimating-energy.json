@@ -1,0 +1,706 @@
+{
+ "stimuli": {
+  "estimating-energy-s1": {
+   "kind": "quantitative",
+   "title": "An equation at work",
+   "text": "The National Academies published new equations in 2023. For women from 19 years on they have the form EER = a − 7.01 × age + b × height (cm) + c × weight (kg). Vera is an invented woman of 45 years, 168 cm and 68 kg.",
+   "source": "National Academies, Dietary Reference Intakes for Energy (2023); Vera is invented",
+   "table": {
+    "caption": "Numbers for women (kcal a day)",
+    "cols": [
+     "Activity",
+     "a",
+     "b",
+     "c"
+    ],
+    "rows": [
+     [
+      "Inactive",
+      "584.90",
+      "5.72",
+      "11.71"
+     ],
+     [
+      "Low active",
+      "575.77",
+      "6.60",
+      "12.14"
+     ],
+     [
+      "Active",
+      "710.25",
+      "6.54",
+      "12.34"
+     ]
+    ]
+   }
+  },
+  "estimating-energy-s2": {
+   "kind": "quantitative",
+   "title": "How exact is the equation?",
+   "text": "The equation for women was tested on many women whose energy use had been measured. The typical error was 246 kcal a day: about two thirds of the women lay within this distance of their EER, and nearly all within twice the distance.",
+   "source": "Error: National Academies (2023); the group is invented",
+   "table": {
+    "caption": "An estimate and its error",
+    "cols": [
+     "Quantity",
+     "kcal a day"
+    ],
+    "rows": [
+     [
+      "EER of an invented group of women with the same traits",
+      "2,195"
+     ],
+     [
+      "Typical error of the equation",
+      "246"
+     ]
+    ]
+   }
+  },
+  "estimating-energy-s3": {
+   "kind": "quantitative",
+   "title": "What people write down",
+   "text": "In an invented study, 60 adults keep a food diary for two weeks. At the same time their energy use is measured with doubly labeled water. Their weight stays the same.",
+   "invented": true,
+   "table": {
+    "caption": "Diary and measurement (invented data for practice)",
+    "cols": [
+     "Group",
+     "Energy in the diary (kcal a day)",
+     "Energy use measured (kcal a day)"
+    ],
+    "rows": [
+     [
+      "Desk workers",
+      "1,820",
+      "2,240"
+     ],
+     [
+      "Builders",
+      "2,790",
+      "3,300"
+     ],
+     [
+      "Dietitians in training",
+      "2,130",
+      "2,260"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-estimating-energy-1",
+   "unit": "energy-weight",
+   "topic": "estimating-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an Estimated Energy Requirement (EER) describe?",
+   "options": [
+    "The most energy that a person can safely eat",
+    "The average need of people with the same traits",
+    "The energy that a person used yesterday",
+    "The energy printed on a food label"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "About half of the people need more than the EER and half need less.",
+    "options": [
+     "That would be an upper limit. The EER is something else.",
+     "Right: the same age, sex, height, weight and activity.",
+     "No equation can know that. It would have to be measured.",
+     "Labels show what is in a food."
+    ]
+   }
+  },
+  {
+   "id": "ntr-estimating-energy-2",
+   "unit": "energy-weight",
+   "topic": "estimating-energy",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the calculation of the EER for Vera if she is low active.",
+   "stimulus": "estimating-energy-s1",
+   "why": {
+    "correct": "$575.77 - 315.45 + 1108.8 + 825.52 = 2195$ kcal a day."
+   },
+   "setup": {
+    "answer": "575.77 - 7.01*45 + 6.60*168 + 12.14*68",
+    "mistakes": [
+     {
+      "expr": "575.77 + 7.01*45 + 6.60*168 + 12.14*68",
+      "why": "Energy use falls with age, so the age term is subtracted."
+     },
+     {
+      "expr": "584.90 - 7.01*45 + 5.72*168 + 11.71*68",
+      "why": "Those are the numbers of the line for inactive women."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         575.77,
+         {
+          "fn": "mul",
+          "args": [
+           7.01,
+           45
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         6.6,
+         168
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         12.14,
+         68
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "kcal",
+     "askUnit": false,
+     "tol": 3
+    }
+   }
+  },
+  {
+   "id": "ntr-estimating-energy-3",
+   "unit": "energy-weight",
+   "topic": "estimating-energy",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The EER of Vera is 2,195 kcal if she is low active and 2,027 kcal if she is inactive. By how many percent is the first higher?",
+   "stimulus": "estimating-energy-s1",
+   "why": {
+    "correct": "$\\frac{2195 - 2027}{2027} \\times 100 = 8.3\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      2027,
+      2195
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        2195,
+        2027
+       ]
+      },
+      "why": "That is the difference in kilocalories. Divide it by 2,027."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-estimating-energy-4",
+   "unit": "energy-weight",
+   "topic": "estimating-energy",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which term shows that older adults use less energy, if all else is the same?",
+   "stimulus": "estimating-energy-s1",
+   "options": [
+    "− 7.01 × age",
+    "b × height",
+    "c × weight",
+    "The number a"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Part of the reason is that older adults have less muscle on average.",
+    "options": [
+     "Right: each year takes off about 7 kcal a day.",
+     "Height does not carry the effect of age.",
+     "This term says that a heavier body uses more.",
+     "It is the same for all ages in the line."
+    ]
+   }
+  },
+  {
+   "id": "ntr-estimating-energy-5",
+   "unit": "energy-weight",
+   "topic": "estimating-energy",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "About two thirds of the women lie in a range of one typical error below to one above the EER. What is the lower end of this range?",
+   "stimulus": "estimating-energy-s2",
+   "why": {
+    "correct": "$2195 - 246 = 1949$ kcal a day. The upper end is $2195 + 246 = 2441$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2195,
+      246
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        2195,
+        246
+       ]
+      },
+      "why": "That is the upper end of the range."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        2195,
+        492
+       ]
+      },
+      "why": "That is two typical errors. The question asks for one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-estimating-energy-6",
+   "unit": "energy-weight",
+   "topic": "estimating-energy",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two of these women have the same age, height, weight and activity. Their measured use is 1,980 and 2,410 kcal. What does this tell you?",
+   "stimulus": "estimating-energy-s2",
+   "options": [
+    "One of the two measurements is false",
+    "One of the two women is ill",
+    "Equal traits do not mean equal use",
+    "The equation should not be used for groups"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The equation knows four facts about a person. The body has many more.",
+    "options": [
+     "Both lie within the usual spread.",
+     "Healthy people differ this much.",
+     "Right: organs, muscle, genes and small movements differ.",
+     "For the average of a group it works well."
+    ]
+   }
+  },
+  {
+   "id": "ntr-estimating-energy-7",
+   "unit": "energy-weight",
+   "topic": "estimating-energy",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An app shows a user \"You need 2,195.3 kcal today\". What is wrong with that?",
+   "stimulus": "estimating-energy-s2",
+   "options": [
+    "The unit should be grams",
+    "It should be the same number for each user",
+    "Energy needs are impossible to put in numbers",
+    "It claims too much precision"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A number after the decimal point is no sign of quality.",
+    "options": [
+     "Energy is given in kcal or kJ.",
+     "Needs differ from person to person.",
+     "They can, with an error.",
+     "Right: the estimate can be off by hundreds of kilocalories."
+    ]
+   }
+  },
+  {
+   "id": "ntr-estimating-energy-8",
+   "unit": "energy-weight",
+   "topic": "estimating-energy",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the measured energy use did the desk workers write down?",
+   "stimulus": "estimating-energy-s3",
+   "why": {
+    "correct": "$\\frac{1820}{2240} \\times 100 = 81\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1820,
+      2240
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          2240,
+          1820
+         ]
+        },
+        2240
+       ]
+      },
+      "why": "That is the share that is missing. The question asks for the share written down."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-estimating-energy-9",
+   "unit": "energy-weight",
+   "topic": "estimating-energy",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Their weight did not change. How can you tell that the diaries are too low?",
+   "stimulus": "estimating-energy-s3",
+   "options": [
+    "Desk workers use far less than 2,240 kcal in a day",
+    "In balance, energy in must equal energy out",
+    "Diaries list foods and not energy",
+    "The builders ate more than the desk workers"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Steady weight turns measured energy use into a check of what was eaten.",
+    "options": [
+     "That is a usual value.",
+     "Right: they must have eaten about 2,240 kcal.",
+     "The energy was worked out from the foods.",
+     "That says nothing about the error."
+    ]
+   }
+  },
+  {
+   "id": "ntr-estimating-energy-10",
+   "unit": "energy-weight",
+   "topic": "estimating-energy",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which group reported best, and what does that suggest?",
+   "stimulus": "estimating-energy-s3",
+   "options": [
+    "The dietitians, so practice helps",
+    "The builders, since they ate the most",
+    "The desk workers, since they had time to write",
+    "The groups did equally badly, so diaries are useless"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Forgotten snacks, oil in the pan and portion sizes explain most of the gap. Few people do it on purpose.",
+    "options": [
+     "Right: 2,130 of 2,260 is 94%.",
+     "Their share is 85%.",
+     "Their share is 81%, the lowest.",
+     "The gap differs from group to group, and trends can still be read."
+    ]
+   }
+  },
+  {
+   "id": "ntr-estimating-energy-11",
+   "unit": "energy-weight",
+   "topic": "estimating-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A researcher uses the diaries to say that desk workers \"gain weight on 1,820 kcal\". What is the best answer?",
+   "stimulus": "estimating-energy-s3",
+   "options": [
+    "That is right, since the diary was kept for two weeks",
+    "That is right, since sitting stops the metabolism",
+    "They ate more than they wrote down",
+    "They ate less than they wrote down in the two weeks"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many \"slow metabolisms\" disappear when intake is measured well.",
+    "options": [
+     "A longer diary can have the same error.",
+     "Resting metabolism goes on in a chair.",
+     "Right: their weight was steady, and the measurement shows about 2,240 kcal.",
+     "They would have lost weight on that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-estimating-energy-12",
+   "unit": "energy-weight",
+   "topic": "estimating-energy",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "An invented nurse uses 2,520 kcal in a day. The basal metabolic rate of the nurse is 1,400 kcal a day. What is the physical activity level (PAL)?",
+   "why": {
+    "correct": "$\\frac{2520}{1400} = 1.8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2520,
+      1400
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1400,
+        2520
+       ]
+      },
+      "why": "PAL is the total divided by the basal rate. You turned it around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-estimating-energy-13",
+   "unit": "energy-weight",
+   "topic": "estimating-energy",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does doubly labeled water work?",
+   "why": {
+    "correct": "The person lives as usual for one to two weeks and just gives urine samples."
+   },
+   "specific": {
+    "frame": "A person drinks water with traceable hydrogen and oxygen. The hydrogen leaves the body as ___. The oxygen leaves as water and as ___. The gap between the two shows how much ___.",
+    "slots": {
+     "a": {
+      "label": "Hydrogen leaves as",
+      "options": [
+       "water",
+       "glucose"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Healthy people do not lose glucose in the urine."
+      }
+     },
+     "b": {
+      "label": "Oxygen leaves also as",
+      "options": [
+       "carbon dioxide",
+       "ammonia"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Ammonia holds nitrogen and hydrogen, and no oxygen."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "energy was used",
+       "protein was eaten"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Protein intake is judged from nitrogen, not from this test."
+      }
+     }
+    },
+    "model": "The hydrogen leaves as water. The oxygen leaves as water and as carbon dioxide. The gap between the two shows how much energy was used."
+   }
+  },
+  {
+   "id": "ntr-estimating-energy-14",
+   "unit": "energy-weight",
+   "topic": "estimating-energy",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A research ship carries 30 crew members with an average EER of 2,900 kcal a day. The cook plans 5% more for waste. How many kilocalories of food are needed for 14 days?",
+   "why": {
+    "correct": "$30 \\times 2900 \\times 14 = 1218000$ kcal, and $1218000 \\times 1.05 = 1278900$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      30,
+      {
+       "fn": "mul",
+       "args": [
+        2900,
+        {
+         "fn": "mul",
+         "args": [
+          14,
+          1.05
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 2000,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        30,
+        {
+         "fn": "mul",
+         "args": [
+          2900,
+          14
+         ]
+        }
+       ]
+      },
+      "why": "That is without the 5% for waste."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-estimating-energy-15",
+   "unit": "energy-weight",
+   "topic": "estimating-energy",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is a group easier to plan for than one person?",
+   "options": [
+    "People in a group eat the same amount",
+    "High and low needs even out",
+    "A group needs less food than one person does",
+    "Groups are measured in a sealed room"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The larger the group, the closer its average comes to the equation.",
+    "options": [
+     "They differ, and that is the point.",
+     "Right: the average of many people is close to the EER.",
+     "It needs far more in total.",
+     "They are not, and it is not needed for an estimate."
+    ]
+   }
+  },
+  {
+   "id": "ntr-estimating-energy-16",
+   "unit": "energy-weight",
+   "topic": "estimating-energy",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which people does an equation for healthy adults fit badly? Select all that apply.",
+   "options": [
+    "A teacher who walks to school",
+    "A patient with large burns",
+    "A bodybuilder with much more muscle than usual",
+    "A woman of 60 years"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "In hospital, indirect calorimetry gives a better answer than an equation.",
+    "options": [
+     "Not right: there is a line for each level of activity.",
+     "Right: injury raises the need far above the estimate.",
+     "Right: the equation does not know how much of the weight is muscle.",
+     "Not right: age is part of the equation."
+    ]
+   }
+  },
+  {
+   "id": "ntr-estimating-energy-17",
+   "unit": "energy-weight",
+   "topic": "estimating-energy",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the EER are right? Select all that apply.",
+   "options": [
+    "It is set high enough to cover nearly everybody, like an RDA",
+    "It is the same as the 2,000 kcal on labels",
+    "It is a goal that each person should reach",
+    "It rises with height and weight"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "This is why there is no RDA for energy.",
+    "options": [
+     "Not right: for energy, a margin would mean a surplus for most people.",
+     "Not right: that is one round number for all adults.",
+     "Not right: it describes an average.",
+     "Right: both terms are added."
+    ]
+   }
+  }
+ ]
+}
