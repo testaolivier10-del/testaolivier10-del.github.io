@@ -1,0 +1,668 @@
+{
+ "stimuli": {
+  "war-terrorism-s1": {
+   "kind": "quantitative",
+   "title": "Organized violence in 2025",
+   "text": "Researchers at Uppsala University have counted armed conflicts and their dead for decades. The table gives some of the numbers for 2025.",
+   "source": "Uppsala Conflict Data Program, Uppsala University (June 9, 2026)",
+   "table": {
+    "caption": "Organized violence in the world, 2025",
+    "cols": [
+     "",
+     "2025"
+    ],
+    "rows": [
+     [
+      "Conflicts with a state on one or both sides",
+      "65"
+     ],
+     [
+      "of these: between states",
+      "8"
+     ],
+     [
+      "Wars (1,000 or more battle deaths in the year)",
+      "13"
+     ],
+     [
+      "Deaths in all organized violence",
+      "about 244,600"
+     ],
+     [
+      "of these: in attacks on civilians by an organized group or a state",
+      "about 76,500"
+     ]
+    ]
+   }
+  },
+  "war-terrorism-s2": {
+   "kind": "quantitative",
+   "title": "Military spending in 2025",
+   "text": "The Stockholm International Peace Research Institute adds up what countries spend on their armed forces.",
+   "source": "SIPRI, Trends in World Military Expenditure, 2025 (April 27, 2026)",
+   "table": {
+    "caption": "Largest military budgets, 2025",
+    "cols": [
+     "Country",
+     "Billion dollars"
+    ],
+    "rows": [
+     [
+      "United States",
+      "954"
+     ],
+     [
+      "China",
+      "336 (estimate)"
+     ],
+     [
+      "Russia",
+      "190 (estimate)"
+     ],
+     [
+      "Germany",
+      "114"
+     ],
+     [
+      "India",
+      "92"
+     ],
+     [
+      "World",
+      "2,887"
+     ]
+    ]
+   }
+  },
+  "war-terrorism-s3": {
+   "kind": "text",
+   "title": "Three editors and one word",
+   "text": "Read about a meeting at an invented newspaper. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "A bomb went off at night in an empty tax office in a far country. No one was hurt. A note says, \"Every clerk should think twice.\" Three editors discuss the headline.<br><b>Ama:</b> \"It is meant to frighten people for a political aim. Write <i>terrorists</i>.\"<br><b>Bo:</b> \"They say they fight a dictatorship. In thirty years they may be heroes in schoolbooks. Write <i>armed group</i>.\"<br><b>Cleo:</b> \"Last month the government there shot into a market to scare a whole province. We wrote <i>security operation</i>. Whichever rule we choose, let us use it for both.\""
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-war-terrorism-1",
+   "unit": "politics-power",
+   "topic": "war-terrorism",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What sets the state apart from other organizations, according to Weber?",
+   "options": [
+    "Its wealth",
+    "Its claim to the sole right to use force",
+    "Its age",
+    "Its use of written rules"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The claim has to be accepted. A gang also uses force. It lacks legitimacy and has a state that calls it criminal.",
+    "options": [
+     "Some corporations take in more money than most states.",
+     "Right: police and army act in its name.",
+     "Many states are younger than the oldest churches and universities.",
+     "Firms, clubs and armies of all kinds have rules as well."
+    ]
+   }
+  },
+  {
+   "id": "sgy-war-terrorism-2",
+   "unit": "politics-power",
+   "topic": "war-terrorism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the 65 conflicts were between states?",
+   "stimulus": "war-terrorism-s1",
+   "why": {
+    "correct": "$\\frac{8}{65} = 12.3\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      8,
+      65
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        13,
+        65
+       ]
+      },
+      "why": "That is the share that reached the level of a war."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        8,
+        57
+       ]
+      },
+      "why": "Divide by all 65 conflicts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-war-terrorism-3",
+   "unit": "politics-power",
+   "topic": "war-terrorism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of all deaths came from attacks on civilians?",
+   "stimulus": "war-terrorism-s1",
+   "why": {
+    "correct": "$\\frac{76500}{244600} = 31.3\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      76500,
+      244600
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        76500,
+        168100
+       ]
+      },
+      "why": "The 76,500 are part of the total. Divide by all 244,600."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        {
+         "fn": "pct",
+         "args": [
+          76500,
+          244600
+         ]
+        }
+       ]
+      },
+      "why": "That is the share of all other deaths."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-war-terrorism-4",
+   "unit": "politics-power",
+   "topic": "war-terrorism",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table say about the typical armed conflict of 2025?",
+   "stimulus": "war-terrorism-s1",
+   "options": [
+    "It was fought between two armies of neighboring countries",
+    "It reached the level of a war",
+    "It took place within a state",
+    "It lasted for less than a year"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Even so, 8 conflicts between states were the most since the count began in 1946. Rare does not mean harmless: one war between states caused more than half of all battle deaths.",
+    "options": [
+     "This was so in 8 of 65.",
+     "13 of 65 did.",
+     "Right: 57 of 65 were not between states.",
+     "The table does not give the length."
+    ]
+   }
+  },
+  {
+   "id": "sgy-war-terrorism-5",
+   "unit": "politics-power",
+   "topic": "war-terrorism",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why should the numbers of dead be read as a minimum?",
+   "stimulus": "war-terrorism-s1",
+   "options": [
+    "Researchers round each number down on purpose",
+    "Deaths in war zones often go unrecorded",
+    "Deaths from hunger and disease are included and are hard to count",
+    "Governments report the dead with great care"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask of any such count who counted, what counted as a war death, and who had an interest in the result.",
+    "options": [
+     "They publish a best estimate, with a low and a high one.",
+     "Right: there are few reporters and offices left to count.",
+     "They are left out, which is one more reason why war costs more lives than the table shows.",
+     "In war they often have reasons to hide them."
+    ]
+   }
+  },
+  {
+   "id": "sgy-war-terrorism-6",
+   "unit": "politics-power",
+   "topic": "war-terrorism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the world's military spending came from the United States?",
+   "stimulus": "war-terrorism-s2",
+   "why": {
+    "correct": "$\\frac{954}{2887} = 33.0\\%$, about one third."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      954,
+      2887
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        954,
+        1686
+       ]
+      },
+      "why": "That is its share among the five. Divide by the world."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        336,
+        2887
+       ]
+      },
+      "why": "That is China's share."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-war-terrorism-7",
+   "unit": "politics-power",
+   "topic": "war-terrorism",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Russia spent 7.5% of its yearly output on its military and Germany 2.3%. What does this add to the table?",
+   "stimulus": "war-terrorism-s2",
+   "options": [
+    "It shows that Russia spends more than the United States",
+    "It shows that the dollar figures are wrong",
+    "It shows how strong each army is",
+    "It shows the weight on each economy"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Dollars show who can buy the most. The share of output shows what a society gives up for it: schools, roads, or simply lower taxes.",
+    "options": [
+     "The table shows the opposite in dollars.",
+     "Both measures can be right. They answer different questions.",
+     "Neither money nor its share tells how well it is used.",
+     "Right: the same sum is a heavier load for a smaller economy."
+    ]
+   }
+  },
+  {
+   "id": "sgy-war-terrorism-8",
+   "unit": "politics-power",
+   "topic": "war-terrorism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How would a conflict theorist in Mills's tradition read a rise in such budgets?",
+   "stimulus": "war-terrorism-s2",
+   "options": [
+    "Ask how the army teaches young people discipline and skill",
+    "Ask what a uniform means to the person who wears it",
+    "Ask which firms and officials gain by it",
+    "Say that threats from outside explain the rise and leave it there"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A supporter of higher budgets would answer that threats are real and that weakness invites attack. Which reading fits has to be shown case by case.",
+    "options": [
+     "This looks for functions of the army.",
+     "This is an interactionist's question.",
+     "Right: this is the idea of a military-industrial complex.",
+     "Many would answer so, but not in Mills's tradition."
+    ]
+   }
+  },
+  {
+   "id": "sgy-war-terrorism-9",
+   "unit": "politics-power",
+   "topic": "war-terrorism",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which part of the usual definition does Ama rely on?",
+   "stimulus": "war-terrorism-s3",
+   "options": [
+    "The number of people killed",
+    "Fear in a wider public",
+    "The use of a bomb in place of a gun",
+    "The fact that the group is foreign"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The victims of an attack are often not its real target. The target is the public that watches.",
+    "options": [
+     "No one was hurt.",
+     "Right: the note speaks to every clerk.",
+     "The kind of weapon is not part of it.",
+     "Groups at home can use the same means."
+    ]
+   }
+  },
+  {
+   "id": "sgy-war-terrorism-10",
+   "unit": "politics-power",
+   "topic": "war-terrorism",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does Bo's remark show about the word?",
+   "stimulus": "war-terrorism-s3",
+   "options": [
+    "Who gets the label depends on who has power to define",
+    "Violence is harmless if the cause is good",
+    "Schoolbooks are more exact than newspapers",
+    "The group will win within thirty years"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Some leaders once called terrorists later became presidents. This does not mean that the word has no meaning. It means that a clear definition should come before the case.",
+    "options": [
+     "Right: this is labeling theory applied to politics.",
+     "Bo does not say so. The remark is about the word.",
+     "Bo's point is that books, too, are written by those who won.",
+     "It is a \"may\", and it serves to make a point."
+    ]
+   }
+  },
+  {
+   "id": "sgy-war-terrorism-11",
+   "unit": "politics-power",
+   "topic": "war-terrorism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which idea lies behind Cleo's proposal?",
+   "stimulus": "war-terrorism-s3",
+   "options": [
+    "Governments can do no wrong inside their own borders",
+    "Newspapers should support the government of the day",
+    "The police should lay down their arms",
+    "Judge the act, not the actor"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Scholars speak of state terror when a government uses it on its own people. Many governments prefer to keep the word for groups that are not states. This is one reason why no definition is shared by all.",
+    "options": [
+     "Cleo names a wrong done by a government.",
+     "She criticizes how her paper wrote about one.",
+     "She asks for one rule for both sides and says nothing on arms.",
+     "Right: states can use terror too."
+    ]
+   }
+  },
+  {
+   "id": "sgy-war-terrorism-12",
+   "unit": "politics-power",
+   "topic": "war-terrorism",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the days after the attacks of September 11, 2001, approval of the US president rose from 51% to 90% in Gallup's polls. Which idea explains this best?",
+   "options": [
+    "Democratic backsliding",
+    "The democratic peace",
+    "The rally effect",
+    "A veto group"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Such a rise fades, as a rule within months or a couple of years. Georg Simmel and Lewis Coser had described the pattern long before: conflict with outsiders can bind a group together.",
+    "options": [
+     "No rule of democracy was changed by the poll.",
+     "This is about wars between democracies.",
+     "Right: a threat from outside draws the in-group together.",
+     "No group blocked a plan here."
+    ]
+   }
+  },
+  {
+   "id": "sgy-war-terrorism-13",
+   "unit": "politics-power",
+   "topic": "war-terrorism",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Researchers find that established democracies have hardly ever fought each other. Which points weaken the claim that democracy is the cause? Select all that apply.",
+   "options": [
+    "Many of them traded a lot and were allies against a common rival",
+    "There were few democracies for much of history, so few pairs could have fought",
+    "Democracies hold elections",
+    "Democracies have fought other kinds of states"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Supporters answer that the pattern holds after such controls, since leaders have to answer to voters and are used to settling disputes by rules.",
+    "options": [
+     "Right: trade or alliance may be the real reason.",
+     "Right: a small number of cases makes chance more likely.",
+     "Not right: this is part of the definition and does not speak against the claim.",
+     "Not right: the claim is about pairs of democracies."
+    ]
+   }
+  },
+  {
+   "id": "sgy-war-terrorism-14",
+   "unit": "politics-power",
+   "topic": "war-terrorism",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences about the use of force.",
+   "why": {
+    "correct": "Weber's definition is a good test for how much of a state is left."
+   },
+   "specific": {
+    "frame": "A state that has lost control of a province to warlords has lost its ___ on force. Fighting between a government and rebels in the same country is a ___ war. Troops in blue helmets who watch a ceasefire line are ___.",
+    "slots": {
+     "a": {
+      "label": "The state",
+      "options": [
+       "monopoly",
+       "legal limit"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A limit on force is something else. Here others use force as well."
+      }
+     },
+     "b": {
+      "label": "The fighting",
+      "options": [
+       "civil",
+       "interstate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is fought between states."
+      }
+     },
+     "c": {
+      "label": "The troops",
+      "options": [
+       "peacekeepers",
+       "a veto group"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A veto group stops political plans and wears no helmet."
+      }
+     }
+    },
+    "model": "A state that has lost control of a province to warlords has lost its monopoly on force. Fighting between a government and rebels in the same country is a civil war. Troops in blue helmets who watch a ceasefire line are peacekeepers."
+   }
+  },
+  {
+   "id": "sgy-war-terrorism-15",
+   "unit": "politics-power",
+   "topic": "war-terrorism",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Samir, 20, left a village where fighting closed the mill. A relative says, \"He was always restless.\" Which question brings in social structure?",
+   "options": [
+    "Was he a restless child in school as well, and did his teachers notice it?",
+    "Does he miss his mother's cooking?",
+    "Did he choose the right shoes for the road?",
+    "What happened to work and safety in the village?"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Wars send people across borders and within them. In the chapter on migration they were called refugees and internally displaced people.",
+    "options": [
+     "This stays within his character.",
+     "He surely does. It does not explain why he left.",
+     "It is about the trip and not its cause.",
+     "Right: many left with him for the same reasons."
+    ]
+   }
+  },
+  {
+   "id": "sgy-war-terrorism-16",
+   "unit": "politics-power",
+   "topic": "war-terrorism",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented port the police no longer enter the docks. A syndicate collects fees there, settles quarrels and punishes theft. What has happened, in Weber's terms?",
+   "options": [
+    "The syndicate has become a democracy, since it settles the quarrels of the people who live there",
+    "A war between two states has begun",
+    "The state has lost its monopoly on force there",
+    "The police have gained legitimacy"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If the people of the docks come to see the syndicate as rightful, it will look more and more like a small state. Tilly pointed out that protection rackets and early states had much in common.",
+    "options": [
+     "No one elected it, and settling quarrels is something that each ruler does.",
+     "The syndicate is not a state that others recognize.",
+     "Right: another power now rules the docks.",
+     "They have given up the place."
+    ]
+   }
+  },
+  {
+   "id": "sgy-war-terrorism-17",
+   "unit": "politics-power",
+   "topic": "war-terrorism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A region had 24 armed conflicts and 31,200 battle deaths in one year, and 30 conflicts and 25,500 deaths the next (invented data). By how many did the average death toll of a conflict fall?",
+   "why": {
+    "correct": "First year: $\\frac{31200}{24} = 1300$. Second: $\\frac{25500}{30} = 850$. The average fell by $1300 - 850 = 450$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        31200,
+        24
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        25500,
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "deaths",
+    "tol": 1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        31200,
+        25500
+       ]
+      },
+      "why": "That is the fall in all deaths. Divide each by its number of conflicts first."
+     },
+     {
+      "value": 850,
+      "why": "That is the average in the second year. Subtract it from the first."
+     }
+    ]
+   }
+  }
+ ]
+}
