@@ -1,0 +1,628 @@
+{
+ "stimuli": {
+  "creativity-s1": {
+   "kind": "quantitative",
+   "title": "What can you do with a towel?",
+   "text": "Three people have three minutes to write down uses for a bath towel. Raters sort the uses into kinds, such as \"clothing\" or \"tool\". They mark a use as unusual if fewer than 5% of a large comparison group named it.",
+   "invented": true,
+   "table": {
+    "caption": "Results of the towel task (invented data for practice)",
+    "cols": [
+     "Person",
+     "Uses",
+     "Kinds of use",
+     "Unusual uses"
+    ],
+    "rows": [
+     [
+      "Ada",
+      "18",
+      "3",
+      "2"
+     ],
+     [
+      "Bo",
+      "12",
+      "8",
+      "6"
+     ],
+     [
+      "Cy",
+      "7",
+      "5",
+      "1"
+     ]
+    ]
+   }
+  },
+  "creativity-s2": {
+   "kind": "quantitative",
+   "title": "Together or alone?",
+   "text": "Forty-eight employees look for names for a new bus line. Half of them work in groups of four that talk freely. The others work alone, and afterwards the lists of four people are put together. Ideas that occur twice on such a list are counted once.",
+   "invented": true,
+   "table": {
+    "caption": "Mean results per team (invented data for practice)",
+    "cols": [
+     "Way of working",
+     "Teams of four",
+     "Different ideas per team",
+     "Good ideas per team (rated blind)"
+    ],
+    "rows": [
+     [
+      "Talking together",
+      "6",
+      "35",
+      "4"
+     ],
+     [
+      "Alone, then combined",
+      "6",
+      "56",
+      "7"
+     ]
+    ]
+   }
+  },
+  "creativity-s3": {
+   "kind": "quantitative",
+   "title": "Leave it for a while",
+   "text": "People try hard word puzzles for five minutes. Then they are assigned at random to one of three groups and go back to the puzzles they missed.",
+   "invented": true,
+   "table": {
+    "caption": "Results of the second attempt (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Solved at least one more puzzle"
+    ],
+    "rows": [
+     [
+      "Worked on without a break",
+      "70",
+      "21"
+     ],
+     [
+      "Break with an easy task (sorting cards)",
+      "70",
+      "35"
+     ],
+     [
+      "Break with a demanding memory task",
+      "70",
+      "28"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-creativity-1",
+   "unit": "thinking-language",
+   "topic": "creativity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes an idea creative, as most psychologists use the word?",
+   "options": [
+    "It is new, whether or not it serves any purpose",
+    "It comes suddenly and without work",
+    "It comes from an artist",
+    "It is new and useful for its purpose"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "New but useless is just odd. Useful but old is routine.",
+    "options": [
+     "A lock made of butter is new. It would not count.",
+     "Many creative ideas are the result of long work.",
+     "Cooks, engineers and children have creative ideas too.",
+     "Right: both parts are needed. \"Useful\" can also mean that a poem moves its readers."
+    ]
+   }
+  },
+  {
+   "id": "ips-creativity-2",
+   "unit": "thinking-language",
+   "topic": "creativity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of Bo's uses are unusual?",
+   "stimulus": "creativity-s1",
+   "why": {
+    "correct": "$6/12 = 0.50$, or 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      6,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        6,
+        8
+       ]
+      },
+      "why": "You divided by the kinds of use. Divide by all 12 uses."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-creativity-3",
+   "unit": "thinking-language",
+   "topic": "creativity",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ada has the most uses. Why might a researcher still call Bo's answers more creative?",
+   "stimulus": "creativity-s1",
+   "options": [
+    "Bo's uses are more varied and more unusual",
+    "Bo wrote faster",
+    "Ada's uses are wrong, since a towel is for drying",
+    "Bo has fewer uses, and fewer is better, since each of them has had more thought"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Such tasks are scored for number, variety and rarity.",
+    "options": [
+     "Right: 8 kinds against 3, and 6 unusual ones against 2. Number is just one side.",
+     "Ada wrote more in the same time.",
+     "Any use that works counts.",
+     "A small number is no sign of quality. Cy has the fewest."
+    ]
+   }
+  },
+  {
+   "id": "ips-creativity-4",
+   "unit": "thinking-language",
+   "topic": "creativity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which kind of thinking does the task ask for?",
+   "stimulus": "creativity-s1",
+   "options": [
+    "Divergent thinking",
+    "Working backward",
+    "Convergent thinking",
+    "Crystallized intelligence"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Tests of this kind go back to J. P. Guilford and E. Paul Torrance.",
+    "options": [
+     "Right: one object, many answers.",
+     "There is no goal from which to start.",
+     "That would ask for the one best answer.",
+     "Knowledge helps a little, but the task is to spread out."
+    ]
+   }
+  },
+  {
+   "id": "ips-creativity-5",
+   "unit": "thinking-language",
+   "topic": "creativity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Bo's boss reads the result and says, \"Bo will invent our next product.\" What is a fair reply?",
+   "stimulus": "creativity-s1",
+   "options": [
+    "The task has nothing to do with creativity",
+    "Ada should be chosen, since she had more ideas",
+    "The boss is right, since creativity is one general talent that serves each field",
+    "The task shows an ability that helps, but inventing takes more"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A test score is a hint. It is not a promise.",
+    "options": [
+     "Its scores do go along with creative work to some degree.",
+     "This makes the same mistake with another number.",
+     "A good poet may be a poor engineer. Knowledge of a field counts.",
+     "Right: knowledge of the field, effort, time and luck matter as well. Such tests predict later creative work modestly."
+    ]
+   }
+  },
+  {
+   "id": "ips-creativity-6",
+   "unit": "thinking-language",
+   "topic": "creativity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent do the combined lists have more ideas than the talking groups?",
+   "stimulus": "creativity-s2",
+   "why": {
+    "correct": "$56 - 35 = 21$, and $21/35 = 60\\%$ more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      35,
+      56
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        21,
+        56
+       ]
+      },
+      "why": "Divide by the starting value, the 35 ideas of the talking groups."
+     },
+     {
+      "value": 21,
+      "why": "That is the difference in ideas, not in percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-creativity-7",
+   "unit": "thinking-language",
+   "topic": "creativity",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the most likely reason that talking groups had fewer ideas?",
+   "stimulus": "creativity-s2",
+   "options": [
+    "The groups had more people",
+    "The raters liked the ideas of single people more",
+    "One person speaks while the others wait and lose their thread",
+    "People in groups are less intelligent"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Studies since the 1950s have found this again and again, although groups feel that they did very well.",
+    "options": [
+     "Each team had four.",
+     "The number of ideas does not depend on the raters, and they did not know who wrote what.",
+     "Right: waiting blocks the flow. Some people also hold ideas back out of fear of being judged.",
+     "The same kind of people worked in both ways."
+    ]
+   }
+  },
+  {
+   "id": "ips-creativity-8",
+   "unit": "thinking-language",
+   "topic": "creativity",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What should the company do next time?",
+   "stimulus": "creativity-s2",
+   "options": [
+    "Give up meetings, since groups produce nothing of value",
+    "Ask just the most intelligent employee",
+    "Let people write ideas alone first, then meet to combine and choose",
+    "Make the groups larger, so that more ideas are spoken aloud"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Think apart, then together.",
+    "options": [
+     "Groups are good at judging, combining and improving ideas.",
+     "One person has fewer starting points than four.",
+     "Right: this uses the strong side of each way of working.",
+     "In larger groups each person waits even longer."
+    ]
+   }
+  },
+  {
+   "id": "ips-creativity-9",
+   "unit": "thinking-language",
+   "topic": "creativity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many percentage points higher is the share in the easy-task group than in the group without a break?",
+   "stimulus": "creativity-s3",
+   "why": {
+    "correct": "$35/70 = 50\\%$ and $21/70 = 30\\%$. The difference is 20 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        35,
+        70
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        21,
+        70
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "That is the difference in people. Turn both into percents of 70."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-creativity-10",
+   "unit": "thinking-language",
+   "topic": "creativity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the gain from a break called?",
+   "stimulus": "creativity-s3",
+   "options": [
+    "The placebo effect",
+    "The incubation effect",
+    "The threshold hypothesis",
+    "Functional fixedness"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A review of over a hundred studies (Sio and Ormerod, 2009) found a small gain on average.",
+    "options": [
+     "Nobody was given a treatment that they believed in.",
+     "Right: the problem is left alone and is easier afterwards.",
+     "This is about intelligence and creativity.",
+     "That is an obstacle. A break may help to remove it."
+    ]
+   }
+  },
+  {
+   "id": "ips-creativity-11",
+   "unit": "thinking-language",
+   "topic": "creativity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "One theory says that in a break the mind goes on working on the puzzle outside awareness. Another says that a wrong approach is forgotten. Which finding would favor the second?",
+   "stimulus": "creativity-s3",
+   "options": [
+    "People solve more puzzles when they are given more time to work on them",
+    "Breaks help people who sleep as well as people who are awake",
+    "Breaks help most those who were stuck on a wrong idea",
+    "Some people enjoy sorting cards"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Both may be partly right. The question is still open.",
+    "options": [
+     "Extra working time is not a break.",
+     "Both theories could explain this.",
+     "Right: if they had no wrong idea, there would be nothing to forget.",
+     "Enjoyment does not separate the theories."
+    ]
+   }
+  },
+  {
+   "id": "ips-creativity-12",
+   "unit": "thinking-language",
+   "topic": "creativity",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which word links \"mark\", \"worm\" and \"shelf\"? What kind of thinking does this task need?",
+   "options": [
+    "Book; divergent thinking",
+    "Book; convergent thinking",
+    "Earth; divergent thinking",
+    "Wood; convergent thinking"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is an item in the style of the remote associates test by Sarnoff Mednick (1962).",
+    "options": [
+     "The word is right. But the task narrows down to one answer.",
+     "Right: bookmark, bookworm, bookshelf. Three clues lead to one answer.",
+     "\"Earthworm\" fits, the others do not.",
+     "\"Woodworm\" works, but \"woodmark\" does not."
+    ]
+   }
+  },
+  {
+   "id": "ips-creativity-13",
+   "unit": "thinking-language",
+   "topic": "creativity",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a study, creativity scores rise with intelligence scores up to about 115. Above 115 the correlation is close to zero. What is this pattern called, and how sure is it?",
+   "options": [
+    "The threshold hypothesis; it is one of the best proved facts",
+    "The Flynn effect; it is well supported",
+    "Incubation; it has been disproved",
+    "The threshold hypothesis; studies disagree about it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Everyone agrees on one point: intelligence and creativity are linked, but they are not the same.",
+    "options": [
+     "The evidence is mixed.",
+     "That is the rise of scores from decade to decade.",
+     "Incubation is about breaks.",
+     "Right: some find a bend like this, and others find a weak link along the whole range."
+    ]
+   }
+  },
+  {
+   "id": "ips-creativity-14",
+   "unit": "thinking-language",
+   "topic": "creativity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A study finds that people who take many walks have more creative jobs. A second study assigns people at random to walk or to sit, and the walkers name more uses for objects. What does the second study add?",
+   "options": [
+    "It shows that walking can be the cause",
+    "Nothing, since both found a link",
+    "It shows that walkers get better jobs in the end, because they have more ideas at work",
+    "It shows that sitting harms the brain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The effect concerns one kind of task on one day. It does not make a walker an inventor.",
+    "options": [
+     "Right: chance made the groups alike, so the walk is the likely reason for the difference.",
+     "The first link could arise because some jobs leave more time for walks.",
+     "Jobs were not part of the second study.",
+     "A few minutes of sitting gave a lower score on one task. That is no harm."
+    ]
+   }
+  },
+  {
+   "id": "ips-creativity-15",
+   "unit": "thinking-language",
+   "topic": "creativity",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is the most creative by the usual definition?",
+   "options": [
+    "A cup made of ice for hot tea",
+    "A cup for hikers that folds out of a leaf-shaped sheet",
+    "A cup with a hole in the bottom, sold as a joke for tea",
+    "A plain cup, made with great care by a skilled potter"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Useful\" depends on the purpose, so ask what the thing is meant for.",
+    "options": [
+     "New, but it fails at its purpose.",
+     "Right: it is new, and it does what a cup should do.",
+     "As a cup it is useless. As a joke it might count, if it makes people laugh in a new way.",
+     "Useful and well made, but not new."
+    ]
+   }
+  },
+  {
+   "id": "ips-creativity-16",
+   "unit": "thinking-language",
+   "topic": "creativity",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about creative people are supported by evidence? Select all that apply.",
+   "options": [
+    "Many do their work because it interests them",
+    "They usually have a mental illness",
+    "They think with the right half of the brain",
+    "Most have worked in their field for years"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The lonely, tortured genius makes a good film and a poor theory.",
+    "options": [
+     "Right: interest in the task itself goes along with more creative results.",
+     "Most creative people do not. Illness makes work harder, and good treatment does not destroy talent.",
+     "Creative tasks use networks on both sides.",
+     "Right: new ideas in a field usually build on deep knowledge of it."
+    ]
+   }
+  },
+  {
+   "id": "ips-creativity-17",
+   "unit": "thinking-language",
+   "topic": "creativity",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the description.",
+   "why": {
+    "correct": "Creative work moves back and forth between the two kinds of thinking."
+   },
+   "specific": {
+    "frame": "A chef writes down thirty ways to use old bread. This is ___ thinking. Then she picks the one that fits her menu, her budget and her guests, which takes ___ thinking. The dish is creative if it is new and ___.",
+    "slots": {
+     "a": {
+      "label": "First step",
+      "options": [
+       "divergent",
+       "convergent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She spreads out here and does not narrow down."
+      }
+     },
+     "b": {
+      "label": "Second step",
+      "options": [
+       "convergent",
+       "divergent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She is choosing one from many."
+      }
+     },
+     "c": {
+      "label": "Second condition",
+      "options": [
+       "good to eat",
+       "expensive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A price does not make a dish creative."
+      }
+     }
+    },
+    "model": "She spreads out first and then narrows down. New and useful together make it creative."
+   }
+  }
+ ]
+}
