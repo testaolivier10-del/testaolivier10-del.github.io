@@ -1,0 +1,617 @@
+{
+ "stimuli": {
+  "newtons-method-s1": {
+   "kind": "quantitative",
+   "title": "Where is the comet?",
+   "text": "For a comet on a certain stretched orbit, an angle $E$ in radians tells where it is. At one moment Kepler's equation for this orbit is $E - 0.5\\sin E = 1$. Algebra cannot solve it. Let $f(E) = E - 0.5\\sin E - 1$.",
+   "invented": true,
+   "table": {
+    "caption": "Values of f, rounded (invented data for practice)",
+    "cols": [
+     "$E$",
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "rows": [
+     [
+      "$f(E)$",
+      "−1",
+      "−0.421",
+      "0.545",
+      "1.929"
+     ]
+    ]
+   }
+  },
+  "newtons-method-s2": {
+   "kind": "visual",
+   "title": "Going round in a circle",
+   "text": "The graph shows $f(x) = x^3 - 5x$ with its roots $-\\sqrt{5}$, 0 and $\\sqrt{5}$, and two tangent lines.",
+   "invented": true,
+   "figure": "newtons-method-cycle"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-newtons-method-1",
+   "unit": "optimization-newton",
+   "topic": "newtons-method",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $f'(E)$.",
+   "stimulus": "newtons-method-s1",
+   "why": {
+    "correct": "Differentiate term by term. The constant 1 disappears."
+   },
+   "expr": {
+    "answer": "1-0.5cos(E)",
+    "lhs": "f'(E) =",
+    "vars": [
+     "E"
+    ],
+    "mistakes": [
+     {
+      "expr": "1+0.5cos(E)",
+      "why": "The derivative of $-0.5\\sin E$ is $-0.5\\cos E$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-newtons-method-2",
+   "unit": "optimization-newton",
+   "topic": "newtons-method",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Start with $E_0 = 1$. Find the next guess $E_1$. Give three decimals.",
+   "stimulus": "newtons-method-s1",
+   "why": {
+    "correct": "$E_1 = 1 - \\frac{f(1)}{f'(1)} = 1 - \\frac{-0.42074}{0.72985} \\approx 1.576$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "newton",
+     "args": [
+      "x-0.5*sin(x)-1",
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.0025,
+    "mistakes": [
+     {
+      "value": 0.424,
+      "why": "Subtracting a negative number moves the guess to the right."
+     },
+     {
+      "value": 1.421,
+      "why": "Divide $f(1)$ by the slope $f'(1) = 0.72985$ before you subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-newtons-method-3",
+   "unit": "optimization-newton",
+   "topic": "newtons-method",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "One more step: find $E_2$. Give three decimals.",
+   "stimulus": "newtons-method-s1",
+   "why": {
+    "correct": "$f(1.57648) \\approx 0.07649$ and $f'(1.57648) \\approx 1.00284$, so $E_2 \\approx 1.57648 - 0.07627 \\approx 1.500$. A third step gives 1.4987."
+   },
+   "numeric": {
+    "from": {
+     "fn": "newton",
+     "args": [
+      "x-0.5*sin(x)-1",
+      1,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.0025,
+    "mistakes": [
+     {
+      "value": 1.576,
+      "why": "That is $E_1$. Put it into the formula once more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-newtons-method-4",
+   "unit": "optimization-newton",
+   "topic": "newtons-method",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How can you be sure that the equation has just one solution?",
+   "stimulus": "newtons-method-s1",
+   "options": [
+    "The table shows one change of sign, between 1 and 2, and no other",
+    "Newton's method found one and stopped there",
+    "An angle has just one sine",
+    "$f'(E)$ is at least 0.5, so $f$ increases everywhere"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The cosine lies between −1 and 1, so $1 - 0.5\\cos E$ lies between 0.5 and 1.5.",
+    "options": [
+     "That gives at least one solution. Outside the table there could be more.",
+     "The method finds one root near the start. It does not count roots.",
+     "That is true for each angle and does not count solutions.",
+     "Right: an increasing function can be 0 once at most."
+    ]
+   }
+  },
+  {
+   "id": "ccl-newtons-method-5",
+   "unit": "optimization-newton",
+   "topic": "newtons-method",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Start at $x_0 = 1$. What is $x_1$?",
+   "stimulus": "newtons-method-s2",
+   "why": {
+    "correct": "$f(1) = -4$ and $f'(1) = 3 - 5 = -2$. So $x_1 = 1 - \\frac{-4}{-2} = 1 - 2 = -1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "newton",
+     "args": [
+      "x^3-5x",
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "$\\frac{-4}{-2}$ is positive 2, and you subtract it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-newtons-method-6",
+   "unit": "optimization-newton",
+   "topic": "newtons-method",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens if you keep going from there?",
+   "stimulus": "newtons-method-s2",
+   "options": [
+    "The guesses jump between 1 and −1 without end",
+    "The guesses close in on the root 0",
+    "The guesses run away to infinity",
+    "The method stops, since the slope is 0"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The picture shows the loop: down the orange line, up, down the blue line, and back.",
+    "options": [
+     "Right: the function is odd, so the step from −1 leads back to 1.",
+     "They stay at distance 1 from it.",
+     "They come back after two steps.",
+     "$f'(1)$ and $f'(-1)$ are both −2."
+    ]
+   }
+  },
+  {
+   "id": "ccl-newtons-method-7",
+   "unit": "optimization-newton",
+   "topic": "newtons-method",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Now start at $x_0 = 3$. What is $x_1$? Give two decimals.",
+   "stimulus": "newtons-method-s2",
+   "why": {
+    "correct": "$f(3) = 12$ and $f'(3) = 22$, so $x_1 = 3 - \\frac{12}{22} \\approx 2.45$. The next guesses are 2.26 and 2.236, close to $\\sqrt{5}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "newton",
+     "args": [
+      "x^3-5x",
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 3.55,
+      "why": "Subtract the quotient. The function is positive at 3 and rises, so the root is on the left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-newtons-method-8",
+   "unit": "optimization-newton",
+   "topic": "newtons-method",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At which positive start does the method break down in the very first step? Give the exact value.",
+   "stimulus": "newtons-method-s2",
+   "why": {
+    "correct": "The tangent line is horizontal there: $f'(x) = 3x^2 - 5 = 0$, so $x = \\sqrt{\\frac{5}{3}} \\approx 1.29$. A horizontal line does not meet the axis."
+   },
+   "expr": {
+    "answer": "sqrt(5/3)",
+    "lhs": "x_0 =",
+    "mistakes": [
+     {
+      "expr": "sqrt(5)",
+      "why": "That is a root. A start there is already the answer."
+     },
+     {
+      "expr": "5/3",
+      "why": "$x^2 = \\frac{5}{3}$. Take the square root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-newtons-method-9",
+   "unit": "optimization-newton",
+   "topic": "newtons-method",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In Newton's method, what is $x_1$ on the graph?",
+   "options": [
+    "The place where the curve has a horizontal tangent line",
+    "The place where the tangent line at $x_0$ meets the $x$-axis",
+    "The middle between $x_0$ and the root",
+    "The place where the curve itself meets the $x$-axis, near the start"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The curve is replaced by a line for one step.",
+    "options": [
+     "There the method would fail.",
+     "Right: that crossing is easy to compute, and it is usually closer to the root.",
+     "The root is not known, so its middle cannot be used.",
+     "That is the root itself, the goal of the method."
+    ]
+   }
+  },
+  {
+   "id": "ccl-newtons-method-10",
+   "unit": "optimization-newton",
+   "topic": "newtons-method",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "To find $\\sqrt{a}$, use the method on $f(x) = x^2 - a$. Write the next guess in terms of the last guess $x$ and of $a$.",
+   "why": {
+    "correct": "$x - \\frac{x^2 - a}{2x} = \\frac{2x^2 - x^2 + a}{2x} = \\frac{x^2 + a}{2x}$. That is the average of $x$ and $\\frac{a}{x}$."
+   },
+   "expr": {
+    "answer": "(x+a/x)/2",
+    "lhs": "x_{n+1} =",
+    "vars": [
+     "x",
+     "a"
+    ],
+    "domain": {
+     "x": [
+      1,
+      4
+     ],
+     "a": [
+      2,
+      9
+     ]
+    },
+    "mistakes": [
+     {
+      "expr": "x-(x^2-a)",
+      "why": "Divide by the derivative $2x$."
+     },
+     {
+      "expr": "(x-a/x)/2",
+      "why": "Careful with the sign: $x - \\frac{x^2 - a}{2x} = \\frac{x}{2} + \\frac{a}{2x}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-newtons-method-11",
+   "unit": "optimization-newton",
+   "topic": "newtons-method",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate $\\sqrt[3]{20}$ with one step from $x_0 = 3$. Give three decimals.",
+   "why": {
+    "correct": "With $f(x) = x^3 - 20$: $3 - \\frac{27 - 20}{3 \\cdot 9} = 3 - \\frac{7}{27} \\approx 2.741$. The exact value is 2.714."
+   },
+   "numeric": {
+    "from": {
+     "fn": "newton",
+     "args": [
+      "x^3-20",
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.0015,
+    "mistakes": [
+     {
+      "value": 3.259,
+      "why": "Subtract the quotient. The cube of 3 is too large, so the root is smaller."
+     },
+     {
+      "value": 2.222,
+      "why": "The derivative of $x^3$ is $3x^2$, which is 27 at 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-newtons-method-12",
+   "unit": "optimization-newton",
+   "topic": "newtons-method",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Solve $e^x = 4 - x$. Take one step from $x_0 = 1$ and give three decimals.",
+   "why": {
+    "correct": "With $f(x) = e^x + x - 4$: $f(1) = e - 3 \\approx -0.2817$ and $f'(1) = e + 1 \\approx 3.7183$. So $x_1 \\approx 1 + 0.0758 = 1.076$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "newton",
+     "args": [
+      "exp(x)+x-4",
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.0015,
+    "mistakes": [
+     {
+      "value": 0.924,
+      "why": "$f(1)$ is negative, so subtracting the quotient makes the guess larger."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-newtons-method-13",
+   "unit": "optimization-newton",
+   "topic": "newtons-method",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The function is $f(x) = 5x - 8$. How good is the first step from any start?",
+   "options": [
+    "It lands halfway to the root",
+    "It fails, since $f$ has no curve",
+    "It lands exactly on the root",
+    "It depends on how close the start is"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The error of a step comes from the bend of the graph. Without a bend there is no error.",
+    "options": [
+     "That is the bisection method, not this one.",
+     "A line is the easiest case of all.",
+     "Right: the tangent line of a line is the line itself.",
+     "For a line the start does not matter."
+    ]
+   }
+  },
+  {
+   "id": "ccl-newtons-method-14",
+   "unit": "optimization-newton",
+   "topic": "newtons-method",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For $f(x) = \\sqrt[3]{x}$ each step from $x$ leads to $-2x$. What does that mean for the start $x_0 = 0.1$?",
+   "options": [
+    "The guesses reach the root 0 after a few steps",
+    "The guesses swing from side to side, farther out each time",
+    "The guesses stay at 0.1",
+    "The method finds a second root"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The tangent line at the root is vertical here. A close start is no help when the slope behaves like this.",
+    "options": [
+     "They get farther away, because the size doubles.",
+     "Right: −0.2, 0.4, −0.8 and so on.",
+     "The rule gives −0.2 next.",
+     "The function has just one root, 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-newtons-method-15",
+   "unit": "optimization-newton",
+   "topic": "newtons-method",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You want the lowest point of $g(x) = \\frac{x^4}{4} + \\frac{x^2}{2} - 3x$. Use Newton's method on $g'$. Start with 1 and take one step.",
+   "why": {
+    "correct": "Look for a root of $g'(x) = x^3 + x - 3$. Its derivative is $3x^2 + 1$. So $x_1 = 1 - \\frac{-1}{4} = 1.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "newton",
+     "args": [
+      "x^3+x-3",
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 2.125,
+      "why": "That step uses $g$ and $g'$. The root you want is a root of $g'$, so use $g'$ and $g''$."
+     },
+     {
+      "value": 0.75,
+      "why": "$g'(1) = -1$ is negative, so the guess moves to the right."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-newtons-method-16",
+   "unit": "optimization-newton",
+   "topic": "newtons-method",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements compare Newton's method with bisection correctly? Select all that apply.",
+   "options": [
+    "Newton needs a derivative, bisection does not",
+    "Bisection is sure to work after a change of sign, Newton may fail",
+    "Bisection usually needs fewer steps for ten decimals",
+    "Newton gives the exact root after enough steps"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Many programs combine them: safe steps first, quick ones at the end.",
+    "options": [
+     "Right: bisection uses signs and nothing else.",
+     "Right: a continuous function and a change of sign are enough for bisection.",
+     "It gains about three decimals in ten steps. Newton often needs four or five steps in all.",
+     "It gets very close. For most equations the exact root is not reached."
+    ]
+   }
+  },
+  {
+   "id": "ccl-newtons-method-17",
+   "unit": "optimization-newton",
+   "topic": "newtons-method",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "When do people usually stop?",
+   "options": [
+    "When two guesses agree in the decimals they need",
+    "After exactly three steps, whatever the function looks like",
+    "When $f'(x_n)$ is close to 0",
+    "When $x_n$ is a whole number"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "As a check, put the last guess into $f$. The result should be close to 0.",
+    "options": [
+     "Right: if a step changes nothing in the first six decimals, those six are usually correct.",
+     "The number of steps depends on the function and on the start.",
+     "That is a warning sign, not a sign of success.",
+     "Most roots are not whole numbers."
+    ]
+   }
+  },
+  {
+   "id": "ccl-newtons-method-18",
+   "unit": "optimization-newton",
+   "topic": "newtons-method",
+   "type": "specific",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Derive the formula of Newton's method.",
+   "why": {
+    "correct": "If you forget the formula, draw the tangent line and find where it crosses the axis."
+   },
+   "specific": {
+    "frame": "The tangent line at xₙ has the equation y = f(xₙ) + ___ · (x − xₙ). It meets the x-axis where ___. Solving gives x = ___. This works as long as ___.",
+    "slots": {
+     "a": {
+      "label": "Slope",
+      "options": [
+       "f ′(xₙ)",
+       "f(xₙ)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The slope of a tangent line is the derivative."
+      }
+     },
+     "b": {
+      "label": "Meeting the axis",
+      "options": [
+       "y = 0",
+       "x = 0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the crossing with the y-axis."
+      }
+     },
+     "c": {
+      "label": "Solution",
+      "options": [
+       "xₙ − f(xₙ)/f ′(xₙ)",
+       "xₙ − f ′(xₙ)/f(xₙ)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Divide the height by the slope, not the slope by the height."
+      }
+     },
+     "d": {
+      "label": "Condition",
+      "options": [
+       "f ′(xₙ) ≠ 0",
+       "f(xₙ) ≠ 0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "If f(xₙ) is 0, you already have the root."
+      }
+     }
+    },
+    "model": "The tangent line at xₙ has the equation y = f(xₙ) + f ′(xₙ) · (x − xₙ). It meets the x-axis where y = 0. Solving gives x = xₙ − f(xₙ)/f ′(xₙ). This works as long as f ′(xₙ) ≠ 0."
+   }
+  }
+ ]
+}

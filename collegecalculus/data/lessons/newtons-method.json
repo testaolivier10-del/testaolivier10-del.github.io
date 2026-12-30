@@ -1,0 +1,71 @@
+{
+ "topic": "newtons-method",
+ "hook": "Your calculator shows the square root of 7 in an instant. It does not have a table of roots inside. One classic way to do it takes a rough guess and improves it with a small calculation. Three or four rounds are enough to fill the display.",
+ "prereq": [
+  {
+   "q": "What is the tangent line to $f$ at $a$?",
+   "options": [
+    "$y = f(a) + f'(a)(x - a)$",
+    "$y = f'(a) + f(a)(x - a)$",
+    "$y = f'(a)x$"
+   ],
+   "correct": 0,
+   "why": "It passes through $(a, f(a))$ with slope $f'(a)$.",
+   "review": "derivative-at-point"
+  },
+  {
+   "q": "$f$ is continuous, $f(2) = -1$ and $f(3) = 4$. What do you know?",
+   "options": [
+    "there is a root between 2 and 3",
+    "there is no root",
+    "the root is 2.5"
+   ],
+   "correct": 0,
+   "why": "A change of sign traps a root.",
+   "review": "intermediate-value-theorem"
+  }
+ ],
+ "figure": {
+  "figure": "newtons-method-steps",
+  "caption": "Start at the orange dot. Slide down the line to the axis, go straight up to the curve, and slide again."
+ },
+ "chain": [
+  {
+   "cause": "Near a point a curve is close to its tangent line",
+   "effect": "the line has a root near the root of the curve"
+  },
+  {
+   "cause": "The root of a line",
+   "effect": "is easy to compute"
+  },
+  {
+   "cause": "Take it as the new guess",
+   "effect": "it is usually much closer"
+  },
+  {
+   "cause": "Repeat",
+   "effect": "the number of correct decimals about doubles each time"
+  }
+ ],
+ "ideas": [
+  "$x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$: height divided by slope is how far to step.",
+  "Write the equation as $f(x) = 0$ first.",
+  "Choose the start from a sketch or a change of sign, away from places with slope 0.",
+  "Keep all decimals while you work and round at the end."
+ ],
+ "misconception": {
+  "wrong": "Newton's method always finds the root nearest to the start.",
+  "right": "It may jump to another root, run in a circle or fly away. A sketch tells you what to expect."
+ },
+ "check": [
+  "ccl-newtons-method-9",
+  "ccl-newtons-method-1",
+  "ccl-newtons-method-2",
+  "ccl-newtons-method-3",
+  "ccl-newtons-method-5",
+  "ccl-newtons-method-6",
+  "ccl-newtons-method-7",
+  "ccl-newtons-method-11"
+ ],
+ "summary": "Replace the curve by its tangent line and see where the line meets the axis. That is the next guess. With a good start a few steps give many decimals. Watch out for slopes near 0 and for starts far from the root, and check the result in the original equation."
+}
