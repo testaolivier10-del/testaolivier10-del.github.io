@@ -1,0 +1,667 @@
+{
+ "stimuli": {
+  "food-additives-s1": {
+   "kind": "quantitative",
+   "title": "From rats to a limit",
+   "text": "A new thickener is mixed into the food of rats for two years. Each group of 100 gets another dose.",
+   "invented": true,
+   "table": {
+    "caption": "A feeding study (invented data for practice)",
+    "cols": [
+     "Dose (mg per kg of body weight a day)",
+     "Rats with kidney damage"
+    ],
+    "rows": [
+     [
+      "0",
+      "3"
+     ],
+     [
+      "100",
+      "3"
+     ],
+     [
+      "400",
+      "2"
+     ],
+     [
+      "900",
+      "4"
+     ],
+     [
+      "2,000",
+      "31"
+     ]
+    ]
+   }
+  },
+  "food-additives-s2": {
+   "kind": "quantitative",
+   "title": "What is it doing there?",
+   "text": "A student reads the label of a salad dressing and looks up five ingredients.",
+   "invented": true,
+   "table": {
+    "caption": "Additives in one bottle (invented example for practice) (invented data for practice)",
+    "cols": [
+     "Ingredient",
+     "What it does"
+    ],
+    "rows": [
+     [
+      "Potassium sorbate",
+      "Slows mold and yeast"
+     ],
+     [
+      "Lecithin",
+      "Keeps oil and vinegar mixed"
+     ],
+     [
+      "Xanthan gum",
+      "Makes it thick, holds herbs in place"
+     ],
+     [
+      "Rosemary extract",
+      "Keeps oxygen from the oil"
+     ],
+     [
+      "Beta-carotene",
+      "Gives a yellow color"
+     ]
+    ]
+   }
+  },
+  "food-additives-s3": {
+   "kind": "quantitative",
+   "title": "Dyes and restlessness",
+   "text": "In an invented trial, 60 children of 8 and 9 get a drink with a mix of synthetic dyes in one week and a drink of the same look, colored with plant pigments, in another. Neither they nor their teachers know which is which. Teachers rate restlessness from 0 to 40.",
+   "invented": true,
+   "table": {
+    "caption": "Average rating (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Group",
+     "Dye week",
+     "Plant pigment week"
+    ],
+    "rows": [
+     [
+      "All 60 children",
+      "11.6",
+      "10.9"
+     ],
+     [
+      "The 9 most sensitive children",
+      "18.2",
+      "13.0"
+     ],
+     [
+      "The other 51",
+      "10.4",
+      "10.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-food-additives-1",
+   "unit": "food-safety",
+   "topic": "food-additives",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The changes up to 900 mg per kg are chance. What is the no-observed-adverse-effect level?",
+   "stimulus": "food-additives-s1",
+   "options": [
+    "100 mg per kg",
+    "400 mg per kg",
+    "900 mg per kg",
+    "2,000 mg per kg"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The true limit lies somewhere from 900 to 2,000. The study tested nothing in between.",
+    "options": [
+     "Higher doses showed no harm either.",
+     "One more dose showed no harm.",
+     "Right: it is the highest dose without a clear effect.",
+     "Here 31 of 100 rats were harmed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-additives-2",
+   "unit": "food-safety",
+   "topic": "food-additives",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An agency divides this level by 100 to protect people. What is the Acceptable Daily Intake in mg per kg?",
+   "stimulus": "food-additives-s1",
+   "why": {
+    "correct": "$\\frac{900}{100} = 9$ mg per kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      900,
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "mg per kg",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2000,
+        100
+       ]
+      },
+      "why": "Start from the highest dose without harm, not from the dose that did harm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-additives-3",
+   "unit": "food-safety",
+   "topic": "food-additives",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cup of pudding has 150 mg of the thickener. How many cups would bring a child of 20 kg to the Acceptable Daily Intake?",
+   "stimulus": "food-additives-s1",
+   "why": {
+    "correct": "$9 \\times 20 = 180$ mg. $\\frac{180}{150} = 1.2$ cups."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        9,
+        20
+       ]
+      },
+      150
+     ]
+    },
+    "prob": false,
+    "unit": "cups",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9,
+        150
+       ]
+      },
+      "why": "First multiply the limit per kg by the weight of the child."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          900,
+          20
+         ]
+        },
+        150
+       ]
+      },
+      "why": "That uses the level from the rats. Divide it by 100 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-additives-4",
+   "unit": "food-safety",
+   "topic": "food-additives",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A child of 20 kg eats two cups on one day. What does that mean?",
+   "stimulus": "food-additives-s1",
+   "options": [
+    "It is above a limit that is meant for each day of a lifetime",
+    "The child will have kidney damage",
+    "Nothing, since limits are for adults",
+    "The thickener causes cancer"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Small bodies reach limits per kg sooner. That is why agencies look at children separately.",
+    "options": [
+     "Right: one day is no emergency, but the use should be looked at.",
+     "The dose is 60 times lower than the level without harm in rats.",
+     "They are per kg, so they count for children as well.",
+     "The study did not find that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-additives-5",
+   "unit": "food-safety",
+   "topic": "food-additives",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "The next batch turns out with a layer of oil on top. Which ingredient was probably left out?",
+   "stimulus": "food-additives-s2",
+   "options": [
+    "Potassium sorbate",
+    "Lecithin",
+    "Beta-carotene",
+    "Rosemary extract"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Lecithin has one end that likes water and one that likes fat.",
+    "options": [
+     "Without it, mold would grow.",
+     "Right: it is the emulsifier.",
+     "Without it the color would be pale.",
+     "Without it the oil would turn rancid sooner."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-additives-6",
+   "unit": "food-safety",
+   "topic": "food-additives",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these ingredients count as preservatives? Select all that apply.",
+   "stimulus": "food-additives-s2",
+   "options": [
+    "Potassium sorbate",
+    "Xanthan gum",
+    "Lecithin",
+    "Rosemary extract"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "There are two kinds of preservatives: against germs, and against oxygen.",
+    "options": [
+     "Right: it holds back mold and yeast.",
+     "It is a stabilizer.",
+     "It is an emulsifier.",
+     "Right: it is an antioxidant that keeps the oil fresh."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-additives-7",
+   "unit": "food-safety",
+   "topic": "food-additives",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The student says: \"I can pronounce rosemary extract, so it is safer than potassium sorbate.\" What is the best reply?",
+   "stimulus": "food-additives-s2",
+   "options": [
+    "Right, since substances from plants are safe",
+    "Right, since long names are used for poisons",
+    "Wrong, since substances from a laboratory are safer",
+    "A name says nothing about safety"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sorbic acid was first found in the berries of a mountain ash.",
+    "options": [
+     "Some plant substances are strong poisons.",
+     "Vitamin B12 is called cyanocobalamin.",
+     "Origin does not decide it in either direction.",
+     "Right: the dose and the studies do."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-additives-8",
+   "unit": "food-safety",
+   "topic": "food-additives",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many points did the rating of the nine most sensitive children rise with the dyes?",
+   "stimulus": "food-additives-s3",
+   "why": {
+    "correct": "$18.2 - 13.0 = 5.2$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      18.2,
+      13.0
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        11.6,
+        10.9
+       ]
+      },
+      "why": "That is the difference for the whole class."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-additives-9",
+   "unit": "food-safety",
+   "topic": "food-additives",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which summary is fair?",
+   "stimulus": "food-additives-s3",
+   "options": [
+    "Dyes make children restless",
+    "Dyes have no effect on behavior",
+    "A small average effect can hide a larger one in some children",
+    "The trial shows nothing, since the teachers did not know which week was which"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Real trials point in this direction. The effects differ between children and between studies.",
+    "options": [
+     "For 51 of 60 nothing changed.",
+     "Nine children reacted.",
+     "Right: the average rose by 0.7, and by 5.2 in nine children.",
+     "Blinding makes a trial stronger."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-additives-10",
+   "unit": "food-safety",
+   "topic": "food-additives",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The nine were picked out after the results were known. Why does that call for caution?",
+   "stimulus": "food-additives-s3",
+   "options": [
+    "Nine is an odd number",
+    "Picking the highest changes will make any group look sensitive",
+    "The teachers may have liked them more",
+    "Sensitive children drink more"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A finding that comes from sorting the data after the fact is a question for the next study.",
+    "options": [
+     "That does not matter.",
+     "Right: test the same nine again in a new round.",
+     "They did not know the week.",
+     "The amount was fixed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-additives-11",
+   "unit": "food-safety",
+   "topic": "food-additives",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a food additive?",
+   "options": [
+    "A poison that gets into food by accident",
+    "A substance that is made in a laboratory",
+    "A substance added on purpose for a technical effect",
+    "A vitamin that the body needs each day"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Salt and sugar work as preservatives too, although the law treats them separately.",
+    "options": [
+     "That is a contaminant.",
+     "Many come from plants, algae or minerals.",
+     "Right: to preserve, thicken, mix, color or sweeten.",
+     "Vitamins can be added, but most additives are not nutrients."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-additives-12",
+   "unit": "food-safety",
+   "topic": "food-additives",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The FDA ordered FD&C Red No. 3 out of food. On what ground?",
+   "options": [
+    "The law forbids color additives that cause cancer in animals",
+    "Studies found cancer in people who ate it",
+    "The dye makes food spoil",
+    "The dye was too expensive for small companies to use in their products"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The Delaney Clause leaves no room for dose. In rats the dye acts through a hormone path that works differently in people.",
+    "options": [
+     "Right: male rats got thyroid tumors at high doses.",
+     "The FDA said that it knows of no such evidence.",
+     "It has no such effect.",
+     "Price is not a ground."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-additives-13",
+   "unit": "food-safety",
+   "topic": "food-additives",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does a GRAS substance differ from an approved food additive?",
+   "options": [
+    "It may be used without appearing on the label",
+    "It has been shown to be healthy",
+    "It is a natural substance, and additives are synthetic",
+    "It needs no approval by the FDA before use"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A company may decide this itself and does not have to tell the FDA. Critics call that a gap, and supporters point to the speed.",
+    "options": [
+     "It is listed like other ingredients.",
+     "Safe is not the same as healthy.",
+     "Both groups hold both kinds.",
+     "Right: experts must agree that the use is safe."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-additives-14",
+   "unit": "food-safety",
+   "topic": "food-additives",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rosa has asthma. After a glass of wine and dried apricots she wheezes. Which additive is a likely cause?",
+   "options": [
+    "Sulfites",
+    "Pectin",
+    "Citric acid",
+    "Guar gum, a thickener made from the seeds of a bean"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "US labels must name sulfites from 10 parts per million on. They are banned on raw produce in salad bars.",
+    "options": [
+     "Right: they keep dried fruit bright and wine fresh, and trigger asthma in some people.",
+     "It is a fiber from fruit.",
+     "It is found in each orange.",
+     "It is not used in wine."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-additives-15",
+   "unit": "food-safety",
+   "topic": "food-additives",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentence about cured meat.",
+   "why": {
+    "correct": "An additive can have a benefit and a cost. \"Uncured\" ham often holds nitrite from celery powder, with the same chemistry."
+   },
+   "specific": {
+    "frame": "Sodium nitrite in ham keeps ___ from growing and holds the pink color. In the stomach and in the hot pan it can form ___. Vitamin C in the recipe makes this ___.",
+    "slots": {
+     "a": {
+      "label": "Germ",
+      "options": [
+       "the bacterium of botulism",
+       "norovirus",
+       "the enzymes of the pig"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A virus does not grow in food.",
+       "2": "They are not alive."
+      }
+     },
+     "b": {
+      "label": "Product",
+      "options": [
+       "N-nitroso compounds",
+       "trans fats",
+       "sulfites"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These come from partly hardened oil.",
+       "2": "They are another additive."
+      }
+     },
+     "c": {
+      "label": "Effect",
+      "options": [
+       "happen less",
+       "happen faster",
+       "impossible"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Vitamin C blocks the reaction.",
+       "2": "It only gets less."
+      }
+     }
+    },
+    "model": "Nitrite stops the bacterium of botulism, can form N-nitroso compounds, and vitamin C makes these fewer."
+   }
+  },
+  {
+   "id": "ntr-food-additives-16",
+   "unit": "food-safety",
+   "topic": "food-additives",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "New data show that children are three times as sensitive to an additive as people thought. What would an agency most likely do?",
+   "options": [
+    "Raise the Acceptable Daily Intake",
+    "Divide by a larger number, so the limit falls",
+    "Leave the limit and add a line on the label for parents of small children",
+    "Change the no-effect level of the rats"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The factor of 100 is a habit, not a law of nature. It can be 300 or 1,000 if there are doubts.",
+    "options": [
+     "A higher limit would protect less.",
+     "Right: the margin has to cover the most sensitive group.",
+     "A label does not change how much is safe.",
+     "The old study stays what it was."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-additives-17",
+   "unit": "food-safety",
+   "topic": "food-additives",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A dye is limited to 30 mg in a kilogram of candy. How many milligrams may be in a bag of 85 g? Write the calculation.",
+   "why": {
+    "correct": "$\\frac{85}{1{,}000} = 0.085$ kg. $30 \\times 0.085 = 2.55$ mg."
+   },
+   "setup": {
+    "answer": "30 * 85 / 1000",
+    "mistakes": [
+     {
+      "expr": "30 * 85",
+      "why": "That treats grams as kilograms. Divide by 1,000."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         30,
+         85
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "unit": "mg",
+     "askUnit": false,
+     "tol": 0.02
+    }
+   }
+  }
+ ]
+}

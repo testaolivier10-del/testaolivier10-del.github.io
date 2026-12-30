@@ -2443,7 +2443,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "food additives explained"
   },
@@ -12491,6 +12495,87 @@
    "taughtIn": "food-preservation",
    "dependsOn": [
     "nova-classification"
+   ]
+  },
+  {
+   "id": "food-additive",
+   "term": "food additive (added on purpose)",
+   "aliases": [],
+   "taughtIn": "food-additives",
+   "dependsOn": []
+  },
+  {
+   "id": "preservative",
+   "term": "preservative",
+   "aliases": [
+    "preservatives"
+   ],
+   "taughtIn": "food-additives",
+   "dependsOn": [
+    "food-additive"
+   ]
+  },
+  {
+   "id": "emulsifier-additive",
+   "term": "emulsifier (food additive)",
+   "aliases": [],
+   "taughtIn": "food-additives",
+   "dependsOn": [
+    "food-additive"
+   ]
+  },
+  {
+   "id": "thickener-stabilizer",
+   "term": "stabilizer (food additive)",
+   "aliases": [],
+   "taughtIn": "food-additives",
+   "dependsOn": [
+    "food-additive"
+   ]
+  },
+  {
+   "id": "color-additive",
+   "term": "color additive",
+   "aliases": [
+    "color additives",
+    "synthetic dye",
+    "synthetic dyes"
+   ],
+   "taughtIn": "food-additives",
+   "dependsOn": [
+    "food-additive"
+   ]
+  },
+  {
+   "id": "gras",
+   "term": "GRAS (generally recognized as safe)",
+   "aliases": [
+    "GRAS",
+    "generally recognized as safe"
+   ],
+   "taughtIn": "food-additives",
+   "dependsOn": [
+    "food-additive"
+   ]
+  },
+  {
+   "id": "no-effect-level",
+   "term": "no-observed-adverse-effect level",
+   "aliases": [
+    "NOAEL"
+   ],
+   "taughtIn": "food-additives",
+   "dependsOn": [
+    "food-additive"
+   ]
+  },
+  {
+   "id": "delaney-clause",
+   "term": "Delaney Clause",
+   "aliases": [],
+   "taughtIn": "food-additives",
+   "dependsOn": [
+    "color-additive"
    ]
   }
  ],
