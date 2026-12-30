@@ -1,0 +1,690 @@
+{
+ "stimuli": {
+  "protein-synthesis-turnover-s1": {
+   "kind": "quantitative",
+   "title": "Three adults, one day",
+   "text": "The table shows how much protein the bodies of three adults build and break down in a day.",
+   "invented": true,
+   "table": {
+    "caption": "Protein built and broken down in a day (invented data for practice)",
+    "cols": [
+     "Adult",
+     "Built (g)",
+     "Broken down (g)"
+    ],
+    "rows": [
+     [
+      "Ivo, healthy, usual routine",
+      "290",
+      "290"
+     ],
+     [
+      "Noor, two months into strength training",
+      "318",
+      "309"
+     ],
+     [
+      "Pat, in bed with a severe infection",
+      "342",
+      "401"
+     ]
+    ]
+   }
+  },
+  "protein-synthesis-turnover-s2": {
+   "kind": "quantitative",
+   "title": "How long do blood proteins last?",
+   "text": "The half-life is the time after which half of the molecules present today have been replaced.",
+   "source": "Clinical reference values, rounded",
+   "table": {
+    "caption": "Half-life of three proteins made by the liver",
+    "cols": [
+     "Protein in the blood",
+     "Half-life (days)"
+    ],
+    "rows": [
+     [
+      "Transthyretin",
+      "2"
+     ],
+     [
+      "Transferrin",
+      "9"
+     ],
+     [
+      "Albumin",
+      "20"
+     ]
+    ]
+   }
+  },
+  "protein-synthesis-turnover-s3": {
+   "kind": "quantitative",
+   "title": "Where did the leucine go?",
+   "text": "Volunteers eat 30 g of milk protein in which the leucine is marked, so that it can be followed. Five hours later the marked leucine is found in four places.",
+   "invented": true,
+   "table": {
+    "caption": "Marked leucine after five hours (invented data for practice)",
+    "cols": [
+     "Place",
+     "Share of the marked leucine (%)"
+    ],
+    "rows": [
+     [
+      "Built into proteins of gut and liver",
+      "44"
+     ],
+     [
+      "Built into muscle protein",
+      "12"
+     ],
+     [
+      "Burned for energy",
+      "17"
+     ],
+     [
+      "Free in blood and cells, or still in the gut",
+      "27"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-protein-synthesis-turnover-1",
+   "unit": "protein",
+   "topic": "protein-synthesis-turnover",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a ribosome do?",
+   "options": [
+    "It stores amino acids until they are needed",
+    "It copies DNA into messenger RNA",
+    "It joins amino acids as the messenger RNA tells it",
+    "It cuts worn-out proteins into the amino acids that they are made of"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It reads the message and builds the chain.",
+    "options": [
+     "Free amino acids float in the cell and the blood. There is no storehouse.",
+     "That happens in the nucleus, before the ribosome gets to work.",
+     "Right: this step is called translation.",
+     "Other machines of the cell do that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-synthesis-turnover-2",
+   "unit": "protein",
+   "topic": "protein-synthesis-turnover",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many grams of body protein does Pat lose that day?",
+   "stimulus": "protein-synthesis-turnover-s1",
+   "why": {
+    "correct": "$401 - 342 = 59$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      401,
+      342
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        401,
+        290
+       ]
+      },
+      "why": "Compare the two numbers in the row for Pat, not with another person."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-synthesis-turnover-3",
+   "unit": "protein",
+   "topic": "protein-synthesis-turnover",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Pat builds more protein than Ivo and still loses protein. How is that possible?",
+   "stimulus": "protein-synthesis-turnover-s1",
+   "options": [
+    "Protein that is built while in bed does not count",
+    "Breakdown rose even more than building",
+    "Ivo builds nothing, since his weight is stable",
+    "The numbers are wrong, because a body does one of the two at a time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at the difference and not at one side.",
+    "options": [
+     "It counts as much as other protein.",
+     "Right: the balance depends on both. During infection, muscle gives amino acids for defense and repair.",
+     "He builds 290 g and breaks down as much.",
+     "Both go on at the same time."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-synthesis-turnover-4",
+   "unit": "protein",
+   "topic": "protein-synthesis-turnover",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "If Noor keeps up this difference for 30 days, how many grams of protein does the body gain?",
+   "stimulus": "protein-synthesis-turnover-s1",
+   "why": {
+    "correct": "$318 - 309 = 9$ g a day, and $9 \\times 30 = 270$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      30,
+      {
+       "fn": "sub",
+       "args": [
+        318,
+        309
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        318,
+        309
+       ]
+      },
+      "why": "That is one day. Multiply by 30."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        30,
+        318
+       ]
+      },
+      "why": "That is all the protein built. Take off what is broken down."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-synthesis-turnover-5",
+   "unit": "protein",
+   "topic": "protein-synthesis-turnover",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ivo's protein stays the same from day to day. Which statement is right?",
+   "stimulus": "protein-synthesis-turnover-s1",
+   "options": [
+    "His proteins are the same molecules as last year",
+    "He needs no protein from food, since nothing is lost",
+    "He neither builds nor breaks down protein",
+    "Old proteins are replaced at the rate at which they go"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A lake with a river in and a river out can keep the same level.",
+    "options": [
+     "Many are replaced within days or weeks.",
+     "Some amino acids are burned every day and have to be replaced.",
+     "He does 290 g of each.",
+     "Right: a steady amount can hide a lot of traffic."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-synthesis-turnover-6",
+   "unit": "protein",
+   "topic": "protein-synthesis-turnover",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of today's transthyretin molecules are left after 6 days?",
+   "stimulus": "protein-synthesis-turnover-s2",
+   "why": {
+    "correct": "Six days are 3 half-lives: $100 \\to 50 \\to 25 \\to 12.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          50
+         ]
+        }
+       ]
+      },
+      "why": "Each half-life takes half of what is left, not half of the start."
+     },
+     {
+      "value": 25,
+      "why": "That is after 4 days. Six days are three half-lives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-synthesis-turnover-7",
+   "unit": "protein",
+   "topic": "protein-synthesis-turnover",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that the liver makes less of all three from today on. Which one falls first?",
+   "stimulus": "protein-synthesis-turnover-s2",
+   "options": [
+    "Transthyretin",
+    "Albumin",
+    "Transferrin",
+    "The three at the same speed, because they come from one liver"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The shorter the half-life, the faster a change shows.",
+    "options": [
+     "Right: it is replaced so quickly that a lack of new molecules shows within days.",
+     "With 20 days, most of the old molecules are still there a week later.",
+     "It falls more slowly than transthyretin.",
+     "The same source does not mean the same half-life."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-synthesis-turnover-8",
+   "unit": "protein",
+   "topic": "protein-synthesis-turnover",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A nurse sees low transthyretin in a patient with pneumonia who has eaten well. What should one conclude?",
+   "stimulus": "protein-synthesis-turnover-s2",
+   "options": [
+    "The patient has eaten too little protein for months",
+    "The test is of no use in anyone",
+    "Infection lowers it too, so diet may not be the cause",
+    "The liver is slowed down by too much protein in the diet of the patient"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why current guidelines no longer use blood proteins alone to diagnose malnutrition.",
+    "options": [
+     "Two days of illness can do this.",
+     "It carries information, but on more than diet.",
+     "Right: during inflammation the liver shifts to other proteins.",
+     "A high intake does not lower it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-synthesis-turnover-9",
+   "unit": "protein",
+   "topic": "protein-synthesis-turnover",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "If all the protein of the meal went the same way, how many grams of it became muscle protein in this time?",
+   "stimulus": "protein-synthesis-turnover-s3",
+   "why": {
+    "correct": "$0.12 \\times 30 = 3.6$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.12,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the percent. Take 12% of 30 g."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          0.12,
+          0.44
+         ]
+        },
+        30
+       ]
+      },
+      "why": "That adds the proteins of gut and liver."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-synthesis-turnover-10",
+   "unit": "protein",
+   "topic": "protein-synthesis-turnover",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion fits the data?",
+   "stimulus": "protein-synthesis-turnover-s3",
+   "options": [
+    "Most of the protein in a meal becomes muscle within hours",
+    "The gut and the liver use much of it first",
+    "Milk protein is mostly burned",
+    "More than half of the marked leucine was lost in the stool within these five hours"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Protein builds muscle\" is true, but it is a small part of the story of one meal.",
+    "options": [
+     "It was 12%. Gut and liver took more than three times as much.",
+     "Right: they lie first on the path, and their proteins are replaced quickly.",
+     "17% was burned.",
+     "The table has no such row, and little protein is lost there."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-synthesis-turnover-11",
+   "unit": "protein",
+   "topic": "protein-synthesis-turnover",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same volunteers eat 30 g of the same protein after three days in which they ate far too little energy. What change would you expect?",
+   "stimulus": "protein-synthesis-turnover-s3",
+   "options": [
+    "A larger share is burned",
+    "A larger share becomes muscle protein",
+    "Nothing changes, since the protein is the same",
+    "The marked leucine is turned into glycogen"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Enough energy lets protein do its own work.",
+    "options": [
+     "Right: when energy is short, amino acids are used as fuel.",
+     "Building muscle takes energy, and that is what is missing.",
+     "The state of the body decides what happens to it.",
+     "Leucine cannot be turned into glucose, so it does not end up in glycogen."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-synthesis-turnover-12",
+   "unit": "protein",
+   "topic": "protein-synthesis-turnover",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "From instruction to chain",
+   "why": {
+    "correct": "Copy first, build second."
+   },
+   "specific": {
+    "frame": "A gene is copied into messenger ___. This copying is called ___. The ribosome then reads the message and adds one ___ after another.",
+    "slots": {
+     "a": {
+      "label": "The copy",
+      "options": [
+       "RNA",
+       "glycogen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glycogen is a store of glucose. It carries no message."
+      }
+     },
+     "b": {
+      "label": "The step",
+      "options": [
+       "transcription",
+       "digestion"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Digestion takes a protein apart."
+      }
+     },
+     "c": {
+      "label": "The unit",
+      "options": [
+       "amino acid",
+       "fatty acid"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fatty acids build fats, not proteins."
+      }
+     }
+    },
+    "model": "A gene is copied into messenger RNA. This copying is called transcription. The ribosome then reads the message and adds one amino acid after another."
+   }
+  },
+  {
+   "id": "ntr-protein-synthesis-turnover-13",
+   "unit": "protein",
+   "topic": "protein-synthesis-turnover",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The message uses three letters for each amino acid. How many letters are needed for a chain of 212 amino acids, without the signals for start and stop?",
+   "why": {
+    "correct": "$3 \\times 212 = 636$ letters."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      212
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        212,
+        3
+       ]
+      },
+      "why": "Each amino acid takes three letters, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-synthesis-turnover-14",
+   "unit": "protein",
+   "topic": "protein-synthesis-turnover",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cell is building a protein, and lysine runs out. All the other amino acids are there. What happens?",
+   "options": [
+    "The ribosome puts another amino acid in its place",
+    "The chain is finished with a gap",
+    "The cell makes lysine from glucose",
+    "Building stops until lysine comes in or is set free"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "All twenty have to be on hand at the same time.",
+    "options": [
+     "The message calls for lysine, and the cell does not swap at will.",
+     "A chain has no gaps. Each amino acid is bound to the one before it.",
+     "Lysine is essential, so the cell has no way to make it.",
+     "Right: often it comes from the breakdown of another protein."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-synthesis-turnover-15",
+   "unit": "protein",
+   "topic": "protein-synthesis-turnover",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these add amino acids to the amino acid pool? Select all that apply.",
+   "options": [
+    "Protein from food",
+    "Fatty acids from adipose tissue",
+    "Breakdown of the body's own protein",
+    "Glycogen from muscle"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Amino acids made in the cell add a third source.",
+    "options": [
+     "Right: digested protein enters the pool through the blood.",
+     "Not right: they carry no nitrogen.",
+     "Right: this is by far the largest source.",
+     "Not right: it gives glucose."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-synthesis-turnover-16",
+   "unit": "protein",
+   "topic": "protein-synthesis-turnover",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about the pool of free amino acids are right? Select all that apply.",
+   "options": [
+    "It can be filled up for weeks, as fat stores can",
+    "It holds more protein than the muscles",
+    "It is filled by food alone",
+    "What is not used for building is soon burned or turned into other fuel"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Muscle can give amino acids in need, but it is working tissue and not a reserve.",
+    "options": [
+     "Not right: there is no store of spare amino acids.",
+     "Not right: it is about 100 g, and muscles hold several kilograms.",
+     "Not right: body protein adds more than food does.",
+     "Right: that is why protein is needed day after day."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-synthesis-turnover-17",
+   "unit": "protein",
+   "topic": "protein-synthesis-turnover",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An invented adult builds 280 g of protein a day. For each gram, about 1 kcal is spent on the work of building. Resting energy use is 1,600 kcal a day. Write the setup for the percent of resting energy that goes into building protein. Then give the number.",
+   "why": {
+    "correct": "$\\frac{280}{1600} \\times 100 = 17.5\\%$."
+   },
+   "setup": {
+    "answer": "280 * 1 / 1600 * 100",
+    "mistakes": [
+     {
+      "expr": "280 * 4 / 1600 * 100",
+      "why": "4 kcal per gram is the energy in protein as food. The work of building costs about 1 kcal per gram here."
+     },
+     {
+      "expr": "1600 / 280 * 100",
+      "why": "The part goes on top: the energy for building."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       280,
+       1600
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.3
+    }
+   }
+  }
+ ]
+}

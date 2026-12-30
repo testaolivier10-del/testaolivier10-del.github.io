@@ -990,7 +990,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "protein synthesis and turnover explained"
   },
@@ -5951,6 +5955,90 @@
    "taughtIn": "protein-digestion",
    "dependsOn": [
     "nutrient-absorption"
+   ]
+  },
+  {
+   "id": "protein-synthesis",
+   "term": "protein synthesis",
+   "aliases": [],
+   "taughtIn": "protein-synthesis-turnover",
+   "dependsOn": [
+    "polypeptide",
+    "amino-acid"
+   ]
+  },
+  {
+   "id": "messenger-rna",
+   "term": "messenger RNA",
+   "aliases": [
+    "mRNA"
+   ],
+   "taughtIn": "protein-synthesis-turnover",
+   "dependsOn": [
+    "protein-synthesis"
+   ]
+  },
+  {
+   "id": "transcription",
+   "term": "transcription",
+   "aliases": [],
+   "taughtIn": "protein-synthesis-turnover",
+   "dependsOn": [
+    "messenger-rna"
+   ]
+  },
+  {
+   "id": "ribosome",
+   "term": "ribosome",
+   "aliases": [
+    "ribosomes"
+   ],
+   "taughtIn": "protein-synthesis-turnover",
+   "dependsOn": [
+    "messenger-rna"
+   ]
+  },
+  {
+   "id": "translation",
+   "term": "translation (building a protein)",
+   "aliases": [],
+   "taughtIn": "protein-synthesis-turnover",
+   "dependsOn": [
+    "ribosome"
+   ]
+  },
+  {
+   "id": "protein-breakdown",
+   "term": "protein breakdown",
+   "aliases": [
+    "breakdown of protein"
+   ],
+   "taughtIn": "protein-synthesis-turnover",
+   "dependsOn": [
+    "protein-synthesis"
+   ]
+  },
+  {
+   "id": "protein-turnover",
+   "term": "protein turnover",
+   "aliases": [
+    "turnover of protein"
+   ],
+   "taughtIn": "protein-synthesis-turnover",
+   "dependsOn": [
+    "protein-synthesis",
+    "protein-breakdown"
+   ]
+  },
+  {
+   "id": "amino-acid-pool",
+   "term": "amino acid pool",
+   "aliases": [
+    "amino acid pools"
+   ],
+   "taughtIn": "protein-synthesis-turnover",
+   "dependsOn": [
+    "protein-turnover"
    ]
   }
  ],
