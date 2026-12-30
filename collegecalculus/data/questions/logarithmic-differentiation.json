@@ -1,0 +1,775 @@
+{
+ "stimuli": {
+  "logarithmic-differentiation-s1": {
+   "kind": "visual",
+   "title": "A variable in two places",
+   "text": "The graph shows $y = x^x$ for $x \\gt 0$. It has one lowest point.",
+   "invented": true,
+   "figure": "logarithmic-differentiation-power-tower"
+  },
+  "logarithmic-differentiation-s2": {
+   "kind": "quantitative",
+   "title": "Tons per month",
+   "text": "A quarry moves stone with $n$ trucks. Each makes $r$ trips a month with a load of $w$ tons. The total is $M = nrw$ tons per month.",
+   "invented": true,
+   "table": {
+    "caption": "Tons per month (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value now",
+     "Rate of change"
+    ],
+    "rows": [
+     [
+      "trucks $n$",
+      "50",
+      "+1 per month"
+     ],
+     [
+      "trips $r$",
+      "20",
+      "−0.6 per month"
+     ],
+     [
+      "load $w$",
+      "12 tons",
+      "+0.6 ton per month"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-logarithmic-differentiation-1",
+   "unit": "more-derivatives",
+   "topic": "logarithmic-differentiation",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\frac{dy}{dx}$.",
+   "stimulus": "logarithmic-differentiation-s1",
+   "why": {
+    "correct": "$\\ln y = x\\ln x$, so $\\frac{1}{y}\\frac{dy}{dx} = \\ln x + x \\cdot \\frac{1}{x} = \\ln x + 1$. Multiply by $y = x^x$."
+   },
+   "expr": {
+    "answer": "x^x*(ln(x)+1)",
+    "lhs": "\\frac{dy}{dx} =",
+    "domain": [
+     0.2,
+     2.2
+    ],
+    "mistakes": [
+     {
+      "expr": "x*x^(x-1)",
+      "why": "The power rule needs a fixed exponent. Here the exponent moves too."
+     },
+     {
+      "expr": "x^x*ln(x)",
+      "why": "That treats the base as fixed. The base moves too."
+     },
+     {
+      "expr": "ln(x)+1",
+      "why": "That is $\\frac{1}{y}\\frac{dy}{dx}$. Multiply by $y$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-logarithmic-differentiation-2",
+   "unit": "more-derivatives",
+   "topic": "logarithmic-differentiation",
+   "type": "expr",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where is the lowest point? Give the exact $x$-coordinate.",
+   "stimulus": "logarithmic-differentiation-s1",
+   "why": {
+    "correct": "$x^x$ is positive, so the slope is 0 when $\\ln x + 1 = 0$. Then $\\ln x = -1$ and $x = e^{-1} \\approx 0.37$."
+   },
+   "expr": {
+    "answer": "1/e",
+    "lhs": "x =",
+    "mistakes": [
+     {
+      "expr": "e",
+      "why": "$\\ln x = -1$, so the exponent of $e$ is $-1$."
+     },
+     {
+      "expr": "1",
+      "why": "At $x = 1$ the slope is $1 \\cdot (0 + 1) = 1$."
+     },
+     {
+      "expr": "0",
+      "why": "The function is not defined at 0. Solve $\\ln x + 1 = 0$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-logarithmic-differentiation-3",
+   "unit": "more-derivatives",
+   "topic": "logarithmic-differentiation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How steep is the graph at $x = 2$? Give two decimals.",
+   "stimulus": "logarithmic-differentiation-s1",
+   "why": {
+    "correct": "$2^2(\\ln 2 + 1) \\approx 4 \\cdot 1.693 \\approx 6.77$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          2
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the height, or the power rule used where it does not apply."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4,
+        {
+         "fn": "ln",
+         "args": [
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That treats the base as fixed. Add 1 in the bracket."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-logarithmic-differentiation-4",
+   "unit": "more-derivatives",
+   "topic": "logarithmic-differentiation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Near the left end the heights come close to 1. What does the slope do as $x$ goes to 0 from the right?",
+   "stimulus": "logarithmic-differentiation-s1",
+   "options": [
+    "It goes to 0, since the height settles at 1",
+    "It falls without bound",
+    "It goes to 1, like the height",
+    "It climbs without bound"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "$x^x(\\ln x + 1)$ is close to $1 \\cdot (\\ln x + 1)$ there.",
+    "options": [
+     "A height can settle while the curve gets steeper and steeper.",
+     "Right: $x^x$ is near 1 and $\\ln x + 1$ goes to $-\\infty$.",
+     "The slope is the height times $\\ln x + 1$, and that factor is far from 1.",
+     "The curve drops as it leaves the left end, so the slope is negative."
+    ]
+   }
+  },
+  {
+   "id": "ccl-logarithmic-differentiation-5",
+   "unit": "more-derivatives",
+   "topic": "logarithmic-differentiation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the relative rate of change $\\frac{M'}{M}$ in percent per month.",
+   "stimulus": "logarithmic-differentiation-s2",
+   "why": {
+    "correct": "$\\frac{M'}{M} = \\frac{n'}{n} + \\frac{r'}{r} + \\frac{w'}{w}$, which is $2\\% - 3\\% + 5\\% = 4\\%$ per month."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            50
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            0.6,
+            12
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          0.6,
+          20
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "The number of trips is falling, so its 3 percent is subtracted."
+     },
+     {
+      "value": 1,
+      "why": "Each rate has to be divided by its own value before you add."
+     },
+     {
+      "value": 0.04,
+      "why": "That is the fraction. In percent it is 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-logarithmic-differentiation-6",
+   "unit": "more-derivatives",
+   "topic": "logarithmic-differentiation",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast is the total $M$ growing now, in tons per month for each month?",
+   "stimulus": "logarithmic-differentiation-s2",
+   "why": {
+    "correct": "$M = 50 \\cdot 20 \\cdot 12 = 12,000$, and $M' = 0.04 \\cdot 12,000 = 480$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12000,
+      0.04
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 12000,
+      "why": "That is $M$ itself. Take 4 percent of it."
+     },
+     {
+      "value": 48000,
+      "why": "Use 0.04, not 4, for 4 percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-logarithmic-differentiation-7",
+   "unit": "more-derivatives",
+   "topic": "logarithmic-differentiation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The quarry burns $F$ liters of fuel a month, and $F$ grows by 1.5% per month. What happens to the fuel per ton, $\\frac{F}{M}$?",
+   "stimulus": "logarithmic-differentiation-s2",
+   "options": [
+    "It grows by 1.5% per month",
+    "It falls by 2.5% per month",
+    "It grows by 5.5% per month",
+    "It falls by about 0.375% per month"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "$\\ln\\frac{F}{M} = \\ln F - \\ln M$. Differentiate, and the relative rates are subtracted.",
+    "options": [
+     "That is the fuel alone. The number of tons changes too.",
+     "Right: in a quotient the relative rates are subtracted, $1.5\\% - 4\\%$.",
+     "Percent rates add in a product. Here you divide.",
+     "You divided the two percents. They have to be subtracted."
+    ]
+   }
+  },
+  {
+   "id": "ccl-logarithmic-differentiation-8",
+   "unit": "more-derivatives",
+   "topic": "logarithmic-differentiation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose the trucks and the loads keep growing at these rates. How many trips per month would each truck have to lose, each month, to keep the total steady?",
+   "stimulus": "logarithmic-differentiation-s2",
+   "why": {
+    "correct": "The relative rates have to add up to 0: $2\\% + 5\\% + \\frac{r'}{r} = 0$. So $r$ has to fall by 7% of 20, which is 1.4 trips per month."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          50
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          0.6,
+          12
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That is the percent. Take 7 percent of 20 trips."
+     },
+     {
+      "value": 0.8,
+      "why": "That is how many more than now. The question asks for the total loss per month."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-logarithmic-differentiation-9",
+   "unit": "more-derivatives",
+   "topic": "logarithmic-differentiation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "For which function do you need logarithmic differentiation, or a rewriting with $e$?",
+   "options": [
+    "$x^7$",
+    "$7^x$",
+    "$x^7 \\cdot 7^x$",
+    "$(x + 7)^x$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Neither the power rule nor the rule for exponentials covers a variable in both places.",
+    "options": [
+     "The exponent is fixed. The power rule does it.",
+     "The base is fixed. The derivative is $7^x\\ln 7$.",
+     "The product rule and two known derivatives are enough.",
+     "Right: the variable is in the base and in the exponent."
+    ]
+   }
+  },
+  {
+   "id": "ccl-logarithmic-differentiation-10",
+   "unit": "more-derivatives",
+   "topic": "logarithmic-differentiation",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\frac{dy}{dx}$ for $y = (x^2 + 1)^x$.",
+   "why": {
+    "correct": "$\\ln y = x\\ln(x^2 + 1)$. Product rule: $\\frac{1}{y}\\frac{dy}{dx} = \\ln(x^2 + 1) + x \\cdot \\frac{2x}{x^2 + 1}$. Multiply by $y$."
+   },
+   "expr": {
+    "answer": "(x^2+1)^x*(ln(x^2+1)+2x^2/(x^2+1))",
+    "lhs": "\\frac{dy}{dx} =",
+    "domain": [
+     -1.5,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "ln(x^2+1)+2x^2/(x^2+1)",
+      "why": "That is $\\frac{1}{y}\\frac{dy}{dx}$. Multiply by $y$."
+     },
+     {
+      "expr": "x*(x^2+1)^(x-1)*2x",
+      "why": "That is the power rule. It does not see that the exponent moves."
+     },
+     {
+      "expr": "(x^2+1)^x*2x/(x^2+1)",
+      "why": "$x\\ln(x^2 + 1)$ is a product, so the product rule gives two terms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-logarithmic-differentiation-11",
+   "unit": "more-derivatives",
+   "topic": "logarithmic-differentiation",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find $\\frac{dy}{dx}$ for $y = (2 + \\sin x)^x$.",
+   "why": {
+    "correct": "$\\ln y = x\\ln(2 + \\sin x)$, so $\\frac{1}{y}\\frac{dy}{dx} = \\ln(2 + \\sin x) + \\frac{x\\cos x}{2 + \\sin x}$. Multiply by $y$."
+   },
+   "expr": {
+    "answer": "(2+sin(x))^x*(ln(2+sin(x))+x*cos(x)/(2+sin(x)))",
+    "lhs": "\\frac{dy}{dx} =",
+    "domain": [
+     -2,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "(2+sin(x))^x*ln(2+sin(x))",
+      "why": "That treats the base as a constant. Use the product rule on the right side."
+     },
+     {
+      "expr": "ln(2+sin(x))+x*cos(x)/(2+sin(x))",
+      "why": "Multiply by $y$ at the end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-logarithmic-differentiation-12",
+   "unit": "more-derivatives",
+   "topic": "logarithmic-differentiation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Let $y = \\frac{(x + 1)^2\\sqrt{x + 4}}{x^2 + 3}$. Find the slope at $x = 0$. Type a fraction or three decimals.",
+   "why": {
+    "correct": "$\\ln y = 2\\ln(x + 1) + \\frac{1}{2}\\ln(x + 4) - \\ln(x^2 + 3)$. At 0 the derivative of the right side is $2 + \\frac{1}{8} - 0 = \\frac{17}{8}$. With $y(0) = \\frac{2}{3}$ the slope is $\\frac{17}{12} \\approx 1.417$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        2,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        17,
+        8
+       ]
+      },
+      "why": "Multiply by $y(0)$ at the end."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        2
+       ]
+      },
+      "why": "$\\frac{1}{2}\\ln(x + 4)$ has the derivative $\\frac{1}{2(x + 4)}$, which is $\\frac{1}{8}$ at 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-logarithmic-differentiation-13",
+   "unit": "more-derivatives",
+   "topic": "logarithmic-differentiation",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $f(x) = e^{3x}(x^2 + 1)^4$. Find the logarithmic derivative $\\frac{f'(x)}{f(x)}$.",
+   "why": {
+    "correct": "$\\ln f(x) = 3x + 4\\ln(x^2 + 1)$. Its derivative is $3 + \\frac{8x}{x^2 + 1}$."
+   },
+   "expr": {
+    "answer": "3+8x/(x^2+1)",
+    "lhs": "\\frac{f'(x)}{f(x)} =",
+    "mistakes": [
+     {
+      "expr": "3+4/(x^2+1)",
+      "why": "The derivative of the inside, $2x$, is missing on top."
+     },
+     {
+      "expr": "3x+8x/(x^2+1)",
+      "why": "$\\ln e^{3x} = 3x$, and its derivative is 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-logarithmic-differentiation-14",
+   "unit": "more-derivatives",
+   "topic": "logarithmic-differentiation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$h(x) = f(x)^{g(x)}$ with $f(3) = 1$, $f'(3) = 4$, $g(3) = 5$ and $g'(3) = 7$. Find $h'(3)$.",
+   "why": {
+    "correct": "$\\frac{h'}{h} = g'\\ln f + g \\cdot \\frac{f'}{f}$. At 3: $7 \\cdot \\ln 1 + 5 \\cdot \\frac{4}{1} = 20$, and $h(3) = 1^5 = 1$. So $h'(3) = 20$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          7,
+          {
+           "fn": "ln",
+           "args": [
+            1
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            5,
+            4
+           ]
+          },
+          1
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 27,
+      "why": "$\\ln 1 = 0$, so the term $7\\ln 1$ drops out."
+     },
+     {
+      "value": 28,
+      "why": "You multiplied $f'$ and $g'$. Take the logarithm first and use the product rule."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-logarithmic-differentiation-15",
+   "unit": "more-derivatives",
+   "topic": "logarithmic-differentiation",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student adds two wrong answers for the derivative of $x^x$: the power rule gives $x \\cdot x^{x - 1}$ and the exponential rule gives $x^x\\ln x$. What is true? Select all that apply.",
+   "options": [
+    "The sum is wrong as well",
+    "Each answer keeps one of the two moving parts fixed",
+    "The sum is the right derivative",
+    "The two answers are equal"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Change the base a little, then the exponent a little, and the two effects add up.",
+    "options": [
+     "$x \\cdot x^{x - 1} = x^x$, so the sum is $x^x(1 + \\ln x)$, the right derivative.",
+     "Right: the first freezes the exponent, the second the base.",
+     "Right: each part adds its own effect, as in the product rule.",
+     "They agree where $\\ln x = 1$, and that is a single point."
+    ]
+   }
+  },
+  {
+   "id": "ccl-logarithmic-differentiation-16",
+   "unit": "more-derivatives",
+   "topic": "logarithmic-differentiation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$f(x) = (x - 5)^3(x + 2)^4$ is negative at $x = 1$, so $\\ln f(1)$ does not exist. Can you still use the method there?",
+   "options": [
+    "Yes, with $\\ln|f(x)|$",
+    "No, the product rule is needed there",
+    "Yes, but the sign of the result has to be switched",
+    "No, since $f$ has no derivative at $x = 1$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The derivative of $\\ln|x|$ is $\\frac{1}{x}$ for negative $x$ as well.",
+    "options": [
+     "Right: $\\ln|f|$ also has the derivative $\\frac{f'}{f}$, wherever $f$ is not 0.",
+     "The product rule works, but $\\ln|f|$ does too.",
+     "$\\ln|u|$ has the derivative $\\frac{u'}{u}$ on both sides of 0. No sign is switched.",
+     "A polynomial has a derivative at each point."
+    ]
+   }
+  },
+  {
+   "id": "ccl-logarithmic-differentiation-17",
+   "unit": "more-derivatives",
+   "topic": "logarithmic-differentiation",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "A pond has 250 frogs. Their number grows at a relative rate of 4% per month. How many frogs per month is that right now?",
+   "why": {
+    "correct": "$f' = 0.04 \\cdot 250 = 10$ frogs per month."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      250,
+      0.04
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1000,
+      "why": "Use 0.04 for 4 percent."
+     },
+     {
+      "value": 62.5,
+      "why": "Multiply the relative rate by the value. Do not divide by 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-logarithmic-differentiation-18",
+   "unit": "more-derivatives",
+   "topic": "logarithmic-differentiation",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Prove the power rule for any real exponent $n$, for $x \\gt 0$.",
+   "why": {
+    "correct": "Now the power rule is safe for exponents such as $\\sqrt{2}$ and $\\pi$ as well."
+   },
+   "specific": {
+    "frame": "Let $y = x^n$. Taking logarithms gives {a}. Differentiating both sides gives {b}. Multiplying by $y$ gives $\\frac{dy}{dx}$ = {c}.",
+    "slots": {
+     "a": {
+      "label": "Logarithms",
+      "options": [
+       "$\\ln y = n\\ln x$",
+       "$\\ln y = (\\ln x)^n$",
+       "$\\ln y = x\\ln n$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The exponent is on $x$, not on the logarithm, so it comes down as a factor.",
+       "2": "The base is $x$ and the exponent is $n$. You swapped them."
+      }
+     },
+     "b": {
+      "label": "Derivatives",
+      "options": [
+       "$\\frac{1}{y}\\frac{dy}{dx} = \\frac{n}{x}$",
+       "$\\frac{1}{y} = \\frac{n}{x}$",
+       "$\\frac{1}{y}\\frac{dy}{dx} = \\ln x + \\frac{n}{x}$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "$y$ depends on $x$, so the factor $\\frac{dy}{dx}$ is needed.",
+       "2": "$n$ is a constant, so there is no term from the product rule."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "$x^n \\cdot \\frac{n}{x} = nx^{n - 1}$",
+       "$\\frac{n}{x}$",
+       "$x^n \\cdot nx = nx^{n + 1}$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Multiply by $y = x^n$ to free the derivative.",
+       "2": "Dividing by $x$ lowers the exponent by 1."
+      }
+     }
+    },
+    "model": "$\\ln y = n\\ln x$ gives $\\frac{1}{y}\\frac{dy}{dx} = \\frac{n}{x}$, so $\\frac{dy}{dx} = x^n \\cdot \\frac{n}{x} = nx^{n - 1}$."
+   }
+  }
+ ]
+}
