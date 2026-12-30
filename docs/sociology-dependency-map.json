@@ -338,7 +338,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    3,
+    4
    ],
    "searchPhrase": "sociology and other social sciences explained"
   },
@@ -471,8 +472,8 @@
    "chapter": "sociology-research",
    "kind": "concept",
    "practices": [
-    1,
-    2
+    3,
+    4
    ],
    "searchPhrase": "surveys and sampling explained"
   },
@@ -2227,6 +2228,47 @@
    ]
   },
   {
+   "id": "social-science",
+   "term": "social science",
+   "aliases": [],
+   "taughtIn": "sociology-social-sciences",
+   "dependsOn": [
+    "sociology"
+   ]
+  },
+  {
+   "id": "empirical-evidence",
+   "term": "empirical evidence",
+   "aliases": [
+    "empirical"
+   ],
+   "taughtIn": "sociology-social-sciences",
+   "dependsOn": [
+    "sociology"
+   ]
+  },
+  {
+   "id": "common-sense",
+   "term": "common sense (sociology)",
+   "aliases": [],
+   "taughtIn": "sociology-social-sciences",
+   "dependsOn": [
+    "empirical-evidence"
+   ]
+  },
+  {
+   "id": "applied-sociology",
+   "term": "applied sociology",
+   "aliases": [
+    "applied sociologist"
+   ],
+   "taughtIn": "sociology-social-sciences",
+   "dependsOn": [
+    "sociology",
+    "empirical-evidence"
+   ]
+  },
+  {
    "id": "hypothesis",
    "term": "hypothesis",
    "aliases": [
@@ -2385,6 +2427,76 @@
    "dependsOn": [
     "correlation"
    ]
+  },
+  {
+   "id": "target-population",
+   "term": "target population",
+   "aliases": [],
+   "taughtIn": "surveys-sampling-soc",
+   "dependsOn": []
+  },
+  {
+   "id": "random-sample",
+   "term": "random sample",
+   "aliases": [
+    "probability sample",
+    "random sampling",
+    "simple random sample"
+   ],
+   "taughtIn": "surveys-sampling-soc",
+   "dependsOn": [
+    "target-population"
+   ]
+  },
+  {
+   "id": "stratified-sample",
+   "term": "stratified sample",
+   "aliases": [],
+   "taughtIn": "surveys-sampling-soc",
+   "dependsOn": [
+    "random-sample"
+   ]
+  },
+  {
+   "id": "convenience-sample",
+   "term": "convenience sample",
+   "aliases": [],
+   "taughtIn": "surveys-sampling-soc",
+   "dependsOn": [
+    "target-population"
+   ]
+  },
+  {
+   "id": "response-rate",
+   "term": "response rate",
+   "aliases": [],
+   "taughtIn": "surveys-sampling-soc",
+   "dependsOn": []
+  },
+  {
+   "id": "nonresponse-bias",
+   "term": "nonresponse bias",
+   "aliases": [],
+   "taughtIn": "surveys-sampling-soc",
+   "dependsOn": [
+    "response-rate"
+   ]
+  },
+  {
+   "id": "margin-of-error",
+   "term": "margin of error",
+   "aliases": [],
+   "taughtIn": "surveys-sampling-soc",
+   "dependsOn": [
+    "random-sample"
+   ]
+  },
+  {
+   "id": "social-desirability-bias",
+   "term": "social desirability bias",
+   "aliases": [],
+   "taughtIn": "surveys-sampling-soc",
+   "dependsOn": []
   }
  ],
  "circularDependencies": []
