@@ -1,0 +1,650 @@
+{
+ "stimuli": {
+  "gut-microbiome-s1": {
+   "kind": "quantitative",
+   "title": "A trial of donor microbes",
+   "text": "<i>Clostridioides difficile</i> is a bacterium that can cause severe diarrhea, often after antibiotics. It comes back in some patients again and again. In a Dutch trial, patients with repeated infection were assigned at random to one of three treatments.",
+   "source": "van Nood and others, New England Journal of Medicine, 2013",
+   "table": {
+    "caption": "Results of the trial",
+    "cols": [
+     "Treatment",
+     "Patients",
+     "Diarrhea resolved without return"
+    ],
+    "rows": [
+     [
+      "Donor microbes, one infusion",
+      "16",
+      "13"
+     ],
+     [
+      "Antibiotic (vancomycin)",
+      "13",
+      "4"
+     ],
+     [
+      "Antibiotic and bowel rinse",
+      "13",
+      "3"
+     ]
+    ]
+   }
+  },
+  "gut-microbiome-s2": {
+   "kind": "text",
+   "title": "Fiber or fermented foods?",
+   "text": "A summary of one trial.",
+   "source": "Summary in our own words of Wastyk and others, Cell, 2021",
+   "passage": "Thirty-six healthy adults were assigned at random to one of two diets for 17 weeks in total. Eighteen raised the amount of fiber they ate from plants. The other 18 ate more fermented foods, such as yogurt, kefir and kimchi. In the fermented food group, the number of different kinds of gut bacteria went up, and many markers of inflammation in the blood went down. In the fiber group, the variety of bacteria stayed about the same on average. Their bacteria carried more enzymes for cutting plant fibers, and the markers of inflammation changed in different ways in different people."
+  },
+  "gut-microbiome-s3": {
+   "kind": "quantitative",
+   "title": "Three fibers in test tubes",
+   "text": "Stool bacteria from one donor are kept without oxygen for 24 hours with the same weight of three fibers.",
+   "invented": true,
+   "table": {
+    "caption": "After 24 hours (invented data for practice)",
+    "cols": [
+     "Fiber",
+     "Short-chain fatty acids (mmol)",
+     "Gas (mL)",
+     "Fiber left (%)"
+    ],
+    "rows": [
+     [
+      "From oats",
+      "6.4",
+      "52",
+      "18"
+     ],
+     [
+      "From onions",
+      "7.0",
+      "81",
+      "6"
+     ],
+     [
+      "From wheat bran",
+      "2.1",
+      "17",
+      "71"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-gut-microbiome-1",
+   "unit": "digestion-absorption",
+   "topic": "gut-microbiome",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where do most gut bacteria live?",
+   "options": [
+    "In the stomach",
+    "In the esophagus",
+    "In the duodenum",
+    "In the colon"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The colon holds its contents for a day or more, and little oxygen gets in.",
+    "options": [
+     "Acid keeps the numbers there low.",
+     "Food passes in seconds, and few bacteria settle.",
+     "Bile, enzymes and fast flow keep the numbers low.",
+     "Right: slow flow and plenty of leftovers suit them."
+    ]
+   }
+  },
+  {
+   "id": "ntr-gut-microbiome-2",
+   "unit": "digestion-absorption",
+   "topic": "gut-microbiome",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the patients recovered after one infusion of donor microbes?",
+   "stimulus": "gut-microbiome-s1",
+   "why": {
+    "correct": "$\\frac{13}{16} \\times 100 = 81\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      13,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4,
+        13
+       ]
+      },
+      "why": "That is the group that got the antibiotic alone."
+     },
+     {
+      "value": 13,
+      "why": "That is the number of patients. Divide by the 16 in the group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-gut-microbiome-3",
+   "unit": "digestion-absorption",
+   "topic": "gut-microbiome",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times higher was the recovery rate with donor microbes than with the antibiotic alone?",
+   "stimulus": "gut-microbiome-s1",
+   "why": {
+    "correct": "$\\frac{13}{16} = 0.81$ and $\\frac{4}{13} = 0.31$. $\\frac{0.81}{0.31} = 2.6$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        13,
+        16
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        4,
+        13
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        13,
+        4
+       ]
+      },
+      "why": "The groups differ in size, so compare rates and not counts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-gut-microbiome-4",
+   "unit": "digestion-absorption",
+   "topic": "gut-microbiome",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why were patients assigned to the treatments at random?",
+   "stimulus": "gut-microbiome-s1",
+   "options": [
+    "So that each patient could pick the treatment they liked",
+    "So that the groups were alike at the start, apart from chance",
+    "So that the three groups had exactly the same size",
+    "So that the results apply to healthy people too"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If doctors chose, sicker patients might end up in one group.",
+    "options": [
+     "With random assignment nobody picks.",
+     "Right: then a difference at the end can be put down to the treatment.",
+     "They had 16, 13 and 13 patients.",
+     "Only patients with this infection took part."
+    ]
+   }
+  },
+  {
+   "id": "ntr-gut-microbiome-5",
+   "unit": "digestion-absorption",
+   "topic": "gut-microbiome",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conclusion fits this trial?",
+   "stimulus": "gut-microbiome-s1",
+   "options": [
+    "Donor microbes would help most people with a stomach ache",
+    "Antibiotics are of no use against this infection",
+    "For repeated infection with this bacterium, donor microbes worked better than the antibiotic",
+    "Healthy people should add donor microbes to their diet"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Keep the conclusion as narrow as the trial: these patients, this treatment, this comparison.",
+    "options": [
+     "The trial had one infection, not stomach aches.",
+     "Seven of the 26 patients without donor microbes recovered, and antibiotics are still a standard treatment.",
+     "Right: this names the patients, the treatment and the comparison.",
+     "No healthy people were studied, and the treatment has risks."
+    ]
+   }
+  },
+  {
+   "id": "ntr-gut-microbiome-6",
+   "unit": "digestion-absorption",
+   "topic": "gut-microbiome",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What did both groups have in common before the trial began?",
+   "stimulus": "gut-microbiome-s2",
+   "options": [
+    "They were healthy adults, assigned by chance",
+    "They already ate large amounts of fermented foods",
+    "They had high markers of inflammation",
+    "They had the same kinds of gut bacteria"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for what the design tells you before you look at the results.",
+    "options": [
+     "Right: that makes the two groups comparable.",
+     "The summary does not say this.",
+     "They were healthy, and the summary does not report high values.",
+     "People differ a great deal, which is part of the result."
+    ]
+   }
+  },
+  {
+   "id": "ntr-gut-microbiome-7",
+   "unit": "digestion-absorption",
+   "topic": "gut-microbiome",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A headline says: \"Fiber does nothing for your gut bacteria.\" What is wrong with it?",
+   "stimulus": "gut-microbiome-s2",
+   "options": [
+    "The fiber group was not assigned at random",
+    "The study was about people with bowel disease",
+    "The fiber group had more kinds of bacteria at the end",
+    "Their bacteria changed what they could do"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"No more kinds of bacteria\" is not the same as \"no change\".",
+    "options": [
+     "Both groups were.",
+     "The people were healthy.",
+     "On average the variety stayed about the same.",
+     "Right: they had more enzymes for cutting fiber."
+    ]
+   }
+  },
+  {
+   "id": "ntr-gut-microbiome-8",
+   "unit": "digestion-absorption",
+   "topic": "gut-microbiome",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which question does this trial leave open?",
+   "stimulus": "gut-microbiome-s2",
+   "options": [
+    "Whether the variety of bacteria can change within weeks",
+    "Whether people respond to fiber in different ways",
+    "Whether fermented foods prevent disease over many years",
+    "Whether the two diets had different effects"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A marker in the blood can hint at health. It is not the same as fewer people getting sick.",
+    "options": [
+     "It did in the fermented food group.",
+     "They did.",
+     "Right: the trial measured markers for weeks, not illness over years.",
+     "They did."
+    ]
+   }
+  },
+  {
+   "id": "ntr-gut-microbiome-9",
+   "unit": "digestion-absorption",
+   "topic": "gut-microbiome",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which fiber did the bacteria ferment least?",
+   "stimulus": "gut-microbiome-s3",
+   "options": [
+    "The fiber from oats",
+    "The fiber from wheat bran",
+    "The fiber from onions",
+    "It was equal for the three"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fiber that bacteria leave alone still has a use: it adds bulk to stool.",
+    "options": [
+     "82% of it was used.",
+     "Right: 71% is still there, and it gave the least gas.",
+     "Only 6% is left.",
+     "The amounts left are 18%, 6% and 71%."
+    ]
+   }
+  },
+  {
+   "id": "ntr-gut-microbiome-10",
+   "unit": "digestion-absorption",
+   "topic": "gut-microbiome",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many mL of gas came with each mmol of short-chain fatty acids from the onion fiber?",
+   "stimulus": "gut-microbiome-s3",
+   "why": {
+    "correct": "$\\frac{81}{7.0} = 11.6$ mL for each mmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      81,
+      7.0
+     ]
+    },
+    "prob": false,
+    "unit": "mL/mmol",
+    "askUnit": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        52,
+        6.4
+       ]
+      },
+      "why": "That is the row for oats."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7.0,
+        81
+       ]
+      },
+      "why": "Upside down: divide the gas by the fatty acids."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-gut-microbiome-11",
+   "unit": "digestion-absorption",
+   "topic": "gut-microbiome",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone goes from little fiber to a large bowl of onions and beans in one day. What would you expect from this table?",
+   "stimulus": "gut-microbiome-s3",
+   "options": [
+    "More gas for a while, as bacteria ferment the fiber",
+    "Less gas, because fiber absorbs it",
+    "No change, because human enzymes cut the fiber",
+    "Constipation, because bacteria leave onion fiber alone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The gas is a sign of bacteria at work, not of harm. It can still be unpleasant.",
+    "options": [
+     "Right: this is why it helps to raise fiber step by step.",
+     "Fiber is what the gas is made from.",
+     "Human enzymes cannot cut it. Bacteria do.",
+     "Onion fiber is almost fully fermented."
+    ]
+   }
+  },
+  {
+   "id": "ntr-gut-microbiome-12",
+   "unit": "digestion-absorption",
+   "topic": "gut-microbiome",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A 2016 estimate for a 70 kg man is 38 trillion bacteria and 30 trillion human cells. How many bacteria is that for each human cell?",
+   "why": {
+    "correct": "$\\frac{38}{30} = 1.3$. The old claim of \"ten to one\" was a rough guess from the 1970s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      38,
+      30
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the old claim, not the result of this estimate."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30,
+        38
+       ]
+      },
+      "why": "That is human cells for each bacterium. Turn it around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-gut-microbiome-13",
+   "unit": "digestion-absorption",
+   "topic": "gut-microbiome",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Gut bacteria turn fiber into short-chain fatty acids that give the body about 2 kcal for each gram of fiber. How many kcal come from 26 g of fiber? ",
+   "why": {
+    "correct": "$26 \\times 2 = 52$ kcal. Digestible starch would give twice as much."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      26,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        26,
+        4
+       ]
+      },
+      "why": "4 kcal per gram is for starch and sugar that people digest themselves."
+     },
+     {
+      "value": 0,
+      "why": "People cannot digest fiber, but their bacteria can, and part of the energy is passed on."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-gut-microbiome-14",
+   "unit": "digestion-absorption",
+   "topic": "gut-microbiome",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Tell two words apart.",
+   "why": {
+    "correct": "Prebiotic feeds. Probiotic adds."
+   },
+   "specific": {
+    "frame": "A ___ is a food part that feeds helpful bacteria, such as some fibers. A ___ is made of live microbes. Yogurt with live cultures brings ___.",
+    "slots": {
+     "a": {
+      "label": "Food for bacteria",
+      "options": [
+       "prebiotic",
+       "probiotic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "\"Pro\" goes with the live microbes."
+      }
+     },
+     "b": {
+      "label": "Live",
+      "options": [
+       "probiotic",
+       "prebiotic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "\"Pre\" goes with what comes before: the food for the microbes."
+      }
+     },
+     "c": {
+      "label": "In yogurt",
+      "options": [
+       "live microbes",
+       "fiber"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Plain yogurt has no fiber."
+      }
+     }
+    },
+    "model": "A prebiotic is a food part that feeds helpful bacteria, such as some fibers. A probiotic is made of live microbes. Yogurt with live cultures brings live microbes."
+   }
+  },
+  {
+   "id": "ntr-gut-microbiome-15",
+   "unit": "digestion-absorption",
+   "topic": "gut-microbiome",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does butyrate do in the colon?",
+   "options": [
+    "It cuts starch that the small intestine missed",
+    "It is the main fuel of the lining cells",
+    "It kills the bacteria that made it",
+    "It turns water into stool"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Butyrate is a short-chain fatty acid. Bacteria make it from fiber, and the lining burns it.",
+    "options": [
+     "It is not an enzyme.",
+     "Right: the lining gets much of its energy from what bacteria make.",
+     "They release it as a waste product and go on living.",
+     "The colon takes back water. Butyrate does not change it into something else."
+    ]
+   }
+  },
+  {
+   "id": "ntr-gut-microbiome-16",
+   "unit": "digestion-absorption",
+   "topic": "gut-microbiome",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do gut bacteria do for the body? Select all that apply.",
+   "options": [
+    "Make some vitamin K",
+    "Digest most of the protein you eat",
+    "Compete with germs for food and space",
+    "Make the acid of the stomach"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Fuel for the lining, some vitamins, and a crowd that is hard for germs to join.",
+    "options": [
+     "Right: how much of it people absorb is not certain.",
+     "Not right: your own enzymes do that in the small intestine.",
+     "Right: a crowded gut leaves less room for germs.",
+     "Not right: cells in the stomach wall do that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-gut-microbiome-17",
+   "unit": "digestion-absorption",
+   "topic": "gut-microbiome",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Which statements about probiotic products are supported? Select all that apply.",
+   "options": [
+    "They work the same whatever strain they contain",
+    "In the US, those sold as supplements need FDA approval first",
+    "They are as safe for a premature baby as for a healthy adult",
+    "Evidence is better for some conditions than for others"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Ask which strain, for which condition, and in which people.",
+    "options": [
+     "Not right: effects are tied to certain strains and conditions.",
+     "Not right: supplements do not need approval before they are sold.",
+     "Not right: severe infections have been reported in premature babies and in very ill people.",
+     "Right: for example, there is some for diarrhea caused by antibiotics."
+    ]
+   }
+  }
+ ]
+}
