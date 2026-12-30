@@ -1,0 +1,594 @@
+{
+ "stimuli": {
+  "work-motivation-leadership-s1": {
+   "kind": "quantitative",
+   "title": "Two days at home",
+   "text": "A travel company in Shanghai let chance decide, by date of birth, which of 1,612 graduate employees could work from home on Wednesdays and Fridays for six months. The others came in five days a week.",
+   "source": "Bloom, Han and Liang, Nature, 2024",
+   "table": {
+    "caption": "Results of the experiment, 2021 to 2022",
+    "cols": [
+     "Measure",
+     "Office five days",
+     "Two days at home"
+    ],
+    "rows": [
+     [
+      "Quit during the study",
+      "7.2%",
+      "4.8%"
+     ],
+     [
+      "Work satisfaction (0 to 10)",
+      "7.84",
+      "8.19"
+     ],
+     [
+      "Performance reviews and promotions over two years",
+      "no reliable difference",
+      "no reliable difference"
+     ]
+    ]
+   }
+  },
+  "work-motivation-leadership-s2": {
+   "kind": "quantitative",
+   "title": "How many trees?",
+   "text": "Three crews plant trees in a burned forest. Each worker gets one kind of goal in the morning.",
+   "invented": true,
+   "table": {
+    "caption": "Averages per worker (invented data for practice)",
+    "cols": [
+     "Goal",
+     "Trees planted a day",
+     "Trees alive after a year"
+    ],
+    "rows": [
+     [
+      "\"Do your best\"",
+      "410",
+      "88%"
+     ],
+     [
+      "\"Plant 500\"",
+      "490",
+      "86%"
+     ],
+     [
+      "\"Plant 900\"",
+      "430",
+      "61%"
+     ]
+    ]
+   }
+  },
+  "work-motivation-leadership-s3": {
+   "kind": "text",
+   "title": "Two head nurses",
+   "text": "",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Ward 3.</b> Ms. Brandt posts the shifts four weeks ahead. Each rule is written down. Who takes an extra shift gets a day off, as agreed. Mistakes are pointed out at once and without anger. \"You know where you stand with her,\" says a nurse.</p><p><b>Ward 5.</b> Mr. Diallo tells new nurses about the day when he was a patient here himself. \"Nobody should feel like a number on this ward,\" he says, and he sits with patients when it is quiet. He asks each nurse once a month what he or she would like to learn. But shifts are often posted late.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-work-motivation-leadership-1",
+   "unit": "stress-health",
+   "topic": "work-motivation-leadership",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent was the share who quit lower in the group with two days at home?",
+   "stimulus": "work-motivation-leadership-s1",
+   "why": {
+    "correct": "$(7.2 - 4.8)/7.2 = 0.33$, about one third lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        7.2,
+        4.8
+       ]
+      },
+      7.2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 2.4,
+      "why": "That is the gap in percentage points. Divide it by the rate of the office group."
+     },
+     {
+      "value": 50,
+      "why": "You divided by 4.8. The comparison starts from the office group, 7.2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-work-motivation-leadership-2",
+   "unit": "stress-health",
+   "topic": "work-motivation-leadership",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Before the study, managers expected people at home to get less done. What do the results say?",
+   "stimulus": "work-motivation-leadership-s1",
+   "options": [
+    "The managers were right",
+    "No loss was found, in this firm and with this plan",
+    "Working at home doubles what people get done",
+    "Offices are no longer needed by any kind of company"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "State a finding with its limits: who, where, how long.",
+    "options": [
+     "Their expectation was not borne out, and afterward they changed their minds.",
+     "Right: the result is about two days a week, office jobs and one company.",
+     "Performance did not differ in either direction.",
+     "The study says nothing about full-time work at home or about other kinds of work."
+    ]
+   }
+  },
+  {
+   "id": "ips-work-motivation-leadership-3",
+   "unit": "stress-health",
+   "topic": "work-motivation-leadership",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did the firm go by date of birth and not let people choose?",
+   "stimulus": "work-motivation-leadership-s1",
+   "options": [
+    "It is the cheapest way to plan the use of rooms",
+    "People born on certain days work better",
+    "People who want to stay home may differ in other ways",
+    "It kept the workers from knowing their own group"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With free choice, a lower rate of quitting could come from the kind of people who chose.",
+    "options": [
+     "Perhaps, but it would not help to find a cause.",
+     "They do not. This is why the rule works like a coin toss.",
+     "Right: they may have longer trips or small children. Chance spreads such differences evenly.",
+     "They knew very well where they worked on Wednesday."
+    ]
+   }
+  },
+  {
+   "id": "ips-work-motivation-leadership-4",
+   "unit": "stress-health",
+   "topic": "work-motivation-leadership",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The firm said that the plan saved money. Which result makes this plausible?",
+   "stimulus": "work-motivation-leadership-s1",
+   "options": [
+    "The study lasted six months",
+    "Satisfaction rose by 0.35 points",
+    "Fewer people quit",
+    "Performance stayed the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Satisfaction pays off mainly in this way: people who like their job stay and are absent less.",
+    "options": [
+     "The length of a study does not save money.",
+     "Pleasant, but a mood is not a saving by itself.",
+     "Right: finding and training a new person costs a lot.",
+     "This shows that the plan did no harm. The gain comes from elsewhere."
+    ]
+   }
+  },
+  {
+   "id": "ips-work-motivation-leadership-5",
+   "unit": "stress-health",
+   "topic": "work-motivation-leadership",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which goal fits the goal-setting theory of Edwin Locke and Gary Latham?",
+   "stimulus": "work-motivation-leadership-s2",
+   "options": [
+    "\"Plant 900\"",
+    "\"Do your best\"",
+    "Each of the three, since a goal is a goal",
+    "\"Plant 500\""
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The theory rests on hundreds of studies, from lumberjacks to scientists.",
+    "options": [
+     "It is specific but out of reach, so people give up or cheat.",
+     "It is kind and vague. Nobody knows when it has been met.",
+     "The results differ, and so does what the goals ask for.",
+     "Right: it is specific, hard and within reach."
+    ]
+   }
+  },
+  {
+   "id": "ips-work-motivation-leadership-6",
+   "unit": "stress-health",
+   "topic": "work-motivation-leadership",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "How many trees a day are alive after a year for a worker with the goal \"Plant 900\"?",
+   "stimulus": "work-motivation-leadership-s2",
+   "why": {
+    "correct": "$0.61 \\times 430 = 262$ trees. With \"Plant 500\" it is $0.86 \\times 490 = 421$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      430,
+      0.61
+     ]
+    },
+    "prob": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 430,
+      "why": "That is the number planted. Only 61 percent of them live."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        900,
+        0.61
+       ]
+      },
+      "why": "They were told to plant 900 and planted 430."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-work-motivation-leadership-7",
+   "unit": "stress-health",
+   "topic": "work-motivation-leadership",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last column warn about?",
+   "stimulus": "work-motivation-leadership-s2",
+   "options": [
+    "Trees grow badly near other trees",
+    "People may reach a number by neglecting what is not counted",
+    "Hard goals make workers lazy",
+    "Vague goals lead to dead trees"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Banks and schools have learned this the hard way. Count quality as well.",
+    "options": [
+     "All crews worked in the same forest.",
+     "Right: with 900 in mind, holes get shallow.",
+     "They hurried rather than rested.",
+     "\"Do your best\" had the highest share alive."
+    ]
+   }
+  },
+  {
+   "id": "ips-work-motivation-leadership-8",
+   "unit": "stress-health",
+   "topic": "work-motivation-leadership",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which style does Ms. Brandt show?",
+   "stimulus": "work-motivation-leadership-s3",
+   "options": [
+    "Leading by fear",
+    "No leadership, since she leaves the staff alone",
+    "Transactional leadership",
+    "Transformational leadership"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Transaction\" means exchange: this for that.",
+    "options": [
+     "She corrects without anger, and the staff trust her.",
+     "She is present and sets the rules.",
+     "Right: clear tasks, agreed rewards, prompt correction.",
+     "That would add a vision and personal growth."
+    ]
+   }
+  },
+  {
+   "id": "ips-work-motivation-leadership-9",
+   "unit": "stress-health",
+   "topic": "work-motivation-leadership",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which act of Mr. Diallo is the clearest sign of transformational leadership?",
+   "stimulus": "work-motivation-leadership-s3",
+   "options": [
+    "He has been given the title of head nurse",
+    "He posts the shifts late",
+    "He was once a patient at the same hospital as his nurses",
+    "He links the work to a purpose and lives it himself"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "His monthly question about learning is a second sign: attention to each person.",
+    "options": [
+     "A title gives power. It does not tell us how it is used.",
+     "That is a weakness and not a style.",
+     "The fact itself is not leading. What he makes of it is.",
+     "Right: a vision and an example."
+    ]
+   }
+  },
+  {
+   "id": "ips-work-motivation-leadership-10",
+   "unit": "stress-health",
+   "topic": "work-motivation-leadership",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would research advise the hospital?",
+   "stimulus": "work-motivation-leadership-s3",
+   "options": [
+    "Send Mr. Diallo away, since rules are what counts",
+    "Send Ms. Brandt away, since vision is what counts",
+    "Combine the two, since they serve different needs",
+    "Leave each ward without a leader for a year"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Transformational leadership is linked with satisfied and committed teams. Most of these studies are correlational, so good teams may also make leaders look good.",
+    "options": [
+     "His nurses may stay because of him.",
+     "Her ward runs. Clear rules and fair exchange have good effects too.",
+     "Right: people need to know when they work and why it matters. Good leaders often do both.",
+     "Being left alone is the style with the poorest results."
+    ]
+   }
+  },
+  {
+   "id": "ips-work-motivation-leadership-11",
+   "unit": "stress-health",
+   "topic": "work-motivation-leadership",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sort three facts about a teacher’s job with the job demands-resources model.",
+   "why": {
+    "correct": "The model gives two places to act: fewer demands or more resources."
+   },
+   "specific": {
+    "frame": "Classes of 34 are {a}. A colleague who shares his lesson plans is {b}. After two years of much of the first and little of the second, the likely result is {c}.",
+    "slots": {
+     "a": {
+      "label": "Classes of 34",
+      "options": [
+       "a demand",
+       "a resource",
+       "a goal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A large class takes energy. It does not give any.",
+       "2": "Nobody aims at large classes."
+      }
+     },
+     "b": {
+      "label": "Shared plans",
+      "options": [
+       "a resource",
+       "a demand",
+       "a sign of burnout"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The help lowers the work.",
+       "2": "It protects against it."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "burnout",
+       "flow",
+       "higher commitment"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Flow needs a balance between challenge and skill.",
+       "2": "People tend to leave such jobs."
+      }
+     }
+    },
+    "model": "Large classes are a demand, shared plans are a resource, and too much of the first with too little of the second leads to burnout."
+   }
+  },
+  {
+   "id": "ips-work-motivation-leadership-12",
+   "unit": "stress-health",
+   "topic": "work-motivation-leadership",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Happy workers are productive workers.\" What does research say?",
+   "options": [
+    "There is no link between the two",
+    "The link is close to perfect",
+    "There is a link of modest size",
+    "Happy workers are lazier than other workers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It may also run the other way: doing well feels good.",
+    "options": [
+     "There is one, but it is weaker than the saying suggests.",
+     "Then you could read performance off a smile.",
+     "Right: a large review from 2001 found a correlation of about .30.",
+     "The link is positive."
+    ]
+   }
+  },
+  {
+   "id": "ips-work-motivation-leadership-13",
+   "unit": "stress-health",
+   "topic": "work-motivation-leadership",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which signs belong to burnout as the World Health Organization describes it? Select all that apply.",
+   "options": [
+    "Exhaustion that sleep does not cure",
+    "Low mood that has nothing to do with work",
+    "One bad week before a deadline",
+    "Distance or cynicism toward the job"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The third sign is the sense of getting little done. The WHO lists burnout as something that happens at work and not as a disease.",
+    "options": [
+     "Right: the first of three signs.",
+     "The WHO uses the word for work. A mood like this can be depression and should be looked at as such.",
+     "Burnout follows lasting stress.",
+     "Right: \"I do not care about these people any more.\""
+    ]
+   }
+  },
+  {
+   "id": "ips-work-motivation-leadership-14",
+   "unit": "stress-health",
+   "topic": "work-motivation-leadership",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is a sign of organizational culture and not of a written rule? Select all that apply.",
+   "options": [
+    "Nobody leaves before the boss does, although nobody has ever said so",
+    "The law asks for a break after six hours",
+    "The contract asks for 38 hours a week",
+    "The handbook asks staff to wear a badge"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "If you want to know a culture, ask a new person what surprised them.",
+    "options": [
+     "Right: an unwritten rule that new people pick up by watching.",
+     "This comes from outside.",
+     "This is written down.",
+     "This is in the handbook."
+    ]
+   }
+  },
+  {
+   "id": "ips-work-motivation-leadership-15",
+   "unit": "stress-health",
+   "topic": "work-motivation-leadership",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Olga stays at a firm that she no longer likes, because her pension would shrink if she left. Pavel stays because he loves the firm. Both have been there for ten years. What differs?",
+   "options": [
+    "Their goals for the year",
+    "The strength of their job satisfaction, which has to be the same after ten years",
+    "The kind of commitment",
+    "Their personality"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "He is more likely to do more than he has to. The same behavior, staying, can have different roots.",
+    "options": [
+     "No goals are mentioned.",
+     "Years on the job do not make people equally satisfied.",
+     "Right: hers rests on the cost of leaving, his on affection.",
+     "Nothing in the case tells us about it."
+    ]
+   }
+  },
+  {
+   "id": "ips-work-motivation-leadership-16",
+   "unit": "stress-health",
+   "topic": "work-motivation-leadership",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A new surgeon is still learning a difficult operation. Which goal fits best at this stage?",
+   "options": [
+    "\"Do your best\"",
+    "\"Be the fastest on the team by the end of the month\"",
+    "\"Find two ways to steady the view\"",
+    "\"Make no mistakes from today on\""
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Goals of number and speed fit tasks that a person has already mastered.",
+    "options": [
+     "It is kind, but it does not tell the surgeon what to work on.",
+     "Chasing speed takes attention away from learning, and here it is dangerous.",
+     "Right: while a complex skill is being learned, a goal about learning works better than a number.",
+     "It is out of reach for a beginner, and it may lead people to hide mistakes."
+    ]
+   }
+  },
+  {
+   "id": "ips-work-motivation-leadership-17",
+   "unit": "stress-health",
+   "topic": "work-motivation-leadership",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In 60 teams, members rate their leader’s vision and their own satisfaction in the same questionnaire. The two go together. Which problem is the most serious?",
+   "options": [
+    "Vision is not worth measuring",
+    "Sixty teams are too few to work out a correlation",
+    "One rosy mood may raise both ratings",
+    "Satisfaction has no link with leading"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Better: let one half of the team rate the leader and the other half their satisfaction, or train some leaders chosen by chance.",
+    "options": [
+     "It can be measured, for example by asking other observers.",
+     "Sixty is enough for a correlation, if not for a very exact one.",
+     "Right: the same person fills in both on the same day, so mood or liking can create the link.",
+     "This is the question and not an objection."
+    ]
+   }
+  }
+ ]
+}
