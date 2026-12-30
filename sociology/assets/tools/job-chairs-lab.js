@@ -122,7 +122,7 @@
       return { el: e, paint: function(){ o.textContent = get(); b[0].disabled = get() <= lo; b[1].disabled = get() >= hi(); } };
     }
     var sT = stepper('is-tr', 'People with a certificate', 'People', 0, function(){ return N; }, function(){ return S.st.tr.length; }, function(d){ train(d > 0 ? nextUp() : S.st.tr.length ? lastIn() : -1); });
-    var sC = stepper('is-ce', 'Jobs that need one', 'Jobs', 0, function(){ return Math.min(X.CMAX, S.st.J); }, function(){ return Math.min(S.st.c, S.st.J); }, function(d){ var a = snap(); S.st.c = clamp(Math.min(S.st.c, S.st.J) + d, 0, X.CMAX); own(); change('cert', a); });
+    var sC = stepper('is-ce', 'Jobs that need one', 'Jobs', 0, function(){ return Math.min(X.CMAX, S.st.J); }, function(){ return Math.min(S.st.c, S.st.J); }, function(d){ var a = snap(); S.st.c = clamp(Math.min(S.st.c, S.st.J) + d, 0, X.CMAX); own(); change(d > 0 ? 'cert' : 'uncert', a); });
     var kJ = K.drag(layer, { key: 'sgy-jc-jobs', label: 'Jobs open', min: X.LO, max: X.HI, step: 1, value: 14, track: [0, 0, 1, 0], chip: false, valuetext: function(v){ return v + ' jobs'; }, onInput: function(v){ clearTimeout(timer); S.st.J = v; own(); tour.did('jobs'); change('jobs'); } });
     kJ.el.classList.add('is-jobs');
     var trainOrder = []; function nextUp(){ var l = X.place(S.st.J, S.st.c, S.st.tr).left.filter(function(p){ return S.st.tr.indexOf(p) < 0; }); if(l.length) return l[0]; for(var i = N - 1; i >= 0; i--) if(S.st.tr.indexOf(i) < 0) return i; return -1; }
@@ -277,7 +277,7 @@
       var st = S.st, h = hall(), q = S.q, t = N + ' people look for work. ' + X.pl(st.J, 'job') + ' open, ' + h.c + ' of them for people with a certificate. ' + X.pl(h.T, 'person has', 'people have') + ' one.';
       if(q && q.p.type === 'case'){ var b = q.p.board; cv.setAttribute('aria-label', 'Boards on a street. ' + (b.y1 ? b.y1 + ': ' + b.a1 + ' of ' + b.n1 + ' ' + b.who + ' ' + b.what + '. ' : '') + b.y2 + ': ' + b.a2 + ' of ' + b.n2 + ' ' + b.who + ' ' + b.what + '.'); return; }
       if(!(q && q.p.wait && !q.done)) t += ' ' + X.pl(h.filled, 'job is', 'jobs are') + ' filled, ' + h.empty + ' empty, and ' + X.pl(h.left, 'person is', 'people are') + ' left out.'; cv.setAttribute('aria-label', 'An arcade of work places and a bench outside. ' + t); if(q) return;
-      cause.set(X.chain(h, window.innerWidth < 600)); if(a && /train|cert/.test(what)){ var l = X.place(st.J, st.c, st.tr).left, m = X.after(a.h, h, !X.same(a.left, l), what); cause.take(m); say(m); } else say(t); refLater();
+      var m = a && /train|cert/.test(what) ? X.after(a.h, h, !X.same(a.left, X.place(st.J, st.c, st.tr).left), what) : X.line(h); cause.say(m); say(X.plain(m)); refLater();
     }
     function narrow(){ return window.innerWidth < 1000; }
     function seeTop(){ if(!narrow()) return; requestAnimationFrame(function(){ var d = scene.getBoundingClientRect().top - 64; if(d < 0) window.scrollBy({ top: d, behavior: K.reduced() ? 'auto' : 'smooth' }); }); }

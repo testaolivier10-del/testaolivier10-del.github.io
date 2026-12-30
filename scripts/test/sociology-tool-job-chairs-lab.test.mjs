@@ -25,8 +25,11 @@ test('the two cases of the plan: training changes who, or how many', () => {
   const a = seat(14, 0, []).left, b = seat(14, 0, [a[0]]).left; assert.equal(a.length, b.length); assert.notDeepEqual(a, b); assert.ok(!b.includes(a[0]));
 });
 
-test('the cause line adds up to the number on the sign', () => {
-  for (let J = 8; J <= 22; J++) for (let c = 0; c <= 12; c++) for (let T = 0; T <= 12; T++) for (const short of [false, true]) { const h = X.hall(J, c, T), t = X.chain(h, short).map(o => o.t).join(' '); assert.doesNotMatch(t, /NaN|undefined/); if (h.left) assert.ok(t.endsWith(h.left + ' left out')); else assert.match(t, /everyone fits/); }
+test('the sentence under the picture names the number on the sign, at rest and after every step', () => {
+  for (let J = 8; J <= 22; J++) for (let c = 0; c <= 12; c++) for (let T = 0; T <= 12; T++) {
+    const h = X.hall(J, c, T), n = l => (l === 0 ? /nobody is left out|Everyone has a job/ : new RegExp(`\\b${l}\\b`)); assert.match(X.plain(X.line(h)), h.left ? new RegExp(`\\b${h.left} (person is|people are) left out`) : /^Everyone has a job/); if (h.least && h.fit) assert.match(X.plain(X.line(h)), new RegExp(`: ${h.least} because .* and ${h.fit} more`));
+    for (const [what, b] of [['train', X.hall(J, c, T + 1)], ['untrain', X.hall(J, c, Math.max(0, T - 1))], ['cert', X.hall(J, c + 1, T)], ['uncert', X.hall(J, Math.max(0, c - 1), T)]]) for (const moved of [true, false]) { const t = X.plain(X.after(h, b, moved, what)); assert.match(t, n(b.left), t); assert.doesNotMatch(t, /\[|NaN|undefined/); }
+  }
 });
 
 test('nobody is left out or trained by look: the bench of the first town holds all six looks', () => {

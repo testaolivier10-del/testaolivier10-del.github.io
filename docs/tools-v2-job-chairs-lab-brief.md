@@ -28,7 +28,7 @@ d. Ours lets the student move both levers, the people and the jobs, and shows wh
 - **Main control:** Jobs open, 8 to 22. **Quiet:** two steppers, people with a certificate and jobs that need one. A tap on a person gives or takes a certificate.
 - **Presets:** Too few jobs. Jobs that need a certificate. Too few, and some need a certificate. A big shop closes (20, then 14). More jobs than people.
 - **One color per idea:** teal jobs, gold certificate (the same rosette on people and on awnings), rust left out.
-- The cause line splits the number: people without a job to go to, and jobs that wait for a certificate. After one step it says whether the number moved or only the people.
+- Under the picture, a plain sentence (`K.cause().say`, owner 2026-12-28; no arrow pills): why this many are left out, and after a step what it did ("Somebody else is on the bench now, but the number is still 6").
 - Motion: shutters roll, people walk to their place, wheels and ovens run, clouds and trees move. Motion off: people fade in at the new place with a ring around those who moved.
 
 ## Test yourself (seeded, no limit)

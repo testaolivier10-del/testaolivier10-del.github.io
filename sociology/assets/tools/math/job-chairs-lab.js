@@ -6,7 +6,7 @@
      hall(J, c, T)       the counts: filled, left, empty, least (left out even if everyone had a certificate), fit (the rest)
      place(J, c, tr)     who sits where. Certificate jobs take trained people. Jobs open to all take trained people first, then
                          go down the line (person 0 first). Fills as many jobs as any matching could.
-     chain(h, short), after(a, b, moved)   the cause line and the sentence after a step
+     line(h), after(a, b, moved, what)   the sentence under the picture, at rest and after a step
      generate(r, type), check(p, answer)   Test yourself. Types: TYPES. */
 (function(G){
   'use strict';
@@ -24,21 +24,24 @@
     for(i = 0; i < N; i++) if(!has[i]) line.push(i); out.open = line.slice(0, h.inO); out.left = line.slice(h.inO).sort(function(a, b){ return a - b; }); return out;
   }
   function pl(n, one, many){ return n + ' ' + (n === 1 ? one : many || one + 's'); }
-  function chain(h, short){
-    var o = [{ t: N + ' people, ' + pl(h.J, 'job'), role: 'job' }];
-    if(!h.left){ o.push({ t: 'everyone fits a job', role: 'job' }); if(h.empty) o.push({ t: pl(h.empty, 'job') + ' left over', role: 'job' }); return o; }
-    if(h.least) o.push({ t: short ? h.least + ' too few jobs' : h.least + ' more people than jobs', role: 'left' });
-    if(h.fit) o.push({ t: short ? pl(h.emptyC, 'job') + ' that few fit' : pl(h.emptyC, 'job waits', 'jobs wait') + ' for a certificate', role: 'cert' });
-    o.push({ t: h.left + ' left out', role: 'left' }); return o;
+  // the sentence under the picture; [[role|words]] take their idea's color
+  function line(h){
+    if(!h.left) return 'Everyone has a job' + (h.empty ? ', and ' + pl(h.empty, 'job stays', 'jobs stay') + ' empty' : '') + '. There are ' + h.J + ' jobs for ' + N + ' people' + (h.c ? ', and enough of them have a certificate' : '') + '.';
+    var out = '[[left|' + pl(h.left, 'person is', 'people are') + ' left out]]';
+    if(!h.fit) return 'There are only [[job|' + h.J + ' jobs]] for ' + N + ' people, so ' + out + ', whoever they are.';
+    var wait = pl(h.emptyC, 'job stays', 'jobs stay') + ' empty';
+    if(!h.least) return 'There are enough jobs, but ' + wait + ' because too few people have a [[cert|certificate]]. ' + out.charAt(0) + out.slice(1) + '.';
+    return out + ': ' + h.least + ' because there are only [[job|' + h.J + ' jobs]], and ' + h.fit + ' more because too few people have a [[cert|certificate]].';
   }
-  // what one step did: a and b are halls, moved: did somebody else end up on the bench, what: 'train' | 'untrain' | 'cert'
+  // the sentence after one step: a and b are halls, moved: did somebody else end up on the bench, what: 'train' | 'untrain' | 'cert' | 'uncert'
   function after(a, b, moved, what){
-    var d = b.left - a.left;
-    if(d < 0) return what === 'cert' ? 'One more job that people can fill. ' + b.left + ' left out.' : 'The certificate fit an empty job. ' + (b.left ? 'Now ' + b.left + ' left out.' : 'Nobody is left out.');
-    if(d > 0) return (what === 'cert' ? 'One more job that nobody here can fill. ' : 'An empty certificate job again. ') + b.left + ' left out.';
-    if(!b.left) return 'Everyone has a job either way.';
-    return moved ? 'Somebody else is on the bench now. The number is still ' + b.left + '.' : 'The same people are on the bench. Still ' + b.left + '.';
+    var d = b.left - a.left, did = what === 'train' ? 'You gave one more person a [[cert|certificate]]' : what === 'untrain' ? 'One person fewer has a [[cert|certificate]]' : what === 'cert' ? 'One more job asks for a [[cert|certificate]]' : 'One job no longer asks for a [[cert|certificate]]', now = b.left ? '[[left|' + pl(b.left, 'person is', 'people are') + ' left out]]' : 'nobody is left out';
+    if(d < 0) return did + (what === 'train' ? ', and it fit an empty job. Now ' : ', so somebody from the bench can take it. Now ') + now + '.';
+    if(d > 0) return did + ', and that job stays empty. Now ' + now + '.';
+    if(!b.left) return did + '. Everyone has a job either way.';
+    return did + '. ' + (moved ? 'Somebody else is on the bench now, but the number is still [[left|' + b.left + ']].' : 'The same [[left|' + pl(b.left, 'person', 'people') + ']] are on the bench.');
   }
+  function plain(t){ return t.replace(/\[\[[a-z]+\|([^\]]+)\]\]/g, '$1'); }
 
   /* ================================================================ Test yourself */
   var TYPES = [{ value: 'count', label: 'How many are left?' }, { value: 'which', label: 'Who or how many?' }, { value: 'claim', label: 'Check a claim' }, { value: 'case', label: 'Trouble or issue?' }, { value: 'remedy', label: 'Which plan reaches most?' }, { value: 'make', label: 'Make it happen' }];
@@ -196,5 +199,5 @@
     if(Math.abs(x - p.key) < 1e-9) return { ok: true, why: [] }; var s = p.slips.filter(function(m){ return Math.abs(m.value - x) < 1e-9; })[0];
     return { ok: false, why: [s ? s.why : p.unit === 'percent' ? 'Not yet. Find how many are left out, then divide by all ' + N + '.' : 'Not yet. Fill the certificate jobs first, then the others, and count again.'] };
   }
-  M.register('jobChairsLab', { N: N, LO: LO, HI: HI, CMAX: CMAX, hall: hall, place: place, chain: chain, after: after, pl: pl, clamp: clamp, same: same, TYPES: TYPES, NAMES: NAMES, generate: generate, check: check, readNum: readNum });
+  M.register('jobChairsLab', { N: N, LO: LO, HI: HI, CMAX: CMAX, hall: hall, place: place, line: line, after: after, plain: plain, pl: pl, clamp: clamp, same: same, TYPES: TYPES, NAMES: NAMES, generate: generate, check: check, readNum: readNum });
 })(typeof window !== 'undefined' ? window : globalThis);
