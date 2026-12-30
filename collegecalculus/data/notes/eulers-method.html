@@ -1,0 +1,56 @@
+<p>A slope field shows where the solutions go. But often you want a number: how fast is the stone after three seconds? If you cannot solve the equation, let it lead you step by step. The idea goes back to Leonhard Euler, a Swiss mathematician of the 18th century. Weather models and flight simulators still work on the same plan, with better steps.</p>
+
+<h2>One step</h2>
+<p>You know that the solution passes through $(x_0, y_0)$. The equation $y' = F(x, y)$ gives you the slope there. For a short distance the solution runs close to its tangent line. So walk along the tangent line for a small distance $h$, the <b>step size</b>:</p>
+<p>$$x_1 = x_0 + h \qquad y_1 = y_0 + h\,F(x_0, y_0)$$</p>
+<p>This is linear approximation, as you know it. Now you stand at $(x_1, y_1)$. Ask the equation again for the slope, and take the next step. <b>Euler's method</b> is nothing more than this, repeated:</p>
+<p>$$y_{n+1} = y_n + h\,F(x_n, y_n)$$</p>
+<figure id="fig-steps" data-fig="eulers-method-four-steps"><figcaption>y′ = x − y/2 from (0, 2). At each corner the chain turns into the new direction.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a table for the steps.</b> Estimate $y(0.6)$ for $y' = y - 3x$ with $y(0) = 1$ and $h = 0.2$.</p>
+<table><thead><tr><th>$x$</th><th>$y$</th><th>slope $y - 3x$</th><th>change $0.2 \cdot$ slope</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>1</td><td>1</td><td>0.2</td></tr>
+<tr><td>0.2</td><td>1.2</td><td>0.6</td><td>0.12</td></tr>
+<tr><td>0.4</td><td>1.32</td><td>0.12</td><td>0.024</td></tr>
+<tr><td>0.6</td><td>1.344</td><td></td><td></td></tr>
+</tbody></table>
+<p>So $y(0.6) \approx 1.344$. Each new row starts with the old height plus the change.</p>
+</div>
+<p>From 0 to 0.6 with $h = 0.2$ there are three steps, and the last row needs no slope. To go to the left, take a negative $h$.</p>
+
+<h2>Too small or too large?</h2>
+<p>A tangent line lies below a curve that bends upward. So if the solutions are concave up, the estimate is too small, and if they are concave down, it is too large. You can find the bend without solving: differentiate the equation. For $y' = x - \frac{y}{2}$ you get $y'' = 1 - \frac{y'}{2}$, which is positive as long as $y' \lt 2$.</p>
+
+<h2>How good is it?</h2>
+<p>Only the first step starts on the true solution. After that you are a bit off, and you read the slope at a wrong height. So the errors come from two sources: each step leaves the curve, and earlier errors are carried along.</p>
+<p>For a fixed distance the total <b>error of Euler's method</b> is about proportional to $h$. Half the step size means twice the work and about half the error. That is order 1, the same as for a left sum. In fact, if the right side contains only $x$, Euler's method is a left sum.</p>
+<table class="compare">
+<thead><tr><th>Method</th><th>Slopes in each step</th><th>Order</th><th>Ten times the steps</th></tr></thead>
+<tbody>
+<tr><th>Euler</th><td>one, at the start</td><td>1</td><td>one more decimal</td></tr>
+<tr><th>two-slope</th><td>average of start and end</td><td>2</td><td>two more decimals</td></tr>
+<tr><th>Runge and Kutta's classic method</th><td>four, mixed</td><td>4</td><td>four more decimals</td></tr>
+</tbody>
+</table>
+<p>The <b>two-slope method</b> (books call it the improved Euler method, or Heun's method) takes a trial step first, reads the slope at its end, and then uses the average of both slopes for the real step.</p>
+<div class="worked">
+<p><b>Worked problem: a better step.</b> Take one step of 0.2 for $y' = y - 3x$ from $(0, 1)$ with two slopes.</p>
+<p><b>1. Slope at the start:</b> 1. The trial point is $(0.2, 1.2)$.</p>
+<p><b>2. Slope at the trial point:</b> $1.2 - 0.6 = 0.6$.</p>
+<p><b>3. Average:</b> $\frac{1 + 0.6}{2} = 0.8$.</p>
+<p><b>4. Real step:</b> $y(0.2) \approx 1 + 0.2 \cdot 0.8 = 1.16$.</p>
+<p>The solution is $y = 3x + 3 - 2e^x$, so the true value is about 1.157. The plain step gave 1.2.</p>
+</div>
+
+<h2>A step that is too large</h2>
+<figure id="fig-large" data-fig="eulers-method-too-large"><figcaption>y′ = −6y with h = 0.5. The solution goes to 0, but the estimates 1, −2, 4, −8 swing out.</figcaption></figure>
+<p>For $y' = -6y$ each step multiplies the height by $1 - 6h$. With $h = 0.5$ that factor is $-2$, and the estimates jump from side to side and grow. With $h = 0.1$ it is 0.4, and they go to 0 like the solution. So a wild zigzag is often the fault of the step size and not of the equation. As a check, always repeat the calculation with half the step. If the results hardly change, you can trust them.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the first slope for all steps.</b> Then you just walk along one tangent line.</li>
+<li><b>Mixing old and new.</b> The slope for the next step needs the new $x$ and the new $y$.</li>
+<li><b>Forgetting $h$.</b> The change is step size times slope.</li>
+<li><b>One step too many.</b> Count: the number of steps is the distance divided by $h$.</li>
+</ul>

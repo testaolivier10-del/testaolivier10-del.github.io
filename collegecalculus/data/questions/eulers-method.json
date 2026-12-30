@@ -1,0 +1,668 @@
+{
+ "stimuli": {
+  "eulers-method-s1": {
+   "kind": "visual",
+   "title": "Four steps",
+   "text": "The picture shows the solution of $y' = x - \\frac{y}{2}$ with $y(0) = 2$, and an estimate with the step size 0.5.",
+   "invented": true,
+   "figure": "eulers-method-four-steps"
+  },
+  "eulers-method-s2": {
+   "kind": "quantitative",
+   "title": "Halving the step",
+   "text": "A program estimates $y(2)$ for the same equation, $y' = x - \\frac{y}{2}$ with $y(0) = 2$. The true value is 2.2073.",
+   "source": "Computed for practice",
+   "table": {
+    "caption": "Halving the step",
+    "cols": [
+     "Step size",
+     "Steps",
+     "Estimate",
+     "Estimate minus true value"
+    ],
+    "rows": [
+     [
+      "0.5",
+      "4",
+      "1.8984",
+      "−0.3088"
+     ],
+     [
+      "0.25",
+      "8",
+      "2.0617",
+      "−0.1456"
+     ],
+     [
+      "0.125",
+      "16",
+      "2.1364",
+      "−0.0708"
+     ],
+     [
+      "0.0625",
+      "32",
+      "2.1723",
+      "−0.0349"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-eulers-method-1",
+   "unit": "differential-equations",
+   "topic": "eulers-method",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the first estimate, for $y(0.5)$?",
+   "stimulus": "eulers-method-s1",
+   "why": {
+    "correct": "The slope at $(0, 2)$ is $0 - 1 = -1$. So $y(0.5) \\approx 2 + 0.5 \\cdot (-1) = 1.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "euler",
+     "args": [
+      "x-y/2",
+      0,
+      2,
+      0.5,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Multiply the slope by the step size 0.5."
+     },
+     {
+      "value": 2.5,
+      "why": "The slope is negative, so the first step goes down."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-eulers-method-2",
+   "unit": "differential-equations",
+   "topic": "eulers-method",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the second estimate, for $y(1)$? Three decimals.",
+   "stimulus": "eulers-method-s1",
+   "why": {
+    "correct": "At $(0.5, 1.5)$ the slope is $0.5 - 0.75 = -0.25$. So $y(1) \\approx 1.5 + 0.5 \\cdot (-0.25) = 1.375$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "euler",
+     "args": [
+      "x-y/2",
+      0,
+      2,
+      0.5,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "You used the first slope again. Read a new slope at $(0.5, 1.5)$."
+     },
+     {
+      "value": 1.25,
+      "why": "Use the new height 1.5 in the slope, not the old 2. Then the slope is $-0.25$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-eulers-method-3",
+   "unit": "differential-equations",
+   "topic": "eulers-method",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The solution is $y = 2x - 4 + 6e^{-x/2}$. What is the true value $y(1)$, exactly?",
+   "stimulus": "eulers-method-s1",
+   "why": {
+    "correct": "$2 - 4 + 6e^{-1/2} = 6e^{-1/2} - 2 \\approx 1.639$. The estimate 1.375 is too small by about 0.26."
+   },
+   "expr": {
+    "answer": "6e^(-1/2)-2",
+    "lhs": "y(1) =",
+    "mistakes": [
+     {
+      "expr": "6e^(-1/2)+2",
+      "why": "Put in $x = 1$: $2 - 4 = -2$, not 2."
+     },
+     {
+      "expr": "6e^(-1)-2",
+      "why": "The exponent is $-\\frac{x}{2} = -\\frac{1}{2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-eulers-method-4",
+   "unit": "differential-equations",
+   "topic": "eulers-method",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the estimate stay below the solution?",
+   "stimulus": "eulers-method-s1",
+   "options": [
+    "Because the first slope is negative",
+    "Because the solution bends upward",
+    "Because each step is rounded down",
+    "Because the step size stays the same along the way"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "$y'' = 1 - \\frac{y'}{2}$. What is its sign while $y' \\lt 2$?",
+    "options": [
+     "A falling curve that bends downward would lie below its tangent lines.",
+     "Right: each tangent line runs below such a curve.",
+     "The numbers here are exact.",
+     "Equal steps make the work easier. They do not decide the side."
+    ]
+   }
+  },
+  {
+   "id": "ccl-eulers-method-5",
+   "unit": "differential-equations",
+   "topic": "eulers-method",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does half the step size do to the error?",
+   "stimulus": "eulers-method-s2",
+   "options": [
+    "It roughly halves it",
+    "It roughly quarters it",
+    "It lowers it by about 0.04 each time",
+    "It leaves it about the same"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Divide each error by the next one.",
+    "options": [
+     "Right: $\\frac{0.0708}{0.0349} \\approx 2$. The method has order 1.",
+     "That would be the trapezoidal rule. Compare neighboring rows here.",
+     "The drops themselves get smaller. Look at ratios.",
+     "The error clearly shrinks from row to row."
+    ]
+   }
+  },
+  {
+   "id": "ccl-eulers-method-6",
+   "unit": "differential-equations",
+   "topic": "eulers-method",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "About how large is the size of the error with 128 steps? Four decimals.",
+   "stimulus": "eulers-method-s2",
+   "why": {
+    "correct": "From 32 to 128 steps you halve twice: $\\frac{0.0349}{4} \\approx 0.0087$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "euler",
+         "args": [
+          "x-y/2",
+          0,
+          2,
+          0.015625,
+          128
+         ]
+        },
+        {
+         "fn": "value",
+         "args": [
+          "6*e^(-1)",
+          0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.0004,
+    "mistakes": [
+     {
+      "value": 0.0175,
+      "why": "That is for 64 steps. Halve once more."
+     },
+     {
+      "value": 0.0022,
+      "why": "The method has order 1, so four times the steps leave a quarter of the error."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-eulers-method-7",
+   "unit": "differential-equations",
+   "topic": "eulers-method",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With half the step you lose about half the error. So $2 \\cdot 2.1723 - 2.1364$ should be a better estimate. What do you get? Three or more decimals.",
+   "stimulus": "eulers-method-s2",
+   "why": {
+    "correct": "$4.3446 - 2.1364 = 2.2082$. The error is now only about 0.001, without any new steps."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        2.1723
+       ]
+      },
+      2.1364
+     ]
+    },
+    "prob": false,
+    "tol": 0.0012,
+    "mistakes": [
+     {
+      "value": 2.1544,
+      "why": "That is the average. You have to go beyond the better estimate, not back."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-eulers-method-8",
+   "unit": "differential-equations",
+   "topic": "eulers-method",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does nobody simply take a step size of $10^{-15}$?",
+   "stimulus": "eulers-method-s2",
+   "options": [
+    "The formula stops working for very small steps",
+    "The error grows again, since the method has order 1",
+    "It takes too many steps, and rounding errors add up",
+    "The slopes would become 0 after a while, and the estimates would stand still"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "How many steps does it take from 0 to 2?",
+    "options": [
+     "The formula is fine for each step size.",
+     "Order 1 means that the error falls with the step size.",
+     "Right: 2,000 million million steps. A better method is the way out.",
+     "The slopes do not depend on the step size."
+    ]
+   }
+  },
+  {
+   "id": "ccl-eulers-method-9",
+   "unit": "differential-equations",
+   "topic": "eulers-method",
+   "type": "expr",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "You are at $(x, y)$ on the way through $y' = F(x, y)$. The slope there is $m$ and the step size is $h$. Write the next height.",
+   "why": {
+    "correct": "Rise is slope times run: $y_{\\text{new}} = y + hm$, at the input $x + h$."
+   },
+   "expr": {
+    "answer": "y+h*m",
+    "lhs": "y_{\\text{new}} =",
+    "vars": [
+     "y",
+     "h",
+     "m"
+    ],
+    "domain": [
+     0.5,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "y+m",
+      "why": "The slope has to be multiplied by the step size."
+     },
+     {
+      "expr": "h*m",
+      "why": "That is the change in height. Add the old height."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-eulers-method-10",
+   "unit": "differential-equations",
+   "topic": "eulers-method",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A stone falls through air. Its speed follows $v' = 9.8 - 0.05v^2$ with $v(0) = 0$, in meters and seconds. Estimate $v(1)$ with two steps. One decimal.",
+   "why": {
+    "correct": "Step 1: $v(0.5) \\approx 0 + 0.5 \\cdot 9.8 = 4.9$. Step 2: the rate is $9.8 - 0.05 \\cdot 4.9^2 \\approx 8.60$, so $v(1) \\approx 4.9 + 4.3 = 9.2$ meters per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "euler",
+     "args": [
+      "9.8-0.05*y^2",
+      0,
+      0,
+      0.5,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "unit": "m/s",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 9.8,
+      "why": "That leaves out the drag in the second step."
+     },
+     {
+      "value": 4.9,
+      "why": "That is after half a second. One more step."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-eulers-method-11",
+   "unit": "differential-equations",
+   "topic": "eulers-method",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "$y' = \\sqrt{x + y}$ and $y(0) = 1$. Estimate $y(1)$ with two steps. Two decimals.",
+   "why": {
+    "correct": "Step 1: slope 1, so $y(0.5) \\approx 1.5$. Step 2: slope $\\sqrt{0.5 + 1.5} = \\sqrt{2}$, so $y(1) \\approx 1.5 + 0.5\\sqrt{2} \\approx 2.21$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "euler",
+     "args": [
+      "sqrt(x+y)",
+      0,
+      1,
+      0.5,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "The slope changes: at $(0.5, 1.5)$ it is $\\sqrt{2}$."
+     },
+     {
+      "value": 2.11,
+      "why": "In the second slope use $x = 0.5$ as well: $\\sqrt{0.5 + 1.5}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-eulers-method-12",
+   "unit": "differential-equations",
+   "topic": "eulers-method",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "$y' = y^2 - x$ and $y(3) = 2$. Estimate $y(2.9)$ with one step.",
+   "why": {
+    "correct": "The step goes to the left: $h = -0.1$. The slope is $4 - 3 = 1$, so $y(2.9) \\approx 2 - 0.1 = 1.9$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2,
+      0.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 2.1,
+      "why": "You went to 3.1. For 2.9 the step is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-eulers-method-13",
+   "unit": "differential-equations",
+   "topic": "eulers-method",
+   "type": "expr",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For $y' = ky$ with $y(0) = 1$, each step multiplies the height by the same factor. Write the estimate after $n$ steps of size $h$.",
+   "why": {
+    "correct": "One step: $y + h \\cdot ky = y(1 + kh)$. After $n$ steps: $(1 + kh)^n$. With $h = \\frac{t}{n}$ and $n \\to \\infty$ this goes to $e^{kt}$, as it should."
+   },
+   "expr": {
+    "answer": "(1+k*h)^n",
+    "lhs": "y_n =",
+    "vars": [
+     "k",
+     "h",
+     "n"
+    ],
+    "domain": [
+     0.5,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "1+n*k*h",
+      "why": "The slope grows with the height, so each step multiplies."
+     },
+     {
+      "expr": "(k*h)^n",
+      "why": "The old height stays: the factor is $1 + kh$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-eulers-method-14",
+   "unit": "differential-equations",
+   "topic": "eulers-method",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The solution of $y' = -6y$ with $y(0) = 1$ falls to 0. With the step size 0.5, the estimates are $1, -2, 4, -8$. What went wrong?",
+   "options": [
+    "An error in the arithmetic",
+    "The equation has no solution",
+    "The start was not on the solution curve",
+    "The step is too large for this slope"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look at the factor $1 + kh$.",
+    "options": [
+     "Each step multiplies by $1 - 3 = -2$. The numbers are right.",
+     "The solution is $e^{-6x}$.",
+     "It was: $y(0) = 1$.",
+     "Right: the tangent line overshoots 0 each time. With $h = 0.1$ the factor is 0.4, and all is well."
+    ]
+   }
+  },
+  {
+   "id": "ccl-eulers-method-15",
+   "unit": "differential-equations",
+   "topic": "eulers-method",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Use the two-slope method for one step of 0.5: $y' = x - \\frac{y}{2}$ from $(0, 2)$. The trial point is $(0.5, 1.5)$. What is the estimate of $y(0.5)$? Three or more decimals.",
+   "why": {
+    "correct": "The slope at the start is $-1$, at the trial point $0.5 - 0.75 = -0.25$. The average is $-0.625$. So $y(0.5) \\approx 2 - 0.3125 = 1.6875$. The true value is about 1.673."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        -0.625
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "That is the trial point. Use the average of both slopes."
+     },
+     {
+      "value": 1.875,
+      "why": "That uses only the slope at the trial point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-eulers-method-16",
+   "unit": "differential-equations",
+   "topic": "eulers-method",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What makes an estimate by Euler's method better, as a rule? Select all that apply.",
+   "options": [
+    "a smaller step size",
+    "a longer way from the start",
+    "a solution that hardly bends",
+    "a steeper solution"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "When is a tangent line close to a curve?",
+    "options": [
+     "Right: about half the error for half the step.",
+     "Errors pile up on the way.",
+     "Right: then the tangent lines stay close to it.",
+     "Steep alone does no harm, but it does not help either."
+    ]
+   }
+  },
+  {
+   "id": "ccl-eulers-method-17",
+   "unit": "differential-equations",
+   "topic": "eulers-method",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fill in two steps for y′ = 2x − y with y(1) = 3 and the step size 0.2.",
+   "why": {
+    "correct": "A table with one row for each step keeps the numbers in order: x, y, slope, change."
+   },
+   "specific": {
+    "frame": "The first slope is ___. So y(1.2) is about ___. The next slope is taken at ___. It is ___, and y(1.4) is about 2.72.",
+    "slots": {
+     "a": {
+      "label": "First slope",
+      "options": [
+       "−1",
+       "5"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "2x − y is 2 − 3 at the point (1, 3)."
+      }
+     },
+     "b": {
+      "label": "First value",
+      "options": [
+       "2.8",
+       "2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Multiply the slope by the step size 0.2."
+      }
+     },
+     "c": {
+      "label": "Next point",
+      "options": [
+       "(1.2, 2.8)",
+       "(1.2, 3)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The height has changed. Take the new estimate."
+      }
+     },
+     "d": {
+      "label": "Next slope",
+      "options": [
+       "−0.4",
+       "−1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the old slope. Now it is 2.4 − 2.8."
+      }
+     }
+    },
+    "model": "The first slope is −1. So y(1.2) is about 2.8. The next slope is taken at (1.2, 2.8). It is −0.4, and y(1.4) is about 2.72."
+   }
+  }
+ ]
+}
