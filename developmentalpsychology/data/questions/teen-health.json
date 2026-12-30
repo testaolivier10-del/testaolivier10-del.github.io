@@ -1,0 +1,640 @@
+{
+ "stimuli": {
+  "teen-health-s1": {
+   "kind": "quantitative",
+   "title": "School nights in 2025",
+   "text": "In a national survey US high school students said how long they sleep on an average school night.",
+   "source": "CDC, Youth Risk Behavior Survey, 2025",
+   "table": {
+    "caption": "Students with at least 8 hours of sleep on school nights, 2025",
+    "cols": [
+     "Grade",
+     "At least 8 hours"
+    ],
+    "rows": [
+     [
+      "9",
+      "31%"
+     ],
+     [
+      "10",
+      "25%"
+     ],
+     [
+      "11",
+      "20%"
+     ],
+     [
+      "12",
+      "20%"
+     ]
+    ]
+   }
+  },
+  "teen-health-s2": {
+   "kind": "quantitative",
+   "title": "Seattle moves the bell",
+   "text": "In 2016 public high schools in Seattle moved the start from 7:50 to 8:45. Researchers measured sleep with wrist sensors in tenth graders at two schools, one group in spring 2016 and another in spring 2017.",
+   "source": "Dunster and colleagues, Science Advances, 2018",
+   "table": {
+    "caption": "Sleep before and after the later school start",
+    "cols": [
+     "Measure on school days",
+     "Spring 2016",
+     "Spring 2017"
+    ],
+    "rows": [
+     [
+      "Students measured",
+      "94",
+      "84"
+     ],
+     [
+      "Median time asleep",
+      "6 h 50 min",
+      "7 h 24 min"
+     ]
+    ]
+   }
+  },
+  "teen-health-s3": {
+   "kind": "quantitative",
+   "title": "Learning to drive in steps",
+   "text": "For an invented state the table shows crashes with injuries in the first year of driving, before and after a law with graduated driver licensing.",
+   "invented": true,
+   "table": {
+    "caption": "First-year drivers (invented data for practice)",
+    "cols": [
+     "Drivers of 16 years",
+     "Before the law",
+     "After the law"
+    ],
+    "rows": [
+     [
+      "Drivers",
+      "20,000",
+      "15,000"
+     ],
+     [
+      "Crashes with injuries",
+      "700",
+      "420"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-teen-health-1",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-health",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How much sleep do experts recommend for ages 13 to 18?",
+   "options": [
+    "8 to 10 hours in 24",
+    "6 to 7 hours",
+    "11 to 13 hours",
+    "As much as an adult, since the body is almost grown by then"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The amount hardly falls between 10 and 16. What changes is the time at which the body gets sleepy.",
+    "options": [
+     "Right: this is the advice of sleep specialists in the US.",
+     "Many teenagers get this much, and it is too little for most.",
+     "This fits preschool children.",
+     "Adults need about 7 or more. Teenagers need more than that."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-health-2",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-health",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a school with 400 students in grade 11, how many would you expect to sleep <i>less</i> than 8 hours?",
+   "stimulus": "teen-health-s1",
+   "why": {
+    "correct": "$400 \\times (1 - 0.20) = 320$ students."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      400,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        400,
+        0.2
+       ]
+      },
+      "why": "These are the ones with 8 hours or more. The question asks for the others."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-health-3",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-health",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Older students sleep less. Which explanation fits what is known?",
+   "stimulus": "teen-health-s1",
+   "options": [
+    "Older students need less sleep",
+    "The survey asked them in summer",
+    "Older students sleep so deeply that a few hours give them what others need a night for",
+    "A later inner clock, more duties, the same early bell"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Homework, jobs, sports and phones fill an evening on which the body is awake anyway.",
+    "options": [
+     "Laboratory studies find about the same need.",
+     "It is about school nights.",
+     "Deep sleep becomes less with age, not more.",
+     "Right: the evening moves and the morning does not."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-health-4",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-health",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do such self-reports usually compare with measurements by a wrist sensor?",
+   "stimulus": "teen-health-s1",
+   "options": [
+    "People report less than they get",
+    "People report more sleep than they get",
+    "Both agree to the minute",
+    "No comparison is possible, since a sensor is unable to tell whether someone is asleep"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "So the true share with 8 hours is probably smaller still.",
+    "options": [
+     "This happens in some people with insomnia, but not on average.",
+     "Right: they count the time in bed.",
+     "They seldom do.",
+     "Sensors estimate it from movement, fairly well on average."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-health-5",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-health",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many extra minutes of sleep is this in a school week of 5 days?",
+   "stimulus": "teen-health-s2",
+   "why": {
+    "correct": "$7 \\times 60 + 24 = 444$ and $6 \\times 60 + 50 = 410$ minutes. The gain is 34 minutes a day, $5 \\times 34 = 170$ in a week."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            7,
+            60
+           ]
+          },
+          24
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            6,
+            60
+           ]
+          },
+          50
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 34,
+      "why": "This is the gain for one day. Multiply by 5."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5,
+        74
+       ]
+      },
+      "why": "Work in minutes: 7 h 24 min is 444 minutes, and 6 h 50 min is 410."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-health-6",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-health",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "School began 55 minutes later, and sleep grew by 34. What happened to the rest?",
+   "stimulus": "teen-health-s2",
+   "options": [
+    "The sensors were wrong by 21 minutes",
+    "The students did not sleep longer",
+    "A part went into later evenings or slower mornings",
+    "It was lost, because the bus schedule in the city could not be changed any more"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The time of falling asleep moved a little later, but this change could have been chance.",
+    "options": [
+     "Nothing points to this.",
+     "They did, by more than half an hour.",
+     "Right: most of the added time still became sleep.",
+     "The study does not say this, and it would not explain the pattern."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-health-7",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-health",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What weakens the conclusion that the bell caused the gain?",
+   "stimulus": "teen-health-s2",
+   "options": [
+    "Other students in another year, and no control school",
+    "Sleep was measured with a device",
+    "Tenth graders do not need to sleep",
+    "The change was made by a city and not by the researchers, so it is of no use to science"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Results from many towns point the same way, which makes the conclusion stronger.",
+    "options": [
+     "Right: something else could have changed in between.",
+     "This is a strength compared with self-report.",
+     "They do.",
+     "Such natural experiments can be studied with care."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-health-8",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-health",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how much did the rate fall, in crashes per 1,000 drivers?",
+   "stimulus": "teen-health-s3",
+   "why": {
+    "correct": "Before: $\\frac{700}{20000} \\times 1000 = 35$. After: $\\frac{420}{15000} \\times 1000 = 28$. It fell by 7 per 1,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "ratePer",
+       "args": [
+        700,
+        20000,
+        1000
+       ]
+      },
+      {
+       "fn": "ratePer",
+       "args": [
+        420,
+        15000,
+        1000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        700,
+        420
+       ]
+      },
+      "why": "The number of drivers fell as well. Compare rates."
+     },
+     {
+      "from": {
+       "fn": "ratePer",
+       "args": [
+        420,
+        15000,
+        1000
+       ]
+      },
+      "why": "This is the rate after the law. Subtract it from the rate before."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-health-9",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-health",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does such a law limit passengers of the same age, and not grandmothers?",
+   "stimulus": "teen-health-s3",
+   "options": [
+    "Grandmothers weigh less",
+    "Young passengers pay no fare",
+    "Because friends know less about cars than older people do and give wrong directions",
+    "Company of the same age raises risk taking"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The law uses what experiments on company and risk have shown.",
+    "options": [
+     "Weight is not the reason.",
+     "Money plays no part.",
+     "It is the audience that matters, not the directions.",
+     "Right: an adult passenger rather lowers it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-health-10",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-health",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Fewer 16-year-olds drove after the law. Why is this a part of the effect and not just a nuisance for the comparison?",
+   "stimulus": "teen-health-s3",
+   "options": [
+    "It shows that the law failed",
+    "Not driving also prevents injuries",
+    "Drivers of 16 are not counted in the rate",
+    "A rate should be used for large numbers alone, so the count is the better measure here"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Count: how many people were hurt? Rate: how safe was each driver?",
+    "options": [
+     "Fewer crashes with fewer drivers is a double gain.",
+     "Right: the total number of injured people fell by more than the rate.",
+     "They are the ones counted.",
+     "Both are useful. They answer different questions."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-health-11",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-health",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 9-year-old and a 16-year-old both have to get up at 6:30. Who loses more sleep on average, and why?",
+   "options": [
+    "The 9-year-old, who needs more sleep",
+    "Both lose the same",
+    "The 16-year-old, whose body falls asleep later",
+    "The 16-year-old, because the need for sleep doubles in the years of fast growth"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why many districts let the youngest start first and the oldest last.",
+    "options": [
+     "He needs a little more, but he can fall asleep early enough.",
+     "Their clocks differ.",
+     "Right: the morning is the same, the evening is not.",
+     "The need hardly changes."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-health-12",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-health",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which advice for a sleepy 15-year-old fits the biology best?",
+   "options": [
+    "Bright light in the morning, dim light at night",
+    "Go to bed two hours earlier from today on",
+    "Sleep until noon on weekends",
+    "Do homework in bed with the lamps on, so that the evening is used well"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Small steps of 15 to 20 minutes work better than a jump. General information, not medical advice.",
+    "options": [
+     "Right: light sets the inner clock.",
+     "She will probably lie awake.",
+     "It pushes the clock even later.",
+     "Bright light tells the clock that it is still day."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-health-13",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-health",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is behind the later bedtime in puberty?",
+   "options": [
+    "Laziness",
+    "Just the phone",
+    "A lack of vitamins that comes from growing so fast during these years",
+    "Melatonin rises later, and sleep pressure builds slowly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It turns around again at about 20. Some researchers call this a sign that the teenage years are over.",
+    "options": [
+     "The shift is found in many cultures and even in other young mammals.",
+     "Light in the evening adds to it. It is not the root.",
+     "No vitamin explains the shift.",
+     "Right: the clock and the need both shift."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-health-14",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-health",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rosalind sleeps from 11:30 to 6:00 on school nights and from 2:00 to 11:00 on weekends. What is this called?",
+   "options": [
+    "A night terror",
+    "Social jet lag",
+    "Sleep consolidation",
+    "Healthy catching up, which has no costs of any kind for the rest of the week"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A smaller shift, morning light and a nap that is short and early do less harm.",
+    "options": [
+     "This is a sudden half-waking with fear, mostly in young children.",
+     "Right: her clock is asked to travel each Monday.",
+     "It is about joining pieces of sleep into one in infancy.",
+     "Some catching up helps, but a shift of hours makes Monday harder."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-health-15",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-health",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What goes with too little sleep in teenagers? Select all that apply.",
+   "options": [
+    "Low mood and irritability",
+    "More crashes in the morning",
+    "Better memory for the last lesson",
+    "Faster reactions"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Sleep touches learning, mood and safety at once. That is why it is a public health question.",
+    "options": [
+     "Correct: the link runs in both directions.",
+     "Correct: drowsy driving is dangerous at any age.",
+     "Sleep helps to store what was learned.",
+     "They get slower."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-health-16",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-health",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which student needs medical advice about sleep and not just better habits? Select all that apply.",
+   "options": [
+    "Ivo, who is tired after a late game",
+    "Marit, who sleeps 9 hours and still falls asleep in class for weeks",
+    "Yusuf, who likes to get up late in the holidays",
+    "Greta, who lies awake before an exam"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Loud snoring with pauses in breathing is another reason to see a doctor.",
+    "options": [
+     "One short night explains it.",
+     "Correct: enough hours and still sleepy points to a disorder.",
+     "This is the usual shift.",
+     "One night of worry is common."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-health-17",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-health",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Most deaths of teenagers in rich countries come from injuries and not from disease. What does this say about prevention?",
+   "options": [
+    "Doctors have no part in it",
+    "Nothing can be done, since accidents are chance",
+    "Much of it can be prevented by laws and places",
+    "It is enough to teach teenagers about anatomy, so that they respect the body"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In the US crashes and firearms are the leading causes. Rates fell where rules and roads changed.",
+    "options": [
+     "They can ask, advise and treat.",
+     "Rates differ widely between countries and years.",
+     "Right: belts, helmets, safe roads and locked-up guns save lives.",
+     "Knowledge by itself changes little."
+    ]
+   }
+  }
+ ]
+}
