@@ -1,0 +1,609 @@
+{
+ "stimuli": {
+  "agents-peers-media-s1": {
+   "kind": "quantitative",
+   "title": "Who is on what, and how much?",
+   "text": "Pew Research Center asked 1,458 teenagers in the United States, ages 13 to 17, in September and October 2025.",
+   "source": "Pew Research Center, December 9, 2025",
+   "table": {
+    "caption": "Teenagers and four platforms",
+    "cols": [
+     "Platform",
+     "Use it daily",
+     "On it almost constantly"
+    ],
+    "rows": [
+     [
+      "TikTok",
+      "61%",
+      "21%"
+     ],
+     [
+      "Instagram",
+      "55%",
+      "12%"
+     ],
+     [
+      "Snapchat",
+      "46%",
+      "12%"
+     ],
+     [
+      "Facebook",
+      "20%",
+      "3%"
+     ]
+    ]
+   }
+  },
+  "agents-peers-media-s2": {
+   "kind": "text",
+   "title": "First weeks on the crab boat",
+   "text": "Read what a new deckhand tells a sociologist.",
+   "source": "Invented passage for practice",
+   "passage": "\"The safety book took one morning. The rest I learned from Dov and Marisol. You do not say 'horse' on board. You do not brag about a good haul. When I coiled a rope the way the book shows, Dov undid it without a word and did it again. In week three I complained of the cold and nobody answered. In week six a new man complained of the cold. I heard myself say nothing, and I undid his rope.\""
+  },
+  "agents-peers-media-s3": {
+   "kind": "quantitative",
+   "title": "Do runners make runners?",
+   "text": "In September a school asks 200 new students whether they run each week. In May it asks again. By then the students have formed circles of friends.",
+   "invented": true,
+   "table": {
+    "caption": "Friends and running (invented data for practice)",
+    "cols": [
+     "Circle of friends in May",
+     "Students",
+     "Ran in September",
+     "Ran in May"
+    ],
+    "rows": [
+     [
+      "Runners' circles",
+      "50",
+      "40",
+      "44"
+     ],
+     [
+      "Other circles",
+      "150",
+      "15",
+      "12"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-agents-peers-media-1",
+   "unit": "socialization",
+   "topic": "agents-peers-media",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What sets a peer group apart from the family as an agent of socialization?",
+   "options": [
+    "Its members have known each other since birth",
+    "Its members are paid for what they do",
+    "Its members are of about equal standing",
+    "It teaches bad habits, while a family teaches good habits"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Equals cannot simply give orders.",
+    "options": [
+     "Some have. It is not what makes a peer group.",
+     "That would describe coworkers.",
+     "Right: nobody is the parent, so rules have to be worked out together.",
+     "Both can teach either kind."
+    ]
+   }
+  },
+  {
+   "id": "sgy-agents-peers-media-2",
+   "unit": "socialization",
+   "topic": "agents-peers-media",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "About how many of the 1,458 teenagers said that they use TikTok daily?",
+   "stimulus": "agents-peers-media-s1",
+   "why": {
+    "correct": "$1458 \\times 0.61 = 889$ teenagers."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1458,
+      0.61
+     ]
+    },
+    "prob": false,
+    "unit": "teenagers",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 61,
+      "why": "That is the number out of 100. The survey asked 1,458."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1458,
+        0.21
+       ]
+      },
+      "why": "That is the number who are on it almost constantly."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-agents-peers-media-3",
+   "unit": "socialization",
+   "topic": "agents-peers-media",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Media can teach norms, words and dreams. Which claim does this table support?",
+   "stimulus": "agents-peers-media-s1",
+   "options": [
+    "Media reach most teenagers often enough to matter",
+    "Media change what teenagers value",
+    "Teenagers use media more than they talk with their parents",
+    "Teenagers who use TikTok daily are less happy than those who do not"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Exposure is the first step in an argument about influence, not the last.",
+    "options": [
+     "Right: over half use TikTok or Instagram daily.",
+     "The table counts use. It does not measure any effect.",
+     "Talks with parents were not counted here.",
+     "Happiness is not in the table."
+    ]
+   }
+  },
+  {
+   "id": "sgy-agents-peers-media-4",
+   "unit": "socialization",
+   "topic": "agents-peers-media",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You want to know whether hours online change how teenagers feel about their looks. Which study would be most convincing?",
+   "stimulus": "agents-peers-media-s1",
+   "options": [
+    "Heavy and light users are asked once how they feel",
+    "Teenagers are asked whether they believe that media affect them",
+    "A famous influencer is interviewed at length about the effect that posts have on followers",
+    "Chance picks who cuts back for a month, and all are asked before and after"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Even this has limits: a month is short, and people know what they were told to do.",
+    "options": [
+     "Those who feel bad may go online more.",
+     "That measures belief about effects.",
+     "One person's view cannot show what happens to others.",
+     "Right: the groups start alike, so a later gap can be tied to use."
+    ]
+   }
+  },
+  {
+   "id": "sgy-agents-peers-media-5",
+   "unit": "socialization",
+   "topic": "agents-peers-media",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What process does the deckhand describe?",
+   "stimulus": "agents-peers-media-s2",
+   "options": [
+    "Primary socialization",
+    "Role exit",
+    "Occupational socialization",
+    "Peer selection by people who choose friends like themselves"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Hospitals, courtrooms and kitchens have their own versions.",
+    "options": [
+     "That is the first learning of childhood.",
+     "He is entering a role, not leaving one.",
+     "Right: he learns the norms of the trade as well as its skills.",
+     "The crew did not choose him as a friend for being alike."
+    ]
+   }
+  },
+  {
+   "id": "sgy-agents-peers-media-6",
+   "unit": "socialization",
+   "topic": "agents-peers-media",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does week six show?",
+   "stimulus": "agents-peers-media-s2",
+   "options": [
+    "He has rejected the norms of the boat",
+    "He has become an agent of socialization himself",
+    "He dislikes the new man",
+    "He has forgotten what he learned from the safety book during his first morning on the boat"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is how a norm outlives the people who began it.",
+    "options": [
+     "He applies them to the new man.",
+     "Right: he now passes the silence and the rope on to the next person.",
+     "He treats him as he was treated. Dislike is not mentioned.",
+     "He may know it well. He follows the crew's way."
+    ]
+   }
+  },
+  {
+   "id": "sgy-agents-peers-media-7",
+   "unit": "socialization",
+   "topic": "agents-peers-media",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Dov undid it without a word.\" What is this, in terms of norms?",
+   "stimulus": "agents-peers-media-s2",
+   "options": [
+    "An informal sanction",
+    "A formal sanction",
+    "A taboo",
+    "A latent function of the rope, which was made for tying up crab pots and not for teaching"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Much teaching at work is done with a look or a gesture.",
+    "options": [
+     "Right: a silent correction, with no written rule behind it.",
+     "No rule book or office is involved. The book even shows another way.",
+     "That is a norm so strong that breaking it is almost unthinkable. The word \"horse\" comes nearer.",
+     "The question is about Dov's act, not about the rope."
+    ]
+   }
+  },
+  {
+   "id": "sgy-agents-peers-media-8",
+   "unit": "socialization",
+   "topic": "agents-peers-media",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the students in the runners' circles were running already in September?",
+   "stimulus": "agents-peers-media-s3",
+   "why": {
+    "correct": "$\\frac{40}{50} = 80\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      40,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That is the number of students. Divide by 50."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        44,
+        50
+       ]
+      },
+      "why": "That is the share in May."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-agents-peers-media-9",
+   "unit": "socialization",
+   "topic": "agents-peers-media",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points did running rise in the runners' circles from September to May?",
+   "stimulus": "agents-peers-media-s3",
+   "why": {
+    "correct": "$\\frac{44}{50} = 88\\%$ and $\\frac{40}{50} = 80\\%$. The rise is 8 points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        44,
+        50
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        40,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the number of students. Turn both counts into percents of 50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-agents-peers-media-10",
+   "unit": "socialization",
+   "topic": "agents-peers-media",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In May 88% run in the one kind of circle and 8% in the other. What explains most of this gap?",
+   "stimulus": "agents-peers-media-s3",
+   "options": [
+    "Peer pressure: the circles turned their members into runners",
+    "Peer selection: runners found one another",
+    "Chance, since the circles are of different size",
+    "The school, which asked them twice and so gave them the idea that they ought to run"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You need the \"before\" to tell choice from influence.",
+    "options": [
+     "That accounts for a small part, from 80% to 88%.",
+     "Right: the gap was already 80% against 10% in September.",
+     "Percents allow for size, and the gap is very large.",
+     "Both kinds of circles were asked, and one of them ran less in May."
+    ]
+   }
+  },
+  {
+   "id": "sgy-agents-peers-media-11",
+   "unit": "socialization",
+   "topic": "agents-peers-media",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would the school have concluded if it had asked only in May?",
+   "stimulus": "agents-peers-media-s3",
+   "options": [
+    "That friends have a huge influence",
+    "That friends have no influence",
+    "That the students had been runners since September",
+    "That running makes students friendly, since the runners have more friends than others do"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many worried headlines rest on one survey at one time.",
+    "options": [
+     "Right: without the first survey, selection is hidden.",
+     "A gap of 80 points would hardly suggest that.",
+     "The May survey alone could not show that.",
+     "The number of friends was not asked."
+    ]
+   }
+  },
+  {
+   "id": "sgy-agents-peers-media-12",
+   "unit": "socialization",
+   "topic": "agents-peers-media",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Children on a playground invent a rule: whoever is caught twice sits out one round. They argue about it and change it. What do peers teach here that adults seldom can?",
+   "options": [
+    "How to follow the rules of adults",
+    "How to win at any price",
+    "Which rules are the right ones, since rules made by children are better than others",
+    "How equals make and change rules"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Jean Piaget and many later researchers have watched children argue about rules.",
+    "options": [
+     "No adult has a part in it.",
+     "They are working on fairness, not on winning.",
+     "The gain lies in making rules together, not in which rule comes out.",
+     "Right: no one can end the argument by saying \"because I say so\"."
+    ]
+   }
+  },
+  {
+   "id": "sgy-agents-peers-media-13",
+   "unit": "socialization",
+   "topic": "agents-peers-media",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are examples of peer pressure? Select all that apply.",
+   "options": [
+    "Everyone in the group has the same bag, and you feel odd without it",
+    "Friends urge you to join them in helping at a shelter",
+    "A police officer orders you to move your car",
+    "You are hungry and buy a sandwich"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The push is often silent, and it can go in any direction.",
+    "options": [
+     "Right: nobody said a word, and you feel the push.",
+     "Right: peers can push toward good things too.",
+     "Not right: an officer is not a peer.",
+     "Not right: hunger is not a push from others."
+    ]
+   }
+  },
+  {
+   "id": "sgy-agents-peers-media-14",
+   "unit": "socialization",
+   "topic": "agents-peers-media",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A functionalist and a conflict theorist watch the same popular crime series. Which pair of comments fits them?",
+   "options": [
+    "\"It is badly acted\" and \"It is well acted\"",
+    "\"It shows shared limits\" and \"It makes the police look right\"",
+    "\"What does it mean to fans?\" and \"What do fans wear?\"",
+    "\"It is watched by the poor\" and \"It is watched by the rich people of the country\""
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same hour of television, two questions.",
+    "options": [
+     "These are reviews, not theories.",
+     "Right: one sees common norms, the other sees whose view is told.",
+     "Both ask about meaning in small groups, which is closer to interactionism.",
+     "Who watches is a fact to be counted. Neither comment explains anything."
+    ]
+   }
+  },
+  {
+   "id": "sgy-agents-peers-media-15",
+   "unit": "socialization",
+   "topic": "agents-peers-media",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Tariq, 15, quits the choir he loves after his friends laugh about it. His mother says, \"He has lost interest.\" What would a sociologist add?",
+   "options": [
+    "His peers sanctioned him, and he gave way",
+    "He has reached the age at which boys lose interest in singing",
+    "He was in the choir to please his mother",
+    "He has been resisting his friends for a long time and is now tired of having friends"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What looks like a change of taste may be a change of price.",
+    "options": [
+     "Right: the laughing made the choir costly in his circle.",
+     "Many go on. The timing points to the laughing.",
+     "The case says that he loved it.",
+     "He stays with them and drops the choir."
+    ]
+   }
+  },
+  {
+   "id": "sgy-agents-peers-media-16",
+   "unit": "socialization",
+   "topic": "agents-peers-media",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A survey finds that teenagers with a job have more adult friends. Which explanation should be tested against \"work brings adult friends\"?",
+   "options": [
+    "Teenagers with a job have less time for homework",
+    "Adults have more friends than teenagers do",
+    "Friends who are adults are not real friends, because their standing is not equal to a teenager's",
+    "Teenagers who get on with adults may be hired more easily"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is selection again, with a job in the place of a circle of friends.",
+    "options": [
+     "This may be true. It does not explain adult friends.",
+     "The survey compares teenagers with teenagers.",
+     "This changes the meaning of the word and explains nothing.",
+     "Right: then the ease with adults came first."
+    ]
+   }
+  },
+  {
+   "id": "sgy-agents-peers-media-17",
+   "unit": "socialization",
+   "topic": "agents-peers-media",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Friends, likeness and a trade: choose the right term for each.",
+   "why": {
+    "correct": "Which came first, the friend or the habit?"
+   },
+   "specific": {
+    "frame": "Friends of the same age are a ___. If they make you more like them, that is influence. If you chose them because they were like you, that is peer ___. Learning a trade's unwritten rules is ___ socialization.",
+    "slots": {
+     "a": {
+      "label": "Friends of the same age",
+      "options": [
+       "peer group",
+       "mass medium"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That reaches large audiences."
+      }
+     },
+     "b": {
+      "label": "Chosen for likeness",
+      "options": [
+       "selection",
+       "pressure"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Pressure comes after you have joined."
+      }
+     },
+     "c": {
+      "label": "A trade's rules",
+      "options": [
+       "occupational",
+       "primary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the first learning of childhood."
+      }
+     }
+    },
+    "model": "Friends of the same age are a peer group. If they make you more like them, that is influence. If you chose them because they were like you, that is peer selection. Learning a trade's unwritten rules is occupational socialization."
+   }
+  }
+ ]
+}
