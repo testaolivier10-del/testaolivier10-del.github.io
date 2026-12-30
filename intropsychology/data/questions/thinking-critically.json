@@ -1,0 +1,699 @@
+{
+ "stimuli": {
+  "thinking-critically-s1": {
+   "kind": "quantitative",
+   "title": "How sure are you?",
+   "text": "Four students each answer 50 trivia questions. After each one they say how sure they are, in percent.",
+   "invented": true,
+   "table": {
+    "caption": "Confidence and accuracy (invented data for practice)",
+    "cols": [
+     "Student",
+     "Average \"how sure\"",
+     "Correct answers out of 50"
+    ],
+    "rows": [
+     [
+      "Abel",
+      "85%",
+      "31"
+     ],
+     [
+      "Bea",
+      "60%",
+      "30"
+     ],
+     [
+      "Cleo",
+      "95%",
+      "37"
+     ],
+     [
+      "Drew",
+      "55%",
+      "32"
+     ]
+    ]
+   }
+  },
+  "thinking-critically-s2": {
+   "kind": "quantitative",
+   "title": "The dream that came true",
+   "text": "Nadia dreams of an old friend, and the friend calls the next day. \"I am psychic,\" she says. A skeptical roommate gets her to keep a diary for 600 nights.",
+   "invented": true,
+   "table": {
+    "caption": "Nadia’s 600 nights (invented data for practice)",
+    "cols": [
+     "Night",
+     "Friend called next day",
+     "No call"
+    ],
+    "rows": [
+     [
+      "Dreamed of the friend",
+      "3",
+      "57"
+     ],
+     [
+      "Did not dream of the friend",
+      "27",
+      "513"
+     ]
+    ]
+   }
+  },
+  "thinking-critically-s3": {
+   "kind": "quantitative",
+   "title": "Guessing hidden cards",
+   "text": "A club tests extrasensory perception (ESP), the claimed ability to know things without the senses. Each card shows one of five symbols. All 200 members guess 25 hidden cards. The five best are tested again.",
+   "invented": true,
+   "table": {
+    "caption": "The five best guessers, 25 cards each round (invented data for practice)",
+    "cols": [
+     "Member",
+     "Right in round 1",
+     "Right in round 2"
+    ],
+    "rows": [
+     [
+      "Fay",
+      "11",
+      "4"
+     ],
+     [
+      "Gus",
+      "10",
+      "6"
+     ],
+     [
+      "Hana",
+      "10",
+      "5"
+     ],
+     [
+      "Ivo",
+      "10",
+      "3"
+     ],
+     [
+      "Jo",
+      "10",
+      "7"
+     ]
+    ]
+   }
+  },
+  "thinking-critically-s4": {
+   "kind": "quantitative",
+   "title": "Where did you read that?",
+   "text": "Four sources say something about whether listening to rain sounds helps people fall asleep.",
+   "invented": true,
+   "table": {
+    "caption": "Four sources (invented data for practice)",
+    "cols": [
+     "Source",
+     "What it offers"
+    ],
+    "rows": [
+     [
+      "A",
+      "A video by a sleep coach who sells a rain machine: \"It changed my life\""
+     ],
+     [
+      "B",
+      "An article in a journal with peer review: 160 adults, methods and results given in full"
+     ],
+     [
+      "C",
+      "A news story: \"Rain cures insomnia, say scientists\", with no study named"
+     ],
+     [
+      "D",
+      "A page signed by a university sleep center, with a list of the studies it used"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-thinking-critically-1",
+   "unit": "psychology-science",
+   "topic": "thinking-critically",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the questions did Abel get right?",
+   "stimulus": "thinking-critically-s1",
+   "why": {
+    "correct": "31 ÷ 50 = 0.62, or 62%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      31,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 31,
+      "why": "That is the number of questions. Divide it by 50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-thinking-critically-2",
+   "unit": "psychology-science",
+   "topic": "thinking-critically",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points was Cleo more sure than accurate?",
+   "stimulus": "thinking-critically-s1",
+   "why": {
+    "correct": "Cleo got 37 ÷ 50 = 74% right and felt 95% sure. 95 − 74 = 21 points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      95,
+      {
+       "fn": "pct",
+       "args": [
+        37,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 58,
+      "why": "You subtracted 37 questions from 95%. Turn 37 out of 50 into a percent first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-thinking-critically-3",
+   "unit": "psychology-science",
+   "topic": "thinking-critically",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which student’s confidence matches their accuracy best?",
+   "stimulus": "thinking-critically-s1",
+   "options": [
+    "Abel, who was quite sure",
+    "Bea, who was fairly unsure",
+    "Cleo, who got the most right",
+    "Drew, who was the least sure"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Good judgment about yourself is not high confidence. It is confidence that fits.",
+    "options": [
+     "He was 85% sure and 62% right, a gap of 23 points.",
+     "Right: 60% sure and 60% right.",
+     "She was right more often than the others, but far less often than she thought.",
+     "He was 55% sure and 64% right, so he was too modest."
+    ]
+   }
+  },
+  {
+   "id": "ips-thinking-critically-4",
+   "unit": "psychology-science",
+   "topic": "thinking-critically",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which students show overconfidence?",
+   "stimulus": "thinking-critically-s1",
+   "options": [
+    "Abel and Cleo",
+    "Bea and Drew",
+    "Cleo and Drew",
+    "Abel and Bea"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the two numbers in each row. Overconfidence means that \"how sure\" is the larger one.",
+    "options": [
+     "Right: both felt surer than their scores justified.",
+     "Bea’s confidence matched her score, and Drew’s was too low.",
+     "Drew was right more often than he expected.",
+     "Abel yes, but Bea was exactly as accurate as she expected."
+    ]
+   }
+  },
+  {
+   "id": "ips-thinking-critically-5",
+   "unit": "psychology-science",
+   "topic": "thinking-critically",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "After what percent of the nights with the dream did the friend call?",
+   "stimulus": "thinking-critically-s2",
+   "why": {
+    "correct": "There were 3 + 57 = 60 such nights. 3 ÷ 60 = 5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3,
+        57
+       ]
+      },
+      "why": "Divide by all 60 nights with the dream, not by the 57 without a call."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3,
+        600
+       ]
+      },
+      "why": "That is out of all nights. Use only nights with the dream."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-thinking-critically-6",
+   "unit": "psychology-science",
+   "topic": "thinking-critically",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "After what percent of the nights <i>without</i> the dream did the friend call?",
+   "stimulus": "thinking-critically-s2",
+   "why": {
+    "correct": "There were 27 + 513 = 540 such nights. 27 ÷ 540 = 5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      27,
+      540
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        27,
+        30
+       ]
+      },
+      "why": "That is the share of all calls. The question is about all nights without the dream."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-thinking-critically-7",
+   "unit": "psychology-science",
+   "topic": "thinking-critically",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two percents show?",
+   "stimulus": "thinking-critically-s2",
+   "options": [
+    "The dreams come true, because three of them did",
+    "The dreams prevent calls, since 57 nights had no call",
+    "The dreams tell her nothing about the calls",
+    "The diary is useless because one person kept it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "To test \"X goes with Y\" you need all four boxes, not just the striking one.",
+    "options": [
+     "Three did, but calls were just as common after other nights.",
+     "Most nights had no call either way.",
+     "Right: a call was equally likely, 5%, with or without the dream.",
+     "For a claim about Nadia’s own dreams, her diary is the right evidence."
+    ]
+   }
+  },
+  {
+   "id": "ips-thinking-critically-8",
+   "unit": "psychology-science",
+   "topic": "thinking-critically",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Nadia remembered the 3 hits and had forgotten the 57 misses. What is this called?",
+   "stimulus": "thinking-critically-s2",
+   "options": [
+    "Hindsight bias",
+    "The Barnum effect",
+    "Overconfidence",
+    "Confirmation bias"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Hits are vivid. Misses leave nothing to remember, which is why we need written records.",
+    "options": [
+     "That is feeling, after an event, that you knew it would happen.",
+     "That is about vague descriptions of yourself.",
+     "She may be too sure, but the forgetting of misses has its own name.",
+     "Right: she kept what fitted her belief and lost what did not."
+    ]
+   }
+  },
+  {
+   "id": "ips-thinking-critically-9",
+   "unit": "psychology-science",
+   "topic": "thinking-critically",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "With pure guessing, how many of the 25 cards would a person get right on average?",
+   "stimulus": "thinking-critically-s3",
+   "why": {
+    "correct": "One symbol in five matches by luck: 25 ÷ 5 = 5 cards."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      25,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 12.5,
+      "why": "That would be right for two symbols. There are five."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-thinking-critically-10",
+   "unit": "psychology-science",
+   "topic": "thinking-critically",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the average number right for the five members in round 2?",
+   "stimulus": "thinking-critically-s3",
+   "why": {
+    "correct": "(4 + 6 + 5 + 3 + 7) ÷ 5 = 25 ÷ 5 = 5. That is just what guessing gives."
+   },
+   "numeric": {
+    "from": {
+     "fn": "average",
+     "args": [
+      [
+       4,
+       6,
+       5,
+       3,
+       7
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "average",
+       "args": [
+        [
+         11,
+         10,
+         10,
+         10,
+         10
+        ]
+       ]
+      },
+      "why": "That is round 1. Use the last column."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-thinking-critically-11",
+   "unit": "psychology-science",
+   "topic": "thinking-critically",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did five people score so high in round 1?",
+   "stimulus": "thinking-critically-s3",
+   "options": [
+    "They had ESP, but it wore off by the second round",
+    "Among 200 guessers, a few get lucky",
+    "They cheated in round 1 and stopped in round 2",
+    "The test was too short to show anything clear"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pick the top few of any large group of guessers and they will look gifted, until you test them again.",
+    "options": [
+     "An ability that disappears whenever it is checked is no better than luck.",
+     "Right: with so many people, some high scores are expected, and luck does not repeat.",
+     "The table gives no sign of cheating, and luck explains the scores.",
+     "It showed something clear: the best did not stay the best."
+    ]
+   }
+  },
+  {
+   "id": "ips-thinking-critically-12",
+   "unit": "psychology-science",
+   "topic": "thinking-critically",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which source lets you check the evidence most directly?",
+   "stimulus": "thinking-critically-s4",
+   "options": [
+    "Source A, since the coach has tried it",
+    "Source B, the journal article",
+    "Source C, since scientists are quoted",
+    "Source D, since a university signed it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Go as near to the original study as you can.",
+    "options": [
+     "This is one person’s story, from someone with something to sell.",
+     "Right: it shows who took part, what was done and what was found.",
+     "No study is named, so nothing can be checked.",
+     "It is a good summary, and its list leads to the studies. The study itself is still closer to the evidence."
+    ]
+   }
+  },
+  {
+   "id": "ips-thinking-critically-13",
+   "unit": "psychology-science",
+   "topic": "thinking-critically",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the biggest weakness of source A?",
+   "stimulus": "thinking-critically-s4",
+   "options": [
+    "It is a video and not a written text",
+    "It is about rain, which is not a scientific topic",
+    "It is too recent to be trusted by anyone",
+    "It is an anecdote from a person who profits"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two questions catch this: \"How do they know?\" and \"What do they gain?\"",
+    "options": [
+     "A video can present good evidence, and a text can present bad evidence.",
+     "Any sound can be studied scientifically.",
+     "Its date is not given, and newer is often better.",
+     "Right: one story, plus a reason to tell only the good side."
+    ]
+   }
+  },
+  {
+   "id": "ips-thinking-critically-14",
+   "unit": "psychology-science",
+   "topic": "thinking-critically",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What should you do first with source C?",
+   "stimulus": "thinking-critically-s4",
+   "options": [
+    "Look for the study behind the headline",
+    "Share it, because scientists are mentioned",
+    "Reject it, because news stories are false",
+    "Count how many other sites repeat the headline"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Trace the claim to its source before you believe it or throw it out.",
+    "options": [
+     "Right: the headline claims more than any one study could, so read what was found.",
+     "\"Scientists say\" is not evidence until you know which ones and how.",
+     "Many are accurate. The point is to check.",
+     "A hundred copies of one claim are still one claim."
+    ]
+   }
+  },
+  {
+   "id": "ips-thinking-critically-15",
+   "unit": "psychology-science",
+   "topic": "thinking-critically",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "After a couple breaks up, their friends say, \"We could see it coming from the first day.\" Nobody had said so before. What does this show?",
+   "options": [
+    "Confirmation bias",
+    "The Barnum effect",
+    "Hindsight bias",
+    "Pseudoscience"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That is why psychologists write their predictions down before they collect data.",
+    "options": [
+     "That is about searching for support. Here the change came after the outcome was known.",
+     "No vague personality description is involved.",
+     "Right: the outcome feels obvious once it is known.",
+     "Nobody is presenting a false science."
+    ]
+   }
+  },
+  {
+   "id": "ips-thinking-critically-16",
+   "unit": "psychology-science",
+   "topic": "thinking-critically",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An online quiz tells every user, \"You are friendly, but at times you need to be alone.\" Most rate it as very accurate. Why?",
+   "options": [
+    "The statement fits nearly everyone",
+    "The quiz has measured each person well",
+    "Users picked the quiz that suited them best",
+    "People lie when they rate a quiz"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the Barnum effect. A useful description must fit you better than it fits other people.",
+    "options": [
+     "Right: it is vague and two-sided, so each person finds an example.",
+     "Everyone got the same text, so nothing was measured.",
+     "They all took the same quiz.",
+     "No lying is needed. The sentence really does fit them, and everybody else."
+    ]
+   }
+  },
+  {
+   "id": "ips-thinking-critically-17",
+   "unit": "psychology-science",
+   "topic": "thinking-critically",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are signs of pseudoscience? Select all that apply.",
+   "options": [
+    "Each failed test is explained away and the claim stays the same",
+    "The authors say that their result needs to be checked by others",
+    "The proof offered is a page of happy customers",
+    "The claim was changed after new data came in"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The key difference is how a claim behaves when a test goes against it.",
+    "options": [
+     "Right: a claim that nothing can count against is not being tested.",
+     "That is a sign of good science.",
+     "Right: selected stories take the place of fair tests.",
+     "Changing with the evidence is how science works."
+    ]
+   }
+  },
+  {
+   "id": "ips-thinking-critically-18",
+   "unit": "psychology-science",
+   "topic": "thinking-critically",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A company says, \"90% of our users feel sharper after our brain game.\" Which question tests this claim best? Select all that apply.",
+   "options": [
+    "Is the game more expensive than its rivals?",
+    "How many people feel sharper after playing any other game?",
+    "Do the users enjoy the game’s colors and music?",
+    "Has the company been in business for a long time?"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "\"Compared with what?\" is the most useful question you can ask about a percentage.",
+    "options": [
+     "Price says nothing about whether it works.",
+     "Right: without something to compare with, 90% has no meaning.",
+     "Enjoyment is a different matter from sharpness.",
+     "Age does not make a claim true."
+    ]
+   }
+  }
+ ]
+}

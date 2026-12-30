@@ -1,0 +1,182 @@
+{
+ "id": "frq-thinking-critically-gym-bracelet",
+ "type": "problem",
+ "points": 10,
+ "title": "The bracelet that keeps you going",
+ "units": [
+  "psychology-science"
+ ],
+ "topics": [
+  "thinking-critically",
+  "what-psychology-is",
+  "modern-perspectives"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A gym’s claim",
+  "invented": true,
+  "text": "A gym sells a \\$30 \"motivation bracelet\". Its poster shows three smiling members and the words \"I bought the bracelet and I never quit!\" The gym’s records show who was still coming after six months. The bracelet was offered only to members who had paid for a full year.",
+  "table": {
+   "caption": "Members after six months (invented data for practice)",
+   "cols": [
+    "Group",
+    "Still coming",
+    "Stopped coming"
+   ],
+   "rows": [
+    [
+     "Bought the bracelet",
+     "41",
+     "9"
+    ],
+    [
+     "Did not buy it",
+     "81",
+     "69"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the percent of bracelet buyers who were still coming and the percent of the others who were still coming.",
+   "rubric": [
+    {
+     "point": "Buyers: 41 ÷ 50 = 82%.",
+     "accept": [
+      "41 out of 50"
+     ]
+    },
+    {
+     "point": "Others: 81 ÷ 150 = 54%.",
+     "accept": [
+      "81 out of 150"
+     ]
+    }
+   ],
+   "sample": "There were 41 + 9 = 50 buyers, and 41 ÷ 50 = 82% were still coming. There were 81 + 69 = 150 others, and 81 ÷ 150 = 54% were still coming.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "pct",
+        "args": [
+         41,
+         50
+        ]
+       },
+       {
+        "fn": "pct",
+        "args": [
+         81,
+         150
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "value": 40,
+       "why": "That subtracts people. Turn each count into a percent of its own group, and then subtract."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The poster uses three members’ stories. Name this kind of evidence, and explain why the table is better evidence.",
+   "rubric": [
+    {
+     "point": "The stories are anecdotes (anecdotal evidence).",
+     "accept": [
+      "testimonials, single stories"
+     ]
+    },
+    {
+     "point": "The table counts everyone, including the people who bought the bracelet and stopped.",
+     "accept": [
+      "it includes the misses",
+      "it has a group to compare with"
+     ]
+    }
+   ],
+   "sample": "The stories are anecdotes: three cases that the gym picked. The table counts every member, so it also includes the 9 buyers who stopped and the 150 members to compare them with."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "A manager says, \"The bracelet makes people keep coming.\" Give another explanation, using a fact from the description, and say why it matters.",
+   "rubric": [
+    {
+     "point": "Buyers had all paid for a full year, so they had more reason, or more wish, to keep coming from the start.",
+     "accept": [
+      "the two groups differed before anyone bought a bracelet"
+     ]
+    },
+    {
+     "point": "So the 28 point gap could have been there without any bracelet, and the table cannot show that the bracelet caused it.",
+     "accept": [
+      "the table does not show cause"
+     ]
+    }
+   ],
+   "sample": "Only members who had paid for a full year could buy it. They had already shown that they planned to stay, and they had money to lose by stopping. The gap between 82% and 54% might be there without any bracelet, so the table does not show that the bracelet caused it."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Explain why a person might stop going to a gym from the cognitive perspective and from the sociocultural perspective. Give one cause for each.",
+   "rubric": [
+    {
+     "point": "Cognitive: a cause in how the person thinks or interprets things, such as \"everyone here is fitter than I am\".",
+     "accept": [
+      "any thought, belief, expectation or interpretation"
+     ]
+    },
+    {
+     "point": "Sociocultural: a cause in other people or culture, such as friends who do not exercise.",
+     "accept": [
+      "any influence of friends, family, group or custom"
+     ]
+    }
+   ],
+   "sample": "Cognitive: the person thinks, \"Everyone is watching me and I look silly,\" and stays away. Sociocultural: none of their friends exercise, and evenings in their group are for eating out."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A member says after quitting, \"I knew from the first day that I would not last.\" In fact, on the first day they told a friend that they would come three times a week for years. Name the bias and explain it.",
+   "rubric": [
+    {
+     "point": "Hindsight bias.",
+     "accept": [
+      "the \"I knew it all along\" effect"
+     ]
+    },
+    {
+     "point": "After learning the outcome, the person feels that they had expected it, although their own words on the first day say otherwise.",
+     "accept": [
+      "the outcome changed how they remember their prediction"
+     ]
+    }
+   ],
+   "sample": "This is hindsight bias. Now that the outcome is known, it seems to have been obvious all along. What they told the friend on the first day shows that they had expected the opposite."
+  }
+ ]
+}
