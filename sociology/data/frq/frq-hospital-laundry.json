@@ -1,0 +1,171 @@
+{
+ "id": "frq-hospital-laundry",
+ "type": "problem",
+ "points": 8,
+ "title": "The hospital laundry",
+ "units": [
+  "social-class"
+ ],
+ "topics": [
+  "theories-stratification",
+  "stratification-systems",
+  "measuring-class"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Four jobs at a hospital",
+  "invented": true,
+  "text": "The laundry workers at a hospital ask for a raise. The board says that pay follows the importance of the job. A reporter collects some figures. The head of the laundry makes the shifts for twelve workers. The board can dismiss the head of the laundry at any time.",
+  "table": {
+   "caption": "Jobs at the hospital (invented data for practice)",
+   "cols": [
+    "Job",
+    "Years of training",
+    "Applicants for each opening",
+    "Days the hospital could run without the job",
+    "Pay a year"
+   ],
+   "rows": [
+    [
+     "Anesthesiologist",
+     "12",
+     "1",
+     "0",
+     "\\$330,000"
+    ],
+    [
+     "Laundry worker",
+     "0.1",
+     "4",
+     "2",
+     "\\$33,000"
+    ],
+    [
+     "Head of the laundry",
+     "1",
+     "6",
+     "9",
+     "\\$51,000"
+    ],
+    [
+     "Director of image",
+     "4",
+     "35",
+     "more than 365",
+     "\\$198,000"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "State the Davis-Moore thesis in your own words, and show with two figures from the table that one of the jobs fits it well.",
+   "rubric": [
+    {
+     "point": "Unequal rewards are needed to draw able people into important positions that are hard to fill.",
+     "accept": [
+      "high pay as an incentive for key jobs"
+     ]
+    },
+    {
+     "point": "The anesthesiologist: 0 days without the job, 1 applicant, 12 years of training, and the highest pay.",
+     "accept": [
+      "any two of these figures"
+     ]
+    }
+   ],
+   "sample": "The thesis says that a society must offer more for jobs that matter and are hard to fill, so that able people take them on. The anesthesiologist fits. The hospital cannot run a day without the job, only one person applies for each opening, and the pay is the highest."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "How many times as much as a laundry worker does the director of image earn? Explain why this pair is a problem for the board's claim, and name one objection that Melvin Tumin made to the thesis.",
+   "rubric": [
+    {
+     "point": "198,000 ÷ 33,000 = 6 times.",
+     "accept": [
+      "6"
+     ]
+    },
+    {
+     "point": "The hospital stops after two days without laundry but could run a year without the director of image, whose job many people want.",
+     "accept": [
+      "pay does not follow importance or scarcity here"
+     ]
+    },
+    {
+     "point": "An objection such as: importance is hard to measure without looking at pay, birth blocks talent, or people work for other rewards too.",
+     "accept": [
+      "circular reasoning",
+      "wasted talent",
+      "rewards other than money"
+     ]
+    }
+   ],
+   "sample": "The director earns 198,000 ÷ 33,000 = 6 times as much. Yet the hospital could run for more than a year without the director and just two days without clean laundry, and 35 people want each opening for director. Tumin objected that nobody has a measure of importance apart from pay, so the argument can run in a circle.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       198000,
+       33000
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": 165000,
+       "why": "That is the difference in dollars. Divide to get how many times as much."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "Describe the position of the head of the laundry with an idea of Erik Olin Wright's. Give the evidence.",
+   "rubric": [
+    {
+     "point": "A contradictory class location: the head gives orders to twelve workers and can be dismissed by the board.",
+     "accept": [
+      "features of both owners and workers"
+     ]
+    }
+   ],
+   "sample": "It is a contradictory class location. The head of the laundry controls the shifts of twelve workers, as an owner might, but owns nothing and can be dismissed by the board, as a worker can."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Use Max Weber's three dimensions to explain what the laundry workers could gain from forming a union, and what a union would not change by itself.",
+   "rubric": [
+    {
+     "point": "A union is party: organized influence over decisions about pay.",
+     "accept": [
+      "organized backing",
+      "collective influence"
+     ]
+    },
+    {
+     "point": "It would not by itself change the honor given to the job, which is status, or make the workers owners of property, which is class.",
+     "accept": [
+      "status stays low",
+      "no property"
+     ]
+    }
+   ],
+   "sample": "By class the workers have little property, and by status the job brings little honor. A union would give them party, an organized voice when pay is decided. It could raise the wage. It would not by itself bring the job more respect or make anyone an owner."
+  }
+ ]
+}

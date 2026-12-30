@@ -1,0 +1,664 @@
+{
+ "stimuli": {
+  "theories-stratification-s1": {
+   "kind": "quantitative",
+   "title": "Pay in Harlow Bay",
+   "text": "The town of Harlow Bay compares four jobs. Residents were asked whether the town would be in trouble within a week if nobody did the job.",
+   "invented": true,
+   "table": {
+    "caption": "Four jobs and what they pay (invented data for practice)",
+    "cols": [
+     "Job",
+     "Years of training",
+     "Applicants for each opening",
+     "\"In trouble within a week\"",
+     "Pay a year"
+    ],
+    "rows": [
+     [
+      "Surgeon",
+      "13",
+      "1",
+      "91%",
+      "\\$310,000"
+     ],
+     [
+      "Garbage collector",
+      "0.1",
+      "3",
+      "88%",
+      "\\$36,000"
+     ],
+     [
+      "Child care worker",
+      "1",
+      "2",
+      "79%",
+      "\\$29,000"
+     ],
+     [
+      "Brand consultant",
+      "5",
+      "40",
+      "4%",
+      "\\$185,000"
+     ]
+    ]
+   }
+  },
+  "theories-stratification-s2": {
+   "kind": "quantitative",
+   "title": "A day at the glass workshop",
+   "text": "A workshop makes lamps. The figures are for one worker and one day of 8 hours, after glass, energy and rent have been paid.",
+   "invented": true,
+   "table": {
+    "caption": "Where the value of a day's work goes (invented data for practice)",
+    "cols": [
+     "Item",
+     "Amount"
+    ],
+    "rows": [
+     [
+      "Value that the worker's lamps add",
+      "\\$240"
+     ],
+     [
+      "Wage",
+      "\\$150"
+     ],
+     [
+      "Kept by the owner",
+      "\\$90"
+     ]
+    ]
+   }
+  },
+  "theories-stratification-s3": {
+   "kind": "quantitative",
+   "title": "Three people in one county",
+   "text": "Max Weber said that class, status and party can come apart. Residents rated how much respect each person gets. The last column gives the group that each can call on.",
+   "invented": true,
+   "table": {
+    "caption": "Three kinds of standing (invented data for practice)",
+    "cols": [
+     "Person",
+     "Property and income",
+     "Respect (0 to 100)",
+     "Organized backing"
+    ],
+    "rows": [
+     [
+      "Retired judge",
+      "Modest pension, small house",
+      "88",
+      "None"
+     ],
+     [
+      "Scrapyard owner",
+      "\\$4 million, three yards",
+      "31",
+      "None"
+     ],
+     [
+      "Head of the teachers' union",
+      "\\$71,000, rents a flat",
+      "55",
+      "2,300 members"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-theories-stratification-1",
+   "unit": "social-class",
+   "topic": "theories-stratification",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What did Kingsley Davis and Wilbert Moore argue in 1945?",
+   "options": [
+    "Unequal rewards come from the power of owners over workers",
+    "Unequal rewards will disappear once people see their shared interests",
+    "Unequal rewards depend on how people act in face-to-face meetings",
+    "Unequal rewards draw able people into key jobs"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Their claim is about positions, not persons: some jobs must be filled well, so they must be made attractive.",
+    "options": [
+     "That is closer to Marx.",
+     "That is a Marxist hope, not their claim.",
+     "That is the kind of thing an interactionist would study.",
+     "Right: without them, few would go through long training."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-stratification-2",
+   "unit": "social-class",
+   "topic": "theories-stratification",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which job fits the Davis-Moore thesis best?",
+   "stimulus": "theories-stratification-s1",
+   "options": [
+    "Garbage collector",
+    "Child care worker",
+    "Surgeon",
+    "Brand consultant"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The thesis has two parts, importance and scarcity. Garbage collection is vital, but many people could do it.",
+    "options": [
+     "It is seen as vital, but the training is short and the pay low.",
+     "Residents call it vital, and it has the lowest pay.",
+     "Right: it is seen as vital, few can do it, training is long, and pay is high.",
+     "Pay is high, though few call it vital and forty people want each opening."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-stratification-3",
+   "unit": "social-class",
+   "topic": "theories-stratification",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which row would a critic of the thesis point to first?",
+   "stimulus": "theories-stratification-s1",
+   "options": [
+    "The surgeon",
+    "The brand consultant",
+    "The garbage collector",
+    "The four rows taken together, since pay differs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Melvin Tumin replied to Davis and Moore in 1953. He asked how importance can be measured without looking at the pay.",
+    "options": [
+     "This is the case that fits best.",
+     "Right: the job is well paid though many want it and few think that the town needs it.",
+     "A defender has an answer: many people could do the job, so pay can stay low.",
+     "The thesis expects pay to differ. The question is whether it follows importance."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-stratification-4",
+   "unit": "social-class",
+   "topic": "theories-stratification",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as high as the garbage collector's pay is the brand consultant's pay?",
+   "stimulus": "theories-stratification-s1",
+   "why": {
+    "correct": "$\\frac{185{,}000}{36{,}000} = 5.1$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      185000,
+      36000
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.06,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        310000,
+        36000
+       ]
+      },
+      "why": "That is the surgeon."
+     },
+     {
+      "value": 149000,
+      "why": "That is the difference in dollars. The question asks how many times as high."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-stratification-5",
+   "unit": "social-class",
+   "topic": "theories-stratification",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A defender says, \"The survey is no proof. People may not see what a brand consultant does for the shops here.\" Is this a fair reply?",
+   "stimulus": "theories-stratification-s1",
+   "options": [
+    "No, since a majority vote shows how important a job is",
+    "No, since the pay already shows that the job is important",
+    "Yes, since surveys are of no use when the subject is work",
+    "Yes, since a survey records opinion and not a job's real effect"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The weak spot of the whole debate is the same: importance is hard to measure.",
+    "options": [
+     "Many people can be wrong about a job that they do not know.",
+     "That is circular: pay was supposed to follow importance.",
+     "Surveys are useful here. They measure opinion, and that has to be kept in mind.",
+     "Right: to settle it, someone would have to measure what the town loses when the job is not done."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-stratification-6",
+   "unit": "social-class",
+   "topic": "theories-stratification",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the value added goes to the owner?",
+   "stimulus": "theories-stratification-s2",
+   "why": {
+    "correct": "$\\frac{90}{240} = 37.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      90,
+      240
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        90,
+        150
+       ]
+      },
+      "why": "You divided by the wage. The question asks about the whole value."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        150,
+        240
+       ]
+      },
+      "why": "That is the worker's part."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-stratification-7",
+   "unit": "social-class",
+   "topic": "theories-stratification",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "After how many hours of the 8-hour day has the worker added as much value as the day's wage?",
+   "stimulus": "theories-stratification-s2",
+   "why": {
+    "correct": "$\\$240$ in 8 hours is $\\$30$ an hour, and $\\frac{150}{30} = 5$ hours. Marx would say that the other 3 hours are worked for the owner."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8,
+      {
+       "fn": "div",
+       "args": [
+        150,
+        240
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "hours",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Those are the hours left over. The question asks how long it takes to add the wage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-stratification-8",
+   "unit": "social-class",
+   "topic": "theories-stratification",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How would the owner's defender answer the charge of exploitation?",
+   "stimulus": "theories-stratification-s2",
+   "options": [
+    "The \\$90 pays for risk, tools and organizing the work",
+    "The \\$90 is a sign that the worker is lazy",
+    "The \\$90 will turn into wages as soon as workers become class conscious",
+    "The \\$90 is small because the workshop belongs to a status group"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Marx calls the \\$90 surplus value. Whether it is fair is a question that the arithmetic cannot settle.",
+    "options": [
+     "Right: without the workshop, the worker could not add \\$240 a day.",
+     "The worker's effort is not in question.",
+     "That is a Marxist's hope, not the owner's defense.",
+     "A status group is about honor and way of life."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-stratification-9",
+   "unit": "social-class",
+   "topic": "theories-stratification",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The worker says, \"The boss earned it. If I were smarter, I would own the place.\" A Marxist calls this false consciousness. What is the main objection to using that term?",
+   "stimulus": "theories-stratification-s2",
+   "options": [
+    "It applies to owners and not to workers",
+    "It means the same as class consciousness",
+    "It denies that workers are paid less than the value they add to the product",
+    "It lets the scholar decide what others ought to think"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A careful researcher asks first what the worker knows, compares with and hopes for.",
+    "options": [
+     "Marxists use it mostly about workers.",
+     "It is the opposite: not seeing a shared interest.",
+     "The term builds on that claim.",
+     "Right: the worker may know the facts and judge them differently."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-stratification-10",
+   "unit": "social-class",
+   "topic": "theories-stratification",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who stands highest by status, in Weber's sense?",
+   "stimulus": "theories-stratification-s3",
+   "options": [
+    "The scrapyard owner",
+    "The head of the union",
+    "The retired judge",
+    "The owner and the judge, who tie"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For Weber, status is honor in the eyes of others. In \"Status and role\" the word meant any position. Watch for the difference.",
+    "options": [
+     "The owner leads by class, which is about property and income.",
+     "The strength there is in party, an organized group.",
+     "Right: status is honor, and the judge has the most.",
+     "88 and 31 are far apart."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-stratification-11",
+   "unit": "social-class",
+   "topic": "theories-stratification",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can the head of the union do that the scrapyard owner cannot easily do?",
+   "stimulus": "theories-stratification-s3",
+   "options": [
+    "Buy a second house without a loan",
+    "Get many people to act together",
+    "Win respect by a show of wealth",
+    "Live without working"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Party does not have to mean a political party. Unions, lobbies and clubs that seek influence count too.",
+    "options": [
+     "The owner could do that more easily.",
+     "Right: an organized group is what Weber meant by party.",
+     "Neither row suggests it, and the owner's wealth has not brought respect.",
+     "The owner has the means for that."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-stratification-12",
+   "unit": "social-class",
+   "topic": "theories-stratification",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How does this table speak against a view that looks at property alone?",
+   "stimulus": "theories-stratification-s3",
+   "options": [
+    "Respect and influence do not line up with wealth here",
+    "It shows that property has no effect on anything",
+    "It shows that the three people have the same amount of power",
+    "It shows that the owner will soon lose the business"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Weber agreed with Marx that property matters. He added two more ladders beside it.",
+    "options": [
+     "Right: the richest of the three gets the least respect and has no organized backing.",
+     "The owner's wealth still buys comfort and security.",
+     "Their power rests on different things and need not be equal.",
+     "Nothing in the table is about the future."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-stratification-13",
+   "unit": "social-class",
+   "topic": "theories-stratification",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "To braid hair for pay in an invented state, a person needs 1,500 hours of beauty school. The rule was proposed by the owners of salons. Which idea fits best?",
+   "options": [
+    "The Davis-Moore thesis",
+    "False consciousness",
+    "A contradictory class location",
+    "Social closure"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Defenders of licenses say that they protect customers. Research can compare harm to customers with and without the rule.",
+    "options": [
+     "It would ask whether braiding needs such training. The case points to who gains from the rule.",
+     "Nobody here is mistaken about their own interest.",
+     "That is about a job between two classes, such as a manager.",
+     "Right: a group in the trade raises the price of entry for others."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-stratification-14",
+   "unit": "social-class",
+   "topic": "theories-stratification",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Before the state asked for the 1,500 hours, 320 people braided hair for pay. Three years later there were 120, and the usual price had gone from \\$80 to \\$108 (invented data). By what percent did the price rise?",
+   "why": {
+    "correct": "$\\frac{108 - 80}{80} = 35\\%$. Fewer sellers, higher price: this is what a closed group gains."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      80,
+      108
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "That is the rise in dollars. Divide it by the old price."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        28,
+        108
+       ]
+      },
+      "why": "Divide by the starting price, $\\$80$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-stratification-15",
+   "unit": "social-class",
+   "topic": "theories-stratification",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A shift supervisor at a warehouse makes the schedule for 30 packers, earns a little more than they do, and can be dismissed by the regional office at any time. How would Erik Olin Wright describe this position?",
+   "options": [
+    "As a member of the bourgeoisie",
+    "As a contradictory class location",
+    "As a status group",
+    "As a member of an estate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Wright wanted to keep Marx's question and make room for the many people between owners and workers.",
+    "options": [
+     "The supervisor owns no part of the firm.",
+     "Right: it has some of an owner's control and a worker's lack of ownership.",
+     "That is a circle with a shared way of life and honor.",
+     "Legal ranks do not exist here."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-stratification-16",
+   "unit": "social-class",
+   "topic": "theories-stratification",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which questions would a symbolic interactionist ask about class? Select all that apply.",
+   "options": [
+    "How do shoppers guess who has money, and how do clerks treat them?",
+    "How does a waiter's manner change from table to table?",
+    "What percent of national income goes to the top fifth?",
+    "Which law first allowed companies to be owned by shareholders?"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Class is lived in small moments: a glance at shoes, a tone of voice, who says sorry.",
+    "options": [
+     "Right: it is about signs and how people respond to them face to face.",
+     "Right: class is being read and performed.",
+     "Not right: that is a question at the macro level.",
+     "Not right: that is a question about the history of property."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-stratification-17",
+   "unit": "social-class",
+   "topic": "theories-stratification",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match each view with its core claim.",
+   "why": {
+    "correct": "Each view answers a different question, so a good analysis often uses two."
+   },
+   "specific": {
+    "frame": "___ sees unequal rewards as an incentive that serves the whole. ___ sees them as the result of who owns what. ___ adds honor and organized influence to property.",
+    "slots": {
+     "a": {
+      "label": "First view",
+      "options": [
+       "Functionalism",
+       "Interactionism"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It looks at signs and meetings, not at the needs of the whole."
+      }
+     },
+     "b": {
+      "label": "Second view",
+      "options": [
+       "Marx",
+       "Davis and Moore"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They stand for the first view."
+      }
+     },
+     "c": {
+      "label": "Third view",
+      "options": [
+       "Weber",
+       "Tumin",
+       "Veblen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Tumin is known as a critic of Davis and Moore.",
+       "2": "Veblen wrote on spending in order to be seen."
+      }
+     }
+    },
+    "model": "Functionalism sees unequal rewards as an incentive that serves the whole. Marx sees them as the result of who owns what. Weber adds honor and organized influence to property."
+   }
+  }
+ ]
+}
