@@ -1,0 +1,177 @@
+{
+ "id": "frq-swimming-lake-harrow-bay",
+ "type": "problem",
+ "points": 10,
+ "title": "The swimming lake at Harrow Bay",
+ "units": [
+  "aging-disability"
+ ],
+ "topics": [
+  "disability-society",
+  "theories-aging",
+  "experience-aging",
+  "aging-population"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Harrow Bay, 2005 and 2025",
+  "invented": true,
+  "text": "Harrow Bay has a public swimming lake. The path to it ends in twenty steps. The council must decide whether to build a ramp for \\$90,000. One member says, \"We counted for a week. Two people with walkers came. Older people simply like to stay at home, that is natural.\" A retired nurse answers, \"I swam there each day for forty years, and I would again.\"",
+  "table": {
+   "caption": "People in Harrow Bay by age (invented data for practice)",
+   "cols": [
+    "Age",
+    "2005",
+    "2025"
+   ],
+   "rows": [
+    [
+     "0 to 17",
+     "1,000",
+     "700"
+    ],
+    [
+     "18 to 64",
+     "3,000",
+     "2,500"
+    ],
+    [
+     "65 and over",
+     "600",
+     "1,000"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Work out the old-age dependency ratio (older people for each 100 aged 18 to 64) for both years. Then give two reasons, seen in the table, why the town has aged.",
+   "rubric": [
+    {
+     "point": "2005: 600 ÷ 3,000 × 100 = 20.",
+     "accept": [
+      "20"
+     ]
+    },
+    {
+     "point": "2025: 1,000 ÷ 2,500 × 100 = 40.",
+     "accept": [
+      "40"
+     ]
+    },
+    {
+     "point": "Two reasons: there are more older people, and there are fewer children or fewer people of working age.",
+     "accept": [
+      "fewer young people",
+      "longer lives or older people moving in, with fewer births or young people moving away"
+     ]
+    }
+   ],
+   "sample": "In 2005 there were 600 older people for 3,000 of working age, or 20 for each 100. In 2025 there were 1,000 for 2,500, or 40 for each 100. The number of older people has grown, and the numbers of children and of people of working age have fallen.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       1000,
+       2500
+      ]
+     },
+     "prob": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         1000,
+         4200
+        ]
+       },
+       "why": "You divided by the whole town. The ratio uses people aged 18 to 64."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Name the theory of aging behind the council member's last sentence, and the theory that fits the nurse's remark. Give one criticism of the first.",
+   "rubric": [
+    {
+     "point": "Council member: disengagement theory (withdrawal is natural).",
+     "accept": [
+      "disengagement"
+     ]
+    },
+    {
+     "point": "Nurse: continuity theory (going on with what one has long done).",
+     "accept": [
+      "continuity"
+     ]
+    },
+    {
+     "point": "Criticism: many do not withdraw, or they withdraw because they are shut out, here by twenty steps.",
+     "accept": [
+      "not universal",
+      "mistakes a barrier for a wish"
+     ]
+    }
+   ],
+   "sample": "The council member speaks like disengagement theory, which holds that older people withdraw by nature. The nurse fits continuity theory, since she wants to go on with a habit of forty years. Disengagement theory can take a barrier for a wish: some may stay at home because of the steps."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain why the count of one week is weak evidence about how many people would use a ramp.",
+   "rubric": [
+    {
+     "point": "People who cannot manage the steps do not come, so the count misses them.",
+     "accept": [
+      "the barrier keeps them out of the count"
+     ]
+    },
+    {
+     "point": "One week, or one season, may not be typical, or other likely users such as parents with strollers were not counted.",
+     "accept": [
+      "short time",
+      "did not ask people in town"
+     ]
+    }
+   ],
+   "sample": "The count includes those who already manage the steps. The people the ramp is meant for are missing because of the steps. One week is also short, and nobody asked people in town whether they would come."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Describe the problem once with the medical model and once with the social model of disability. Which one does the plan for a ramp follow?",
+   "rubric": [
+    {
+     "point": "Medical model: some people's legs or hearts are too weak for the steps, a matter for doctors.",
+     "accept": [
+      "the problem is in the person"
+     ]
+    },
+    {
+     "point": "Social model: the steps shut people out, and the plan for a ramp follows this model.",
+     "accept": [
+      "the problem is the barrier",
+      "ramp = social model"
+     ]
+    }
+   ],
+   "sample": "In the medical model the problem is that some people are too weak for the steps and need treatment. In the social model the steps are the problem, since they shut out people who could swim well. The ramp follows the social model: it changes the place and not the person."
+  }
+ ]
+}

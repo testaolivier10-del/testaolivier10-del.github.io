@@ -1,0 +1,618 @@
+{
+ "stimuli": {
+  "disability-society-s1": {
+   "kind": "quantitative",
+   "title": "Who has a job?",
+   "text": "The table shows the share of people of 16 to 64 and of 65 and over who had a job in 2025.",
+   "source": "Bureau of Labor Statistics, Persons with a Disability: Labor Force Characteristics, 2025 (March 3, 2026)",
+   "table": {
+    "caption": "Share of people with a job, United States, 2025",
+    "cols": [
+     "Group",
+     "With a disability",
+     "Without a disability"
+    ],
+    "rows": [
+     [
+      "16 to 64",
+      "38.1%",
+      "74.8%"
+     ],
+     [
+      "65 and over",
+      "7.8%",
+      "22.8%"
+     ],
+     [
+      "16 and over, all",
+      "22.8%",
+      "65.2%"
+     ]
+    ]
+   }
+  },
+  "disability-society-s2": {
+   "kind": "text",
+   "title": "Row F",
+   "text": "Two people write to a concert hall after the same evening.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Letter from Mr. Dahl.</b> My neighbor Ines uses a wheelchair. It broke my heart to see her wait by the kitchen door until a cook let her in. She is so brave to go out at all. Could a doctor's fund be set up for people like her?<br><b>Letter from Ines Varga.</b> I am a piano tuner. I came to hear the Schubert. Your main door has four steps, your side door is locked, and Row F, the only row with space for my chair, is behind a pillar. I do not need a fund. I need a door and a seat from which I can see. The man with the double bass would be glad of the ramp as well."
+  },
+  "disability-society-s3": {
+   "kind": "quantitative",
+   "title": "Who uses the elevator?",
+   "text": "An invented train station put in an elevator after a group of disabled riders had asked for it for six years. A student counted the users on one day.",
+   "invented": true,
+   "table": {
+    "caption": "Elevator users on one day (invented data for practice)",
+    "cols": [
+     "User",
+     "People"
+    ],
+    "rows": [
+     [
+      "Wheelchair or walker",
+      "40"
+     ],
+     [
+      "Stroller",
+      "160"
+     ],
+     [
+      "Heavy luggage or a bicycle",
+      "220"
+     ],
+     [
+      "Other",
+      "180"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-disability-society-1",
+   "unit": "aging-disability",
+   "topic": "disability-society",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the social model say about a wheelchair user in front of a flight of stairs?",
+   "options": [
+    "The legs disable the person",
+    "The person is not trying hard enough",
+    "The stairs disable the person",
+    "Nothing can be done about it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The impairment is the same in front of the stairs and in front of the ramp. The disability is not.",
+    "options": [
+     "That is the medical model: the problem lies in the body.",
+     "This blames the person. Neither model says so.",
+     "Right: with a ramp or an elevator the same person gets in.",
+     "The model points to just what can be changed: the building."
+    ]
+   }
+  },
+  {
+   "id": "sgy-disability-society-2",
+   "unit": "aging-disability",
+   "topic": "disability-society",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "For ages 16 to 64, by how many percentage points does the share with a job differ?",
+   "stimulus": "disability-society-s1",
+   "why": {
+    "correct": "$74.8 - 38.1 = 36.7$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      74.8,
+      38.1
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.15,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        65.2,
+        22.8
+       ]
+      },
+      "why": "That is the row for all ages."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        74.8,
+        38.1
+       ]
+      },
+      "why": "That is how many times as high. The question asks for points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-disability-society-3",
+   "unit": "aging-disability",
+   "topic": "disability-society",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The gap for all ages, 42.4 points, is larger than the gap inside each age group. Why?",
+   "stimulus": "disability-society-s1",
+   "options": [
+    "People with a disability are older on average",
+    "Disability is rarer among people over 65",
+    "The survey counted people of 65 and over twice",
+    "People with a disability retire later than others do"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare like with like. The row for 16 to 64 is a fairer picture of the gap at work, though ages differ within it too.",
+    "options": [
+     "Right: half of them were 65 or over, an age at which few people have jobs.",
+     "It is far more common at that age.",
+     "It did not. The effect comes from the mix of ages.",
+     "The row for 65 and over shows fewer of them at work."
+    ]
+   }
+  },
+  {
+   "id": "sgy-disability-society-4",
+   "unit": "aging-disability",
+   "topic": "disability-society",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table leave open?",
+   "stimulus": "disability-society-s1",
+   "options": [
+    "Whether there is a gap of any size",
+    "Which group has more people with a job at 65 and over",
+    "Whether people with a disability have jobs",
+    "How far health, rules and employers each explain the gap"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Audit studies help with one cause. In some, applications that mentioned a disability drew fewer replies, although the condition did not touch the work.",
+    "options": [
+     "There is, in each row.",
+     "The second row answers this.",
+     "Yes: more than a third of those from 16 to 64 do.",
+     "Right: it gives the size of the gap and no causes."
+    ]
+   }
+  },
+  {
+   "id": "sgy-disability-society-5",
+   "unit": "aging-disability",
+   "topic": "disability-society",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which view of disability stands behind Mr. Dahl's letter?",
+   "stimulus": "disability-society-s2",
+   "options": [
+    "The social model",
+    "Universal design",
+    "The medical model",
+    "The political economy of aging, since he talks about a fund"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "He means well. Pity is a common form of ableism, as is calling someone brave for buying a concert ticket.",
+    "options": [
+     "That is Ines's view: the door, the row, the pillar.",
+     "This would mean building for all from the start. He asks for a fund.",
+     "Right: he sees a misfortune in Ines that doctors should deal with.",
+     "The letter is not about old age or pensions."
+    ]
+   }
+  },
+  {
+   "id": "sgy-disability-society-6",
+   "unit": "aging-disability",
+   "topic": "disability-society",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The double bass player would use the ramp too. Which idea does Ines touch on here?",
+   "stimulus": "disability-society-s2",
+   "options": [
+    "Person-first language",
+    "Universal design",
+    "The medical model of disability",
+    "Courtesy stigma, which spreads to the people around her"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Curb cuts were fought for by wheelchair users. Parents with strollers, travelers with suitcases and delivery workers use them each day.",
+    "options": [
+     "That is about wording.",
+     "Right: what is built for some turns out to help many.",
+     "She does not speak of treatment.",
+     "The musician suffers no stigma. He has a heavy instrument."
+    ]
+   }
+  },
+  {
+   "id": "sgy-disability-society-7",
+   "unit": "aging-disability",
+   "topic": "disability-society",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which answer from the hall would treat this as a public issue and not as Ines's private trouble?",
+   "stimulus": "disability-society-s2",
+   "options": [
+    "We will change the entrance and the seating plan",
+    "We will send a helper to carry Ms. Varga up the steps",
+    "We will give Ms. Varga a free ticket and our best wishes",
+    "We suggest that Ms. Varga listen to a recording of the concert at home"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask of any answer: whom does it help next month, when someone else comes?",
+    "options": [
+     "Right: it alters the arrangement that shuts people out.",
+     "It solves one evening and leaves her dependent on others.",
+     "A gift does not open the door.",
+     "This keeps the barrier and removes the guest."
+    ]
+   }
+  },
+  {
+   "id": "sgy-disability-society-8",
+   "unit": "aging-disability",
+   "topic": "disability-society",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some disabled scholars criticize the social model, although they share its aims. What might they say about Ines's case?",
+   "stimulus": "disability-society-s2",
+   "options": [
+    "Ramps are of no use to anyone",
+    "The steps have nothing to do with her being shut out",
+    "Disabled people should leave such matters to doctors",
+    "A ramp will not end pain or tiredness, if she has them"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Liz Crow and Tom Shakespeare wrote in this vein. Many now see disability as the meeting of a body with a world, and both can be worked on.",
+    "options": [
+     "They support ramps. Their point is that ramps are not everything.",
+     "They would agree with her about the steps.",
+     "This is the medical model, which they reject.",
+     "Right: bodies matter as well as barriers."
+    ]
+   }
+  },
+  {
+   "id": "sgy-disability-society-9",
+   "unit": "aging-disability",
+   "topic": "disability-society",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the users came with a wheelchair or walker?",
+   "stimulus": "disability-society-s3",
+   "why": {
+    "correct": "$40 + 160 + 220 + 180 = 600$ users. $\\frac{40}{600} = 6.7\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      40,
+      600
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        40,
+        560
+       ]
+      },
+      "why": "You divided by the other users. Divide by all 600."
+     },
+     {
+      "value": 40,
+      "why": "That is the number of people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-disability-society-10",
+   "unit": "aging-disability",
+   "topic": "disability-society",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best conclusion from the count?",
+   "stimulus": "disability-society-s3",
+   "options": [
+    "The elevator was not needed by wheelchair users",
+    "Most who gain are not those it was built for",
+    "People with strollers asked for the elevator",
+    "Disabled riders make up 6.7% of the people in town"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is called the curb-cut effect. It is a strong argument, but not the only one: access would be owed even if just one person used it, many would say.",
+    "options": [
+     "For them it is the difference between traveling and not traveling.",
+     "Right: more than nine in ten came with a stroller, luggage or for other reasons.",
+     "The text says that disabled riders did.",
+     "The count covers users of the elevator on one day."
+    ]
+   }
+  },
+  {
+   "id": "sgy-disability-society-11",
+   "unit": "aging-disability",
+   "topic": "disability-society",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A council member says, \"Just 40 people in wheelchairs. Not worth it.\" What does the count miss, apart from the other users?",
+   "stimulus": "disability-society-s3",
+   "options": [
+    "People who stopped coming in the years without it",
+    "Riders who took the stairs since they like to walk",
+    "The price of a ticket",
+    "The number of trains on that day"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Low use can be the result of a barrier. The same holds for a school that says it has never had a blind student.",
+    "options": [
+     "Right: a place that shuts people out will not see them in its counts.",
+     "They were free to choose, so they lost nothing.",
+     "It has no bearing on who can reach the platform.",
+     "It might change the total. It does not touch the point about access."
+    ]
+   }
+  },
+  {
+   "id": "sgy-disability-society-12",
+   "unit": "aging-disability",
+   "topic": "disability-society",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2025 the unemployment rate was 8.3% for people with a disability and 4.1% for others. (It counts people who have no job and are looking for one.) How many times as high was it?",
+   "why": {
+    "correct": "$\\frac{8.3}{4.1} \\approx 2.0$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8.3,
+      4.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        8.3,
+        4.1
+       ]
+      },
+      "why": "That is the difference in percentage points. Divide to get how many times as high."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4.1,
+        8.3
+       ]
+      },
+      "why": "You divided the wrong way around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-disability-society-13",
+   "unit": "aging-disability",
+   "topic": "disability-society",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A Deaf teacher says, \"I am not a person with a hearing loss. I am Deaf. It is a language and a culture.\" What follows for wording?",
+   "options": [
+    "Say \"the deaf\" in formal writing",
+    "Say \"person with deafness\" to everyone, as the one correct form",
+    "Use the words that the person prefers",
+    "Avoid the subject altogether"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Person with a disability\" and \"disabled person\" are both in use. The first puts the person ahead of the label. The second says that disability is nothing to hide, or that society disables.",
+    "options": [
+     "It turns people into a trait. Most guides advise against it.",
+     "This teacher has just said no to it.",
+     "Right: some choose person-first and others identity-first language.",
+     "Silence does not help. Asking does."
+    ]
+   }
+  },
+  {
+   "id": "sgy-disability-society-14",
+   "unit": "aging-disability",
+   "topic": "disability-society",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How would a conflict theorist explain why buildings with steps were put up for so long?",
+   "options": [
+    "Steps gave each building a function in keeping society together",
+    "Those who planned and paid did not need ramps",
+    "People at the door agreed on what a step means",
+    "Architects of the past did not know that some people are unable to walk"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Laws on access came after protest. In this view rights follow when a group gains the power to press for them.",
+    "options": [
+     "This is how a functionalist might begin, and it would be hard to show.",
+     "Right: people shut out had little say over money and rules.",
+     "This would be an interactionist's interest in meaning.",
+     "They knew. War veterans and old people were part of every town."
+    ]
+   }
+  },
+  {
+   "id": "sgy-disability-society-15",
+   "unit": "aging-disability",
+   "topic": "disability-society",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Goran's hearing got worse at 58. In meetings he nods and guesses. His boss writes, \"Goran has lost interest.\" Which reading would the social model suggest?",
+   "options": [
+    "The meeting is run in a way that leaves him out",
+    "Goran ought to retire, since his ears will not improve",
+    "The boss has shown that Goran is lazy",
+    "Goran's coworkers should speak for him in the meetings"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many people do not call themselves disabled when they get older, and do not ask for changes. Fear of ageism and of ableism often come together.",
+    "options": [
+     "Right: captions, a better room or one speaker at a time would bring him back.",
+     "This takes the impairment for the whole story.",
+     "The boss saw a result and guessed at a motive.",
+     "Then others decide for him, and the barrier stays."
+    ]
+   }
+  },
+  {
+   "id": "sgy-disability-society-16",
+   "unit": "aging-disability",
+   "topic": "disability-society",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are reasonable accommodations at work? Select all that apply.",
+   "options": [
+    "A screen reader for a clerk with low vision",
+    "Hiring someone else to do the whole job",
+    "A later start for an analyst whose medicine makes mornings hard",
+    "A new title for the job"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "In the United States the Americans with Disabilities Act of 1990 asks employers with 15 or more workers for such changes, unless they would be an undue hardship.",
+    "options": [
+     "Right: it lets the clerk do the same job.",
+     "Not right: then the person no longer has the job.",
+     "Right: the work gets done at another hour.",
+     "Not right: a title removes no barrier."
+    ]
+   }
+  },
+  {
+   "id": "sgy-disability-society-17",
+   "unit": "aging-disability",
+   "topic": "disability-society",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences.",
+   "why": {
+    "correct": "The difference between impairment and disability is the key to the whole topic."
+   },
+   "specific": {
+    "frame": "A lasting difference in how a body works is an ___. The view that barriers disable people is the ___ model. Treating people without disabilities as the standard is ___.",
+    "slots": {
+     "a": {
+      "label": "The difference",
+      "options": [
+       "impairment",
+       "accommodation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a change that helps a person take part."
+      }
+     },
+     "b": {
+      "label": "The model",
+      "options": [
+       "social",
+       "medical",
+       "economic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It places the problem in the person.",
+       "2": "This is not one of the two main models."
+      }
+     },
+     "c": {
+      "label": "The standard",
+      "options": [
+       "ableism",
+       "ageism",
+       "universal design"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about age.",
+       "2": "That means planning for as many people as possible."
+      }
+     }
+    },
+    "model": "A lasting difference in how a body works is an impairment. The view that barriers disable people is the social model. Treating people without disabilities as the standard is ableism."
+   }
+  }
+ ]
+}
