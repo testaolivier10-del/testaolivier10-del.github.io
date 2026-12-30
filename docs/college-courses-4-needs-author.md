@@ -35,3 +35,6 @@ Doubts for a person, one line each.
 - Developmental Psychology 12.4: one paragraph on average test score differences between ethnic groups in the US and why heritability does not explain them. Please read the wording once.
 - Developmental Psychology 12.7: ADHD, dyslexia and US school law (IDEA, Section 504) are simplified in our own words. A clinician or school psychologist should read them once.
 - Developmental Psychology chapters 11 and 12: which figures were read in a source and which come from memory is listed in the two self reports.
+- Nutrition 8.11 and 8.12 (underweight, eating disorders): written without numbers or cases about intake. A clinician should read both before launch, and the help lines (988; SAMHSA 1-800-662-4357 in 7.7) should be checked on that day.
+- Nutrition 8.9 and 8.10: trial results of weight programs, medicines and surgery are told as evidence, without doses or advice. Please read the wording once; the drug approvals are dated December 2026.
+- Nutrition chapters 7 and 8: facts written from memory are listed in the two self reports.
