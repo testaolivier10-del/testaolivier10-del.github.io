@@ -1,0 +1,72 @@
+{
+ "topic": "plane-vectors",
+ "hook": "You row straight across a river, and you land far downstream. Your speed and the speed of the water have added up, but not like numbers. Each has a direction, and the directions matter. You need arrows that can be added.",
+ "prereq": [
+  {
+   "q": "What is $10\\cos\\frac{\\pi}{6}$?",
+   "options": [
+    "$5\\sqrt{3}$",
+    "5",
+    "$\\frac{10}{\\sqrt{3}}$"
+   ],
+   "correct": 0,
+   "why": "$\\cos\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{2}$.",
+   "review": "trig-review"
+  },
+  {
+   "q": "A point has the polar coordinates $\\left(4, \\frac{\\pi}{2}\\right)$. What are $x$ and $y$?",
+   "options": [
+    "0 and 4",
+    "4 and 0",
+    "2 and 2"
+   ],
+   "correct": 0,
+   "why": "Straight up, 4 away.",
+   "review": "polar-coordinates"
+  }
+ ],
+ "figure": {
+  "figure": "plane-vectors-sum",
+  "caption": "Put the second arrow at the tip of the first. The sum goes from the start to the end."
+ },
+ "chain": [
+  {
+   "cause": "A quantity has a size and a direction",
+   "effect": "draw it as an arrow"
+  },
+  {
+   "cause": "Split the arrow into right and up",
+   "effect": "you get two components"
+  },
+  {
+   "cause": "Do two arrows one after the other",
+   "effect": "the components add up"
+  },
+  {
+   "cause": "Divide by the length",
+   "effect": "you get a unit vector, a pure direction"
+  }
+ ],
+ "ideas": [
+  "$\\left\\langle a, b \\right\\rangle $: $a$ to the right, $b$ up. The magnitude is $\\sqrt{a^2 + b^2}$.",
+  "Length $L$ and angle $\\theta$ give $\\left\\langle L\\cos\\theta, L\\sin\\theta \\right\\rangle $.",
+  "Add, subtract and multiply by numbers in each component separately.",
+  "From $A$ to $B$: end minus start.",
+  "$\\mathbf{i} = \\left\\langle 1, 0 \\right\\rangle $ and $\\mathbf{j} = \\left\\langle 0, 1 \\right\\rangle $, so $\\left\\langle a, b \\right\\rangle  = a\\mathbf{i} + b\\mathbf{j}$."
+ ],
+ "misconception": {
+  "wrong": "The magnitude of a sum is the sum of the magnitudes.",
+  "right": "That is only true if both point in the same direction. A step of 3 to the east and one of 4 to the north bring you 5 away, not 7."
+ },
+ "check": [
+  "ccl-plane-vectors-14",
+  "ccl-plane-vectors-1",
+  "ccl-plane-vectors-2",
+  "ccl-plane-vectors-3",
+  "ccl-plane-vectors-9",
+  "ccl-plane-vectors-10",
+  "ccl-plane-vectors-12",
+  "ccl-plane-vectors-16"
+ ],
+ "summary": "A vector is an arrow with a length and a direction. In the plane it has two components. You add vectors and multiply them by numbers component by component. The magnitude comes from the Pythagorean theorem. Divide by it to get a unit vector. Velocities and forces add in this way."
+}

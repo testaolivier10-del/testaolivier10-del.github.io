@@ -2184,7 +2184,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "vectors in the plane explained"
   },
@@ -8160,6 +8163,78 @@
    "dependsOn": [
     "polar-area-formula",
     "perihelion"
+   ]
+  },
+  {
+   "id": "vector-quantity",
+   "term": "vector",
+   "aliases": [
+    "vectors"
+   ],
+   "taughtIn": "plane-vectors",
+   "dependsOn": []
+  },
+  {
+   "id": "scalar-quantity",
+   "term": "scalar",
+   "aliases": [
+    "scalars",
+    "scalar multiple",
+    "scalar multiples"
+   ],
+   "taughtIn": "plane-vectors",
+   "dependsOn": [
+    "vector-quantity"
+   ]
+  },
+  {
+   "id": "vector-components",
+   "term": "components of a vector",
+   "aliases": [
+    "component of a vector",
+    "vector components"
+   ],
+   "taughtIn": "plane-vectors",
+   "dependsOn": [
+    "vector-quantity"
+   ]
+  },
+  {
+   "id": "vector-magnitude",
+   "term": "magnitude of a vector",
+   "aliases": [
+    "length of a vector",
+    "magnitude",
+    "magnitudes"
+   ],
+   "taughtIn": "plane-vectors",
+   "dependsOn": [
+    "vector-components"
+   ]
+  },
+  {
+   "id": "vector-sum",
+   "term": "sum of vectors",
+   "aliases": [
+    "resultant",
+    "vector addition",
+    "adding vectors"
+   ],
+   "taughtIn": "plane-vectors",
+   "dependsOn": [
+    "vector-components"
+   ]
+  },
+  {
+   "id": "unit-vector",
+   "term": "unit vector",
+   "aliases": [
+    "unit vectors"
+   ],
+   "taughtIn": "plane-vectors",
+   "dependsOn": [
+    "vector-magnitude",
+    "scalar-quantity"
    ]
   }
  ],
