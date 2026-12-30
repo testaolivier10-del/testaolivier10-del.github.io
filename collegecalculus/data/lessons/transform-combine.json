@@ -1,0 +1,71 @@
+{
+ "topic": "transform-combine",
+ "hook": "A phone app turns a photo brighter, wider or upside down without taking a new photo. You can do the same with a graph. Learn one shape well, and you know a hundred more.",
+ "prereq": [
+  {
+   "q": "$f(x) = x^2 + 1$. What is $f(x + 2)$ ?",
+   "options": [
+    "$(x + 2)^2 + 1$",
+    "$x^2 + 3$",
+    "$x^2 + 5$"
+   ],
+   "correct": 0,
+   "why": "Put $x + 2$, in brackets, wherever $x$ stood.",
+   "review": "function-basics"
+  },
+  {
+   "q": "Which $x$ does $\\sqrt{x - 3}$ accept?",
+   "options": [
+    "$x \\ge 3$",
+    "$x \\ge 0$",
+    "$x \\ge -3$"
+   ],
+   "correct": 0,
+   "why": "What stands under the root has to be 0 or more.",
+   "review": "function-basics"
+  }
+ ],
+ "figure": {
+  "figure": "transform-combine-four-changes",
+  "caption": "The dashed graph is $f$. Changes outside the brackets act on heights. Changes inside act sideways, and the opposite way from what you may expect."
+ },
+ "chain": [
+  {
+   "cause": "A number is added or multiplied outside, as in $2f(x) + 1$",
+   "effect": "each height changes just as the formula says"
+  },
+  {
+   "cause": "A number is added inside, as in $f(x + 1)$",
+   "effect": "the graph moves sideways against the sign, here to the left"
+  },
+  {
+   "cause": "A number multiplies inside, as in $f(2x)$",
+   "effect": "the graph is squeezed sideways, since inputs are used up faster"
+  },
+  {
+   "cause": "The output of $g$ goes into $f$",
+   "effect": "the result is the composite function $f(g(x))$"
+  }
+ ],
+ "ideas": [
+  "Outside: $f(x) + c$ moves up by $c$, $cf(x)$ stretches heights by $c$, $-f(x)$ flips upside down.",
+  "Inside: $f(x - c)$ moves right by $c$, $f(cx)$ divides the width by $c$, $f(-x)$ flips left to right.",
+  "$(f \\circ g)(x) = f(g(x))$: $g$ first, then $f$. The order matters.",
+  "To split a formula, ask what you would compute last. That is the outer function."
+ ],
+ "misconception": {
+  "wrong": "$(f \\circ g)(x)$ means $f(x)$ times $g(x)$.",
+  "right": "The small circle means \"feed $g(x)$ into $f$\". With $f(x) = x^2$ and $g(x) = x + 1$, $(f \\circ g)(x) = (x + 1)^2$, while the product is $x^2(x + 1)$."
+ },
+ "check": [
+  "ccl-transform-combine-2",
+  "ccl-transform-combine-3",
+  "ccl-transform-combine-4",
+  "ccl-transform-combine-5",
+  "ccl-transform-combine-6",
+  "ccl-transform-combine-7",
+  "ccl-transform-combine-14",
+  "ccl-transform-combine-15"
+ ],
+ "summary": "Changes outside a function act on its heights, and changes inside act sideways and in reverse. A composite function feeds one function into another, starting from the inside. Its domain is found before simplifying. Splitting a formula into an outer and an inner function is a skill you will use in almost every later chapter."
+}
