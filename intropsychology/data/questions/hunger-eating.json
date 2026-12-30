@@ -1,0 +1,595 @@
+{
+ "stimuli": {
+  "hunger-eating-s1": {
+   "kind": "quantitative",
+   "title": "Ghrelin through one day",
+   "text": "Blood is taken from volunteers before and after each meal. Ghrelin is given as a percent of the highest value of the day.",
+   "invented": true,
+   "table": {
+    "caption": "Average ghrelin level (invented data for practice)",
+    "cols": [
+     "Time",
+     "Ghrelin (% of the daily high)"
+    ],
+    "rows": [
+     [
+      "8:00, before breakfast",
+      "90"
+     ],
+     [
+      "9:30",
+      "45"
+     ],
+     [
+      "12:30, before lunch",
+      "100"
+     ],
+     [
+      "14:00",
+      "50"
+     ],
+     [
+      "18:30, before supper",
+      "95"
+     ],
+     [
+      "20:00",
+      "48"
+     ]
+    ]
+   }
+  },
+  "hunger-eating-s2": {
+   "kind": "quantitative",
+   "title": "Still good?",
+   "text": "After skipping breakfast, volunteers rate how pleasant three foods taste. Then they eat yogurt until they do not want any more of it, and they rate all three again.",
+   "invented": true,
+   "table": {
+    "caption": "Pleasantness from 0 to 10 (invented data for practice)",
+    "cols": [
+     "Food",
+     "Before",
+     "After eating yogurt"
+    ],
+    "rows": [
+     [
+      "Yogurt",
+      "8.0",
+      "3.6"
+     ],
+     [
+      "Cheese",
+      "7.8",
+      "7.1"
+     ],
+     [
+      "Orange",
+      "7.5",
+      "7.4"
+     ]
+    ]
+   }
+  },
+  "hunger-eating-s3": {
+   "kind": "text",
+   "title": "A second lunch",
+   "text": "",
+   "source": "Summary in our own words of Rozin and colleagues, Psychological Science, 1998",
+   "passage": "<p>In the 1990s Paul Rozin and colleagues studied two people whose memory had been badly damaged. Both could talk and reason, but they could not form new lasting memories of events. On three days, each of them was given a full lunch. The table was cleared.</p><p>Between 10 and 30 minutes later, a second lunch was brought in with the words \"Here is lunch.\" Both usually ate it. After another 10 to 30 minutes, a third lunch came, and they usually began on that as well.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-hunger-eating-1",
+   "unit": "motivation-emotion",
+   "topic": "hunger-eating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent does ghrelin fall from just before breakfast to 9:30?",
+   "stimulus": "hunger-eating-s1",
+   "why": {
+    "correct": "$(90 - 45)/90 = 0.50$, a fall of 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        90,
+        45
+       ]
+      },
+      90
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "That is the fall in percentage points. Divide it by the level before breakfast, 90."
+     },
+     {
+      "value": 100,
+      "why": "You divided the fall by the new level. Divide by the old one, 90."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-hunger-eating-2",
+   "unit": "motivation-emotion",
+   "topic": "hunger-eating",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the pattern of ghrelin over the day?",
+   "stimulus": "hunger-eating-s1",
+   "options": [
+    "A steady rise from morning to evening",
+    "Low before meals, high after them",
+    "High before meals, low after them",
+    "A steady fall as more food is eaten during the day"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It works like a messenger from an empty stomach.",
+    "options": [
+     "It goes up and down three times.",
+     "Compare 12:30 with 14:00: the level is halved.",
+     "Right: it peaks at 8:00, 12:30 and 18:30, and it is about half as high after each meal.",
+     "It is back at 95 before supper."
+    ]
+   }
+  },
+  {
+   "id": "ips-hunger-eating-3",
+   "unit": "motivation-emotion",
+   "topic": "hunger-eating",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On another day, volunteers get no lunch. Their ghrelin still rises before 12:30 and then drops a little by 14:00. What does this suggest?",
+   "stimulus": "hunger-eating-s1",
+   "options": [
+    "The stomach fills itself with air at the usual hour of lunch",
+    "The hormone also follows the habits of the day",
+    "The volunteers had eaten in secret",
+    "Ghrelin has no link with eating"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "That may be why you are hungry at noon and less so at two, although you ate nothing. Studies have found patterns like this.",
+    "options": [
+     "Nothing in the data points to this.",
+     "Right: the body expects a meal at the usual hour, as a dog expects food at the sound of the bowl.",
+     "You would need evidence for that, and a small fall has a simpler explanation.",
+     "With meals, the fall was far larger."
+    ]
+   }
+  },
+  {
+   "id": "ips-hunger-eating-4",
+   "unit": "motivation-emotion",
+   "topic": "hunger-eating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many points did the rating of yogurt fall?",
+   "stimulus": "hunger-eating-s2",
+   "why": {
+    "correct": "$8.0 - 3.6 = 4.4$ points, against 0.7 for cheese and 0.1 for orange."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      8.0,
+      3.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3.6,
+      "why": "That is the rating at the end. Subtract it from 8.0."
+     },
+     {
+      "value": 0.7,
+      "why": "That is the fall for cheese."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-hunger-eating-5",
+   "unit": "motivation-emotion",
+   "topic": "hunger-eating",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is this pattern called?",
+   "stimulus": "hunger-eating-s2",
+   "options": [
+    "Sensory-specific satiety",
+    "Taste aversion",
+    "Sensory adaptation in the nose that makes each food taste weaker",
+    "Food neophobia"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is a reason why there is \"always room\" for dessert.",
+    "options": [
+     "Right: the drop is tied to the food that was eaten.",
+     "No illness followed. The yogurt will taste good again tomorrow.",
+     "Then cheese and orange should have lost as much as yogurt.",
+     "That is reluctance to try something new, and all three foods are familiar."
+    ]
+   }
+  },
+  {
+   "id": "ips-hunger-eating-6",
+   "unit": "motivation-emotion",
+   "topic": "hunger-eating",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the pattern predict about a buffet with twenty dishes?",
+   "stimulus": "hunger-eating-s2",
+   "options": [
+    "People eat less, since choosing is tiring",
+    "People eat the same amount, as the stomach has a fixed size",
+    "People stop when their favorite dish has lost its appeal",
+    "People eat more than with one dish"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For our ancestors, a taste for variety probably helped to bring in different nutrients.",
+    "options": [
+     "The table is about taste. It shows that a new food keeps its appeal.",
+     "The stomach sends one signal among many.",
+     "Then they move on to the next one.",
+     "Right: each new taste arrives fresh."
+    ]
+   }
+  },
+  {
+   "id": "ips-hunger-eating-7",
+   "unit": "motivation-emotion",
+   "topic": "hunger-eating",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does this suggest about hunger in people whose memory works?",
+   "stimulus": "hunger-eating-s3",
+   "options": [
+    "Hunger is a choice that has little to do with the body",
+    "Knowing that you have just eaten helps to end a meal",
+    "Eating depends on the taste of the food and not on hunger",
+    "The stomach sends no signals to the brain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Hunger is put together from the stomach, the blood, the clock and what you remember.",
+    "options": [
+     "Body signals matter. Memory is added to them.",
+     "Right: with the stomach full and the memory gone, these patients went on.",
+     "The study did not compare tastes.",
+     "It does. The study shows that these signals alone were not enough."
+    ]
+   }
+  },
+  {
+   "id": "ips-hunger-eating-8",
+   "unit": "motivation-emotion",
+   "topic": "hunger-eating",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the main limit of this study?",
+   "stimulus": "hunger-eating-s3",
+   "options": [
+    "The patients knew the purpose of the study and may have played along with it",
+    "It was done with animals",
+    "It had no measure of behavior",
+    "It has two patients"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A case study can show that something is possible. A later study with healthy people could remind some of them of their last meal and not others.",
+    "options": [
+     "They could hardly remember that an earlier meal had taken place.",
+     "Both were people.",
+     "How much they ate was the measure, and it could be observed directly.",
+     "Right: their brain damage may have affected hunger in other ways too."
+    ]
+   }
+  },
+  {
+   "id": "ips-hunger-eating-9",
+   "unit": "motivation-emotion",
+   "topic": "hunger-eating",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The patients could not remember lunch for even ten minutes. Which part of the brain is most likely to be damaged?",
+   "stimulus": "hunger-eating-s3",
+   "options": [
+    "The cerebellum",
+    "The motor cortex",
+    "The occipital lobes",
+    "The hippocampus"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You met this kind of amnesia in the chapter on memory.",
+    "options": [
+     "It helps with movement and timing.",
+     "They could move and eat normally.",
+     "These process sight.",
+     "Right: it is needed to form new memories of events."
+    ]
+   }
+  },
+  {
+   "id": "ips-hunger-eating-10",
+   "unit": "motivation-emotion",
+   "topic": "hunger-eating",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where is leptin released, and what does it report?",
+   "options": [
+    "By the stomach: that it is empty",
+    "By fat cells: how much energy is stored",
+    "By the pancreas: how long ago you had your last meal",
+    "By the tongue: how sweet the food is"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ghrelin speaks for the next hour, leptin for the coming weeks.",
+    "options": [
+     "That is ghrelin.",
+     "Right: more stores, more leptin, and less hunger.",
+     "The pancreas releases insulin, which handles sugar.",
+     "Taste travels by nerves."
+    ]
+   }
+  },
+  {
+   "id": "ips-hunger-eating-11",
+   "unit": "motivation-emotion",
+   "topic": "hunger-eating",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Hunger is just a rumbling stomach,\" says Emil. Which fact is the strongest reply?",
+   "options": [
+    "Stomachs rumble in people who are not hungry as well",
+    "People whose stomach has been removed still get hungry",
+    "A balloon in the stomach records squeezing when people feel hunger pangs",
+    "Many people like to eat in company"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The brain, above all the hypothalamus, pulls many signals together.",
+    "options": [
+     "It shows that rumbling is a poor sign. It does not show where else hunger comes from.",
+     "Right: so the stomach cannot be the whole story.",
+     "This old finding from 1912 supports Emil rather than you.",
+     "True, but company could simply add to the signals from the stomach."
+    ]
+   }
+  },
+  {
+   "id": "ips-hunger-eating-12",
+   "unit": "motivation-emotion",
+   "topic": "hunger-eating",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Follow the body between two meals.",
+   "why": {
+    "correct": "Several signals say \"enough\": stretch, hormones from the gut, and later the sugar and fat in the blood."
+   },
+   "specific": {
+    "frame": "The stomach empties and releases more {a}. The {b} reads the signal and hunger rises. During the meal the gut stretches and sends signals of {c}.",
+    "slots": {
+     "a": {
+      "label": "Hormone",
+      "options": [
+       "ghrelin",
+       "leptin",
+       "melatonin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Leptin comes from fat cells and changes slowly.",
+       "2": "Melatonin marks the night for the body."
+      }
+     },
+     "b": {
+      "label": "Brain part",
+      "options": [
+       "hypothalamus",
+       "cerebellum",
+       "hippocampus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The cerebellum smooths movement.",
+       "2": "It stores new memories. It helps you know that you ate, but it is not the reader of this hormone."
+      }
+     },
+     "c": {
+      "label": "What the signals bring",
+      "options": [
+       "satiety",
+       "neophobia",
+       "thirst"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is reluctance toward new foods.",
+       "2": "Stretching of the gut tells the brain about food."
+      }
+     }
+    },
+    "model": "The stomach releases more ghrelin, the hypothalamus reads the signal, and the stretched gut brings satiety."
+   }
+  },
+  {
+   "id": "ips-hunger-eating-13",
+   "unit": "motivation-emotion",
+   "topic": "hunger-eating",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Priya has just had a full lunch. She walks past a bakery at 3 pm, smells cinnamon, and wants a roll. What explains it best?",
+   "options": [
+    "Homeostasis that has been badly upset",
+    "An external food cue",
+    "A high level of leptin",
+    "A fall in body stores since lunch"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Learning turns places, times and smells into signals for food.",
+    "options": [
+     "Nothing is out of balance after a full lunch.",
+     "Right: the smell has often come before something sweet, so it now starts the wanting.",
+     "High leptin lowers hunger.",
+     "Little has changed in two hours."
+    ]
+   }
+  },
+  {
+   "id": "ips-hunger-eating-14",
+   "unit": "motivation-emotion",
+   "topic": "hunger-eating",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the evidence say about the idea of a set point for weight? Select all that apply.",
+   "options": [
+    "When stores shrink, hunger rises and the body saves energy",
+    "The range can shift with age, health and surroundings",
+    "It shows that genes have nothing to do with weight",
+    "Each person has one fixed number from birth"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The body defends a range. It is not a thermostat with one number on it.",
+    "options": [
+     "Right: this is the main support. The body pushes back.",
+     "Right: that is why many researchers speak of a \"settling point\".",
+     "Twin studies point to a large influence of genes.",
+     "Weight in whole populations has changed within decades, far too fast for that."
+    ]
+   }
+  },
+  {
+   "id": "ips-hunger-eating-15",
+   "unit": "motivation-emotion",
+   "topic": "hunger-eating",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A blog says: \"Use smaller plates, and you will be less hungry. Science has proved it.\" What should make you careful?",
+   "options": [
+    "Many papers from one leading group on such cues were withdrawn",
+    "Plate size is hard to change in an experiment",
+    "Outside cues have no effect on eating",
+    "Hunger has to be measured with a blood test before it can count"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask who has repeated a finding, and in how many places.",
+    "options": [
+     "Right: more than a dozen papers from one well-known food laboratory were retracted, most of them in 2017 and 2018.",
+     "It is easy to change and to assign at random.",
+     "That goes too far. Company, portions and variety have been studied by many groups.",
+     "People can rate their hunger, and researchers can observe what they eat."
+    ]
+   }
+  },
+  {
+   "id": "ips-hunger-eating-16",
+   "unit": "motivation-emotion",
+   "topic": "hunger-eating",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 30, Tom still refuses foods that he has never seen before. He was offered lentils again and again by a friend who made no fuss, and by the eighth time he liked them. What does this show?",
+   "options": [
+    "He had been conditioned by a punishment",
+    "Liking for foods is fixed before birth",
+    "Neophobia often fades with repeated tasting",
+    "Reluctance toward new foods is a sign of a weak sense of taste"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Being careful with unknown food once protected our ancestors from poison. Culture and experience teach what is safe and good.",
+    "options": [
+     "Nothing unpleasant followed a refusal.",
+     "Then eight tastings would have changed nothing.",
+     "Right: a food that has done no harm several times stops being strange.",
+     "People with a keen sense of taste are often more careful with bitter foods."
+    ]
+   }
+  },
+  {
+   "id": "ips-hunger-eating-17",
+   "unit": "motivation-emotion",
+   "topic": "hunger-eating",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these would the old picture, one \"hunger center\" and one \"satiety center\" in the brain, leave unexplained? Select all that apply.",
+   "options": [
+    "Rats that stop eating after damage to one part of the hypothalamus",
+    "Hunger that rises when the hypothalamus receives ghrelin",
+    "Rats that eat much more after damage to another part",
+    "Patients with memory loss who start a second lunch"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "The older idea was not foolish. It named two stops in a much larger network.",
+    "options": [
+     "This is the kind of finding that the old picture was built on.",
+     "A center that reads a hormone would fit the old picture.",
+     "This fits a satiety center that has been lost.",
+     "Right: memory lies outside the two centers, and yet it changes when a meal ends."
+    ]
+   }
+  }
+ ]
+}
