@@ -1993,7 +1993,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4,
+    6
    ],
    "searchPhrase": "the binomial series explained"
   },
@@ -2004,8 +2006,10 @@
    "chapter": "power-taylor-series",
    "kind": "concept",
    "practices": [
-    1,
-    2
+    2,
+    3,
+    4,
+    5
    ],
    "searchPhrase": "using taylor series explained"
   },
@@ -7473,6 +7477,99 @@
    "dependsOn": [
     "taylor-series",
     "taylors-inequality"
+   ]
+  },
+  {
+   "id": "binomial-theorem",
+   "term": "binomial theorem",
+   "aliases": [],
+   "taughtIn": "binomial-series",
+   "dependsOn": [
+    "polynomial",
+    "factorial"
+   ]
+  },
+  {
+   "id": "binomial-coefficient",
+   "term": "binomial coefficient",
+   "aliases": [
+    "binomial coefficients"
+   ],
+   "taughtIn": "binomial-series",
+   "dependsOn": [
+    "factorial",
+    "binomial-theorem"
+   ]
+  },
+  {
+   "id": "binomial-series",
+   "term": "binomial series",
+   "aliases": [],
+   "taughtIn": "binomial-series",
+   "dependsOn": [
+    "binomial-coefficient",
+    "maclaurin-series",
+    "radius-of-convergence"
+   ]
+  },
+  {
+   "id": "limit-from-a-series",
+   "term": "limit from a series",
+   "aliases": [
+    "limits from series"
+   ],
+   "taughtIn": "using-taylor-series",
+   "dependsOn": [
+    "maclaurin-series",
+    "zero-over-zero-form"
+   ]
+  },
+  {
+   "id": "integral-from-a-series",
+   "term": "integral from a series",
+   "aliases": [
+    "integrals from series"
+   ],
+   "taughtIn": "using-taylor-series",
+   "dependsOn": [
+    "term-by-term-integration",
+    "elementary-function",
+    "alternating-series-estimation-theorem"
+   ]
+  },
+  {
+   "id": "multiplying-power-series",
+   "term": "multiplying power series",
+   "aliases": [
+    "product of power series"
+   ],
+   "taughtIn": "using-taylor-series",
+   "dependsOn": [
+    "maclaurin-series"
+   ]
+  },
+  {
+   "id": "dividing-power-series",
+   "term": "dividing power series",
+   "aliases": [
+    "quotient of power series"
+   ],
+   "taughtIn": "using-taylor-series",
+   "dependsOn": [
+    "multiplying-power-series"
+   ]
+  },
+  {
+   "id": "series-solution",
+   "term": "series solution of a differential equation",
+   "aliases": [
+    "series solution",
+    "series solutions"
+   ],
+   "taughtIn": "using-taylor-series",
+   "dependsOn": [
+    "initial-value-problem",
+    "term-by-term-differentiation"
    ]
   },
   {

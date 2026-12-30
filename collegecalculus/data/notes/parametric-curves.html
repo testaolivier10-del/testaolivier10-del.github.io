@@ -1,0 +1,57 @@
+<p>So far a curve was mostly the graph of a function: put in $x$, get one $y$. That is not enough for a lot of curves. A circle has two heights for most $x$. The path of a fly turns back and crosses itself. The way out is simple. Let $x$ and $y$ both depend on something else.</p>
+
+<h2>Two functions, one point</h2>
+<p>Take a third variable $t$ and two functions. The equations</p>
+<p>$$x = f(t), \qquad y = g(t)$$</p>
+<p>are called <b>parametric equations</b>, and $t$ is the <b>parameter</b>. Each $t$ gives one point $(f(t), g(t))$. When $t$ runs through an interval, the point draws a curve. Think of $t$ as the time, and of the curve as the trace of a pen. (The parameter can also be an angle or anything else.)</p>
+<p>To draw a parametric curve, make a table. For $x = 4 - t^2$ and $y = t + 1$:</p>
+<table class="compare">
+<thead><tr><th>$t$</th><th>$-2$</th><th>$-1$</th><th>0</th><th>1</th><th>2</th></tr></thead>
+<tbody>
+<tr><th>$x$</th><td>0</td><td>3</td><td>4</td><td>3</td><td>0</td></tr>
+<tr><th>$y$</th><td>$-1$</td><td>0</td><td>1</td><td>2</td><td>3</td></tr>
+</tbody>
+</table>
+<figure id="fig-dots" data-fig="parametric-curves-dots"><figcaption>Join the points in the order of t. The arrows show the direction.</figcaption></figure>
+<p>There is no axis for $t$ in the picture. So write a few values of $t$ next to the points, and draw arrows for the <b>direction</b> in which $t$ grows.</p>
+
+<h2>Getting rid of the parameter</h2>
+<p>Often you want to know what kind of curve it is. Then <b>eliminate the parameter</b>. In the example, $t = y - 1$. Put this into the first equation: $x = 4 - (y - 1)^2$. This is a parabola that opens to the left.</p>
+<p>With sines and cosines, do not solve for $t$. Use the Pythagorean identity.</p>
+<div class="worked">
+<p><b>Worked problem: which curve is it?</b> Let $x = 1 + 3\cos t$ and $y = 2\sin t$ for $0 \le t \le \pi$.</p>
+<p><b>1. Isolate cosine and sine:</b> $\cos t = \frac{x - 1}{3}$ and $\sin t = \frac{y}{2}$.</p>
+<p><b>2. Square and add:</b> $\frac{(x - 1)^2}{9} + \frac{y^2}{4} = 1$. This is a stretched circle, an ellipse, around the point $(1, 0)$.</p>
+<p><b>3. Which part?</b> For $0 \le t \le \pi$ the sine is not negative, so $y \ge 0$. Only the upper half is drawn.</p>
+<p><b>4. Direction:</b> $t = 0$ gives $(4, 0)$, and $t = \pi$ gives $(-2, 0)$. The point moves from right to left over the top.</p>
+</div>
+<p>Step 3 is easy to forget. The equation in $x$ and $y$ often describes more points than the parametric curve visits. And it says nothing about when the point is where.</p>
+
+<h2>Circles, and the same path in many ways</h2>
+<p>The equations $x = h + r\cos t$, $y = k + r\sin t$ with $0 \le t \le 2\pi$ run once around the circle with the center $(h, k)$ and the radius $r$, counterclockwise. The start is at the right. If you swap sine and cosine, you start at the top and run clockwise. If you write $3t$ for $t$, you run around three times.</p>
+<p>So one path has many parametric forms. A graph $y = f(x)$ has a very simple one: $x = t$, $y = f(t)$. A straight line from $(x_1, y_1)$ to $(x_2, y_2)$ is</p>
+<p>$$x = x_1 + (x_2 - x_1)t, \qquad y = y_1 + (y_2 - y_1)t, \qquad 0 \le t \le 1.$$</p>
+<p>Check it at the ends: $t = 0$ gives the first point, and $t = 1$ the second.</p>
+
+<h2>A curve that needs a parameter: the cycloid</h2>
+<p>A wheel with the radius $r$ rolls along a road. A mark on its rim draws a curve called a <b>cycloid</b>. There is no handy formula for $y$ in terms of $x$. With the angle $t$ as the parameter it takes three lines.</p>
+<div class="worked">
+<p><b>Worked problem: the rolling wheel.</b> The mark starts at the origin, on the ground.</p>
+<p><b>1. The center:</b> when the wheel has turned through $t$ radians, it has rolled off an arc of the length $rt$. So the center is at $(rt, r)$.</p>
+<p><b>2. From the center to the mark:</b> at $t = 0$ the mark is straight below the center. After the turn it is $r\sin t$ to the left of the center and $r\cos t$ below it.</p>
+<p><b>3. Put together:</b> $x = rt - r\sin t$ and $y = r - r\cos t$.</p>
+<p><b>4. Check:</b> for $t = \pi$ you get $(\pi r, 2r)$. The mark is on top, above the point where the wheel touches the road. For $t = 2\pi$ it is on the ground again, one circumference further on.</p>
+</div>
+<figure id="fig-cycloid" data-fig="parametric-curves-cycloid"><figcaption>One turn of the wheel gives one arch. The next page shows why the ends are so steep.</figcaption></figure>
+
+<h2>Crossing or colliding?</h2>
+<p>Two moving points give a classic trap. Their paths can cross although the points never meet. For a crossing, the same place may be reached at two different times, so use two letters, $t$ and $s$. For a collision, both have to be there at the same $t$. First solve $x_1(t) = x_2(t)$. Then test whether $y_1(t) = y_2(t)$ for this same $t$.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Joining the points by their $x$.</b> The order of $t$ counts, not the order from left to right.</li>
+<li><b>Forgetting the limits.</b> $x = \sin t$ can never leave the interval from $-1$ to 1.</li>
+<li><b>Half a square.</b> If $t = \frac{x}{3}$, then $t^2 = \frac{x^2}{9}$, not $\frac{x^2}{3}$.</li>
+<li><b>The wrong direction.</b> Test $t = 0$ and one more value before you draw an arrow.</li>
+<li><b>Degrees.</b> The rolled arc is $rt$ only if $t$ is in radians.</li>
+</ul>

@@ -1,0 +1,648 @@
+{
+ "stimuli": {
+  "parametric-curves-s1": {
+   "kind": "quantitative",
+   "title": "A cleaning robot",
+   "text": "A robot cleans the floor of a hall. After $t$ minutes it is at $x = t^2 - 4t + 5$, $y = 2t$, in meters from a corner of the hall. It runs from $t = 0$ to $t = 5$.",
+   "invented": true,
+   "table": {
+    "caption": "A cleaning robot (invented data for practice)",
+    "cols": [
+     "$t$ (min)",
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "rows": [
+     [
+      "$x$ (m)",
+      "5",
+      "2",
+      "1",
+      "2",
+      "5",
+      "10"
+     ],
+     [
+      "$y$ (m)",
+      "0",
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+     ]
+    ]
+   }
+  },
+  "parametric-curves-s2": {
+   "kind": "quantitative",
+   "title": "The bucket of a water wheel",
+   "text": "A water wheel has a radius of 2 m. Its center is 1.5 m above the water. One bucket has the position $x = 2\\cos\\frac{\\pi t}{6}$, $y = 1.5 - 2\\sin\\frac{\\pi t}{6}$, with $t$ in seconds and $y$ in meters above the water.",
+   "invented": true,
+   "table": {
+    "caption": "The bucket of a water wheel (invented data for practice)",
+    "cols": [
+     "$t$ (s)",
+     "0",
+     "3",
+     "6",
+     "9"
+    ],
+    "rows": [
+     [
+      "$x$ (m)",
+      "2",
+      "0",
+      "−2",
+      "0"
+     ],
+     [
+      "$y$ (m)",
+      "1.5",
+      "−0.5",
+      "1.5",
+      "3.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-parametric-curves-1",
+   "unit": "parametric-polar",
+   "topic": "parametric-curves",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Eliminate the parameter: write $x$ as a function of $y$.",
+   "stimulus": "parametric-curves-s1",
+   "why": {
+    "correct": "$t = \\frac{y}{2}$, so $x = \\left(\\frac{y}{2}\\right)^2 - 4 \\cdot \\frac{y}{2} + 5 = \\frac{y^2}{4} - 2y + 5$. The path is part of a parabola that opens to the right."
+   },
+   "expr": {
+    "answer": "y^2/4-2y+5",
+    "lhs": "x =",
+    "vars": [
+     "y"
+    ],
+    "domain": [
+     0,
+     10
+    ],
+    "mistakes": [
+     {
+      "expr": "y^2-2y+5",
+      "why": "Square the whole $\\frac{y}{2}$: it gives $\\frac{y^2}{4}$."
+     },
+     {
+      "expr": "y^2/4-4y+5",
+      "why": "$4t$ is $4 \\cdot \\frac{y}{2} = 2y$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-curves-2",
+   "unit": "parametric-polar",
+   "topic": "parametric-curves",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far is the robot from the corner $(0, 0)$ after 3 minutes, in meters? Round to two decimals.",
+   "stimulus": "parametric-curves-s1",
+   "why": {
+    "correct": "At $t = 3$ the robot is at $(2, 6)$. The distance is $\\sqrt{4 + 36} \\approx 6.32$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "Do not add the coordinates. Use the Pythagorean theorem."
+     },
+     {
+      "value": 40,
+      "why": "Take the root at the end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-curves-3",
+   "unit": "parametric-polar",
+   "topic": "parametric-curves",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone plots the points and says: \"At $x = 2$ there are two points, so this cannot be right.\" What do you answer?",
+   "stimulus": "parametric-curves-s1",
+   "options": [
+    "One of the two points is a mistake in the table, because each $x$ has one $y$",
+    "The two points are the same point",
+    "The robot stands still between the two times",
+    "The robot comes past $x = 2$ twice, and that is allowed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each $t$ gives one point. Several $t$ may give the same $x$.",
+    "options": [
+     "That rule holds for $y = f(x)$. Here $x$ and $y$ are functions of $t$.",
+     "They are $(2, 2)$ and $(2, 6)$.",
+     "Between $t = 1$ and $t = 3$ it moves to $x = 1$ and back.",
+     "Right: a parametric curve does not have to pass the vertical line test. Here $t = 1$ and $t = 3$ give two different points with the same $x$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-curves-4",
+   "unit": "parametric-polar",
+   "topic": "parametric-curves",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the smallest distance between the robot and the wall $x = 0$, in meters?",
+   "stimulus": "parametric-curves-s1",
+   "why": {
+    "correct": "$x = (t - 2)^2 + 1$. The smallest value is 1, at $t = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "x^2-4x+5",
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the time. Put it into $x$."
+     },
+     {
+      "value": 5,
+      "why": "That is the distance at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-curves-5",
+   "unit": "parametric-polar",
+   "topic": "parametric-curves",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many seconds does one full turn take?",
+   "stimulus": "parametric-curves-s2",
+   "why": {
+    "correct": "A full turn needs $\\frac{\\pi t}{6} = 2\\pi$, so $t = 12$ s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "value",
+       "args": [
+        "2*pi",
+        0
+       ]
+      },
+      {
+       "fn": "value",
+       "args": [
+        "pi/6",
+        0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "After 6 s the bucket is on the opposite side. That is half a turn."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-curves-6",
+   "unit": "parametric-polar",
+   "topic": "parametric-curves",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which direction does the wheel turn, if $x$ points to the right and $y$ up?",
+   "stimulus": "parametric-curves-s2",
+   "options": [
+    "Counterclockwise, since angles are measured that way",
+    "Clockwise, starting at the right",
+    "Clockwise, starting at the top",
+    "Back and forth, like a swing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read two or three points in the order of $t$. The table shows right, bottom, left, top.",
+    "options": [
+     "That holds for $x = \\cos t$, $y = \\sin t$. Here the sine has a minus sign.",
+     "Right: the bucket goes from the right to the bottom, then to the left and over the top.",
+     "At $t = 0$ the bucket is at $(2, 1.5)$, level with the center.",
+     "$x$ and $y$ together run around the full circle."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-curves-7",
+   "unit": "parametric-polar",
+   "topic": "parametric-curves",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The bucket stays on the circle $x^2 + (y - c)^2 = r^2$. Type the left side with the right number for $c$.",
+   "stimulus": "parametric-curves-s2",
+   "why": {
+    "correct": "$\\frac{x}{2} = \\cos\\frac{\\pi t}{6}$ and $\\frac{y - 1.5}{-2} = \\sin\\frac{\\pi t}{6}$. Square and add: $x^2 + (y - 1.5)^2 = 4$."
+   },
+   "expr": {
+    "answer": "x^2+(y-1.5)^2",
+    "vars": [
+     "x",
+     "y"
+    ],
+    "domain": [
+     -2,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "x^2+(y+1.5)^2",
+      "why": "The center is at height $+1.5$. In the equation it is subtracted."
+     },
+     {
+      "expr": "x^2+(y-2)^2",
+      "why": "2 is the radius. The center has the height 1.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-curves-8",
+   "unit": "parametric-polar",
+   "topic": "parametric-curves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For how many seconds of each turn is the bucket under water? Round to one decimal.",
+   "stimulus": "parametric-curves-s2",
+   "why": {
+    "correct": "Under water means $y \\lt 0$, so $\\sin\\frac{\\pi t}{6} \\gt 0.75$. That holds while the angle runs from $\\arcsin 0.75 \\approx 0.848$ to $\\pi - 0.848 \\approx 2.294$. The angle 1.445 takes $\\frac{6}{\\pi} \\cdot 1.445 \\approx 2.8$ s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        12,
+        {
+         "fn": "value",
+         "args": [
+          "2*pi",
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "value",
+       "args": [
+        "pi-2*arcsin(x)",
+        0.75
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 1.62,
+      "why": "That is the time at which the bucket goes in. It also has to come out again."
+     },
+     {
+      "value": 4.5,
+      "why": "The bucket is not under water for a share of 0.75 of the half turn. Use the arcsine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-curves-9",
+   "unit": "parametric-polar",
+   "topic": "parametric-curves",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A curve has $x = 3t + 1$ and $y = t^2$. Write $y$ as a function of $x$.",
+   "why": {
+    "correct": "$t = \\frac{x - 1}{3}$, so $y = \\frac{(x - 1)^2}{9}$."
+   },
+   "expr": {
+    "answer": "((x-1)/3)^2",
+    "lhs": "y =",
+    "mistakes": [
+     {
+      "expr": "(x-1)^2/3",
+      "why": "The 3 is squared too."
+     },
+     {
+      "expr": "((x+1)/3)^2",
+      "why": "Subtract the 1 on both sides first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-curves-10",
+   "unit": "parametric-polar",
+   "topic": "parametric-curves",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A curve has $x = e^{2t}$ and $y = e^{-t}$. Write $y$ as a function of $x$, for $x \\gt 0$.",
+   "why": {
+    "correct": "$e^t = \\sqrt{x}$, so $y = \\frac{1}{e^t} = \\frac{1}{\\sqrt{x}}$. Or use $xy^2 = 1$."
+   },
+   "expr": {
+    "answer": "1/sqrt(x)",
+    "lhs": "y =",
+    "domain": [
+     0.3,
+     5
+    ],
+    "mistakes": [
+     {
+      "expr": "1/x^2",
+      "why": "From $x = e^{2t}$ you get $e^t = x^{1/2}$, not $x^2$."
+     },
+     {
+      "expr": "sqrt(x)",
+      "why": "$e^{-t}$ is one over $e^t$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-curves-11",
+   "unit": "parametric-polar",
+   "topic": "parametric-curves",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part of the parabola $y = 1 - 2x^2$ does $x = \\sin t$, $y = \\cos 2t$ trace out?",
+   "options": [
+    "The whole parabola, since the equation has no limits",
+    "The arc from $x = -1$ to $x = 1$, over and over again",
+    "The right half",
+    "The arc above the $x$-axis"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "After you eliminate the parameter, go back and ask which $x$ and $y$ can occur.",
+    "options": [
+     "The equation comes from the parameter form, but the parameter form cannot leave $-1 \\le x \\le 1$.",
+     "Right: $\\sin t$ stays between $-1$ and 1, so the point runs back and forth on this arc.",
+     "$\\sin t$ is negative half of the time.",
+     "$\\cos 2t$ also takes the value $-1$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-curves-12",
+   "unit": "parametric-polar",
+   "topic": "parametric-curves",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which equations run once around the circle with the center $(0, 0)$ and the radius 5, clockwise, starting at $(0, 5)$, for $0 \\le t \\le 2\\pi$?",
+   "options": [
+    "$x = 5\\cos t$, $y = 5\\sin t$",
+    "$x = -5\\sin t$, $y = 5\\cos t$",
+    "$x = 5\\sin 2t$, $y = 5\\cos 2t$",
+    "$x = 5\\sin t$, $y = 5\\cos t$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Test $t = 0$ and one more value. That settles both start and direction.",
+    "options": [
+     "This starts at $(5, 0)$ and runs counterclockwise.",
+     "The start is right, but at $\\frac{\\pi}{2}$ it is at $(-5, 0)$. That is counterclockwise.",
+     "The direction is right, but this runs around twice.",
+     "Right: at $t = 0$ the point is $(0, 5)$, and at $t = \\frac{\\pi}{2}$ it is $(5, 0)$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-curves-13",
+   "unit": "parametric-polar",
+   "topic": "parametric-curves",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A wheel with the radius 30 cm rolls to the right. A mark on the rim starts on the ground at the origin. Type the horizontal position $x$ of the mark (in cm) after the wheel has turned through the angle $t$.",
+   "why": {
+    "correct": "The center has moved by the arc $30t$. The mark is $30\\sin t$ behind the center."
+   },
+   "expr": {
+    "answer": "30t-30sin(t)",
+    "lhs": "x =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0,
+     6
+    ],
+    "mistakes": [
+     {
+      "expr": "30t",
+      "why": "That is the position of the center."
+     },
+     {
+      "expr": "30-30cos(t)",
+      "why": "That is the height of the mark."
+     },
+     {
+      "expr": "t-sin(t)",
+      "why": "This is the cycloid for a radius of 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-curves-14",
+   "unit": "parametric-polar",
+   "topic": "parametric-curves",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Compare curve A, $x = t$, $y = t^2$ for $0 \\le t \\le 2$, with curve B, $x = 2 - 2t$, $y = (2 - 2t)^2$ for $0 \\le t \\le 1$.",
+   "options": [
+    "Same points, but B runs backward and in half the time",
+    "Two different parabolas, because the formulas are different",
+    "Same points, same direction, B is twice as fast",
+    "B is half as long as A"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One path has many parametric forms. They differ in direction and in timing.",
+    "options": [
+     "Right: both lie on $y = x^2$ between $(0, 0)$ and $(2, 4)$. B starts at $(2, 4)$.",
+     "In both cases $y = x^2$.",
+     "At $t = 0$, B is at $(2, 4)$, and A is at $(0, 0)$.",
+     "$2 - 2t$ takes all values from 2 down to 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-curves-15",
+   "unit": "parametric-polar",
+   "topic": "parametric-curves",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can you see in the parametric equations of a path, but not in its equation in $x$ and $y$? Select all that apply.",
+   "options": [
+    "The direction of the motion",
+    "The shape of the path",
+    "The time at which each point is reached",
+    "The points where the path meets the $x$-axis"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "When $t$ is eliminated, the time and the order of the points are lost.",
+    "options": [
+     "Right: it is the order of the points as $t$ grows.",
+     "The equation in $x$ and $y$ shows the shape too.",
+     "Right: the equation in $x$ and $y$ no longer has a $t$.",
+     "You find them by setting $y = 0$ in either form."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-curves-16",
+   "unit": "parametric-polar",
+   "topic": "parametric-curves",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two boats have the paths $x = t$, $y = 6 - t$ and $x = 2t - 4$, $y = t - 1$, with the same clock $t \\ge 0$. Which statements are true? Select all that apply.",
+   "options": [
+    "The two boats keep different values of $x$ the whole time",
+    "The paths cross, but the boats do not collide",
+    "The boats collide at $t = 4$",
+    "The paths have no point in common"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Paths cross if the same point occurs at any two times. A collision needs the same point at the same time.",
+    "options": [
+     "$t = 2t - 4$ gives $t = 4$.",
+     "Right: the paths are $y = 6 - x$ and $y = \\frac{x}{2} + 1$. They cross at $x = \\frac{10}{3}$. The first boat is there at $t = \\frac{10}{3}$, the second at $t = \\frac{11}{3}$.",
+     "At $t = 4$ the first boat is at $(4, 2)$ and the second at $(4, 3)$.",
+     "Two lines with different slopes always cross. Here it happens at $\\left(\\frac{10}{3}, \\frac{8}{3}\\right)$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-curves-17",
+   "unit": "parametric-polar",
+   "topic": "parametric-curves",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Explain how to turn parametric equations into one equation.",
+   "why": {
+    "correct": "The equation in x and y often describes more points than the parametric curve really visits."
+   },
+   "specific": {
+    "frame": "To remove t, solve one equation for ___ and put it into the other. If x and y contain a cosine and a sine, use ___ instead. At the end, check ___.",
+    "slots": {
+     "a": {
+      "label": "Solve for",
+      "options": [
+       "t",
+       "y"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The variable that has to disappear is t."
+      }
+     },
+     "b": {
+      "label": "Tool",
+      "options": [
+       "cos² t + sin² t = 1",
+       "the chain rule"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No derivative is needed. The two functions are tied together by an identity."
+      }
+     },
+     "c": {
+      "label": "Check",
+      "options": [
+       "which x and y can occur",
+       "that the curve is a function of x"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A parametric curve does not have to be a function of x."
+      }
+     }
+    },
+    "model": "To remove t, solve one equation for t and put it into the other. If x and y contain a cosine and a sine, use cos² t + sin² t = 1 instead. At the end, check which x and y can occur."
+   }
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "topic": "parametric-curves",
+ "hook": "Where is the valve of a bicycle wheel while the bike rolls past you? It goes up, over and down again, and all the time it also moves forward. No single formula y = f(x) comes to mind. But if you describe x and y separately, each as a function of time, the problem becomes easy.",
+ "prereq": [
+  {
+   "q": "A curve has $\\cos t = \\frac{x}{3}$ and $\\sin t = \\frac{y}{3}$. Which equation follows?",
+   "options": [
+    "$x^2 + y^2 = 9$",
+    "$x + y = 3$",
+    "$x^2 + y^2 = 3$"
+   ],
+   "correct": 0,
+   "why": "$\\cos^2 t + \\sin^2 t = 1$, so $\\frac{x^2}{9} + \\frac{y^2}{9} = 1$.",
+   "review": "trig-review"
+  },
+  {
+   "q": "Is the circle $x^2 + y^2 = 9$ the graph of a function $y = f(x)$?",
+   "options": [
+    "No, most $x$ have two $y$",
+    "Yes, for all $x$",
+    "Yes, for $x$ from $-3$ to 3"
+   ],
+   "correct": 0,
+   "why": "A vertical line meets the circle twice.",
+   "review": "function-basics"
+  }
+ ],
+ "figure": {
+  "figure": "parametric-curves-dots",
+  "caption": "Each value of t gives one point. The arrows show the order of the points."
+ },
+ "chain": [
+  {
+   "cause": "Give x and y each a formula in t",
+   "effect": "every t gives one point"
+  },
+  {
+   "cause": "Let t grow",
+   "effect": "the point moves, and the curve gets a direction"
+  },
+  {
+   "cause": "Eliminate t",
+   "effect": "you see the shape, but direction and timing are gone"
+  },
+  {
+   "cause": "Check which x and y can occur",
+   "effect": "you know which part of the shape is really there"
+  }
+ ],
+ "ideas": [
+  "Parametric equations: $x = f(t)$, $y = g(t)$. The parameter $t$ is often the time.",
+  "To draw the curve, make a table with $t$, $x$ and $y$. Join the points in the order of $t$ and add arrows.",
+  "To find the shape, eliminate $t$: solve for $t$, or use $\\cos^2 t + \\sin^2 t = 1$.",
+  "$x = h + r\\cos t$, $y = k + r\\sin t$ runs counterclockwise around the circle with the center $(h, k)$.",
+  "A path can cross itself, and several $t$ can give the same $x$."
+ ],
+ "misconception": {
+  "wrong": "After I eliminate t, the equation in x and y says the same as the parametric equations.",
+  "right": "It shows the shape only. $x = \\sin t$, $y = \\sin^2 t$ lies on $y = x^2$, but the point never leaves the arc from $x = -1$ to $x = 1$. And the equation does not tell you where the point is at a given time."
+ },
+ "check": [
+  "ccl-parametric-curves-9",
+  "ccl-parametric-curves-1",
+  "ccl-parametric-curves-2",
+  "ccl-parametric-curves-3",
+  "ccl-parametric-curves-4",
+  "ccl-parametric-curves-11",
+  "ccl-parametric-curves-12",
+  "ccl-parametric-curves-13"
+ ],
+ "summary": "Parametric equations describe a curve with two functions of a third variable, the parameter. That suits motion, circles and curves that turn back or cross themselves. Draw them from a table, in the order of t. Eliminate the parameter to see the shape, then check which part is used and in which direction."
+}
