@@ -1,0 +1,193 @@
+{
+ "id": "frq-twins-and-shy-behavior",
+ "type": "problem",
+ "points": 9,
+ "title": "Why are some children shy? Reading a twin study",
+ "units": [
+  "genes-environment"
+ ],
+ "topics": [
+  "twin-adoption-studies",
+  "gene-environment-interplay"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Shy behavior at 4 and at 14",
+  "invented": true,
+  "text": "A team in one city films 420 pairs of twins at age 4 as they meet a stranger, and again at age 14. Raters who do not know which kind of twins they are watching score shy behavior from 0 to 20. All of the twins live with their birth parents. A parent also reports how often friends visit the home.",
+  "table": {
+   "caption": "Correlations between twins for shy behavior (invented data for practice)",
+   "cols": [
+    "Age",
+    "Monozygotic pairs (200)",
+    "Dizygotic pairs (220)"
+   ],
+   "rows": [
+    [
+     "4",
+     "0.60",
+     "0.38"
+    ],
+    [
+     "14",
+     "0.58",
+     "0.29"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Estimate the heritability of shy behavior at age 4 and at age 14. Show your work.",
+   "rubric": [
+    {
+     "point": "Age 4: 2 × (0.60 - 0.38) = 0.44.",
+     "accept": [
+      "0.44 or 44%"
+     ]
+    },
+    {
+     "point": "Age 14: 2 × (0.58 - 0.29) = 0.58.",
+     "accept": [
+      "0.58 or 58%"
+     ]
+    }
+   ],
+   "sample": "Heritability is about twice the gap between the two correlations. At 4 it is 2 × (0.60 - 0.38) = 0.44. At 14 it is 2 × (0.58 - 0.29) = 0.58.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       2,
+       {
+        "fn": "sub",
+        "args": [
+         0.58,
+         0.29
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.015,
+     "mistakes": [
+      {
+       "value": 0.29,
+       "why": "Double the gap. Dizygotic twins share half of the varying genes."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Estimate the part of the shared environment at both ages, and describe the change in words.",
+   "rubric": [
+    {
+     "point": "Age 4: 2 × 0.38 - 0.60 = 0.16, and age 14: 2 × 0.29 - 0.58 = 0.",
+     "accept": [
+      "0.16 and 0"
+     ]
+    },
+    {
+     "point": "The surroundings that the twins share account for a small part of the differences at 4 and for about none at 14.",
+     "accept": [
+      "the shared part disappears by 14"
+     ]
+    }
+   ],
+   "sample": "At 4 the shared environment is 2 × 0.38 - 0.60 = 0.16. At 14 it is 2 × 0.29 - 0.58 = 0. What twins share at home makes them somewhat alike at 4 and no longer adds to their likeness at 14.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         0.38
+        ]
+       },
+       0.6
+      ]
+     },
+     "prob": false,
+     "tol": 0.012,
+     "mistakes": [
+      {
+       "value": 0.22,
+       "why": "That is the gap between the correlations. Here double the dizygotic value and subtract the monozygotic one."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "A magazine writes: \"By 14, 58% of a child's shyness is caused by genes.\" Correct the sentence.",
+   "rubric": [
+    {
+     "point": "Heritability describes differences between children in this group, not a share of one child's shyness.",
+     "accept": [
+      "it is about variation in a group"
+     ]
+    },
+    {
+     "point": "It holds for this group, age and place, and could be different elsewhere.",
+     "accept": [
+      "it is tied to a population and a time"
+     ]
+    }
+   ],
+   "sample": "In this group of 14-year-olds, about 58% of the differences in shy behavior go with genetic differences. The number says nothing about one child, and it could be different in another place or at another age."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Shy children in the study have friends over less often. Name two kinds of gene-environment correlation that could produce this link, and give an example of each.",
+   "rubric": [
+    {
+     "point": "Active, with an example: the shy child chooses quieter company or asks fewer friends to come.",
+     "accept": [
+      "niche-picking, the child avoids inviting others"
+     ]
+    },
+    {
+     "point": "Evocative or passive, with a fitting example: other children stop asking a child who does not answer (evocative), or shy parents pass on genes and also invite few guests (passive).",
+     "accept": [
+      "evocative: others withdraw",
+      "passive: shy parents have few visitors"
+     ]
+    }
+   ],
+   "sample": "Active: a shy child picks activities alone and rarely asks friends to visit. Passive: shy parents pass on genes linked to shyness and also keep a quiet house with few guests. Evocative would fit as well: other children get few answers and stop coming."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Name one assumption of the twin method that this study relies on, and say how a violation would change the heritability estimate.",
+   "rubric": [
+    {
+     "point": "Monozygotic twins are not treated more alike than dizygotic twins in ways that affect shyness. If they are, the heritability estimate is too high.",
+     "accept": [
+      "equal environments assumption; violation inflates heritability"
+     ]
+    }
+   ],
+   "sample": "The study assumes equal environments: both kinds of twins are treated equally alike in ways that matter for shyness. If parents treat monozygotic twins more alike, part of their extra likeness comes from treatment, and the estimate of heritability is too high."
+  }
+ ]
+}
