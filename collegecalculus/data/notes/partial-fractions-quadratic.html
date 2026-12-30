@@ -1,0 +1,57 @@
+<p>Try to split $\frac{4}{x(x^2 + 4)}$ with the method from the previous topic. The factor $x$ is fine. But $x^2 + 4$ is never 0, so there is nothing to put in and nothing to factor. This page shows what to do with such a factor. After it you can integrate all quotients of polynomials, as long as you can factor the denominator.</p>
+
+<h2>Factors that cannot be broken</h2>
+<p>A quadratic $ax^2 + bx + c$ without real zeros is called an <b>irreducible quadratic factor</b>. You recognize it by its <b>discriminant</b> $b^2 - 4ac$, the number under the root in the quadratic formula. If it is negative, there are no real zeros. If it is positive, there are two, even if they are ugly, and then you can factor after all.</p>
+<figure id="fig-zeros" data-fig="partial-fractions-quadratic-zeros"><figcaption>The graph tells you what to expect. A parabola that never meets the axis brings an arctangent.</figcaption></figure>
+<p>There is a theorem behind this: each polynomial with real coefficients is a product of linear factors and irreducible quadratic ones. So these two kinds are all you ever need. To find the factors can still be hard, but on tests they are given or easy to see.</p>
+
+<h2>The form: Bx + C on top</h2>
+<p>Over a linear factor stands a constant. Over an irreducible quadratic stands a linear expression, because the top may have any degree lower than the bottom:</p>
+<p>$$\frac{P(x)}{(x - r)(x^2 + bx + c)} = \frac{A}{x - r} + \frac{Bx + C}{x^2 + bx + c}$$</p>
+<div class="worked">
+<p><b>Worked problem: one of each.</b> Find $\int \frac{12}{x^3 + 8}\,dx$ for $x \gt -2$.</p>
+<p><b>1. Factor:</b> $x^3 + 8 = (x + 2)(x^2 - 2x + 4)$. The discriminant of the quadratic is $4 - 16 = -12$.</p>
+<p><b>2. Clear:</b> $12 = A(x^2 - 2x + 4) + (Bx + C)(x + 2)$.</p>
+<p><b>3. Zero:</b> $x = -2$ gives $12 = 12A$, so $A = 1$.</p>
+<p><b>4. Match:</b> $x^2$: $0 = A + B$, so $B = -1$. Constants: $12 = 4A + 2C$, so $C = 4$.</p>
+<p><b>5. Integrate the first part:</b> $\ln(x + 2)$. The second part, $\int \frac{4 - x}{x^2 - 2x + 4}\,dx$, is done below.</p>
+</div>
+<p>Step 4 uses <b>matching coefficients</b>. Two polynomials can be equal for all $x$ only if they have the same number of $x^2$, of $x$ and of ones. That gives an equation for each power. Use the zeros of the linear factors first, since they give constants for free. Then match the easiest powers, usually the highest one and the constant.</p>
+
+<h2>Integrating the quadratic part</h2>
+<p>You already know the two basic integrals, with $a \gt 0$:</p>
+<p>$$\int \frac{u}{u^2 + a^2}\,du = \frac{1}{2}\ln(u^2 + a^2) + C \qquad \int \frac{1}{u^2 + a^2}\,du = \frac{1}{a}\arctan\frac{u}{a} + C$$</p>
+<p>Each fraction with $Bx + C$ on top is a mixture of these two. If the quadratic has a middle term, complete the square first. Then rewrite the top with the new variable too.</p>
+<div class="worked">
+<p><b>Worked problem: the rest of the integral.</b> Find $\int \frac{4 - x}{x^2 - 2x + 4}\,dx$.</p>
+<p><b>1. Square:</b> $x^2 - 2x + 4 = (x - 1)^2 + 3$, so $u = x - 1$ and $a = \sqrt{3}$.</p>
+<p><b>2. Top:</b> $4 - x = 4 - (u + 1) = 3 - u$.</p>
+<p><b>3. Split:</b> $3\int \frac{1}{u^2 + 3}\,du - \int \frac{u}{u^2 + 3}\,du = \frac{3}{\sqrt{3}}\arctan\frac{u}{\sqrt{3}} - \frac{1}{2}\ln(u^2 + 3) + C$.</p>
+<p><b>4. All together:</b> $\int \frac{12}{x^3 + 8}\,dx = \ln(x + 2) - \frac{1}{2}\ln(x^2 - 2x + 4) + \sqrt{3}\arctan\frac{x - 1}{\sqrt{3}} + C$.</p>
+</div>
+<p>That such a short integrand has such a long answer is normal. The arctangent appears because the quadratic never reaches 0.</p>
+<figure id="fig-area" data-fig="partial-fractions-quadratic-area"><figcaption>f(x) = 1/x − x/(x² + 4). Near 0 the first piece rules, and farther out the second one pulls the curve down.</figcaption></figure>
+
+<h2>Repeated quadratic factors</h2>
+<p>A <b>repeated quadratic factor</b> such as $(x^2 + 1)^2$ needs a fraction for each power, each with its own linear top: $\frac{Ax + B}{x^2 + 1} + \frac{Cx + D}{(x^2 + 1)^2}$. The part with $x$ on top is a simple substitution. For $\int \frac{1}{(x^2 + 1)^2}\,dx$ use $x = \tan\theta$. It becomes the integral of a squared cosine.</p>
+<table class="compare">
+<thead><tr><th>Step</th><th>What to do</th><th>Why</th></tr></thead>
+<tbody>
+<tr><th>1</th><td>Compare degrees, divide if needed</td><td>the simple fractions tend to 0</td></tr>
+<tr><th>2</th><td>Factor the denominator completely</td><td>the factors decide the form</td></tr>
+<tr><th>3</th><td>Write the form</td><td>as many constants as the degree below</td></tr>
+<tr><th>4</th><td>Find the constants</td><td>zeros first, then coefficients</td></tr>
+<tr><th>5</th><td>Integrate piece by piece</td><td>logarithms, powers, arctangents</td></tr>
+</tbody>
+</table>
+<p>So the integral of a quotient of polynomials contains only three kinds of functions: quotients and polynomials, logarithms, and arctangents. If you get anything else, look for a mistake.</p>
+<p>Before you start all this, look for a shortcut. If only even powers of $x$ appear, treat $x^2$ like a letter of its own and split with respect to it. If the top is a multiple of the derivative of the bottom, one substitution is enough.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Only a constant over the quadratic.</b> Then there are fewer unknowns than equations, and usually no solution.</li>
+<li><b>Factoring $x^2 + 4$ as $(x + 2)^2$.</b> Multiply out, and a term $4x$ appears.</li>
+<li><b>Not factoring far enough.</b> $x^2 - 4$ and $x^2 - 5$ have real factors.</li>
+<li><b>Changing the bottom to $u$ but not the top.</b></li>
+<li><b>Forgetting $\frac{1}{a}$</b> in front of the arctangent.</li>
+</ul>

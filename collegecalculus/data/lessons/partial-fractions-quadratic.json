@@ -1,0 +1,71 @@
+{
+ "topic": "partial-fractions-quadratic",
+ "hook": "Not all numbers can be broken into smaller factors, and the same is true for polynomials. x² + 4 is as solid as the number 7. You will not get it into real linear factors. Good news: you do not have to. It has its own two integrals, and you know both.",
+ "prereq": [
+  {
+   "q": "What is $\\int \\frac{1}{x^2 + 16}\\,dx$?",
+   "options": [
+    "$\\frac{1}{4}\\arctan\\frac{x}{4} + C$",
+    "$\\ln(x^2 + 16) + C$",
+    "$\\arctan\\frac{x}{16} + C$"
+   ],
+   "correct": 0,
+   "why": "$a = 4$, and the factor in front is $\\frac{1}{a}$.",
+   "review": "u-substitution"
+  },
+  {
+   "q": "Which form splits $\\frac{5}{(x - 1)(x + 4)}$?",
+   "options": [
+    "$\\frac{A}{x - 1} + \\frac{B}{x + 4}$",
+    "$\\frac{Ax}{x - 1} + \\frac{B}{x + 4}$",
+    "$\\frac{A + B}{(x - 1)(x + 4)}$"
+   ],
+   "correct": 0,
+   "why": "One constant for each linear factor.",
+   "review": "partial-fractions-linear"
+  }
+ ],
+ "figure": {
+  "figure": "partial-fractions-quadratic-zeros",
+  "caption": "Look at the zeros of the quadratic in the denominator. They decide which functions show up in the answer."
+ },
+ "chain": [
+  {
+   "cause": "Factor the denominator as far as you can",
+   "effect": "linear factors and irreducible quadratics"
+  },
+  {
+   "cause": "Constant over linear, $Bx + C$ over quadratic",
+   "effect": "the right number of unknowns"
+  },
+  {
+   "cause": "Zeros first, then match coefficients",
+   "effect": "you have all constants"
+  },
+  {
+   "cause": "Split $Bx + C$",
+   "effect": "a logarithm and an arctangent"
+  }
+ ],
+ "ideas": [
+  "A quadratic is irreducible if $b^2 - 4ac \\lt 0$.",
+  "Over it goes $Bx + C$, not just a constant.",
+  "$\\int \\frac{x}{x^2 + a^2}\\,dx = \\frac{1}{2}\\ln(x^2 + a^2) + C$ and $\\int \\frac{1}{x^2 + a^2}\\,dx = \\frac{1}{a}\\arctan\\frac{x}{a} + C$.",
+  "If there is a middle term, complete the square first."
+ ],
+ "misconception": {
+  "wrong": "$\\frac{5}{x(x^2 + 1)} = \\frac{A}{x} + \\frac{B}{x^2 + 1}$.",
+  "right": "With this form the $x^2$ terms can cancel only if $A = 0$. Over a quadratic you need $Bx + C$. Here it comes out as $\\frac{5}{x} - \\frac{5x}{x^2 + 1}$."
+ },
+ "check": [
+  "ccl-partial-fractions-quadratic-9",
+  "ccl-partial-fractions-quadratic-1",
+  "ccl-partial-fractions-quadratic-2",
+  "ccl-partial-fractions-quadratic-3",
+  "ccl-partial-fractions-quadratic-10",
+  "ccl-partial-fractions-quadratic-11",
+  "ccl-partial-fractions-quadratic-12",
+  "ccl-partial-fractions-quadratic-17"
+ ],
+ "summary": "A quadratic without real zeros stays whole in a partial fraction decomposition and gets Bx + C on top. Find the constants from zeros and by matching coefficients. Then complete the square if needed and split the top: the part with the variable gives a logarithm, the constant part an arctangent. Repeated quadratic factors need one fraction for each power."
+}

@@ -1,0 +1,638 @@
+{
+ "stimuli": {
+  "partial-fractions-quadratic-s1": {
+   "kind": "visual",
+   "title": "A curve that starts like 1/x",
+   "text": "Let $f(x) = \\frac{4}{x(x^2 + 4)}$ for $x \\gt 0$.",
+   "invented": true,
+   "figure": "partial-fractions-quadratic-area"
+  },
+  "partial-fractions-quadratic-s2": {
+   "kind": "quantitative",
+   "title": "Homework to correct",
+   "text": "A student finds $\\int \\frac{3x + 5}{x^2 + 2x + 10}\\,dx$ like this.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "Homework to correct",
+    "cols": [
+     "Line",
+     "Work"
+    ],
+    "rows": [
+     [
+      "1",
+      "$x^2 + 2x + 10 = (x + 1)^2 + 9$"
+     ],
+     [
+      "2",
+      "$u = x + 1$, $du = dx$"
+     ],
+     [
+      "3",
+      "$3x + 5 = 3u + 5$"
+     ],
+     [
+      "4",
+      "$\\int \\frac{3u}{u^2 + 9}\\,du + \\int \\frac{5}{u^2 + 9}\\,du$"
+     ],
+     [
+      "5",
+      "$\\frac{3}{2}\\ln(u^2 + 9) + \\frac{5}{3}\\arctan\\frac{u}{3} + C$"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-partial-fractions-quadratic-1",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-quadratic",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which form is right for $f$?",
+   "stimulus": "partial-fractions-quadratic-s1",
+   "options": [
+    "$\\frac{A}{x} + \\frac{B}{x^2 + 4}$",
+    "$\\frac{A}{x} + \\frac{B}{x + 2} + \\frac{C}{x + 2}$",
+    "$\\frac{A}{x} + \\frac{Bx + C}{x^2 + 4}$",
+    "$\\frac{A}{x} + \\frac{B}{x - 2} + \\frac{C}{x + 2}$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Does $x^2 + 4$ have real zeros?",
+    "options": [
+     "Two constants are too few for a denominator of degree 3.",
+     "$(x + 2)^2$ is $x^2 + 4x + 4$, not $x^2 + 4$. It has no real factors at all.",
+     "Right: a quadratic without real zeros gets a linear expression on top.",
+     "That would belong to $x(x^2 - 4)$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-quadratic-2",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-quadratic",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int f(x)\\,dx$. Include $+ C$.",
+   "stimulus": "partial-fractions-quadratic-s1",
+   "why": {
+    "correct": "$4 = A(x^2 + 4) + (Bx + C)x$. At 0: $A = 1$. Matching $x^2$: $0 = A + B$, so $B = -1$. Matching $x$: $C = 0$. So $\\int \\left(\\frac{1}{x} - \\frac{x}{x^2 + 4}\\right)dx = \\ln x - \\frac{1}{2}\\ln(x^2 + 4) + C$."
+   },
+   "expr": {
+    "answer": "ln(x)-ln(x^2+4)/2",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     0.5,
+     5
+    ],
+    "mistakes": [
+     {
+      "expr": "ln(x)-ln(x^2+4)",
+      "why": "With $u = x^2 + 4$, $x\\,dx$ is $\\frac{1}{2}du$."
+     },
+     {
+      "expr": "ln(x)-arctan(x/2)/2",
+      "why": "The top over $x^2 + 4$ is $-x$ and not a constant, so you get a logarithm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-quadratic-3",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-quadratic",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the shaded area from 1 to 2. Give the exact value.",
+   "stimulus": "partial-fractions-quadratic-s1",
+   "why": {
+    "correct": "$\\Big[\\ln x - \\frac{1}{2}\\ln(x^2 + 4)\\Big]_1^2 = \\ln 2 - \\frac{1}{2}\\ln 8 + \\frac{1}{2}\\ln 5 = \\frac{1}{2}\\ln\\frac{4 \\cdot 5}{8} = \\frac{1}{2}\\ln\\frac{5}{2} \\approx 0.46$."
+   },
+   "expr": {
+    "answer": "ln(5/2)/2",
+    "lhs": "=",
+    "mistakes": [
+     {
+      "expr": "ln(2)",
+      "why": "That is the area under $\\frac{1}{x}$. The curve $f$ lies below it."
+     },
+     {
+      "expr": "ln(5/2)",
+      "why": "The factor $\\frac{1}{2}$ belongs to both logarithms of $x^2 + 4$, and $\\ln 2 = \\frac{1}{2}\\ln 4$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-quadratic-4",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-quadratic",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do $f$ and $\\frac{1}{x}$ almost agree near 0?",
+   "stimulus": "partial-fractions-quadratic-s1",
+   "options": [
+    "The other fraction, $-\\frac{x}{x^2 + 4}$, is close to 0 there",
+    "Both have the same antiderivative",
+    "Both are 0 at 0",
+    "The area under both curves from 1 to 2 is the same number"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Subtract the two functions.",
+    "options": [
+     "Right: $f(x) - \\frac{1}{x} = -\\frac{x}{x^2 + 4}$, and that tends to 0 as $x \\to 0^+$.",
+     "The antiderivatives differ by $-\\frac{1}{2}\\ln(x^2 + 4)$, which is not a constant.",
+     "Both grow without bound there.",
+     "The dashed curve lies higher, so its area is larger."
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-quadratic-5",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-quadratic",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which line has the first error?",
+   "stimulus": "partial-fractions-quadratic-s2",
+   "options": [
+    "Line 1",
+    "Line 3",
+    "Line 4",
+    "Line 5, where the arctangent should have no factor in front"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Put $u = x + 1$ back into each line and compare.",
+    "options": [
+     "$(x + 1)^2 + 9 = x^2 + 2x + 1 + 9$. That is right.",
+     "Right: $x = u - 1$, so $3x + 5 = 3u + 2$.",
+     "It follows from the line before.",
+     "$\\int \\frac{1}{u^2 + 9}\\,du = \\frac{1}{3}\\arctan\\frac{u}{3} + C$, so a factor belongs there."
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-quadratic-6",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-quadratic",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the right answer? Include $+ C$.",
+   "stimulus": "partial-fractions-quadratic-s2",
+   "why": {
+    "correct": "$\\int \\frac{3u}{u^2 + 9}\\,du + \\int \\frac{2}{u^2 + 9}\\,du = \\frac{3}{2}\\ln(u^2 + 9) + \\frac{2}{3}\\arctan\\frac{u}{3} + C$, with $u = x + 1$."
+   },
+   "expr": {
+    "answer": "3ln(x^2+2x+10)/2+2arctan((x+1)/3)/3",
+    "lhs": "=",
+    "mode": "constant",
+    "mistakes": [
+     {
+      "expr": "3ln(x^2+2x+10)/2+5arctan((x+1)/3)/3",
+      "why": "That is the last line of the homework. The constant on top is 2, not 5."
+     },
+     {
+      "expr": "3ln(x^2+2x+10)/2+2arctan((x+1)/3)",
+      "why": "$\\int \\frac{1}{u^2 + 9}\\,du$ has the factor $\\frac{1}{3}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-quadratic-7",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-quadratic",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the integral from $-1$ to 2. Round to two decimals.",
+   "stimulus": "partial-fractions-quadratic-s2",
+   "why": {
+    "correct": "$u$ runs from 0 to 3. So $\\frac{3}{2}(\\ln 18 - \\ln 9) + \\frac{2}{3}\\arctan 1 = \\frac{3}{2}\\ln 2 + \\frac{\\pi}{6} \\approx 1.56$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "(3x+5)/(x^2+2x+10)",
+      -1,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1.04,
+      "why": "That is the logarithm alone. Add the arctangent part, $\\frac{\\pi}{6}$."
+     },
+     {
+      "value": 31.04,
+      "why": "The arctangent has to be in radians: $\\arctan 1 = \\frac{\\pi}{4}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-quadratic-8",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-quadratic",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the student not split the fraction into two simple ones first?",
+   "stimulus": "partial-fractions-quadratic-s2",
+   "options": [
+    "Because the top is linear",
+    "Because the degree on top is too low",
+    "Because the integral of the first part is a logarithm, and that needs a single quadratic below",
+    "Because $x^2 + 2x + 10$ has no real zeros"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Try to factor the denominator.",
+    "options": [
+     "A linear top over two linear factors splits without trouble.",
+     "A lower degree on top is just what you want.",
+     "Logarithms come from linear factors as well.",
+     "Right: $2^2 - 4 \\cdot 10 = -36$ is negative."
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-quadratic-9",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-quadratic",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do you write over an irreducible quadratic factor?",
+   "options": [
+    "$Bx + C$",
+    "One constant $B$",
+    "$Bx^2 + C$",
+    "$\\frac{B}{x}$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The top may have any degree below that of the factor.",
+    "options": [
+     "Right: a linear expression with two constants.",
+     "That is for a linear factor. Here you would miss the logarithm part.",
+     "The degree on top has to be lower than 2.",
+     "A fraction over a fraction is not the goal."
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-quadratic-10",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-quadratic",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\int \\frac{x + 6}{x^2 + 9}\\,dx$. Include $+ C$.",
+   "why": {
+    "correct": "Split the top: $\\int \\frac{x}{x^2 + 9}\\,dx = \\frac{1}{2}\\ln(x^2 + 9)$ and $\\int \\frac{6}{x^2 + 9}\\,dx = \\frac{6}{3}\\arctan\\frac{x}{3}$."
+   },
+   "expr": {
+    "answer": "ln(x^2+9)/2+2arctan(x/3)",
+    "lhs": "=",
+    "mode": "constant",
+    "mistakes": [
+     {
+      "expr": "ln(x^2+9)/2+6arctan(x/3)",
+      "why": "$\\int \\frac{1}{x^2 + 9}\\,dx = \\frac{1}{3}\\arctan\\frac{x}{3}$. Divide 6 by 3."
+     },
+     {
+      "expr": "ln(x^2+9)",
+      "why": "That fits the top $2x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-quadratic-11",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-quadratic",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\frac{3x^2 + 2x + 5}{(x - 1)(x^2 + 4)}\\,dx$ for $x \\gt 1$. Include $+ C$.",
+   "why": {
+    "correct": "Cover $x - 1$ and put in 1: $A = \\frac{10}{5} = 2$. Matching $x^2$: $3 = A + B$, so $B = 1$. The constants: $5 = 4A - C$, so $C = 3$. Then integrate $\\frac{2}{x - 1} + \\frac{x}{x^2 + 4} + \\frac{3}{x^2 + 4}$."
+   },
+   "expr": {
+    "answer": "2ln(x-1)+ln(x^2+4)/2+3arctan(x/2)/2",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     1.3,
+     6
+    ],
+    "mistakes": [
+     {
+      "expr": "2ln(x-1)+ln(x^2+4)/2+3arctan(x/2)",
+      "why": "$\\int \\frac{1}{x^2 + 4}\\,dx$ has the factor $\\frac{1}{2}$."
+     },
+     {
+      "expr": "2ln(x-1)+ln(x^2+4)/2",
+      "why": "$C = 3$ is missing. It gives an arctangent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-quadratic-12",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-quadratic",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\frac{1}{x^2(x^2 + 1)}\\,dx$ for $x \\gt 0$. Include $+ C$.",
+   "why": {
+    "correct": "Only even powers appear, so think of $t = x^2$: $\\frac{1}{t(t + 1)} = \\frac{1}{t} - \\frac{1}{t + 1}$. So the integrand is $\\frac{1}{x^2} - \\frac{1}{x^2 + 1}$."
+   },
+   "expr": {
+    "answer": "-1/x-arctan(x)",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     0.4,
+     5
+    ],
+    "mistakes": [
+     {
+      "expr": "1/x-arctan(x)",
+      "why": "$\\int x^{-2}\\,dx = -x^{-1}$. The minus sign is missing."
+     },
+     {
+      "expr": "ln(x^2)-ln(x^2+1)",
+      "why": "$\\frac{1}{x^2}$ is a power, and its integral is no logarithm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-quadratic-13",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-quadratic",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find $\\int \\frac{1}{x^4 - 1}\\,dx$ for $x \\gt 1$. Include $+ C$.",
+   "why": {
+    "correct": "$x^4 - 1 = (x^2 - 1)(x^2 + 1)$ and $\\frac{1}{x^4 - 1} = \\frac{1}{2}\\left(\\frac{1}{x^2 - 1} - \\frac{1}{x^2 + 1}\\right)$. Also $\\frac{1}{x^2 - 1} = \\frac{1}{2}\\left(\\frac{1}{x - 1} - \\frac{1}{x + 1}\\right)$."
+   },
+   "expr": {
+    "answer": "ln((x-1)/(x+1))/4-arctan(x)/2",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     1.3,
+     6
+    ],
+    "mistakes": [
+     {
+      "expr": "ln((x-1)/(x+1))/4+arctan(x)/2",
+      "why": "The fraction over $x^2 + 1$ has a minus sign."
+     },
+     {
+      "expr": "ln((x-1)/(x+1))/2-arctan(x)/2",
+      "why": "Two factors $\\frac{1}{2}$ meet in front of the logarithm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-quadratic-14",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-quadratic",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\frac{x^3 + 3x}{(x^2 + 1)^2}\\,dx$. Include $+ C$.",
+   "why": {
+    "correct": "$x^3 + 3x = x(x^2 + 1) + 2x$, so the integrand is $\\frac{x}{x^2 + 1} + \\frac{2x}{(x^2 + 1)^2}$. Both parts take $u = x^2 + 1$."
+   },
+   "expr": {
+    "answer": "ln(x^2+1)/2-1/(x^2+1)",
+    "lhs": "=",
+    "mode": "constant",
+    "mistakes": [
+     {
+      "expr": "ln(x^2+1)/2+1/(x^2+1)",
+      "why": "$\\int u^{-2}\\,du = -u^{-1}$."
+     },
+     {
+      "expr": "ln((x^2+1)^2)",
+      "why": "For that the top would have to be the derivative of the bottom, $4x(x^2 + 1)$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-quadratic-15",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-quadratic",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find $\\int \\frac{1}{(x^2 + 1)^2}\\,dx$. Include $+ C$.",
+   "why": {
+    "correct": "With $x = \\tan\\theta$ it is $\\int \\cos^2\\theta\\,d\\theta = \\frac{1}{2}(\\theta + \\sin\\theta\\cos\\theta) + C$. The triangle gives $\\sin\\theta\\cos\\theta = \\frac{x}{x^2 + 1}$."
+   },
+   "expr": {
+    "answer": "arctan(x)/2+x/(2(x^2+1))",
+    "lhs": "=",
+    "mode": "constant",
+    "mistakes": [
+     {
+      "expr": "-1/(x^2+1)",
+      "why": "The reverse power rule needs a factor $2x$."
+     },
+     {
+      "expr": "arctan(x)^2",
+      "why": "Squaring the integrand does not square the antiderivative."
+     },
+     {
+      "expr": "arctan(x)/2+x/(x^2+1)",
+      "why": "The factor $\\frac{1}{2}$ belongs to both terms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-quadratic-16",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-quadratic",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\frac{x^3 + 2x^2}{x^2 + 4}\\,dx$. Include $+ C$.",
+   "why": {
+    "correct": "Divide: $\\frac{x^3 + 2x^2}{x^2 + 4} = x + 2 - \\frac{4x + 8}{x^2 + 4}$. The last fraction gives $2\\ln(x^2 + 4)$ and $\\frac{8}{2}\\arctan\\frac{x}{2}$."
+   },
+   "expr": {
+    "answer": "x^2/2+2x-2ln(x^2+4)-4arctan(x/2)",
+    "lhs": "=",
+    "mode": "constant",
+    "mistakes": [
+     {
+      "expr": "x^2/2+2x-4ln(x^2+4)-4arctan(x/2)",
+      "why": "$4x\\,dx = 2\\,du$ for $u = x^2 + 4$. The factor is 2."
+     },
+     {
+      "expr": "x^2/2+2x",
+      "why": "That is the quotient. The remainder $-4x - 8$ is still over $x^2 + 4$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-quadratic-17",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-quadratic",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many constants does the form for $\\frac{x^2 - 7}{(x + 1)(x^2 + x + 1)^2}$ need?",
+   "options": [
+    "Three",
+    "Four",
+    "Five",
+    "Six"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Count the degree of the denominator.",
+    "options": [
+     "The square needs a second fraction, with two more constants.",
+     "Each of the two fractions over the quadratic has two constants.",
+     "Right: one over $x + 1$, and $Bx + C$ and $Dx + E$ over the two powers.",
+     "The degree of the denominator is $1 + 2 \\cdot 2$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-quadratic-18",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-quadratic",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these quadratics are irreducible, that is, without real zeros? Select all that apply.",
+   "options": [
+    "$x^2 - 5$",
+    "$x^2 + 6x + 10$",
+    "$x^2 + 4x + 1$",
+    "$x^2 - 2x + 3$"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Compute $b^2 - 4ac$ for each.",
+    "options": [
+     "Its zeros are $\\sqrt{5}$ and $-\\sqrt{5}$.",
+     "Right: $36 - 40 = -4$.",
+     "$16 - 4 = 12$ is positive. The zeros are not whole numbers, but they are real.",
+     "Right: $4 - 12 = -8$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-partial-fractions-quadratic-19",
+   "unit": "integration-techniques",
+   "topic": "partial-fractions-quadratic",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fill in the steps for the integral of (4x + 2)/(x² − 2x + 5).",
+   "why": {
+    "correct": "The top always splits into a multiple of u and a constant. The first gives a logarithm, the second an arctangent."
+   },
+   "specific": {
+    "frame": "Complete the square: x² − 2x + 5 = (x − 1)² + ___. With u = x − 1 the top becomes ___. The part with u gives ___, and the constant part gives ___, plus C.",
+    "slots": {
+     "a": {
+      "label": "Number",
+      "options": [
+       "4",
+       "5"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The square already contains 1, and 5 − 1 = 4."
+      }
+     },
+     "b": {
+      "label": "Top",
+      "options": [
+       "4u + 6",
+       "4u + 2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "x is u + 1, so 4x + 2 = 4u + 4 + 2."
+      }
+     },
+     "c": {
+      "label": "Logarithm",
+      "options": [
+       "2 ln(u² + 4)",
+       "4 ln(u² + 4)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "4u du is twice the derivative 2u du."
+      }
+     },
+     "d": {
+      "label": "Arctangent",
+      "options": [
+       "3 arctan(u/2)",
+       "6 arctan(u/2)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "For u² + 4 the arctangent has the factor 1/2."
+      }
+     }
+    },
+    "model": "Complete the square: x² − 2x + 5 = (x − 1)² + 4. With u = x − 1 the top becomes 4u + 6. The part with u gives 2 ln(u² + 4), and the constant part gives 3 arctan(u/2), plus C."
+   }
+  }
+ ]
+}
