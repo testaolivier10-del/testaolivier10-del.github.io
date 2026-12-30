@@ -1,0 +1,569 @@
+{
+ "stimuli": {
+  "family-structures-s1": {
+   "kind": "quantitative",
+   "title": "Children's homes in 2025",
+   "text": "The National Center for Family & Marriage Research used Census Bureau data to describe where children under 18 live in the United States.",
+   "source": "National Center for Family & Marriage Research, Family Profile 26-06, 2026 (Census Bureau, Current Population Survey)",
+   "table": {
+    "caption": "Family structure of US children, 2025",
+    "cols": [
+     "Family",
+     "Share of children"
+    ],
+    "rows": [
+     [
+      "Two biological parents",
+      "65%"
+     ],
+     [
+      "One parent",
+      "21%"
+     ],
+     [
+      "Stepfamily",
+      "10%"
+     ]
+    ]
+   }
+  },
+  "family-structures-s2": {
+   "kind": "quantitative",
+   "title": "Before and after",
+   "text": "In an invented study 300 children are followed from age 6 to age 12. Some parents divorce when the children are about 9. The scale of behavior problems runs from 0 to 50.",
+   "invented": true,
+   "table": {
+    "caption": "Average behavior problems (invented data for practice)",
+    "cols": [
+     "Group",
+     "At 6 years",
+     "At 12 years"
+    ],
+    "rows": [
+     [
+      "Parents stay together, little conflict (180)",
+      "10",
+      "10"
+     ],
+     [
+      "Parents stay together, much conflict (60)",
+      "17",
+      "19"
+     ],
+     [
+      "Parents divorce (60)",
+      "16",
+      "18"
+     ]
+    ]
+   }
+  },
+  "family-structures-s3": {
+   "kind": "text",
+   "title": "Three evenings",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented case for practice",
+   "passage": "<p><b>Monday.</b> Sanne, 9, comes back from her father. \"Did he ask about me?\" says her mother. \"What did he say about the money?\"</p><p><b>Wednesday.</b> Her stepfather, who moved in two months ago, takes away her tablet because her room is a mess. \"You are not my dad!\" she shouts.</p><p><b>Friday.</b> Both parents sit in the school hall, three seats apart. They nod at each other. Sanne plays her piece and looks at both.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-family-structures-1",
+   "unit": "middle-childhood-social",
+   "topic": "family-structures",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is meant by family process, as opposed to structure?",
+   "options": [
+    "Who lives in the home",
+    "How a divorce goes through court",
+    "How the members treat one another",
+    "How a family grows from two people to five and then becomes smaller when children leave"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Process explains more of the differences between children than structure does.",
+    "options": [
+     "This is structure.",
+     "The word has another meaning here.",
+     "Right: warmth, rules, conflict and routines.",
+     "This is a change in structure."
+    ]
+   }
+  },
+  {
+   "id": "dvp-family-structures-2",
+   "unit": "middle-childhood-social",
+   "topic": "family-structures",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Of the children with one parent, 86% live with their mother. What percent of <i>all</i> children live with a single mother?",
+   "stimulus": "family-structures-s1",
+   "why": {
+    "correct": "$0.21 \\times 86\\% = 18\\%$ of all children."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        21,
+        100
+       ]
+      },
+      86
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 86,
+      "why": "This is the share among children with one parent. Multiply by 0.21."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        86,
+        21
+       ]
+      },
+      "why": "Take 86% <i>of</i> 21%, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-family-structures-3",
+   "unit": "middle-childhood-social",
+   "topic": "family-structures",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The three rows add up to 96%. What is the best guess about the rest?",
+   "stimulus": "family-structures-s1",
+   "options": [
+    "Children living in other homes, such as with grandparents",
+    "An error in the arithmetic",
+    "Children who live alone",
+    "Children in stepfamilies who were counted a second time by the bureau"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "About 4 in 100 is still millions of children.",
+    "options": [
+     "Right: the table does not list each kind of home.",
+     "A table may show a part of the groups.",
+     "Hardly any child under 18 does.",
+     "Counting twice would push the sum above 100%."
+    ]
+   }
+  },
+  {
+   "id": "dvp-family-structures-4",
+   "unit": "middle-childhood-social",
+   "topic": "family-structures",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A headline says, \"One third of US children will grow up without both parents at home.\" Does the table show this?",
+   "stimulus": "family-structures-s1",
+   "options": [
+    "Yes, since 35% are not in the first row",
+    "No, since stepfamilies have two parents",
+    "Yes, since the numbers come from the Census Bureau and are therefore exact",
+    "No, it is one moment, not a childhood"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The share who <i>ever</i> live apart from a parent is larger than the share in a single year.",
+    "options": [
+     "They are not there <i>now</i>. Growing up is a longer time.",
+     "They have two adults, but the headline means both of the child's first parents.",
+     "A good source does not change what was asked.",
+     "Right: a child of 3 may see changes by 17."
+    ]
+   }
+  },
+  {
+   "id": "dvp-family-structures-5",
+   "unit": "middle-childhood-social",
+   "topic": "family-structures",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At age 12 children of divorced parents are 8 points above the first group. How many of these points were there before the divorce?",
+   "stimulus": "family-structures-s2",
+   "why": {
+    "correct": "At 6 years the difference was already $16 - 10 = 6$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      16,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        18,
+        16
+       ]
+      },
+      "why": "This is how much the divorce group rose. The question asks about the start."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        18,
+        10
+       ]
+      },
+      "why": "This is the gap at 12. Use the values at 6 years."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-family-structures-6",
+   "unit": "middle-childhood-social",
+   "topic": "family-structures",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the name for those 6 points?",
+   "stimulus": "family-structures-s2",
+   "options": [
+    "A cohort effect",
+    "A selection effect",
+    "A practice effect",
+    "An effect of the divorce that reached back in time to the years before"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Comparing just at age 12 would blame the divorce for all 8 points.",
+    "options": [
+     "All children belong to the same cohort here.",
+     "Right: the groups differed before the event.",
+     "It comes from taking a test again.",
+     "Causes do not act backward. Trouble before the divorce is another matter."
+    ]
+   }
+  },
+  {
+   "id": "dvp-family-structures-7",
+   "unit": "middle-childhood-social",
+   "topic": "family-structures",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which comparison helps most with the question \"Should they stay together for the children?\"",
+   "stimulus": "family-structures-s2",
+   "options": [
+    "Row 1 with row 3",
+    "Row 1 with row 2",
+    "Row 2 with row 3",
+    "Row 3 at age 6 with row 3 at age 12, since each child is compared with himself"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Here both groups rose by 2 points. In real studies children do better after the end of a very hostile marriage, and often worse after the end of one that seemed calm to them.",
+    "options": [
+     "These families differed from the start.",
+     "No one divorces in these groups.",
+     "Right: these children both started in troubled homes.",
+     "It shows change, but not what would have happened without a divorce."
+    ]
+   }
+  },
+  {
+   "id": "dvp-family-structures-8",
+   "unit": "middle-childhood-social",
+   "topic": "family-structures",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the difficulty on Monday?",
+   "stimulus": "family-structures-s3",
+   "options": [
+    "Sanne is made a messenger",
+    "Her mother asks too little",
+    "Her father forgot to call",
+    "She sees her father too often to feel at home with her mother"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Children who feel caught in the middle have more anxiety. Adults should talk to each other directly, if need be in writing.",
+    "options": [
+     "Right: she is caught between the two people she loves.",
+     "She asks about the wrong things.",
+     "The text does not say so.",
+     "Nothing in the scene points to this."
+    ]
+   }
+  },
+  {
+   "id": "dvp-family-structures-9",
+   "unit": "middle-childhood-social",
+   "topic": "family-structures",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What advice for the stepfather fits the research?",
+   "stimulus": "family-structures-s3",
+   "options": [
+    "Strict rules from the first day",
+    "Stay out of her life for good",
+    "Ask her to call him Dad, so that they become a real family more quickly",
+    "First a friend, later a parent"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Finding a new balance often takes years, not weeks. Young children tend to accept a stepparent sooner than those of about 10 to 14.",
+    "options": [
+     "Early control by a stepparent mostly meets resistance.",
+     "Children gain from a good tie over the years.",
+     "Closeness cannot be ordered, and it may feel like betrayal of her father.",
+     "Right: warmth first, while the mother carries most of the rules."
+    ]
+   }
+  },
+  {
+   "id": "dvp-family-structures-10",
+   "unit": "middle-childhood-social",
+   "topic": "family-structures",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the parents do well on Friday?",
+   "stimulus": "family-structures-s3",
+   "options": [
+    "They show that they will live together again",
+    "They keep their conflict away from her",
+    "They sit apart, which teaches her to choose",
+    "They give up their rights so that she can be free to spend the week where she likes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is less the divorce than how the adults treat each other afterward that shapes the years to come.",
+    "options": [
+     "Nothing suggests it, and false hope hurts.",
+     "Right: calm co-parenting does not need friendship.",
+     "She looks at both and does not have to choose.",
+     "Custody is not mentioned."
+    ]
+   }
+  },
+  {
+   "id": "dvp-family-structures-11",
+   "unit": "middle-childhood-social",
+   "topic": "family-structures",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What makes the time after a divorce easier for children on average? Select all that apply.",
+   "options": [
+    "Less conflict between the parents",
+    "Hiding the divorce for as long as possible",
+    "Stable routines, school and income",
+    "Telling the child whose fault it was"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "It helps to hear, more than once: \"It is not your fault, and we both stay your parents.\"",
+    "options": [
+     "Correct: this is one of the best confirmed findings.",
+     "Children notice. A short, honest explanation from both helps.",
+     "Correct: each change that is avoided is one load less.",
+     "It pulls the child to one side."
+    ]
+   }
+  },
+  {
+   "id": "dvp-family-structures-12",
+   "unit": "middle-childhood-social",
+   "topic": "family-structures",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which reaction is typical of a preschooler rather than a teenager?",
+   "options": [
+    "\"They are both to blame, each in a different way\"",
+    "\"I will stay at my friend's place more\"",
+    "\"Daddy left because I was naughty\"",
+    "\"I am angry with them, and I am worried about how we will pay for college\""
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "At each age children need to hear that they are not the cause.",
+    "options": [
+     "This weighs two views, which comes later.",
+     "Teenagers can find support outside the home.",
+     "Right: egocentric thinking makes the child the cause.",
+     "Plans and money occupy older children."
+    ]
+   }
+  },
+  {
+   "id": "dvp-family-structures-13",
+   "unit": "middle-childhood-social",
+   "topic": "family-structures",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Large studies find that about 20% to 25% of children from divorced homes have lasting serious problems, against about 10% of other children. Which summary is fair?",
+   "options": [
+    "The risk is higher, and most do well",
+    "Divorce harms nearly each child",
+    "Divorce has no effect",
+    "The numbers show that divorce by itself doubles the problems, whatever came before"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Say both halves of the sentence. One alone misleads.",
+    "options": [
+     "Right: about three of four show no serious lasting problems.",
+     "About three quarters do not have such problems.",
+     "The rate is about twice as high.",
+     "Part of the difference was there before."
+    ]
+   }
+  },
+  {
+   "id": "dvp-family-structures-14",
+   "unit": "middle-childhood-social",
+   "topic": "family-structures",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Children raised by two mothers or two fathers were compared with children of a mother and a father who had similar income and stability. What have most studies found?",
+   "options": [
+    "More problems with friends",
+    "Better marks in each subject",
+    "No result, since children in such families have not been studied until now",
+    "About the same development"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Another case in which process, stability and income count more than structure.",
+    "options": [
+     "Studies find no such average difference.",
+     "No such general gain has been shown.",
+     "They have been studied since the 1980s, in small samples first and in large ones later.",
+     "Right: well-being, school and friendships are similar."
+    ]
+   }
+  },
+  {
+   "id": "dvp-family-structures-15",
+   "unit": "middle-childhood-social",
+   "topic": "family-structures",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Children of single mothers have lower school marks.\" What has to be held constant before anyone speaks of a cause? Select all that apply.",
+   "options": [
+    "Income of the family",
+    "The jobs that the children take later",
+    "The marks themselves",
+    "The number of children in the study"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "When income and the number of moves are allowed for, a large part of the gap disappears.",
+    "options": [
+     "Correct: one income is mostly less than two, and income goes with marks.",
+     "They come after the marks and cannot explain them.",
+     "They are the outcome.",
+     "It changes how sure one can be, not what causes the gap."
+    ]
+   }
+  },
+  {
+   "id": "dvp-family-structures-16",
+   "unit": "middle-childhood-social",
+   "topic": "family-structures",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A village in Ghana, a farm in Bolivia, a flat in Oslo: in the first two, three generations share a yard. What follows from this?",
+   "options": [
+    "Children in Oslo are neglected",
+    "The two-generation home is one form among many",
+    "Families in Ghana and Bolivia have not yet reached the final form",
+    "Structure has no effect on daily life, since children grow up in each of the three places"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask who cares for the child, who decides and who helps in an emergency. The answer differs from place to place.",
+    "options": [
+     "Many children do well with one or two parents and other support.",
+     "Right: relatives share the work of raising children in much of the world.",
+     "There is no ladder with one form at the top.",
+     "It does shape the day: who cooks, who watches, who tells stories."
+    ]
+   }
+  },
+  {
+   "id": "dvp-family-structures-17",
+   "unit": "middle-childhood-social",
+   "topic": "family-structures",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Six months after a divorce, which child needs more help than time and patience?",
+   "options": [
+    "Mina, who cried at the first birthday without her father",
+    "Oskar, who asks if his parents will get together again",
+    "Lauri, who for months has not slept, eaten or played well",
+    "Tuva, who has two toothbrushes, two beds and complains about packing her bag each Friday"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A pediatrician, a school counselor or a group for children of separated parents are good first steps.",
+    "options": [
+     "A sad day at a time like this is to be expected.",
+     "Many children hope for this for a long time.",
+     "Right: it lasts, and it touches sleep, food and joy.",
+     "Complaints about the practical side are normal."
+    ]
+   }
+  }
+ ]
+}
