@@ -47,7 +47,7 @@
   {
    "label": "a",
    "points": 2,
-   "prompt": "Find the percent of bracelet buyers who were still coming and the percent of the others who were still coming.",
+   "prompt": "Find the percent of bracelet buyers who were still coming and the percent of the others who were still coming. How many percentage points apart are they? (\"Check my number\" takes this gap.)",
    "rubric": [
     {
      "point": "Buyers: 41 ÷ 50 = 82%.",
@@ -56,13 +56,13 @@
      ]
     },
     {
-     "point": "Others: 81 ÷ 150 = 54%.",
+     "point": "Others: 81 ÷ 150 = 54%, so the gap is 28 percentage points.",
      "accept": [
       "81 out of 150"
      ]
     }
    ],
-   "sample": "There were 41 + 9 = 50 buyers, and 41 ÷ 50 = 82% were still coming. There were 81 + 69 = 150 others, and 81 ÷ 150 = 54% were still coming.",
+   "sample": "There were 41 + 9 = 50 buyers, and 41 ÷ 50 = 82% were still coming. There were 81 + 69 = 150 others, and 81 ÷ 150 = 54% were still coming. The gap is 82 − 54 = 28 percentage points.",
    "check": {
     "type": "numeric",
     "numeric": {
