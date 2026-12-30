@@ -1,5 +1,5 @@
 {
- "about": "Nutrition concept dependency map (docs/college-courses-4.md): 18 chapters, 143 topics in course order, and every concept with the topic that teaches it. `ced` is our own topic number. A chapter's author adds its concepts and sets each topic's practices.",
+ "about": "Nutrition concept dependency map (docs/college-courses-4.md): 19 chapters, 151 topics in course order, and every concept with the topic that teaches it. `ced` is our own topic number. A chapter's author adds its concepts and sets each topic's practices.",
  "version": 1,
  "practices": [
   {
@@ -211,8 +211,19 @@
    }
   },
   {
-   "id": "food-safety",
+   "id": "clinical-nutrition",
    "n": 17,
+   "part": "course",
+   "title": "Nutrition in illness",
+   "tools": {
+    "simulators": [],
+    "frqThemes": [],
+    "stimulusThemes": []
+   }
+  },
+  {
+   "id": "food-safety",
+   "n": 18,
    "part": "course",
    "title": "Food safety and technology",
    "tools": {
@@ -223,7 +234,7 @@
   },
   {
    "id": "food-systems",
-   "n": 18,
+   "n": 19,
    "part": "course",
    "title": "Food security and food systems",
    "tools": {
@@ -415,8 +426,20 @@
    "searchPhrase": "eating patterns around the world explained"
   },
   {
-   "id": "digestive-tract",
+   "id": "body-cells-systems",
    "ced": "3.1",
+   "title": "Cells, tissues and organ systems",
+   "chapter": "digestion-absorption",
+   "kind": "concept",
+   "practices": [
+    1,
+    2
+   ],
+   "searchPhrase": "cells tissues and organ systems explained"
+  },
+  {
+   "id": "digestive-tract",
+   "ced": "3.2",
    "title": "The digestive tract",
    "chapter": "digestion-absorption",
    "kind": "concept",
@@ -428,7 +451,7 @@
   },
   {
    "id": "mechanical-chemical-digestion",
-   "ced": "3.2",
+   "ced": "3.3",
    "title": "Mechanical and chemical digestion",
    "chapter": "digestion-absorption",
    "kind": "concept",
@@ -440,7 +463,7 @@
   },
   {
    "id": "digestive-enzymes",
-   "ced": "3.3",
+   "ced": "3.4",
    "title": "Enzymes and accessory organs",
    "chapter": "digestion-absorption",
    "kind": "concept",
@@ -452,7 +475,7 @@
   },
   {
    "id": "absorption",
-   "ced": "3.4",
+   "ced": "3.5",
    "title": "Absorption in the small intestine",
    "chapter": "digestion-absorption",
    "kind": "concept",
@@ -464,7 +487,7 @@
   },
   {
    "id": "nutrient-transport",
-   "ced": "3.5",
+   "ced": "3.6",
    "title": "Transport in blood and lymph",
    "chapter": "digestion-absorption",
    "kind": "concept",
@@ -476,7 +499,7 @@
   },
   {
    "id": "digestive-control",
-   "ced": "3.6",
+   "ced": "3.7",
    "title": "Hormones and nerves of digestion",
    "chapter": "digestion-absorption",
    "kind": "concept",
@@ -488,7 +511,7 @@
   },
   {
    "id": "gut-microbiome",
-   "ced": "3.7",
+   "ced": "3.8",
    "title": "The gut microbiome",
    "chapter": "digestion-absorption",
    "kind": "concept",
@@ -500,7 +523,7 @@
   },
   {
    "id": "digestive-disorders",
-   "ced": "3.8",
+   "ced": "3.9",
    "title": "Common digestive disorders",
    "chapter": "digestion-absorption",
    "kind": "concept",
@@ -1087,8 +1110,20 @@
    "searchPhrase": "evidence on weight management explained"
   },
   {
-   "id": "underweight",
+   "id": "obesity-treatment",
    "ced": "8.10",
+   "title": "Medicines and surgery for obesity",
+   "chapter": "energy-weight",
+   "kind": "concept",
+   "practices": [
+    1,
+    2
+   ],
+   "searchPhrase": "medicines and surgery for obesity explained"
+  },
+  {
+   "id": "underweight",
+   "ced": "8.11",
    "title": "Underweight and health",
    "chapter": "energy-weight",
    "kind": "concept",
@@ -1100,7 +1135,7 @@
   },
   {
    "id": "eating-disorders-nutrition",
-   "ced": "8.11",
+   "ced": "8.12",
    "title": "Eating disorders",
    "chapter": "energy-weight",
    "kind": "concept",
@@ -1783,8 +1818,80 @@
    "searchPhrase": "food and drug interactions explained"
   },
   {
-   "id": "foodborne-illness",
+   "id": "therapeutic-diets",
    "ced": "17.1",
+   "title": "Diets as part of treatment",
+   "chapter": "clinical-nutrition",
+   "kind": "concept",
+   "practices": [
+    1,
+    2
+   ],
+   "searchPhrase": "diets as part of treatment explained"
+  },
+  {
+   "id": "enteral-parenteral-nutrition",
+   "ced": "17.2",
+   "title": "Tube feeding and feeding by vein",
+   "chapter": "clinical-nutrition",
+   "kind": "concept",
+   "practices": [
+    1,
+    2
+   ],
+   "searchPhrase": "tube feeding and feeding by vein explained"
+  },
+  {
+   "id": "illness-surgery-nutrition",
+   "ced": "17.3",
+   "title": "Nutrition in surgery and severe illness",
+   "chapter": "clinical-nutrition",
+   "kind": "concept",
+   "practices": [
+    1,
+    2
+   ],
+   "searchPhrase": "nutrition in surgery and severe illness explained"
+  },
+  {
+   "id": "liver-pancreas-nutrition",
+   "ced": "17.4",
+   "title": "Liver, gallbladder and pancreas disease",
+   "chapter": "clinical-nutrition",
+   "kind": "concept",
+   "practices": [
+    1,
+    2
+   ],
+   "searchPhrase": "liver gallbladder and pancreas disease explained"
+  },
+  {
+   "id": "kidney-disease-nutrition",
+   "ced": "17.5",
+   "title": "Kidney disease",
+   "chapter": "clinical-nutrition",
+   "kind": "concept",
+   "practices": [
+    1,
+    2
+   ],
+   "searchPhrase": "kidney disease explained"
+  },
+  {
+   "id": "cancer-hiv-nutrition",
+   "ced": "17.6",
+   "title": "Eating during cancer treatment and HIV",
+   "chapter": "clinical-nutrition",
+   "kind": "concept",
+   "practices": [
+    1,
+    2
+   ],
+   "searchPhrase": "eating during cancer treatment and hiv explained"
+  },
+  {
+   "id": "foodborne-illness",
+   "ced": "18.1",
    "title": "Foodborne illness",
    "chapter": "food-safety",
    "kind": "concept",
@@ -1796,7 +1903,7 @@
   },
   {
    "id": "food-handling",
-   "ced": "17.2",
+   "ced": "18.2",
    "title": "Handling food safely",
    "chapter": "food-safety",
    "kind": "concept",
@@ -1808,7 +1915,7 @@
   },
   {
    "id": "food-preservation",
-   "ced": "17.3",
+   "ced": "18.3",
    "title": "Preservation and processing",
    "chapter": "food-safety",
    "kind": "concept",
@@ -1820,7 +1927,7 @@
   },
   {
    "id": "food-additives",
-   "ced": "17.4",
+   "ced": "18.4",
    "title": "Food additives",
    "chapter": "food-safety",
    "kind": "concept",
@@ -1832,7 +1939,7 @@
   },
   {
    "id": "pesticides-contaminants",
-   "ced": "17.5",
+   "ced": "18.5",
    "title": "Pesticides and contaminants",
    "chapter": "food-safety",
    "kind": "concept",
@@ -1844,7 +1951,7 @@
   },
   {
    "id": "organic-foods",
-   "ced": "17.6",
+   "ced": "18.6",
    "title": "Organic foods",
    "chapter": "food-safety",
    "kind": "concept",
@@ -1856,7 +1963,7 @@
   },
   {
    "id": "food-biotechnology",
-   "ced": "17.7",
+   "ced": "18.7",
    "title": "Genetically engineered foods",
    "chapter": "food-safety",
    "kind": "concept",
@@ -1868,7 +1975,7 @@
   },
   {
    "id": "food-regulation",
-   "ced": "17.8",
+   "ced": "18.8",
    "title": "Who regulates food",
    "chapter": "food-safety",
    "kind": "concept",
@@ -1880,7 +1987,7 @@
   },
   {
    "id": "food-insecurity",
-   "ced": "18.1",
+   "ced": "19.1",
    "title": "Food insecurity",
    "chapter": "food-systems",
    "kind": "concept",
@@ -1892,7 +1999,7 @@
   },
   {
    "id": "global-malnutrition",
-   "ced": "18.2",
+   "ced": "19.2",
    "title": "Malnutrition around the world",
    "chapter": "food-systems",
    "kind": "concept",
@@ -1904,7 +2011,7 @@
   },
   {
    "id": "micronutrient-deficiencies-world",
-   "ced": "18.3",
+   "ced": "19.3",
    "title": "Micronutrient deficiencies and fortification",
    "chapter": "food-systems",
    "kind": "concept",
@@ -1916,7 +2023,7 @@
   },
   {
    "id": "food-assistance",
-   "ced": "18.4",
+   "ced": "19.4",
    "title": "Food programs",
    "chapter": "food-systems",
    "kind": "concept",
@@ -1928,7 +2035,7 @@
   },
   {
    "id": "sustainable-food",
-   "ced": "18.5",
+   "ced": "19.5",
    "title": "Food production and the environment",
    "chapter": "food-systems",
    "kind": "concept",
@@ -1940,7 +2047,7 @@
   },
   {
    "id": "food-waste",
-   "ced": "18.6",
+   "ced": "19.6",
    "title": "Food waste",
    "chapter": "food-systems",
    "kind": "concept",

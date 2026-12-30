@@ -39,3 +39,5 @@ weights, calorie amounts, methods, or tips that could be copied; no data sets, c
 list the fact as not confirmed. Spend searches on health facts, statistics and study results first, then on lookalikes of written problems.
 **Shared folder:** ten authors commit here at once. Commit only your own paths, never `git add -A`, never push, stash, reset or switch branches. Never add, rename or reorder a topic: ask in your reply.
 Map edits go through `concepts(...)` (it locks the file) or a short script holding the same lock.
+**Outline file:** read `docs/college-courses-4-reviews/<key>-outline.md` before you write: the points each topic must fold in, the order traps and the dated reference facts. Its `everydayWords` are
+allowed in the map only when the word is a concept's term or alias there; otherwise a plain word needs no entry.
