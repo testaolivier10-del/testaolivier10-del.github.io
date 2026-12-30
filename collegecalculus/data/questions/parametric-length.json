@@ -1,0 +1,639 @@
+{
+ "stimuli": {
+  "parametric-length-s1": {
+   "kind": "quantitative",
+   "title": "A skater on a frozen lake",
+   "text": "A camera above a lake records the velocity of a skater, split into a part to the east, $\\frac{dx}{dt}$, and a part to the north, $\\frac{dy}{dt}$.",
+   "invented": true,
+   "table": {
+    "caption": "A skater on a frozen lake (invented data for practice)",
+    "cols": [
+     "$t$ (s)",
+     "0",
+     "2",
+     "4",
+     "6",
+     "8"
+    ],
+    "rows": [
+     [
+      "$\\frac{dx}{dt}$ (m/s)",
+      "0",
+      "1.2",
+      "2.4",
+      "4.0",
+      "4.8"
+     ],
+     [
+      "$\\frac{dy}{dt}$ (m/s)",
+      "2.0",
+      "1.6",
+      "1.8",
+      "3.0",
+      "1.4"
+     ]
+    ]
+   }
+  },
+  "parametric-length-s2": {
+   "kind": "quantitative",
+   "title": "A bent rail",
+   "text": "A rail for a sliding door has the shape $x = \\frac{t^3}{3} + \\frac{1}{t}$, $y = 2t$ for $1 \\le t \\le 3$, in decimeters.",
+   "invented": true,
+   "table": {
+    "caption": "A bent rail (invented data for practice)",
+    "cols": [
+     "$t$",
+     "1",
+     "2",
+     "3"
+    ],
+    "rows": [
+     [
+      "$x$",
+      "1.33",
+      "3.17",
+      "9.33"
+     ],
+     [
+      "$y$",
+      "2",
+      "4",
+      "6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-parametric-length-1",
+   "unit": "parametric-polar",
+   "topic": "parametric-length",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast is the skater at $t = 4$ s, in m/s?",
+   "stimulus": "parametric-length-s1",
+   "why": {
+    "correct": "$\\sqrt{2.4^2 + 1.8^2} = \\sqrt{9} = 3$ m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "sqrt(2.4^2+x^2)",
+      1.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 4.2,
+      "why": "Do not add the two parts. They are the short sides of a right triangle."
+     },
+     {
+      "value": 9,
+      "why": "Take the root of the sum at the end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-length-2",
+   "unit": "parametric-polar",
+   "topic": "parametric-length",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate the distance traveled in the 8 seconds, in meters. Use the trapezoidal rule with the five speeds.",
+   "stimulus": "parametric-length-s1",
+   "why": {
+    "correct": "The speeds are 2, 2, 3, 5 and 5 m/s. $2\\left(\\frac{2}{2} + 2 + 3 + 5 + \\frac{5}{2}\\right) = 27$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            2,
+            5
+           ]
+          },
+          2
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          2,
+          {
+           "fn": "add",
+           "args": [
+            3,
+            5
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 34,
+      "why": "The first and the last speed count one half."
+     },
+     {
+      "value": 36.2,
+      "why": "You added the integrals of the two parts. First find the speed at each time."
+     },
+     {
+      "value": 13.5,
+      "why": "The step is 2 s wide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-length-3",
+   "unit": "parametric-polar",
+   "topic": "parametric-length",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how far is the end point from the starting point in a straight line, in meters? Use the trapezoidal rule for $x$ and for $y$. Round to one decimal.",
+   "stimulus": "parametric-length-s1",
+   "why": {
+    "correct": "East: $2(0 + 1.2 + 2.4 + 4.0 + 2.4) = 20$ m. North: $2(1 + 1.6 + 1.8 + 3.0 + 0.7) = 16.2$ m. The straight distance is $\\sqrt{20^2 + 16.2^2} \\approx 25.7$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "sqrt(20^2+x^2)",
+      16.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 27,
+      "why": "That is the length of the path. Here you need the change in $x$ and in $y$ first."
+     },
+     {
+      "value": 36.2,
+      "why": "Do not add the two changes. Use the Pythagorean theorem."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-length-4",
+   "unit": "parametric-polar",
+   "topic": "parametric-length",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The path is longer than the straight distance. When would the two be equal?",
+   "stimulus": "parametric-length-s1",
+   "options": [
+    "If the skater kept up the same speed",
+    "If the camera took a value each second",
+    "If both parts of the velocity were positive",
+    "If the skater moved in one fixed direction"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Equal length needs a straight path. A constant speed is something else.",
+    "options": [
+     "With a constant speed one can still run a circle.",
+     "The path stays the same. Only the estimate gets better.",
+     "They are never negative here, and still the path is longer.",
+     "Right: the path is then a straight line, run without turning back."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-length-5",
+   "unit": "parametric-polar",
+   "topic": "parametric-length",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\sqrt{\\left(\\frac{dx}{dt}\\right)^2 + \\left(\\frac{dy}{dt}\\right)^2}$. The root disappears.",
+   "stimulus": "parametric-length-s2",
+   "why": {
+    "correct": "$x' = t^2 - \\frac{1}{t^2}$ and $y' = 2$. So $t^4 - 2 + \\frac{1}{t^4} + 4 = t^4 + 2 + \\frac{1}{t^4} = \\left(t^2 + \\frac{1}{t^2}\\right)^2$."
+   },
+   "expr": {
+    "answer": "t^2+1/t^2",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     1,
+     3
+    ],
+    "forbid": [
+     "sqrt",
+     "√"
+    ],
+    "mistakes": [
+     {
+      "expr": "t^2-1/t^2+2",
+      "why": "The root of a sum is not the sum of the roots."
+     },
+     {
+      "expr": "t^2-1/t^2",
+      "why": "That is $\\frac{dx}{dt}$ alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-length-6",
+   "unit": "parametric-polar",
+   "topic": "parametric-length",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the exact length of the rail, in decimeters.",
+   "stimulus": "parametric-length-s2",
+   "why": {
+    "correct": "$\\int_1^3 \\left(t^2 + \\frac{1}{t^2}\\right)dt = \\left[\\frac{t^3}{3} - \\frac{1}{t}\\right]_1^3 = \\frac{26}{3} - \\left(\\frac{1}{3} - 1\\right) = \\frac{28}{3}$."
+   },
+   "expr": {
+    "answer": "28/3",
+    "mistakes": [
+     {
+      "expr": "8",
+      "why": "That is the change in $x$."
+     },
+     {
+      "expr": "26/3",
+      "why": "You left out the lower limit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-length-7",
+   "unit": "parametric-polar",
+   "topic": "parametric-length",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the length $s(t)$ of the rail from its start at $t = 1$ up to the parameter $t$.",
+   "stimulus": "parametric-length-s2",
+   "why": {
+    "correct": "$s(t) = \\int_1^t \\left(u^2 + \\frac{1}{u^2}\\right)du = \\frac{t^3}{3} - \\frac{1}{t} - \\left(\\frac{1}{3} - 1\\right) = \\frac{t^3}{3} - \\frac{1}{t} + \\frac{2}{3}$."
+   },
+   "expr": {
+    "answer": "t^3/3-1/t+2/3",
+    "lhs": "s(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     1,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "t^3/3-1/t",
+      "why": "At $t = 1$ the length has to be 0."
+     },
+     {
+      "expr": "t^2+1/t^2",
+      "why": "That is the rate at which the length grows."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-length-8",
+   "unit": "parametric-polar",
+   "topic": "parametric-length",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "The curve turns about the $x$-axis. Find the exact area of the surface, in square decimeters.",
+   "stimulus": "parametric-length-s2",
+   "why": {
+    "correct": "$2\\pi\\int_1^3 y\\,ds = 2\\pi\\int_1^3 2t\\left(t^2 + \\frac{1}{t^2}\\right)dt = 4\\pi\\left[\\frac{t^4}{4} + \\ln t\\right]_1^3 = 4\\pi(20 + \\ln 3) \\approx 265$."
+   },
+   "expr": {
+    "answer": "4pi*(20+ln(3))",
+    "mistakes": [
+     {
+      "expr": "2pi*(20+ln(3))",
+      "why": "The radius is $y = 2t$. You used $t$."
+     },
+     {
+      "expr": "56pi/3",
+      "why": "The length has to be multiplied by the radius inside the integral."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-length-9",
+   "unit": "parametric-polar",
+   "topic": "parametric-length",
+   "type": "expr",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A runner has the position $x = 4\\cos 3t$, $y = 4\\sin 3t$ for $0 \\le t \\le 2\\pi$. What distance does the runner cover?",
+   "why": {
+    "correct": "The speed is $\\sqrt{144\\sin^2 3t + 144\\cos^2 3t} = 12$. In the time $2\\pi$ that is $24\\pi$: three rounds of the circle."
+   },
+   "expr": {
+    "answer": "24pi",
+    "mistakes": [
+     {
+      "expr": "8pi",
+      "why": "That is the length of the circle. The runner runs it three times."
+     },
+     {
+      "expr": "12",
+      "why": "That is the speed. Multiply it by the time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-length-10",
+   "unit": "parametric-polar",
+   "topic": "parametric-length",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find the length of the endless spiral $x = e^{-t}\\cos t$, $y = e^{-t}\\sin t$ for $t \\ge 0$. Give the exact value.",
+   "why": {
+    "correct": "$x' = -e^{-t}(\\cos t + \\sin t)$ and $y' = e^{-t}(\\cos t - \\sin t)$. The squares add up to $2e^{-2t}$. So the length is $\\int_0^{\\infty} \\sqrt{2}\\,e^{-t}\\,dt = \\sqrt{2}$. Infinitely many turns, and a finite length."
+   },
+   "expr": {
+    "answer": "sqrt(2)",
+    "mistakes": [
+     {
+      "expr": "1",
+      "why": "You lost the factor $\\sqrt{2}$: the squares add up to $2e^{-2t}$."
+     },
+     {
+      "expr": "2",
+      "why": "Take the root of the factor 2 as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-length-11",
+   "unit": "parametric-polar",
+   "topic": "parametric-length",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which integral gives the length of the ellipse $x = 5\\cos t$, $y = 2\\sin t$?",
+   "options": [
+    "$\\int_0^{2\\pi} \\sqrt{1 + 4\\cos^2 t}\\,dt$",
+    "$\\int_0^{2\\pi} \\sqrt{25\\sin^2 t + 4\\cos^2 t}\\,dt$",
+    "$\\int_0^{2\\pi} (5\\sin t + 2\\cos t)\\,dt$",
+    "$\\int_0^{2\\pi} (25\\sin^2 t + 4\\cos^2 t)\\,dt$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Differentiate, square, add, take the root, integrate.",
+    "options": [
+     "The 1 belongs to the form with $dx$. Here the integral runs over $t$.",
+     "Right: $x' = -5\\sin t$ and $y' = 2\\cos t$, squared and added. This integral has no elementary antiderivative.",
+     "You cannot take the root term by term. This integral is 0.",
+     "The root is missing."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-length-12",
+   "unit": "parametric-polar",
+   "topic": "parametric-length",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A toy car has the position $x = t^2 - 4t$, $y = 3t$ (meters, seconds). What is its lowest speed, in m/s?",
+   "why": {
+    "correct": "The speed is $\\sqrt{(2t - 4)^2 + 9}$. It is smallest when $2t - 4 = 0$, at $t = 2$. There it is 3 m/s."
+   },
+   "expr": {
+    "answer": "3",
+    "mistakes": [
+     {
+      "expr": "0",
+      "why": "The part in $y$ is 3 m/s at all times, so the car does not stop."
+     },
+     {
+      "expr": "5",
+      "why": "That is the speed at $t = 0$."
+     },
+     {
+      "expr": "2",
+      "why": "That is the time of the lowest speed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-length-13",
+   "unit": "parametric-polar",
+   "topic": "parametric-length",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Set up the length of $x = t^2$, $y = \\ln t$ for $1 \\le t \\le 2$, and let a calculator find it. Round to two decimals.",
+   "why": {
+    "correct": "$\\int_1^2 \\sqrt{4t^2 + \\frac{1}{t^2}}\\,dt \\approx 3.09$. The straight distance from $(1, 0)$ to $(4, 0.69)$ is 3.08, so this is plausible."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "sqrt(4*x^2+1/x^2)",
+      1,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.007,
+    "mistakes": [
+     {
+      "value": 3.69,
+      "why": "You added the changes in $x$ and $y$."
+     },
+     {
+      "value": 3,
+      "why": "That is the change in $x$ alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-length-14",
+   "unit": "parametric-polar",
+   "topic": "parametric-length",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone finds that $\\int_a^b \\sqrt{x'(t)^2 + y'(t)^2}\\,dt$ is twice as large as the length measured with a string. What is the likely reason?",
+   "options": [
+    "The parameter is not the time",
+    "The point runs over the curve twice",
+    "The curve lies below the $x$-axis",
+    "The curve is run from right to left, so signs are lost"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Check how often the parameter interval covers the curve.",
+    "options": [
+     "The formula works for any parameter with continuous derivatives.",
+     "Right: the integral counts the distance traveled, also on parts that are run again.",
+     "The position of the curve does not matter for its length.",
+     "The direction does not change the integral, since the derivatives are squared."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-length-15",
+   "unit": "parametric-polar",
+   "topic": "parametric-length",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A path runs over $0 \\le t \\le 6$. A second point covers the same path twice as fast, so its time runs over $0 \\le t \\le 3$. What happens to the integral of the speed?",
+   "options": [
+    "It doubles, because the speed doubles",
+    "It becomes one half, because the interval is shorter",
+    "It becomes four times as large, since both rates get squared",
+    "It stays the same"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Substitute $u = 2t$ to see it in formulas.",
+    "options": [
+     "The time is cut in half as well.",
+     "The speed is larger as well.",
+     "After squaring, adding and taking the root, the factor is 2.",
+     "Right: the integrand doubles, and the interval is half as long. A length does not depend on the clock."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-length-16",
+   "unit": "parametric-polar",
+   "topic": "parametric-length",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A point moves with $x(t)$ and $y(t)$, and $s(t)$ is the distance traveled since the start. Which statements are true? Select all that apply.",
+   "options": [
+    "$\\frac{ds}{dt}$ is the speed",
+    "$s(t)$ does not decrease",
+    "$s(t)$ is the distance from the origin",
+    "If $\\frac{dx}{dt}$ is negative, $s(t)$ gets smaller"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Speed is the rate at which the traveled distance grows.",
+    "options": [
+     "Right: this is the fundamental theorem for the integral of the speed.",
+     "Right: its derivative is a root, so it is at least 0.",
+     "That would be $\\sqrt{x^2 + y^2}$.",
+     "The square removes the sign."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parametric-length-17",
+   "unit": "parametric-polar",
+   "topic": "parametric-length",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Explain the formula for the length.",
+   "why": {
+    "correct": "Distance is speed times time, added up over tiny pieces of time."
+   },
+   "specific": {
+    "frame": "In the short time dt the point moves dx to the side and dy up. By ___ the step has the length √(dx² + dy²). Take out dt, and you get ___ times dt. The integral of this is the length, if ___.",
+    "slots": {
+     "a": {
+      "label": "Theorem",
+      "options": [
+       "the Pythagorean theorem",
+       "the mean value theorem"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That theorem compares a chord with a tangent. Here you need the long side of a right triangle."
+      }
+     },
+     "b": {
+      "label": "Factor",
+      "options": [
+       "the speed",
+       "the slope"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The slope is dy/dt divided by dx/dt. Here the squares are added."
+      }
+     },
+     "c": {
+      "label": "Condition",
+      "options": [
+       "no part is run twice",
+       "the curve is a function of x"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is not needed. Circles and loops are fine."
+      }
+     }
+    },
+    "model": "In the short time dt the point moves dx to the side and dy up. By the Pythagorean theorem the step has the length √(dx² + dy²). Take out dt, and you get the speed times dt. The integral of this is the length, if no part is run twice."
+   }
+  }
+ ]
+}
