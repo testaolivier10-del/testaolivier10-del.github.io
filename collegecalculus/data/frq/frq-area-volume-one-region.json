@@ -1,0 +1,231 @@
+{
+ "id": "frq-area-volume-one-region",
+ "type": "problem",
+ "points": 10,
+ "title": "One region, many solids",
+ "units": [
+  "area-volume"
+ ],
+ "topics": [
+  "choosing-volume-method",
+  "volume-slicing"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A root and a line",
+  "invented": true,
+  "text": "The region $W$ lies between $y = 3\\sqrt{x}$ and $y = x$.",
+  "table": {
+   "caption": "Some heights",
+   "cols": [
+    "$x$",
+    "0",
+    "1",
+    "4",
+    "9"
+   ],
+   "rows": [
+    [
+     "$3\\sqrt{x}$",
+     "0",
+     "3",
+     "6",
+     "9"
+    ],
+    [
+     "$x$",
+     "0",
+     "1",
+     "4",
+     "9"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Find the area of $W$, and the volume of the solid that stands on $W$ and has square slices at right angles to the $x$-axis.",
+   "rubric": [
+    {
+     "point": "Area $\\int_0^9 (3\\sqrt{x} - x)\\,dx = 13.5$.",
+     "accept": [
+      "27/2"
+     ]
+    },
+    {
+     "point": "Slices $(3\\sqrt{x} - x)^2 = 9x - 6x^{3/2} + x^2$.",
+     "accept": [
+      "the length is squared before integrating"
+     ]
+    },
+    {
+     "point": "Volume 24.3.",
+     "accept": [
+      "243/10"
+     ]
+    }
+   ],
+   "sample": "The graphs meet at $x = 0$ and $x = 9$, and the root is on top. The area is $\\left[2x^{3/2} - \\frac{x^2}{2}\\right]_0^9 = 54 - 40.5 = 13.5$. A square slice has the area $(3\\sqrt{x} - x)^2 = 9x - 6x^{3/2} + x^2$. So the volume is $\\left[\\frac{9x^2}{2} - \\frac{12x^{5/2}}{5} + \\frac{x^3}{3}\\right]_0^9 = 364.5 - 583.2 + 243 = 24.3$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "integral",
+      "args": [
+       "(3*sqrt(x)-x)^2",
+       0,
+       9
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": 13.5,
+       "why": "That is the area. For the solid, square the length of the strip."
+      },
+      {
+       "value": 607.5,
+       "why": "You lost the middle term of the square."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Turn $W$ about the $x$-axis and find the volume.",
+   "rubric": [
+    {
+     "point": "Radii $3\\sqrt{x}$ and $x$.",
+     "accept": [
+      "outer and inner radius"
+     ]
+    },
+    {
+     "point": "$\\pi\\int_0^9 (9x - x^2)\\,dx = \\frac{243\\pi}{2} \\approx 381.7$.",
+     "accept": [
+      "121.5π"
+     ]
+    }
+   ],
+   "sample": "Upright strips point at the $x$-axis, so use washers: $\\pi\\int_0^9 (9x - x^2)\\,dx = \\pi(364.5 - 243) = \\frac{243\\pi}{2} \\approx 381.7$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "integral",
+      "args": [
+       "pi*(9x-x^2)",
+       0,
+       9
+      ]
+     },
+     "prob": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "value": 76.34,
+       "why": "You squared the length of the strip. Square each radius."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Turn $W$ about the $y$-axis. Find the volume with shells, and check it with washers.",
+   "rubric": [
+    {
+     "point": "Shells: $2\\pi\\int_0^9 (3x^{3/2} - x^2)\\,dx$.",
+     "accept": [
+      "radius x, height top minus bottom"
+     ]
+    },
+    {
+     "point": "$2\\pi(291.6 - 243) = 97.2\\pi \\approx 305.4$.",
+     "accept": [
+      "486π/5"
+     ]
+    },
+    {
+     "point": "Washers: $\\pi\\int_0^9 \\left(y^2 - \\frac{y^4}{81}\\right)dy = \\pi(243 - 145.8) = 97.2\\pi$.",
+     "accept": [
+      "outer radius y, inner radius y²/9"
+     ]
+    }
+   ],
+   "sample": "Shells: $2\\pi\\int_0^9 x(3\\sqrt{x} - x)\\,dx = 2\\pi\\left[\\frac{6x^{5/2}}{5} - \\frac{x^3}{3}\\right]_0^9 = 2\\pi(291.6 - 243) = 97.2\\pi$. Washers: the line is $x = y$ and the root curve is $x = \\frac{y^2}{9}$. The line is farther out. $\\pi\\int_0^9 \\left(y^2 - \\frac{y^4}{81}\\right)dy = \\pi(243 - 145.8) = 97.2\\pi \\approx 305.4$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "integral",
+      "args": [
+       "2*pi*x*(3*sqrt(x)-x)",
+       0,
+       9
+      ]
+     },
+     "prob": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "value": 381.7,
+       "why": "That is the volume for the $x$-axis."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Now turn $W$ about the line $y = -c$ with $c \\gt 0$. For which $c$ is the volume twice as large as in part b?",
+   "rubric": [
+    {
+     "point": "$(3\\sqrt{x} + c)^2 - (x + c)^2 = 9x - x^2 + 2c(3\\sqrt{x} - x)$.",
+     "accept": [
+      "both radii grow by c, and c² cancels"
+     ]
+    },
+    {
+     "point": "$V = \\frac{243\\pi}{2} + 27\\pi c$, so $c = 4.5$.",
+     "accept": [
+      "the extra volume is 2πc times the area"
+     ]
+    }
+   ],
+   "sample": "Both radii grow by $c$. $(3\\sqrt{x} + c)^2 - (x + c)^2 = 9x - x^2 + 2c(3\\sqrt{x} - x)$, since $c^2$ cancels. The integral of the last part is $2\\pi c$ times the area, $27\\pi c$. So $V = \\frac{243\\pi}{2} + 27\\pi c$. This is $243\\pi$ for $27c = 121.5$, so $c = 4.5$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       121.5,
+       27
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "value": 9,
+       "why": "The extra volume is $2\\pi c \\cdot 13.5 = 27\\pi c$."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

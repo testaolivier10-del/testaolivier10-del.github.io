@@ -1,0 +1,211 @@
+{
+ "id": "frq-area-volume-wooden-bowl",
+ "type": "problem",
+ "points": 10,
+ "title": "A bowl from the lathe",
+ "units": [
+  "area-volume"
+ ],
+ "topics": [
+  "disk-washer",
+  "cylindrical-shells"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two parabolas and a bowl",
+  "invented": true,
+  "text": "A wood turner makes a small bowl, 4 cm tall. In a cross section through the middle, the outside follows $y = \\frac{x^2}{9}$ and the inside follows $y = 1 + \\frac{x^2}{12}$. Here $x$ is the distance from the axis of the bowl and $y$ the height above the table, both in cm. The bowl is the region between the two curves, for $0 \\le x \\le 6$, turned about the $y$-axis.",
+  "table": {
+   "caption": "Heights on the two curves (invented for practice)",
+   "cols": [
+    "Distance $x$ (cm)",
+    "0",
+    "3",
+    "6"
+   ],
+   "rows": [
+    [
+     "Outside $y$ (cm)",
+     "0",
+     "1",
+     "4"
+    ],
+    [
+     "Inside $y$ (cm)",
+     "1",
+     "1.75",
+     "4"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "How much soup fits into the bowl if it is filled to the rim? Use level slices.",
+   "rubric": [
+    {
+     "point": "Radius of a slice from the inside curve: $x^2 = 12(y - 1)$.",
+     "accept": [
+      "solves the inside curve for x squared"
+     ]
+    },
+    {
+     "point": "Limits $y = 1$ and $y = 4$.",
+     "accept": [
+      "from the lowest inside point to the rim"
+     ]
+    },
+    {
+     "point": "$\\pi\\int_1^4 12(y - 1)\\,dy = 54\\pi \\approx 169.6$ cm³.",
+     "accept": [
+      "54π",
+      "about 170 cm³"
+     ]
+    }
+   ],
+   "sample": "At the height $y$ the soup is a disk with $R^2 = x^2 = 12(y - 1)$. The inside goes from $y = 1$ to $y = 4$. So $V = \\pi\\int_1^4 12(y - 1)\\,dy = \\pi\\left[6(y - 1)^2\\right]_1^4 = 54\\pi \\approx 169.6$ cm³.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "integral",
+      "args": [
+       "12*pi*(x-1)",
+       1,
+       4
+      ]
+     },
+     "prob": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "value": 54,
+       "why": "That is the number in front of $\\pi$. Each slice is a circle."
+      },
+      {
+       "value": 226.19,
+       "why": "The soup has the height 4 − 1 = 3 cm. Its lowest point is at $y = 1$."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the volume of the wood with cylindrical shells. Then check it with your result from part a.",
+   "rubric": [
+    {
+     "point": "Radius $x$ and height $1 + \\frac{x^2}{12} - \\frac{x^2}{9} = 1 - \\frac{x^2}{36}$.",
+     "accept": [
+      "inside curve minus outside curve"
+     ]
+    },
+    {
+     "point": "$2\\pi\\int_0^6 \\left(x - \\frac{x^3}{36}\\right)dx = 18\\pi \\approx 56.5$ cm³.",
+     "accept": [
+      "18π"
+     ]
+    },
+    {
+     "point": "Check: the outside alone holds $\\pi\\int_0^4 9y\\,dy = 72\\pi$, and $72\\pi - 54\\pi = 18\\pi$.",
+     "accept": [
+      "the full solid minus the hollow gives the same"
+     ]
+    }
+   ],
+   "sample": "An upright strip at $x$ goes from the outside curve up to the inside curve. Its height is $1 + \\frac{x^2}{12} - \\frac{x^2}{9} = 1 - \\frac{x^2}{36}$. So $V = 2\\pi\\int_0^6 \\left(x - \\frac{x^3}{36}\\right)dx = 2\\pi(18 - 9) = 18\\pi \\approx 56.5$ cm³. Check: a solid bowl without the hollow has the volume $\\pi\\int_0^4 9y\\,dy = 72\\pi$. Take away the soup: $72\\pi - 54\\pi = 18\\pi$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "integral",
+      "args": [
+       "2*pi*(x-x^3/36)",
+       0,
+       6
+      ]
+     },
+     "prob": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "value": 28.27,
+       "why": "The way around a shell is $2\\pi x$, not $\\pi x$."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "You pour in half of the full amount. How deep is the soup in the middle?",
+   "rubric": [
+    {
+     "point": "Volume up to the height $y$ is $6\\pi(y - 1)^2$.",
+     "accept": [
+      "volume as a function of the level"
+     ]
+    },
+    {
+     "point": "$6(y - 1)^2 = 27$, so the depth is $y - 1 = \\sqrt{4.5} \\approx 2.12$ cm.",
+     "accept": [
+      "2.1 cm"
+     ]
+    }
+   ],
+   "sample": "Up to the level $y$ the volume is $\\pi\\int_1^y 12(t - 1)\\,dt = 6\\pi(y - 1)^2$. Half of $54\\pi$ is $27\\pi$, so $(y - 1)^2 = 4.5$. The depth is $y - 1 = \\sqrt{4.5} \\approx 2.12$ cm. That is more than half of the 3 cm, since the bowl is narrow at the bottom.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sqrt",
+      "args": [
+       4.5
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "value": 1.5,
+       "why": "Half the depth holds only a quarter of the soup, since the bowl is narrower below."
+      },
+      {
+       "value": 3.12,
+       "why": "That is the height above the table. The soup begins 1 cm above it."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The wood has a mass of 0.7 g per cm³. Find the mass of the bowl, and say how the thickness of the wood, measured straight up, changes from the middle to the rim.",
+   "rubric": [
+    {
+     "point": "$0.7 \\cdot 56.5 \\approx 39.6$ g.",
+     "accept": [
+      "about 40 g"
+     ]
+    },
+    {
+     "point": "The thickness $1 - \\frac{x^2}{36}$ falls from 1 cm in the middle to 0 at the rim.",
+     "accept": [
+      "thick in the middle, a sharp edge at the rim"
+     ]
+    }
+   ],
+   "sample": "The mass is $0.7 \\cdot 18\\pi \\approx 39.6$ g. The thickness is $1 - \\frac{x^2}{36}$. It is 1 cm in the middle, 0.75 cm at $x = 3$ and 0 at $x = 6$. So the bowl ends in a sharp edge, and a real turner would make the rim thicker."
+  }
+ ]
+}
