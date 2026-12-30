@@ -1,0 +1,67 @@
+<p>What are Taylor series good for, apart from exam questions? For replacing something difficult with a polynomial. This topic collects five uses. The tool is always the same: write the first few terms, do the algebra, and keep an eye on what you left out.</p>
+
+<h2>Limits</h2>
+<p>At a 0/0 limit, top and bottom both shrink. Which one shrinks faster? The series shows it at once, because near 0 the lowest power is the largest term.</p>
+<div class="worked">
+<p><b>Worked problem: a limit from a series.</b> Find $\lim_{x \to 0} \frac{x - \arctan x}{x(1 - \cos x)}$.</p>
+<p><b>1. Top:</b> $x - \left(x - \frac{x^3}{3} + \dots\right) = \frac{x^3}{3} - \dots$</p>
+<p><b>2. Bottom:</b> $x\left(\frac{x^2}{2} - \dots\right) = \frac{x^3}{2} - \dots$</p>
+<p><b>3. Divide by $x^3$:</b> $\frac{\frac{1}{3} - \dots}{\frac{1}{2} - \dots} \to \frac{2}{3}$. The dots stand for terms with a factor $x$, and they go to 0.</p>
+</div>
+<p>L'Hôpital's rule gives the same, after three rounds and a growing product rule.</p>
+
+<h2>Integrals without an antiderivative</h2>
+<p>$e^{-x^2}$, $\sin(x^2)$, $\frac{\sin x}{x}$: these functions have antiderivatives, but no elementary ones. A series does not care.</p>
+<figure id="fig-area" data-fig="using-taylor-series-area"><figcaption>Up to x = 1 the polynomial with three terms cannot be told from cos(x²). So its area is almost the same.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a number you can trust.</b> Find $\int_0^{0.6} \cos(x^2)\,dx$ with an error below 0.00001.</p>
+<p><b>1. Series:</b> $\cos(x^2) = 1 - \frac{x^4}{2!} + \frac{x^8}{4!} - \frac{x^{12}}{6!} + \dots$</p>
+<p><b>2. Integrate:</b> $\Big[x - \frac{x^5}{10} + \frac{x^9}{216} - \frac{x^{13}}{9360} + \dots\Big]_0^{0.6}$</p>
+<p><b>3. Terms at 0.6:</b> $0.6$, $0.007776$, $0.0000467$, $0.00000014$.</p>
+<p><b>4. Three terms:</b> $0.6 - 0.007776 + 0.0000467 \approx 0.592271$. The signs alternate and the sizes fall, so the error is at most 0.00000014.</p>
+</div>
+<p>Simpson's rule would do it too. But the series gives a formula for all upper limits at once.</p>
+
+<p>Notice why this works so well. The upper limit 0.6 is close to the center 0, so its high powers are tiny. With the upper limit 3 you would need more than a dozen terms, and some of them would be huge before they cancel. If the interval of integration lies far from 0, take another center or a numerical rule.</p>
+
+<h2>Products and quotients</h2>
+<p>Inside a common interval you may multiply power series like polynomials. Decide first how far you want to go, and ignore higher powers.</p>
+<div class="worked">
+<p><b>Worked problem: a product.</b> Find $\frac{e^{-x}}{1 - x}$ up to $x^3$.</p>
+<p><b>1. Factors:</b> $\left(1 - x + \frac{x^2}{2} - \frac{x^3}{6}\right)\left(1 + x + x^2 + x^3\right)$.</p>
+<p><b>2. Power by power:</b> $x$: $1 - 1 = 0$. $x^2$: $1 - 1 + \frac{1}{2} = \frac{1}{2}$. $x^3$: $1 - 1 + \frac{1}{2} - \frac{1}{6} = \frac{1}{3}$.</p>
+<p><b>3. Result:</b> $1 + \frac{x^2}{2} + \frac{x^3}{3} + \dots$</p>
+</div>
+<p>For a quotient, turn the question into a product. Suppose $\frac{x}{e^x - 1} = q_0 + q_1x + q_2x^2 + \dots$ Cancel an $x$ below: $\left(q_0 + q_1x + q_2x^2 + \dots\right)\left(1 + \frac{x}{2} + \frac{x^2}{6} + \dots\right) = 1$. Now compare. $q_0 = 1$. Then $q_1 + \frac{1}{2} = 0$, so $q_1 = -\frac{1}{2}$. Then $q_2 + \frac{q_1}{2} + \frac{1}{6} = 0$, so $q_2 = \frac{1}{12}$. Long division gives the same numbers. With $\tan x = \frac{\sin x}{\cos x}$ you find $x + \frac{x^3}{3} + \frac{2x^5}{15} + \dots$ in this way.</p>
+
+<h2>Differential equations</h2>
+<p>Take $y' = 1 + xy$ with $y(0) = 0$. The equation is linear, but its solution is not an elementary function. So write $y = c_0 + c_1x + c_2x^2 + \dots$ and compare.</p>
+<p>From $y(0) = 0$ we get $c_0 = 0$. The left side is $c_1 + 2c_2x + 3c_3x^2 + \dots$ The right side is $1 + c_0x + c_1x^2 + \dots$ So $c_1 = 1$, $2c_2 = c_0 = 0$, $3c_3 = c_1 = 1$, and in general $(n + 1)c_{n+1} = c_{n-1}$ for $n \ge 1$. This gives</p>
+<p>$$y = x + \frac{x^3}{3} + \frac{x^5}{15} + \frac{x^7}{105} + \dots$$</p>
+<figure id="fig-ode" data-fig="using-taylor-series-ode"><figcaption>The series starts at the given point and follows the slope field. More terms carry it farther.</figcaption></figure>
+
+<p>If you did not start at 0 but at $y(2) = 5$, you would write powers of $x - 2$ and begin with $c_0 = 5$. The method stays the same: the initial value fixes the first coefficient, and the equation fixes all others.</p>
+<p>You can check such a result quickly. Put $x + \frac{x^3}{3}$ into the equation. The left side is $1 + x^2$. The right side is $1 + x^2 + \frac{x^4}{3}$. They agree up to $x^3$, and the first difference is where the next term of the series comes in.</p>
+
+<h2>Recognizing sums</h2>
+<p>Now read the known series from right to left. You are given a series of numbers and look for its exact sum. Find the function first, then the value of $x$.</p>
+<table class="compare">
+<thead><tr><th>You see</th><th>Think of</th></tr></thead>
+<tbody>
+<tr><th>$n!$ below, all powers</th><td>$e^x$</td></tr>
+<tr><th>$(2n)!$ or $(2n + 1)!$, alternating</th><td>cosine or sine</td></tr>
+<tr><th>$n$ below, no factorial</th><td>logarithm</td></tr>
+<tr><th>$2n + 1$ below, alternating</th><td>arctangent</td></tr>
+<tr><th>nothing below but powers</th><td>geometric series</td></tr>
+</tbody>
+</table>
+<p>For example, $\sum_{n=0}^\infty \frac{(-1)^n9^n}{(2n)!}$ has $(2n)!$ below and alternating signs. That is a cosine. Since $9^n = 3^{2n}$, the sum is $\cos 3$.</p>
+<p>One last surprise for readers who know the number $i$ with $i^2 = -1$. Put $ix$ into the series of $e^x$ and sort the terms with and without $i$. You get $e^{ix} = \cos x + i\sin x$. The exponential function and the trig functions are close relatives, and only the series show it.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Stopping too early.</b> If everything cancels, you need the next term.</li>
+<li><b>Using a center-0 series for a limit at another point.</b> For $x \to 2$ you need powers of $x - 2$.</li>
+<li><b>Leaving the interval.</b> $\int_0^3 \frac{1}{1 + x^5}\,dx$ cannot be done with the series around 0.</li>
+<li><b>Dividing coefficients.</b> The coefficients of a quotient are not the quotients of the coefficients.</li>
+</ul>
