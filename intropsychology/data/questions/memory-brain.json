@@ -1,0 +1,576 @@
+{
+ "stimuli": {
+  "memory-brain-s1": {
+   "kind": "text",
+   "title": "The patient who changed the field",
+   "text": "",
+   "source": "Our own words, from the published case of H.M.",
+   "passage": "<p>In 1953 a surgeon removed part of the brain of a young man with severe epilepsy, on both sides. It included most of the hippocampus. The seizures became fewer. But from that day on, the man known as H.M. could hardly form a new memory of any event. He met Brenda Milner and Suzanne Corkin again and again over decades of tests, and each time she was a stranger to him. He could still hold a number in mind by repeating it. His language and intelligence were as before, and he remembered his childhood.</p><p>Milner had him trace the outline of a star while he saw his hand in a mirror. This is hard for everyone at first. He got better from day to day. On each day, he said that he had never done it before.</p>"
+  },
+  "memory-brain-s2": {
+   "kind": "quantitative",
+   "title": "A rat and a new object",
+   "text": "Rats explore two objects. A drug that blocks the strengthening of synapses in the hippocampus is given at different times. A day later one of the objects has been moved. Rats that remember spend more time at the moved one. Half of the time at each means no memory.",
+   "invented": true,
+   "table": {
+    "caption": "A rat and a new object (invented data for practice)",
+    "cols": [
+     "Drug given",
+     "Share of time at the moved object"
+    ],
+    "rows": [
+     [
+      "None (salt water)",
+      "68%"
+     ],
+     [
+      "Right after learning",
+      "51%"
+     ],
+     [
+      "One hour after learning",
+      "55%"
+     ],
+     [
+      "Six hours after learning",
+      "67%"
+     ]
+    ]
+   }
+  },
+  "memory-brain-s3": {
+   "kind": "quantitative",
+   "title": "Four reports from a memory clinic",
+   "text": "A clinic sorts new patients by what they have lost.",
+   "invented": true,
+   "table": {
+    "caption": "Four reports from a memory clinic (invented data for practice)",
+    "cols": [
+     "Person",
+     "Report"
+    ],
+    "rows": [
+     [
+      "Bruna",
+      "After a bicycle crash she cannot recall the hour before it. She has formed new memories normally since."
+     ],
+     [
+      "Cyrus",
+      "After an infection of the brain he cannot remember any conversation for more than some minutes. He tells stories from his youth."
+     ],
+     [
+      "Delphine",
+      "She is healthy, 30, and has no memory of the time before she was three."
+     ],
+     [
+      "Edvard",
+      "For some months he has forgotten more and more of what he is told. He is 78, and now gets lost on familiar streets."
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-memory-brain-1",
+   "unit": "memory",
+   "topic": "memory-brain",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which kind of memory loss did H.M. mainly have?",
+   "stimulus": "memory-brain-s1",
+   "options": [
+    "Encoding failure from lack of attention",
+    "Anterograde amnesia",
+    "Childhood amnesia",
+    "Retrograde amnesia for his whole life"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Antero\" looks forward from the injury, and \"retro\" looks back.",
+    "options": [
+     "He attended well. The new memories did not last.",
+     "Right: he could not form new explicit memories after the operation.",
+     "This is the normal lack of memories from the first years.",
+     "He remembered his childhood. Only the years just before the operation were affected."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-brain-2",
+   "unit": "memory",
+   "topic": "memory-brain",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the drawing in the mirror show about the hippocampus?",
+   "stimulus": "memory-brain-s1",
+   "options": [
+    "It stores the memories of a whole life",
+    "It is needed to hold a number in mind for some seconds",
+    "Skills can be learned without it",
+    "It controls the movements of the hands"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One case suggested it, and many later patients confirmed it: explicit and implicit memory rest on different parts of the brain.",
+    "options": [
+     "He kept his childhood memories without most of it.",
+     "He could still do this.",
+     "Right: procedural memory uses other parts, such as the basal ganglia and the cerebellum.",
+     "His hands worked well, and they improved."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-brain-3",
+   "unit": "memory",
+   "topic": "memory-brain",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "He remembered his childhood but not the years right before the operation. Which idea does this support?",
+   "stimulus": "memory-brain-s1",
+   "options": [
+    "Old memories are more pleasant and so last longer",
+    "The operation damaged his eyes and ears",
+    "Memories are stored in the hippocampus for life",
+    "Memories become independent of the hippocampus over time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This slow process is called consolidation. How independent old memories really become is still debated, above all for vivid events.",
+    "options": [
+     "Pleasantness would not explain a clean border in time.",
+     "He saw and heard as before.",
+     "Then his childhood would have been gone as well.",
+     "Right: the old ones had been taken over by the cortex. The recent ones had not."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-brain-4",
+   "unit": "memory",
+   "topic": "memory-brain",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which group shows hardly any memory of the places?",
+   "stimulus": "memory-brain-s2",
+   "options": [
+    "The four groups to the same degree",
+    "The group with salt water",
+    "Six hours after learning",
+    "Right after learning"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "50% is the baseline here, not 0%.",
+    "options": [
+     "The numbers run from 51% to 68%.",
+     "They spent most of their time at the moved object.",
+     "At 67% they are as good as rats without the drug.",
+     "Right: 51% is what chance would give."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-brain-5",
+   "unit": "memory",
+   "topic": "memory-brain",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the last row show?",
+   "stimulus": "memory-brain-s2",
+   "options": [
+    "The drug works backward in time",
+    "The drug has no effect on the brain of a rat",
+    "Rats learn better six hours after they have seen an object",
+    "After six hours this step of storage is finished"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "There is a window for consolidation in the synapses. What is not yet fixed can be lost.",
+    "options": [
+     "It affects what is going on while it is there.",
+     "It had a clear effect when it was given early.",
+     "The learning took place at the same time in all groups.",
+     "Right: the same drug no longer does harm. The memory has become stable."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-brain-6",
+   "unit": "memory",
+   "topic": "memory-brain",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many percentage points above chance is the group without the drug?",
+   "stimulus": "memory-brain-s2",
+   "why": {
+    "correct": "Chance is 50%, so $68 - 50 = 18$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      68,
+      50
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 68,
+      "why": "That is the whole share. With no memory at all, a rat would still reach 50%."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        68,
+        51
+       ]
+      },
+      "why": "You compared it with the group that got the drug early. The question asks about chance, 50%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-brain-7",
+   "unit": "memory",
+   "topic": "memory-brain",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does Bruna have?",
+   "stimulus": "memory-brain-s3",
+   "options": [
+    "Proactive interference",
+    "Retrograde amnesia",
+    "Anterograde amnesia",
+    "Childhood amnesia"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The crash probably interrupted consolidation, so the last hour was never made stable.",
+    "options": [
+     "No older memory got in the way.",
+     "Right: the gap lies before the injury.",
+     "She forms new memories normally.",
+     "The gap concerns an hour of last month."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-brain-8",
+   "unit": "memory",
+   "topic": "memory-brain",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which report describes something normal?",
+   "stimulus": "memory-brain-s3",
+   "options": [
+    "Cyrus’s",
+    "Edvard’s",
+    "Bruna’s",
+    "Delphine’s"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Childhood amnesia has several likely causes: the hippocampus is still growing, and small children lack the words and the sense of self that hold a story together.",
+    "options": [
+     "This is severe anterograde amnesia.",
+     "Getting lost on familiar streets goes beyond normal aging and is a reason to see a doctor.",
+     "It is common after a blow to the head, but it is caused by an injury.",
+     "Right: hardly anyone remembers events from the first two or three years."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-brain-9",
+   "unit": "memory",
+   "topic": "memory-brain",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cyrus practices juggling each day for a month. What is the most likely result?",
+   "stimulus": "memory-brain-s3",
+   "options": [
+    "He does not get better, since his memory stores nothing new",
+    "He gets worse, since practice confuses him",
+    "He gets better and says that he has never tried it",
+    "He gets better and can describe each lesson"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Therapists use this. They teach routines by practice and errorless steps, not by explanation.",
+    "options": [
+     "Implicit memory is usually spared.",
+     "Nothing in his condition would lead to that.",
+     "Right: the skill is implicit, and the practice sessions are events.",
+     "The lessons are episodes. These he cannot keep."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-brain-10",
+   "unit": "memory",
+   "topic": "memory-brain",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Neurons that fire together wire together.\" Which finding does this saying sum up?",
+   "options": [
+    "The all-or-none principle",
+    "Long-term potentiation",
+    "Reuptake at the synapse",
+    "Synaptic pruning in early childhood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It was first shown in the hippocampus of rabbits, in work published in 1973. Glutamate and its receptors do the work.",
+    "options": [
+     "That says that an action potential either happens or does not.",
+     "Right: when one neuron strongly drives another, their synapse gets stronger and stays so.",
+     "That is how a neurotransmitter is taken back.",
+     "That removes connections that are little used."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-brain-11",
+   "unit": "memory",
+   "topic": "memory-brain",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match the part of the brain to its job in memory.",
+   "why": {
+    "correct": "Stress hormones and the amygdala tell the hippocampus: \"keep this one\"."
+   },
+   "specific": {
+    "frame": "The ___ gives emotional events their extra strength. The ___ helps to store well-practiced movements.",
+    "slots": {
+     "a": {
+      "label": "Emotional events",
+      "options": [
+       "amygdala",
+       "cerebellum",
+       "occipital lobe"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is about timing and movement.",
+       "2": "It handles vision."
+      }
+     },
+     "b": {
+      "label": "Practiced movements",
+      "options": [
+       "cerebellum",
+       "hippocampus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is needed for new facts and events. H.M. learned a movement without it."
+      }
+     }
+    },
+    "model": "The amygdala gives emotional events their extra strength. The cerebellum helps to store well-practiced movements."
+   }
+  },
+  {
+   "id": "ips-memory-brain-12",
+   "unit": "memory",
+   "topic": "memory-brain",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do you remember a near accident better than the drive to work on the same day?",
+   "options": [
+    "Emotional events go straight into sensory memory",
+    "Accidents last longer than a drive to work",
+    "The drive was stored in the cerebellum, out of reach",
+    "Arousal and the amygdala strengthen its storage"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Strong does not mean exact. Emotion helps the core of an event and may cost details at the edge.",
+    "options": [
+     "Sensory memory fades at once, whatever the event.",
+     "They last seconds.",
+     "The skill of driving is there. The events of the trip were simply not kept.",
+     "Right: hormones such as epinephrine act on the amygdala, and it boosts consolidation."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-brain-13",
+   "unit": "memory",
+   "topic": "memory-brain",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Karl Lashley cut small pieces out of the cortex of rats that had learned a maze and could not find the one place of the memory. Researchers today can label the neurons that were active during learning in mice and switch them on with light. Which conclusions are fair? Select all that apply.",
+   "options": [
+    "Memories are not physical, since Lashley could not find them",
+    "Certain groups of neurons take part in a certain memory",
+    "Each memory sits in one neuron of its own",
+    "A memory is spread over many neurons"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "The physical trace is called an engram. Lashley used the word in 1950 when he reported that he had not found it.",
+    "options": [
+     "Not finding one place does not mean that there is no trace.",
+     "Right: switching on the labeled cells can make a mouse freeze as if it remembered a shock.",
+     "The labeled groups contain many cells in several areas.",
+     "Right: no single spot held Lashley’s maze."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-brain-14",
+   "unit": "memory",
+   "topic": "memory-brain",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A boxer is knocked out in round four. He can describe round one, but not round four or the walk to the ring doctor. Why is round four gone although he was awake during it?",
+   "options": [
+    "His childhood amnesia has returned",
+    "He had not paid attention in round four",
+    "The blow interrupted consolidation",
+    "Round four was pushed out by round one"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why trainers and doctors ask, \"Which round is it?\" after a hard hit.",
+    "options": [
+     "That concerns the first years of life.",
+     "A boxer who pays no attention does not last long. The gap ends at the blow for another reason.",
+     "Right: the newest memories were not stable yet.",
+     "Round one is older and similar, but this does not explain a gap that ends at the injury."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-brain-15",
+   "unit": "memory",
+   "topic": "memory-brain",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Remembering your grandmother’s kitchen involves its smell, its light and her voice. How do most researchers picture the storage of such a memory?",
+   "options": [
+    "It moves from the left half of the brain to the right half as it ages",
+    "It lies as one complete picture in the hippocampus",
+    "Its parts lie in different areas of the cortex and are tied together",
+    "It lies in the cerebellum, together with other old memories"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is also why one part, such as the smell, can wake up the rest.",
+    "options": [
+     "Nothing of the kind is known.",
+     "Then H.M. could not have remembered his youth.",
+     "Right: seeing, hearing and smelling areas each hold a part. At first the hippocampus ties them.",
+     "The cerebellum helps with skills and timing."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-brain-16",
+   "unit": "memory",
+   "topic": "memory-brain",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In slices of a rat’s hippocampus, a synapse gives a signal of 0.8 millivolts. After a burst of strong activity it gives 1.2 millivolts, and this lasts for hours. By what percent has the signal grown?",
+   "why": {
+    "correct": "$(1.2 - 0.8)/0.8 = 0.50$, a rise of 50%. This is long-term potentiation."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      0.8,
+      1.2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.4,
+        1.2
+       ]
+      },
+      "why": "You divided by the later value. A percent change is measured from the start, 0.8."
+     },
+     {
+      "value": 40,
+      "why": "You read the rise of 0.4 as a percent. Divide it by 0.8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-brain-17",
+   "unit": "memory",
+   "topic": "memory-brain",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A company says, \"Recall a bad memory, take our tablet, and it is erased.\" The idea comes from research on reconsolidation. What is the best reply?",
+   "options": [
+    "It is false, since a memory does not change once it has been stored",
+    "It is safe, since a tablet does less harm than an operation",
+    "It works, since it has been shown in rats",
+    "Recalled memories can become changeable, but erasing them in people is not established"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The basic finding matters all the same: each time you use a memory, it is open to change for a while.",
+    "options": [
+     "They can change when they are called up.",
+     "That says nothing about whether it works or does harm.",
+     "People are not rats, and memories of real life are not single tones.",
+     "Right: results in animals are striking. In people they are mixed, and at best the feeling gets weaker."
+    ]
+   }
+  }
+ ]
+}
