@@ -1,0 +1,588 @@
+{
+ "stimuli": {
+  "attitudes-dissonance-s1": {
+   "kind": "quantitative",
+   "title": "The dull hour",
+   "text": "In 1959 Leon Festinger and Merrill Carlsmith had students do a very boring task for an hour. Some were then paid to tell the next person that it had been fun. Later everyone rated how enjoyable the task had really been. The numbers here are invented and follow the pattern that they reported.",
+   "invented": true,
+   "table": {
+    "caption": "How enjoyable was the task? (invented data for practice)",
+    "cols": [
+     "Group",
+     "Average rating (−5 to +5)"
+    ],
+    "rows": [
+     [
+      "Did not have to tell the story",
+      "−0.6"
+     ],
+     [
+      "Paid 1 dollar for the story",
+      "+1.2"
+     ],
+     [
+      "Paid 20 dollars for the story",
+      "−0.1"
+     ]
+    ]
+   }
+  },
+  "attitudes-dissonance-s2": {
+   "kind": "text",
+   "title": "The two apartments",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>Zeynep has two offers. The apartment by the canal is quiet and small. The one downtown is large and loud. For a week she cannot decide. \"They are equally good,\" she says. She signs for the canal.</p><p>A month later her cousin asks about it. \"Oh, downtown would have been awful,\" she says. \"You could not sleep there. And here I wake up with the ducks.\" The canal floods her basement twice that winter. \"It keeps the place fresh,\" she says.</p>"
+  },
+  "attitudes-dissonance-s3": {
+   "kind": "quantitative",
+   "title": "Do attitudes predict acts?",
+   "text": "A city asks 500 residents what they think about bicycles and then counts, for a month, how often each of them rides. It uses three questions.",
+   "invented": true,
+   "table": {
+    "caption": "Three questions and one behavior (invented data for practice)",
+    "cols": [
+     "Question",
+     "Correlation with days of riding"
+    ],
+    "rows": [
+     [
+      "\"Is protecting nature good or bad?\"",
+      "0.12"
+     ],
+     [
+      "\"Are bicycles good or bad?\"",
+      "0.28"
+     ],
+     [
+      "\"Is riding a bicycle to work this month good or bad for you?\"",
+      "0.54"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-attitudes-dissonance-1",
+   "unit": "social-psychology",
+   "topic": "attitudes-dissonance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many points did the 1 dollar group rate the task higher than the 20 dollar group?",
+   "stimulus": "attitudes-dissonance-s1",
+   "why": {
+    "correct": "$1.2 - (-0.1) = 1.3$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1.2,
+      -0.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.1,
+      "why": "You subtracted 0.1 as if it were positive. The 20 dollar group is below zero, so the gap is larger."
+     },
+     {
+      "value": 1.8,
+      "why": "That is the gap to the group that told no story, $1.2 - (-0.6)$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-attitudes-dissonance-2",
+   "unit": "social-psychology",
+   "topic": "attitudes-dissonance",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does dissonance theory explain the group with 1 dollar?",
+   "stimulus": "attitudes-dissonance-s1",
+   "options": [
+    "They had been given a more interesting task than the others",
+    "They remembered the task better",
+    "One dollar was a strong reward that made the task pleasant",
+    "One dollar was no good reason to lie, so they came to like the task more"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The thoughts \"It was dull\" and \"I said that it was fun, for next to nothing\" do not fit.",
+    "options": [
+     "The task was the same for everyone.",
+     "The rating asks for enjoyment, not for memory.",
+     "Then 20 dollars would have worked better.",
+     "Right: changing the attitude removed the clash."
+    ]
+   }
+  },
+  {
+   "id": "ips-attitudes-dissonance-3",
+   "unit": "social-psychology",
+   "topic": "attitudes-dissonance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would a simple theory of reward have predicted?",
+   "stimulus": "attitudes-dissonance-s1",
+   "options": [
+    "Lower ratings in both paid groups",
+    "The same rating in the two paid groups, above the group without a story",
+    "The highest rating in the group with 20 dollars",
+    "The highest rating in the group with 1 dollar"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why the study became famous: two theories predicted opposite results.",
+    "options": [
+     "Payment should raise liking in this theory.",
+     "Reward theory expects more effect from more money.",
+     "Right: more pay, more good feeling. The data go the other way.",
+     "This is what dissonance theory predicted."
+    ]
+   }
+  },
+  {
+   "id": "ips-attitudes-dissonance-4",
+   "unit": "social-psychology",
+   "topic": "attitudes-dissonance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In 2024 a team of 39 laboratories with nearly 4,900 people tested a related prediction. Students wrote an essay against their view, with more or less freedom to say no. Freedom made no difference to the change in attitude. What follows?",
+   "stimulus": "attitudes-dissonance-s1",
+   "options": [
+    "A main prediction of the theory is less certain than textbooks said",
+    "Cognitive dissonance has been proven not to exist",
+    "The 1959 study was a fraud",
+    "Large studies are worse at finding small effects than small studies are"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Writing against one’s view did shift attitudes compared with writing on a neutral topic. The puzzle is why freedom to refuse did not matter.",
+    "options": [
+     "Right: the classic result with choice did not appear in a large, careful test.",
+     "One method failed. The theory also rests on other methods.",
+     "A result that fails to replicate can be an honest one.",
+     "It is the reverse. Large samples detect them better."
+    ]
+   }
+  },
+  {
+   "id": "ips-attitudes-dissonance-5",
+   "unit": "social-psychology",
+   "topic": "attitudes-dissonance",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which idea explains why downtown is suddenly \"awful\"?",
+   "stimulus": "attitudes-dissonance-s2",
+   "options": [
+    "The availability heuristic",
+    "Post-decision dissonance",
+    "Induced compliance",
+    "Attitude change by a larger reward"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The apartments did not change. Her ratings of them did.",
+    "options": [
+     "She does not judge how frequent something is.",
+     "Right: after a close choice, the rejected thing is pushed down and the chosen one is raised.",
+     "Nobody led her to say something against her view.",
+     "Nobody paid her anything."
+    ]
+   }
+  },
+  {
+   "id": "ips-attitudes-dissonance-6",
+   "unit": "social-psychology",
+   "topic": "attitudes-dissonance",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "When would this effect be weakest?",
+   "stimulus": "attitudes-dissonance-s2",
+   "options": [
+    "If she had signed a contract that is hard to cancel",
+    "If both apartments had been equally good",
+    "If one apartment had been far better from the start",
+    "If she had chosen freely and had told many friends about it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Dissonance grows with the importance and the closeness of the choice.",
+    "options": [
+     "A final choice makes the effect stronger.",
+     "This is the case with the most discomfort.",
+     "Right: an easy choice leaves little to regret.",
+     "A free and public choice makes it stronger."
+    ]
+   }
+  },
+  {
+   "id": "ips-attitudes-dissonance-7",
+   "unit": "social-psychology",
+   "topic": "attitudes-dissonance",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Is there another explanation for her new view of the canal, without any discomfort?",
+   "stimulus": "attitudes-dissonance-s2",
+   "options": [
+    "Her cousin owns the canal",
+    "She has forgotten that there was a second apartment",
+    "Living there, she has learned about its good sides",
+    "No, dissonance is the one possible cause"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Researchers therefore ask for new ratings right after the choice, before anyone has used the thing.",
+    "options": [
+     "The passage does not say so.",
+     "She describes it to her cousin.",
+     "Right: she knows more now. An experiment would have to rule this out.",
+     "There are often several."
+    ]
+   }
+  },
+  {
+   "id": "ips-attitudes-dissonance-8",
+   "unit": "social-psychology",
+   "topic": "attitudes-dissonance",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pattern?",
+   "stimulus": "attitudes-dissonance-s3",
+   "options": [
+    "The more important the topic, the better it predicts",
+    "The closer the question is to the act, the better it predicts",
+    "Attitudes do not predict behavior",
+    "People who love nature ride less than people who do not care about it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A general attitude shows in the average of many acts, just as a trait does.",
+    "options": [
+     "Nature is the largest topic and predicts least.",
+     "Right: from nature in general to riding to work this month.",
+     "The third question has a correlation of 0.54.",
+     "The correlation of 0.12 is small, and it is positive."
+    ]
+   }
+  },
+  {
+   "id": "ips-attitudes-dissonance-9",
+   "unit": "social-psychology",
+   "topic": "attitudes-dissonance",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Some residents love the idea of riding and do not do it. Which fact would explain this best?",
+   "stimulus": "attitudes-dissonance-s3",
+   "options": [
+    "Their attitude was formed long ago",
+    "They have no attitude toward bicycles",
+    "Their road to work has no safe lane",
+    "They answered the third question with \"good\" and mean it honestly"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What others expect and how easy the act is matter as well.",
+    "options": [
+     "Old attitudes are often strong and do predict acts.",
+     "They love the idea, which is an attitude.",
+     "Right: circumstances can stand between an attitude and an act.",
+     "This would make riding more likely, not less."
+    ]
+   }
+  },
+  {
+   "id": "ips-attitudes-dissonance-10",
+   "unit": "social-psychology",
+   "topic": "attitudes-dissonance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the differences in riding goes with the answers to the third question? Square the correlation.",
+   "stimulus": "attitudes-dissonance-s3",
+   "why": {
+    "correct": "$0.54 \\times 0.54 = 0.29$, so about 29%. For the first question it is about 1%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "mul",
+       "args": [
+        0.54,
+        0.54
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "unit": "%",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 54,
+      "why": "That is the correlation in percent. Square it first."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "mul",
+         "args": [
+          0.28,
+          0.28
+         ]
+        }
+       ]
+      },
+      "why": "That is the share for the second question."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-attitudes-dissonance-11",
+   "unit": "social-psychology",
+   "topic": "attitudes-dissonance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is cognitive dissonance?",
+   "options": [
+    "Discomfort when our thoughts or acts do not fit together",
+    "A loss of memory after a hard decision",
+    "A quarrel between two people with different attitudes",
+    "The belief that others are watching us"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "There are three ways out: change the act, change the thought, or add a new thought that makes peace.",
+    "options": [
+     "Right: like a wrong note, it pushes us to restore harmony.",
+     "Memory is not the point.",
+     "The clash is inside one person.",
+     "That is close to the spotlight effect."
+    ]
+   }
+  },
+  {
+   "id": "ips-attitudes-dissonance-12",
+   "unit": "social-psychology",
+   "topic": "attitudes-dissonance",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A choir asks new members to get up at five in the morning for a month of practice. Those who stay love the choir more than members of an easier one. Which idea fits?",
+   "options": [
+    "Effort justification",
+    "Self-serving bias",
+    "Extinction",
+    "Post-decision dissonance between two equally attractive choirs"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A caution: people who did not like the choir may have left early. Those who stay are not a random group.",
+    "options": [
+     "Right: \"I suffered for it, so it must be worth it.\"",
+     "Nobody explains a success or a failure.",
+     "No learned response fades here.",
+     "They did not compare two choirs."
+    ]
+   }
+  },
+  {
+   "id": "ips-attitudes-dissonance-13",
+   "unit": "social-psychology",
+   "topic": "attitudes-dissonance",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A campus asks students to sign a poster, \"Take shorter showers!\" Some are first asked how long they showered yesterday. Who should cut their showers most, by dissonance theory?",
+   "options": [
+    "Those who signed and were asked nothing about their own shower",
+    "Those who named a long shower and did not sign",
+    "Those who signed and had just named a long shower",
+    "Those who did neither"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Researchers call this induced hypocrisy: a public stand plus a reminder of one’s own failings.",
+    "options": [
+     "They may not notice a clash.",
+     "Without the public statement there is less to clash with.",
+     "Right: they feel the clash between what they preach and what they do.",
+     "Nothing pushes them."
+    ]
+   }
+  },
+  {
+   "id": "ips-attitudes-dissonance-14",
+   "unit": "social-psychology",
+   "topic": "attitudes-dissonance",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which question would best predict whether Rob gives blood on Friday?",
+   "options": [
+    "\"Do you like hospitals?\"",
+    "\"Do you intend to give blood on Friday?\"",
+    "\"Are you a generous person?\"",
+    "\"Is it good to help other people whenever they need something?\""
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Match the question to the act: what, where, when.",
+    "options": [
+     "Liking hospitals is another matter.",
+     "Right: it names the act and the time.",
+     "A trait shows in the average of many acts, not in one Friday.",
+     "This is far more general than the act."
+    ]
+   }
+  },
+  {
+   "id": "ips-attitudes-dissonance-15",
+   "unit": "social-psychology",
+   "topic": "attitudes-dissonance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"I must be a calm person. I did not even hurry when the alarm rang.\" Which theory does this fit best?",
+   "options": [
+    "Dissonance theory",
+    "Trait theory, since calmness belongs to the Big Five",
+    "Self-perception theory",
+    "Psychodynamic theory"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Daryl Bem proposed it. It works best where we have no firm attitude yet. Where a firm view is at stake, there is real tension.",
+    "options": [
+     "No discomfort is described, and nothing clashes.",
+     "Trait theory describes calmness. It does not say how people find out about their own.",
+     "Right: the speaker reads an attitude or a trait from behavior, as an observer would.",
+     "No conflict outside awareness is described."
+    ]
+   }
+  },
+  {
+   "id": "ips-attitudes-dissonance-16",
+   "unit": "social-psychology",
+   "topic": "attitudes-dissonance",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sven thinks that flying harms the climate, and he has just booked a flight. Which thoughts would lower his dissonance? Select all that apply.",
+   "options": [
+    "\"Flying is one of the worst things a person can do\"",
+    "\"One flight makes no difference\"",
+    "\"I eat no meat, so I have a good balance\"",
+    "\"I knew exactly what I was doing\""
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The most direct way would be to cancel the flight.",
+    "options": [
+     "This makes the clash stronger.",
+     "Right: this plays down the act.",
+     "Right: this adds a thought that makes peace.",
+     "Knowing it makes excuses harder."
+    ]
+   }
+  },
+  {
+   "id": "ips-attitudes-dissonance-17",
+   "unit": "social-psychology",
+   "topic": "attitudes-dissonance",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences about a father who bans his son’s favorite toy.",
+   "why": {
+    "correct": "Elliot Aronson and Carlsmith used this method in 1963. Just enough pressure to get the act leaves room for one’s own reasons."
+   },
+   "specific": {
+    "frame": "One father says, \"Do not touch it, or I will be a bit annoyed.\" Another says, \"Do not touch it, or you will be sorry!\" Both boys obey. Later the toy is liked less by the boy with the {a} threat. He had {b} outside reason to stay away, so he found {c}.",
+    "slots": {
+     "a": {
+      "label": "Which threat",
+      "options": [
+       "mild",
+       "severe"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The severe threat explains everything, so his liking need not change."
+      }
+     },
+     "b": {
+      "label": "Outside reason",
+      "options": [
+       "little",
+       "a strong",
+       "no"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A strong outside reason goes with the severe threat.",
+       "2": "A mild threat is still some reason."
+      }
+     },
+     "c": {
+      "label": "What he found",
+      "options": [
+       "a reason of his own",
+       "a new father",
+       "a better hiding place"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The father has not changed.",
+       "2": "Both boys obeyed."
+      }
+     }
+    },
+    "model": "The boy with the mild threat had little outside reason to stay away, so he found a reason of his own: \"I do not like the toy that much.\""
+   }
+  }
+ ]
+}
