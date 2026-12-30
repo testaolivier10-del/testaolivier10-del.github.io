@@ -1,0 +1,591 @@
+{
+ "stimuli": {
+  "memory-errors-s1": {
+   "kind": "quantitative",
+   "title": "One verb in the question",
+   "text": "In 1974 Elizabeth Loftus and John Palmer showed 45 students short films of traffic accidents. Afterward each student was asked how fast the cars were going \"when they ___ each other\". The verb differed between groups.",
+   "source": "Loftus and Palmer, 1974, as reported by Simply Psychology",
+   "table": {
+    "caption": "Speed estimates by verb",
+    "cols": [
+     "Verb",
+     "Average estimate (miles per hour)"
+    ],
+    "rows": [
+     [
+      "smashed",
+      "40.8"
+     ],
+     [
+      "collided",
+      "39.3"
+     ],
+     [
+      "bumped",
+      "38.1"
+     ],
+     [
+      "hit",
+      "34.0"
+     ],
+     [
+      "contacted",
+      "31.8"
+     ]
+    ]
+   }
+  },
+  "memory-errors-s2": {
+   "kind": "quantitative",
+   "title": "The office",
+   "text": "Sixty people wait for a minute in the office of a graduate student. Then they are taken to another room and asked to write down what they saw. The office has a desk, a chair and a wine bottle. It has no books.",
+   "invented": true,
+   "table": {
+    "caption": "The office (invented data for practice)",
+    "cols": [
+     "Object",
+     "In the room?",
+     "Reported by (of 60)"
+    ],
+    "rows": [
+     [
+      "Desk",
+      "yes",
+      "57"
+     ],
+     [
+      "Chair",
+      "yes",
+      "54"
+     ],
+     [
+      "Wine bottle",
+      "yes",
+      "15"
+     ],
+     [
+      "Books",
+      "no",
+      "18"
+     ]
+    ]
+   }
+  },
+  "memory-errors-s3": {
+   "kind": "text",
+   "title": "Three confident people",
+   "text": "",
+   "source": "Invented cases for practice",
+   "passage": "<p>Gustavo tells his sister how he fell into a fountain when he was four. \"That was me,\" she says. Old photographs prove her right. He had heard the story at many family dinners.</p><p>Hyun recalls exactly where she stood when she heard that the old theater had burned down: in the rain, at a bus stop, with a blue umbrella. A diary shows that she read about it at home the next morning. \"I would swear to it,\" she says.</p><p>A counselor asks Imani, who has no memory of being lost as a child, to picture it again and again: the shop, the crying, the kind old man. After some weeks Imani is fairly sure that it happened. Nobody in the family knows of it.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-memory-errors-1",
+   "unit": "memory",
+   "topic": "memory-errors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many miles per hour faster was the estimate with \"smashed\" than with \"contacted\"?",
+   "stimulus": "memory-errors-s1",
+   "why": {
+    "correct": "$40.8 - 31.8 = 9.0$ miles per hour, for the same films."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      40.8,
+      31.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        40.8,
+        34.0
+       ]
+      },
+      "why": "That is the gap between \"smashed\" and \"hit\"."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-errors-2",
+   "unit": "memory",
+   "topic": "memory-errors",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two explanations fit the table: the verb changed the memory, or the verb only pushed people who were unsure toward a higher number. What would help to decide?",
+   "stimulus": "memory-errors-s1",
+   "options": [
+    "Leave out the verb \"contacted\", since it is rarely used",
+    "Ask more students the same question right after the film",
+    "Show a film in which the cars go faster",
+    "Ask a week later about something that was not in the film"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A wrong detail that nobody mentioned is a sign that the memory itself has changed.",
+    "options": [
+     "The other four verbs would raise the same question.",
+     "This makes the numbers more exact. Both explanations still fit.",
+     "The real speed is not what is in doubt.",
+     "Right: Loftus and Palmer did this. More students who had read \"smashed\" said that they had seen broken glass. There was none."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-errors-3",
+   "unit": "memory",
+   "topic": "memory-errors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How far do these results carry over to a witness of a real crash?",
+   "stimulus": "memory-errors-s1",
+   "options": [
+    "They warn us, but students watching films differ from shaken witnesses",
+    "They show that questions should not be put to witnesses",
+    "They carry over fully, since the films showed traffic accidents",
+    "They do not matter, since real witnesses make no mistakes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"How fast was the car going?\" is a better question than any with a loaded verb.",
+    "options": [
+     "Right: the principle has been found many times. Its size in real cases varies, and central details resist better.",
+     "Questions are needed. The wording is what matters.",
+     "The students were safe, warned and asked at once.",
+     "Real witnesses make many mistakes, as wrongful convictions show."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-errors-4",
+   "unit": "memory",
+   "topic": "memory-errors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the people reported books?",
+   "stimulus": "memory-errors-s2",
+   "why": {
+    "correct": "$18/60 = 0.30$, or 30%, for something that was not there."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      18,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is the number of people. Divide it by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-errors-5",
+   "unit": "memory",
+   "topic": "memory-errors",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did so many people report books?",
+   "stimulus": "memory-errors-s2",
+   "options": [
+    "Their iconic memory still showed the office",
+    "They had been misled by the question",
+    "Their schema of an office contains books",
+    "They wanted to forget the wine bottle"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Schemas are a great help: they let you remember a room without storing each thing in it. This is the price.",
+    "options": [
+     "Iconic memory had gone within a second.",
+     "They were just asked to write down what they saw.",
+     "Right: they filled a gap with what is usually there.",
+     "Nothing suggests that they had a reason to."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-errors-6",
+   "unit": "memory",
+   "topic": "memory-errors",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The bottle did not fit the schema either. Under which condition would you expect it to be remembered especially well?",
+   "stimulus": "memory-errors-s2",
+   "options": [
+    "If people had noticed it and wondered about it",
+    "If the room had held a good deal more objects",
+    "If people had been asked a month later",
+    "If it had been a book, since books fit the office"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So schemas work both ways: what fits is filled in, and what clashes can stand out if you look.",
+    "options": [
+     "Right: what breaks a schema and gets attention is encoded deeply.",
+     "More objects would hide it.",
+     "Over time, schemas take over even more.",
+     "Then it would be reported often, seen or not."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-errors-7",
+   "unit": "memory",
+   "topic": "memory-errors",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What went wrong for Gustavo?",
+   "stimulus": "memory-errors-s3",
+   "options": [
+    "His sister’s photographs created the memory",
+    "He is mistaken about the source of the story",
+    "The story was lost through decay",
+    "He did not encode the story"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is a source monitoring error. The content is right, and the \"where from\" is wrong.",
+    "options": [
+     "He had the memory before he saw them.",
+     "Right: he took what he had heard for something he had lived through.",
+     "It is vivid and detailed.",
+     "He knows it very well."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-errors-8",
+   "unit": "memory",
+   "topic": "memory-errors",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does Hyun’s case show about flashbulb memories?",
+   "stimulus": "memory-errors-s3",
+   "options": [
+    "A vivid memory can be wrong and still feel certain",
+    "Such memories fade away within a year or so",
+    "People make them up to impress others",
+    "Such memories are like photographs"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A study of memories of September 11, 2001, found that only about six in ten details still matched after a year, while people stayed very sure of them.",
+    "options": [
+     "Right: the confidence stays high even when details are off.",
+     "Hers is still vivid. The problem is accuracy.",
+     "She believes it herself.",
+     "The diary shows otherwise."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-errors-9",
+   "unit": "memory",
+   "topic": "memory-errors",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which process may have led to Imani’s belief?",
+   "stimulus": "memory-errors-s3",
+   "options": [
+    "Imagination inflation",
+    "State-dependent memory",
+    "Retroactive interference",
+    "A flashbulb effect"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why careful therapists do not ask people to imagine what might have happened to them.",
+    "options": [
+     "Right: picturing an event makes it feel familiar, and the feeling is taken for a memory.",
+     "No bodily state is mentioned.",
+     "No other memory was pushed out.",
+     "She did not hear of a shocking event."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-errors-10",
+   "unit": "memory",
+   "topic": "memory-errors",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does it mean to say that memory is reconstructive?",
+   "options": [
+    "Remembering means building an event from pieces",
+    "Lost memories can be fully restored with training",
+    "Memories are rebuilt by brain surgery",
+    "Remembering means playing back a complete recording"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A paleontologist who builds a dinosaur from some bones is a better picture than a video camera.",
+    "options": [
+     "Right: stored bits are joined with knowledge and guesses.",
+     "Nothing in the idea promises this.",
+     "The word describes what happens each time you remember.",
+     "This is the popular view, and it is wrong."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-errors-11",
+   "unit": "memory",
+   "topic": "memory-errors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The Innocence Project lists 375 people in the United States who were cleared by DNA evidence from 1989 to 2020. In about 69% of these cases an eyewitness had picked the wrong person. About how many cases is that?",
+   "why": {
+    "correct": "$375 \\times 0.69 = 259$ cases."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      375,
+      0.69
+     ]
+    },
+    "prob": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        375,
+        0.31
+       ]
+      },
+      "why": "That is the number of cases without such a mistake."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-errors-12",
+   "unit": "memory",
+   "topic": "memory-errors",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which rules for police lineups fit what research on memory shows? Select all that apply.",
+   "options": [
+    "The suspect alone wears clothes like those of the robber",
+    "The witness is told \"good choice\" after picking",
+    "The officer who runs it does not know who the suspect is",
+    "The witness hears that the person may not be in the lineup"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Record how sure the witness is at the first pick. Under fair conditions, that first confidence tells you something. Later confidence tells you little.",
+    "options": [
+     "Then the witness may pick the clothes.",
+     "Praise raises confidence and does nothing for accuracy.",
+     "Right: a hint, even an unwitting one, can steer the witness. This is the idea of a blind test.",
+     "Right: otherwise many pick whoever looks most similar."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-errors-13",
+   "unit": "memory",
+   "topic": "memory-errors",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "People hear \"bed, rest, awake, tired, dream, night\" and later many are sure that they also heard \"sleep\". What does this simple test show?",
+   "options": [
+    "People who make this error have a poor memory",
+    "Words about sleep make people sleepy",
+    "A normal memory adds what fits the gist",
+    "Leading questions are needed to make a memory false"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is known as the DRM test, after James Deese, Henry Roediger and Kathleen McDermott.",
+    "options": [
+     "Most people make it, including people with a very good memory.",
+     "Lists on other subjects work in the same way.",
+     "Right: the list calls up the idea of sleep, and the idea is taken for a word that was heard.",
+     "Nobody asked a leading question here."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-errors-14",
+   "unit": "memory",
+   "topic": "memory-errors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a study, 48 adults read four stories about their childhood. Three come from their parents. The fourth, about spilling punch at a wedding, was made up by the researchers. After three interviews 9 people say that they remember the punch. What percent is that?",
+   "why": {
+    "correct": "$9/48 = 0.1875$, or about 19%. A minority, but a clear one."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      9,
+      48
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is the number of people. Divide it by 48."
+     },
+     {
+      "value": 25,
+      "why": "That is the share of invented stories, one in four. The question asks about people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-errors-15",
+   "unit": "memory",
+   "topic": "memory-errors",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a visit to the doctor, 40 patients say what happened. Many report, \"The nurse took my blood pressure.\" On this day the machine was broken and nobody’s pressure was taken. What explains the reports best?",
+   "options": [
+    "Proactive interference between two nurses",
+    "A flashbulb memory of the broken machine",
+    "A schema of how such a visit goes",
+    "Encoding failure of the whole visit"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For the same reason, ask a witness what happened this time and not what usually happens.",
+    "options": [
+     "Nothing is said about two nurses. A usual step was added.",
+     "Nobody reports the machine. A routine visit is no shock.",
+     "Right: it happens at nearly each visit, so it was filled in.",
+     "They remember a good deal. One usual step was added."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-errors-16",
+   "unit": "memory",
+   "topic": "memory-errors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An adult in therapy comes to believe, for the first time, that something terrible happened in childhood. What is the most careful position?",
+   "options": [
+    "It may be true or false, and vividness cannot settle it",
+    "It is true if the person is very upset by it",
+    "It is true, since people do not imagine such things",
+    "It is false, since people do not forget painful events"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both mistakes do harm: dismissing a true report, and building a false one. Counselors listen without suggesting.",
+    "options": [
+     "Right: real events can go unmentioned for years, and false memories can feel just as real. Other evidence is needed.",
+     "Strong feeling goes with false memories as well.",
+     "Studies show that people can come to believe in events that did not happen.",
+     "People may not think or speak of real abuse for a long time."
+    ]
+   }
+  },
+  {
+   "id": "ips-memory-errors-17",
+   "unit": "memory",
+   "topic": "memory-errors",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a robbery, two witnesses talk. One mentions a scar. Later the other one \"remembers\" the scar too.",
+   "why": {
+    "correct": "Two witnesses who agree are strong evidence only if neither has heard the other."
+   },
+   "specific": {
+    "frame": "The change in the second witness’s memory is an example of the ___. To prevent it, police should question witnesses ___.",
+    "slots": {
+     "a": {
+      "label": "The change",
+      "options": [
+       "misinformation effect",
+       "serial position effect",
+       "self-reference effect"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about the place of an item in a list.",
+       "2": "That is about things related to yourself."
+      }
+     },
+     "b": {
+      "label": "The remedy",
+      "options": [
+       "one by one, before they talk to each other",
+       "together, so that they can agree on one story"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Agreement then says nothing, because the memories are no longer independent."
+      }
+     }
+    },
+    "model": "It is an example of the misinformation effect. Police should question witnesses one by one, before they talk to each other."
+   }
+  }
+ ]
+}
