@@ -1,0 +1,600 @@
+{
+ "stimuli": {
+  "social-cognitive-personality-s1": {
+   "kind": "quantitative",
+   "title": "Who speaks up, and where?",
+   "text": "For a month, two coworkers note how much they speak up in four situations, on a scale from 0 (not at all) to 10 (very much).",
+   "invented": true,
+   "table": {
+    "caption": "Average speaking up in four situations (invented data for practice)",
+    "cols": [
+     "Situation",
+     "Noor",
+     "Pavel"
+    ],
+    "rows": [
+     [
+      "With friends",
+      "9",
+      "3"
+     ],
+     [
+      "In a team meeting",
+      "6",
+      "5"
+     ],
+     [
+      "With the boss",
+      "1",
+      "6"
+     ],
+     [
+      "In an online chat",
+      "4",
+      "6"
+     ]
+    ]
+   }
+  },
+  "social-cognitive-personality-s2": {
+   "kind": "text",
+   "title": "The swimming class",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>Hana is 46 and learns to swim. In the first week she says, \"I am a clumsy person, but I believe I can learn to float.\" The teacher sets small steps. In week two Hana floats. In week three she watches Doris, who is 70 and began last year, swim a whole lane. \"If she can, I can,\" Hana says.</p><p>She now comes early and talks with the others. They save her a lane. Because the lane is free, she practices longer. After two months she swims four lengths and signs up for the next course.</p>"
+  },
+  "social-cognitive-personality-s3": {
+   "kind": "quantitative",
+   "title": "Who decides?",
+   "text": "A university asks 400 students how much they agree with \"What happens to me is my own doing\". It divides them into three groups by their answers and looks at their first year.",
+   "invented": true,
+   "table": {
+    "caption": "Locus of control and the first year (invented data for practice)",
+    "cols": [
+     "Belief",
+     "Students",
+     "Used the tutoring center",
+     "Average grade points"
+    ],
+    "rows": [
+     [
+      "Mostly internal",
+      "140",
+      "63",
+      "3.2"
+     ],
+     [
+      "Mixed",
+      "160",
+      "48",
+      "3.0"
+     ],
+     [
+      "Mostly external",
+      "100",
+      "15",
+      "2.8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-social-cognitive-personality-1",
+   "unit": "personality",
+   "topic": "social-cognitive-personality",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is Noor’s average over the four situations?",
+   "stimulus": "social-cognitive-personality-s1",
+   "why": {
+    "correct": "$(9 + 6 + 1 + 4)/4 = 20/4 = 5$. Pavel’s average is also 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "average",
+     "args": [
+      [
+       9,
+       6,
+       1,
+       4
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the sum. Divide by the four situations."
+     },
+     {
+      "value": 9,
+      "why": "That is her value with friends, not the average."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-social-cognitive-personality-2",
+   "unit": "personality",
+   "topic": "social-cognitive-personality",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would a report give away that states only the two averages?",
+   "stimulus": "social-cognitive-personality-s1",
+   "options": [
+    "That averages were calculated wrongly",
+    "That the two act differently in different places",
+    "That Noor speaks up more than Pavel on the whole",
+    "That both of them are paid too little"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Trait measures work with averages. The pattern behind an average can hold a good part of the personality.",
+    "options": [
+     "Both are 5, and correctly so.",
+     "Right: with the boss, Noor scores 1 and Pavel 6.",
+     "On the whole they are equal.",
+     "The table has nothing on pay."
+    ]
+   }
+  },
+  {
+   "id": "ips-social-cognitive-personality-3",
+   "unit": "personality",
+   "topic": "social-cognitive-personality",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Next month Noor’s pattern looks nearly the same. How would Mischel describe her?",
+   "stimulus": "social-cognitive-personality-s1",
+   "options": [
+    "She has an external locus of control",
+    "She has a stable if-then pattern",
+    "She has no personality, because she changes from place to place",
+    "She has a strong superego"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Consistency can lie in the pattern and not just in the average.",
+    "options": [
+     "We know nothing about what she thinks decides her life.",
+     "Right: if she is with friends, then she speaks up. If the boss is there, then she goes quiet.",
+     "Changing in the same way each time is a kind of stability.",
+     "That is Freud’s idea and says nothing about situations."
+    ]
+   }
+  },
+  {
+   "id": "ips-social-cognitive-personality-4",
+   "unit": "personality",
+   "topic": "social-cognitive-personality",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about Noor is a cognitive explanation of her silence with the boss?",
+   "stimulus": "social-cognitive-personality-s1",
+   "options": [
+    "She was praised for silence each time she kept quiet",
+    "She is introverted",
+    "Her amygdala is larger than Pavel’s",
+    "She expects that disagreement will be held against her"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Social cognitive theories put expectations and beliefs between the situation and the act.",
+    "options": [
+     "That is a purely behavioral account, by reinforcement.",
+     "With friends she is the more talkative of the two.",
+     "That is biological, and nobody has measured it.",
+     "Right: an expectation, learned from experience, guides what she does."
+    ]
+   }
+  },
+  {
+   "id": "ips-social-cognitive-personality-5",
+   "unit": "personality",
+   "topic": "social-cognitive-personality",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the sentence from the first week show?",
+   "stimulus": "social-cognitive-personality-s2",
+   "options": [
+    "High self-esteem and low self-efficacy",
+    "An external locus of control",
+    "Low self-esteem and higher self-efficacy",
+    "A defense mechanism that hides her fear from herself"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Self-esteem is about your worth. Self-efficacy is about a certain task.",
+    "options": [
+     "It is the other way around.",
+     "She puts her hope in learning and not in luck.",
+     "Right: she thinks poorly of herself in general and trusts herself with this task.",
+     "Nothing suggests that she twists reality."
+    ]
+   }
+  },
+  {
+   "id": "ips-social-cognitive-personality-6",
+   "unit": "personality",
+   "topic": "social-cognitive-personality",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which source of self-efficacy is at work when Hana floats in week two?",
+   "stimulus": "social-cognitive-personality-s2",
+   "options": [
+    "Reading her body’s signals of calm",
+    "Being talked into it by others",
+    "Her own success",
+    "Watching somebody similar succeed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The small steps matter. A beginner who starts in deep water collects failures.",
+    "options": [
+     "This is a source too, but it is not described here.",
+     "The passage does not report any pep talk.",
+     "Right: Bandura held that mastery experiences are the strongest source.",
+     "That comes in week three, with Doris."
+    ]
+   }
+  },
+  {
+   "id": "ips-social-cognitive-personality-7",
+   "unit": "personality",
+   "topic": "social-cognitive-personality",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"They save her a lane. Because the lane is free, she practices longer.\" What does this illustrate?",
+   "stimulus": "social-cognitive-personality-s2",
+   "options": [
+    "A condition of worth",
+    "Reciprocal determinism",
+    "A strong situation in which everyone acts alike",
+    "Repression"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "People are shaped by their surroundings, and they also choose and change them.",
+    "options": [
+     "Nobody makes her worth depend on swimming.",
+     "Right: her behavior changed her surroundings, and these changed her behavior.",
+     "The others in the pool do different things.",
+     "Nothing is pushed out of awareness."
+    ]
+   }
+  },
+  {
+   "id": "ips-social-cognitive-personality-8",
+   "unit": "personality",
+   "topic": "social-cognitive-personality",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would a strict behaviorist leave out when telling Hana’s story?",
+   "stimulus": "social-cognitive-personality-s2",
+   "options": [
+    "\"If she can, I can\"",
+    "The free lane",
+    "The small steps set by the teacher",
+    "The number of lengths she swims"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Bandura accepted the laws of learning and added what people think and expect.",
+    "options": [
+     "Right: this is a thought, and it does work in Bandura’s account.",
+     "It is part of the environment and can be observed.",
+     "Shaping by small steps is a behaviorist’s own method.",
+     "This is behavior and can be counted."
+    ]
+   }
+  },
+  {
+   "id": "ips-social-cognitive-personality-9",
+   "unit": "personality",
+   "topic": "social-cognitive-personality",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the mostly internal group used the tutoring center?",
+   "stimulus": "social-cognitive-personality-s3",
+   "why": {
+    "correct": "$63/140 = 0.45$, so 45%. In the mostly external group it is 15%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      63,
+      140
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "unit": "%",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 63,
+      "why": "That is the number of students. Divide by the 140 in the group."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        48,
+        160
+       ]
+      },
+      "why": "That is the share in the mixed group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-social-cognitive-personality-10",
+   "unit": "personality",
+   "topic": "social-cognitive-personality",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A dean says, \"Teach them an internal locus of control, and grades will rise.\" What is the problem?",
+   "stimulus": "social-cognitive-personality-s3",
+   "options": [
+    "Locus of control is a trait and belongs to Freud",
+    "Good grades may lead to the belief, or both may have another source",
+    "The gap in grades goes the other way",
+    "The groups are too small to compute an average grade"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Students with money and time may both get better grades and feel more in charge.",
+    "options": [
+     "The idea comes from Julian Rotter, who worked on learning.",
+     "Right: a survey leaves the direction open.",
+     "The internal group has the higher grades.",
+     "Each group has 100 students or more."
+    ]
+   }
+  },
+  {
+   "id": "ips-social-cognitive-personality-11",
+   "unit": "personality",
+   "topic": "social-cognitive-personality",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Amal works two jobs and says, \"My timetable decides, not me.\" What is fair to say?",
+   "stimulus": "social-cognitive-personality-s3",
+   "options": [
+    "Amal probably has low grades",
+    "Amal has an internal locus of control",
+    "Amal has a weak personality and needs to think in a more positive way",
+    "An external belief can be an accurate one"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An internal view goes with better outcomes on average. It can also turn into self-blame for things that nobody could have prevented.",
+    "options": [
+     "The averages of large groups do not tell us much about one person.",
+     "The remark puts control outside.",
+     "The remark may describe the facts.",
+     "Right: some people do have less control over their lives."
+    ]
+   }
+  },
+  {
+   "id": "ips-social-cognitive-personality-12",
+   "unit": "personality",
+   "topic": "social-cognitive-personality",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What are the three parts of Bandura’s reciprocal determinism?",
+   "options": [
+    "Stimulus, response and reward",
+    "Genes, brain and hormones",
+    "Id, ego and superego",
+    "Person, behavior and environment"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Person\" stands for thoughts, beliefs, feelings and traits.",
+    "options": [
+     "These belong to conditioning.",
+     "These are biological levels.",
+     "These belong to Freud.",
+     "Right: each one influences the two others."
+    ]
+   }
+  },
+  {
+   "id": "ips-social-cognitive-personality-13",
+   "unit": "personality",
+   "topic": "social-cognitive-personality",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which question measures self-efficacy?",
+   "options": [
+    "\"How sure are you that you can cook a meal for ten people?\"",
+    "\"Do you believe that luck decides most things in life?\"",
+    "\"How happy are you with yourself?\"",
+    "\"How much do you enjoy company?\""
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Self-efficacy differs from task to task. Someone may trust herself with cooking and not with taxes.",
+    "options": [
+     "Right: it names a task and asks about ability to do it.",
+     "This is locus of control.",
+     "This is self-esteem.",
+     "This is about extraversion."
+    ]
+   }
+  },
+  {
+   "id": "ips-social-cognitive-personality-14",
+   "unit": "personality",
+   "topic": "social-cognitive-personality",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would likely raise a nervous speaker’s self-efficacy? Select all that apply.",
+   "options": [
+    "Being thrown into a speech before 500 people without notice",
+    "Seeing a classmate with the same stutter give a good talk",
+    "Giving a short talk to three friends that goes well",
+    "Hearing that good speakers are born and not made"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Bandura named four sources: success, models, encouragement, and how the body feels.",
+    "options": [
+     "This invites a failure, which lowers it.",
+     "Right: a model who is similar to the observer.",
+     "Right: a success of one’s own.",
+     "This suggests that effort is useless."
+    ]
+   }
+  },
+  {
+   "id": "ips-social-cognitive-personality-15",
+   "unit": "personality",
+   "topic": "social-cognitive-personality",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Self-control as a trait is measured by questions such as \"I am good at resisting temptation.\" What did many studies link high scores with?",
+   "options": [
+    "Lower intelligence and fewer friends",
+    "Being tired after each small choice",
+    "Better grades and health, partly through good habits",
+    "A strong will that fights temptation from morning to night"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A cookie that is not in the house needs no willpower.",
+    "options": [
+     "The links go in the opposite direction or are near zero.",
+     "The claim that willpower runs dry like a fuel did poorly in large replications.",
+     "Right: people with high scores often arrange their lives so that temptations seldom come up.",
+     "Surprisingly, these people report fewer such fights."
+    ]
+   }
+  },
+  {
+   "id": "ips-social-cognitive-personality-16",
+   "unit": "personality",
+   "topic": "social-cognitive-personality",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences about Ivo, who believes that he is bad with people.",
+   "why": {
+    "correct": "The loop can be entered at any point. A friend who comes over changes the environment, and with it the rest."
+   },
+   "specific": {
+    "frame": "Ivo expects to be ignored (the {a}). So he stands in a corner with his phone (the {b}). Nobody talks to him (the {c}), and his belief grows stronger.",
+    "slots": {
+     "a": {
+      "label": "Expecting to be ignored",
+      "options": [
+       "person",
+       "behavior",
+       "environment"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An expectation is a thought. It cannot be seen.",
+       "2": "The expectation is inside Ivo."
+      }
+     },
+     "b": {
+      "label": "Standing in the corner",
+      "options": [
+       "behavior",
+       "person",
+       "environment"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is something he does, and others can see it.",
+       "2": "The corner is part of the room, but going there is his act."
+      }
+     },
+     "c": {
+      "label": "What the others do",
+      "options": [
+       "environment",
+       "behavior",
+       "person"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "For Ivo, what the others do is part of his surroundings.",
+       "2": "This happens outside of him."
+      }
+     }
+    },
+    "model": "The expectation belongs to the person, the corner is behavior, and the reaction of others is the environment. The three feed one another."
+   }
+  },
+  {
+   "id": "ips-social-cognitive-personality-17",
+   "unit": "personality",
+   "topic": "social-cognitive-personality",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the social cognitive view answer the person-situation debate?",
+   "options": [
+    "The question can be settled once more genes are known",
+    "The trait wins",
+    "The situation wins",
+    "Persons and situations work together"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "We also pick our situations. Quiet people go to fewer parties.",
+    "options": [
+     "Genes are part of the story of the person. They do not replace situations.",
+     "Traits leave out patterns such as Noor’s.",
+     "People act differently in the same situation.",
+     "Right: how a person reads a situation decides what it does to him or her."
+    ]
+   }
+  }
+ ]
+}
