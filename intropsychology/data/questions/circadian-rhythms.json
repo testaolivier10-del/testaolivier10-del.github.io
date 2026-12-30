@@ -1,0 +1,654 @@
+{
+ "stimuli": {
+  "circadian-rhythms-s1": {
+   "kind": "quantitative",
+   "title": "No clocks, no windows",
+   "text": "Volunteers live for weeks in rooms without daylight, clocks or phones. The lights are dim. Each person sleeps when tired. The table shows when they fall asleep by real time.",
+   "invented": true,
+   "table": {
+    "caption": "Time of falling asleep (invented data for practice)",
+    "cols": [
+     "Day",
+     "Lena",
+     "Omar"
+    ],
+    "rows": [
+     [
+      "1",
+      "11:00 pm",
+      "11:30 pm"
+     ],
+     [
+      "11",
+      "1:00 am",
+      "2:50 am"
+     ],
+     [
+      "21",
+      "3:00 am",
+      "6:10 am"
+     ]
+    ]
+   }
+  },
+  "circadian-rhythms-s2": {
+   "kind": "quantitative",
+   "title": "Two forces on a long day",
+   "text": "Priya wakes at 7 am and stays up through the night until 11 am the next day. The table gives two scores from 0 to 100: how strong her sleep pressure is, and how strongly her body clock pushes her to be awake.",
+   "invented": true,
+   "table": {
+    "caption": "Priya's 28 hours awake (invented data for practice)",
+    "cols": [
+     "Time",
+     "Sleep pressure",
+     "Push to be awake from the body clock"
+    ],
+    "rows": [
+     [
+      "9 am",
+      "10",
+      "50"
+     ],
+     [
+      "9 pm",
+      "62",
+      "85"
+     ],
+     [
+      "4 am",
+      "85",
+      "10"
+     ],
+     [
+      "10 am",
+      "95",
+      "60"
+     ]
+    ]
+   }
+  },
+  "circadian-rhythms-s3": {
+   "kind": "quantitative",
+   "title": "Flights and clocks",
+   "text": "Three nurses fly to a meeting. Their body clocks shift by about one hour a day toward the new place.",
+   "invented": true,
+   "table": {
+    "caption": "Three flights in January (invented data for practice)",
+    "cols": [
+     "Traveler",
+     "Flight",
+     "Difference in local time"
+    ],
+    "rows": [
+     [
+      "Abel",
+      "Denver to London",
+      "London is 7 hours ahead"
+     ],
+     [
+      "Bea",
+      "Denver to Honolulu",
+      "Honolulu is 3 hours behind"
+     ],
+     [
+      "Cato",
+      "Denver to Santa Fe",
+      "Same time"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-circadian-rhythms-1",
+   "unit": "consciousness",
+   "topic": "circadian-rhythms",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a rhythm circadian?",
+   "options": [
+    "It takes exactly 24 hours, because the sun rises and sets once a day",
+    "It takes about 24 hours and runs without outside signals",
+    "It occurs in sleep and stops by day",
+    "It repeats about once in 90 minutes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Almost all living things that see daylight have such a clock, even plants.",
+    "options": [
+     "The sun corrects the clock. Without the sun it still runs, close to 24 hours but not exactly.",
+     "Right: \"circa\" means about, and \"dies\" means day. The clock is inside.",
+     "Body temperature, for example, rises and falls over the full day.",
+     "That is closer to the length of one sleep cycle, the next topic."
+    ]
+   }
+  },
+  {
+   "id": "ips-circadian-rhythms-2",
+   "unit": "consciousness",
+   "topic": "circadian-rhythms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many minutes does Lena's bedtime move later each day?",
+   "stimulus": "circadian-rhythms-s1",
+   "why": {
+    "correct": "It moves from 11:00 pm to 1:00 am in 10 days. That is 120 minutes, and $120/10 = 12$ minutes a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      120,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "That is the shift over ten days. Divide it by the number of days."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        240,
+        10
+       ]
+      },
+      "why": "You used the shift over twenty days. It took 20 days, not 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-circadian-rhythms-3",
+   "unit": "consciousness",
+   "topic": "circadian-rhythms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Omar's bedtime moves 20 minutes later each day. How long is one full day on Omar's inner clock, in hours?",
+   "stimulus": "circadian-rhythms-s1",
+   "why": {
+    "correct": "One round of the clock takes 24 hours and 20 minutes. $20/60 = 0.33$, so it is about 24.33 hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            24,
+            60
+           ]
+          },
+          20
+         ]
+        },
+        60
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 24.2,
+      "why": "You wrote 20 minutes as 0.20 hours. An hour has 60 minutes, so 20 minutes is a third of an hour."
+     },
+     {
+      "from": {
+       "fn": "round",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              24,
+              60
+             ]
+            },
+            20
+           ]
+          },
+          60
+         ]
+        },
+        2
+       ]
+      },
+      "why": "A clock that ran fast would make the bedtime earlier each day. His gets later."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-circadian-rhythms-4",
+   "unit": "consciousness",
+   "topic": "circadian-rhythms",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the steady drift show?",
+   "stimulus": "circadian-rhythms-s1",
+   "options": [
+    "The volunteers were bored and stayed up as long as they possibly could",
+    "People have no clock without daylight",
+    "The rooms made the volunteers sick",
+    "The clock is inside the body and needs daily correction"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In daily life, morning light pulls the clock back by those few minutes.",
+    "options": [
+     "Boredom would not give the same small step each day.",
+     "Then sleep would be scattered at random over the day.",
+     "Being later by the same small amount each day is order, not illness.",
+     "Right: they still sleep once a day, so there is a clock. It slips because no daylight sets it."
+    ]
+   }
+  },
+  {
+   "id": "ips-circadian-rhythms-5",
+   "unit": "consciousness",
+   "topic": "circadian-rhythms",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In older studies like this one, people could switch a lamp on when they liked, and the inner day seemed to last about 25 hours. A 1999 study with very dim light found about 24 hours and 11 minutes. What probably went wrong in the older ones?",
+   "stimulus": "circadian-rhythms-s1",
+   "options": [
+    "The people had shorter days on their own clocks in the past",
+    "Body temperature is impossible to measure in a dark room",
+    "The older studies used too many people",
+    "Lamplight late in the evening pushed the clock later"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A nice case of a confound: the setting itself changed the thing being measured.",
+    "options": [
+     "The human clock did not change in a few decades.",
+     "It can be measured there, and it was.",
+     "More people would not add an hour.",
+     "Right: light resets the clock, so the lamp was a hidden cause."
+    ]
+   }
+  },
+  {
+   "id": "ips-circadian-rhythms-6",
+   "unit": "consciousness",
+   "topic": "circadian-rhythms",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what time should Priya feel sleepiest?",
+   "stimulus": "circadian-rhythms-s2",
+   "options": [
+    "9 am on the first day",
+    "10 am",
+    "9 pm",
+    "4 am"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Subtract the push from the pressure: 75 at 4 am, 35 at 10 am.",
+    "options": [
+     "She has just slept.",
+     "The pressure is higher than at 4 am, but the clock has begun to push again.",
+     "The pressure is there, but the clock pushes hard against it.",
+     "Right: high pressure to sleep and almost no push to be awake."
+    ]
+   }
+  },
+  {
+   "id": "ips-circadian-rhythms-7",
+   "unit": "consciousness",
+   "topic": "circadian-rhythms",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 10 am Priya says, \"I feel better than at 4 am, so I must have caught up.\" She has not slept. What explains the change?",
+   "stimulus": "circadian-rhythms-s2",
+   "options": [
+    "Her body clock is pushing her to be awake again",
+    "Her body learned overnight to live without any sleep",
+    "Her sleep pressure dropped when the sun came up",
+    "Being awake for a day removes the need for sleep"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This second wind is a trap for drivers after a night without sleep.",
+    "options": [
+     "Right: the need for sleep has kept growing. The clock hides part of it.",
+     "One night does not change the need for sleep.",
+     "It rose from 85 to 95. It drains during sleep.",
+     "The pressure column shows the need at its highest."
+    ]
+   }
+  },
+  {
+   "id": "ips-circadian-rhythms-8",
+   "unit": "consciousness",
+   "topic": "circadian-rhythms",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 9 pm Priya drinks strong coffee. Caffeine blocks the receptor sites for adenosine. Which column does the coffee act on?",
+   "stimulus": "circadian-rhythms-s2",
+   "options": [
+    "The body clock: it runs backward",
+    "Sleep pressure: she feels it less",
+    "Sleep pressure: the need itself is gone",
+    "Neither column, since caffeine acts on the stomach and not on the brain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Caffeine turns off the alarm. It does not put out the fire.",
+    "options": [
+     "Coffee can delay the clock a little, but it does not reverse it.",
+     "Right: the adenosine is still there, but the brain does not get the message.",
+     "The need remains. When the caffeine wears off, she feels it again.",
+     "Caffeine reaches the brain within minutes."
+    ]
+   }
+  },
+  {
+   "id": "ips-circadian-rhythms-9",
+   "unit": "consciousness",
+   "topic": "circadian-rhythms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "On the first night in London, Abel goes to bed at 11 pm local time. What time is it on Abel's body clock? Give the hour in the afternoon, as a number.",
+   "stimulus": "circadian-rhythms-s3",
+   "why": {
+    "correct": "London is 7 hours ahead, so the body clock is 7 hours behind London: $11 - 7 = 4$, and it is 4 pm in Denver."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      11,
+      7
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "You went 7 hours forward, to 6 in the morning. Denver is behind London, so subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-circadian-rhythms-10",
+   "unit": "consciousness",
+   "topic": "circadian-rhythms",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What will Abel most likely notice that night?",
+   "stimulus": "circadian-rhythms-s3",
+   "options": [
+    "Falling asleep at dinner and waking at 3 am",
+    "Sleeping well at night and then being sleepy in the evening",
+    "No trouble, since a long flight makes any traveler tired enough",
+    "Lying awake for hours, then being very hard to wake at 7 am"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Flying east asks you to sleep earlier. Most clocks find that harder than staying up later.",
+    "options": [
+     "That is typical of a flight to the west, when the clock says it is later.",
+     "The trouble with a flight to the east is falling asleep and waking up.",
+     "Tiredness helps a little, but the clock pushes to be awake in the \"afternoon\".",
+     "Right: at 7 am in London it is midnight on Abel's clock."
+    ]
+   }
+  },
+  {
+   "id": "ips-circadian-rhythms-11",
+   "unit": "consciousness",
+   "topic": "circadian-rhythms",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "All three flights are tiring. Why does Cato have no jet lag?",
+   "stimulus": "circadian-rhythms-s3",
+   "options": [
+    "Cato stayed in the same time zone",
+    "Cato flew south, and flying south sets the body clock",
+    "Cato is used to working night shifts as a nurse",
+    "Cato's flight was in winter"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A long flight from north to south can leave you tired, but not out of step.",
+    "options": [
+     "Right: jet lag comes from a mismatch of clocks, not from hours in a seat.",
+     "Direction matters just when it changes the local time.",
+     "The table does not say so, and all three are nurses.",
+     "All three flew in January."
+    ]
+   }
+  },
+  {
+   "id": "ips-circadian-rhythms-12",
+   "unit": "consciousness",
+   "topic": "circadian-rhythms",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Bea wants to shift her body clock <i>later</i> to match Honolulu. When should she get bright light?",
+   "stimulus": "circadian-rhythms-s3",
+   "options": [
+    "Just after waking, long before her usual time",
+    "In the evening, when it is still daytime on the old clock",
+    "At no time, since light has no effect on the clock",
+    "At midday, when the sun is strongest"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Morning light: earlier. Evening light: later. That is also why bright screens late at night can delay sleep.",
+    "options": [
+     "Light early in the morning pulls the clock earlier. That would help someone flying east.",
+     "Right: light late in the day tells the clock that the day is not over and pushes it later.",
+     "Light is the strongest time cue there is.",
+     "At midday light moves the clock very little."
+    ]
+   }
+  },
+  {
+   "id": "ips-circadian-rhythms-13",
+   "unit": "consciousness",
+   "topic": "circadian-rhythms",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the chain that sets the clock each day.",
+   "why": {
+    "correct": "Some blind people whose eyes no longer respond to light cannot set their clocks, and their sleep times drift."
+   },
+   "specific": {
+    "frame": "Special cells in the ___ respond to daylight. They signal the ___ in the hypothalamus. After dark, it lets the pineal gland release ___.",
+    "slots": {
+     "a": {
+      "label": "Where light is picked up",
+      "options": [
+       "retina at the back of the eye",
+       "skin of the face"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In people, the clock is set through the eyes and not through the skin."
+      }
+     },
+     "b": {
+      "label": "Main clock",
+      "options": [
+       "suprachiasmatic nucleus",
+       "hippocampus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The hippocampus is in the temporal lobe and helps form memories."
+      }
+     },
+     "c": {
+      "label": "Night signal",
+      "options": [
+       "melatonin",
+       "cortisol"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cortisol comes from the adrenal glands and is highest near waking."
+      }
+     }
+    },
+    "model": "Cells in the retina respond to daylight and signal the suprachiasmatic nucleus. After dark, it lets the pineal gland release melatonin."
+   }
+  },
+  {
+   "id": "ips-circadian-rhythms-14",
+   "unit": "consciousness",
+   "topic": "circadian-rhythms",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Tariq, 16, is not sleepy until 1 am and sleeps until 11 on weekends. On school days the alarm rings at 6:30. What describes this best?",
+   "options": [
+    "Social jet lag in someone with a late chronotype",
+    "Jet lag from a recent trip",
+    "A lazy habit that would vanish with an earlier alarm clock",
+    "A body clock with a day of 27 hours"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Chronotype changes with age: later in the teens, then slowly earlier again over adult life.",
+    "options": [
+     "Right: his free days and his school days run on different times, and teenagers' clocks tend to run late.",
+     "No travel is mentioned.",
+     "An early alarm cuts his sleep. It does not make him sleepy earlier.",
+     "Then his bedtime would move three hours later each day."
+    ]
+   }
+  },
+  {
+   "id": "ips-circadian-rhythms-15",
+   "unit": "consciousness",
+   "topic": "circadian-rhythms",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Yusuf works nights and drives home at 8 am in bright sun. After three weeks he still cannot sleep by day. What is the sunlight doing?",
+   "options": [
+    "It moves his clock to night time a little more with each drive",
+    "It destroys melatonin for good",
+    "It lowers his sleep pressure",
+    "It tells his clock that it is morning, so the clock never moves to the new schedule"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Night work is hard on the clock because the sun keeps voting against it.",
+    "options": [
+     "Then he would sleep better by day as the weeks went on.",
+     "Light holds melatonin down for the moment. It rises again on the next evening.",
+     "Sleep pressure drains during sleep, not in the sun.",
+     "Right: the light keeps the clock on ordinary time while the job asks for the opposite."
+    ]
+   }
+  },
+  {
+   "id": "ips-circadian-rhythms-16",
+   "unit": "consciousness",
+   "topic": "circadian-rhythms",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A shop sells melatonin gummies as \"the natural knockout pill\". What does melatonin do in the body?",
+   "options": [
+    "It switches off the cortex within minutes",
+    "It wakes people up in the morning",
+    "It removes adenosine from the brain",
+    "It signals that night has come"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Timing is its job. \"Natural\" says nothing about how strong or safe a product is.",
+    "options": [
+     "No hormone does that. In sleep the cortex stays busy.",
+     "Cortisol rises near waking. Melatonin falls.",
+     "Adenosine is cleared by sleeping.",
+     "Right: it is a message about the time and not a strong push into sleep."
+    ]
+   }
+  },
+  {
+   "id": "ips-circadian-rhythms-17",
+   "unit": "consciousness",
+   "topic": "circadian-rhythms",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A city moves the start of high school from 7:45 to 8:45. A year later, students sleep about half an hour longer on school nights. What would make you more confident that the later start is the reason? Select all that apply.",
+   "options": [
+    "Schools nearby that kept the old start time show no change",
+    "Sleep was recorded by a wrist device and not just remembered",
+    "The principal reports that the students look happier now",
+    "The change was described in a national newspaper"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Seattle made such a change in 2016. A study with wrist devices found a gain of about 34 minutes.",
+    "options": [
+     "Right: a comparison group rules out changes that affected the whole region.",
+     "Right: people remember their sleep poorly, and they may report what is expected.",
+     "That is an impression, and it is not about sleep.",
+     "News coverage adds no evidence."
+    ]
+   }
+  }
+ ]
+}
