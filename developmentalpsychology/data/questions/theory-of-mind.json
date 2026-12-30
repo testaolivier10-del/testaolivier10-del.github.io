@@ -1,0 +1,624 @@
+{
+ "stimuli": {
+  "theory-of-mind-s1": {
+   "kind": "quantitative",
+   "title": "Where will Runa look?",
+   "text": "Children hear a story with small figures. Runa puts her whistle in the blue box and goes out to swim. While she is gone her brother uses it and drops it into the basket. Runa comes back. Three questions follow: Where will she look first? Where was the whistle at the start? Where is it now?",
+   "invented": true,
+   "table": {
+    "caption": "Right answers (invented data for practice)",
+    "cols": [
+     "Age",
+     "Children",
+     "\"In the box\" (first question)",
+     "Knew where it was at the start",
+     "Knew where it is now"
+    ],
+    "rows": [
+     [
+      "3 years",
+      "36",
+      "10",
+      "33",
+      "36"
+     ],
+     [
+      "4 years",
+      "36",
+      "21",
+      "35",
+      "36"
+     ],
+     [
+      "5 years",
+      "36",
+      "31",
+      "36",
+      "36"
+     ]
+    ]
+   }
+  },
+  "theory-of-mind-s2": {
+   "kind": "quantitative",
+   "title": "Five small tasks in two cities",
+   "text": "Teams in two cities give the same five tasks to 100 children aged 3 to 5. The tasks ask if a child grasps that someone can like, believe or know something else, can be wrong, or can hide a feeling.",
+   "invented": true,
+   "table": {
+    "caption": "Children (of 100) who passed each task (invented data for practice)",
+    "cols": [
+     "What the child must grasp",
+     "City M",
+     "City N"
+    ],
+    "rows": [
+     [
+      "Others like other things",
+      "94",
+      "95"
+     ],
+     [
+      "Others believe other things",
+      "82",
+      "66"
+     ],
+     [
+      "Who has not seen it does not know",
+      "68",
+      "83"
+     ],
+     [
+      "Someone can be wrong",
+      "55",
+      "54"
+     ],
+     [
+      "A face can hide a feeling",
+      "31",
+      "33"
+     ]
+    ]
+   }
+  },
+  "theory-of-mind-s3": {
+   "kind": "quantitative",
+   "title": "Signing at home",
+   "text": "Most deaf children are born to hearing parents who do not yet sign. Researchers gave tests of wrong beliefs to children of 6. The data are made up and follow the published pattern.",
+   "invented": true,
+   "table": {
+    "caption": "Children of 6 who passed (invented data for practice)",
+    "cols": [
+     "Group",
+     "Children",
+     "Passed"
+    ],
+    "rows": [
+     [
+      "Hearing",
+      "40",
+      "35"
+     ],
+     [
+      "Deaf, parents who are deaf and sign from birth on",
+      "40",
+      "34"
+     ],
+     [
+      "Deaf, hearing parents who learned to sign late",
+      "40",
+      "15"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-theory-of-mind-1",
+   "unit": "early-childhood-cognitive",
+   "topic": "theory-of-mind",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the 3-year-olds answered the first question correctly?",
+   "stimulus": "theory-of-mind-s1",
+   "why": {
+    "correct": "$\\frac{10}{36} = 28\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      10,
+      36
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        33,
+        36
+       ]
+      },
+      "why": "That is the share who remembered where it was at the start."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        26,
+        36
+       ]
+      },
+      "why": "That is the share who said \"in the basket\"."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-theory-of-mind-2",
+   "unit": "early-childhood-cognitive",
+   "topic": "theory-of-mind",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With two places, a child who guesses is right half of the time. What does the result at age 3 mean?",
+   "stimulus": "theory-of-mind-s1",
+   "options": [
+    "They guess",
+    "They answer from what they know",
+    "They forgot the story",
+    "They do not know the word \"box\", so that they pick the last place that they heard of in the story"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Below chance is more telling than chance. It shows a wrong rule at work.",
+    "options": [
+     "Then about 18 of 36 would be right.",
+     "Right: 26 of 36 name the basket, where the whistle really is. That is a pattern and not a guess.",
+     "33 of 36 remembered where it was at the start.",
+     "They used the word in the second question."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theory-of-mind-3",
+   "unit": "early-childhood-cognitive",
+   "topic": "theory-of-mind",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the team ask the second and third questions?",
+   "stimulus": "theory-of-mind-s1",
+   "options": [
+    "To make the test longer",
+    "To help the child to find the right answer",
+    "To see which children like the story",
+    "To rule out that children lost track of the story"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "These are control questions. A child who misses them cannot be scored on the first one.",
+    "options": [
+     "Length has no value of its own.",
+     "They come after the first question.",
+     "They ask about places, not about liking.",
+     "Right: a wrong reply about Runa means something when memory and attention were fine."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theory-of-mind-4",
+   "unit": "early-childhood-cognitive",
+   "topic": "theory-of-mind",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What must a child do to be right about Runa?",
+   "stimulus": "theory-of-mind-s1",
+   "options": [
+    "Hold two versions of the world apart",
+    "Know where the whistle is now",
+    "Like Runa better than the brother",
+    "Work out how long Runa was swimming and whether her brother had time to move the whistle"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is no accident that this comes with pretend play and dual representation. All three need two versions at once.",
+    "options": [
+     "Right: what is so, and what Runa thinks is so.",
+     "This knowledge is what leads 3-year-olds astray.",
+     "Taking sides does not matter.",
+     "The story tells that he moved it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theory-of-mind-5",
+   "unit": "early-childhood-cognitive",
+   "topic": "theory-of-mind",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which task is the hardest in both cities?",
+   "stimulus": "theory-of-mind-s2",
+   "options": [
+    "Others like other things",
+    "Someone can be wrong",
+    "A face can hide a feeling",
+    "Others believe other things, because beliefs are invisible"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Someone who smiles and is sad: two feelings at once, one inside and one outside.",
+    "options": [
+     "Nearly all pass this one.",
+     "55 and 54 pass it. One task has lower numbers.",
+     "Right: 31 and 33 of 100 pass it.",
+     "66 and 82 pass it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theory-of-mind-6",
+   "unit": "early-childhood-cognitive",
+   "topic": "theory-of-mind",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Compare the cities. What is alike and what differs?",
+   "stimulus": "theory-of-mind-s2",
+   "options": [
+    "The whole order differs",
+    "Two middle steps are swapped",
+    "Children in N are behind in each step",
+    "Nothing differs, because children are the same everywhere in the world"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is what teams found when they compared children in the US and Australia with children in China and Iran.",
+    "options": [
+     "First, fourth and fifth place are the same.",
+     "Right: M grasps differing opinions sooner, and N who knows what.",
+     "They are ahead in one.",
+     "66 and 82 are far apart, and so are 68 and 83."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theory-of-mind-7",
+   "unit": "early-childhood-cognitive",
+   "topic": "theory-of-mind",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which explanation of the swap fits research on families?",
+   "stimulus": "theory-of-mind-s2",
+   "options": [
+    "What families talk about",
+    "Children in one city see worse",
+    "One of the languages has no word for \"think\"",
+    "Children in N have a different gene for minds, which has been found by comparing whole populations"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Culture does not switch the ability on or off. It changes what comes first.",
+    "options": [
+     "Right: some homes stress having your own opinion, others stress who has learned what from whom.",
+     "Sight would not swap two steps.",
+     "Languages in both groups have such words.",
+     "No such gene is known."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theory-of-mind-8",
+   "unit": "early-childhood-cognitive",
+   "topic": "theory-of-mind",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is theory of mind?",
+   "options": [
+    "A theory by Piaget about the brain",
+    "The ability to read thoughts",
+    "Understanding that people act on their own beliefs and wishes",
+    "A school subject that teaches children how to think about hard questions in a clear and orderly way"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is called a theory because minds cannot be seen. We work with a model of them.",
+    "options": [
+     "The term is not his, and it is not about the brain.",
+     "Nobody sees thoughts. We infer them.",
+     "Right: we use it to explain and predict what they do.",
+     "It is an everyday skill, not a subject."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theory-of-mind-9",
+   "unit": "early-childhood-cognitive",
+   "topic": "theory-of-mind",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Kwame, 5, has eaten the last fig. He wipes his mouth, closes the box and says to his brother, \"There might be one left.\" What does this show about his thinking?",
+   "options": [
+    "He is still egocentric in Piaget's sense",
+    "He has forgotten that he ate it",
+    "He has a cruel character",
+    "He knows that his brother can be made to believe something untrue"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Parents may not cheer, but the first good lies are a sign of progress in thinking.",
+    "options": [
+     "An egocentric child would think that his brother knows.",
+     "He wiped away the traces.",
+     "Small lies are typical at this age.",
+     "Right: a lie that works needs a view of the other mind."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theory-of-mind-10",
+   "unit": "early-childhood-cognitive",
+   "topic": "theory-of-mind",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some teams found that toddlers of 2 look ahead to the place where a person with a wrong belief will search. Later, many laboratories repeated such tests together, and the effect was weak or absent. What is the fair summary?",
+   "options": [
+    "Babies have been shown to understand beliefs just as adults do",
+    "Early understanding is possible and not settled",
+    "The first teams made up their data",
+    "Tests that use looking are worthless, so findings on object permanence should be thrown out too"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The spoken test has been repeated in hundreds of studies. The looking test has not held up as well.",
+    "options": [
+     "The repeats do not support this.",
+     "Right: results differ by method, so the question stays open.",
+     "A failed repeat does not show that.",
+     "Each finding stands or falls by its own repeats."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theory-of-mind-11",
+   "unit": "early-childhood-cognitive",
+   "topic": "theory-of-mind",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which experiences go with an earlier grasp of other minds? Select all that apply.",
+   "options": [
+    "Parents who talk about what people think and feel",
+    "Brothers, sisters or cousins near in age to play and argue with",
+    "Many hours alone with a tablet",
+    "Being taller than other children of the same age"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Minds are learned from minds: by talking, pretending, quarreling and making up.",
+    "options": [
+     "Correct: this mental-state talk also predicts later results.",
+     "Correct on average, though not in each study.",
+     "No study supports this.",
+     "Height has nothing to do with it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theory-of-mind-12",
+   "unit": "early-childhood-cognitive",
+   "topic": "theory-of-mind",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points do the two groups of deaf children differ?",
+   "stimulus": "theory-of-mind-s3",
+   "why": {
+    "correct": "$\\frac{34}{40} = 85\\%$ and $\\frac{15}{40} = 37.5\\%$. The gap is 47.5 points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        34,
+        40
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        15,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        34,
+        15
+       ]
+      },
+      "why": "That is the number of children. Turn both into percents of 40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-theory-of-mind-13",
+   "unit": "early-childhood-cognitive",
+   "topic": "theory-of-mind",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the comparison show?",
+   "stimulus": "theory-of-mind-s3",
+   "options": [
+    "Deafness delays the understanding of minds",
+    "Signed languages lack words for thoughts and beliefs, so that children need speech",
+    "Early conversation matters",
+    "Hearing parents care less for deaf children"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The second group is the key. It separates not hearing from not having a conversation.",
+    "options": [
+     "The deaf children with signing parents did as well as hearing children.",
+     "Children who signed from birth did very well.",
+     "Right: the group that lacked a shared language at home is the one that is late.",
+     "Nothing here measures care. The parents had to learn a new language."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theory-of-mind-14",
+   "unit": "early-childhood-cognitive",
+   "topic": "theory-of-mind",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which support follows most directly from this result?",
+   "stimulus": "theory-of-mind-s3",
+   "options": [
+    "A full language as early as possible, signed or spoken",
+    "Training with the story about Runa",
+    "Waiting, since the gap closes at 7",
+    "Teaching hearing children less, so that the groups become equal"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Families who learn to sign early give their child just that.",
+    "options": [
+     "Right: with it come thousands of talks about what people want and think.",
+     "A child can learn one story without gaining the skill.",
+     "The gap can last for years without a shared language.",
+     "This helps nobody."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theory-of-mind-15",
+   "unit": "early-childhood-cognitive",
+   "topic": "theory-of-mind",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Wellman's team (2001) found that age, country and the form of the task together explained 55% of the differences in results between studies. What percent did these three leave unexplained?",
+   "why": {
+    "correct": "$100 - 55 = 45\\%$. Family talk, language and chance may be part of the rest."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      55
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 55,
+      "why": "That is the part that was explained."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-theory-of-mind-16",
+   "unit": "early-childhood-cognitive",
+   "topic": "theory-of-mind",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the path from 2 to 8 years.",
+   "why": {
+    "correct": "Typical ages, mostly from studies in cities."
+   },
+   "specific": {
+    "frame": "At about 2 children know that others ___ something else. By about 4 to 5 most know that others can ___ something untrue. By about 6 to 8 they follow a story in which one person is wrong about what another ___.",
+    "slots": {
+     "a": {
+      "label": "At 2",
+      "options": [
+       "want",
+       "hide on purpose"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Hiding a feeling or a fact is a later step."
+      }
+     },
+     "b": {
+      "label": "At 4 to 5",
+      "options": [
+       "believe",
+       "eat"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Beliefs are the point of the test."
+      }
+     },
+     "c": {
+      "label": "At 6 to 8",
+      "options": [
+       "thinks",
+       "weighs"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A belief about a belief is the next floor of the building."
+      }
+     }
+    },
+    "model": "At about 2 children know that others want something else. By about 4 to 5 most know that others can believe something untrue. By about 6 to 8 they follow a story in which one person is wrong about what another thinks."
+   }
+  }
+ ]
+}
