@@ -84,3 +84,8 @@ Doubts for a person, one line each.
 - Introductory Psychology 14.1, 14.7 and 14.9: Rosenhan's study, dissociative identity disorder and neurodiversity are told as disputes, no side taken. Please read the wording once.
 - Introductory Psychology 15.1, 15.6 and 15.7: duty to protect, involuntary care, medicines and ECT are simplified, without doses or advice. A clinician should read them once.
 - Introductory Psychology chapters 14 and 15: facts written from memory are listed in `college-courses-4-reviews/intropsychology-psychological-disorders-self.md` and `intropsychology-treatment-self.md`.
+- Developmental Psychology 20.5 (advance directives, medical aid in dying): US law as of December 2026 ("at least thirteen states and the District of Columbia"), both sides, no verdict, nothing on how it is done. Count the states again on the day of launch, and let a clinician or lawyer read the page once.
+- Developmental Psychology 20.1, 20.3 and 20.4 (brain death, the last days, pain medicine near the end): a hospice or intensive care clinician should read each once.
+- Developmental Psychology 20.6 and 20.7 (grief, mourning in Jewish, Muslim, Hindu, Mexican, Japanese and other communities): someone who works with grieving people, and someone from each community, should read the wording once.
+- Developmental Psychology 19.7: check Eldercare Locator 1-800-677-1116 and the National Elder Fraud Hotline 1-833-372-8311 on the day of launch. 19.6: open Langer and Rodin 1976 for the 93% and 21%.
+- Developmental Psychology chapters 19 and 20: facts written from memory are listed in the two self reports.
