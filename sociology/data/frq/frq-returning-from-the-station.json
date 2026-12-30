@@ -1,0 +1,187 @@
+{
+ "id": "frq-returning-from-the-station",
+ "type": "problem",
+ "points": 10,
+ "title": "Back from the ice station",
+ "units": [
+  "socialization"
+ ],
+ "topics": [
+  "resocialization",
+  "theories-self",
+  "socialization-life-course",
+  "agents-peers-media",
+  "nature-nurture-soc"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A winter at the bottom of the world",
+  "invented": true,
+  "text": "A research station houses forty people through an eight-month polar winter. No one can leave. Everyone wakes by one bell, eats at one table and follows the station leader. On arrival, newcomers hand in their phones and get the same orange suit and a nickname, which the older hands choose. \"By June I answered to Moss and to nothing else,\" says one of them. \"Back home my sister called my name and I did not turn around.\" In the last month some of those who leave take part in a course: they plan meals, use a phone and talk with people who came home the year before.",
+  "table": {
+   "caption": "Three months after the return (invented data for practice)",
+   "cols": [
+    "Group",
+    "People",
+    "Found the return hard"
+   ],
+   "rows": [
+    [
+     "Took the course",
+     "60",
+     "24"
+    ],
+    [
+     "Did not take the course",
+     "80",
+     "52"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Work out the percent of each group that found the return hard, and state the difference with its correct unit.",
+   "rubric": [
+    {
+     "point": "40% with the course and 65% without.",
+     "accept": [
+      "0.40 and 0.65"
+     ]
+    },
+    {
+     "point": "The difference is 25 percentage points.",
+     "accept": [
+      "25 points"
+     ]
+    }
+   ],
+   "sample": "With the course it is $\\frac{24}{60} = 40\\%$. Without it, $\\frac{52}{80} = 65\\%$. The difference is 25 percentage points.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "pct",
+        "args": [
+         52,
+         80
+        ]
+       },
+       {
+        "fn": "pct",
+        "args": [
+         24,
+         60
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "percentage points",
+     "askUnit": false,
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "value": 28,
+       "why": "That is the difference in people. The groups differ in size, so use percents."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Give two features that make the station a total institution. Then say how it differs from a prison.",
+   "rubric": [
+    {
+     "point": "Two features: all of daily life in one place, one schedule for all, one authority, cut off from the wider society.",
+     "accept": [
+      "any two of these, tied to the text"
+     ]
+    },
+    {
+     "point": "Difference: people go there by choice, to do a task, and not as a punishment.",
+     "accept": [
+      "they enter freely",
+      "its purpose is research"
+     ]
+    }
+   ],
+   "sample": "All of life takes place in one spot that no one can leave, and everyone follows one bell and one leader. Unlike people in a prison, the residents have chosen to come, and the purpose is research and not punishment."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain what the phones, the suits and the nicknames do to newcomers. Use the terms mortification of the self and looking-glass self.",
+   "rubric": [
+    {
+     "point": "Mortification of the self: things that held up the old self, such as name and dress, are taken away.",
+     "accept": [
+      "the props of the former identity are removed"
+     ]
+    },
+    {
+     "point": "Looking-glass self: they come to see themselves as the others see and call them, such as \"Moss\".",
+     "accept": [
+      "the reactions of the group become the mirror"
+     ]
+    }
+   ],
+   "sample": "Giving up phone, clothes and name is a mortification of the self, because the props of the old self are removed. Then the looking-glass self is at work. For months the only mirror is the group, and it shows \"Moss\". In time the person sees Moss as well."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Why might the course help? Name the kind of socialization that it offers and say how it works.",
+   "rubric": [
+    {
+     "point": "Anticipatory socialization.",
+     "accept": [
+      "learning a role before holding it"
+     ]
+    },
+    {
+     "point": "People practice choosing, calling and planning before they need to, or learn from those who have already returned.",
+     "accept": [
+      "they rehearse the role of someone at home again"
+     ]
+    }
+   ],
+   "sample": "The course is anticipatory socialization. People rehearse life at home before they return: they choose meals, use a phone and hear from others who have come back. When the change comes, some of it is no longer new."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "People chose for themselves whether to take the course. Explain how this could mislead us, and describe a fairer test.",
+   "rubric": [
+    {
+     "point": "Those who chose it may differ from the start, for example have more support at home or plan better, so the course may not be the cause.",
+     "accept": [
+      "self-selection",
+      "the groups were not alike before the course"
+     ]
+    },
+    {
+     "point": "A fairer test lets chance decide who gets a place and then compares the two groups.",
+     "accept": [
+      "random assignment",
+      "a waiting list drawn by lot"
+     ]
+    }
+   ],
+   "sample": "People who sign up may be those who plan well or have family waiting. They might have found the return easier without any course. A fairer test would draw by lot who gets a place this year and who does not, and then compare the two groups after three months."
+  }
+ ]
+}
