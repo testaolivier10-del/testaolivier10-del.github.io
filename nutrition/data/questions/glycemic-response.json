@@ -1,0 +1,749 @@
+{
+ "stimuli": {
+  "glycemic-response-s1": {
+   "kind": "quantitative",
+   "title": "Index and serving",
+   "text": "Glycemic index values are averages from published tests, rounded. Servings and carbohydrate are typical.",
+   "source": "Index: Atkinson and others, Diabetes Care, 2008. Carbohydrate: rounded from USDA FoodData Central",
+   "table": {
+    "caption": "Five foods",
+    "cols": [
+     "Food",
+     "Glycemic index",
+     "Available carbohydrate in a serving (g)"
+    ],
+    "rows": [
+     [
+      "White rice, boiled, 1 cup",
+      "73",
+      "44"
+     ],
+     [
+      "Spaghetti, 1 cup",
+      "49",
+      "40"
+     ],
+     [
+      "Lentils, 1/2 cup",
+      "32",
+      "12"
+     ],
+     [
+      "Watermelon, 1 cup",
+      "76",
+      "11"
+     ],
+     [
+      "Apple, 1 medium",
+      "36",
+      "20"
+     ]
+    ]
+   }
+  },
+  "glycemic-response-s2": {
+   "kind": "quantitative",
+   "title": "A test day",
+   "text": "Ten volunteers take 50 g of glucose in water on one day and a barley dish with 50 g of available carbohydrate on another. The table shows the area under the glucose curve over two hours.",
+   "invented": true,
+   "table": {
+    "caption": "Results of ten volunteers (invented data for practice)",
+    "cols": [
+     "",
+     "Glucose drink",
+     "Barley dish"
+    ],
+    "rows": [
+     [
+      "Average area (mg/dL × min)",
+      "4,200",
+      "1,260"
+     ],
+     [
+      "Lowest person",
+      "2,900",
+      "610"
+     ],
+     [
+      "Highest person",
+      "6,100",
+      "2,250"
+     ]
+    ]
+   }
+  },
+  "glycemic-response-s3": {
+   "kind": "quantitative",
+   "title": "One bowl, four versions",
+   "text": "A cook tests the same 60 g of rice, weighed dry, in four meals on herself with a glucose meter.",
+   "invented": true,
+   "table": {
+    "caption": "One person, one test of each (invented data for practice)",
+    "cols": [
+     "Meal",
+     "Highest rise (mg/dL)",
+     "Time of the peak (min)"
+    ],
+    "rows": [
+     [
+      "Rice alone",
+      "58",
+      "45"
+     ],
+     [
+      "Rice with chickpeas and oil",
+      "37",
+      "70"
+     ],
+     [
+      "Rice cooked to a soft porridge",
+      "69",
+      "30"
+     ],
+     [
+      "Rice, after a salad with vinegar",
+      "44",
+      "55"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-glycemic-response-1",
+   "unit": "carbohydrates",
+   "topic": "glycemic-response",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the glycemic index compare?",
+   "options": [
+    "The rise in glucose from equal amounts of carbohydrate",
+    "The rise in glucose from equal servings of food as people eat them",
+    "The amount of sugar in 100 g of food",
+    "The energy in 100 g of food"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Equal carbohydrate makes the comparison fair. It also means that the amounts of food differ a lot.",
+    "options": [
+     "Right: 50 g of available carbohydrate from the food against 50 g of glucose.",
+     "That is closer to glycemic load.",
+     "A food without sugar can have a high value, such as a baked potato.",
+     "Energy is measured in kcal and is a different matter."
+    ]
+   }
+  },
+  {
+   "id": "ntr-glycemic-response-2",
+   "unit": "carbohydrates",
+   "topic": "glycemic-response",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the glycemic load of a cup of spaghetti?",
+   "stimulus": "glycemic-response-s1",
+   "why": {
+    "correct": "$\\frac{49 \\times 40}{100} = 19.6$, about 20."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        49,
+        40
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        49,
+        40
+       ]
+      },
+      "why": "You multiplied but did not divide by 100. The index is a percent."
+     },
+     {
+      "value": 49,
+      "why": "That is the index. The load also counts the grams in the serving."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-glycemic-response-3",
+   "unit": "carbohydrates",
+   "topic": "glycemic-response",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Watermelon has a higher index than rice. Why is its load so much lower?",
+   "stimulus": "glycemic-response-s1",
+   "options": [
+    "Its sugar is not absorbed",
+    "A serving is mostly water",
+    "Its index was measured in another way",
+    "Its fiber turns into sugar in the body"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To reach 50 g of carbohydrate from watermelon, a person would have to eat more than 4 cups.",
+    "options": [
+     "It is absorbed well.",
+     "Right: it holds 11 g of carbohydrate, so the load is about 8. For rice it is about 32.",
+     "The method is the same.",
+     "Fiber is not turned into sugar, and watermelon has little."
+    ]
+   }
+  },
+  {
+   "id": "ntr-glycemic-response-4",
+   "unit": "carbohydrates",
+   "topic": "glycemic-response",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person eats a cup of rice with 1/2 cup of lentils. What is the glycemic load of the plate?",
+   "stimulus": "glycemic-response-s1",
+   "why": {
+    "correct": "Rice: $\\frac{73 \\times 44}{100} = 32.1$. Lentils: $\\frac{32 \\times 12}{100} = 3.8$. Together 36."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          73,
+          44
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          32,
+          12
+         ]
+        }
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          73,
+          44
+         ]
+        },
+        100
+       ]
+      },
+      "why": "That is the rice alone."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            73,
+            32
+           ]
+          },
+          {
+           "fn": "add",
+           "args": [
+            44,
+            12
+           ]
+          }
+         ]
+        },
+        100
+       ]
+      },
+      "why": "Work out each food first and then add the loads."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-glycemic-response-5",
+   "unit": "carbohydrates",
+   "topic": "glycemic-response",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which claim does the table support?",
+   "stimulus": "glycemic-response-s1",
+   "options": [
+    "Sweet foods have a higher index than starchy ones",
+    "A food with a high index is a poor choice",
+    "The index alone hides the serving",
+    "Lentils contain no carbohydrate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Use the index to compare kinds of carbohydrate. Use the load to think about a plate.",
+    "options": [
+     "The apple is sweet with 36. Rice is starchy with 73.",
+     "The index says nothing about vitamins, fiber or the size of a serving.",
+     "Right: watermelon and rice are close in index and far apart in load.",
+     "Half a cup has 12 g that can be absorbed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-glycemic-response-6",
+   "unit": "carbohydrates",
+   "topic": "glycemic-response",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the glycemic index of the barley dish, using the averages?",
+   "stimulus": "glycemic-response-s2",
+   "why": {
+    "correct": "$\\frac{1260}{4200} \\times 100 = 30$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1260,
+      4200
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4200,
+        1260
+       ]
+      },
+      "why": "Divide the food by the glucose drink."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        4200,
+        1260
+       ]
+      },
+      "why": "The index is a ratio, not a difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-glycemic-response-7",
+   "unit": "carbohydrates",
+   "topic": "glycemic-response",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the last two rows warn about?",
+   "stimulus": "glycemic-response-s2",
+   "options": [
+    "That glucose drinks are not absorbed by some people",
+    "That barley raises glucose more than glucose does",
+    "That the volunteers did not finish the dish",
+    "That people respond differently"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A published index is an average. Your own response can lie far from it, and it changes from day to day.",
+    "options": [
+     "All ten had a clear rise.",
+     "The averages say the opposite.",
+     "The table does not say so.",
+     "Right: the highest area for barley was more than three times the lowest."
+    ]
+   }
+  },
+  {
+   "id": "ntr-glycemic-response-8",
+   "unit": "carbohydrates",
+   "topic": "glycemic-response",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does each volunteer take the glucose drink as well?",
+   "stimulus": "glycemic-response-s2",
+   "options": [
+    "Each person serves as their own control",
+    "The drink cleans the gut before the barley",
+    "The drink trains the pancreas to make more insulin",
+    "It proves that the volunteers have diabetes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Being your own control is a strong design.",
+    "options": [
+     "Right: this takes out part of the difference between people.",
+     "The tests are on different days.",
+     "One drink does not do that.",
+     "A single drink in this test is not used to diagnose anyone."
+    ]
+   }
+  },
+  {
+   "id": "ntr-glycemic-response-9",
+   "unit": "carbohydrates",
+   "topic": "glycemic-response",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can explain the lower and later peak with chickpeas and oil?",
+   "stimulus": "glycemic-response-s3",
+   "options": [
+    "Fat and protein carry glucose out of the blood",
+    "They slow the stomach and the uptake",
+    "Chickpeas turn the starch of the rice into fiber",
+    "The oil keeps the starch from being digested"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "We eat meals, not single foods. That is one reason why index tables predict poorly.",
+    "options": [
+     "They have no such effect.",
+     "Right: glucose arrives over a longer time.",
+     "Starch stays starch.",
+     "Digestion is slower. It is not stopped."
+    ]
+   }
+  },
+  {
+   "id": "ntr-glycemic-response-10",
+   "unit": "carbohydrates",
+   "topic": "glycemic-response",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did the porridge give the highest peak?",
+   "stimulus": "glycemic-response-s3",
+   "options": [
+    "Longer cooking adds sugar to rice",
+    "Water in the porridge raises blood glucose",
+    "Its swollen starch is easy to reach",
+    "Porridge stays in the stomach for longer"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Whole grains of rice, firm pasta and coarse bread keep starch packed for longer.",
+    "options": [
+     "The amount of carbohydrate is the same.",
+     "Water has no such effect.",
+     "Right: softer and finer usually means faster.",
+     "Then the peak would come later, and it came sooner."
+    ]
+   }
+  },
+  {
+   "id": "ntr-glycemic-response-11",
+   "unit": "carbohydrates",
+   "topic": "glycemic-response",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the weakest point of this test?",
+   "stimulus": "glycemic-response-s3",
+   "options": [
+    "One person did each meal once",
+    "The rice was weighed before cooking",
+    "The meals had different foods beside the rice",
+    "The cook used a meter and not a lab"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Repeating each meal several times, in random order, would make it a fair test.",
+    "options": [
+     "Right: responses vary from day to day, so a difference may be chance.",
+     "That makes the amounts equal.",
+     "That was the thing to be tested.",
+     "A meter is less exact, but it can show rises of this size."
+    ]
+   }
+  },
+  {
+   "id": "ntr-glycemic-response-12",
+   "unit": "carbohydrates",
+   "topic": "glycemic-response",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Sort by the usual cutoffs: low is 55 or less, high is 70 or more.",
+   "why": {
+    "correct": "Index and load have separate scales."
+   },
+   "specific": {
+    "frame": "A food with an index of 52 is ___. One with 79 is ___. A load of 10 or less for a serving is ___.",
+    "slots": {
+     "a": {
+      "label": "Index 52",
+      "options": [
+       "low",
+       "medium"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Medium runs from 56 to 69."
+      }
+     },
+     "b": {
+      "label": "Index 79",
+      "options": [
+       "high",
+       "medium"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "High starts at 70."
+      }
+     },
+     "c": {
+      "label": "Load 10",
+      "options": [
+       "low",
+       "high"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A load of 20 or more counts as high."
+      }
+     }
+    },
+    "model": "A food with an index of 52 is low. One with 79 is high. A load of 10 or less for a serving is low."
+   }
+  },
+  {
+   "id": "ntr-glycemic-response-13",
+   "unit": "carbohydrates",
+   "topic": "glycemic-response",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tortilla has 26 g of total carbohydrate, 4 g of it fiber, and an index of 50. What is its glycemic load?",
+   "why": {
+    "correct": "Available carbohydrate: $26 - 4 = 22$ g. $\\frac{50 \\times 22}{100} = 11$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        50,
+        {
+         "fn": "sub",
+         "args": [
+          26,
+          4
+         ]
+        }
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          50,
+          26
+         ]
+        },
+        100
+       ]
+      },
+      "why": "Take the fiber off first. It is not absorbed as glucose."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-glycemic-response-14",
+   "unit": "carbohydrates",
+   "topic": "glycemic-response",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A serving of a cereal has 25 g of available carbohydrate and a glycemic load of 20. What is its glycemic index?",
+   "why": {
+    "correct": "Load = index × grams / 100, so index = $\\frac{20 \\times 100}{25} = 80$. That is high."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        20,
+        100
+       ]
+      },
+      25
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          20,
+          25
+         ]
+        },
+        100
+       ]
+      },
+      "why": "You worked forward as if 20 were the index. It is the load."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-glycemic-response-15",
+   "unit": "carbohydrates",
+   "topic": "glycemic-response",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Pure fructose has an index of only about 15. Why?",
+   "options": [
+    "Fructose passes through the gut without being absorbed",
+    "Fructose has fewer kcal per gram than glucose",
+    "Insulin removes fructose from the blood in seconds",
+    "The liver takes it out of the blood"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A low index does not make added fructose a health food. The test looks at one thing.",
+    "options": [
+     "Most of a modest dose is absorbed.",
+     "Both have about 4.",
+     "The liver takes it up, largely without insulin.",
+     "Right: little of it becomes blood glucose, and the test measures glucose."
+    ]
+   }
+  },
+  {
+   "id": "ntr-glycemic-response-16",
+   "unit": "carbohydrates",
+   "topic": "glycemic-response",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes tend to lower the glycemic response to bread? Select all that apply.",
+   "options": [
+    "Whole kernels left in the dough",
+    "Eating it with egg and vegetables",
+    "Milling the flour more finely",
+    "Adding sugar in place of part of the fiber"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Whole wheat bread made from fine flour has nearly the same index as white bread, about 74 and 75.",
+    "options": [
+     "Right: starch inside a kernel is reached slowly.",
+     "Right: protein, fat and fiber slow things down.",
+     "Not right: small particles are digested faster.",
+     "Not right: that removes the part that slows uptake."
+    ]
+   }
+  },
+  {
+   "id": "ntr-glycemic-response-17",
+   "unit": "carbohydrates",
+   "topic": "glycemic-response",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What have large reviews found? Select all that apply.",
+   "options": [
+    "Each person has the same response to a given food",
+    "Diets with a low index cause large weight loss",
+    "Fiber and whole grains predict health better than the index does",
+    "The index of a food can be read from its sugar content"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Index and load can still help some people with diabetes to fine-tune meals.",
+    "options": [
+     "Not right: responses differ widely.",
+     "Not right: trials show little or no advantage for weight.",
+     "Right: this was a result of the 2019 review for the World Health Organization.",
+     "Not right: starchy foods can be higher than sugary ones."
+    ]
+   }
+  }
+ ]
+}

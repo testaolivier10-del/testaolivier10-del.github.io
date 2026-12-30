@@ -705,7 +705,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5
    ],
    "searchPhrase": "glycemic index and load explained"
   },
@@ -4550,6 +4553,52 @@
    "dependsOn": [
     "glucose",
     "insulin"
+   ]
+  },
+  {
+   "id": "glycemic-response",
+   "term": "glycemic response",
+   "aliases": [
+    "glycemic responses"
+   ],
+   "taughtIn": "glycemic-response",
+   "dependsOn": [
+    "glucose"
+   ]
+  },
+  {
+   "id": "available-carbohydrate",
+   "term": "available carbohydrate",
+   "aliases": [
+    "available carbohydrates"
+   ],
+   "taughtIn": "glycemic-response",
+   "dependsOn": [
+    "carbohydrate"
+   ]
+  },
+  {
+   "id": "glycemic-index",
+   "term": "glycemic index",
+   "aliases": [
+    "GI value",
+    "GI values"
+   ],
+   "taughtIn": "glycemic-response",
+   "dependsOn": [
+    "glycemic-response",
+    "available-carbohydrate"
+   ]
+  },
+  {
+   "id": "glycemic-load",
+   "term": "glycemic load",
+   "aliases": [
+    "glycemic loads"
+   ],
+   "taughtIn": "glycemic-response",
+   "dependsOn": [
+    "glycemic-index"
    ]
   }
  ],

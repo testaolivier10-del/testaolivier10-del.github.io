@@ -1,0 +1,71 @@
+{
+ "topic": "glycemic-response",
+ "hook": "A baked potato raises blood glucose faster than table sugar does. If that sounds wrong, you have found the reason why this scale was invented, and also why people misuse it.",
+ "prereq": [
+  {
+   "q": "What brings blood glucose down after a meal?",
+   "options": [
+    "Insulin",
+    "Glucagon",
+    "Bile"
+   ],
+   "correct": 0,
+   "why": "The curve you will see has insulin working behind it.",
+   "review": "blood-glucose"
+  },
+  {
+   "q": "What does a viscous fiber do in the small intestine?",
+   "options": [
+    "It slows the uptake of glucose",
+    "It turns into glucose",
+    "It speeds up the stomach"
+   ],
+   "correct": 0,
+   "why": "That lowers and stretches the curve.",
+   "review": "fiber"
+  }
+ ],
+ "figure": {
+  "figure": "glycemic-response-curves",
+  "caption": "Which area is the index of glucose? Which area belongs to the lentils?"
+ },
+ "chain": [
+  {
+   "cause": "Starch is finely ground or cooked soft",
+   "effect": "amylase reaches it quickly, and glucose rises fast"
+  },
+  {
+   "cause": "Fiber, fat, protein or acid come with it",
+   "effect": "the stomach empties more slowly, and the curve is flatter"
+  },
+  {
+   "cause": "The serving holds more available carbohydrate",
+   "effect": "the area under the curve grows"
+  },
+  {
+   "cause": "Another person eats the same meal",
+   "effect": "the curve may look quite different"
+  }
+ ],
+ "ideas": [
+  "<b>Glycemic index:</b> area for 50 g of available carbohydrate from a food, as a percent of the area for 50 g of glucose.",
+  "<b>Glycemic load</b> = index × grams available in the serving / 100.",
+  "Index: low 55 or less, high 70 or more. Load: low 10 or less, high 20 or more.",
+  "Both describe one effect. They do not rank foods by health."
+ ],
+ "misconception": {
+  "wrong": "Foods with a low glycemic index are healthy, and foods with a high one are not.",
+  "right": "Ice cream is around 51 and watermelon around 76. The index says how fast glucose rises, and nothing about vitamins, fiber, fat or energy."
+ },
+ "check": [
+  "ntr-glycemic-response-1",
+  "ntr-glycemic-response-2",
+  "ntr-glycemic-response-3",
+  "ntr-glycemic-response-4",
+  "ntr-glycemic-response-6",
+  "ntr-glycemic-response-7",
+  "ntr-glycemic-response-12",
+  "ntr-glycemic-response-13"
+ ],
+ "summary": "The glycemic index compares how much equal amounts of carbohydrate raise blood glucose. The glycemic load adds the size of the serving. Processing, cooking, fiber, fat and protein all change the response, and people differ widely. For long-term health, fiber and whole grains are better guides than the index."
+}
