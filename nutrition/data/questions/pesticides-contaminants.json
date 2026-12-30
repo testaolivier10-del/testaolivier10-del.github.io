@@ -1,0 +1,653 @@
+{
+ "stimuli": {
+  "pesticides-contaminants-s1": {
+   "kind": "quantitative",
+   "title": "Mercury in five kinds of fish",
+   "text": "The FDA measured mercury in fish sold in the US.",
+   "source": "FDA and EPA, technical information on the advice about eating fish, read December 2026",
+   "table": {
+    "caption": "Average mercury",
+    "cols": [
+     "Fish",
+     "Average mercury (mcg per gram)"
+    ],
+    "rows": [
+     [
+      "Sardine",
+      "0.01"
+     ],
+     [
+      "Pollock",
+      "0.03"
+     ],
+     [
+      "Tuna, canned, light",
+      "0.13"
+     ],
+     [
+      "Tuna, canned, albacore",
+      "0.35"
+     ],
+     [
+      "Shark",
+      "0.98"
+     ]
+    ]
+   }
+  },
+  "pesticides-contaminants-s2": {
+   "kind": "quantitative",
+   "title": "Three crates of peppers",
+   "text": "A state laboratory tests peppers for one insecticide. The tolerance for it on peppers is 2.0 mg per kg.",
+   "invented": true,
+   "table": {
+    "caption": "Test results (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Crate",
+     "Residue (mg per kg)"
+    ],
+    "rows": [
+     [
+      "A",
+      "0.08"
+     ],
+     [
+      "B",
+      "0.5"
+     ],
+     [
+      "C",
+      "2.6"
+     ]
+    ]
+   }
+  },
+  "pesticides-contaminants-s3": {
+   "kind": "quantitative",
+   "title": "Water from an old house",
+   "text": "A family has its tap water tested. The first sample was taken in the morning, when the water had stood in the pipes overnight. The second was taken after five minutes of running.",
+   "invented": true,
+   "table": {
+    "caption": "Water test (invented results for practice) (invented data for practice)",
+    "cols": [
+     "",
+     "First sample",
+     "After 5 minutes",
+     "Federal line for public water"
+    ],
+    "rows": [
+     [
+      "Lead (parts per billion)",
+      "22",
+      "3",
+      "15 (action level in 2026)"
+     ],
+     [
+      "Arsenic (parts per billion)",
+      "4",
+      "4",
+      "10"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-pesticides-contaminants-1",
+   "unit": "food-safety",
+   "topic": "pesticides-contaminants",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much mercury is in a serving of 113 g of albacore tuna?",
+   "stimulus": "pesticides-contaminants-s1",
+   "why": {
+    "correct": "$0.35 \\times 113 = 39.6$ mcg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.35,
+      113
+     ]
+    },
+    "prob": false,
+    "unit": "mcg",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.13,
+        113
+       ]
+      },
+      "why": "That is light tuna. Take the row for albacore."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-pesticides-contaminants-2",
+   "unit": "food-safety",
+   "topic": "pesticides-contaminants",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The EPA reference dose for methylmercury is 0.1 mcg per kg of body weight a day. How many mcg is that in a week for a person of 60 kg?",
+   "stimulus": "pesticides-contaminants-s1",
+   "why": {
+    "correct": "$0.1 \\times 60 = 6$ mcg a day. $6 \\times 7 = 42$ mcg a week."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.1,
+        60
+       ]
+      },
+      7
+     ]
+    },
+    "prob": false,
+    "unit": "mcg",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is one day. The question asks about a week."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-pesticides-contaminants-3",
+   "unit": "food-safety",
+   "topic": "pesticides-contaminants",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "So what do the two results say together?",
+   "stimulus": "pesticides-contaminants-s1",
+   "options": [
+    "Tuna has to be avoided",
+    "Mercury in fish does not matter",
+    "One serving of albacore nearly fills the week",
+    "The person should stop eating fish and take pills"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The choice is between kinds of fish, not between fish and no fish.",
+    "options": [
+     "One serving of albacore stays just below the weekly amount.",
+     "A serving of shark is far above it.",
+     "Right: 40 of 42 mcg. Light tuna leaves more room.",
+     "Fish low in mercury bring DHA, iodine and protein with little mercury."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pesticides-contaminants-4",
+   "unit": "food-safety",
+   "topic": "pesticides-contaminants",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does shark hold about a hundred times as much mercury as sardines?",
+   "stimulus": "pesticides-contaminants-s1",
+   "options": [
+    "Sharks live closer to factories, where the water holds more mercury",
+    "It eats fish that ate fish and keeps their mercury",
+    "Shark meat has more fat, and mercury dissolves in fat",
+    "Sardines are washed before they are canned"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Age adds to it: a shark collects mercury for decades, a sardine for a few years.",
+    "options": [
+     "Both swim in the open sea.",
+     "Right: this is biomagnification, over a long life.",
+     "Methylmercury sits in the protein of the muscle.",
+     "Washing does not remove it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pesticides-contaminants-5",
+   "unit": "food-safety",
+   "topic": "pesticides-contaminants",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the law say about crate C?",
+   "stimulus": "pesticides-contaminants-s2",
+   "options": [
+    "It may not be sold",
+    "It may be sold after washing",
+    "It may be sold, but at a lower price",
+    "It is fine, since the average of the three crates is below the tolerance"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A residue above the tolerance breaks the law, even when no one would get ill from it.",
+    "options": [
+     "Right: 2.6 is above 2.0.",
+     "The test counts the food as it comes to the market.",
+     "Price does not matter here.",
+     "Each lot counts by itself."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pesticides-contaminants-6",
+   "unit": "food-safety",
+   "topic": "pesticides-contaminants",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the tolerance is the residue in crate B?",
+   "stimulus": "pesticides-contaminants-s2",
+   "why": {
+    "correct": "$\\frac{0.5}{2.0} \\times 100 = 25\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      0.5,
+      2.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.5,
+        2.6
+       ]
+      },
+      "why": "Compare with the legal limit of 2.0, not with crate C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-pesticides-contaminants-7",
+   "unit": "food-safety",
+   "topic": "pesticides-contaminants",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The reference dose is 0.01 mg per kg a day. A child of 20 kg eats 100 g of peppers from crate C. How should this be judged?",
+   "stimulus": "pesticides-contaminants-s2",
+   "options": [
+    "The child is poisoned, since the crate is illegal",
+    "It is safe, since tolerances have no link to health",
+    "It is safe, since peppers are healthy and the vitamins in them make up for a pesticide",
+    "It is above the reference dose, and one such day is unlikely to harm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$2.6 \\times 0.1 = 0.26$ mg, and $0.01 \\times 20 = 0.2$ mg. The margin of safety becomes smaller, and the crate has no place on the market.",
+    "options": [
+     "The dose has to be worked out first.",
+     "They are set with health in mind.",
+     "Vitamins do not cancel a dose.",
+     "Right: the limit is meant for a lifetime."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pesticides-contaminants-8",
+   "unit": "food-safety",
+   "topic": "pesticides-contaminants",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where does the lead most likely come from?",
+   "stimulus": "pesticides-contaminants-s3",
+   "options": [
+    "From the river that feeds the city, or from its water plant",
+    "From the air in the kitchen",
+    "From the pipes or solder in or near the house",
+    "From the soap in the sink"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Arsenic did not change, which points to the source of the water, such as rock deep in the ground.",
+    "options": [
+     "Then both samples would be alike.",
+     "Air adds no such amounts.",
+     "Right: water that stands overnight picks it up.",
+     "Soap holds no lead, and the tap was tested."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pesticides-contaminants-9",
+   "unit": "food-safety",
+   "topic": "pesticides-contaminants",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The parents want to boil the water for the formula of their baby. What does boiling do to the lead?",
+   "stimulus": "pesticides-contaminants-s3",
+   "options": [
+    "It removes it as steam",
+    "It leaves it in and makes it more concentrated",
+    "It turns it into a harmless mineral that sinks to the bottom",
+    "It kills it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A filter that is certified for lead, or new pipes, solves the problem. A baby should not get this water.",
+    "options": [
+     "Lead does not boil off at 212 °F.",
+     "Right: water leaves, lead stays.",
+     "Lead remains lead.",
+     "Lead is not alive."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pesticides-contaminants-10",
+   "unit": "food-safety",
+   "topic": "pesticides-contaminants",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the lead fall after five minutes of running?",
+   "stimulus": "pesticides-contaminants-s3",
+   "why": {
+    "correct": "$\\frac{22 - 3}{22} \\times 100 = 86\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        22,
+        3
+       ]
+      },
+      22
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3,
+        22
+       ]
+      },
+      "why": "That is the share that was left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-pesticides-contaminants-11",
+   "unit": "food-safety",
+   "topic": "pesticides-contaminants",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a food contaminant?",
+   "options": [
+    "A substance added to keep food fresh",
+    "A pesticide that a farmer sprays on a crop according to the law",
+    "A nutrient in too large an amount",
+    "A harmful substance that no one wanted in the food"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It can come from soil, water, air, machines, packaging or molds.",
+    "options": [
+     "That is an additive.",
+     "A residue within the rules is a separate case.",
+     "Nutrients can do harm too, but that is not the meaning.",
+     "Right: lead, mercury and mold toxins are examples."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pesticides-contaminants-12",
+   "unit": "food-safety",
+   "topic": "pesticides-contaminants",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why are babies and small children at greater risk from lead?",
+   "options": [
+    "They absorb more, and their brains are growing",
+    "Their bodies have no blood cells to carry it",
+    "They drink more water than adults in total",
+    "Lead tastes sweet, so they like baby food that contains it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Iron and calcium in the diet lower the uptake of lead. Old paint and dust are often larger sources than food.",
+    "options": [
+     "Right: no safe level of lead in the blood is known.",
+     "They have.",
+     "They drink less, but more per kg.",
+     "Amounts in food cannot be tasted."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pesticides-contaminants-13",
+   "unit": "food-safety",
+   "topic": "pesticides-contaminants",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A headline says: \"Pesticides found on 7 of 10 apples!\" What should you ask first?",
+   "options": [
+    "Which color did the apples have?",
+    "Were the apples sold in a supermarket?",
+    "How much was found, compared with the tolerance?",
+    "Did the farmer wear gloves?"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Found\" tells about the test. \"How much\" tells about the risk.",
+    "options": [
+     "It has no bearing on the risk.",
+     "The place of sale does not answer it.",
+     "Right: modern tests find traces that are thousands of times too small to matter.",
+     "That protects the farmer and says nothing about the apple."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pesticides-contaminants-14",
+   "unit": "food-safety",
+   "topic": "pesticides-contaminants",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which steps lower the intake of residues or contaminants? Select all that apply.",
+   "options": [
+    "Rinsing produce under running water",
+    "Washing fruit with dish soap",
+    "Eating many kinds of grains, not just rice",
+    "Leaving out vegetables"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Variety is the simplest protection: no single source can add up.",
+    "options": [
+     "Right: it takes off dirt, germs and part of the residue on the surface.",
+     "Produce can soak it up, and the FDA advises against it.",
+     "Right: rice takes up more arsenic than other grains.",
+     "The loss would be far greater than the gain."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pesticides-contaminants-15",
+   "unit": "food-safety",
+   "topic": "pesticides-contaminants",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the chain.",
+   "why": {
+    "correct": "The same rule holds for some other substances that stay in the body, such as certain PFAS."
+   },
+   "specific": {
+    "frame": "Mercury falls into water, and bacteria turn it into ___. Tiny plants take it up, and it rises from step to step by ___. The highest amounts are found in ___.",
+    "slots": {
+     "a": {
+      "label": "Form",
+      "options": [
+       "methylmercury",
+       "mercury vapor",
+       "table salt"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is in the air.",
+       "2": "It has no mercury."
+      }
+     },
+     "b": {
+      "label": "Process",
+      "options": [
+       "biomagnification",
+       "fermentation",
+       "pasteurization"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That turns sugar into acid or alcohol.",
+       "2": "That is brief heating."
+      }
+     },
+     "c": {
+      "label": "Where",
+      "options": [
+       "large, old predators",
+       "shellfish",
+       "seaweed"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They are near the bottom of the chain.",
+       "2": "It stands at the beginning."
+      }
+     }
+    },
+    "model": "Bacteria make methylmercury, biomagnification raises it, and large old predators hold the most."
+   }
+  },
+  {
+   "id": "ntr-pesticides-contaminants-16",
+   "unit": "food-safety",
+   "topic": "pesticides-contaminants",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A baby of 8 kg eats 60 g of carrot puree with 12 parts per billion of lead, that is 12 mcg in a kilogram. How many mcg of lead is that? Write the calculation.",
+   "why": {
+    "correct": "$\\frac{60}{1{,}000} = 0.06$ kg. $12 \\times 0.06 = 0.72$ mcg."
+   },
+   "setup": {
+    "answer": "12 * 60 / 1000",
+    "mistakes": [
+     {
+      "expr": "12 * 60",
+      "why": "That treats grams as kilograms."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         12,
+         60
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "unit": "mcg",
+     "askUnit": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "ntr-pesticides-contaminants-17",
+   "unit": "food-safety",
+   "topic": "pesticides-contaminants",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Peanuts are stored warm and damp. Which danger grows?",
+   "options": [
+    "Lead from the shells",
+    "Aflatoxin from molds",
+    "Methylmercury",
+    "More pesticide than was sprayed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Dry storage and tests keep it low in the US. In warm countries with poor storage it is a serious cause of liver cancer.",
+    "options": [
+     "Lead comes from soil and does not grow.",
+     "Right: this mold toxin harms the liver and can cause cancer.",
+     "It builds up in water animals.",
+     "It breaks down with time."
+    ]
+   }
+  }
+ ]
+}
