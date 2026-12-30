@@ -1,0 +1,625 @@
+{
+ "stimuli": {
+  "intelligence-theories-s1": {
+   "kind": "quantitative",
+   "title": "Do the scores go together?",
+   "text": "Four hundred adults take three mental tests and a test of grip strength. The table shows the correlation (<i>r</i>) of each pair.",
+   "invented": true,
+   "table": {
+    "caption": "Correlations between the tests (invented data for practice)",
+    "cols": [
+     "",
+     "Word meanings",
+     "Number series",
+     "Block patterns",
+     "Grip strength"
+    ],
+    "rows": [
+     [
+      "Word meanings",
+      "1",
+      "0.55",
+      "0.40",
+      "0.04"
+     ],
+     [
+      "Number series",
+      "0.55",
+      "1",
+      "0.52",
+      "0.02"
+     ],
+     [
+      "Block patterns",
+      "0.40",
+      "0.52",
+      "1",
+      "0.06"
+     ]
+    ]
+   }
+  },
+  "intelligence-theories-s2": {
+   "kind": "quantitative",
+   "title": "Puzzles and words by age",
+   "text": "Groups of adults of four ages take a test of new pattern puzzles and a vocabulary test.",
+   "invented": true,
+   "table": {
+    "caption": "Mean scores by age group (each test has 60 points) (invented data for practice)",
+    "cols": [
+     "Age",
+     "People",
+     "Mean, pattern puzzles",
+     "Mean, vocabulary"
+    ],
+    "rows": [
+     [
+      "25",
+      "80",
+      "40",
+      "42"
+     ],
+     [
+      "45",
+      "80",
+      "36",
+      "50"
+     ],
+     [
+      "65",
+      "80",
+      "30",
+      "54"
+     ],
+     [
+      "80",
+      "80",
+      "22",
+      "51"
+     ]
+    ]
+   }
+  },
+  "intelligence-theories-s3": {
+   "kind": "text",
+   "title": "Three people at a repair shop",
+   "text": "",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Ola</b> has never seen this type of coffee machine. In five minutes she works out from the pattern of leaks which valve is broken.</p><p><b>Ben</b> knows by heart how each model of the last thirty years is built. He names the part before the customer has finished talking.</p><p><b>Mina</b> is slow with machines. She notices that a customer is ashamed of having broken the machine, puts him at ease with a joke, and he tells her what really happened.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-intelligence-theories-1",
+   "unit": "thinking-language",
+   "topic": "intelligence-theories",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What did Charles Spearman conclude from the fact that scores on different mental tests go together?",
+   "options": [
+    "Tests measure nothing but school knowledge",
+    "People have eight separate intelligences that do not affect one another",
+    "A general ability plays a part in all of them",
+    "Intelligence is too vague to be measured"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "He published this in 1904, using marks and tests of schoolchildren.",
+    "options": [
+     "Scores go together even for tasks that no school teaches.",
+     "That is close to Howard Gardner's view, which came much later.",
+     "Right: he called it g, for general intelligence.",
+     "Spearman was a founder of the measurement of abilities."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-theories-2",
+   "unit": "thinking-language",
+   "topic": "intelligence-theories",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average correlation among the three mental tests?",
+   "stimulus": "intelligence-theories-s1",
+   "why": {
+    "correct": "There are three pairs: $(0.55 + 0.40 + 0.52)/3 = 0.49$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "average",
+     "args": [
+      [
+       0.55,
+       0.4,
+       0.52
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "",
+    "askUnit": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "average",
+       "args": [
+        [
+         1,
+         0.55,
+         0.4,
+         0.55,
+         1,
+         0.52,
+         0.4,
+         0.52,
+         1
+        ]
+       ]
+      },
+      "why": "You included the 1s, where a test is compared with itself. Use each pair of different tests once."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-theories-3",
+   "unit": "thinking-language",
+   "topic": "intelligence-theories",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which feature of the table supports the idea of general intelligence?",
+   "stimulus": "intelligence-theories-s1",
+   "options": [
+    "The three mental tests all correlate with one another",
+    "Each test has a correlation of 1 with itself",
+    "No correlation between mental tests is as high as 0.60",
+    "Grip strength hardly correlates with anything"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This pattern has turned up in hundreds of studies. It is one of the best repeated findings in psychology.",
+    "options": [
+     "Right: a person who does well on one tends to do well on the others.",
+     "That is true of any measure and tells us nothing.",
+     "A theory of g needs positive correlations, not a certain size.",
+     "This shows that not everything goes together. It does not show what the mental tests share."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-theories-4",
+   "unit": "thinking-language",
+   "topic": "intelligence-theories",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A reader says, \"So the table proves that there is a place for g in the brain.\" What is wrong with this?",
+   "stimulus": "intelligence-theories-s1",
+   "options": [
+    "Grip strength should have been left out, since it is not a mental ability",
+    "Four hundred adults are too few for a correlation",
+    "A shared pattern in scores does not show what causes it",
+    "The correlations are too low to mean anything"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "g is a summary of data. What lies behind it is still debated.",
+    "options": [
+     "It is a useful comparison and does not harm the argument.",
+     "It is a good number for this purpose.",
+     "Right: one ability could cause it, or many small processes that overlap, or shared schooling.",
+     "0.40 to 0.55 are fairly strong links."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-theories-5",
+   "unit": "thinking-language",
+   "topic": "intelligence-theories",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent is the mean on pattern puzzles lower at 65 than at 25?",
+   "stimulus": "intelligence-theories-s2",
+   "why": {
+    "correct": "The drop is $40 - 30 = 10$ points, and $10/40 = 25\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        40,
+        30
+       ]
+      },
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the drop in points. Divide it by the score at 25."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          40,
+          30
+         ]
+        },
+        30
+       ]
+      },
+      "why": "Divide by the starting value, 40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-theories-6",
+   "unit": "thinking-language",
+   "topic": "intelligence-theories",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which test measures mostly crystallized intelligence?",
+   "stimulus": "intelligence-theories-s2",
+   "options": [
+    "Both to the same degree",
+    "Neither, since both have 60 points",
+    "Pattern puzzles",
+    "Vocabulary"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Fluid intelligence deals with the new. Crystallized intelligence uses what is stored.",
+    "options": [
+     "Then the two columns should change in the same way with age.",
+     "The number of points says nothing about what is measured.",
+     "New puzzles call for fluid intelligence.",
+     "Right: words are collected over a lifetime."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-theories-7",
+   "unit": "thinking-language",
+   "topic": "intelligence-theories",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The four groups were tested in the same year. Why can we not be sure that the puzzle score of each person falls with age?",
+   "stimulus": "intelligence-theories-s2",
+   "options": [
+    "The groups were born at different times and had different schooling",
+    "Correlation coefficients are missing from the table",
+    "Older people were not willing to take part",
+    "The puzzles were new to the older people and familiar to the younger ones, who had seen them before"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Studies that follow the same people still find a fall in fluid tasks. It starts later and is smaller at first than such snapshots suggest.",
+    "options": [
+     "Right: the 80-year-olds may have scored lower at 25 as well. Following the same people would help.",
+     "They would not solve the problem of different birth years.",
+     "Each group has 80 people.",
+     "Nothing in the text says so."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-theories-8",
+   "unit": "thinking-language",
+   "topic": "intelligence-theories",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Whose strength is mainly fluid intelligence?",
+   "stimulus": "intelligence-theories-s3",
+   "options": [
+    "Mina's",
+    "Ola's",
+    "Ben's",
+    "Both Ben's and Mina's"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In daily work the two kinds of intelligence usually act together.",
+    "options": [
+     "Her strength is with feelings.",
+     "Right: she solves something new by reasoning.",
+     "He draws on thirty years of knowledge, which is crystallized intelligence.",
+     "Neither solves a new kind of puzzle by reasoning here."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-theories-9",
+   "unit": "thinking-language",
+   "topic": "intelligence-theories",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which idea describes Mina's strength best?",
+   "stimulus": "intelligence-theories-s3",
+   "options": [
+    "General intelligence, since she is good with people as well as with words",
+    "Crystallized intelligence",
+    "Emotional intelligence",
+    "Savant syndrome"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Peter Salovey and John Mayer introduced the idea in research in 1990.",
+    "options": [
+     "g refers to what mental tests share, and the scene shows no such range.",
+     "Knowledge of facts is not what helps her here.",
+     "Right: she notices a feeling, understands it and acts on it.",
+     "That is an outstanding skill together with serious difficulties elsewhere. Being slow with machines is not that."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-theories-10",
+   "unit": "thinking-language",
+   "topic": "intelligence-theories",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How would Spearman and Gardner disagree about these three?",
+   "stimulus": "intelligence-theories-s3",
+   "options": [
+    "On whether their strengths are separate intelligences",
+    "On whether intelligence matters for the work that people do in a shop",
+    "On whether people differ in their abilities",
+    "On whether Ben has a good memory"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Critics of Gardner ask why these strengths should be called intelligences and not talents.",
+    "options": [
+     "Right: Gardner would speak of different intelligences. Spearman would expect a common ability behind mental tasks.",
+     "Neither would deny it.",
+     "Both agree that they do.",
+     "The facts of the scene are not in dispute."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-theories-11",
+   "unit": "thinking-language",
+   "topic": "intelligence-theories",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A school tells parents, \"Gardner proved that each child has one kind of intelligence, and we teach each child through it.\" What is the main error?",
+   "options": [
+    "Children do not differ in their abilities",
+    "Gardner did not say this, and matched teaching has no good support",
+    "Gardner found three kinds of intelligence, not eight",
+    "Schools are not allowed to use theories from psychology"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "All children gain from meeting a topic in several ways: words, pictures and practice.",
+    "options": [
+     "They do. That is not the error.",
+     "Right: he described a mix of strengths in each person. The matching idea is the myth of learning styles.",
+     "Three kinds is Sternberg's theory.",
+     "They may. They should use well tested ones."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-theories-12",
+   "unit": "thinking-language",
+   "topic": "intelligence-theories",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rosa, a market seller, does poorly on a school test of arithmetic. At her stall she works out prices in her head without a slip. Which idea fits best?",
+   "options": [
+    "General intelligence",
+    "Savant syndrome",
+    "Fluid intelligence, because the test was new to her",
+    "Practical intelligence, from Sternberg's theory"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Studies of young street sellers in Brazil in the 1980s found this gap between the stall and the test.",
+    "options": [
+     "g would lead us to expect similar results in both places.",
+     "Skill in one's own trade is not a syndrome.",
+     "The surprising part is her skill at the stall, where nothing is new to her.",
+     "Right: it is skill at the problems that daily life sets."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-theories-13",
+   "unit": "thinking-language",
+   "topic": "intelligence-theories",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the CHC model are true? Select all that apply.",
+   "options": [
+    "It was built from interviews with experts and not from test scores",
+    "It has general ability at the top and more specific abilities below it",
+    "It says that broad abilities have nothing to do with one another",
+    "Fluid and crystallized intelligence are among its broad abilities"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "It joins the one and the many. Many modern tests are built around it.",
+    "options": [
+     "It rests on factor analysis of hundreds of sets of test scores.",
+     "Right: it has three levels, from g to broad abilities to narrow skills.",
+     "They correlate, which is why there is a g above them.",
+     "Right: others are visual processing and speed."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-theories-14",
+   "unit": "thinking-language",
+   "topic": "intelligence-theories",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the description.",
+   "why": {
+    "correct": "Savant syndrome is rare. It occurs more often in autistic people than in others, but most autistic people do not have it."
+   },
+   "specific": {
+    "frame": "Elio's memory for dates is astonishing: name any day since 1900, and he says which weekday it was. In daily life he needs help with most tasks. This is ___. It is a challenge for a theory of ___ alone. A person who learns to repair a new kind of drone by reasoning uses ___ intelligence.",
+    "slots": {
+     "a": {
+      "label": "Elio",
+      "options": [
+       "savant syndrome",
+       "emotional intelligence"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nothing is said about feelings."
+      }
+     },
+     "b": {
+      "label": "Challenged theory",
+      "options": [
+       "general intelligence",
+       "multiple intelligences"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Separate abilities would fit Elio quite well."
+      }
+     },
+     "c": {
+      "label": "Drone",
+      "options": [
+       "fluid",
+       "crystallized"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Stored knowledge does not cover a new kind of machine."
+      }
+     }
+    },
+    "model": "An island of skill beside great difficulties is savant syndrome. It is hard to explain by one general ability alone."
+   }
+  },
+  {
+   "id": "ips-intelligence-theories-15",
+   "unit": "thinking-language",
+   "topic": "intelligence-theories",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which task leans most on fluid intelligence?",
+   "options": [
+    "Spelling a difficult word",
+    "Explaining what a proverb means that you have known since childhood",
+    "Naming the capitals of ten countries",
+    "Finding the rule behind a row of strange symbols"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask yourself: could someone look up or learn the answer beforehand?",
+    "options": [
+     "Spelling has been learned.",
+     "Knowledge of language and culture does most of the work.",
+     "This is stored knowledge, so it is crystallized.",
+     "Right: the symbols are new, so knowledge does not help much."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-theories-16",
+   "unit": "thinking-language",
+   "topic": "intelligence-theories",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which result would be the strongest support for Gardner against Spearman?",
+   "options": [
+    "Teachers like the theory and use it in their classrooms each week",
+    "Measures of the eight abilities correlate at about 0.6",
+    "Musicians score high on tests of music",
+    "Measures of the eight abilities hardly correlate with one another"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Studies that tried this found that many of the abilities do go together.",
+    "options": [
+     "Popularity is not evidence.",
+     "That is just what g predicts.",
+     "Both would expect this. Spearman allowed for special skills.",
+     "Right: separate intelligences should vary separately."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-theories-17",
+   "unit": "thinking-language",
+   "topic": "intelligence-theories",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does factor analysis do?",
+   "options": [
+    "It finds groups of scores that go together",
+    "It finds the cause of a person's score",
+    "It turns raw scores into the percent of right answers",
+    "It decides at random who gets which test, so that groups are equal"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The method finds the factors, but people give them their names.",
+    "options": [
+     "Right: from many correlations it draws a few factors.",
+     "It describes patterns between tests. Causes need other studies.",
+     "That needs a simple division.",
+     "That is random assignment."
+    ]
+   }
+  }
+ ]
+}
