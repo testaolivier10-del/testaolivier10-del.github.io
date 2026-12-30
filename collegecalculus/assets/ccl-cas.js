@@ -8,6 +8,7 @@
      sin(x)  sin x  sin^2(x) (= (sin x)²)  sin^-1(x) (= arcsin x)  arcsin  asin
      cos tan sec csc cot  arccos arctan  ln  log (base 10)  log_2(x)  exp
      sinh cosh tanh sech csch coth  sinh^-1(x) = arsinh(x) = arcsinh(x) = asinh(x)  (not when h is a variable: sinh is then sin h)
+     n!  (2n)!  (chapters 16 to 18; 2n! is 2·n!)
      sqrt(x)  √x  cbrt  abs(x)  |x|  pi  π  e  and the declared variables
    Implicit multiplication binds like * (left to right), so 1/2x is (1/2)x;
    the live preview shows how an answer was read. A function written without
@@ -129,6 +130,7 @@
     }
     function power(){
       var b = primary();
+      while(is('!')){ next(); b = { k: 'fn', f: 'fact', a: b }; }
       if(is('^')){ next(); return { k: 'pow', a: b, b: unary() }; }
       return b;
     }
@@ -217,6 +219,14 @@
   F.sinh = Math.sinh; F.cosh = Math.cosh; F.tanh = Math.tanh; F.arsinh = Math.asinh; F.arcosh = Math.acosh; F.artanh = Math.atanh;
   F.sech = function(x){ return 1 / Math.cosh(x); }; F.csch = function(x){ return 1 / Math.sinh(x); }; F.coth = function(x){ return 1 / Math.tanh(x); };
   F.arsech = function(x){ return x <= 0 ? NaN : Math.acosh(1 / x); }; F.arcsch = function(x){ return Math.asinh(1 / x); }; F.arcoth = function(x){ return Math.atanh(1 / x); };
+  // n!, and between whole numbers the gamma function, so (n+1)!/n! is n + 1 at every sample point.
+  F.fact = function(x){
+    if(x < 0) return NaN;
+    var p = 1, z = x + 1;
+    if(Number.isInteger(x)){ for(var i = 2; i <= x; i++) p *= i; return p; }
+    while(z < 15){ p *= z; z++; }
+    return Math.exp((z - 0.5) * Math.log(z) - z + 0.5 * Math.log(2 * Math.PI) + 1 / (12 * z) - 1 / (360 * z * z * z) + 1 / (1260 * Math.pow(z, 5)) - 1 / (1680 * Math.pow(z, 7))) / p;
+  };
   var CONST = { pi: Math.PI, e: Math.E };
   function compile(n){
     switch(n.k){
@@ -264,7 +274,7 @@
     var s = String(+v.toPrecision(12));
     return /e/.test(s) ? s.replace(/e\+?(-?\d+)/, '\\times 10^{$1}') : s;
   }
-  function isAtom(n){ return n.k === 'num' && n.v >= 0 || n.k === 'var' || n.k === 'const' || n.k === 'paren' || n.k === 'fn' && (n.f === 'abs' || n.f === 'sqrt'); }
+  function isAtom(n){ return n.k === 'num' && n.v >= 0 || n.k === 'var' || n.k === 'const' || n.k === 'paren' || n.k === 'fn' && (n.f === 'abs' || n.f === 'sqrt' || n.f === 'fact'); }
   function startsWithNumber(n){
     while(n.k === 'mul' || n.k === 'pow') n = n.a;
     return n.k === 'num' || n.k === 'neg';
@@ -296,6 +306,7 @@
         return base + '^{' + toTex(unparen(n.b)) + '}';
       }
       case 'fn':
+        if(n.f === 'fact') return (isAtom(n.a) ? toTex(n.a) : wrap(toTex(n.a))) + '!';
         if(n.f === 'sqrt') return '\\sqrt{' + toTex(n.a) + '}';
         if(n.f === 'cbrt') return '\\sqrt[3]{' + toTex(n.a) + '}';
         if(n.f === 'abs') return '\\left|' + toTex(n.a) + '\\right|';
