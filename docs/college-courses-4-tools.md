@@ -25,5 +25,11 @@ One builder per course at a time, two tools each, then an independent reviewer. 
 builder finishes whatever the plan says is still owed (rule 10, sources of numbers). Scratch, previews and shots in `/tmp/prev-<slug>/`, own server port 82xx, one browser at a time, stopped by its
 own process id. The status table of a course is at the top of its plan file: builder and reviewer write one line per tool (Built, PASS, BLOCK).
 - Growth charts live in Developmental Psychology only; Nutrition links to it.
-- A tool on confounding is built once: in Nutrition, unless the lead writes otherwise here.
+- Confounding: Introductory Psychology's `third-variable-lab` is built first. Sociology's `third-variable-lab` and Nutrition's `confounder-lab` adapt its model and code with their own
+  scene, cases and problem kinds from their plans (each course's students only see their own tools).
+- `base-rate-lab` (Introductory Psychology) is dropped: Developmental Psychology's `positive-screen-lab` covers it. Introductory Psychology gets an adapted `twin-lab` once that is built.
+- Sociology `neighborhood-moves-lab` is built, with history's part (redlining, covenants) shown on the picture, not only behind "?".
+- `implicit-curve-lab` is dropped if its paper does not show the struggle when read in full.
+- Count: Calculus 8, Introductory Psychology 7, Sociology 6, Developmental Psychology 7, Nutrition 7: 35.
+- For Olivier to decide, not done: offering the AP® tools (conditioning, neuron, sensation; limits, related rates, Taylor) inside the college courses too.
 - `milestone-window-lab` is dropped if the notes' bar chart does the job.
