@@ -1,0 +1,71 @@
+{
+ "topic": "sigma-notation",
+ "hook": "Soon you will add up hundreds of thin strips to find an area. Nobody wants to write a hundred plus signs. Mathematicians use one Greek letter for the whole job. It looks strict at first, but it is a small program: start here, stop there, add up what this rule gives.",
+ "prereq": [
+  {
+   "q": "What is $\\lim_{n \\to \\infty} \\frac{2n^2 + n}{4n^2}$?",
+   "options": [
+    "$\\frac{1}{2}$",
+    "0",
+    "$\\infty$"
+   ],
+   "correct": 0,
+   "why": "The dominant terms are $2n^2$ and $4n^2$.",
+   "review": "limits-at-infinity"
+  },
+  {
+   "q": "$f(x) = 3x + 2$. What is $f(k)$ for $k = 4$?",
+   "options": [
+    "14",
+    "12",
+    "9"
+   ],
+   "correct": 0,
+   "why": "Put 4 in for the input: $12 + 2$.",
+   "review": "function-basics"
+  }
+ ],
+ "figure": {
+  "figure": "sigma-notation-staircase",
+  "caption": "Count the green squares by looking at the whole rectangle. It has 6 · 7 squares, and exactly half of them are green."
+ },
+ "chain": [
+  {
+   "cause": "The number below the sigma",
+   "effect": "sets the first index"
+  },
+  {
+   "cause": "The rule",
+   "effect": "turns each index into one term"
+  },
+  {
+   "cause": "The number on top",
+   "effect": "says after which index you stop"
+  },
+  {
+   "cause": "All the terms",
+   "effect": "are added"
+  }
+ ],
+ "ideas": [
+  "Read a sigma as an instruction: start, stop, and a rule for each term.",
+  "Take sums apart and move common factors out. Products and powers stay together.",
+  "A constant that is added in each term counts as often as there are terms.",
+  "To check a formula, try $n = 1$ and $n = 2$."
+ ],
+ "misconception": {
+  "wrong": "$\\sum_{k=1}^{n} 4 = 4$, because there is no $k$ in the rule.",
+  "right": "The rule says 4 for each $k$. There are $n$ values of $k$, so the sum is $4n$."
+ },
+ "check": [
+  "ccl-sigma-notation-9",
+  "ccl-sigma-notation-2",
+  "ccl-sigma-notation-5",
+  "ccl-sigma-notation-6",
+  "ccl-sigma-notation-7",
+  "ccl-sigma-notation-10",
+  "ccl-sigma-notation-11",
+  "ccl-sigma-notation-13"
+ ],
+ "summary": "Sigma notation writes a long sum in short form. The index runs through whole numbers from the lower to the upper value, and the rule turns each one into a term. Sums and constant factors can be taken apart. The power sum formulas replace long additions by one calculation."
+}

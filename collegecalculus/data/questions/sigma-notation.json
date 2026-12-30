@@ -1,0 +1,724 @@
+{
+ "stimuli": {
+  "sigma-notation-s1": {
+   "kind": "visual",
+   "title": "Rings of tiles",
+   "text": "A tiler starts with one square tile and lays ring after ring around it. The picture shows the first three rings. Ring $k$ has $8k$ tiles.",
+   "invented": true,
+   "figure": "sigma-notation-rings"
+  },
+  "sigma-notation-s2": {
+   "kind": "quantitative",
+   "title": "Two short lists",
+   "text": "The table gives the numbers $a_k$ and $b_k$ for five values of $k$.",
+   "invented": true,
+   "table": {
+    "caption": "Two short lists (invented data for practice)",
+    "cols": [
+     "$k$",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "rows": [
+     [
+      "$a_k$",
+      "3",
+      "−1",
+      "4",
+      "0",
+      "2"
+     ],
+     [
+      "$b_k$",
+      "2",
+      "5",
+      "−2",
+      "1",
+      "3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-sigma-notation-1",
+   "unit": "definite-integral",
+   "topic": "sigma-notation",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which expression counts all tiles, center included, after $n$ rings?",
+   "stimulus": "sigma-notation-s1",
+   "options": [
+    "$\\sum_{k=0}^{n} 8k$",
+    "$1 + \\sum_{k=1}^{n} 8k$",
+    "$\\sum_{k=1}^{n} (1 + 8k)$",
+    "$1 + 8n$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Test each one with two rings: $1 + 8 + 16 = 25$ tiles.",
+    "options": [
+     "For $k = 0$ this adds $8 \\cdot 0 = 0$, so the center tile is missing.",
+     "Right: one tile, plus 8, 16, 24 and so on.",
+     "This adds an extra tile for each ring, not one in all.",
+     "That is the center and the last ring. The rings between are missing."
+    ]
+   }
+  },
+  {
+   "id": "ccl-sigma-notation-2",
+   "unit": "definite-integral",
+   "topic": "sigma-notation",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find a formula without a sigma for the number $T(n)$ of tiles after $n$ rings.",
+   "stimulus": "sigma-notation-s1",
+   "why": {
+    "correct": "$1 + 8\\sum_{k=1}^{n} k = 1 + 8 \\cdot \\frac{n(n + 1)}{2} = 4n^2 + 4n + 1 = (2n + 1)^2$. It has to be a square number, because the tiles form a square."
+   },
+   "expr": {
+    "answer": "(2n+1)^2",
+    "lhs": "T(n) =",
+    "vars": [
+     "n"
+    ],
+    "domain": [
+     1,
+     9
+    ],
+    "mistakes": [
+     {
+      "expr": "4n(n+1)",
+      "why": "You left out the tile in the center."
+     },
+     {
+      "expr": "1+8n(n+1)",
+      "why": "The sum of the first $n$ numbers is $\\frac{n(n + 1)}{2}$. The 2 is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-sigma-notation-3",
+   "unit": "definite-integral",
+   "topic": "sigma-notation",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The tiler has 1,000 tiles. How many complete rings are possible?",
+   "stimulus": "sigma-notation-s1",
+   "why": {
+    "correct": "The largest odd square up to 1,000 is $31^2 = 961$. So $2n + 1 = 31$ and $n = 15$. The next ring would need $8 \\cdot 16 = 128$ more tiles, and 39 are left."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        31,
+        1
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "$33^2 = 1089$ is more than 1,000."
+     },
+     {
+      "value": 31,
+      "why": "That is the number of tiles along one side."
+     },
+     {
+      "value": 125,
+      "why": "Dividing 1,000 by 8 treats all rings as if they had 8 tiles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-sigma-notation-4",
+   "unit": "definite-integral",
+   "topic": "sigma-notation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does $\\sum_{k=4}^{10} 8k$ count?",
+   "stimulus": "sigma-notation-s1",
+   "options": [
+    "The tiles of the tenth ring minus the fourth",
+    "The tiles of the first ten rings without the center",
+    "The tiles of rings 4 to 10",
+    "The tiles that are added in six more rings"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Read the lower and the upper number: which rings does $k$ visit?",
+    "options": [
+     "A sum adds all terms from the lower index to the upper one.",
+     "That sum would start at $k = 1$.",
+     "Right: the index starts at 4 and stops at 10, and both ends count.",
+     "From 4 to 10 there are seven rings."
+    ]
+   }
+  },
+  {
+   "id": "ccl-sigma-notation-5",
+   "unit": "definite-integral",
+   "topic": "sigma-notation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\sum_{k=2}^{4} (2a_k - b_k)$.",
+   "stimulus": "sigma-notation-s2",
+   "why": {
+    "correct": "From 2 to 4, $\\sum a_k = -1 + 4 + 0 = 3$ and $\\sum b_k = 5 - 2 + 1 = 4$. So the result is $2 \\cdot 3 - 4 = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        3
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That uses all five columns. The index runs from 2 to 4."
+     },
+     {
+      "value": -1,
+      "why": "That is $3 - 4$. The factor 2 is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-sigma-notation-6",
+   "unit": "definite-integral",
+   "topic": "sigma-notation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\sum_{k=1}^{5} a_k b_k$.",
+   "stimulus": "sigma-notation-s2",
+   "why": {
+    "correct": "Multiply in each column, then add: $6 - 5 - 8 + 0 + 6 = -1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          -1,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          -2
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          0,
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            3
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 72,
+      "why": "That is $\\sum a_k \\cdot \\sum b_k = 8 \\cdot 9$. You have to multiply column by column."
+     },
+     {
+      "value": 17,
+      "why": "$4 \\cdot (-2)$ is negative, and so is $-1 \\cdot 5$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-sigma-notation-7",
+   "unit": "definite-integral",
+   "topic": "sigma-notation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\sum_{k=1}^{5} (a_k + 3)$.",
+   "stimulus": "sigma-notation-s2",
+   "why": {
+    "correct": "$\\sum a_k = 8$, and the constant 3 is added five times: $8 + 15 = 23$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      8,
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "The 3 is inside the brackets, so it counts once for each $k$."
+     },
+     {
+      "value": 12,
+      "why": "You counted four terms. From 1 to 5 there are five."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-sigma-notation-8",
+   "unit": "definite-integral",
+   "topic": "sigma-notation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Somebody writes $b_2 + b_3 + b_4 + b_5$ as $\\sum_{k=1}^{4} b_k$. How can it be repaired without changing the 1 and the 4?",
+   "stimulus": "sigma-notation-s2",
+   "options": [
+    "Write $b_k + 1$",
+    "Write $2b_k$",
+    "Write $b_{k - 1}$, since the list is shifted back by one place",
+    "Write $b_{k + 1}$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Put $k = 1$ and $k = 4$ into the rule and look at the first and the last term.",
+    "options": [
+     "That adds 4 to the wrong sum.",
+     "That doubles the terms $b_1$ to $b_4$.",
+     "For $k = 1$ this asks for $b_0$, which is not in the table.",
+     "Right: for $k = 1, 2, 3, 4$ this gives $b_2$, $b_3$, $b_4$, $b_5$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-sigma-notation-9",
+   "unit": "definite-integral",
+   "topic": "sigma-notation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is equal to $\\sum_{k=1}^{5} k^2$?",
+   "options": [
+    "$\\sum_{i=1}^{5} i^2$",
+    "$\\left(\\sum_{k=1}^{5} k\\right)^2$",
+    "$\\sum_{k=1}^{5} 5k$",
+    "$\\sum_{k=2}^{6} k^2$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Write out the terms: $1 + 4 + 9 + 16 + 25$.",
+    "options": [
+     "Right: the letter is a counter. Any other letter does the same job.",
+     "That is $15^2 = 225$. The sum of the squares is 55.",
+     "This has a different rule for the terms: $5 + 10 + 15 + 20 + 25$.",
+     "This drops 1 and adds 36."
+    ]
+   }
+  },
+  {
+   "id": "ccl-sigma-notation-10",
+   "unit": "definite-integral",
+   "topic": "sigma-notation",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sum is $5 + 8 + 11 + \\dots + 62$?",
+   "options": [
+    "$\\sum_{k=1}^{62} (3k + 2)$",
+    "$\\sum_{k=1}^{19} (3k + 2)$",
+    "$\\sum_{k=1}^{20} (3k + 2)$",
+    "$\\sum_{k=5}^{62} (k + 3)$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Steps of 3 mean $3k$ plus a constant. Then solve $3k + 2 = 62$ for the last index.",
+    "options": [
+     "The upper number is the last index, not the last term.",
+     "The last term would be 59.",
+     "Right: $k = 1$ gives 5, and $k = 20$ gives 62.",
+     "Here the terms go up by 1, not by 3."
+    ]
+   }
+  },
+  {
+   "id": "ccl-sigma-notation-11",
+   "unit": "definite-integral",
+   "topic": "sigma-notation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\sum_{k=1}^{40} (3k - 2)$.",
+   "why": {
+    "correct": "$3 \\cdot \\frac{40 \\cdot 41}{2} - 2 \\cdot 40 = 2460 - 80 = 2380$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            40,
+            41
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "mistakes": [
+     {
+      "value": 2458,
+      "why": "The $-2$ is there in each of the 40 terms."
+     },
+     {
+      "value": 4840,
+      "why": "$\\sum k$ is $\\frac{40 \\cdot 41}{2} = 820$. Divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-sigma-notation-12",
+   "unit": "definite-integral",
+   "topic": "sigma-notation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\sum_{k=11}^{30} k$.",
+   "why": {
+    "correct": "Take the sum from 1 to 30 and remove 1 to 10: $465 - 55 = 410$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          30,
+          31
+         ]
+        },
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          10,
+          11
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "mistakes": [
+     {
+      "value": 399,
+      "why": "You removed 11 as well. It belongs to the sum."
+     },
+     {
+      "value": 465,
+      "why": "The sum starts at 11, not at 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-sigma-notation-13",
+   "unit": "definite-integral",
+   "topic": "sigma-notation",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find a formula in $n$ for $\\sum_{k=1}^{n} (6k^2 - 2k)$.",
+   "why": {
+    "correct": "$6 \\cdot \\frac{n(n + 1)(2n + 1)}{6} - 2 \\cdot \\frac{n(n + 1)}{2} = n(n + 1)(2n + 1) - n(n + 1) = 2n^2(n + 1)$. Test $n = 1$: the sum is 4, and the formula gives 4."
+   },
+   "expr": {
+    "answer": "2n^2*(n+1)",
+    "lhs": "S(n) =",
+    "vars": [
+     "n"
+    ],
+    "domain": [
+     1,
+     8
+    ],
+    "mistakes": [
+     {
+      "expr": "n(n+1)(2n+1)-n(n+1)/2",
+      "why": "The factor 2 cancels the 2 below: $2 \\cdot \\frac{n(n + 1)}{2} = n(n + 1)$."
+     },
+     {
+      "expr": "6n^2-2n",
+      "why": "That is the last term, not the sum."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-sigma-notation-14",
+   "unit": "definite-integral",
+   "topic": "sigma-notation",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find a formula in $n$ for $\\sum_{k=1}^{n} \\left(\\sqrt{k + 1} - \\sqrt{k}\\right)$.",
+   "why": {
+    "correct": "Write it out: $(\\sqrt{2} - 1) + (\\sqrt{3} - \\sqrt{2}) + \\dots + (\\sqrt{n + 1} - \\sqrt{n})$. Everything cancels except $\\sqrt{n + 1}$ and $-1$."
+   },
+   "expr": {
+    "answer": "sqrt(n+1)-1",
+    "lhs": "S(n) =",
+    "vars": [
+     "n"
+    ],
+    "domain": [
+     1,
+     9
+    ],
+    "mistakes": [
+     {
+      "expr": "sqrt(n+1)",
+      "why": "The $-\\sqrt{1}$ of the first term has no partner. It stays."
+     },
+     {
+      "expr": "sqrt(n+1)-sqrt(n)",
+      "why": "That is the last term by itself."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-sigma-notation-15",
+   "unit": "definite-integral",
+   "topic": "sigma-notation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $\\lim_{n \\to \\infty} \\frac{1}{n^3} \\sum_{k=1}^{n} k^2$. You may type a fraction.",
+   "why": {
+    "correct": "$\\frac{1}{n^3} \\cdot \\frac{n(n + 1)(2n + 1)}{6} = \\frac{2n^3 + 3n^2 + n}{6n^3}$. Compare the dominant terms: $\\frac{2}{6} = \\frac{1}{3}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Each term goes to 0, but there are more and more of them. Use the formula for the sum first."
+     },
+     {
+      "value": 2,
+      "why": "Do not lose the 6 in the denominator of the formula."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-sigma-notation-16",
+   "unit": "definite-integral",
+   "topic": "sigma-notation",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which rules hold for all lists of numbers? Select all that apply.",
+   "options": [
+    "$\\sum_{k=1}^{n} (a_k + 5) = \\sum_{k=1}^{n} a_k + 5$",
+    "$\\sum_{k=1}^{n} 7a_k = 7\\sum_{k=1}^{n} a_k$",
+    "$\\sum_{k=1}^{n} a_k^2 = \\left(\\sum_{k=1}^{n} a_k\\right)^2$",
+    "$\\sum_{k=1}^{n} a_k = \\sum_{k=0}^{n} a_{k + 1}$"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Test a rule with a list of two numbers before you trust it.",
+    "options": [
+     "The 5 is added $n$ times, so it gives $5n$.",
+     "Right: a common factor can be taken out.",
+     "Try 1 and 2: $1 + 4 = 5$, but $3^2 = 9$.",
+     "The right side has one term more, $a_{n + 1}$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-sigma-notation-17",
+   "unit": "definite-integral",
+   "topic": "sigma-notation",
+   "type": "specific",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Explain why $1 + 2 + \\dots + n = \\frac{n(n + 1)}{2}$.",
+   "why": {
+    "correct": "The picture with two staircases says the same thing."
+   },
+   "specific": {
+    "frame": "Write the sum S forward and, below it, backward. Each column then adds up to ___. There are ___ columns, so together the two rows give ___. This is ___, so divide by 2.",
+    "slots": {
+     "a": {
+      "label": "Column",
+      "options": [
+       "n + 1",
+       "n"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The first column is 1 and n, which is one more than n."
+      }
+     },
+     "b": {
+      "label": "How many",
+      "options": [
+       "n",
+       "n + 1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There is one column for each number from 1 to n."
+      }
+     },
+     "c": {
+      "label": "Total",
+      "options": [
+       "n(n + 1)",
+       "n + (n + 1)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Equal columns are counted by multiplying, not by adding."
+      }
+     },
+     "d": {
+      "label": "Which is",
+      "options": [
+       "2S",
+       "S²"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Two rows with the same sum give twice the sum."
+      }
+     }
+    },
+    "model": "Write the sum S forward and, below it, backward. Each column then adds up to n + 1. There are n columns, so together the two rows give n(n + 1). This is 2S, so divide by 2."
+   }
+  }
+ ]
+}
