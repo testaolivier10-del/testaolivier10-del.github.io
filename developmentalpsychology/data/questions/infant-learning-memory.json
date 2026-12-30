@@ -1,0 +1,631 @@
+{
+ "stimuli": {
+  "infant-learning-memory-s1": {
+   "kind": "quantitative",
+   "title": "Boats, then a tree",
+   "text": "Babies of 4 months see a picture of a boat eight times. Then half of them see a new boat, and half see a tree.",
+   "invented": true,
+   "table": {
+    "caption": "Looking time at each picture (invented data for practice)",
+    "cols": [
+     "Showing",
+     "Average look (seconds)"
+    ],
+    "rows": [
+     [
+      "Boat, 1st time",
+      "16"
+     ],
+     [
+      "Boat, 4th time",
+      "9"
+     ],
+     [
+      "Boat, 8th time",
+      "5"
+     ],
+     [
+      "New boat",
+      "6"
+     ],
+     [
+      "Tree",
+      "14"
+     ]
+    ]
+   }
+  },
+  "infant-learning-memory-s2": {
+   "kind": "quantitative",
+   "title": "How long does the memory last?",
+   "text": "Carolyn Rovee-Collier taught babies that kicking moves a mobile (2 to 6 months) or that pressing a lever moves a toy train (6 to 18 months). She then tested whether they still did it.",
+   "source": "Studies by Carolyn Rovee-Collier and colleagues, 1980s and 1990s (rounded)",
+   "table": {
+    "caption": "Memory for a learned action, by age",
+    "cols": [
+     "Age",
+     "Longest time remembered (about)"
+    ],
+    "rows": [
+     [
+      "2 months",
+      "1 to 2 days"
+     ],
+     [
+      "3 months",
+      "1 week"
+     ],
+     [
+      "6 months",
+      "2 weeks"
+     ],
+     [
+      "9 months",
+      "6 weeks"
+     ],
+     [
+      "12 months",
+      "8 weeks"
+     ],
+     [
+      "18 months",
+      "13 weeks"
+     ]
+    ]
+   }
+  },
+  "infant-learning-memory-s3": {
+   "kind": "quantitative",
+   "title": "What do children keep from age 2?",
+   "text": "In a town in Norway, a nursery burned a huge straw goat at a winter festival. A team asked children about it later. All of them had been there at age 2 or at age 4.",
+   "invented": true,
+   "table": {
+    "caption": "Children who could tell at least one detail (invented data for practice)",
+    "cols": [
+     "Age at the event",
+     "Asked after 6 months: recalled it",
+     "Asked at age 10: recalled it"
+    ],
+    "rows": [
+     [
+      "2 years",
+      "18 of 24",
+      "2 of 24"
+     ],
+     [
+      "4 years",
+      "22 of 24",
+      "14 of 24"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-infant-learning-memory-1",
+   "unit": "infancy-cognitive",
+   "topic": "infant-learning-memory",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A baby looks at the same picture of a boat again and again, and each look is shorter. What is this called?",
+   "options": [
+    "Extinction, since looking is no longer rewarded with food",
+    "Habituation",
+    "Classical conditioning",
+    "Object permanence"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To grow bored with something, you have to remember it.",
+    "options": [
+     "Extinction is the fading of a learned response when its reward stops.",
+     "Right: the response drops because the picture has become known.",
+     "No signal is paired with another event here.",
+     "The picture stays in view."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-learning-memory-2",
+   "unit": "infancy-cognitive",
+   "topic": "infant-learning-memory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did looking fall from the 1st to the 8th showing of the boat? Give a positive number.",
+   "stimulus": "infant-learning-memory-s1",
+   "why": {
+    "correct": "$\\frac{16-5}{16} = 69\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          16,
+          5
+         ]
+        },
+        16
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        16,
+        5
+       ]
+      },
+      "why": "That is the drop in seconds. Divide it by 16."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        5,
+        16
+       ]
+      },
+      "why": "That is what is left. The drop is the rest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-learning-memory-3",
+   "unit": "infancy-cognitive",
+   "topic": "infant-learning-memory",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the look of 14 seconds at the tree show?",
+   "stimulus": "infant-learning-memory-s1",
+   "options": [
+    "The babies know the word \"tree\"",
+    "The babies had grown tired and could no longer look at pictures for long",
+    "Trees frighten babies of this age",
+    "They can tell a tree from the boats"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The return of the response is called dishabituation.",
+    "options": [
+     "No word was used.",
+     "Tired babies would look briefly at the tree too.",
+     "Longer looking is not fear, and nothing else points to it.",
+     "Right: the response comes back for something different."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-learning-memory-4",
+   "unit": "infancy-cognitive",
+   "topic": "infant-learning-memory",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Looking at the new boat stays low, at 6 seconds. What is the most interesting reading?",
+   "stimulus": "infant-learning-memory-s1",
+   "options": [
+    "They treat the boats as one kind of thing",
+    "They did not see the new boat",
+    "They remember nothing about the first boat",
+    "They like boats less than other vehicles, such as cars and trains"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Another possibility: they did not notice the difference between the two boats. A further test could ask that.",
+    "options": [
+     "Right: to them another boat is \"more of the same\". That is an early category.",
+     "They looked at it for 6 seconds.",
+     "Then the new boat would hold them as long as the first one did.",
+     "No other vehicle was shown."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-learning-memory-5",
+   "unit": "infancy-cognitive",
+   "topic": "infant-learning-memory",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the tree needed in this study?",
+   "stimulus": "infant-learning-memory-s1",
+   "options": [
+    "To give the babies a rest from the boats",
+    "To raise the average looking time of the whole group",
+    "To show that they can still pay attention",
+    "To teach the babies about nature"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Habituation alone can look just like fatigue.",
+    "options": [
+     "A break would not need a new picture.",
+     "The average is not the question.",
+     "Right: without it, short looks could mean a tired baby.",
+     "The study measures, and does not teach."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-learning-memory-6",
+   "unit": "infancy-cognitive",
+   "topic": "infant-learning-memory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as long does the memory last at 18 months as at 6 months?",
+   "stimulus": "infant-learning-memory-s2",
+   "why": {
+    "correct": "$\\frac{13}{2} = 6.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      13,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        13,
+        2
+       ]
+      },
+      "why": "That is the difference in weeks. Divide to compare."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        18,
+        6
+       ]
+      },
+      "why": "That compares the ages, not the memory."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-learning-memory-7",
+   "unit": "infancy-cognitive",
+   "topic": "infant-learning-memory",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which description of the table is best?",
+   "stimulus": "infant-learning-memory-s2",
+   "options": [
+    "Memory starts at 6 months, when babies can press a lever",
+    "Memory lasts longer with age, in a steady climb",
+    "Memory jumps in one step at the first birthday and then stays the same",
+    "Older babies learn faster, so the table is about speed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The growth is gradual. No single age switches memory on.",
+    "options": [
+     "Babies of 2 and 3 months already remember for days.",
+     "Right: each older group remembers longer.",
+     "It also grows before 12 months and after.",
+     "The table shows how long they remember, not how fast they learned."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-learning-memory-8",
+   "unit": "infancy-cognitive",
+   "topic": "infant-learning-memory",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Babies of 6 months did both tasks and remembered each for about two weeks. Why does this matter?",
+   "stimulus": "infant-learning-memory-s2",
+   "options": [
+    "It proves that lever and mobile are the same toy",
+    "It shows that 6-month-olds have finished developing their memory",
+    "It means that younger babies could have pressed the lever, if they had been asked to do it",
+    "It lets us join the two tasks into one line"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When the task has to change with age, an overlap keeps the comparison fair.",
+    "options": [
+     "They are different toys.",
+     "Older babies remember far longer.",
+     "Their hands are not ready for it, which is why two tasks were used.",
+     "Right: where the tasks overlap they agree, so ages can be compared across them."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-learning-memory-9",
+   "unit": "infancy-cognitive",
+   "topic": "infant-learning-memory",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 3-month-old learned to kick for a mobile. After four weeks she shows no memory of it. A researcher moves the mobile for her for three minutes, and the next day she kicks. What happened?",
+   "options": [
+    "A reminder brought the memory back",
+    "She learned the task anew by herself",
+    "The kick is a reflex set off by the mobile",
+    "She copied the researcher's leg"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Forgetting is often a failure to find a memory, not its loss.",
+    "options": [
+     "Right: this is reactivation. The memory was there but out of reach.",
+     "She did not get to kick during the reminder.",
+     "Then she would have kicked before the reminder as well.",
+     "The researcher moved the mobile and did not kick."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-learning-memory-10",
+   "unit": "infancy-cognitive",
+   "topic": "infant-learning-memory",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Joonas, 10 months, waves his arms when he sees his bathtub filled. What kind of memory is this?",
+   "options": [
+    "Explicit memory, since he could tell us about last night",
+    "No memory, since he is under one year",
+    "Implicit memory",
+    "Infantile amnesia"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Learned signals and habits work from the first weeks of life.",
+    "options": [
+     "He does not talk yet, and nothing shows that he recalls one night.",
+     "His arms show that he knows what is coming.",
+     "Right: it shows in what he does, without telling or recalling an event.",
+     "That is about what older people cannot recall from this age."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-learning-memory-11",
+   "unit": "infancy-cognitive",
+   "topic": "infant-learning-memory",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are likely reasons why adults recall so little from before age 3? Select all that apply.",
+   "options": [
+    "Brain areas that store events were still growing fast",
+    "Babies learn nothing in the first year",
+    "Children had few words with which to store and share events",
+    "Adults have the memories and refuse to report them"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Several causes probably act together, and researchers still weigh them.",
+    "options": [
+     "Correct: the hippocampus changes a lot in these years.",
+     "They learn from birth, as the mobile task shows.",
+     "Correct: talking about the past helps to keep it.",
+     "People who try hard still find very little."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-learning-memory-12",
+   "unit": "infancy-cognitive",
+   "topic": "infant-learning-memory",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which observation is evidence of dishabituation? Select all that apply.",
+   "options": [
+    "A baby stops turning toward a ticking clock",
+    "A baby who ignores \"ba, ba, ba\" turns when it becomes \"ga\"",
+    "A baby cries when she is hungry",
+    "A baby kicks to move a mobile"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "First the drop, then the return. You need both.",
+    "options": [
+     "This is habituation.",
+     "Correct: the response comes back for the new sound, so she hears a difference.",
+     "Crying from hunger is not a renewed response to something new.",
+     "This is learning through a result."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-learning-memory-13",
+   "unit": "infancy-cognitive",
+   "topic": "infant-learning-memory",
+   "type": "specific",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Complete the logic of a memory test with two pictures.",
+   "why": {
+    "correct": "A difference tells us something. No difference leaves several explanations open."
+   },
+   "specific": {
+    "frame": "A baby sees one face until looking drops. An hour later the same face appears next to a new one. If she looks longer at the ___ face, she has a ___ of the first one. If she looks equally long at both, we ___.",
+    "slots": {
+     "a": {
+      "label": "Longer look",
+      "options": [
+       "new",
+       "old"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Most babies in such tests turn to what they have not seen."
+      }
+     },
+     "b": {
+      "label": "Sign of",
+      "options": [
+       "memory",
+       "fear"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A longer look at the new face says nothing about fear."
+      }
+     },
+     "c": {
+      "label": "Equal looks",
+      "options": [
+       "cannot tell",
+       "know that she forgot"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She may remember and like both faces equally well."
+      }
+     }
+    },
+    "model": "A baby sees one face until looking drops. An hour later the same face appears next to a new one. If she looks longer at the new face, she has a memory of the first one. If she looks equally long at both, we cannot tell."
+   }
+  },
+  {
+   "id": "dvp-infant-learning-memory-14",
+   "unit": "infancy-cognitive",
+   "topic": "infant-learning-memory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the children who were 4 at the event could recall it at age 10?",
+   "stimulus": "infant-learning-memory-s3",
+   "why": {
+    "correct": "$\\frac{14}{24} = 58\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      14,
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        22,
+        24
+       ]
+      },
+      "why": "That is after six months. Use the last column."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-learning-memory-15",
+   "unit": "infancy-cognitive",
+   "topic": "infant-learning-memory",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the children who were 2 at the event show about infantile amnesia?",
+   "stimulus": "infant-learning-memory-s3",
+   "options": [
+    "They did not store the event in the first place",
+    "They had the memory and lost it as they grew",
+    "They remember better than those who were 4",
+    "They were too shy to answer at age 10"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Real studies find the same pattern: young children can recall events that they will not recall as teenagers.",
+    "options": [
+     "18 of 24 could tell something six months later.",
+     "Right: 18 of 24 fell to 2 of 24, so the memory was made and did not last.",
+     "They remember less at both times.",
+     "The older group was asked the same way and answered."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-learning-memory-16",
+   "unit": "infancy-cognitive",
+   "topic": "infant-learning-memory",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two of the children in the first row could still tell a detail at age 10. Which doubt should the team check?",
+   "stimulus": "infant-learning-memory-s3",
+   "options": [
+    "Whether the children are able to read by now",
+    "Whether goats are common in Norway",
+    "Whether they saw photographs or heard the story at home",
+    "Whether the festival took place, since nobody can remember it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a problem for each study of first memories.",
+    "options": [
+     "Reading is not needed to tell a memory.",
+     "That would not change what they recall.",
+     "Right: a family story can feel like a memory of one's own.",
+     "The older children and the nursery remember it well."
+    ]
+   }
+  }
+ ]
+}
