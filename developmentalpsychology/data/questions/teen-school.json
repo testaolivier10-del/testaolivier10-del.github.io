@@ -1,0 +1,610 @@
+{
+ "stimuli": {
+  "teen-school-s1": {
+   "kind": "quantitative",
+   "title": "From grade 5 to grade 7",
+   "text": "A district compares two kinds of schools. In \"K to 8\" schools students stay in one building until grade 8. Others move to a large middle school after grade 5. Interest in school is measured from 0 to 100.",
+   "invented": true,
+   "table": {
+    "caption": "Average interest in school (invented data for practice)",
+    "cols": [
+     "Kind of school",
+     "Grade 5",
+     "Grade 7"
+    ],
+    "rows": [
+     [
+      "K to 8",
+      "72",
+      "67"
+     ],
+     [
+      "Move after grade 5",
+      "72",
+      "58"
+     ]
+    ]
+   }
+  },
+  "teen-school-s2": {
+   "kind": "text",
+   "title": "Four answers to one question",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented answers for practice",
+   "passage": "<p>\"Why are you working on this project?\"</p><p>Adaeze: \"I want to find out how bees find their way home.\"</p><p>Benoît: \"I do not want to be the worst again.\"</p><p>Chiara: \"My father pays me for good marks.\"</p><p>Dmitri: \"I am not. I could do it, but what is it good for?\"</p>"
+  },
+  "teen-school-s3": {
+   "kind": "quantitative",
+   "title": "Who leaves school early?",
+   "text": "The National Center for Education Statistics reports the share of 16- to 24-year-olds in the US who are not in school and have no high school diploma or equal certificate.",
+   "source": "National Center for Education Statistics, Condition of Education, Status Dropout Rates (data for 2012 and 2022)",
+   "table": {
+    "caption": "Status dropout rate",
+    "cols": [
+     "Group",
+     "2012",
+     "2022"
+    ],
+    "rows": [
+     [
+      "All",
+      "7.0%",
+      "5.3%"
+     ],
+     [
+      "Hispanic",
+      "12.8%",
+      "7.9%"
+     ],
+     [
+      "Black",
+      "9.0%",
+      "5.7%"
+     ],
+     [
+      "White",
+      "4.7%",
+      "4.3%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-teen-school-1",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-school",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is meant by stage-environment fit?",
+   "options": [
+    "Being physically fit for school sport",
+    "Schools near the student's home",
+    "The rule that students have to adapt to the school, whatever their age may be",
+    "A match between needs of an age and a place"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Jacquelynne Eccles used it to explain why motivation often sinks in middle school.",
+    "options": [
+     "The word fit has another meaning here.",
+     "Distance is not meant.",
+     "The idea looks at both sides.",
+     "Right: it can be good or poor."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-school-2",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-school",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many points more did interest fall among those who moved?",
+   "stimulus": "teen-school-s1",
+   "why": {
+    "correct": "With a move it fell by $72 - 58 = 14$, without by $72 - 67 = 5$. So $14 - 5 = 9$ points more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        72,
+        58
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        72,
+        67
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        72,
+        58
+       ]
+      },
+      "why": "This is the fall with a move. The others lost some interest as well."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        67,
+        5
+       ]
+      },
+      "why": "Find the fall in each row, then subtract one from the other."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-school-3",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-school",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can a large middle school fit 12-year-olds badly?",
+   "stimulus": "teen-school-s1",
+   "options": [
+    "They are too small for the desks",
+    "They want say and closeness; they get control and many teachers",
+    "They learn faster than before and get bored by any teacher",
+    "Twelve-year-olds should not be taught in a group until puberty has come to its end"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Add public marks and more comparing, just when they are most self-conscious.",
+    "options": [
+     "The fit is about needs.",
+     "Right: needs grow in one direction, school goes in the other.",
+     "Nothing suggests such a rule.",
+     "No theory says so."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-school-4",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-school",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Families had chosen the kind of school themselves. What does this mean for the conclusion?",
+   "stimulus": "teen-school-s1",
+   "options": [
+    "The conclusion is certain, since both groups began at 72",
+    "The comparison has no use",
+    "Families may differ in ways that affect interest",
+    "Interest does not fall for reasons at home, because it was measured during lessons"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In larger studies the pattern has been found again, which strengthens it.",
+    "options": [
+     "The same start helps, but later influences can differ.",
+     "It is a hint worth following.",
+     "Right: a selection effect is possible.",
+     "It can well do so."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-school-5",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-school",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Whose motivation is intrinsic?",
+   "stimulus": "teen-school-s2",
+   "options": [
+    "Adaeze's",
+    "Benoît's",
+    "Chiara's",
+    "Dmitri's, since he does what he likes and is not moved by marks or money"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Intrinsic motivation goes with deeper learning and with staying at it longer.",
+    "options": [
+     "Right: the question itself draws her.",
+     "He wants to avoid looking bad.",
+     "She works for money.",
+     "He is not doing the project."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-school-6",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-school",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Use expectancy-value theory. What is missing for Dmitri?",
+   "stimulus": "teen-school-s2",
+   "options": [
+    "Expectancy",
+    "Both",
+    "Neither, because someone who has both would not say anything about the project",
+    "Value"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Telling him \"You can do it!\" will not help. Show him what it is good for, or let him choose the topic.",
+    "options": [
+     "He says, \"I could do it.\"",
+     "He is sure of his ability.",
+     "If he had both, he would probably work.",
+     "Right: he thinks that he can do it and sees no point."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-school-7",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-school",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Chiara likes drawing. Her father now wants to pay her for each picture as well. What does research warn of?",
+   "stimulus": "teen-school-s2",
+   "options": [
+    "She will draw better at once",
+    "Her own joy in it may sink",
+    "Rewards have no effect on anyone",
+    "Children should not be paid for anything, since it is against the law in most countries"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It holds for activities that are already liked and for rewards that are promised in advance. Praise that tells what was good does less harm or none.",
+    "options": [
+     "More pictures, perhaps, but not better ones.",
+     "Right: an expected reward can crowd out interest.",
+     "They do change behavior.",
+     "This is not a legal question."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-school-8",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-school",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the rate for Hispanic young people fall from 2012 to 2022?",
+   "stimulus": "teen-school-s3",
+   "why": {
+    "correct": "$\\frac{12.8 - 7.9}{12.8} = 38\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          12.8,
+          7.9
+         ]
+        }
+       ]
+      },
+      12.8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        12.8,
+        7.9
+       ]
+      },
+      "why": "These are percentage points. Divide by the starting value."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          {
+           "fn": "sub",
+           "args": [
+            12.8,
+            7.9
+           ]
+          }
+         ]
+        },
+        7.9
+       ]
+      },
+      "why": "Divide by the earlier value, 12.8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-school-9",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-school",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happened to the distance between Hispanic and White young people?",
+   "stimulus": "teen-school-s3",
+   "options": [
+    "It grew, since both rates fell",
+    "It stayed the same",
+    "It shrank from 8.1 to 3.6 points",
+    "It is impossible to be found, because the numbers of people in the groups are not given here"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Averages for such large groups hide much. Rates differ widely by region, income and how long a family has been in the country.",
+    "options": [
+     "Both fell, one much more.",
+     "Subtract the rows in each year.",
+     "Right: more than half of it is gone.",
+     "For a gap between rates the rates are enough."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-school-10",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-school",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does this rate not tell how good the high schools were in 2022?",
+   "stimulus": "teen-school-s3",
+   "options": [
+    "It includes people who left years ago, or never went to a US school",
+    "It leaves out girls",
+    "It is based on a guess",
+    "It counts students who are still in school and who may yet leave without a diploma"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask of each rate: who is in it?",
+    "options": [
+     "Right: it covers ages 16 to 24.",
+     "Girls are included.",
+     "It comes from a survey.",
+     "Those in school are not counted as dropouts."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-school-11",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-school",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Teenagers who work more than about 20 hours a week in the school year have lower marks on average. Which reading is fair?",
+   "options": [
+    "Any job harms marks",
+    "Marks do not depend on time",
+    "Long hours are the cause, because the job comes after school each day and not before it",
+    "Long hours may hurt, and weaker students may work more"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In long studies part of the link is there before the job begins. A few hours a week can teach punctuality and handling money.",
+    "options": [
+     "A few hours show little or no harm.",
+     "Time for sleep and homework plays a part.",
+     "The order within a day proves nothing.",
+     "Right: both directions are found."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-school-12",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-school",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which signs show early that a student may leave school without a diploma? Select all that apply.",
+   "options": [
+    "Missing many days",
+    "Disliking one teacher",
+    "Failing math or English in grade 9",
+    "Wanting to become a mechanic"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Leaving is rarely a sudden decision. It is the end of a long process of pulling back. So there is time to act.",
+    "options": [
+     "Correct: absence is the strongest early sign.",
+     "This is common and passes.",
+     "Correct: the first year of high school is a turning point.",
+     "A trade needs training and often a diploma. It is a plan, not a risk."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-school-13",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-school",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two teachers hand back tests. One writes the marks on the board from best to worst. The other writes on each paper what has improved. Which goals do they encourage?",
+   "options": [
+    "Both encourage mastery goals",
+    "The first performance goals, the second mastery goals",
+    "The first mastery goals, the second performance goals",
+    "Neither has any influence, since goals come from the family and are set before school"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With performance goals a hard task is a danger. With mastery goals it is a chance.",
+    "options": [
+     "A ranking says nothing about learning.",
+     "Right: one looks at others, the other at learning.",
+     "It is the other way around.",
+     "Classrooms do change goals."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-school-14",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-school",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a letter grade hurt interest more at 12 than at 7 on average?",
+   "options": [
+    "At 7 children get higher marks",
+    "At 12 children no longer understand letters",
+    "At 12 it is read as a verdict beside others",
+    "At 7 children do not care what a teacher thinks of the work that they have handed in"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A seven-year-old often thinks, \"Next time.\" A twelve-year-old may think, \"So this is what I am.\"",
+    "options": [
+     "Even with equal marks the meaning differs.",
+     "They understand them very well.",
+     "Right: comparing and feeling watched are at their height.",
+     "They care a great deal."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-school-15",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-school",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Wren, 16, has missed 21 days since September. What should the school do first, judging by research?",
+   "options": [
+    "An adult asks what lies behind it",
+    "Expel Wren for three days",
+    "Wait for the marks in June",
+    "Send a printed warning with the text of the law to the family, and then send the same again"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Programs that work give each student one adult who checks in often, helps with obstacles and does not give up.",
+    "options": [
+     "Right: reasons differ: fear, illness, work, a sick parent.",
+     "More missed days are the last thing needed.",
+     "Absence is the early sign, and June is late.",
+     "It gives no help with the reason."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-school-16",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-school",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A school puts students in three math tracks. Critics and supporters both name evidence. Which summary is fair?",
+   "options": [
+    "Tracking helps each student equally",
+    "Tracking has been shown to have no effects",
+    "The debate is settled, as most countries have dropped tracks and their marks have gone up",
+    "High tracks gain a little; low tracks often lose"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Low tracks often get less experienced teachers and slower courses. Students from poor families are placed there more often, even with the same scores.",
+    "options": [
+     "The results differ by track.",
+     "Studies find some, above all for the low tracks.",
+     "Countries differ, and so do results.",
+     "Right: much depends on the teaching in the low track."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-school-17",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "teen-school",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which steps would improve the fit between a middle school and its students? Select all that apply.",
+   "options": [
+    "Small teams of teachers who share the same 100 students",
+    "Real choices in topics and rules",
+    "More public ranking",
+    "Less time for friends"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Competence, belonging and a say: the three needs of self-determination theory, translated into a timetable.",
+    "options": [
+     "Correct: each student is known by someone.",
+     "Correct: the wish to have a say is met.",
+     "It feeds comparing at the worst moment.",
+     "Belonging is one of the needs."
+    ]
+   }
+  }
+ ]
+}
