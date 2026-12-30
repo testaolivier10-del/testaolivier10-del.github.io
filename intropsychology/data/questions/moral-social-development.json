@@ -1,0 +1,605 @@
+{
+ "stimuli": {
+  "moral-social-development-s1": {
+   "kind": "quantitative",
+   "title": "The flooded road",
+   "text": "A town’s doctor can reach a sick child only by driving around a barrier onto a road that the town has closed for repairs. Five people are asked whether she should do it, and why.",
+   "invented": true,
+   "table": {
+    "caption": "Five answers to one dilemma (invented data for practice)",
+    "cols": [
+     "Person",
+     "Answer"
+    ],
+    "rows": [
+     [
+      "Ada",
+      "\"Yes. If the child dies, everyone will blame her.\""
+     ],
+     [
+      "Bo",
+      "\"No. The road is closed. A closed road is closed.\""
+     ],
+     [
+      "Cem",
+      "\"Yes. A life weighs more than a rule about repairs, whoever the child is.\""
+     ],
+     [
+      "Dilay",
+      "\"No. She could lose her license, and then she would have no work.\""
+     ],
+     [
+      "Eiko",
+      "\"Yes. People would think badly of her if she refused to help a neighbor.\""
+     ]
+    ]
+   }
+  },
+  "moral-social-development-s2": {
+   "kind": "quantitative",
+   "title": "Do babies prefer a helper?",
+   "text": "In 2024 the ManyBabies project repeated a famous study in 37 laboratories on five continents. Babies watched a shape try to climb a hill. One character pushed it up and another pushed it down. Then the baby was offered the two characters. A second version used a box instead of the climbing shape.",
+   "source": "Lucca and colleagues, ManyBabies 4, Developmental Science, 2024",
+   "table": {
+    "caption": "1,018 babies tested, 567 in the analysis, aged 5.5 to 10.5 months",
+    "cols": [
+     "Version",
+     "Babies who reached for the helpful character"
+    ],
+    "rows": [
+     [
+      "Social: a character helps or hinders a climber",
+      "49.3%"
+     ],
+     [
+      "Nonsocial: a character pushes a box up or down",
+      "55.9%"
+     ]
+    ]
+   }
+  },
+  "moral-social-development-s3": {
+   "kind": "text",
+   "title": "One family, four decades",
+   "text": "Read the entries. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>1998.</b> \"Ravi, 6, has decided he is the one who waters the plants. He made a chart. He is furious when his sister touches the can.\"</p><p><b>2010.</b> \"Ravi, 18, has changed his plans three times this year: engineer, then teacher, then neither. He asked me who I was at his age.\"</p><p><b>2032.</b> \"Ravi, 40, trains the new people at work and coaches his daughter’s team. He says he wants to leave something behind.\"</p><p><b>2060.</b> \"Ravi, 68, goes through the old photographs. Mostly he says: it was a good life, and the hard parts belong to it.\"</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-moral-social-development-1",
+   "unit": "development",
+   "topic": "moral-social-development",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In Kohlberg’s system, what decides the level of a person’s answer to a dilemma?",
+   "options": [
+    "Whether the choice is the legal one",
+    "How quickly the person answers",
+    "The reasons given for the choice",
+    "Whether the person would really act that way"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why his dilemmas have no official right answer.",
+    "options": [
+     "A legal answer can come from any level.",
+     "Speed was not part of his scoring.",
+     "Right: two people can choose the same action for very different reasons.",
+     "He scored reasoning about a story, which is one of the criticisms of the method."
+    ]
+   }
+  },
+  {
+   "id": "ips-moral-social-development-2",
+   "unit": "development",
+   "topic": "moral-social-development",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Whose reasoning is preconventional?",
+   "stimulus": "moral-social-development-s1",
+   "options": [
+    "Bo and Dilay",
+    "Bo and Eiko, who both say no to the doctor",
+    "Ada and Dilay",
+    "Cem alone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Preconventional reasoning stays with costs and rewards to oneself.",
+    "options": [
+     "Bo appeals to the rule itself. Dilay weighs her own loss.",
+     "They appeal to a rule and to what others think, which is conventional.",
+     "Right: both weigh what happens to the doctor herself, blame or the loss of a license.",
+     "Cem appeals to a principle above the rule."
+    ]
+   }
+  },
+  {
+   "id": "ips-moral-social-development-3",
+   "unit": "development",
+   "topic": "moral-social-development",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the five people gave a conventional answer?",
+   "stimulus": "moral-social-development-s1",
+   "why": {
+    "correct": "Bo and Eiko: $2/5 = 0.40$, or 40%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      2,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3,
+        5
+       ]
+      },
+      "why": "Three people said yes, but that is the choice and not the level of the reasoning."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-moral-social-development-4",
+   "unit": "development",
+   "topic": "moral-social-development",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Three people say yes and two say no. What does the table show about the link between the choice and the level?",
+   "stimulus": "moral-social-development-s1",
+   "options": [
+    "The two who said no reasoned at the same level",
+    "There is none: a yes can come from any level",
+    "A postconventional reason leads to yes",
+    "Preconventional reasoning says no"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Scoring the reasons, not the conclusion, is what makes the method work.",
+    "options": [
+     "Bo appeals to the rule and Dilay to her own loss, which are two different levels.",
+     "Right: Ada, Cem and Eiko all said yes from three different levels.",
+     "Only one person reasoned that way here, so the table cannot show that.",
+     "Ada is preconventional and says yes."
+    ]
+   }
+  },
+  {
+   "id": "ips-moral-social-development-5",
+   "unit": "development",
+   "topic": "moral-social-development",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A reader says, \"Cem has the best answer, so the system ranks people by how good they are.\" What is the strongest reply?",
+   "stimulus": "moral-social-development-s1",
+   "options": [
+    "The levels have been shown to be wrong in their order",
+    "Answers to a dilemma are too varied to be scored",
+    "Cem’s answer sits at the lowest of the three levels in the system",
+    "The levels describe how a person argues"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Carol Gilligan argued in addition that the system favored reasoning about rights over reasoning about care and relationships. Later studies found smaller differences between women and men than she expected.",
+    "options": [
+     "Studies mostly find the order, even if the top level is rare.",
+     "Trained raters agree reasonably well.",
+     "It appeals to a principle above the rule, which is the highest level here.",
+     "Right: people often reason above the level at which they act, and reasoning predicts behavior only weakly."
+    ]
+   }
+  },
+  {
+   "id": "ips-moral-social-development-6",
+   "unit": "development",
+   "topic": "moral-social-development",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many percentage points above chance, which is 50%, was the social result?",
+   "stimulus": "moral-social-development-s2",
+   "why": {
+    "correct": "$49.3 - 50 = -0.7$ percentage points, so just below chance."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      49.3,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0.7,
+      "why": "The share is below 50%, so the answer is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-moral-social-development-7",
+   "unit": "development",
+   "topic": "moral-social-development",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a result of 49.3% count as evidence against the original claim?",
+   "stimulus": "moral-social-development-s2",
+   "options": [
+    "Half would reach for either character by chance",
+    "The study used two versions instead of one",
+    "Too few babies were tested for the result to mean anything",
+    "The babies were too young to reach"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The earlier studies with 12 or 16 babies found a strong preference. One explanation is that small samples give loud results in both directions.",
+    "options": [
+     "Right: a preference has to show up as clearly more than half.",
+     "The second version is a strength: it is a comparison.",
+     "567 babies in the analysis is a large sample for this field.",
+     "They did reach. Their choices were simply split."
+    ]
+   }
+  },
+  {
+   "id": "ips-moral-social-development-8",
+   "unit": "development",
+   "topic": "moral-social-development",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What may be concluded, and what may not?",
+   "stimulus": "moral-social-development-s2",
+   "options": [
+    "This procedure gave no preference, and other methods are still open",
+    "The first study was dishonest",
+    "Babies lack any sense of helping and hindering",
+    "Large multi-laboratory studies are not worth doing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Several findings about babies have shrunk when they were tested this way, and others have held up.",
+    "options": [
+     "Right: one procedure failed to replicate, which is not the same as showing that nothing is there.",
+     "Nothing points to that. Small samples and small differences explain a good deal.",
+     "Other methods, such as looking time, were not tested here.",
+     "This one settled a question that single laboratories had argued over for years."
+    ]
+   }
+  },
+  {
+   "id": "ips-moral-social-development-9",
+   "unit": "development",
+   "topic": "moral-social-development",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does testing in 37 laboratories add that one large laboratory could not?",
+   "stimulus": "moral-social-development-s2",
+   "options": [
+    "It shows whether the result holds in other places",
+    "It makes the babies who are tested more alike than before",
+    "It removes the need for a comparison version",
+    "It raises the chance of finding an effect"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The method is called a coordinated replication: the same plan, written in advance, run in many places.",
+    "options": [
+     "Right: one laboratory tests mostly one kind of family in one city.",
+     "It makes them more varied, which is the point.",
+     "The box version was still needed.",
+     "A larger and more varied sample is a fairer test, not a friendlier one."
+    ]
+   }
+  },
+  {
+   "id": "ips-moral-social-development-10",
+   "unit": "development",
+   "topic": "moral-social-development",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Name Erikson’s task in each entry.",
+   "stimulus": "moral-social-development-s3",
+   "why": {
+    "correct": "Erikson gave each stage a tension, not a pass or fail."
+   },
+   "specific": {
+    "frame": "In 1998 Ravi is working on ___. In 2010 he is working on ___. In 2032 he is working on ___. In 2060 he is working on ___.",
+    "slots": {
+     "a": {
+      "label": "1998",
+      "options": [
+       "industry versus inferiority",
+       "initiative versus guilt"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That task belongs to the preschool years. At 6 the question is about being capable at real work."
+      }
+     },
+     "b": {
+      "label": "2010",
+      "options": [
+       "identity versus role confusion",
+       "intimacy versus isolation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That task comes after identity, in early adulthood."
+      }
+     },
+     "c": {
+      "label": "2032",
+      "options": [
+       "generativity versus stagnation",
+       "industry versus inferiority"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That task belongs to the school years."
+      }
+     },
+     "d": {
+      "label": "2060",
+      "options": [
+       "integrity versus despair",
+       "generativity versus stagnation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That task is about producing and guiding. Here he is looking back."
+      }
+     }
+    },
+    "model": "A 6-year-old proving he is capable is industry, an 18-year-old asking who he is works on identity, a 40-year-old guiding others works on generativity, and a 68-year-old reviewing a life works on integrity."
+   }
+  },
+  {
+   "id": "ips-moral-social-development-11",
+   "unit": "development",
+   "topic": "moral-social-development",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the clearest difference between Erikson’s stages and Freud’s?",
+   "stimulus": "moral-social-development-s3",
+   "options": [
+    "Erikson described conflicts and Freud did not",
+    "Erikson’s stages are measured with brain scans",
+    "Erikson’s run through the whole life",
+    "Erikson denied that what happens in childhood matters"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Erikson trained in Freud’s circle and extended the account outward and later in life.",
+    "options": [
+     "Both are built on conflicts.",
+     "They are described from interviews and observation.",
+     "Right: Freud’s stages end in childhood and center on bodily pleasure.",
+     "He kept childhood stages and added four more after them."
+    ]
+   }
+  },
+  {
+   "id": "ips-moral-social-development-12",
+   "unit": "development",
+   "topic": "moral-social-development",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which criticism of Erikson’s scheme is best supported?",
+   "stimulus": "moral-social-development-s3",
+   "options": [
+    "He left adulthood out of his account of development",
+    "The timing fits some cohorts better than others",
+    "The stages contradict each other",
+    "His tensions are hard to recognize in real lives"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The scheme is best used as a set of questions that life poses, not as a timetable.",
+    "options": [
+     "Four of his eight stages are about adulthood.",
+     "Right: when people marry, work and have children has shifted a great deal and varies between societies.",
+     "They are sequential tasks and do not contradict each other.",
+     "People find them easy to recognize, which is part of their appeal."
+    ]
+   }
+  },
+  {
+   "id": "ips-moral-social-development-13",
+   "unit": "development",
+   "topic": "moral-social-development",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A student says that cheating on a test is wrong \"because it is unfair to everyone who studied, and that would hold in any school\". Which level is this?",
+   "options": [
+    "Conventional",
+    "The answer is unscorable without knowing whether the student cheats",
+    "Preconventional",
+    "Postconventional"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same conclusion, \"cheating is wrong\", could be given at any level.",
+    "options": [
+     "A conventional answer would appeal to the school’s rule or to what others would say.",
+     "The scoring is of the reasoning that is given.",
+     "Nothing here is about being caught or rewarded.",
+     "Right: an appeal to fairness as a principle that applies everywhere."
+    ]
+   }
+  },
+  {
+   "id": "ips-moral-social-development-14",
+   "unit": "development",
+   "topic": "moral-social-development",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person feels at once that something is wrong, then looks for reasons and finds none that satisfy them. What does this fit?",
+   "options": [
+    "A failure of moral development somewhere in childhood",
+    "Postconventional reasoning",
+    "Conventional morality",
+    "Moral intuition coming first"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This view does not say that reasoning is useless. Arguments move people, above all over time and in conversation.",
+    "options": [
+     "Having a quick reaction is usual and is not a failure.",
+     "That would mean a worked-out principle.",
+     "That would be an appeal to rules or to what others think.",
+     "Right: Jonathan Haidt argued that the feeling often leads and that reasoning follows it."
+    ]
+   }
+  },
+  {
+   "id": "ips-moral-social-development-15",
+   "unit": "development",
+   "topic": "moral-social-development",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In an invented study, 90 of 150 schoolchildren offered a reason for sharing that mentioned fairness to the other child. What percent is that?",
+   "why": {
+    "correct": "$90/150 = 0.60$, or 60%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      90,
+      150
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        60,
+        150
+       ]
+      },
+      "why": "That is the share who gave another kind of reason. Use the 90 who mentioned fairness."
+     },
+     {
+      "value": 90,
+      "why": "That is the number of children. Divide it by the 150 in the study."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-moral-social-development-16",
+   "unit": "development",
+   "topic": "moral-social-development",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of the 1,018 babies tested in the 37 laboratories, 567 went into the analysis. What percent of those tested went in?",
+   "why": {
+    "correct": "$567/1{,}018 = 0.557$, about 56%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      567,
+      1018
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 451,
+      "why": "That is the number left out. The question asks for a percent of those tested."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-moral-social-development-17",
+   "unit": "development",
+   "topic": "moral-social-development",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about moral development are supported by research? Select all that apply.",
+   "options": [
+    "Children sort out fairness in sharing long before they can explain it",
+    "What counts as a moral question differs between societies",
+    "Most adults reason at the postconventional level",
+    "How a person reasons predicts how they act only weakly"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Moral development is not one thing: feelings, reasoning and behavior develop on their own schedules.",
+    "options": [
+     "Right: toddlers protest at unequal shares well before they give reasons.",
+     "Right: purity, loyalty and authority weigh differently in different places.",
+     "Kohlberg himself found this level rare.",
+     "Right: the situation does a great deal of the work, as the chapter on social psychology will show."
+    ]
+   }
+  }
+ ]
+}
