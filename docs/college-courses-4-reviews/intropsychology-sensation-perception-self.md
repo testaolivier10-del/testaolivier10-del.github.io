@@ -1,6 +1,6 @@
 # Introductory Psychology, chapter 4 (sensation-perception): author's self report (2026-12-30)
 
-10 topics, 170 questions (17 each), 22 figures, 2 written problems (9 points each), notes of about 710 to 900 words. Content and map checks pass. Every calculated
+10 topics, 170 questions (17 each), 23 figures, 2 written problems (9 points each), notes of about 710 to 900 words. Content and map checks pass. Every calculated
 key is a recipe. All figures were drawn in code and looked at. Not seen: any built page or browser.
 
 ## Read on the web while writing
