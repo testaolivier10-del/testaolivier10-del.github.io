@@ -1,0 +1,616 @@
+{
+ "stimuli": {
+  "preschool-health-s1": {
+   "kind": "quantitative",
+   "title": "Who sleeps too little?",
+   "text": "Parents across the US told a national survey how long their child usually sleeps. \"Short\" means less than the recommended time. For ages 3 to 5 that is under 10 hours in 24, naps included.",
+   "source": "Wheaton and Claussen, CDC, MMWR, 2021",
+   "table": {
+    "caption": "Children with short sleep, United States, 2016 to 2018",
+    "cols": [
+     "Age",
+     "Short sleep",
+     "Longest sleep that counts as short"
+    ],
+    "rows": [
+     [
+      "1 to 2 years",
+      "33.3%",
+      "under 11 hours"
+     ],
+     [
+      "3 to 5 years",
+      "34.8%",
+      "under 10 hours"
+     ],
+     [
+      "6 to 12 years",
+      "37.4%",
+      "under 9 hours"
+     ],
+     [
+      "13 to 17 years",
+      "31.2%",
+      "under 8 hours"
+     ]
+    ]
+   }
+  },
+  "preschool-health-s2": {
+   "kind": "quantitative",
+   "title": "Ten tastes of kohlrabi",
+   "text": "Ninety children of 4 who refuse a new vegetable take part in an invented study. By lot, one group is offered a small piece at ten snacks, with no comment. A second is told each time to finish the piece before they may leave the table. A third meets the vegetable at the first and last snack.",
+   "invented": true,
+   "table": {
+    "caption": "Children who ate the piece by choice (invented data for practice)",
+    "cols": [
+     "Group",
+     "Children",
+     "Ate it at the first snack",
+     "Ate it at the last snack"
+    ],
+    "rows": [
+     [
+      "Offered, no pressure",
+      "30",
+      "4",
+      "19"
+     ],
+     [
+      "Made to finish",
+      "30",
+      "5",
+      "8"
+     ],
+     [
+      "Two meetings",
+      "30",
+      "4",
+      "6"
+     ]
+    ]
+   }
+  },
+  "preschool-health-s3": {
+   "kind": "text",
+   "title": "Where should the fence go?",
+   "source": "Invented meeting. The 83% is from the CDC page Drowning Facts, which cites data up to 2020",
+   "passage": "<p>A town with many garden pools has had three drownings of small children in ten years. The council discusses three plans.</p><p><b>Plan A:</b> posters that ask parents to watch their children near water.<br><b>Plan B:</b> a fence along the edge of the property, with the house as the fourth side.<br><b>Plan C:</b> a fence with a self-closing gate on all four sides of the pool.</p><p>A nurse reads from a CDC page: \"A four-sided fence that separates the pool from the house and yard cuts a child's risk of drowning by 83% compared with a three-sided fence at the property line.\"</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-preschool-health-1",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-health",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A preschool has 135 children aged 3 to 5. If they are like the country, how many of them sleep too little?",
+   "stimulus": "preschool-health-s1",
+   "why": {
+    "correct": "$135 \\times 0.348 = 47$ children, about one in three."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      135,
+      0.348
+     ]
+    },
+    "prob": false,
+    "unit": "children",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        135,
+        0.652
+       ]
+      },
+      "why": "These are the children who sleep enough. Use 34.8%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-health-2",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-health",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Emre, 4, sleeps from 8:30 p.m. to 6:00 a.m. and naps for an hour after lunch. How does this compare with the recommendation?",
+   "stimulus": "preschool-health-s1",
+   "options": [
+    "Too short, since he sleeps 9.5 hours a night",
+    "Within it, at 10.5 hours",
+    "Too long, since 4-year-olds should no longer take a nap in the daytime",
+    "It is impossible to say without knowing his weight"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Add up 24 hours before you compare.",
+    "options": [
+     "Naps count as well at this age.",
+     "Right: 9.5 hours at night plus 1 hour of nap. The range for ages 3 to 5 is 10 to 13 hours.",
+     "Many still nap at 4. By 5 most have stopped.",
+     "The recommendation goes by age."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-health-3",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-health",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the same survey, 27.5% of children with a regular bedtime slept too little, and 38.6% of the others did. What can we conclude?",
+   "stimulus": "preschool-health-s1",
+   "options": [
+    "A regular bedtime causes longer sleep, by 11.1 percentage points",
+    "Children who sleep little go to bed at the same time each day",
+    "Bedtimes have no link with sleep, because more than a quarter of the children with a regular bedtime also slept too little",
+    "The two go together, and the cause is open"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Small trials of bedtime routines do point to a real effect. This table alone cannot.",
+    "options": [
+     "The survey assigned nothing. Other differences between the families may count.",
+     "The numbers point the other way.",
+     "A link does not need to hold in each case.",
+     "Right: families with regular bedtimes may also have regular work hours, quieter homes or more money."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-health-4",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-health",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In the group without pressure, by how many percentage points did the share of eaters rise?",
+   "stimulus": "preschool-health-s2",
+   "why": {
+    "correct": "$\\frac{19}{30} = 63.3\\%$ and $\\frac{4}{30} = 13.3\\%$. The rise is 50 points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        19,
+        30
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        4,
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        19,
+        4
+       ]
+      },
+      "why": "That is the number of children. Turn both into percents of 30."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        19,
+        30
+       ]
+      },
+      "why": "That is the share at the end. Subtract the share at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-health-5",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-health",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the third group add to the study?",
+   "stimulus": "preschool-health-s2",
+   "options": [
+    "What happens without repeated offers",
+    "A group that likes vegetables",
+    "Proof that kohlrabi is healthy",
+    "A check on whether the children in the first group told the truth about what they ate"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The result of a treatment is the gain beyond what happens anyway.",
+    "options": [
+     "Right: a gain of 2 children comes with time and two meetings.",
+     "They refused it like the others.",
+     "Nothing about health was measured.",
+     "The team watched them eat. Nobody had to report."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-health-6",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-health",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which reading of the \"made to finish\" group fits best?",
+   "stimulus": "preschool-health-s2",
+   "options": [
+    "Pressure teaches children to like a food",
+    "The children were too full to eat",
+    "Pressure may cancel the gain from meeting it often",
+    "These children had disliked vegetables since they were babies, unlike the others"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Published studies find the same pattern: calm, repeated offers work better than pushing or bribing.",
+    "options": [
+     "5 ate it at first and 8 at the end, hardly more than without offers.",
+     "The snack was the same in each group.",
+     "Right: they met the food as often as the first group and gained far less.",
+     "The groups were drawn by lot, so they were alike on average."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-health-7",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-health",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "From an evolutionary point of view, why might food neophobia peak just when children walk about by themselves?",
+   "stimulus": "preschool-health-s2",
+   "options": [
+    "Walking uses so much energy that taste gets weaker",
+    "Caution protects a small explorer from poison",
+    "Children of this age want to annoy adults at mealtimes",
+    "Teeth are missing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is a plausible account. As with other ideas about the distant past, it is hard to test.",
+    "options": [
+     "Taste does not fade at this age.",
+     "Right: a child who can pick a berry gains from trusting known foods.",
+     "They reject new foods in their absence too.",
+     "Most have a full first set by 3."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-health-8",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-health",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 9:30 p.m., an hour after falling asleep, Rosalie, 4, sits up, screams and stares past her father. He cannot reach her. After ten minutes she sleeps on. In the morning she knows nothing of it. What was this?",
+   "options": [
+    "A nightmare",
+    "A tantrum",
+    "A sign of a disorder of the mind",
+    "A night terror"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Trying to wake the child rarely helps. Keeping her from hurting herself is enough.",
+    "options": [
+     "She would have woken up and could tell about it. Nightmares come mostly late in the night.",
+     "She was asleep.",
+     "These episodes are common in healthy preschoolers and fade with age.",
+     "Right: early in the night, in deep sleep, and nothing remembered."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-health-9",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-health",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that 12 of every 100,000 small children drown with fences of type B. How many would it be with type C, by the nurse's figure?",
+   "stimulus": "preschool-health-s3",
+   "why": {
+    "correct": "83% fewer means that 17% remain: $12 \\times 0.17 = 2.0$ per 100,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      0.17
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        12,
+        0.83
+       ]
+      },
+      "why": "That is how many fewer. Take it away from 12, or multiply by 17%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-health-10",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-health",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does Plan B protect small children so much less than Plan C?",
+   "stimulus": "preschool-health-s3",
+   "options": [
+    "A child can walk from the house to the pool",
+    "A fence of three sides is lower",
+    "Parents forget to close a gate in Plan C",
+    "Strangers are the main danger, and they come in from the street"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Think about where the child starts, not about where strangers come from.",
+    "options": [
+     "Right: most small children who drown in home pools were last seen in or near the house.",
+     "Nothing is said about its height.",
+     "The gate closes by itself.",
+     "The children at risk live in the house."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-health-11",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-health",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which plan is passive protection?",
+   "stimulus": "preschool-health-s3",
+   "options": [
+    "Plan A",
+    "Plans A and C together, since a fence needs someone who watches it",
+    "Plan C",
+    "No plan"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Good supervision still matters. The fence is there for the minute in which it fails.",
+    "options": [
+     "Posters depend on people who remember and act each time.",
+     "The gate closes without anyone watching.",
+     "Right: it works at the moment when an adult looks away.",
+     "One of them works without anyone doing something."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-health-12",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-health",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about toilet training and bed-wetting are right? Select all that apply.",
+   "options": [
+    "Bed-wetting at 5 is common and tends to run in families",
+    "The age at which training starts differs widely between cultures",
+    "A child who wets the bed at 4 does it out of defiance",
+    "Punishment shortens the time until a child is dry"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "If a child who has long been dry starts to wet again, a doctor should look for a cause.",
+    "options": [
+     "Correct: about 15 in 100 children of 5 wet the bed at times.",
+     "Correct: in some places families respond to a baby's signs from the first months.",
+     "It happens in deep sleep, without intention.",
+     "It adds shame and does not help."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-health-13",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-health",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Paint from before 1978 peels in the hallway of a rented house. Why are children of 2 to 3 more at risk than their parents?",
+   "options": [
+    "Their skin lets lead through easily",
+    "They put hands in their mouths and absorb more",
+    "Adults are immune to lead",
+    "Lead in paint is dangerous for people who were born after it was banned"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The harm shows years later, in attention and thinking. The home has to be repaired by people trained for it, since scraping spreads the dust.",
+    "options": [
+     "Lead gets in mostly by mouth and by breathing.",
+     "Right: dust goes from floor to hand to mouth, and a young body takes up a larger share.",
+     "Adults are harmed as well. Growing brains are harmed more.",
+     "The date of birth does not matter. The dose and the age do."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-health-14",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-health",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison of a nightmare and a night terror.",
+   "why": {
+    "correct": "The clock and the memory tell the two apart."
+   },
+   "specific": {
+    "frame": "A nightmare comes mostly in the ___ part of the night. The child wakes up and ___. A night terror comes out of ___ sleep, and the next day the child remembers nothing.",
+    "slots": {
+     "a": {
+      "label": "When",
+      "options": [
+       "later",
+       "earliest"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Dreaming sleep gets longer toward morning."
+      }
+     },
+     "b": {
+      "label": "Then",
+      "options": [
+       "wants comfort",
+       "sleeps on at once"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A child who has had a bad dream is awake and afraid."
+      }
+     },
+     "c": {
+      "label": "Sleep",
+      "options": [
+       "deep",
+       "dreaming"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In dreaming sleep the muscles are slack, so a child could not sit up and thrash."
+      }
+     }
+    },
+    "model": "A nightmare comes mostly in the later part of the night. The child wakes up and wants comfort. A night terror comes out of deep sleep, and the next day the child remembers nothing."
+   }
+  },
+  {
+   "id": "dvp-preschool-health-15",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-health",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the leading cause of death at ages 1 to 4 in the United States, according to the CDC?",
+   "options": [
+    "Infectious disease",
+    "Poisoning by medicines and cleaning products",
+    "Drowning",
+    "Cancer"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each of these deaths can be prevented, and that is why researchers avoid the word \"accident\".",
+    "options": [
+     "Vaccines, clean water and medicines have made such deaths rare in this age group.",
+     "Poisoning matters, and it causes far fewer deaths.",
+     "Right: most of these children drown in home pools.",
+     "Cancer is a leading disease here, yet drowning takes more lives."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-health-16",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-health",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented county, 24 of 60,000 children under 6 were treated for scalds from hot drinks in one year. Two years after a campaign for heavy, wide mugs it was 15 of 60,000. By what percent did the number change? Use a minus sign for a fall.",
+   "why": {
+    "correct": "$\\frac{15 - 24}{24} = -37.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      24,
+      15
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        15,
+        24
+       ]
+      },
+      "why": "That is the share that remained. The change is what is missing to 100%, with a minus sign."
+     },
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        15,
+        24
+       ]
+      },
+      "why": "You divided by the later number. Divide by the first."
+     }
+    ]
+   }
+  }
+ ]
+}
