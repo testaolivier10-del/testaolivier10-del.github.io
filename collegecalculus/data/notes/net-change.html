@@ -1,0 +1,57 @@
+<p>The fundamental theorem is about functions. But read it once more with the eyes of a scientist: if you know how fast something changes, you know by how much it has changed. Water meters, rain gauges and bank accounts all rely on this sentence.</p>
+
+<h2>The integral of a rate</h2>
+<p>Let $Q(t)$ be any quantity, and suppose that its rate of change $Q'(t)$ is continuous. Since $Q$ is an antiderivative of $Q'$, part 2 gives the <b>net change theorem</b>:</p>
+<p>$$\int_a^b Q'(t)\,dt = Q(b) - Q(a)$$</p>
+<p>"Net" means that gains and losses are balanced against each other. Often you want the amount and not just its change. Then bring the start value to the other side:</p>
+<p>$$Q(b) = Q(a) + \int_a^b Q'(t)\,dt$$</p>
+<table class="compare">
+<thead><tr><th>Rate</th><th>Its integral from $a$ to $b$</th></tr></thead>
+<tbody>
+<tr><th>velocity (m/s)</th><td>change in position (m)</td></tr>
+<tr><th>acceleration (m/s²)</th><td>change in velocity (m/s)</td></tr>
+<tr><th>flow into a tank minus flow out (L/min)</th><td>change in volume (L)</td></tr>
+<tr><th>births minus deaths (people per year)</th><td>change in population from these two causes (people)</td></tr>
+<tr><th>marginal cost (dollars per item)</th><td>extra cost for making $b$ and not $a$ items (dollars)</td></tr>
+<tr><th>linear density (g/cm)</th><td>mass of the piece from $a$ to $b$ (g)</td></tr>
+</tbody>
+</table>
+<p>The last two rows show that the variable does not have to be time. It can be a number of items or a place on a rod.</p>
+<div class="worked">
+<p><b>Worked problem: melting ice.</b> A block of ice weighs 50 kg. It loses mass at a rate of $6 + 2t$ kg per hour, with $t$ in hours. How much is left after 3 hours?</p>
+<p><b>1. Rate with sign:</b> the mass goes down, so $m'(t) = -(6 + 2t)$.</p>
+<p><b>2. Net change:</b> $\int_0^3 -(6 + 2t)\,dt = -\Big[6t + t^2\Big]_0^3 = -(18 + 9) = -27$ kg.</p>
+<p><b>3. Add the start:</b> $m(3) = 50 - 27 = 23$ kg.</p>
+</div>
+
+<h2>Displacement and distance</h2>
+<p>For motion on a line the net change of the position has its own name: <b>displacement</b>. It is the integral of the velocity:</p>
+<p>$$s(b) - s(a) = \int_a^b v(t)\,dt$$</p>
+<p>When the object moves backward, $v$ is negative, and the integral shrinks. That is right for a displacement. But if you want to know how much tire you have worn off, the way back counts too. The <b>total distance</b> is the integral of the speed:</p>
+<p>$$\text{total distance} = \int_a^b |v(t)|\,dt$$</p>
+<p>There is no antiderivative rule for absolute values, so cut the interval at each time where $v$ changes its sign. Between two such times the object moves in one direction.</p>
+<figure id="fig-keeper" data-fig="net-change-keeper"><figcaption>A goalkeeper on the goal line. Regions above the axis are steps to the right, the region below is the way back.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: the goalkeeper.</b> A goalkeeper starts on the center line and moves along the goal line with the velocity $v(t) = t^2 - 4t + 3$ m/s for 4 seconds, positive to the right. Find the displacement and the total distance.</p>
+<p><b>1. Antiderivative:</b> $s(t) = \frac{t^3}{3} - 2t^2 + 3t$, with $s(0) = 0$.</p>
+<p><b>2. Displacement:</b> $s(4) = \frac{64}{3} - 32 + 12 = \frac{4}{3}$ m, to the right.</p>
+<p><b>3. Turns:</b> $v(t) = (t - 1)(t - 3)$ changes its sign at 1 and at 3.</p>
+<p><b>4. Positions there:</b> $s(1) = \frac{1}{3} - 2 + 3 = \frac{4}{3}$ and $s(3) = 9 - 18 + 9 = 0$.</p>
+<p><b>5. Total distance:</b> $\frac{4}{3} + \frac{4}{3} + \frac{4}{3} = 4$ m.</p>
+</div>
+<p>The displacement can never be larger in size than the total distance. If your results say otherwise, look for a lost sign.</p>
+
+<h2>Two rates at once</h2>
+<p>Often something comes in while something else goes out. Work with the net rate, in minus out. The amount grows while the net rate is positive and is largest or smallest where the net rate changes its sign, or at an end of the time interval. A common mistake is to look for the time when the inflow is largest. But the tank does not care about records. It fills as long as more comes in than goes out.</p>
+<p>If the rates come from a table, replace the integral by a Riemann sum. The meaning is the same, and the units still tell you what you have found.</p>
+
+<h2>Say it in words</h2>
+<p>An answer such as "−27" is half an answer. A full sentence names the quantity, the time span, the direction and the unit: "In the first 3 hours the block loses 27 kg." Compare this with "$m'(3) = -12$", which means "3 hours in, the block is losing 12 kg per hour". An integral is about a span, a derivative about a moment.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Giving the change when the amount is asked.</b> Add the start value.</li>
+<li><b>Taking the absolute value too late.</b> $\left|\int v\right|$ is not $\int |v|$.</li>
+<li><b>Cutting where $v$ is 0 but keeps its sign.</b> It does no harm, but it is not a turn.</li>
+<li><b>Mixing time units.</b> Kilometers per hour times minutes gives nothing useful.</li>
+</ul>

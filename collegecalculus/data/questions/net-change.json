@@ -1,0 +1,708 @@
+{
+ "stimuli": {
+  "net-change-s1": {
+   "kind": "visual",
+   "title": "A robot mower beside a hedge",
+   "text": "A robot mower drives back and forth along a hedge. The picture shows its velocity $v(t)$ in meters per minute, for the first 6 minutes. Positive means away from the gate.",
+   "invented": true,
+   "figure": "net-change-mower"
+  },
+  "net-change-s2": {
+   "kind": "quantitative",
+   "title": "Bees at a hive",
+   "text": "A counter at the entrance of a hive estimates how many bees per minute leave and return.",
+   "invented": true,
+   "table": {
+    "caption": "Bees at a hive (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "0",
+     "10",
+     "20",
+     "30",
+     "40"
+    ],
+    "rows": [
+     [
+      "Leaving (per min)",
+      "30",
+      "50",
+      "60",
+      "40",
+      "20"
+     ],
+     [
+      "Returning (per min)",
+      "10",
+      "20",
+      "50",
+      "60",
+      "50"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-net-change-1",
+   "unit": "definite-integral",
+   "topic": "net-change",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the displacement of the mower from $t = 0$ to $t = 6$, in meters.",
+   "stimulus": "net-change-s1",
+   "why": {
+    "correct": "$\\Big[t^3 - 9t^2 + 15t\\Big]_0^6 = 216 - 324 + 90 = -18$. At the end the mower is 18 m closer to the gate than at the start."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        216,
+        90
+       ]
+      },
+      324
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "The sign matters. The mower ends closer to the gate."
+     },
+     {
+      "value": 46,
+      "why": "That is the total distance. Here the parts have to cancel."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-net-change-2",
+   "unit": "definite-integral",
+   "topic": "net-change",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find the total distance that the mower drives in these 6 minutes, in meters.",
+   "stimulus": "net-change-s1",
+   "why": {
+    "correct": "With $s(t) = t^3 - 9t^2 + 15t$: $s(0) = 0$, $s(1) = 7$, $s(5) = -25$ and $s(6) = -18$. The three legs are 7, 32 and 7 m long, in total 46 m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        7,
+        32
+       ]
+      },
+      7
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is the size of the displacement. Cut at 1 and at 5, where the mower turns."
+     },
+     {
+      "value": 32,
+      "why": "That is the way back alone. Add the two legs away from the gate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-net-change-3",
+   "unit": "definite-integral",
+   "topic": "net-change",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "At $t = 0$ the mower is 40 m from the gate. What is its greatest distance from the gate in these 6 minutes, in meters?",
+   "stimulus": "net-change-s1",
+   "why": {
+    "correct": "It drives away from the gate until $t = 1$ and gains 7 m, so it is 47 m away. After the turn it comes back to 15 m, and at the end it is 22 m from the gate."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      40,
+      7
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "It starts by driving away from the gate."
+     },
+     {
+      "value": 86,
+      "why": "Not all of the way leads away from the gate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-net-change-4",
+   "unit": "definite-integral",
+   "topic": "net-change",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does $\\int_1^5 v(t)\\,dt = -32$ mean?",
+   "stimulus": "net-change-s1",
+   "options": [
+    "The mower has a velocity of −32 m/min at the end",
+    "The mower drives for 32 minutes toward the gate",
+    "Between 1 and 5 minutes it moves 32 m toward the gate",
+    "After 5 minutes it is 32 m from the gate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The integral of a rate is a change.",
+    "options": [
+     "The value of $v$ at 5 is 0.",
+     "The integral of a velocity over time is a length.",
+     "Right: meters per minute times minutes gives meters, and minus means toward the gate.",
+     "The integral gives a change in position, not a position."
+    ]
+   }
+  },
+  {
+   "id": "ccl-net-change-5",
+   "unit": "definite-integral",
+   "topic": "net-change",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use a left sum with four pieces: about how many bees leave in the 40 minutes?",
+   "stimulus": "net-change-s2",
+   "why": {
+    "correct": "$10 \\cdot (30 + 50 + 60 + 40) = 1800$ bees."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            30,
+            50
+           ]
+          },
+          60
+         ]
+        },
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 180,
+      "why": "Each reading stands for 10 minutes."
+     },
+     {
+      "value": 2000,
+      "why": "A left sum with four pieces does not use the last reading."
+     },
+     {
+      "value": 1700,
+      "why": "That is the right sum."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-net-change-6",
+   "unit": "definite-integral",
+   "topic": "net-change",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how much does the number of bees in the hive change in the 40 minutes? Use a left sum again.",
+   "stimulus": "net-change-s2",
+   "why": {
+    "correct": "Returning minus leaving is −20, −30, −10 and 20 per minute. So the change is about $10 \\cdot (-40) = -400$ bees."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            -20,
+            -30
+           ]
+          },
+          -10
+         ]
+        },
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 400,
+      "why": "More bees leave than return, so the number in the hive goes down."
+     },
+     {
+      "value": 1400,
+      "why": "That is the number that return. Subtract those that leave."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-net-change-7",
+   "unit": "definite-integral",
+   "topic": "net-change",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When does the hive hold the fewest bees?",
+   "stimulus": "net-change-s2",
+   "options": [
+    "At 20 minutes, when the largest number leaves",
+    "Some time between 20 and 30 minutes",
+    "At 40 minutes, after the busy part is over",
+    "Some time between 0 and 10 minutes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A minimum of the amount is where returning overtakes leaving.",
+    "options": [
+     "At that moment more bees still leave than return, so the number keeps falling.",
+     "Right: the net rate changes there from negative to positive.",
+     "In the last part more bees return than leave.",
+     "The net rate is negative at both times, so the number falls and goes on falling."
+    ]
+   }
+  },
+  {
+   "id": "ccl-net-change-8",
+   "unit": "definite-integral",
+   "topic": "net-change",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can you <i>not</i> find from this table, even roughly?",
+   "stimulus": "net-change-s2",
+   "options": [
+    "How many bees return in 40 minutes",
+    "Whether the hive gains or loses bees overall",
+    "How many more bees leave than return in the first 20 minutes",
+    "How many bees are in the hive at 40 minutes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An integral of a rate gives a change. For the amount you need a start value too.",
+    "options": [
+     "Add up the second row, times 10.",
+     "Compare the two totals.",
+     "Use the differences at 0 and 10 minutes.",
+     "Right: rates give changes. You need to know the number at one time."
+    ]
+   }
+  },
+  {
+   "id": "ccl-net-change-9",
+   "unit": "definite-integral",
+   "topic": "net-change",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is $\\int_a^b Q'(t)\\,dt$, if $Q'$ is continuous?",
+   "options": [
+    "$Q(b) - Q(a)$",
+    "$Q(b)$",
+    "$Q'(b) - Q'(a)$",
+    "The average of $Q$ on $[a, b]$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is part 2 of the fundamental theorem, read as a sentence about change.",
+    "options": [
+     "Right: value at the end minus value at the start.",
+     "That is true only if $Q(a) = 0$.",
+     "That is the change of the rate.",
+     "An average needs a division by the length of the interval."
+    ]
+   }
+  },
+  {
+   "id": "ccl-net-change-10",
+   "unit": "definite-integral",
+   "topic": "net-change",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The marginal cost of making $q$ backpacks is $C'(q) = 0.06q^2 - 2q + 50$ dollars per backpack. How much more does it cost to make 40 instead of 20?",
+   "why": {
+    "correct": "$\\Big[0.02q^3 - q^2 + 50q\\Big]_{20}^{40} = 1680 - 760 = 920$ dollars. You do not need the fixed cost, since it does not change."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          1280,
+          -1600
+         ]
+        },
+        2000
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          160,
+          -400
+         ]
+        },
+        1000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 1680,
+      "why": "Subtract the value at 20."
+     },
+     {
+      "value": 66,
+      "why": "That is $C'(40)$, the cost of about one more backpack."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-net-change-11",
+   "unit": "definite-integral",
+   "topic": "net-change",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A charger sends the current $I(t) = 4e^{-t/2}$ amperes into a battery, with $t$ in hours. How much charge flows in from $t = 0$ to $t = 4$, in ampere-hours? Round to two decimals.",
+   "why": {
+    "correct": "$\\Big[-8e^{-t/2}\\Big]_0^4 = -8e^{-2} + 8 \\approx 6.92$ ampere-hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "exp",
+         "args": [
+          -2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.73,
+      "why": "The antiderivative of $e^{-t/2}$ is $-2e^{-t/2}$, not $-\\frac{1}{2}e^{-t/2}$."
+     },
+     {
+      "value": 3.46,
+      "why": "That is the change in the current itself."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-net-change-12",
+   "unit": "definite-integral",
+   "topic": "net-change",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "A cart moves along a rail with the velocity $v(t) = 3t^2 - 4t + 1$ m/s. How long is its total way from $t = 0$ to $t = 2$, in meters? Round to two decimals.",
+   "why": {
+    "correct": "$v(t) = (3t - 1)(t - 1)$ changes sign at $\\frac{1}{3}$ and 1. With $s(t) = t^3 - 2t^2 + t$: $s(0) = 0$, $s\\left(\\frac{1}{3}\\right) = \\frac{4}{27}$, $s(1) = 0$ and $s(2) = 2$. The total is $\\frac{4}{27} + \\frac{4}{27} + 2 \\approx 2.30$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "div",
+         "args": [
+          4,
+          27
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the displacement. The cart rolls back between $\\frac{1}{3}$ and 1 second."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-net-change-13",
+   "unit": "definite-integral",
+   "topic": "net-change",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A buoy moves up and down with the velocity $v(t) = 6\\cos 2t$. At $t = 0$ its height is 4. Find its height $h(t)$.",
+   "why": {
+    "correct": "$h(t) = 4 + \\int_0^t 6\\cos 2u\\,du = 4 + \\Big[3\\sin 2u\\Big]_0^t = 4 + 3\\sin 2t$."
+   },
+   "expr": {
+    "answer": "4+3sin(2t)",
+    "lhs": "h(t) =",
+    "vars": [
+     "t"
+    ],
+    "mistakes": [
+     {
+      "expr": "3sin(2t)",
+      "why": "That is the change since the start. Add the height at 0."
+     },
+     {
+      "expr": "4+6sin(2t)",
+      "why": "The antiderivative of $\\cos 2t$ is $\\frac{1}{2}\\sin 2t$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-net-change-14",
+   "unit": "definite-integral",
+   "topic": "net-change",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A dog has the displacement 0 and the total distance 80 m. Which story fits?",
+   "options": [
+    "It slept the whole time",
+    "It ran 80 m away in a straight line and lay down there",
+    "It fetched a stick 40 m away and came back",
+    "It ran 80 m away and 80 m back to the start"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Displacement compares the two ends. Distance counts each step.",
+    "options": [
+     "Then the total distance would be 0.",
+     "Then the displacement would have the size 80 m.",
+     "Right: 40 m out, 40 m back, and it ends where it began.",
+     "That would be a total of 160 m."
+    ]
+   }
+  },
+  {
+   "id": "ccl-net-change-15",
+   "unit": "definite-integral",
+   "topic": "net-change",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A fishing rod is 120 cm long and gets thinner toward the tip. At $x$ cm from the handle its linear density is $3 - 0.02x$ grams per centimeter. What is its mass in grams?",
+   "why": {
+    "correct": "$\\int_0^{120} (3 - 0.02x)\\,dx = \\Big[3x - 0.01x^2\\Big]_0^{120} = 360 - 144 = 216$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      360,
+      144
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 360,
+      "why": "That is a rod that stays as heavy as at the handle."
+     },
+     {
+      "value": 72,
+      "why": "The antiderivative of $0.02x$ is $0.01x^2$. You forgot to divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-net-change-16",
+   "unit": "definite-integral",
+   "topic": "net-change",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An object moves on a line with a continuous velocity $v$. Which statements are true for each such motion from $t = a$ to $t = b$, with $a \\lt b$? Select all that apply.",
+   "options": [
+    "The total distance is $\\left|\\int_a^b v(t)\\,dt\\right|$",
+    "If the displacement is 0, the object did not move",
+    "The displacement is larger than the total distance if the object turns around",
+    "The size of the displacement is at most $\\int_a^b |v(t)|\\,dt$"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Try a trip of 5 m forward and 3 m back.",
+    "options": [
+     "That is the size of the displacement. The bars have to be inside the integral.",
+     "It may have gone out and back.",
+     "It is the other way round: turning makes the displacement smaller than the way.",
+     "Right: the direct way is never longer than the real one."
+    ]
+   }
+  },
+  {
+   "id": "ccl-net-change-17",
+   "unit": "definite-integral",
+   "topic": "net-change",
+   "type": "specific",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Plan the computation of a total distance.",
+   "why": {
+    "correct": "On a calculator you can integrate the absolute value directly."
+   },
+   "specific": {
+    "frame": "First find the times at which ___ changes its sign. ___ the interval there. Compute the ___ on each piece. Finally add their ___.",
+    "slots": {
+     "a": {
+      "label": "What",
+      "options": [
+       "the velocity",
+       "the position"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The object turns where its direction changes. Which function shows the direction?"
+      }
+     },
+     "b": {
+      "label": "Do",
+      "options": [
+       "Cut",
+       "Stop"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The motion goes on after a turn, so you need the other pieces as well."
+      }
+     },
+     "c": {
+      "label": "Compute",
+      "options": [
+       "displacement",
+       "acceleration"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You need lengths. Integrate the velocity on each piece."
+      }
+     },
+     "d": {
+      "label": "Add",
+      "options": [
+       "absolute values",
+       "signed values"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "With the signs the ways out and back would cancel."
+      }
+     }
+    },
+    "model": "First find the times at which the velocity changes its sign. Cut the interval there. Compute the displacement on each piece. Finally add their absolute values."
+   }
+  }
+ ]
+}
