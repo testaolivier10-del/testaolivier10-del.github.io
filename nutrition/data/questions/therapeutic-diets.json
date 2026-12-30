@@ -1,0 +1,688 @@
+{
+ "stimuli": {
+  "therapeutic-diets-s1": {
+   "kind": "quantitative",
+   "title": "Four new patients",
+   "text": "An invented ward asks two questions at admission. Weight loss of more than 5% without trying gives 2 points. Eating less than half of the usual amount gives 1 point. With 2 points or more, a dietitian is called.",
+   "invented": true,
+   "table": {
+    "caption": "Four patients on the day of admission (invented data for practice)",
+    "cols": [
+     "Patient",
+     "Usual weight (kg)",
+     "Weight now (kg)",
+     "Eats less than half"
+    ],
+    "rows": [
+     [
+      "Mr. Abreu",
+      "75.0",
+      "69.0",
+      "no"
+     ],
+     [
+      "Ms. Boyd",
+      "58.0",
+      "57.1",
+      "yes"
+     ],
+     [
+      "Mr. Chan",
+      "112.0",
+      "101.9",
+      "yes"
+     ],
+     [
+      "Ms. Dietz",
+      "64.0",
+      "64.3",
+      "no"
+     ]
+    ]
+   }
+  },
+  "therapeutic-diets-s2": {
+   "kind": "quantitative",
+   "title": "How fast does it drip?",
+   "text": "Swallowing teams test a drink with a syringe. They let 10 mL run out for 10 seconds and read what is left. The levels come from the international IDDSI framework. The four cups are invented.",
+   "source": "International Dysphagia Diet Standardisation Initiative, IDDSI framework, definitions of July 2019",
+   "table": {
+    "caption": "Flow test for drinks",
+    "cols": [
+     "Left after 10 seconds",
+     "Level",
+     "Name"
+    ],
+    "rows": [
+     [
+      "less than 1 mL",
+      "0",
+      "thin"
+     ],
+     [
+      "1 to 4 mL",
+      "1",
+      "slightly thick"
+     ],
+     [
+      "4 to 8 mL",
+      "2",
+      "mildly thick"
+     ],
+     [
+      "more than 8 mL",
+      "3",
+      "moderately thick"
+     ]
+    ]
+   }
+  },
+  "therapeutic-diets-s3": {
+   "kind": "quantitative",
+   "title": "Does it help to look after the food?",
+   "text": "In eight Swiss hospitals, 2,088 patients who were at risk of malnutrition were placed by lot. One group had goals set by a dietitian and a plan to reach them. The other had the usual hospital food.",
+   "source": "Schuetz and others, The Lancet, 2019, as reported by the American College of Cardiology",
+   "table": {
+    "caption": "The EFFORT trial, 30 days after admission",
+    "cols": [
+     "Within 30 days",
+     "Plan by a dietitian",
+     "Usual food"
+    ],
+    "rows": [
+     [
+      "Reached the energy goal",
+      "79%",
+      "54%"
+     ],
+     [
+      "Bad outcome (death, intensive care, return to the hospital, major complication or loss of function)",
+      "23%",
+      "27%"
+     ],
+     [
+      "Died",
+      "7%",
+      "10%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-therapeutic-diets-1",
+   "unit": "clinical-nutrition",
+   "topic": "therapeutic-diets",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of his usual weight has Mr. Abreu lost?",
+   "stimulus": "therapeutic-diets-s1",
+   "why": {
+    "correct": "$\\frac{75.0 - 69.0}{75.0} \\times 100 = 8.0\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        75,
+        69
+       ]
+      },
+      75
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          75,
+          69
+         ]
+        },
+        69
+       ]
+      },
+      "why": "Divide by the usual weight, not by the weight now."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        75,
+        69
+       ]
+      },
+      "why": "That is the loss in kilograms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-therapeutic-diets-2",
+   "unit": "clinical-nutrition",
+   "topic": "therapeutic-diets",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who has the highest score?",
+   "stimulus": "therapeutic-diets-s1",
+   "options": [
+    "Mr. Abreu",
+    "Ms. Boyd",
+    "Ms. Dietz",
+    "Mr. Chan"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$\\frac{112.0 - 101.9}{112.0} \\times 100 = 9.0\\%$ gives 2 points, and eating little gives 1 more.",
+    "options": [
+     "He lost 8% and eats as usual, so 2 points.",
+     "She lost less than 2%, so she gets 1 point.",
+     "She has 0 points.",
+     "Right: he lost 9% and eats less than half, so 3 points."
+    ]
+   }
+  },
+  {
+   "id": "ntr-therapeutic-diets-3",
+   "unit": "clinical-nutrition",
+   "topic": "therapeutic-diets",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A colleague wants to skip Mr. Chan: \"At 102 kg he is well fed.\" What is the best reply?",
+   "stimulus": "therapeutic-diets-s1",
+   "options": [
+    "He needs to lose weight anyway, so the illness is doing part of the work for him",
+    "His weight now is a scale error",
+    "The change counts, and he may be losing muscle",
+    "Two questions are too few for a man of his size"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A screen looks at change and at eating. Neither can be seen from the door.",
+    "options": [
+     "Weight lost in illness is partly muscle.",
+     "Nothing in the table points to that.",
+     "Right: a large body can be short of protein and vitamins.",
+     "They work for any size."
+    ]
+   }
+  },
+  {
+   "id": "ntr-therapeutic-diets-4",
+   "unit": "clinical-nutrition",
+   "topic": "therapeutic-diets",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Ms. Boyd scores 1 point. What fits best?",
+   "stimulus": "therapeutic-diets-s1",
+   "options": [
+    "Call the dietitian for a full assessment today, since any point means malnutrition",
+    "Ask again after some days in the hospital",
+    "Close the matter for this stay",
+    "Start a feeding tube"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A screen is a filter. It is repeated, because illness changes how people eat.",
+    "options": [
+     "The ward's line is 2 points.",
+     "Right: a low score today can rise within a week.",
+     "She already eats less than half.",
+     "One point on a screen is no reason for that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-therapeutic-diets-5",
+   "unit": "clinical-nutrition",
+   "topic": "therapeutic-diets",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a cup of thickened tea, 5.5 mL are left after 10 seconds. Which level is it?",
+   "stimulus": "therapeutic-diets-s2",
+   "options": [
+    "Level 1, slightly thick",
+    "Level 2, mildly thick",
+    "Level 3, moderately thick",
+    "Level 0, thin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "More left in the syringe means a slower, thicker drink.",
+    "options": [
+     "At level 1, no more than 4 mL are left.",
+     "Right: 5.5 lies between 4 and 8 mL.",
+     "At level 3, more than 8 mL are left.",
+     "A thin drink runs out almost fully."
+    ]
+   }
+  },
+  {
+   "id": "ntr-therapeutic-diets-6",
+   "unit": "clinical-nutrition",
+   "topic": "therapeutic-diets",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In another cup, 3.0 mL are left. How many milliliters ran out per second on average?",
+   "stimulus": "therapeutic-diets-s2",
+   "why": {
+    "correct": "$\\frac{10 - 3.0}{10} = 0.70$ mL per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        10,
+        3
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "mL/s",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        10
+       ]
+      },
+      "why": "3.0 mL is what stayed in the syringe. First find what ran out."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-therapeutic-diets-7",
+   "unit": "clinical-nutrition",
+   "topic": "therapeutic-diets",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mr. Eng is to have level 2 drinks. An aide adds ice cubes to his cup, and an hour later 0.8 mL is left in the test. What went wrong?",
+   "stimulus": "therapeutic-diets-s2",
+   "options": [
+    "Melted ice made the drink thin",
+    "The cold made the drink too thick to leave the syringe",
+    "The test was read after too short a time, so that the level looks far lower than it is",
+    "The thickener has turned into sugar"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ice, melting ice cream and gelatin turn thin in the cup or the mouth. That is why they are left out for some patients.",
+    "options": [
+     "Right: it is now level 0, which is not what he was given.",
+     "Then more would be left, not less.",
+     "A shorter time leaves more in the syringe.",
+     "Starch thickeners can thin with saliva, but melted ice explains this at once."
+    ]
+   }
+  },
+  {
+   "id": "ntr-therapeutic-diets-8",
+   "unit": "clinical-nutrition",
+   "topic": "therapeutic-diets",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points was a bad outcome less common with a plan?",
+   "stimulus": "therapeutic-diets-s3",
+   "why": {
+    "correct": "$27 - 23 = 4$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      27,
+      23
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          27,
+          23
+         ]
+        },
+        27
+       ]
+      },
+      "why": "That is the relative difference. The question asks for the gap in points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-therapeutic-diets-9",
+   "unit": "clinical-nutrition",
+   "topic": "therapeutic-diets",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many patients had to get a plan for one of them to be spared a bad outcome?",
+   "stimulus": "therapeutic-diets-s3",
+   "why": {
+    "correct": "4 in 100 were spared, and $\\frac{100}{4} = 25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        27,
+        23
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        27,
+        23
+       ]
+      },
+      "why": "That is how many in 100 were spared. Divide 100 by it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-therapeutic-diets-10",
+   "unit": "clinical-nutrition",
+   "topic": "therapeutic-diets",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does this trial <b>not</b> show?",
+   "stimulus": "therapeutic-diets-s3",
+   "options": [
+    "That lot decided who got a plan",
+    "That more patients reached their energy goal with a plan, compared with those on the usual food",
+    "That fewer patients died in the group with a plan",
+    "Which part of the plan did the work"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Patients and staff also knew who had a plan, and that can shape some outcomes. Death is hard to bias.",
+    "options": [
+     "The text says so.",
+     "79% against 54% shows it.",
+     "7% against 10% shows it.",
+     "Right: snacks, richer food, drinks and advice came as a package."
+    ]
+   }
+  },
+  {
+   "id": "ntr-therapeutic-diets-11",
+   "unit": "clinical-nutrition",
+   "topic": "therapeutic-diets",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the usual group, 54% reached their goal without a plan. How does that affect the result?",
+   "stimulus": "therapeutic-diets-s3",
+   "options": [
+    "It means that the trial compared eating with fasting",
+    "It makes the two groups the same, so a difference could not have been found",
+    "It makes the difference between the groups smaller",
+    "It shows that a plan harms appetite"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The trial compared a plan with ordinary care.",
+    "options": [
+     "Both groups had hospital food.",
+     "79% and 54% still differ.",
+     "Right: the groups were less far apart than \"food against no food\".",
+     "More people reached the goal with a plan."
+    ]
+   }
+  },
+  {
+   "id": "ntr-therapeutic-diets-12",
+   "unit": "clinical-nutrition",
+   "topic": "therapeutic-diets",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps of the nutrition care process in order.",
+   "why": {
+    "correct": "Assess, name, act, check. If it did not work, the circle starts again."
+   },
+   "specific": {
+    "frame": "The dietitian first makes [a]. Next comes [b]. Then the team acts. At the end it [c].",
+    "slots": {
+     "a": {
+      "label": "step 1",
+      "options": [
+       "an assessment",
+       "a meal plan",
+       "a discharge letter"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A plan needs to know the problem first.",
+       "2": "That comes at the very end of a stay."
+      }
+     },
+     "b": {
+      "label": "step 2",
+      "options": [
+       "a named problem with its cause",
+       "a second screening",
+       "a new blood group test"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Screening came before the process started.",
+       "2": "That has no part in it."
+      }
+     },
+     "c": {
+      "label": "step 4",
+      "options": [
+       "checks whether the plan worked",
+       "closes the file",
+       "changes the usual weight"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Without a check nobody knows if it helped.",
+       "2": "The usual weight is history."
+      }
+     }
+    },
+    "model": "First an assessment. Next a named problem with its cause. Then action. At the end the team checks whether the plan worked."
+   }
+  },
+  {
+   "id": "ntr-therapeutic-diets-13",
+   "unit": "clinical-nutrition",
+   "topic": "therapeutic-diets",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these belong on a clear liquid diet? Select all that apply.",
+   "options": [
+    "Broth without bits",
+    "Apple juice",
+    "Skim milk",
+    "Tomato soup"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Clear means see-through at body temperature. Color does not matter.",
+    "options": [
+     "Right: you can see through it.",
+     "Right: it is clear.",
+     "Not right: it is liquid, but you cannot see through it. It belongs to full liquids.",
+     "Not right: you cannot see through it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-therapeutic-diets-14",
+   "unit": "clinical-nutrition",
+   "topic": "therapeutic-diets",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A patient has been on clear liquids for five days while tests are delayed. What is the main nutrition problem?",
+   "options": [
+    "Too much fiber",
+    "Too much fat",
+    "Far too little protein and energy",
+    "Too little water, since the diet limits fluid to a few sips in a day"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A clear liquid diet is meant for a day or so. When it goes on, someone has to speak up.",
+    "options": [
+     "Clear liquids have almost none.",
+     "They have almost none.",
+     "Right: broth and juice hold little of either.",
+     "It is made of fluid."
+    ]
+   }
+  },
+  {
+   "id": "ntr-therapeutic-diets-15",
+   "unit": "clinical-nutrition",
+   "topic": "therapeutic-diets",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sign during a meal suggests that drink may be going the wrong way? Select all that apply.",
+   "options": [
+    "A wet, gurgling voice after a sip",
+    "Asking for more salt",
+    "Eating slowly and talking",
+    "Warm hands"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Coughing, a wet voice and repeated chest infections are signs. Some people do not cough at all, so a trained check is needed.",
+    "options": [
+     "Right: liquid may be sitting near the voice box.",
+     "Not right: that concerns taste.",
+     "Not right: this is usual at a meal.",
+     "Not right: they say nothing about swallowing."
+    ]
+   }
+  },
+  {
+   "id": "ntr-therapeutic-diets-16",
+   "unit": "clinical-nutrition",
+   "topic": "therapeutic-diets",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On X-ray films, thickened drinks enter the airway less often than thin ones. Why do experts still argue about them?",
+   "options": [
+    "They are full of sugar, so diabetes is a risk for each patient who gets them",
+    "People drink less of them, and fewer lung infections are not proven",
+    "They have been banned in the US",
+    "They make swallowing faster"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What counts is the outcome for the person: infections, thirst, dehydration and the pleasure of a drink.",
+    "options": [
+     "Thickeners are starch or gum.",
+     "Right: a better film is not the same as better health.",
+     "They are in daily use.",
+     "They slow the flow."
+    ]
+   }
+  },
+  {
+   "id": "ntr-therapeutic-diets-17",
+   "unit": "clinical-nutrition",
+   "topic": "therapeutic-diets",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mrs. Falk had a stroke and coughs when she drinks. Who usually tests her swallowing and suggests the texture?",
+   "options": [
+    "A speech-language pathologist",
+    "The pharmacist",
+    "The kitchen staff",
+    "Her family, who know best what she likes and how fast she usually eats"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The nurse sees the cough first and calls. The dietitian then makes sure that the changed food still feeds her.",
+    "options": [
+     "Right: this profession is trained in the throat as well as in speech.",
+     "A pharmacist checks which pills may be crushed.",
+     "They prepare the texture that is ordered.",
+     "Their knowledge helps, but it is no test."
+    ]
+   }
+  }
+ ]
+}
