@@ -1,0 +1,72 @@
+{
+ "topic": "integration-by-parts",
+ "hook": "Some integrals will not open from the front, however hard you push. Integration by parts lets you walk around the house. You swap your integral for another one, and if you choose well, the back door is unlocked.",
+ "prereq": [
+  {
+   "q": "What is the derivative of $xe^{x}$?",
+   "options": [
+    "$e^x + xe^x$",
+    "$e^x$",
+    "$xe^x$"
+   ],
+   "correct": 0,
+   "why": "First times the derivative of the second, plus second times the derivative of the first.",
+   "review": "product-rule"
+  },
+  {
+   "q": "Which integral does the substitution $w = x^2$ solve?",
+   "options": [
+    "$\\int x\\cos(x^2)\\,dx$",
+    "$\\int x\\cos x\\,dx$",
+    "$\\int x^2\\cos x\\,dx$"
+   ],
+   "correct": 0,
+   "why": "The derivative of the inner function has to be a factor.",
+   "review": "u-substitution"
+  }
+ ],
+ "figure": {
+  "figure": "integration-by-parts-areas",
+  "caption": "The big rectangle is made of three pieces. If you know the rectangles and the region under the curve, you know the region to the left of it too. That is integration by parts as a picture."
+ },
+ "chain": [
+  {
+   "cause": "Split the integrand into $u$ and $dv$",
+   "effect": "each factor has a job"
+  },
+  {
+   "cause": "Differentiate $u$, integrate $dv$",
+   "effect": "you have $du$ and $v$"
+  },
+  {
+   "cause": "Write $uv - \\int v\\,du$",
+   "effect": "the old integral is traded for a new one"
+  },
+  {
+   "cause": "The new integral is simpler",
+   "effect": "finish it with your table or a substitution"
+  }
+ ],
+ "ideas": [
+  "$\\int u\\,dv = uv - \\int v\\,du$. It is the product rule, integrated.",
+  "Choose $u$ so that it gets simpler when you differentiate: logarithms and inverse functions first, then powers of $x$.",
+  "You must be able to integrate $dv$.",
+  "A single logarithm counts as a product: take $dv = dx$.",
+  "With limits, evaluate $uv$ at both ends."
+ ],
+ "misconception": {
+  "wrong": "$\\int x\\cos x\\,dx = \\frac{x^2}{2}\\sin x + C$.",
+  "right": "You may not integrate the two factors one by one. Differentiate the right side and you get two terms, and neither is $x\\cos x$. By parts the answer is $x\\sin x + \\cos x + C$."
+ },
+ "check": [
+  "ccl-integration-by-parts-9",
+  "ccl-integration-by-parts-1",
+  "ccl-integration-by-parts-2",
+  "ccl-integration-by-parts-5",
+  "ccl-integration-by-parts-6",
+  "ccl-integration-by-parts-10",
+  "ccl-integration-by-parts-12",
+  "ccl-integration-by-parts-16"
+ ],
+ "summary": "Integration by parts is the product rule read backward. Split the integrand into u and dv, find du and v, and write uv minus the integral of v du. Pick as u the factor that gets simpler when you differentiate it, and make sure that you can integrate dv. With limits, the product uv is evaluated at both ends."
+}

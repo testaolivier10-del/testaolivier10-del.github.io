@@ -1,0 +1,67 @@
+<p>Try to find $\int x\cos x\,dx$ with a substitution. Nothing fits: there is no inner function whose derivative stands next to it. The integrand is a plain product of two unlike factors. For products like this there is a second great method. It comes from the product rule, just as substitution comes from the chain rule.</p>
+
+<h2>The product rule in reverse</h2>
+<p>For two functions with continuous derivatives, $(uv)' = u'v + uv'$. Integrate both sides, and the left side is just $uv$ again. Move one of the two integrals over, and you have <b>integration by parts</b>:</p>
+<p>$$\int u\,dv = uv - \int v\,du$$</p>
+<p>Here $dv$ is short for $v'(x)\,dx$ and $du$ for $u'(x)\,dx$. In prime notation the same line reads $\int u(x)v'(x)\,dx = u(x)v(x) - \int v(x)u'(x)\,dx$. Notice what the formula does and what it does not do. It does not finish the job. It hands you another integral and hopes that you like that one better.</p>
+<div class="worked">
+<p><b>Worked problem: x times a cosine.</b> Find $\int x\cos x\,dx$.</p>
+<p><b>1. Split:</b> $u = x$ and $dv = \cos x\,dx$.</p>
+<p><b>2. Prepare:</b> $du = dx$ and $v = \sin x$.</p>
+<p><b>3. Formula:</b> $x\sin x - \int \sin x\,dx$.</p>
+<p><b>4. Finish:</b> $x\sin x + \cos x + C$.</p>
+<p><b>5. Check:</b> the derivative is $\sin x + x\cos x - \sin x = x\cos x$.</p>
+</div>
+<p>In step 2 you do not need a constant for $v$. If you add one, it cancels by itself. Write a single $C$ at the very end.</p>
+
+<h2>Which factor is u?</h2>
+<p>Everything hangs on the <b>choice of u and dv</b>. Had you started with $u = \cos x$ and $dv = x\,dx$ above, the new integral would have been $\int \frac{x^2}{2}\sin x\,dx$. That is correct and useless, because the power has gone up. Two questions lead to a good split:</p>
+<ol>
+<li>Which factor gets simpler when I differentiate it? That is $u$.</li>
+<li>Can I integrate the rest? The rest is $dv$, and it includes the $dx$.</li>
+</ol>
+<table class="compare">
+<thead><tr><th>Integrand</th><th>Take $u$ =</th><th>Reason</th></tr></thead>
+<tbody>
+<tr><th>power of $x$ times $e^{kx}$, $\sin kx$ or $\cos kx$</th><td>the power</td><td>its exponent goes down by one</td></tr>
+<tr><th>power of $x$ times $\ln x$</th><td>$\ln x$</td><td>its derivative $\frac{1}{x}$ is a power</td></tr>
+<tr><th>power of $x$ times $\arctan x$ or $\arcsin x$</th><td>the inverse function</td><td>its derivative has no inverse function in it</td></tr>
+<tr><th>$\ln x$, $\arctan x$ or $\arcsin x$ alone</th><td>the function itself</td><td>$dv = dx$ is easy to integrate</td></tr>
+</tbody>
+</table>
+<p>Many classes use the word <b>LIATE</b> as a reminder: logarithm, inverse trig, algebraic (powers), trig, exponential. The kind that comes first in the list becomes $u$. This is a rule of thumb and not a theorem. It fails now and then, for example when $dv$ has to include a power of $x$ so that you can integrate it.</p>
+
+<h2>A logarithm on its own</h2>
+<p>$\int \ln x\,dx$ does not look like a product. But you can always write a factor 1, and then $dv = dx$. This little trick opens the integrals of all the inverse functions.</p>
+<div class="worked">
+<p><b>Worked problem: an arctangent with limits.</b> Find $\int_0^1 x\arctan x\,dx$.</p>
+<p><b>1. Split:</b> $u = \arctan x$ and $dv = x\,dx$, so $du = \frac{1}{1 + x^2}\,dx$ and $v = \frac{x^2}{2}$.</p>
+<p><b>2. Formula:</b> $\Big[\frac{x^2}{2}\arctan x\Big]_0^1 - \frac{1}{2}\int_0^1 \frac{x^2}{1 + x^2}\,dx$.</p>
+<p><b>3. Boundary term:</b> $\frac{1}{2} \cdot \frac{\pi}{4} - 0 = \frac{\pi}{8}$.</p>
+<p><b>4. New integral:</b> $\frac{x^2}{1 + x^2} = 1 - \frac{1}{1 + x^2}$, so it is $\Big[x - \arctan x\Big]_0^1 = 1 - \frac{\pi}{4}$.</p>
+<p><b>5. Together:</b> $\frac{\pi}{8} - \frac{1}{2}\left(1 - \frac{\pi}{4}\right) = \frac{\pi}{4} - \frac{1}{2} \approx 0.285$.</p>
+</div>
+
+<h2>With limits</h2>
+<p>As you saw, <b>integration by parts with limits</b> keeps the same limits in both places:</p>
+<p>$$\int_a^b u\,dv = \Big[uv\Big]_a^b - \int_a^b v\,du$$</p>
+<p>The number $\Big[uv\Big]_a^b$ is called the <b>boundary term</b>. Nothing is converted, because the variable is still $x$. That is different from a substitution. There is also a picture for this formula.</p>
+<figure id="fig-areas" data-fig="integration-by-parts-areas"><figcaption>The rectangle with the corner (5, 6) has the area 30. The small rectangle has 2 and the region under the curve 17. So 11 is left for the region beside the curve.</figcaption></figure>
+<p>Read the region under the curve as $\int y\,dx$ and the region beside it as $\int x\,dy$. Together with the small rectangle they fill the large one. If you know one of the two regions, you know the other. Parts trade a sum of vertical strips for a sum of horizontal strips.</p>
+<p>The formula even works when a function is known only from a few facts. In the picture, no formula for $f$ is given. The end points and one area are enough to find $\int_1^5 xf'(x)\,dx$.</p>
+
+<h2>Parts or substitution?</h2>
+<p>Look for a substitution first, since it is shorter. $\int xe^{x^2}\,dx$ needs no parts, because $x\,dx$ belongs to the derivative of $x^2$. $\int xe^{x}\,dx$ does. And sometimes you need both: a substitution cleans up the integrand, and then parts finish it. The integral of $e^{\sqrt{x}}$ is of this kind. With $w = \sqrt{x}$, and so $dx = 2w\,dw$, it becomes $2\int we^w\,dw$.</p>
+
+<h2>A model: ants at a crumb</h2>
+<figure id="fig-ants" data-fig="integration-by-parts-ants"><figcaption>Few ants come at first, then many, then fewer again. The shaded area is the number that arrive in the first 4 minutes.</figcaption></figure>
+<p>Rates that start at zero, rise, and fade away are often modeled by $t$ times a falling exponential. To get from the rate to the total you integrate, and that takes parts with $u$ equal to the factor $t$. You will do this in the questions.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Integrating factor by factor.</b> The integral of a product is not the product of the integrals.</li>
+<li><b>Losing a minus sign.</b> Put the whole second integral in brackets, with its constants.</li>
+<li><b>Evaluating $uv$ only at the top limit.</b> At the lower limit it is often 0, but not when an $e^0$ or a cosine is involved.</li>
+<li><b>Swapping the roles halfway.</b> If you use the formula again, keep the same kind of function as $u$. Otherwise you undo your own work.</li>
+<li><b>Skipping the check.</b> Differentiating the answer takes ten seconds and finds nearly all of these slips.</li>
+</ul>
