@@ -1,0 +1,644 @@
+{
+ "stimuli": {
+  "crime-types-s1": {
+   "kind": "quantitative",
+   "title": "What the police heard about",
+   "text": "The FBI estimates how many crimes of certain kinds were reported to the police for every 100,000 people. These are the figures for 2022.",
+   "source": "FBI figures as published by Pew Research Center, April 2024",
+   "table": {
+    "caption": "Reported crimes, United States, 2022",
+    "cols": [
+     "Crime",
+     "Per 100,000 people"
+    ],
+    "rows": [
+     [
+      "Theft from a person, shop, yard or car (larceny)",
+      "1,401.9"
+     ],
+     [
+      "Motor vehicle theft",
+      "282.7"
+     ],
+     [
+      "Burglary",
+      "269.8"
+     ],
+     [
+      "Aggravated assault",
+      "268.2"
+     ],
+     [
+      "Robbery",
+      "66.1"
+     ],
+     [
+      "Rape",
+      "40.0"
+     ],
+     [
+      "Murder",
+      "6.3"
+     ]
+    ]
+   }
+  },
+  "crime-types-s2": {
+   "kind": "text",
+   "title": "Five cases on one desk",
+   "text": "Read the cases. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<b>A.</b> A finance director moves \\$300,000 of the firm's money into her own account.<br><b>B.</b> A paint maker knows that waste from its plant is poisoning a river. The board votes to hide the test results, since a filter would cost too much.<br><b>C.</b> A group with a chief, a treasurer and collectors has for years made shop owners pay for ‘protection'.<br><b>D.</b> Someone paints threats on a mosque and tells friends that ‘they' should leave.<br><b>E.</b> Ten men play poker for high stakes in a back room. The state has not licensed the game."
+  },
+  "crime-types-s3": {
+   "kind": "quantitative",
+   "title": "One year in Port Hollis",
+   "text": "The city adds up what residents and firms lost to four kinds of crime in one year.",
+   "invented": true,
+   "table": {
+    "caption": "Losses and arrests (invented data for practice)",
+    "cols": [
+     "Crime",
+     "Cases",
+     "Total loss",
+     "Cases with an arrest"
+    ],
+    "rows": [
+     [
+      "Shoplifting",
+      "2400",
+      "\\$240,000",
+      "960"
+     ],
+     [
+      "Burglary",
+      "500",
+      "\\$1,000,000",
+      "75"
+     ],
+     [
+      "Online fraud against residents",
+      "900",
+      "\\$2,700,000",
+      "9"
+     ],
+     [
+      "False accounts at one building firm",
+      "1",
+      "\\$6,000,000",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-crime-types-1",
+   "unit": "deviance-crime",
+   "topic": "crime-types",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What separates robbery from burglary?",
+   "options": [
+    "Robbery happens at night, burglary by day",
+    "Robbery involves money, burglary involves goods",
+    "Robbery is a misdemeanor and burglary a felony",
+    "Robbery uses force or threat against a person"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Burglary is entering a building unlawfully to commit a crime, usually theft. In a robbery someone faces the robber.",
+    "options": [
+     "The hour has no part in either definition.",
+     "Either one can be about money or goods.",
+     "Both are usually felonies in the United States.",
+     "Right: that is why it counts as violent, even if little is taken."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-types-2",
+   "unit": "deviance-crime",
+   "topic": "crime-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Add the three property crimes. How many were reported per 100,000 people?",
+   "stimulus": "crime-types-s1",
+   "why": {
+    "correct": "$1401.9 + 282.7 + 269.8 = 1954.4$ per 100,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        1401.9,
+        282.7
+       ]
+      },
+      269.8
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            1401.9,
+            282.7
+           ]
+          },
+          269.8
+         ]
+        },
+        66.1
+       ]
+      },
+      "why": "Robbery is a violent crime, because it uses force or threat against a person."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-types-3",
+   "unit": "deviance-crime",
+   "topic": "crime-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The four violent crimes add up to 380.6. Property crimes were how many times as common?",
+   "stimulus": "crime-types-s1",
+   "why": {
+    "correct": "$\\frac{1954.4}{380.6} = 5.1$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1954.4,
+      380.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        380.6,
+        1954.4
+       ]
+      },
+      "why": "That is upside down. Divide property crime by violent crime."
+     },
+     {
+      "value": 1573.8,
+      "why": "That is the difference. The question asks how many times as common."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-types-4",
+   "unit": "deviance-crime",
+   "topic": "crime-types",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which crime is missing from this table altogether, not just undercounted?",
+   "stimulus": "crime-types-s1",
+   "options": [
+    "A bank that charges customers hidden, illegal fees",
+    "A stolen bicycle that nobody told the police about",
+    "A burglary in an empty holiday home",
+    "A murder that is not solved"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What is on the list shapes what we picture when we hear \"the crime rate\".",
+    "options": [
+     "Right: fraud by firms is not on this list at all.",
+     "That is missing from the count, but bike theft belongs to a row in the table.",
+     "It has a row, once somebody reports it.",
+     "The table counts reported crimes, solved or not."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-types-5",
+   "unit": "deviance-crime",
+   "topic": "crime-types",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the difference between cases A and B?",
+   "stimulus": "crime-types-s2",
+   "options": [
+    "A is a crime, B is a matter of taste",
+    "A is violent crime, B is property crime",
+    "A involves money, B does not",
+    "A harms the firm, B is done for the firm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask who gains: a person, or the organization?",
+    "options": [
+     "Hiding poison is against the law in most countries.",
+     "The director used no force, and in B people's health is at stake.",
+     "The board wanted to save the cost of a filter.",
+     "Right: both are white-collar crime. Only B is corporate crime."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-types-6",
+   "unit": "deviance-crime",
+   "topic": "crime-types",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What turns case D into more than ordinary damage to a building?",
+   "stimulus": "crime-types-s2",
+   "options": [
+    "The paint was hard to remove",
+    "The person told friends about it",
+    "The target was chosen for the group it stands for",
+    "The building is used by many people at a time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many laws add to the penalty for this reason. Some critics worry about punishing a motive, and supporters answer that the harm reaches a whole community.",
+    "options": [
+     "Cost is not what makes a hate crime.",
+     "That may serve as evidence. The motive is what counts.",
+     "Right: the message goes to all members of the faith.",
+     "So is a bus station. The reason for the choice matters."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-types-7",
+   "unit": "deviance-crime",
+   "topic": "crime-types",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Case E is often called victimless. Which reply takes the other side most directly?",
+   "stimulus": "crime-types-s2",
+   "options": [
+    "The players agreed to the game of their own free will",
+    "Families of players may lose their homes",
+    "The state earns money from licensed games",
+    "The room was in the back of a building"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The debate over drugs, gambling and sex work turns on this question: who counts as harmed, and does the law help them?",
+    "options": [
+     "That is the argument for calling it victimless.",
+     "Right: people outside the room can be hurt, even if all players agree.",
+     "That says why the state cares. It does not name a victim.",
+     "Where they played does not matter."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-types-8",
+   "unit": "deviance-crime",
+   "topic": "crime-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the average loss in dollars in a case of online fraud?",
+   "stimulus": "crime-types-s3",
+   "why": {
+    "correct": "$\\frac{2700000}{900} = 3000$ dollars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2700000,
+      900
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        900,
+        2700000
+       ]
+      },
+      "why": "That is upside down. Divide the dollars by the number of cases."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-types-9",
+   "unit": "deviance-crime",
+   "topic": "crime-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In percent, how likely was an arrest in a shoplifting case?",
+   "stimulus": "crime-types-s3",
+   "why": {
+    "correct": "$\\frac{960}{2400} = 40\\%$, against 1% for online fraud."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      960,
+      2400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        960,
+        1044
+       ]
+      },
+      "why": "That is the share of all arrests that were for shoplifting. Divide by the 2,400 shoplifting cases."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-types-10",
+   "unit": "deviance-crime",
+   "topic": "crime-types",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table show about the relation between loss and arrest?",
+   "stimulus": "crime-types-s3",
+   "options": [
+    "Arrests rise with the money that is lost in a case",
+    "Losses are about the same for each kind of crime",
+    "The largest losses led to the fewest arrests",
+    "Police in the city make no arrests for theft"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The city's jail fills with shoplifters. That says little about where the money went.",
+    "options": [
+     "It runs the other way in this table.",
+     "They run from \\$240,000 to \\$6,000,000.",
+     "Right: 60% of the money was lost in one case without an arrest, and most arrests were for the smallest losses.",
+     "They made 960 for shoplifting."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-types-11",
+   "unit": "deviance-crime",
+   "topic": "crime-types",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which reason for the pattern does not depend on bad will by the police?",
+   "stimulus": "crime-types-s3",
+   "options": [
+    "Shoplifters are richer than directors",
+    "Fraud is hard to see and to trace",
+    "Fraud does no harm to the residents",
+    "Officers prefer to protect the directors of firms"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Edwin Sutherland, who coined \"white-collar crime\" in 1939, saw both reasons at work: hidden acts and respect for rank.",
+    "options": [
+     "The opposite is far more likely.",
+     "Right: a store guard sees the shoplifter, while a false account may stay hidden for years.",
+     "They lost \\$2,700,000 to it.",
+     "That would be bad will. It may play a part, but the question asks for another reason."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-types-12",
+   "unit": "deviance-crime",
+   "topic": "crime-types",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are usually counted as white-collar crime? Select all that apply.",
+   "options": [
+    "A clerk at a city office takes bribes for building permits",
+    "A doctor bills an insurer for visits that did not take place",
+    "A man in a suit robs a jewelry shop",
+    "A nurse is hit by a patient"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The name is about the setting of the act, not about clothes.",
+    "options": [
+     "Right: it is done through a position of trust at work.",
+     "Right: it is fraud in the course of a job.",
+     "Not right: the collar does not matter. He used force, and not his job.",
+     "Not right: this is violence against a worker."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-types-13",
+   "unit": "deviance-crime",
+   "topic": "crime-types",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2015 it came out that Volkswagen had built software into about 11 million diesel cars that cut their exhaust during tests and not on the road. What kind of crime is this?",
+   "options": [
+    "Organized crime",
+    "Victimless crime",
+    "Cybercrime, since software was involved",
+    "Corporate crime"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In 2017 the company agreed to pay 4.3 billion dollars in penalties in the United States.",
+    "options": [
+     "The firm is a lawful business that broke the law. It does not exist for crime.",
+     "Buyers were misled and everyone breathes the air.",
+     "The software sat in cars. The crime lay in cheating regulators and buyers.",
+     "Right: a company broke the law for the company's gain."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-types-14",
+   "unit": "deviance-crime",
+   "topic": "crime-types",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which feature marks organized crime off from a gang of friends who once robbed a store? Select all that apply.",
+   "options": [
+    "Lasting ranks and duties, as in a business",
+    "The use of a car to get away",
+    "The young age of the members",
+    "The fact that more than one person took part"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "It sells what is forbidden or scarce, and it often pays officials to look away.",
+    "options": [
+     "Right: it goes on when members leave.",
+     "Not right: any robber may have one.",
+     "Not right: age is no part of the definition.",
+     "Not right: two friends are not yet an organization."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-types-15",
+   "unit": "deviance-crime",
+   "topic": "crime-types",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"New FTC figures: Americans reported losing \\$12.5 billion to fraud in 2024.\" What should a careful reader add?",
+   "options": [
+    "The true loss is likely to be zero",
+    "The true loss is likely to be higher",
+    "The figure covers fraud by large firms as well",
+    "The figure shows how many people were cheated"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The word \"reported\" does a good deal of work in crime news. The next topic is about it.",
+    "options": [
+     "Reports of loss do not appear from nowhere, even if some are mistaken.",
+     "Right: many people are ashamed or do not know where to report.",
+     "It is based on reports by consumers. Much business crime is not in it.",
+     "It is a sum of money. A few large losses can weigh a lot."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-types-16",
+   "unit": "deviance-crime",
+   "topic": "crime-types",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The same stolen phone, worth \\$700, is a felony in one state and a misdemeanor in the next. What does this show?",
+   "options": [
+    "The weight of a crime is set by lawmakers",
+    "One of the two states has made a mistake",
+    "The phone is worth more in the first state",
+    "Theft is a violent crime in the first state"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Counts of felonies can rise or fall when the line moves, with no change in what people do.",
+    "options": [
+     "Right: the act and the phone are the same on both sides of the border.",
+     "Each state may draw its own line.",
+     "The value is the same. The cutoff differs.",
+     "No force was used in either one."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-types-17",
+   "unit": "deviance-crime",
+   "topic": "crime-types",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Sort the cases.",
+   "why": {
+    "correct": "One case can fit two types. Selling data by computer is cybercrime too."
+   },
+   "specific": {
+    "frame": "A stolen parked car is a ___ crime. A bank clerk who sells customers' data commits a ___ crime. Threats sent to a family because of their religion are a ___ crime.",
+    "slots": {
+     "a": {
+      "label": "Parked car",
+      "options": [
+       "property",
+       "violent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No one was in the car to be threatened."
+      }
+     },
+     "b": {
+      "label": "Bank clerk",
+      "options": [
+       "white-collar",
+       "victimless"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The customers are the victims."
+      }
+     },
+     "c": {
+      "label": "Threats",
+      "options": [
+       "hate",
+       "property"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is aimed at people, because of their group."
+      }
+     }
+    },
+    "model": "A stolen parked car is a property crime. A bank clerk who sells customers' data commits a white-collar crime. Threats sent to a family because of their religion are a hate crime."
+   }
+  }
+ ]
+}
