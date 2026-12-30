@@ -16,3 +16,6 @@ Doubts for a person, one line each.
 - Developmental Psychology 7 and 8: no fact was confirmed on the web (searches gave titles, no text). Real data tables to check first are listed in the two self reports.
 - Developmental Psychology 8.5: two attachment disorders are described in our own words, and a hotline is named. A clinician should read these lines once.
 - Nutrition chapter 5: real figures (VITAL, Mensink and Katan 1990, Mensink 2016, Cochrane 2020, USDA and NIH food values) were written from general knowledge, since search showed titles only. The list to check before launch is in `college-courses-4-reviews/nutrition-lipids-self.md`.
+- Developmental Psychology 6.7: the US vaccine schedule changed in 2026 and was in court. Check the paragraph and the table on the day of launch.
+- Developmental Psychology chapters 5 and 6: no statistic could be read in a source (search gave titles only). The two self reports list each one to check.
+- Developmental Psychology 6.6: sharing a bed with a baby. The page gives the US advice (never) and the UK advice (avoid the dangerous situations). Please read the wording once.
