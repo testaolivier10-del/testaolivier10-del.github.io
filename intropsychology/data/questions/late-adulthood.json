@@ -1,0 +1,630 @@
+{
+ "stimuli": {
+  "late-adulthood-s1": {
+   "kind": "quantitative",
+   "title": "Who has Alzheimer’s dementia?",
+   "text": "Figures for the United States, published by the Alzheimer’s Association in 2025. About 7.2 million Americans aged 65 and over are estimated to have Alzheimer’s dementia.",
+   "source": "Alzheimer’s Association, 2025",
+   "table": {
+    "caption": "2025 Alzheimer’s Disease Facts and Figures",
+    "cols": [
+     "Age group",
+     "Share with Alzheimer’s dementia"
+    ],
+    "rows": [
+     [
+      "65 to 74",
+      "5.0%"
+     ],
+     [
+      "75 to 84",
+      "13.2%"
+     ],
+     [
+      "85 and over",
+      "33.4%"
+     ]
+    ]
+   }
+  },
+  "late-adulthood-s2": {
+   "kind": "quantitative",
+   "title": "Twenty years after a training course",
+   "text": "In 1998 and 1999, 2,802 adults aged 65 and over joined a trial of three kinds of mental training: memory, reasoning and speed. Some groups also received up to four booster sessions, 11 and 35 months later. Researchers followed 2,021 of them for about 20 years using health records.",
+   "source": "ACTIVE trial 20-year follow-up, reported by the National Institutes of Health and Johns Hopkins, February 2026",
+   "table": {
+    "caption": "ACTIVE trial, follow-up reported in 2026",
+    "cols": [
+     "Group",
+     "People",
+     "Later diagnosed with dementia"
+    ],
+    "rows": [
+     [
+      "Speed training with boosters",
+      "264",
+      "105"
+     ],
+     [
+      "Control group",
+      "491",
+      "239"
+     ]
+    ]
+   }
+  },
+  "late-adulthood-s3": {
+   "kind": "quantitative",
+   "title": "Three paths after a loss",
+   "text": "A review of 54 studies of people who had been through a death or another potentially traumatic event sorted them into patterns of distress over the following years.",
+   "source": "Galatzer-Levy, Huang and Bonanno, review, 2018",
+   "table": {
+    "caption": "Pooled estimates across 54 studies",
+    "cols": [
+     "Pattern",
+     "Share of people"
+    ],
+    "rows": [
+     [
+      "Low distress throughout",
+      "65.7%"
+     ],
+     [
+      "Recovery: high distress that eases over months",
+      "20.8%"
+     ],
+     [
+      "Chronic: high distress that lasts",
+      "10.6%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-late-adulthood-1",
+   "unit": "development",
+   "topic": "late-adulthood",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What distinguishes delirium from dementia?",
+   "options": [
+    "Delirium needs an existing dementia to occur",
+    "Delirium shows itself in memory alone",
+    "Delirium comes on suddenly and often lifts",
+    "Dementia comes on over a few hours or days"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Mistaking one for the other costs treatment that would have worked.",
+    "options": [
+     "It occurs in people with no dementia, although having dementia raises the risk.",
+     "It affects attention and awareness as much as memory.",
+     "Right: infection, medicines and dehydration are common causes, and treating them helps.",
+     "Dementia develops over months and years."
+    ]
+   }
+  },
+  {
+   "id": "ips-late-adulthood-2",
+   "unit": "development",
+   "topic": "late-adulthood",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times higher is the share at 85 and over than at 65 to 74?",
+   "stimulus": "late-adulthood-s1",
+   "why": {
+    "correct": "$33.4/5.0 = 6.7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      33.4,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 28.4,
+      "why": "That is the difference in percentage points. The question asks how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-late-adulthood-3",
+   "unit": "development",
+   "topic": "late-adulthood",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a town with 1,200 residents aged 75 to 84, about how many would be expected to have Alzheimer’s dementia?",
+   "stimulus": "late-adulthood-s1",
+   "why": {
+    "correct": "$0.132 \\times 1{,}200 = 158$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1200,
+        0.132
+       ]
+      },
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 132,
+      "why": "That is the rate written as a number. Multiply the share by 1,200."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-late-adulthood-4",
+   "unit": "development",
+   "topic": "late-adulthood",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row for 85 and over show, and what does it not show?",
+   "stimulus": "late-adulthood-s1",
+   "options": [
+    "Dementia is a normal part of aging",
+    "A third are affected, so two thirds are not",
+    "Everyone who lives long enough ends up with the disease",
+    "The disease begins at 85"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Alzheimer’s disease accounts for an estimated 60% to 80% of dementia cases; other causes include damage to blood vessels in the brain.",
+    "options": [
+     "It is a disease process, not the usual course of aging.",
+     "Right: the risk rises steeply with age and still reaches a minority at the oldest ages.",
+     "The table cannot show that, and two thirds of the oldest group do not have it.",
+     "It begins years before any diagnosis."
+    ]
+   }
+  },
+  {
+   "id": "ips-late-adulthood-5",
+   "unit": "development",
+   "topic": "late-adulthood",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "These shares come from studies that diagnose people living in one region. Why might the true figures be higher?",
+   "stimulus": "late-adulthood-s1",
+   "options": [
+    "Mild cases often go undiagnosed",
+    "Studies of this kind end up counting some people twice",
+    "Older people tend to refuse testing",
+    "The association has no access to any health data"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Undercounting is a known problem, and estimates differ between methods.",
+    "options": [
+     "Right: families may put early changes down to age or stress.",
+     "Careful studies do not.",
+     "Many take part willingly.",
+     "It draws on large population studies."
+    ]
+   }
+  },
+  {
+   "id": "ips-late-adulthood-6",
+   "unit": "development",
+   "topic": "late-adulthood",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the speed training group with boosters was later diagnosed with dementia?",
+   "stimulus": "late-adulthood-s2",
+   "why": {
+    "correct": "$105/264 = 0.398$, about 40%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      105,
+      264
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 105,
+      "why": "That is the number of people. Divide it by the 264 in the group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-late-adulthood-7",
+   "unit": "development",
+   "topic": "late-adulthood",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points was that lower than in the control group?",
+   "stimulus": "late-adulthood-s2",
+   "why": {
+    "correct": "The control group had $239/491 = 48.7\\%$ and the training group $39.8\\%$, a difference of about 9 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        239,
+        491
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        105,
+        264
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 134,
+      "why": "That is the difference in the number of people, and the groups are of different sizes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-late-adulthood-8",
+   "unit": "development",
+   "topic": "late-adulthood",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Memory training and reasoning training showed no such difference. What does that do to the result?",
+   "stimulus": "late-adulthood-s2",
+   "options": [
+    "It proves that speed is what matters for the brain",
+    "It shows that the trial itself was badly designed",
+    "It calls for caution",
+    "It makes the speed result stronger"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The researchers themselves called for more work on why the other kinds of training did not show it.",
+    "options": [
+     "One result in one trial cannot carry that.",
+     "The design was sound. Reading several comparisons needs care.",
+     "Right: when many comparisons are made, one of them can stand out by chance alone.",
+     "A result that stands alone among several needs more support, not less."
+    ]
+   }
+  },
+  {
+   "id": "ips-late-adulthood-9",
+   "unit": "development",
+   "topic": "late-adulthood",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which claim is supported by this trial?",
+   "stimulus": "late-adulthood-s2",
+   "options": [
+    "Speed training may be worth testing further",
+    "Anyone who does the training will avoid dementia",
+    "Brain training apps prevent dementia",
+    "Dementia is caused by too little mental activity in earlier life"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The diagnoses came from insurance records rather than from clinical assessment, which is one more reason for care.",
+    "options": [
+     "Right: a difference was found in one group, with boosters, and it needs replication.",
+     "40% of that group were still diagnosed.",
+     "This was a specific laboratory task, not the apps sold to the public.",
+     "The trial does not address the cause of the disease."
+    ]
+   }
+  },
+  {
+   "id": "ips-late-adulthood-10",
+   "unit": "development",
+   "topic": "late-adulthood",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What share of people followed either the low distress or the recovery pattern?",
+   "stimulus": "late-adulthood-s3",
+   "why": {
+    "correct": "$65.7 + 20.8 = 86.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      65.7,
+      20.8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 65.7,
+      "why": "That is the first row alone. Add the recovery group to it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-late-adulthood-11",
+   "unit": "development",
+   "topic": "late-adulthood",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best reading of the first row?",
+   "stimulus": "late-adulthood-s3",
+   "options": [
+    "Grief work is harmful",
+    "Most people feel nothing after a loss",
+    "Most carry grief without lasting high distress",
+    "About two thirds recover within a week"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This finding surprised many clinicians, who mostly saw the people who struggled.",
+    "options": [
+     "The review does not test any treatment.",
+     "Low measured distress over time is not the absence of grief.",
+     "Right: a low-distress course does not mean being unaffected, or loving the person less.",
+     "The pattern is about years, not days."
+    ]
+   }
+  },
+  {
+   "id": "ips-late-adulthood-12",
+   "unit": "development",
+   "topic": "late-adulthood",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does a chronic share of about 10% matter for practice?",
+   "stimulus": "late-adulthood-s3",
+   "options": [
+    "It shows that therapy helps nobody",
+    "It marks a minority likely to need help",
+    "It means that about 10% of people grieved in the wrong way",
+    "It shows that losses are rare"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Prolonged grief that stays disabling after many months is now recognized as a condition that can be treated.",
+    "options": [
+     "The review is not about therapy.",
+     "Right: knowing the usual course makes it easier to see who has left it.",
+     "There is no wrong way to grieve. The pattern describes lasting high distress.",
+     "Losses are common; this is about what follows them."
+    ]
+   }
+  },
+  {
+   "id": "ips-late-adulthood-13",
+   "unit": "development",
+   "topic": "late-adulthood",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do these patterns bear on Kübler-Ross’s five stages?",
+   "stimulus": "late-adulthood-s3",
+   "options": [
+    "They show that denial comes first",
+    "They show that acceptance is out of reach for most people",
+    "They speak against one fixed sequence",
+    "They confirm the five stages"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Kübler-Ross described what she heard from dying patients. Her stages were later applied to grief, which she had not studied, and treated as a schedule, which she did not intend.",
+    "options": [
+     "Denial is not measured here.",
+     "Many describe reaching it, by many routes.",
+     "Right: three different courses were found, and within each, feelings come in waves.",
+     "No stage order appears in the table."
+    ]
+   }
+  },
+  {
+   "id": "ips-late-adulthood-14",
+   "unit": "development",
+   "topic": "late-adulthood",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 78-year-old says that she now sees three close friends often and has let a wide circle of acquaintances go. Which account fits?",
+   "options": [
+    "Socioemotional selectivity theory",
+    "Delirium",
+    "Cognitive reserve",
+    "The empty nest, after the last child leaves home"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Carstensen found the same shift in younger people who were told to imagine a short horizon, which argues against age itself being the cause.",
+    "options": [
+     "Right: as time left feels shorter, meaningful contacts are chosen.",
+     "That is a sudden confusion with a physical cause.",
+     "That is about coping with brain changes.",
+     "That is about parents, not about friendships."
+    ]
+   }
+  },
+  {
+   "id": "ips-late-adulthood-15",
+   "unit": "development",
+   "topic": "late-adulthood",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two people have similar changes in the brain at autopsy, but one had shown clear symptoms for years and the other had not. Which idea does this illustrate?",
+   "options": [
+    "Cognitive reserve",
+    "Life expectancy",
+    "The social clock",
+    "Hospice care for a person near the end of life"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Reserve is not protection against the disease. It postpones the point at which it shows.",
+    "options": [
+     "Right: education, work and an active life let some cope longer.",
+     "That is an average number of years.",
+     "That is about expected ages for life events.",
+     "That is care aimed at comfort, not an explanation of symptoms."
+    ]
+   }
+  },
+  {
+   "id": "ips-late-adulthood-16",
+   "unit": "development",
+   "topic": "late-adulthood",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the aim of hospice care?",
+   "options": [
+    "Curing the illness with gentler medicines than a hospital uses",
+    "Comfort and quality of life, not cure",
+    "Speeding up death",
+    "Keeping the patient in hospital"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Families who use hospice care report better control of pain and more time at home.",
+    "options": [
+     "Treatment aimed at cure has usually stopped by then.",
+     "Right: it is offered when a person is expected to die within months.",
+     "It neither speeds up nor delays death.",
+     "Much of it is given at home."
+    ]
+   }
+  },
+  {
+   "id": "ips-late-adulthood-17",
+   "unit": "development",
+   "topic": "late-adulthood",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 12 million family members and friends in the United States provided roughly 19.2 billion hours of unpaid care in 2024. On average, how many hours a year is that for each carer?",
+   "why": {
+    "correct": "$19{,}200{,}000{,}000 / 12{,}000{,}000 = 1{,}600$ hours a year, about 31 a week."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        19200000000,
+        12000000
+       ]
+      },
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "hours",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 1920,
+      "why": "Check the division: 19.2 billion divided by 12 million."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-late-adulthood-18",
+   "unit": "development",
+   "topic": "late-adulthood",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about memory in later life are supported? Select all that apply.",
+   "options": [
+    "Forgetting a name and remembering it an hour later is an early sign of dementia",
+    "Recognizing something is easier than recalling it unaided",
+    "Taking longer on a timed task is a common change, and not by itself a sign of disease",
+    "Getting lost on a familiar route is a reason to see a doctor"
+   ],
+   "correct": [
+    1,
+    2,
+    3
+   ],
+   "why": {
+    "correct": "The useful question is whether the changes interfere with daily life.",
+    "options": [
+     "Most people of every age do this.",
+     "Right: the gap widens with age.",
+     "Right: speed falls gradually from early adulthood.",
+     "Right: this goes beyond the usual changes."
+    ]
+   }
+  }
+ ]
+}
