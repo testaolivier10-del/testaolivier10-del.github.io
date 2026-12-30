@@ -1,0 +1,587 @@
+{
+ "stimuli": {
+  "object-permanence-s1": {
+   "kind": "quantitative",
+   "title": "A key under two cloths",
+   "text": "A researcher hides a bunch of keys under a red cloth three times, and each baby finds it there. Then, in full view, she hides it under a blue cloth and waits before the baby may reach.",
+   "invented": true,
+   "table": {
+    "caption": "Babies who search under the correct (blue) cloth (invented data for practice)",
+    "cols": [
+     "Age",
+     "Reach at once",
+     "Wait 3 seconds",
+     "Wait 8 seconds"
+    ],
+    "rows": [
+     [
+      "8 months",
+      "22 of 30",
+      "9 of 30",
+      "4 of 30"
+     ],
+     [
+      "10 months",
+      "27 of 30",
+      "21 of 30",
+      "10 of 30"
+     ],
+     [
+      "12 months",
+      "29 of 30",
+      "28 of 30",
+      "23 of 30"
+     ]
+    ]
+   }
+  },
+  "object-permanence-s2": {
+   "kind": "quantitative",
+   "title": "The train and the box",
+   "text": "Babies of 5 months watch a toy train run behind a screen and come out on the other side until they lose interest. Then the screen is lifted to show a box beside the track, or a box <i>on</i> the track. The screen comes down again, and the train rolls through in both cases.",
+   "invented": true,
+   "table": {
+    "caption": "Looking time after the screen comes down (invented data for practice)",
+    "cols": [
+     "What the baby saw",
+     "Average looking time (seconds)"
+    ],
+    "rows": [
+     [
+      "Box beside the track (possible)",
+      "18"
+     ],
+     [
+      "Box on the track (impossible)",
+      "27"
+     ]
+    ]
+   }
+  },
+  "object-permanence-s3": {
+   "kind": "quantitative",
+   "title": "One puppet, two puppets",
+   "text": "A stage shows one puppet. A screen rises, and a hand adds a second puppet behind it. The screen drops and shows either two puppets or just one. Babies are 5 months old. The setup follows a famous design by Karen Wynn (1992). The numbers are invented.",
+   "invented": true,
+   "table": {
+    "caption": "Looking times in two studies (invented data for practice)",
+    "cols": [
+     "Outcome",
+     "Group of 24 babies: average look (s)",
+     "Repeat study with 60 babies: average look (s)"
+    ],
+    "rows": [
+     [
+      "Two puppets (correct)",
+      "9.0",
+      "10.1"
+     ],
+     [
+      "One puppet (wrong)",
+      "13.5",
+      "11.3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-object-permanence-1",
+   "unit": "infancy-cognitive",
+   "topic": "object-permanence",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a baby with object permanence understand?",
+   "options": [
+    "A hidden thing still exists",
+    "A thing keeps its amount when it changes shape",
+    "Things that fall will break if they are dropped from high up",
+    "Each thing has a name"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Piaget looked for it by hiding toys and watching whether babies search.",
+    "options": [
+     "Right: out of sight is no longer out of the world.",
+     "That is a much later achievement of childhood.",
+     "That is a fact about fragile things, learned one by one.",
+     "That is about language."
+    ]
+   }
+  },
+  {
+   "id": "dvp-object-permanence-2",
+   "unit": "infancy-cognitive",
+   "topic": "object-permanence",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "With a wait of 3 seconds, what percent of the 8-month-olds search under the correct cloth?",
+   "stimulus": "object-permanence-s1",
+   "why": {
+    "correct": "$\\frac{9}{30} = 30\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      9,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        21,
+        30
+       ]
+      },
+      "why": "That is the share who are wrong, or the count for 10 months. Use 9 of 30."
+     },
+     {
+      "value": 9,
+      "why": "That is a number of babies. Divide it by 30."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-object-permanence-3",
+   "unit": "infancy-cognitive",
+   "topic": "object-permanence",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is it called when a baby searches under the red cloth after seeing the keys go under the blue one?",
+   "stimulus": "object-permanence-s1",
+   "options": [
+    "A tertiary circular reaction",
+    "Deferred imitation of the researcher's hand",
+    "The A-not-B error",
+    "Extinction"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The baby goes back to the place that worked before.",
+    "options": [
+     "That is varying an act on purpose to see what follows.",
+     "The baby is searching, not copying.",
+     "Right: A is the old place and B is the new one.",
+     "That is the fading of an act that is no longer rewarded."
+    ]
+   }
+  },
+  {
+   "id": "dvp-object-permanence-4",
+   "unit": "infancy-cognitive",
+   "topic": "object-permanence",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the columns show about the 8-month-olds?",
+   "stimulus": "object-permanence-s1",
+   "options": [
+    "They are unable to reach for a cloth",
+    "Their success falls as the wait grows",
+    "They prefer red to blue, whatever the wait, so color explains it",
+    "They have no idea that the keys still exist"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A few seconds change the result, so memory matters.",
+    "options": [
+     "22 of 30 reach to the correct place when there is no wait.",
+     "Right: 22, then 9, then 4 of 30.",
+     "A color preference would show at once, without a wait.",
+     "Without a wait most of them search correctly."
+    ]
+   }
+  },
+  {
+   "id": "dvp-object-permanence-5",
+   "unit": "infancy-cognitive",
+   "topic": "object-permanence",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Piaget said that babies make this error because they do not grasp that the thing exists apart from their own action. Which finding in the table is hardest for him to explain?",
+   "stimulus": "object-permanence-s1",
+   "options": [
+    "Older babies do better than younger ones",
+    "The 12-month-olds are nearly perfect without a wait",
+    "Some babies are wrong even though they watched closely",
+    "The same babies are right with no wait and wrong after 8 seconds"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Adele Diamond found that the wait which babies can handle grows by about two seconds a month.",
+    "options": [
+     "His theory expects this.",
+     "This fits his ages.",
+     "This is the error that he described.",
+     "Right: the understanding does not change within seconds, but memory and self-control do."
+    ]
+   }
+  },
+  {
+   "id": "dvp-object-permanence-6",
+   "unit": "infancy-cognitive",
+   "topic": "object-permanence",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as long did the babies look at the impossible event?",
+   "stimulus": "object-permanence-s2",
+   "why": {
+    "correct": "$\\frac{27}{18} = 1.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      27,
+      18
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        27,
+        18
+       ]
+      },
+      "why": "That is the difference in seconds. Divide to compare."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-object-permanence-7",
+   "unit": "infancy-cognitive",
+   "topic": "object-permanence",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the longer look suggest?",
+   "stimulus": "object-permanence-s2",
+   "options": [
+    "They expected the hidden box to stop the train",
+    "They like trains better than boxes, and the first event had fewer trains",
+    "They know the word \"box\"",
+    "They wanted to reach for the train"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Surprise needs an expectation. This is the violation-of-expectation method.",
+    "options": [
+     "Right: that takes some idea that the box is still there behind the screen.",
+     "The same train ran in both events.",
+     "No words were used or needed.",
+     "Wanting it would raise looking in both events."
+    ]
+   }
+  },
+  {
+   "id": "dvp-object-permanence-8",
+   "unit": "infancy-cognitive",
+   "topic": "object-permanence",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A critic says that the babies may only have looked longer because a box on the track is a newer or busier sight. What would answer the critic best?",
+   "stimulus": "object-permanence-s2",
+   "options": [
+    "Test twice as many babies with the same two events",
+    "Ask the parents what their babies were thinking during the test",
+    "Show both box positions with no train, and compare looking",
+    "Use a longer train"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A control condition takes out one rival explanation at a time.",
+    "options": [
+     "More babies make the same doubt more precise.",
+     "Parents cannot see that either.",
+     "Right: if the sight of the box alone does not hold them longer, novelty is not the reason.",
+     "That changes the scene without testing the critic's point."
+    ]
+   }
+  },
+  {
+   "id": "dvp-object-permanence-9",
+   "unit": "infancy-cognitive",
+   "topic": "object-permanence",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "At about what age do most babies start to search for a toy that was fully hidden in front of them, in Piaget's tests?",
+   "options": [
+    "At birth",
+    "About 8 months",
+    "About 3 years, when language is well established",
+    "About 4 months"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "CDC lists \"looks for objects when dropped out of sight\" at 9 months (list of 2022). It means that most children do this by then.",
+    "options": [
+     "Newborns do not search for hidden things.",
+     "Right: this begins in the substage of joined actions.",
+     "Children search successfully long before that.",
+     "At this age they may look, but they rarely lift a cover to get a hidden toy."
+    ]
+   }
+  },
+  {
+   "id": "dvp-object-permanence-10",
+   "unit": "infancy-cognitive",
+   "topic": "object-permanence",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can a baby understand that a toy is under a cloth and still fail Piaget's test? Select all that apply.",
+   "options": [
+    "Lifting a cloth and then grasping needs two joined acts",
+    "The baby has to keep the place in memory while waiting",
+    "Babies see nothing at a distance of 30 cm",
+    "Cloths are frightening to most babies under one year"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "What a child understands and what a task lets the child show are two things.",
+    "options": [
+     "Correct: the hands may lag behind the mind.",
+     "Correct: memory for a few seconds is part of the task.",
+     "Babies see well at this distance.",
+     "There is no evidence for this, and babies play with cloths."
+    ]
+   }
+  },
+  {
+   "id": "dvp-object-permanence-11",
+   "unit": "infancy-cognitive",
+   "topic": "object-permanence",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement belongs to the core knowledge view? Select all that apply.",
+   "options": [
+    "Babies start with no expectations and learn each one from rewards",
+    "Babies are born with the full knowledge of an adult",
+    "Language is needed before a baby can expect anything",
+    "Babies begin with a few simple expectations, such as that solid things do not pass through each other"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "The debate is about how much is there at the start and how much is learned in the first months.",
+    "options": [
+     "That is close to the behaviorist view.",
+     "The view claims a few simple starting points, and much learning after them.",
+     "The evidence comes from babies who do not speak.",
+     "Correct: Elizabeth Spelke and others argue for such starting points."
+    ]
+   }
+  },
+  {
+   "id": "dvp-object-permanence-12",
+   "unit": "infancy-cognitive",
+   "topic": "object-permanence",
+   "type": "specific",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Complete the comparison of the two tests.",
+   "why": {
+    "correct": "The easier the response, the earlier the first signs."
+   },
+   "specific": {
+    "frame": "Piaget asked babies to ___. Baillargeon measured how long they ___. The second test finds signs of understanding at ___ ages.",
+    "slots": {
+     "a": {
+      "label": "Piaget",
+      "options": [
+       "search with the hands",
+       "point at a picture"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He hid real toys and watched for a search."
+      }
+     },
+     "b": {
+      "label": "Baillargeon",
+      "options": [
+       "look",
+       "cry"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Looking time was the measure, not crying."
+      }
+     },
+     "c": {
+      "label": "Ages",
+      "options": [
+       "younger",
+       "older"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Looking is easier than reaching, so signs show up sooner."
+      }
+     }
+    },
+    "model": "Piaget asked babies to search with the hands. Baillargeon measured how long they look. The second test finds signs of understanding at younger ages."
+   }
+  },
+  {
+   "id": "dvp-object-permanence-13",
+   "unit": "infancy-cognitive",
+   "topic": "object-permanence",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Saoirse, 4 months, drops her ring over the edge of the crib and goes on looking at her hands. Her brother, 13 months, throws a ball behind the sofa and crawls after it. Which pair of descriptions fits Piaget best?",
+   "options": [
+    "She has object permanence, and he does not yet",
+    "Both have object permanence, since both have lost a toy",
+    "She makes the A-not-B error, and he imitates",
+    "She does not search yet, and he follows a hidden thing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Does not search\" is what we see. Whether she has some idea of the ring is what later researchers ask.",
+    "options": [
+     "It is the other way round.",
+     "Losing a toy shows nothing. The search shows it.",
+     "No toy was hidden at a second place, and he copies no one.",
+     "Right: his search shows that the ball still exists for him."
+    ]
+   }
+  },
+  {
+   "id": "dvp-object-permanence-14",
+   "unit": "infancy-cognitive",
+   "topic": "object-permanence",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the repeat study, how much longer (in seconds) did the babies look at the wrong outcome?",
+   "stimulus": "object-permanence-s3",
+   "why": {
+    "correct": "$11.3 - 10.1 = 1.2$ seconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      11.3,
+      10.1
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        13.5,
+        9.0
+       ]
+      },
+      "why": "That is the first study. Use the right column."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-object-permanence-15",
+   "unit": "infancy-cognitive",
+   "topic": "object-permanence",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the repeat study change the picture?",
+   "stimulus": "object-permanence-s3",
+   "options": [
+    "The effect is still there and looks smaller",
+    "The effect has turned around, so babies prefer correct sums",
+    "The effect has vanished",
+    "The first study was probably faked"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Trust grows with repeats, and first reports are often too large.",
+    "options": [
+     "Right: 1.2 seconds instead of 4.5, with more babies.",
+     "They still looked longer at the wrong outcome.",
+     "A difference of 1.2 seconds remains.",
+     "Small studies often overstate an effect without any dishonesty."
+    ]
+   }
+  },
+  {
+   "id": "dvp-object-permanence-16",
+   "unit": "infancy-cognitive",
+   "topic": "object-permanence",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some say, \"Five-month-olds can add.\" Which wording stays closer to the evidence?",
+   "stimulus": "object-permanence-s3",
+   "options": [
+    "Five-month-olds know the sum 1 + 1 = 2 and could learn to count",
+    "They notice when a small number of things turns out wrong",
+    "They have no idea of number, since they do not speak",
+    "They prefer single puppets to pairs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One rival idea: babies keep track of each single thing, without any number.",
+    "options": [
+     "Looking times do not show knowledge of a sum or readiness to count.",
+     "Right: this says what was measured and leaves open how they do it.",
+     "The longer look calls for some explanation.",
+     "A preference for one puppet would need its own test. The study compared outcomes after an addition."
+    ]
+   }
+  }
+ ]
+}
