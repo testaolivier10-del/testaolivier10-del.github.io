@@ -1,0 +1,629 @@
+{
+ "stimuli": {
+  "american-sociology-s1": {
+   "kind": "quantitative",
+   "title": "One ward, door to door",
+   "text": "A researcher in 1896 visits the households of one city ward and asks what work each adult does. The numbers below are invented to show the method that Du Bois used.",
+   "invented": true,
+   "table": {
+    "caption": "Work in the ward (invented data for practice)",
+    "cols": [
+     "Group in the ward",
+     "Adults with a job",
+     "Work in domestic service",
+     "Work in a skilled trade"
+    ],
+    "rows": [
+     [
+      "Black residents",
+      "1,500",
+      "990",
+      "60"
+     ],
+     [
+      "White residents",
+      "1,200",
+      "180",
+      "420"
+     ]
+    ]
+   }
+  },
+  "american-sociology-s2": {
+   "kind": "quantitative",
+   "title": "A map of wages",
+   "text": "In 1895 the residents of Hull House published maps of the blocks around them, colored by nationality and by family wages. The table is invented in the same spirit.",
+   "invented": true,
+   "table": {
+    "caption": "Three city blocks (invented data for practice)",
+    "cols": [
+     "Block",
+     "Families",
+     "Earn under \\$10 a week",
+     "Families from abroad"
+    ],
+    "rows": [
+     [
+      "Dock Row",
+      "80",
+      "56",
+      "64"
+     ],
+     [
+      "Mill Lane",
+      "50",
+      "20",
+      "15"
+     ],
+     [
+      "Church Street",
+      "70",
+      "14",
+      "21"
+     ]
+    ]
+   }
+  },
+  "american-sociology-s3": {
+   "kind": "text",
+   "title": "At the interview",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "Marcus, a Black engineer, has a job interview downtown. He likes his hair the way his grandmother braids it. On the train he catches himself looking at his own reflection as he thinks a stranger might. He wonders if the braids will be read as careless. He feels proud of them and nervous about them in the same minute. A white classmate at the same firm tells him later that she thought about her answers on the way, not about her hair."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-american-sociology-1",
+   "unit": "sociological-perspective",
+   "topic": "american-sociology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What did W. E. B. Du Bois publish in 1899?",
+   "options": [
+    "A translation of the works of Auguste Comte into English",
+    "A set of maps of the area around Hull House",
+    "A study of Black life in one Philadelphia ward",
+    "A theory of how crowds behave in riots"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It was among the first large community studies in the United States.",
+    "options": [
+     "Harriet Martineau had done that in 1853.",
+     "That was the work of the Hull House residents, in 1895.",
+     "Right: <i>The Philadelphia Negro</i> drew on his visits door to door in the Seventh Ward.",
+     "That was not his subject."
+    ]
+   }
+  },
+  {
+   "id": "sgy-american-sociology-2",
+   "unit": "sociological-perspective",
+   "topic": "american-sociology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the Black residents with a job work in domestic service?",
+   "stimulus": "american-sociology-s1",
+   "why": {
+    "correct": "$\\frac{990}{1500} = 0.66 = 66\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      990,
+      1500
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        990,
+        2700
+       ]
+      },
+      "why": "You divided by both groups together. Use the 1,500 Black residents with a job."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-american-sociology-3",
+   "unit": "sociological-perspective",
+   "topic": "american-sociology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as large is the share in a skilled trade among white residents as among Black residents?",
+   "stimulus": "american-sociology-s1",
+   "why": {
+    "correct": "$\\frac{420}{1200} = 35\\%$ and $\\frac{60}{1500} = 4\\%$. $\\frac{35}{4} = 8.75$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        420,
+        1200
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        60,
+        1500
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        420,
+        60
+       ]
+      },
+      "why": "You compared the counts. The groups differ in size, so compare shares."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-american-sociology-4",
+   "unit": "sociological-perspective",
+   "topic": "american-sociology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The researcher also finds that trade unions and shops in the city refuse Black applicants. What does this add?",
+   "stimulus": "american-sociology-s1",
+   "options": [
+    "Proof that skilled trades paid badly in those years",
+    "A sign that the ward had too many workers",
+    "Evidence that domestic service was preferred",
+    "A cause that lies outside the workers"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Du Bois made this kind of move again and again: from \"what is wrong with them?\" to \"what stands in their way?\"",
+    "options": [
+     "Nothing in the finding is about pay.",
+     "The two groups live in the same ward, and one is hired.",
+     "People who are refused elsewhere are not showing a preference.",
+     "Right: doors closed to them explain the gap without any claim about skill or effort."
+    ]
+   }
+  },
+  {
+   "id": "sgy-american-sociology-5",
+   "unit": "sociological-perspective",
+   "topic": "american-sociology",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A newspaper of the time blames poverty in the ward on \"character\". Which comparison would test that best?",
+   "stimulus": "american-sociology-s1",
+   "options": [
+    "Poor families this year and poor families last year",
+    "The ward and a farm village far away in another country",
+    "Black and white workers with the same training",
+    "Newspaper readers and people who do not read"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A good comparison holds one explanation still while the other one varies.",
+    "options": [
+     "That shows change over time. It does not separate character from closed doors.",
+     "Too many things differ at once.",
+     "Right: if training is equal and jobs are not, character is a poor explanation.",
+     "That tells you about readers."
+    ]
+   }
+  },
+  {
+   "id": "sgy-american-sociology-6",
+   "unit": "sociological-perspective",
+   "topic": "american-sociology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the families on Dock Row earn under \\$10 a week?",
+   "stimulus": "american-sociology-s2",
+   "why": {
+    "correct": "$\\frac{56}{80} = 70\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      56,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 56,
+      "why": "That is the number of families. Divide by the 80 on the block."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-american-sociology-7",
+   "unit": "sociological-perspective",
+   "topic": "american-sociology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of all the families in the three blocks earn under \\$10 a week?",
+   "stimulus": "american-sociology-s2",
+   "why": {
+    "correct": "$56 + 20 + 14 = 90$ families out of $80 + 50 + 70 = 200$. That is 45%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        56,
+        20,
+        14
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        80,
+        50,
+        70
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "average",
+       "args": [
+        [
+         70,
+         40,
+         20
+        ]
+       ]
+      },
+      "why": "You averaged three percents. The blocks differ in size, so add the families first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-american-sociology-8",
+   "unit": "sociological-perspective",
+   "topic": "american-sociology",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why would residents of a settlement house put such numbers on a map?",
+   "stimulus": "american-sociology-s2",
+   "options": [
+    "To warn visitors away from the poor blocks",
+    "To prove that newcomers from abroad earn too little to stay",
+    "To test a law that holds in each city",
+    "To show where help and new laws were needed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Research and reform went hand in hand at Hull House.",
+    "options": [
+     "Their aim was to improve the area, not to mark it off.",
+     "They argued for better conditions, not for sending people away.",
+     "They wanted facts about their own ward.",
+     "Right: they lived there, saw the need, and wanted lawmakers to see it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-american-sociology-9",
+   "unit": "sociological-perspective",
+   "topic": "american-sociology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Dock Row has the most families from abroad and the most low wages. What does this NOT show?",
+   "stimulus": "american-sociology-s2",
+   "options": [
+    "That low wages were common on that block",
+    "That most families there came from abroad",
+    "That coming from abroad causes low wages",
+    "That Church Street had a smaller share of low wages"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two things that sit on the same block may share a cause. The map starts the question.",
+    "options": [
+     "They were: 70% of the families.",
+     "They did: 64 of 80.",
+     "Right: the cheap rent, the dock work or refusals to hire could bring both together.",
+     "It did: 14 of 70, or 20%."
+    ]
+   }
+  },
+  {
+   "id": "sgy-american-sociology-10",
+   "unit": "sociological-perspective",
+   "topic": "american-sociology",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which term from Du Bois names what Marcus lives through on the train?",
+   "stimulus": "american-sociology-s3",
+   "options": [
+    "Settlement house",
+    "Double consciousness",
+    "Social Darwinism",
+    "Positivism"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Du Bois described it in 1897 and again in <i>The Souls of Black Folk</i> (1903).",
+    "options": [
+     "That is a place where volunteers lived and worked.",
+     "Right: he sees himself with his own eyes and with the eyes of a society that may look down on him.",
+     "That is a claim about who deserves to be on top.",
+     "That is a view on how to study society."
+    ]
+   }
+  },
+  {
+   "id": "sgy-american-sociology-11",
+   "unit": "sociological-perspective",
+   "topic": "american-sociology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the classmate add to the passage?",
+   "stimulus": "american-sociology-s3",
+   "options": [
+    "She shows that the second view is not forced on everyone",
+    "She shows that Marcus worries too much about small things",
+    "She shows that the interview was unfair to both",
+    "She shows that hair is not a serious subject"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The cause lies in how a society sees groups. That is why the burden falls on some and not on others.",
+    "options": [
+     "Right: the same trip to the same firm does not make her watch herself in that way.",
+     "The passage gives no sign that his worry is baseless.",
+     "Nothing is said about how the interview went.",
+     "It is serious if it can cost a person a job."
+    ]
+   }
+  },
+  {
+   "id": "sgy-american-sociology-12",
+   "unit": "sociological-perspective",
+   "topic": "american-sociology",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Du Bois thought that this double view was a burden. He also thought that it could give something. What?",
+   "stimulus": "american-sociology-s3",
+   "options": [
+    "A promise of success in whatever work one does",
+    "A reason to give up one's own way of life",
+    "Freedom from what other people think",
+    "A clearer view of the society"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "He wrote of a \"second sight\".",
+    "options": [
+     "He made no such promise.",
+     "He wished to keep both sides, not to drop one.",
+     "It is the opposite: the other view is hard to shake off.",
+     "Right: a person who must study how others see things notices what they overlook."
+    ]
+   }
+  },
+  {
+   "id": "sgy-american-sociology-13",
+   "unit": "sociological-perspective",
+   "topic": "american-sociology",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match each person or group with their work.",
+   "why": {
+    "correct": "All three worked in Chicago for a part of their lives."
+   },
+   "specific": {
+    "frame": "___ lived among immigrants in Chicago and won the Nobel Peace Prize in 1931. ___ gathered newspaper reports to show that the excuses given for lynching were false. ___ sent students out to map and walk the city.",
+    "slots": {
+     "a": {
+      "label": "Hull House",
+      "options": [
+       "Jane Addams",
+       "Harriet Martineau"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She was English and died in 1876, before Hull House opened."
+      }
+     },
+     "b": {
+      "label": "The reports",
+      "options": [
+       "Ida B. Wells",
+       "Jane Addams"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She supported many causes, but this investigation was the work of Wells."
+      }
+     },
+     "c": {
+      "label": "The city",
+      "options": [
+       "Robert Park",
+       "Herbert Spencer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He wrote in England and did no such fieldwork in Chicago."
+      }
+     }
+    },
+    "model": "Jane Addams lived among immigrants in Chicago and won the Nobel Peace Prize in 1931. Ida B. Wells gathered newspaper reports to show that the excuses given for lynching were false. Robert Park sent students out to map and walk the city."
+   }
+  },
+  {
+   "id": "sgy-american-sociology-14",
+   "unit": "sociological-perspective",
+   "topic": "american-sociology",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts help to explain why Du Bois was missing from many textbooks for decades? Select all that apply.",
+   "options": [
+    "White universities would not give him a regular post",
+    "He published little and wrote for the press instead",
+    "Leading white sociologists seldom cited his studies",
+    "His studies had no data"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Who counts as a founder is itself a sociological question.",
+    "options": [
+     "Right: he taught at Atlanta University, with little money for research.",
+     "Not right: he published a long row of studies, beginning in the 1890s.",
+     "Right: work that is not cited drops out of the story that a field tells about itself.",
+     "Not right: they were full of counts, maps, charts and interviews."
+    ]
+   }
+  },
+  {
+   "id": "sgy-american-sociology-15",
+   "unit": "sociological-perspective",
+   "topic": "american-sociology",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which activity would you expect at a settlement house around 1900? Select all that apply.",
+   "options": [
+    "An evening class in English for factory workers",
+    "A sale of cheap land in the western states",
+    "A court that sentences young offenders",
+    "A school for the children of factory owners"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Volunteers lived in the house. That is where the name comes from.",
+    "options": [
+     "Right: classes, child care and clubs were the daily work.",
+     "Not right: settlement here means settling among the poor, not on new land.",
+     "Not right: residents campaigned for a juvenile court, but the house was not a court.",
+     "Not right: it served the neighborhood around it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-american-sociology-16",
+   "unit": "sociological-perspective",
+   "topic": "american-sociology",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A town has one public pool. In 1950 a sign bars Black residents. The sign comes down, but the pool is moved to a suburb that no bus serves. How does the idea of the color line help here?",
+   "options": [
+    "It shows that the town had a color printed on its map of the area",
+    "It proves what each member of the council wanted",
+    "It says that the two groups like different sports",
+    "A boundary can last after the sign is gone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Du Bois looked at outcomes and arrangements, not just at signs.",
+    "options": [
+     "The line is a social boundary. It need not be drawn anywhere.",
+     "We would need evidence about their aims. The effect is visible either way.",
+     "Nothing here is about what people like.",
+     "Right: rights and chances still differ by race, now by way of place and transport."
+    ]
+   }
+  },
+  {
+   "id": "sgy-american-sociology-17",
+   "unit": "sociological-perspective",
+   "topic": "american-sociology",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Students of the Chicago School wanted to understand a district of rooming houses. Which plan is most in their style?",
+   "options": [
+    "Read what European scholars had written about cities since 1800",
+    "Work out from pure logic how lodgers ought to behave",
+    "Map the rooms, then spend months among the lodgers",
+    "Ask the mayor for a short statement about the district"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Both halves matter: the map shows where, and the time spent there shows how.",
+    "options": [
+     "They read, but Park told students to go out and look.",
+     "They wanted observation, not deduction from a desk.",
+     "Right: they joined maps of the city with long contact and life stories.",
+     "One official view would miss the life of the place."
+    ]
+   }
+  }
+ ]
+}
