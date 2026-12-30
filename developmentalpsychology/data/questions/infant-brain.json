@@ -1,0 +1,613 @@
+{
+ "stimuli": {
+  "infant-brain-s1": {
+   "kind": "quantitative",
+   "title": "How the connections change",
+   "text": "The table gives rough counts of synapses in two parts of the cortex, as a percent of the adult number. The pattern follows what Peter Huttenlocher found when he counted synapses in samples of brains donated after death.",
+   "invented": true,
+   "table": {
+    "caption": "Synapses compared with the adult number, rounded values (invented data for practice)",
+    "cols": [
+     "Age",
+     "Part used for seeing",
+     "Front part, used for planning"
+    ],
+    "rows": [
+     [
+      "Newborn",
+      "20%",
+      "20%"
+     ],
+     [
+      "8 months",
+      "150%",
+      "100%"
+     ],
+     [
+      "4 years",
+      "130%",
+      "160%"
+     ],
+     [
+      "11 years",
+      "100%",
+      "130%"
+     ],
+     [
+      "Adult",
+      "100%",
+      "100%"
+     ]
+    ]
+   }
+  },
+  "infant-brain-s2": {
+   "kind": "quantitative",
+   "title": "Three facts about three babies",
+   "text": "A doctor collects notes on experiences that babies had or did not have.",
+   "invented": true,
+   "table": {
+    "caption": "Three children (invented data for practice)",
+    "cols": [
+     "Child",
+     "What happened",
+     "Later result"
+    ],
+    "rows": [
+     [
+      "Teun",
+      "cloudy lenses in both eyes from birth, removed at 6 weeks",
+      "sees nearly as well as others, with small gaps"
+     ],
+     [
+      "Rosa",
+      "the same condition, removed at 14 months",
+      "has lasting trouble with fine detail"
+     ],
+     [
+      "Akua",
+      "grew up with a father who plays the harp, and began lessons at 5",
+      "plays the harp well"
+     ]
+    ]
+   }
+  },
+  "infant-brain-s3": {
+   "kind": "quantitative",
+   "title": "A video for babies",
+   "text": "Parents of 90 children aged 14 to 20 months take part in a six-week test of a video that promises to teach words. Families are assigned at random to three groups. At the end, each child is asked to point to objects named in the video.",
+   "invented": true,
+   "table": {
+    "caption": "Gain in words understood (invented data for practice)",
+    "cols": [
+     "Group",
+     "Share of the 30 words understood (more than at the start)"
+    ],
+    "rows": [
+     [
+      "Watches the video five times a week",
+      "8%"
+     ],
+     [
+      "Never sees the video, no instructions",
+      "7%"
+     ],
+     [
+      "No video: parents get the word list and use the words in daily life",
+      "14%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-infant-brain-1",
+   "unit": "infancy-physical",
+   "topic": "infant-brain",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What happens in synaptic pruning?",
+   "options": [
+    "Little-used connections are lost",
+    "Neurons get a fatty coat",
+    "New neurons are made in large numbers",
+    "The skull bones close"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A gardener cuts back some branches so that others do better. The word comes from there.",
+    "options": [
+     "Right: the ones in use stay and grow stronger.",
+     "That is myelination.",
+     "Most neurons are made before birth.",
+     "That concerns the fontanelles."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-brain-2",
+   "unit": "infancy-physical",
+   "topic": "infant-brain",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In which part does the number peak first?",
+   "stimulus": "infant-brain-s1",
+   "options": [
+    "In the front part",
+    "In the part for seeing",
+    "They peak at the same time",
+    "Neither one peaks before adulthood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Parts that handle basic input mature before parts that plan.",
+    "options": [
+     "It is highest at about 4 years in the table.",
+     "Right: at about 8 months.",
+     "The highest values stand in different rows.",
+     "Both are above the adult level in childhood."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-brain-3",
+   "unit": "infancy-physical",
+   "topic": "infant-brain",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "From its peak in the table to adulthood, what percent of its synapses does the front part lose?",
+   "stimulus": "infant-brain-s1",
+   "why": {
+    "correct": "$\\frac{160 - 100}{160} = 37.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        160,
+        100
+       ]
+      },
+      160
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        160,
+        100
+       ]
+      },
+      "why": "That is the change in points of the adult level. Divide it by the peak, 160."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-brain-4",
+   "unit": "infancy-physical",
+   "topic": "infant-brain",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A magazine writes: \"At age 4 your child has more connections than you do. Every year after that, brain power is lost.\" What is wrong with this?",
+   "stimulus": "infant-brain-s1",
+   "options": [
+    "The number is too high",
+    "Synapses have nothing to do with thinking",
+    "Fewer but stronger connections work better",
+    "Adults grow new brain cells to make up for it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A path through a field gets better when people keep using it, and when the other tracks grow over.",
+    "options": [
+     "In the table, four-year-olds do have more synapses than adults.",
+     "They are how neurons pass on signals.",
+     "Right: children become far more able while the number falls.",
+     "That is not what makes the claim wrong."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-brain-5",
+   "unit": "infancy-physical",
+   "topic": "infant-brain",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kind of growth do Teun and Rosa show?",
+   "stimulus": "infant-brain-s2",
+   "options": [
+    "Experience-expectant",
+    "Experience-dependent",
+    "Neither, since the lenses are part of the eye",
+    "Myelination"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Nearly every baby in history has had light, so evolution could build a brain that waits for it.",
+    "options": [
+     "Right: the brain counts on light and patterns in the first months.",
+     "That is about particular learning, such as a craft.",
+     "The eye was repaired in both. What differs is the brain's chance to use it.",
+     "The table is about the timing of an experience."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-brain-6",
+   "unit": "infancy-physical",
+   "topic": "infant-brain",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "And which kind does Akua show?",
+   "stimulus": "infant-brain-s2",
+   "options": [
+    "Experience-expectant",
+    "A critical period",
+    "Growth without experience",
+    "Experience-dependent"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The question to ask: does nearly every child get this experience, or just some?",
+    "options": [
+     "No brain waits for a harp.",
+     "She began at 5, and people learn instruments at any age.",
+     "She learned from her father and from practice.",
+     "Right: her own surroundings brought this skill."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-brain-7",
+   "unit": "infancy-physical",
+   "topic": "infant-brain",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the difference between Teun and Rosa suggest?",
+   "stimulus": "infant-brain-s2",
+   "options": [
+    "Early months of vision do not matter if the operation goes well",
+    "There is a sensitive period for vision early in life",
+    "Rosa was born with a weaker brain",
+    "Vision is complete at birth and can just be lost"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Studies of many such children, among others by Daphne Maurer and colleagues, point the same way.",
+    "options": [
+     "Both operations went well, and the results differ.",
+     "Right: the same treatment does more at six weeks than at 14 months.",
+     "Nothing in the notes says so, and larger studies show the same pattern.",
+     "Newborns see poorly. Vision is built by seeing."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-brain-8",
+   "unit": "infancy-physical",
+   "topic": "infant-brain",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the video add?",
+   "stimulus": "infant-brain-s3",
+   "options": [
+    "It doubles the number of words learned",
+    "It slows the learning of words",
+    "It works better than parents do",
+    "Next to nothing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The children learned some words in each group, simply because six weeks passed.",
+    "options": [
+     "The group with parents and the word list did that.",
+     "8% is not lower than 7%.",
+     "8% is well below 14%.",
+     "Right: 8% against 7% without it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-brain-9",
+   "unit": "infancy-physical",
+   "topic": "infant-brain",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Many parents in the video group said that it had taught their child a lot. Why is the second group needed to judge that?",
+   "stimulus": "infant-brain-s3",
+   "options": [
+    "It shows that parents do not tell the truth",
+    "It makes the test last longer",
+    "It shows how much children learn anyway",
+    "It lets more families win a prize"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A 2010 study by Judy DeLoache and colleagues used groups like these and came to a similar result.",
+    "options": [
+     "They were sincere. They saw their child learn.",
+     "Each group took part for the same time.",
+     "Right: at this age, words come quickly without any video.",
+     "That is no reason in a study."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-brain-10",
+   "unit": "infancy-physical",
+   "topic": "infant-brain",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which explanation fits the result of the third group best?",
+   "stimulus": "infant-brain-s3",
+   "options": [
+    "Words came with a person and a thing at hand",
+    "Parents used rewards such as candy",
+    "The word list was longer than the video",
+    "Words from a speaker are hard to hear"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What builds a young brain is mostly ordinary: people who talk, look, touch and answer.",
+    "options": [
+     "Right: someone looks where the child looks and answers.",
+     "Nothing of the kind is described.",
+     "All groups were tested on the same 30 words.",
+     "They heard the words. What was missing was an exchange."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-brain-11",
+   "unit": "infancy-physical",
+   "topic": "infant-brain",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about myelination are accurate? Select all that apply.",
+   "options": [
+    "It lets signals travel faster",
+    "It goes on into the twenties in the front of the brain",
+    "It removes connections that are not used",
+    "It is complete at birth"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "It partly explains why a baby moves clumsily at first and quickly later.",
+    "options": [
+     "Accurate: many times faster than along a bare fiber.",
+     "Accurate: the front part of the cortex is the last to finish.",
+     "That is pruning.",
+     "It has hardly begun in most of the brain."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-brain-12",
+   "unit": "infancy-physical",
+   "topic": "infant-brain",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A baby's brain grows from about 25% of its adult weight at birth to about 75% to 80% at age 2. What accounts for most of this? Select all that apply.",
+   "options": [
+    "Billions of new neurons",
+    "More fluid between the cells",
+    "Branches, connections and myelin",
+    "A thicker skull"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The number of neurons is hardly the point. What they connect to is.",
+    "options": [
+     "Nearly all neurons are there at birth.",
+     "Fluid does not explain the gain.",
+     "Accurate: the cells reach out, link up and get wrapped, and helper cells multiply.",
+     "The skull is not part of the brain."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-brain-13",
+   "unit": "infancy-physical",
+   "topic": "infant-brain",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A brain weighs 370 g at birth and 1,000 g at age 2. How much does it gain on average per month, in g?",
+   "why": {
+    "correct": "$\\frac{1000 - 370}{24} = \\frac{630}{24} = 26$ g a month, nearly a gram a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1000,
+        370
+       ]
+      },
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "g/month",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1000,
+        24
+       ]
+      },
+      "why": "Take off the weight at birth first."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1000,
+          370
+         ]
+        },
+        2
+       ]
+      },
+      "why": "That is the gain per year. Two years have 24 months."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-brain-14",
+   "unit": "infancy-physical",
+   "topic": "infant-brain",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Mozart makes babies smarter\" was printed on many products in the 1990s. The study behind it tested 36 college students, who did a little better on one paper folding puzzle for about ten minutes. What is the main flaw in the claim?",
+   "options": [
+    "The study used the wrong composer",
+    "It leaps from students to babies and from minutes to life",
+    "College students cannot be studied in a laboratory",
+    "Paper folding has nothing to do with thinking"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask who was tested, on what, and for how long. The small effect itself has been hard to repeat.",
+    "options": [
+     "Which music was played is not the point here.",
+     "Right: neither the age nor the length of the effect fits the claim.",
+     "They are studied there all the time.",
+     "It is a task of thinking in space, though a narrow one."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-brain-15",
+   "unit": "infancy-physical",
+   "topic": "infant-brain",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A one-year-old sees nearly as sharply as she needs to, but grabs a hot cup although she was told not to twice. Which fact about the brain fits both?",
+   "options": [
+    "The back and front of the cortex mature at the same pace",
+    "Babies have fewer neurons than adults",
+    "Myelin covers the front of the brain first",
+    "Areas for seeing mature long before areas for planning"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is one reason why telling a baby \"no\" is not a safety plan.",
+    "options": [
+     "Then both skills would be equally far along.",
+     "They have nearly all of them.",
+     "The front comes last.",
+     "Right: sight is well along at one year, and holding back takes until early adulthood."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-brain-16",
+   "unit": "infancy-physical",
+   "topic": "infant-brain",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the path of a signal.",
+   "why": {
+    "correct": "In at the branches, along the fiber, across the gap."
+   },
+   "specific": {
+    "frame": "A neuron receives signals through its ___. It sends a signal along its ___. The signal passes to the next cell at a ___.",
+    "slots": {
+     "a": {
+      "label": "Receives",
+      "options": [
+       "dendrites",
+       "myelin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the coat of the long fiber."
+      }
+     },
+     "b": {
+      "label": "Sends",
+      "options": [
+       "axon",
+       "dendrites"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They bring signals in."
+      }
+     },
+     "c": {
+      "label": "Gap",
+      "options": [
+       "synapse",
+       "fontanelle"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a gap between bones of the skull."
+      }
+     }
+    },
+    "model": "A neuron receives signals through its dendrites. It sends a signal along its axon. The signal passes to the next cell at a synapse."
+   }
+  }
+ ]
+}
