@@ -1,0 +1,628 @@
+{
+ "stimuli": {
+  "polar-length-s1": {
+   "kind": "quantitative",
+   "title": "A roll of tape",
+   "text": "Tape is wound on a core with the radius 2 cm. One layer is 0.06 cm thick. The full roll has the radius 5 cm. The edge of the tape follows the spiral $r = 2 + c\\theta$.",
+   "invented": true,
+   "table": {
+    "caption": "A roll of tape (invented data for practice)",
+    "cols": [
+     "",
+     "Core",
+     "Full roll"
+    ],
+    "rows": [
+     [
+      "$r$ (cm)",
+      "2",
+      "5"
+     ],
+     [
+      "$\\theta$",
+      "0",
+      "?"
+     ]
+    ]
+   }
+  },
+  "polar-length-s2": {
+   "kind": "quantitative",
+   "title": "A snail shell",
+   "text": "The outer edge of a snail shell follows $r = 3e^{0.2\\theta}$, in millimeters. The angle $\\theta$ may run back to $-\\infty$, where the shell began.",
+   "invented": true,
+   "table": {
+    "caption": "A snail shell (invented data for practice)",
+    "cols": [
+     "$\\theta$",
+     "$-2\\pi$",
+     "0",
+     "$2\\pi$"
+    ],
+    "rows": [
+     [
+      "$r$ (mm)",
+      "0.85",
+      "3",
+      "10.54"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-polar-length-1",
+   "unit": "parametric-polar",
+   "topic": "polar-length",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many turns does the full roll have?",
+   "stimulus": "polar-length-s1",
+   "why": {
+    "correct": "The radius grows by 3 cm, and each turn gives 0.06 cm: $\\frac{3}{0.06} = 50$ turns. So $\\theta$ runs from 0 to $100\\pi$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      0.06
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 314.2,
+      "why": "That is the angle in radians. One turn is $2\\pi$."
+     },
+     {
+      "value": 83.3,
+      "why": "The core has the radius 2 cm. Only 3 cm are tape."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-length-2",
+   "unit": "parametric-polar",
+   "topic": "polar-length",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $c = \\frac{dr}{d\\theta}$ in cm per radian. Give four decimals.",
+   "stimulus": "polar-length-s1",
+   "why": {
+    "correct": "One turn, $2\\pi$, adds 0.06 cm. So $c = \\frac{0.06}{2\\pi} \\approx 0.0095$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.06,
+      {
+       "fn": "value",
+       "args": [
+        "2*pi",
+        0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.0001,
+    "mistakes": [
+     {
+      "value": 0.06,
+      "why": "That is the growth for a full turn, not for one radian."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-length-3",
+   "unit": "parametric-polar",
+   "topic": "polar-length",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In $\\sqrt{r^2 + \\left(\\frac{dr}{d\\theta}\\right)^2}$ you may leave out the second part here. Why?",
+   "stimulus": "polar-length-s1",
+   "options": [
+    "The derivative $\\frac{dr}{d\\theta}$ of a spiral is 0",
+    "The two parts cancel in the course of a full turn",
+    "The tape is flat, so it has no thickness",
+    "It is tiny compared with $r$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For tightly wound spirals each turn is nearly a circle.",
+    "options": [
+     "It is constant, but not 0. Otherwise the roll would not get thicker.",
+     "Squares cannot cancel.",
+     "It has: 0.06 cm.",
+     "Right: $r$ is at least 2, and $\\frac{dr}{d\\theta} \\approx 0.0095$. Under the root that is 4 against 0.00009."
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-length-4",
+   "unit": "parametric-polar",
+   "topic": "polar-length",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "About how long is the tape, in meters? Use $L \\approx \\int r\\,d\\theta$. Round to the nearest whole number.",
+   "stimulus": "polar-length-s1",
+   "why": {
+    "correct": "$\\int_0^{100\\pi} (2 + c\\theta)\\,d\\theta$ is the average radius times the angle: $3.5 \\cdot 100\\pi \\approx 1{,}100$ cm $= 11$ m. Check: side area $\\pi(25 - 4) \\approx 66$ cm² divided by the thickness 0.06 cm gives 1,100 cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "value",
+       "args": [
+        "pi*21/0.06",
+        0
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 1100,
+      "why": "That is in centimeters."
+     },
+     {
+      "value": 6.28,
+      "why": "You used the radius of the core for all turns."
+     },
+     {
+      "value": 15.7,
+      "why": "You used the outer radius for all turns."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-length-5",
+   "unit": "parametric-polar",
+   "topic": "polar-length",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\sqrt{r^2 + \\left(\\frac{dr}{d\\theta}\\right)^2}$ as a function of $\\theta$, with one root of a number.",
+   "stimulus": "polar-length-s2",
+   "why": {
+    "correct": "$r' = 0.6e^{0.2\\theta}$. So $r^2 + (r')^2 = (9 + 0.36)e^{0.4\\theta}$, and the root is $3\\sqrt{1.04}\\,e^{0.2\\theta}$."
+   },
+   "expr": {
+    "answer": "3sqrt(1.04)*e^(0.2theta)",
+    "vars": [
+     "theta"
+    ],
+    "domain": [
+     -2,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "3.6e^(0.2theta)",
+      "why": "The root of a sum is not the sum of the roots."
+     },
+     {
+      "expr": "3sqrt(2)*e^(0.2theta)",
+      "why": "The derivative brings a factor 0.2: $r' = 0.2r$, not $r$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-length-6",
+   "unit": "parametric-polar",
+   "topic": "polar-length",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long is the edge from $\\theta = 0$ to $\\theta = 2\\pi$, in millimeters? Round to one decimal.",
+   "stimulus": "polar-length-s2",
+   "why": {
+    "correct": "$\\int_0^{2\\pi} 3\\sqrt{1.04}\\,e^{0.2\\theta}\\,d\\theta = 15\\sqrt{1.04}\\left(e^{0.4\\pi} - 1\\right) \\approx 38.5$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "value",
+       "args": [
+        "sqrt(x)",
+        1.04
+       ]
+      },
+      {
+       "fn": "integral",
+       "args": [
+        "3*exp(0.2*x)",
+        0,
+        {
+         "fn": "value",
+         "args": [
+          "2*pi",
+          0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "value": 53.7,
+      "why": "You forgot to subtract the value at $\\theta = 0$."
+     },
+     {
+      "value": 7.5,
+      "why": "That is the change in $r$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-length-7",
+   "unit": "parametric-polar",
+   "topic": "polar-length",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How long is the whole older part, from $\\theta = -\\infty$ to $\\theta = 0$? Give the exact value in millimeters.",
+   "stimulus": "polar-length-s2",
+   "why": {
+    "correct": "$\\int_{-\\infty}^0 3\\sqrt{1.04}\\,e^{0.2\\theta}\\,d\\theta = 15\\sqrt{1.04} \\approx 15.3$ mm. Infinitely many turns, but a finite length."
+   },
+   "expr": {
+    "answer": "15sqrt(1.04)",
+    "mistakes": [
+     {
+      "expr": "15",
+      "why": "Without the root you left out the part with $r'$."
+     },
+     {
+      "expr": "3sqrt(1.04)",
+      "why": "Divide by 0.2 when you integrate $e^{0.2\\theta}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-length-8",
+   "unit": "parametric-polar",
+   "topic": "polar-length",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the length of one turn compare with that of the turn before?",
+   "stimulus": "polar-length-s2",
+   "options": [
+    "It is larger by the factor $e^{0.4\\pi} \\approx 3.5$",
+    "It is longer by the same number of millimeters each time",
+    "It is twice as long, since the radius doubles",
+    "It is larger by the factor $e^{0.2} \\approx 1.2$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each part of this spiral is an enlarged copy of the others.",
+    "options": [
+     "Right: if $\\theta$ grows by $2\\pi$, the integrand is multiplied by $e^{0.4\\pi}$ everywhere.",
+     "That is true for $r = a + b\\theta$, as in a roll of tape (nearly).",
+     "The radius does not double: $e^{0.4\\pi}$ is about 3.5.",
+     "That is the factor for one radian."
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-length-9",
+   "unit": "parametric-polar",
+   "topic": "polar-length",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the length of the curve $r = 6\\cos\\theta$. Give the exact value.",
+   "why": {
+    "correct": "$r^2 + (r')^2 = 36\\cos^2\\theta + 36\\sin^2\\theta = 36$. The circle is complete after $\\pi$, so $L = 6\\pi$. Check: a circle with the radius 3."
+   },
+   "expr": {
+    "answer": "6pi",
+    "mistakes": [
+     {
+      "expr": "12pi",
+      "why": "From 0 to $2\\pi$ the circle is run twice."
+     },
+     {
+      "expr": "9pi",
+      "why": "That is the area of the disk, not the length of the circle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-length-10",
+   "unit": "parametric-polar",
+   "topic": "polar-length",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find the length of the upper half of the cardioid $r = 1 - \\cos\\theta$, $0 \\le \\theta \\le \\pi$.",
+   "why": {
+    "correct": "$(1 - \\cos\\theta)^2 + \\sin^2\\theta = 2 - 2\\cos\\theta = 4\\sin^2\\frac{\\theta}{2}$. So $L = \\int_0^{\\pi} 2\\sin\\frac{\\theta}{2}\\,d\\theta = \\left[-4\\cos\\frac{\\theta}{2}\\right]_0^{\\pi} = 4$."
+   },
+   "expr": {
+    "answer": "4",
+    "mistakes": [
+     {
+      "expr": "8",
+      "why": "That is the whole cardioid."
+     },
+     {
+      "expr": "2",
+      "why": "The antiderivative of $\\sin\\frac{\\theta}{2}$ has a factor 2."
+     },
+     {
+      "expr": "pi",
+      "why": "That is $\\int r\\,d\\theta$, without the part that goes outward."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-length-11",
+   "unit": "parametric-polar",
+   "topic": "polar-length",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find the length of $r = 3\\theta^2$ for $0 \\le \\theta \\le 2\\sqrt{3}$.",
+   "why": {
+    "correct": "$9\\theta^4 + 36\\theta^2 = 9\\theta^2(\\theta^2 + 4)$, so $L = \\int_0^{2\\sqrt{3}} 3\\theta\\sqrt{\\theta^2 + 4}\\,d\\theta = \\left[(\\theta^2 + 4)^{3/2}\\right]_0^{2\\sqrt{3}} = 64 - 8 = 56$."
+   },
+   "expr": {
+    "answer": "56",
+    "mistakes": [
+     {
+      "expr": "64",
+      "why": "Subtract the value at $\\theta = 0$, which is $4^{3/2} = 8$."
+     },
+     {
+      "expr": "36",
+      "why": "That is $r$ at the end, the straight distance from the pole."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-length-12",
+   "unit": "parametric-polar",
+   "topic": "polar-length",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Set up the length of one petal of $r = \\cos 3\\theta$ and let a calculator find it. Round to two decimals.",
+   "why": {
+    "correct": "$\\int_{-\\pi/6}^{\\pi/6} \\sqrt{\\cos^2 3\\theta + 9\\sin^2 3\\theta}\\,d\\theta \\approx 2.23$. The petal is 1 long, so out and back it has to be a little more than 2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "sqrt(cos(3x)^2+9*sin(3x)^2)",
+      {
+       "fn": "value",
+       "args": [
+        "-pi/6",
+        0
+       ]
+      },
+      {
+       "fn": "value",
+       "args": [
+        "pi/6",
+        0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 6.68,
+      "why": "That is the length of all three petals."
+     },
+     {
+      "value": 0.67,
+      "why": "That is $\\int r\\,d\\theta$. The part with $r'$ is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-length-13",
+   "unit": "parametric-polar",
+   "topic": "polar-length",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "The curve $r = e^{\\theta}$, $0 \\le \\theta \\le \\pi$, turns about the $x$-axis. Find the area of the surface. Give the exact value. You may use $\\int e^{2\\theta}\\sin\\theta\\,d\\theta = \\frac{1}{5}e^{2\\theta}(2\\sin\\theta - \\cos\\theta) + C$.",
+   "why": {
+    "correct": "$ds = \\sqrt{2}\\,e^{\\theta}\\,d\\theta$ and the radius is $y = e^{\\theta}\\sin\\theta$. So $S = 2\\sqrt{2}\\pi\\int_0^{\\pi} e^{2\\theta}\\sin\\theta\\,d\\theta = \\frac{2\\sqrt{2}\\pi}{5}\\left(e^{2\\pi} + 1\\right) \\approx 953$."
+   },
+   "expr": {
+    "answer": "2sqrt(2)*pi*(e^(2pi)+1)/5",
+    "mistakes": [
+     {
+      "expr": "2pi*(e^(2pi)+1)/5",
+      "why": "Here $ds = \\sqrt{r^2 + (r')^2}\\,d\\theta = \\sqrt{2}\\,e^{\\theta}\\,d\\theta$. The factor $\\sqrt{2}$ is missing."
+     },
+     {
+      "expr": "2sqrt(2)*pi*(e^(2pi)-1)/5",
+      "why": "$-\\cos\\pi = +1$ at the top, and at 0 you subtract $-1$. Both add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-length-14",
+   "unit": "parametric-polar",
+   "topic": "polar-length",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Someone uses $\\int \\sqrt{1 + (r')^2}\\,d\\theta$. What is wrong with it?",
+   "options": [
+    "The derivative should not be squared",
+    "The integral should run over $r$ instead",
+    "A turn by $d\\theta$ moves the point by $r\\,d\\theta$, not by $d\\theta$",
+    "Nothing, both formulas give the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The farther out the point is, the longer the way that belongs to the same angle.",
+    "options": [
+     "It has to be squared, by the Pythagorean theorem.",
+     "The angle is the parameter here.",
+     "Right: so the first part under the root is $r^2$. The 1 belongs to a step $dx$.",
+     "For the circle $r = 5$ this one gives $2\\pi$ instead of $10\\pi$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-length-15",
+   "unit": "parametric-polar",
+   "topic": "polar-length",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does $\\int_0^{2\\pi} \\sqrt{r^2 + (r')^2}\\,d\\theta$ give for $r = 1 + 2\\cos\\theta$?",
+   "options": [
+    "The large loop minus the small loop",
+    "The outer edge of the figure",
+    "The large loop and the small loop together",
+    "Twice the length of the curve"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The sign of $r$ is lost in the square, but the piece of the curve is still there.",
+    "options": [
+     "The integrand is a root and so it is positive, for negative $r$ too.",
+     "For that you would have to leave out the angles with $r \\lt 0$.",
+     "Right: both are part of the curve, and each is run once between 0 and $2\\pi$.",
+     "The curve is complete after $2\\pi$, not after $\\pi$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-length-16",
+   "unit": "parametric-polar",
+   "topic": "polar-length",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For a polar curve with $r \\gt 0$, which statements about $L = \\int_{\\alpha}^{\\beta} \\sqrt{r^2 + (r')^2}\\,d\\theta$ are true? Select all that apply.",
+   "options": [
+    "$L$ is at least $\\int_{\\alpha}^{\\beta} r\\,d\\theta$",
+    "If $r$ is doubled, $L$ grows by the factor 4",
+    "$L$ equals $r(\\beta) - r(\\alpha)$",
+    "$L$ gets smaller where $r' \\lt 0$"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The two parts under the root are the sideways part and the outward part.",
+    "options": [
+     "Right: $\\sqrt{r^2 + (r')^2} \\ge r$. The two are equal for a circle around the pole.",
+     "Lengths double. Areas grow by the factor 4.",
+     "That is only the outward part.",
+     "$r'$ is squared."
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-length-17",
+   "unit": "parametric-polar",
+   "topic": "polar-length",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Explain the length element of a polar curve.",
+   "why": {
+    "correct": "So ds² = (r dθ)² + dr²."
+   },
+   "specific": {
+    "frame": "When θ grows by dθ, the point moves sideways by about ___ and outward by ___. The two directions are ___, so the Pythagorean theorem gives ds.",
+    "slots": {
+     "a": {
+      "label": "Sideways",
+      "options": [
+       "r dθ",
+       "dθ"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An angle alone is not a length. It has to be multiplied by the distance from the pole."
+      }
+     },
+     "b": {
+      "label": "Outward",
+      "options": [
+       "dr",
+       "r"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "r is the whole distance. You need its change."
+      }
+     },
+     "c": {
+      "label": "Directions",
+      "options": [
+       "perpendicular",
+       "parallel"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "One goes along a circle, the other along a ray."
+      }
+     }
+    },
+    "model": "When θ grows by dθ, the point moves sideways by about r dθ and outward by dr. The two directions are perpendicular, so the Pythagorean theorem gives ds."
+   }
+  }
+ ]
+}

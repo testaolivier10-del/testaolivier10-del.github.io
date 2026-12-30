@@ -2124,7 +2124,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "length of polar curves explained"
   },
@@ -7949,6 +7952,38 @@
    "taughtIn": "polar-area",
    "dependsOn": [
     "polar-curve"
+   ]
+  },
+  {
+   "id": "polar-arc-length",
+   "term": "length of a polar curve",
+   "aliases": [
+    "polar arc length"
+   ],
+   "taughtIn": "polar-length",
+   "dependsOn": [
+    "polar-curve-as-parametric",
+    "parametric-arc-length"
+   ]
+  },
+  {
+   "id": "polar-length-element",
+   "term": "polar length element",
+   "aliases": [],
+   "taughtIn": "polar-length",
+   "dependsOn": [
+    "polar-arc-length",
+    "length-element"
+   ]
+  },
+  {
+   "id": "polar-surface-area",
+   "term": "surface area from a polar curve",
+   "aliases": [],
+   "taughtIn": "polar-length",
+   "dependsOn": [
+    "polar-arc-length",
+    "parametric-surface-area"
    ]
   }
  ],

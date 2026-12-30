@@ -1,0 +1,72 @@
+{
+ "topic": "polar-length",
+ "hook": "How long is the tape on a roll? You will not want to unroll it. The edge of the tape is a spiral, and in polar coordinates a spiral has a very short equation. Its length is an integral that you can almost do in your head.",
+ "prereq": [
+  {
+   "q": "How long is an arc of a circle with the radius $r$ and the angle $d\\theta$?",
+   "options": [
+    "$r\\,d\\theta$",
+    "$d\\theta$",
+    "$\\frac{1}{2}r^2\\,d\\theta$"
+   ],
+   "correct": 0,
+   "why": "In radians, arc is radius times angle.",
+   "review": "trig-review"
+  },
+  {
+   "q": "What is the length element of a parametric curve?",
+   "options": [
+    "$\\sqrt{x'(t)^2 + y'(t)^2}\\,dt$",
+    "$(x'(t) + y'(t))\\,dt$",
+    "$\\sqrt{x(t)^2 + y(t)^2}\\,dt$"
+   ],
+   "correct": 0,
+   "why": "Speed times time.",
+   "review": "parametric-length"
+  }
+ ],
+ "figure": {
+  "figure": "polar-length-triangle",
+  "caption": "A tiny step has two parts: r dθ sideways and dr outward."
+ },
+ "chain": [
+  {
+   "cause": "Turn by a tiny angle dθ",
+   "effect": "the point moves r dθ sideways and dr outward"
+  },
+  {
+   "cause": "Use the Pythagorean theorem",
+   "effect": "ds = √(r² + r′²) dθ"
+  },
+  {
+   "cause": "Add up over an interval that draws the curve once",
+   "effect": "you get the length"
+  },
+  {
+   "cause": "Multiply by 2π times the distance from an axis",
+   "effect": "you get a surface area"
+  }
+ ],
+ "ideas": [
+  "$L = \\int_{\\alpha}^{\\beta} \\sqrt{r^2 + (r')^2}\\,d\\theta$ with $r' = \\frac{dr}{d\\theta}$.",
+  "For cardioids, use $1 + \\cos\\theta = 2\\cos^2\\frac{\\theta}{2}$ and $1 - \\cos\\theta = 2\\sin^2\\frac{\\theta}{2}$. Mind the absolute value.",
+  "For $r = e^{a\\theta}$ the root is a constant times $r$.",
+  "Check with the picture: a curve that winds once around the pole is about as long as a circle of a medium radius.",
+  "Surface about the $x$-axis: $\\int 2\\pi r\\sin\\theta\\,ds$."
+ ],
+ "misconception": {
+  "wrong": "The length is $\\int r\\,d\\theta$.",
+  "right": "That is right only for a circle around the pole. A petal that runs straight outward and back has nearly no sideways part, and still it has a length."
+ },
+ "check": [
+  "ccl-polar-length-14",
+  "ccl-polar-length-5",
+  "ccl-polar-length-6",
+  "ccl-polar-length-7",
+  "ccl-polar-length-1",
+  "ccl-polar-length-9",
+  "ccl-polar-length-10",
+  "ccl-polar-length-16"
+ ],
+ "summary": "A tiny step on a polar curve has a sideways part r dθ and an outward part dr. So the length is the integral of √(r² + r′²) dθ. Choose an interval that draws the curve once. The same length element, times 2π and the distance from an axis, gives the area of a surface of revolution."
+}
