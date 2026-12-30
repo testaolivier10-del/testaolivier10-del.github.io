@@ -24,6 +24,7 @@ Status file for `collegecalculus/tools/epsilon-delta-lab.html` (chapter `limits`
 - One main control: the gate (knob, or either door anywhere along its height, or keys). Both doors move together. Quiet: which curve, Undo, "Ask for less error".
 - Moves: a bead runs through the gate and the float and dial follow it; the channel narrows, then the picture moves in 10 times closer (after 3 and 6 demands); red parts throw sparks.
 - Curves: the pump 5x − 4 at 5; √x at 4 (unequal sides); x² at 3; a hole; a jump claimed as 3; the pump with a wrong claim (22). In the last two the second demand has no answer.
+- Under the picture: one or two plain sentences on what this gate does (`K.cause().say`).
 - Behind "?": the definition, the numbers of this demand, how to read the picture, what is simplified.
 
 ## Test yourself (seeded, no limit; over 200 different problems of each kind in 1,000 seeds)

@@ -24,7 +24,7 @@ test('every demand of Explore: the largest delta by search, and the red parts by
     const { eps, z } = X.demand(C, i), L = largest(C.c, eps, 6 / z), m = X.reach(C.c, eps).max; near(m, L, 1e-8 / z + 1e-9, `${C.id} ${eps}`);
     for (const k of [0.1, 0.5, 0.92]) { const d = C.hx / z * k, B = X.bad(C.c, eps, d); assert.equal(X.works(C.c, eps, d), !B.length, `${C.id} ${eps} ${d}`);
       for (let j = 0; j < 2000; j++) { const x = C.c.a + d * (2 * (j + 0.5) / 2000 - 1), out = Math.abs(val(C.c, x) - C.c.L) >= eps, red = B.some(b => x > b[0] && x < b[1]), edge = B.some(b => Math.min(Math.abs(x - b[0]), Math.abs(x - b[1])) < 1e-9); if (!edge) assert.equal(red, out, `${C.id} ${eps} ${d} x=${x}`); }
-      const t = X.chain(C.c, eps, d, false, C.step / z).map(q => q.t).join(' '); assert.ok(!/NaN|undefined|Infinity/.test(t), t); assert.ok(/kept|largest/.test(t) === X.works(C.c, eps, d), t); }
+      const t = X.because(C.c, eps, d, C.step / z); assert.ok(!/NaN|undefined|Infinity/.test(t), t); assert.ok(/holds|as wide/.test(t) === X.works(C.c, eps, d), t); }
   }
   assert.ok(!X.real(by('jump')) && !X.real(by('wrong')) && X.real(by('hole'))); assert.equal(X.reach(by('jump'), 0.8).max, 0); assert.equal(X.reach(by('jump'), 1.5).max, 1); assert.ok(Number.isNaN(X.f(by('hole'), 2)));
 });

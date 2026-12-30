@@ -199,13 +199,12 @@
     }
 
     /* ---- words */
-    function narrow(){ return window.innerWidth < 1000; }
+    var said = ''; function narrow(){ return window.innerWidth < 1000; }
     function words(){
       var q = S.q, w = want(), k = c(); if(!q){
-        var e = Math.abs(A.e / w.e - 1) > 1e-9 ? +A.e.toPrecision(3) : w.e, ok = X.works(k, e, S.d), end = S.i >= X.LEVELS - 1, parts = X.chain(k, e, S.d, window.innerWidth < 600, stepNow()); if(ok && end) cause.take('Nine demands, and each one has an answer. A limit means that this never stops.'); else cause.set(parts);
-        ask.textContent = end ? (window.innerWidth < 600 ? 'It never ends' : 'You can go on forever') : window.innerWidth < 600 ? 'Less error' : 'Ask for less error'; ask.disabled = end; ask.classList.toggle('is-go', ok && !end); scene.classList.toggle('is-ok', ok); if(narrow()) why.style.minHeight = Math.max(parseFloat(why.style.minHeight) || 0, why.offsetHeight) + 'px'; say(cause.text()); }
-      var hid = q && !q.done && !q.show;
-      cv.setAttribute('aria-label', 'Graph of f of x = ' + X.say(k) + ' near x = ' + num(k.a) + '. The claimed limit is ' + num(k.L) + '. ' + (w.chan && !letters() ? 'The green channel allows outputs from ' + num(k.L - w.e, 5) + ' to ' + num(k.L + w.e, 5) + '. ' : '') + (q && q.p.marks ? 'The curve leaves the channel at x = ' + num(q.p.marks[0]) + ' and x = ' + num(q.p.marks[1]) + '. ' : '') + (hid ? '' : cause.text())); refLater();
+        var e = Math.abs(A.e / w.e - 1) > 1e-9 ? +A.e.toPrecision(3) : w.e, ok = X.works(k, e, S.d), end = S.i >= X.LEVELS - 1, line = ok && end ? 'Nine demands, and each one has an answer. A limit means that this never stops.' : X.because(k, e, S.d, stepNow()); cause.say(line); said = line.replace(/\[\[\w+\|(.*?)\]\]/g, '$1');
+        ask.textContent = end ? (window.innerWidth < 600 ? 'It never ends' : 'You can go on forever') : window.innerWidth < 600 ? 'Less error' : 'Ask for less error'; ask.disabled = end; ask.classList.toggle('is-go', ok && !end); scene.classList.toggle('is-ok', ok); if(narrow()) why.style.minHeight = Math.max(parseFloat(why.style.minHeight) || 0, why.offsetHeight) + 'px'; say(said); }
+      cv.setAttribute('aria-label', 'Graph of f of x = ' + X.say(k) + ' near x = ' + num(k.a) + '. The claimed limit is ' + num(k.L) + '. ' + (w.chan && !letters() ? 'The green channel allows outputs from ' + num(k.L - w.e, 5) + ' to ' + num(k.L + w.e, 5) + '. ' : '') + (q && q.p.marks ? 'The curve leaves the channel at x = ' + num(q.p.marks[0]) + ' and x = ' + num(q.p.marks[1]) + '. ' : '') + (q ? '' : said)); refLater();
     }
 
     /* ---- cue, tour, "?" */

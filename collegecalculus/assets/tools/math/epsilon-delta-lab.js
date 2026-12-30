@@ -11,7 +11,7 @@
      span(c, eps, side)            [t0, t1]: the distances t from a, on that side, with f strictly inside (L − ε, L + ε); null: none
      reach(c, eps)                 { l, r, max, side }: how far you may go on each side, and the largest δ. max 0: no δ works
      works(c, eps, d)              does this δ keep the promise?     bad(c, eps, d)  [[x0, x1], ...] the inputs that break it
-     chain(c, eps, d, brief)       why, in words
+     because(c, eps, d, step)      why, in one or two plain sentences; step: the gate's step, to say when it cannot open wider
      generate(r, type), check(p, answer), field(p, id, text). Types: TYPES. */
 (function(G){
   'use strict';
@@ -64,12 +64,12 @@
     var B = bad(c, eps, d), o = null; B.forEach(function(b){ [b[0], b[1]].forEach(function(x){ var s = x < c.a - E9 ? -1 : x > c.a + E9 ? 1 : b[0] < c.a - E9 ? -1 : 1, y = Math.abs(x - c.a) < E9 ? lim(c, s) : f(c, x), e = Math.abs(y - c.L); if(!o || e > o.e + 1e-9) o = { x: x, y: y, e: e, side: s, at: Math.abs(x - c.a) < E9 }; }); }); return o;
   }
   function places(v){ v = Math.abs(v); return v >= 0.1 || v === 0 ? 3 : v >= 0.01 ? 4 : 5; }
-  function chain(c, eps, d, brief, step){
-    var R = reach(c, eps), n = places(eps), q = num(d, places(d)), e = num(eps, n);
-    if(R.max === 0){ var s = R.l === 0 ? -1 : 1, y = lim(c, s); return (brief ? [] : [{ t: 'every gate lets in inputs just ' + (s < 0 ? 'left' : 'right') + ' of ' + num(c.a), role: 'd' }]).concat([{ t: (brief ? 'near ' + num(c.a) + ', ' : '') + 'f(x) stays near ' + num(y) + ', ' + num(Math.abs(y - c.L)) + ' from ' + num(c.L), role: 'no' }, { t: brief ? 'no δ works for this ε' : 'no δ works for ε = ' + e + ': ' + num(c.L) + ' is not the limit', role: 'no' }]); }
-    if(!works(c, eps, d)){ var w = worst(c, eps, d); return [{ t: brief ? 'x can be near ' + num(w.x, n) : 'this gate lets in x near ' + num(w.x, n), role: 'd' }, { t: 'f(x) is off by ' + num(w.e, n), role: 'no' }, { t: 'more than ' + e + (brief ? ': it breaks' : ': the promise breaks'), role: 'no' }]; }
-    if(step && d + step > R.max + 1e-12 && isFinite(R.max)){ var L = [{ t: (R.side <= 0 ? 'left' : 'right') + ' side leaves at ' + num(R.max, n), role: 'd' }]; if(R.side){ var o = R.side < 0 ? R.r : R.l; if(isFinite(o)) L.push({ t: 'the ' + (R.side < 0 ? 'right' : 'left') + ' could go to ' + num(o, n), role: 'd' }); } else L = [{ t: 'both sides leave at ' + num(R.max, n), role: 'd' }]; return L.concat({ t: brief ? 'largest δ here' : 'the smaller one is the largest δ', role: 'ok' }).map(function(x, i, a){ return a.length === 2 && i === 1 ? { t: 'the largest δ', role: 'ok' } : x; }); }
-    return [{ t: 'x within ' + q + ' of ' + num(c.a), role: 'd' }, { t: 'f(x) within ' + e + ' of ' + num(c.L), role: 'e' }, { t: 'promise kept', role: 'ok' }];
+  function because(c, eps, d, step){ // one or two plain sentences: what the gate does. [[role|words]] carries the color of its idea
+    var R = reach(c, eps), n = places(eps), e = num(eps, n);
+    if(R.max === 0){ var s = R.l === 0 ? -1 : 1, y = lim(c, s); return 'However small the gate, just ' + (s < 0 ? 'left' : 'right') + ' of ' + num(c.a) + ' the output stays near ' + num(y) + ', [[no|' + num(Math.abs(y - c.L)) + ' away from ' + num(c.L) + ']]. So no δ answers ε = ' + e + ', and ' + num(c.L) + ' is not the limit.'; }
+    if(!works(c, eps, d)){ var w = worst(c, eps, d); return 'Your gate lets in inputs near ' + num(w.x, n) + '. There the output is [[no|' + num(w.e, n) + ' off]], more than the ' + e + ' that is allowed.'; }
+    if(step && d + step > R.max + 1e-12 && isFinite(R.max)){ var o = R.side < 0 ? R.r : R.l, S = R.side < 0 ? ['left', 'right'] : ['right', 'left']; return 'This is as wide as the gate may be. ' + (R.side ? 'The ' + S[0] + ' side leaves the channel at a distance of [[d|' + num(R.max, n) + ']]' + (isFinite(o) ? ', though the ' + S[1] + ' could go to ' + num(o, n) : '') + '.' : 'Both sides leave the channel at a distance of [[d|' + num(R.max, n) + ']].'); }
+    return 'Every input within [[d|' + num(d, places(d)) + ' of ' + num(c.a) + ']] gives an output within [[ok|' + e + ' of ' + num(c.L) + ']]. The promise holds.';
   }
 
   /* ---- Explore: hx, hy the half width and height of the view, eps the first demands, step the gate's step, d0 where it starts */
@@ -211,5 +211,5 @@
     for(i = 0; i < a.length; i++) if(a[i] !== p.order[i]) break; if(i === a.length) return { ok: false, why: ['Right so far. ' + (p.order.length - i === 1 ? 'One line is' : p.order.length - i + ' lines are') + ' still missing.'] };
     return { ok: false, why: [p.order[i] === 'e' ? 'The demand comes first. Before you know $\\varepsilon$ you cannot answer it.' : p.order[i] === 'd' ? 'Line ' + (i + 1) + ': name your $\\delta$ before you talk about $x$.' : p.order[i] === 'x' ? 'Line ' + (i + 1) + ': first say which $x$ you look at.' : 'Line ' + (i + 1) + ' uses something that has not been said yet.'] };
   }
-  M.register('epsilonDeltaLab', { CASES: CASES, LEVELS: LEVELS, TYPES: TYPES, demand: demand, f: f, lim: lim, real: real, span: span, reach: reach, works: works, bad: bad, worst: worst, chain: chain, view: view, tex: tex, say: say, limTex: limTex, num: num, places: places, hole: hole, generate: generate, check: check, field: read, answers: answers });
+  M.register('epsilonDeltaLab', { CASES: CASES, LEVELS: LEVELS, TYPES: TYPES, demand: demand, f: f, lim: lim, real: real, span: span, reach: reach, works: works, bad: bad, worst: worst, because: because, view: view, tex: tex, say: say, limTex: limTex, num: num, places: places, hole: hole, generate: generate, check: check, field: read, answers: answers });
 })(typeof window !== 'undefined' ? window : globalThis);
