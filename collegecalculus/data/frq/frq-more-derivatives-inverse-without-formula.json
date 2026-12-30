@@ -1,0 +1,194 @@
+{
+ "id": "frq-more-derivatives-inverse-without-formula",
+ "type": "problem",
+ "points": 8,
+ "title": "An inverse that nobody can write down",
+ "units": [
+  "more-derivatives"
+ ],
+ "topics": [
+  "inverse-function-derivatives",
+  "inverse-trig-derivatives",
+  "logarithmic-differentiation"
+ ],
+ "practices": [
+  "2",
+  "5"
+ ],
+ "stimulus": "Let $f(x) = \\ln x + \\arctan x$ for $x \\gt 0$.",
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find $f'(x)$ and explain why $f$ has an inverse.",
+   "rubric": [
+    {
+     "point": "$f'(x) = \\frac{1}{x} + \\frac{1}{1 + x^2}$.",
+     "accept": [
+      "an equal form"
+     ]
+    },
+    {
+     "point": "$f'(x) \\gt 0$ for each $x \\gt 0$, so $f$ keeps climbing and is one-to-one.",
+     "accept": [
+      "passes the horizontal line test, with the positive slope as the reason"
+     ]
+    }
+   ],
+   "sample": "$f'(x) = \\frac{1}{x} + \\frac{1}{1 + x^2}$. For $x \\gt 0$ both terms are positive, so $f$ climbs on its whole domain. It takes no value twice, so it is one-to-one and has an inverse."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the exact value of $(f^{-1})'\\left(\\frac{\\pi}{4}\\right)$.",
+   "rubric": [
+    {
+     "point": "Finds the matching input: $f(1) = 0 + \\frac{\\pi}{4}$.",
+     "accept": [
+      "$f^{-1}\\left(\\frac{\\pi}{4}\\right) = 1$"
+     ]
+    },
+    {
+     "point": "$\\frac{1}{f'(1)} = \\frac{1}{1 + \\frac{1}{2}} = \\frac{2}{3}$.",
+     "accept": [
+      "2/3"
+     ]
+    }
+   ],
+   "sample": "$f(1) = \\ln 1 + \\arctan 1 = \\frac{\\pi}{4}$, so the matching input is 1. $f'(1) = 1 + \\frac{1}{2} = \\frac{3}{2}$, and $(f^{-1})'\\left(\\frac{\\pi}{4}\\right) = \\frac{2}{3}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1,
+       1.5
+      ]
+     },
+     "prob": false,
+     "tol": 0.002,
+     "mistakes": [
+      {
+       "value": 1.5,
+       "why": "That is $f'(1)$. The inverse has the reciprocal slope."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             4,
+             3.141592653589793
+            ]
+           },
+           {
+            "fn": "div",
+            "args": [
+             1,
+             {
+              "fn": "add",
+              "args": [
+               1,
+               {
+                "fn": "pow",
+                "args": [
+                 {
+                  "fn": "div",
+                  "args": [
+                   3.141592653589793,
+                   4
+                  ]
+                 },
+                 2
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "You put $\\frac{\\pi}{4}$ into $f'$. Find the $x$ with $f(x) = \\frac{\\pi}{4}$ first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "Write an equation of the tangent line to the graph of $f^{-1}$ at $x = \\frac{\\pi}{4}$.",
+   "rubric": [
+    {
+     "point": "$y = 1 + \\frac{2}{3}\\left(x - \\frac{\\pi}{4}\\right)$.",
+     "accept": [
+      "any equivalent equation",
+      "a correct line from a wrong slope in part b"
+     ]
+    }
+   ],
+   "sample": "The point is $\\left(\\frac{\\pi}{4}, 1\\right)$ and the slope $\\frac{2}{3}$, so $y = 1 + \\frac{2}{3}\\left(x - \\frac{\\pi}{4}\\right)$."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Let $g(x) = x^{f(x)}$. Use logarithms to find $g'(1)$ exactly.",
+   "rubric": [
+    {
+     "point": "$\\ln g(x) = f(x)\\ln x$.",
+     "accept": [
+      "$g(x) = e^{f(x)\\ln x}$"
+     ]
+    },
+    {
+     "point": "$\\frac{g'(x)}{g(x)} = f'(x)\\ln x + \\frac{f(x)}{x}$.",
+     "accept": [
+      "the same derivative from the form with $e$"
+     ]
+    },
+    {
+     "point": "$g(1) = 1$ and $\\ln 1 = 0$, so $g'(1) = f(1) = \\frac{\\pi}{4}$.",
+     "accept": [
+      "about 0.785, with the exact value shown"
+     ]
+    }
+   ],
+   "sample": "$\\ln g(x) = f(x)\\ln x$. The product rule gives $\\frac{g'(x)}{g(x)} = f'(x)\\ln x + \\frac{f(x)}{x}$. At $x = 1$: $\\ln 1 = 0$, $f(1) = \\frac{\\pi}{4}$ and $g(1) = 1^{f(1)} = 1$. So $g'(1) = \\frac{\\pi}{4}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       3.141592653589793,
+       4
+      ]
+     },
+     "prob": false,
+     "tol": 0.001,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         1,
+         0
+        ]
+       },
+       "why": "The first term is 0 at $x = 1$, but $\\frac{f(1)}{1}$ is not."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

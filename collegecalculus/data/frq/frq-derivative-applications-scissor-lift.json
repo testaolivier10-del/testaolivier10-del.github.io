@@ -1,0 +1,196 @@
+{
+ "id": "frq-derivative-applications-scissor-lift",
+ "type": "problem",
+ "points": 10,
+ "title": "A scissor lift",
+ "units": [
+  "derivative-applications"
+ ],
+ "topics": [
+  "related-rates",
+  "linear-approximation"
+ ],
+ "practices": [
+  "4",
+  "2",
+  "6"
+ ],
+ "stimulus": "<p>A scissor lift has three equal stages on top of each other. In each stage two arms, 2.5 m long, cross like a pair of scissors. When the feet of an arm pair are $x$ meters apart, the stage is $h$ meters high, and each arm is the longest side of a right triangle with the legs $x$ and $h$. The platform is $P = 3h$ meters above the base. A motor pulls the feet together at 0.05 m/s. Right now $x = 2$.</p>",
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Write the equation that links $x$ and $h$ at every moment, and find $P$ right now.",
+   "rubric": [
+    {
+     "point": "$x^2 + h^2 = 6.25$.",
+     "accept": [
+      "$h = \\sqrt{6.25 - x^2}$"
+     ]
+    },
+    {
+     "point": "$h = 1.5$, so $P = 4.5$ m.",
+     "accept": [
+      "4.5 m"
+     ]
+    }
+   ],
+   "sample": "The arm is the longest side, so $x^2 + h^2 = 2.5^2 = 6.25$. With $x = 2$: $h = \\sqrt{2.25} = 1.5$ and $P = 3 \\cdot 1.5 = 4.5$ m."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "How fast is the platform rising right now? Give units.",
+   "rubric": [
+    {
+     "point": "Differentiates with respect to $t$: $2x\\frac{dx}{dt} + 2h\\frac{dh}{dt} = 0$.",
+     "accept": [
+      "an equal equation"
+     ]
+    },
+    {
+     "point": "Uses $\\frac{dx}{dt} = -0.05$, with the minus sign.",
+     "accept": [
+      "states that $x$ is getting smaller and uses it"
+     ]
+    },
+    {
+     "point": "$\\frac{dP}{dt} = 3\\frac{dh}{dt} = 0.2$ m/s.",
+     "accept": [
+      "0.2 meters per second"
+     ]
+    }
+   ],
+   "sample": "$2x\\frac{dx}{dt} + 2h\\frac{dh}{dt} = 0$, so $\\frac{dh}{dt} = -\\frac{x}{h}\\frac{dx}{dt} = -\\frac{2}{1.5} \\cdot (-0.05) = \\frac{1}{15}$ m/s. The platform rises three times as fast: $\\frac{dP}{dt} = 0.2$ m/s.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       3,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           0.05
+          ]
+         },
+         1.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "askUnit": false,
+     "tol": 0.002,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         15
+        ]
+       },
+       "why": "That is the rate of one stage. The platform sits on three."
+      },
+      {
+       "value": -0.2,
+       "why": "$x$ gets smaller, so $\\frac{dx}{dt} = -0.05$ and the platform goes up."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Let $\\theta$ be the angle between an arm and the base. How fast is $\\theta$ changing right now?",
+   "rubric": [
+    {
+     "point": "$\\cos\\theta = \\frac{x}{2.5}$, so $-\\sin\\theta\\frac{d\\theta}{dt} = \\frac{1}{2.5}\\frac{dx}{dt}$.",
+     "accept": [
+      "a correct equation from $\\sin\\theta$ or $\\tan\\theta$"
+     ]
+    },
+    {
+     "point": "$\\sin\\theta = 0.6$ gives $\\frac{d\\theta}{dt} = \\frac{1}{30} \\approx 0.033$ radian per second.",
+     "accept": [
+      "about 1.9 degrees per second"
+     ]
+    }
+   ],
+   "sample": "$\\cos\\theta = \\frac{x}{2.5}$ gives $-\\sin\\theta\\frac{d\\theta}{dt} = \\frac{-0.05}{2.5} = -0.02$. Now $\\sin\\theta = \\frac{h}{2.5} = 0.6$, so $\\frac{d\\theta}{dt} = \\frac{0.02}{0.6} = \\frac{1}{30}$ radian per second."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Use a linear approximation to estimate the height of the platform 3 seconds from now. Then find the exact height at that time and explain why the estimate is too large.",
+   "rubric": [
+    {
+     "point": "Estimate: $4.5 + 0.2 \\cdot 3 = 5.1$ m.",
+     "accept": [
+      "5.1 m, or a correct estimate from a wrong rate in part b"
+     ]
+    },
+    {
+     "point": "Exact: $x = 1.85$ and $P = 3\\sqrt{6.25 - 1.85^2} \\approx 5.04$ m.",
+     "accept": [
+      "5.04 to 5.05 m"
+     ]
+    },
+    {
+     "point": "The platform slows down as it rises, since $\\frac{x}{h}$ gets smaller, and the estimate assumes a constant rate.",
+     "accept": [
+      "the rate of 0.2 m/s holds at the start and shrinks afterward"
+     ]
+    }
+   ],
+   "sample": "The estimate is $4.5 + 0.2 \\cdot 3 = 5.1$ m. After 3 s the feet are $2 - 0.15 = 1.85$ m apart, so $P = 3\\sqrt{6.25 - 3.4225} \\approx 5.04$ m. The rate is $\\frac{dP}{dt} = 0.15 \\cdot \\frac{x}{h}$. While the lift goes up, $x$ shrinks and $h$ grows, so the platform slows down. The estimate keeps the first rate of 0.2 m/s for all 3 seconds and ends up too high.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       3,
+       {
+        "fn": "sqrt",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           6.25,
+           {
+            "fn": "pow",
+            "args": [
+             1.85,
+             2
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m",
+     "askUnit": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "value": 5.1,
+       "why": "That is the estimate. The check asks for the exact height after 3 seconds."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

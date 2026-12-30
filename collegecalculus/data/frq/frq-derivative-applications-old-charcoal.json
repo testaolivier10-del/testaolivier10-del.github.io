@@ -1,0 +1,225 @@
+{
+ "id": "frq-derivative-applications-old-charcoal",
+ "type": "problem",
+ "points": 8,
+ "title": "How old is the charcoal, and how sure are we?",
+ "units": [
+  "derivative-applications"
+ ],
+ "topics": [
+  "growth-decay",
+  "differentials-error"
+ ],
+ "practices": [
+  "4",
+  "2",
+  "6"
+ ],
+ "stimulus": "Charcoal from an old fireplace is tested. Let $p$ be the share of carbon-14 that is left, compared with living wood. The half-life of carbon-14 is about 5,730 years. The laboratory reports $p = 0.22$ with a possible error of $\\pm 0.005$. (The report is invented.)",
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Write $p$ as a function of the age $t$ in years, and solve for $t$.",
+   "rubric": [
+    {
+     "point": "$p = \\left(\\frac{1}{2}\\right)^{t/5730}$.",
+     "accept": [
+      "$p = e^{-kt}$ with $k = \\frac{\\ln 2}{5730}$"
+     ]
+    },
+    {
+     "point": "$t = -\\frac{5730}{\\ln 2}\\ln p$.",
+     "accept": [
+      "an equal formula"
+     ]
+    }
+   ],
+   "sample": "$p = \\left(\\frac{1}{2}\\right)^{t/5730} = e^{-t\\ln 2/5730}$. Taking logarithms, $\\ln p = -\\frac{\\ln 2}{5730}t$, so $t = -\\frac{5730}{\\ln 2}\\ln p$."
+  },
+  {
+   "label": "b",
+   "points": 1,
+   "prompt": "Find the age of the charcoal. Round to 100 years.",
+   "rubric": [
+    {
+     "point": "About 12,500 years.",
+     "accept": [
+      "12,520 years, or 12,400 to 12,600 with the work shown"
+     ]
+    }
+   ],
+   "sample": "$t = -\\frac{5730}{\\ln 2}\\ln 0.22 \\approx 8267 \\cdot 1.514 \\approx 12,500$ years.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       5730,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "ln",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             1,
+             0.22
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "ln",
+          "args": [
+           2
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 60,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         5730,
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "ln",
+            "args": [
+             {
+              "fn": "div",
+              "args": [
+               1,
+               0.78
+              ]
+             }
+            ]
+           },
+           {
+            "fn": "ln",
+            "args": [
+             2
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "22% is what is left, not what is gone."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Use a differential to estimate the possible error of the age.",
+   "rubric": [
+    {
+     "point": "$\\frac{dt}{dp} = -\\frac{5730}{p\\ln 2}$.",
+     "accept": [
+      "an equal derivative"
+     ]
+    },
+    {
+     "point": "Multiplies by $dp = 0.005$ at $p = 0.22$.",
+     "accept": [
+      "correct numbers in the differential"
+     ]
+    },
+    {
+     "point": "About $\\pm 190$ years.",
+     "accept": [
+      "185 to 190 years"
+     ]
+    }
+   ],
+   "sample": "$dt = -\\frac{5730}{p\\ln 2}\\,dp$. With $p = 0.22$ and $dp = \\pm 0.005$: $|dt| = \\frac{5730 \\cdot 0.005}{0.22\\ln 2} \\approx 188$ years. The age is about 12,500 years, give or take 190.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         5730,
+         0.005
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         0.22,
+         {
+          "fn": "ln",
+          "args": [
+           2
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           5730,
+           0.005
+          ]
+         },
+         {
+          "fn": "ln",
+          "args": [
+           2
+          ]
+         }
+        ]
+       },
+       "why": "The derivative of $\\ln p$ is $\\frac{1}{p}$. Divide by 0.22 as well."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Another sample has $p = 0.02$ with the same possible error of $\\pm 0.005$. Without finding its age, explain what happens to the error of the age and why this method does not work well for very old samples.",
+   "rubric": [
+    {
+     "point": "The error is 11 times as large, since $|dt|$ is proportional to $\\frac{1}{p}$.",
+     "accept": [
+      "about 2,070 years"
+     ]
+    },
+    {
+     "point": "For very old samples $p$ is close to 0, so a tiny error in the share makes a huge error in the age.",
+     "accept": [
+      "an explanation with the steep graph of the logarithm near 0"
+     ]
+    }
+   ],
+   "sample": "$|dt| = \\frac{5730}{p\\ln 2}|dp|$ has $p$ in the bottom. From 0.22 to 0.02 the error becomes 11 times as large, about 2,070 years. In very old samples hardly any carbon-14 is left. Then $p$ is close to 0, and the smallest error in $p$ leads to a very large error in the age."
+  }
+ ]
+}

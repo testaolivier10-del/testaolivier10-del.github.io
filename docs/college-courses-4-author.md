@@ -56,6 +56,8 @@ allowed in the map only when the word is a concept's term or alias there; otherw
 - In notes write `\lt` and `\gt` inside math (a bare < is read as a tag by the word count). Use raw strings for notes.
 - Formulas do not count toward the 700 words of a notes page, so a page that looks long can fail.
 - Numeric keys: `R('value', 'arctan(x)', 0.5)` evaluates any expression at a number, and arguments nest.
+- (chapters 6 and 7) Typed answers read `sinh(x)`, `sinh^-1(x)` and the other hyperbolic names; in math write `\sinh`, `\cosh`, `\tanh`, `\coth`, and `\operatorname{sech}`. `G.implicit(F)` draws F(x, y) = 0.
+  On an implicit curve the grader compares formulas in x and y as they stand, so ask for forms that follow from differentiating, not ones simplified with the curve's equation.
 
 ## Notes for Developmental Psychology
 (first author, chapters 1 and 2, 2026-12-30)

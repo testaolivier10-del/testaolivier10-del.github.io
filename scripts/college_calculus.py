@@ -6,7 +6,7 @@
     T.svg('fig-id', 'Title', 'Alt text', text(200, 24, 'Heading', 17, bold=True) + G.out())
 
 x0, x1, y0, y1 are in graph units; box is (left, top, width, height) in pixels of a figure 400 wide. A curve leaves the box
-cleanly at the edge; f may return None or raise where it is undefined, and the line breaks there. Colors: INK, GREEN, ORANGE,
+cleanly at the edge; f may return None or raise where it is undefined, and the line breaks there. implicit(F) draws F(x, y) = 0. Colors: INK, GREEN, ORANGE,
 BLUE, GREY (one color per idea). check(...) solves an `expr` or `num` key a second way with SymPy (used in /tmp scripts)."""
 import math
 INK, GREEN, ORANGE, BLUE, GREY, PALE = '#1F2A28', '#2B6A2F', '#B4541A', '#1F5FA8', '#5B6763', '#DCE1DE'
@@ -55,6 +55,34 @@ class Graph:
             if len(r) > 1: s.b.append('<polyline fill="none" stroke="%s" stroke-width="%g" stroke-linejoin="round" stroke-linecap="round"%s points="%s"/>' % (color, width, ' stroke-dasharray="%s"' % dash if dash else '', ' '.join('%.1f,%.1f' % (s.X(x), s.Y(y)) for x, y in r)))
     def param(s, fx, fy, a, b, color=GREEN, width=2.8, dash=None, n=400):
         s.b.append('<polyline fill="none" stroke="%s" stroke-width="%g"%s points="%s"/>' % (color, width, ' stroke-dasharray="%s"' % dash if dash else '', ' '.join('%.1f,%.1f' % (s.X(fx(a + (b - a) * i / n)), s.Y(fy(a + (b - a) * i / n))) for i in range(n + 1))))
+    def implicit(s, F, color=GREEN, width=2.8, n=160):
+        """The curve F(x, y) = 0, found on a fine grid and joined into lines (implicit curves, conics)."""
+        xs = [s.x0 + (s.x1 - s.x0) * i / n for i in range(n + 1)]; ys = [s.y0 + (s.y1 - s.y0) * (j + 0.0001) / (n + 0.0002) for j in range(n + 1)]
+        V = [[F(u, v) + 1e-12 for v in ys] for u in xs]; E = {}
+        def cut(i, j, k, l):
+            a, b = V[i][j], V[k][l]
+            if (a > 0) == (b > 0): return None
+            q = a / (a - b); return ((i, j, k, l), (xs[i] + q * (xs[k] - xs[i]), ys[j] + q * (ys[l] - ys[j])))
+        seg = []
+        for i in range(n):
+            for j in range(n):
+                c = [z for z in (cut(i, j, i + 1, j), cut(i + 1, j, i + 1, j + 1), cut(i, j + 1, i + 1, j + 1), cut(i, j, i, j + 1)) if z]
+                for m in range(0, len(c) - 1, 2): seg.append((c[m], c[m + 1]))
+        pos = {}; nb = {}
+        for a, b in seg:
+            pos[a[0]] = a[1]; pos[b[0]] = b[1]; nb.setdefault(a[0], []).append(b[0]); nb.setdefault(b[0], []).append(a[0])
+        left = set(pos)
+        def walk(z0):
+            run = [z0]; left.discard(z0)
+            while True:
+                nx = [z for z in nb[run[-1]] if z in left]
+                if not nx: break
+                run.append(nx[0]); left.discard(nx[0])
+            return run
+        while left:
+            ends = [z for z in left if len(nb[z]) == 1]; r = walk(ends[0] if ends else next(iter(left)))
+            if r[0] in nb[r[-1]] and len(r) > 2: r.append(r[0])
+            s.b.append('<polyline fill="none" stroke="%s" stroke-width="%g" stroke-linejoin="round" stroke-linecap="round" points="%s"/>' % (color, width, ' '.join('%.1f,%.1f' % (s.X(pos[z][0]), s.Y(pos[z][1])) for z in r)))
     def line(s, xa, ya, xb, yb, color=GREY, width=1.8, dash='5 4'): s.b.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%g"%s/>' % (s.X(xa), s.Y(ya), s.X(xb), s.Y(yb), color, width, ' stroke-dasharray="%s"' % dash if dash else ''))
     def shade(s, xa, ya, xb, yb, fill='#F3E3D3', op=0.75): s.b.insert(0, '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" opacity="%g"/>' % (s.X(min(xa, xb)), s.Y(max(ya, yb)), abs(s.X(xb) - s.X(xa)), abs(s.Y(yb) - s.Y(ya)), fill, op))
     def under(s, f, a, b, g=lambda x: 0, fill='#DCEBDD', n=200):

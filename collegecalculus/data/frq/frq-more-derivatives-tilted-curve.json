@@ -1,0 +1,150 @@
+{
+ "id": "frq-more-derivatives-tilted-curve",
+ "type": "problem",
+ "points": 9,
+ "title": "A tilted curve and its level points",
+ "units": [
+  "more-derivatives"
+ ],
+ "topics": [
+  "implicit-differentiation"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "5"
+ ],
+ "stimulus": "The curve $C$ has the equation $x^2 + xy + 2y^2 = 16$. The point $(2, 2)$ lies on it.",
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Show that $\\frac{dy}{dx} = -\\frac{2x + y}{x + 4y}$.",
+   "rubric": [
+    {
+     "point": "Differentiates both sides: $2x + y + x\\frac{dy}{dx} + 4y\\frac{dy}{dx} = 0$.",
+     "accept": [
+      "the same equation with $y'$"
+     ]
+    },
+    {
+     "point": "Collects, factors and divides to reach the formula.",
+     "accept": [
+      "a correct chain of steps to the stated result"
+     ]
+    }
+   ],
+   "sample": "The product $xy$ gives $y + x\\frac{dy}{dx}$ and $2y^2$ gives $4y\\frac{dy}{dx}$. So $2x + y + (x + 4y)\\frac{dy}{dx} = 0$, and dividing by $x + 4y$ gives $\\frac{dy}{dx} = -\\frac{2x + y}{x + 4y}$."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Write an equation of the tangent line at $(2, 2)$.",
+   "rubric": [
+    {
+     "point": "Slope $-\\frac{6}{10} = -\\frac{3}{5}$.",
+     "accept": [
+      "−0.6"
+     ]
+    },
+    {
+     "point": "$y = 2 - \\frac{3}{5}(x - 2)$.",
+     "accept": [
+      "any equivalent equation"
+     ]
+    }
+   ],
+   "sample": "At $(2, 2)$ the slope is $-\\frac{4 + 2}{2 + 8} = -\\frac{3}{5}$. The line is $y = 2 - \\frac{3}{5}(x - 2)$."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Find both points of $C$ where the tangent line is horizontal.",
+   "rubric": [
+    {
+     "point": "Sets the top equal to 0: $y = -2x$.",
+     "accept": [
+      "$2x + y = 0$"
+     ]
+    },
+    {
+     "point": "Substitutes into the curve: $x^2 - 2x^2 + 8x^2 = 7x^2 = 16$.",
+     "accept": [
+      "an equal equation in $y$"
+     ]
+    },
+    {
+     "point": "$\\left(\\frac{4}{\\sqrt{7}}, -\\frac{8}{\\sqrt{7}}\\right)$ and $\\left(-\\frac{4}{\\sqrt{7}}, \\frac{8}{\\sqrt{7}}\\right)$.",
+     "accept": [
+      "about (1.51, −3.02) and (−1.51, 3.02)"
+     ]
+    }
+   ],
+   "sample": "The slope is 0 when $2x + y = 0$, so $y = -2x$. In the equation of the curve: $x^2 - 2x^2 + 8x^2 = 7x^2 = 16$, so $x = \\pm\\frac{4}{\\sqrt{7}}$. The points are $\\left(\\frac{4}{\\sqrt{7}}, -\\frac{8}{\\sqrt{7}}\\right)$ and $\\left(-\\frac{4}{\\sqrt{7}}, \\frac{8}{\\sqrt{7}}\\right)$. The bottom, $x + 4y = -7x$, is not 0 there."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Find $\\frac{d^2y}{dx^2}$ at $(2, 2)$. Give three decimals.",
+   "rubric": [
+    {
+     "point": "Differentiates the quotient with $\\frac{dy}{dx}$ kept in the derivative of $y$.",
+     "accept": [
+      "differentiates $2x + y + (x + 4y)\\frac{dy}{dx} = 0$ once more"
+     ]
+    },
+    {
+     "point": "$-\\frac{22.4}{100} = -0.224$.",
+     "accept": [
+      "−28/125"
+     ]
+    }
+   ],
+   "sample": "$\\frac{d^2y}{dx^2} = -\\frac{\\left(2 + \\frac{dy}{dx}\\right)(x + 4y) - (2x + y)\\left(1 + 4\\frac{dy}{dx}\\right)}{(x + 4y)^2}$. With $\\frac{dy}{dx} = -0.6$ at $(2, 2)$: $-\\frac{1.4 \\cdot 10 - 6 \\cdot (-1.4)}{100} = -\\frac{22.4}{100} = -0.224$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       -1,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             1.4,
+             10
+            ]
+           },
+           {
+            "fn": "mul",
+            "args": [
+             6,
+             1.4
+            ]
+           }
+          ]
+         },
+         100
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.001,
+     "mistakes": [
+      {
+       "value": -0.14,
+       "why": "You treated $y$ as a constant in $x + 4y$, or lost the second term of the quotient rule."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
