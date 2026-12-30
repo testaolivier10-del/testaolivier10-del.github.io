@@ -1,0 +1,602 @@
+{
+ "stimuli": {
+  "exchange-rational-choice-s1": {
+   "kind": "quantitative",
+   "title": "Three ways to get to campus",
+   "text": "Theo rates what each way of getting to campus gives him and costs him, on a scale from 0 to 10. He then subtracts.",
+   "invented": true,
+   "table": {
+    "caption": "Theo's ratings (invented data for practice)",
+    "cols": [
+     "Way",
+     "Benefit",
+     "Money cost",
+     "Time and effort"
+    ],
+    "rows": [
+     [
+      "Drive alone",
+      "9",
+      "5",
+      "2"
+     ],
+     [
+      "Share a ride",
+      "8",
+      "2",
+      "3"
+     ],
+     [
+      "Bus",
+      "6",
+      "1",
+      "4"
+     ]
+    ]
+   }
+  },
+  "exchange-rational-choice-s2": {
+   "kind": "quantitative",
+   "title": "A garden for ten households",
+   "text": "Ten households share a yard. Each one is asked to put in 60 dollars for a garden. Each 60 dollars that comes in makes the garden worth 15 dollars more to each of the ten, whether they paid or not.",
+   "invented": true,
+   "table": {
+    "caption": "What you give and get (invented data for practice)",
+    "cols": [
+     "Situation",
+     "What you pay",
+     "What the garden is worth to you"
+    ],
+    "rows": [
+     [
+      "All ten pay",
+      "60",
+      "150"
+     ],
+     [
+      "Nine others pay, you do not",
+      "0",
+      "135"
+     ],
+     [
+      "You alone pay",
+      "60",
+      "15"
+     ],
+     [
+      "Nobody pays",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "exchange-rational-choice-s3": {
+   "kind": "text",
+   "title": "The empty dish",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "When Mrs. Osei moved in, the Lunds brought soup. She returned the pot with six oranges in it. \"You do not give back an empty dish,\" she told her son. In winter Mr. Lund fixed her gate. In spring she watched their twins. When her son offered Mr. Lund 20 dollars for the gate, he looked hurt. \"What was that for?\" he said. Two doors down lives a man who has borrowed a ladder, a drill and a car seat. He has never brought anything back but the ladder. People have stopped opening the door to him."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-exchange-rational-choice-1",
+   "unit": "theories",
+   "topic": "exchange-rational-choice",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does rational choice theory assume about people?",
+   "options": [
+    "They weigh costs against benefits",
+    "They follow the needs of the system",
+    "They act on the interests of their class",
+    "They think of money before anything else"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "James Coleman built it into a large sociological theory in 1990. Its roots lie in economics.",
+    "options": [
+     "Right: they pick what serves their goals best among the options they see.",
+     "That is closer to functionalism.",
+     "Marx started from classes. This view starts from single actors.",
+     "Goals can include love, faith, rest or a friend's good opinion."
+    ]
+   }
+  },
+  {
+   "id": "sgy-exchange-rational-choice-2",
+   "unit": "theories",
+   "topic": "exchange-rational-choice",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the net value of sharing a ride for Theo?",
+   "stimulus": "exchange-rational-choice-s1",
+   "why": {
+    "correct": "$8 - (2 + 3) = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      8,
+      {
+       "fn": "add",
+       "args": [
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        8,
+        2
+       ]
+      },
+      "why": "You left out time and effort. Subtract both costs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-exchange-rational-choice-3",
+   "unit": "theories",
+   "topic": "exchange-rational-choice",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how much does the best option beat the second best?",
+   "stimulus": "exchange-rational-choice-s1",
+   "why": {
+    "correct": "Drive alone: $9 - 7 = 2$. Share: 3. Bus: $6 - 5 = 1$. Sharing beats driving by 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the lead over the bus, which is third."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-exchange-rational-choice-4",
+   "unit": "theories",
+   "topic": "exchange-rational-choice",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The city builds a bus lane, and the time and effort of the bus drops from 4 to 1. What does the theory predict?",
+   "stimulus": "exchange-rational-choice-s1",
+   "options": [
+    "Theo shares a ride as he did before",
+    "Theo switches to the bus",
+    "Theo drives alone, since driving has the highest benefit",
+    "Theo stays at home, since each option has a cost"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Change a cost and you change behavior. That is why planners like this view.",
+    "options": [
+     "Sharing is worth 3 to him, and the bus is now worth 4.",
+     "Right: its net value rises to 4, which is more than the 3 for sharing.",
+     "The theory compares net values, not benefits by themselves.",
+     "Each option is still worth more to him than it costs."
+    ]
+   }
+  },
+  {
+   "id": "sgy-exchange-rational-choice-5",
+   "unit": "theories",
+   "topic": "exchange-rational-choice",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Theo in fact goes on driving. What is the best response for a researcher who uses the theory?",
+   "stimulus": "exchange-rational-choice-s1",
+   "options": [
+    "Check if the ratings left out something that he values",
+    "Conclude that Theo is not able to think",
+    "Say that driving is surely best for him, since he does it",
+    "Give up on the view because one prediction failed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If whatever people do is called rational after the fact, the theory cannot be wrong and so cannot teach us anything.",
+    "options": [
+     "Right: perhaps he picks up his daughter at noon. If so, the theory can be tested again with that cost included.",
+     "The ratings may be incomplete. Look there first.",
+     "Then nothing he does could count against the theory, and it explains nothing.",
+     "One case calls for a closer look. Many failures would be another matter."
+    ]
+   }
+  },
+  {
+   "id": "sgy-exchange-rational-choice-6",
+   "unit": "theories",
+   "topic": "exchange-rational-choice",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is your net gain, in dollars, if all ten pay?",
+   "stimulus": "exchange-rational-choice-s2",
+   "why": {
+    "correct": "$150 - 60 = 90$ dollars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      150,
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "That is what you get. Take away the 60 that you pay."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-exchange-rational-choice-7",
+   "unit": "theories",
+   "topic": "exchange-rational-choice",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is your net gain, in dollars, if the nine others pay and you do not?",
+   "stimulus": "exchange-rational-choice-s2",
+   "why": {
+    "correct": "$9 \\times 15 = 135$ dollars, and you pay nothing."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      135,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        135,
+        60
+       ]
+      },
+      "why": "You did not pay in this case, so there is nothing to subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-exchange-rational-choice-8",
+   "unit": "theories",
+   "topic": "exchange-rational-choice",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why might the garden never be planted, although all ten want it?",
+   "stimulus": "exchange-rational-choice-s2",
+   "options": [
+    "The garden costs more than it is worth to the ten of them",
+    "Each gains 45 by not paying, whatever the others do",
+    "The households dislike one another",
+    "No one has 60 dollars to spare this year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the free rider problem. Mancur Olson described it in 1965.",
+    "options": [
+     "If all pay, 600 dollars bring 1,500 dollars of value.",
+     "Right: 135 beats 90, and 0 beats a loss of 45. If all ten reason like that, nobody pays.",
+     "They may be good friends. The problem lies in the arrangement.",
+     "The case says nothing of the kind."
+    ]
+   }
+  },
+  {
+   "id": "sgy-exchange-rational-choice-9",
+   "unit": "theories",
+   "topic": "exchange-rational-choice",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which change solves the problem in the terms of the theory?",
+   "stimulus": "exchange-rational-choice-s2",
+   "options": [
+    "Those who do not pay get no key to the yard",
+    "A poster says how lovely gardens are",
+    "Each household is asked twice instead of once",
+    "The price is raised from 60 to 80 dollars for each of the ten"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many real groups solve it in other ways: friendship, a good name, or a shared meal for those who dig.",
+    "options": [
+     "Right: then not paying costs you the garden, so paying is the better choice.",
+     "They want the garden already. The poster changes no cost.",
+     "Asking again leaves the numbers as they are.",
+     "That makes not paying even more attractive."
+    ]
+   }
+  },
+  {
+   "id": "sgy-exchange-rational-choice-10",
+   "unit": "theories",
+   "topic": "exchange-rational-choice",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which idea does \"You do not give back an empty dish\" express?",
+   "stimulus": "exchange-rational-choice-s3",
+   "options": [
+    "Free riding",
+    "Class consciousness",
+    "Dysfunction",
+    "Reciprocity"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The return need not be equal or quick. It has to show that the tie matters.",
+    "options": [
+     "That is taking without giving back.",
+     "That is about seeing a shared economic position.",
+     "The habit helps the neighbors to get along.",
+     "Right: a favor calls for some return."
+    ]
+   }
+  },
+  {
+   "id": "sgy-exchange-rational-choice-11",
+   "unit": "theories",
+   "topic": "exchange-rational-choice",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why was Mr. Lund hurt by the 20 dollars?",
+   "stimulus": "exchange-rational-choice-s3",
+   "options": [
+    "He had expected at least 50 dollars for his work on the gate",
+    "He does not know what his work is worth",
+    "Cash settled at once what he had meant as a tie",
+    "He had planned to be a free rider"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In a market a debt is paid and gone. Between friends, owing a little is part of what holds them together.",
+    "options": [
+     "Then more money would have pleased him. He asks what it was for.",
+     "The price is not what bothers him.",
+     "Right: paying in full closes the account, and he had wanted it to stay open.",
+     "He gave the work. A free rider takes."
+    ]
+   }
+  },
+  {
+   "id": "sgy-exchange-rational-choice-12",
+   "unit": "theories",
+   "topic": "exchange-rational-choice",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does exchange theory explain what happened to the man two doors down?",
+   "stimulus": "exchange-rational-choice-s3",
+   "options": [
+    "He took on the duty of keeping the street in balance",
+    "He took more than he gave, so others ended the tie",
+    "He belongs to the class that owns the tools",
+    "He gave the wrong meaning to the word \"ladder\""
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "George Homans and Peter Blau described such give and take around 1960.",
+    "options": [
+     "That is a functionalist phrase, and it does not fit him.",
+     "Right: for them the costs came to outweigh the rewards.",
+     "He borrows them.",
+     "Nobody disagrees about what a ladder is."
+    ]
+   }
+  },
+  {
+   "id": "sgy-exchange-rational-choice-13",
+   "unit": "theories",
+   "topic": "exchange-rational-choice",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about power in exchange.",
+   "why": {
+    "correct": "Richard Emerson put it like this: my power over you is your dependence on me."
+   },
+   "specific": {
+    "frame": "In a village with one mechanic, the farmers ___ him. That gives him ___ over them. When a second mechanic opens, his power ___.",
+    "slots": {
+     "a": {
+      "label": "The tie",
+      "options": [
+       "depend on",
+       "are equal to"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They have nowhere else to go, so the tie is lopsided."
+      }
+     },
+     "b": {
+      "label": "What follows",
+      "options": [
+       "power",
+       "reciprocity"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Reciprocity is a return of favors."
+      }
+     },
+     "c": {
+      "label": "The rival",
+      "options": [
+       "shrinks",
+       "grows"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "With a second choice the farmers need him less."
+      }
+     }
+    },
+    "model": "In a village with one mechanic, the farmers depend on him. That gives him power over them. When a second mechanic opens, his power shrinks."
+   }
+  },
+  {
+   "id": "sgy-exchange-rational-choice-14",
+   "unit": "theories",
+   "topic": "exchange-rational-choice",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are common criticisms of rational choice theory? Select all that apply.",
+   "options": [
+    "People often act from habit, feeling or duty",
+    "It pays too much attention to whole societies",
+    "It takes people's goals as given and does not ask where they come from",
+    "It makes no predictions that could be tested"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Defenders answer that a simple model can be useful even when it is not a portrait.",
+    "options": [
+     "Right: few of us calculate before we hug a friend.",
+     "Not right: it is criticized for starting with single persons.",
+     "Right: what we want is itself shaped by the groups we belong to.",
+     "Not right: it does, about what happens when costs change. That is one of its strengths."
+    ]
+   }
+  },
+  {
+   "id": "sgy-exchange-rational-choice-15",
+   "unit": "theories",
+   "topic": "exchange-rational-choice",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which case is an example of free riding? Select all that apply.",
+   "options": [
+    "Watching a neighborhood's fireworks after refusing to chip in",
+    "Paying a friend back for lunch a week late",
+    "Buying a ticket for the bus",
+    "Choosing a cheaper phone after comparing prices"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Look for a shared good and someone who leaves the cost to others.",
+    "options": [
+     "Right: the show is shared, and the cost was left to others.",
+     "Not right: late is still paid back.",
+     "Not right: a ticket is paying your part.",
+     "Not right: that is weighing cost and benefit for yourself."
+    ]
+   }
+  },
+  {
+   "id": "sgy-exchange-rational-choice-16",
+   "unit": "theories",
+   "topic": "exchange-rational-choice",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Lena stays in a job that she finds dull. How would an exchange theorist explain it?",
+   "options": [
+    "She has not noticed that the job is dull",
+    "Her other options look worse to her",
+    "Her job is needed to keep the firm going",
+    "She has no goals of her own"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If a better offer came, the same reasoning would predict that she leaves.",
+    "options": [
+     "The case says that she finds it dull.",
+     "Right: we compare what we have with what we could get, not with what is perfect.",
+     "That may be so. It does not explain why she stays.",
+     "Staying can serve her goals, such as steady pay."
+    ]
+   }
+  },
+  {
+   "id": "sgy-exchange-rational-choice-17",
+   "unit": "theories",
+   "topic": "exchange-rational-choice",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In groups of 5, 4 of 5 members help to clean up. In groups of 50, 20 of 50 do. Which reading fits Olson?",
+   "options": [
+    "In a large group, one person's absence is noticed less",
+    "In a large group, more people help, so the problem gets smaller",
+    "Large groups attract people who are lazier",
+    "In a small group, people have more free time"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare shares, then ask what differs in the situation.",
+    "options": [
+     "Right: the share that helps falls from 80% to 40% as groups grow.",
+     "20 is more than 4, but the share is half as large.",
+     "Nothing shows that. Size alone changes what each stands to lose.",
+     "The figures say nothing about free time."
+    ]
+   }
+  }
+ ]
+}
