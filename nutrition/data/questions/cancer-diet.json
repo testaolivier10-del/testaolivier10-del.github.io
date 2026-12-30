@@ -44,7 +44,7 @@
   "cancer-diet-s2": {
    "kind": "quantitative",
    "title": "Six slices of ham",
-   "text": "In an invented country, 40 of 1,000 adults get cancer of the colon or rectum during their lives. A review finds that each daily portion of 50 g of processed meat raises this risk by 18%.",
+   "text": "In an invented country, 50 of 1,000 adults get cancer of the colon or rectum during their lives. A review finds that each daily portion of 50 g of processed meat raises this risk by 18%.",
    "invented": true,
    "table": {
     "caption": "Risk of cancer of the colon or rectum (invented data for practice)",
@@ -55,7 +55,7 @@
     "rows": [
      [
       "Little processed meat",
-      "40"
+      "50"
      ],
      [
       "50 g a day",
@@ -231,25 +231,25 @@
    "q": "How many of 1,000 people who eat 50 g a day would get this cancer? Write the calculation.",
    "stimulus": "cancer-diet-s2",
    "why": {
-    "correct": "$40 \\times 1.18 = 47.2$, about 47 of 1,000."
+    "correct": "$50 \\times 1.18 = 59$ of 1,000."
    },
    "setup": {
-    "answer": "40 * 1.18",
+    "answer": "50 * 1.18",
     "mistakes": [
      {
-      "expr": "40 + 18",
+      "expr": "50 + 18",
       "why": "Eighteen percent is a share of the risk, not 18 more people."
      },
      {
-      "expr": "40 * 0.18",
-      "why": "That is the added part, about 7 people. Add the 40."
+      "expr": "50 * 0.18",
+      "why": "That is the added part, 9 people. Add the 50."
      }
     ],
     "then": {
      "from": {
       "fn": "mul",
       "args": [
-       40,
+       50,
        1.18
       ]
      },
@@ -271,7 +271,7 @@
    "q": "How many extra cases is that in 100 people, and not in 1,000?",
    "stimulus": "cancer-diet-s2",
    "why": {
-    "correct": "$47.2 - 40 = 7.2$ in 1,000, which is $0.72$ in 100: less than one person."
+    "correct": "$59 - 50 = 9$ in 1,000, which is $0.9$ in 100: less than one person."
    },
    "numeric": {
     "from": {
@@ -280,8 +280,8 @@
       {
        "fn": "sub",
        "args": [
-        47.2,
-        40
+        59,
+        50
        ]
       },
       10
@@ -296,8 +296,8 @@
       "from": {
        "fn": "sub",
        "args": [
-        47.2,
-        40
+        59,
+        50
        ]
       },
       "why": "That is the number in 1,000 people. Divide by 10."
@@ -316,7 +316,7 @@
    "q": "Which sentence gives a reader both the relative and the absolute picture?",
    "stimulus": "cancer-diet-s2",
    "options": [
-    "The risk rises by 18%, from 40 to about 47 in 1,000",
+    "The risk rises by 18%, from 50 to 59 in 1,000",
     "The risk rises by 18% for each person who has ever eaten ham",
     "Almost nobody is affected, so the finding can be forgotten",
     "The risk rises to 18 in 100"
@@ -327,7 +327,7 @@
     "options": [
      "Right: the reader sees the change and what it is a change of.",
      "The figure is for 50 g each day.",
-     "In a country of millions, 7 in 1,000 is many people.",
+     "In a country of millions, 9 in 1,000 is many people.",
      "The rise is 18% of the starting risk."
     ]
    }
@@ -554,7 +554,7 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "For which exposure has a diet or drink been shown with strong evidence to cause cancer? Select all that apply.",
+   "q": "Which of these have been shown with strong evidence to cause cancer? Select all that apply.",
    "options": [
     "Sugar substitutes such as aspartame at usual intakes",
     "Alcohol",
