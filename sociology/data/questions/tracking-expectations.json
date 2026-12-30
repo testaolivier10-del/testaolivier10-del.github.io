@@ -1,0 +1,628 @@
+{
+ "stimuli": {
+  "tracking-expectations-s1": {
+   "kind": "quantitative",
+   "title": "Same score, different room",
+   "text": "In an invented district all pupils take a placement test for ninth-grade math. These are the pupils who scored between 70 and 79, just around the line for honors.",
+   "invented": true,
+   "table": {
+    "caption": "Placement of pupils with like scores (invented data for practice)",
+    "cols": [
+     "Parents' schooling",
+     "Pupils",
+     "Placed in honors"
+    ],
+    "rows": [
+     [
+      "College degree",
+      "150",
+      "108"
+     ],
+     [
+      "No college degree",
+      "250",
+      "90"
+     ]
+    ]
+   }
+  },
+  "tracking-expectations-s2": {
+   "kind": "quantitative",
+   "title": "Just over the line",
+   "text": "In another invented district a score of 60 decides alone. Researchers compared pupils close to the line in ninth grade and again in eleventh.",
+   "invented": true,
+   "table": {
+    "caption": "Pupils near the cutoff (invented data for practice)",
+    "cols": [
+     "Score in ninth grade",
+     "Class",
+     "Math score in eleventh grade",
+     "Took advanced math later"
+    ],
+    "rows": [
+     [
+      "58 or 59",
+      "Basic",
+      "61",
+      "12%"
+     ],
+     [
+      "60 or 61",
+      "Standard",
+      "70",
+      "45%"
+     ]
+    ]
+   }
+  },
+  "tracking-expectations-s3": {
+   "kind": "text",
+   "title": "Two comments on one essay",
+   "text": "A researcher gave the same essay, with nine mistakes, to teachers. Half were told that it came from a pupil in the top group, half that it came from the bottom group. Here are two typical comments.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Told \"top group\".</b> \"A strong idea in the second part. Your opening does not do it justice: rewrite it. Look up <i>its</i> and <i>it's</i>. I expect a second version on Monday.\"<br><b>Told \"bottom group\".</b> \"Good job finishing! Nice handwriting. There are some spelling mistakes. Keep trying!\""
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-tracking-expectations-1",
+   "unit": "education",
+   "topic": "tracking-expectations",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is school tracking?",
+   "options": [
+    "Recording which days pupils are absent",
+    "Sorting pupils by judged ability",
+    "Following former pupils for years after they leave",
+    "Giving each pupil the same lesson at the same time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In the United States it is mostly done subject by subject. In Germany or Austria children go to different kinds of schools from about the age of ten.",
+    "options": [
+     "That is keeping attendance.",
+     "Right: they go to different classes, programs or schools.",
+     "That is a longitudinal study.",
+     "That is the reverse of tracking."
+    ]
+   }
+  },
+  {
+   "id": "sgy-tracking-expectations-2",
+   "unit": "education",
+   "topic": "tracking-expectations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the pupils whose parents have no degree were placed in honors?",
+   "stimulus": "tracking-expectations-s1",
+   "why": {
+    "correct": "$\\frac{90}{250} = 36\\%$. For the other group it was $\\frac{108}{150} = 72\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      90,
+      250
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        108,
+        150
+       ]
+      },
+      "why": "That is the group whose parents have a degree."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        90,
+        198
+       ]
+      },
+      "why": "You divided by all honors pupils. Divide by the pupils in this row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-tracking-expectations-3",
+   "unit": "education",
+   "topic": "tracking-expectations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If pupils without college-educated parents had been placed at the same rate as the others, how many more of the 250 would be in honors?",
+   "stimulus": "tracking-expectations-s1",
+   "why": {
+    "correct": "$250 \\times 0.72 = 180$. $180 - 90 = 90$ more pupils."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        250,
+        0.72
+       ]
+      },
+      90
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 180,
+      "why": "That is how many there would be in all. Subtract the 90 who are there already."
+     },
+     {
+      "value": 18,
+      "why": "That is the difference between the two counts. The groups are not of the same size."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-tracking-expectations-4",
+   "unit": "education",
+   "topic": "tracking-expectations",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The scores were alike. What could have produced the gap?",
+   "stimulus": "tracking-expectations-s1",
+   "options": [
+    "The pupils differed in ability as measured by the test",
+    "The second group is larger, so fewer of them fit in",
+    "Other gates than the test",
+    "Honors classes admit pupils by the first letter of their name"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some districts now place each pupil above the line automatically and let parents opt out. The share of poorer pupils in honors rose there.",
+    "options": [
+     "They were chosen because they scored alike.",
+     "A percent already takes the size of the group into account.",
+     "Right: a teacher's word, a parent's call or a form that some never saw.",
+     "This would not follow parents' schooling."
+    ]
+   }
+  },
+  {
+   "id": "sgy-tracking-expectations-5",
+   "unit": "education",
+   "topic": "tracking-expectations",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why compare just these pupils and not the two classes as a whole?",
+   "stimulus": "tracking-expectations-s2",
+   "options": [
+    "They were the best pupils in the district",
+    "They were nearly alike before",
+    "A small group gives more certain results than a large one",
+    "The others refused to take the test"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is a natural experiment: a rule splits like pupils as chance might.",
+    "options": [
+     "They sit in the lower middle.",
+     "Right: so a later gap points to the class and not to the pupil.",
+     "Small groups give less certain ones. The gain here is likeness.",
+     "All pupils took it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-tracking-expectations-6",
+   "unit": "education",
+   "topic": "tracking-expectations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as likely were the pupils just above the line to take advanced math later?",
+   "stimulus": "tracking-expectations-s2",
+   "why": {
+    "correct": "$\\frac{45}{12} = 3.75$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      45,
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        45,
+        12
+       ]
+      },
+      "why": "That is the gap in percentage points. Divide the shares."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        70,
+        61
+       ]
+      },
+      "why": "Those are the scores."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-tracking-expectations-7",
+   "unit": "education",
+   "topic": "tracking-expectations",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One point on one morning led to different courses two years on. Which idea from earlier chapters fits best?",
+   "stimulus": "tracking-expectations-s2",
+   "options": [
+    "Culture lag",
+    "The bystander effect",
+    "Exchange mobility between classes of a society",
+    "Cumulative advantage"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Basic classes often cover less and move slower, so the way up closes a little more each month.",
+    "options": [
+     "That is when rules trail behind new tools.",
+     "That is about helping in a crowd.",
+     "That is about people trading places in the class structure.",
+     "Right: a small lead opens the next door, and the next."
+    ]
+   }
+  },
+  {
+   "id": "sgy-tracking-expectations-8",
+   "unit": "education",
+   "topic": "tracking-expectations",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which comment holds the higher expectation, and how can you tell?",
+   "stimulus": "tracking-expectations-s3",
+   "options": [
+    "The second: it is friendlier",
+    "They are equal, since both found mistakes",
+    "The first: it names faults and asks for more",
+    "Neither, since the teachers did not know the pupil in person"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Low expectations often sound kind. The pupil learns that nobody waits for a better version.",
+    "options": [
+     "It is friendly and asks for nothing.",
+     "One tells the pupil what to do about them.",
+     "Right: demanding work is a sign of trust in the writer.",
+     "They had a label, and it was enough."
+    ]
+   }
+  },
+  {
+   "id": "sgy-tracking-expectations-9",
+   "unit": "education",
+   "topic": "tracking-expectations",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose the pupil from the \"bottom group\" stops rewriting, and in June the grade is a D. Which chain is this?",
+   "stimulus": "tracking-expectations-s3",
+   "options": [
+    "A spurious correlation",
+    "A self-fulfilling prophecy",
+    "Proof that the first placement was right",
+    "Role exit"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The link in the middle is what the teacher does. An expectation that stays in the head changes nothing.",
+    "options": [
+     "The label did have an effect, by way of the comments.",
+     "Right: a label shaped the treatment, and the treatment brought about the result.",
+     "It only seems so afterward. This is what makes the pattern hard to see.",
+     "The pupil has not left the role. He has been taught how to play it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-tracking-expectations-10",
+   "unit": "education",
+   "topic": "tracking-expectations",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did the researcher use the same essay for both groups of teachers?",
+   "stimulus": "tracking-expectations-s3",
+   "options": [
+    "So that the label is the one difference",
+    "So that the teachers would grade faster",
+    "So that the pupil would learn from both comments",
+    "So that the results hold for each school in the country"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You know the logic from the audit studies in chapters 3 and 11.",
+    "options": [
+     "Right: any gap in the comments comes from it.",
+     "Speed was not the point.",
+     "The pupil is not part of the design.",
+     "A design of this kind helps with cause. Reach depends on who took part."
+    ]
+   }
+  },
+  {
+   "id": "sgy-tracking-expectations-11",
+   "unit": "education",
+   "topic": "tracking-expectations",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In 1968 Robert Rosenthal and Lenore Jacobson told teachers that certain pupils, picked by chance, would soon \"bloom\". In the lowest grades these pupils gained more on a test. Which summary is fair today?",
+   "options": [
+    "Teachers can raise any pupil's IQ by believing in it",
+    "The study has been shown to be a complete fraud, so expectations have no effect",
+    "Teachers' expectations are pure fantasy",
+    "The effect is real on average and mostly small"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Lee Jussim, who reviewed this research, stresses that accuracy explains more of the link than prophecy does.",
+    "options": [
+     "The first study is often told this way. Later work does not support it.",
+     "It was criticized for its test and its analysis, not shown to be a fraud.",
+     "They are often fairly accurate, since teachers know past work. The trouble is with the part that is not.",
+     "Right: later studies found it, more so for pupils who are looked down on."
+    ]
+   }
+  },
+  {
+   "id": "sgy-tracking-expectations-12",
+   "unit": "education",
+   "topic": "tracking-expectations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Supporters and critics of tracking both quote research. Which pair states the two sides fairly?",
+   "options": [
+    "Love of children, against contempt for children",
+    "Science, against politics",
+    "Pace that fits each pupil, against unequal teaching",
+    "Schools without grades, against schools with uniforms"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "On average tracking widens gaps between pupils. Its effect on the overall level is small in most studies, and good classes for fast learners seem to help them.",
+    "options": [
+     "Both sides want children to learn.",
+     "There is research on both sides, and values on both.",
+     "Right: one side stresses fast learners, the other those left behind.",
+     "These are other debates."
+    ]
+   }
+  },
+  {
+   "id": "sgy-tracking-expectations-13",
+   "unit": "education",
+   "topic": "tracking-expectations",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Before a hard math test a teacher says, \"This test usually shows how much better boys are.\" Sana, who loves math, keeps thinking about the sentence and runs out of time. What is this called?",
+   "options": [
+    "The Pygmalion effect",
+    "Stereotype threat",
+    "Social loafing",
+    "Internal colonialism"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Claude Steele and Joshua Aronson described it in 1995. Large later studies often found a weak effect or none, so how much it matters in real tests is open.",
+    "options": [
+     "There a teacher's belief works through how the pupil is taught over time.",
+     "Right: the worry about confirming a stereotype takes up attention.",
+     "That is putting in less effort in a group.",
+     "That is a theory about race and power in a country."
+    ]
+   }
+  },
+  {
+   "id": "sgy-tracking-expectations-14",
+   "unit": "education",
+   "topic": "tracking-expectations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented city teachers used to suggest children for the gifted program. Of the 60 places, 9 went to children from lower-income homes. Then the city tested each child in second grade, and 24 of 60 places did. By what percent did the number of lower-income children in the program rise?",
+   "why": {
+    "correct": "$\\frac{24 - 9}{9} = 166.7\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      9,
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        15,
+        60
+       ]
+      },
+      "why": "That is the rise as a share of the places: 25 points. The question asks for the change from the start."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        15,
+        24
+       ]
+      },
+      "why": "You divided by the new number. A change is measured from the old one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-tracking-expectations-15",
+   "unit": "education",
+   "topic": "tracking-expectations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "First graders are split into Robins and Bluebirds for reading. What would a symbolic interactionist most want to find out?",
+   "options": [
+    "Whether reading groups lower the cost of schooling for the state",
+    "Which social class owns the school building",
+    "How many first graders there are in the country",
+    "What the names come to mean to the children"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A color was supposed to hide the ranking. Children read it within days.",
+    "options": [
+     "That is a question about large systems and money.",
+     "This would be closer to a conflict theorist's concern.",
+     "That is a count, and it says nothing about meaning.",
+     "Right: how looks, jokes and tasks tell each child who is \"slow\"."
+    ]
+   }
+  },
+  {
+   "id": "sgy-tracking-expectations-16",
+   "unit": "education",
+   "topic": "tracking-expectations",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which steps would weaken a harmful self-fulfilling prophecy in a school? Select all that apply.",
+   "options": [
+    "Pupils' groups are looked at again each term",
+    "Essays are graded without names",
+    "The basic class gets the newest teacher and the oldest books",
+    "Placement in grade three is fixed until graduation"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The aim is not to have no expectations. It is to keep them high and open to correction.",
+    "options": [
+     "Right: a label that can change does less harm.",
+     "Right: the label cannot steer the grade.",
+     "Not right: this strengthens it.",
+     "Not right: this makes the label last."
+    ]
+   }
+  },
+  {
+   "id": "sgy-tracking-expectations-17",
+   "unit": "education",
+   "topic": "tracking-expectations",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on sorting pupils and what follows from it.",
+   "why": {
+    "correct": "In the Greek story Pygmalion loved a statue until it came alive. George Bernard Shaw turned it into a play about speech and class."
+   },
+   "specific": {
+    "frame": "Sorting pupils by judged ability is ___. Ending such separation and teaching mixed classes is ___. A pupil who does better because the teacher expects it shows the ___ effect.",
+    "slots": {
+     "a": {
+      "label": "Sorting",
+      "options": [
+       "tracking",
+       "busing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That takes pupils to schools in other neighborhoods."
+      }
+     },
+     "b": {
+      "label": "Mixed classes",
+      "options": [
+       "detracking",
+       "resocialization"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is learning a new set of norms."
+      }
+     },
+     "c": {
+      "label": "Teacher expects it",
+      "options": [
+       "Pygmalion",
+       "Matthew",
+       "Hawthorne"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the name for advantage that grows from advantage.",
+       "2": "That is behaving differently because one is being studied."
+      }
+     }
+    },
+    "model": "Sorting pupils by judged ability is tracking. Ending such separation and teaching mixed classes is detracking. A pupil who does better because the teacher expects it shows the Pygmalion effect."
+   }
+  }
+ ]
+}
