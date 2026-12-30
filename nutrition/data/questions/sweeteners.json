@@ -1,0 +1,723 @@
+{
+ "stimuli": {
+  "sweeteners-s1": {
+   "kind": "quantitative",
+   "title": "Sweet by the numbers",
+   "text": "Values used by the US Food and Drug Administration (FDA).",
+   "source": "FDA, Aspartame and Other Sweeteners in Food (page of February 2025)",
+   "table": {
+    "caption": "Four sweeteners",
+    "cols": [
+     "Sweetener",
+     "Times as sweet as sugar",
+     "ADI (mg per kg of body weight a day)"
+    ],
+    "rows": [
+     [
+      "Aspartame",
+      "200",
+      "50"
+     ],
+     [
+      "Acesulfame potassium",
+      "200",
+      "15"
+     ],
+     [
+      "Sucralose",
+      "600",
+      "5"
+     ],
+     [
+      "Saccharin",
+      "200 to 700",
+      "15"
+     ]
+    ]
+   }
+  },
+  "sweeteners-s2": {
+   "kind": "quantitative",
+   "title": "A bag of gum and a box of chocolates",
+   "text": "Values are per gram and rounded. A sensitive person may get loose stool from 20 g or more of sorbitol at once.",
+   "source": "Rounded from tables of Health Canada and Kansas State University",
+   "table": {
+    "caption": "Sugar and three sugar alcohols",
+    "cols": [
+     "Sweetener",
+     "Energy (kcal per g)",
+     "Sweetness (sugar = 100)"
+    ],
+    "rows": [
+     [
+      "Sucrose",
+      "4",
+      "100"
+     ],
+     [
+      "Xylitol",
+      "2.4",
+      "100"
+     ],
+     [
+      "Sorbitol",
+      "2.6",
+      "60"
+     ],
+     [
+      "Erythritol",
+      "0.2",
+      "70"
+     ]
+    ]
+   }
+  },
+  "sweeteners-s3": {
+   "kind": "quantitative",
+   "title": "Two kinds of study, two answers",
+   "text": "A review looked at people who used sweeteners without energy.",
+   "source": "Our summary of the evidence behind the WHO guideline on non-sugar sweeteners, 2023",
+   "table": {
+    "caption": "Two findings in our own words",
+    "cols": [
+     "Kind of study",
+     "What was compared",
+     "Finding"
+    ],
+    "rows": [
+     [
+      "Trials, weeks to months",
+      "Sweetened drinks with sugar, or with sweeteners instead",
+      "A little less body weight with sweeteners"
+     ],
+     [
+      "Cohorts, years",
+      "People who chose more or fewer sweeteners",
+      "More type 2 diabetes and heart disease in those who chose more"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-sweeteners-1",
+   "unit": "carbohydrates",
+   "topic": "sweeteners",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does a soda with a high-intensity sweetener have close to 0 kcal?",
+   "options": [
+    "Its sweetener blocks the absorption of other sugars",
+    "The sweetener works in tiny amounts",
+    "Its sweetener is a fiber that nobody can digest",
+    "The label is allowed to leave sweeteners out"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Aspartame does have about 4 kcal per gram. So little of it is used that this does not matter.",
+    "options": [
+     "It does no such thing. There are no other sugars to block.",
+     "Right: some milligrams replace many grams of sugar.",
+     "These sweeteners are not fibers.",
+     "They have to be in the ingredient list."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sweeteners-2",
+   "unit": "carbohydrates",
+   "topic": "sweeteners",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many milligrams of sucralose taste as sweet as 30 g of sugar?",
+   "stimulus": "sweeteners-s1",
+   "why": {
+    "correct": "$\\frac{30{,}000}{600} = 50$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        30,
+        1000
+       ]
+      },
+      600
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30,
+        600
+       ]
+      },
+      "why": "That is in grams. Multiply by 1,000 for milligrams."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          30,
+          1000
+         ]
+        },
+        200
+       ]
+      },
+      "why": "200 is the figure for aspartame."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-sweeteners-3",
+   "unit": "carbohydrates",
+   "topic": "sweeteners",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the ADI of aspartame, in mg a day, for an adult of 64 kg?",
+   "stimulus": "sweeteners-s1",
+   "why": {
+    "correct": "$50 \\times 64 = 3{,}200$ mg a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      50,
+      64
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is for each kilogram. Multiply by the body weight."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-sweeteners-4",
+   "unit": "carbohydrates",
+   "topic": "sweeteners",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A can of diet soda has 190 mg of aspartame in this example. How many full cans a day would keep an adult of 64 kg within the ADI?",
+   "stimulus": "sweeteners-s1",
+   "why": {
+    "correct": "$\\frac{3200}{190} = 16.8$, so 16 full cans stay under the ADI."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            50,
+            64
+           ]
+          },
+          190
+         ]
+        },
+        0.5
+       ]
+      },
+      0
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          50,
+          64
+         ]
+        },
+        190
+       ]
+      },
+      "why": "The seventeenth can would go over. Round down to full cans."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-sweeteners-5",
+   "unit": "carbohydrates",
+   "topic": "sweeteners",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two drinks taste equally sweet. One has aspartame and the other sucralose. Which uses up more of its own ADI?",
+   "stimulus": "sweeteners-s1",
+   "options": [
+    "The aspartame drink, since it needs more milligrams",
+    "Both the same, since an ADI is adjusted for sweetness",
+    "The sucralose drink",
+    "Neither, since an ADI holds for drugs and not for drinks"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the dose with the ADI. Neither number means much alone.",
+    "options": [
+     "It needs 3 times as many, but its ADI is 10 times as large.",
+     "An ADI comes from safety studies and not from taste.",
+     "Right: it needs a third of the milligrams, and its ADI is just a tenth.",
+     "It is set for substances in food."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sweeteners-6",
+   "unit": "carbohydrates",
+   "topic": "sweeteners",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A box of chocolates has 45 g of xylitol in place of 45 g of sugar. How many kcal does that save?",
+   "stimulus": "sweeteners-s2",
+   "why": {
+    "correct": "$45 \\times (4 - 2.4) = 72$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      45,
+      {
+       "fn": "sub",
+       "args": [
+        4,
+        2.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        45,
+        2.4
+       ]
+      },
+      "why": "That is the energy of the xylitol. The question asks for the saving."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        45,
+        4
+       ]
+      },
+      "why": "Xylitol is not free of energy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-sweeteners-7",
+   "unit": "carbohydrates",
+   "topic": "sweeteners",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The chocolates are labeled \"sugar free\". What should a buyer keep in mind?",
+   "stimulus": "sweeteners-s2",
+   "options": [
+    "The label is false, since xylitol is a sugar",
+    "They are free of any kind of carbohydrate",
+    "They have no fat",
+    "They still have energy"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A claim answers one question. Read the Calories line for the other.",
+    "options": [
+     "A sugar alcohol is not counted as a sugar on the label.",
+     "Sugar alcohols are carbohydrates.",
+     "Chocolate has plenty of fat.",
+     "Right: xylitol and fat both bring kcal. \"Sugar free\" is not \"free of Calories\"."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sweeteners-8",
+   "unit": "carbohydrates",
+   "topic": "sweeteners",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child eats a bag of sugar-free candy with 35 g of sorbitol and gets diarrhea. Why?",
+   "stimulus": "sweeteners-s2",
+   "options": [
+    "Sorbitol holds water in the gut",
+    "Sorbitol is a poison that the body has to flush out",
+    "Sorbitol contains alcohol",
+    "The child is allergic to sugar"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You know this mechanism from lactose.",
+    "options": [
+     "Right: it is poorly absorbed, and bacteria ferment it as well.",
+     "It is safe. The dose was large for one time.",
+     "The name comes from chemistry. There is no drinking alcohol in it.",
+     "This happens to anyone at a high enough dose."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sweeteners-9",
+   "unit": "carbohydrates",
+   "topic": "sweeteners",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which explanation could account for the cohort finding without any harm from sweeteners?",
+   "stimulus": "sweeteners-s3",
+   "options": [
+    "Trials are too short to measure body weight",
+    "People at higher risk switch to sweeteners",
+    "Sweeteners have more kcal than sugar",
+    "Cohorts give each person a sweetener by chance"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is called reverse causation: the risk leads to the habit and not the other way around.",
+    "options": [
+     "Trials did measure it. This does not explain the cohorts.",
+     "Right: weight gain or a warning from a doctor may come first and lead to the switch.",
+     "They have next to none.",
+     "That is what trials do."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sweeteners-10",
+   "unit": "carbohydrates",
+   "topic": "sweeteners",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In 2023 the WHO advised against using these sweeteners as a way to control weight. Why did it call this advice \"conditional\"?",
+   "stimulus": "sweeteners-s3",
+   "options": [
+    "It applies on some days of the week",
+    "It covers sugar as well",
+    "Other explanations remain possible",
+    "It was written for people who have diabetes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A conditional recommendation says: this is our best judgment, and new evidence could change it.",
+    "options": [
+     "\"Conditional\" is about the evidence.",
+     "Sugar has its own guideline.",
+     "Right: the link with disease may come from differences between the people.",
+     "People who already have diabetes were left out of this advice."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sweeteners-11",
+   "unit": "carbohydrates",
+   "topic": "sweeteners",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which question do the trials answer best?",
+   "stimulus": "sweeteners-s3",
+   "options": [
+    "Does weight change when they replace sugar?",
+    "Do sweeteners cause heart disease over twenty years?",
+    "Do people like sweeteners better than sugar?",
+    "Is water better for weight than sweetened tea without sugar?"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Always ask: compared with what?",
+    "options": [
+     "Right: that is what was changed and how long it was followed.",
+     "The trials were far too short.",
+     "Taste is a different question.",
+     "Water was not in the comparison shown here."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sweeteners-12",
+   "unit": "carbohydrates",
+   "topic": "sweeteners",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child of 20 kg drinks one can with 190 mg of aspartame. What percent of the ADI of 50 mg per kg is that?",
+   "why": {
+    "correct": "The ADI for the child is $50 \\times 20 = 1{,}000$ mg. $\\frac{190}{1000} \\times 100 = 19\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      190,
+      {
+       "fn": "mul",
+       "args": [
+        50,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        190,
+        {
+         "fn": "mul",
+         "args": [
+          50,
+          64
+         ]
+        }
+       ]
+      },
+      "why": "That uses the weight of an adult of 64 kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-sweeteners-13",
+   "unit": "carbohydrates",
+   "topic": "sweeteners",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A sugar-free mint has 2.5 g of sorbitol. How many mints bring 20 g?",
+   "why": {
+    "correct": "$\\frac{20}{2.5} = 8$ mints."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      20,
+      2.5
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        20,
+        2.5
+       ]
+      },
+      "why": "Divide the total by the amount in one mint."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-sweeteners-14",
+   "unit": "carbohydrates",
+   "topic": "sweeteners",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Three families.",
+   "why": {
+    "correct": "The family tells you about energy, amount and side effects."
+   },
+   "specific": {
+    "frame": "Xylitol is a ___. Sucralose is a ___. Allulose is a ___.",
+    "slots": {
+     "a": {
+      "label": "Xylitol",
+      "options": [
+       "sugar alcohol",
+       "high-intensity sweetener"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Xylitol is about as sweet as sugar, not hundreds of times sweeter."
+      }
+     },
+     "b": {
+      "label": "Sucralose",
+      "options": [
+       "high-intensity sweetener",
+       "sugar alcohol"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sucralose is 600 times as sweet as sugar and used in milligrams."
+      }
+     },
+     "c": {
+      "label": "Allulose",
+      "options": [
+       "rare sugar",
+       "protein"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Allulose is a single sugar, close to fructose."
+      }
+     }
+    },
+    "model": "Xylitol is a sugar alcohol. Sucralose is a high-intensity sweetener. Allulose is a rare sugar."
+   }
+  },
+  {
+   "id": "ntr-sweeteners-15",
+   "unit": "carbohydrates",
+   "topic": "sweeteners",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does xylitol gum not cause tooth decay?",
+   "options": [
+    "It is not sweet enough to feed bacteria",
+    "It kills the enamel cells that decay",
+    "It turns into fluoride in the mouth",
+    "Mouth bacteria can hardly make acid from it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Chewing also brings more saliva, which helps in its own right.",
+    "options": [
+     "It is as sweet as sugar, and sweetness is not what feeds bacteria.",
+     "Finished enamel has no living cells.",
+     "Fluoride is an element and cannot be made from xylitol.",
+     "Right: without acid the tooth mineral stays put."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sweeteners-16",
+   "unit": "carbohydrates",
+   "topic": "sweeteners",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who has a special reason to read the label for sweeteners? Select all that apply.",
+   "options": [
+    "A person who cannot break down the amino acid phenylalanine",
+    "A person with a milk allergy",
+    "A person with celiac disease",
+    "A person who gets diarrhea from sorbitol"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The first group has a rare inherited condition that is found by a blood test soon after birth.",
+    "options": [
+     "Right: aspartame contains it, and the label has to say so.",
+     "Not right: these sweeteners contain no milk protein.",
+     "Not right: they contain no gluten.",
+     "Right: many sugar-free candies contain it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-sweeteners-17",
+   "unit": "carbohydrates",
+   "topic": "sweeteners",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In 2023 one WHO agency placed aspartame in the group \"possibly carcinogenic to humans\". What does that mean? Select all that apply.",
+   "options": [
+    "It causes cancer at the amounts found in one can",
+    "Limited evidence of a link exists, and other causes were not ruled out",
+    "Another WHO committee cut the ADI in half",
+    "The FDA took it off the market"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Hazard asks: could it, at some dose? Risk asks: how likely, at the dose people take?",
+    "options": [
+     "Not right: the grouping says nothing about the dose.",
+     "Right: this group is about how strong the evidence is.",
+     "Not right: that committee left its ADI of 40 mg per kg unchanged.",
+     "Not right: the FDA disagreed with the grouping and still allows it."
+    ]
+   }
+  }
+ ]
+}
