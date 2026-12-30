@@ -1,0 +1,188 @@
+{
+ "id": "frq-a-parent-group-tests-floor-play",
+ "type": "problem",
+ "points": 10,
+ "title": "A parent group tests floor play",
+ "units": [
+  "infancy-physical"
+ ],
+ "topics": [
+  "infant-motor",
+  "infant-brain",
+  "infant-perception",
+  "infant-growth"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Does floor play bring crawling forward?",
+  "invented": true,
+  "text": "A community center invites 120 families with healthy babies of 3 months. Half are assigned at random to place their awake baby on its belly on a mat for 30 minutes a day, in short spells, with an adult watching. The other half get a book of nursery rhymes. Each week, parents report new skills by phone. The table shows the average age at which each skill began. In the group with floor play, 54 of 60 families stayed until the end, in the other 57 of 60.",
+  "table": {
+   "caption": "Average age at the start of each skill, in months (invented data for practice)",
+   "cols": [
+    "Skill",
+    "Floor play",
+    "Rhyme book"
+   ],
+   "rows": [
+    [
+     "Rolls from belly to back",
+     "4.6",
+     "5.5"
+    ],
+    [
+     "Crawls on hands and knees",
+     "7.9",
+     "8.8"
+    ],
+    [
+     "Picks up a crumb with thumb and finger",
+     "9.9",
+     "10.0"
+    ],
+    [
+     "Walks alone",
+     "12.2",
+     "12.3"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many weeks earlier did babies in the floor play group begin to crawl? Use 4.3 weeks to a month. Then name the skill in the table that changed least in comparison with the other gross motor skills.",
+   "rubric": [
+    {
+     "point": "0.9 months, about 3.9 weeks earlier.",
+     "accept": [
+      "8.8 - 7.9 = 0.9 months; about 4 weeks"
+     ]
+    },
+    {
+     "point": "Walking alone, which differs by just 0.1 month.",
+     "accept": [
+      "walking"
+     ]
+    }
+   ],
+   "sample": "The difference is 8.8 - 7.9 = 0.9 months, and 0.9 × 4.3 = 3.9 weeks, about four weeks. Among the gross motor skills, walking alone changed least: 12.3 - 12.2 = 0.1 month.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         8.8,
+         7.9
+        ]
+       },
+       4.3
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "unit": "weeks",
+     "askUnit": false,
+     "mistakes": [
+      {
+       "value": 0.9,
+       "why": "That is the difference in months. Multiply it by 4.3 to get weeks."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The pincer grasp did not change, although rolling and crawling came earlier. Explain what this pattern suggests about the effect of practice, and say why it speaks against the idea that floor play speeds up development in general.",
+   "rubric": [
+    {
+     "point": "Practice helps the skills that are practiced: strength of neck, shoulders and arms on the belly helps rolling and crawling.",
+     "accept": [
+      "the effect is specific"
+     ]
+    },
+    {
+     "point": "A general speeding up would show in the untrained fine motor skill as well.",
+     "accept": [
+      "the pincer grasp would be earlier too"
+     ]
+    }
+   ],
+   "sample": "Lying on the belly trains the neck, shoulders and arms, which are used to roll and crawl. The pincer grasp is a fine motor skill that floor play does not train. If development had sped up in general, this skill would have come earlier too, and it did not."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Give one strength of this study that supports a claim about cause, and one weakness in the way the skills were recorded.",
+   "rubric": [
+    {
+     "point": "Strength: families were assigned at random, so the groups were alike at the start.",
+     "accept": [
+      "random assignment"
+     ]
+    },
+    {
+     "point": "Weakness: parents knew their group and reported the skills themselves, so they may have looked harder or reported earlier.",
+     "accept": [
+      "reports by parents, not blind"
+     ]
+    }
+   ],
+   "sample": "A strength is random assignment: chance made the groups alike at the start, so the later difference can be put down to floor play. A weakness is that parents reported the skills and knew what the study was about. Those with the mat may have watched for crawling and reported it sooner. Trained observers who do not know the group would be better."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A mother in the rhyme book group has a son of 10 months who sits well and pulls up to stand but does not crawl. She asks if he is behind and if he will read worse at school. Answer both questions.",
+   "rubric": [
+    {
+     "point": "He is within the typical range: crawling begins between about 5 and 13.5 months, and some healthy children never crawl on hands and knees.",
+     "accept": [
+      "not a warning sign"
+     ]
+    },
+    {
+     "point": "There is no good evidence that skipping crawling causes trouble with reading.",
+     "accept": [
+      "no link shown"
+     ]
+    }
+   ],
+   "sample": "He is not behind. In healthy children, crawling on hands and knees starts anywhere from about 5 to 13.5 months, and about 4 in 100 never do it. He sits and pulls up to stand, so he is on his way to walking. There is no good evidence that children who skip crawling read worse later."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The center now wants to sell a \"brain boost\" video for babies of the same age, because \"synapses form fastest in infancy.\" Use what you know about experience-expectant growth and about tests of such videos to judge the plan.",
+   "rubric": [
+    {
+     "point": "The growth of synapses in infancy counts on ordinary experience, such as light, speech, touch and play with people, which babies get without a product.",
+     "accept": [
+      "expectant experience is already there"
+     ]
+    },
+    {
+     "point": "When such videos were tested with random assignment, children learned about as much without them.",
+     "accept": [
+      "no benefit shown in trials"
+     ]
+    }
+   ],
+   "sample": "It is true that synapses form very fast in infancy. This growth is experience-expectant: it counts on light, sound, touch and people, which nearly every baby has. A video adds nothing that the brain is waiting for. When videos of this kind were tested with random assignment, children learned about as much without them. The claim on the box is not supported."
+  }
+ ]
+}
