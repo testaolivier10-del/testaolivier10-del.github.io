@@ -1,0 +1,631 @@
+{
+ "stimuli": {
+  "protein-exercise-s1": {
+   "kind": "quantitative",
+   "title": "Forty-nine trials in one table",
+   "text": "A review pooled 49 randomized trials with 1,863 adults. Everyone did strength training for at least 6 weeks. Half also got extra protein.",
+   "source": "Morton and others, British Journal of Sports Medicine 2018",
+   "table": {
+    "caption": "Strength training with and without extra protein",
+    "cols": [
+     "Average gain",
+     "Training alone",
+     "Added by extra protein"
+    ],
+    "rows": [
+     [
+      "Largest weight lifted once",
+      "27 kg",
+      "2.5 kg"
+     ],
+     [
+      "Fat-free mass",
+      "1.1 kg",
+      "0.3 kg"
+     ]
+    ]
+   }
+  },
+  "protein-exercise-s2": {
+   "kind": "quantitative",
+   "title": "One evening, four conditions",
+   "text": "Volunteers rest or lift weights, with or without a meal that holds protein. Building and breakdown are measured in the thigh muscle.",
+   "invented": true,
+   "table": {
+    "caption": "Muscle protein built and broken down (units per hour) (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Building",
+     "Breakdown"
+    ],
+    "rows": [
+     [
+      "Rest, no meal",
+      "40",
+      "55"
+     ],
+     [
+      "Rest, meal",
+      "75",
+      "50"
+     ],
+     [
+      "Weights, no meal",
+      "85",
+      "95"
+     ],
+     [
+      "Weights, meal",
+      "140",
+      "90"
+     ]
+    ]
+   }
+  },
+  "protein-exercise-s3": {
+   "kind": "quantitative",
+   "title": "Three eaters, 90 g each",
+   "text": "Three invented adults of 70 kg eat 90 g of protein a day and train with weights.",
+   "invented": true,
+   "table": {
+    "caption": "Protein over the day (invented data for practice)",
+    "cols": [
+     "Person",
+     "Breakfast",
+     "Lunch",
+     "Dinner",
+     "Before bed"
+    ],
+    "rows": [
+     [
+      "Ike",
+      "5 g",
+      "15 g",
+      "70 g",
+      "0 g"
+     ],
+     [
+      "Jo",
+      "25 g",
+      "25 g",
+      "25 g",
+      "15 g"
+     ],
+     [
+      "Kit",
+      "0 g",
+      "0 g",
+      "90 g",
+      "0 g"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-protein-exercise-1",
+   "unit": "sports-nutrition",
+   "topic": "protein-exercise",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the whole gain in fat-free mass came from the extra protein?",
+   "stimulus": "protein-exercise-s1",
+   "why": {
+    "correct": "Whole gain: $1.1 + 0.3 = 1.4$ kg. $\\frac{0.3}{1.4} \\times 100 = 21\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      0.3,
+      {
+       "fn": "add",
+       "args": [
+        1.1,
+        0.3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.3,
+        1.1
+       ]
+      },
+      "why": "That compares with training alone. The question asks for a share of the whole gain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-exercise-2",
+   "unit": "sports-nutrition",
+   "topic": "protein-exercise",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table say about training and protein?",
+   "stimulus": "protein-exercise-s1",
+   "options": [
+    "Protein does most of the work",
+    "Training does most of the work, and protein adds a little",
+    "Both do the same",
+    "Protein works without training"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A shake without the workout was not studied here, and it does not build much.",
+    "options": [
+     "The first column is far larger.",
+     "Right: for strength about 27 kg against 2.5 kg.",
+     "The numbers differ by a factor of 4 to 10.",
+     "All of the people in the trials trained, so this was not tested."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-exercise-3",
+   "unit": "sports-nutrition",
+   "topic": "protein-exercise",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Beyond about 1.6 g per kg a day, more protein gave no further gain on average. The margin of error ran from 1.0 to 2.2. How should this be read?",
+   "stimulus": "protein-exercise-s1",
+   "options": [
+    "As proof that 1.6 is right for each person",
+    "As a rough zone, not a sharp line",
+    "As a sign that the study is worthless",
+    "As a new RDA for the whole population, since 1,863 adults took part"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The authors themselves said that the break point was not statistically clear.",
+    "options": [
+     "A value for the average of groups does not fit each person.",
+     "Right: the true value could be well below or above 1.6.",
+     "A wide margin is an honest statement.",
+     "They all trained with weights, and the question was muscle, not health."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-exercise-4",
+   "unit": "sports-nutrition",
+   "topic": "protein-exercise",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Several authors had received money from the dairy industry. What is the fair response?",
+   "stimulus": "protein-exercise-s1",
+   "options": [
+    "Note it, look at the methods, and compare with other reviews",
+    "Throw the paper away",
+    "Ignore it, since the paper went through peer review",
+    "Assume that the real result was the opposite, because paid authors turn their numbers around"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "They reported the funding in the paper, as they should.",
+    "options": [
+     "Right: funding is a reason to look closely.",
+     "The trials can still be sound.",
+     "Peer review does not remove such interests.",
+     "Nothing supports that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-exercise-5",
+   "unit": "sports-nutrition",
+   "topic": "protein-exercise",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the net muscle balance after weights and a meal?",
+   "stimulus": "protein-exercise-s2",
+   "why": {
+    "correct": "$140 - 90 = +50$ units an hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      140,
+      90
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        140,
+        90
+       ]
+      },
+      "why": "Balance means building minus breakdown."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-exercise-6",
+   "unit": "sports-nutrition",
+   "topic": "protein-exercise",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After weights without a meal both numbers are high, and the balance is −10. What does this mean?",
+   "stimulus": "protein-exercise-s2",
+   "options": [
+    "Lifting destroys muscle for good",
+    "Weights stop the building of protein",
+    "The measurement failed, since a balance below zero is not possible",
+    "Lifting starts the rebuilding, and food has to bring the material"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The work makes the muscle sensitive to protein for a day or more.",
+    "options": [
+     "With a meal the balance is clearly positive.",
+     "Building doubled from 40 to 85.",
+     "At rest without a meal it is −15.",
+     "Right: with a meal the balance turns positive."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-exercise-7",
+   "unit": "sports-nutrition",
+   "topic": "protein-exercise",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A woman eats her normal dinner three hours after lifting instead of a shake within ten minutes. What is the likely effect on muscle growth over months?",
+   "stimulus": "protein-exercise-s2",
+   "options": [
+    "She loses the whole gain of the workout",
+    "She gains twice as much",
+    "Hardly any difference",
+    "Her muscle turns into fat, since protein that comes late is stored as fat around the fibers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Total protein over the day matters much more than the clock.",
+    "options": [
+     "The \"window\" is far wider than that.",
+     "Waiting brings no bonus.",
+     "Right: the muscle stays receptive for at least a day.",
+     "One tissue does not turn into the other."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-exercise-8",
+   "unit": "sports-nutrition",
+   "topic": "protein-exercise",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many grams of protein per kilogram of body weight does each of them eat?",
+   "stimulus": "protein-exercise-s3",
+   "why": {
+    "correct": "$\\frac{90}{70} = 1.29$ g per kg a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      70
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        70,
+        90
+       ]
+      },
+      "why": "Divide the protein by the body weight."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-exercise-9",
+   "unit": "sports-nutrition",
+   "topic": "protein-exercise",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Who gives the muscles a clear building signal most often?",
+   "stimulus": "protein-exercise-s3",
+   "options": [
+    "Ike",
+    "Kit",
+    "Jo",
+    "The three are alike, since they eat 90 g each"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Whether this pays off in more muscle over months is less certain than the total.",
+    "options": [
+     "Breakfast is too small to do much, and dinner is one large signal.",
+     "One signal a day.",
+     "Right: four times a day a fair amount arrives.",
+     "The total is equal. The number of signals is not."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-exercise-10",
+   "unit": "sports-nutrition",
+   "topic": "protein-exercise",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Kit is 24, and a cousin of 76 eats the same way. For whom is one large meal more likely to be a drawback?",
+   "stimulus": "protein-exercise-s3",
+   "options": [
+    "For Kit, since young muscle does not store protein",
+    "For the cousin",
+    "For neither, since age has no effect on muscle",
+    "For Kit, because a person of 24 needs far more protein for each kilogram than a person of 76"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For older adults strength work and enough protein at each meal go together.",
+    "options": [
+     "No one stores protein, young or old.",
+     "Right: older muscle responds less, and long gaps without protein cost more.",
+     "Muscle answers less strongly with age.",
+     "The needs per kilogram are similar, or higher in old age."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-exercise-11",
+   "unit": "sports-nutrition",
+   "topic": "protein-exercise",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a muscle grow thicker?",
+   "options": [
+    "Work against a load, repeated and slowly increased",
+    "Eating protein while resting",
+    "Drinking more water",
+    "Stretching for some seconds before sleep"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Hypertrophy means that fibers get thicker.",
+    "options": [
+     "Right: protein is the material, and work is the order to build.",
+     "Without the load there is little reason to build.",
+     "Water matters for other reasons.",
+     "This does little for size."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-exercise-12",
+   "unit": "sports-nutrition",
+   "topic": "protein-exercise",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A beginner lifts 30% more after three weeks, but the thigh is no thicker. What has changed?",
+   "options": [
+    "The bones have become lighter",
+    "The muscle has turned into tendon",
+    "The scale of the weights has changed, since true strength is unable to rise before a muscle grows",
+    "The nerves use more fibers at once"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Size follows after about six to eight weeks.",
+    "options": [
+     "They have not.",
+     "Tissues do not change into each other.",
+     "Strength can rise first.",
+     "Right: this is neural adaptation."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-exercise-13",
+   "unit": "sports-nutrition",
+   "topic": "protein-exercise",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Three groups of experts gave 1.2 to 2.0 g per kg a day for athletes in 2016. What is the lower end for an invented athlete of 58 kg? Write the calculation.",
+   "why": {
+    "correct": "$1.2 \\times 58 = 69.6$, about 70 g a day."
+   },
+   "setup": {
+    "answer": "1.2 * 58",
+    "mistakes": [
+     {
+      "expr": "0.8 * 58",
+      "why": "0.8 is the RDA for adults in general."
+     },
+     {
+      "expr": "58 / 1.2 * 1",
+      "why": "The amount is for each kilogram. Multiply."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1.2,
+       58
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "askUnit": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "ntr-protein-exercise-14",
+   "unit": "sports-nutrition",
+   "topic": "protein-exercise",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which claim about protein and sport is supported by trials? Select all that apply.",
+   "options": [
+    "Food can cover the protein needs of athletes",
+    "Branched-chain amino acid pills beat complete protein",
+    "The shake has to come within 30 minutes",
+    "4 g per kg gives twice the muscle of 2 g per kg"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Powder is handy. It is not a different kind of protein.",
+    "options": [
+     "Right: yogurt, eggs, fish, beans and tofu do it.",
+     "Not right: building needs all of the essential amino acids.",
+     "Not right: total protein matters far more.",
+     "Not right: gains level off long before."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-exercise-15",
+   "unit": "sports-nutrition",
+   "topic": "protein-exercise",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who among these has a reason to pay more attention to protein? Select all that apply.",
+   "options": [
+    "A person of 70 who starts strength training",
+    "A vegan endurance runner",
+    "A student who walks to class and eats a mixed diet",
+    "A child who plays soccer twice a week and eats well"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "People who are ill or who lose weight are two more groups.",
+    "options": [
+     "Right: age makes muscle less responsive.",
+     "Right: a variety of beans, soy, grains and nuts is needed, and total needs are a bit higher.",
+     "Not right: usual food covers the need.",
+     "Not right: normal meals are enough."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-exercise-16",
+   "unit": "sports-nutrition",
+   "topic": "protein-exercise",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tub of protein powder costs \\$36 and holds 900 g of protein. How many cents does 25 g of protein cost?",
+   "why": {
+    "correct": "One gram costs $\\frac{3600}{900} = 4$ cents, so 25 g cost 100 cents."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        36,
+        900
+       ]
+      },
+      2500
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        36,
+        900
+       ]
+      },
+      "why": "That is the price of one gram in dollars. Take 25 g and turn dollars into cents."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-exercise-17",
+   "unit": "sports-nutrition",
+   "topic": "protein-exercise",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Protein is muscle, so what I eat above my need goes to my arms.\" What really happens to the extra?",
+   "options": [
+    "It waits in the muscle until the next workout",
+    "It leaves unused with the stool",
+    "It turns into glycogen in the arms, and glycogen makes the fibers thicker for good",
+    "The nitrogen leaves as urea, and the rest is burned or stored"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You know this path from the chapter on protein.",
+    "options": [
+     "There is no such store.",
+     "Most protein is digested and absorbed.",
+     "Some amino acids can become glucose, but this is not muscle growth.",
+     "Right: muscle has no parking space for protein."
+    ]
+   }
+  }
+ ]
+}
