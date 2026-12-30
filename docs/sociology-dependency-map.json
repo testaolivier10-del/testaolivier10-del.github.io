@@ -1011,7 +1011,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "measuring crime explained"
   },
@@ -4699,6 +4703,74 @@
    "aliases": [],
    "taughtIn": "crime-types",
    "dependsOn": [
+    "crime"
+   ]
+  },
+  {
+   "id": "uniform-crime-reports",
+   "term": "Uniform Crime Reporting Program",
+   "aliases": [
+    "Uniform Crime Reports",
+    "UCR"
+   ],
+   "taughtIn": "crime-statistics",
+   "dependsOn": [
+    "crime"
+   ]
+  },
+  {
+   "id": "nibrs",
+   "term": "National Incident-Based Reporting System",
+   "aliases": [
+    "NIBRS"
+   ],
+   "taughtIn": "crime-statistics",
+   "dependsOn": [
+    "uniform-crime-reports"
+   ]
+  },
+  {
+   "id": "ncvs",
+   "term": "National Crime Victimization Survey",
+   "aliases": [
+    "NCVS",
+    "victimization survey"
+   ],
+   "taughtIn": "crime-statistics",
+   "dependsOn": [
+    "random-sample",
+    "crime"
+   ]
+  },
+  {
+   "id": "dark-figure",
+   "term": "dark figure of crime",
+   "aliases": [
+    "dark figure"
+   ],
+   "taughtIn": "crime-statistics",
+   "dependsOn": [
+    "crime"
+   ]
+  },
+  {
+   "id": "clearance-rate",
+   "term": "clearance rate",
+   "aliases": [],
+   "taughtIn": "crime-statistics",
+   "dependsOn": [
+    "uniform-crime-reports"
+   ]
+  },
+  {
+   "id": "self-report-study",
+   "term": "self-report study",
+   "aliases": [
+    "self-report studies"
+   ],
+   "taughtIn": "crime-statistics",
+   "dependsOn": [
+    "social-desirability-bias",
     "crime"
    ]
   }

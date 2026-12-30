@@ -1,0 +1,630 @@
+{
+ "stimuli": {
+  "crime-statistics-s1": {
+   "kind": "quantitative",
+   "title": "Told and solved",
+   "text": "The first column of numbers comes from people in the federal victim survey. The second comes from FBI records.",
+   "source": "Bureau of Justice Statistics and FBI, 2022 figures, as published by Pew Research Center, April 2024",
+   "table": {
+    "caption": "United States, 2022",
+    "cols": [
+     "Kind of crime",
+     "Victims who said that the police were told",
+     "Of those known to police, cleared"
+    ],
+    "rows": [
+     [
+      "Violent crime",
+      "41.5%",
+      "36.7%"
+     ],
+     [
+      "Property crime",
+      "31.8%",
+      "12.1%"
+     ]
+    ]
+   }
+  },
+  "crime-statistics-s2": {
+   "kind": "quantitative",
+   "title": "Crime wave in Marlow?",
+   "text": "In 2025 the city of Marlow let people report crimes on their phones. Until then they had to come to a station. Each year the city also surveys 5,000 residents, chosen at random, about crimes they suffered.",
+   "invented": true,
+   "table": {
+    "caption": "Two ways to count the same city (invented data for practice)",
+    "cols": [
+     "",
+     "2024",
+     "2025"
+    ],
+    "rows": [
+     [
+      "Thefts reported to the police",
+      "2000",
+      "3100"
+     ],
+     [
+      "Residents in the survey who had something stolen",
+      "400",
+      "395"
+     ],
+     [
+      "Of these, told the police",
+      "120",
+      "237"
+     ]
+    ]
+   }
+  },
+  "crime-statistics-s3": {
+   "kind": "text",
+   "title": "Three counts at one high school",
+   "text": "Read how three people at one school count the same thing: fights among its 1,200 students in a year.",
+   "source": "Invented passage for practice",
+   "passage": "<b>The principal</b> looks in the book of punishments. There are 14 fights, and 11 of the 14 took place in the main hall.<br><b>The nurse</b> asks everyone who comes in with a bruise. She counts 41 students who say that they were hit.<br><b>A sociologist</b> hands out a form without names: ‘In the last year, have you hit another student in anger?' 216 say yes. On the same form 30 students claim to have fought a bear."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-crime-statistics-1",
+   "unit": "deviance-crime",
+   "topic": "crime-statistics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the National Crime Victimization Survey ask about?",
+   "options": [
+    "Crimes that people suffered, reported or not",
+    "Crimes that people committed in the last year",
+    "Crimes that led to an arrest and a trial",
+    "Crimes that people have read about in the news"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It has been run since the early 1970s and reaches well over 200,000 people a year.",
+    "options": [
+     "Right: that is how it reaches cases that the police never heard of.",
+     "That is a self-report study.",
+     "Those come from the records of police and courts.",
+     "The survey asks about their own experience and that of their household."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-statistics-2",
+   "unit": "deviance-crime",
+   "topic": "crime-statistics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Of 1,000 property crimes that people suffered, about how many reached the police?",
+   "stimulus": "crime-statistics-s1",
+   "why": {
+    "correct": "$1000 \\times 0.318 = 318$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      0.318
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        0.121
+       ]
+      },
+      "why": "That share is for cases that the police cleared. It comes one step later."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-statistics-3",
+   "unit": "deviance-crime",
+   "topic": "crime-statistics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Of the same 1,000, about how many were reported and cleared? Treat the two sources as if they described the same crimes.",
+   "stimulus": "crime-statistics-s1",
+   "why": {
+    "correct": "$318 \\times 0.121 = 38$, or about 4 in 100."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1000,
+        0.318
+       ]
+      },
+      0.121
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        0.121
+       ]
+      },
+      "why": "You skipped a step: the 12.1% applies to the 318 that were reported."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "add",
+         "args": [
+          0.318,
+          0.121
+         ]
+        }
+       ]
+      },
+      "why": "The second share is a part of the first. Multiply, do not add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-statistics-4",
+   "unit": "deviance-crime",
+   "topic": "crime-statistics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is the figure of 38 only a rough guess?",
+   "stimulus": "crime-statistics-s1",
+   "options": [
+    "Percents of percents have no meaning",
+    "The two sources count different things",
+    "The survey asks many people who have not met a police officer",
+    "The figures come from different centuries"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Say what you assumed. A rough guess with its assumptions is honest.",
+    "options": [
+     "They do, when the second is a share of the first.",
+     "Right: the survey leaves out crimes against shops, for example, and the police count them.",
+     "That does no harm. It asks about crimes they suffered.",
+     "Both are for 2022."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-statistics-5",
+   "unit": "deviance-crime",
+   "topic": "crime-statistics",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Car theft is reported far more often than other thefts. What is the best explanation?",
+   "stimulus": "crime-statistics-s1",
+   "options": [
+    "Insurance pays only after a police report",
+    "Car thieves are easier to catch than others",
+    "Cars are stolen more often than anything else",
+    "The law punishes people who do not report thefts"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In 2022 about 81% of car thefts were reported, according to the same survey.",
+    "options": [
+     "Right: people report when they have something to gain by it.",
+     "Few car thefts are cleared. That does not explain the reports.",
+     "Plain thefts are about five times as common as car thefts.",
+     "For thefts from yourself there is no such duty in general."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-statistics-6",
+   "unit": "deviance-crime",
+   "topic": "crime-statistics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did thefts reported to the police rise?",
+   "stimulus": "crime-statistics-s2",
+   "why": {
+    "correct": "$\\frac{3100 - 2000}{2000} = 55\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      2000,
+      3100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 1100,
+      "why": "That is the rise in reports. Divide it by the 2,000 of the first year."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3100,
+        2000
+       ]
+      },
+      "why": "That is the new number as a percent of the old. Subtract 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-statistics-7",
+   "unit": "deviance-crime",
+   "topic": "crime-statistics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the survey, by how many percentage points did the share of victims who told the police rise?",
+   "stimulus": "crime-statistics-s2",
+   "why": {
+    "correct": "$\\frac{120}{400} = 30\\%$ and $\\frac{237}{395} = 60\\%$: a rise of 30 points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        237,
+        395
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        120,
+        400
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 117,
+      "why": "That is the rise in people. Turn both years into a share of the victims first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-statistics-8",
+   "unit": "deviance-crime",
+   "topic": "crime-statistics",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The newspaper writes: \"Thefts up by half!\" What do the two sources show together?",
+   "stimulus": "crime-statistics-s2",
+   "options": [
+    "Theft rose by half, and the survey missed it",
+    "Theft was about the same, and more of it was reported",
+    "Theft fell by half, and the police hid it from the paper",
+    "Phones caused people to steal more things"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A police count is a measure of crime and also of trust, effort and paperwork.",
+    "options": [
+     "A random sample of 5,000 would hardly miss a rise of that size.",
+     "Right: 8.0% of residents were victims in 2024 and 7.9% in 2025.",
+     "Neither source shows a fall of that size.",
+     "The number of victims hardly changed."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-statistics-9",
+   "unit": "deviance-crime",
+   "topic": "crime-statistics",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The mayor wants to be judged by the number of reported thefts. Which danger does this bring?",
+   "stimulus": "crime-statistics-s2",
+   "options": [
+    "Officers may talk people out of reporting",
+    "People will steal more in order to harm the mayor",
+    "The survey will no longer be random",
+    "More people will report by phone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is goal displacement again. It has been found in several real police forces.",
+    "options": [
+     "Right: the count falls while theft stays the same.",
+     "That is far-fetched. The danger lies inside the office.",
+     "The survey is separate from the target.",
+     "That would raise the count and make the mayor look worse."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-statistics-10",
+   "unit": "deviance-crime",
+   "topic": "crime-statistics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Whose count is a self-report study?",
+   "stimulus": "crime-statistics-s3",
+   "options": [
+    "The principal's",
+    "The nurse's",
+    "Both the principal's and the nurse's",
+    "The sociologist's"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such studies show that rule breaking is far more common, and more evenly spread over classes, than records suggest.",
+    "options": [
+     "That is an official record of cases that were caught.",
+     "That is closer to a victim survey. It asks who was hit.",
+     "Neither asks people about their own offenses.",
+     "Right: students say what they themselves did, without giving their names."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-statistics-11",
+   "unit": "deviance-crime",
+   "topic": "crime-statistics",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The principal concludes that the main hall is the most dangerous place. What else could explain the 11 of 14?",
+   "stimulus": "crime-statistics-s3",
+   "options": [
+    "The main hall is the largest room in the school",
+    "The book of punishments has too many fights in it",
+    "The main hall is where teachers are standing",
+    "Students prefer to fight where they are seen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Police records work the same way. They show crime and also where officers look.",
+    "options": [
+     "Size could matter as well. It does not explain a gap between records and other counts.",
+     "Next to the other two counts it has few.",
+     "Right: a place that is watched fills the records.",
+     "If so, that would be a fact about the hall. The records alone cannot tell."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-statistics-12",
+   "unit": "deviance-crime",
+   "topic": "crime-statistics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What should the sociologist make of the 30 bear fighters?",
+   "stimulus": "crime-statistics-s3",
+   "options": [
+    "The whole study is worthless and should be thrown out",
+    "Some answers are jokes, so check the form for signs of them",
+    "Students have more courage than the records show",
+    "The form should have asked for names"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Self-reports can be too high through boasting and too low through shame.",
+    "options": [
+     "Most of the forms may be sound. One cleans the data.",
+     "Right: claims that cannot be true help to spot forms to set aside.",
+     "It is hard to find thirty bears near a school.",
+     "Then fewer would have admitted to a fight."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-statistics-13",
+   "unit": "deviance-crime",
+   "topic": "crime-statistics",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which belong to the dark figure of crime? Select all that apply.",
+   "options": [
+    "A stolen wallet that its owner shrugs off",
+    "An assault that the victim is afraid to report",
+    "A burglary that is recorded and not solved",
+    "A murder that is on trial"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Unsolved is not the same as unknown.",
+    "options": [
+     "Right: it happened and nobody recorded it.",
+     "Right: fear keeps many cases out of the count.",
+     "Not right: it is in the count. It lowers the clearance rate.",
+     "Not right: it is known and counted."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-statistics-14",
+   "unit": "deviance-crime",
+   "topic": "crime-statistics",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which crime would a survey of victims miss by its design? Select all that apply.",
+   "options": [
+    "Murder",
+    "A mugging that was not reported to the police",
+    "A burglary while the family was away",
+    "A threat with a knife outside a bar"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "For murder, police and health records are the best source. Few killings go unrecorded.",
+    "options": [
+     "Right: the victim cannot be asked.",
+     "Not right: catching such cases is what the survey is for.",
+     "Not right: someone in the household can tell.",
+     "Not right: the victim can tell."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-statistics-15",
+   "unit": "deviance-crime",
+   "topic": "crime-statistics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A city's murders rise from 4 to 6. A headline says: \"Murder up 50%.\" What is the main problem?",
+   "options": [
+    "The headline has the arithmetic wrong",
+    "Murders should be compared in dollars",
+    "Chance alone makes large percents of small counts",
+    "Percents may be used for property crime and nothing else"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look at several years before you call it a trend.",
+    "options": [
+     "A rise of 2 on 4 is 50%. The arithmetic is right.",
+     "That makes no sense here.",
+     "Right: two more cases move the rate by half.",
+     "They can be used for any count that is large enough."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-statistics-16",
+   "unit": "deviance-crime",
+   "topic": "crime-statistics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How would a labeling theorist read police records?",
+   "options": [
+    "As a full count of who breaks the law",
+    "As a record of whom officials label",
+    "As proof that people learn crime from close friends",
+    "As a measure of how well a society holds together"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Self-report studies support part of this view: many who break the law are in no file.",
+    "options": [
+     "This is the reading that the theorist would warn against.",
+     "Right: the file tells you about the work of the police as well as about offenders.",
+     "That would be a point for Sutherland, and the file does not show it.",
+     "That is a functionalist use of the figures."
+    ]
+   }
+  },
+  {
+   "id": "sgy-crime-statistics-17",
+   "unit": "deviance-crime",
+   "topic": "crime-statistics",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match the source to the question.",
+   "why": {
+    "correct": "No source is best for each question. Two that disagree can teach more than one alone."
+   },
+   "specific": {
+    "frame": "How many thefts did the police hear of? Use ___. How many thefts were there, including those that nobody reported? Use ___. How many teenagers have shoplifted? Use ___.",
+    "slots": {
+     "a": {
+      "label": "Heard of",
+      "options": [
+       "police records",
+       "a self-report study"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It asks people what they did, not what the police heard."
+      }
+     },
+     "b": {
+      "label": "Including unreported",
+      "options": [
+       "a survey of victims",
+       "police records"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Unreported cases are what they lack."
+      }
+     },
+     "c": {
+      "label": "Have shoplifted",
+      "options": [
+       "a self-report study",
+       "a survey of victims"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A shop owner cannot tell how many teenagers took part."
+      }
+     }
+    },
+    "model": "How many thefts did the police hear of? Use police records. How many thefts were there, including those that nobody reported? Use a survey of victims. How many teenagers have shoplifted? Use a self-report study."
+   }
+  }
+ ]
+}
