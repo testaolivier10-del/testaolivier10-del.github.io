@@ -1,0 +1,621 @@
+{
+ "stimuli": {
+  "obedience-s1": {
+   "kind": "quantitative",
+   "title": "How near is the victim?",
+   "text": "In the 1960s Stanley Milgram told people to give stronger and stronger electric shocks to a \"learner\" for each wrong answer. The shocks were fake, and the people did not know it. Each version had 40 people. The table counts those who went on to the last switch, 450 volts.",
+   "source": "Milgram’s results as listed by Haslam, Loughnan and Perry (2014), PLOS ONE",
+   "table": {
+    "caption": "Obedience and nearness",
+    "cols": [
+     "Where the learner is",
+     "People",
+     "Went to the end"
+    ],
+    "rows": [
+     [
+      "In another room, voice can be heard",
+      "40",
+      "25"
+     ],
+     [
+      "In the same room",
+      "40",
+      "16"
+     ],
+     [
+      "So near that the person must press the learner’s hand down",
+      "40",
+      "12"
+     ]
+    ]
+   }
+  },
+  "obedience-s2": {
+   "kind": "quantitative",
+   "title": "Who gives the order?",
+   "text": "More of Milgram’s versions, each with 40 people. Here the learner sat in another room or, in the first row, could be heard pounding on the wall.",
+   "source": "Milgram’s results as listed by Haslam, Loughnan and Perry (2014), PLOS ONE",
+   "table": {
+    "caption": "Obedience and authority",
+    "cols": [
+     "Version",
+     "People",
+     "Went to the end"
+    ],
+    "rows": [
+     [
+      "Experimenter in the room, university lab",
+      "40",
+      "26"
+     ],
+     [
+      "Experimenter gives orders by phone",
+      "40",
+      "9"
+     ],
+     [
+      "Two others (actors) refuse to go on",
+      "40",
+      "4"
+     ],
+     [
+      "People choose the level of the shock themselves",
+      "40",
+      "1"
+     ]
+    ]
+   }
+  },
+  "obedience-s3": {
+   "kind": "text",
+   "title": "Six days in a cellar",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Our summary, based on Reicher, Haslam and Van Bavel, \"Time to change the story\", The Psychologist, and the Wikipedia article on the study",
+   "passage": "<p>In August 1971 Philip Zimbardo turned a cellar at Stanford University into a mock prison. Twenty-four young men were picked from 75 who had answered an ad. Chance decided who would be a guard and who a prisoner. Guards soon humiliated prisoners, and some prisoners broke down. The study was planned for two weeks and ended on day six.</p><p>For decades it was told as proof that a role alone can make anyone cruel. Recordings from the archive show something else. The guards were told what was wanted of them. A member of the team urged a reluctant guard to be tougher, for the good of the study. About a third of the guards were cruel, and others were not.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-obedience-1",
+   "unit": "social-psychology",
+   "topic": "obedience",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent went to the end when they had to press the learner’s hand down?",
+   "stimulus": "obedience-s1",
+   "why": {
+    "correct": "$12/40 = 0.30$, so 30%. With the learner in another room it was about 63%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      12,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "unit": "%",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the number of people. Divide it by 40."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        16,
+        40
+       ]
+      },
+      "why": "That is the share with the learner in the same room."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-obedience-2",
+   "unit": "social-psychology",
+   "topic": "obedience",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the three versions show?",
+   "stimulus": "obedience-s1",
+   "options": [
+    "The nearer the victim, the more people obey",
+    "Nearness does not matter as long as the order is clear and firm",
+    "Most people obey even at the closest distance",
+    "The nearer the victim, the fewer obey"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is easier to harm someone whom you do not have to look at.",
+    "options": [
+     "The counts go down from row to row.",
+     "The orders were the same, and the counts differ.",
+     "12 of 40 is less than a third.",
+     "Right: 25, 16 and 12 of 40."
+    ]
+   }
+  },
+  {
+   "id": "ips-obedience-3",
+   "unit": "social-psychology",
+   "topic": "obedience",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does this table speak against the claim \"The people who obeyed were simply cruel\"?",
+   "stimulus": "obedience-s1",
+   "options": [
+    "It does not, since 25 people went to the end",
+    "Each version used the same 40 people three times",
+    "Cruel people would have stopped earlier",
+    "The same kind of people acted differently when the situation changed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "To blame character alone would be the fundamental attribution error.",
+    "options": [
+     "That number alone cannot separate character from situation.",
+     "Each version had new people.",
+     "They would have gone on, if anything.",
+     "Right: groups were alike, and the setting moved the numbers."
+    ]
+   }
+  },
+  {
+   "id": "ips-obedience-4",
+   "unit": "social-psychology",
+   "topic": "obedience",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points did obedience fall when two others refused, compared with the first row?",
+   "stimulus": "obedience-s2",
+   "why": {
+    "correct": "$65 - 10 = 55$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        26,
+        40
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        4,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 22,
+      "why": "That is the difference in people, $26 - 4$. Turn both counts into percents of 40 first."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "pct",
+         "args": [
+          26,
+          40
+         ]
+        },
+        {
+         "fn": "pct",
+         "args": [
+          9,
+          40
+         ]
+        }
+       ]
+      },
+      "why": "That is the fall when the orders came by phone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-obedience-5",
+   "unit": "social-psychology",
+   "topic": "obedience",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the version with the phone show?",
+   "stimulus": "obedience-s2",
+   "options": [
+    "Authority loses much of its force from a distance",
+    "A phone makes people more willing to obey a voice",
+    "People do not understand orders by phone",
+    "The learner suffered less when the phone was used"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An authority that is near, and a victim who is far: that is the combination to watch for.",
+    "options": [
+     "Right: 9 of 40 in place of 26. Some people even gave weaker shocks than they reported.",
+     "It cut obedience to about a third.",
+     "They understood. Without the experimenter in the room they did not follow.",
+     "The learner was an actor and got no shocks in any version."
+    ]
+   }
+  },
+  {
+   "id": "ips-obedience-6",
+   "unit": "social-psychology",
+   "topic": "obedience",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Milgram showed that 65 percent of people will do anything they are told.\" Which row speaks most clearly against this?",
+   "stimulus": "obedience-s2",
+   "options": [
+    "People choose the level themselves",
+    "Experimenter in the room",
+    "Two others refuse",
+    "The rows for the lab and the phone together"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Disobedience spreads too. The first person who says no makes it possible for others.",
+    "options": [
+     "Nobody ordered high shocks here, so there was little to refuse.",
+     "This is the row from which the claim was taken.",
+     "Right: with company, 36 of 40 people broke off.",
+     "The first is the row behind the claim, and in the second most people refused. The version with two others shows it best."
+    ]
+   }
+  },
+  {
+   "id": "ips-obedience-7",
+   "unit": "social-psychology",
+   "topic": "obedience",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is the last row, in which people chose the level, so important?",
+   "stimulus": "obedience-s2",
+   "options": [
+    "It shows that people did not wish to give strong shocks",
+    "It shows that the sample was too small to say anything",
+    "It shows that the machine was broken",
+    "It shows that people love to give strong shocks if they are free to do so"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is the control condition. Without it one could say that people were just living out their aggression.",
+    "options": [
+     "Right: without orders 1 of 40 went to the end, so the orders made the difference.",
+     "Each version had 40 people.",
+     "The machine was a prop in every version.",
+     "39 of 40 stayed below the top."
+    ]
+   }
+  },
+  {
+   "id": "ips-obedience-8",
+   "unit": "social-psychology",
+   "topic": "obedience",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the recordings weaken the old conclusion?",
+   "stimulus": "obedience-s3",
+   "options": [
+    "Prisoners were paid, so their distress was not real",
+    "The guards and prisoners were not divided by chance",
+    "The guards did not slip into cruelty by themselves",
+    "The study took place too long ago"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The cause may have been leadership and a goal, and not the uniform.",
+    "options": [
+     "Payment does not make distress unreal, and it is not the point of the recordings.",
+     "They were. The coaching came afterward.",
+     "Right: they were coached toward it, a case of demand characteristics.",
+     "Age is no flaw. The method is."
+    ]
+   }
+  },
+  {
+   "id": "ips-obedience-9",
+   "unit": "social-psychology",
+   "topic": "obedience",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the fact that about a third of the guards were cruel tell us?",
+   "stimulus": "obedience-s3",
+   "options": [
+    "The same role did not have the same effect on everyone",
+    "Two thirds of the guards were replaced on the first day",
+    "A third of young men are cruel by nature",
+    "Roles have no influence on what people do"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Volunteers for \"a study of prison life\" may also differ from other young men.",
+    "options": [
+     "Right: some guards kept to the rules, and some did small favors.",
+     "The passage does not say this.",
+     "A small group of volunteers says nothing about this.",
+     "That goes too far in the other direction."
+    ]
+   }
+  },
+  {
+   "id": "ips-obedience-10",
+   "unit": "social-psychology",
+   "topic": "obedience",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which explanation fits both the guards who were cruel and those who refused?",
+   "stimulus": "obedience-s3",
+   "options": [
+    "People act on a role as they understand it and as far as they accept its goal",
+    "People do what the prisoners expect",
+    "People lose their will as soon as they put on a uniform",
+    "People act by their genes, whatever the situation is like"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In 2002 a British team ran a prison study without telling the guards how to act. The guards did not take to their role, and the prisoners rebelled.",
+    "options": [
+     "Right: this is close to engaged followership.",
+     "Prisoners did not ask to be humiliated.",
+     "Then the others would have been cruel too.",
+     "The coaching and the setting clearly had effects."
+    ]
+   }
+  },
+  {
+   "id": "ips-obedience-11",
+   "unit": "social-psychology",
+   "topic": "obedience",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does obedience differ from conformity?",
+   "options": [
+    "Obedience occurs in armies and conformity in schools",
+    "In obedience people agree inside, and in conformity they do not",
+    "Obedience is harmful and conformity is useful",
+    "In obedience there is an order from someone with authority"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look for the order and for a difference in rank.",
+    "options": [
+     "Both occur everywhere.",
+     "Private agreement can be present or absent in both.",
+     "Each can be either one. Obeying a firefighter saves lives.",
+     "Right: conformity is about equals, and often nobody says a word."
+    ]
+   }
+  },
+  {
+   "id": "ips-obedience-12",
+   "unit": "social-psychology",
+   "topic": "obedience",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A caller says, \"This is Dr. Weber. Give the patient in room 4 the full bottle.\" The nurse has never heard of Dr. Weber. What makes the order powerful?",
+   "options": [
+    "The phone makes orders stronger",
+    "The title suggests a legitimate authority",
+    "The nurse owes the caller a favor",
+    "The nurse wants to be liked by the other nurses"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Good hospitals have a rule for this: call back, and have a second person check.",
+    "options": [
+     "In Milgram’s study it made them weaker.",
+     "Right: the role of doctor gives a right to order drugs, although nobody has checked the caller.",
+     "Nothing of this kind is described.",
+     "No other nurses are present."
+    ]
+   }
+  },
+  {
+   "id": "ips-obedience-13",
+   "unit": "social-psychology",
+   "topic": "obedience",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which steps make it easier to refuse a harmful order? Select all that apply.",
+   "options": [
+    "Looking away from the person who is harmed",
+    "Finding one other person who also refuses",
+    "Asking oneself early, \"Would I do this without an order?\"",
+    "Telling yourself that the boss will answer for it"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The most common point to refuse in the lab came when the learner first asked to be let out.",
+    "options": [
+     "Distance makes it easier to go on.",
+     "Right: Milgram’s number fell from 26 to 4 of 40.",
+     "Right: small steps make each next one look normal, so stop early.",
+     "This hands over responsibility."
+    ]
+   }
+  },
+  {
+   "id": "ips-obedience-14",
+   "unit": "social-psychology",
+   "topic": "obedience",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In 2009 Jerry Burger published a safer version that stopped at 150 volts. Of his participants, 70 percent were ready to go on, compared with 82.5 percent of Milgram’s at that point. The gap was not significant. What is a fair summary?",
+   "options": [
+    "Obedience in this setting has probably not changed much",
+    "People have become immune to authority since the 1960s",
+    "Milgram’s results were invented",
+    "Seventy percent of people today would go to 450 volts"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Burger screened people first and told them at once that no shocks were given. Ethics changed the method.",
+    "options": [
+     "Right: with this design one cannot say more, since the test stopped early.",
+     "Most were ready to go on.",
+     "The new results are close to the old ones.",
+     "The test ended at 150. We do not know."
+    ]
+   }
+  },
+  {
+   "id": "ips-obedience-15",
+   "unit": "social-psychology",
+   "topic": "obedience",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A new student does what the lab technician says because she \"knows the machines\". Which source of power is this?",
+   "options": [
+    "Punishment",
+    "Position, since the technician is the student’s boss",
+    "Reward",
+    "Knowledge"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Power by knowledge ends where the knowledge ends. The technician’s advice on taxes counts for less.",
+    "options": [
+     "No penalty is mentioned.",
+     "The technician has no right to give orders to the student.",
+     "No reward is offered.",
+     "Right: the technician can neither pay nor punish the student."
+    ]
+   }
+  },
+  {
+   "id": "ips-obedience-16",
+   "unit": "social-psychology",
+   "topic": "obedience",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A company hides false numbers. An accountant says, \"I just typed what they gave me.\" Which idea does this sentence recall most?",
+   "options": [
+    "The agentic state",
+    "Engaged followership",
+    "The spotlight effect",
+    "Informational influence from a group of equals"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Such a sentence may describe how it felt. It may also be an excuse made afterward.",
+    "options": [
+     "Right: the speaker is a tool, and the responsibility lies elsewhere.",
+     "This would sound like \"We had to save the company\".",
+     "That is about feeling watched.",
+     "The numbers came from above, and the speaker does not claim to have believed them."
+    ]
+   }
+  },
+  {
+   "id": "ips-obedience-17",
+   "unit": "social-psychology",
+   "topic": "obedience",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences about two ways to explain Milgram’s results.",
+   "why": {
+    "correct": "A hint in favor of the second view: the direct order \"You have no other choice\" worked worst."
+   },
+   "specific": {
+    "frame": "Milgram thought that people enter an {a}: they feel like a tool, and the {b} is responsible. Others say that people went on because they believed in the {c}, helping science.",
+    "slots": {
+     "a": {
+      "label": "Feeling like a tool",
+      "options": [
+       "agentic state",
+       "hypnotic trance",
+       "ideal self"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nobody was hypnotized. People argued and sweated.",
+       "2": "This is a picture of who one would like to be."
+      }
+     },
+     "b": {
+      "label": "Who is responsible",
+      "options": [
+       "experimenter",
+       "learner",
+       "machine"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The learner was the victim.",
+       "2": "People do not hand over responsibility to a machine here."
+      }
+     },
+     "c": {
+      "label": "What they believed in",
+      "options": [
+       "goal of the study",
+       "guilt of the learner",
+       "large payment"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Most did not think that he deserved it.",
+       "2": "They got a few dollars and could keep them if they quit."
+      }
+     }
+    },
+    "model": "Milgram spoke of an agentic state, with the experimenter responsible. Others say that people believed in the goal of the study."
+   }
+  }
+ ]
+}
