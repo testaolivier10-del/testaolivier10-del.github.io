@@ -1,0 +1,614 @@
+{
+ "stimuli": {
+  "emotion-expression-s1": {
+   "kind": "quantitative",
+   "title": "Pick a word, or find your own",
+   "text": "Visitors of a museum see photos of posed faces. Half choose the emotion from a list of six words. The other half write down whatever comes to mind. The table gives the percent who came up with the expected emotion.",
+   "invented": true,
+   "table": {
+    "caption": "Agreement with the expected emotion (invented data for practice)",
+    "cols": [
+     "Posed face",
+     "Chose from a list",
+     "Wrote their own word"
+    ],
+    "rows": [
+     [
+      "Happiness",
+      "96%",
+      "88%"
+     ],
+     [
+      "Sadness",
+      "84%",
+      "62%"
+     ],
+     [
+      "Anger",
+      "81%",
+      "55%"
+     ],
+     [
+      "Fear",
+      "76%",
+      "34%"
+     ]
+    ]
+   }
+  },
+  "emotion-expression-s2": {
+   "kind": "quantitative",
+   "title": "Who won the point?",
+   "text": "Photos show tennis players right after an important point. People rate how good the player feels, from 1 (very bad) to 9 (very good). Some see just the face, some just the body, and some see both.",
+   "invented": true,
+   "table": {
+    "caption": "Average rating of how good the player feels (invented data for practice)",
+    "cols": [
+     "What is shown",
+     "After winning",
+     "After losing"
+    ],
+    "rows": [
+     [
+      "Face alone",
+      "4.1",
+      "4.3"
+     ],
+     [
+      "Body alone",
+      "6.6",
+      "3.2"
+     ],
+     [
+      "Face and body",
+      "6.7",
+      "3.1"
+     ]
+    ]
+   }
+  },
+  "emotion-expression-s3": {
+   "kind": "text",
+   "title": "The scarf",
+   "text": "",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>From a letter by Inés, exchange student.</b> \"On my birthday my host grandmother gave me a scarf that she had knitted. It was bright orange and a meter too long. My smile lasted for ten minutes. I noticed that my cheeks hurt. At home I would have laughed and said that it looks like a traffic cone, and everybody would have laughed with me.\"</p><p>\"Later I told my host sister. She was shocked. ‘You do not say that to an older person,’ she said. ‘Not here. You thank her twice, and you wear it.’ In my family, hiding what you feel is almost rude.\"</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-emotion-expression-1",
+   "unit": "motivation-emotion",
+   "topic": "emotion-expression",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points does agreement on fear drop when people write their own word?",
+   "stimulus": "emotion-expression-s1",
+   "why": {
+    "correct": "$76 - 34 = 42$ percentage points. For happiness the drop is 8."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      76,
+      34
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is the drop for happiness."
+     },
+     {
+      "value": 26,
+      "why": "That is the drop for anger, $81 - 55$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-expression-2",
+   "unit": "motivation-emotion",
+   "topic": "emotion-expression",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a list raise agreement?",
+   "stimulus": "emotion-expression-s1",
+   "options": [
+    "It turns posed faces into natural ones",
+    "It rules out answers that people would otherwise give",
+    "It selects visitors who are good at reading faces",
+    "It makes people look at the photos for a longer time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The way a question is asked is part of the result.",
+    "options": [
+     "The photos were the same.",
+     "Right: with six words you can get there by elimination, even if you first thought of \"surprised\" or \"in pain\".",
+     "People were divided into halves, not chosen by skill.",
+     "The table says nothing about time, and a list saves time if anything."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-expression-3",
+   "unit": "motivation-emotion",
+   "topic": "emotion-expression",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Older studies with such lists were read as proof that faces speak one language all over the world. What is a fairer reading?",
+   "stimulus": "emotion-expression-s1",
+   "options": [
+    "Faces carry no information about feelings",
+    "The older studies measured memory for words",
+    "Agreement is above chance, and less than it seemed",
+    "Expressions are learned from zero in each culture"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Hold on to both halves: shared to a degree, and shaped by culture and context.",
+    "options": [
+     "With their own words, 88 percent still agreed on happiness.",
+     "They measured choices among words, with the faces in view.",
+     "Right: something is shared, and the method made it look larger.",
+     "The data here compare two methods, not two cultures."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-expression-4",
+   "unit": "motivation-emotion",
+   "topic": "emotion-expression",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What can people tell from the face alone?",
+   "stimulus": "emotion-expression-s2",
+   "options": [
+    "That players feel nothing",
+    "Clearly who won, although less well than from the body",
+    "That losers feel worse",
+    "Hardly anything about who won"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "At the peak of a strong emotion, joy and despair can look alike.",
+    "options": [
+     "A rating near the middle does not mean no feeling.",
+     "The two ratings differ by 0.2 and in the wrong direction.",
+     "They were rated slightly better.",
+     "Right: 4.1 and 4.3 are practically equal."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-expression-5",
+   "unit": "motivation-emotion",
+   "topic": "emotion-expression",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the numbers suggest to someone who wants to read feelings well?",
+   "stimulus": "emotion-expression-s2",
+   "options": [
+    "Look for a movement that lasts a fraction of a second",
+    "Rely on the first impression of the face",
+    "Look at the whole person and the situation",
+    "Look at the eyes and ignore the rest"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Hillel Aviezer and colleagues reported a pattern like this in 2012, with photos of real matches.",
+    "options": [
+     "The photos were of clear, strong expressions, and they still misled.",
+     "That first impression would have been wrong about half of the time.",
+     "Right: body and context carried the information.",
+     "The face alone was not enough here."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-expression-6",
+   "unit": "motivation-emotion",
+   "topic": "emotion-expression",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the third condition, researchers paste the face of a loser on the body of a winner. The rating is 6.5. What does this show?",
+   "stimulus": "emotion-expression-s2",
+   "options": [
+    "Winners and losers feel the same",
+    "The body decides how the face is read",
+    "The face decides how the body is read",
+    "People notice at once that the photo is a fake"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "We think that we see joy in the face. Much of it comes from everything around the face.",
+    "options": [
+     "The raters judge photos. This tells us nothing about what players feel.",
+     "Right: the same face now seems to be full of joy.",
+     "Then the rating would have gone down toward 4.",
+     "They rated it like the photo of a real winner."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-expression-7",
+   "unit": "motivation-emotion",
+   "topic": "emotion-expression",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is it called that one may joke about a gift in one family and not in the other?",
+   "stimulus": "emotion-expression-s3",
+   "options": [
+    "A difference in basic emotions",
+    "A difference in facial feedback",
+    "A difference in arousal",
+    "A difference in display rules"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Rules can differ by country, family, job, age and gender.",
+    "options": [
+     "Both families know joy and disappointment.",
+     "That is about the effect of an expression on one’s own feeling.",
+     "The rules are about showing, not about how strong the reaction is.",
+     "Right: both feel something, and each group has rules for what may be shown."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-expression-8",
+   "unit": "motivation-emotion",
+   "topic": "emotion-expression",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sign would suggest that the ten-minute smile was polite and not spontaneous?",
+   "stimulus": "emotion-expression-s3",
+   "options": [
+    "The smile began when she saw the gift",
+    "The mouth smiled and the eyes did not",
+    "The smile appeared on both sides of her face",
+    "She said thank you while she smiled"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is a hint and not a proof. Many people can produce a Duchenne smile on purpose.",
+    "options": [
+     "So would a spontaneous one.",
+     "Right: a Duchenne smile also raises the cheeks and wrinkles the skin beside the eyes.",
+     "Spontaneous smiles are usually even. Uneven ones are more often posed.",
+     "Words and a real smile go well together."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-expression-9",
+   "unit": "motivation-emotion",
+   "topic": "emotion-expression",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Inés says, \"By the end I did like the scarf a little.\" Which idea would connect this with her smile?",
+   "stimulus": "emotion-expression-s3",
+   "options": [
+    "The two-factor theory",
+    "A display rule",
+    "The facial feedback hypothesis",
+    "The Duchenne smile"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The effect is small where it is found, as you saw in the topic on replication. The grandmother’s kindness is a good explanation too.",
+    "options": [
+     "No arousal with an unclear cause is described.",
+     "The rule explains why she smiled, not why she began to like the scarf.",
+     "Right: an expression may feed a little of the feeling back.",
+     "That names a kind of smile. It does not explain a change in feeling."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-expression-10",
+   "unit": "motivation-emotion",
+   "topic": "emotion-expression",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these are nonverbal communication? Select all that apply.",
+   "options": [
+    "A text message that says \"I am angry\"",
+    "A thought that you keep to yourself and nobody notices",
+    "Standing closer to a friend than to a stranger",
+    "Saying \"great\" in a flat voice"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "When words and tone disagree, people tend to trust the tone.",
+    "options": [
+     "This is words.",
+     "Nothing is sent.",
+     "Right: distance sends a message.",
+     "Right: the word is verbal, but the tone is not, and here it tells the truth."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-expression-11",
+   "unit": "motivation-emotion",
+   "topic": "emotion-expression",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the 1960s, Paul Ekman and colleagues showed photos to people in Papua New Guinea who had had little contact with outsiders. Why did they travel so far?",
+   "options": [
+    "To rule out that people had learned the faces from films",
+    "To teach them the names of the six emotions",
+    "To find people who show no emotions",
+    "To study a group that has other face muscles"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Later teams, with other methods and other remote groups, found less agreement. The debate is still open.",
+    "options": [
+     "Right: agreement among people who watch the same movies would prove little.",
+     "Teaching would have spoiled the test.",
+     "Nobody expected that.",
+     "Humans everywhere have the same face muscles."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-expression-12",
+   "unit": "motivation-emotion",
+   "topic": "emotion-expression",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A company sells cameras that \"read the emotions\" of job applicants from their faces. What does a large review published in 2019 say about the basis of this?",
+   "options": [
+    "Faces have nothing to do with emotions",
+    "Faces are reliable if the camera is good enough",
+    "Faces are reliable for adults but not for children",
+    "Faces are not a reliable sign of one emotion"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Lisa Feldman Barrett and four colleagues with different views wrote the review together.",
+    "options": [
+     "People do smile when happy more often than by chance.",
+     "The trouble lies in the link between face and feeling, not in the camera.",
+     "The review questions the link in general.",
+     "Right: people often do not scowl when they are angry, and they scowl for other reasons, such as thinking hard."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-expression-13",
+   "unit": "motivation-emotion",
+   "topic": "emotion-expression",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A firm tests 500 workers with a polygraph after a theft. In truth 10 of them are thieves. The machine flags 80 percent of thieves and 20 percent of honest people. What percent of the flagged people are thieves?",
+   "why": {
+    "correct": "Thieves flagged: $0.80 \\times 10 = 8$. Honest people flagged: $0.20 \\times 490 = 98$. So $8/106 = 0.075$, about 7.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.8,
+        10
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.8,
+          10
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.2,
+          490
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "That is the chance that a thief is flagged. The question starts from the flagged people."
+     },
+     {
+      "value": 2,
+      "why": "That is the share of thieves among all workers, before the test."
+     },
+     {
+      "value": 20,
+      "why": "That is the chance that an honest person is flagged."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-expression-14",
+   "unit": "motivation-emotion",
+   "topic": "emotion-expression",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a polygraph go wrong with nervous honest people?",
+   "options": [
+    "It records arousal, and fear raises arousal",
+    "Honest people have slower hearts than liars",
+    "It records the voice and not the words",
+    "It needs clear questions to be asked before it can measure a pulse"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In the United States, a federal law of 1988 keeps most private employers from using it.",
+    "options": [
+     "Right: the machine is unable to tell the fear of being caught from the fear of not being believed.",
+     "There is no such rule.",
+     "It records breathing, sweat, pulse and blood pressure.",
+     "It measures the pulse at any time. The meaning is the problem."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-expression-15",
+   "unit": "motivation-emotion",
+   "topic": "emotion-expression",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"I can always tell when someone lies,\" says a colleague. What do studies with thousands of judges show?",
+   "options": [
+    "People do worse than chance",
+    "People are right if they watch the eyes",
+    "People are right about 54 percent of the time",
+    "People are right about 85 percent of the time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Your colleague remembers the lies that were found out. The others never came to light.",
+    "options": [
+     "They are slightly above it.",
+     "Looking away is a poor sign of lying, although people all over the world believe in it.",
+     "Right: a coin gives 50 percent. Police officers and others who judge lies for a living do little better.",
+     "That would be true skill. The average over some 200 studies is far lower."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-expression-16",
+   "unit": "motivation-emotion",
+   "topic": "emotion-expression",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A waiter has had bad news and greets each guest with a bright smile. Describe this with the terms of the topic.",
+   "why": {
+    "correct": "Work that asks for this all day can be tiring."
+   },
+   "specific": {
+    "frame": "The workplace has a {a} that asks for a smile. What the guests see is his {b}, and it does not match his {c}.",
+    "slots": {
+     "a": {
+      "label": "What the workplace has",
+      "options": [
+       "display rule",
+       "basic emotion",
+       "polygraph"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An emotion belongs to a person, not to a workplace.",
+       "2": "No machine is involved."
+      }
+     },
+     "b": {
+      "label": "What guests see",
+      "options": [
+       "expression",
+       "appraisal",
+       "arousal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A judgment about an event is not visible.",
+       "2": "They see a face. His pulse stays hidden."
+      }
+     },
+     "c": {
+      "label": "What stays hidden",
+      "options": [
+       "feeling",
+       "posture",
+       "culture"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Posture can be seen as well.",
+       "2": "His background is not what he hides."
+      }
+     }
+    },
+    "model": "The workplace has a display rule that asks for a smile. The guests see his expression, and it does not match his feeling."
+   }
+  },
+  {
+   "id": "ips-emotion-expression-17",
+   "unit": "motivation-emotion",
+   "topic": "emotion-expression",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which finding speaks for an inborn part of facial expressions? Select all that apply.",
+   "options": [
+    "People agree less when they may use their own words",
+    "People read faces from their own culture a little better",
+    "Students hid their dislike when an experimenter was in the room",
+    "Athletes blind from birth smile when they win"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Look for cases in which learning by watching is ruled out.",
+    "options": [
+     "This speaks against a simple match of face and word.",
+     "This points to a learned part.",
+     "This shows a learned rule about showing.",
+     "Right: they have not learned it by watching other faces."
+    ]
+   }
+  }
+ ]
+}
