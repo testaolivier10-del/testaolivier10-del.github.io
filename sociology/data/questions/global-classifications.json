@@ -298,7 +298,7 @@
     },
     "prob": false,
     "unit": "%",
-    "tol": 0.2,
+    "tol": 0.3,
     "askUnit": false,
     "mistakes": [
      {
@@ -428,9 +428,9 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "A teacher in one country earns the equivalent of \\$4,000 a year at the bank's exchange rate. A basket of goods that costs \\$50 in the United States costs \\$20 there. What is the income in purchasing power parity dollars?",
+   "q": "A teacher in one country earns the equivalent of \\$4,000 a year at the bank's exchange rate. A basket of goods that costs \\$60 in the United States costs \\$15 there. What is the income in purchasing power parity dollars?",
    "why": {
-    "correct": "Prices are $\\frac{20}{50}$ of those in the United States, so each dollar buys 2.5 times as much: $4{,}000 \\times 2.5 = \\$10{,}000$."
+    "correct": "Prices are $\\frac{15}{60}$ of those in the United States, so each dollar buys 4 times as much: $4{,}000 \\times 4 = \\$16{,}000$."
    },
    "numeric": {
     "from": {
@@ -440,8 +440,8 @@
       {
        "fn": "div",
        "args": [
-        50,
-        20
+        60,
+        15
        ]
       }
      ]
@@ -452,7 +452,7 @@
     "askUnit": false,
     "mistakes": [
      {
-      "value": 1600,
+      "value": 1000,
       "why": "You turned the ratio around. Lower prices make the money worth more, not less."
      },
      {
@@ -571,7 +571,7 @@
    "practice": "1",
    "level": "apply",
    "diff": 1,
-   "q": "Fill in how the ranking of countries relates to the ranking inside one country.",
+   "q": "Move from ranks within a country to ranks among countries.",
    "why": {
     "correct": "The country you are born in shapes life chances as strongly as class within a country does."
    },
