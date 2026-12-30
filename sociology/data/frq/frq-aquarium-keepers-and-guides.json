@@ -1,0 +1,190 @@
+{
+ "id": "frq-aquarium-keepers-and-guides",
+ "type": "problem",
+ "points": 10,
+ "title": "Keepers and guides at the aquarium",
+ "units": [
+  "gender-sexuality"
+ ],
+ "topics": [
+  "gender-inequality",
+  "gender-socialization",
+  "theories-gender"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two jobs at an aquarium",
+  "invented": true,
+  "text": "An aquarium employs animal keepers and tour guides. Within each job women and men are paid the same. The director says, \"We have no gender pay gap here.\" The ad for keepers asks for \"a fearless, dominant team player\". Diving courses, which keepers need, start at 7 p.m. Last year a keeper with a baby asked for a course in the morning and was told that \"the real keepers manage\".",
+  "table": {
+   "caption": "Staff and pay (invented data for practice)",
+   "cols": [
+    "Job",
+    "Women",
+    "Men",
+    "Pay an hour"
+   ],
+   "rows": [
+    [
+     "Animal keeper",
+     "5",
+     "15",
+     "\\$32"
+    ],
+    [
+     "Tour guide",
+     "25",
+     "5",
+     "\\$20"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Work out the average pay an hour for all women and for all men at the aquarium. Then give the women's average as a percent of the men's.",
+   "rubric": [
+    {
+     "point": "Women: (5 × 32 + 25 × 20) ÷ 30 = 660 ÷ 30 = \\$22.",
+     "accept": [
+      "22"
+     ]
+    },
+    {
+     "point": "Men: (15 × 32 + 5 × 20) ÷ 20 = 580 ÷ 20 = \\$29.",
+     "accept": [
+      "29"
+     ]
+    },
+    {
+     "point": "22 ÷ 29 is about 76%.",
+     "accept": [
+      "75.9%"
+     ]
+    }
+   ],
+   "sample": "Women: 5 × 32 + 25 × 20 = 660 dollars for 30 women, or \\$22 an hour. Men: 15 × 32 + 5 × 20 = 580 dollars for 20 men, or \\$29 an hour. Women get 22 ÷ 29, about 76% of what men get.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       22,
+       29
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 100,
+       "why": "That is the ratio inside each job. The question asks about all women and all men."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The director's sentence is right in one sense and wrong in another. Explain both, and name the process that produces the gap.",
+   "rubric": [
+    {
+     "point": "Right: inside each job women and men get the same pay.",
+     "accept": [
+      "no gap within jobs"
+     ]
+    },
+    {
+     "point": "Wrong: women as a group earn less, because of occupational segregation: they are mostly guides, and men are mostly keepers.",
+     "accept": [
+      "women and men sorted into different jobs"
+     ]
+    }
+   ],
+   "sample": "There is no gap within a job: a female keeper earns what a male keeper earns. There is a gap between women and men as groups. Most women are guides, the lower-paid job, and most men are keepers. This is occupational segregation."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "A study scores both jobs at 280 points for skill, effort and responsibility. By how much an hour would the guides' pay rise under comparable worth? State the idea behind it and one objection that a critic would make.",
+   "rubric": [
+    {
+     "point": "The rise is 32 − 20 = \\$12 an hour.",
+     "accept": [
+      "12"
+     ]
+    },
+    {
+     "point": "Idea: different jobs of like value should be paid alike.",
+     "accept": [
+      "equal pay for work of equal value"
+     ]
+    },
+    {
+     "point": "An objection: pay follows supply and demand, or the scoring is a matter of opinion.",
+     "accept": [
+      "points cannot replace a market",
+      "who decides the points?"
+     ]
+    }
+   ],
+   "sample": "Guides would get \\$12 more an hour. The idea is that jobs with like skill, effort and responsibility deserve like pay. A critic would say that pay depends on how many people want and can do a job, and that points are a matter of opinion.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       32,
+       20
+      ]
+     },
+     "prob": false,
+     "unit": "dollars",
+     "askUnit": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": 52,
+       "why": "You added the two rates. The rise is the difference."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Pick two details from the text that could keep women out of the keeper's job without any rule against them. Name the idea that fits each.",
+   "rubric": [
+    {
+     "point": "The ad: \"fearless, dominant\" is gendered wording.",
+     "accept": [
+      "words linked with men",
+      "gender stereotype in the ad"
+     ]
+    },
+    {
+     "point": "Courses at 7 p.m. and the remark about \"real keepers\": the job is built for an ideal worker with nobody to care for.",
+     "accept": [
+      "gendered organization",
+      "motherhood penalty"
+     ]
+    }
+   ],
+   "sample": "The ad uses words that are tied to men, which is gendered wording, so some women may not apply. The evening courses and the remark about real keepers assume an ideal worker with no child to look after. Acker would call the aquarium a gendered organization."
+  }
+ ]
+}

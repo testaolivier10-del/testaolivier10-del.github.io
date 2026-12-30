@@ -1,0 +1,154 @@
+{
+ "id": "frq-three-questions-on-a-survey",
+ "type": "problem",
+ "points": 8,
+ "title": "Three questions on a survey",
+ "units": [
+  "gender-sexuality"
+ ],
+ "topics": [
+  "sexuality-society",
+  "sex-gender"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A county health survey",
+  "invented": true,
+  "text": "A county asked 4,000 adults whether they identify as gay, lesbian or bisexual. A local reporter wrote, \"As people get older, many leave this behind.\" The form had one line for sex and gender with three boxes: male, female, transgender. Under \"family\" it asked, \"Name of husband or wife of the opposite sex\".",
+  "table": {
+   "caption": "Answers by age (invented data for practice)",
+   "cols": [
+    "Age",
+    "People asked",
+    "Identify as gay, lesbian or bisexual"
+   ],
+   "rows": [
+    [
+     "18 to 34",
+     "1,000",
+     "150"
+    ],
+    [
+     "35 to 64",
+     "2,000",
+     "120"
+    ],
+    [
+     "65 and over",
+     "1,000",
+     "30"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Work out the percent for the youngest and the oldest group. How many times as high is the first as the second?",
+   "rubric": [
+    {
+     "point": "15% and 3%.",
+     "accept": [
+      "150 of 1,000 and 30 of 1,000"
+     ]
+    },
+    {
+     "point": "15 ÷ 3 = 5 times.",
+     "accept": [
+      "5"
+     ]
+    }
+   ],
+   "sample": "In the youngest group it is 150 of 1,000, which is 15%. In the oldest it is 30 of 1,000, which is 3%. The first is 5 times as high.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       15,
+       3
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": 12,
+       "why": "That is the difference in percentage points. Divide to get how many times as high."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Explain why the table does not support the reporter's sentence, and describe a study that could test it.",
+   "rubric": [
+    {
+     "point": "The table compares different cohorts at one time; older people grew up when it was harder to say so.",
+     "accept": [
+      "cross-sectional",
+      "cohort effect"
+     ]
+    },
+    {
+     "point": "Ask the same people again over many years.",
+     "accept": [
+      "longitudinal study",
+      "panel"
+     ]
+    }
+   ],
+   "sample": "The three groups are different people, born in different times. The older ones grew up when saying it could cost a job or a family, so this may be a cohort effect. To see whether people change as they age, you would have to follow the same people for many years."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What does the question about \"husband or wife of the opposite sex\" take for granted? Name the idea, and say how it differs from homophobia.",
+   "rubric": [
+    {
+     "point": "Heteronormativity: it assumes that each married person has a spouse of another sex.",
+     "accept": [
+      "everyone is assumed to be straight"
+     ]
+    },
+    {
+     "point": "Homophobia is dislike or unfair treatment; the form may have been written without any ill will.",
+     "accept": [
+      "an assumption, not hostility"
+     ]
+    }
+   ],
+   "sample": "It takes for granted that a couple is a woman and a man. That is heteronormativity. Homophobia would be dislike or unfair treatment of gay and lesbian people. The form can leave them out without anyone having meant it."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Why is the line \"male, female, transgender\" a poor question? Suggest a better way to ask.",
+   "rubric": [
+    {
+     "point": "It mixes sex or gender with being transgender; a transgender man, for example, would have to choose between two boxes that both fit.",
+     "accept": [
+      "the boxes are not separate",
+      "two questions in one"
+     ]
+    },
+    {
+     "point": "Ask two questions, such as sex recorded at birth and how the person identifies now.",
+     "accept": [
+      "a two-step question"
+     ]
+    }
+   ],
+   "sample": "The boxes do not exclude one another. A transgender man is a man and is transgender, so he would not know which to tick. Two questions work better: the sex recorded at birth, and how people describe themselves now, with room for another answer."
+  }
+ ]
+}
