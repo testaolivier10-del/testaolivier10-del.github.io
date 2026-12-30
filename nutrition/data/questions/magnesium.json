@@ -1,0 +1,682 @@
+{
+ "stimuli": {
+  "magnesium-s1": {
+   "kind": "quantitative",
+   "title": "What the mill leaves behind",
+   "text": "A miller measures magnesium in 100 g of wheat at each stage.",
+   "invented": true,
+   "table": {
+    "caption": "Magnesium in the parts of wheat (invented data for practice)",
+    "cols": [
+     "Product",
+     "Magnesium (mg in 100 g)"
+    ],
+    "rows": [
+     [
+      "Whole wheat flour",
+      "130"
+     ],
+     [
+      "Bran",
+      "480"
+     ],
+     [
+      "Germ",
+      "290"
+     ],
+     [
+      "White flour",
+      "25"
+     ]
+    ]
+   }
+  },
+  "magnesium-s2": {
+   "kind": "quantitative",
+   "title": "A trial of tablets",
+   "text": "A trial gives 300 adults with slightly high blood pressure 350 mg of magnesium a day or a placebo for 12 weeks, 150 in each group.",
+   "invented": true,
+   "table": {
+    "caption": "Blood pressure (mm Hg) and side effects (invented data for practice)",
+    "cols": [
+     "Group",
+     "Systolic pressure at start",
+     "After 12 weeks",
+     "People with diarrhea"
+    ],
+    "rows": [
+     [
+      "Magnesium",
+      "142",
+      "137",
+      "24"
+     ],
+     [
+      "Placebo",
+      "142",
+      "140",
+      "6"
+     ]
+    ]
+   }
+  },
+  "magnesium-s3": {
+   "kind": "quantitative",
+   "title": "Magnesium by the handful",
+   "text": "For adults over 30 the RDA is 420 mg for men and 320 mg for women.",
+   "source": "NIH Office of Dietary Supplements, magnesium fact sheet for health professionals (updated January 2026)",
+   "table": {
+    "caption": "Magnesium in five foods",
+    "cols": [
+     "Food",
+     "Serving",
+     "Magnesium (mg)"
+    ],
+    "rows": [
+     [
+      "Pumpkin seeds, roasted",
+      "1 oz",
+      "156"
+     ],
+     [
+      "Almonds, dry roasted",
+      "1 oz",
+      "80"
+     ],
+     [
+      "Spinach, boiled",
+      "1/2 cup",
+      "78"
+     ],
+     [
+      "Peanuts, oil roasted",
+      "1/4 cup",
+      "63"
+     ],
+     [
+      "Black beans, cooked",
+      "1/2 cup",
+      "60"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-magnesium-1",
+   "unit": "bone-nutrients",
+   "topic": "magnesium",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "With which molecule does magnesium work in nearly each cell?",
+   "options": [
+    "Cholesterol",
+    "ATP",
+    "Lactose",
+    "Bile"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This explains why one mineral is needed for so many reactions.",
+    "options": [
+     "It has no need of magnesium.",
+     "Right: enzymes grip ATP together with a magnesium atom.",
+     "Lactose is a sugar. Lactase splits it without ATP.",
+     "It mixes fat with water."
+    ]
+   }
+  },
+  {
+   "id": "ntr-magnesium-2",
+   "unit": "bone-nutrients",
+   "topic": "magnesium",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the magnesium of whole wheat flour is missing in white flour, gram for gram?",
+   "stimulus": "magnesium-s1",
+   "why": {
+    "correct": "$\\frac{130 - 25}{130} \\times 100 = 81\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "pctChange",
+       "args": [
+        130,
+        25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        25,
+        130
+       ]
+      },
+      "why": "That is what is left, 19%. The question asks what is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-magnesium-3",
+   "unit": "bone-nutrients",
+   "topic": "magnesium",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "White flour in the US is enriched. What does that do for its magnesium?",
+   "stimulus": "magnesium-s1",
+   "options": [
+    "It brings back the full amount",
+    "It doubles it",
+    "It removes the rest",
+    "Nothing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The label \"enriched\" does not mean \"as good as whole\".",
+    "options": [
+     "Enrichment covers five nutrients, and magnesium is not among them.",
+     "Nothing of the kind is added.",
+     "Enrichment adds, it does not remove.",
+     "Right: iron, thiamin, riboflavin, niacin and folic acid are added. Magnesium is not."
+    ]
+   }
+  },
+  {
+   "id": "ntr-magnesium-4",
+   "unit": "bone-nutrients",
+   "topic": "magnesium",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person changes 150 g of white flour a day to whole wheat flour. How many milligrams of magnesium does this add? Write the calculation.",
+   "stimulus": "magnesium-s1",
+   "why": {
+    "correct": "$\\frac{150}{100} \\times (130 - 25) = 1.5 \\times 105 = 157.5$ mg."
+   },
+   "setup": {
+    "answer": "150 / 100 * (130 - 25)",
+    "mistakes": [
+     {
+      "expr": "150 / 100 * 130",
+      "why": "That is what the whole wheat brings. Take off what the white flour already had."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1.5,
+       {
+        "fn": "sub",
+        "args": [
+         130,
+         25
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mg",
+     "askUnit": false,
+     "tol": 1
+    }
+   }
+  },
+  {
+   "id": "ntr-magnesium-5",
+   "unit": "bone-nutrients",
+   "topic": "magnesium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By how many mm Hg did magnesium lower systolic pressure beyond the placebo?",
+   "stimulus": "magnesium-s2",
+   "why": {
+    "correct": "Magnesium: $142 - 137 = 5$. Placebo: $142 - 140 = 2$. The effect is $5 - 2 = 3$ mm Hg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        142,
+        137
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        142,
+        140
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm Hg",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        142,
+        137
+       ]
+      },
+      "why": "The placebo group fell too. Take its 2 mm Hg off."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-magnesium-6",
+   "unit": "bone-nutrients",
+   "topic": "magnesium",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the risk ratio for diarrhea, magnesium compared with placebo?",
+   "stimulus": "magnesium-s2",
+   "why": {
+    "correct": "$\\frac{24/150}{6/150} = 4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "riskRatio",
+     "args": [
+      24,
+      150,
+      6,
+      150
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        24,
+        6
+       ]
+      },
+      "why": "That is the difference in people. A ratio divides."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-magnesium-7",
+   "unit": "bone-nutrients",
+   "topic": "magnesium",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the fairest message from this trial?",
+   "stimulus": "magnesium-s2",
+   "options": [
+    "Magnesium can replace blood pressure medicine",
+    "Magnesium has no effect on the body",
+    "A small effect, with a common side effect",
+    "Placebo tablets raise blood pressure"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Real reviews find about 2 to 4 mm Hg, and the FDA calls the evidence inconclusive.",
+    "options": [
+     "Medicines lower it by 8 to 10 mm Hg or more.",
+     "It lowered pressure a little and loosened stools.",
+     "Right: 3 mm Hg is little for one person.",
+     "It fell in that group."
+    ]
+   }
+  },
+  {
+   "id": "ntr-magnesium-8",
+   "unit": "bone-nutrients",
+   "topic": "magnesium",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the RDA of a woman of 40 is in 1 oz of pumpkin seeds?",
+   "stimulus": "magnesium-s3",
+   "why": {
+    "correct": "$\\frac{156}{320} \\times 100 = 49\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      156,
+      320
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        156,
+        420
+       ]
+      },
+      "why": "That is the RDA for men. For women over 30 it is 320 mg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-magnesium-9",
+   "unit": "bone-nutrients",
+   "topic": "magnesium",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do these foods have in common?",
+   "stimulus": "magnesium-s3",
+   "options": [
+    "Seeds and green leaves",
+    "They come from animals",
+    "They are refined",
+    "They are low in kcal"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So a diet with few whole grains, beans, nuts and greens tends to be low in magnesium.",
+    "options": [
+     "Right: seeds store minerals for the young plant, and the green pigment holds magnesium.",
+     "None of them does.",
+     "They are whole or nearly whole.",
+     "Seeds and nuts are rich in fat."
+    ]
+   }
+  },
+  {
+   "id": "ntr-magnesium-10",
+   "unit": "bone-nutrients",
+   "topic": "magnesium",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "About half of people in the US eat less than the average requirement for magnesium. Yet clear signs of a lack are rare. How do these facts fit?",
+   "stimulus": "magnesium-s3",
+   "options": [
+    "The survey has to be wrong",
+    "Signs of a lack do not exist",
+    "Magnesium is made in the gut",
+    "Kidneys hold it back when intake is low"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A blood test hardly helps, because less than 1% of magnesium is in the blood.",
+    "options": [
+     "Diaries can be too low, but this does not explain all of it.",
+     "They do: weakness, cramps, irregular heartbeat.",
+     "It is an element.",
+     "Right: this delays a true lack, though a low status may go unseen."
+    ]
+   }
+  },
+  {
+   "id": "ntr-magnesium-11",
+   "unit": "bone-nutrients",
+   "topic": "magnesium",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A patient has low potassium. Tablets of potassium bring no lasting change. Then the doctor also finds very low magnesium. Why does this matter?",
+   "options": [
+    "Magnesium turns into potassium",
+    "Potassium tablets hold no potassium without magnesium",
+    "Without magnesium the kidneys keep losing potassium",
+    "Magnesium blocks potassium in the gut"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Minerals work as a team. One lack can hide behind another.",
+    "options": [
+     "One element does not become another.",
+     "The amount in a tablet does not depend on it.",
+     "Right: magnesium has to be replaced first, or together with it.",
+     "That is not the link here."
+    ]
+   }
+  },
+  {
+   "id": "ntr-magnesium-12",
+   "unit": "bone-nutrients",
+   "topic": "magnesium",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Boiling a pot of greens moves 30% of their magnesium into the water. The raw greens had 120 mg. How much is left in the greens if the water is poured off?",
+   "why": {
+    "correct": "$120 \\times (1 - 0.30) = 84$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      120,
+      0.7
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        120,
+        0.3
+       ]
+      },
+      "why": "That is what went into the water. The greens keep the other 70%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-magnesium-13",
+   "unit": "bone-nutrients",
+   "topic": "magnesium",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the picture of balance.",
+   "why": {
+    "correct": "You met the same problem with calcium."
+   },
+   "specific": {
+    "frame": "More than half of the magnesium in the body is in ___. The amount in the urine is set by the ___. A blood test can look normal while ___ are low.",
+    "slots": {
+     "a": {
+      "label": "Store",
+      "options": [
+       "bone",
+       "stomach acid"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Acid is not a store of minerals."
+      }
+     },
+     "b": {
+      "label": "Set by",
+      "options": [
+       "kidneys",
+       "lungs"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They handle oxygen and carbon dioxide."
+      }
+     },
+     "c": {
+      "label": "Low without notice",
+      "options": [
+       "the stores",
+       "the red blood cells in number"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is anemia, a different test."
+      }
+     }
+    },
+    "model": "More than half of the magnesium in the body is in bone. The amount in the urine is set by the kidneys. A blood test can look normal while the stores are low."
+   }
+  },
+  {
+   "id": "ntr-magnesium-14",
+   "unit": "bone-nutrients",
+   "topic": "magnesium",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who runs a higher risk of magnesium deficiency? Select all that apply.",
+   "options": [
+    "A person with alcohol use disorder",
+    "A person who eats beans and nuts each day",
+    "A person who has taken a certain acid-lowering medicine for years",
+    "A healthy child who drinks milk"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Diarrhea that lasts, badly controlled diabetes and some diuretics add to the list.",
+    "options": [
+     "Right: poor intake, loose stools and more loss in the urine come together.",
+     "Not right: this diet is rich in it.",
+     "Right: long use of proton pump inhibitors can lower it.",
+     "Not right: no special risk."
+    ]
+   }
+  },
+  {
+   "id": "ntr-magnesium-15",
+   "unit": "bone-nutrients",
+   "topic": "magnesium",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 3,
+   "q": "The UL for magnesium is 350 mg a day, and the RDA for men is 420 mg. What resolves the puzzle? Select all that apply.",
+   "options": [
+    "The RDA is out of date and too high",
+    "The UL counts pills and medicines, not food",
+    "Men tolerate more than the UL says",
+    "The UL is for children"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The first sign of too much from pills is diarrhea.",
+    "options": [
+     "Not right: the two values were set together.",
+     "Right: food has not been shown to cause trouble.",
+     "Not right: the UL is the same for men and women.",
+     "Not right: it holds for adults. Young children have lower ones."
+    ]
+   }
+  },
+  {
+   "id": "ntr-magnesium-16",
+   "unit": "bone-nutrients",
+   "topic": "magnesium",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does milk of magnesia relieve constipation?",
+   "options": [
+    "It irritates the nerves of the stomach",
+    "It kills the bacteria of the colon",
+    "It holds water in the bowel",
+    "It adds fiber"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is osmosis at work. In a person whose kidneys fail, such doses are dangerous, because the absorbed part cannot leave.",
+    "options": [
+     "It acts in the bowel, through water.",
+     "It is no antibiotic.",
+     "Right: the salt is poorly absorbed, and water follows it.",
+     "It has none."
+    ]
+   }
+  },
+  {
+   "id": "ntr-magnesium-17",
+   "unit": "bone-nutrients",
+   "topic": "magnesium",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A post says: \"Your muscle cramps mean that you lack magnesium. Buy my drops.\" What is the best reply?",
+   "options": [
+    "Cramps have many causes, and trials found little help",
+    "Cramps are a sure sign of too much magnesium",
+    "Magnesium has nothing to do with muscles",
+    "Drops work better than tablets, so the post is right"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A nutrient can be needed for a job without being the cure for each problem of that job.",
+    "options": [
+     "Right: in healthy older adults, magnesium did not clearly prevent cramps.",
+     "Too much weakens muscles rather than cramping them.",
+     "It has much to do with them.",
+     "The question is whether magnesium helps at all."
+    ]
+   }
+  }
+ ]
+}
