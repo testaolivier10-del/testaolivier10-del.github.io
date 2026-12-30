@@ -1,0 +1,548 @@
+{
+ "stimuli": {
+  "correlational-research-s1": {
+   "kind": "visual",
+   "title": "Four scatterplots",
+   "text": "Each dot is one of 24 adults. W, X, Y and Z are four different pairs of variables.",
+   "invented": true,
+   "figure": "correlation-four-plots"
+  },
+  "correlational-research-s2": {
+   "kind": "quantitative",
+   "title": "Links with satisfaction at work",
+   "text": "A survey of 850 nurses compares four things with satisfaction at work.",
+   "invented": true,
+   "table": {
+    "caption": "Correlations with satisfaction (invented data for practice)",
+    "cols": [
+     "Variable",
+     "Correlation with satisfaction (<i>r</i>)"
+    ],
+    "rows": [
+     [
+      "Support from coworkers",
+      "+0.46"
+     ],
+     [
+      "Hours of overtime a week",
+      "−0.52"
+     ],
+     [
+      "Years in the job",
+      "+0.08"
+     ],
+     [
+      "Length of the trip to work",
+      "−0.21"
+     ]
+    ]
+   }
+  },
+  "correlational-research-s3": {
+   "kind": "quantitative",
+   "title": "Books and bumps",
+   "text": "A reporter finds that towns where more library books are borrowed also have more car accidents. \"Reading makes bad drivers!\"",
+   "invented": true,
+   "table": {
+    "caption": "Three towns (invented data for practice)",
+    "cols": [
+     "Town",
+     "People",
+     "Books borrowed a year",
+     "Car accidents a year"
+    ],
+    "rows": [
+     [
+      "Ashby",
+      "8,000",
+      "4,000",
+      "16"
+     ],
+     [
+      "Brill",
+      "40,000",
+      "20,000",
+      "80"
+     ],
+     [
+      "Corwen",
+      "120,000",
+      "60,000",
+      "240"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-correlational-research-1",
+   "unit": "research-methods",
+   "topic": "correlational-research",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which plot shows the strongest relationship?",
+   "stimulus": "correlational-research-s1",
+   "options": [
+    "Plot W",
+    "Plot X",
+    "Plot Y",
+    "Plot Z"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Strength is about how tightly the dots hug a line, not about whether the line goes up.",
+    "options": [
+     "Right: its dots lie closest to a straight line. The line slopes down, and that does not make it weaker.",
+     "The dots rise, but they are spread widely around any line.",
+     "No line fits these dots. There is no relationship.",
+     "The dots rise together, but they are more scattered than those in W."
+    ]
+   }
+  },
+  {
+   "id": "ips-correlational-research-2",
+   "unit": "research-methods",
+   "topic": "correlational-research",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which value fits plot W best?",
+   "stimulus": "correlational-research-s1",
+   "options": [
+    "<i>r</i> = +0.95",
+    "<i>r</i> = −0.30",
+    "<i>r</i> = −0.95",
+    "<i>r</i> = −1.95"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Read the sign from the slope and the size from the scatter.",
+    "options": [
+     "The sign is wrong: as one variable rises, the other falls.",
+     "The sign is right, but −0.30 would be a loose cloud.",
+     "Right: downhill, and very close to a line.",
+     "No correlation coefficient can be below −1."
+    ]
+   }
+  },
+  {
+   "id": "ips-correlational-research-3",
+   "unit": "research-methods",
+   "topic": "correlational-research",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In plot Y, you learn that a person is high on the horizontal variable. What can you predict about the vertical one?",
+   "stimulus": "correlational-research-s1",
+   "options": [
+    "That it is high too",
+    "Nothing beyond the average for everyone",
+    "That it is low",
+    "That it is exactly zero"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A correlation is useful because it lets you predict. Without one, the average is your best guess.",
+    "options": [
+     "That would need dots that rise to the right.",
+     "Right: with <i>r</i> near 0, one variable gives no hint about the other.",
+     "That would need dots that fall to the right.",
+     "<i>r</i> near 0 is about the relationship, not about anyone’s score."
+    ]
+   }
+  },
+  {
+   "id": "ips-correlational-research-4",
+   "unit": "research-methods",
+   "topic": "correlational-research",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which variable predicts satisfaction best?",
+   "stimulus": "correlational-research-s2",
+   "options": [
+    "Support from coworkers, since its sign is positive",
+    "Hours of overtime a week, since it is farthest from 0",
+    "Years in the job, since experience should matter",
+    "Length of the trip to work, since it is negative"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Drop the sign to compare strength.",
+    "options": [
+     "The sign shows direction, not strength.",
+     "Right: 0.52 is the largest distance from 0 in the table.",
+     "It might seem so, but +0.08 is almost no relationship.",
+     "Negative tells the direction. At 0.21, it is a weak relationship."
+    ]
+   }
+  },
+  {
+   "id": "ips-correlational-research-5",
+   "unit": "research-methods",
+   "topic": "correlational-research",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does −0.21 say about the trip to work?",
+   "stimulus": "correlational-research-s2",
+   "options": [
+    "Long trips lower satisfaction by 21%",
+    "Most nurses are unhappy about the trip to work",
+    "Nurses with long trips tend to be more satisfied",
+    "Nurses with long trips tend to be a little less satisfied"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Put it in words: \"People with more of this tend to have a little less of that.\"",
+    "options": [
+     "<i>r</i> is not a percent, and it does not show a cause.",
+     "<i>r</i> describes a relationship, not how many people feel something.",
+     "That would be a positive correlation.",
+     "Right: the sign is negative and the size is small."
+    ]
+   }
+  },
+  {
+   "id": "ips-correlational-research-6",
+   "unit": "research-methods",
+   "topic": "correlational-research",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The manager says, \"Overtime makes nurses unhappy, and here is the proof.\" What else could explain −0.52?",
+   "stimulus": "correlational-research-s2",
+   "options": [
+    "Nothing else, since the correlation is strong",
+    "A mistake, since hours and feelings are too different to compare",
+    "Wards with too few staff could cause both",
+    "The survey, since 850 people are too few"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Overtime may really be the cause. The correlation alone cannot tell.",
+    "options": [
+     "Strong correlations have the same problem as weak ones. They do not show cause.",
+     "Any two measured variables can be compared.",
+     "Right: short staffing may bring overtime and also wear people out.",
+     "For a correlation, 850 is a good number."
+    ]
+   }
+  },
+  {
+   "id": "ips-correlational-research-7",
+   "unit": "research-methods",
+   "topic": "correlational-research",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many accidents are there for every 1,000 people in Corwen?",
+   "stimulus": "correlational-research-s3",
+   "why": {
+    "correct": "240 ÷ 120,000 × 1,000 = 2 accidents per 1,000 people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratePer",
+     "args": [
+      240,
+      120000,
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 240,
+      "why": "That is the total. Divide by the number of people, and then multiply by 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-correlational-research-8",
+   "unit": "research-methods",
+   "topic": "correlational-research",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many accidents are there for every 1,000 people in Ashby?",
+   "stimulus": "correlational-research-s3",
+   "why": {
+    "correct": "16 ÷ 8,000 × 1,000 = 2 per 1,000 people, the same as in Corwen."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratePer",
+     "args": [
+      16,
+      8000,
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is the total for the town. Turn it into a rate per 1,000 people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-correlational-research-9",
+   "unit": "research-methods",
+   "topic": "correlational-research",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the correlation between books and accidents?",
+   "stimulus": "correlational-research-s3",
+   "options": [
+    "Reading at night makes people tired when they drive",
+    "The size of the town, a third variable",
+    "Accidents leave people at home with time to read",
+    "Nothing, since the two are not correlated"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Counts from places of different size nearly always rise together. Compare rates.",
+    "options": [
+     "It is a story that fits, but the rates per person are the same in every town.",
+     "Right: more people means more of both. Per person, nothing changes.",
+     "This turns the arrow around, but the equal rates rule it out too.",
+     "The totals do rise together, so there is a correlation."
+    ]
+   }
+  },
+  {
+   "id": "ips-correlational-research-10",
+   "unit": "research-methods",
+   "topic": "correlational-research",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the sign of a correlation coefficient tell you?",
+   "options": [
+    "Whether the relationship is good or bad for people",
+    "Whether one variable causes the other",
+    "How strong the relationship is",
+    "Whether the variables move the same way or opposite ways"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Direction from the sign, strength from the size.",
+    "options": [
+     "A negative correlation can be good news, such as more exercise with less pain.",
+     "No correlation shows that.",
+     "That is the distance from 0.",
+     "Right: + for the same way, − for opposite ways."
+    ]
+   }
+  },
+  {
+   "id": "ips-correlational-research-11",
+   "unit": "research-methods",
+   "topic": "correlational-research",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Adults who argue more with their partners drink more alcohol. A columnist writes, \"Alcohol starts arguments.\" Which reply shows the directionality problem?",
+   "options": [
+    "Arguments may lead people to drink",
+    "Money worries may lead to both",
+    "Some couples argue without drinking",
+    "The number of couples was not given"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For every \"A causes B\", try \"B causes A\".",
+    "options": [
+     "Right: the same data fit an arrow that points the other way.",
+     "That is a third variable, a different problem.",
+     "True, but exceptions do not turn an arrow around.",
+     "That is a fair question about the sample, not about direction."
+    ]
+   }
+  },
+  {
+   "id": "ips-correlational-research-12",
+   "unit": "research-methods",
+   "topic": "correlational-research",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A night nurse is sure that the ward is busier when it storms. Records for three years show equal numbers on stormy and calm nights. What does the nurse’s belief show?",
+   "options": [
+    "A negative correlation",
+    "A third variable",
+    "An illusory correlation",
+    "The directionality problem"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Our minds link striking events. Counting all the nights breaks the spell.",
+    "options": [
+     "That would mean fewer patients on stormy nights.",
+     "No outside cause needs to be found, since there is no relationship to explain.",
+     "Right: busy stormy nights are remembered, and the rest are forgotten.",
+     "That question comes up only when two things do go together."
+    ]
+   }
+  },
+  {
+   "id": "ips-correlational-research-13",
+   "unit": "research-methods",
+   "topic": "correlational-research",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A study finds that people with more houseplants report less stress. Which headline says only what the study shows?",
+   "options": [
+    "\"Houseplants melt stress away\"",
+    "\"Buy a fern and calm down, study says\"",
+    "\"Plant owners tend to report less stress\"",
+    "\"Stress kills interest in houseplants\""
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look at the verb. \"Tend to\", \"is linked with\" and \"go together\" stay within a correlation.",
+    "options": [
+     "\"Melt away\" claims that the plants do something.",
+     "Advice assumes a cause.",
+     "Right: \"tend to\" describes a pattern and claims no cause.",
+     "This claims a cause too, with the arrow turned around."
+    ]
+   }
+  },
+  {
+   "id": "ips-correlational-research-14",
+   "unit": "research-methods",
+   "topic": "correlational-research",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do researchers study the effects of losing a parent in childhood with correlations?",
+   "options": [
+    "A correlation shows causes better than other methods do",
+    "Nobody could or should make such a loss happen",
+    "A loss cannot be recorded as a variable",
+    "Children are too young to take part in research"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Then researchers measure likely third variables too, such as income, and see whether the link remains.",
+    "options": [
+     "It shows them less well. That is the price here.",
+     "Right: some variables can only be studied as life hands them out.",
+     "It can: lost a parent before 18, yes or no.",
+     "Many studies include children, with extra protection."
+    ]
+   }
+  },
+  {
+   "id": "ips-correlational-research-15",
+   "unit": "research-methods",
+   "topic": "correlational-research",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are examples of a negative correlation? Select all that apply.",
+   "options": [
+    "Taller people tend to weigh more",
+    "The more hours people sleep, the fewer errors they make",
+    "People who own few books tend to read few books",
+    "As rooms get noisier, people remember less of a talk"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "\"Negative\" means opposite directions, not \"bad\" and not \"no\".",
+    "options": [
+     "High goes with high: positive.",
+     "Right: more of one goes with less of the other.",
+     "Low goes with low, which is also positive.",
+     "Right: noise up, memory down."
+    ]
+   }
+  },
+  {
+   "id": "ips-correlational-research-16",
+   "unit": "research-methods",
+   "topic": "correlational-research",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Grandparents who look after grandchildren one day a week have better memory than those who never do. Which conclusion is justified by this correlation alone? Select all that apply.",
+   "options": [
+    "Knowing that a person looks after grandchildren helps a little to predict memory",
+    "Looking after children protects memory",
+    "A good memory makes people offer to help",
+    "Grandparents with memory problems should babysit more"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Correlation allows prediction. It does not license advice.",
+    "options": [
+     "Right: prediction is what a correlation offers.",
+     "It may, but healthier people may also be the ones who are asked to help.",
+     "Possible as well, and just as unproved.",
+     "Advice needs evidence of a cause."
+    ]
+   }
+  },
+  {
+   "id": "ips-correlational-research-17",
+   "unit": "research-methods",
+   "topic": "correlational-research",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two variables have <i>r</i> = 0. What could the scatterplot look like? Select all that apply.",
+   "options": [
+    "A round cloud with no pattern",
+    "A curve that rises and then falls",
+    "A straight line that rises gently",
+    "A straight line that falls steeply"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Always look at the plot. The number alone can hide a curve.",
+    "options": [
+     "Right: nothing about one variable hints at the other.",
+     "Right: <i>r</i> only measures straight line relationships, so a clear curve can give 0.",
+     "Any straight rising line gives +1, however gentle it is.",
+     "A perfect falling line gives −1."
+    ]
+   }
+  }
+ ]
+}
