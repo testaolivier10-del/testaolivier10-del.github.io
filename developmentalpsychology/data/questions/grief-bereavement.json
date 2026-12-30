@@ -1,0 +1,570 @@
+{
+ "stimuli": {
+  "grief-bereavement-s1": {
+   "kind": "text",
+   "title": "One Saturday in May",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>Honza died in February. On this Saturday Lidia, his wife, wakes at five and reads his old messages until it is light. At nine she learns from a video how to bleed the radiators, which was always his job. It works, and she is proud, and then she cries because she cannot tell him.</p><p>At noon she takes the children to the pool and laughs at a dog that steals a towel. For an hour she does not think of him. In the evening she sits in his chair. She has asked a neighbor to come on Tuesdays and help with the tax papers.</p>"
+  },
+  "grief-bereavement-s2": {
+   "kind": "quantitative",
+   "title": "Eighteen months",
+   "text": "A study asks 240 people who have lost a partner how much they suffer, one, six and eighteen months after the death. The table sorts them into groups by the course of their answers.",
+   "invented": true,
+   "table": {
+    "caption": "Four courses after a loss (invented data for practice)",
+    "cols": [
+     "Course",
+     "People"
+    ],
+    "rows": [
+     [
+      "Low distress each time",
+      "108"
+     ],
+     [
+      "High at first, falling over the months",
+      "84"
+     ],
+     [
+      "High each time",
+      "24"
+     ],
+     [
+      "Low at first, rising later",
+      "24"
+     ]
+    ]
+   }
+  },
+  "grief-bereavement-s3": {
+   "kind": "quantitative",
+   "title": "What do I write to her?",
+   "text": "Four friends want to write to Eduarda, whose sister has died.",
+   "invented": true,
+   "table": {
+    "caption": "Four messages (invented data for practice)",
+    "cols": [
+     "Friend",
+     "Message"
+    ],
+    "rows": [
+     [
+      "Fausto",
+      "\"Everything happens for a reason.\""
+     ],
+     [
+      "Hollis",
+      "\"I am so sorry. I keep thinking of how she sang in your kitchen. I will bring soup on Thursday at six, and I do not need to come in.\""
+     ],
+     [
+      "Jarmila",
+      "\"Let me know if you need anything.\""
+     ],
+     [
+      "Renzo",
+      "\"At least she is no longer in pain. You will get over it.\""
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-grief-bereavement-1",
+   "unit": "death-dying",
+   "topic": "grief-bereavement",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The dual process model describes two kinds of coping. Which moments are turned toward the loss? Select all that apply.",
+   "stimulus": "grief-bereavement-s1",
+   "options": [
+    "Reading his messages before dawn",
+    "Bleeding the radiators",
+    "Asking for help with the tax papers",
+    "Sitting in his chair in the evening"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Margaret Stroebe and Henk Schut call the other kind restoration-oriented. It covers new tasks, new roles, and also a rest from the sadness.",
+    "options": [
+     "Correct: she is close to him and to the pain.",
+     "This is learning a new task in a life without him.",
+     "This is building the changed life.",
+     "Correct: she turns to him again."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-bereavement-2",
+   "unit": "death-dying",
+   "topic": "grief-bereavement",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Her sister says, \"You laughed at the pool. You are pushing it away.\" How would Stroebe and Schut answer?",
+   "stimulus": "grief-bereavement-s1",
+   "options": [
+    "The sister is right: pain that is not felt for the whole day comes back later",
+    "Going back and forth between the pain and a rest from it is how grief works",
+    "She should stay away from his messages and look ahead",
+    "She has not loved him as much as she thought, because people in deep grief do not laugh for months"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Moving to and fro is called oscillation. How much of each side a person needs differs, and so does the pace.",
+    "options": [
+     "Studies do not support this.",
+     "Right: she needs both, and she had both on one day.",
+     "Then she would have one side only.",
+     "Laughing is common in the first weeks, and it goes along with doing better later."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-bereavement-3",
+   "unit": "death-dying",
+   "topic": "grief-bereavement",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sentence names a task of grieving, in William Worden's sense, that Lidia is working on with the radiators?",
+   "stimulus": "grief-bereavement-s1",
+   "options": [
+    "Accepting that he is dead",
+    "Forgetting him",
+    "Getting used to a world in which he no longer does his part",
+    "Finding a new husband before the children have got used to living with one parent"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Worden names four tasks: to accept the fact, to work through the pain, to adjust, and to keep a bond while going on with life. They come in no fixed order.",
+    "options": [
+     "She knows this. The radiators are about something else.",
+     "No such task exists.",
+     "Right: doing what he did is a piece of that world.",
+     "This is no task of grieving. Some people find a new partner, and others do not wish to."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-bereavement-4",
+   "unit": "death-dying",
+   "topic": "grief-bereavement",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent had low distress each time?",
+   "stimulus": "grief-bereavement-s2",
+   "why": {
+    "correct": "$\\frac{108}{240} = 45\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      108,
+      240
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        84,
+        240
+       ]
+      },
+      "why": "These are the people who recovered over the months."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-bereavement-5",
+   "unit": "death-dying",
+   "topic": "grief-bereavement",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best way to describe the people in the first row?",
+   "stimulus": "grief-bereavement-s2",
+   "options": [
+    "They did not love their partner",
+    "They are hiding their grief",
+    "They are in denial, which is the first of the stages that each person has to go through",
+    "They grieve, and their daily life holds"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In most studies this course is among the most common.",
+    "options": [
+     "Studies that had met couples before the death do not find this.",
+     "Hidden pain does not show up later in most of them.",
+     "There is no such path that each person has to follow.",
+     "Right: low distress does not mean no sadness. George Bonanno calls it resilience."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-bereavement-6",
+   "unit": "death-dying",
+   "topic": "grief-bereavement",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which group would you worry about most after eighteen months, and why?",
+   "stimulus": "grief-bereavement-s2",
+   "options": [
+    "The third: suffering has stayed high",
+    "The first: the pain is sure to break out some day",
+    "The second, because their pain was very strong at the start",
+    "No group, since grief takes as long as it takes and nobody should be offered help for it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The fourth group deserves a look as well. Late rises are rare, and often a new burden stands behind them.",
+    "options": [
+     "Right: some of them may have prolonged grief disorder, which can be treated.",
+     "For most it does not.",
+     "It was, and it has eased.",
+     "Grief has no deadline. People who are stuck in it can still be helped."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-bereavement-7",
+   "unit": "death-dying",
+   "topic": "grief-bereavement",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes Hollis's message helpful?",
+   "stimulus": "grief-bereavement-s3",
+   "options": [
+    "It is the longest",
+    "It names the sister, offers one concrete thing and asks for nothing",
+    "It cheers her up",
+    "It explains the death to her, so that she can see a meaning in it and make peace with it sooner"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Memories of the person who has died are a gift. Many people in grief say that nobody speaks the name any more.",
+    "options": [
+     "Length is not the point.",
+     "Right: Eduarda does not even have to answer.",
+     "It does not try to.",
+     "It explains nothing, and that is a strength."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-bereavement-8",
+   "unit": "death-dying",
+   "topic": "grief-bereavement",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Jarmila means well. Why does her offer often lead to nothing?",
+   "stimulus": "grief-bereavement-s3",
+   "options": [
+    "It is impolite",
+    "It comes too early",
+    "The grieving person has to find out what is needed and then ask",
+    "People in grief want to be left alone for the first year and feel disturbed by offers of any kind"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"I am going to the shop. What can I bring?\" is easier to answer.",
+    "options": [
+     "It is quite polite.",
+     "Early is fine.",
+     "Right: both are hard when each day is hard.",
+     "Some want more quiet than others. Most value company."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-bereavement-9",
+   "unit": "death-dying",
+   "topic": "grief-bereavement",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the trouble with Fausto's and Renzo's messages?",
+   "stimulus": "grief-bereavement-s3",
+   "options": [
+    "They tell her how to see it, before anyone has asked how she feels",
+    "They are untrue",
+    "They are too sad",
+    "They mention the death directly, and one should avoid this in a letter to somebody who is in grief"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If you have written such a sentence yourself: most people know that it was meant kindly. One can always write again.",
+    "options": [
+     "Right: she may see it so herself one day. From others it can sound like \"stop crying.\"",
+     "For some people the first is a matter of faith. It is not for a friend to settle.",
+     "They try to take the sadness away.",
+     "Naming the death is a kindness. Hollis does it as well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-bereavement-10",
+   "unit": "death-dying",
+   "topic": "grief-bereavement",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between bereavement and grief?",
+   "options": [
+    "There is no difference",
+    "Bereavement is for partners, grief for parents",
+    "Bereavement is an illness, and grief is its first sign",
+    "Bereavement is having lost someone; grief is the reaction to it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Grief shows in the body as well: tiredness, a tight chest, bad sleep, poor concentration. Lasting chest pain should be seen by a doctor.",
+    "options": [
+     "They are close, but not the same.",
+     "Both words fit each loss.",
+     "Neither is an illness.",
+     "Right: one is the situation, the other what one feels, thinks and does."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-bereavement-11",
+   "unit": "death-dying",
+   "topic": "grief-bereavement",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An early study asked only widows who had come to a clinic for help and found that nearly all were in severe distress for years. Why did later studies, which followed whole groups from before the death, change the picture?",
+   "options": [
+    "People have become tougher since then",
+    "The early study had too few questions",
+    "People who come to a clinic are those with the hardest course",
+    "Widows in the early study had been told by their doctors to say that they felt worse than they really did"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is a problem of the sample. The same trap waits when someone judges marriages from a therapist's office.",
+    "options": [
+     "A change of times is possible, but the design is the plain reason.",
+     "More questions would not have changed who was asked.",
+     "Right: those who managed were never seen, so severe grief looked like the rule.",
+     "Nothing suggests this."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-bereavement-12",
+   "unit": "death-dying",
+   "topic": "grief-bereavement",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two parents have lost their daughter. She talks about her each evening. He has begun to build a wall in the garden and says little. She thinks, \"He does not care.\" What does research suggest?",
+   "options": [
+    "People grieve in different ways, with words or by doing, and both can be deep",
+    "Men do not grieve for children",
+    "He should stop building and talk, since grief has to be spoken",
+    "She talks too much, and the talking keeps her from getting better as fast as her husband does"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Kenneth Doka and Terry Martin describe such styles. They go along with gender on average, and many people do not fit the average. The wall may be for her.",
+    "options": [
+     "Right: naming this can take a hurt out of the marriage.",
+     "They do.",
+     "For some people doing is their way.",
+     "Talking helps many, and nobody here is ahead."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-bereavement-13",
+   "unit": "death-dying",
+   "topic": "grief-bereavement",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A boy of 5 has lost his mother. He cries, then asks for his toy car, then plays for two hours. His grandmother, 70, is sad all day. What explains the difference best?",
+   "options": [
+    "He has not understood that she is dead, so he is not grieving",
+    "Children grieve in short spells, and come back to the loss again as they grow",
+    "He loved her less than the grandmother did",
+    "Children of his age have no feelings of sadness that last for longer than some minutes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "He needs simple true words, a steady day, and someone who can bear his questions.",
+    "options": [
+     "He may understand part of it, and he does grieve.",
+     "Right: at 9 and at 15 he will ask new questions about her.",
+     "Nothing suggests this.",
+     "He may be sad for months, in pieces."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-bereavement-14",
+   "unit": "death-dying",
+   "topic": "grief-bereavement",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Pavel sets a place for his late wife at New Year, talks to her on walks, and is content with his work and friends. What is this?",
+   "options": [
+    "Prolonged grief disorder",
+    "Denial",
+    "A continuing bond",
+    "A failure to let go, which he has to complete before he can be said to have finished his grief"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The older advice was to cut the tie. Dennis Klass and colleagues showed in 1996 how many people keep one, and live well with it.",
+    "options": [
+     "He lives his life. Nothing is stuck.",
+     "He knows that she has died.",
+     "Right: the tie changes and goes on.",
+     "Letting go was once seen as the goal. Research has dropped this idea."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-bereavement-15",
+   "unit": "death-dying",
+   "topic": "grief-bereavement",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which describes prolonged grief disorder in adults, and not usual grief? Select all that apply.",
+   "options": [
+    "Tears on the anniversary, five years later",
+    "After more than a year, longing on nearly each day that keeps the person from living his or her life",
+    "Hearing the voice of the person in the first weeks",
+    "Being unable to read a book in the first month"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The US manual asks for at least a year after the death in adults and six months in children and teenagers, and it takes a person's culture into account. About one bereaved adult in ten is affected. A special talking treatment helps many.",
+    "options": [
+     "Usual, and for many a good day to remember.",
+     "Correct: it lasts, it is strong, and daily life has stopped.",
+     "Many people do, and it is seldom a sign of illness.",
+     "Concentration often suffers at first."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-bereavement-16",
+   "unit": "death-dying",
+   "topic": "grief-bereavement",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What makes a very hard course of grief more likely? Select all that apply.",
+   "options": [
+    "A sudden or violent death",
+    "Having talked about the death beforehand",
+    "Being alone with it",
+    "Having laughed in the first week"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The death of a child and earlier depression raise the risk as well. A risk is no forecast. Many people with several of these find their way.",
+    "options": [
+     "Correct: the mind has to take in the fact and the shock together.",
+     "This tends to help.",
+     "Correct: support from others is among the best protections.",
+     "This goes along with a better course, if with anything."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-bereavement-17",
+   "unit": "death-dying",
+   "topic": "grief-bereavement",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a trial for people with prolonged grief, 42 of 60 improved clearly with a treatment made for grief, and 24 of 60 with another talking treatment. How many percentage points more was it? (invented numbers)",
+   "why": {
+    "correct": "$\\frac{42}{60} = 70\\%$ and $\\frac{24}{60} = 40\\%$, so $70 - 40 = 30$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        42,
+        60
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        24,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        42,
+        24
+       ]
+      },
+      "why": "That is the number of people. Turn both into percents."
+     }
+    ]
+   }
+  }
+ ]
+}
