@@ -1252,7 +1252,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "choosing a volume method explained"
   },
@@ -4944,6 +4948,41 @@
    "dependsOn": [
     "cylindrical-shell",
     "vertical-strip"
+   ]
+  },
+  {
+   "id": "perpendicular-strip",
+   "term": "strip at right angles to the axis",
+   "aliases": [
+    "perpendicular strip",
+    "perpendicular strips"
+   ],
+   "taughtIn": "choosing-volume-method",
+   "dependsOn": [
+    "disk-method",
+    "washer-method"
+   ]
+  },
+  {
+   "id": "parallel-strip",
+   "term": "strip parallel to the axis",
+   "aliases": [
+    "parallel strip",
+    "parallel strips"
+   ],
+   "taughtIn": "choosing-volume-method",
+   "dependsOn": [
+    "shell-method"
+   ]
+  },
+  {
+   "id": "two-method-check",
+   "term": "two-method check",
+   "aliases": [],
+   "taughtIn": "choosing-volume-method",
+   "dependsOn": [
+    "perpendicular-strip",
+    "parallel-strip"
    ]
   }
  ],

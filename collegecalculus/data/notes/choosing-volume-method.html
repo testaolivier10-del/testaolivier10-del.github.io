@@ -1,0 +1,57 @@
+<p>You now have several ways to find a volume. They never contradict each other, since a solid has one volume. But they differ in effort. This page is about the minute before the calculation: how to choose.</p>
+
+<h2>First the region, then the axis</h2>
+<p>Many students start with the axis and ask: "Is this a washer problem?" Start with the region instead.</p>
+<ol>
+<li><b>Sketch the region.</b> Would you rather cut it into upright or into flat strips? Good strips have the same two curves as their ends in the whole region, and you know these curves in the right form.</li>
+<li><b>Look at the axis.</b> A strip can stand at right angles to it or run parallel to it. This decides the method.</li>
+<li><b>Write down the pieces.</b> Radius or radii, height, limits.</li>
+</ol>
+<figure id="fig-grid" data-fig="choosing-volume-method-grid"><figcaption>One region, two axes, two kinds of strips. A strip that points at the axis makes a disk or a washer. A strip that runs beside it makes a shell.</figcaption></figure>
+<table class="compare">
+<thead><tr><th></th><th>Strip at right angles to the axis</th><th>Strip parallel to the axis</th></tr></thead>
+<tbody>
+<tr><th>Makes</th><td>disk or washer</td><td>cylindrical shell</td></tr>
+<tr><th>One piece</th><td>$\pi(R^2 - r^2)$ · thickness</td><td>$2\pi r h$ · thickness</td></tr>
+<tr><th>$x$-axis or $y = c$</th><td>$dx$</td><td>$dy$</td></tr>
+<tr><th>$y$-axis or $x = c$</th><td>$dy$</td><td>$dx$</td></tr>
+<tr><th>What the strip gives you</th><td>its two ends are the two radii</td><td>its length is the height</td></tr>
+</tbody>
+</table>
+<p>And if nothing turns at all? Then you are back at slices with a known shape: find the length on the base, turn it into an area, integrate. There is no $\pi$ unless the slices are round.</p>
+
+<h2>Signs that point to one method</h2>
+<ul>
+<li><b>You cannot solve for the other letter.</b> With $y = x + \sin x$ you have no formula for $x$. Keep the upright strips. Then the $y$-axis means shells, and the $x$-axis means disks or washers.</li>
+<li><b>The strip would change its ends.</b> If you need two integrals in one direction, try the other one.</li>
+<li><b>The radius helps you.</b> Shells bring a factor $x$ into the integral. For $e^{x^2}$ or $\cos(x^2)$ this is the factor that makes substitution work. The square of a disk can help as well: $\left(\sqrt{x}\right)^2 = x$.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: which one is easier?</b> The region under $y = \frac{x}{1 + x^3}$ from 0 to 1 is turned about the $y$-axis.</p>
+<p><b>1. Region:</b> you cannot easily solve for $x$. So the strips are upright.</p>
+<p><b>2. Axis:</b> upright as well, so the strips are parallel to it. That means shells.</p>
+<p><b>3. Pieces:</b> $r = x$, $h = \frac{x}{1 + x^3}$, from 0 to 1.</p>
+<p><b>4. Integrate:</b> $V = 2\pi\int_0^1 \frac{x^2}{1 + x^3}\,dx$. With $u = 1 + x^3$ this is $\frac{2\pi}{3}\int_1^2 \frac{du}{u} = \frac{2\pi\ln 2}{3} \approx 1.45$.</p>
+<p>About the $x$-axis the same strips would make disks with $\pi\frac{x^2}{(1 + x^3)^2}$. The same substitution works: $\frac{\pi}{3}\int_1^2 \frac{du}{u^2} = \frac{\pi}{6}$.</p>
+</div>
+
+<h2>One solid, two ways</h2>
+<p>If you have time, do a <b>two-method check</b>. The two integrals look different, and it is unlikely that both contain the same mistake.</p>
+<div class="worked">
+<p><b>Worked problem: washers against shells.</b> The region between $y = x^2$ and $y = 3x$ is turned about the $y$-axis. Find the volume twice.</p>
+<p><b>1. Shells (upright strips):</b> radius $x$, height $3x - x^2$, from 0 to 3. $V = 2\pi\int_0^3 (3x^2 - x^3)\,dx = 2\pi\left(27 - \frac{81}{4}\right) = \frac{27\pi}{2}$.</p>
+<p><b>2. Washers (flat strips):</b> the line is $x = \frac{y}{3}$ and the parabola $x = \sqrt{y}$, from $y = 0$ to $y = 9$. The parabola is farther out: $R = \sqrt{y}$, $r = \frac{y}{3}$.</p>
+<p>$V = \pi\int_0^9 \left(y - \frac{y^2}{9}\right)dy = \pi\left(\frac{81}{2} - 27\right) = \frac{27\pi}{2}$.</p>
+<p>Both give $\frac{27\pi}{2} \approx 42.4$.</p>
+</div>
+
+<h2>A quick estimate</h2>
+<p>You can also check without a second integral. Put the region into a rectangle and turn the rectangle. In the last problem the region fits into $0 \le x \le 3$, $0 \le y \le 9$. The rectangle makes a cylinder with the volume $\pi \cdot 9 \cdot 9 = 81\pi$. The answer has to be smaller. The region fills one sixth of the rectangle, so one sixth of $81\pi$, which is $13.5\pi$, is a fair guess. Here it even hits the exact value. As a rule expect only the right size.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Fixing the method by the axis alone.</b> Washers and shells both work for each axis.</li>
+<li><b>Mixing the two formulas.</b> $2\pi r$ goes with a height. $\pi r^2$ goes with a thickness, without any height.</li>
+<li><b>Switching letters halfway.</b> Once you choose $dx$, each radius, height and limit has to be in $x$.</li>
+<li><b>Adding a $\pi$ out of habit.</b> Squares and triangles on a base have none.</li>
+</ul>

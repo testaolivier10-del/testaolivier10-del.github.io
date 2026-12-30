@@ -1,0 +1,530 @@
+{
+ "stimuli": {
+  "choosing-volume-method-s1": {
+   "kind": "visual",
+   "title": "A region with a peak",
+   "text": "The region $T$ lies above the $x$-axis, under $y = x^2$ from 0 to 1 and under $y = 2 - x$ from 1 to 2.",
+   "invented": true,
+   "figure": "choosing-volume-method-region"
+  },
+  "choosing-volume-method-s2": {
+   "kind": "quantitative",
+   "title": "Four volumes on one worksheet",
+   "text": "Each row describes a solid. Decide on a method before you compute.",
+   "invented": true,
+   "table": {
+    "caption": "Four volumes on one worksheet (invented data for practice)",
+    "cols": [
+     "Solid",
+     "Region",
+     "What happens"
+    ],
+    "rows": [
+     [
+      "1",
+      "under $y = \\cos(x^2)$, from 0 to $\\sqrt{\\pi/2}$",
+      "turned about the $y$-axis"
+     ],
+     [
+      "2",
+      "between $x = y^2$ and $x = y + 2$",
+      "turned about the $y$-axis"
+     ],
+     [
+      "3",
+      "under $y = \\sqrt{x}\\,e^{x^2}$, from 0 to 1",
+      "turned about the $x$-axis"
+     ],
+     [
+      "4",
+      "under $y = \\frac{6}{x}$, from 1 to 6",
+      "base of a solid, slices at right angles to the $x$-axis are squares"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-choosing-volume-method-1",
+   "unit": "area-volume",
+   "topic": "choosing-volume-method",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You turn $T$ about the $x$-axis. Which plan needs just one integral?",
+   "stimulus": "choosing-volume-method-s1",
+   "options": [
+    "Disks with $dx$",
+    "Washers with $dy$",
+    "Shells with $dx$",
+    "Shells with $dy$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Flat strips have the same left end and the same right end all the way up.",
+    "options": [
+     "The radius changes from $x^2$ to $2 - x$ at $x = 1$, so you need two integrals.",
+     "Across the $x$-axis the slices are lined up along $x$, so $dy$ does not fit washers here.",
+     "A shell about the $x$-axis needs a flat strip, and its thickness is $dy$.",
+     "Right: each flat strip runs from the parabola to the line."
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-volume-method-2",
+   "unit": "area-volume",
+   "topic": "choosing-volume-method",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the volume for the $x$-axis. Give the exact value.",
+   "stimulus": "choosing-volume-method-s1",
+   "why": {
+    "correct": "Radius $y$, length $(2 - y) - \\sqrt{y}$. $2\\pi\\int_0^1 (2y - y^2 - y^{3/2})\\,dy = 2\\pi\\left(1 - \\frac{1}{3} - \\frac{2}{5}\\right) = \\frac{8\\pi}{15}$. Disks agree: $\\frac{\\pi}{5} + \\frac{\\pi}{3}$."
+   },
+   "expr": {
+    "answer": "8pi/15",
+    "vars": [
+     "y"
+    ],
+    "mistakes": [
+     {
+      "expr": "4pi/15",
+      "why": "The way around a shell is $2\\pi y$."
+     },
+     {
+      "expr": "5pi/3",
+      "why": "You left out the radius $y$."
+     },
+     {
+      "expr": "pi/5",
+      "why": "That is the part under the parabola. Add the part under the line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-volume-method-3",
+   "unit": "area-volume",
+   "topic": "choosing-volume-method",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Now turn $T$ about the $y$-axis and use washers. Find the volume. Give the exact value.",
+   "stimulus": "choosing-volume-method-s1",
+   "why": {
+    "correct": "A flat strip points at the $y$-axis: $R = 2 - y$ and $r = \\sqrt{y}$. $\\pi\\int_0^1 \\left((2 - y)^2 - y\\right)dy = \\pi\\left(\\frac{7}{3} - \\frac{1}{2}\\right) = \\frac{11\\pi}{6}$."
+   },
+   "expr": {
+    "answer": "11pi/6",
+    "vars": [
+     "y"
+    ],
+    "mistakes": [
+     {
+      "expr": "7pi/3",
+      "why": "That is the solid without its hollow. The parabola cuts out the middle."
+     },
+     {
+      "expr": "29pi/30",
+      "why": "You squared the length of the strip. Square $2 - y$ and $\\sqrt{y}$ one by one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-volume-method-4",
+   "unit": "area-volume",
+   "topic": "choosing-volume-method",
+   "type": "expr",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Check the last result with shells. What do the shells with radius <i>between 1 and 2</i> give? Give the exact value.",
+   "stimulus": "choosing-volume-method-s1",
+   "why": {
+    "correct": "There the height is $2 - x$. $2\\pi\\int_1^2 (2x - x^2)\\,dx = 2\\pi\\left[x^2 - \\frac{x^3}{3}\\right]_1^2 = 2\\pi\\left(\\frac{4}{3} - \\frac{2}{3}\\right) = \\frac{4\\pi}{3}$. The inner shells add $2\\pi\\int_0^1 x^3\\,dx = \\frac{\\pi}{2}$, and $\\frac{4\\pi}{3} + \\frac{\\pi}{2} = \\frac{11\\pi}{6}$. It fits."
+   },
+   "expr": {
+    "answer": "4pi/3",
+    "mistakes": [
+     {
+      "expr": "pi/2",
+      "why": "Those are the shells between 0 and 1."
+     },
+     {
+      "expr": "11pi/6",
+      "why": "That is the whole solid. The question asks for the outer part."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-volume-method-5",
+   "unit": "area-volume",
+   "topic": "choosing-volume-method",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the volume of solid 1. Give the exact value.",
+   "stimulus": "choosing-volume-method-s2",
+   "why": {
+    "correct": "Shells: radius $x$, height $\\cos(x^2)$. $2\\pi\\int_0^{\\sqrt{\\pi/2}} x\\cos(x^2)\\,dx = \\pi\\left[\\sin(x^2)\\right]_0^{\\sqrt{\\pi/2}} = \\pi$."
+   },
+   "expr": {
+    "answer": "pi",
+    "mistakes": [
+     {
+      "expr": "2pi",
+      "why": "With $u = x^2$ you get $\\frac{1}{2}du$. The factor 2 is used up."
+     },
+     {
+      "expr": "1",
+      "why": "The factor $2\\pi$ of the shell is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-volume-method-6",
+   "unit": "area-volume",
+   "topic": "choosing-volume-method",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the volume of solid 2. Give the exact value.",
+   "stimulus": "choosing-volume-method-s2",
+   "why": {
+    "correct": "Flat strips point at the $y$-axis: $R = y + 2$ and $r = y^2$, from $y = -1$ to $y = 2$. $\\pi\\int_{-1}^{2} \\left((y + 2)^2 - y^4\\right)dy = \\pi\\left(21 - \\frac{33}{5}\\right) = \\frac{72\\pi}{5}$."
+   },
+   "expr": {
+    "answer": "72pi/5",
+    "vars": [
+     "y"
+    ],
+    "mistakes": [
+     {
+      "expr": "81pi/10",
+      "why": "You squared the length of the strip, $y + 2 - y^2$. Square each radius."
+     },
+     {
+      "expr": "184pi/15",
+      "why": "The region starts at $y = -1$, not at 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-volume-method-7",
+   "unit": "area-volume",
+   "topic": "choosing-volume-method",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the volume of solid 3. Give the exact value.",
+   "stimulus": "choosing-volume-method-s2",
+   "why": {
+    "correct": "Disks: $R^2 = x e^{2x^2}$. With $u = 2x^2$: $\\pi\\int_0^1 x e^{2x^2}\\,dx = \\frac{\\pi}{4}\\left[e^u\\right]_0^2 = \\frac{\\pi}{4}(e^2 - 1)$."
+   },
+   "expr": {
+    "answer": "pi/4*(e^2-1)",
+    "mistakes": [
+     {
+      "expr": "pi/2*(e-1)",
+      "why": "$\\left(e^{x^2}\\right)^2 = e^{2x^2}$. The exponent is doubled."
+     },
+     {
+      "expr": "pi*(e^2-1)",
+      "why": "$du = 4x\\,dx$ gives the factor $\\frac{1}{4}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-volume-method-8",
+   "unit": "area-volume",
+   "topic": "choosing-volume-method",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the volume of solid 4.",
+   "stimulus": "choosing-volume-method-s2",
+   "why": {
+    "correct": "Nothing turns, so there is no $\\pi$. $\\int_1^6 \\frac{36}{x^2}\\,dx = \\left[-\\frac{36}{x}\\right]_1^6 = -6 + 36 = 30$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "36/x^2",
+      1,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 94.25,
+      "why": "That is the region turned about the $x$-axis. Squares have the area $s^2$, without $\\pi$."
+     },
+     {
+      "value": 10.75,
+      "why": "That is the area of the base. Square the length first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-volume-method-9",
+   "unit": "area-volume",
+   "topic": "choosing-volume-method",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A region is bounded by $x = y^3 + y$, the $y$-axis and $y = 1$. It is turned about the $x$-axis. Find the volume. Give the exact value.",
+   "why": {
+    "correct": "You cannot easily solve for $y$, so use flat strips. They are parallel to the axis: shells. $2\\pi\\int_0^1 y(y^3 + y)\\,dy = 2\\pi\\left(\\frac{1}{5} + \\frac{1}{3}\\right) = \\frac{16\\pi}{15}$."
+   },
+   "expr": {
+    "answer": "16pi/15",
+    "vars": [
+     "y"
+    ],
+    "mistakes": [
+     {
+      "expr": "92pi/105",
+      "why": "That is the volume for the $y$-axis, with disks."
+     },
+     {
+      "expr": "3pi/2",
+      "why": "The radius $y$ is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-volume-method-10",
+   "unit": "area-volume",
+   "topic": "choosing-volume-method",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The same region (between $x = y^3 + y$ and the $y$-axis, up to $y = 1$) is turned about the $y$-axis. Find the volume. Give the exact value.",
+   "why": {
+    "correct": "Now the flat strips point at the axis: disks with the radius $y^3 + y$. $\\pi\\int_0^1 (y^6 + 2y^4 + y^2)\\,dy = \\pi\\left(\\frac{1}{7} + \\frac{2}{5} + \\frac{1}{3}\\right) = \\frac{92\\pi}{105}$."
+   },
+   "expr": {
+    "answer": "92pi/105",
+    "vars": [
+     "y"
+    ],
+    "mistakes": [
+     {
+      "expr": "10pi/21",
+      "why": "You lost the middle term $2y^4$ of the square."
+     },
+     {
+      "expr": "16pi/15",
+      "why": "That is the volume for the $x$-axis, with shells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-volume-method-11",
+   "unit": "area-volume",
+   "topic": "choosing-volume-method",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The triangle with the corners $(0, 0)$, $(3, 0)$ and $(3, 6)$ is turned about the $y$-axis. Which integrals give the volume? Select all that apply.",
+   "options": [
+    "$2\\pi\\int_0^3 2x^2\\,dx$",
+    "$\\pi\\int_0^6 \\frac{y^2}{4}\\,dy$",
+    "$\\pi\\int_0^6 \\left(3 - \\frac{y}{2}\\right)^2 dy$",
+    "$\\pi\\int_0^6 \\left(9 - \\frac{y^2}{4}\\right)dy$"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Two correct setups for one solid have to give the same number.",
+    "options": [
+     "Right: shells with the radius $x$ and the height $2x$. The value is $36\\pi$.",
+     "That is the cone-shaped hollow, not the solid around it.",
+     "This squares the strip. Square 3 and $\\frac{y}{2}$ one by one.",
+     "Right: washers with $R = 3$ and $r = \\frac{y}{2}$. The value is $36\\pi$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-volume-method-12",
+   "unit": "area-volume",
+   "topic": "choosing-volume-method",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A region lies inside the square $0 \\le x \\le 2$, $0 \\le y \\le 2$. It is turned about the $x$-axis, and a student finds the volume 30. Without any integral, what can you say?",
+   "options": [
+    "It is plausible, as the square has the area 4",
+    "It is too large",
+    "It is too small, since a turned region sweeps out a lot of space",
+    "Nothing, unless the curves are known"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Put the region into a simple box or rectangle whose solid you know.",
+    "options": [
+     "Compare volumes with a volume, not with an area.",
+     "Right: the whole square gives a cylinder with $\\pi \\cdot 2^2 \\cdot 2 = 8\\pi \\approx 25.1$.",
+     "The solid has to fit into the cylinder that the square makes.",
+     "The square already gives an upper limit."
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-volume-method-13",
+   "unit": "area-volume",
+   "topic": "choosing-volume-method",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The region under $y = \\frac{1}{x^2}$ from 1 to 2 is turned once about the $y$-axis and once about the $x$-axis. Find the volume for the <i>$y$-axis</i>. Give the exact value.",
+   "why": {
+    "correct": "Upright strips are parallel to the $y$-axis: shells. $2\\pi\\int_1^2 x \\cdot \\frac{1}{x^2}\\,dx = 2\\pi\\ln 2 \\approx 4.36$."
+   },
+   "expr": {
+    "answer": "2pi*ln(2)",
+    "mistakes": [
+     {
+      "expr": "7pi/24",
+      "why": "That is the volume for the $x$-axis, with disks."
+     },
+     {
+      "expr": "pi",
+      "why": "The radius $x$ is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-volume-method-14",
+   "unit": "area-volume",
+   "topic": "choosing-volume-method",
+   "type": "single",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "A strip points straight at the axis of revolution. What does it sweep out?",
+   "options": [
+    "a disk or a washer",
+    "a cylindrical shell",
+    "a cone without a tip",
+    "a thin square plate"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Imagine a clock hand. It points at the center and sweeps out a disk.",
+    "options": [
+     "Right: each point of the strip runs around its own circle, and all circles lie in one plane.",
+     "For a shell the strip runs beside the axis.",
+     "That needs a slanted strip.",
+     "Turning about an axis makes round shapes."
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-volume-method-15",
+   "unit": "area-volume",
+   "topic": "choosing-volume-method",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The region between $y = x$ and $y = x^4$, $0 \\le x \\le 1$, is turned about the line $x = 1$. You use upright strips. Which integral is right?",
+   "options": [
+    "$\\pi\\int_0^1 (x - x^4)^2\\,dx$",
+    "$2\\pi\\int_0^1 x(x - x^4)\\,dx$",
+    "$2\\pi\\int_0^1 (1 - x)(x - x^4)\\,dx$",
+    "$\\pi\\int_0^1 \\left((1 - x^4)^2 - (1 - x)^2\\right)dx$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Strip and axis are both upright, so they are parallel.",
+    "options": [
+     "Upright strips are parallel to $x = 1$, so they make shells.",
+     "That is for the $y$-axis. The distance to $x = 1$ is $1 - x$.",
+     "Right: radius $1 - x$, height top minus bottom.",
+     "That is for the line $y = 1$, with washers."
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-volume-method-16",
+   "unit": "area-volume",
+   "topic": "choosing-volume-method",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Decide on a method.",
+   "why": {
+    "correct": "The region chooses the strip. The axis then chooses the method."
+   },
+   "specific": {
+    "frame": "First choose strips that keep the same two ends in the whole region. If the strip then points at the axis, use ___. If it runs beside the axis, use ___. If nothing turns, use the ___ of a slice.",
+    "slots": {
+     "a": {
+      "label": "Points at the axis",
+      "options": [
+       "disks or washers",
+       "shells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A strip that points at the axis sweeps out a flat ring."
+      }
+     },
+     "b": {
+      "label": "Runs beside the axis",
+      "options": [
+       "shells",
+       "disks or washers"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A strip beside the axis sweeps out a tube."
+      }
+     },
+     "c": {
+      "label": "No turning",
+      "options": [
+       "area",
+       "radius"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A square or a triangle has no radius."
+      }
+     }
+    },
+    "model": "First choose strips that keep the same two ends in the whole region. If the strip then points at the axis, use disks or washers. If it runs beside the axis, use shells. If nothing turns, use the area of a slice."
+   }
+  }
+ ]
+}
