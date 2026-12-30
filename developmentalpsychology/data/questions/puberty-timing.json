@@ -1,0 +1,567 @@
+{
+ "stimuli": {
+  "puberty-timing-s1": {
+   "kind": "quantitative",
+   "title": "First periods over two generations",
+   "text": "In 2024 researchers reported when 71,341 women in the United States had had their first period. They had joined a health study by phone app.",
+   "source": "Wang and colleagues, JAMA Network Open, 2024 (Apple Women's Health Study)",
+   "table": {
+    "caption": "Age at menarche by year of birth",
+    "cols": [
+     "Year of birth",
+     "Average age at menarche",
+     "Before 11 years",
+     "Before 9 years"
+    ],
+    "rows": [
+     [
+      "1950 to 1969",
+      "12.5 years",
+      "8.6%",
+      "0.6%"
+     ],
+     [
+      "2000 to 2005",
+      "11.9 years",
+      "15.5%",
+      "1.4%"
+     ]
+    ]
+   }
+  },
+  "puberty-timing-s2": {
+   "kind": "quantitative",
+   "title": "Four students in grade 7",
+   "text": "A counselor writes down what she knows about four students.",
+   "invented": true,
+   "table": {
+    "caption": "Notes on four students (invented data for practice)",
+    "cols": [
+     "Student",
+     "Timing",
+     "What she sees"
+    ],
+    "rows": [
+     [
+      "Bintou, 12",
+      "early",
+      "has been taken for 16; new friends are 15; mood is low since spring"
+     ],
+     [
+      "Casper, 13",
+      "early",
+      "tall and strong; captain of the team; rode along in a street race with boys of 17"
+     ],
+     [
+      "Dagny, 13",
+      "late",
+      "happy with two close friends; jokes about her child's size shoes"
+     ],
+     [
+      "Eskil, 14",
+      "late",
+      "shortest in class; no longer changes in the locker room; teased"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-puberty-timing-1",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty-timing",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does \"secular trend\" mean in the study of growth?",
+   "options": [
+    "A change within one person's life",
+    "A change across generations",
+    "A trend against religion",
+    "A fashion among teenagers that spreads fast and is over after a few years"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Secular\" here comes from a Latin word for an age or a century.",
+    "options": [
+     "This is development.",
+     "Right: for example an earlier average age at menarche.",
+     "The word has another meaning in this field.",
+     "It runs over decades and concerns the body."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-timing-2",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty-timing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By about how many months did the average age fall?",
+   "stimulus": "puberty-timing-s1",
+   "why": {
+    "correct": "$12.5 - 11.9 = 0.6$ years, and $0.6 \\times 12 = 7.2$ months."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        12.5,
+        11.9
+       ]
+      },
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        12.5,
+        11.9
+       ]
+      },
+      "why": "This is in years. Multiply by 12 for months."
+     },
+     {
+      "value": 6,
+      "why": "0.6 years is not 6 months. A year has 12 months, not 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-timing-3",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty-timing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as common was a first period before 11 in the younger group?",
+   "stimulus": "puberty-timing-s1",
+   "why": {
+    "correct": "$\\frac{15.5}{8.6} = 1.8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      15.5,
+      8.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        15.5,
+        8.6
+       ]
+      },
+      "why": "This is the difference in percentage points. The question asks for a ratio."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12.5,
+        11.9
+       ]
+      },
+      "why": "These are the average ages. Use the column \"before 11 years\"."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-timing-4",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty-timing",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The women born in 1950 reported an event from 50 or 60 years ago. The youngest reported one from about 10 years ago. What is the concern?",
+   "stimulus": "puberty-timing-s1",
+   "options": [
+    "The older women did not have periods",
+    "There were too few women",
+    "Older memories may be less exact",
+    "The groups were not assigned by lot to a year of birth, so the averages are worthless"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Other studies, some with examinations at the time, also find a fall. This makes recall an unlikely full explanation.",
+    "options": [
+     "They all reported one.",
+     "More than 70,000 is a large group.",
+     "Right: a part of the difference could come from recall.",
+     "Averages describe groups without any lot."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-timing-5",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty-timing",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The authors say that higher body mass index in childhood may explain a part of the trend. Which word matters most?",
+   "stimulus": "puberty-timing-s1",
+   "options": [
+    "\"Part\"",
+    "\"Higher\"",
+    "\"Childhood\"",
+    "\"Index\", since a number that is calculated from two others can explain nothing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Fat tissue makes leptin, which tells the brain that energy is stored. It seems to permit puberty more than to start it.",
+    "options": [
+     "Right: other causes are being studied, such as chemicals and stress.",
+     "The direction is clear and not in dispute.",
+     "This is just the time of measurement.",
+     "Calculated measures can be useful."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-timing-6",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty-timing",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A newspaper writes, \"Girls today become women at 11.\" What does the table say against this?",
+   "stimulus": "puberty-timing-s1",
+   "options": [
+    "The average has gone up",
+    "The table is about boys as well",
+    "The table shows that there is no change in any of the columns between the two groups",
+    "Most girls in the younger group were 11 or older"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "And a first period does not make a woman of a girl. The body is ahead of the rest.",
+    "options": [
+     "It went down.",
+     "It is about women.",
+     "All three columns changed.",
+     "Right: 84.5% had their first period after the 11th birthday."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-timing-7",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty-timing",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which pattern from research do Bintou's notes show?",
+   "stimulus": "puberty-timing-s2",
+   "options": [
+    "Early girls are the most admired in class",
+    "Early girls have a higher risk of low mood",
+    "Timing does not matter for girls",
+    "Girls who mature early are protected, because they look grown up and are treated with respect"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "These are averages. Most early developers do well, above all with parents who talk with them and know their friends.",
+    "options": [
+     "Some are watched a lot. That is not the same as being well.",
+     "Right: older friends and older eyes come too soon.",
+     "On average it matters more clearly for girls than for boys.",
+     "Being treated as older brings demands they are not ready for."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-timing-8",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty-timing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Casper is admired and in trouble. How does this fit the findings on early boys?",
+   "stimulus": "puberty-timing-s2",
+   "options": [
+    "It does not fit: early boys gain in each way",
+    "It does not fit: early boys are mostly teased",
+    "Both sides have been found",
+    "It fits just the first half, since the race has nothing to do with the age of his friends"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Early boys and girls share one thing: they look ready for places where their experience is not enough.",
+    "options": [
+     "Older studies stressed the gains. Newer ones add risks.",
+     "This is found more with late boys.",
+     "Right: standing and strength, but also earlier risk taking.",
+     "Older friends are one of the ways in which risk comes early."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-timing-9",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty-timing",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Eskil has no signs of puberty at 14. What should the counselor suggest?",
+   "stimulus": "puberty-timing-s2",
+   "options": [
+    "A visit to the doctor, without alarm",
+    "Waiting until he is 17",
+    "More training for strength",
+    "Moving him to a lower grade, where the others are as small as he is"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Most often the finding is constitutional delay: a healthy late start, often with a father or uncle who was late as well.",
+    "options": [
+     "Right: 14 is the usual border for a check in boys.",
+     "A simple check now can rule out causes and calm him.",
+     "Muscle does not start puberty.",
+     "It would cost him his class and solves nothing."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-timing-10",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty-timing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Whose notes contain a sign that should lead to a talk soon, apart from the body?",
+   "stimulus": "puberty-timing-s2",
+   "options": [
+    "Dagny's, since she jokes about herself",
+    "Nobody's, since all four are within the range of puberty",
+    "Casper's, because no boy of his age should be the captain of a school team",
+    "Bintou's, since her mood has been low for months"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look at the person, not just at the stage. Timing raises or lowers a risk, and mood and safety are what count.",
+    "options": [
+     "She is happy and has close friends.",
+     "Being within the range says nothing about mood.",
+     "Being captain is no concern. The street race is one, too.",
+     "Right: lasting low mood calls for help at any stage of puberty."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-timing-11",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty-timing",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far back does the fall in the age at menarche go, and what drove most of it before 1950?",
+   "options": [
+    "To the 1990s; the internet",
+    "To the 1800s; better food and less disease",
+    "To the Stone Age; evolution",
+    "To the 1960s; new medicines given to girls so that they would grow up more quickly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In parts of northern Europe the average fell from about 16 or 17 in the mid 1800s to about 13 by the 1960s.",
+    "options": [
+     "The trend is much older.",
+     "Right: well-fed, healthy girls mature earlier.",
+     "Genes do not change so fast across a whole population.",
+     "No such practice explains it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-timing-12",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty-timing",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which children should have a medical check of their puberty? Select all that apply.",
+   "options": [
+    "A boy of 8 with growing testes and fast growth",
+    "A girl of 9 with breast buds",
+    "A girl of 13 and a half with no breast buds",
+    "A boy of 12 with a high voice"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A check is not a diagnosis. In many cases it ends with \"healthy, just early\" or \"healthy, just late\".",
+    "options": [
+     "Correct: before 9 in boys counts as precocious.",
+     "She is within the usual range of 8 to 13.",
+     "Correct: no sign by 13 is a reason to look.",
+     "This is common."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-timing-13",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty-timing",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why may a child with untreated precocious puberty end up shorter than expected?",
+   "options": [
+    "She does not grow during puberty",
+    "She eats less than other children",
+    "The bones close early",
+    "Because children who are tall at the age of 8 lose height once they are grown up"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Doctors can pause puberty with a medicine that quiets the first link of the hormone chain. It starts again when the medicine is stopped.",
+    "options": [
+     "She grows fast, so she is tall at first.",
+     "This is not the reason.",
+     "Right: fast growth starts early and also stops early.",
+     "No height is lost. It is growth time that is missing."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-timing-14",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty-timing",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Girls who mature early report more low mood at 14. Researchers then compare sisters in the same families. Why is this useful?",
+   "options": [
+    "Home and many genes are held partly constant",
+    "Sisters go through puberty on the same day",
+    "Sisters tell the truth more often",
+    "Because there is no other way in which one could ever find out the mood of a girl of 14"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If the link shrinks among sisters, family matters. What stays is more likely due to timing itself.",
+    "options": [
+     "Right: a difference between sisters is harder to blame on the family.",
+     "They differ, and this is what makes the comparison possible.",
+     "Nothing suggests this.",
+     "Mood can be asked about in any girl."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-timing-15",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty-timing",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Bintou's father wonders what to do. What fits the research best?",
+   "options": [
+    "Give her the freedom of a 16-year-old, since she looks it",
+    "Forbid her to leave the house",
+    "Tell her to hide her body in wide clothes until the other girls have caught up",
+    "Treat her as the 12-year-old she is, and stay in touch"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Knowing her friends, talking about unwanted attention, and keeping up sports and old friendships all help.",
+    "options": [
+     "Her judgment is that of a girl of 12.",
+     "Fear and shame grow, and talk stops.",
+     "It makes her body the problem.",
+     "Right: rules and warmth by age, not by looks."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-timing-16",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty-timing",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On average Black girls in the US enter puberty earlier than White girls. What can be said? Select all that apply.",
+   "options": [
+    "It is an average, with a large overlap",
+    "It shows that genes explain the whole gap",
+    "Black girls are more grown up in thinking at the same age",
+    "The finding is a reason to expect more of them at school"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Adults often judge Black girls as older than they are. Researchers call this adultification, and it does harm.",
+    "options": [
+     "Correct: many Black girls start later than many White girls.",
+     "Studies point to weight, income, stress and environment as well.",
+     "Puberty of the body says nothing of the kind.",
+     "It is a reason to see them as the children they are."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-timing-17",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty-timing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By age 25, what is left of the differences between early and late boys?",
+   "options": [
+    "Early boys stay taller for life",
+    "Little, on average",
+    "Late boys remain unhappy",
+    "The gap grows from year to year, since a head start in life is not made up again"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What can last are habits that began early, such as drinking, or a low view of oneself. This is where help counts.",
+    "options": [
+     "Late boys catch up, and the final heights are close.",
+     "Right: most differences in height, strength and standing fade.",
+     "Most do well once they catch up.",
+     "The head start is one of time, and it ends."
+    ]
+   }
+  }
+ ]
+}
