@@ -1470,8 +1470,9 @@
    "chapter": "personality",
    "kind": "concept",
    "practices": [
-    1,
-    2
+    2,
+    3,
+    5
    ],
    "searchPhrase": "freud and psychodynamic theories explained"
   },
@@ -1663,7 +1664,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4
    ],
    "searchPhrase": "defining and classifying disorders explained"
   },
@@ -1887,8 +1889,21 @@
  "everydayWords": {
   "about": "Common words a student already knows. They may be used in their plain meaning before the topic that teaches them; the technical terms of the same concept stay strict.",
   "words": [
+   "ADHD",
+   "CBT",
+   "OCD",
+   "PTSD",
    "addicted",
    "addiction",
+   "antidepressant",
+   "antidepressants",
+   "anxiety disorder",
+   "anxiety disorders",
+   "autism",
+   "autistic",
+   "behavioral therapy",
+   "bipolar disorder",
+   "cognitive behavioral therapy",
    "color blind",
    "color-blind",
    "conscious",
@@ -1897,6 +1912,8 @@
    "coping",
    "creativity",
    "dementia",
+   "eating disorder",
+   "eating disorders",
    "emotion",
    "emotional",
    "emotions",
@@ -1905,6 +1922,7 @@
    "grief",
    "habit",
    "habits",
+   "hallucination",
    "hormone",
    "hormones",
    "hypnosis",
@@ -1918,18 +1936,29 @@
    "meditation",
    "memories",
    "memory",
+   "mental disorder",
+   "mental disorders",
    "motivation",
    "naloxone",
+   "panic attack",
+   "panic attacks",
    "perception",
    "perceptions",
+   "personalities",
+   "personality",
+   "phobia",
+   "phobias",
+   "psychosis",
    "pupil",
    "pupils",
+   "schizophrenia",
    "sensation",
    "sensations",
    "sleepwalking",
    "stress",
    "stressed",
-   "stressful"
+   "stressful",
+   "talk therapy"
   ]
  },
  "concepts": [
@@ -10098,6 +10127,1597 @@
    "aliases": [],
    "taughtIn": "work-motivation-leadership",
    "dependsOn": []
+  },
+  {
+   "id": "personality",
+   "term": "personality",
+   "aliases": [],
+   "taughtIn": "psychodynamic-personality",
+   "dependsOn": []
+  },
+  {
+   "id": "structural-model",
+   "term": "id, ego and superego",
+   "aliases": [
+    "superego"
+   ],
+   "taughtIn": "psychodynamic-personality",
+   "dependsOn": [
+    "personality"
+   ]
+  },
+  {
+   "id": "defense-mechanism",
+   "term": "defense mechanism",
+   "aliases": [],
+   "taughtIn": "psychodynamic-personality",
+   "dependsOn": [
+    "structural-model"
+   ]
+  },
+  {
+   "id": "repression",
+   "term": "repression",
+   "aliases": [],
+   "taughtIn": "psychodynamic-personality",
+   "dependsOn": [
+    "defense-mechanism"
+   ]
+  },
+  {
+   "id": "projection-defense",
+   "term": "projection (defense)",
+   "aliases": [],
+   "taughtIn": "psychodynamic-personality",
+   "dependsOn": [
+    "defense-mechanism"
+   ]
+  },
+  {
+   "id": "psychosexual-stages",
+   "term": "psychosexual stages",
+   "aliases": [
+    "psychosexual stage"
+   ],
+   "taughtIn": "psychodynamic-personality",
+   "dependsOn": [
+    "structural-model"
+   ]
+  },
+  {
+   "id": "neo-freudians",
+   "term": "neo-Freudians",
+   "aliases": [
+    "neo-Freudian"
+   ],
+   "taughtIn": "psychodynamic-personality",
+   "dependsOn": [
+    "structural-model"
+   ]
+  },
+  {
+   "id": "collective-unconscious",
+   "term": "collective unconscious",
+   "aliases": [],
+   "taughtIn": "psychodynamic-personality",
+   "dependsOn": [
+    "neo-freudians"
+   ]
+  },
+  {
+   "id": "psychological-disorder",
+   "term": "psychological disorder",
+   "aliases": [
+    "psychological disorders",
+    "mental disorder",
+    "mental disorders"
+   ],
+   "taughtIn": "defining-disorders",
+   "dependsOn": [
+    "behavior",
+    "mental-processes"
+   ]
+  },
+  {
+   "id": "psychopathology",
+   "term": "psychopathology",
+   "aliases": [],
+   "taughtIn": "defining-disorders",
+   "dependsOn": [
+    "psychological-disorder"
+   ]
+  },
+  {
+   "id": "medical-model",
+   "term": "medical model",
+   "aliases": [],
+   "taughtIn": "defining-disorders",
+   "dependsOn": [
+    "psychological-disorder"
+   ]
+  },
+  {
+   "id": "dsm-5-tr",
+   "term": "DSM-5-TR",
+   "aliases": [
+    "DSM",
+    "DSM-5"
+   ],
+   "taughtIn": "defining-disorders",
+   "dependsOn": [
+    "psychological-disorder"
+   ]
+  },
+  {
+   "id": "comorbidity",
+   "term": "comorbidity",
+   "aliases": [
+    "comorbid"
+   ],
+   "taughtIn": "defining-disorders",
+   "dependsOn": [
+    "psychological-disorder"
+   ]
+  },
+  {
+   "id": "disorder-prevalence",
+   "term": "prevalence (disorder)",
+   "aliases": [
+    "lifetime prevalence",
+    "past-year prevalence"
+   ],
+   "taughtIn": "defining-disorders",
+   "dependsOn": [
+    "psychological-disorder"
+   ]
+  },
+  {
+   "id": "mental-health-stigma",
+   "term": "stigma",
+   "aliases": [
+    "stigmas"
+   ],
+   "taughtIn": "defining-disorders",
+   "dependsOn": [
+    "psychological-disorder"
+   ]
+  },
+  {
+   "id": "risk-protective-factor",
+   "term": "protective factor",
+   "aliases": [
+    "protective factors"
+   ],
+   "taughtIn": "causes-disorders",
+   "dependsOn": [
+    "psychological-disorder",
+    "correlation"
+   ]
+  },
+  {
+   "id": "diathesis-stress-model",
+   "term": "diathesis-stress model",
+   "aliases": [
+    "diathesis-stress",
+    "diathesis",
+    "vulnerability-stress model"
+   ],
+   "taughtIn": "causes-disorders",
+   "dependsOn": [
+    "stressor",
+    "psychological-disorder"
+   ]
+  },
+  {
+   "id": "polygenic-risk",
+   "term": "polygenic risk",
+   "aliases": [
+    "polygenic",
+    "polygenic score",
+    "polygenic scores"
+   ],
+   "taughtIn": "causes-disorders",
+   "dependsOn": [
+    "gene",
+    "heritability"
+   ]
+  },
+  {
+   "id": "adverse-childhood-experience",
+   "term": "adverse childhood experience",
+   "aliases": [
+    "adverse childhood experiences"
+   ],
+   "taughtIn": "causes-disorders",
+   "dependsOn": [
+    "chronic-stress"
+   ]
+  },
+  {
+   "id": "social-determinants-health",
+   "term": "social determinants of mental health",
+   "aliases": [
+    "social determinants"
+   ],
+   "taughtIn": "causes-disorders",
+   "dependsOn": [
+    "socioeconomic-status"
+   ]
+  },
+  {
+   "id": "cultural-concept-distress",
+   "term": "cultural concept of distress",
+   "aliases": [
+    "cultural concepts of distress"
+   ],
+   "taughtIn": "causes-disorders",
+   "dependsOn": [
+    "dsm-5-tr"
+   ]
+  },
+  {
+   "id": "anxiety-disorder",
+   "term": "anxiety disorder",
+   "aliases": [
+    "anxiety disorders"
+   ],
+   "taughtIn": "anxiety-disorders",
+   "dependsOn": [
+    "psychological-disorder"
+   ]
+  },
+  {
+   "id": "generalized-anxiety-disorder",
+   "term": "generalized anxiety disorder",
+   "aliases": [],
+   "taughtIn": "anxiety-disorders",
+   "dependsOn": [
+    "anxiety-disorder"
+   ]
+  },
+  {
+   "id": "panic-disorder",
+   "term": "panic disorder",
+   "aliases": [
+    "panic attack",
+    "panic attacks"
+   ],
+   "taughtIn": "anxiety-disorders",
+   "dependsOn": [
+    "anxiety-disorder",
+    "sympathetic-nervous-system"
+   ]
+  },
+  {
+   "id": "agoraphobia",
+   "term": "agoraphobia",
+   "aliases": [],
+   "taughtIn": "anxiety-disorders",
+   "dependsOn": [
+    "panic-disorder"
+   ]
+  },
+  {
+   "id": "specific-phobia",
+   "term": "specific phobia",
+   "aliases": [
+    "specific phobias",
+    "phobia",
+    "phobias"
+   ],
+   "taughtIn": "anxiety-disorders",
+   "dependsOn": [
+    "anxiety-disorder"
+   ]
+  },
+  {
+   "id": "social-anxiety-disorder",
+   "term": "social anxiety disorder",
+   "aliases": [
+    "social phobia"
+   ],
+   "taughtIn": "anxiety-disorders",
+   "dependsOn": [
+    "anxiety-disorder"
+   ]
+  },
+  {
+   "id": "safety-behavior",
+   "term": "safety behavior",
+   "aliases": [
+    "safety behaviors"
+   ],
+   "taughtIn": "anxiety-disorders",
+   "dependsOn": [
+    "negative-reinforcement"
+   ]
+  },
+  {
+   "id": "obsessive-compulsive-disorder",
+   "term": "obsessive-compulsive disorder",
+   "aliases": [
+    "OCD"
+   ],
+   "taughtIn": "ocd-trauma-disorders",
+   "dependsOn": [
+    "psychological-disorder"
+   ]
+  },
+  {
+   "id": "obsession-symptom",
+   "term": "obsession",
+   "aliases": [
+    "obsessions"
+   ],
+   "taughtIn": "ocd-trauma-disorders",
+   "dependsOn": [
+    "obsessive-compulsive-disorder"
+   ]
+  },
+  {
+   "id": "compulsion-symptom",
+   "term": "compulsion",
+   "aliases": [
+    "compulsions"
+   ],
+   "taughtIn": "ocd-trauma-disorders",
+   "dependsOn": [
+    "obsessive-compulsive-disorder"
+   ]
+  },
+  {
+   "id": "hoarding-disorder",
+   "term": "hoarding disorder",
+   "aliases": [],
+   "taughtIn": "ocd-trauma-disorders",
+   "dependsOn": [
+    "obsessive-compulsive-disorder"
+   ]
+  },
+  {
+   "id": "body-dysmorphic-disorder",
+   "term": "body dysmorphic disorder",
+   "aliases": [],
+   "taughtIn": "ocd-trauma-disorders",
+   "dependsOn": [
+    "obsessive-compulsive-disorder"
+   ]
+  },
+  {
+   "id": "posttraumatic-stress-disorder",
+   "term": "posttraumatic stress disorder",
+   "aliases": [
+    "PTSD",
+    "post-traumatic stress disorder"
+   ],
+   "taughtIn": "ocd-trauma-disorders",
+   "dependsOn": [
+    "psychological-disorder",
+    "conditioned-emotional-response"
+   ]
+  },
+  {
+   "id": "acute-stress-disorder",
+   "term": "acute stress disorder",
+   "aliases": [],
+   "taughtIn": "ocd-trauma-disorders",
+   "dependsOn": [
+    "posttraumatic-stress-disorder"
+   ]
+  },
+  {
+   "id": "major-depressive-disorder",
+   "term": "major depressive disorder",
+   "aliases": [
+    "major depression",
+    "major depressive episode"
+   ],
+   "taughtIn": "depressive-bipolar",
+   "dependsOn": [
+    "psychological-disorder"
+   ]
+  },
+  {
+   "id": "anhedonia",
+   "term": "anhedonia",
+   "aliases": [],
+   "taughtIn": "depressive-bipolar",
+   "dependsOn": [
+    "major-depressive-disorder"
+   ]
+  },
+  {
+   "id": "persistent-depressive-disorder",
+   "term": "persistent depressive disorder",
+   "aliases": [],
+   "taughtIn": "depressive-bipolar",
+   "dependsOn": [
+    "major-depressive-disorder"
+   ]
+  },
+  {
+   "id": "mania",
+   "term": "mania",
+   "aliases": [
+    "manic",
+    "manic episode"
+   ],
+   "taughtIn": "depressive-bipolar",
+   "dependsOn": [
+    "psychological-disorder"
+   ]
+  },
+  {
+   "id": "hypomania",
+   "term": "hypomania",
+   "aliases": [
+    "hypomanic"
+   ],
+   "taughtIn": "depressive-bipolar",
+   "dependsOn": [
+    "mania"
+   ]
+  },
+  {
+   "id": "bipolar-disorder",
+   "term": "bipolar disorder",
+   "aliases": [
+    "bipolar disorders",
+    "bipolar"
+   ],
+   "taughtIn": "depressive-bipolar",
+   "dependsOn": [
+    "mania",
+    "major-depressive-disorder"
+   ]
+  },
+  {
+   "id": "cognitive-triad",
+   "term": "cognitive triad",
+   "aliases": [
+    "negative cognitive triad"
+   ],
+   "taughtIn": "depressive-bipolar",
+   "dependsOn": [
+    "major-depressive-disorder",
+    "explanatory-style"
+   ]
+  },
+  {
+   "id": "schizophrenia",
+   "term": "schizophrenia",
+   "aliases": [],
+   "taughtIn": "schizophrenia",
+   "dependsOn": [
+    "psychological-disorder"
+   ]
+  },
+  {
+   "id": "psychosis",
+   "term": "psychosis",
+   "aliases": [
+    "psychotic"
+   ],
+   "taughtIn": "schizophrenia",
+   "dependsOn": [
+    "schizophrenia"
+   ]
+  },
+  {
+   "id": "hallucination",
+   "term": "hallucination",
+   "aliases": [
+    "hallucinations"
+   ],
+   "taughtIn": "schizophrenia",
+   "dependsOn": [
+    "psychosis",
+    "perception"
+   ]
+  },
+  {
+   "id": "delusion",
+   "term": "delusion",
+   "aliases": [
+    "delusions"
+   ],
+   "taughtIn": "schizophrenia",
+   "dependsOn": [
+    "psychosis"
+   ]
+  },
+  {
+   "id": "positive-symptom",
+   "term": "positive symptom",
+   "aliases": [
+    "positive symptoms"
+   ],
+   "taughtIn": "schizophrenia",
+   "dependsOn": [
+    "schizophrenia"
+   ]
+  },
+  {
+   "id": "negative-symptom",
+   "term": "negative symptom",
+   "aliases": [
+    "negative symptoms"
+   ],
+   "taughtIn": "schizophrenia",
+   "dependsOn": [
+    "schizophrenia"
+   ]
+  },
+  {
+   "id": "dopamine-hypothesis",
+   "term": "dopamine hypothesis",
+   "aliases": [],
+   "taughtIn": "schizophrenia",
+   "dependsOn": [
+    "dopamine",
+    "psychosis"
+   ]
+  },
+  {
+   "id": "dissociation",
+   "term": "dissociation",
+   "aliases": [
+    "dissociative",
+    "dissociate",
+    "dissociates"
+   ],
+   "taughtIn": "dissociative-somatic",
+   "dependsOn": [
+    "consciousness"
+   ]
+  },
+  {
+   "id": "dissociative-amnesia",
+   "term": "dissociative amnesia",
+   "aliases": [],
+   "taughtIn": "dissociative-somatic",
+   "dependsOn": [
+    "dissociation"
+   ]
+  },
+  {
+   "id": "depersonalization",
+   "term": "depersonalization",
+   "aliases": [
+    "derealization"
+   ],
+   "taughtIn": "dissociative-somatic",
+   "dependsOn": [
+    "dissociation"
+   ]
+  },
+  {
+   "id": "dissociative-identity-disorder",
+   "term": "dissociative identity disorder",
+   "aliases": [],
+   "taughtIn": "dissociative-somatic",
+   "dependsOn": [
+    "dissociation"
+   ]
+  },
+  {
+   "id": "somatic-symptom-disorder",
+   "term": "somatic symptom disorder",
+   "aliases": [],
+   "taughtIn": "dissociative-somatic",
+   "dependsOn": [
+    "psychological-disorder"
+   ]
+  },
+  {
+   "id": "illness-anxiety-disorder",
+   "term": "illness anxiety disorder",
+   "aliases": [],
+   "taughtIn": "dissociative-somatic",
+   "dependsOn": [
+    "somatic-symptom-disorder"
+   ]
+  },
+  {
+   "id": "functional-neurological-disorder",
+   "term": "functional neurological disorder",
+   "aliases": [
+    "conversion disorder",
+    "functional neurological symptom disorder"
+   ],
+   "taughtIn": "dissociative-somatic",
+   "dependsOn": [
+    "somatic-symptom-disorder"
+   ]
+  },
+  {
+   "id": "personality-disorder",
+   "term": "personality disorder",
+   "aliases": [
+    "personality disorders"
+   ],
+   "taughtIn": "personality-disorders",
+   "dependsOn": [
+    "psychological-disorder"
+   ]
+  },
+  {
+   "id": "personality-disorder-cluster",
+   "term": "personality disorder cluster",
+   "aliases": [
+    "Cluster A",
+    "Cluster B",
+    "Cluster C"
+   ],
+   "taughtIn": "personality-disorders",
+   "dependsOn": [
+    "personality-disorder"
+   ]
+  },
+  {
+   "id": "borderline-personality-disorder",
+   "term": "borderline personality disorder",
+   "aliases": [],
+   "taughtIn": "personality-disorders",
+   "dependsOn": [
+    "personality-disorder"
+   ]
+  },
+  {
+   "id": "antisocial-personality-disorder",
+   "term": "antisocial personality disorder",
+   "aliases": [],
+   "taughtIn": "personality-disorders",
+   "dependsOn": [
+    "personality-disorder"
+   ]
+  },
+  {
+   "id": "psychopathy",
+   "term": "psychopathy",
+   "aliases": [],
+   "taughtIn": "personality-disorders",
+   "dependsOn": [
+    "antisocial-personality-disorder"
+   ]
+  },
+  {
+   "id": "narcissistic-personality-disorder",
+   "term": "narcissistic personality disorder",
+   "aliases": [],
+   "taughtIn": "personality-disorders",
+   "dependsOn": [
+    "personality-disorder"
+   ]
+  },
+  {
+   "id": "obsessive-compulsive-personality-disorder",
+   "term": "obsessive-compulsive personality disorder",
+   "aliases": [],
+   "taughtIn": "personality-disorders",
+   "dependsOn": [
+    "personality-disorder"
+   ]
+  },
+  {
+   "id": "dimensional-model-personality-disorder",
+   "term": "dimensional model of personality disorder",
+   "aliases": [
+    "dimensional model"
+   ],
+   "taughtIn": "personality-disorders",
+   "dependsOn": [
+    "personality-disorder"
+   ]
+  },
+  {
+   "id": "neurodevelopmental-disorder",
+   "term": "neurodevelopmental disorder",
+   "aliases": [
+    "neurodevelopmental disorders"
+   ],
+   "taughtIn": "neurodevelopmental-disorders",
+   "dependsOn": [
+    "psychological-disorder"
+   ]
+  },
+  {
+   "id": "autism-spectrum-disorder",
+   "term": "autism spectrum disorder",
+   "aliases": [
+    "autism",
+    "autistic"
+   ],
+   "taughtIn": "neurodevelopmental-disorders",
+   "dependsOn": [
+    "neurodevelopmental-disorder"
+   ]
+  },
+  {
+   "id": "adhd",
+   "term": "attention-deficit/hyperactivity disorder",
+   "aliases": [
+    "ADHD"
+   ],
+   "taughtIn": "neurodevelopmental-disorders",
+   "dependsOn": [
+    "neurodevelopmental-disorder"
+   ]
+  },
+  {
+   "id": "specific-learning-disorder",
+   "term": "specific learning disorder",
+   "aliases": [
+    "dyslexia"
+   ],
+   "taughtIn": "neurodevelopmental-disorders",
+   "dependsOn": [
+    "neurodevelopmental-disorder"
+   ]
+  },
+  {
+   "id": "tic-disorder",
+   "term": "tic disorder",
+   "aliases": [
+    "Tourette disorder",
+    "tics",
+    "tic"
+   ],
+   "taughtIn": "neurodevelopmental-disorders",
+   "dependsOn": [
+    "neurodevelopmental-disorder"
+   ]
+  },
+  {
+   "id": "camouflaging-autism",
+   "term": "camouflaging",
+   "aliases": [
+    "masking (autism)"
+   ],
+   "taughtIn": "neurodevelopmental-disorders",
+   "dependsOn": [
+    "autism-spectrum-disorder"
+   ]
+  },
+  {
+   "id": "neurodiversity",
+   "term": "neurodiversity",
+   "aliases": [
+    "neurodivergent"
+   ],
+   "taughtIn": "neurodevelopmental-disorders",
+   "dependsOn": [
+    "neurodevelopmental-disorder"
+   ]
+  },
+  {
+   "id": "eating-disorder",
+   "term": "eating disorder",
+   "aliases": [
+    "eating disorders"
+   ],
+   "taughtIn": "eating-disorders",
+   "dependsOn": [
+    "psychological-disorder"
+   ]
+  },
+  {
+   "id": "anorexia-nervosa",
+   "term": "anorexia nervosa",
+   "aliases": [
+    "anorexia"
+   ],
+   "taughtIn": "eating-disorders",
+   "dependsOn": [
+    "eating-disorder"
+   ]
+  },
+  {
+   "id": "bulimia-nervosa",
+   "term": "bulimia nervosa",
+   "aliases": [
+    "bulimia"
+   ],
+   "taughtIn": "eating-disorders",
+   "dependsOn": [
+    "eating-disorder"
+   ]
+  },
+  {
+   "id": "binge-eating-disorder",
+   "term": "binge-eating disorder",
+   "aliases": [
+    "binge eating disorder"
+   ],
+   "taughtIn": "eating-disorders",
+   "dependsOn": [
+    "eating-disorder"
+   ]
+  },
+  {
+   "id": "arfid",
+   "term": "avoidant/restrictive food intake disorder",
+   "aliases": [
+    "ARFID"
+   ],
+   "taughtIn": "eating-disorders",
+   "dependsOn": [
+    "eating-disorder"
+   ]
+  },
+  {
+   "id": "appearance-ideal",
+   "term": "appearance ideal",
+   "aliases": [
+    "appearance ideals"
+   ],
+   "taughtIn": "eating-disorders",
+   "dependsOn": [
+    "eating-disorder"
+   ]
+  },
+  {
+   "id": "family-based-treatment-eating",
+   "term": "family-based treatment",
+   "aliases": [],
+   "taughtIn": "eating-disorders",
+   "dependsOn": [
+    "eating-disorder"
+   ]
+  },
+  {
+   "id": "suicide-warning-sign",
+   "term": "suicide warning sign",
+   "aliases": [
+    "suicide warning signs"
+   ],
+   "taughtIn": "suicide-prevention",
+   "dependsOn": [
+    "psychological-disorder"
+   ]
+  },
+  {
+   "id": "suicide-risk-factor",
+   "term": "suicide risk factor",
+   "aliases": [
+    "suicide risk factors"
+   ],
+   "taughtIn": "suicide-prevention",
+   "dependsOn": [
+    "risk-protective-factor"
+   ]
+  },
+  {
+   "id": "crisis-line",
+   "term": "crisis line",
+   "aliases": [
+    "crisis lines",
+    "988 Lifeline"
+   ],
+   "taughtIn": "suicide-prevention",
+   "dependsOn": [
+    "suicide-warning-sign"
+   ]
+  },
+  {
+   "id": "safety-plan",
+   "term": "safety plan",
+   "aliases": [
+    "safety plans",
+    "safety planning"
+   ],
+   "taughtIn": "suicide-prevention",
+   "dependsOn": [
+    "suicide-warning-sign"
+   ]
+  },
+  {
+   "id": "safe-messaging",
+   "term": "safe messaging",
+   "aliases": [
+    "safe reporting"
+   ],
+   "taughtIn": "suicide-prevention",
+   "dependsOn": [
+    "suicide-risk-factor"
+   ]
+  },
+  {
+   "id": "postvention",
+   "term": "postvention",
+   "aliases": [],
+   "taughtIn": "suicide-prevention",
+   "dependsOn": [
+    "grief"
+   ]
+  },
+  {
+   "id": "psychotherapy",
+   "term": "psychotherapy",
+   "aliases": [
+    "psychotherapies",
+    "talk therapy"
+   ],
+   "taughtIn": "therapy-access",
+   "dependsOn": [
+    "psychological-disorder"
+   ]
+  },
+  {
+   "id": "biomedical-treatment",
+   "term": "biomedical treatment",
+   "aliases": [
+    "biomedical treatments"
+   ],
+   "taughtIn": "therapy-access",
+   "dependsOn": [
+    "psychological-disorder"
+   ]
+  },
+  {
+   "id": "integrative-therapy",
+   "term": "integrative approach to therapy",
+   "aliases": [
+    "eclectic therapy",
+    "integrative therapy"
+   ],
+   "taughtIn": "therapy-access",
+   "dependsOn": [
+    "psychotherapy"
+   ]
+  },
+  {
+   "id": "treatment-gap",
+   "term": "treatment gap",
+   "aliases": [],
+   "taughtIn": "therapy-access",
+   "dependsOn": [
+    "disorder-prevalence"
+   ]
+  },
+  {
+   "id": "duty-to-protect",
+   "term": "duty to protect",
+   "aliases": [
+    "duty to warn"
+   ],
+   "taughtIn": "therapy-access",
+   "dependsOn": [
+    "confidentiality"
+   ]
+  },
+  {
+   "id": "involuntary-commitment",
+   "term": "involuntary commitment",
+   "aliases": [
+    "involuntary treatment"
+   ],
+   "taughtIn": "therapy-access",
+   "dependsOn": [
+    "duty-to-protect"
+   ]
+  },
+  {
+   "id": "deinstitutionalization",
+   "term": "deinstitutionalization",
+   "aliases": [],
+   "taughtIn": "therapy-access",
+   "dependsOn": [
+    "psychological-disorder"
+   ]
+  },
+  {
+   "id": "telehealth-therapy",
+   "term": "telehealth",
+   "aliases": [
+    "teletherapy"
+   ],
+   "taughtIn": "therapy-access",
+   "dependsOn": [
+    "psychotherapy"
+   ]
+  },
+  {
+   "id": "culturally-adapted-therapy",
+   "term": "culturally adapted therapy",
+   "aliases": [],
+   "taughtIn": "therapy-access",
+   "dependsOn": [
+    "psychotherapy"
+   ]
+  },
+  {
+   "id": "insight-therapy",
+   "term": "insight therapy",
+   "aliases": [
+    "insight therapies"
+   ],
+   "taughtIn": "insight-humanistic-therapy",
+   "dependsOn": [
+    "psychotherapy"
+   ]
+  },
+  {
+   "id": "transference",
+   "term": "transference",
+   "aliases": [
+    "countertransference"
+   ],
+   "taughtIn": "insight-humanistic-therapy",
+   "dependsOn": [
+    "insight-therapy",
+    "psychoanalysis"
+   ]
+  },
+  {
+   "id": "resistance-therapy",
+   "term": "resistance (therapy)",
+   "aliases": [],
+   "taughtIn": "insight-humanistic-therapy",
+   "dependsOn": [
+    "insight-therapy"
+   ]
+  },
+  {
+   "id": "psychodynamic-therapy",
+   "term": "psychodynamic therapy",
+   "aliases": [
+    "psychodynamic therapies"
+   ],
+   "taughtIn": "insight-humanistic-therapy",
+   "dependsOn": [
+    "insight-therapy",
+    "psychodynamic-perspective"
+   ]
+  },
+  {
+   "id": "interpersonal-psychotherapy",
+   "term": "interpersonal psychotherapy",
+   "aliases": [
+    "interpersonal therapy"
+   ],
+   "taughtIn": "insight-humanistic-therapy",
+   "dependsOn": [
+    "psychodynamic-therapy"
+   ]
+  },
+  {
+   "id": "client-centered-therapy",
+   "term": "client-centered therapy",
+   "aliases": [
+    "person-centered therapy"
+   ],
+   "taughtIn": "insight-humanistic-therapy",
+   "dependsOn": [
+    "insight-therapy",
+    "humanistic-psychology"
+   ]
+  },
+  {
+   "id": "active-listening",
+   "term": "active listening",
+   "aliases": [
+    "reflective listening"
+   ],
+   "taughtIn": "insight-humanistic-therapy",
+   "dependsOn": [
+    "client-centered-therapy"
+   ]
+  },
+  {
+   "id": "behavior-therapy",
+   "term": "behavior therapy",
+   "aliases": [
+    "behavioral therapy",
+    "behavior therapies"
+   ],
+   "taughtIn": "behavior-therapy",
+   "dependsOn": [
+    "classical-conditioning",
+    "operant-conditioning"
+   ]
+  },
+  {
+   "id": "counterconditioning",
+   "term": "counterconditioning",
+   "aliases": [],
+   "taughtIn": "behavior-therapy",
+   "dependsOn": [
+    "behavior-therapy"
+   ]
+  },
+  {
+   "id": "exposure-therapy",
+   "term": "exposure therapy",
+   "aliases": [
+    "exposure therapies"
+   ],
+   "taughtIn": "behavior-therapy",
+   "dependsOn": [
+    "extinction",
+    "behavior-therapy"
+   ]
+  },
+  {
+   "id": "fear-hierarchy",
+   "term": "fear hierarchy",
+   "aliases": [
+    "fear ladder"
+   ],
+   "taughtIn": "behavior-therapy",
+   "dependsOn": [
+    "exposure-therapy"
+   ]
+  },
+  {
+   "id": "systematic-desensitization",
+   "term": "systematic desensitization",
+   "aliases": [],
+   "taughtIn": "behavior-therapy",
+   "dependsOn": [
+    "counterconditioning",
+    "fear-hierarchy",
+    "relaxation-training"
+   ]
+  },
+  {
+   "id": "exposure-response-prevention",
+   "term": "exposure and response prevention",
+   "aliases": [],
+   "taughtIn": "behavior-therapy",
+   "dependsOn": [
+    "exposure-therapy",
+    "compulsion-symptom"
+   ]
+  },
+  {
+   "id": "aversion-therapy",
+   "term": "aversion therapy",
+   "aliases": [
+    "aversive conditioning"
+   ],
+   "taughtIn": "behavior-therapy",
+   "dependsOn": [
+    "counterconditioning"
+   ]
+  },
+  {
+   "id": "token-economy",
+   "term": "token economy",
+   "aliases": [
+    "token economies"
+   ],
+   "taughtIn": "behavior-therapy",
+   "dependsOn": [
+    "conditioned-reinforcer"
+   ]
+  },
+  {
+   "id": "behavioral-activation",
+   "term": "behavioral activation",
+   "aliases": [],
+   "taughtIn": "behavior-therapy",
+   "dependsOn": [
+    "behavior-therapy",
+    "major-depressive-disorder"
+   ]
+  },
+  {
+   "id": "cognitive-therapy",
+   "term": "cognitive therapy",
+   "aliases": [
+    "cognitive therapies"
+   ],
+   "taughtIn": "cognitive-therapy",
+   "dependsOn": [
+    "psychotherapy",
+    "cognitive-triad"
+   ]
+  },
+  {
+   "id": "automatic-thought",
+   "term": "automatic thought",
+   "aliases": [
+    "automatic thoughts"
+   ],
+   "taughtIn": "cognitive-therapy",
+   "dependsOn": [
+    "cognitive-therapy"
+   ]
+  },
+  {
+   "id": "cognitive-distortion",
+   "term": "cognitive distortion",
+   "aliases": [
+    "cognitive distortions"
+   ],
+   "taughtIn": "cognitive-therapy",
+   "dependsOn": [
+    "automatic-thought"
+   ]
+  },
+  {
+   "id": "cognitive-restructuring",
+   "term": "cognitive restructuring",
+   "aliases": [],
+   "taughtIn": "cognitive-therapy",
+   "dependsOn": [
+    "cognitive-distortion"
+   ]
+  },
+  {
+   "id": "rational-emotive-behavior-therapy",
+   "term": "rational emotive behavior therapy",
+   "aliases": [
+    "REBT"
+   ],
+   "taughtIn": "cognitive-therapy",
+   "dependsOn": [
+    "cognitive-therapy"
+   ]
+  },
+  {
+   "id": "cognitive-behavioral-therapy",
+   "term": "cognitive behavioral therapy",
+   "aliases": [
+    "CBT"
+   ],
+   "taughtIn": "cognitive-therapy",
+   "dependsOn": [
+    "cognitive-therapy",
+    "behavior-therapy"
+   ]
+  },
+  {
+   "id": "dialectical-behavior-therapy",
+   "term": "dialectical behavior therapy",
+   "aliases": [
+    "DBT"
+   ],
+   "taughtIn": "cognitive-therapy",
+   "dependsOn": [
+    "cognitive-behavioral-therapy"
+   ]
+  },
+  {
+   "id": "acceptance-commitment-therapy",
+   "term": "acceptance and commitment therapy",
+   "aliases": [
+    "ACT (therapy)"
+   ],
+   "taughtIn": "cognitive-therapy",
+   "dependsOn": [
+    "cognitive-behavioral-therapy",
+    "mindfulness"
+   ]
+  },
+  {
+   "id": "group-therapy",
+   "term": "group therapy",
+   "aliases": [],
+   "taughtIn": "group-family-therapy",
+   "dependsOn": [
+    "psychotherapy"
+   ]
+  },
+  {
+   "id": "universality-group",
+   "term": "universality (group therapy)",
+   "aliases": [],
+   "taughtIn": "group-family-therapy",
+   "dependsOn": [
+    "group-therapy"
+   ]
+  },
+  {
+   "id": "mutual-help-group",
+   "term": "mutual help group",
+   "aliases": [
+    "mutual help groups",
+    "self-help group",
+    "self-help groups"
+   ],
+   "taughtIn": "group-family-therapy",
+   "dependsOn": [
+    "group-therapy"
+   ]
+  },
+  {
+   "id": "family-therapy",
+   "term": "family therapy",
+   "aliases": [],
+   "taughtIn": "group-family-therapy",
+   "dependsOn": [
+    "psychotherapy"
+   ]
+  },
+  {
+   "id": "family-system",
+   "term": "family system",
+   "aliases": [
+    "family systems",
+    "family systems approach"
+   ],
+   "taughtIn": "group-family-therapy",
+   "dependsOn": [
+    "family-therapy"
+   ]
+  },
+  {
+   "id": "couple-therapy",
+   "term": "couple therapy",
+   "aliases": [
+    "couples therapy"
+   ],
+   "taughtIn": "group-family-therapy",
+   "dependsOn": [
+    "psychotherapy"
+   ]
+  },
+  {
+   "id": "demand-withdraw-pattern",
+   "term": "demand-withdraw pattern",
+   "aliases": [
+    "demand-withdraw"
+   ],
+   "taughtIn": "group-family-therapy",
+   "dependsOn": [
+    "couple-therapy"
+   ]
+  },
+  {
+   "id": "expressed-emotion",
+   "term": "expressed emotion",
+   "aliases": [],
+   "taughtIn": "group-family-therapy",
+   "dependsOn": [
+    "family-therapy",
+    "schizophrenia"
+   ]
+  },
+  {
+   "id": "psychopharmacology",
+   "term": "psychopharmacology",
+   "aliases": [],
+   "taughtIn": "drug-treatment",
+   "dependsOn": [
+    "neurotransmitter",
+    "biomedical-treatment"
+   ]
+  },
+  {
+   "id": "antidepressant",
+   "term": "antidepressant",
+   "aliases": [
+    "antidepressants"
+   ],
+   "taughtIn": "drug-treatment",
+   "dependsOn": [
+    "psychopharmacology"
+   ]
+  },
+  {
+   "id": "ssri",
+   "term": "selective serotonin reuptake inhibitor",
+   "aliases": [
+    "SSRI",
+    "SSRIs",
+    "selective serotonin reuptake inhibitors"
+   ],
+   "taughtIn": "drug-treatment",
+   "dependsOn": [
+    "antidepressant",
+    "reuptake",
+    "serotonin"
+   ]
+  },
+  {
+   "id": "antianxiety-drug",
+   "term": "antianxiety drug",
+   "aliases": [
+    "antianxiety drugs",
+    "benzodiazepine",
+    "benzodiazepines"
+   ],
+   "taughtIn": "drug-treatment",
+   "dependsOn": [
+    "psychopharmacology",
+    "gaba"
+   ]
+  },
+  {
+   "id": "antipsychotic",
+   "term": "antipsychotic",
+   "aliases": [
+    "antipsychotics"
+   ],
+   "taughtIn": "drug-treatment",
+   "dependsOn": [
+    "psychopharmacology",
+    "dopamine",
+    "psychosis"
+   ]
+  },
+  {
+   "id": "tardive-dyskinesia",
+   "term": "tardive dyskinesia",
+   "aliases": [],
+   "taughtIn": "drug-treatment",
+   "dependsOn": [
+    "antipsychotic"
+   ]
+  },
+  {
+   "id": "mood-stabilizer",
+   "term": "mood stabilizer",
+   "aliases": [
+    "mood stabilizers",
+    "lithium"
+   ],
+   "taughtIn": "drug-treatment",
+   "dependsOn": [
+    "psychopharmacology",
+    "bipolar-disorder"
+   ]
+  },
+  {
+   "id": "treatment-resistant-depression",
+   "term": "treatment-resistant depression",
+   "aliases": [
+    "treatment-resistant"
+   ],
+   "taughtIn": "brain-stimulation",
+   "dependsOn": [
+    "antidepressant",
+    "major-depressive-disorder"
+   ]
+  },
+  {
+   "id": "electroconvulsive-therapy",
+   "term": "electroconvulsive therapy",
+   "aliases": [
+    "ECT"
+   ],
+   "taughtIn": "brain-stimulation",
+   "dependsOn": [
+    "biomedical-treatment"
+   ]
+  },
+  {
+   "id": "repetitive-tms",
+   "term": "repetitive TMS",
+   "aliases": [
+    "rTMS"
+   ],
+   "taughtIn": "brain-stimulation",
+   "dependsOn": [
+    "tms"
+   ]
+  },
+  {
+   "id": "deep-brain-stimulation",
+   "term": "deep brain stimulation",
+   "aliases": [],
+   "taughtIn": "brain-stimulation",
+   "dependsOn": [
+    "biomedical-treatment"
+   ]
+  },
+  {
+   "id": "vagus-nerve-stimulation",
+   "term": "vagus nerve stimulation",
+   "aliases": [],
+   "taughtIn": "brain-stimulation",
+   "dependsOn": [
+    "biomedical-treatment"
+   ]
+  },
+  {
+   "id": "psychosurgery",
+   "term": "psychosurgery",
+   "aliases": [
+    "lobotomy",
+    "lobotomies"
+   ],
+   "taughtIn": "brain-stimulation",
+   "dependsOn": [
+    "biomedical-treatment"
+   ]
+  },
+  {
+   "id": "sham-treatment",
+   "term": "sham treatment",
+   "aliases": [
+    "sham"
+   ],
+   "taughtIn": "brain-stimulation",
+   "dependsOn": [
+    "placebo-effect"
+   ]
+  },
+  {
+   "id": "outcome-research",
+   "term": "psychotherapy outcome research",
+   "aliases": [
+    "outcome research"
+   ],
+   "taughtIn": "therapy-effectiveness",
+   "dependsOn": [
+    "psychotherapy",
+    "meta-analysis"
+   ]
+  },
+  {
+   "id": "natural-recovery",
+   "term": "natural recovery",
+   "aliases": [
+    "spontaneous remission"
+   ],
+   "taughtIn": "therapy-effectiveness",
+   "dependsOn": [
+    "outcome-research",
+    "regression-to-the-mean"
+   ]
+  },
+  {
+   "id": "response-remission",
+   "term": "treatment response",
+   "aliases": [
+    "remission"
+   ],
+   "taughtIn": "therapy-effectiveness",
+   "dependsOn": [
+    "outcome-research"
+   ]
+  },
+  {
+   "id": "number-needed-treat",
+   "term": "number needed to treat",
+   "aliases": [],
+   "taughtIn": "therapy-effectiveness",
+   "dependsOn": [
+    "response-remission"
+   ]
+  },
+  {
+   "id": "common-factors",
+   "term": "common factors",
+   "aliases": [],
+   "taughtIn": "therapy-effectiveness",
+   "dependsOn": [
+    "outcome-research"
+   ]
+  },
+  {
+   "id": "therapeutic-alliance",
+   "term": "therapeutic alliance",
+   "aliases": [
+    "working alliance"
+   ],
+   "taughtIn": "therapy-effectiveness",
+   "dependsOn": [
+    "common-factors"
+   ]
+  },
+  {
+   "id": "evidence-based-practice",
+   "term": "evidence-based practice",
+   "aliases": [],
+   "taughtIn": "therapy-effectiveness",
+   "dependsOn": [
+    "outcome-research"
+   ]
+  },
+  {
+   "id": "emdr",
+   "term": "eye movement desensitization and reprocessing",
+   "aliases": [
+    "EMDR"
+   ],
+   "taughtIn": "therapy-effectiveness",
+   "dependsOn": [
+    "exposure-therapy"
+   ]
   }
  ],
  "circularDependencies": []
