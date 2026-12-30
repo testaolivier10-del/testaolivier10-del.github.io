@@ -1,0 +1,568 @@
+{
+ "stimuli": {
+  "nature-nurture-soc-s1": {
+   "kind": "quantitative",
+   "title": "A home for some children",
+   "text": "Around the year 2000 many young children in Bucharest, Romania, lived in state institutions with few caregivers. A study followed 136 of these children, and chance decided which half moved to foster families. They later compared them with children who had grown up at home.",
+   "source": "Bucharest Early Intervention Project; Nelson and others, 2007",
+   "table": {
+    "caption": "Test scores in three groups",
+    "cols": [
+     "Group",
+     "Average score at the start (about 21 months old)",
+     "Average IQ score at 54 months"
+    ],
+    "rows": [
+     [
+      "Stayed in institutional care at first",
+      "72.5",
+      "73.3"
+     ],
+     [
+      "Moved to foster care by chance",
+      "76.1",
+      "81.0"
+     ],
+     [
+      "Grew up with their own families",
+      "103.8",
+      "109.3"
+     ]
+    ]
+   }
+  },
+  "nature-nurture-soc-s2": {
+   "kind": "text",
+   "title": "Why does Ines sing?",
+   "text": "Read what two relatives say about an invented child.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Uncle Raul:</b> \"It is in the blood. Her grandmother sang, her mother sings. Ines could hold a tune at three.\" <b>Aunt Bea:</b> \"She heard singing in the kitchen each day before she could walk. When she hit a note, five people clapped. My son was as quick with a tune, and we live next to a highway and watch television. He plays none and sings none.\""
+  },
+  "nature-nurture-soc-s3": {
+   "kind": "quantitative",
+   "title": "Alike in what?",
+   "text": "Researchers visit 200 pairs of adult twins who grew up together: 100 identical pairs and 100 fraternal pairs of the same sex. They note in how many pairs both twins are alike.",
+   "invented": true,
+   "table": {
+    "caption": "Twins who grew up together (invented data for practice)",
+    "cols": [
+     "Alike in ...",
+     "Identical pairs (of 100)",
+     "Fraternal pairs (of 100)"
+    ],
+    "rows": [
+     [
+      "Height within 3 cm",
+      "88",
+      "42"
+     ],
+     [
+      "First language",
+      "100",
+      "100"
+     ],
+     [
+      "Religion they grew up with",
+      "97",
+      "96"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-nature-nurture-soc-1",
+   "unit": "socialization",
+   "topic": "nature-nurture-soc",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is socialization?",
+   "options": [
+    "Spending an evening with friends",
+    "The growth of the brain and body before birth",
+    "Learning to live as a member of a society",
+    "A plan to have the government own the factories of a country"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It starts at birth and does not end in childhood.",
+    "options": [
+     "That is socializing in the everyday sense. The term here is much wider.",
+     "That is biology. Socialization needs other people.",
+     "Right: it covers language, norms, values and a sense of who one is.",
+     "That is one meaning of socialism. The words just look alike."
+    ]
+   }
+  },
+  {
+   "id": "sgy-nature-nurture-soc-2",
+   "unit": "socialization",
+   "topic": "nature-nurture-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many points did the foster care group score higher than the institutional care group at 54 months?",
+   "stimulus": "nature-nurture-soc-s1",
+   "why": {
+    "correct": "$81.0 - 73.3 = 7.7$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      81.0,
+      73.3
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 28.3,
+      "why": "That is the gap between foster care and children who grew up at home."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-nature-nurture-soc-3",
+   "unit": "socialization",
+   "topic": "nature-nurture-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did it matter that chance decided who moved to foster care?",
+   "stimulus": "nature-nurture-soc-s1",
+   "options": [
+    "The two groups should then be alike at the start",
+    "Chance makes each child's score rise by the same amount",
+    "It guarantees that the foster families are better than other families",
+    "It is fairer to the researchers, who might otherwise have to choose between children they know"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Random assignment is what makes this a strong study.",
+    "options": [
+     "Right: a later gap can be put down to the care they received.",
+     "Chance shares out the children. It does not raise scores.",
+     "The families were not drawn from all families, and nothing is guaranteed.",
+     "Fairness is one thing. The gain for the study is that the groups can be compared."
+    ]
+   }
+  },
+  {
+   "id": "sgy-nature-nurture-soc-4",
+   "unit": "socialization",
+   "topic": "nature-nurture-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the scores of the foster care group show, next to the two other groups?",
+   "stimulus": "nature-nurture-soc-s1",
+   "options": [
+    "Foster care had no effect",
+    "Foster care undid the whole effect of the early months",
+    "IQ is fixed at birth, since the order of the groups did not change",
+    "Early care matters, and catching up was partial"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "On average, children who moved earlier tended to do better.",
+    "options": [
+     "They scored 7.7 points higher than the children who stayed.",
+     "A gap of about 28 points to the third group remains.",
+     "The order alone hides the shift between the first two groups.",
+     "Right: they are above the one group and still well below the other."
+    ]
+   }
+  },
+  {
+   "id": "sgy-nature-nurture-soc-5",
+   "unit": "socialization",
+   "topic": "nature-nurture-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A reader says, \"It was wrong to leave some children in institutions for a study.\" Which point would an ethics board weigh most?",
+   "stimulus": "nature-nurture-soc-s1",
+   "options": [
+    "Whether the results would be published in a famous journal",
+    "Whether the children's scores were high enough to take part",
+    "Whether anyone was denied care they would have had otherwise",
+    "Whether the researchers came from Romania or from some other country in the world"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The study is still discussed in ethics classes. People weigh it differently.",
+    "options": [
+     "Fame is no ethical reason.",
+     "Scores do not decide what is owed to children.",
+     "Right: almost no foster care existed there then, and the study did not block later moves.",
+     "The passport matters less than what happens to the children."
+    ]
+   }
+  },
+  {
+   "id": "sgy-nature-nurture-soc-6",
+   "unit": "socialization",
+   "topic": "nature-nurture-soc",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which fact would fit both explanations equally well?",
+   "stimulus": "nature-nurture-soc-s2",
+   "options": [
+    "Five people clapped when she hit a note",
+    "Her grandmother and mother sing",
+    "Aunt Bea's son was as quick with a tune",
+    "She heard singing before she could walk"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"It runs in the family\" does not tell you how it runs.",
+    "options": [
+     "That speaks for nurture.",
+     "Right: a singing family passes on both genes and habits.",
+     "That suggests that a gift alone was not enough.",
+     "That is experience, so it speaks for nurture."
+    ]
+   }
+  },
+  {
+   "id": "sgy-nature-nurture-soc-7",
+   "unit": "socialization",
+   "topic": "nature-nurture-soc",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How would most scientists today answer the uncle and the aunt?",
+   "stimulus": "nature-nurture-soc-s2",
+   "options": [
+    "Genes and experience work together",
+    "The uncle is right, since talents are inherited in full",
+    "The aunt is right, since babies are blank pages",
+    "Neither, since singing is beyond what science can explain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Or\" is the weak word in \"nature or nurture\".",
+    "options": [
+     "Right: a gift needs a setting that calls it out and rewards it.",
+     "Aunt Bea's son shows what can happen to an early gift.",
+     "Babies differ from the first day in mood, hearing and more.",
+     "Both causes can be studied."
+    ]
+   }
+  },
+  {
+   "id": "sgy-nature-nurture-soc-8",
+   "unit": "socialization",
+   "topic": "nature-nurture-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which comparison would tell us most about the part played by genes in singing in tune?",
+   "stimulus": "nature-nurture-soc-s2",
+   "options": [
+    "Ines against her aunt's son",
+    "Children of singers against children of people who do not sing",
+    "Identical twins who were raised together against single children who live alone with one parent",
+    "Identical twins against fraternal twins, each pair raised together"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Hold one thing steady and let the other vary.",
+    "options": [
+     "Two children differ in too many ways.",
+     "Both genes and homes differ here.",
+     "Homes and genes both differ, so nothing is held steady.",
+     "Right: both kinds share a home, but identical twins share more genes."
+    ]
+   }
+  },
+  {
+   "id": "sgy-nature-nurture-soc-9",
+   "unit": "socialization",
+   "topic": "nature-nurture-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as common is a similar height among identical pairs as among fraternal pairs?",
+   "stimulus": "nature-nurture-soc-s3",
+   "why": {
+    "correct": "$\\frac{88}{42} = 2.1$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      88,
+      42
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 46,
+      "why": "That is the gap in pairs. \"How many times as common\" asks you to divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-nature-nurture-soc-10",
+   "unit": "socialization",
+   "topic": "nature-nurture-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row on first language show?",
+   "stimulus": "nature-nurture-soc-s3",
+   "options": [
+    "Language has no basis in biology",
+    "Which language we speak comes from those around us",
+    "Fraternal twins share the same genes as identical twins",
+    "The two kinds of twins were not compared in the same way as they were for height"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Biology gives the ability, and society fills it in.",
+    "options": [
+     "The ability to learn a language is human and biological. Which one we learn is not.",
+     "Right: extra shared genes make no difference to it.",
+     "They share about half of the genes that vary. The row on height reflects this.",
+     "The count was made in the same way for each row."
+    ]
+   }
+  },
+  {
+   "id": "sgy-nature-nurture-soc-11",
+   "unit": "socialization",
+   "topic": "nature-nurture-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Critics say that identical twins are also treated more alike than fraternal twins. How would this affect a twin study?",
+   "stimulus": "nature-nurture-soc-s3",
+   "options": [
+    "It could make genes look more important than they are",
+    "It could make genes look less important than they are",
+    "It would have no effect, since both kinds grew up together",
+    "It would prove that genes play no part in height or in anything else that was measured"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask what else differs between the groups.",
+    "options": [
+     "Right: part of the extra likeness would come from being treated alike.",
+     "More alike treatment adds to the likeness of identical twins, which is read as genes.",
+     "Growing up together is not the same as being treated alike.",
+     "A bias in one direction does not remove the whole effect."
+    ]
+   }
+  },
+  {
+   "id": "sgy-nature-nurture-soc-12",
+   "unit": "socialization",
+   "topic": "nature-nurture-soc",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 1938 a girl of about six and a half was found in Ohio who had grown up almost without speech. After intensive teaching she spoke in sentences within months and later kept up at school. What does her case suggest?",
+   "options": [
+    "Children need no contact with others in their early years",
+    "Language is present at birth and needs no teaching",
+    "Children who miss the first years are lost to society for the rest of their lives",
+    "Even a late start can be made up in some cases"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Kingsley Davis described the case in 1947. One case cannot settle how often this works.",
+    "options": [
+     "She lacked speech until people taught her.",
+     "She did not speak until she had the chance to learn.",
+     "She did well at school. The outcome differs from child to child.",
+     "Right: with skilled care she learned language and joined in."
+    ]
+   }
+  },
+  {
+   "id": "sgy-nature-nurture-soc-13",
+   "unit": "socialization",
+   "topic": "nature-nurture-soc",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes human beings depend so much on socialization? Select all that apply.",
+   "options": [
+    "Human children need care for many years",
+    "Much of what people need to know is not inborn",
+    "Humans lack genes that affect behavior",
+    "Human brains are complete at birth"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "A foal walks within hours. A child has far more to learn, and far longer to do it.",
+    "options": [
+     "Right: long dependence leaves much time for learning from others.",
+     "Right: no baby is born knowing a language, a recipe or a rule.",
+     "Not right: genes do affect behavior, together with experience.",
+     "Not right: they grow and change for years, which is why early experience matters."
+    ]
+   }
+  },
+  {
+   "id": "sgy-nature-nurture-soc-14",
+   "unit": "socialization",
+   "topic": "nature-nurture-soc",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Boys in our town like trucks, so liking trucks is in the genes.\" What is the best first question?",
+   "options": [
+    "How many trucks are there in the town?",
+    "Do boys in other societies and times like them too?",
+    "Do the boys of the town like trucks a lot or a little?",
+    "Who was the first person in the town to buy a truck for one of the boys who live there?"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What varies between societies is unlikely to be fixed by biology alone.",
+    "options": [
+     "That says something about the town, not about the cause.",
+     "Right: if the liking comes and goes, society has a hand in it.",
+     "How strong the liking is does not show where it comes from.",
+     "One purchase does not explain a pattern."
+    ]
+   }
+  },
+  {
+   "id": "sgy-nature-nurture-soc-15",
+   "unit": "socialization",
+   "topic": "nature-nurture-soc",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Someone says, \"I am simply an impatient person. I was born that way.\" What would a sociologist want to add?",
+   "options": [
+    "Societies teach how long a wait is too long",
+    "Impatience has nothing to do with biology",
+    "People choose their character freely when they are grown up",
+    "Impatient people were isolated from others in their first years, and this has left a mark"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Nature gives a temper. A society gives it a clock.",
+    "options": [
+     "Right: ten minutes late is rude in one place and nothing in another.",
+     "Temper differs from birth. That is part of the story, not the whole of it.",
+     "That leaves out both biology and upbringing.",
+     "Nothing in the remark points to isolation."
+    ]
+   }
+  },
+  {
+   "id": "sgy-nature-nurture-soc-16",
+   "unit": "socialization",
+   "topic": "nature-nurture-soc",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A baby adopted from Korea grows up in Norway. As an adult she speaks Norwegian, skis and likes brown cheese. Which part of her story best shows nurture?",
+   "options": [
+    "The color of her eyes",
+    "Her blood type",
+    "The fact that she can learn to speak a language, which most other animals are unable to do",
+    "Her language, sport and taste in food"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Adoption separates the parents who gave the genes from the parents who gave the home.",
+    "options": [
+     "That comes with her genes.",
+     "That is inherited and does not change with the country.",
+     "That ability belongs to human nature. Which language she speaks is nurture.",
+     "Right: they follow the home she grew up in, not the place of her birth."
+    ]
+   }
+  },
+  {
+   "id": "sgy-nature-nurture-soc-17",
+   "unit": "socialization",
+   "topic": "nature-nurture-soc",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences.",
+   "why": {
+    "correct": "Nurture is wider than parents: it takes in school, friends, food and air."
+   },
+   "specific": {
+    "frame": "Genes and biology are ___. Experience with people and places is ___. The process by which we learn the ways of our society is ___.",
+    "slots": {
+     "a": {
+      "label": "Genes and biology",
+      "options": [
+       "nature",
+       "nurture"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the part of experience."
+      }
+     },
+     "b": {
+      "label": "Experience",
+      "options": [
+       "nurture",
+       "nature"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the part of genes and biology."
+      }
+     },
+     "c": {
+      "label": "Learning our society",
+      "options": [
+       "socialization",
+       "isolation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the lack of contact with others."
+      }
+     }
+    },
+    "model": "Genes and biology are nature. Experience with people and places is nurture. The process by which we learn the ways of our society is socialization."
+   }
+  }
+ ]
+}
