@@ -1,0 +1,58 @@
+<p>In the last topics some limits did not exist because the two sides disagreed, or because the outputs kept swinging. Here is a third way to fail, and it is the most orderly one. The outputs grow past every number. We give it its own notation, because it says something useful about the graph.</p>
+
+<h2>Outputs that explode</h2>
+<p>Look at $\frac{1}{(x - 2)^2}$ near 2. At $x = 2.1$ it is 100. At $x = 2.01$ it is 10,000. At $x = 2.001$ it is a million. Name any number, however large: close enough to 2, the outputs are above it. From the left it is the same. We write</p>
+<p>$$\lim_{x \to 2} \frac{1}{(x - 2)^2} = \infty$$</p>
+<p>and call this an <b>infinite limit</b>. Read it with care. $\infty$ is not a number, and the limit does not exist in the ordinary sense. The equals sign here is short for "grows without end". In the same way $\lim f(x) = -\infty$ means that the outputs fall below every number.</p>
+
+<h2>Sides matter</h2>
+<p>For $\frac{1}{x - 2}$ the two sides differ. Just right of 2 the bottom is small and positive, so the outputs are huge and positive. Just left of 2 it is small and negative, so they are huge and negative.</p>
+<p>$$\lim_{x \to 2^+} \frac{1}{x - 2} = \infty \qquad \lim_{x \to 2^-} \frac{1}{x - 2} = -\infty$$</p>
+<p>For the two-sided limit you just say that it does not exist.</p>
+<figure id="fig-kinds" data-fig="infinite-limits-odd-even"><figcaption>An odd power changes sign at 2. An even power does not.</figcaption></figure>
+<p>In both graphs the curve runs along the line $x = 2$. A line $x = a$ is a <b>vertical asymptote</b> if $f(x)$ goes to $\infty$ or $-\infty$ from at least one side of $a$.</p>
+
+<h2>Three steps for any quotient</h2>
+<p>Substitute first. If the top goes to a number other than 0 and the bottom goes to 0, then:</p>
+<ol>
+<li><b>Top:</b> what does it go to, and with which sign?</li>
+<li><b>Bottom:</b> on this side, is it a small positive or a small negative number? A test input such as $a + 0.01$ helps.</li>
+<li><b>Result:</b> same signs give $\infty$, different signs give $-\infty$.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: both sides of one point.</b> Find the one-sided limits of $\frac{x + 1}{x^2 - 3x}$ at $x = 3$.</p>
+<p><b>1. Factor the bottom:</b> $x(x - 3)$.</p>
+<p><b>2. Top:</b> goes to 4, positive.</p>
+<p><b>3. Right of 3,</b> at 3.01: $x$ is positive and $x - 3$ is positive. The bottom is positive, so the limit is $\infty$.</p>
+<p><b>4. Left of 3,</b> at 2.99: $x$ is positive and $x - 3$ is negative. The limit is $-\infty$.</p>
+</div>
+
+<h2>Finding all vertical asymptotes</h2>
+<p>For a rational function, look at the zeros of the bottom. But check each one.</p>
+<div class="worked">
+<p><b>Worked problem: an impostor.</b> Find the vertical asymptotes of $f(x) = \frac{x^2 + 2x - 3}{x^2 - 1}$.</p>
+<p><b>1. Factor:</b> $\frac{(x - 1)(x + 3)}{(x - 1)(x + 1)}$. The bottom is 0 at 1 and at −1.</p>
+<p><b>2. At 1:</b> the factor cancels, and $\frac{x + 3}{x + 1} \to \frac{4}{2} = 2$. That is a hole at $(1, 2)$.</p>
+<p><b>3. At −1:</b> the top goes to 2 and the bottom to 0. So $x = -1$ is a vertical asymptote, the only one.</p>
+</div>
+<figure id="fig-two" data-fig="infinite-limits-two-lines"><figcaption>$\frac{x}{(x - 2)(x + 1)}$ has two vertical asymptotes. Count the minus signs on each side and compare with the graph.</figcaption></figure>
+<p>Quotients are not the only source. You should know these:</p>
+<table class="compare">
+<thead><tr><th>Function</th><th>Where</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><th>$\ln x$</th><td>$x \to 0^+$</td><td>goes to $-\infty$</td></tr>
+<tr><th>$\tan x$</th><td>$x \to \frac{\pi}{2}^-$ and $x \to \frac{\pi}{2}^+$</td><td>goes to $\infty$, then comes from $-\infty$</td></tr>
+<tr><th>$\sec x$</th><td>where $\cos x = 0$</td><td>goes to $\infty$ on one side, $-\infty$ on the other</td></tr>
+</tbody>
+</table>
+
+<h2>Do not calculate with infinity</h2>
+<p>$\infty - \infty$ is not 0, and $0 \cdot \infty$ is not 0. For $\frac{1}{x} - \frac{1}{x^2}$ at 0, join the fractions: $\frac{x - 1}{x^2}$. Now the top goes to −1 and the bottom is positive, so the limit is $-\infty$ from both sides.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Writing $\frac{4}{0} = \infty$.</b> Division by 0 has no value. Write the limit.</li>
+<li><b>Skipping the sign check.</b> "Bottom goes to 0" gives the size and not the sign.</li>
+<li><b>Calling a hole an asymptote.</b> Factor first.</li>
+<li><b>One answer for two sides.</b> With an odd power below, give two one-sided limits.</li>
+</ul>

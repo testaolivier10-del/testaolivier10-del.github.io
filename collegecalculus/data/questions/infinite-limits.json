@@ -1,0 +1,569 @@
+{
+ "stimuli": {
+  "infinite-limits-s1": {
+   "kind": "visual",
+   "title": "Two dashed lines",
+   "text": "The graph shows $r(x) = \\frac{x}{(x - 2)(x + 1)}$.",
+   "invented": true,
+   "figure": "infinite-limits-two-lines"
+  },
+  "infinite-limits-s2": {
+   "kind": "quantitative",
+   "title": "Focusing a lens",
+   "text": "A lens with focal length 50 mm forms an image of an object. If the object is $d$ mm away, the image is at the distance $D(d) = \\frac{50d}{d - 50}$ mm behind the lens, for $d > 50$.",
+   "invented": true,
+   "table": {
+    "caption": "Object and image distance (invented data for practice)",
+    "cols": [
+     "$d$ (mm)",
+     "100",
+     "60",
+     "51",
+     "50.1"
+    ],
+    "rows": [
+     [
+      "$D$ (mm)",
+      "100",
+      "300",
+      "2550",
+      "25050"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-infinite-limits-1",
+   "unit": "limits",
+   "topic": "infinite-limits",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does $\\lim_{x \\to a} f(x) = \\infty$ say?",
+   "options": [
+    "The limit exists and its value is $\\infty$",
+    "The outputs pass each number you name and stay above it near $a$",
+    "The outputs get closer and closer to a very large number",
+    "$f(a)$ is larger than any number"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The statement tells you <i>how</i> the limit fails: the outputs grow without end.",
+    "options": [
+     "$\\infty$ is not a number, so the limit does not exist in the usual sense.",
+     "Right: name 1000, or a million. Close enough to $a$, the outputs are larger.",
+     "They do not settle on any number, however large.",
+     "$f(a)$ is not part of the statement, and usually does not exist."
+    ]
+   }
+  },
+  {
+   "id": "ccl-infinite-limits-2",
+   "unit": "limits",
+   "topic": "infinite-limits",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is $\\lim_{x \\to 2^+} r(x)$ ?",
+   "stimulus": "infinite-limits-s1",
+   "options": [
+    "$\\infty$",
+    "$-\\infty$",
+    "0",
+    "$\\frac{2}{3}$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Top near 2, bottom small and positive: the quotient is huge and positive.",
+    "options": [
+     "Right: for $x = 2.01$ the top is near 2 and the bottom is about $0.01 \\cdot 3$, small and positive.",
+     "That is the left side, where $x - 2$ is negative.",
+     "The graph is far from the axis there.",
+     "The factor $x - 2$ goes to 0 and may not be left out."
+    ]
+   }
+  },
+  {
+   "id": "ccl-infinite-limits-3",
+   "unit": "limits",
+   "topic": "infinite-limits",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is $\\lim_{x \\to -1^-} r(x)$ ?",
+   "stimulus": "infinite-limits-s1",
+   "options": [
+    "$\\infty$",
+    "0",
+    "$-\\frac{1}{3}$",
+    "$-\\infty$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Pick a test input just left of −1 and count minus signs.",
+    "options": [
+     "That is the right side. At −1.01 count the signs again.",
+     "The top goes to −1, not to 0.",
+     "The factor $x + 1$ goes to 0.",
+     "Right: at −1.01 the top is negative, $x - 2$ is negative and $x + 1$ is negative. Three minus signs give a negative quotient."
+    ]
+   }
+  },
+  {
+   "id": "ccl-infinite-limits-4",
+   "unit": "limits",
+   "topic": "infinite-limits",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is $r(1)$ ?",
+   "stimulus": "infinite-limits-s1",
+   "why": {
+    "correct": "$\\frac{1}{(1 - 2)(1 + 1)} = \\frac{1}{-2} = -0.5$. Between the two lines the graph has ordinary values."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      -2
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "$1 - 2$ is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-infinite-limits-5",
+   "unit": "limits",
+   "topic": "infinite-limits",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Does $\\lim_{x \\to 2} r(x) = \\infty$ hold?",
+   "stimulus": "infinite-limits-s1",
+   "options": [
+    "Yes, because the bottom goes to 0",
+    "Yes, because the right side goes to $\\infty$",
+    "No, because the left side goes to $-\\infty$",
+    "No, because $r(2)$ does not exist"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You may write $\\lim_{x \\to a} f(x) = \\infty$ when both sides go to $\\infty$.",
+    "options": [
+     "That makes the outputs large in size. The sign still has to be checked.",
+     "A two-sided statement needs both sides.",
+     "Right: the two sides run in opposite directions, so write two one-sided limits.",
+     "A missing value would not stop it."
+    ]
+   }
+  },
+  {
+   "id": "ccl-infinite-limits-6",
+   "unit": "limits",
+   "topic": "infinite-limits",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How far behind the lens is the image when the object is 75 mm away?",
+   "stimulus": "infinite-limits-s2",
+   "why": {
+    "correct": "$\\frac{50 \\cdot 75}{75 - 50} = \\frac{3750}{25} = 150$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        50,
+        75
+       ]
+      },
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        75,
+        25
+       ]
+      },
+      "why": "The factor 50 is missing on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-infinite-limits-7",
+   "unit": "limits",
+   "topic": "infinite-limits",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is $\\lim_{d \\to 50^+} D(d)$, and what does it mean?",
+   "stimulus": "infinite-limits-s2",
+   "options": [
+    "50: the image is at the focal length",
+    "$\\infty$: the image moves away without end",
+    "0: the image moves onto the lens",
+    "$-\\infty$: the image moves to the other side"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With the object at the focal point, the light leaves the lens parallel and forms no image at all.",
+    "options": [
+     "That is what happens for objects very far away.",
+     "Right: the top goes to 2500 and the bottom to 0 through positive numbers.",
+     "The table shows distances that grow.",
+     "For $d > 50$ the distance is positive."
+    ]
+   }
+  },
+  {
+   "id": "ccl-infinite-limits-8",
+   "unit": "limits",
+   "topic": "infinite-limits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A screen stands 5050 mm behind the lens. At what distance $d$ does the object have to be, in mm?",
+   "stimulus": "infinite-limits-s2",
+   "why": {
+    "correct": "$50d = 5050(d - 50)$ gives $5000d = 252{,}500$, so $d = 50.5$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        5050,
+        50
+       ]
+      },
+      5000
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "At 50 mm there is no image. Solve $\\frac{50d}{d - 50} = 5050$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-infinite-limits-9",
+   "unit": "limits",
+   "topic": "infinite-limits",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The object moves from 51 mm to 50.1 mm. By what factor does the image distance grow, about?",
+   "stimulus": "infinite-limits-s2",
+   "options": [
+    "1.02, like the object distance",
+    "2, since the object is a bit closer",
+    "5, half of the change in $d - 50$",
+    "10, because $d - 50$ is ten times smaller"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Near a vertical asymptote the factor that goes to 0 rules everything.",
+    "options": [
+     "The quotient is sensitive because $d - 50$ is tiny.",
+     "Compare 2550 with 25050.",
+     "Compare 2550 with 25050.",
+     "Right: the top hardly changes, so the bottom decides."
+    ]
+   }
+  },
+  {
+   "id": "ccl-infinite-limits-10",
+   "unit": "limits",
+   "topic": "infinite-limits",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is $\\lim_{x \\to 3} \\frac{x - 5}{(x - 3)^2}$ ?",
+   "options": [
+    "$\\infty$",
+    "$-\\infty$",
+    "It is $\\infty$ on one side and $-\\infty$ on the other",
+    "0"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Even power below: both sides have the sign of the top.",
+    "options": [
+     "The bottom is positive on both sides, but the top is near −2.",
+     "Right: a top near −2 over a tiny positive number, from both sides.",
+     "A squared factor does not change sign.",
+     "The top does not go to 0. The bottom does."
+    ]
+   }
+  },
+  {
+   "id": "ccl-infinite-limits-11",
+   "unit": "limits",
+   "topic": "infinite-limits",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which $x$ does the graph of $\\frac{x^2 - 4}{x^2 - 5x + 6}$ have a vertical asymptote?",
+   "why": {
+    "correct": "$\\frac{(x - 2)(x + 2)}{(x - 2)(x - 3)} = \\frac{x + 2}{x - 3}$. At 2 the factor cancels, which leaves a hole. At 3 the bottom goes to 0 and the top to 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "At 2 top and bottom are both 0. The factor cancels, and the limit is −4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-infinite-limits-12",
+   "unit": "limits",
+   "topic": "infinite-limits",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is $\\lim_{x \\to 0^+} \\ln x$ ?",
+   "options": [
+    "0",
+    "1",
+    "$-\\infty$",
+    "$\\infty$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The $y$-axis is a vertical asymptote of $\\ln x$, from the right side.",
+    "options": [
+     "$\\ln 1 = 0$. Near 0 the logarithm is far below.",
+     "That is $\\ln e$.",
+     "Right: $\\ln x = -100$ at $x = e^{-100}$, a tiny positive number.",
+     "Logarithms of numbers below 1 are negative."
+    ]
+   }
+  },
+  {
+   "id": "ccl-infinite-limits-13",
+   "unit": "limits",
+   "topic": "infinite-limits",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many vertical asymptotes does $y = \\sec x$ have for $0 \\le x \\le 2\\pi$ ?",
+   "why": {
+    "correct": "$\\sec x = \\frac{1}{\\cos x}$, and $\\cos x = 0$ at $\\frac{\\pi}{2}$ and $\\frac{3\\pi}{2}$. There the top is 1, so both are asymptotes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Those would be the zeros of $\\sin x$: 0, $\\pi$ and $2\\pi$. For the secant you need the zeros of the cosine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-infinite-limits-14",
+   "unit": "limits",
+   "topic": "infinite-limits",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is $\\lim_{x \\to 0} \\left(\\frac{1}{x} - \\frac{1}{x^2}\\right)$ ?",
+   "options": [
+    "$-\\infty$",
+    "0, because $\\infty - \\infty = 0$",
+    "$\\infty$",
+    "It is $-\\infty$ on the left and $\\infty$ on the right"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Bring the terms to one fraction. Then the usual sign check works.",
+    "options": [
+     "Right: $\\frac{x - 1}{x^2}$ has a top near −1 and a small positive bottom, on both sides.",
+     "$\\infty$ is not a number, so it cannot be subtracted. Join the fractions first.",
+     "The second term is much larger than the first near 0, and it is subtracted.",
+     "Test $x = 0.01$: $100 - 10{,}000$ is negative."
+    ]
+   }
+  },
+  {
+   "id": "ccl-infinite-limits-15",
+   "unit": "limits",
+   "topic": "infinite-limits",
+   "type": "expr",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A function has the form $\\frac{k}{(x - c)^2}$. Its graph has the vertical asymptote $x = 4$ and passes through $(6, -3)$. Find the formula.",
+   "why": {
+    "correct": "The asymptote gives $c = 4$. At $x = 6$: $\\frac{k}{4} = -3$, so $k = -12$."
+   },
+   "expr": {
+    "answer": "-12/(x-4)^2",
+    "lhs": "y =",
+    "domain": [
+     4.5,
+     9
+    ],
+    "mistakes": [
+     {
+      "expr": "-3/(x-4)^2",
+      "why": "At $x = 6$ the bottom is $2^2 = 4$, so $k$ is 4 times −3."
+     },
+     {
+      "expr": "-12/(x+4)^2",
+      "why": "The bottom has to be 0 at $x = 4$."
+     },
+     {
+      "expr": "-6/(x-4)",
+      "why": "The factor in the bottom is squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-infinite-limits-16",
+   "unit": "limits",
+   "topic": "infinite-limits",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\lim_{x \\to 5^-} \\frac{2x}{x - 5}$. Complete the reasoning.",
+   "why": {
+    "correct": "Three short steps settle each limit of this kind: size of the top, sign of the bottom, result."
+   },
+   "specific": {
+    "frame": "The top goes to ___ . The bottom goes to 0 through ___ numbers. So the limit is ___ .",
+    "slots": {
+     "a": {
+      "label": "Top",
+      "options": [
+       "10",
+       "0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "$2 \\cdot 5 = 10$. If both went to 0, you would need algebra first."
+      }
+     },
+     "b": {
+      "label": "Sign of the bottom",
+      "options": [
+       "negative",
+       "positive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Just below 5, say at 4.99, $x - 5 = -0.01$."
+      }
+     },
+     "c": {
+      "label": "Limit",
+      "options": [
+       "$-\\infty$",
+       "$\\infty$",
+       "0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A positive top over a negative bottom is negative.",
+       "2": "The quotient is large in size, not small."
+      }
+     }
+    },
+    "model": "The top goes to 10. The bottom goes to 0 through negative numbers. So the limit is $-\\infty$."
+   }
+  },
+  {
+   "id": "ccl-infinite-limits-17",
+   "unit": "limits",
+   "topic": "infinite-limits",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about vertical asymptotes is right? Select all that apply.",
+   "options": [
+    "Each zero of the bottom gives one",
+    "A graph has at most two of them",
+    "One side going to $\\infty$ is enough",
+    "The function has to be undefined at that $x$"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Look at limits, not at the formula alone.",
+    "options": [
+     "Not right: if the factor cancels, there is a hole instead.",
+     "Not right: $\\tan x$ has infinitely many.",
+     "Right: $2^{1/x}$ goes to $\\infty$ from the right of 0 and to 0 from the left, and $x = 0$ is still an asymptote.",
+     "Not right: you may give it any single value there, and the asymptote stays."
+    ]
+   }
+  }
+ ]
+}

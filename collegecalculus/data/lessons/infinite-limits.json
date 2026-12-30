@@ -1,0 +1,71 @@
+{
+ "topic": "infinite-limits",
+ "hook": "Turn the focus ring of a lens so that the object sits closer and closer to the focal point. The image runs away: 3 meters, 25 meters, a kilometer. Some outputs do not settle. They explode, and limits have a way to say so.",
+ "prereq": [
+  {
+   "q": "After canceling, a quotient has a top near 5 and a bottom near 0. Does its limit exist as a number?",
+   "options": [
+    "No",
+    "Yes, it is 0",
+    "Yes, it is 5"
+   ],
+   "correct": 0,
+   "why": "A fixed top over a tiny bottom is huge.",
+   "review": "algebraic-limits"
+  },
+  {
+   "q": "What is the sign of $x - 2$ as $x \\to 2^-$ ?",
+   "options": [
+    "Negative",
+    "Positive",
+    "It is 0"
+   ],
+   "correct": 0,
+   "why": "Just below 2, such as 1.99, the difference is −0.01.",
+   "review": "one-sided-limits"
+  }
+ ],
+ "figure": {
+  "figure": "infinite-limits-odd-even",
+  "caption": "The power of the factor in the bottom decides whether the two sides run the same way."
+ },
+ "chain": [
+  {
+   "cause": "The bottom goes to 0 and the top does not",
+   "effect": "the outputs grow without end in size"
+  },
+  {
+   "cause": "You check the sign on each side",
+   "effect": "you know whether they go to $\\infty$ or to $-\\infty$"
+  },
+  {
+   "cause": "At least one side does this",
+   "effect": "the line $x = a$ is a vertical asymptote"
+  },
+  {
+   "cause": "The top goes to 0 as well",
+   "effect": "you cannot tell yet: simplify first"
+  }
+ ],
+ "ideas": [
+  "$\\infty$ is not a number. \"$= \\infty$\" describes how the limit fails.",
+  "Three steps: size of the top, sign of the bottom on that side, result.",
+  "A factor to an even power below: both sides alike. To an odd power: opposite.",
+  "Also: $\\ln x \\to -\\infty$ as $x \\to 0^+$, and $\\tan x \\to \\infty$ as $x \\to \\frac{\\pi}{2}^-$."
+ ],
+ "misconception": {
+  "wrong": "Every zero of the bottom is a vertical asymptote.",
+  "right": "For $\\frac{x^2 - 4}{x - 2}$ the bottom is 0 at 2, but the factor cancels and the limit is 4. There is a hole and no asymptote."
+ },
+ "check": [
+  "ccl-infinite-limits-2",
+  "ccl-infinite-limits-3",
+  "ccl-infinite-limits-4",
+  "ccl-infinite-limits-5",
+  "ccl-infinite-limits-10",
+  "ccl-infinite-limits-11",
+  "ccl-infinite-limits-14",
+  "ccl-infinite-limits-16"
+ ],
+ "summary": "When the bottom of a quotient goes to 0 and the top does not, the outputs grow without end in size. A sign check on each side tells you whether they go to ∞ or to −∞. The vertical line at that point is a vertical asymptote. If the top goes to 0 as well, simplify first: it may be only a hole."
+}
