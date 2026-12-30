@@ -325,7 +325,7 @@
     "correct": "Turn this around: if the terms do not go to 0, there is no sum."
    },
    "specific": {
-    "frame": "Let S be the sum. The partial sums S_n go to S, and the partial sums S_(n−1) go to ___. The term a_n is ___. So a_n goes to ___.",
+    "frame": "Let S be the sum. The partial sums Sₙ go to S, and the partial sums Sₙ₋₁ go to ___. The term aₙ is ___. So aₙ goes to ___.",
     "slots": {
      "a": {
       "label": "One step earlier",
@@ -335,14 +335,14 @@
       ],
       "correct": 0,
       "why": {
-       "1": "The list S_(n−1) is the same list, one place later. It has the same limit."
+       "1": "The list Sₙ₋₁ is the same list, one place later. It has the same limit."
       }
      },
      "b": {
       "label": "Term",
       "options": [
-       "S_n − S_(n−1)",
-       "S_n + S_(n−1)"
+       "Sₙ − Sₙ₋₁",
+       "Sₙ + Sₙ₋₁"
       ],
       "correct": 0,
       "why": {
@@ -361,7 +361,7 @@
       }
      }
     },
-    "model": "The partial sums S_n and S_(n−1) both go to S. The term a_n is S_n − S_(n−1). So a_n goes to S − S = 0."
+    "model": "The partial sums Sₙ and Sₙ₋₁ both go to S. The term aₙ is Sₙ − Sₙ₋₁. So aₙ goes to S − S = 0."
    }
   },
   {

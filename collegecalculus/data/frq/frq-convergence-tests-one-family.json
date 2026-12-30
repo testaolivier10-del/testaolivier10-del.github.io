@@ -1,0 +1,109 @@
+{
+ "id": "frq-convergence-tests-one-family",
+ "type": "problem",
+ "points": 9,
+ "title": "One family of series, all cases",
+ "units": [
+  "convergence-tests"
+ ],
+ "topics": [
+  "choosing-convergence-test",
+  "ratio-test",
+  "absolute-conditional",
+  "comparison-tests"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "5"
+ ],
+ "stimulus": "<p>For each real number $c$ look at the series $\\sum_{n=1}^\\infty \\frac{c^n}{n + \\sqrt{n}}$. For which $c$ does it converge, and how?</p>",
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Use the ratio test. What does it decide, and for which $c$ is it silent?",
+   "rubric": [
+    {
+     "point": "$\\left|\\frac{a_{n+1}}{a_n}\\right| = |c| \\cdot \\frac{n + \\sqrt{n}}{n + 1 + \\sqrt{n + 1}} \\to |c|$ (for $c \\ne 0$).",
+     "accept": [
+      "root test with the limit $|c|$"
+     ]
+    },
+    {
+     "point": "Converges absolutely for $|c| \\lt 1$ and diverges for $|c| \\gt 1$.",
+     "accept": [
+      "$c = 0$ mentioned separately or not at all"
+     ]
+    },
+    {
+     "point": "Silent for $c = 1$ and $c = -1$.",
+     "accept": [
+      "$|c| = 1$"
+     ]
+    }
+   ],
+   "sample": "$\\left|\\frac{a_{n+1}}{a_n}\\right| = |c| \\cdot \\frac{n + \\sqrt{n}}{n + 1 + \\sqrt{n + 1}} \\to |c|$. So the series converges absolutely for $|c| \\lt 1$ and diverges for $|c| \\gt 1$. For $c = 1$ and $c = -1$ the limit is 1, and the test is silent. (For $c = 0$ all terms are 0.)"
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Decide the case $c = 1$. Why does the inequality $\\frac{1}{n + \\sqrt{n}} \\lt \\frac{1}{n}$ not help?",
+   "rubric": [
+    {
+     "point": "The inequality puts the series below a divergent one, and that gives no information.",
+     "accept": [
+      "a ceiling is needed only for convergence"
+     ]
+    },
+    {
+     "point": "A valid proof of divergence: the terms are at least $\\frac{1}{2n}$, or the quotient with $\\frac{1}{n}$ goes to 1.",
+     "accept": [
+      "limit comparison with the harmonic series"
+     ]
+    }
+   ],
+   "sample": "Below a divergent series there is room for both. But $\\sqrt{n} \\le n$, so $\\frac{1}{n + \\sqrt{n}} \\ge \\frac{1}{2n}$, and $\\sum \\frac{1}{2n}$ diverges. So the series diverges for $c = 1$ by direct comparison."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Decide the case $c = -1$. Name the kind of convergence.",
+   "rubric": [
+    {
+     "point": "The sizes $\\frac{1}{n + \\sqrt{n}}$ fall and go to 0, so the series converges by the alternating series test.",
+     "accept": [
+      "both conditions checked"
+     ]
+    },
+    {
+     "point": "By part b the sizes have no finite sum, so it converges conditionally.",
+     "accept": [
+      "not absolutely, with the reason"
+     ]
+    }
+   ],
+   "sample": "The signs alternate. The bottom $n + \\sqrt{n}$ grows, so the sizes fall, and they go to 0. The alternating series test gives convergence. The series of the sizes is the one from part b, and it diverges. So the convergence is conditional."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Now the bottom is $n^2 + \\sqrt{n}$ instead. For which $c$ does the new series converge? What has changed?",
+   "rubric": [
+    {
+     "point": "Same limit $|c|$, so nothing changes for $|c| \\ne 1$.",
+     "accept": [
+      "ratio test or root test again"
+     ]
+    },
+    {
+     "point": "For $c = 1$ and $c = -1$ the sizes are below $\\frac{1}{n^2}$, so it converges absolutely. It converges exactly for $-1 \\le c \\le 1$.",
+     "accept": [
+      "$|c| \\le 1$"
+     ]
+    }
+   ],
+   "sample": "Powers of $n$ do not change the limit of the ratios, so the series still converges for $|c| \\lt 1$ and diverges for $|c| \\gt 1$. Only the two border cases are different: for $c = \\pm 1$ the sizes are $\\frac{1}{n^2 + \\sqrt{n}} \\lt \\frac{1}{n^2}$, so the series converges absolutely. It converges exactly for $-1 \\le c \\le 1$. Before, it was $-1 \\le c \\lt 1$."
+  }
+ ]
+}

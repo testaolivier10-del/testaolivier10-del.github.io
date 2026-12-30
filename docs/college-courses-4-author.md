@@ -58,6 +58,8 @@ allowed in the map only when the word is a concept's term or alias there; otherw
 - Numeric keys: `R('value', 'arctan(x)', 0.5)` evaluates any expression at a number, and arguments nest.
 - (chapters 6 and 7) Typed answers read `sinh(x)`, `sinh^-1(x)` and the other hyperbolic names; in math write `\sinh`, `\cosh`, `\tanh`, `\coth`, and `\operatorname{sech}`. `G.implicit(F)` draws F(x, y) = 0.
   On an implicit curve the grader compares formulas in x and y as they stand, so ask for forms that follow from differentiating, not ones simplified with the curve's equation.
+- (chapters 16 and 17) `n!` works in typed answers and recipes (`R('partialSum', '1/n!', 0, 5)`); use `vars=['n']`, a positive domain and `forbid=['!']` when factorials have to go. `(-1)^n` has no value between whole
+  numbers: ask for the size or for a sum. In the frames and options of `fill` write aₙ, rⁿ and √, since `^` and `_` show as typed. Partial sums as dots: `G.dot` in a loop.
 
 ## Notes for Developmental Psychology
 (first author, chapters 1 and 2, 2026-12-30)

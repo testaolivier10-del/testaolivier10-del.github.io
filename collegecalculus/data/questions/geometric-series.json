@@ -379,17 +379,17 @@
     "correct": "So $S_n = a\\frac{1 - r^n}{1 - r}$, and the limit is $\\frac{a}{1 - r}$."
    },
    "specific": {
-    "frame": "Write S = a + ar + ... + ar^(n−1). Multiply by r and subtract. Almost everything cancels, and S − rS is ___. Now divide by ___. If r lies between −1 and 1, then for large n the power r^n goes to ___.",
+    "frame": "Write S = a + ar + ... + arⁿ⁻¹. Multiply by r and subtract. Almost everything cancels, and S − rS is ___. Now divide by ___. If r lies between −1 and 1, then for large n the power rⁿ goes to ___.",
     "slots": {
      "a": {
       "label": "Difference",
       "options": [
-       "a − ar^n",
-       "a − ar^(n−1)"
+       "a − arⁿ",
+       "a − arⁿ⁻¹"
       ],
       "correct": 0,
       "why": {
-       "1": "The last term of rS is ar^n, and it has no partner in S."
+       "1": "The last term of rS is arⁿ, and it has no partner in S."
       }
      },
      "b": {
@@ -415,7 +415,7 @@
       }
      }
     },
-    "model": "S − rS is a − ar^n. Now divide by 1 − r. If r lies between −1 and 1, then r^n goes to 0."
+    "model": "S − rS is a − arⁿ. Now divide by 1 − r. If r lies between −1 and 1, then rⁿ goes to 0."
    }
   },
   {
