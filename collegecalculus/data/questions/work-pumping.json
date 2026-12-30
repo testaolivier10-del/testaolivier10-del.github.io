@@ -1,0 +1,708 @@
+{
+ "stimuli": {
+  "work-pumping-s1": {
+   "kind": "visual",
+   "title": "A cone full of water",
+   "text": "A tank is a cone that stands on its tip. It is 3 m deep, has the radius 1.5 m at the rim, and is full of water with 9,800 N per cubic meter. A pump lifts the water over the rim.",
+   "invented": true,
+   "figure": "work-pumping-cone"
+  },
+  "work-pumping-s2": {
+   "kind": "quantitative",
+   "title": "An old cistern",
+   "text": "A cistern under a farmyard is wider in some places than in others. It holds water from 2 m to 5 m below the ground. The area of the water was measured in the middle of each 1 m layer. A pump lifts the water to the ground.",
+   "invented": true,
+   "table": {
+    "caption": "An old cistern (invented data for practice)",
+    "cols": [
+     "Depth below the ground (m)",
+     "2.5",
+     "3.5",
+     "4.5"
+    ],
+    "rows": [
+     [
+      "Area of the water (m²)",
+      "6.0",
+      "5.2",
+      "3.6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-work-pumping-1",
+   "unit": "physical-applications",
+   "topic": "work-pumping",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Write the area of the layer at the height $y$ above the tip.",
+   "stimulus": "work-pumping-s1",
+   "why": {
+    "correct": "The radius grows in step with $y$ and is 1.5 at $y = 3$. So it is $\\frac{y}{2}$, and the area is $\\frac{\\pi y^2}{4}$."
+   },
+   "expr": {
+    "answer": "pi*y^2/4",
+    "lhs": "A(y) =",
+    "vars": [
+     "y"
+    ],
+    "domain": [
+     0.1,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "pi*y^2",
+      "why": "The radius is half of the height, not equal to it."
+     },
+     {
+      "expr": "pi*y/2",
+      "why": "The area is $\\pi$ times the radius squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-pumping-2",
+   "unit": "physical-applications",
+   "topic": "work-pumping",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much work does it take to empty the tank, in kilojoules (1 kJ = 1000 J)?",
+   "stimulus": "work-pumping-s1",
+   "why": {
+    "correct": "$9800 \\cdot \\frac{\\pi}{4}\\int_0^3 y^2(3 - y)\\,dy = 2450\\pi\\left(27 - \\frac{81}{4}\\right) = 2450\\pi \\cdot 6.75 \\approx 51{,}950$ J, or 52.0 kJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "integral",
+       "args": [
+        "9800*pi/4*x^2*(3-x)",
+        0,
+        3
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 155.86,
+      "why": "You lifted each layer by $y$. The way to the rim is $3 - y$."
+     },
+     {
+      "value": 207.8,
+      "why": "The radius of a layer is $\\frac{y}{2}$, so the area has the factor $\\frac{1}{4}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-pumping-3",
+   "unit": "physical-applications",
+   "topic": "work-pumping",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Now the outlet is 1 m above the rim. How much work does it take, in kilojoules?",
+   "stimulus": "work-pumping-s1",
+   "why": {
+    "correct": "Each layer goes up by $4 - y$, but the water still reaches from 0 to 3. $2450\\pi\\int_0^3 (4y^2 - y^3)\\,dy = 2450\\pi(36 - 20.25) \\approx 121.2$ kJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "integral",
+       "args": [
+        "9800*pi/4*x^2*(4-x)",
+        0,
+        3
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 164.2,
+      "why": "You integrated from 0 to 4. There is no water above 3 m."
+     },
+     {
+      "value": 51.95,
+      "why": "Each layer has to go 1 m farther than before."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-pumping-4",
+   "unit": "physical-applications",
+   "topic": "work-pumping",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Back to the rim. The pump stops when the level has fallen to 1.5 m. What share of the whole work is done? Give a decimal.",
+   "stimulus": "work-pumping-s1",
+   "why": {
+    "correct": "The layers from 1.5 to 3 are gone. $\\int_{1.5}^{3} (3y^2 - y^3)\\,dy = 6.75 - 2.109 = 4.641$, and $\\frac{4.641}{6.75} \\approx 0.69$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "integral",
+       "args": [
+        "x^2*(3-x)",
+        1.5,
+        3
+       ]
+      },
+      {
+       "fn": "integral",
+       "args": [
+        "x^2*(3-x)",
+        0,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.875,
+      "why": "That is the share of the water. The upper layers are cheaper than the lower ones."
+     },
+     {
+      "value": 0.5,
+      "why": "Half of the depth is neither half of the water nor half of the work."
+     },
+     {
+      "value": 0.3125,
+      "why": "That is the share that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-pumping-5",
+   "unit": "physical-applications",
+   "topic": "work-pumping",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate the work to empty the cistern, in kilojoules. Use 9,800 N per cubic meter.",
+   "stimulus": "work-pumping-s2",
+   "why": {
+    "correct": "Each layer is 1 m thick: $9800(6.0 \\cdot 2.5 + 5.2 \\cdot 3.5 + 3.6 \\cdot 4.5) = 9800 \\cdot 49.4 \\approx 484{,}000$ J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      9.8,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            6,
+            2.5
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            5.2,
+            3.5
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          3.6,
+          4.5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 145.04,
+      "why": "That is the weight of the water. Multiply each layer by its lifting distance."
+     },
+     {
+      "value": 49.4,
+      "why": "The weight density is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-pumping-6",
+   "unit": "physical-applications",
+   "topic": "work-pumping",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which layer costs the most work?",
+   "stimulus": "work-pumping-s2",
+   "options": [
+    "The top one, since it holds the most water",
+    "The middle one",
+    "The lowest one, since it has the longest way",
+    "The three cost the same, as they are equally thick"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare area times distance for the three layers.",
+    "options": [
+     "It has the largest weight, but the shortest way: $6.0 \\cdot 2.5 = 15.0$.",
+     "Right: $5.2 \\cdot 3.5 = 18.2$ is more than 15.0 and 16.2.",
+     "It is the smallest layer: $3.6 \\cdot 4.5 = 16.2$.",
+     "Area and way are different for each."
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-pumping-7",
+   "unit": "physical-applications",
+   "topic": "work-pumping",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The pump delivers 500 joules each second. How many minutes does it need? Use 484 kJ and ignore losses.",
+   "stimulus": "work-pumping-s2",
+   "why": {
+    "correct": "$\\frac{484{,}000}{500} = 968$ s, which is about 16 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        484000,
+        500
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 968,
+      "why": "That is in seconds. Divide by 60 to get minutes."
+     },
+     {
+      "value": 0.968,
+      "why": "Turn 484 kJ into joules first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-pumping-8",
+   "unit": "physical-applications",
+   "topic": "work-pumping",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The farmer wants the water on a roof 3 m above the ground. How much does the work grow?",
+   "stimulus": "work-pumping-s2",
+   "options": [
+    "By 3 kJ",
+    "By the factor 3",
+    "It stays the same, since the volume is the same",
+    "By 3 m times the weight of all the water"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In the integral each distance $z$ becomes $z + 3$. The extra part is 3 times the total weight.",
+    "options": [
+     "That is a number of meters, not of joules.",
+     "The old distances were 2.5 m to 4.5 m. Each one grows by 3 m, not by the factor 3.",
+     "Each layer goes 3 m farther.",
+     "Right: $3 \\cdot 145{,}040 \\approx 435{,}000$ J."
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-pumping-9",
+   "unit": "physical-applications",
+   "topic": "work-pumping",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A round tank with upright walls has the radius 2 m and is 5 m deep. It is full of water. How much work does it take to pump it over the rim, in kilojoules?",
+   "why": {
+    "correct": "The layer at the depth $z$ has the area $4\\pi$ and goes up by $z$. $9800 \\cdot 4\\pi\\int_0^5 z\\,dz = 9800 \\cdot 4\\pi \\cdot 12.5 \\approx 1{,}539{,}000$ J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "integral",
+       "args": [
+        "9800*4*pi*x",
+        0,
+        5
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 6,
+    "mistakes": [
+     {
+      "value": 3079,
+      "why": "That lifts all water by 5 m. The layers at the top hardly move."
+     },
+     {
+      "value": 490,
+      "why": "The area of the layer is $\\pi \\cdot 2^2$. The factor $\\pi$ is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-pumping-10",
+   "unit": "physical-applications",
+   "topic": "work-pumping",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A pool is 10 ft wide, 20 ft long and 5 ft deep, with water up to 1 ft below the rim. Water weighs 62.4 lb per cubic foot. How many foot-pounds does it take to pump it over the rim?",
+   "why": {
+    "correct": "The layers lie at depths from 1 to 5 ft below the rim. $62.4 \\cdot 200\\int_1^5 z\\,dz = 12{,}480 \\cdot 12 = 149{,}760$ ft-lb."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "62.4*200*x",
+      1,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 300,
+    "mistakes": [
+     {
+      "value": 156000,
+      "why": "You integrated from 0 to 5. The top foot is empty."
+     },
+     {
+      "value": 99840,
+      "why": "You measured the way to the water level, not to the rim."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-pumping-11",
+   "unit": "physical-applications",
+   "topic": "work-pumping",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "A trough is 4 m long. Its ends are half circles with the radius 1 m, open at the top, and it is full of water. How much work does it take to pump the water over the rim, in kilojoules?",
+   "why": {
+    "correct": "At the depth $z$ the trough is $2\\sqrt{1 - z^2}$ wide. $9800 \\cdot 8\\int_0^1 z\\sqrt{1 - z^2}\\,dz = 9800 \\cdot 8 \\cdot \\frac{1}{3} \\approx 26{,}100$ J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "integral",
+       "args": [
+        "9800*4*2*x*sqrt(1-x^2)",
+        0,
+        1
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 13.07,
+      "why": "The width goes to both sides of the middle: twice the root."
+     },
+     {
+      "value": 61.58,
+      "why": "You left out the lifting distance $z$. That is the weight."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-pumping-12",
+   "unit": "physical-applications",
+   "topic": "work-pumping",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bowl is a half ball with the radius 2 m, open at the top and full of water. How much work does it take to pump the water over the rim, in kilojoules?",
+   "why": {
+    "correct": "At the depth $z$ the radius squared is $4 - z^2$. $9800\\pi\\int_0^2 (4z - z^3)\\,dz = 9800\\pi(8 - 4) \\approx 123{,}000$ J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "integral",
+       "args": [
+        "9800*pi*x*(4-x^2)",
+        0,
+        2
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 164.2,
+      "why": "That is the weight, with $\\int (4 - z^2)$. Multiply by the distance inside the integral."
+     },
+     {
+      "value": 39.2,
+      "why": "The layers are circles. The factor $\\pi$ is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-pumping-13",
+   "unit": "physical-applications",
+   "topic": "work-pumping",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A full tank with upright walls is emptied over its rim. How does the work for the lower half of the water compare with that for the upper half?",
+   "options": [
+    "It is the same, since both halves weigh the same",
+    "It is twice as much",
+    "It is three times as much",
+    "It is four times as much, because the depth is squared in the result"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The work down to the depth $z$ grows with $z^2$: one quarter for half of the depth.",
+    "options": [
+     "They travel different distances.",
+     "The average ways are $\\frac{h}{4}$ and $\\frac{3h}{4}$.",
+     "Right: $\\int_{h/2}^{h} z\\,dz$ is three times $\\int_0^{h/2} z\\,dz$.",
+     "The first half costs one quarter of the total, so the other half costs three quarters."
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-pumping-14",
+   "unit": "physical-applications",
+   "topic": "work-pumping",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A water tower has a round tank with the radius 3 m and the height 4 m. Its bottom is 20 m above a lake. Water is pumped from the lake through the bottom until the tank is full. How much work is that, in millions of joules?",
+   "why": {
+    "correct": "The layer that ends at the height $y$ in the tank goes up by $20 + y$. $9800 \\cdot 9\\pi\\int_0^4 (20 + y)\\,dy = 9800 \\cdot 9\\pi \\cdot 88 \\approx 24.4$ million J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "integral",
+       "args": [
+        "9800*9*pi*(20+x)",
+        0,
+        4
+       ]
+      },
+      1000000
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 22.17,
+      "why": "Not all water stops at the bottom of the tank. It has to rise inside."
+     },
+     {
+      "value": 26.6,
+      "why": "Not all water goes to the top, 24 m above the lake."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-pumping-15",
+   "unit": "physical-applications",
+   "topic": "work-pumping",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A tank has the shape of $y = x^2$ turned about the $y$-axis. It is filled to its rim at the height $h$ with a liquid of weight density $w$. Find the work to pump it over the rim.",
+   "why": {
+    "correct": "The layer at $y$ has the area $\\pi x^2 = \\pi y$ and goes up by $h - y$. $w\\pi\\int_0^h (hy - y^2)\\,dy = w\\pi\\left(\\frac{h^3}{2} - \\frac{h^3}{3}\\right) = \\frac{\\pi w h^3}{6}$."
+   },
+   "expr": {
+    "answer": "pi*w*h^3/6",
+    "lhs": "W =",
+    "vars": [
+     "w",
+     "h"
+    ],
+    "domain": [
+     1,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "pi*w*h^3/3",
+      "why": "You lifted each layer by $y$. The way to the rim is $h - y$."
+     },
+     {
+      "expr": "pi*w*h^2/2",
+      "why": "That is the weight of the liquid. Each layer needs its distance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-pumping-16",
+   "unit": "physical-applications",
+   "topic": "work-pumping",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes double the work to pump a full tank over its rim? Select all that apply.",
+   "options": [
+    "A tank with upright walls that is twice as deep",
+    "A liquid that weighs twice as much per cubic meter",
+    "A round tank with twice the radius",
+    "A pump that works twice as fast"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Look at which factor of the integral changes: weight density, area or distance.",
+    "options": [
+     "Twice the water, and on average twice the way: four times the work.",
+     "Right: the weight density is a factor in front of the integral.",
+     "The area is four times as large, and so is the work.",
+     "The work is the same. It is just done in half the time."
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-pumping-17",
+   "unit": "physical-applications",
+   "topic": "work-pumping",
+   "type": "specific",
+   "practice": "4",
+   "level": "recall",
+   "diff": 1,
+   "q": "Describe the setup.",
+   "why": {
+    "correct": "Weight times distance for one layer, then add."
+   },
+   "specific": {
+    "frame": "Cut the liquid into ___ layers. The weight of a layer is the weight density times its ___ times its thickness. Multiply by the distance from the layer to the ___ and integrate over the heights where there is liquid.",
+    "slots": {
+     "a": {
+      "label": "Layers",
+      "options": [
+       "level",
+       "upright"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The parts of an upright slice would have different ways to go."
+      }
+     },
+     "b": {
+      "label": "Weight",
+      "options": [
+       "area",
+       "depth"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The depth belongs to the distance, not to the weight."
+      }
+     },
+     "c": {
+      "label": "Distance to the",
+      "options": [
+       "outlet",
+       "bottom of the tank"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The liquid goes up and out, not down."
+      }
+     }
+    },
+    "model": "Cut the liquid into level layers. The weight of a layer is the weight density times its area times its thickness. Multiply by the distance from the layer to the outlet and integrate over the heights where there is liquid."
+   }
+  }
+ ]
+}
