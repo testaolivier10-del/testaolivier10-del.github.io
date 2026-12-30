@@ -1,0 +1,582 @@
+{
+ "stimuli": {
+  "conflict-deviance-s1": {
+   "kind": "quantitative",
+   "title": "Two powders, one drug",
+   "text": "Crack and powder cocaine are two forms of the same drug. In 1986 the United States Congress set a prison term of at least five years for selling a certain amount. In 2010 it changed the amounts.",
+   "source": "Anti-Drug Abuse Act of 1986 and Fair Sentencing Act of 2010, United States",
+   "table": {
+    "caption": "Grams that brought at least five years",
+    "cols": [
+     "Law",
+     "Powder needed for a five-year term",
+     "Crack needed for a five-year term"
+    ],
+    "rows": [
+     [
+      "1986",
+      "500",
+      "5"
+     ],
+     [
+      "2010",
+      "500",
+      "28"
+     ]
+    ]
+   }
+  },
+  "conflict-deviance-s2": {
+   "kind": "text",
+   "title": "Two letters in one week",
+   "text": "Read the two reports from one invented city. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Monday.</b> A 19-year-old takes two pairs of jeans worth \\$90 from a store. An officer handcuffs him at the door. He spends a night in a cell, and his name is in the paper on Wednesday.<br><b>Thursday.</b> The state writes to a restaurant chain. For three years its managers have cut hours from the time sheets of 400 cooks and waiters, in all \\$620,000. The letter asks the firm to pay the money back within 90 days and ‘regrets the inconvenience'. No one is arrested. The paper brings four lines on page 11."
+  },
+  "conflict-deviance-s3": {
+   "kind": "quantitative",
+   "title": "Tickets for sleeping",
+   "text": "A city bans sleeping in public places. \"The law forbids rich and poor alike to sleep on benches,\" says the mayor. A reporter checks a summer's records.",
+   "invented": true,
+   "table": {
+    "caption": "One rule, one summer (invented data for practice)",
+    "cols": [
+     "Who was found asleep on a bench or lawn",
+     "Times seen by the reporter",
+     "Tickets"
+    ],
+    "rows": [
+     [
+      "Office workers at lunch, day visitors",
+      "240",
+      "3"
+     ],
+     [
+      "People without a home",
+      "160",
+      "112"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-conflict-deviance-1",
+   "unit": "deviance-crime",
+   "topic": "conflict-deviance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do conflict theories of deviance ask first?",
+   "options": [
+    "How does crime help a society to stay united?",
+    "Whose interests do the laws and their use serve?",
+    "Which childhood events lead a person into crime?",
+    "What does the offender say to feel less guilty?"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Strain theory takes the rules as given and asks why people break them. Conflict theory turns to the rules.",
+    "options": [
+     "That is the functionalist question.",
+     "Right: they start from power, not from the person who broke the rule.",
+     "That is a question for psychology or for other theories.",
+     "That belongs to the interactionist view in the next topic."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-deviance-2",
+   "unit": "deviance-crime",
+   "topic": "conflict-deviance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Under the law of 1986, how many times as much powder as crack did it take to get the same term?",
+   "stimulus": "conflict-deviance-s1",
+   "why": {
+    "correct": "$\\frac{500}{5} = 100$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      500,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 495,
+      "why": "That is the difference in grams. The question asks how many times as much."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-deviance-3",
+   "unit": "deviance-crime",
+   "topic": "conflict-deviance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the ratio after the change of 2010?",
+   "stimulus": "conflict-deviance-s1",
+   "why": {
+    "correct": "$\\frac{500}{28} = 17.9$, usually given as 18 to 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      500,
+      28
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        28,
+        500
+       ]
+      },
+      "why": "That is upside down. Divide powder by crack."
+     },
+     {
+      "value": 472,
+      "why": "That is the difference in grams."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-deviance-4",
+   "unit": "deviance-crime",
+   "topic": "conflict-deviance",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Most people sentenced under the crack rule were Black, and many of those sentenced for powder were white or Hispanic. What did critics of the 1986 law stress?",
+   "stimulus": "conflict-deviance-s1",
+   "options": [
+    "The law named Black Americans as its target",
+    "Drugs should be sold freely to any adult who asks",
+    "A rule without a word about race can hit groups unequally",
+    "Crack is a different drug with its own chemistry"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Supporters in 1986 argued that crack was tied to more violence and addiction. Both parties voted for the law, and both voted to change it.",
+    "options": [
+     "It did not mention race. That is why the effect had to be shown with numbers.",
+     "Some critics hold that view. It is not what the 100 to 1 rule was about.",
+     "Right: the text named a drug, and the burden fell on some neighborhoods.",
+     "The active drug is the same. How it is taken differs."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-deviance-5",
+   "unit": "deviance-crime",
+   "topic": "conflict-deviance",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do lawyers and sociologists call an effect like this one?",
+   "stimulus": "conflict-deviance-s1",
+   "options": [
+    "Selective enforcement",
+    "Disparate impact",
+    "Goal displacement",
+    "Boundary setting"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Showing an unequal effect does not by itself show an intent to harm.",
+    "options": [
+     "That is about how a law is applied. Here the text itself set unequal amounts.",
+     "Right: the rule sounds equal, and the results are not.",
+     "No target took the place of a purpose.",
+     "That is a functionalist term for marking a moral line."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-deviance-6",
+   "unit": "deviance-crime",
+   "topic": "conflict-deviance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "On average, how many dollars did each of the 400 workers lose?",
+   "stimulus": "conflict-deviance-s2",
+   "why": {
+    "correct": "$\\frac{620000}{400} = 1550$ dollars each."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      620000,
+      400
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        620000,
+        1200
+       ]
+      },
+      "why": "You divided by 3 years as well. The question asks for the whole loss of each worker."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-deviance-7",
+   "unit": "deviance-crime",
+   "topic": "conflict-deviance",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would a conflict theorist point out?",
+   "stimulus": "conflict-deviance-s2",
+   "options": [
+    "The young man took more than he needed",
+    "The restaurant chain followed the law for three years",
+    "The newspaper had no space for more than four lines",
+    "The larger taking was treated as paperwork"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Edwin Sutherland had pressed the same point about business crime in 1940.",
+    "options": [
+     "The comparison is about how two takings were handled.",
+     "It broke the law on wages. It was the reaction that was mild.",
+     "It found space for the jeans.",
+     "Right: the reaction followed the rank of the taker more than the size of the loss."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-deviance-8",
+   "unit": "deviance-crime",
+   "topic": "conflict-deviance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What could a functionalist say in reply?",
+   "stimulus": "conflict-deviance-s2",
+   "options": [
+    "The cooks and waiters gained from working without pay",
+    "Laws have no function in a modern society and could be dropped",
+    "Theft by a stranger spreads more fear and calls for a visible answer",
+    "Meaning is made between two people at a time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each side can grant the facts and still disagree on what explains them.",
+    "options": [
+     "No serious functionalist would say so.",
+     "Functionalists give law a central place.",
+     "Right: a clear reaction calms the public and marks the line.",
+     "That is the interactionist starting point."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-deviance-9",
+   "unit": "deviance-crime",
+   "topic": "conflict-deviance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the times that people without a home were seen asleep led to a ticket?",
+   "stimulus": "conflict-deviance-s3",
+   "why": {
+    "correct": "$\\frac{112}{160} = 70\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      112,
+      160
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 112,
+      "why": "That is the number of tickets. Divide it by the 160 times seen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-deviance-10",
+   "unit": "deviance-crime",
+   "topic": "conflict-deviance",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For the others the figure is 1.25%. What does the pair of figures show best?",
+   "stimulus": "conflict-deviance-s3",
+   "options": [
+    "Selective enforcement",
+    "That homeless people sleep in public far more often",
+    "That the ban has no effect on the people of the city",
+    "That office workers obeyed the ban"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The mayor's sentence echoes the French writer Anatole France, who joked in 1894 about the law's majestic equality.",
+    "options": [
+     "Right: the same act by different people met with very different treatment.",
+     "They were seen less often, 160 against 240 times.",
+     "112 tickets are an effect.",
+     "They were seen asleep 240 times."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-deviance-11",
+   "unit": "deviance-crime",
+   "topic": "conflict-deviance",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The police say: \"We ticket people who refuse to move on.\" How could the reporter check this explanation?",
+   "stimulus": "conflict-deviance-s3",
+   "options": [
+    "Count benches in each part of the city",
+    "Ask the mayor whether the ban was well meant",
+    "Leave out the group with few tickets",
+    "Compare only those in each group who refused to move"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A fair test takes the other side's explanation seriously and looks for data that could prove it right.",
+    "options": [
+     "The number of benches does not test the claim.",
+     "Intent is another question.",
+     "Then nothing is left to compare with.",
+     "Right: like must be compared with like."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-deviance-12",
+   "unit": "deviance-crime",
+   "topic": "conflict-deviance",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "After the Civil War, Southern states passed Black Codes that made it a crime to be without a labor contract. Many Black men were arrested, and states rented them out to mines and farms. What does this case show about law and power?",
+   "options": [
+    "Law stands above the interests of an age",
+    "Crime rose since norms had grown weak",
+    "Law can be used to control labor",
+    "Prisoners chose the work as a way to learn a trade"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The system is known as convict leasing. Alabama was the last state to end it, in 1928.",
+    "options": [
+     "Planters and mine owners gained directly from these laws.",
+     "The law changed. Being without a contract was made a crime.",
+     "Right: an everyday condition was turned into a crime, and the crime into unpaid work.",
+     "They had no choice, and many died of it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-deviance-13",
+   "unit": "deviance-crime",
+   "topic": "conflict-deviance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "William Chambliss traced English laws against wandering to 1349, right after the plague had killed perhaps a third or more of the people. How did he explain the timing?",
+   "options": [
+    "The survivors had grown lazy and had to be taught to work",
+    "Landowners were short of workers and wanted to hold them",
+    "The king feared that travelers would bring more plague",
+    "People had started to wander for the first time in history"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Later historians found that such laws were often poorly enforced. The link between labor and law is still a classic case.",
+    "options": [
+     "That was the landowners' view. Chambliss asked who gained from it.",
+     "Right: a law against wandering kept wages down.",
+     "He linked the law to the need for labor, not to health.",
+     "People had traveled long before."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-deviance-14",
+   "unit": "deviance-crime",
+   "topic": "conflict-deviance",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are examples of criminalization? Select all that apply.",
+   "options": [
+    "A city makes it an offense to hand out food in a park",
+    "A state brings in a prison term for sharing a streaming password",
+    "A thief is caught by a store guard",
+    "A teenager is scolded for a rude joke"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Ask whether the line of the law has moved, not whether someone was caught.",
+    "options": [
+     "Right: an act that was legal becomes punishable.",
+     "Right: it turns a habit into a crime.",
+     "Not right: theft was a crime already.",
+     "Not right: no law is involved."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-deviance-15",
+   "unit": "deviance-crime",
+   "topic": "conflict-deviance",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which is a serious criticism of conflict theories of crime? Select all that apply.",
+   "options": [
+    "Many laws, such as those against murder, protect the poor as well as the rich",
+    "They have nothing to say about how laws are made",
+    "They claim that the poor are born to crime",
+    "They look at one person at a time and leave out society"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Most victims of street crime are themselves poor, so weak protection is a kind of inequality too.",
+    "options": [
+     "Right: there is wide agreement on them in every class.",
+     "Not right: that is their main subject.",
+     "Not right: they reject this idea.",
+     "Not right: they work mostly at the macro level."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-deviance-16",
+   "unit": "deviance-crime",
+   "topic": "conflict-deviance",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In one district 50 of 1,000 residents are stopped by the police in a month, in another 50 of 5,000. A newspaper writes: \"Both districts are treated the same.\" What does the paper overlook?",
+   "options": [
+    "The number of officers in each district is not given",
+    "The chance of a stop is five times as high in the second",
+    "The chance of a stop is five times as high in the first",
+    "Stops are legal, so there is nothing to compare"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Uneven treatment shows in rates. Equal counts can hide it.",
+    "options": [
+     "That could help to explain the gap. The paper's mistake comes earlier.",
+     "It is the other way around. Divide each 50 by its own district.",
+     "Right: 5% against 1% of the residents.",
+     "Legal acts can be applied unevenly too."
+    ]
+   }
+  },
+  {
+   "id": "sgy-conflict-deviance-17",
+   "unit": "deviance-crime",
+   "topic": "conflict-deviance",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison of two views.",
+   "why": {
+    "correct": "Murder laws fit the first better. Vagrancy laws fit the second."
+   },
+   "specific": {
+    "frame": "A functionalist says that law reflects ___. A conflict theorist says that law reflects ___. The second view expects the rules to be applied ___.",
+    "slots": {
+     "a": {
+      "label": "Functionalist",
+      "options": [
+       "values that most people share",
+       "the interests of one class"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the other view."
+      }
+     },
+     "b": {
+      "label": "Conflict theorist",
+      "options": [
+       "the interests of the powerful",
+       "a pressure to succeed"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is Merton's starting point."
+      }
+     },
+     "c": {
+      "label": "Application",
+      "options": [
+       "unevenly",
+       "in the same way to everyone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then power would make no difference."
+      }
+     }
+    },
+    "model": "A functionalist says that law reflects values that most people share. A conflict theorist says that law reflects the interests of the powerful. The second view expects the rules to be applied unevenly."
+   }
+  }
+ ]
+}
