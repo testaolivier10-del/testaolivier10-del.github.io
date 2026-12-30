@@ -1,0 +1,632 @@
+{
+ "stimuli": {
+  "nutrition-facts-label-s1": {
+   "kind": "quantitative",
+   "title": "A label for lentil chili",
+   "text": "A can of lentil chili (invented) has this label.",
+   "invented": true,
+   "table": {
+    "caption": "Nutrition facts for one can (invented data for practice)",
+    "cols": [
+     "Line",
+     "Per serving",
+     "% Daily Value"
+    ],
+    "rows": [
+     [
+      "Servings per container: 2",
+      "Serving size 1 cup (245 g)",
+      ""
+     ],
+     [
+      "Calories",
+      "230",
+      ""
+     ],
+     [
+      "Total fat",
+      "6 g",
+      "8%"
+     ],
+     [
+      "Saturated fat",
+      "1.5 g",
+      "8%"
+     ],
+     [
+      "Sodium",
+      "690 mg",
+      "30%"
+     ],
+     [
+      "Total carbohydrate",
+      "33 g",
+      "12%"
+     ],
+     [
+      "Dietary fiber",
+      "9 g",
+      "32%"
+     ],
+     [
+      "Total sugars",
+      "7 g",
+      ""
+     ],
+     [
+      "Includes added sugars",
+      "3 g",
+      "6%"
+     ],
+     [
+      "Protein",
+      "12 g",
+      ""
+     ],
+     [
+      "Iron",
+      "4 mg",
+      "20%"
+     ]
+    ]
+   }
+  },
+  "nutrition-facts-label-s2": {
+   "kind": "quantitative",
+   "title": "Two granolas",
+   "text": "A shopper compares two invented granolas.",
+   "invented": true,
+   "table": {
+    "caption": "Two labels side by side (invented data for practice)",
+    "cols": [
+     "Line",
+     "Granola P",
+     "Granola Q"
+    ],
+    "rows": [
+     [
+      "Serving size",
+      "30 g",
+      "60 g"
+     ],
+     [
+      "Calories",
+      "140",
+      "250"
+     ],
+     [
+      "Added sugars",
+      "6 g (12% DV)",
+      "8 g (16% DV)"
+     ],
+     [
+      "Dietary fiber",
+      "2 g (7% DV)",
+      "6 g (21% DV)"
+     ],
+     [
+      "Ingredients, first three",
+      "Rolled oats, sugar, palm oil",
+      "Rolled oats, almonds, honey"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-nutrition-facts-label-1",
+   "unit": "diet-planning",
+   "topic": "nutrition-facts-label",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A label lists \"Serving size 2/3 cup\". What is this amount based on?",
+   "options": [
+    "The amount that the FDA advises people to eat",
+    "The amount that fits a diet of 2,000 kcal",
+    "The smallest amount that brings any nutrient",
+    "The amount that people usually eat at one time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is why the serving of ice cream went up, from 1/2 to 2/3 cup, when the label was revised.",
+    "options": [
+     "The label gives no advice about how much to eat.",
+     "The 2,000 kcal go with the percent Daily Values, not with the serving.",
+     "No such rule exists.",
+     "Right: the law ties it to eating habits, so similar foods can be compared."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-facts-label-2",
+   "unit": "diet-planning",
+   "topic": "nutrition-facts-label",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Jo eats the whole can. How much sodium is that, in mg?",
+   "stimulus": "nutrition-facts-label-s1",
+   "why": {
+    "correct": "The can holds 2 servings: $690 \\times 2 = 1{,}380$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      690,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 690,
+      "why": "That is one serving. The can holds two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-facts-label-3",
+   "unit": "diet-planning",
+   "topic": "nutrition-facts-label",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the Daily Value for sodium (2,300 mg) is in the whole can?",
+   "stimulus": "nutrition-facts-label-s1",
+   "why": {
+    "correct": "$\\frac{1380}{2300} \\times 100 = 60\\%$, which is twice the 30% on the label."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dailyValue",
+     "args": [
+      1380,
+      2300
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is one serving. The can holds two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-facts-label-4",
+   "unit": "diet-planning",
+   "topic": "nutrition-facts-label",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which list names nutrients that are high in one serving by the FDA rule of thumb?",
+   "stimulus": "nutrition-facts-label-s1",
+   "options": [
+    "Sodium, dietary fiber and iron",
+    "Total fat and saturated fat",
+    "Carbohydrate and added sugars",
+    "Protein and total sugars"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "High is welcome for fiber and iron. For sodium most people want it low.",
+    "options": [
+     "Right: 30%, 32% and 20%. High means 20% or more.",
+     "Both are at 8%, between low and high.",
+     "12% and 6% lie between low and high.",
+     "These lines have no percent to judge by."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-facts-label-5",
+   "unit": "diet-planning",
+   "topic": "nutrition-facts-label",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many grams of the sugars in one serving were not added?",
+   "stimulus": "nutrition-facts-label-s1",
+   "why": {
+    "correct": "Total sugars include the added ones: $7 - 3 = 4$ g come from the food itself, such as tomatoes and onions."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      7,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "You added them. The word \"includes\" says that the 3 g are part of the 7 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-facts-label-6",
+   "unit": "diet-planning",
+   "topic": "nutrition-facts-label",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Check the Calories with 4, 4 and 9. What do you find?",
+   "stimulus": "nutrition-facts-label-s1",
+   "options": [
+    "The label is wrong, since the sum gives 51",
+    "The label is wrong, since the sum gives 294",
+    "The sum is 234, which rounds to 230",
+    "The sum is not possible without knowing the sodium"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Total carbohydrate includes the fiber and the sugars, so do not add those lines again.",
+    "options": [
+     "You added the grams. Multiply each by its energy first.",
+     "That counts 9 for the protein. Protein gives 4.",
+     "Right: $33 \\times 4 + 12 \\times 4 + 6 \\times 9 = 234$.",
+     "Sodium has no energy."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-facts-label-7",
+   "unit": "diet-planning",
+   "topic": "nutrition-facts-label",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A cereal has 7 g of fiber in a serving. The Daily Value is 28 g. What percent Daily Value should the label show?",
+   "why": {
+    "correct": "$\\frac{7}{28} \\times 100 = 25\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dailyValue",
+     "args": [
+      7,
+      28
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 400,
+      "why": "You divided the Daily Value by the amount. The amount in the serving goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-facts-label-8",
+   "unit": "diet-planning",
+   "topic": "nutrition-facts-label",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A yogurt label says calcium 15%. The Daily Value is 1,300 mg. Write the setup for the milligrams of calcium in a serving. Then give the number.",
+   "why": {
+    "correct": "$0.15 \\times 1300 = 195$ mg."
+   },
+   "setup": {
+    "answer": "0.15*1300",
+    "mistakes": [
+     {
+      "expr": "1300/15*1",
+      "why": "Take 15% of the Daily Value: multiply by 0.15."
+     },
+     {
+      "expr": "15*1300",
+      "why": "Turn 15% into 0.15 first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.15,
+       1300
+      ]
+     },
+     "prob": false,
+     "unit": "mg",
+     "askUnit": false,
+     "tol": 1
+    }
+   }
+  },
+  {
+   "id": "ntr-nutrition-facts-label-9",
+   "unit": "diet-planning",
+   "topic": "nutrition-facts-label",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many grams of added sugars does Granola P have in 60 g, the serving size of Q?",
+   "stimulus": "nutrition-facts-label-s2",
+   "why": {
+    "correct": "60 g is two servings of P: $6 \\times 2 = 12$ g, against 8 g in Q."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      {
+       "fn": "div",
+       "args": [
+        60,
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is in 30 g. Scale it to 60 g before you compare."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-facts-label-10",
+   "unit": "diet-planning",
+   "topic": "nutrition-facts-label",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "P says on the front \"Just 140 Calories!\" and Q lists 250. What is the fair comparison?",
+   "stimulus": "nutrition-facts-label-s2",
+   "options": [
+    "P has far less energy, so it is the lighter choice",
+    "Gram for gram, P has slightly more energy",
+    "The two are impossible to compare, since servings differ",
+    "Q has more energy because it holds more fiber"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The first line to read is the serving size. All the others depend on it.",
+    "options": [
+     "The servings differ: 30 g against 60 g.",
+     "Right: 4.7 against 4.2 kcal per gram.",
+     "They can, once you use the same weight for both.",
+     "Fiber lowers the energy for a given weight."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-facts-label-11",
+   "unit": "diet-planning",
+   "topic": "nutrition-facts-label",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the ingredient list tell you about P that the numbers do not?",
+   "stimulus": "nutrition-facts-label-s2",
+   "options": [
+    "How many grams of sugar were added",
+    "How much of the fiber comes from the oats",
+    "What percent of the granola's weight is palm oil",
+    "That it holds more sugar than palm oil"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sugar can hide by being split into several kinds (syrup, honey, dextrose), each low on the list. The line for added sugars adds them up.",
+    "options": [
+     "The numbers tell that: 6 g in a serving.",
+     "The list gives no amounts.",
+     "You know the order, not the share.",
+     "Right: ingredients are listed from most to least, by weight."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-facts-label-12",
+   "unit": "diet-planning",
+   "topic": "nutrition-facts-label",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do total sugars have no percent Daily Value?",
+   "options": [
+    "No daily amount for them has been set",
+    "Sugars hold no energy, so a percent is not needed",
+    "The FDA lets makers hide the number",
+    "The amount is the same in each food"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Trans fat also has none, because no safe reference could be set. Protein is usually left without one.",
+    "options": [
+     "Right: the reference of 50 g is for added sugars.",
+     "Sugars give 4 kcal per gram.",
+     "The grams are printed on the label.",
+     "It ranges from 0 to nearly the whole food."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-facts-label-13",
+   "unit": "diet-planning",
+   "topic": "nutrition-facts-label",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How is a Daily Value different from an RDA?",
+   "options": [
+    "It is set by food companies, and the RDA by scientists",
+    "It is one number; an RDA depends on age and sex",
+    "It is the smallest amount that prevents a disease",
+    "It changes with the number of kilocalories a person eats"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "So \"50% of the DV for iron\" is 9 mg: half of the RDA for a young woman, and more than the whole RDA for a man.",
+    "options": [
+     "The FDA, a government agency, sets it.",
+     "Right: iron is 18 mg on each label, though the RDA for men is 8 mg.",
+     "It is a reference for comparing foods.",
+     "It is fixed. The label uses 2,000 kcal for all."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-facts-label-14",
+   "unit": "diet-planning",
+   "topic": "nutrition-facts-label",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Priya has a sesame allergy and picks up a box of crackers made in the US in 2026. Where should she look?",
+   "options": [
+    "At the percent Daily Value for protein",
+    "At the front, for the words \"allergy friendly\"",
+    "At the ingredients and any \"Contains\" line",
+    "At the serving size, to keep the dose small"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"May contain\" lines are voluntary. Their absence does not prove that a food is free of traces.",
+    "options": [
+     "It says nothing about the source of the protein.",
+     "That phrase has no fixed legal meaning.",
+     "Right: sesame has been one of the nine major allergens since 2023.",
+     "A tiny amount can be enough to cause a reaction."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-facts-label-15",
+   "unit": "diet-planning",
+   "topic": "nutrition-facts-label",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about percent Daily Values is right? Select all that apply.",
+   "options": [
+    "The percents on a label should add up to 100",
+    "Two foods can be compared by %DV if their serving sizes match",
+    "A food with 5% DV of fiber in a serving is high in fiber",
+    "A food with 40% DV of sodium brings 40% sodium by weight"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "%DV answers: how much does this serving add to a day?",
+    "options": [
+     "Each one compares a nutrient with its own Daily Value.",
+     "Right: with equal servings, the higher percent means more of that nutrient.",
+     "5% or less is low.",
+     "It brings 40% of 2,300 mg, less than 1 gram."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-facts-label-16",
+   "unit": "diet-planning",
+   "topic": "nutrition-facts-label",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A snack bar label lists 0 g of trans fat in a serving, and its ingredients include a small amount of partially hydrogenated oil, a source of trans fat. How can both be true?",
+   "options": [
+    "Amounts under 0.5 g may be shown as 0 g",
+    "Trans fat is counted under the line for protein",
+    "The ingredient list shows what was in an older recipe",
+    "Partially hydrogenated oil turns into sugar in baking"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Most uses of these oils ended in the US after 2018, so the case is rare there now. The rounding rule still applies to many lines on a label.",
+    "options": [
+     "Right: a label may round small amounts down, so several servings could add up.",
+     "Trans fat has its own line under total fat.",
+     "The list has to match the food in the package.",
+     "Baking does not turn fat into sugar."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-facts-label-17",
+   "unit": "diet-planning",
+   "topic": "nutrition-facts-label",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A frozen dinner has 9 g of saturated fat. The Daily Value is 20 g. What percent is left for the rest of the day before 100% is reached?",
+   "why": {
+    "correct": "The dinner brings $\\frac{9}{20} \\times 100 = 45\\%$, so $100 - 45 = 55\\%$ is left."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      {
+       "fn": "dailyValue",
+       "args": [
+        9,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "That is what the dinner brings. Take it from 100."
+     },
+     {
+      "value": 11,
+      "why": "Those are the grams left, $20 - 9$. The question asks for a percent."
+     }
+    ]
+   }
+  }
+ ]
+}
