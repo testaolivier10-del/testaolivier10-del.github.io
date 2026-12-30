@@ -1,0 +1,658 @@
+{
+ "stimuli": {
+  "logistic-growth-s1": {
+   "kind": "visual",
+   "title": "Beavers in a valley",
+   "text": "Thirty beavers are brought into an empty valley. The number $P$ after $t$ years follows $P' = 0.4P\\left(1 - \\frac{P}{240}\\right)$. (Invented for practice.)",
+   "invented": true,
+   "figure": "logistic-growth-beavers"
+  },
+  "logistic-growth-s2": {
+   "kind": "quantitative",
+   "title": "Finding the model from data",
+   "text": "A biologist counts snails in a pond and finds the growth per snail and week, $\\frac{P'}{P}$, at three sizes.",
+   "invented": true,
+   "table": {
+    "caption": "Finding the model from data (invented data for practice)",
+    "cols": [
+     "Snails $P$",
+     "20",
+     "60",
+     "100"
+    ],
+    "rows": [
+     [
+      "$\\frac{P'}{P}$ per week",
+      "0.27",
+      "0.21",
+      "0.15"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-logistic-growth-1",
+   "unit": "differential-equations",
+   "topic": "logistic-growth",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the formula for $P(t)$.",
+   "stimulus": "logistic-growth-s1",
+   "why": {
+    "correct": "$P = \\frac{K}{1 + Ae^{-rt}}$ with $K = 240$, $r = 0.4$ and $A = \\frac{240 - 30}{30} = 7$."
+   },
+   "expr": {
+    "answer": "240/(1+7e^(-0.4t))",
+    "lhs": "P(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0,
+     16
+    ],
+    "mistakes": [
+     {
+      "expr": "240/(1+30e^(-0.4t))",
+      "why": "$A$ is not the start. At $t = 0$ the formula has to give 30, so $1 + A = 8$."
+     },
+     {
+      "expr": "30e^(0.4t)",
+      "why": "That is growth without a ceiling."
+     },
+     {
+      "expr": "240/(1+7e^(0.4t))",
+      "why": "The exponent has to be negative, so that $P$ goes to 240."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-logistic-growth-2",
+   "unit": "differential-equations",
+   "topic": "logistic-growth",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many beavers does the model give after 10 years? Round to a whole number.",
+   "stimulus": "logistic-growth-s1",
+   "why": {
+    "correct": "$\\frac{240}{1 + 7e^{-4}} \\approx \\frac{240}{1.128} \\approx 213$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "240/(1+7*e^(-4))",
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 1638,
+      "why": "That is growth without a ceiling, $30e^4$."
+     },
+     {
+      "value": 240,
+      "why": "That is the value in the long run. After 10 years it is not reached."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-logistic-growth-3",
+   "unit": "differential-equations",
+   "topic": "logistic-growth",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the largest growth rate, in beavers per year?",
+   "stimulus": "logistic-growth-s1",
+   "why": {
+    "correct": "The rate is largest at half the carrying capacity, $P = 120$: $0.4 \\cdot 120 \\cdot \\frac{1}{2} = 24$ beavers per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "0.4*x*(1-x/240)",
+      120
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "unit": "beavers/year",
+    "askUnit": false,
+    "units": [
+     "beavers per year"
+    ],
+    "mistakes": [
+     {
+      "value": 48,
+      "why": "The factor $1 - \\frac{120}{240}$ is $\\frac{1}{2}$."
+     },
+     {
+      "value": 10.5,
+      "why": "That is the rate at the start, with 30 beavers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-logistic-growth-4",
+   "unit": "differential-equations",
+   "topic": "logistic-growth",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After how many years is the growth fastest? One decimal.",
+   "stimulus": "logistic-growth-s1",
+   "why": {
+    "correct": "$P = 120$ means $1 + 7e^{-0.4t} = 2$, so $e^{-0.4t} = \\frac{1}{7}$ and $t = \\frac{\\ln 7}{0.4} \\approx 4.9$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        7
+       ]
+      },
+      0.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.08,
+    "unit": "years",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 1.9,
+      "why": "That is $\\ln 7$. Divide by 0.4."
+     },
+     {
+      "value": 8,
+      "why": "Half of the drawn time is not the time for half of the ceiling."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-logistic-growth-5",
+   "unit": "differential-equations",
+   "topic": "logistic-growth",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What in the table points to logistic growth?",
+   "stimulus": "logistic-growth-s2",
+   "options": [
+    "The growth per snail stays the same",
+    "The number of snails rises by 40 each time",
+    "The growth per snail falls along a line",
+    "The growth per snail is less than 1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Divide the logistic equation by $P$.",
+    "options": [
+     "It falls from 0.27 to 0.15. A constant value would mean exponential growth.",
+     "The biologist chose these sizes.",
+     "Right: 0.06 less for each 40 snails more. $\\frac{P'}{P} = r - \\frac{r}{K}P$ is a line.",
+     "That alone says nothing about the type of growth."
+    ]
+   }
+  },
+  {
+   "id": "ccl-logistic-growth-6",
+   "unit": "differential-equations",
+   "topic": "logistic-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is $r$, the growth per snail and week in a nearly empty pond?",
+   "stimulus": "logistic-growth-s2",
+   "why": {
+    "correct": "The line falls by $\\frac{0.06}{40} = 0.0015$ per snail. Go back 20 snails from 0.27: $0.27 + 0.03 = 0.30$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0.27,
+      {
+       "fn": "mul",
+       "args": [
+        20,
+        0.0015
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.27,
+      "why": "That is the value at 20 snails. For an empty pond go back to $P = 0$."
+     },
+     {
+      "value": 0.33,
+      "why": "From 60 to 20 there are 40 snails, from 20 to 0 only 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-logistic-growth-7",
+   "unit": "differential-equations",
+   "topic": "logistic-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the carrying capacity?",
+   "stimulus": "logistic-growth-s2",
+   "why": {
+    "correct": "$\\frac{P'}{P} = 0.30 - 0.0015P = 0$ at $P = 200$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.3,
+      0.0015
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "At 100 snails the growth is still 0.15 per snail."
+     },
+     {
+      "value": 180,
+      "why": "The line falls by 0.0015 per snail and starts at 0.30, not at 0.27."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-logistic-growth-8",
+   "unit": "differential-equations",
+   "topic": "logistic-growth",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A flood washes in more snails, and now there are 260. What does the model predict?",
+   "stimulus": "logistic-growth-s2",
+   "options": [
+    "The number falls toward 200",
+    "The number falls to 0",
+    "The number stays at 260",
+    "The number grows more slowly than before"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What is the sign of $P'$ for $P \\gt K$?",
+    "options": [
+     "Right: above the carrying capacity the bracket $1 - \\frac{P}{K}$ is negative.",
+     "At 200 the rate is 0, so it stops falling there.",
+     "Only 0 and 200 are constant solutions.",
+     "It does not grow at all."
+    ]
+   }
+  },
+  {
+   "id": "ccl-logistic-growth-9",
+   "unit": "differential-equations",
+   "topic": "logistic-growth",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the factor $1 - \\frac{P}{K}$ in the logistic equation do?",
+   "options": [
+    "It makes growth faster as $P$ gets larger",
+    "It fades from 1 to 0 as $P$ comes close to $K$",
+    "It sets the size at the start",
+    "It stays the same during the growth"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Put in $P = 0$ and $P = K$.",
+    "options": [
+     "The factor $P$ does that. This one slows things down.",
+     "Right: it is the free share of the space.",
+     "The start is a separate condition.",
+     "$P$ changes, so the factor changes."
+    ]
+   }
+  },
+  {
+   "id": "ccl-logistic-growth-10",
+   "unit": "differential-equations",
+   "topic": "logistic-growth",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A logistic function has the ceiling $K$ and starts at $P_0$. Write $A$ in $P = \\frac{K}{1 + Ae^{-rt}}$. Use $s$ for the start $P_0$.",
+   "why": {
+    "correct": "At $t = 0$: $s = \\frac{K}{1 + A}$, so $1 + A = \\frac{K}{s}$ and $A = \\frac{K - s}{s}$."
+   },
+   "expr": {
+    "answer": "(K-s)/s",
+    "lhs": "A =",
+    "vars": [
+     "K",
+     "s"
+    ],
+    "domain": {
+     "K": [
+      10,
+      20
+     ],
+     "s": [
+      1,
+      8
+     ]
+    },
+    "mistakes": [
+     {
+      "expr": "K/s",
+      "why": "That is $1 + A$. Subtract 1."
+     },
+     {
+      "expr": "s/(K-s)",
+      "why": "The fraction is upside down. A small start gives a large $A$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-logistic-growth-11",
+   "unit": "differential-equations",
+   "topic": "logistic-growth",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A solution of a logistic equation is $y = \\frac{600}{2 + 6e^{-t}}$. What is its carrying capacity?",
+   "why": {
+    "correct": "As $t \\to \\infty$ the exponential goes to 0, and $y \\to \\frac{600}{2} = 300$. (Divide top and bottom by 2 to see the usual form.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      600,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 600,
+      "why": "In the usual form the denominator starts with 1. Here it starts with 2."
+     },
+     {
+      "value": 75,
+      "why": "That is the start, $\\frac{600}{8}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-logistic-growth-12",
+   "unit": "differential-equations",
+   "topic": "logistic-growth",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Let $y' = 2y(5 - y)$. Find $y''$ in terms of $y$ only.",
+   "why": {
+    "correct": "$y' = 10y - 2y^2$, so $y'' = (10 - 4y)y'$. Put in $y' = 2y(5 - y)$: $y'' = 4y(5 - 2y)(5 - y)$. It is 0 at $y = \\frac{5}{2}$, the inflection point."
+   },
+   "expr": {
+    "answer": "(10-4y)*2y*(5-y)",
+    "lhs": "y'' =",
+    "vars": [
+     "y"
+    ],
+    "domain": [
+     0.5,
+     4.5
+    ],
+    "mistakes": [
+     {
+      "expr": "10-4y",
+      "why": "That is the derivative with respect to $y$. The chain rule brings the factor $y'$."
+     },
+     {
+      "expr": "(10-2y)*2y*(5-y)",
+      "why": "The derivative of $2y^2$ is $4y$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-logistic-growth-13",
+   "unit": "differential-equations",
+   "topic": "logistic-growth",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For a logistic function with $r = 0.5$ per day, how many days pass between 10% and 90% of the carrying capacity? One decimal.",
+   "why": {
+    "correct": "$\\frac{P}{K} = \\frac{1}{1 + Ae^{-rt}}$. At 10% $Ae^{-rt} = 9$, at 90% it is $\\frac{1}{9}$. So $e^{-rt}$ has to shrink by the factor 81: $t = \\frac{\\ln 81}{0.5} \\approx 8.8$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      {
+       "fn": "ln",
+       "args": [
+        9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "unit": "days",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 4.4,
+      "why": "That is half of the way, from 10% to 50%."
+     },
+     {
+      "value": 1.6,
+      "why": "From 10% to 90% the size grows ninefold, but not by exponential growth."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-logistic-growth-14",
+   "unit": "differential-equations",
+   "topic": "logistic-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the valley of the beavers 18 animals are now taken out each year: $P' = 0.4P\\left(1 - \\frac{P}{240}\\right) - 18$. At which number does the population settle, if it starts at 240?",
+   "why": {
+    "correct": "$P' = 0$: multiply by $-600$ to get $P^2 - 240P + 10800 = 0$, so $P = 60$ or $P = 180$. Between them the population grows, above 180 it falls. From 240 it falls to 180."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "(240+sqrt(240^2-4*10800))/2",
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the unstable value. From 240 the population stops falling before that."
+     },
+     {
+      "value": 222,
+      "why": "The harvest is not taken from the ceiling once, but each year."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-logistic-growth-15",
+   "unit": "differential-equations",
+   "topic": "logistic-growth",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements hold for a logistic function that starts at $\\frac{K}{10}$? Select all that apply.",
+   "options": [
+    "The graph is concave down from the start",
+    "It has one inflection point",
+    "It reaches $K$ after a finite time",
+    "At $\\frac{K}{4}$ and $\\frac{3K}{4}$ the growth rates are equal"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "The rate is $rP\\left(1 - \\frac{P}{K}\\right)$, an arch as a function of $P$.",
+    "options": [
+     "At first it bends upward, as long as $P \\lt \\frac{K}{2}$.",
+     "Right: at $P = \\frac{K}{2}$.",
+     "It comes closer and closer to $K$.",
+     "Right: $\\frac{1}{4} \\cdot \\frac{3}{4}$ is the same product in both cases."
+    ]
+   }
+  },
+  {
+   "id": "ccl-logistic-growth-16",
+   "unit": "differential-equations",
+   "topic": "logistic-growth",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fill in the logistic model. A new kind of bread is known to 5% of a town, and in the end 80% will know it.",
+   "why": {
+    "correct": "The logistic model also describes how news or a new product spreads: by contact between those who know and those who do not."
+   },
+   "specific": {
+    "frame": "The carrying capacity is K = ___. The start is ___. So A is ___. The news spreads fastest when ___ of the town knows it.",
+    "slots": {
+     "a": {
+      "label": "K",
+      "options": [
+       "0.80",
+       "1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Not all people will hear of it. The ceiling is 80%."
+      }
+     },
+     "b": {
+      "label": "Start",
+      "options": [
+       "0.05",
+       "0.95"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "95% do not know it at the start."
+      }
+     },
+     "c": {
+      "label": "A",
+      "options": [
+       "15",
+       "16"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A = (0.80 − 0.05)/0.05. Subtract the start first."
+      }
+     },
+     "d": {
+      "label": "Fastest at",
+      "options": [
+       "40%",
+       "50%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Half of the ceiling counts, not half of the town."
+      }
+     }
+    },
+    "model": "The carrying capacity is K = 0.80. The start is 0.05. So A is 15. The news spreads fastest when 40% of the town knows it."
+   }
+  },
+  {
+   "id": "ccl-logistic-growth-17",
+   "unit": "differential-equations",
+   "topic": "logistic-growth",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Some books write the equation as $P' = kP(K - P)$. Bring $P' = 0.004P(150 - P)$ to the form $rP\\left(1 - \\frac{P}{K}\\right)$. What is $r$?",
+   "why": {
+    "correct": "Pull 150 out of the bracket: $0.004 \\cdot 150 \\cdot P\\left(1 - \\frac{P}{150}\\right)$. So $r = 0.6$ and $K = 150$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.004,
+      150
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.004,
+      "why": "That is $k$. When you pull 150 out of the bracket, it multiplies $k$."
+     },
+     {
+      "value": 150,
+      "why": "That is the carrying capacity $K$, not $r$."
+     }
+    ]
+   }
+  }
+ ]
+}

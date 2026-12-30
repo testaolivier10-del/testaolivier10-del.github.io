@@ -1,0 +1,62 @@
+<p>Exponential growth cannot last. If 30 beavers grew by 50 percent a year without end, there would be more than a million after 27 years, in one valley. A better model needs a brake, and the brake should be soft: hardly felt when the valley is empty, and strong when it is full.</p>
+
+<h2>Building in a ceiling</h2>
+<p>Let $K$ be the largest number that the valley can feed. Then $\frac{P}{K}$ is the share of the space that is taken, and $1 - \frac{P}{K}$ is the share that is still free. Multiply the exponential law by the free share:</p>
+<p>$$\frac{dP}{dt} = rP\left(1 - \frac{P}{K}\right)$$</p>
+<p>This is the <b>logistic equation</b>. The number $K$ is the <b>carrying capacity</b>. For small $P$ the bracket is nearly 1, and the growth is nearly exponential with the constant $r$. For $P$ near $K$ the bracket is nearly 0. The Belgian mathematician Pierre François Verhulst proposed the model in the 19th century, for the population of countries.</p>
+
+<h2>What you see without solving</h2>
+<ul>
+<li><b>Equilibria:</b> $P = 0$ and $P = K$.</li>
+<li><b>Signs:</b> between them $P$ grows. Above $K$ it falls. So $K$ is stable, and 0 is unstable.</li>
+<li><b>Fastest growth:</b> the right side, as a function of $P$, is a parabola with zeros at 0 and $K$. Its top is in the middle, at $\frac{K}{2}$, and the largest rate is $r \cdot \frac{K}{2} \cdot \frac{1}{2} = \frac{rK}{4}$.</li>
+</ul>
+<figure id="fig-beavers" data-fig="logistic-growth-beavers"><figcaption>r = 0.4 per year, K = 240, start 30. The curve bends upward until 120 and downward after that.</figcaption></figure>
+<p>Where the rate is largest, the graph has an inflection point. If the population starts above $\frac{K}{2}$, there is none, and the curve only levels off.</p>
+
+<h2>Finding the formula</h2>
+<p>The equation is separable. Write it as $\frac{dP}{dt} = \frac{r}{K}P(K - P)$ and sort:</p>
+<p>$$\int \frac{K}{P(K - P)}\,dP = \int r\,dt$$</p>
+<p>Partial fractions turn the left integrand into $\frac{1}{P} + \frac{1}{K - P}$. So for $0 \lt P \lt K$</p>
+<p>$$\ln P - \ln(K - P) = rt + C \quad \text{or} \quad \ln\frac{K - P}{P} = -rt - C$$</p>
+<p>Undo the logarithm: $\frac{K - P}{P} = Ae^{-rt}$, that is $\frac{K}{P} - 1 = Ae^{-rt}$. Solve for $P$, and you have the <b>logistic function</b></p>
+<p>$$P = \frac{K}{1 + Ae^{-rt}}, \qquad A = \frac{K - P_0}{P_0}$$</p>
+<p>The same formula holds for a start above $K$. Then $A$ is negative.</p>
+<div class="worked">
+<p><b>Worked problem: algae on a wall.</b> Algae cover 2 m² of a pool wall of 50 m². After 3 days they cover 5 m². Use the logistic model with $K = 50$. When is 80% of the wall covered?</p>
+<p><b>1. Start:</b> $A = \frac{50 - 2}{2} = 24$.</p>
+<p><b>2. Find $r$:</b> at $t = 3$, $\frac{50}{5} - 1 = 9 = 24e^{-3r}$. So $r = \frac{1}{3}\ln\frac{24}{9} \approx 0.327$ per day.</p>
+<p><b>3. Goal:</b> 80% is 40 m². $\frac{50}{40} - 1 = 0.25 = 24e^{-rt}$.</p>
+<p><b>4. Solve:</b> $t = \frac{\ln 96}{r} \approx \frac{4.564}{0.327} \approx 14$ days.</p>
+</div>
+<p>The quantity $\frac{K}{P} - 1$ decays exponentially. With this in mind you can do most logistic problems without the long formula.</p>
+
+<h2>Taking some out</h2>
+<p>Suppose $h$ animals are taken out each year. In this model of <b>growth with harvest</b>, $P' = rP\left(1 - \frac{P}{K}\right) - h$.</p>
+<figure id="fig-harvest" data-fig="logistic-growth-harvest"><figcaption>Harvest 18 a year. The growth covers it between 60 and 180 beavers. Below 60 the population dies out.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: how much is too much?</b> For $r = 0.4$ and $K = 240$, what is the largest harvest that the population can stand?</p>
+<p><b>1. Largest growth:</b> $\frac{rK}{4} = \frac{0.4 \cdot 240}{4} = 24$ beavers a year, at $P = 120$.</p>
+<p><b>2. Compare:</b> if $h$ is more than 24, then $P' \lt 0$ for each $P$, and the population goes to 0 from any start.</p>
+<p><b>3. At the border:</b> with $h = 24$ exactly, there is one equilibrium, 120, and it is semistable. One bad winter, and the population falls to 0.</p>
+</div>
+<p>So a harvest close to the limit is risky, even if the average works out. Real managers also know $r$ and $K$ only roughly.</p>
+
+<h2>How good is the model?</h2>
+<table class="compare">
+<thead><tr><th></th><th>Exponential</th><th>Logistic</th></tr></thead>
+<tbody>
+<tr><th>growth per animal</th><td>constant, $r$</td><td>falls along a line to 0</td></tr>
+<tr><th>long run</th><td>without bound</td><td>$P \to K$</td></tr>
+<tr><th>graph from a small start</th><td>bends upward throughout</td><td>an S</td></tr>
+</tbody>
+</table>
+<p>Yeast in a closed jar follows an S-shaped curve quite well. Animals in the wild often do not: winters differ, enemies come, and the effect of crowding is felt with a delay. The model is a first sketch, and a useful one.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading $K$ from the wrong form.</b> In $y' = 0.02y(50 - y)$ the capacity is 50, and $r$ is $0.02 \cdot 50 = 1$.</li>
+<li><b>Taking the start for $A$.</b></li>
+<li><b>Fastest at the start?</b> No, at half of $K$.</li>
+<li><b>A plus sign in the exponent.</b> Then $P$ would go to 0.</li>
+</ul>
