@@ -1,10 +1,10 @@
 <p>Most formulas in a calculus course are built from a few families. If you can name the family, you already know the shape of the graph, what happens far away, and where trouble may come. This page goes through the families made with algebra alone.</p>
 
 <h2>Lines: a steady change</h2>
-<p>Snow in a meadow melts from 61 cm on day 3 to 46 cm on day 9. That is 15 cm lost in 6 days, or 2.5 cm a day. If every day takes away the same amount, the depth is a <b>linear function</b> of time.</p>
+<p>A candle burns from 23 cm at 2 hours to 14 cm at 8 hours. That is 9 cm lost in 6 hours, or 1.5 cm an hour. If every hour takes away the same amount, the height is a <b>linear function</b> of time.</p>
 <p>A linear function has the form $f(x) = mx + b$. The number $m$ is the slope:</p>
 <p>$$m = \frac{\text{change in output}}{\text{change in input}} = \frac{y_2 - y_1}{x_2 - x_1}$$</p>
-<p>The most useful form in calculus starts from a point you know: $y = y_1 + m(x - x_1)$. Read it as "start at $y_1$ and add $m$ for each step away from $x_1$". For the snow, $S = 61 - 2.5(d - 3)$. Parallel lines have the same slope. Perpendicular lines have slopes that multiply to −1.</p>
+<p>The most useful form in calculus starts from a point you know: $y = y_1 + m(x - x_1)$. Read it as "start at $y_1$ and add $m$ for each step away from $x_1$". For the candle, $H = 23 - 1.5(t - 2)$. Parallel lines have the same slope. Perpendicular lines have slopes that multiply to −1.</p>
 
 <h2>Powers: a steady factor</h2>
 <p>A <b>power function</b> has the form $f(x) = kx^p$. When the input doubles, the output is multiplied by $2^p$, wherever you start. That is how you find $p$ from a table.</p>
@@ -19,11 +19,11 @@
 </div>
 
 <h2>Polynomials: what the leading term decides</h2>
-<p>A <b>polynomial</b> is a sum of terms such as $4x^3$, $-x$ and 7: numbers times whole-number powers of $x$. The highest power is the <b>degree</b>, and the number in front of it is the <b>leading coefficient</b>. In $7x^2 - 3x^5 + 4$ the degree is 5 and the leading coefficient is −3, even though that term is not written first.</p>
+<p>A <b>polynomial</b> is a sum of terms such as $4x^3$, $-x$ and 7: numbers times whole-number powers of $x$. The highest power is the <b>degree</b>, and the number in front of it is the <b>leading coefficient</b>. In $5x^3 - 2x^4 + 1$ the degree is 4 and the leading coefficient is −2, even though that term is not written first.</p>
 <p>The <b>end behavior</b> is what happens far to the left and far to the right. There the highest power wins. In $x^3 - 100x^2$ the second term looks big, but at $x = 1000$ the first is $1{,}000{,}000{,}000$ and the second is a tenth of that.</p>
 <figure id="fig-ends" data-fig="function-families-end-behavior"><figcaption>Even degree: both ends go the same way. Odd degree: the ends go opposite ways.</figcaption></figure>
 <p>In the middle, factors tell the story. If $(x - c)$ is a factor, the graph meets the axis at $c$. If the factor appears to an odd power, the outputs change sign and the graph crosses. If it appears to an even power, there is no sign change, so the graph touches the axis and turns back.</p>
-<figure id="fig-touch" data-fig="function-families-cubic-touch"><figcaption>This graph crosses at −2 and touches at 1, so it has the factors $(x + 2)$ and $(x - 1)^2$.</figcaption></figure>
+<figure id="fig-touch" data-fig="function-families-cubic-touch"><figcaption>One root is a crossing and the other a touch. Which factor is squared?</figcaption></figure>
 
 <h2>Rational functions: watch the bottom</h2>
 <p>A <b>rational function</b> is a fraction with a polynomial on top and a polynomial below. Its domain leaves out every input that makes the bottom 0. But two different things can happen at such an input.</p>
@@ -45,7 +45,7 @@
 </table>
 
 <h2>The quadratic, once more</h2>
-<p>For $ax^2 + bx + c$ two tools come back again and again. The quadratic formula gives the roots: $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$. Completing the square gives the turning point: $x^2 - 6x + 11 = (x - 3)^2 + 2$ has its lowest point at $(3, 2)$.</p>
+<p>For $ax^2 + bx + c$ two tools come back again and again. The quadratic formula gives the roots: $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$. Completing the square gives the turning point: $x^2 + 4x + 9 = (x + 2)^2 + 5$ has its lowest point at $(-2, 5)$.</p>
 
 <h2>Slips to watch for</h2>
 <ul>
