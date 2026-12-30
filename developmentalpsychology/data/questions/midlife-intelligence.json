@@ -1,0 +1,613 @@
+{
+ "stimuli": {
+  "midlife-intelligence-s1": {
+   "kind": "quantitative",
+   "title": "Same test, two ways to ask",
+   "text": "A sequential study gives a test of reasoning (average 50 points). The first table row compares different people on one day. The second row follows the same people for 28 years, with returning people compared with first-timers of the same age to remove practice.",
+   "invented": true,
+   "table": {
+    "caption": "Average reasoning score (invented data for practice)",
+    "cols": [
+     "Comparison",
+     "Age 32",
+     "Age 60"
+    ],
+    "rows": [
+     [
+      "Different people, tested in the same year",
+      "56",
+      "44"
+     ],
+     [
+      "The same people, followed over time",
+      "55",
+      "51"
+     ]
+    ]
+   }
+  },
+  "midlife-intelligence-s2": {
+   "kind": "quantitative",
+   "title": "Three tests in one clinic",
+   "text": "An invented study of 900 adults gives three tests. All scores are set so that the average at 25 is 100.",
+   "invented": true,
+   "table": {
+    "caption": "Average scores (invented data for practice)",
+    "cols": [
+     "Age",
+     "Speed of copying signs",
+     "Solving new patterns",
+     "Word meanings"
+    ],
+    "rows": [
+     [
+      "25",
+      "100",
+      "100",
+      "100"
+     ],
+     [
+      "45",
+      "88",
+      "93",
+      "112"
+     ],
+     [
+      "65",
+      "72",
+      "81",
+      "115"
+     ]
+    ]
+   }
+  },
+  "midlife-intelligence-s3": {
+   "kind": "text",
+   "title": "The workshop",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>Tomasz, 61, and Vashti, 26, repair violins in the same workshop. A customer brings a cello with a buzz.</p><p>Vashti has a new device that finds vibrations. She has never used it, and she has it running in ten minutes. Tomasz tried it last week for an hour and gave up.</p><p>Tomasz taps the wood, asks when the buzz comes, and says, “Look at the lower seam. After a dry winter it is nearly always the seam.” The device agrees twenty minutes later.</p><p>Tomasz no longer sees the finest cracks. He has bought a lamp with a lens, and he asks Vashti to check the edges.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-midlife-intelligence-1",
+   "unit": "middle-adulthood",
+   "topic": "midlife-intelligence",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which task leans most on fluid intelligence?",
+   "options": [
+    "Finding the rule in a row of new shapes",
+    "Explaining the word \"treaty\"",
+    "Naming the capital of Norway",
+    "Telling a customer which paint keeps on a damp wall, after twenty years in the trade"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Fluid means free to flow into any new problem.",
+    "options": [
+     "Right: no knowledge helps here. One has to work it out.",
+     "This is knowledge of words.",
+     "One knows it or not.",
+     "This is knowledge from experience."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-intelligence-2",
+   "unit": "middle-adulthood",
+   "topic": "midlife-intelligence",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many points larger is the drop in the first row than in the second?",
+   "stimulus": "midlife-intelligence-s1",
+   "why": {
+    "correct": "First row: $56 - 44 = 12$. Second row: $55 - 51 = 4$. The difference is $12 - 4 = 8$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        56,
+        44
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        55,
+        51
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        56,
+        44
+       ]
+      },
+      "why": "That is the drop in the first row alone."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        55,
+        51
+       ]
+      },
+      "why": "That is the drop in the second row alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-intelligence-3",
+   "unit": "middle-adulthood",
+   "topic": "midlife-intelligence",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What most likely explains the extra points in the first row?",
+   "stimulus": "midlife-intelligence-s1",
+   "options": [
+    "Practice",
+    "Dropout of weak people in the first row",
+    "The older cohort had fewer years of school",
+    "The people of 60 are the parents of those who are 32, and children do better than parents"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a cohort effect. Schaie showed that it had made older studies of aging look too gloomy.",
+    "options": [
+     "This was removed, and it would play no part when each person is tested once.",
+     "People tested one time do not drop out.",
+     "Right: people born earlier differ in more than age.",
+     "They are not related, and family is not the point."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-intelligence-4",
+   "unit": "middle-adulthood",
+   "topic": "midlife-intelligence",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A company sees the first row and wants to stop training people over 55. What should it hear?",
+   "stimulus": "midlife-intelligence-s1",
+   "options": [
+    "The row proves that older people do not learn",
+    "Followed over time, the drop is small",
+    "Reasoning is of no use at work",
+    "Older people should be tested again and again until they reach the scores of the younger ones"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A decision about people needs the second row, or better still a measure of the work itself.",
+    "options": [
+     "It shows scores of one day, not learning.",
+     "Right: about 4 points in 28 years on this test, and work leans on knowledge too.",
+     "It is useful. The loss is just smaller than it seems.",
+     "Practice on a test is not the same as doing the job."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-intelligence-5",
+   "unit": "middle-adulthood",
+   "topic": "midlife-intelligence",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many points does speed lose from 45 to 65?",
+   "stimulus": "midlife-intelligence-s2",
+   "why": {
+    "correct": "$88 - 72 = 16$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      88,
+      72
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        72
+       ]
+      },
+      "why": "That is the loss since 25."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        93,
+        81
+       ]
+      },
+      "why": "That is the column for new patterns."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-intelligence-6",
+   "unit": "middle-adulthood",
+   "topic": "midlife-intelligence",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which column shows crystallized intelligence?",
+   "stimulus": "midlife-intelligence-s2",
+   "options": [
+    "Speed of copying signs",
+    "Solving new patterns",
+    "No column shows it",
+    "Word meanings"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "After about 70 word knowledge falls slowly as well, in most studies.",
+    "options": [
+     "Speed is part of the fluid side.",
+     "This is fluid intelligence itself.",
+     "One of them rises, as knowledge does.",
+     "Right: words are collected through life, and the score rises up to 65."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-intelligence-7",
+   "unit": "middle-adulthood",
+   "topic": "midlife-intelligence",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person of 45 and a person of 25 play a word game against the clock. What does the table lead you to expect?",
+   "stimulus": "midlife-intelligence-s2",
+   "options": [
+    "It depends on whether speed or words count more",
+    "The younger wins, since speed decides each game",
+    "The older wins, since words decide each game",
+    "A draw, because at each age gains and losses cancel out exactly and the sum stays the same"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Who is smarter?\" has no answer here. \"Smarter at what?\" has one.",
+    "options": [
+     "Right: the younger is faster, and the older knows more words.",
+     "Without the words speed does not help.",
+     "With a short clock speed can win.",
+     "Nothing makes the two sides equal."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-intelligence-8",
+   "unit": "middle-adulthood",
+   "topic": "midlife-intelligence",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The 900 adults were tested once. What should be said before one writes \"word knowledge grows until 65\"?",
+   "stimulus": "midlife-intelligence-s2",
+   "options": [
+    "The three tests were too short",
+    "People of 65 are another cohort",
+    "900 people are not enough for averages",
+    "Tests of word meaning are not real tests, since a person can look the words up in a dictionary"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Long studies do find growth into the sixties, so the claim is safe. This table alone would not show it.",
+    "options": [
+     "The table tells nothing about length.",
+     "Right: they may have read more at each age.",
+     "It is a fair number for averages.",
+     "They are among the most reliable tests."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-intelligence-9",
+   "unit": "middle-adulthood",
+   "topic": "midlife-intelligence",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does Vashti show with the new device?",
+   "stimulus": "midlife-intelligence-s3",
+   "options": [
+    "Crystallized intelligence",
+    "Lack of respect for tradition",
+    "Long experience with instruments, which she has collected since her years at school",
+    "Fluid intelligence"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Learning new devices gets slower with age, on average. With more time most people of 60 learn them well.",
+    "options": [
+     "She has no knowledge of this device to draw on.",
+     "Nothing suggests it.",
+     "The passage says that the device is new to her.",
+     "Right: a new problem, solved quickly by working it out."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-intelligence-10",
+   "unit": "middle-adulthood",
+   "topic": "midlife-intelligence",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What lets Tomasz find the seam so quickly?",
+   "stimulus": "midlife-intelligence-s3",
+   "options": [
+    "Sharper hearing",
+    "A lucky guess",
+    "Knowledge from many earlier cases",
+    "Fluid intelligence, because the cello and its buzz are new to him on this morning"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Experience can shorten the way to an answer so much that lost speed does not show.",
+    "options": [
+     "High tones fade with age. His ears are hardly better.",
+     "He gives a reason and asks a useful question.",
+     "Right: he sees a pattern that he has met before.",
+     "The cello is new. The kind of problem is old."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-intelligence-11",
+   "unit": "middle-adulthood",
+   "topic": "midlife-intelligence",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The lamp and the help with the edges are examples of what?",
+   "stimulus": "midlife-intelligence-s3",
+   "options": [
+    "Denial",
+    "Compensation",
+    "Training of the eyes",
+    "A loss of skill, since a master should be able to do each step without help from others"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is one reason why performance at work often stays level while test scores fall.",
+    "options": [
+     "He knows quite well what he no longer sees.",
+     "Right: he makes up for a loss with a tool and with help.",
+     "The lamp does not improve the eyes.",
+     "Knowing where one needs help is part of the skill."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-intelligence-12",
+   "unit": "middle-adulthood",
+   "topic": "midlife-intelligence",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which abilities tend to hold or grow from 40 to 60? Select all that apply.",
+   "options": [
+    "Speed of reaction",
+    "Word meanings",
+    "Knowledge of one's field",
+    "Copying signs against the clock"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Inductive reasoning, by contrast, falls slowly in midlife, and later more clearly.",
+    "options": [
+     "It falls from the twenties on.",
+     "Correct: usually up to the sixties.",
+     "Correct: as long as one works at it.",
+     "This is a test of speed."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-intelligence-13",
+   "unit": "middle-adulthood",
+   "topic": "midlife-intelligence",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which is a secondary mental ability? Select all that apply.",
+   "options": [
+    "Adding numbers",
+    "Turning a shape in the mind",
+    "Finding words that begin with S",
+    "Crystallized intelligence"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "\"Secondary\" does not mean less important. It means one level up.",
+    "options": [
+     "This is part of a primary ability, number skill.",
+     "This is part of a primary ability, too.",
+     "Word fluency is a primary ability.",
+     "Correct: it bundles several primary ones, such as word meaning and general knowledge."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-intelligence-14",
+   "unit": "middle-adulthood",
+   "topic": "midlife-intelligence",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Reaction time is best at about 24, memory for new faces at about 30, and word knowledge at 60 or later. What follows?",
+   "options": [
+    "There is no single peak age of the mind",
+    "The mind is at its best at 24",
+    "The mean of the three ages is the real peak",
+    "Intelligence tests are useless after 30, because they mix abilities that have different peaks"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Large online studies with tens of thousands of people found this spread of peaks.",
+    "options": [
+     "Right: different abilities peak decades apart.",
+     "That is the peak of one ability.",
+     "An average of peaks is not a peak of anything.",
+     "They need norms for each age, and they have them."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-intelligence-15",
+   "unit": "middle-adulthood",
+   "topic": "midlife-intelligence",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the Seattle Longitudinal Study, which people kept their abilities best?",
+   "options": [
+    "Those who retired as early as possible",
+    "Those who avoided new things",
+    "Healthy people with varied, demanding lives",
+    "Those who had the highest scores at 25, whatever they did or whatever happened to them later"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a correlation. Able people also find complex work more easily.",
+    "options": [
+     "Demanding work went with better abilities.",
+     "Flexible people did better.",
+     "Right: good health, complex work and an able partner all went with it.",
+     "A high start helps, but life after it counts as well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-intelligence-16",
+   "unit": "middle-adulthood",
+   "topic": "midlife-intelligence",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In long studies, people who score low drop out more often. What does this do to the average of those who stay?",
+   "options": [
+    "It lowers the average",
+    "It has no effect if the study is large",
+    "It makes decline look steeper than it is",
+    "It hides part of the decline"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Schaie therefore also compared new people of the same age with those who had come back.",
+    "options": [
+     "The low scores leave, so the average goes up.",
+     "Size does not help when dropout is one-sided.",
+     "The opposite: the group that is left is a favorable selection.",
+     "Right: the average rises just because weaker people are missing."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-intelligence-17",
+   "unit": "middle-adulthood",
+   "topic": "midlife-intelligence",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences on the two curves.",
+   "why": {
+    "correct": "Jobs that depend on speed or strength alone are the exception."
+   },
+   "specific": {
+    "frame": "Fluid intelligence begins to fall ___. Crystallized intelligence ___. In midlife most people do their work ___.",
+    "slots": {
+     "a": {
+      "label": "Fluid",
+      "options": [
+       "in early adulthood, slowly",
+       "at 65, suddenly"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The decline is slow and begins much earlier."
+      }
+     },
+     "b": {
+      "label": "Crystallized",
+      "options": [
+       "grows into the sixties",
+       "is complete at 18"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Words and knowledge go on growing."
+      }
+     },
+     "c": {
+      "label": "Work",
+      "options": [
+       "about as well as before",
+       "clearly worse than before"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Experience makes up for lost speed in most jobs."
+      }
+     }
+    },
+    "model": "Fluid intelligence begins to fall in early adulthood, slowly. Crystallized intelligence grows into the sixties. In midlife most people do their work about as well as before."
+   }
+  }
+ ]
+}
