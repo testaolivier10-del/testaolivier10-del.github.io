@@ -1,0 +1,71 @@
+{
+ "topic": "curve-sketching",
+ "hook": "A graphing calculator shows you a window. It does not tell you what is outside the window, or if the little bump is real. With a few lines of calculus you can say where every turn is, and know that you have not missed one.",
+ "prereq": [
+  {
+   "q": "$f'' \\gt 0$ on an interval. What does the graph look like there?",
+   "options": [
+    "concave up, like a cup",
+    "concave down, like a cap",
+    "rising"
+   ],
+   "correct": 0,
+   "why": "The slopes increase from left to right. That is a cup, going up or down.",
+   "review": "concavity-second-test"
+  },
+  {
+   "q": "What is $\\lim_{x \\to \\infty} \\frac{x^2 - 4}{x^2 + 4}$?",
+   "options": [
+    "1",
+    "0",
+    "$\\infty$"
+   ],
+   "correct": 0,
+   "why": "The degrees are equal, so compare the leading coefficients.",
+   "review": "limits-at-infinity"
+  }
+ ],
+ "figure": {
+  "figure": "curve-sketching-four-arcs",
+  "caption": "Each piece between two marks on a sign chart is one of these arcs. Joining them in order gives the graph."
+ },
+ "chain": [
+  {
+   "cause": "The domain and the limits",
+   "effect": "give the frame: gaps and asymptotes"
+  },
+  {
+   "cause": "The signs of $f'$",
+   "effect": "give up and down, and the turns"
+  },
+  {
+   "cause": "The signs of $f''$",
+   "effect": "give cup and cap, and the inflection points"
+  },
+  {
+   "cause": "A few exact points",
+   "effect": "pin the arcs to the right heights"
+  }
+ ],
+ "ideas": [
+  "Work in a fixed order: domain, symmetry, intercepts, asymptotes, first derivative, second derivative.",
+  "Mark gaps in the domain on the sign charts too.",
+  "A slant asymptote comes from long division when the top is one degree higher.",
+  "Let the facts check each other: outputs, slopes and limits must agree."
+ ],
+ "misconception": {
+  "wrong": "A sketch is a table of values joined by a smooth line.",
+  "right": "Points alone miss turns and gaps between them. The derivatives tell you what happens in between."
+ },
+ "check": [
+  "ccl-curve-sketching-9",
+  "ccl-curve-sketching-1",
+  "ccl-curve-sketching-2",
+  "ccl-curve-sketching-3",
+  "ccl-curve-sketching-5",
+  "ccl-curve-sketching-6",
+  "ccl-curve-sketching-10",
+  "ccl-curve-sketching-14"
+ ],
+ "summary": "Collect the facts first: domain, symmetry, intercepts, asymptotes. Then use the first derivative for direction and the second for bend. Between two marked inputs the graph is one of four arcs. Draw the asymptotes and the special points, and join them with the right arcs."
+}

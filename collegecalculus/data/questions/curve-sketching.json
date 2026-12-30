@@ -1,0 +1,586 @@
+{
+ "stimuli": {
+  "curve-sketching-s1": {
+   "kind": "visual",
+   "title": "Match the graphs",
+   "text": "Each of the four graphs belongs to one simple formula. The dashed lines are vertical asymptotes.",
+   "invented": true,
+   "figure": "curve-sketching-four-graphs"
+  },
+  "curve-sketching-s2": {
+   "kind": "quantitative",
+   "title": "A graph from its facts",
+   "text": "$g$ is an <b>even</b> function, continuous on the whole number line, with $\\lim_{x \\to \\infty} g(x) = 0$. The table gives the signs of its derivatives for positive $x$, and $g(0) = 1$, $g(2) = 5$, $g(4) = 3$.",
+   "invented": true,
+   "table": {
+    "caption": "Signs of the derivatives (invented data for practice)",
+    "cols": [
+     "Interval",
+     "$(0, 2)$",
+     "$(2, 4)$",
+     "$(4, \\infty)$"
+    ],
+    "rows": [
+     [
+      "$g'$",
+      "+",
+      "−",
+      "−"
+     ],
+     [
+      "$g''$",
+      "−",
+      "−",
+      "+"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-curve-sketching-1",
+   "unit": "graph-behavior",
+   "topic": "curve-sketching",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which graph belongs to $y = \\frac{3x^2}{x^2 + 2}$?",
+   "stimulus": "curve-sketching-s1",
+   "options": [
+    "$P$",
+    "$Q$",
+    "$R$",
+    "$S$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Symmetry, roots of the bottom and limits far out are often enough to pick a graph.",
+    "options": [
+     "This formula gives the same output for $x$ and $-x$, and $P$ does not.",
+     "Right: even, 0 at 0, and 3 as the limit on both sides.",
+     "The bottom $x^2 + 2$ is never 0, so there is no vertical asymptote.",
+     "Far out this formula stays close to 3."
+    ]
+   }
+  },
+  {
+   "id": "ccl-curve-sketching-2",
+   "unit": "graph-behavior",
+   "topic": "curve-sketching",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which graph has a slant asymptote?",
+   "stimulus": "curve-sketching-s1",
+   "options": [
+    "$P$",
+    "$Q$",
+    "$R$",
+    "$S$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The formula of this graph is $x - \\frac{1}{x}$, and far out the fraction hardly counts.",
+    "options": [
+     "Its asymptote is the horizontal axis.",
+     "It levels off, so its asymptote is horizontal.",
+     "It has vertical asymptotes and comes back to the horizontal axis far out.",
+     "Right: far out both pieces run along a rising line."
+    ]
+   }
+  },
+  {
+   "id": "ccl-curve-sketching-3",
+   "unit": "graph-behavior",
+   "topic": "curve-sketching",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which graph fits $f'(x) = -\\frac{3(x^2 + 4)}{(x^2 - 4)^2}$?",
+   "stimulus": "curve-sketching-s1",
+   "options": [
+    "$P$",
+    "$Q$",
+    "$R$",
+    "$S$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The top is positive and the bottom is a square, so the minus sign decides: falling everywhere, piece by piece.",
+    "options": [
+     "It rises between its dip and its peak, and this derivative is never positive.",
+     "It rises on its right side.",
+     "Right: the slope is negative wherever it exists, and it does not exist at −2 and 2.",
+     "Its two pieces rise."
+    ]
+   }
+  },
+  {
+   "id": "ccl-curve-sketching-4",
+   "unit": "graph-behavior",
+   "topic": "curve-sketching",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Graph $P$ belongs to $y = \\frac{4x}{x^2 + 1}$, with a peak at $x = 1$. How many inflection points does it have?",
+   "stimulus": "curve-sketching-s1",
+   "options": [
+    "1, at the origin",
+    "2, one on each side",
+    "3, at the origin and once on each side",
+    "0, since the curve has no corner"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The second derivative $\\frac{8x(x^2 - 3)}{(x^2 + 1)^3}$ is 0 at 0 and at $\\pm\\sqrt{3}$, with a change of sign each time.",
+    "options": [
+     "There is one, but the curve also has to change from cap to cup on its way back to the axis.",
+     "The bending changes at the origin too.",
+     "Right: cap to cup after the peak, the same on the left, and a change at the origin.",
+     "Inflection points are on smooth pieces."
+    ]
+   }
+  },
+  {
+   "id": "ccl-curve-sketching-5",
+   "unit": "graph-behavior",
+   "topic": "curve-sketching",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many local maxima does the whole graph of $g$ have?",
+   "stimulus": "curve-sketching-s2",
+   "why": {
+    "correct": "On the right side there is one, at 2. The function is even, so there is another at −2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "The table shows the right half. An even function repeats it on the left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-curve-sketching-6",
+   "unit": "graph-behavior",
+   "topic": "curve-sketching",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where are the inflection points of the graph? Select all that apply.",
+   "stimulus": "curve-sketching-s2",
+   "options": [
+    "$x = 2$",
+    "$x = 4$",
+    "$x = -2$",
+    "$x = -4$"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Look for a change of sign in the second row, then use the symmetry.",
+    "options": [
+     "The graph turns there, but it bends like a cap on both sides.",
+     "Right: the bend changes from cap to cup.",
+     "That is the mirror image of 2, a turn without a change of bend.",
+     "Right: the mirror image of 4."
+    ]
+   }
+  },
+  {
+   "id": "ccl-curve-sketching-7",
+   "unit": "graph-behavior",
+   "topic": "curve-sketching",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the graph look like at $x = 0$?",
+   "stimulus": "curve-sketching-s2",
+   "options": [
+    "It has a corner and a local minimum there",
+    "It is smooth and level, like the bottom of a bowl",
+    "It has a local maximum there",
+    "It has a vertical asymptote there"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "On $(0, 2)$ the slope decreases to 0, so near 0 it is well above 0. Two such arcs meet in a point.",
+    "options": [
+     "Right: the slope is positive just right of 0 and, by symmetry, negative just left of it.",
+     "A bowl needs $g'' \\gt 0$ near 0. Here the graph is a cap on both sides.",
+     "The graph rises to the right of 0, so there are larger outputs nearby.",
+     "$g$ is continuous at 0, with $g(0) = 1$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-curve-sketching-8",
+   "unit": "graph-behavior",
+   "topic": "curve-sketching",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many solutions does $g(x) = 2$ have?",
+   "stimulus": "curve-sketching-s2",
+   "why": {
+    "correct": "On the right, $g$ rises from 1 to 5 and crosses height 2 once. Then it falls from 5 toward 0 and crosses it once more. With the left side that makes 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Count the left side as well."
+     },
+     {
+      "value": 1,
+      "why": "The graph crosses this height on the way up and on the way down."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-curve-sketching-9",
+   "unit": "graph-behavior",
+   "topic": "curve-sketching",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "When does a quotient of two polynomials have a slant asymptote?",
+   "options": [
+    "When both have the same degree",
+    "When the degree of the top is one higher",
+    "When the degree of the bottom is one higher",
+    "When the bottom has a root that the top does not have"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Divide first. What is left over goes to 0 far out.",
+    "options": [
+     "Then there is a horizontal asymptote at the quotient of the leading coefficients.",
+     "Right: division leaves a line plus a fraction that fades out.",
+     "Then the horizontal axis is the asymptote.",
+     "That gives a vertical asymptote."
+    ]
+   }
+  },
+  {
+   "id": "ccl-curve-sketching-10",
+   "unit": "graph-behavior",
+   "topic": "curve-sketching",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the slant asymptote of $y = \\frac{2x^2 + 5x - 1}{x + 3}$.",
+   "why": {
+    "correct": "Long division gives $2x - 1 + \\frac{2}{x + 3}$. The fraction goes to 0, so the line is $y = 2x - 1$."
+   },
+   "expr": {
+    "answer": "2x-1",
+    "lhs": "y =",
+    "mistakes": [
+     {
+      "expr": "2x+5",
+      "why": "You divided $2x^2$ and $5x$ by $x$. Divide by $x + 3$: $2x(x + 3) = 2x^2 + 6x$."
+     },
+     {
+      "expr": "2x",
+      "why": "That is the leading part. The constant term belongs to the line too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-curve-sketching-11",
+   "unit": "graph-behavior",
+   "topic": "curve-sketching",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the largest output of $f(x) = x\\sqrt{6 - x}$ on its domain. Give the exact value.",
+   "why": {
+    "correct": "$f'(x) = \\sqrt{6 - x} - \\frac{x}{2\\sqrt{6 - x}} = \\frac{12 - 3x}{2\\sqrt{6 - x}}$. It changes from positive to negative at 4, and $f(4) = 4\\sqrt{2}$."
+   },
+   "expr": {
+    "answer": "4sqrt(2)",
+    "lhs": "f(c) =",
+    "mistakes": [
+     {
+      "expr": "4",
+      "why": "That is the input. The question asks for the output."
+     },
+     {
+      "expr": "3sqrt(3)",
+      "why": "The middle of 0 and 6 is not where the slope is 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-curve-sketching-12",
+   "unit": "graph-behavior",
+   "topic": "curve-sketching",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which features does the graph of $y = \\frac{x^2 - 9}{x^2 - 3x}$ have? Select all that apply.",
+   "options": [
+    "a hole at $x = 3$",
+    "a vertical asymptote $x = 3$",
+    "a horizontal asymptote $y = 0$",
+    "a vertical asymptote $x = 0$",
+    "a horizontal asymptote $y = 1$"
+   ],
+   "correct": [
+    0,
+    3,
+    4
+   ],
+   "why": {
+    "correct": "Factor first: for $x \\ne 3$ the function is $\\frac{x + 3}{x}$.",
+    "options": [
+     "Right: the factor $x - 3$ cancels, so one point is missing.",
+     "After canceling, the bottom is not 0 at 3.",
+     "The degrees are equal, so the height far out is not 0.",
+     "Right: the factor $x$ stays on the bottom.",
+     "Right: the leading terms are equal."
+    ]
+   }
+  },
+  {
+   "id": "ccl-curve-sketching-13",
+   "unit": "graph-behavior",
+   "topic": "curve-sketching",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "May a graph cross its own horizontal asymptote?",
+   "options": [
+    "Yes, the asymptote describes what happens far out",
+    "No, an asymptote is a line that a graph does not touch",
+    "Yes, but at most once",
+    "No, since the function is not defined there"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "At a vertical asymptote the function usually has no value. A horizontal one puts no limit on the middle of the graph.",
+    "options": [
+     "Right: $\\frac{4x}{x^2 + 1}$ crosses its asymptote $y = 0$ at the origin.",
+     "That is a common mix-up with vertical asymptotes.",
+     "$\\frac{\\sin x}{x}$ crosses $y = 0$ again and again.",
+     "A horizontal asymptote is a height, not an input."
+    ]
+   }
+  },
+  {
+   "id": "ccl-curve-sketching-14",
+   "unit": "graph-behavior",
+   "topic": "curve-sketching",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student lists: $f$ is continuous, $f(1) = 4$, $f(3) = 2$, and $f'(x) \\gt 0$ on $(1, 3)$. What should the student do?",
+   "options": [
+    "Draw a rising curve from $(1, 4)$ to $(3, 2)$",
+    "Add a corner between 1 and 3",
+    "Look for a mistake, since these facts do not fit together",
+    "Add an inflection point at 2"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Checking the outputs against the sign chart catches many sign errors.",
+    "options": [
+     "No rising curve goes from height 4 to height 2.",
+     "A corner does not help as long as the slopes are positive.",
+     "Right: a positive slope would make $f(3)$ larger than $f(1)$.",
+     "Bending does not change the direction."
+    ]
+   }
+  },
+  {
+   "id": "ccl-curve-sketching-15",
+   "unit": "graph-behavior",
+   "topic": "curve-sketching",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For how many whole numbers $c$ does $x^3 - 3x^2 + c = 0$ have three different real solutions?",
+   "why": {
+    "correct": "The graph has a local maximum $(0, c)$ and a local minimum $(2, c - 4)$. It crosses the axis three times when $c \\gt 0$ and $c - 4 \\lt 0$. That leaves 1, 2 and 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "At $c = 0$ and $c = 4$ the graph just touches the axis, so there are two solutions."
+     },
+     {
+      "value": 4,
+      "why": "Leave out both ends: the turning points must lie on different sides of the axis."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-curve-sketching-16",
+   "unit": "graph-behavior",
+   "topic": "curve-sketching",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "$f(x) = \\cos 2x + 4\\sin x$. On which interval do you have to work before you can copy the picture sideways?",
+   "options": [
+    "An interval of length $\\pi$",
+    "An interval of length $2\\pi$",
+    "An interval of length $4\\pi$",
+    "The whole number line"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For trig functions, finding the period comes right after the domain.",
+    "options": [
+     "$\\cos 2x$ repeats after $\\pi$, but $\\sin x$ does not.",
+     "Right: both terms repeat after $2\\pi$.",
+     "That is twice as much work as you need.",
+     "A function that repeats is known from one period."
+    ]
+   }
+  },
+  {
+   "id": "ccl-curve-sketching-17",
+   "unit": "graph-behavior",
+   "topic": "curve-sketching",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "As $x \\to \\infty$, $f'(x) \\to 0$. Does the graph have a horizontal asymptote on the right?",
+   "options": [
+    "Yes, since the graph becomes level",
+    "Yes, at the height $y = 0$",
+    "No, since a function with an asymptote has slope 0 somewhere",
+    "Not necessarily"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For the asymptote you need the limit of $f$ itself.",
+    "options": [
+     "Level is not enough. The small slopes can still add up.",
+     "The limit 0 belongs to the slope, not to the height.",
+     "$\\frac{1}{x}$ has an asymptote and no point with slope 0.",
+     "Right: $\\ln x$ has the slope $\\frac{1}{x} \\to 0$, and it grows beyond each height."
+    ]
+   }
+  },
+  {
+   "id": "ccl-curve-sketching-18",
+   "unit": "graph-behavior",
+   "topic": "curve-sketching",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Describe the graph of $y = \\frac{1}{x^2 + 3}$ from its derivatives $y' = -\\frac{2x}{(x^2 + 3)^2}$ and $y'' = \\frac{6(x^2 - 1)}{(x^2 + 3)^3}$.",
+   "why": {
+    "correct": "Four facts are enough for a good sketch, and none of them needs a table of values."
+   },
+   "specific": {
+    "frame": "The graph is symmetric about the ___. It has its top at ___ and inflection points at ___. Far out it approaches ___.",
+    "slots": {
+     "a": {
+      "label": "Symmetry",
+      "options": [
+       "y-axis",
+       "origin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Changing x to −x leaves the formula as it is, so the function is even."
+      }
+     },
+     "b": {
+      "label": "Top",
+      "options": [
+       "x = 0",
+       "x = 1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The slope is 0 where x = 0."
+      }
+     },
+     "c": {
+      "label": "Bend",
+      "options": [
+       "x = −1 and x = 1",
+       "x = 0 and no other place"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "At 0 the second derivative is −6/27, not 0."
+      }
+     },
+     "d": {
+      "label": "Far out",
+      "options": [
+       "y = 0",
+       "y = 1/3"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the height at the top."
+      }
+     }
+    },
+    "model": "The graph is symmetric about the y-axis. It has its top at x = 0 and inflection points at x = −1 and x = 1. Far out it approaches y = 0."
+   }
+  }
+ ]
+}
