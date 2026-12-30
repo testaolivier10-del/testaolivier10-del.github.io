@@ -1,0 +1,736 @@
+{
+ "stimuli": {
+  "health-disparities-s1": {
+   "kind": "quantitative",
+   "title": "Race, ethnicity and death in the United States",
+   "text": "The first column of numbers gives deaths before the first birthday for every 1,000 live births in 2024 (provisional). The others give age-adjusted deaths for every 100,000 people in 2025.",
+   "source": "National Center for Health Statistics, Vital Statistics Rapid Release No. 42 (January 2026) and Data Brief No. 581 (December 17, 2026)",
+   "table": {
+    "caption": "Infant mortality and death rates",
+    "cols": [
+     "Group",
+     "Infants, 2024",
+     "Women, 2025",
+     "Men, 2025"
+    ],
+    "rows": [
+     [
+      "American Indian and Alaska Native",
+      "9.20",
+      "912",
+      "1,218"
+     ],
+     [
+      "Asian",
+      "3.72",
+      "316",
+      "452"
+     ],
+     [
+      "Black",
+      "10.98",
+      "716",
+      "1,077"
+     ],
+     [
+      "Hispanic",
+      "4.88",
+      "422",
+      "626"
+     ],
+     [
+      "White",
+      "4.41",
+      "620",
+      "841"
+     ]
+    ]
+   }
+  },
+  "health-disparities-s2": {
+   "kind": "text",
+   "title": "Line 12",
+   "text": "Read about a bus line in an invented city. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "Line 12 runs from Hillcrest to Millgate in 25 minutes. At the Hillcrest end people live to 84 on average. At Millgate they live to 71.<br>At Millgate the bus passes a highway, two discount stores that sell no fresh fruit, a clinic open on two mornings a week, and houses with old lead pipes. The night bus was cut in 2019.<br>Renée, 38, cleans at Hillcrest from five. \"My mother was old at fifty. I have pressure like hers. My sister went to the hospital when she was giving birth, and she told them that something was wrong. They told her to calm down. So I don't go unless I must.\""
+  },
+  "health-disparities-s3": {
+   "kind": "quantitative",
+   "title": "Longer lives, more illness",
+   "text": "In an invented country 1,000 women and 1,000 men aged 45 to 64 were asked about their health.",
+   "invented": true,
+   "table": {
+    "caption": "Health of women and men (invented data for practice)",
+    "cols": [
+     "",
+     "Women",
+     "Men"
+    ],
+    "rows": [
+     [
+      "Life expectancy at birth (years)",
+      "83",
+      "78"
+     ],
+     [
+      "Have a long-lasting illness",
+      "460",
+      "390"
+     ],
+     [
+      "Saw a doctor in the past year",
+      "870",
+      "720"
+     ],
+     [
+      "Work in one of the five most dangerous jobs",
+      "20",
+      "110"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-health-disparities-1",
+   "unit": "health-medicine",
+   "topic": "health-disparities",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a difference in health a health disparity?",
+   "options": [
+    "It can be measured in years or in deaths",
+    "It is found in poor countries but not in rich ones",
+    "It follows disadvantage and could be avoided",
+    "It has been inherited"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That 80-year-olds are ill more often than 20-year-olds is a difference. That 50-year-olds in one street are as worn as 65-year-olds in another is a disparity.",
+    "options": [
+     "Many differences can be. Older people have more deaths, and this is no disparity.",
+     "Rich countries have large disparities too.",
+     "Right: so it is a matter of society as well as of bodies.",
+     "Differences that come from genes are not what the word is for."
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-disparities-2",
+   "unit": "health-medicine",
+   "topic": "health-disparities",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as high was the infant mortality rate for Black mothers as for White mothers?",
+   "stimulus": "health-disparities-s1",
+   "why": {
+    "correct": "$\\frac{10.98}{4.41} = 2.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10.98,
+      4.41
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        10.98,
+        4.41
+       ]
+      },
+      "why": "That is the difference for every 1,000 births. Divide to find how many times."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4.41,
+        10.98
+       ]
+      },
+      "why": "Turn the fraction around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-disparities-3",
+   "unit": "health-medicine",
+   "topic": "health-disparities",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Among 200,000 births, how many more infant deaths does the Black rate mean than the White rate?",
+   "stimulus": "health-disparities-s1",
+   "why": {
+    "correct": "$10.98 - 4.41 = 6.57$ more for every 1,000 births. $6.57 \\times 200 = 1314$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        10.98,
+        4.41
+       ]
+      },
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "deaths",
+    "tol": 5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10.98,
+        200
+       ]
+      },
+      "why": "That is the full number at the Black rate. Take off the number at the White rate."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        10.98,
+        4.41
+       ]
+      },
+      "why": "That is for every 1,000 births. There are 200 thousands."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-disparities-4",
+   "unit": "health-medicine",
+   "topic": "health-disparities",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which pattern in the table does not fit the rule \"lower income, higher death rate\"?",
+   "stimulus": "health-disparities-s1",
+   "options": [
+    "Black men have higher rates than White men",
+    "Men have higher rates than women in each group, whatever the income of the group is",
+    "American Indian and Alaska Native adults have the highest rates",
+    "Hispanic adults have lower rates than White adults"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the immigrant or Hispanic paradox. People who migrate tend to be healthy when they leave, fewer of them smoke, and families may support each other. The advantage shrinks the longer people live in the country, and in their children.",
+    "options": [
+     "This fits the rule.",
+     "This is about gender and not about the income of groups.",
+     "Average incomes are low in this group, so it fits.",
+     "Right: their average income is lower."
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-disparities-5",
+   "unit": "health-medicine",
+   "topic": "health-disparities",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A reader says, \"The infant rates differ since the groups differ in their genes.\" Which finding speaks most clearly against this?",
+   "stimulus": "health-disparities-s1",
+   "options": [
+    "Infant mortality has fallen for each group over the last hundred years, in the north and in the south",
+    "Race is written on the birth certificate",
+    "Babies of Black immigrants from Africa do better than those of US-born Black mothers",
+    "Some White babies die as well"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Studies since the 1990s have found this. Race works on health through how people are treated and where they live. The chapter on race called it a social category with real effects.",
+    "options": [
+     "It speaks for the power of living conditions in general, but not on the gap.",
+     "It tells how the data were made.",
+     "Right: ancestry is shared, and life in the country is not.",
+     "No one doubts this. The question is about the gap."
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-disparities-6",
+   "unit": "health-medicine",
+   "topic": "health-disparities",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many years of life expectancy are lost, on average, for each minute of the ride from Hillcrest to Millgate?",
+   "stimulus": "health-disparities-s2",
+   "why": {
+    "correct": "$\\frac{84 - 71}{25} = \\frac{13}{25} = 0.52$ years for each minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        84,
+        71
+       ]
+      },
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "years per minute",
+    "tol": 0.01,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        84,
+        71
+       ]
+      },
+      "why": "That is the gap over the whole ride. Divide by the 25 minutes."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        25,
+        13
+       ]
+      },
+      "why": "That says how many minutes go with one year."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-disparities-7",
+   "unit": "health-medicine",
+   "topic": "health-disparities",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Pipes, highway, shops, clinic, night bus: what are these, taken together?",
+   "stimulus": "health-disparities-s2",
+   "options": [
+    "Social determinants of health",
+    "Lifestyle choices",
+    "Parts of the biomedical model",
+    "Signs of the immigrant health paradox"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One of them, the lack of shops with fresh food, is often called a food desert. Studies show that a new shop alone changes diets little. Money, time and habit count too.",
+    "options": [
+     "Right: they are conditions of life that shape health.",
+     "Renée did not choose the pipes or the timetable.",
+     "That model looks for a fault within the body.",
+     "The text says nothing on migration, and there is no advantage here."
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-disparities-8",
+   "unit": "health-medicine",
+   "topic": "health-disparities",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"My mother was old at fifty.\" Which idea does Renée put into her own words?",
+   "stimulus": "health-disparities-s2",
+   "options": [
+    "The gender paradox",
+    "The sick role",
+    "Iatrogenesis",
+    "The weathering hypothesis"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Geronimus proposed it in 1992. She had found that for Black women, unlike White women, births in the late twenties were riskier than births in the late teens. Their health had begun to wear earlier.",
+    "options": [
+     "This is that women live longer and report more illness.",
+     "Nobody is excused from work here.",
+     "Her mother was worn by life and not by treatment.",
+     "Right: long strain ages the body before its time."
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-disparities-9",
+   "unit": "health-medicine",
+   "topic": "health-disparities",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Renée stays away from the hospital. Which reading takes her words seriously?",
+   "stimulus": "health-disparities-s2",
+   "options": [
+    "She lacks knowledge and needs a leaflet",
+    "She is afraid of doctors by nature",
+    "Her mistrust rests on what happened to her sister",
+    "She does not care about her health, or she would take the bus and go there"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Mistrust has a history too. From 1932 to 1972 a US health agency watched syphilis run its course in Black men in Tuskegee, Alabama, without telling or treating them. Trust grows where clinics listen and change.",
+    "options": [
+     "She knows that she has high blood pressure. Knowledge is not what is missing.",
+     "She gives a reason, and it is not in her nature.",
+     "Right: people learn from how their own are treated.",
+     "Going costs time and pay, and in her eyes it brings little."
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-disparities-10",
+   "unit": "health-medicine",
+   "topic": "health-disparities",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the first two rows show?",
+   "stimulus": "health-disparities-s3",
+   "options": [
+    "That women's answers in surveys are false",
+    "The gender paradox in health",
+    "That men are healthier than women",
+    "The social gradient"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Women more often have conditions that hurt and last, such as arthritis. Men more often have those that kill, such as heart attacks at a young age and accidents.",
+    "options": [
+     "More visits and more reports can go with real illness.",
+     "Right: women live longer and report more illness.",
+     "They report less illness and die earlier.",
+     "The table has no steps of income or rank."
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-disparities-11",
+   "unit": "health-medicine",
+   "topic": "health-disparities",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which explanation of the first row is a sociological one?",
+   "stimulus": "health-disparities-s3",
+   "options": [
+    "Men are led toward risk and away from asking for help",
+    "Hormones protect a woman's heart until about fifty",
+    "Women have two X chromosomes, which gives them a spare copy of many genes",
+    "Women are born with stronger wills"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both kinds are needed. The gap between women and men differs from country to country and has changed over time, as women's and men's smoking and jobs have changed. Biology alone would not do that.",
+    "options": [
+     "Right: ideas of manhood shape work, driving and doctor's visits.",
+     "This may be so. It is a biological explanation.",
+     "This is a biological explanation, too.",
+     "There is no evidence for it, and it is not about society."
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-disparities-12",
+   "unit": "health-medicine",
+   "topic": "health-disparities",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as likely were men to work in one of the most dangerous jobs?",
+   "stimulus": "health-disparities-s3",
+   "why": {
+    "correct": "$\\frac{110}{1000} \\div \\frac{20}{1000} = 11\\% \\div 2\\% = 5.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        110,
+        1000
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        20,
+        1000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        110,
+        20
+       ]
+      },
+      "why": "That is the difference in people. Divide to find how many times."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20,
+        110
+       ]
+      },
+      "why": "Turn the fraction around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-disparities-13",
+   "unit": "health-medicine",
+   "topic": "health-disparities",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which measures act on social determinants of health? Select all that apply.",
+   "options": [
+    "Replacing lead pipes in a whole district",
+    "Raising the wage of the lowest-paid workers",
+    "A new operation for heart valves",
+    "A poster that says \"Love your heart\""
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Public health workers speak of going upstream: rather than pull people out of the river one by one, see who or what is pushing them in.",
+    "options": [
+     "Right: it changes a condition in which people live.",
+     "Right: income shapes housing, food and stress.",
+     "Not right: it helps patients once they are ill. It does not change how they live.",
+     "Not right: it speaks to the will and leaves conditions as they are."
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-disparities-14",
+   "unit": "health-medicine",
+   "topic": "health-disparities",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Black mothers with a college degree in the United States have had higher infant mortality than White mothers with a high school diploma, in study after study. What does this tell a researcher?",
+   "options": [
+    "Schooling has no effect on the health of babies",
+    "Class does not explain the whole gap",
+    "Income is the main cause",
+    "The records of births are full of errors, since this can't be true"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Chronic stress, treatment in clinics and neighborhoods are the main suspects. In the terms of this course: race and class work together, and neither can be boiled down to the other.",
+    "options": [
+     "Within each group rates fall as schooling rises.",
+     "Right: something linked to race remains when schooling is high.",
+     "If it were, the gap would close at the top.",
+     "The finding comes back in many years and data sets."
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-disparities-15",
+   "unit": "health-medicine",
+   "topic": "health-disparities",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences about three findings.",
+   "why": {
+    "correct": "Two of the three names are pictures, and pictures can mislead. Ask what was measured."
+   },
+   "specific": {
+    "frame": "A district with no shop that sells fresh food is called a food ___. That newcomers from poorer countries are often healthier than the native-born is the immigrant health ___. That hardship ages the body early is the ___ hypothesis.",
+    "slots": {
+     "a": {
+      "label": "The district",
+      "options": [
+       "desert",
+       "gradient"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A gradient is a pattern of steps."
+      }
+     },
+     "b": {
+      "label": "The newcomers",
+      "options": [
+       "paradox",
+       "disparity"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A disparity is a gap due to disadvantage. Here those with less do better."
+      }
+     },
+     "c": {
+      "label": "Hardship",
+      "options": [
+       "weathering",
+       "contact"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The contact hypothesis is about prejudice between groups."
+      }
+     }
+    },
+    "model": "A district with no shop that sells fresh food is called a food desert. That newcomers from poorer countries are often healthier than the native-born is the immigrant health paradox. That hardship ages the body early is the weathering hypothesis."
+   }
+  },
+  {
+   "id": "sgy-health-disparities-16",
+   "unit": "health-medicine",
+   "topic": "health-disparities",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Hillcrest and Millgate get equal sums for health. One speaker says, \"Equal money is fair.\" Another says, \"Millgate needs more.\" What are the two arguing about?",
+   "options": [
+    "Whether people in Millgate live shorter lives",
+    "Whether the sums were in fact equal",
+    "Whether health can be measured in a way that is good enough for a budget",
+    "Whether fair means equal shares or shares by need"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Public health writers call the second idea equity. Research can show what each way of spending does. It can't choose between two ideas of fairness.",
+    "options": [
+     "Both can accept this figure and still disagree.",
+     "Neither speaker doubts it.",
+     "Neither has raised this.",
+     "Right: each has a different idea of fairness."
+    ]
+   }
+  },
+  {
+   "id": "sgy-health-disparities-17",
+   "unit": "health-medicine",
+   "topic": "health-disparities",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented county 48 of 1,600 babies in the east and 30 of 2,000 in the west are born far too early. By how many percentage points is the share higher in the east?",
+   "why": {
+    "correct": "East: $\\frac{48}{1600} = 3\\%$. West: $\\frac{30}{2000} = 1.5\\%$. Gap: 1.5 points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        48,
+        1600
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        30,
+        2000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        48,
+        30
+       ]
+      },
+      "why": "That is the difference in babies. Turn both into percents first."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pct",
+         "args": [
+          48,
+          1600
+         ]
+        },
+        {
+         "fn": "pct",
+         "args": [
+          30,
+          2000
+         ]
+        }
+       ]
+      },
+      "why": "That is how many times as high the share is. The question asks for points."
+     }
+    ]
+   }
+  }
+ ]
+}
