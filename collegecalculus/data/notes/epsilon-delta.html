@@ -1,0 +1,59 @@
+<p>"As close as you like" has served you well, but it is a phrase and not a definition. How close is close? For two hundred years people used limits without a clear answer. In the 1800s mathematicians, above all Karl Weierstrass, found one. It looks forbidding at first, so start with a pump.</p>
+
+<h2>A promise with numbers</h2>
+<p>A lab pump gives the flow $F(r) = 4r + 1$ mL per hour when the dial is at $r$. You need 21, so you set the dial to 5. No dial is perfect. If the flow may be off by 0.2, how far off may the dial be?</p>
+<p>$$|F(r) - 21| = |4r + 1 - 21| = |4r - 20| = 4\,|r - 5|$$</p>
+<p>The error in the flow is 4 times the error of the dial. So the dial has to be within 0.05 of 5. If the allowed error is 0.02, the answer is 0.005. For any allowed error, divide by 4. Since you can meet <i>every</i> demand, the limit of $F(r)$ as $r \to 5$ is 21.</p>
+
+<h2>The definition</h2>
+<p>Two Greek letters are used by tradition: $\varepsilon$ (<b>epsilon</b>) for the allowed error in the output, and $\delta$ (<b>delta</b>) for the allowed distance of the input. The <b>epsilon-delta definition</b> says that $\lim_{x \to a} f(x) = L$ means:</p>
+<p>For every $\varepsilon \gt 0$ there is a $\delta \gt 0$ such that</p>
+<p>$$\text{if } 0 \lt |x - a| \lt \delta, \text{ then } |f(x) - L| \lt \varepsilon$$</p>
+<table class="compare">
+<thead><tr><th>Piece</th><th>In plain words</th></tr></thead>
+<tbody>
+<tr><th>for every $\varepsilon \gt 0$</th><td>whatever error you allow, however small</td></tr>
+<tr><th>there is a $\delta \gt 0$</th><td>I can name a distance around $a$</td></tr>
+<tr><th>$0 \lt |x - a| \lt \delta$</th><td>$x$ is that close to $a$, but not equal to it</td></tr>
+<tr><th>$|f(x) - L| \lt \varepsilon$</th><td>the output is within the allowed error of $L$</td></tr>
+</tbody>
+</table>
+<figure id="fig-rounds" data-fig="epsilon-delta-two-windows"><figcaption>Green: the outputs you allow. Orange: the inputs I offer. The graph over the orange strip has to stay inside the green one.</figcaption></figure>
+
+<h2>Finding delta from a graph</h2>
+<div class="worked">
+<p><b>Worked problem: two sides, two distances.</b> For $\lim_{x \to 4} \sqrt{x} = 2$ and $\varepsilon = 0.5$, find the largest $\delta$.</p>
+<p><b>1. The strip:</b> $1.5 \lt \sqrt{x} \lt 2.5$.</p>
+<p><b>2. Turn it into inputs:</b> square to get $2.25 \lt x \lt 6.25$.</p>
+<p><b>3. Distances from 4:</b> 1.75 on the left and 2.25 on the right.</p>
+<p><b>4. Take the smaller one:</b> $\delta = 1.75$. With 2.25 the left side would break the promise.</p>
+</div>
+<figure id="fig-window" data-fig="epsilon-delta-window"><figcaption>The strip of inputs is centered at 4. The curve could go on to 6.25, but the left side stops you at 1.75.</figcaption></figure>
+
+<h2>Writing a proof for a line</h2>
+<p>Work backward on scratch paper to find $\delta$. Then write the proof forward.</p>
+<div class="worked">
+<p><b>Worked problem.</b> Prove that $\lim_{x \to 3} (5x - 8) = 7$.</p>
+<p><b>Scratch work:</b> $|(5x - 8) - 7| = |5x - 15| = 5|x - 3|$. To get this below $\varepsilon$, we need $|x - 3| \lt \frac{\varepsilon}{5}$.</p>
+<p><b>Proof:</b> Let $\varepsilon \gt 0$. Choose $\delta = \frac{\varepsilon}{5}$. If $0 \lt |x - 3| \lt \delta$, then $|(5x - 8) - 7| = 5|x - 3| \lt 5 \cdot \frac{\varepsilon}{5} = \varepsilon$. So the limit is 7.</p>
+</div>
+
+<h2>One step harder: a square</h2>
+<p>For $\lim_{x \to 3} x^2 = 9$ the scratch work gives $|x^2 - 9| = |x + 3|\,|x - 3|$. The factor $|x + 3|$ is not constant. The trick is to decide at once that $\delta$ will be at most 1. Then $x$ is between 2 and 4, so $|x + 3| \lt 7$, and</p>
+<p>$$|x^2 - 9| \lt 7\,|x - 3|$$</p>
+<p>That is below $\varepsilon$ when $|x - 3| \lt \frac{\varepsilon}{7}$. We need both conditions, so choose the smaller number: $\delta = \min\left(1, \frac{\varepsilon}{7}\right)$.</p>
+
+<h2>The same game with infinity</h2>
+<ul>
+<li>$\lim_{x \to a} f(x) = \infty$: for every number $M$ there is a $\delta \gt 0$ such that $0 \lt |x - a| \lt \delta$ gives $f(x) \gt M$.</li>
+<li>$\lim_{x \to \infty} f(x) = L$: for every $\varepsilon \gt 0$ there is a number $N$ such that $x \gt N$ gives $|f(x) - L| \lt \varepsilon$.</li>
+</ul>
+<p>Courses differ in how much of this they test. Many ask for a $\delta$ from a graph and a proof for a line. Some ask for the square as well.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Choosing $\delta$ first.</b> The error comes first, and $\delta$ may depend on it.</li>
+<li><b>A $\delta$ that contains $x$.</b> It may depend on $\varepsilon$ and $a$, but not on $x$.</li>
+<li><b>Taking the larger distance.</b> The smaller one keeps the promise on both sides.</li>
+<li><b>Stopping at an example.</b> One pair of numbers is not a proof.</li>
+</ul>

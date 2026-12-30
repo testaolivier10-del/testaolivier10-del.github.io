@@ -1,0 +1,621 @@
+{
+ "stimuli": {
+  "epsilon-delta-s1": {
+   "kind": "visual",
+   "title": "A strip around a root",
+   "text": "For $f(x) = \\sqrt{x}$, $a = 4$ and $L = 2$, take $\\varepsilon = 0.5$. The outputs have to stay between 1.5 and 2.5.",
+   "invented": true,
+   "figure": "epsilon-delta-window"
+  },
+  "epsilon-delta-s2": {
+   "kind": "quantitative",
+   "title": "A pump with a dial",
+   "text": "A lab pump gives the flow $F(r) = 4r + 1$ in mL per hour at the dial setting $r$. You need a flow of 21, so you set the dial to 5.",
+   "invented": true,
+   "table": {
+    "caption": "Dial and flow (invented data for practice)",
+    "cols": [
+     "$r$",
+     "4.9",
+     "4.95",
+     "5",
+     "5.05",
+     "5.1"
+    ],
+    "rows": [
+     [
+      "$F$ (mL per hour)",
+      "20.6",
+      "20.8",
+      "21",
+      "21.2",
+      "21.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-epsilon-delta-1",
+   "unit": "limits",
+   "topic": "epsilon-delta",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In the precise definition of $\\lim_{x \\to a} f(x) = L$, what is chosen first?",
+   "options": [
+    "$\\delta$, and then an $\\varepsilon$ that fits it",
+    "$\\varepsilon$, and then a $\\delta$ that works for it",
+    "$x$, and then both distances",
+    "Both at once, as equal numbers"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"For every ε there is a δ\": the challenge comes first and the answer second.",
+    "options": [
+     "That is the wrong order: any function with bounded outputs would pass.",
+     "Right: someone names the allowed error, and you answer with a distance for $x$.",
+     "$x$ comes last. It may be any input within $\\delta$ of $a$.",
+     "They are often different. For a steep function $\\delta$ has to be smaller."
+    ]
+   }
+  },
+  {
+   "id": "ccl-epsilon-delta-2",
+   "unit": "limits",
+   "topic": "epsilon-delta",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "At which $x$ does the curve leave the green strip on the right?",
+   "stimulus": "epsilon-delta-s1",
+   "why": {
+    "correct": "$\\sqrt{x} = 2.5$ gives $x = 6.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      2.5,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4.5,
+      "why": "The output is allowed to be 0.5 away, not the input. Solve $\\sqrt{x} = 2.5$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-epsilon-delta-3",
+   "unit": "limits",
+   "topic": "epsilon-delta",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the largest $\\delta$ that works?",
+   "stimulus": "epsilon-delta-s1",
+   "why": {
+    "correct": "The strip allows $2.25 < x < 6.25$. From 4 that is 1.75 to the left and 2.25 to the right. $\\delta$ has to work on both sides, so take the smaller one, 1.75."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4,
+      {
+       "fn": "pow",
+       "args": [
+        1.5,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 2.25,
+      "why": "That is too far on the left: $\\sqrt{4 - 2.25} \\approx 1.32$, which is below 1.5."
+     },
+     {
+      "value": 4,
+      "why": "That is the length of the whole interval. $\\delta$ is a distance from 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-epsilon-delta-4",
+   "unit": "limits",
+   "topic": "epsilon-delta",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Would $\\delta = 1$ work as well?",
+   "stimulus": "epsilon-delta-s1",
+   "options": [
+    "Yes, any smaller positive number works",
+    "No, $\\delta$ has to be the largest possible",
+    "No, $\\delta$ has to equal $\\varepsilon$",
+    "Yes, but it needs a new $\\varepsilon$ to go with it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In a proof you may choose a $\\delta$ that is easy to work with, even if it is smaller than needed.",
+    "options": [
+     "Right: if all $x$ within 1.75 of 4 are fine, so are all $x$ within 1 of 4.",
+     "The definition asks for some $\\delta$, not for the best one.",
+     "The two are different kinds of distance, one for inputs and one for outputs.",
+     "The same $\\varepsilon$ is fine."
+    ]
+   }
+  },
+  {
+   "id": "ccl-epsilon-delta-5",
+   "unit": "limits",
+   "topic": "epsilon-delta",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The flow may be off by at most 0.2 mL per hour. How far may the dial be off?",
+   "stimulus": "epsilon-delta-s2",
+   "why": {
+    "correct": "$|F(r) - 21| = |4r - 20| = 4|r - 5|$. For this to be at most 0.2 you need $|r - 5| \\le 0.05$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.2,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.0005,
+    "mistakes": [
+     {
+      "value": 0.2,
+      "why": "An error of 0.2 on the dial changes the flow by 0.8."
+     },
+     {
+      "value": 0.8,
+      "why": "Divide the allowed error by 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-epsilon-delta-6",
+   "unit": "limits",
+   "topic": "epsilon-delta",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The flow has to be within $t$ of 21. How close to 5 does the dial have to be, in terms of $t$ ?",
+   "stimulus": "epsilon-delta-s2",
+   "why": {
+    "correct": "$4|r - 5| < t$ means $|r - 5| < \\frac{t}{4}$. One formula answers every challenge."
+   },
+   "expr": {
+    "answer": "t/4",
+    "lhs": "\\delta =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0.1,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "4t",
+      "why": "The flow moves 4 times as far as the dial, so the dial needs the smaller distance."
+     },
+     {
+      "expr": "t",
+      "why": "The slope is 4, so the two distances differ."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-epsilon-delta-7",
+   "unit": "limits",
+   "topic": "epsilon-delta",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Another pump has $F(r) = 40r - 179$, which also gives 21 at $r = 5$. How does its $\\delta$ compare for the same allowed error?",
+   "stimulus": "epsilon-delta-s2",
+   "options": [
+    "It is the same, since both reach 21 at 5",
+    "It is 10 times as large",
+    "It is 36 smaller",
+    "It is 10 times as small"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The steeper the graph at $a$, the smaller the $\\delta$.",
+    "options": [
+     "The slope decides how an error on the dial spreads.",
+     "A steeper line needs more care, not less.",
+     "The two distances are linked by a factor, not by a difference.",
+     "Right: $\\delta = \\frac{\\varepsilon}{40}$ instead of $\\frac{\\varepsilon}{4}$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-epsilon-delta-8",
+   "unit": "limits",
+   "topic": "epsilon-delta",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does one good $\\delta$ for the error 0.2 <b>not</b> prove that $\\lim_{r \\to 5} F(r) = 21$ ?",
+   "stimulus": "epsilon-delta-s2",
+   "options": [
+    "Because the flow is measured and not exact",
+    "Because $\\delta$ has to be smaller than 0.2",
+    "Because the definition asks for every $\\varepsilon > 0$",
+    "Because the pump also has to work at $r = 5$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One round of the game proves nothing. A rule that wins each round does.",
+    "options": [
+     "Here $F$ is given by a formula.",
+     "No such rule exists, and 0.05 is smaller anyway.",
+     "Right: you need an answer for 0.02, for 0.0001 and for any other error. A formula for $\\delta$ gives them all.",
+     "The value at $a$ is left out of the definition."
+    ]
+   }
+  },
+  {
+   "id": "ccl-epsilon-delta-9",
+   "unit": "limits",
+   "topic": "epsilon-delta",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the proof that $\\lim_{x \\to 2} (7 - 3x) = 1$.",
+   "why": {
+    "correct": "Work backward to find $\\delta$, and then write the proof forward."
+   },
+   "specific": {
+    "frame": "Let $\\varepsilon > 0$. Choose $\\delta =$ ___ . If $0 < |x - 2| < \\delta$, then $|(7 - 3x) - 1| =$ ___ $<$ ___ .",
+    "slots": {
+     "a": {
+      "label": "Choice of delta",
+      "options": [
+       "$\\frac{\\varepsilon}{3}$",
+       "$3\\varepsilon$",
+       "$\\varepsilon - 3$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The output moves 3 times as far as the input, so divide by 3.",
+       "2": "This is negative for small $\\varepsilon$. Distances are linked by a factor."
+      }
+     },
+     "b": {
+      "label": "Rewritten distance",
+      "options": [
+       "$3|x - 2|$",
+       "$-3|x - 2|$",
+       "$|x - 2|$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A distance is not negative: $|-3(x - 2)| = 3|x - 2|$.",
+       "2": "$6 - 3x = -3(x - 2)$. The factor 3 stays."
+      }
+     },
+     "c": {
+      "label": "Bound",
+      "options": [
+       "$3 \\cdot \\frac{\\varepsilon}{3} = \\varepsilon$",
+       "$3 \\cdot 3\\varepsilon = 9\\varepsilon$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The aim is a distance smaller than $\\varepsilon$."
+      }
+     }
+    },
+    "model": "Let $\\varepsilon > 0$. Choose $\\delta = \\frac{\\varepsilon}{3}$. If $0 < |x - 2| < \\delta$, then $|(7 - 3x) - 1| = 3|x - 2| < 3 \\cdot \\frac{\\varepsilon}{3} = \\varepsilon$."
+   }
+  },
+  {
+   "id": "ccl-epsilon-delta-10",
+   "unit": "limits",
+   "topic": "epsilon-delta",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For $\\lim_{x \\to 3} x^2 = 9$ a proof uses $\\delta = \\min\\left(1, \\frac{\\varepsilon}{7}\\right)$, the smaller of the two numbers. What is $\\delta$ for $\\varepsilon = 0.35$ ?",
+   "why": {
+    "correct": "$\\frac{0.35}{7} = 0.05$, which is less than 1. So $\\delta = 0.05$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "min",
+     "args": [
+      1,
+      {
+       "fn": "div",
+       "args": [
+        0.35,
+        7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.0005,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Take the smaller of the two numbers."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.35,
+        7
+       ]
+      },
+      "why": "Divide $\\varepsilon$ by 7."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-epsilon-delta-11",
+   "unit": "limits",
+   "topic": "epsilon-delta",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In that proof, where does the 7 come from?",
+   "options": [
+    "For $x$ within 1 of 3, $|x + 3|$ is less than 7",
+    "It is $9 - 2$, the limit minus the exponent",
+    "It is the largest $\\varepsilon$ for which the proof works",
+    "For $x$ near 3, $x^2$ is less than 7"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "$|x + 3|$ is not constant. First keep $x$ in a small interval, and then replace the factor by its largest size there.",
+    "options": [
+     "Right: $x$ is between 2 and 4, so $x + 3$ is between 5 and 7. Then $|x^2 - 9| = |x + 3||x - 3| < 7|x - 3|$.",
+     "The numbers have no such link.",
+     "The proof works for each $\\varepsilon > 0$.",
+     "Near 3, $x^2$ is near 9."
+    ]
+   }
+  },
+  {
+   "id": "ccl-epsilon-delta-12",
+   "unit": "limits",
+   "topic": "epsilon-delta",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$\\lim_{x \\to 0} \\frac{1}{x^2} = \\infty$ means: for every $M > 0$ there is a $\\delta > 0$ such that $0 < |x| < \\delta$ gives $\\frac{1}{x^2} > M$. Find the largest $\\delta$ for $M = 2500$.",
+   "why": {
+    "correct": "$\\frac{1}{x^2} > 2500$ means $x^2 < \\frac{1}{2500}$, so $|x| < \\frac{1}{50} = 0.02$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sqrt",
+       "args": [
+        2500
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.0002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2500
+       ]
+      },
+      "why": "That is $x^2$. Take the root."
+     },
+     {
+      "value": 50,
+      "why": "Turn it over: $|x|$ has to be small."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-epsilon-delta-13",
+   "unit": "limits",
+   "topic": "epsilon-delta",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For a limit at infinity you name a number $N$ and look at $x > N$. For $\\lim_{x \\to \\infty} \\frac{3}{x} = 0$ and $\\varepsilon = 0.01$, what is the smallest $N$ that works?",
+   "why": {
+    "correct": "$\\frac{3}{x} < 0.01$ means $x > \\frac{3}{0.01} = 300$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      0.01
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 0.03,
+      "why": "$x$ has to be large. Divide 3 by 0.01."
+     },
+     {
+      "value": 100,
+      "why": "The 3 on top makes $N$ three times as large."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-epsilon-delta-14",
+   "unit": "limits",
+   "topic": "epsilon-delta",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about $0 < |x - a| < \\delta$ are right? Select all that apply.",
+   "options": [
+    "It leaves out $x = a$",
+    "It means $a < x < a + \\delta$",
+    "It says that $x$ is within $\\delta$ of $a$, on either side",
+    "It says that $f(x)$ is within $\\delta$ of $L$"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Read $|x - a|$ as \"the distance from $x$ to $a$\".",
+    "options": [
+     "Right: $|x - a| > 0$ says that $x$ is not equal to $a$.",
+     "Not right: that is the right side alone. $x$ may be on either side.",
+     "Right: the absolute value is the distance from $x$ to $a$.",
+     "Not right: that is the job of $|f(x) - L| < \\varepsilon$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-epsilon-delta-15",
+   "unit": "limits",
+   "topic": "epsilon-delta",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find a $\\delta$ in terms of the allowed error $t$ that proves $\\lim_{x \\to 6} \\left(\\frac{x}{2} - 5\\right) = -2$. Give the largest one that works.",
+   "why": {
+    "correct": "$\\left|\\frac{x}{2} - 5 + 2\\right| = \\left|\\frac{x - 6}{2}\\right| = \\frac{1}{2}|x - 6|$. This is less than $t$ when $|x - 6| < 2t$."
+   },
+   "expr": {
+    "answer": "2t",
+    "lhs": "\\delta =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0.1,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "t/2",
+      "why": "The outputs move half as far as the inputs, so the inputs may be twice as far away."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-epsilon-delta-16",
+   "unit": "limits",
+   "topic": "epsilon-delta",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For $\\lim_{x \\to 2} \\frac{1}{x} = 0.5$ and $\\varepsilon = 0.1$, find the largest $\\delta$. Type a fraction or three decimals.",
+   "why": {
+    "correct": "$0.4 < \\frac{1}{x} < 0.6$ means $\\frac{5}{3} < x < \\frac{5}{2}$. The distances from 2 are $\\frac{1}{3}$ and $\\frac{1}{2}$. The smaller one is $\\frac{1}{3}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2,
+      {
+       "fn": "div",
+       "args": [
+        5,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That works on the right side. On the left, $x = 1.5$ gives 0.667, which is too far from 0.5."
+     },
+     {
+      "value": 0.1,
+      "why": "That $\\delta$ works, but a larger one does too. Solve $\\frac{1}{x} = 0.6$ and $\\frac{1}{x} = 0.4$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-epsilon-delta-17",
+   "unit": "limits",
+   "topic": "epsilon-delta",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Let $f(x) = 1$ for $x < 0$ and $f(x) = 3$ for $x > 0$. Someone claims that $\\lim_{x \\to 0} f(x) = 2$. Which $\\varepsilon$ shows that this is false?",
+   "options": [
+    "$\\varepsilon = 5$",
+    "$\\varepsilon = 0.5$",
+    "$\\varepsilon = 1.5$",
+    "$\\varepsilon = 2$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One $\\varepsilon$ without a $\\delta$ is enough to refute a limit. The same idea defeats every other number, so there is no limit.",
+    "options": [
+     "Each output is 1 away from 2, so any $\\delta$ wins this round.",
+     "Right: near 0 each output is 1 away from 2, which is more than 0.5, for any $\\delta$.",
+     "1 is less than 1.5, so any $\\delta$ wins this round.",
+     "1 is less than 2, so any $\\delta$ wins this round."
+    ]
+   }
+  }
+ ]
+}

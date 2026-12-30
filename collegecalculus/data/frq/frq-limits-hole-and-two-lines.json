@@ -1,0 +1,128 @@
+{
+ "id": "frq-limits-hole-and-two-lines",
+ "type": "problem",
+ "points": 9,
+ "title": "A hole and two lines",
+ "units": [
+  "limits"
+ ],
+ "topics": [
+  "algebraic-limits",
+  "infinite-limits",
+  "limits-at-infinity"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "5"
+ ],
+ "stimulus": "<p>Let $r(x) = \\frac{x^2 - x - 6}{x^2 - 4x + 3}$.</p>",
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find $\\lim_{x \\to 3} r(x)$, and say what the graph looks like at $x = 3$.",
+   "rubric": [
+    {
+     "point": "Factors and cancels: $\\frac{(x - 3)(x + 2)}{(x - 3)(x - 1)}$ becomes $\\frac{x + 2}{x - 1}$ for $x \\ne 3$.",
+     "accept": [
+      "an equal simplification"
+     ]
+    },
+    {
+     "point": "The limit is $\\frac{5}{2}$, so the graph has a hole at $\\left(3, \\frac{5}{2}\\right)$.",
+     "accept": [
+      "2.5 with a hole or missing point"
+     ]
+    }
+   ],
+   "sample": "Substituting gives $\\frac{0}{0}$. Factoring gives $\\frac{(x - 3)(x + 2)}{(x - 3)(x - 1)} = \\frac{x + 2}{x - 1}$ for $x \\ne 3$. The limit is $\\frac{5}{2}$. Since $r(3)$ does not exist, the graph has a hole at $\\left(3, \\frac{5}{2}\\right)$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       5,
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "value": 2,
+       "why": "Dividing the constants, $\\frac{-6}{3}$, gives $r(0) = -2$. Factor and cancel, then use $x = 3$."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the one-sided limits of $r$ at $x = 1$. Justify each sign.",
+   "rubric": [
+    {
+     "point": "States that the top goes to 3 and the bottom to 0.",
+     "accept": [
+      "top positive, bottom near 0"
+     ]
+    },
+    {
+     "point": "From the right: $\\infty$, because $x - 1$ is positive.",
+     "accept": [
+      "correct sign with a reason"
+     ]
+    },
+    {
+     "point": "From the left: $-\\infty$, because $x - 1$ is negative.",
+     "accept": [
+      "correct sign with a reason"
+     ]
+    }
+   ],
+   "sample": "Near 1 use $\\frac{x + 2}{x - 1}$. The top goes to 3. Right of 1 the bottom is small and positive, so $\\lim_{x \\to 1^+} r(x) = \\infty$. Left of 1 it is small and negative, so $\\lim_{x \\to 1^-} r(x) = -\\infty$. The line $x = 1$ is a vertical asymptote."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find the limits of $r$ as $x \\to \\infty$ and as $x \\to -\\infty$, and name the horizontal asymptote.",
+   "rubric": [
+    {
+     "point": "Divides by $x^2$, or compares the leading terms.",
+     "accept": [
+      "uses $\\frac{x + 2}{x - 1}$ and divides by $x$"
+     ]
+    },
+    {
+     "point": "Both limits are 1, so the asymptote is $y = 1$.",
+     "accept": [
+      "$y = 1$"
+     ]
+    }
+   ],
+   "sample": "Dividing by $x^2$ gives $\\frac{1 - 1/x - 6/x^2}{1 - 4/x + 3/x^2}$, which goes to 1 at both ends. The horizontal asymptote is $y = 1$."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Does the graph of $r$ cross its horizontal asymptote? Explain.",
+   "rubric": [
+    {
+     "point": "Sets $\\frac{x + 2}{x - 1} = 1$.",
+     "accept": [
+      "any correct equation for a crossing"
+     ]
+    },
+    {
+     "point": "$x + 2 = x - 1$ has no solution, so it does not cross.",
+     "accept": [
+      "$2 = -1$ is false, with the conclusion"
+     ]
+    }
+   ],
+   "sample": "A crossing would need $\\frac{x + 2}{x - 1} = 1$, so $x + 2 = x - 1$, or $2 = -1$. That is false for each $x$, so the graph does not cross the line $y = 1$."
+  }
+ ]
+}
