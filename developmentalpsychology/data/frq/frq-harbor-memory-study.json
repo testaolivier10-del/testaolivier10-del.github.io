@@ -1,0 +1,177 @@
+{
+ "id": "frq-harbor-memory-study",
+ "type": "problem",
+ "points": 10,
+ "title": "A harbor town tests its memory",
+ "units": [
+  "studying-development"
+ ],
+ "topics": [
+  "development-designs",
+  "correlation-experiments-dev",
+  "development-ethics",
+  "contexts-culture"
+ ],
+ "practices": [
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Story recall in a harbor town",
+  "invented": true,
+  "text": "In 2004 researchers in a harbor town asked adults to listen to a story and retell it. The score is the number of details recalled, out of 40. In 2024 they tested the people born in 1964 and 1944 again. Of the 100 people born in 1944, 55 came back in 2024. Those 55 had averaged 27 details in 2004.",
+  "table": {
+   "caption": "Mean details recalled (invented data for practice)",
+   "cols": [
+    "Born",
+    "Tested in 2004",
+    "Tested in 2024"
+   ],
+   "rows": [
+    [
+     "1964",
+     "32 (age 40)",
+     "31 (age 60)"
+    ],
+    [
+     "1944",
+     "24 (age 60)",
+     "23 (age 80)"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Using the 2004 tests alone, find the difference between ages 40 and 60. Then follow the people born in 1964 and find their change from 40 to 60.",
+   "rubric": [
+    {
+     "point": "2004 tests: the people of 60 recall 8 fewer details than the people of 40.",
+     "accept": [
+      "32 − 24 = 8",
+      "8 lower"
+     ]
+    },
+    {
+     "point": "People born in 1964: a fall of 1 detail.",
+     "accept": [
+      "31 − 32 = −1",
+      "almost no change"
+     ]
+    }
+   ],
+   "sample": "In 2004 the difference is 32 − 24 = 8 details. The people born in 1964 went from 32 to 31, a fall of 1."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Explain why the two answers in part (a) differ so much. Support your explanation with one more comparison from the table.",
+   "rubric": [
+    {
+     "point": "Names a cohort effect: in 2004 the two ages were also born 20 years apart, for example with different schooling.",
+     "accept": [
+      "age and birth year are mixed in the cross-sectional comparison"
+     ]
+    },
+    {
+     "point": "Compares the same age: at 60, people born in 1964 recall 31 and people born in 1944 recalled 24.",
+     "accept": [
+      "31 versus 24 at age 60",
+      "a difference of 7 at the same age"
+     ]
+    }
+   ],
+   "sample": "The 2004 comparison mixes age with cohort. At the same age of 60, people born in 1964 recalled 31 details and people born in 1944 recalled 24, so most of the 8 points go with birth year and not with age."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "A newspaper writes, \"People born in 1944 lost just 1 detail in 20 years.\" Find the real mean change of the 55 people who came back, and explain what misled the newspaper.",
+   "rubric": [
+    {
+     "point": "The 55 went from 27 to 23.",
+     "accept": [
+      "uses 27 as the starting value"
+     ]
+    },
+    {
+     "point": "That is a fall of 4 details.",
+     "accept": [
+      "−4",
+      "lost 4"
+     ]
+    },
+    {
+     "point": "Attrition was selective: those who did not return had recalled less in 2004, so the starting mean of 24 includes people who are missing in 2024.",
+     "accept": [
+      "weaker participants dropped out",
+      "the 24 is for all 100 people"
+     ]
+    }
+   ],
+   "sample": "The 55 who came back had averaged 27 in 2004 and 23 in 2024, a fall of 4. The newspaper compared them with the mean of all 100, which was 24. The people who left had scored lower, so the loss looked smaller than it was.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       23,
+       27
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": -1,
+       "why": "You started from 24, the mean of all 100 people. Start from the 27 of those who came back."
+      },
+      {
+       "value": 4,
+       "why": "The size is right. The scores fell, so give a minus sign."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "In the same data, people who sing in a choir recall more details (<i>r</i> = +0.40). The mayor wants to open choirs to protect memory. Give one other explanation, and describe a study that could test the mayor's idea.",
+   "rubric": [
+    {
+     "point": "Another explanation: good memory may lead people to join, or a third variable such as health or schooling affects both.",
+     "accept": [
+      "reverse direction",
+      "a named third variable that affects both"
+     ]
+    },
+    {
+     "point": "An experiment: assign volunteers at random to a choir or to another group activity, and compare the change in recall.",
+     "accept": [
+      "random assignment with a control group and recall measured before and after"
+     ]
+    }
+   ],
+   "sample": "Healthier people may both join choirs and recall more. To test the idea, let chance assign 100 volunteers to a choir or to a film club for a year, and compare how much story recall changes in the two groups."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "The team also wants to test children of 8 with the same story. Whose agreement is needed besides that of the review board?",
+   "rubric": [
+    {
+     "point": "A parent's permission and the child's own assent.",
+     "accept": [
+      "parent or guardian says yes and the child actively agrees"
+     ]
+    }
+   ],
+   "sample": "A parent or guardian must give permission, and the child must give assent, which means an active yes."
+  }
+ ]
+}
