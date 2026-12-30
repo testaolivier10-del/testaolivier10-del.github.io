@@ -1,0 +1,71 @@
+{
+ "topic": "replication-open-science",
+ "hook": "In 2015, 270 researchers published something unusual. They had taken 100 studies from good journals and simply done them again. Of the 97 that had been significant, 35 were significant the second time. Psychology has been changing ever since.",
+ "prereq": [
+  {
+   "q": "What is a false positive?",
+   "options": [
+    "Finding an effect that is not there",
+    "Missing an effect that is there",
+    "A result that people like"
+   ],
+   "correct": 0,
+   "why": "A single study can always be a false alarm. Repeating it is the best test.",
+   "review": "statistical-inference-psych"
+  },
+  {
+   "q": "Two things differ between the groups in an experiment: the treatment and the time of day. What is the time of day?",
+   "options": [
+    "A confounding variable",
+    "A placebo",
+    "A dependent variable"
+   ],
+   "correct": 0,
+   "why": "Confounds are the main threat to internal validity.",
+   "review": "confounds-bias"
+  }
+ ],
+ "figure": {
+  "figure": "replication-trackers",
+  "caption": "Consistent and correct are two different things."
+ },
+ "chain": [
+  {
+   "cause": "A measure gives the same result again and again",
+   "effect": "it is reliable, and it may also be valid"
+  },
+  {
+   "cause": "Many analyses are tried and one works",
+   "effect": "a false positive can look like a discovery"
+  },
+  {
+   "cause": "Journals prefer significant results",
+   "effect": "the published effects look too large"
+  },
+  {
+   "cause": "Plans are made public, and studies are repeated",
+   "effect": "false alarms are found, and solid findings stand out"
+  }
+ ],
+ "ideas": [
+  "<b>Reliable</b>: consistent. <b>Valid</b>: measures what it should. Reliable does not guarantee valid.",
+  "<b>Internal validity</b>: did X cause Y here? <b>External validity</b>: does it hold elsewhere?",
+  "<b>Publication bias</b> and <b>p-hacking</b> make effects look larger than they are.",
+  "<b>Replication</b>, <b>preregistration</b> and <b>meta-analysis</b> repair this."
+ ],
+ "misconception": {
+  "wrong": "A finding that fails to replicate was a fraud.",
+  "right": "Fraud is rare. Small samples, luck and flexible analysis are enough to produce a false alarm, and a repeat can miss a real effect too."
+ },
+ "check": [
+  "ips-replication-open-science-1",
+  "ips-replication-open-science-2",
+  "ips-replication-open-science-4",
+  "ips-replication-open-science-5",
+  "ips-replication-open-science-8",
+  "ips-replication-open-science-10",
+  "ips-replication-open-science-11",
+  "ips-replication-open-science-12"
+ ],
+ "summary": "A good measure is reliable (consistent) and valid (it captures what it should). A good study has internal validity, and its result has external validity if it holds elsewhere. Because luck, p-hacking and publication bias can fill journals with false alarms, psychologists now replicate more, preregister their plans and pool studies in meta-analyses."
+}

@@ -1,0 +1,604 @@
+{
+ "stimuli": {
+  "replication-open-science-s1": {
+   "kind": "quantitative",
+   "title": "Four sleep trackers",
+   "text": "One night, a man sleeps in a laboratory. Precise equipment shows that he slept 420 minutes. He wore five copies of each of four trackers.",
+   "invented": true,
+   "table": {
+    "caption": "Readings for one night (invented data for practice)",
+    "cols": [
+     "Tracker",
+     "Readings of the five copies (minutes)"
+    ],
+    "rows": [
+     [
+      "P",
+      "418, 421, 420, 422, 419"
+     ],
+     [
+      "Q",
+      "452, 455, 450, 453, 455"
+     ],
+     [
+      "R",
+      "380, 455, 402, 448, 415"
+     ],
+     [
+      "S",
+      "330, 391, 352, 405, 347"
+     ]
+    ]
+   }
+  },
+  "replication-open-science-s2": {
+   "kind": "quantitative",
+   "title": "A hundred studies, done again",
+   "text": "From 2011 to 2014, 270 researchers repeated 100 studies that three psychology journals had published in 2008. Of the originals, 97 had reported significant results.",
+   "source": "Open Science Collaboration (2015), Science 349, aac4716",
+   "table": {
+    "caption": "Results of the project",
+    "cols": [
+     "Result",
+     "Original studies",
+     "Repeated studies"
+    ],
+    "rows": [
+     [
+      "Significant",
+      "97 of 100",
+      "35 of those 97"
+     ],
+     [
+      "Average effect size (<i>r</i>)",
+      "about 0.40",
+      "about 0.20"
+     ]
+    ]
+   }
+  },
+  "replication-open-science-s3": {
+   "kind": "quantitative",
+   "title": "Famous effects, tested again",
+   "text": "Teams of laboratories repeated two well-known studies with one shared plan. In the first, holding a pen between the teeth (which makes a smile) was reported to make cartoons funnier, by 0.82 points on a 10 point scale. In the second, using self-control on one task was said to leave less of it for the next (\"ego depletion\").",
+   "source": "Wagenmakers and others (2016); Hagger and others (2016), Perspectives on Psychological Science 11",
+   "table": {
+    "caption": "Two large repeats, both published in 2016",
+    "cols": [
+     "Study repeated",
+     "Laboratories",
+     "People",
+     "Effect in the repeat",
+     "95% confidence interval"
+    ],
+    "rows": [
+     [
+      "Pen in the teeth",
+      "17",
+      "1,894",
+      "0.03 points",
+      "−0.11 to 0.16"
+     ],
+     [
+      "Ego depletion",
+      "23",
+      "2,141",
+      "<i>d</i> = 0.04",
+      "−0.07 to 0.15"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-replication-open-science-1",
+   "unit": "research-methods",
+   "topic": "replication-open-science",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many minutes is tracker Q too high, on average?",
+   "stimulus": "replication-open-science-s1",
+   "why": {
+    "correct": "Q’s mean is 453 minutes, and 453 − 420 = 33 minutes too high."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "average",
+       "args": [
+        [
+         452,
+         455,
+         450,
+         453,
+         455
+        ]
+       ]
+      },
+      420
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 453,
+      "why": "That is the average reading. Subtract the true value, 420."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-replication-open-science-2",
+   "unit": "research-methods",
+   "topic": "replication-open-science",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How would you describe tracker Q?",
+   "stimulus": "replication-open-science-s1",
+   "options": [
+    "Valid but not reliable",
+    "Reliable but not valid",
+    "Both reliable and valid",
+    "Neither reliable nor valid"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Consistent is not the same as correct.",
+    "options": [
+     "Its readings agree closely, so it is reliable. They miss the true value, so it is not valid.",
+     "Right: it says nearly the same thing each time, and it is wrong each time.",
+     "It would need readings close to 420.",
+     "Its five readings lie within 5 minutes of each other."
+    ]
+   }
+  },
+  {
+   "id": "ips-replication-open-science-3",
+   "unit": "research-methods",
+   "topic": "replication-open-science",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The average of tracker R is exactly 420. Why is a single reading from it still of little use?",
+   "stimulus": "replication-open-science-s1",
+   "options": [
+    "Because its average is wrong",
+    "Because its five copies agree too closely with each other",
+    "Because it reads too high each time",
+    "Because one reading may be off by 40 minutes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Without reliability, a single score tells you little, even if the errors cancel in the long run.",
+    "options": [
+     "The average is right. The single readings are the trouble.",
+     "They range from 380 to 455.",
+     "Three of the five are below 420.",
+     "Right: it is unreliable, so you cannot trust any one night."
+    ]
+   }
+  },
+  {
+   "id": "ips-replication-open-science-4",
+   "unit": "research-methods",
+   "topic": "replication-open-science",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the 97 significant findings were significant again?",
+   "stimulus": "replication-open-science-s2",
+   "why": {
+    "correct": "35 ÷ 97 = 0.361, or about 36%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      35,
+      97
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        62,
+        97
+       ]
+      },
+      "why": "That is the percent that were <i>not</i> significant again."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-replication-open-science-5",
+   "unit": "research-methods",
+   "topic": "replication-open-science",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conclusion do the data support best?",
+   "stimulus": "replication-open-science-s2",
+   "options": [
+    "About 64% of the original findings are false",
+    "Psychology is not a science, since its results change when studies are done again",
+    "Many first reports made effects look stronger than they are",
+    "The people who repeated the studies made mistakes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some findings held up, some did not, and the average shrank.",
+    "options": [
+     "A second study can also miss a real effect. One failed repeat does not show that the first was false.",
+     "Checking its own work on this scale is what a science does.",
+     "Right: the average effect was about half as large the second time.",
+     "The numbers do not show that, and many teams worked with the original authors."
+    ]
+   }
+  },
+  {
+   "id": "ips-replication-open-science-6",
+   "unit": "research-methods",
+   "topic": "replication-open-science",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How can publication bias explain the drop from 0.40 to 0.20?",
+   "stimulus": "replication-open-science-s2",
+   "options": [
+    "Journals had published the lucky, large results more often",
+    "Journals had printed the numbers with mistakes",
+    "Researchers had chosen topics that matter to the public",
+    "Older studies had used larger samples than new ones"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Luck that helped a study into print does not come back in the repeat.",
+    "options": [
+     "Right: small and null results stayed in the drawer, so the printed ones were too large on average.",
+     "Printing errors would not all go one way.",
+     "Topics do not explain a change in the same studies.",
+     "The repeats often had more people, not fewer."
+    ]
+   }
+  },
+  {
+   "id": "ips-replication-open-science-7",
+   "unit": "research-methods",
+   "topic": "replication-open-science",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The first pen study found 0.82 points. What percent of that did the repeat find?",
+   "stimulus": "replication-open-science-s3",
+   "why": {
+    "correct": "0.03 ÷ 0.82 = 0.037, or about 4%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      0.03,
+      0.82
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That treats 0.03 as a percent. Divide it by 0.82."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-replication-open-science-8",
+   "unit": "research-methods",
+   "topic": "replication-open-science",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the two confidence intervals have in common?",
+   "stimulus": "replication-open-science-s3",
+   "options": [
+    "Both lie entirely above zero",
+    "Both include zero",
+    "Both include the original large effects",
+    "Both are too wide to be useful"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A narrow interval around zero says that any effect of this kind is probably very small.",
+    "options": [
+     "Each one starts below zero.",
+     "Right: no effect at all fits both sets of data.",
+     "0.82 lies far above 0.16.",
+     "They are narrow, thanks to about 2,000 people each."
+    ]
+   }
+  },
+  {
+   "id": "ips-replication-open-science-9",
+   "unit": "research-methods",
+   "topic": "replication-open-science",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In 2022 another project, with 3,878 people in 19 countries, found that people who posed a smile on purpose felt slightly happier. The pen task again gave unclear results. What is the fairest summary?",
+   "stimulus": "replication-open-science-s3",
+   "options": [
+    "Smiling has no link with how people feel, in any country",
+    "The first pen study has been confirmed",
+    "Nothing can be learned when studies disagree",
+    "Smiling may lift mood a little, but the pen task is doubtful"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A failed repeat may sink one method without sinking the whole idea.",
+    "options": [
+     "Posing a smile did have a small effect.",
+     "The pen task did not clearly work in either project.",
+     "The differences between the methods are a useful clue.",
+     "Right: the broad idea has some support, and one famous test of it does not."
+    ]
+   }
+  },
+  {
+   "id": "ips-replication-open-science-10",
+   "unit": "research-methods",
+   "topic": "replication-open-science",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is reliability?",
+   "options": [
+    "Whether a study is honest",
+    "Whether a measure captures the thing that it should",
+    "Whether a measure gives consistent results",
+    "Whether a result is large enough to matter"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Reliable = repeatable.",
+    "options": [
+     "Honesty matters, but this word means something else in research.",
+     "That is validity.",
+     "Right: the same thing measured again should give much the same number.",
+     "That is about effect size."
+    ]
+   }
+  },
+  {
+   "id": "ips-replication-open-science-11",
+   "unit": "research-methods",
+   "topic": "replication-open-science",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A company rates applicants by the size of their handwriting. Two raters measure it and agree almost perfectly. It has no relationship with later work. How good is the measure?",
+   "options": [
+    "Reliable, but not valid for choosing workers",
+    "Valid, but not reliable",
+    "Reliable and valid, since the raters agree",
+    "Neither, since handwriting varies a little"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A measure is valid for a purpose. This one measures handwriting well and job skill not at all.",
+    "options": [
+     "Right: the raters agree, and the number says nothing about the job.",
+     "The raters agree, which is reliability.",
+     "Agreement cannot make a useless number useful.",
+     "They agree almost perfectly, so it is measured reliably."
+    ]
+   }
+  },
+  {
+   "id": "ips-replication-open-science-12",
+   "unit": "research-methods",
+   "topic": "replication-open-science",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tightly controlled laboratory study uses 40 students, a dark room and flashing letters. A critic says, \"This tells us little about reading at home.\" What is the critic questioning?",
+   "options": [
+    "Its reliability",
+    "Its internal validity",
+    "Its statistical significance",
+    "Its external validity"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Internal: did X cause Y <i>here</i>? External: would it hold <i>elsewhere</i>?",
+    "options": [
+     "Nothing is said about whether results repeat.",
+     "Tight control makes that strong.",
+     "No <i>p</i> value is mentioned.",
+     "Right: the question is whether the result holds outside the laboratory."
+    ]
+   }
+  },
+  {
+   "id": "ips-replication-open-science-13",
+   "unit": "research-methods",
+   "topic": "replication-open-science",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two judges score 30 job interviews on their own and then compare notes. Their scores match closely. What have they shown?",
+   "options": [
+    "That their scoring is consistent between judges",
+    "That the interview predicts who will do the job well",
+    "That the interview caused people to do well",
+    "That the result holds for other companies as well"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Agreement between raters is a start. Next, check the scores against the real work.",
+    "options": [
+     "Right: agreement between observers is one kind of reliability.",
+     "That is validity. They would need to follow the people who were hired.",
+     "No cause has been tested.",
+     "That is external validity, which one pair of judges cannot show."
+    ]
+   }
+  },
+  {
+   "id": "ips-replication-open-science-14",
+   "unit": "research-methods",
+   "topic": "replication-open-science",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which practice is p-hacking? Select all that apply.",
+   "options": [
+    "Writing down the plan before the data come in",
+    "Testing 15 outcomes and reporting the one with <i>p</i> &lt; 0.05",
+    "Repeating a study with twice as many people",
+    "Reporting an effect size next to the <i>p</i> value"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The harm lies in hiding how many tries it took.",
+    "options": [
+     "That is preregistration, which guards against it.",
+     "Right: with 15 tries, one \"hit\" by luck is quite likely.",
+     "That is a stronger replication.",
+     "That helps the reader."
+    ]
+   }
+  },
+  {
+   "id": "ips-replication-open-science-15",
+   "unit": "research-methods",
+   "topic": "replication-open-science",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does preregistration make harder? Select all that apply.",
+   "options": [
+    "Changing the hypothesis after seeing the data",
+    "Exploring the data for new ideas",
+    "Studying topics that other people have studied",
+    "Leaving out a planned test that did not work"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "It separates what was predicted from what was found along the way.",
+    "options": [
+     "Right: the first version is on record with a date.",
+     "Exploring is still allowed. It must be labeled as exploring.",
+     "Anyone can preregister a study on any topic.",
+     "Right: readers can compare the plan with the report."
+    ]
+   }
+  },
+  {
+   "id": "ips-replication-open-science-16",
+   "unit": "research-methods",
+   "topic": "replication-open-science",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In standard psychology papers, about 96% report support for their first hypothesis. A 2021 study looked at 71 papers whose plan had been accepted by the journal <i>before</i> the results were known. About 44% of those did. How many of the 71 is that? Round to a whole number.",
+   "why": {
+    "correct": "0.44 × 71 = 31.2, so about 31 papers. When a journal promises to publish either way, far more \"it did not work\" results appear. (Scheel and others, 2021.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        71,
+        0.44
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "round",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          71,
+          0.96
+         ]
+        }
+       ]
+      },
+      "why": "That uses the 96% of standard papers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-replication-open-science-17",
+   "unit": "research-methods",
+   "topic": "replication-open-science",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Twelve studies of a grief support group give effects from <i>d</i> = −0.1 to <i>d</i> = 0.7. What does a meta-analysis do with them?",
+   "options": [
+    "It picks the study with the largest effect",
+    "It combines them into one estimate, giving larger studies more weight",
+    "It repeats each of the twelve studies with new people, to see which of them come out the same",
+    "It counts votes for and against the group"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is only as good as the studies that go in. If null results were never published, the average will be too high.",
+    "options": [
+     "That would throw away eleven studies and mislead.",
+     "Right: it uses all the evidence and can look for reasons why results differ.",
+     "That would be replication.",
+     "Counting ignores how large and how precise each study is."
+    ]
+   }
+  }
+ ]
+}
