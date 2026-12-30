@@ -1,0 +1,578 @@
+{
+ "stimuli": {
+  "attraction-love-s1": {
+   "kind": "quantitative",
+   "title": "Who are your friends?",
+   "text": "New tenants moved into a long hallway with ten doors on each side. Doors were given out by lottery. After six months, each tenant named three friends in the building. The table shows how often someone at a certain distance was named.",
+   "invented": true,
+   "table": {
+    "caption": "Doors and friendships (invented data for practice)",
+    "cols": [
+     "Distance",
+     "Pairs of tenants",
+     "Pairs who became friends"
+    ],
+    "rows": [
+     [
+      "Next door",
+      "180",
+      "72"
+     ],
+     [
+      "Two doors away",
+      "160",
+      "35"
+     ],
+     [
+      "Four doors away",
+      "120",
+      "12"
+     ]
+    ]
+   }
+  },
+  "attraction-love-s2": {
+   "kind": "text",
+   "title": "Four couples",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Ada and Bo</b> met three weeks ago. They cannot sleep, they write all day, and they know little about each other.</p><p><b>Cleo and Dov</b> have been married for forty years. They tell each other everything and would not dream of leaving. \"The fireworks are over,\" Cleo says. \"The house is warm.\"</p><p><b>Eli and Fay</b> share a house and a mortgage. They stay for the sake of order. They seldom talk.</p><p><b>Gus and Hana</b> still hold hands after twelve years. They trust each other and have promised to stay.</p>"
+  },
+  "attraction-love-s3": {
+   "kind": "quantitative",
+   "title": "Met online?",
+   "text": "In July 2022 the Pew Research Center asked 6,034 American adults about dating sites and apps.",
+   "source": "Pew Research Center, February 2, 2023",
+   "table": {
+    "caption": "Use of dating sites and apps in the United States, 2022",
+    "cols": [
+     "Age",
+     "Ever used a dating site or app"
+    ],
+    "rows": [
+     [
+      "18 to 29",
+      "53%"
+     ],
+     [
+      "30 to 49",
+      "37%"
+     ],
+     [
+      "50 to 64",
+      "20%"
+     ],
+     [
+      "65 and older",
+      "13%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-attraction-love-1",
+   "unit": "social-psychology",
+   "topic": "attraction-love",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of next-door pairs became friends?",
+   "stimulus": "attraction-love-s1",
+   "why": {
+    "correct": "$72/180 = 0.40$, so 40%. Four doors away it was 10%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      72,
+      180
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "unit": "%",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        35,
+        160
+       ]
+      },
+      "why": "That is the share for two doors away."
+     },
+     {
+      "value": 72,
+      "why": "That is the number of pairs. Divide it by 180."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-attraction-love-2",
+   "unit": "social-psychology",
+   "topic": "attraction-love",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does it matter that the doors were given out by lottery?",
+   "stimulus": "attraction-love-s1",
+   "options": [
+    "It kept the tenants from knowing about the study",
+    "The lottery made the tenants more friendly toward each other",
+    "Friends could not choose to live next to each other",
+    "The lottery made the hallway a representative sample"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With a free choice the arrow could also point from friendship to nearness.",
+    "options": [
+     "A lottery does not hide anything.",
+     "Then the effect would not depend on the distance.",
+     "Right: so the nearness came first and led to the friendship.",
+     "Chance in giving out doors says nothing about who moved in."
+    ]
+   }
+  },
+  {
+   "id": "ips-attraction-love-3",
+   "unit": "social-psychology",
+   "topic": "attraction-love",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which idea explains the pattern in part, even for tenants who hardly spoke?",
+   "stimulus": "attraction-love-s1",
+   "options": [
+    "Diffusing the blame for noise in the building",
+    "The matching hypothesis",
+    "Passionate love",
+    "The mere exposure effect"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "There is a limit: if the first impression is bad, more meetings can make it worse.",
+    "options": [
+     "Nothing is said about noise or blame.",
+     "Looks were not measured.",
+     "Friendship in a hallway is something else.",
+     "Right: seeing a face again and again tends to make it more pleasant."
+    ]
+   }
+  },
+  {
+   "id": "ips-attraction-love-4",
+   "unit": "social-psychology",
+   "topic": "attraction-love",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which parts of Sternberg’s triangle do Cleo and Dov have?",
+   "stimulus": "attraction-love-s2",
+   "options": [
+    "Passion and commitment",
+    "Commitment and nothing else",
+    "Passion and intimacy",
+    "Intimacy and commitment"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In studies, companionate love goes with satisfaction over many years.",
+    "options": [
+     "Passion is what has faded.",
+     "They tell each other everything, which is intimacy.",
+     "The fireworks are over, she says, and the promise is strong.",
+     "Right: closeness and the decision to stay. This is companionate love."
+    ]
+   }
+  },
+  {
+   "id": "ips-attraction-love-5",
+   "unit": "social-psychology",
+   "topic": "attraction-love",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the theory call the love of Ada and Bo?",
+   "stimulus": "attraction-love-s2",
+   "options": [
+    "Empty love: commitment without the other two",
+    "Infatuation: passion without the other two",
+    "Companionate love",
+    "Consummate love: a balance of the three"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Infatuation can grow into something fuller, or end in a month.",
+    "options": [
+     "This fits Eli and Fay.",
+     "Right: strong longing, little knowledge of each other, no promise yet.",
+     "This needs closeness and commitment.",
+     "This would need closeness and a promise as well."
+    ]
+   }
+  },
+  {
+   "id": "ips-attraction-love-6",
+   "unit": "social-psychology",
+   "topic": "attraction-love",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would you suggest to Eli and Fay if they want to be closer, based on research?",
+   "stimulus": "attraction-love-s2",
+   "options": [
+    "Meet less often to make the other curious",
+    "Wait, since closeness comes back by itself after some years",
+    "Tell each other a bit more about what matters, step by step",
+    "Tell each other the darkest secrets on the first evening"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "New things done together help as well: a trip, a course, a project.",
+    "options": [
+     "Distance does not build closeness for people who seldom talk.",
+     "Nothing in the theory promises this.",
+     "Right: self-disclosure that goes both ways builds intimacy.",
+     "Too much at once can scare people off."
+    ]
+   }
+  },
+  {
+   "id": "ips-attraction-love-7",
+   "unit": "social-psychology",
+   "topic": "attraction-love",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Real love is what Gus and Hana have. The others do not love.\" What does the theory say?",
+   "stimulus": "attraction-love-s2",
+   "options": [
+    "Love comes in several kinds, and each is a mix",
+    "Love can be measured by the years",
+    "Love begins with commitment in each case",
+    "Love is passion, and the rest is habit"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cultures differ in which corner they put first. Many people have married first and grown to love each other later.",
+    "options": [
+     "Right: the full triangle is one of them. The theory describes and does not hand out grades.",
+     "Eli and Fay show that years alone do not tell.",
+     "It can start at any corner.",
+     "Two of its three parts are something other than passion."
+    ]
+   }
+  },
+  {
+   "id": "ips-attraction-love-8",
+   "unit": "social-psychology",
+   "topic": "attraction-love",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the table show?",
+   "stimulus": "attraction-love-s3",
+   "options": [
+    "People stop using such apps when they grow older",
+    "The younger the group, the larger the share who have tried it",
+    "About half of young adults are now in a relationship from an app",
+    "Most Americans met their partner online"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the topic on studying development: age and cohort are mixed up in one survey.",
+    "options": [
+     "The groups are different people. The oldest were past 40 when such sites began.",
+     "Right: from 13 to 53 percent.",
+     "It counts who has ever used one, not what came of it.",
+     "The table is about use. In the same survey about one in ten people with a partner had met that partner online."
+    ]
+   }
+  },
+  {
+   "id": "ips-attraction-love-9",
+   "unit": "social-psychology",
+   "topic": "attraction-love",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which part of attraction does an app change most, compared with a hallway?",
+   "stimulus": "attraction-love-s3",
+   "options": [
+    "Nearness",
+    "Commitment",
+    "Similarity",
+    "Self-disclosure"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Couples who met online are about as satisfied as others in most studies.",
+    "options": [
+     "Right: people can meet who would not have crossed paths.",
+     "This grows later and is not set by the way of meeting.",
+     "People go on choosing others who are like them in age, schooling and views.",
+     "It still has to happen, step by step."
+    ]
+   }
+  },
+  {
+   "id": "ips-attraction-love-10",
+   "unit": "social-psychology",
+   "topic": "attraction-love",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An app claims, \"Our formula finds your perfect partner by comparing answers from two people who have never met.\" What does research suggest?",
+   "stimulus": "attraction-love-s3",
+   "options": [
+    "Such formulas are exact if both people answer honestly",
+    "Such formulas work for friendship but not for love",
+    "Such formulas harm people",
+    "Such formulas predict poorly who will click"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An app is good at showing you people. The rest happens in the café.",
+    "options": [
+     "Honesty helps, and much depends on what happens between them.",
+     "No evidence for this is given.",
+     "That is a different claim, and a strong one.",
+     "Right: questionnaires filled in before meeting tell little about how two people will get along."
+    ]
+   }
+  },
+  {
+   "id": "ips-attraction-love-11",
+   "unit": "social-psychology",
+   "topic": "attraction-love",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the matching hypothesis say?",
+   "options": [
+    "Partners tend to be about equally attractive",
+    "Opposites attract",
+    "Partners look more and more alike with the years",
+    "People marry those who live next door"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It describes averages. Look around and you will find exceptions.",
+    "options": [
+     "Right: many people would like the most attractive partner, and in the end like pairs with like.",
+     "For most qualities, similarity wins.",
+     "This is another claim, and it did not hold up well.",
+     "That is about nearness."
+    ]
+   }
+  },
+  {
+   "id": "ips-attraction-love-12",
+   "unit": "social-psychology",
+   "topic": "attraction-love",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Opposites attract.\" What do studies of couples show?",
+   "options": [
+    "Partners are no more alike than strangers",
+    "Partners are more alike than chance would predict",
+    "Partners become alike because they argue",
+    "Partners are more different than chance would predict"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "We meet people like us, they agree with us, and that feels good.",
+    "options": [
+     "The likeness is clear for age, schooling and views.",
+     "Right: in age, schooling, religion and politics, and a little in personality.",
+     "Most of the likeness is there at the start.",
+     "There is hardly any trait for which this was found."
+    ]
+   }
+  },
+  {
+   "id": "ips-attraction-love-13",
+   "unit": "social-psychology",
+   "topic": "attraction-love",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Jon does the cooking, the cleaning and the shopping. Mira does none of it. Both work full time. What does equity theory predict?",
+   "options": [
+    "Jon will be happier, since giving feels good",
+    "Neither of them will notice",
+    "Both may feel uneasy, Jon more than Mira",
+    "Mira will be happier than people in fair couples"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In close couples, people do not count each favor. They notice when the balance is off for a long time.",
+    "options": [
+     "Giving can feel good. Lasting imbalance wears people down.",
+     "Such imbalances are a common cause of quarrels.",
+     "Right: he gives more than he gets, and she may feel guilty.",
+     "People who get too much are often less at ease than those in fair relationships."
+    ]
+   }
+  },
+  {
+   "id": "ips-attraction-love-14",
+   "unit": "social-psychology",
+   "topic": "attraction-love",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about physical attractiveness are supported? Select all that apply.",
+   "options": [
+    "Looks grow more important the longer two people know each other",
+    "Attractive people are kinder",
+    "Tastes agree in part across cultures and differ in part",
+    "People tend to think that attractive strangers are also kinder and more able"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "A friend whom you love looks better to you than to a stranger.",
+    "options": [
+     "It is the other way around. With time, personality colors how we see a face.",
+     "Studies find next to no link.",
+     "Right: healthy skin is liked nearly everywhere. Ideals of hair, weight and dress vary.",
+     "Right: this is a halo effect. It says more about the judge than about the person judged."
+    ]
+   }
+  },
+  {
+   "id": "ips-attraction-love-15",
+   "unit": "social-psychology",
+   "topic": "attraction-love",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Students rate photos of four strangers. The strangers had sat in their class 0, 5, 10 or 15 times without a word. The more visits, the higher the liking. Why did the researchers rotate who came how often?",
+   "options": [
+    "So that the class would be larger",
+    "So that each stranger would be liked by someone",
+    "So that the students would talk to the strangers",
+    "So that a stranger’s looks could not explain the result"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Without rotation, the most frequent visitor might just have been the prettiest.",
+    "options": [
+     "Four extra people do not change much.",
+     "The aim was a fair comparison and not a kindness.",
+     "They were not to speak at all.",
+     "Right: across classes each stranger appears at each number of visits."
+    ]
+   }
+  },
+  {
+   "id": "ips-attraction-love-16",
+   "unit": "social-psychology",
+   "topic": "attraction-love",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences about Sami and the baker’s son.",
+   "why": {
+    "correct": "Three well-supported steps toward liking. What comes next is up to them."
+   },
+   "specific": {
+    "frame": "Sami buys bread each morning. After some weeks he likes the baker’s son more, although they have just said \"Good morning\": {a}. Then each tells the other a little about himself, taking turns: {b}. They find that both love old maps: {c}.",
+    "slots": {
+     "a": {
+      "label": "Liking after many meetings",
+      "options": [
+       "mere exposure",
+       "equity",
+       "commitment"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nobody weighs what each gives and gets.",
+       "2": "They have promised nothing."
+      }
+     },
+     "b": {
+      "label": "Telling a little, in turns",
+      "options": [
+       "self-disclosure",
+       "passion",
+       "matching in looks"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is about talk and trust, not about longing.",
+       "2": "Looks are not mentioned."
+      }
+     },
+     "c": {
+      "label": "Old maps",
+      "options": [
+       "similarity",
+       "nearness",
+       "a halo effect"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They are near because of the bakery, not because of the maps.",
+       "2": "No trait is guessed from another."
+      }
+     }
+    },
+    "model": "First comes mere exposure, then self-disclosure, and then similarity."
+   }
+  },
+  {
+   "id": "ips-attraction-love-17",
+   "unit": "social-psychology",
+   "topic": "attraction-love",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "John Gottman films couples who talk about a disagreement. In one of his best known findings, stable couples show about five positive signals for each negative one. A pair shows 24 positive and 8 negative signals in ten minutes. What is fair to say?",
+   "options": [
+    "Their ratio is 3 to 1, below the usual level of stable couples",
+    "They fight too much, since stable couples show no negative signals",
+    "Their ratio is 5 to 1, as in stable couples",
+    "They will separate within the year"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The claim that divorce can be predicted with 90 percent accuracy was made after the outcome was known. New couples are harder to predict.",
+    "options": [
+     "Right: $24/8 = 3$. It is a hint and no verdict.",
+     "Stable couples quarrel as well.",
+     "Divide 24 by 8.",
+     "A group pattern from ten minutes does not settle one couple’s future."
+    ]
+   }
+  }
+ ]
+}
