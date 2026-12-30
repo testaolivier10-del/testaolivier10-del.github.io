@@ -1,0 +1,80 @@
+{
+ "topic": "choosing-convergence-test",
+ "hook": "On a homework page the title tells you which test to use. On an exam there is no title. You see a series and have eight tests in your pocket. The good news: a quick look at the term nearly always tells you which one to take.",
+ "prereq": [
+  {
+   "q": "Which benchmark fits $\\sum \\frac{n + 1}{n^3 + n}$?",
+   "options": [
+    "$\\sum \\frac{1}{n^2}$",
+    "$\\sum \\frac{1}{n}$",
+    "$\\sum \\frac{1}{n^3}$"
+   ],
+   "correct": 0,
+   "why": "Dominant parts: $\\frac{n}{n^3}$.",
+   "review": "comparison-tests"
+  },
+  {
+   "q": "What does a limit of the ratios of 1 mean?",
+   "options": [
+    "The test is silent",
+    "The series converges",
+    "The series diverges"
+   ],
+   "correct": 0,
+   "why": "Take another test.",
+   "review": "ratio-test"
+  }
+ ],
+ "figure": {
+  "figure": "choosing-convergence-test-scale",
+  "caption": "Each step down divides by the same number. The border between \"too slow\" and \"fast enough\" lies just below 1/n."
+ },
+ "chain": [
+  {
+   "cause": "Do the terms go to 0?",
+   "effect": "if not, it diverges and you are done"
+  },
+  {
+   "cause": "Is it geometric, telescoping or a p-series?",
+   "effect": "use what you know"
+  },
+  {
+   "cause": "Do the signs change?",
+   "effect": "test the sizes first, then alternating series"
+  },
+  {
+   "cause": "Factorials or n in an exponent?",
+   "effect": "ratio or root test"
+  },
+  {
+   "cause": "Only powers and roots of n?",
+   "effect": "limit comparison with a p-series"
+  },
+  {
+   "cause": "Logarithms, or an easy integral?",
+   "effect": "integral test"
+  }
+ ],
+ "ideas": [
+  "Look before you calculate. Ten seconds for the type save ten minutes.",
+  "Rewrite first: combine powers, cancel factorials, use a conjugate.",
+  "Growth: $\\ln n$, then powers, then exponentials, then $n!$, then $n^n$.",
+  "A silent test is no answer. Go on to the next one.",
+  "Name the test, check its conditions, state the conclusion."
+ ],
+ "misconception": {
+  "wrong": "If one test is silent, the series diverges.",
+  "right": "Silent means that this test cannot see the answer. Another one can."
+ },
+ "check": [
+  "ccl-choosing-convergence-test-10",
+  "ccl-choosing-convergence-test-1",
+  "ccl-choosing-convergence-test-2",
+  "ccl-choosing-convergence-test-3",
+  "ccl-choosing-convergence-test-4",
+  "ccl-choosing-convergence-test-11",
+  "ccl-choosing-convergence-test-15",
+  "ccl-choosing-convergence-test-16"
+ ],
+ "summary": "Without a hint, go through a fixed plan. Look at the limit of the terms, then at known types, then at the signs. Factorials and exponents call for the ratio or root test, powers of n for a comparison with a p-series, logarithms for the integral test. Rewrite the term if its type is hidden. A full answer names the test, checks its conditions and says what follows."
+}

@@ -1,0 +1,599 @@
+{
+ "stimuli": {
+  "choosing-convergence-test-s1": {
+   "kind": "quantitative",
+   "title": "Five series without instructions",
+   "text": "A worksheet lists five series and does not name a test. All start at $n = 1$.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "Five series without instructions",
+    "cols": [
+     "Number",
+     "Series"
+    ],
+    "rows": [
+     [
+      "1",
+      "$\\sum \\frac{3n - 1}{7n + 2}$"
+     ],
+     [
+      "2",
+      "$\\sum \\frac{n!}{(n + 2)!}$"
+     ],
+     [
+      "3",
+      "$\\sum (-1)^n\\frac{n^2}{n^3 + 5}$"
+     ],
+     [
+      "4",
+      "$\\sum \\frac{2^nn^4}{n!}$"
+     ],
+     [
+      "5",
+      "$\\sum \\frac{e^{1/n}}{n^2}$"
+     ]
+    ]
+   }
+  },
+  "choosing-convergence-test-s2": {
+   "kind": "text",
+   "title": "Four short proofs",
+   "text": "Read the four proofs from a homework set. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Proof 1.</b> $\\sum_{n=1}^\\infty \\frac{1}{n + \\sqrt{n}}$ diverges, because $\\frac{1}{n + \\sqrt{n}} \\lt \\frac{1}{n}$, and the harmonic series diverges.</p><p><b>Proof 2.</b> $\\sum_{n=1}^\\infty \\frac{(-1)^n}{2n + 1}$ converges, because the signs alternate and the sizes $\\frac{1}{2n + 1}$ fall and go to 0.</p><p><b>Proof 3.</b> For $\\sum_{n=1}^\\infty \\frac{n}{(n + 1)!}$ the ratios are $\\frac{n + 1}{n(n + 2)}$, and they go to 0. So the ratio test is silent.</p><p><b>Proof 4.</b> $\\int_1^\\infty xe^{-x^2}\\,dx = \\frac{1}{2e}$, and $xe^{-x^2}$ is positive, continuous and decreasing for $x \\ge 1$. So $\\sum_{n=1}^\\infty ne^{-n^2} = \\frac{1}{2e}$.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-choosing-convergence-test-1",
+   "unit": "convergence-tests",
+   "topic": "choosing-convergence-test",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of them is decided by one look at the limit of the terms?",
+   "stimulus": "choosing-convergence-test-s1",
+   "options": [
+    "Number 1",
+    "Number 2",
+    "Number 3, because the signs keep changing",
+    "Number 5"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If the terms do not go to 0, you are done.",
+    "options": [
+     "Right: the terms go to $\\frac{3}{7}$, so it diverges.",
+     "The terms go to 0, so this look decides nothing.",
+     "The sizes go to 0, so the terms do too.",
+     "$e^{1/n} \\to 1$, but $\\frac{1}{n^2} \\to 0$. The terms go to 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-convergence-test-2",
+   "unit": "convergence-tests",
+   "topic": "choosing-convergence-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rewrite the term of number 2 without factorials. Then find the exact sum. You may type a fraction.",
+   "stimulus": "choosing-convergence-test-s1",
+   "why": {
+    "correct": "$\\frac{n!}{(n + 2)!} = \\frac{1}{(n + 1)(n + 2)} = \\frac{1}{n + 1} - \\frac{1}{n + 2}$. This telescopes: $S_N = \\frac{1}{2} - \\frac{1}{N + 2} \\to \\frac{1}{2}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "The first piece is $\\frac{1}{1 + 1}$, not 1."
+     },
+     {
+      "value": 0.1667,
+      "why": "That is the first term only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-convergence-test-3",
+   "unit": "convergence-tests",
+   "topic": "choosing-convergence-test",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does number 3 behave?",
+   "stimulus": "choosing-convergence-test-s1",
+   "options": [
+    "It converges absolutely",
+    "It diverges, since the sizes do",
+    "It converges conditionally",
+    "It converges, since it behaves like the harmonic series"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sizes first, then the signs.",
+    "options": [
+     "The sizes behave like $\\frac{1}{n}$, and that diverges.",
+     "With the signs it can still converge.",
+     "Right: the sizes behave like $\\frac{1}{n}$, but they fall to 0 from $n = 3$ on, and the signs alternate.",
+     "The harmonic series diverges."
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-convergence-test-4",
+   "unit": "convergence-tests",
+   "topic": "choosing-convergence-test",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For number 4, find the ratio of neighboring terms without factorials.",
+   "stimulus": "choosing-convergence-test-s1",
+   "why": {
+    "correct": "$\\frac{2^{n+1}(n + 1)^4}{(n + 1)!} \\cdot \\frac{n!}{2^nn^4} = \\frac{2(n + 1)^4}{(n + 1)n^4} = \\frac{2(n + 1)^3}{n^4} \\to 0$. So number 4 converges."
+   },
+   "expr": {
+    "answer": "2(n+1)^3/n^4",
+    "lhs": "\\frac{a_{n+1}}{a_n} =",
+    "vars": [
+     "n"
+    ],
+    "domain": [
+     1,
+     9
+    ],
+    "forbid": [
+     "!"
+    ],
+    "mistakes": [
+     {
+      "expr": "2(n+1)^4/n^4",
+      "why": "The new factor $n + 1$ of the factorial belongs below. It cancels one power."
+     },
+     {
+      "expr": "2/(n+1)",
+      "why": "The power $n^4$ changes too, into $(n + 1)^4$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-convergence-test-5",
+   "unit": "convergence-tests",
+   "topic": "choosing-convergence-test",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Number 5 fits the integral test. Find the exact value of $\\int_1^\\infty \\frac{e^{1/x}}{x^2}\\,dx$.",
+   "stimulus": "choosing-convergence-test-s1",
+   "why": {
+    "correct": "$u = \\frac{1}{x}$, $du = -\\frac{1}{x^2}\\,dx$: $\\int_0^1 e^u\\,du = e - 1$. The integral is finite, so number 5 converges. (Comparison with $\\frac{e}{n^2}$ is even faster.)"
+   },
+   "expr": {
+    "answer": "e-1",
+    "mistakes": [
+     {
+      "expr": "e",
+      "why": "At infinity $\\frac{1}{x} \\to 0$, and $e^0 = 1$ has to be subtracted."
+     },
+     {
+      "expr": "1-e",
+      "why": "The integrand is positive. Watch the order of the limits after the substitution."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-convergence-test-6",
+   "unit": "convergence-tests",
+   "topic": "choosing-convergence-test",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which proof is complete and right?",
+   "stimulus": "choosing-convergence-test-s2",
+   "options": [
+    "Proof 1",
+    "Proof 2",
+    "Proof 3, since its limit of the ratios is right",
+    "Proof 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Check in each case what the test needs and what it says.",
+    "options": [
+     "The series lies below a divergent one. That proves nothing.",
+     "Right: it names and checks both conditions of the alternating series test.",
+     "The limit is right, but the conclusion from it is not.",
+     "The test shows convergence. It does not give the sum."
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-convergence-test-7",
+   "unit": "convergence-tests",
+   "topic": "choosing-convergence-test",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The result of proof 1 is true. How can you repair the proof?",
+   "stimulus": "choosing-convergence-test-s2",
+   "options": [
+    "Compare with $\\frac{1}{n^2}$, which is smaller",
+    "Compare with $\\frac{1}{\\sqrt{n}}$, which is larger",
+    "Use the test for divergence",
+    "Use $n + \\sqrt{n} \\le 2n$, so the terms are at least $\\frac{1}{2n}$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For divergence you need a floor.",
+    "options": [
+     "Lying above a convergent series proves nothing.",
+     "It would again lie below a divergent series.",
+     "The terms go to 0, so this test is silent.",
+     "Right: now the series lies above a divergent one. The limit of the quotient with $\\frac{1}{n}$ works too."
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-convergence-test-8",
+   "unit": "convergence-tests",
+   "topic": "choosing-convergence-test",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the right conclusion in proof 3?",
+   "stimulus": "choosing-convergence-test-s2",
+   "options": [
+    "The series converges absolutely, since 0 is less than 1",
+    "The series diverges, since the limit is not 1",
+    "The series converges to 0",
+    "The test is silent, as the proof says"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Do not mix up the ratio test with the test for divergence.",
+    "options": [
+     "Right: a limit of 0 is the best that can happen.",
+     "A limit below 1 gives convergence.",
+     "The limit of the ratios is not the sum.",
+     "It is silent only if the limit is 1."
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-convergence-test-9",
+   "unit": "convergence-tests",
+   "topic": "choosing-convergence-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The series in proof 3 even has a simple sum, because $\\frac{n}{(n + 1)!} = \\frac{1}{n!} - \\frac{1}{(n + 1)!}$. Find it.",
+   "stimulus": "choosing-convergence-test-s2",
+   "why": {
+    "correct": "$S_N = \\frac{1}{1!} - \\frac{1}{(N + 1)!} \\to 1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is the first term, $\\frac{1}{2!}$."
+     },
+     {
+      "value": 0,
+      "why": "The first piece $\\frac{1}{1!}$ has no partner."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-convergence-test-10",
+   "unit": "convergence-tests",
+   "topic": "choosing-convergence-test",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What should you look at first if a series has no obvious type?",
+   "options": [
+    "The ratios of neighboring terms",
+    "The integral of the matching function",
+    "The limit of its terms",
+    "The first ten partial sums, to see if they settle"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The cheapest step comes first.",
+    "options": [
+     "That is a good later step if there are factorials or exponents.",
+     "That is a long step. Keep it for later.",
+     "Right: it is quick, and if it is not 0, you are done.",
+     "Partial sums can look settled and still grow."
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-convergence-test-11",
+   "unit": "convergence-tests",
+   "topic": "choosing-convergence-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "For $\\sum \\frac{\\sqrt{n + 1} - \\sqrt{n}}{n}$ multiply by the conjugate, then compare with $\\frac{1}{n^{3/2}}$. What is the limit of the quotient? You may type a fraction.",
+   "why": {
+    "correct": "$\\frac{\\sqrt{n + 1} - \\sqrt{n}}{n} = \\frac{1}{n(\\sqrt{n + 1} + \\sqrt{n})}$. Times $n^{3/2}$ this is $\\frac{\\sqrt{n}}{\\sqrt{n + 1} + \\sqrt{n}} \\to \\frac{1}{2}$. So the series converges."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Both the term and the benchmark go to 0. Their quotient does not."
+     },
+     {
+      "value": 1,
+      "why": "The bottom has two roots of about the same size."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-convergence-test-12",
+   "unit": "convergence-tests",
+   "topic": "choosing-convergence-test",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which $p$ does $\\sum_{n=2}^\\infty \\frac{1}{n(\\ln n)^p}$ converge?",
+   "options": [
+    "For $p \\ge 1$",
+    "For $p \\gt 1$",
+    "For no $p$, since the terms are close to $\\frac{1}{n}$",
+    "For $p \\gt 0$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Integral test with the substitution $u = \\ln x$.",
+    "options": [
+     "At $p = 1$ the integral is $\\ln(\\ln x)$, and this has no ceiling.",
+     "Right: with $u = \\ln x$ the integral becomes $\\int \\frac{1}{u^p}\\,du$.",
+     "The logarithm shrinks them a bit more, and for $p \\gt 1$ this is just enough.",
+     "For $p = \\frac{1}{2}$ the integral is infinite."
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-convergence-test-13",
+   "unit": "convergence-tests",
+   "topic": "choosing-convergence-test",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which test decides $\\sum \\left(\\frac{n}{n + 1}\\right)^{n^2}$ fastest?",
+   "options": [
+    "The ratio test",
+    "The test for divergence",
+    "Comparison with $\\frac{1}{n^2}$",
+    "The root test"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The whole term is a power with $n$ in the exponent.",
+    "options": [
+     "The quotient of two such powers is hard to simplify.",
+     "The terms go to 0, so it is silent.",
+     "The $n^2$ is an exponent here, not a denominator.",
+     "Right: the root is $\\left(\\frac{n}{n + 1}\\right)^n \\to \\frac{1}{e}$, so it converges."
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-convergence-test-14",
+   "unit": "convergence-tests",
+   "topic": "choosing-convergence-test",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which tests can show that a series diverges? Select all that apply.",
+   "options": [
+    "The test for divergence",
+    "The ratio test",
+    "The alternating series test",
+    "The absolute convergence theorem"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Know for each test what it can say and what it cannot.",
+    "options": [
+     "Right: that is its only use.",
+     "Right: if the limit is larger than 1.",
+     "It shows convergence or stays silent.",
+     "If $\\sum |a_n|$ diverges, nothing follows for $\\sum a_n$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-convergence-test-15",
+   "unit": "convergence-tests",
+   "topic": "choosing-convergence-test",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the terms in order of speed for large n.",
+   "why": {
+    "correct": "If the fast one is in the denominator, the series usually converges."
+   },
+   "specific": {
+    "frame": "Slowest growth: ln n. Faster than that is ___. Faster still is ___. And the fastest of the four is ___.",
+    "slots": {
+     "a": {
+      "label": "Second",
+      "options": [
+       "n²",
+       "2ⁿ"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An exponential beats each power of n."
+      }
+     },
+     "b": {
+      "label": "Third",
+      "options": [
+       "2ⁿ",
+       "n!"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The factorial multiplies by larger and larger numbers, 2ⁿ only by 2."
+      }
+     },
+     "c": {
+      "label": "Fastest",
+      "options": [
+       "n!",
+       "n²"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Powers are slower than exponentials."
+      }
+     }
+    },
+    "model": "ln n is the slowest. n² is faster, 2ⁿ is faster still, and n! is the fastest of the four."
+   }
+  },
+  {
+   "id": "ccl-choosing-convergence-test-16",
+   "unit": "convergence-tests",
+   "topic": "choosing-convergence-test",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which $a$ does $\\sum \\frac{n^a}{n^4 + 1}$ converge?",
+   "options": [
+    "$a \\lt 3$",
+    "$a \\le 3$",
+    "$a \\lt 4$",
+    "$a \\gt 3$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Dominant parts, then the p-series rule.",
+    "options": [
+     "Right: it behaves like $\\frac{1}{n^{4 - a}}$, and $4 - a$ has to be larger than 1.",
+     "At $a = 3$ it behaves like the harmonic series.",
+     "Then the terms go to 0, but for $3 \\le a \\lt 4$ too slowly.",
+     "A larger power on top makes the terms larger."
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-convergence-test-17",
+   "unit": "convergence-tests",
+   "topic": "choosing-convergence-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\sum_{n=1}^\\infty \\left(\\frac{3}{4^n} + \\frac{1}{(n + 1)(n + 2)}\\right)$.",
+   "why": {
+    "correct": "Geometric: $\\frac{3/4}{3/4} = 1$. Telescoping: $\\frac{1}{2}$. Together $\\frac{3}{2}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4.5,
+      "why": "The geometric part starts at $n = 1$, so its first term is $\\frac{3}{4}$, and its sum is 1."
+     },
+     {
+      "value": 2,
+      "why": "The first piece of the telescoping part is $\\frac{1}{2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-choosing-convergence-test-18",
+   "unit": "convergence-tests",
+   "topic": "choosing-convergence-test",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about $\\sum \\sin\\frac{1}{n^2}$ is right? Select all that apply.",
+   "options": [
+    "It diverges, since the sine jumps between $-1$ and 1",
+    "It has terms with changing signs",
+    "It behaves like $\\sum \\frac{1}{n^2}$",
+    "It is a case for the ratio test"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "For small angles, replace the sine by the angle and prove it with a quotient.",
+    "options": [
+     "The angle $\\frac{1}{n^2}$ is small, so nothing jumps.",
+     "$\\frac{1}{n^2}$ lies between 0 and 1, and there the sine is positive.",
+     "Right: the quotient goes to 1, since $\\frac{\\sin t}{t} \\to 1$. So it converges.",
+     "The ratios go to 1."
+    ]
+   }
+  }
+ ]
+}

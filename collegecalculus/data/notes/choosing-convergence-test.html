@@ -1,0 +1,59 @@
+<p>You now have a whole set of tests. In each topic you knew in advance which one was wanted. From here on you do not. Choosing is a skill of its own, and it can be trained. This page gives you an order of questions, a scale of speeds, and some examples in which the first idea does not work.</p>
+
+<h2>A plan</h2>
+<ol>
+<li><b>Limit of the terms.</b> If it is not 0, write "diverges by the test for divergence" and stop.</li>
+<li><b>Known type.</b> Geometric, telescoping or p-series? Then you know the answer, and in the first two cases even the sum.</li>
+<li><b>Signs.</b> If there are negative terms, test the sizes $|a_n|$ first. If they converge, you have absolute convergence. If not, try the alternating series test.</li>
+<li><b>Factorials or $n$ in an exponent.</b> Ratio test. If the whole term is one power, root test.</li>
+<li><b>Powers and roots of $n$ only.</b> Limit comparison with the p-series of the dominant parts.</li>
+<li><b>Bounded parts</b> such as $\sin n$ or $\arctan n$. Direct comparison.</li>
+<li><b>Logarithms, or a function with an easy integral.</b> Integral test.</li>
+</ol>
+<p>The order is a guide and not a law. It puts the cheap steps first. Often two tests work, and either one is right.</p>
+
+<h2>A scale of speeds</h2>
+<p>Behind all the tests there is one question: do the terms go to 0 fast enough? So it helps to know the <b>growth scale</b>. For large $n$,</p>
+<p>$$\ln n \;\text{ is slower than }\; n^p \;\text{ is slower than }\; c^n \;\text{ is slower than }\; n! \;\text{ is slower than }\; n^n$$</p>
+<p>with $p \gt 0$ and $c \gt 1$.</p>
+<figure id="fig-scale" data-fig="choosing-convergence-test-scale"><figcaption>Each step down divides by the same number. Exponentials fall along a straight line, factorials bend down below it.</figcaption></figure>
+<p>From the scale you can often guess the answer in a second. In $\frac{n^{10}}{2^n}$ the exponential wins, so it converges. In $\frac{3^n}{n^{100}}$ it stands on top, so the terms grow. The guess is not a proof, but it tells you which proof to look for.</p>
+<div class="worked">
+<p><b>Worked problem: three series, three tests.</b> Do $\sum \frac{\sqrt{n} + 2}{n^2 + n}$, $\sum \frac{(-1)^n5^n}{n^3 \cdot 4^n}$ and $\sum \frac{\arctan n}{n^2}$ converge?</p>
+<p><b>1. First:</b> powers of $n$ only. Dominant parts $\frac{n^{1/2}}{n^2} = \frac{1}{n^{3/2}}$. The quotient goes to 1, and $p = \frac{3}{2} \gt 1$. It converges by limit comparison.</p>
+<p><b>2. Second:</b> the sizes are $\frac{1}{n^3}\left(\frac{5}{4}\right)^n$. An exponential beats a power, so they grow. It diverges by the test for divergence. The alternating signs do not matter.</p>
+<p><b>3. Third:</b> $\arctan n$ stays below $\frac{\pi}{2}$, so the terms are at most $\frac{\pi/2}{n^2}$. It converges by direct comparison.</p>
+</div>
+
+<h2>Rewrite before you test</h2>
+<p>Many terms hide their type. <b>Rewriting a term</b> takes one line and can save a page.</p>
+<ul>
+<li>Combine powers: $\frac{2^{3n}}{9^n} = \left(\frac{8}{9}\right)^n$ is geometric.</li>
+<li>Cancel factorials: $\frac{n!}{(n + 3)!} = \frac{1}{(n + 1)(n + 2)(n + 3)}$ behaves like $\frac{1}{n^3}$.</li>
+<li>Split a fraction: $\frac{2^n + 1}{3^n}$ is a sum of two geometric terms.</li>
+<li>Use a conjugate for a difference of roots.</li>
+<li>Replace small angles: $\sin\frac{1}{n}$ behaves like $\frac{1}{n}$, and $1 - \cos\frac{1}{n}$ like $\frac{1}{2n^2}$.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: a difference of roots.</b> Does $\sum_{n=1}^\infty \left(\sqrt{n^2 + 3} - n\right)$ converge?</p>
+<p><b>1. Terms:</b> infinity minus infinity, so rewrite.</p>
+<p><b>2. Conjugate:</b> $\sqrt{n^2 + 3} - n = \frac{3}{\sqrt{n^2 + 3} + n}$.</p>
+<p><b>3. Now you see it:</b> the bottom is about $2n$. The terms go to 0, but they behave like $\frac{3}{2n}$.</p>
+<p><b>4. Limit comparison with</b> $\frac{1}{n}$: the quotient goes to $\frac{3}{2}$. The series diverges.</p>
+</div>
+
+<h2>At the border</h2>
+<p>The border between convergence and divergence lies near $\frac{1}{n}$, and close to it things are delicate. $\sum \frac{1}{n \ln n}$ diverges, although its terms are smaller than $\frac{1}{n}$. $\sum \frac{1}{n(\ln n)^2}$ converges. Ratio and root tests are silent here, and so is a comparison with a p-series. The integral test sees the difference.</p>
+<figure id="fig-border" data-fig="choosing-convergence-test-border"><figcaption>Partial sums, starting at n = 2. After a million billion terms the blue curve has only just passed 4. It will still pass each number.</figcaption></figure>
+
+<h2>How to write the answer</h2>
+<p>A full answer has three parts: the name of the test, the check of its conditions, and the conclusion. For example: "The terms are positive. The quotient with $\frac{1}{n^2}$ goes to 5, which is positive and finite. $\sum \frac{1}{n^2}$ converges as a p-series with $p = 2$. So the series converges by limit comparison." Four short sentences, and nobody can take a point away.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Taking "silent" for "diverges".</b> Change the test, not the answer.</li>
+<li><b>Using the ratio test for everything.</b> For powers of $n$ alone it always gives 1.</li>
+<li><b>Giving a sum where only convergence was shown.</b> Most tests do not tell you the sum.</li>
+<li><b>Forgetting absolute values.</b> Comparison and integral tests need terms that are not negative.</li>
+<li><b>Being fooled by signs.</b> If the sizes do not go to 0, no pattern of signs can help.</li>
+</ul>
