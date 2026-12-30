@@ -54,3 +54,7 @@ Doubts for a person, one line each.
 - Introductory Psychology chapters 10 and 11: facts written from memory are listed in `college-courses-4-reviews/intropsychology-motivation-emotion-self.md` and `intropsychology-stress-health-self.md`.
 - Introductory Psychology 10.2 and 10.3: hunger is told without amounts, weights or diets, and sexual motivation covers consent, infections and dysfunction in short. Please read the wording of both once.
 - Introductory Psychology 11.4 and 11.5: the smoking share for 2025 is an early release, and the World Happiness Report comes out every March. Check both before launch, and 988 in 11.3.
+- Sociology 11.8: immigration law is described as it stood at the end of December 2026 (birthright citizenship, asylum, DACA, TPS, refugee limit). A person should read the page and check it on the day of launch.
+- Sociology 11.4, 11.5 and 11.9: white privilege, color-blind racism, critical race theory, affirmative action and housing remedies are told as positions with their critics. Please read the wording once.
+- Sociology 11.2 and 11.3: two real tables (two or more races in 2010 and 2020; LaPiere 1934) were written from general knowledge. Confirm the figures before launch.
+- Sociology chapters 10 and 11: other facts written from general knowledge are listed in the two self reports; the World Bank income limits (10.1) come from a secondary copy.
