@@ -1,0 +1,719 @@
+{
+ "stimuli": {
+  "protein-quality-s1": {
+   "kind": "quantitative",
+   "title": "Flour and beans",
+   "text": "The reference pattern shows how much of an essential amino acid each gram of protein should bring. Two others are left out, because neither food is short of them.",
+   "invented": true,
+   "table": {
+    "caption": "Three amino acids in two foods (invented data for practice)",
+    "cols": [
+     "mg per g of protein",
+     "Reference pattern",
+     "Flour",
+     "Beans"
+    ],
+    "rows": [
+     [
+      "Lysine",
+      "51",
+      "26",
+      "68"
+     ],
+     [
+      "Methionine and cysteine",
+      "25",
+      "38",
+      "21"
+     ],
+     [
+      "Threonine",
+      "27",
+      "29",
+      "39"
+     ]
+    ]
+   }
+  },
+  "protein-quality-s2": {
+   "kind": "quantitative",
+   "title": "Scores for real foods",
+   "text": "PDCAAS runs from 0 to 1.00.",
+   "source": "FAO and WHO, 1991, as listed by VeganHealth.org",
+   "table": {
+    "caption": "PDCAAS of six protein sources",
+    "cols": [
+     "Protein source",
+     "PDCAAS"
+    ],
+    "rows": [
+     [
+      "Egg white",
+      "1.00"
+     ],
+     [
+      "Beef",
+      "0.92"
+     ],
+     [
+      "Soy protein isolate",
+      "0.92"
+     ],
+     [
+      "Kidney beans",
+      "0.68"
+     ],
+     [
+      "Lentils",
+      "0.52"
+     ],
+     [
+      "Whole wheat",
+      "0.40"
+     ]
+    ]
+   }
+  },
+  "protein-quality-s3": {
+   "kind": "quantitative",
+   "title": "The newer score",
+   "text": "DIAAS uses the digestibility of each amino acid at the end of the small intestine. It is given in percent.",
+   "source": "Herreman and others, 2020",
+   "table": {
+    "caption": "DIAAS, pattern for ages 6 months to 3 years",
+    "cols": [
+     "Protein source",
+     "DIAAS (%)",
+     "Limiting amino acid"
+    ],
+    "rows": [
+     [
+      "Pork",
+      "117",
+      "none"
+     ],
+     [
+      "Egg",
+      "101",
+      "none"
+     ],
+     [
+      "Soy",
+      "91",
+      "methionine and cysteine"
+     ],
+     [
+      "Rice",
+      "47",
+      "lysine"
+     ],
+     [
+      "Corn",
+      "36",
+      "lysine"
+     ],
+     [
+      "Gelatin",
+      "2",
+      "tryptophan"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-protein-quality-1",
+   "unit": "protein",
+   "topic": "protein-quality",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the limiting amino acid of a food?",
+   "options": [
+    "The one that is present in the largest amount",
+    "The one that has to be eaten with care",
+    "The one that the body can make for itself when food brings too little",
+    "The essential one in shortest supply for the need"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is found by comparing each amino acid with the need, not with the others in the food.",
+    "options": [
+     "That one is in good supply.",
+     "\"Limiting\" does not mean harmful.",
+     "Such amino acids do not limit anything. The term is about essential ones.",
+     "Right: when it runs out, building stops."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-quality-2",
+   "unit": "protein",
+   "topic": "protein-quality",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the amino acid score of the flour, in percent?",
+   "stimulus": "protein-quality-s1",
+   "why": {
+    "correct": "Lysine is the only one below the pattern: $\\frac{26}{51} \\times 100 = 51\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      26,
+      51
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        29,
+        27
+       ]
+      },
+      "why": "That is threonine, which is not short. The score uses the amino acid with the lowest ratio."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        51,
+        26
+       ]
+      },
+      "why": "The food goes on top and the pattern below."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-quality-3",
+   "unit": "protein",
+   "topic": "protein-quality",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which is the limiting amino acid of the beans?",
+   "stimulus": "protein-quality-s1",
+   "options": [
+    "Lysine, since the pattern asks for most of it",
+    "Methionine and cysteine",
+    "Threonine",
+    "It is not limited at all"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare within each row.",
+    "options": [
+     "68 is well above 51. Beans are rich in lysine.",
+     "Right: 21 against 25 is the lowest ratio, 84%.",
+     "39 is above 27.",
+     "One row falls short."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-quality-4",
+   "unit": "protein",
+   "topic": "protein-quality",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A dish takes half of its protein from the flour and half from the beans. What is the amino acid score of the mix, in percent?",
+   "stimulus": "protein-quality-s1",
+   "why": {
+    "correct": "Lysine: $\\frac{26 + 68}{2} = 47$, and $\\frac{47}{51} = 92\\%$. Methionine and cysteine: $\\frac{38 + 21}{2} = 29.5$, more than 25. The lowest ratio is 92%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      47,
+      51
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "average",
+       "args": [
+        [
+         {
+          "fn": "pct",
+          "args": [
+           26,
+           51
+          ]
+         },
+         {
+          "fn": "pct",
+          "args": [
+           21,
+           25
+          ]
+         }
+        ]
+       ]
+      },
+      "why": "Average the milligrams first, then look for the lowest ratio. Averaging two scores hides the help each food gives the other."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        29.5,
+        25
+       ]
+      },
+      "why": "That amino acid is no longer short. Look for the lowest ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-quality-5",
+   "unit": "protein",
+   "topic": "protein-quality",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the mix score higher than each food alone?",
+   "stimulus": "protein-quality-s1",
+   "options": [
+    "Each brings what the other is short of",
+    "Mixing makes new amino acids",
+    "The mix holds more protein in total than the flour and the beans did apart",
+    "Beans make the protein of the flour easier to digest"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "These are complementary proteins.",
+    "options": [
+     "Right: beans add lysine, and the flour adds methionine and cysteine.",
+     "No amino acid is made in the bowl.",
+     "The score is per gram, so the total does not matter.",
+     "This score does not contain digestibility."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-quality-6",
+   "unit": "protein",
+   "topic": "protein-quality",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many grams of kidney bean protein do the work of 17 g of egg white protein?",
+   "stimulus": "protein-quality-s2",
+   "why": {
+    "correct": "$\\frac{17 \\times 1.00}{0.68} = 25$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      17,
+      0.68
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        17,
+        0.68
+       ]
+      },
+      "why": "A lower score means that you need more, not less. Divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-quality-7",
+   "unit": "protein",
+   "topic": "protein-quality",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "On US labels, the percent Daily Value for protein counts grams times PDCAAS, and the Daily Value is 50 g. A serving of whole wheat pasta has 8 g of protein. What percent of the Daily Value is that?",
+   "stimulus": "protein-quality-s2",
+   "why": {
+    "correct": "$8 \\times 0.40 = 3.2$ g, and $\\frac{3.2}{50} \\times 100 = 6.4\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        8,
+        0.4
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        8,
+        50
+       ]
+      },
+      "why": "That counts all 8 g. Multiply by the score of whole wheat first."
+     },
+     {
+      "value": 3.2,
+      "why": "Those are the corrected grams. Divide by 50 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-quality-8",
+   "unit": "protein",
+   "topic": "protein-quality",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone says: \"Wheat scores 0.40, so 60% of its protein is wasted in any meal.\" What is wrong?",
+   "stimulus": "protein-quality-s2",
+   "options": [
+    "The score of wheat is in truth higher than that of beef",
+    "PDCAAS is about energy, so it says nothing about protein",
+    "The score is for wheat alone, and people eat mixed diets",
+    "Protein that is not used for building passes out with the stool"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A score belongs to a food eaten as the sole source. A diet has a score of its own.",
+    "options": [
+     "It is not. Wheat is low in lysine.",
+     "It is a score for protein.",
+     "Right: lysine from beans, milk or meat lets more of the wheat protein be used.",
+     "Unused amino acids are absorbed and then burned."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-quality-9",
+   "unit": "protein",
+   "topic": "protein-quality",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the values above 100 mean?",
+   "stimulus": "protein-quality-s3",
+   "options": [
+    "An error in the table",
+    "More than 100% of the protein is digested",
+    "The food is harmful in larger amounts",
+    "The protein has essential amino acids to spare"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "PDCAAS cuts such values off at 1.00, so this difference disappears.",
+    "options": [
+     "They are meant to be there.",
+     "No food is digested beyond 100%. The score compares amino acids.",
+     "A score of quality says nothing about harm.",
+     "Right: a little of it can make up for weaker proteins in the meal."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-quality-10",
+   "unit": "protein",
+   "topic": "protein-quality",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Gelatin is made from collagen and is pure protein. Why is its score close to zero?",
+   "stimulus": "protein-quality-s3",
+   "options": [
+    "It has no nitrogen",
+    "It has almost no tryptophan",
+    "It is not digested",
+    "It holds too much of the other essential amino acids, and the extra lowers the score"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Collagen powder has the same weak point.",
+    "options": [
+     "Every protein has nitrogen.",
+     "Right: the lowest ratio sets the score, however good the rest may be.",
+     "It is digested well.",
+     "Extra amounts do not lower the score."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-quality-11",
+   "unit": "protein",
+   "topic": "protein-quality",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child in a poor region lives almost entirely on corn. Which small addition would raise the protein quality of the diet most?",
+   "stimulus": "protein-quality-s3",
+   "options": [
+    "Beans",
+    "Rice",
+    "Gelatin",
+    "More corn"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for a food that is strong where the staple is weak.",
+    "options": [
+     "Right: they are rich in lysine, which corn lacks most.",
+     "Rice is short of lysine as well.",
+     "It is low in most essential amino acids and has almost no tryptophan.",
+     "That adds protein and energy, but the mix stays the same."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-quality-12",
+   "unit": "protein",
+   "topic": "protein-quality",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Pair the foods",
+   "why": {
+    "correct": "Different weak points are what makes a good pair."
+   },
+   "specific": {
+    "frame": "Grains are usually low in ___. Beans are usually low in ___. Eaten over the same day, they are ___ proteins.",
+    "slots": {
+     "a": {
+      "label": "Grains",
+      "options": [
+       "lysine",
+       "starch"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Grains are rich in starch, and starch is no amino acid."
+      }
+     },
+     "b": {
+      "label": "Beans",
+      "options": [
+       "methionine and cysteine",
+       "lysine"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Beans have plenty of it."
+      }
+     },
+     "c": {
+      "label": "Together",
+      "options": [
+       "complementary",
+       "incomplete"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Alone they may be called that. The pair makes up for it."
+      }
+     }
+    },
+    "model": "Grains are usually low in lysine. Beans are usually low in methionine and cysteine. Eaten over the same day, they are complementary proteins."
+   }
+  },
+  {
+   "id": "ntr-protein-quality-13",
+   "unit": "protein",
+   "topic": "protein-quality",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about plant proteins are right? Select all that apply.",
+   "options": [
+    "Most hold all nine essential amino acids in some amount",
+    "They have to be paired within one meal",
+    "Soy protein is as weak as wheat protein",
+    "Combining them has no effect on quality"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The old rule of pairing at each meal was dropped decades ago.",
+    "options": [
+     "Right: they are low in one or two, not without them.",
+     "Not right: a mix over the day is enough for healthy adults.",
+     "Not right: soy scores close to milk and meat.",
+     "Not right: a good pair scores higher than either part."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-quality-14",
+   "unit": "protein",
+   "topic": "protein-quality",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An invented lentil bar has protein with an amino acid score of 0.75 and a digestibility of 84%. A bar holds 15 g of protein. Write the setup for the grams of protein that count after correction with PDCAAS. Then give the number.",
+   "why": {
+    "correct": "PDCAAS $= 0.75 \\times 0.84 = 0.63$, and $0.63 \\times 15 = 9.45$ g."
+   },
+   "setup": {
+    "answer": "0.75 * 0.84 * 15",
+    "mistakes": [
+     {
+      "expr": "0.75 * 15 * 1",
+      "why": "That leaves out digestibility."
+     },
+     {
+      "expr": "(0.75 + 0.84) / 2 * 15",
+      "why": "The two are multiplied, not averaged."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.75,
+         0.84
+        ]
+       },
+       15
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "ntr-protein-quality-15",
+   "unit": "protein",
+   "topic": "protein-quality",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cook on a tight budget wants a pot of rice to give better protein. Which cheap addition helps most?",
+   "options": [
+    "Noodles made from wheat",
+    "Oil",
+    "Split peas",
+    "More rice, cooked for a longer time so that it is softer"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Rice with peas, lentils or beans is a staple on several continents.",
+    "options": [
+     "Wheat is short of lysine, just like rice.",
+     "It has no protein.",
+     "Right: they have the lysine that rice is short of.",
+     "Cooking longer does not add lysine."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-quality-16",
+   "unit": "protein",
+   "topic": "protein-quality",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two proteins have an amino acid score of 0.80. One is digested to 95% and the other to 70%. Which statement is right?",
+   "options": [
+    "They have the same PDCAAS",
+    "Their PDCAAS values are 0.76 and 0.56",
+    "The second one is better, since it stays in the gut for longer",
+    "Their PDCAAS values are 0.95 and 0.70"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What is not absorbed cannot be built in.",
+    "options": [
+     "Digestibility differs, and it is a factor of the score.",
+     "Right: 0.80 times 0.95, and 0.80 times 0.70.",
+     "Protein that is not absorbed is of no use for building.",
+     "That leaves out the amino acid score."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-quality-17",
+   "unit": "protein",
+   "topic": "protein-quality",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "For whom does protein quality matter most? Select all that apply.",
+   "options": [
+    "An adult who eats 90 g of protein a day from many foods",
+    "A toddler who is fed mainly on one starchy staple",
+    "An older person who eats very little",
+    "An athlete who eats large mixed meals"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Quality counts when the amount is small or the variety is poor.",
+    "options": [
+     "Not right: with that much from many foods, every need is met.",
+     "Right: needs are high, amounts small, and there is little variety.",
+     "Right: with few grams, each has to count.",
+     "Not right: large mixed meals bring all nine in plenty."
+    ]
+   }
+  }
+ ]
+}

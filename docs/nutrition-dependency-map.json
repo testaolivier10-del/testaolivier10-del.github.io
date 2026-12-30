@@ -1037,7 +1037,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "protein quality and complementary proteins explained"
   },
@@ -1097,7 +1101,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "anabolism catabolism and atp explained"
   },
@@ -6192,6 +6200,161 @@
    "taughtIn": "nitrogen-balance",
    "dependsOn": [
     "nitrogen-balance"
+   ]
+  },
+  {
+   "id": "protein-quality",
+   "term": "protein quality",
+   "aliases": [],
+   "taughtIn": "protein-quality",
+   "dependsOn": [
+    "essential-amino-acid",
+    "protein-digestibility"
+   ]
+  },
+  {
+   "id": "limiting-amino-acid",
+   "term": "limiting amino acid",
+   "aliases": [
+    "limiting amino acids"
+   ],
+   "taughtIn": "protein-quality",
+   "dependsOn": [
+    "essential-amino-acid",
+    "protein-synthesis"
+   ]
+  },
+  {
+   "id": "complete-protein",
+   "term": "complete protein",
+   "aliases": [
+    "complete proteins"
+   ],
+   "taughtIn": "protein-quality",
+   "dependsOn": [
+    "protein-quality"
+   ]
+  },
+  {
+   "id": "incomplete-protein",
+   "term": "incomplete protein",
+   "aliases": [
+    "incomplete proteins"
+   ],
+   "taughtIn": "protein-quality",
+   "dependsOn": [
+    "complete-protein"
+   ]
+  },
+  {
+   "id": "complementary-proteins",
+   "term": "complementary proteins",
+   "aliases": [
+    "complementary protein",
+    "protein complementation"
+   ],
+   "taughtIn": "protein-quality",
+   "dependsOn": [
+    "limiting-amino-acid"
+   ]
+  },
+  {
+   "id": "amino-acid-score",
+   "term": "amino acid score",
+   "aliases": [
+    "amino acid scores",
+    "reference pattern"
+   ],
+   "taughtIn": "protein-quality",
+   "dependsOn": [
+    "limiting-amino-acid"
+   ]
+  },
+  {
+   "id": "pdcaas",
+   "term": "PDCAAS",
+   "aliases": [
+    "protein digestibility-corrected amino acid score"
+   ],
+   "taughtIn": "protein-quality",
+   "dependsOn": [
+    "amino-acid-score",
+    "protein-digestibility"
+   ]
+  },
+  {
+   "id": "diaas",
+   "term": "DIAAS",
+   "aliases": [
+    "digestible indispensable amino acid score"
+   ],
+   "taughtIn": "protein-quality",
+   "dependsOn": [
+    "pdcaas"
+   ]
+  },
+  {
+   "id": "metabolism",
+   "term": "metabolism (all reactions in the body)",
+   "aliases": [],
+   "taughtIn": "metabolism-overview",
+   "dependsOn": []
+  },
+  {
+   "id": "metabolic-pathway",
+   "term": "metabolic pathway",
+   "aliases": [
+    "metabolic pathways"
+   ],
+   "taughtIn": "metabolism-overview",
+   "dependsOn": [
+    "enzyme"
+   ]
+  },
+  {
+   "id": "anabolism",
+   "term": "anabolism",
+   "aliases": [
+    "anabolic"
+   ],
+   "taughtIn": "metabolism-overview",
+   "dependsOn": [
+    "metabolism"
+   ]
+  },
+  {
+   "id": "catabolism",
+   "term": "catabolism",
+   "aliases": [
+    "catabolic"
+   ],
+   "taughtIn": "metabolism-overview",
+   "dependsOn": [
+    "metabolism"
+   ]
+  },
+  {
+   "id": "atp",
+   "term": "ATP",
+   "aliases": [
+    "adenosine triphosphate",
+    "ADP"
+   ],
+   "taughtIn": "metabolism-overview",
+   "dependsOn": [
+    "metabolism"
+   ]
+  },
+  {
+   "id": "coenzyme",
+   "term": "coenzyme",
+   "aliases": [
+    "coenzymes"
+   ],
+   "taughtIn": "metabolism-overview",
+   "dependsOn": [
+    "enzyme",
+    "vitamin"
    ]
   }
  ],

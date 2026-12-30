@@ -1,0 +1,71 @@
+{
+ "topic": "protein-quality",
+ "hook": "A slice of bread and a boiled egg can hold the same number of grams of protein. Your cells would rather have the egg. Add a spoon of beans to the bread, and the difference almost disappears.",
+ "prereq": [
+  {
+   "q": "What happens to protein building when one essential amino acid runs out?",
+   "options": [
+    "It stops",
+    "It goes on with a gap",
+    "It speeds up"
+   ],
+   "correct": 0,
+   "why": "All twenty amino acids have to be on hand.",
+   "review": "protein-synthesis-turnover"
+  },
+  {
+   "q": "About what share of egg or milk protein is digested?",
+   "options": [
+    "95%",
+    "50%",
+    "20%"
+   ],
+   "correct": 0,
+   "why": "Many beans and whole grains reach about 80 to 90%.",
+   "review": "protein-digestion"
+  }
+ ],
+ "figure": {
+  "figure": "protein-quality-barrels",
+  "caption": "Which stave would you make longer first?"
+ },
+ "chain": [
+  {
+   "cause": "One essential amino acid is low in a food",
+   "effect": "it runs out first when proteins are built"
+  },
+  {
+   "cause": "Building stops there",
+   "effect": "the other amino acids are burned"
+  },
+  {
+   "cause": "A second food brings the missing one",
+   "effect": "more of both proteins can be used"
+  },
+  {
+   "cause": "Digestibility is counted as well",
+   "effect": "the score shows how many grams really help"
+  }
+ ],
+ "ideas": [
+  "The <b>limiting amino acid</b> sets the quality.",
+  "Grains are low in <b>lysine</b>; beans are low in <b>methionine and cysteine</b>. Together they fit.",
+  "<b>PDCAAS</b> = amino acid score × digestibility, at most 1.00.",
+  "A mix over the <b>day</b> is enough. It does not have to be one meal."
+ ],
+ "misconception": {
+  "wrong": "Plant proteins are missing essential amino acids.",
+  "right": "Nearly all plant foods have all nine. In most, one or two are low. Variety and enough food solve that."
+ },
+ "check": [
+  "ntr-protein-quality-1",
+  "ntr-protein-quality-2",
+  "ntr-protein-quality-3",
+  "ntr-protein-quality-4",
+  "ntr-protein-quality-6",
+  "ntr-protein-quality-7",
+  "ntr-protein-quality-9",
+  "ntr-protein-quality-14"
+ ],
+ "summary": "Protein quality depends on the mix of essential amino acids and on digestibility. The amino acid in shortest supply limits how much protein can be built. Animal foods and soy have a good mix. Grains are low in lysine and beans in methionine and cysteine, so they complement each other. PDCAAS and DIAAS put quality into one number."
+}
