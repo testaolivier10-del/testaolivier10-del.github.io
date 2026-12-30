@@ -1,0 +1,59 @@
+/* Cohort Lab (developmentalpsychology/assets/tools/cohort-lab.js). OWNED BY THIS TOOL ONLY.
+   A birth year is a color (drawn by the script); the snapshot is slate, the followed group blue green. */
+.co-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .co-stage{flex:1;}
+.co-stage [hidden]{display:none !important;}
+.co-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#EBD5B4;font-family:var(--font-ui);}
+.co-size{transition:none !important;/* with reduced motion the site gives every change a 0.01 ms transition, and the knobs read this width at once */position:absolute;left:0;top:0;pointer-events:none;}
+.co-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+.co-bar{position:absolute;top:5px;right:8px;display:flex;gap:8px;z-index:3;}
+.co-b{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;padding:0 14px;margin:0;border:2px solid #4A5B68;border-radius:999px;background:#fff;color:#22323F;font:900 15px/1 var(--font-ui);white-space:nowrap;cursor:pointer;box-shadow:0 3px 8px rgba(11,27,51,.2);touch-action:manipulation;}
+.co-b:hover{background:#EDF3F7;} .co-b .tk2-i{width:18px;height:18px;} .co-b.is-main{background:#22323F;border-color:#22323F;color:#fff;} .co-b.is-main:hover{background:#34495A;} .co-b:disabled{opacity:.5;cursor:default;} .co-b[hidden]{display:none;}
+.co-b:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;}
+/* the picture keeps its colors in both themes, and so do its knobs */
+.co-scene .tk2-drag{--cink:#2A2233;--white:#fff;--card:#fff;} :root[data-theme="dark"] .co-scene .tk2-dot{background:#fff;} .co-scene .tk2-groove::before{background:repeating-linear-gradient(90deg,rgba(60,50,30,.6) 0 6px,transparent 6px 10px);}
+.co-row{flex:none;display:flex;align-items:center;gap:10px;} .co-row .co-pre{flex:1 1 auto;} .co-row .co-bar{position:static;flex:none;box-shadow:none;} .co-row .co-b{box-shadow:none;}
+:root[data-theme="dark"] .co-row .co-b{border-color:#9FB0BC;}
+.co-pre{flex:none;display:flex;flex-wrap:wrap;gap:8px;}
+.co-p{min-height:44px;padding:0 15px;border:2px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font:800 15px/1 var(--font-ui);cursor:pointer;white-space:nowrap;} .co-p:hover{background:var(--ctint);} .co-p.is-on{border-color:var(--cink);background:var(--ctint);color:var(--cink);} .co-p:focus-visible{outline:3px solid var(--cink);outline-offset:2px;} .co-short{display:none;}
+@keyframes co-fade{from{opacity:.35;} to{opacity:1;}} .co-scene.is-fade .co-cv{animation:co-fade .22s ease-out;}
+/* why */
+.co-why{flex:none;min-height:43px;}
+.co-why .tk2-cause{min-height:0;}
+.co-why .is-snap{--cz-ink:#2C4766;} .co-why .is-film{--cz-ink:var(--film-l,#0B6A4A);}
+:root[data-theme="dark"] .co-why .is-snap{--cz-ink:#BCD7F5;} :root[data-theme="dark"] .co-why .is-film{--cz-ink:var(--film-d,#A5E6C6);}
+/* follow, all lives, play */
+.co-b.is-on{background:#22323F;border-color:#22323F;color:#fff;} :root[data-theme="dark"] .co-row .co-b.is-on{background:#DCE7EE;border-color:#DCE7EE;color:#22323F;}
+.co-fol{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 6px 0 13px;box-sizing:border-box;border:2px solid #4A5B68;border-radius:999px;background:#fff;color:#22323F;font:900 14px/1 var(--font-ui);white-space:nowrap;} .co-fol[hidden]{display:none;} .co-fol select{min-height:38px;border:0;border-radius:999px;background:transparent;color:#22323F;color-scheme:light;font:900 15px/1 var(--font-ui);cursor:pointer;padding:0 4px;} .co-fol:focus-within{outline:3px solid #0B1B33;outline-offset:2px;} .co-fol select:focus{outline:none;} :root[data-theme="dark"] .co-row .co-fol{border-color:#9FB0BC;}
+.co-num{display:flex;flex-direction:column;gap:5px;} .co-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
+.co-in input{width:128px;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.co-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .co-num.is-no input{border-color:var(--bad);} .co-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}.co-lab{font:800 14px var(--font-ui);color:var(--ink);}
+/* Test yourself */
+.co-q,.co-form,.co-msg,.co-act{display:flex;flex-direction:column;gap:12px;}
+.co-msg:empty,.co-act:empty,.co-sol:empty,.co-q:empty,.co-below:empty{display:none;}
+.co-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.co-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.co-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 16px/1.3 var(--font-ui);cursor:pointer;}
+.co-op small{font:700 13px var(--font-ui);color:var(--muted);margin-left:6px;}
+.co-op:hover{border-color:var(--cink);} .co-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .co-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.co-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .co-op input{color-scheme:dark;}
+.co-op.is-no{border-color:var(--bad);} .co-op.is-ok{border-color:var(--good);} .co-op.is-off{opacity:.55;cursor:default;}
+/* on a phone an answered problem keeps its tables; the verdict above them names the answer */
+.co-below .tk2-ok-t{margin-top:4px;} .co-below .co-msg:has(.tk2-ok-t) ~ .co-form .co-ops{display:none;}
+.co-check{align-self:flex-start;min-width:130px;} .co-check[hidden]{display:none;}
+.co-msg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;} .co-msg .tk2-ok-t{margin:0;}
+.co-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.co-act .tk2-btn{align-self:stretch;} .co-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.co-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.co-ref p{margin:0 0 10px;} .co-ref h3{margin:16px 0 8px;}
+@media (min-width:1000px){ .ls-root .co-scene{min-height:430px;} }
+@media (min-width:641px) and (max-width:820px),(min-width:1000px) and (max-width:1240px){ .co-long{display:none;} .co-short{display:inline;} }
+@media (max-width:640px){
+  .co-why{min-height:86px;}  .co-pre{gap:5px;flex-wrap:nowrap;} .co-p{flex:1 1 auto;padding:0 4px;font-size:13px;min-width:44px;} .co-long{display:none;} .co-short{display:inline;} 
+  .co-folt{display:none;} .co-fol{padding:0 4px 0 8px;} .co-fol::before{content:'Born';} .co-bar{left:6px;right:6px;justify-content:space-between;}
+  .co-scene{border-radius:14px;min-height:0;}  .co-b{padding:0 12px;font-size:14px;}
+}
+@media (max-width:379px){ .ls-root .co-why .tk2-cz{font-size:12.5px;padding-left:6px;padding-right:6px;} .ls-root .co-why .tk2-cause{gap:4px;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root .co-scene{min-height:0;flex:none;} .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} .co-stage > .tk2-head{display:none;} .co-long{display:none;} .co-short{display:inline;} .co-p{padding:0 10px;} .co-row .co-pre{gap:5px;flex-wrap:nowrap;} .co-row .co-b{padding:0 10px;font-size:14px;}  }
+@media (max-width:379px){ .co-b{padding:0 9px;font-size:13px;gap:4px;} }

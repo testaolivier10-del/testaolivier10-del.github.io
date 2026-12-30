@@ -115,7 +115,7 @@
     function wake(){ idle = 0; if(K.reduced()){ if(!(S.q && S.q.p.four)) settle(); paint(); return; } if(!raf && seen && !document.hidden){ last = 0; raf = requestAnimationFrame(tick); } }
     function tick(t){
       raf = 0; if(!G || stage.hidden) return; if(K.reduced()){ settle(); paint(); return; }
-      var dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016; last = t; now0 += dt; idle += dt; var st = S.st;
+      var dt = last ? Math.min(0.2, (t - last) / 1000) : 0.016; last = t; now0 += dt; idle += dt; var st = S.st;
       if(!G.four){
         if(play){ idle = 0; A.pi += dt * (A.pi < X.WEEKS ? 7 : A.pi < X.HOURS ? 6 : 2.6); if(A.pi >= LAST){ A.pi = LAST; play = 0; btnPlay(); } var n = Math.floor(A.pi); if(n !== st.i){ kT.value(n); go2(n); } }
         if(!A.v) settle(); var g = target(st), k = 1 - Math.exp(-dt / 0.14); Object.keys(g).forEach(function(q){ A.v[q] = Math.abs(g[q] - A.v[q]) < 0.002 ? g[q] : mix(A.v[q], g[q], k); });
