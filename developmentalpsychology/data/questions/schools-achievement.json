@@ -1,0 +1,607 @@
+{
+ "stimuli": {
+  "schools-achievement-s1": {
+   "kind": "quantitative",
+   "title": "Small classes in Tennessee",
+   "text": "From 1985 on, about 6,500 children in some 80 schools were assigned by lot to a kind of class. They stayed in it for up to four years.",
+   "source": "Mosteller, The Future of Children, 1995",
+   "table": {
+    "caption": "Design of Project STAR",
+    "cols": [
+     "Kind of class",
+     "Children per class"
+    ],
+    "rows": [
+     [
+      "Small",
+      "13 to 17"
+     ],
+     [
+      "Regular",
+      "22 to 25"
+     ],
+     [
+      "Regular with a paid aide",
+      "22 to 25"
+     ]
+    ]
+   }
+  },
+  "schools-achievement-s2": {
+   "kind": "quantitative",
+   "title": "A letter about \"bloomers\"",
+   "text": "For an invented study, teachers of 12 classes are told in September that a test has found some children who \"will bloom this year\". In truth the names were drawn by lot. In June all are tested.",
+   "invented": true,
+   "table": {
+    "caption": "Gains from September to June (invented data for practice)",
+    "cols": [
+     "Group",
+     "Children",
+     "Average gain in reading points"
+    ],
+    "rows": [
+     [
+      "Named as \"bloomers\"",
+      "60",
+      "16"
+     ],
+     [
+      "Not named",
+      "240",
+      "12"
+     ]
+    ]
+   }
+  },
+  "schools-achievement-s3": {
+   "kind": "quantitative",
+   "title": "Two short lessons online",
+   "text": "A national experiment in the United States gave 9th graders in 65 schools by lot either two short online lessons (about 25 minutes each) on the idea that ability can grow, or lessons about the brain. Here are the results for students who had been doing less well before.",
+   "source": "Yeager and colleagues, Nature, 2019",
+   "table": {
+    "caption": "A large trial on growth mindset",
+    "cols": [
+     "Measure",
+     "Control lessons",
+     "Growth lessons"
+    ],
+    "rows": [
+     [
+      "Share with a low average (below 2.0 on the 4-point scale)",
+      "46%",
+      "41%"
+     ],
+     [
+      "Average mark in main subjects",
+      "starting point",
+      "0.10 points higher"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-schools-achievement-1",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "schools-achievement",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is an achievement gap?",
+   "options": [
+    "The distance between a child's best and worst subject",
+    "The time a child misses at school",
+    "A gap in the lessons of a school year",
+    "An average difference in results between groups"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Averages hide a lot: within each group results differ far more than the averages do.",
+    "options": [
+     "It is about groups, not about one child's marks.",
+     "Missed days may add to a gap.",
+     "The word means something else here.",
+     "Right: for example between children from poor and from well-off families."
+    ]
+   }
+  },
+  {
+   "id": "dvp-schools-achievement-2",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "schools-achievement",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is this study cited more often than others on class size?",
+   "stimulus": "schools-achievement-s1",
+   "options": [
+    "It lasted the longest",
+    "Children and teachers were assigned by lot",
+    "It took place in the capital",
+    "It found the largest effect that has ever been measured in a school"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Usually schools with small classes also differ in money and in who lives nearby.",
+    "options": [
+     "Some studies have followed children for longer.",
+     "Right: so class size was the main difference between the groups.",
+     "It covered schools all over the state.",
+     "The effect was moderate. The design is what counts."
+    ]
+   }
+  },
+  {
+   "id": "dvp-schools-achievement-3",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "schools-achievement",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A school has 90 children in first grade and wants 15 in each class instead of 22.5 on average. How many more classrooms and teachers does it need?",
+   "stimulus": "schools-achievement-s1",
+   "why": {
+    "correct": "$\\frac{90}{15} - \\frac{90}{22.5} = 6 - 4 = 2$ more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        90,
+        15
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        90,
+        22.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        90,
+        15
+       ]
+      },
+      "why": "That is the total number of small classes. Subtract the 4 it already has."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-schools-achievement-4",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "schools-achievement",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Children in small classes scored a few percentile points higher, minority children and poor children gained more, and part of the lead lasted. Another state then cut class size everywhere at once and saw little gain. Which explanation is likely?",
+   "stimulus": "schools-achievement-s1",
+   "options": [
+    "It had to hire many teachers without experience",
+    "Class size has no effect",
+    "Children in the other state were less able",
+    "The first study was done with children who had been chosen because they were bright"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What works in a trial may need care when it is done on a large scale.",
+    "options": [
+     "Right: this happened in California in the late 1990s, and it can cancel the gain.",
+     "The study with the lot speaks against this.",
+     "Nothing suggests this.",
+     "They were assigned by lot from ordinary schools."
+    ]
+   }
+  },
+  {
+   "id": "dvp-schools-achievement-5",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "schools-achievement",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent was the gain of the named children larger?",
+   "stimulus": "schools-achievement-s2",
+   "why": {
+    "correct": "$\\frac{16 - 12}{12} = 33\\%$ larger."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      12,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        16,
+        12
+       ]
+      },
+      "why": "That is the difference in points. Divide it by the gain of the others."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          16,
+          12
+         ]
+        },
+        16
+       ]
+      },
+      "why": "Divide by the gain you compare <i>with</i>, 12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-schools-achievement-6",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "schools-achievement",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The children did not know about the letter. How can it have worked?",
+   "stimulus": "schools-achievement-s2",
+   "options": [
+    "By chance the bright ones were drawn",
+    "The test in September had been right",
+    "Through what teachers did: more time, warmth and harder tasks",
+    "The letter raised the intelligence of the teachers, who then gave better lessons"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look, wait time, questions, praise: small things, repeated a thousand times.",
+    "options": [
+     "With 60 of 300 drawn by lot, chance alone is unlikely to do this.",
+     "No such test was used.",
+     "Right: expectation has to turn into behavior.",
+     "A letter does not do that. And then all children would have gained."
+    ]
+   }
+  },
+  {
+   "id": "dvp-schools-achievement-7",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "schools-achievement",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Robert Rosenthal and Lenore Jacobson reported something like this in 1968. What has later research found?",
+   "stimulus": "schools-achievement-s2",
+   "options": [
+    "The effect is as large as one can imagine",
+    "The effect is real, small on average, and larger for some groups",
+    "It was made up, and nothing remains",
+    "Teachers' expectations are mostly wrong and have nothing to do with ability"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "So a link between expectation and result has two sources: teachers judge well, and they also influence.",
+    "options": [
+     "The first report was criticized for weak tests and very large claims.",
+     "Right: it seems stronger for children who already face doubt.",
+     "Many studies find a small effect.",
+     "Mostly they are fairly accurate. This too explains part of the link with results."
+    ]
+   }
+  },
+  {
+   "id": "dvp-schools-achievement-8",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "schools-achievement",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of 1,000 such students, how many fewer would have a low average with the growth lessons?",
+   "stimulus": "schools-achievement-s3",
+   "why": {
+    "correct": "$1000 \\times (0.46 - 0.41) = 50$ students."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "sub",
+       "args": [
+        0.46,
+        0.41
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        0.41
+       ]
+      },
+      "why": "This is the number who still have a low average. Subtract it from 460."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-schools-achievement-9",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "schools-achievement",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How would you describe the size of the effect?",
+   "stimulus": "schools-achievement-s3",
+   "options": [
+    "It is zero",
+    "It turns poor students into top students",
+    "It is large, since the study appeared in a famous journal and had thousands of students",
+    "Small, and cheap for less than an hour"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In schools where classmates also welcomed hard work, the gain was larger.",
+    "options": [
+     "A tenth of a point is small and was found in a very large group.",
+     "0.10 points on a 4-point scale does not do that.",
+     "Where it appears and how many take part do not make an effect larger.",
+     "Right: both parts belong in a fair summary."
+    ]
+   }
+  },
+  {
+   "id": "dvp-schools-achievement-10",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "schools-achievement",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Other reviews find almost no effect on marks when all studies are averaged. How can both be right?",
+   "stimulus": "schools-achievement-s3",
+   "options": [
+    "Effects depend on the students and on the setting",
+    "One of the reviews has to be a fraud",
+    "Marks do not allow averages",
+    "Nothing in psychology ever repeats, so that each result is as good as any other"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Does it work?\" is often better asked as \"For whom, and where?\"",
+    "options": [
+     "Right: gains showed mostly in lower-achieving students in supportive schools.",
+     "Different studies on different groups can differ honestly.",
+     "They can, with care.",
+     "Many results do repeat. The question here is when and for whom."
+    ]
+   }
+  },
+  {
+   "id": "dvp-schools-achievement-11",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "schools-achievement",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a failed test Rosa says, \"I am just dumb in math.\" Jun says, \"I did not practice fractions. I will ask for help.\" What do they differ in?",
+   "options": [
+    "In ability",
+    "In the marks they got",
+    "In their attributions",
+    "In their teachers, since Jun's teacher seems to be the friendlier one of the two"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If the cause cannot change, why try? Such thinking can grow into learned helplessness.",
+    "options": [
+     "Both failed. Nothing more is known.",
+     "The marks were the same.",
+     "Right: a cause that stays (ability) against one that can change (practice).",
+     "The text says nothing about teachers."
+    ]
+   }
+  },
+  {
+   "id": "dvp-schools-achievement-12",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "schools-achievement",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What helps to explain why children from poor families have lower scores on average? Select all that apply.",
+   "options": [
+    "Fewer books, teachers with less experience, more moves and stress",
+    "Poor parents do not care about school",
+    "A gap that is already there when school starts",
+    "Children from poor families have less wish to learn"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Schools can narrow the gap. They do not create most of it.",
+    "options": [
+     "Correct: chances differ inside and outside school.",
+     "Surveys find high hopes for their children in all income groups.",
+     "Correct: a large part of it exists by age 5.",
+     "First graders of all backgrounds start with a lot of it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-schools-achievement-13",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "schools-achievement",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sentence from a teacher supports a growth mindset in the sense that researchers mean? Select all that apply.",
+   "options": [
+    "\"You can be anything if you just want it\"",
+    "\"This method did not work. Let us find another one\"",
+    "\"Well done, you tried!\" after each wrong answer",
+    "\"Some people are not made for math, and that is fine\""
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Carol Dweck herself warned of \"effort is all that counts\".",
+    "options": [
+     "A slogan with no path. It can sound hollow.",
+     "Correct: it points to methods and help, and the goal stays high.",
+     "Praise for trying alone gives no way forward.",
+     "This is kind and lowers the bar."
+    ]
+   }
+  },
+  {
+   "id": "dvp-schools-achievement-14",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "schools-achievement",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Teachers in some East Asian countries and in the United States were asked why a child fails in math. On average the first group more often named lack of practice, the second more often talent. What may follow in class?",
+   "options": [
+    "Children in the first group have less fun at school",
+    "Children in the second group are less able",
+    "No difference, because beliefs stay in the head",
+    "Where practice counts, a weak result is a reason to go on"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "These are averages of the 1980s and 1990s, and each country has both views.",
+    "options": [
+     "The question was about causes and not about fun.",
+     "A belief about talent is no measure of talent.",
+     "Beliefs guide what one does next.",
+     "Right: where talent counts, it can be a reason to stop."
+    ]
+   }
+  },
+  {
+   "id": "dvp-schools-achievement-15",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "schools-achievement",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "School A has an average score of 70, school B of 60. Children enter A with 62 on average and B with 45. Which statement fits?",
+   "options": [
+    "A teaches better, since 70 is more than 60",
+    "Children at B gained more: 15 points against 8",
+    "Both teach equally well",
+    "Nothing can be compared, because the two schools have different children"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at growth, not just at the finish line.",
+    "options": [
+     "This leaves out where the children started.",
+     "Right: gains say more about teaching than end scores do.",
+     "15 and 8 are not equal.",
+     "Gains allow a rough comparison, with care about other differences."
+    ]
+   }
+  },
+  {
+   "id": "dvp-schools-achievement-16",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "schools-achievement",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which child shows signs of learned helplessness?",
+   "options": [
+    "Emre leaves tasks blank that he solved last week: \"I can not do it anyway\"",
+    "Tilda groans about homework and does it",
+    "Kofi fails, gets angry and tries another way",
+    "Mei asks for help before she has tried, because it is quicker"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Small steps with visible success, and help to see what caused it, can turn this around.",
+    "options": [
+     "Right: he has the skill and no longer expects it to work.",
+     "Groaning is allowed.",
+     "Anger with new tries is far from giving up.",
+     "This may be a habit, but she still expects to get a result."
+    ]
+   }
+  },
+  {
+   "id": "dvp-schools-achievement-17",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "schools-achievement",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which grade would money for smaller classes most likely bring the clearest gain, judging by Tennessee?",
+   "options": [
+    "Tenth grade",
+    "It makes no difference which grade",
+    "Eighth grade, because children of this age are the hardest to teach in large groups",
+    "First grade"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Young children need more direct help, and they are just learning how school works.",
+    "options": [
+     "The study did not include it, and evidence for older students is weaker.",
+     "The evidence is strongest for young children.",
+     "This sounds plausible, but it is not what the study tested.",
+     "Right: the study covered kindergarten to third grade, and the early years brought the main gain."
+    ]
+   }
+  }
+ ]
+}
