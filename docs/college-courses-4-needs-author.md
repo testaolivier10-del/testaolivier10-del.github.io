@@ -79,3 +79,8 @@ Doubts for a person, one line each.
 - Nutrition 13.7: US and European panels disagree on whether chromium is essential. The page gives both, without a verdict. Please read the wording once.
 - Nutrition 14.5 and 14.6: heat illness and low energy availability (written without intake numbers; 988 is named). A sports doctor should read both once.
 - Nutrition chapters 13 and 14: facts written from memory are listed in `college-courses-4-reviews/nutrition-trace-minerals-self.md` and `nutrition-sports-nutrition-self.md`.
+- Introductory Psychology 14.10 and 14.11 (eating disorders, suicide): written without numbers, methods or cases about them. A clinician should read both before launch, and 988 and 911 should be checked on that day.
+- Introductory Psychology 14.9: MMR vaccine and autism (Danish study of 2019), with one line on the changed public statements of 2025. Check the wording on the day of launch.
+- Introductory Psychology 14.1, 14.7 and 14.9: Rosenhan's study, dissociative identity disorder and neurodiversity are told as disputes, no side taken. Please read the wording once.
+- Introductory Psychology 15.1, 15.6 and 15.7: duty to protect, involuntary care, medicines and ECT are simplified, without doses or advice. A clinician should read them once.
+- Introductory Psychology chapters 14 and 15: facts written from memory are listed in `college-courses-4-reviews/intropsychology-psychological-disorders-self.md` and `intropsychology-treatment-self.md`.

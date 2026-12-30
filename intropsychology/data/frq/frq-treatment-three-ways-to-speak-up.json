@@ -1,0 +1,212 @@
+{
+ "id": "frq-treatment-three-ways-to-speak-up",
+ "type": "problem",
+ "points": 10,
+ "title": "Three ways to learn to speak up",
+ "units": [
+  "treatment"
+ ],
+ "topics": [
+  "behavior-therapy",
+  "cognitive-therapy",
+  "group-family-therapy",
+  "therapy-effectiveness"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A trial with 180 adults",
+  "invented": true,
+  "text": "A health center wants to help adults with social anxiety disorder. It assigns 180 people by chance to three groups. The first group goes on a waiting list for three months. The second meets in groups of six, where people talk about their week and support each other. The third meets in groups of six for cognitive behavioral therapy: members give short talks, order coffee with a complicated request, and test what they predicted. \"Response\" means that the score on an anxiety scale has fallen by at least half. The scale is scored by people who do not know the groups.",
+  "table": {
+   "caption": "After three months (invented data for practice)",
+   "cols": [
+    "Group",
+    "People",
+    "Responded",
+    "Dropped out"
+   ],
+   "rows": [
+    [
+     "Waiting list",
+     "60",
+     "6",
+     "3"
+    ],
+    [
+     "Support group",
+     "60",
+     "15",
+     "6"
+    ],
+    [
+     "CBT group",
+     "60",
+     "27",
+     "12"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What percent responded in each group? Which comparison shows best what the CBT method itself adds, and how many percentage points is it?",
+   "rubric": [
+    {
+     "point": "10%, 25% and 45%.",
+     "accept": [
+      "6/60, 15/60, 27/60"
+     ]
+    },
+    {
+     "point": "CBT against the support group: 45 − 25 = 20 points.",
+     "accept": [
+      "20 percentage points over the support group"
+     ]
+    }
+   ],
+   "sample": "$6/60 = 10\\%$, $15/60 = 25\\%$, and $27/60 = 45\\%$. The support group also gives attention, hope and company, so the gap between it and CBT shows what the method adds: $45 - 25 = 20$ points.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "pct",
+        "args": [
+         27,
+         60
+        ]
+       },
+       {
+        "fn": "pct",
+        "args": [
+         15,
+         60
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "pct",
+          "args": [
+           27,
+           60
+          ]
+         },
+         {
+          "fn": "pct",
+          "args": [
+           6,
+           60
+          ]
+         }
+        ]
+       },
+       "why": "This compares CBT with waiting. It includes the effect of attention and company."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Give two reasons why six people on the waiting list responded without any treatment.",
+   "rubric": [
+    {
+     "point": "Natural recovery: some get better with time.",
+     "accept": [
+      "spontaneous improvement over time"
+     ]
+    },
+    {
+     "point": "Regression toward the mean: people join when they feel worst. Or: help from elsewhere, hope because treatment is coming.",
+     "accept": [
+      "they began at an extreme",
+      "help from friends"
+     ]
+    }
+   ],
+   "sample": "Some people get better with time. Others joined when they felt worst, and after a very bad spell a more ordinary one is likely, which is regression toward the mean."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "A member thinks, \"If I stumble over a word, all will laugh.\" She stumbles on purpose during a talk. Name the C and the B in this exercise.",
+   "rubric": [
+    {
+     "point": "C: the belief is treated as a prediction and tested against what happens.",
+     "accept": [
+      "testing a belief",
+      "cognitive restructuring"
+     ]
+    },
+    {
+     "point": "B: she faces the feared situation without fleeing (exposure).",
+     "accept": [
+      "exposure",
+      "a change in behavior"
+     ]
+    }
+   ],
+   "sample": "The cognitive part is that her belief is treated as a prediction, and she checks if it comes true. The behavioral part is exposure: she meets what she fears, in front of real people, and stays."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Look at the last column. How could it make the CBT result look better or worse than it is? What did the researchers do right in the table?",
+   "rubric": [
+    {
+     "point": "If those who dropped out were doing badly and were left out, the result would look too good. 12 of 60 is a lot.",
+     "accept": [
+      "dropouts may be those who were not helped",
+      "attrition bias"
+     ]
+    },
+    {
+     "point": "They counted all 60 people who began, and not just those who finished (27/60 and not 27/48).",
+     "accept": [
+      "they divided by everyone who was assigned"
+     ]
+    }
+   ],
+   "sample": "Twelve people left the CBT group, perhaps because it was hard or did not help. If they were left out, the rate would rise to $27/48 = 56\\%$. The table counts all 60 who began, and this is the honest way."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The center would like to offer CBT to a community of recent immigrants. Name one thing that it should adapt and one that it should keep.",
+   "rubric": [
+    {
+     "point": "Adapt: language, examples, setting or who is invited, after asking the community.",
+     "accept": [
+      "translate and use local examples"
+     ]
+    },
+    {
+     "point": "Keep: the active part, facing feared situations and testing beliefs.",
+     "accept": [
+      "keep the exposure"
+     ]
+    }
+   ],
+   "sample": "It should adapt the language and the examples, for instance which situations feel embarrassing there, and ask people from the community first. It should keep the active part: facing feared situations and testing beliefs."
+  }
+ ]
+}

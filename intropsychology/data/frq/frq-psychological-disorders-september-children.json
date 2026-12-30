@@ -1,0 +1,186 @@
+{
+ "id": "frq-psychological-disorders-september-children",
+ "type": "problem",
+ "points": 9,
+ "title": "The youngest in the class",
+ "units": [
+  "psychological-disorders"
+ ],
+ "topics": [
+  "defining-disorders",
+  "neurodevelopmental-disorders"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Birthdays and a diagnosis",
+  "invented": true,
+  "text": "In a school district, a child who is six by September 1 starts first grade. A child born on August 31 is therefore almost a year younger than a classmate born on September 2 of the year before. Researchers look at the records of 40,000 pupils. They note who has a diagnosis of ADHD at the age of ten.",
+  "table": {
+   "caption": "ADHD at age ten, by birthday (invented data for practice)",
+   "cols": [
+    "Group",
+    "Pupils",
+    "With a diagnosis"
+   ],
+   "rows": [
+    [
+     "Oldest in their class (born in September)",
+     "3,200",
+     "192"
+    ],
+    [
+     "Middle (all other months)",
+     "33,800",
+     "2,535"
+    ],
+    [
+     "Youngest in their class (born in August)",
+     "3,000",
+     "270"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What percent of the youngest and what percent of the oldest pupils have a diagnosis? By what percent is the first figure higher than the second?",
+   "rubric": [
+    {
+     "point": "9% of the youngest and 6% of the oldest.",
+     "accept": [
+      "270/3000 = 9% and 192/3200 = 6%"
+     ]
+    },
+    {
+     "point": "50% higher.",
+     "accept": [
+      "one and a half times as high"
+     ]
+    }
+   ],
+   "sample": "$270/3{,}000 = 9\\%$ and $192/3{,}200 = 6\\%$. The figure for the youngest is $(9 - 6)/6 = 50\\%$ higher.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pctChange",
+      "args": [
+       {
+        "fn": "pct",
+        "args": [
+         192,
+         3200
+        ]
+       },
+       {
+        "fn": "pct",
+        "args": [
+         270,
+         3000
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "value": 3,
+       "why": "This is the gap in percentage points. Divide it by 6."
+      }
+     ],
+     "unit": "%",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Children born in August and in September hardly differ in their genes. What, then, probably explains the gap? Name the comparison that adults seem to make.",
+   "rubric": [
+    {
+     "point": "The youngest are less mature, and this is taken for ADHD (or the oldest are missed).",
+     "accept": [
+      "immaturity is mistaken for ADHD"
+     ]
+    },
+    {
+     "point": "They are compared with classmates who are up to a year older, and not with children of their own age.",
+     "accept": [
+      "compared with older classmates"
+     ]
+    }
+   ],
+   "sample": "The youngest children are up to a year less mature than others in the room. Teachers and parents compare them with their classmates, not with children of the same age, and so normal restlessness can look like a disorder."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Is this an experiment? Explain why the birthday still makes the comparison rather convincing.",
+   "rubric": [
+    {
+     "point": "No: nobody was assigned to a group by the researchers (a quasi-experiment).",
+     "accept": [
+      "quasi-experiment",
+      "no random assignment"
+     ]
+    },
+    {
+     "point": "A birthday just before or after the date is close to chance, so the groups should be alike in other ways.",
+     "accept": [
+      "birth dates are nearly random",
+      "families do not choose"
+     ]
+    }
+   ],
+   "sample": "It is not an experiment, since the researchers assigned nobody. But whether a child is born in August or September is close to chance. So the two groups should be alike in family, income and genes, and the start date is the main difference."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A parent concludes, \"So ADHD does not exist.\" Give one reason from the table and one from what you know about ADHD against this conclusion.",
+   "rubric": [
+    {
+     "point": "From the table: even among the oldest, 6 percent have the diagnosis.",
+     "accept": [
+      "the oldest also have it"
+     ]
+    },
+    {
+     "point": "From research: strong genetic part, signs from childhood on in several settings, help that works.",
+     "accept": [
+      "high heritability",
+      "lasting trouble in two or more settings",
+      "medicine beats placebo"
+     ]
+    }
+   ],
+   "sample": "Six percent of the oldest pupils have it as well, so age in class explains just a part. And twin studies show a large genetic part, the signs last and appear in several settings, and treatment helps."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Suggest one change in how children are assessed that would make mistakes of this kind rarer.",
+   "rubric": [
+    {
+     "point": "Compare each child with children of the same age in months, or ask in more than one setting and look at when the signs began.",
+     "accept": [
+      "use norms by age in months",
+      "ask parents and teachers",
+      "wait and look again"
+     ]
+    }
+   ],
+   "sample": "Rating scales could compare a child with children of the same age in months and not with the whole class. Clinicians can also ask in several settings and look again after half a year."
+  }
+ ]
+}
