@@ -1320,7 +1320,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "genes environment and body weight explained"
   },
@@ -1408,7 +1411,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "fluid balance explained"
   },
@@ -7475,6 +7482,61 @@
    ]
   },
   {
+   "id": "heritability",
+   "term": "heritability",
+   "aliases": [
+    "heritable"
+   ],
+   "taughtIn": "weight-influences",
+   "dependsOn": []
+  },
+  {
+   "id": "polygenic-obesity",
+   "term": "polygenic obesity",
+   "aliases": [
+    "polygenic"
+   ],
+   "taughtIn": "weight-influences",
+   "dependsOn": [
+    "heritability"
+   ]
+  },
+  {
+   "id": "monogenic-obesity",
+   "term": "monogenic obesity",
+   "aliases": [
+    "monogenic"
+   ],
+   "taughtIn": "weight-influences",
+   "dependsOn": [
+    "leptin"
+   ]
+  },
+  {
+   "id": "obesogenic-environment",
+   "term": "obesogenic environment",
+   "aliases": [
+    "obesogenic"
+   ],
+   "taughtIn": "weight-influences",
+   "dependsOn": [
+    "food-environment"
+   ]
+  },
+  {
+   "id": "set-point",
+   "term": "set point theory",
+   "aliases": [
+    "set point",
+    "settling point"
+   ],
+   "taughtIn": "weight-influences",
+   "dependsOn": [
+    "leptin",
+    "metabolic-adaptation"
+   ]
+  },
+  {
    "id": "total-body-water",
    "term": "total body water",
    "aliases": [
@@ -7533,6 +7595,92 @@
    ],
    "taughtIn": "water-body",
    "dependsOn": []
+  },
+  {
+   "id": "fluid-balance",
+   "term": "fluid balance",
+   "aliases": [
+    "water balance"
+   ],
+   "taughtIn": "fluid-balance",
+   "dependsOn": [
+    "total-body-water"
+   ]
+  },
+  {
+   "id": "insensible-water-loss",
+   "term": "insensible water loss",
+   "aliases": [
+    "insensible loss",
+    "insensible losses"
+   ],
+   "taughtIn": "fluid-balance",
+   "dependsOn": [
+    "fluid-balance"
+   ]
+  },
+  {
+   "id": "electrolyte",
+   "term": "electrolyte",
+   "aliases": [
+    "electrolytes"
+   ],
+   "taughtIn": "fluid-balance",
+   "dependsOn": []
+  },
+  {
+   "id": "major-mineral",
+   "term": "major mineral",
+   "aliases": [
+    "major minerals"
+   ],
+   "taughtIn": "fluid-balance",
+   "dependsOn": [
+    "mineral"
+   ]
+  },
+  {
+   "id": "trace-mineral",
+   "term": "trace mineral",
+   "aliases": [
+    "trace minerals"
+   ],
+   "taughtIn": "fluid-balance",
+   "dependsOn": [
+    "mineral"
+   ]
+  },
+  {
+   "id": "osmosis",
+   "term": "osmosis",
+   "aliases": [],
+   "taughtIn": "fluid-balance",
+   "dependsOn": [
+    "electrolyte",
+    "cell-membrane"
+   ]
+  },
+  {
+   "id": "antidiuretic-hormone",
+   "term": "antidiuretic hormone",
+   "aliases": [
+    "ADH",
+    "vasopressin"
+   ],
+   "taughtIn": "fluid-balance",
+   "dependsOn": [
+    "hormone"
+   ]
+  },
+  {
+   "id": "aldosterone",
+   "term": "aldosterone",
+   "aliases": [],
+   "taughtIn": "fluid-balance",
+   "dependsOn": [
+    "hormone",
+    "electrolyte"
+   ]
   }
  ],
  "circularDependencies": []

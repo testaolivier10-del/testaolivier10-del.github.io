@@ -1,0 +1,626 @@
+{
+ "stimuli": {
+  "weight-influences-s1": {
+   "kind": "quantitative",
+   "title": "Twelve pairs of twins",
+   "text": "In a study published in 1990, Claude Bouchard and his team fed 12 pairs of young male identical twins more than they used, in a closed research unit. Each man got the same extra 84,000 kcal over 100 days.",
+   "source": "Bouchard and others, New England Journal of Medicine, 1990",
+   "table": {
+    "caption": "The same surplus in 24 men",
+    "cols": [
+     "Result",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Average weight gain",
+      "8.1 kg"
+     ],
+     [
+      "Smallest gain",
+      "4.3 kg"
+     ],
+     [
+      "Largest gain",
+      "13.3 kg"
+     ],
+     [
+      "Differences between pairs compared with differences within pairs",
+      "about 3 times as large"
+     ]
+    ]
+   }
+  },
+  "weight-influences-s2": {
+   "kind": "quantitative",
+   "title": "Two towns",
+   "text": "Two invented towns have people of the same average age. A health office compares them.",
+   "invented": true,
+   "table": {
+    "caption": "Two towns, side by side (invented data for practice)",
+    "cols": [
+     "Feature",
+     "Millbrook",
+     "Port Alder"
+    ],
+    "rows": [
+     [
+      "Full grocery stores for each 10,000 people",
+      "4.0",
+      "0.8"
+     ],
+     [
+      "Streets with sidewalks (%)",
+      "85",
+      "30"
+     ],
+     [
+      "Adults who work nights (%)",
+      "6",
+      "24"
+     ],
+     [
+      "Median household income (US dollars)",
+      "71,000",
+      "38,000"
+     ],
+     [
+      "Adults with obesity (%)",
+      "28",
+      "41"
+     ]
+    ]
+   }
+  },
+  "weight-influences-s3": {
+   "kind": "text",
+   "title": "Two letters to an editor",
+   "text": "Read the two letters. Then answer the questions.",
+   "source": "Invented letters for practice",
+   "passage": "<p><b>Letter 1.</b> My sister and I grew up at the same table. She has always been heavier. Our aunt and our grandmother were built like her. Doctors told her to try harder. She tried harder than anyone I know. It is in our genes, and advice does nothing.</p><p><b>Letter 2.</b> In 1962 about one US adult in eight had obesity. Today it is two in five. Our genes did not change in sixty years. Our streets, jobs, shops and screens did. So it cannot be genes.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-weight-influences-1",
+   "unit": "energy-weight",
+   "topic": "weight-influences",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the usual genetic background of obesity?",
+   "options": [
+    "A change in one gene that decides everything",
+    "Many gene variants, each with a small effect",
+    "A gene that is found in people with obesity and in nobody else",
+    "Genes play no part that can be measured"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Genes set how easily a person gains weight in given surroundings.",
+    "options": [
+     "This is rare. It is called monogenic obesity.",
+     "Right: hundreds are known, and together they shift the odds.",
+     "The variants are common in people of every size.",
+     "Twin and adoption studies show a clear genetic part."
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-influences-2",
+   "unit": "energy-weight",
+   "topic": "weight-influences",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as large was the largest gain as the smallest?",
+   "stimulus": "weight-influences-s1",
+   "why": {
+    "correct": "$\\frac{13.3}{4.3} = 3.1$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      13.3,
+      4.3
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        13.3,
+        4.3
+       ]
+      },
+      "why": "That is the difference in kilograms. Divide to get \"times\"."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-influences-3",
+   "unit": "energy-weight",
+   "topic": "weight-influences",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many extra kilocalories went with each kilogram gained, on average?",
+   "stimulus": "weight-influences-s1",
+   "why": {
+    "correct": "$\\frac{84000}{8.1} = 10400$ kcal for each kilogram."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      84000,
+      8.1
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 120,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        84000,
+        13.3
+       ]
+      },
+      "why": "That uses the largest gain. The average gain was 8.1 kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-influences-4",
+   "unit": "energy-weight",
+   "topic": "weight-influences",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two brothers of one pair gained nearly the same, while pairs differed a lot. What does this point to?",
+   "stimulus": "weight-influences-s1",
+   "options": [
+    "Chance alone",
+    "Different amounts of food",
+    "A role of genes",
+    "A role of the weather"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "They also stored the fat in similar places.",
+    "options": [
+     "Chance would make brothers as different as strangers.",
+     "All men got the same surplus.",
+     "Right: identical twins share their genes, and they answered alike.",
+     "All lived in the same unit."
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-influences-5",
+   "unit": "energy-weight",
+   "topic": "weight-influences",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What limits how far this result reaches?",
+   "stimulus": "weight-influences-s1",
+   "options": [
+    "The group was small and all male",
+    "The men were not watched during the study",
+    "The surplus was not known",
+    "The men were not related"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Later studies in other groups agree that people differ widely.",
+    "options": [
+     "Right: 24 young men cannot stand for everyone.",
+     "They lived in a research unit.",
+     "It was measured with care.",
+     "They were identical twins."
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-influences-6",
+   "unit": "energy-weight",
+   "topic": "weight-influences",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points does the share of adults with obesity differ?",
+   "stimulus": "weight-influences-s2",
+   "why": {
+    "correct": "$41 - 28 = 13$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      41,
+      28
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        28,
+        41
+       ]
+      },
+      "why": "That is the relative difference. Points are a plain difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-influences-7",
+   "unit": "energy-weight",
+   "topic": "weight-influences",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as many full grocery stores does Millbrook have for its population?",
+   "stimulus": "weight-influences-s2",
+   "why": {
+    "correct": "$\\frac{4.0}{0.8} = 5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      0.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        4,
+        0.8
+       ]
+      },
+      "why": "You subtracted. \"How many times\" asks for a division."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-influences-8",
+   "unit": "energy-weight",
+   "topic": "weight-influences",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The mayor of Port Alder says: \"Our people simply lack discipline.\" Which reply fits the table best?",
+   "stimulus": "weight-influences-s2",
+   "options": [
+    "That is right, since the share is higher",
+    "That is wrong, since genes explain the gap",
+    "That is right, since night work takes discipline",
+    "Shops, streets and shifts differ too"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look at the surroundings before you judge the people.",
+    "options": [
+     "The share does not tell its cause.",
+     "The table has nothing on genes.",
+     "Then the people of Port Alder would show more of it.",
+     "Right: any of them could play a part, and discipline was not measured."
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-influences-9",
+   "unit": "energy-weight",
+   "topic": "weight-influences",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Port Alder builds sidewalks. How could the health office best find out whether this helps?",
+   "stimulus": "weight-influences-s2",
+   "options": [
+    "Ask walkers whether they like them",
+    "Compare with similar towns before and after",
+    "Measure obesity once in Port Alder, after ten years",
+    "Compare Port Alder with Millbrook once more"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Such studies of towns are called natural experiments.",
+    "options": [
+     "That tells about liking, not about health.",
+     "Right: this shows what would have changed anyway.",
+     "Without a comparison, other causes stay hidden.",
+     "The two differ in too many ways."
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-influences-10",
+   "unit": "energy-weight",
+   "topic": "weight-influences",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which part of Letter 1 is well supported by research?",
+   "stimulus": "weight-influences-s3",
+   "options": [
+    "Body size runs in families",
+    "Advice does nothing for any person at any time",
+    "Sisters have the same genes",
+    "The same table means the same food"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A single family is an anecdote, but this one fits the evidence.",
+    "options": [
+     "Right: twin and adoption studies agree on that.",
+     "That goes too far. Effects are modest, and they exist.",
+     "Sisters share about half, unless they are identical twins.",
+     "People at one table eat different amounts."
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-influences-11",
+   "unit": "energy-weight",
+   "topic": "weight-influences",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does Letter 2 show correctly?",
+   "stimulus": "weight-influences-s3",
+   "options": [
+    "Genes have no part in body weight",
+    "Screens are the main cause",
+    "A rise this fast comes from surroundings",
+    "Obesity has stopped rising"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A fast change and a large genetic part can both be true.",
+    "options": [
+     "That does not follow from a change over time.",
+     "The letter lists several changes and tests none.",
+     "Right: gene variants in a population change over many generations.",
+     "The letter does not say so."
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-influences-12",
+   "unit": "energy-weight",
+   "topic": "weight-influences",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How can both writers be partly right?",
+   "stimulus": "weight-influences-s3",
+   "options": [
+    "The first is right for women, the second for men",
+    "Genes mattered until 1962, and not since then",
+    "One of the two numbers in the letter is false",
+    "Genes sort who gains most when surroundings change"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Think of seeds of different kinds in one field. Rain makes all of them taller, and the tallest kind is still the tallest.",
+    "options": [
+     "Nothing in the letters or in research says so.",
+     "They matter as before.",
+     "The two numbers are close to published ones.",
+     "Right: the surroundings lift the whole group, and genes explain who rises most."
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-influences-13",
+   "unit": "energy-weight",
+   "topic": "weight-influences",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Explain a heritability of 60% for BMI.",
+   "why": {
+    "correct": "In other surroundings, the same genes can give another value."
+   },
+   "specific": {
+    "frame": "It means that 60% of the ___ in BMI within the group goes along with differences in ___. It does not mean that 60% of one ___ comes from genes.",
+    "slots": {
+     "a": {
+      "label": "What is explained",
+      "options": [
+       "differences between people",
+       "average value"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The average can change with no change in genes."
+      }
+     },
+     "b": {
+      "label": "Along with",
+      "options": [
+       "genes",
+       "shoe size"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Shoe size is not what twin studies compare."
+      }
+     },
+     "c": {
+      "label": "Not about",
+      "options": [
+       "person's weight",
+       "country's history"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The usual mistake is about one person, not about a country."
+      }
+     }
+    },
+    "model": "It means that 60% of the differences between people in BMI goes along with differences in genes. It does not mean that 60% of one person's weight comes from genes."
+   }
+  },
+  {
+   "id": "ntr-weight-influences-14",
+   "unit": "energy-weight",
+   "topic": "weight-influences",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the early 1960s about 13% of US adults had obesity. In 2021 to 2023 it was 40%. How many times as large is the share now?",
+   "why": {
+    "correct": "$\\frac{40}{13} = 3.1$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      40,
+      13
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        40,
+        13
+       ]
+      },
+      "why": "That is the rise in percentage points. Divide to get \"times\"."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-influences-15",
+   "unit": "energy-weight",
+   "topic": "weight-influences",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An adult starts a new medicine and gains weight within weeks, with stronger hunger than before. What is the wisest step?",
+   "options": [
+    "Stop the medicine the same day",
+    "Ask the doctor about the medicine",
+    "Take it as a lack of will",
+    "Skip meals to make up for it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Medicines are one of many influences outside of a person's control.",
+    "options": [
+     "Stopping some medicines suddenly is dangerous.",
+     "Right: some medicines for mood, epilepsy, diabetes and inflammation raise weight, and there may be another choice.",
+     "A drug can change hunger directly.",
+     "That does not touch the cause and can do harm."
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-influences-16",
+   "unit": "energy-weight",
+   "topic": "weight-influences",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these can raise the chance of weight gain? Select all that apply.",
+   "options": [
+    "Too little sleep over months",
+    "Drinking tap water",
+    "Long stress, for example about money",
+    "Living where moving about is unsafe",
+    "Eating with chopsticks"
+   ],
+   "correct": [
+    0,
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Most of these come in bundles, and often to people with little money.",
+    "options": [
+     "Right: hunger rises and energy to move falls.",
+     "Not right: water has no energy.",
+     "Right: it changes sleep, hunger and food choices.",
+     "Right: people walk and play less outside.",
+     "Not right: there is no such effect."
+    ]
+   }
+  },
+  {
+   "id": "ntr-weight-influences-17",
+   "unit": "energy-weight",
+   "topic": "weight-influences",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion follows from the fact that BMI is highly heritable? Select all that apply.",
+   "options": [
+    "Surroundings do not matter",
+    "Two people can eat and move alike and weigh differently",
+    "Weight is fixed at birth",
+    "Children will have the weight of their parents"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A tendency is not a destiny, and a result is not a merit.",
+    "options": [
+     "Not right: they changed the average within a few decades.",
+     "Right: bodies answer the same surroundings in different ways.",
+     "Not right: genes shape a tendency.",
+     "Not right: there is a tendency, with much spread."
+    ]
+   }
+  }
+ ]
+}
