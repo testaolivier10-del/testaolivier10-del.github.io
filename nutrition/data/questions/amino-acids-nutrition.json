@@ -1,0 +1,754 @@
+{
+ "stimuli": {
+  "amino-acids-nutrition-s1": {
+   "kind": "quantitative",
+   "title": "What a kilogram of body needs",
+   "text": "The Recommended Dietary Allowances for some essential amino acids, for healthy adults.",
+   "source": "Dietary Reference Intakes, National Academies, 2005",
+   "table": {
+    "caption": "RDA for five amino acids",
+    "cols": [
+     "Amino acid",
+     "RDA (mg per kg a day)"
+    ],
+    "rows": [
+     [
+      "Leucine",
+      "42"
+     ],
+     [
+      "Lysine",
+      "38"
+     ],
+     [
+      "Valine",
+      "24"
+     ],
+     [
+      "Threonine",
+      "20"
+     ],
+     [
+      "Tryptophan",
+      "5"
+     ]
+    ]
+   }
+  },
+  "amino-acids-nutrition-s2": {
+   "kind": "quantitative",
+   "title": "One left out at a time",
+   "text": "Young mice eat a diet in which the only source of protein is a mix of pure amino acids. Each group gets the full mix or a mix with one amino acid left out. Energy is the same for all.",
+   "invented": true,
+   "table": {
+    "caption": "Growth on pure amino acids (invented data for practice)",
+    "cols": [
+     "Mix",
+     "Weight change in two weeks (g)"
+    ],
+    "rows": [
+     [
+      "Full mix",
+      "+6.4"
+     ],
+     [
+      "No alanine",
+      "+6.3"
+     ],
+     [
+      "No lysine",
+      "−2.1"
+     ],
+     [
+      "No tyrosine",
+      "+6.2"
+     ],
+     [
+      "No phenylalanine",
+      "−2.4"
+     ],
+     [
+      "No phenylalanine and no tyrosine",
+      "−3.0"
+     ]
+    ]
+   }
+  },
+  "amino-acids-nutrition-s3": {
+   "kind": "quantitative",
+   "title": "What are they made of?",
+   "text": "The mass of one unit of four amino acids, in atomic mass units, and how much of it is nitrogen and sulfur.",
+   "source": "Standard atomic masses, rounded",
+   "table": {
+    "caption": "Mass by element",
+    "cols": [
+     "Amino acid",
+     "Whole molecule",
+     "Nitrogen",
+     "Sulfur"
+    ],
+    "rows": [
+     [
+      "Glycine",
+      "75",
+      "14",
+      "0"
+     ],
+     [
+      "Lysine",
+      "146",
+      "28",
+      "0"
+     ],
+     [
+      "Methionine",
+      "149",
+      "14",
+      "32"
+     ],
+     [
+      "Cysteine",
+      "121",
+      "14",
+      "32"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-amino-acids-nutrition-1",
+   "unit": "protein",
+   "topic": "amino-acids-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which part of an amino acid makes lysine different from glycine?",
+   "options": [
+    "The amino group",
+    "The acid group",
+    "The side chain",
+    "The central carbon and the hydrogen bound to it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The frame stays the same, and the side chain changes.",
+    "options": [
+     "Every one of the twenty carries nitrogen in this place.",
+     "This part is the same in all of them.",
+     "Right: glycine has one hydrogen there, and lysine has a chain of four carbons with a nitrogen at the end.",
+     "Both have them."
+    ]
+   }
+  },
+  {
+   "id": "ntr-amino-acids-nutrition-2",
+   "unit": "protein",
+   "topic": "amino-acids-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many grams of lysine a day is the RDA for an adult who weighs 65 kg?",
+   "stimulus": "amino-acids-nutrition-s1",
+   "why": {
+    "correct": "$38 \\times 65 = 2470$ mg, which is $2.47$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        38,
+        65
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        38,
+        65
+       ]
+      },
+      "why": "That is in milligrams. Divide by 1,000 to get grams."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          42,
+          65
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That is the row for leucine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-amino-acids-nutrition-3",
+   "unit": "protein",
+   "topic": "amino-acids-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as much leucine as tryptophan does an adult need?",
+   "stimulus": "amino-acids-nutrition-s1",
+   "why": {
+    "correct": "$\\frac{42}{5} = 8.4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      42,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        42,
+        5
+       ]
+      },
+      "why": "That is a difference in milligrams. \"How many times\" asks you to divide."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5,
+        42
+       ]
+      },
+      "why": "Upside down: divide the larger need, leucine, by the smaller one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-amino-acids-nutrition-4",
+   "unit": "protein",
+   "topic": "amino-acids-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The need for tryptophan is small. Is tryptophan then less essential than leucine?",
+   "stimulus": "amino-acids-nutrition-s1",
+   "options": [
+    "Yes, since the body can wait longer for it",
+    "No, \"essential\" is about source, not amount",
+    "Yes, since essential nutrients are the ones that are needed in the largest amounts",
+    "No, since the body turns leucine into tryptophan"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A small need that is not met stops the work just as a large one does.",
+    "options": [
+     "Without it, building protein slows within days.",
+     "Right: neither can be made by the body, so both have to come from food.",
+     "Vitamins are essential in tiny amounts.",
+     "It cannot do that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-amino-acids-nutrition-5",
+   "unit": "protein",
+   "topic": "amino-acids-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An ad says: \"Our drink has 100% of the leucine you need, so your protein needs are covered.\" What is missing?",
+   "stimulus": "amino-acids-nutrition-s1",
+   "options": [
+    "The amount of leucine in milligrams for each serving",
+    "The energy of the drink",
+    "Proof that leucine is an essential amino acid",
+    "The other eight essential amino acids"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Nine separate needs cannot be met with one supply.",
+    "options": [
+     "That would help, but a precise number would not save the claim.",
+     "Kilocalories do not change which amino acids are in it.",
+     "It is one of the nine.",
+     "Right: each has its own requirement, and leucine cannot stand in for them."
+    ]
+   }
+  },
+  {
+   "id": "ntr-amino-acids-nutrition-6",
+   "unit": "protein",
+   "topic": "amino-acids-nutrition",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these did the mice have to get from food? Select all that apply.",
+   "stimulus": "amino-acids-nutrition-s2",
+   "options": [
+    "Alanine",
+    "Lysine",
+    "Tyrosine",
+    "Phenylalanine"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Leave one out and watch: this is how essential amino acids were found.",
+    "options": [
+     "Not right: they grew as well without it, so they made their own.",
+     "Right: without it they lost weight.",
+     "Not right: with phenylalanine in the diet, they grew almost as well.",
+     "Right: without it they lost weight, even with tyrosine present."
+    ]
+   }
+  },
+  {
+   "id": "ntr-amino-acids-nutrition-7",
+   "unit": "protein",
+   "topic": "amino-acids-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mice without tyrosine grow well, and mice without phenylalanine do not. Which explanation fits?",
+   "stimulus": "amino-acids-nutrition-s2",
+   "options": [
+    "The body makes tyrosine from phenylalanine",
+    "The body makes phenylalanine from tyrosine",
+    "Neither can be made from the other",
+    "Tyrosine is not used in the proteins of the body, so its absence goes unnoticed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So tyrosine is not essential as long as there is enough phenylalanine.",
+    "options": [
+     "Right: the step runs one way. Tyrosine cannot be turned back.",
+     "Then the mice without phenylalanine would have grown.",
+     "Then the group without tyrosine would have lost weight.",
+     "It is in most proteins. Here the mice made it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-amino-acids-nutrition-8",
+   "unit": "protein",
+   "topic": "amino-acids-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many grams heavier did mice on the full mix end up than mice without lysine, if all started at the same weight?",
+   "stimulus": "amino-acids-nutrition-s2",
+   "why": {
+    "correct": "$6.4 - (-2.1) = 8.5$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      6.4,
+      2.1
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        6.4,
+        2.1
+       ]
+      },
+      "why": "The mice without lysine lost weight, so the two changes point in opposite directions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-amino-acids-nutrition-9",
+   "unit": "protein",
+   "topic": "amino-acids-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A few people are born with an enzyme that hardly turns phenylalanine into tyrosine. What does tyrosine become for them?",
+   "stimulus": "amino-acids-nutrition-s2",
+   "options": [
+    "A nutrient that they no longer need",
+    "An amino acid that food must supply",
+    "A substance that their body turns into phenylalanine instead of the other way round",
+    "A source of extra energy that replaces glucose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The condition decides: \"conditionally essential\" means that it depends.",
+    "options": [
+     "They use it in proteins like everyone else.",
+     "Right: when the body cannot make it, a conditionally essential amino acid becomes essential.",
+     "The step does not run backward.",
+     "This has nothing to do with what the enzyme does."
+    ]
+   }
+  },
+  {
+   "id": "ntr-amino-acids-nutrition-10",
+   "unit": "protein",
+   "topic": "amino-acids-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the mass of glycine is nitrogen?",
+   "stimulus": "amino-acids-nutrition-s3",
+   "why": {
+    "correct": "$\\frac{14}{75} \\times 100 = 18.7\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      14,
+      75
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        14,
+        61
+       ]
+      },
+      "why": "Divide by the whole molecule, nitrogen included."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        75,
+        14
+       ]
+      },
+      "why": "Put the part on top and the whole below, then multiply by 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-amino-acids-nutrition-11",
+   "unit": "protein",
+   "topic": "amino-acids-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A supplement capsule holds 500 mg of methionine. How many milligrams of sulfur is that?",
+   "stimulus": "amino-acids-nutrition-s3",
+   "why": {
+    "correct": "$\\frac{32}{149} \\times 500 = 107$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        32,
+        149
+       ]
+      },
+      500
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          14,
+          149
+         ]
+        },
+        500
+       ]
+      },
+      "why": "That is the nitrogen."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          32,
+          121
+         ]
+        },
+        500
+       ]
+      },
+      "why": "That uses the mass of cysteine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-amino-acids-nutrition-12",
+   "unit": "protein",
+   "topic": "amino-acids-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Lysine holds two nitrogen atoms and glycine holds one. Where is the second one?",
+   "stimulus": "amino-acids-nutrition-s3",
+   "options": [
+    "In the acid group",
+    "On the central carbon, next to the first",
+    "At the end of its side chain",
+    "In a water molecule bound to it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That extra nitrogen gives lysine a positive charge in the body.",
+    "options": [
+     "The acid group holds carbon, oxygen and hydrogen.",
+     "That carbon carries one amino group in every amino acid.",
+     "Right: the frame is the same, so any extra atom has to be in the side chain.",
+     "Water has no nitrogen."
+    ]
+   }
+  },
+  {
+   "id": "ntr-amino-acids-nutrition-13",
+   "unit": "protein",
+   "topic": "amino-acids-nutrition",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Three groups",
+   "why": {
+    "correct": "The words describe where the supply comes from, not how useful it is."
+   },
+   "specific": {
+    "frame": "There are ___ essential amino acids. An amino acid that the body can make is called ___. Leucine, isoleucine and valine are named after their ___ side chains.",
+    "slots": {
+     "a": {
+      "label": "Number",
+      "options": [
+       "nine",
+       "twenty"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Twenty is the number of all the amino acids that are common in proteins."
+      }
+     },
+     "b": {
+      "label": "Can be made",
+      "options": [
+       "nonessential",
+       "useless"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The body needs it as much as the others. It just has its own supply."
+      }
+     },
+     "c": {
+      "label": "Shape",
+      "options": [
+       "branched",
+       "sulfur-containing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sulfur is found in methionine and cysteine."
+      }
+     }
+    },
+    "model": "There are nine essential amino acids. An amino acid that the body can make is called nonessential. Leucine, isoleucine and valine are named after their branched side chains."
+   }
+  },
+  {
+   "id": "ntr-amino-acids-nutrition-14",
+   "unit": "protein",
+   "topic": "amino-acids-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A baby born ten weeks early receives milk with extra cysteine. Why might that be needed?",
+   "options": [
+    "An early baby makes too little cysteine",
+    "Cysteine is one of the nine essential amino acids for people of any age",
+    "An early baby has no use for methionine",
+    "Cysteine has no nitrogen, which is easier on the kidneys"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Early birth, severe burns and some illnesses can move an amino acid from one list to the other.",
+    "options": [
+     "Right: the enzymes for it are not ready yet, so cysteine is conditionally essential.",
+     "It is not on that list. Healthy adults make it from methionine.",
+     "It does use methionine. The step to cysteine is what is slow.",
+     "Every amino acid has nitrogen."
+    ]
+   }
+  },
+  {
+   "id": "ntr-amino-acids-nutrition-15",
+   "unit": "protein",
+   "topic": "amino-acids-nutrition",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which elements are found in protein and not in starch? Select all that apply.",
+   "options": [
+    "Nitrogen",
+    "Oxygen",
+    "Sulfur",
+    "Hydrogen"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Starch is made of carbon, hydrogen and oxygen.",
+    "options": [
+     "Right: it is in the amino group of every amino acid.",
+     "Not right: starch has plenty of oxygen.",
+     "Right: it is in the side chains of methionine and cysteine.",
+     "Not right: starch has it too."
+    ]
+   }
+  },
+  {
+   "id": "ntr-amino-acids-nutrition-16",
+   "unit": "protein",
+   "topic": "amino-acids-nutrition",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person eats plenty of energy and all amino acids except threonine for some weeks. What would you expect? Select all that apply.",
+   "options": [
+    "The body makes threonine from other amino acids",
+    "Proteins are built with a gap where threonine belongs",
+    "The body breaks down some of its own protein to get threonine",
+    "Nothing, since extra energy replaces an amino acid"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "One missing amino acid is enough to put the body on the losing side.",
+    "options": [
+     "Not right: threonine is one of the nine that it cannot make.",
+     "Not right: a chain with a missing unit is not finished.",
+     "Right: muscle is the largest supply.",
+     "Not right: energy has no nitrogen and no side chain."
+    ]
+   }
+  },
+  {
+   "id": "ntr-amino-acids-nutrition-17",
+   "unit": "protein",
+   "topic": "amino-acids-nutrition",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented adult of 72 kg needs 20 mg of threonine per kg a day. A cup of cooked beans has 610 mg. Write the setup for the percent of the day's need in one cup. Then give the number.",
+   "why": {
+    "correct": "$20 \\times 72 = 1440$ mg a day, and $\\frac{610}{1440} \\times 100 = 42\\%$."
+   },
+   "setup": {
+    "answer": "610 / (20 * 72) * 100",
+    "mistakes": [
+     {
+      "expr": "(20 * 72) / 610 * 100",
+      "why": "The cup is the part, so it goes on top."
+     },
+     {
+      "expr": "610 / 72 * 100",
+      "why": "Work out the need for the whole body first: 20 mg for each kg."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       610,
+       {
+        "fn": "mul",
+        "args": [
+         20,
+         72
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.6
+    }
+   }
+  }
+ ]
+}
