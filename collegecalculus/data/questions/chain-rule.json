@@ -1,0 +1,591 @@
+{
+ "stimuli": {
+  "chain-rule-s1": {
+   "kind": "quantitative",
+   "title": "A van and its fuel",
+   "text": "A van uses $F(v)$ liters of fuel per hour at a steady speed of $v$ km/h. The speed itself depends on the time $t$ in seconds, so the fuel rate is $F(v(t))$.",
+   "invented": true,
+   "table": {
+    "caption": "A van and its fuel (invented data for practice)",
+    "cols": [
+     "Speed $v$ (km/h)",
+     "60",
+     "80",
+     "100"
+    ],
+    "rows": [
+     [
+      "$F(v)$ (L/h)",
+      "4.2",
+      "6.0",
+      "9.0"
+     ],
+     [
+      "$F'(v)$ (L/h per km/h)",
+      "0.06",
+      "0.11",
+      "0.20"
+     ]
+    ]
+   }
+  },
+  "chain-rule-s2": {
+   "kind": "visual",
+   "title": "A wave in the exponent",
+   "text": "The graph shows $f(x) = e^{\\sin x}$ for $0 \\le x \\le 2\\pi$. The two turning points are marked.",
+   "invented": true,
+   "figure": "chain-rule-exp-sine"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-chain-rule-1",
+   "unit": "derivative-rules",
+   "topic": "chain-rule",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The van passes 80 km/h while it speeds up by 2.5 km/h each second. How fast does its fuel rate grow at that moment, in L/h per second?",
+   "stimulus": "chain-rule-s1",
+   "why": {
+    "correct": "$\\frac{dF}{dt} = \\frac{dF}{dv} \\cdot \\frac{dv}{dt} = 0.11 \\cdot 2.5 = 0.275$ L/h per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.11,
+      2.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "Use $F'(80) = 0.11$ and not $F(80) = 6.0$."
+     },
+     {
+      "value": 0.11,
+      "why": "That is the change for each km/h. The speed changes by 2.5 km/h each second."
+     },
+     {
+      "value": 0.044,
+      "why": "Multiply the two rates. Do not divide them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-chain-rule-2",
+   "unit": "derivative-rules",
+   "topic": "chain-rule",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do the units show that you multiply $\\frac{dF}{dv}$ by $\\frac{dv}{dt}$?",
+   "stimulus": "chain-rule-s1",
+   "options": [
+    "Both rates have the same unit",
+    "The km/h cancel, and L/h per second is left",
+    "The seconds cancel, and L/h is left",
+    "The product of two rates is a plain number without a unit"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "$\\frac{\\text{L/h}}{\\text{km/h}} \\cdot \\frac{\\text{km/h}}{\\text{s}} = \\frac{\\text{L/h}}{\\text{s}}$.",
+    "options": [
+     "One is in L/h per km/h, the other in km/h per second.",
+     "Right: the unit of the middle quantity drops out of the product.",
+     "Seconds stay in the result, since we ask for a change per second.",
+     "It has one here: L/h per second."
+    ]
+   }
+  },
+  {
+   "id": "ccl-chain-rule-3",
+   "unit": "derivative-rules",
+   "topic": "chain-rule",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 100 km/h the driver brakes, and the speed falls by 6 km/h each second. Find $\\frac{dF}{dt}$ in L/h per second.",
+   "stimulus": "chain-rule-s1",
+   "why": {
+    "correct": "$F'(100) \\cdot v'(t) = 0.20 \\cdot (-6) = -1.2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.2,
+      -6
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1.2,
+      "why": "The speed is falling, so $\\frac{dv}{dt} = -6$."
+     },
+     {
+      "value": -0.36,
+      "why": "Take $F'$ at 100, where the van is, not at 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-chain-rule-4",
+   "unit": "derivative-rules",
+   "topic": "chain-rule",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same speeding up, 2.5 km/h each second, happens at 60 and at 100 km/h. What does the table say?",
+   "stimulus": "chain-rule-s1",
+   "options": [
+    "The fuel rate grows equally fast both times",
+    "The fuel rate grows faster at 60 km/h",
+    "The fuel rate grows over 3 times as fast at 100",
+    "Nothing, since no formula for the speed $v(t)$ is given here"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The outer derivative is taken where the inner function is at that moment.",
+    "options": [
+     "That would need equal values of $F'$. They are 0.06 and 0.20.",
+     "$F'(60)$ is the smallest value in the row.",
+     "Right: $0.20 \\cdot 2.5 = 0.5$ against $0.06 \\cdot 2.5 = 0.15$.",
+     "You need only its rate at that moment, and that is given."
+    ]
+   }
+  },
+  {
+   "id": "ccl-chain-rule-5",
+   "unit": "derivative-rules",
+   "topic": "chain-rule",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $f'(x)$.",
+   "stimulus": "chain-rule-s2",
+   "why": {
+    "correct": "Outer function $e^u$, inner function $u = \\sin x$. So $f'(x) = e^{\\sin x} \\cdot \\cos x$."
+   },
+   "expr": {
+    "answer": "cos(x)*e^(sin(x))",
+    "lhs": "f'(x) =",
+    "mistakes": [
+     {
+      "expr": "e^(sin(x))",
+      "why": "The inner derivative $\\cos x$ is missing."
+     },
+     {
+      "expr": "e^(cos(x))",
+      "why": "Keep the inner function in the exponent and multiply by its derivative."
+     },
+     {
+      "expr": "cos(x)*e^(cos(x))",
+      "why": "The exponent stays $\\sin x$. Only the factor in front is new."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-chain-rule-6",
+   "unit": "derivative-rules",
+   "topic": "chain-rule",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the slope of the graph at $x = \\pi$?",
+   "stimulus": "chain-rule-s2",
+   "why": {
+    "correct": "$f'(\\pi) = e^{\\sin\\pi} \\cdot \\cos\\pi = e^0 \\cdot (-1) = -1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "exp",
+       "args": [
+        0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "$\\cos\\pi$ is $-1$, and the graph is falling there."
+     },
+     {
+      "value": 0,
+      "why": "$\\sin\\pi = 0$ stands in the exponent, and $e^0 = 1$."
+     },
+     {
+      "value": -2.718,
+      "why": "$e^{\\sin\\pi} = e^0 = 1$, not $e$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-chain-rule-7",
+   "unit": "derivative-rules",
+   "topic": "chain-rule",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the turning points of $e^{\\sin x}$ sit at the same inputs as those of $\\sin x$?",
+   "stimulus": "chain-rule-s2",
+   "options": [
+    "Because both graphs have the same heights there",
+    "Because $e^{\\sin x}$ is 0 where $\\sin x$ is 0",
+    "Because both functions have the same derivative",
+    "Because $e^{\\sin x} \\ne 0$ in $e^{\\sin x}\\cos x$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$f'(x) = 0$ exactly where $\\cos x = 0$, at $\\frac{\\pi}{2}$ and $\\frac{3\\pi}{2}$.",
+    "options": [
+     "The heights differ: $\\sin\\frac{\\pi}{2} = 1$, but $e^1 \\approx 2.7$.",
+     "$e^{\\sin x}$ is positive for each $x$.",
+     "The derivatives differ by the factor $e^{\\sin x}$.",
+     "Right: the other factor, $e^{\\sin x}$, is positive for each $x$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-chain-rule-8",
+   "unit": "derivative-rules",
+   "topic": "chain-rule",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the right side of the equation of the tangent line at $x = 0$.",
+   "stimulus": "chain-rule-s2",
+   "why": {
+    "correct": "$f(0) = e^0 = 1$ and $f'(0) = e^0 \\cdot 1 = 1$, so $y = 1 + x$."
+   },
+   "expr": {
+    "answer": "x+1",
+    "lhs": "y =",
+    "mistakes": [
+     {
+      "expr": "x",
+      "why": "The line has to pass through $(0, 1)$."
+     },
+     {
+      "expr": "1",
+      "why": "$f'(0) = e^{\\sin 0}\\cos 0 = 1$, so the line is not level."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-chain-rule-9",
+   "unit": "derivative-rules",
+   "topic": "chain-rule",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the derivative of $f(g(x))$?",
+   "options": [
+    "$f'(g(x)) \\cdot g'(x)$",
+    "$f'(g'(x))$",
+    "$f'(x) \\cdot g'(x)$",
+    "$f'(x)g(x) + f(x)g'(x)$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Work from the outside in, and multiply as you go.",
+    "options": [
+     "Right: outer derivative at the inner function, times the inner derivative.",
+     "The inner function stays inside. Its derivative becomes a factor.",
+     "$f'$ has to be taken at $g(x)$, because that is what goes into $f$.",
+     "That is the product rule, for $f(x)$ times $g(x)$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-chain-rule-10",
+   "unit": "derivative-rules",
+   "topic": "chain-rule",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\frac{dy}{dx}$ for $y = (x^2 - 3x)^6$.",
+   "why": {
+    "correct": "Outer function $u^6$, inner function $u = x^2 - 3x$: $6(x^2 - 3x)^5 \\cdot (2x - 3)$."
+   },
+   "expr": {
+    "answer": "6(x^2-3x)^5*(2x-3)",
+    "lhs": "\\frac{dy}{dx} =",
+    "domain": [
+     -1,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "6(x^2-3x)^5",
+      "why": "Multiply by the inner derivative, $2x - 3$."
+     },
+     {
+      "expr": "6(2x-3)^5",
+      "why": "The bracket keeps the inner function. Its derivative goes outside as a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-chain-rule-11",
+   "unit": "derivative-rules",
+   "topic": "chain-rule",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $f'(x)$ for $f(x) = \\sqrt{1 + e^x}$.",
+   "why": {
+    "correct": "$f(x) = (1 + e^x)^{1/2}$, so $f'(x) = \\frac{1}{2}(1 + e^x)^{-1/2} \\cdot e^x = \\frac{e^x}{2\\sqrt{1 + e^x}}$."
+   },
+   "expr": {
+    "answer": "e^x/(2sqrt(1+e^x))",
+    "lhs": "f'(x) =",
+    "domain": [
+     -2,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "1/(2sqrt(1+e^x))",
+      "why": "The inner derivative $e^x$ is missing."
+     },
+     {
+      "expr": "1/(2sqrt(e^x))",
+      "why": "The whole inner function $1 + e^x$ stays under the root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-chain-rule-12",
+   "unit": "derivative-rules",
+   "topic": "chain-rule",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $g'(x)$ for $g(x) = x\\sqrt{9 - x^2}$ on $-3 \\lt x \\lt 3$.",
+   "why": {
+    "correct": "Product rule first, chain rule inside it: $\\sqrt{9 - x^2} + x \\cdot \\frac{-2x}{2\\sqrt{9 - x^2}} = \\frac{9 - 2x^2}{\\sqrt{9 - x^2}}$."
+   },
+   "expr": {
+    "answer": "(9-2x^2)/sqrt(9-x^2)",
+    "lhs": "g'(x) =",
+    "domain": [
+     -2.5,
+     2.5
+    ],
+    "mistakes": [
+     {
+      "expr": "sqrt(9-x^2)+x/(2sqrt(9-x^2))",
+      "why": "The root needs its inner derivative, $-2x$."
+     },
+     {
+      "expr": "-x^2/sqrt(9-x^2)",
+      "why": "That is the second term. Add the first one, $1 \\cdot \\sqrt{9 - x^2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-chain-rule-13",
+   "unit": "derivative-rules",
+   "topic": "chain-rule",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $\\frac{dy}{dx}$ for $y = \\sin(e^{2x})$. There are three layers.",
+   "why": {
+    "correct": "From the outside in: $\\cos(e^{2x})$, then $e^{2x}$, then 2. Multiply: $2e^{2x}\\cos(e^{2x})$."
+   },
+   "expr": {
+    "answer": "2e^(2x)*cos(e^(2x))",
+    "lhs": "\\frac{dy}{dx} =",
+    "domain": [
+     -1,
+     0.7
+    ],
+    "mistakes": [
+     {
+      "expr": "e^(2x)*cos(e^(2x))",
+      "why": "The innermost layer $2x$ gives one more factor, 2."
+     },
+     {
+      "expr": "cos(2e^(2x))",
+      "why": "Keep $e^{2x}$ inside the cosine. Its derivative is a factor outside."
+     },
+     {
+      "expr": "2cos(e^(2x))",
+      "why": "The middle layer $e^{2x}$ gives the factor $e^{2x}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-chain-rule-14",
+   "unit": "derivative-rules",
+   "topic": "chain-rule",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which derivatives are right? Select all that apply.",
+   "options": [
+    "$(\\cos^3 x)' = 3\\cos^2 x$",
+    "$(\\cos(x^3))' = -3x^2\\sin(x^3)$",
+    "$(e^{5x})' = e^{5x}$",
+    "$(\\tan 4x)' = \\sec^2(4x)$",
+    "$(\\sin^2 x)' = 2\\sin x\\cos x$"
+   ],
+   "correct": [
+    1,
+    4
+   ],
+   "why": {
+    "correct": "$\\cos^3 x$ means $(\\cos x)^3$. Ask what is done last: that is the outer function.",
+    "options": [
+     "The inner function is $\\cos x$, so a factor $-\\sin x$ is missing.",
+     "Right: here the inner function is $x^3$.",
+     "The inner derivative 5 is missing.",
+     "The inner derivative 4 is missing.",
+     "Right: the outer function is the square."
+    ]
+   }
+  },
+  {
+   "id": "ccl-chain-rule-15",
+   "unit": "derivative-rules",
+   "topic": "chain-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Let $k(x) = \\sqrt{f(x)}$ with $f(2) = 9$ and $f'(2) = -4$. Find $k'(2)$. Type a fraction or three decimals.",
+   "why": {
+    "correct": "$k'(x) = \\frac{f'(x)}{2\\sqrt{f(x)}}$, so $k'(2) = \\frac{-4}{2 \\cdot 3} = -\\frac{2}{3}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -4,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "sqrt",
+         "args": [
+          9
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.1667,
+      "why": "That is the outer derivative alone. Multiply by $f'(2) = -4$."
+     },
+     {
+      "value": -1.3333,
+      "why": "The derivative of the root has a 2 in the bottom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-chain-rule-16",
+   "unit": "derivative-rules",
+   "topic": "chain-rule",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A swing makes the angle $\\theta(t) = 0.4\\cos(1.8t)$ radians with the vertical after $t$ seconds. Find $\\theta'(t)$, its rate in radians per second.",
+   "why": {
+    "correct": "$\\theta'(t) = 0.4 \\cdot (-\\sin(1.8t)) \\cdot 1.8 = -0.72\\sin(1.8t)$."
+   },
+   "expr": {
+    "answer": "-0.72sin(1.8t)",
+    "lhs": "\\theta'(t) =",
+    "vars": [
+     "t"
+    ],
+    "mistakes": [
+     {
+      "expr": "-0.4sin(1.8t)",
+      "why": "The inner derivative 1.8 is missing."
+     },
+     {
+      "expr": "0.72sin(1.8t)",
+      "why": "The derivative of the cosine has a minus sign."
+     },
+     {
+      "expr": "-0.72sin(t)",
+      "why": "The inner function $1.8t$ stays inside the sine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-chain-rule-17",
+   "unit": "derivative-rules",
+   "topic": "chain-rule",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$f$ is even and differentiable, so $f(-x) = f(x)$. What do you get when you differentiate both sides?",
+   "options": [
+    "$f'(-x) = f'(x)$, so $f'$ is even",
+    "$-f'(x) = f'(x)$, so $f'$ is 0",
+    "$-f'(-x) = f'(x)$, so $f'$ is odd",
+    "$f'(-x) = -f'(-x)$, so $f'$ is odd"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In a mirror image, each climb becomes a fall of the same steepness.",
+    "options": [
+     "The left side has the inner function $-x$, which brings a factor $-1$.",
+     "The outer derivative is taken at $-x$, not at $x$.",
+     "Right: the inner derivative is $-1$. An example is $x^2$ with $2x$.",
+     "The right side is $f(x)$, and its derivative is $f'(x)$."
+    ]
+   }
+  }
+ ]
+}

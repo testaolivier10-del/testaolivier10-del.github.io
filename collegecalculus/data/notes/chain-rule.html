@@ -1,0 +1,53 @@
+<p>So far every formula was for the plain input $x$: we can differentiate $\sin x$ but not $\sin 3x$, and $e^x$ but not $e^{-x}$. The missing piece is a rule for functions inside functions. It is the most used rule in calculus, and its idea is easy: rates in a row multiply.</p>
+
+<h2>Rates in a row multiply</h2>
+<p>A cyclist turns the pedals. Each turn of the pedals makes the back wheel turn 3 times, and each turn of the wheel moves the bike 2 meters. So one turn of the pedals moves the bike $3 \cdot 2 = 6$ meters. Nobody would add the 3 and the 2.</p>
+<p>The same holds for small steps through any two functions.</p>
+<figure id="fig-pass" data-fig="chain-rule-passed-on"><figcaption>The function $y = \sqrt{x^2 + 5}$ near $x = 2$. All three bars have the same scale.</figcaption></figure>
+<p>Here $u = x^2 + 5$ is the inner function and $y = \sqrt{u}$ is the outer one. At $x = 2$ the inner function changes about 4 times as much as $x$. At $u = 9$ the outer function changes about $\frac{1}{6}$ as much as $u$. Together, $y$ changes about $\frac{1}{6} \cdot 4 = \frac{2}{3}$ as much as $x$. For the step in the picture that means about 0.067, and the true change is 0.068.</p>
+
+<h2>The chain rule</h2>
+<p>$$\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx} \qquad \text{or} \qquad \left(f(g(x))\right)' = f'(g(x)) \cdot g'(x)$$</p>
+<p>In words: the derivative of the outer function, taken at the inner function, times the <b>inner derivative</b>. The left form is easy to remember, since $du$ looks as if it cancels. The right form says clearly where each derivative is taken.</p>
+<p><b>Conditions:</b> $g$ is differentiable at $x$, and $f$ is differentiable at $g(x)$.</p>
+<p><b>Why it is true:</b> $\frac{\Delta y}{\Delta x} = \frac{\Delta y}{\Delta u} \cdot \frac{\Delta u}{\Delta x}$, and in the limit the two fractions become the two derivatives. There is one gap: $\Delta u$ could be 0 for some small steps, and then you cannot divide by it. A full proof avoids that division. The result is the same.</p>
+
+<div class="worked">
+<p><b>Worked problem: name the layers.</b> Differentiate $y = (5x^2 + 1)^4$.</p>
+<p><b>1. Inner and outer:</b> $u = 5x^2 + 1$ and $y = u^4$.</p>
+<p><b>2. Both derivatives:</b> $\frac{dy}{du} = 4u^3$ and $\frac{du}{dx} = 10x$.</p>
+<p><b>3. Multiply and put $u$ back:</b> $\frac{dy}{dx} = 4(5x^2 + 1)^3 \cdot 10x = 40x(5x^2 + 1)^3$.</p>
+</div>
+<p>To find the outer function, ask: if I worked this out with a calculator, what would I do last? For $(5x^2 + 1)^4$ the last step is the fourth power. For $\cos(x^4)$ it is the cosine. For $\cos^4 x$ it is the fourth power again, since this means $(\cos x)^4$.</p>
+<table class="compare">
+<thead><tr><th>Form</th><th>Derivative</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>$[g(x)]^n$</th><td>$n[g(x)]^{n - 1} \cdot g'(x)$</td><td>$(\cos^4 x)' = -4\cos^3 x\sin x$</td></tr>
+<tr><th>$e^{g(x)}$</th><td>$e^{g(x)} \cdot g'(x)$</td><td>$(e^{-3x})' = -3e^{-3x}$</td></tr>
+<tr><th>$\sin(g(x))$</th><td>$\cos(g(x)) \cdot g'(x)$</td><td>$(\sin 7x)' = 7\cos 7x$</td></tr>
+<tr><th>$f(kx)$</th><td>$k f'(kx)$</td><td>squeezing a graph sideways by $k$ makes it $k$ times as steep</td></tr>
+</tbody>
+</table>
+<p>The first line is often called the <b>general power rule</b>. It is not a new rule, only the chain rule with a power on the outside.</p>
+
+<h2>Several rules in one problem</h2>
+<p>Decide on the outermost structure first. Is the whole expression a product, a quotient, or one function around everything? Start with that rule and use the others inside it.</p>
+<div class="worked">
+<p><b>Worked problem: a fading wave.</b> A guitar string moves by $y = e^{-2t}\sin 9t$ millimeters after $t$ seconds, in slow motion. How fast does it move at $t = 0$, and when is it first at rest?</p>
+<p><b>1. Structure:</b> a product. Each factor needs the chain rule.</p>
+<p><b>2. Factors:</b> $(e^{-2t})' = -2e^{-2t}$ and $(\sin 9t)' = 9\cos 9t$.</p>
+<p><b>3. Product rule:</b> $\frac{dy}{dt} = -2e^{-2t}\sin 9t + 9e^{-2t}\cos 9t = e^{-2t}(9\cos 9t - 2\sin 9t)$.</p>
+<p><b>4. At 0:</b> $1 \cdot (9 - 0) = 9$ mm/s.</p>
+<p><b>5. At rest:</b> $\tan 9t = \frac{9}{2}$, so $9t \approx 1.352$ and $t \approx 0.150$ s.</p>
+</div>
+<p>With three layers, the rule simply goes on. For $y = e^{\cos 5x}$ you get $e^{\cos 5x}$, then $-\sin 5x$, then 5. The derivative is $-5\sin(5x)\,e^{\cos 5x}$. Each layer gives one factor, and each function keeps whatever was inside it.</p>
+<p>From a table, you need no formulas at all. For $f(g(3))$ read $g(3)$ first, then $f'$ at <i>that</i> number, and multiply by $g'(3)$.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting the inner derivative.</b> $(\sin 7x)'$ is $7\cos 7x$. This is the slip teachers see most often.</li>
+<li><b>Changing the inside.</b> In $\cos(x^4)$ the $x^4$ stays where it is: $-\sin(x^4) \cdot 4x^3$.</li>
+<li><b>Taking the outer derivative at $x$.</b> It is $f'(g(x))$, not $f'(x)$.</li>
+<li><b>Seeing a product where there is a composition.</b> $\sin(x^2)$ is not "sine times $x^2$".</li>
+<li><b>Losing brackets.</b> $\cos(3x) \cdot 3$ is clear. $\cos 3x \cdot 3$ can be misread, so put the 3 in front.</li>
+</ul>

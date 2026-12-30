@@ -1,0 +1,67 @@
+{
+ "topic": "chain-rule",
+ "hook": "Change dollars into euros and then euros into yen. To see how many yen a dollar brings, you multiply the two exchange rates. Functions inside functions work the same way: each layer has its own rate, and the rates multiply.",
+ "prereq": [
+  {
+   "q": "In $\\sqrt{x^2 + 5}$, which function is the inner one?",
+   "options": [
+    "$x^2 + 5$",
+    "$\\sqrt{x}$",
+    "$x^2$"
+   ],
+   "correct": 0,
+   "why": "It is worked out first, and its result goes under the root.",
+   "review": "transform-combine"
+  },
+  {
+   "q": "What is the derivative of $\\sqrt{u}$ with respect to $u$ ?",
+   "options": [
+    "$\\frac{1}{2\\sqrt{u}}$",
+    "$\\frac{1}{\\sqrt{u}}$",
+    "$2\\sqrt{u}$"
+   ],
+   "correct": 0,
+   "why": "$u^{1/2}$ becomes $\\frac{1}{2}u^{-1/2}$.",
+   "review": "power-sum-rules"
+  }
+ ],
+ "figure": {
+  "figure": "chain-rule-passed-on",
+  "caption": "Four times as large, then one sixth of that: the rates multiply to $\\frac{2}{3}$."
+ },
+ "chain": [
+  {
+   "cause": "$x$ takes a small step",
+   "effect": "$u$ takes a step about $\\frac{du}{dx}$ times as large"
+  },
+  {
+   "cause": "$u$ takes that step",
+   "effect": "$y$ takes a step about $\\frac{dy}{du}$ times as large"
+  },
+  {
+   "cause": "Multiply the two rates",
+   "effect": "you have $\\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dx}$"
+  }
+ ],
+ "ideas": [
+  "$\\left(f(g(x))\\right)' = f'(g(x)) \\cdot g'(x)$: outer derivative at the inside, times inner derivative.",
+  "The outer function is what you would do last on a calculator.",
+  "$(e^{kx})' = ke^{kx}$ and $(\\sin kx)' = k\\cos kx$.",
+  "Several rules at once: start with the outermost structure."
+ ],
+ "misconception": {
+  "wrong": "The derivative of $\\sin(x^2)$ is $\\cos(2x)$.",
+  "right": "The inside stays as it is, and its derivative becomes a factor: $\\cos(x^2) \\cdot 2x$."
+ },
+ "check": [
+  "ccl-chain-rule-9",
+  "ccl-chain-rule-1",
+  "ccl-chain-rule-2",
+  "ccl-chain-rule-3",
+  "ccl-chain-rule-5",
+  "ccl-chain-rule-6",
+  "ccl-chain-rule-10",
+  "ccl-chain-rule-14"
+ ],
+ "summary": "When one function sits inside another, their rates multiply. Differentiate the outer function, leave the inside alone, and multiply by the inner derivative. With more layers, go on inward, one factor for each layer."
+}
