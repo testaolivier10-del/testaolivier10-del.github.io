@@ -954,7 +954,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    6
    ],
    "searchPhrase": "other indeterminate forms explained"
   },
@@ -3472,11 +3474,9 @@
    ]
   },
   {
-   "id": "arcsecant",
-   "term": "arcsecant",
-   "aliases": [
-    "arcsec"
-   ],
+   "id": "derivative-of-arcsecant",
+   "term": "derivative of the arcsecant",
+   "aliases": [],
    "taughtIn": "inverse-trig-derivatives",
    "dependsOn": [
     "derivative-of-arctangent"
@@ -4010,6 +4010,48 @@
    "taughtIn": "lhospital-rule",
    "dependsOn": [
     "lhospitals-rule"
+   ]
+  },
+  {
+   "id": "indeterminate-product",
+   "term": "indeterminate product",
+   "aliases": [
+    "indeterminate products"
+   ],
+   "taughtIn": "other-indeterminate-forms",
+   "dependsOn": [
+    "lhospitals-rule"
+   ]
+  },
+  {
+   "id": "indeterminate-difference",
+   "term": "indeterminate difference",
+   "aliases": [
+    "indeterminate differences"
+   ],
+   "taughtIn": "other-indeterminate-forms",
+   "dependsOn": [
+    "lhospitals-rule"
+   ]
+  },
+  {
+   "id": "indeterminate-power",
+   "term": "indeterminate power",
+   "aliases": [
+    "indeterminate powers"
+   ],
+   "taughtIn": "other-indeterminate-forms",
+   "dependsOn": [
+    "indeterminate-product"
+   ]
+  },
+  {
+   "id": "e-as-a-limit",
+   "term": "e as a limit",
+   "aliases": [],
+   "taughtIn": "other-indeterminate-forms",
+   "dependsOn": [
+    "indeterminate-power"
    ]
   }
  ],
