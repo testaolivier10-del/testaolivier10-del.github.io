@@ -1,0 +1,207 @@
+{
+ "id": "frq-radio-station-that-grew",
+ "type": "problem",
+ "points": 10,
+ "title": "The radio station that grew",
+ "units": [
+  "groups-organizations"
+ ],
+ "topics": [
+  "modern-organizations",
+  "bureaucracy",
+  "group-size-leadership",
+  "social-networks"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A neighborhood radio station, year 1 and year 15",
+  "invented": true,
+  "text": "Eight friends start a neighborhood radio station in a garage. \"If it is on your street, it is on our air.\" Fifteen years later the station has a board, a rule book and a grant that pays for each hour on air. To earn more of it, the station now plays recorded music all night. The head of programs is one of the eight founders. Few volunteers know each other, but Imani, who cleans the studios in the morning and hosts a show in the evening, talks with both the day people and the night people.",
+  "table": {
+   "caption": "The station then and now (invented data for practice)",
+   "cols": [
+    "",
+    "Year 1",
+    "Year 15"
+   ],
+   "rows": [
+    [
+     "Volunteers",
+     "8",
+     "60"
+    ],
+    [
+     "Volunteers who know all the others by name",
+     "8",
+     "3"
+    ],
+    [
+     "Hours on air in a week",
+     "20",
+     "160"
+    ],
+    [
+     "Hours of news from the neighborhood in a week",
+     "12",
+     "8"
+    ],
+    [
+     "Members of the board who are founders",
+     "all of 8",
+     "5 of 6"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Work out how many ties were possible among the volunteers in year 1 and in year 15. Then explain how this helps to account for the second row of the table.",
+   "rubric": [
+    {
+     "point": "Year 1: 8 × 7 ÷ 2 = 28. Year 15: 60 × 59 ÷ 2 = 1,770.",
+     "accept": [
+      "28 and 1,770",
+      "28 and 1770"
+     ]
+    },
+    {
+     "point": "Ties grow much faster than members, so nobody has the time to know everyone.",
+     "accept": [
+      "possible ties rise far more than 60 against 8"
+     ]
+    }
+   ],
+   "sample": "In year 1 there were 8 × 7 ÷ 2 = 28 possible ties, in year 15 there were 60 × 59 ÷ 2 = 1,770. Members rose about 7 times and ties about 63 times. Nobody can keep up that many ties, so only a few know everyone.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         60,
+         59
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "value": 3540,
+       "why": "You counted each tie twice. Divide by 2."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Work out what percent of the hours on air were neighborhood news in each year. Name the process that the change illustrates and explain how the grant contributes to it.",
+   "rubric": [
+    {
+     "point": "Year 1: 12 of 20 = 60%. Year 15: 8 of 160 = 5%.",
+     "accept": [
+      "60% and 5%"
+     ]
+    },
+    {
+     "point": "Goal displacement.",
+     "accept": [
+      "the target replaced the goal"
+     ]
+    },
+    {
+     "point": "The grant pays for hours, so filling hours took the place of serving the neighborhood.",
+     "accept": [
+      "it rewards what can be counted, not the purpose"
+     ]
+    }
+   ],
+   "sample": "Neighborhood news fell from 12 of 20 hours, 60%, to 8 of 160 hours, 5%. This is goal displacement. The grant pays for each hour on air, so the station fills the night with recorded music. Hours became the goal, and the neighborhood was the purpose.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       8,
+       160
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 8,
+       "why": "That is the number of hours in year 15. Divide it by the 160 hours on air."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Which idea about large organizations fits the last row of the table? Give one reason, other than greed, why it happens, and one step that could work against it.",
+   "rubric": [
+    {
+     "point": "The iron law of oligarchy: a small group stays in charge.",
+     "accept": [
+      "Michels",
+      "rule by a few"
+     ]
+    },
+    {
+     "point": "A reason such as skill, contacts, knowledge of the files, or members who are too busy to take part.",
+     "accept": [
+      "any structural reason"
+     ]
+    },
+    {
+     "point": "A step such as limited terms, open books, or seats that are filled by a vote of the volunteers.",
+     "accept": [
+      "any rule that shares power"
+     ]
+    }
+   ],
+   "sample": "The founders still hold 5 of 6 seats, which fits the iron law of oligarchy. They have the experience and the contacts, and most volunteers have no time for meetings. Limited terms of office, or board seats that volunteers vote on, could work against it."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Use an idea from the study of social networks to explain why the station should worry if Imani leaves.",
+   "rubric": [
+    {
+     "point": "Imani spans a structural hole, or is the bridge between the day and night people.",
+     "accept": [
+      "the only link between two clusters",
+      "a go-between"
+     ]
+    },
+    {
+     "point": "Without that link, news and help would stop passing between the two sides.",
+     "accept": [
+      "the network would split"
+     ]
+    }
+   ],
+   "sample": "Imani is the link between the day people and the night people and spans a structural hole. If Imani leaves, there may be nobody through whom news passes from one side to the other, even though only one of 60 volunteers has gone."
+  }
+ ]
+}

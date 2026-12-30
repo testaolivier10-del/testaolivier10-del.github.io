@@ -1,0 +1,643 @@
+{
+ "stimuli": {
+  "modern-organizations-s1": {
+   "kind": "quantitative",
+   "title": "Clip12",
+   "text": "A chain of barber shops promises \"any cut in 12 minutes\". A student compares one of its shops with Farid's, an old barber shop on the same street, during one working day.",
+   "invented": true,
+   "table": {
+    "caption": "Two barber shops, one day (invented data for practice)",
+    "cols": [
+     "",
+     "Clip12",
+     "Farid's"
+    ],
+    "rows": [
+     [
+      "Barbers at work",
+      "4",
+      "2"
+     ],
+     [
+      "Haircuts in the day",
+      "140",
+      "24"
+     ],
+     [
+      "Price",
+      "\\$15",
+      "\\$30"
+     ],
+     [
+      "Styles on offer",
+      "9",
+      "whatever you describe"
+     ],
+     [
+      "Barber's next step is shown on a screen",
+      "yes",
+      "no"
+     ]
+    ]
+   }
+  },
+  "modern-organizations-s2": {
+   "kind": "quantitative",
+   "title": "The bakers' league",
+   "text": "A league of small bakers is founded so that \"every baker has a voice\". A historian reads its minutes.",
+   "invented": true,
+   "table": {
+    "caption": "Twenty years of a league (invented data for practice)",
+    "cols": [
+     "Year",
+     "Members",
+     "Came to the yearly meeting",
+     "Years the president had been in office"
+    ],
+    "rows": [
+     [
+      "1",
+      "60",
+      "54",
+      "1"
+     ],
+     [
+      "10",
+      "900",
+      "270",
+      "8"
+     ],
+     [
+      "20",
+      "4000",
+      "320",
+      "18"
+     ]
+    ]
+   }
+  },
+  "modern-organizations-s3": {
+   "kind": "text",
+   "title": "Three food banks",
+   "text": "Read how three food banks in one state changed. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "In 2005 the three had little in common. One was run by a church cook, one by students and one by a farmers' club. <b>In 2010</b> the state made each food bank that takes public money hire an accountant and file the same yearly report. <b>In 2015</b> nobody knew how to measure success, so the students' food bank copied the ‘meals per dollar' chart of a famous one in the capital. The other two copied it a year later. <b>In 2020</b> all three were looking for a director. All hired people with the same degree in nonprofit management, who had read the same books. Today their websites differ in little but the color."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-modern-organizations-1",
+   "unit": "groups-organizations",
+   "topic": "modern-organizations",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Rationalization is the spread of calculation and planning in place of custom. What did Weber fear about it?",
+   "options": [
+    "That people would end up trapped in the systems they built",
+    "That offices would forget how to keep written records",
+    "That workers would take over the factories and abolish property",
+    "That custom would win out over science"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The well known English phrase for this fear is the iron cage.",
+    "options": [
+     "Right: efficiency would become the master and not the servant.",
+     "Record keeping was one of the things that he saw growing.",
+     "That is closer to what Marx expected and hoped for.",
+     "He saw it going the other way."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modern-organizations-2",
+   "unit": "groups-organizations",
+   "topic": "modern-organizations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many haircuts did each barber at Clip12 do, on average?",
+   "stimulus": "modern-organizations-s1",
+   "why": {
+    "correct": "$\\frac{140}{4} = 35$ haircuts per barber."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      140,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the average at Farid's."
+     },
+     {
+      "value": 140,
+      "why": "That is the whole shop. Divide it by the 4 barbers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-modern-organizations-3",
+   "unit": "groups-organizations",
+   "topic": "modern-organizations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many dollars did each barber at Clip12 bring in compared with each barber at Farid's? Give the ratio.",
+   "stimulus": "modern-organizations-s1",
+   "why": {
+    "correct": "Clip12: $\\frac{140 \\times 15}{4} = 525$ dollars. Farid's: $\\frac{24 \\times 30}{2} = 360$ dollars. The ratio is $\\frac{525}{360} = 1.46$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          140,
+          15
+         ]
+        },
+        4
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          24,
+          30
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          140,
+          15
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          24,
+          30
+         ]
+        }
+       ]
+      },
+      "why": "That compares the shops. Divide each by its number of barbers first."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        35,
+        12
+       ]
+      },
+      "why": "That compares haircuts. The prices differ too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-modern-organizations-4",
+   "unit": "groups-organizations",
+   "topic": "modern-organizations",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The screen tells the barber what to do next. Which part of McDonaldization is this?",
+   "stimulus": "modern-organizations-s1",
+   "options": [
+    "Calculability",
+    "Control through technology",
+    "Predictability",
+    "Efficiency through skilled craft"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The four parts work together, so ask what the detail itself does.",
+    "options": [
+     "That is the stress on what can be counted, such as 12 minutes.",
+     "Right: the machine sets the steps, and less is left to the person.",
+     "The screen helps with it. What the question describes is who gives the orders.",
+     "The craft is moved out of the barber's hands and into the system."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modern-organizations-5",
+   "unit": "groups-organizations",
+   "topic": "modern-organizations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which point about Clip12 would George Ritzer raise as an \"irrationality of rationality\"?",
+   "stimulus": "modern-organizations-s1",
+   "options": [
+    "Barbers burn out, and new ones must be trained all the time",
+    "Customers know the price before they sit down",
+    "The shop serves more people in a day than Farid's",
+    "Farid takes longer over each haircut than the chain does"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ritzer did not deny the gains. He asked what they cost and who pays.",
+    "options": [
+     "Right: a system built for efficiency makes waste of its own.",
+     "That is one of its real gains.",
+     "That is what it was built for.",
+     "That tells us about Farid's, not about a flaw inside the chain."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modern-organizations-6",
+   "unit": "groups-organizations",
+   "topic": "modern-organizations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the members came to the meeting in year 20?",
+   "stimulus": "modern-organizations-s2",
+   "why": {
+    "correct": "$\\frac{320}{4000} = 8\\%$, down from 90% in year 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      320,
+      4000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 320,
+      "why": "That is the number of people. Divide it by the 4,000 members."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-modern-organizations-7",
+   "unit": "groups-organizations",
+   "topic": "modern-organizations",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which idea fits the table best?",
+   "stimulus": "modern-organizations-s2",
+   "options": [
+    "Institutional isomorphism",
+    "The strength of weak ties",
+    "The iron law of oligarchy",
+    "McDonaldization"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Michels drew the idea in 1911 from a party that had set out to bring democracy, the German Social Democrats.",
+    "options": [
+     "That would need a comparison with other leagues that grew alike.",
+     "The table does not show who heard what from whom.",
+     "Right: as the league grew, a few long serving leaders came to run it.",
+     "Nothing here is about speed, counting or sameness of the bread."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modern-organizations-8",
+   "unit": "groups-organizations",
+   "topic": "modern-organizations",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which explanation for the empty hall needs no lazy members and no bad leaders?",
+   "stimulus": "modern-organizations-s2",
+   "options": [
+    "The members have lost interest in bread",
+    "One voice in 4,000 hardly counts, and leaders know the files",
+    "The president has threatened those who come",
+    "The hall is farther away than it was in year 1"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Michels thought that the need for organization itself does the work.",
+    "options": [
+     "They pay to belong. Nothing suggests that they stopped baking.",
+     "Right: size and know-how alone shift power to the office.",
+     "The table offers no sign of it, and the pattern arises without threats.",
+     "It might be, but that would not explain 18 years in office."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modern-organizations-9",
+   "unit": "groups-organizations",
+   "topic": "modern-organizations",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A printers' union in the United States kept two rival parties and changed its leaders often. What does this case do to the iron \"law\"?",
+   "stimulus": "modern-organizations-s2",
+   "options": [
+    "It shows that the tendency can be resisted",
+    "It proves that Michels made up his facts",
+    "It shows that unions are democratic by nature",
+    "It has no bearing, since printers are not bakers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Lipset, Trow and Coleman studied the case in Union Democracy (1956) and asked what made it possible.",
+    "options": [
+     "Right: one clear exception is enough to turn a law into a tendency.",
+     "His cases can be right and his law too strong.",
+     "Many large unions had one ruling group for decades.",
+     "The claim was about any large organization."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modern-organizations-10",
+   "unit": "groups-organizations",
+   "topic": "modern-organizations",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the name for the change from 2005 to today?",
+   "stimulus": "modern-organizations-s3",
+   "options": [
+    "Goal displacement",
+    "Group polarization",
+    "The iron law of oligarchy",
+    "Institutional isomorphism"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Isomorphism\" is built from the Greek words for same and form.",
+    "options": [
+     "They may still feed as many people. The account is about sameness.",
+     "No group talked itself into a stronger view.",
+     "The account does not say who holds power in each.",
+     "Right: organizations in one field came to look alike."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modern-organizations-11",
+   "unit": "groups-organizations",
+   "topic": "modern-organizations",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Paul DiMaggio and Walter Powell named three pressures: force, copying when unsure, and shared training. Which year shows copying when unsure?",
+   "stimulus": "modern-organizations-s3",
+   "options": [
+    "2005",
+    "2010",
+    "2015",
+    "2020"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Copying a respected neighbor makes an organization look proper, whether or not it works better.",
+    "options": [
+     "In that year they still differed.",
+     "That was force: the state set a rule.",
+     "Right: nobody knew how to measure success, so they borrowed a chart.",
+     "That was shared training: the same degree and the same books."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modern-organizations-12",
+   "unit": "groups-organizations",
+   "topic": "modern-organizations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does this account suggest that Weber's idea of efficiency leaves out?",
+   "stimulus": "modern-organizations-s3",
+   "options": [
+    "Organizations change without any reason",
+    "Organizations also change to look proper",
+    "Efficiency has no influence on any organization",
+    "Small organizations are better run than large ones"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask two questions of any new practice: does it work, and whom does it impress?",
+    "options": [
+     "The account gives a reason for each step.",
+     "Right: a form can spread because it is respected, not because it was shown to work.",
+     "It may matter as well. The point is that it is not the whole story.",
+     "The account compares them over time, not by size."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modern-organizations-13",
+   "unit": "groups-organizations",
+   "topic": "modern-organizations",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A design firm drops job titles. Teams of six choose their own projects and leaders. What kind of organization is it moving toward?",
+   "options": [
+    "A flat organization",
+    "A coercive organization",
+    "A pure bureaucracy in Weber's sense",
+    "An aggregate of designers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Studies of such firms often find that unofficial leaders soon appear. The chart is flat, and influence rarely is.",
+    "options": [
+     "Right: it has fewer ranks, and more is decided in the teams.",
+     "People are free to leave.",
+     "It is giving up two marks of it, ranks and fixed duties.",
+     "They work together toward shared goals."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modern-organizations-14",
+   "unit": "groups-organizations",
+   "topic": "modern-organizations",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which examples show the spread of calculability? Select all that apply.",
+   "options": [
+    "A museum judges a guide by the number of tours in a day",
+    "A nurse stays late to hold a patient's hand",
+    "A college advertises how many students each class can hold",
+    "A cook changes the soup when the market has fresh peas"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Calculability means that how many and how fast become the measure of how good.",
+    "options": [
+     "Right: a count stands in for quality.",
+     "Not right: this cannot be read off a counter, and it costs time.",
+     "Right: size is presented as if it were value.",
+     "Not right: this gives up sameness and plan for judgment."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modern-organizations-15",
+   "unit": "groups-organizations",
+   "topic": "modern-organizations",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement describes an organizational culture? Select all that apply.",
+   "options": [
+    "Here nobody goes home before the boss does, though no rule says so",
+    "The firm has 230 employees in two buildings",
+    "The contract sets a working week of 40 hours",
+    "The firm was founded in 1988"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The first weeks at a new job are mostly spent learning it.",
+    "options": [
+     "Right: an unwritten norm is shared by the staff.",
+     "Not right: that is a fact about size.",
+     "Not right: that is a written rule.",
+     "Not right: a date is not a shared habit, though stories about the founding can be part of the culture."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modern-organizations-16",
+   "unit": "groups-organizations",
+   "topic": "modern-organizations",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A delivery driver's phone sets the route, times each stop and sends a warning after a long break. How is this like and unlike Weber's bureaucracy?",
+   "options": [
+    "It is the opposite of a bureaucracy, since there is no paper",
+    "Rules and records remain, and software replaces the supervisor",
+    "It is a flat organization, since the driver has no boss in sight",
+    "It is a voluntary association, since the driver may log off"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Control has moved from the foreman into the phone. Who wrote the program is a question about power.",
+    "options": [
+     "Files can be digital. Rules and records are what counts.",
+     "Right: the tasks are fixed and logged, with no office and no face.",
+     "The driver decides little. Orders come from a program that others wrote.",
+     "The driver works for pay."
+    ]
+   }
+  },
+  {
+   "id": "sgy-modern-organizations-17",
+   "unit": "groups-organizations",
+   "topic": "modern-organizations",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match each thinker with the worry.",
+   "why": {
+    "correct": "All three grant that large organizations get much done. They ask at what price."
+   },
+   "specific": {
+    "frame": "___ feared a world ruled by efficiency, the iron cage. ___ held that a few end up in charge of any large organization. ___ sees fast food principles spreading through daily life.",
+    "slots": {
+     "a": {
+      "label": "Iron cage",
+      "options": [
+       "Weber",
+       "Durkheim"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "His main worry was weak ties and unclear norms."
+      }
+     },
+     "b": {
+      "label": "Rule by a few",
+      "options": [
+       "Michels",
+       "Putnam"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He wrote about clubs, trust and bowling alone."
+      }
+     },
+     "c": {
+      "label": "Fast food principles",
+      "options": [
+       "Ritzer",
+       "Etzioni"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He sorted organizations by why people take part."
+      }
+     }
+    },
+    "model": "Weber feared a world ruled by efficiency, the iron cage. Michels held that a few end up in charge of any large organization. Ritzer sees fast food principles spreading through daily life."
+   }
+  }
+ ]
+}
