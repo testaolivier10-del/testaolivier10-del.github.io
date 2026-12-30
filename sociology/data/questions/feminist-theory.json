@@ -1,0 +1,605 @@
+{
+ "stimuli": {
+  "feminist-theory-s1": {
+   "kind": "quantitative",
+   "title": "Weekly pay, two lines at once",
+   "text": "Median weekly earnings of people who work full time for a wage or salary. The median is the middle value. The figures do not take account of occupation, hours above full time, education or years of experience.",
+   "source": "U.S. Bureau of Labor Statistics, Current Population Survey, annual averages 2024, table 37",
+   "table": {
+    "caption": "Median usual weekly earnings, full-time workers, United States",
+    "cols": [
+     "Group",
+     "2024 (dollars)"
+    ],
+    "rows": [
+     [
+      "White men",
+      "1,288"
+     ],
+     [
+      "White women",
+      "1,061"
+     ],
+     [
+      "Black men",
+      "1,002"
+     ],
+     [
+      "Black women",
+      "922"
+     ]
+    ]
+   }
+  },
+  "feminist-theory-s2": {
+   "kind": "quantitative",
+   "title": "\"We hire both\"",
+   "text": "A plant answers a complaint about its hiring. \"We hire women: 90 of them. We hire Black workers: 70 of them.\" Here is the full table.",
+   "invented": true,
+   "table": {
+    "caption": "Who was hired (invented data for practice)",
+    "cols": [
+     "Hired last year",
+     "Assembly line",
+     "Front office"
+    ],
+    "rows": [
+     [
+      "White men",
+      "130",
+      "10"
+     ],
+     [
+      "Black men",
+      "70",
+      "0"
+     ],
+     [
+      "White women",
+      "0",
+      "90"
+     ],
+     [
+      "Black women",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "feminist-theory-s3": {
+   "kind": "text",
+   "title": "The model office",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "An architect is proud of a new office: glass walls, white floors, a staircase that seems to float. At the opening, a night cleaner named Alma is asked what she thinks. \"White floors show each footprint, so I mop twice. The sockets are behind the desks, so I crawl. And I would not walk up those open stairs in a skirt, with people below.\" The architect says that nobody had raised this in two years of meetings. \"Who was in the meetings?\" Alma asks."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-feminist-theory-1",
+   "unit": "theories",
+   "topic": "feminist-theory",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do the different kinds of feminist theory share?",
+   "options": [
+    "They hold that women are better than men",
+    "They study the lives of women and leave out the lives of men",
+    "They hold that society is a system in balance",
+    "They ask how gender shapes power and chances"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Think of a family with quarrels and a common name.",
+    "options": [
+     "That is a value judgment, and it is not the claim of the theory.",
+     "Gender shapes the lives of men too, and many feminist studies are about them.",
+     "That is functionalism. Feminist scholars were among its critics.",
+     "Right: they disagree about causes and remedies, and they share this starting question."
+    ]
+   }
+  },
+  {
+   "id": "sgy-feminist-theory-2",
+   "unit": "theories",
+   "topic": "feminist-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Black women's median is what percent of white men's?",
+   "stimulus": "feminist-theory-s1",
+   "why": {
+    "correct": "$\\frac{922}{1{,}288} = 0.716$, about 72%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      922,
+      1288
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        922,
+        1061
+       ]
+      },
+      "why": "You compared Black women with white women. Divide by the figure for white men."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-feminist-theory-3",
+   "unit": "theories",
+   "topic": "feminist-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "White women are 227 dollars below white men, and Black men are 286 below. If the two gaps simply added up, what would Black women's median be, in dollars?",
+   "stimulus": "feminist-theory-s1",
+   "why": {
+    "correct": "$227 + 286 = 513$, and $1{,}288 - 513 = 775$ dollars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1288,
+      {
+       "fn": "add",
+       "args": [
+        227,
+        286
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1288,
+        227
+       ]
+      },
+      "why": "That takes off one gap. The question asks for both."
+     },
+     {
+      "value": 513,
+      "why": "That is the sum of the gaps. Subtract it from 1,288."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-feminist-theory-4",
+   "unit": "theories",
+   "topic": "feminist-theory",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The actual median for Black women is 922 dollars. What follows?",
+   "stimulus": "feminist-theory-s1",
+   "options": [
+    "The two gaps do not simply add up",
+    "Black women have no gap once both lines are counted",
+    "Race makes a difference to pay, and gender does not",
+    "The figures probably contain an error in one of the rows"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Intersectionality does not say \"twice as bad\". It says: look at the combination, because you cannot work it out from the parts.",
+    "options": [
+     "Right: the total gap is 366 dollars, not 513. The combination has to be looked at by itself.",
+     "They are 366 dollars below white men.",
+     "Black women are 80 dollars below Black men.",
+     "They need not. Lines of inequality do not work like sums."
+    ]
+   }
+  },
+  {
+   "id": "sgy-feminist-theory-5",
+   "unit": "theories",
+   "topic": "feminist-theory",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can these four figures NOT show?",
+   "stimulus": "feminist-theory-s1",
+   "options": [
+    "Which of the four groups had the lowest median in 2024",
+    "Whether white women earned more than Black men at the middle",
+    "That the figures are for people who work full time",
+    "How much of each gap is due to unequal pay for the same job"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A raw gap is a starting point. To split it into causes you need more data, and scholars argue about how to do it.",
+    "options": [
+     "They do: Black women.",
+     "They do: 1,061 against 1,002.",
+     "The heading says so.",
+     "Right: the figures mix all jobs. Part of the gap comes from who gets into which job."
+    ]
+   }
+  },
+  {
+   "id": "sgy-feminist-theory-6",
+   "unit": "theories",
+   "topic": "feminist-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many people did the plant hire in total?",
+   "stimulus": "feminist-theory-s2",
+   "why": {
+    "correct": "$130 + 10 + 70 + 90 = 300$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      130,
+      10,
+      70,
+      90
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        130,
+        10
+       ]
+      },
+      "why": "That is white men alone. Add the other groups."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-feminist-theory-7",
+   "unit": "theories",
+   "topic": "feminist-theory",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Both statements of the plant are true. What do they hide?",
+   "stimulus": "feminist-theory-s2",
+   "options": [
+    "More men than women work on the assembly line",
+    "No Black woman was hired in either place",
+    "White men got the largest number of jobs in the plant",
+    "The front office pays less than the assembly line"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If you check one line at a time, those who stand where the lines cross can vanish.",
+    "options": [
+     "True, but the plant's two statements do not hide that kind of count.",
+     "Right: the women hired are white, and the Black workers hired are men.",
+     "True, and visible in the table. The hidden point is about one group that is missing.",
+     "The table has nothing on pay."
+    ]
+   }
+  },
+  {
+   "id": "sgy-feminist-theory-8",
+   "unit": "theories",
+   "topic": "feminist-theory",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would the plant need to check to find the problem by itself?",
+   "stimulus": "feminist-theory-s2",
+   "options": [
+    "The hires by race and gender together",
+    "The hires by gender, and then the hires by race",
+    "The wishes of the people who already work there",
+    "The number of hires in earlier years without any groups"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the practical side of intersectionality: cross the lines in the table.",
+    "options": [
+     "Right: the empty row shows up when both are in one table.",
+     "That is what it did. Each check looks fine by itself.",
+     "That may be useful for other things. It does not count who is missing.",
+     "A total cannot show who is left out."
+    ]
+   }
+  },
+  {
+   "id": "sgy-feminist-theory-9",
+   "unit": "theories",
+   "topic": "feminist-theory",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which idea does the passage illustrate best?",
+   "stimulus": "feminist-theory-s3",
+   "options": [
+    "Social Darwinism",
+    "Manifest function",
+    "Positivism",
+    "Standpoint theory"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What you can see depends on where you stand.",
+    "options": [
+     "Nobody claims that the fittest are on top.",
+     "That is an intended effect. The passage is about who sees what.",
+     "That is a view on scientific method.",
+     "Right: from her place in the building Alma sees what the planners did not."
+    ]
+   }
+  },
+  {
+   "id": "sgy-feminist-theory-10",
+   "unit": "theories",
+   "topic": "feminist-theory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is Alma's last question the sociological one?",
+   "stimulus": "feminist-theory-s3",
+   "options": [
+    "It shows that she is angry with the architect",
+    "It proves that the architect dislikes cleaners",
+    "It points to who had a say, not to one careless person",
+    "It shows that meetings are a waste of time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Class matters here as well as gender. The stairs concern anyone in a skirt, the floors concern the one who mops.",
+    "options": [
+     "She may be. The point is the pattern behind the plan.",
+     "Nothing shows dislike. He did not know.",
+     "Right: the gap in knowledge comes from an arrangement: some people were not in the room.",
+     "She is asking who should be in them."
+    ]
+   }
+  },
+  {
+   "id": "sgy-feminist-theory-11",
+   "unit": "theories",
+   "topic": "feminist-theory",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is a fair caution about standpoint theory?",
+   "stimulus": "feminist-theory-s3",
+   "options": [
+    "People with less power have nothing useful to say",
+    "People in one position do not all see the same thing",
+    "Knowledge has nothing to do with a person's place in society",
+    "An architect learns nothing from the views of others"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What a person reports from their position is evidence, and it is checked like other evidence.",
+    "options": [
+     "The passage shows the opposite.",
+     "Right: another cleaner might love the floors. A position makes some things easier to see. It does not guarantee a view.",
+     "That denies the theory. It does not caution those who use it.",
+     "He learned something at the opening."
+    ]
+   }
+  },
+  {
+   "id": "sgy-feminist-theory-12",
+   "unit": "theories",
+   "topic": "feminist-theory",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match each idea with its author.",
+   "why": {
+    "correct": "The idea is much older than the word."
+   },
+   "specific": {
+    "frame": "___ gave intersectionality its name in 1989. ___ wrote about the matrix of domination in 1990. As early as 1892 ___ described what it meant to be both Black and a woman.",
+    "slots": {
+     "a": {
+      "label": "1989",
+      "options": [
+       "Kimberlé Crenshaw",
+       "Harriet Martineau"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She wrote in the 1830s."
+      }
+     },
+     "b": {
+      "label": "1990",
+      "options": [
+       "Patricia Hill Collins",
+       "Jane Addams"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She died in 1935."
+      }
+     },
+     "c": {
+      "label": "1892",
+      "options": [
+       "Anna Julia Cooper",
+       "Kimberlé Crenshaw"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She is a legal scholar of our own time."
+      }
+     }
+    },
+    "model": "Kimberlé Crenshaw gave intersectionality its name in 1989. Patricia Hill Collins wrote about the matrix of domination in 1990. As early as 1892 Anna Julia Cooper described what it meant to be both Black and a woman."
+   }
+  },
+  {
+   "id": "sgy-feminist-theory-13",
+   "unit": "theories",
+   "topic": "feminist-theory",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about intersectionality are accurate? Select all that apply.",
+   "options": [
+    "It applies to each person, not just to the worst off",
+    "It ranks groups by who has suffered most",
+    "It holds that race matters and class does not",
+    "It says that two disadvantages are twice as bad as one"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "\"Look at the combination\" is the shortest summary.",
+    "options": [
+     "Right: everyone has a place on several lines at once, ahead on some and behind on others.",
+     "Not right: it asks how lines work together. It does not hand out ranks.",
+     "Not right: class is one of the lines.",
+     "Not right: it says that the combination can differ in kind and size from the sum."
+    ]
+   }
+  },
+  {
+   "id": "sgy-feminist-theory-14",
+   "unit": "theories",
+   "topic": "feminist-theory",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which question is typical of feminist theory? Select all that apply.",
+   "options": [
+    "Who does the unpaid work at home, and why?",
+    "How does housework keep society stable?",
+    "What is the cheapest way to clean a kitchen?",
+    "Which kitchen tools sold best last year?"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Feminist scholars made housework, care and family life into subjects of research.",
+    "options": [
+     "Right: it takes something seen as private and asks about power and gender.",
+     "Not right: that is how a functionalist would put it.",
+     "Not right: that is a practical question.",
+     "Not right: that is market research."
+    ]
+   }
+  },
+  {
+   "id": "sgy-feminist-theory-15",
+   "unit": "theories",
+   "topic": "feminist-theory",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How is feminist theory related to conflict theory?",
+   "options": [
+    "It rejects the idea that groups have different interests in society",
+    "It uses the idea of unequal power and puts gender at the center",
+    "It was developed by Marx as a part of his study of factories",
+    "It works at the macro level and leaves out daily life"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It has critics too. Some say that it gives gender too much weight. Others, that early versions spoke for white middle-class women only.",
+    "options": [
+     "Unequal power between groups is central to it.",
+     "Right: many feminist scholars start from group interests and add what class alone leaves out.",
+     "He wrote little about gender. Engels, and later feminists, took it up.",
+     "It studies laws and wages, and also talk at the kitchen table."
+    ]
+   }
+  },
+  {
+   "id": "sgy-feminist-theory-16",
+   "unit": "theories",
+   "topic": "feminist-theory",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A white coal miner has poor health and low pay. He is told that he is \"privileged as a man and as a white person\". How would the matrix of domination describe him?",
+   "options": [
+    "Behind on class, ahead on race and gender",
+    "Ahead on each line, since he is a white man",
+    "Behind on each line, since he is poor and sick",
+    "Outside of it, since it is about women of color"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The idea helps to avoid both mistakes: seeing just his race, and seeing just his wage.",
+    "options": [
+     "Right: a person can hold a stronger and a weaker place at the same time.",
+     "His pay and health say otherwise about class.",
+     "Being poor does not change how he is seen on the other two lines.",
+     "Collins began there, and the idea covers each position."
+    ]
+   }
+  },
+  {
+   "id": "sgy-feminist-theory-17",
+   "unit": "theories",
+   "topic": "feminist-theory",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a village, land passes to sons, men speak at meetings, and women run most of the farm work. Which description uses \"patriarchy\" correctly?",
+   "options": [
+    "Each man in the village is richer than each woman",
+    "The men of the village have bad intentions toward women",
+    "Women in the village do little that matters",
+    "Men as a group hold more power here than women"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look at rights, voice and property, not at single persons.",
+    "options": [
+     "The word is about groups. Some women may be well off.",
+     "The word describes an arrangement, not what is in anyone's heart.",
+     "They do most of the farm work. That is part of the pattern.",
+     "Right: rights to land and a voice in meetings are lasting arrangements that favor men."
+    ]
+   }
+  }
+ ]
+}
