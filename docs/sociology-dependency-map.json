@@ -286,7 +286,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4
    ],
    "searchPhrase": "what sociology is explained"
   },
@@ -2076,6 +2077,44 @@
    "authority"
   ]
  },
- "concepts": [],
+ "concepts": [
+  {
+   "id": "sociology",
+   "term": "sociology",
+   "aliases": [
+    "sociologist"
+   ],
+   "taughtIn": "what-sociology-is",
+   "dependsOn": []
+  },
+  {
+   "id": "society",
+   "term": "society",
+   "aliases": [
+    "societies"
+   ],
+   "taughtIn": "what-sociology-is",
+   "dependsOn": []
+  },
+  {
+   "id": "social-pattern",
+   "term": "social pattern",
+   "aliases": [],
+   "taughtIn": "what-sociology-is",
+   "dependsOn": [
+    "society"
+   ]
+  },
+  {
+   "id": "social-structure",
+   "term": "social structure",
+   "aliases": [],
+   "taughtIn": "what-sociology-is",
+   "dependsOn": [
+    "society",
+    "social-pattern"
+   ]
+  }
+ ],
  "circularDependencies": []
 }
