@@ -1,0 +1,642 @@
+{
+ "stimuli": {
+  "higher-derivatives-s1": {
+   "kind": "visual",
+   "title": "From station to station",
+   "text": "A metro train starts at one station and stops at the next one 60 seconds later. Its position is $s(t) = 0.6t^2 - \\frac{t^3}{150}$ meters after $t$ seconds.",
+   "invented": true,
+   "figure": "higher-derivatives-train"
+  },
+  "higher-derivatives-s2": {
+   "kind": "visual",
+   "title": "A cart on a track",
+   "text": "The graph shows the velocity $v(t) = t^2 - 6t + 5$ of a cart in cm/s, for $0 \\le t \\le 6$ seconds. Positive means to the right.",
+   "invented": true,
+   "figure": "higher-derivatives-velocity"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-higher-derivatives-1",
+   "unit": "derivative-rules",
+   "topic": "higher-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the acceleration $a(t)$ in m/s².",
+   "stimulus": "higher-derivatives-s1",
+   "why": {
+    "correct": "$v(t) = 1.2t - \\frac{t^2}{50}$ and $a(t) = v'(t) = 1.2 - \\frac{t}{25}$."
+   },
+   "expr": {
+    "answer": "1.2-t/25",
+    "lhs": "a(t) =",
+    "vars": [
+     "t"
+    ],
+    "mistakes": [
+     {
+      "expr": "1.2t-t^2/50",
+      "why": "That is the velocity. Differentiate once more."
+     },
+     {
+      "expr": "1.2-t/50",
+      "why": "$\\frac{3t^2}{150} = \\frac{t^2}{50}$, and its derivative is $\\frac{2t}{50} = \\frac{t}{25}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-higher-derivatives-2",
+   "unit": "derivative-rules",
+   "topic": "higher-derivatives",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the greatest speed of the train, in m/s?",
+   "stimulus": "higher-derivatives-s1",
+   "why": {
+    "correct": "The velocity is greatest where $a(t) = 0$, at $t = 30$. There $v(30) = 36 - 18 = 18$ m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "derivAt",
+     "args": [
+      "0.6x^2-x^3/150",
+      30
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is the time. Put it into the velocity."
+     },
+     {
+      "value": 360,
+      "why": "That is the position at $t = 30$. Use $v$, not $s$."
+     },
+     {
+      "value": 1.2,
+      "why": "That is the greatest acceleration, at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-higher-derivatives-3",
+   "unit": "derivative-rules",
+   "topic": "higher-derivatives",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the train do at $t = 45$?",
+   "stimulus": "higher-derivatives-s1",
+   "options": [
+    "It rolls back toward the first station",
+    "It moves forward and gets faster",
+    "It moves forward and gets slower",
+    "It stands still while the brakes hold it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The sign of $v$ gives the direction. Comparing the signs of $v$ and $a$ tells faster or slower.",
+    "options": [
+     "$v(45) = 13.5$ is positive, so it still moves forward.",
+     "$a(45) = -0.6$ has the opposite sign from the velocity.",
+     "Right: $v(45) = 13.5$ and $a(45) = -0.6$ have opposite signs.",
+     "It comes to rest at $t = 60$, when $v = 0$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-higher-derivatives-4",
+   "unit": "derivative-rules",
+   "topic": "higher-derivatives",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the jerk, in m/s³?",
+   "stimulus": "higher-derivatives-s1",
+   "why": {
+    "correct": "The jerk is $a'(t) = -\\frac{1}{25} = -0.04$ m/s³, the same during the whole ride."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.0005,
+    "mistakes": [
+     {
+      "value": 0.04,
+      "why": "The acceleration is falling, so the jerk is negative."
+     },
+     {
+      "value": 1.2,
+      "why": "That is the acceleration at the start. Differentiate it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-higher-derivatives-5",
+   "unit": "derivative-rules",
+   "topic": "higher-derivatives",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the acceleration at $t = 1$, in cm/s²?",
+   "stimulus": "higher-derivatives-s2",
+   "why": {
+    "correct": "$a(t) = v'(t) = 2t - 6$, so $a(1) = -4$. The cart stands still for an instant, but its velocity is changing."
+   },
+   "numeric": {
+    "from": {
+     "fn": "derivAt",
+     "args": [
+      "x^2-6x+5",
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "That is the velocity at 1. The acceleration is the slope of this graph."
+     },
+     {
+      "value": 4,
+      "why": "The velocity graph is falling there, so the slope is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-higher-derivatives-6",
+   "unit": "derivative-rules",
+   "topic": "higher-derivatives",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At which times is the cart getting <b>faster</b>? Select all that apply.",
+   "stimulus": "higher-derivatives-s2",
+   "options": [
+    "$t = 0.5$",
+    "$t = 2$",
+    "$t = 4$",
+    "$t = 4.8$",
+    "$t = 5.5$"
+   ],
+   "correct": [
+    1,
+    4
+   ],
+   "why": {
+    "correct": "On the graph: faster means that the curve is moving away from the $t$-axis.",
+    "options": [
+     "$v \\gt 0$ and $a \\lt 0$: it slows down.",
+     "Right: $v$ and $a$ are both negative. The cart speeds up to the left.",
+     "$v = -3$ and $a = 2$: it moves left and slows down.",
+     "$v \\lt 0$ and $a \\gt 0$: it is about to stop.",
+     "Right: $v$ and $a$ are both positive."
+    ]
+   }
+  },
+  {
+   "id": "ccl-higher-derivatives-7",
+   "unit": "derivative-rules",
+   "topic": "higher-derivatives",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens at $t = 3$?",
+   "stimulus": "higher-derivatives-s2",
+   "options": [
+    "The acceleration is 0 while the cart moves",
+    "The cart stands still and turns around",
+    "The cart is back at its starting point",
+    "The cart is at its slowest"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A level point of the velocity graph is a zero of the acceleration.",
+    "options": [
+     "Right: the graph is level at 3, and $v(3) = -4$.",
+     "It turns at 1 and at 5, where $v = 0$.",
+     "The graph shows velocity. It does not show the position directly.",
+     "Its speed is 4 cm/s there. It is 0 at 1 and at 5."
+    ]
+   }
+  },
+  {
+   "id": "ccl-higher-derivatives-8",
+   "unit": "derivative-rules",
+   "topic": "higher-derivatives",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Between $t = 1$ and $t = 5$ the acceleration changes its sign. What does a passenger ant on the cart notice?",
+   "stimulus": "higher-derivatives-s2",
+   "options": [
+    "The cart changes direction at $t = 3$",
+    "The cart speeds up from 1 to 5",
+    "The cart slows down from 1 to 5",
+    "It speeds up to the left, then slows"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Going left, a negative acceleration makes the cart faster.",
+    "options": [
+     "The velocity is negative from 1 to 5, so the direction stays the same.",
+     "After 3 the speed drops from 4 to 0.",
+     "Until 3 the speed grows from 0 to 4.",
+     "Right: $a \\lt 0$ until 3 and $a \\gt 0$ after that, while $v \\lt 0$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-higher-derivatives-9",
+   "unit": "derivative-rules",
+   "topic": "higher-derivatives",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which symbol means the second derivative of $y$ with respect to $x$?",
+   "options": [
+    "$\\left(\\frac{dy}{dx}\\right)^2$",
+    "$\\frac{d^2y}{dx^2}$",
+    "$\\frac{dy^2}{d^2x}$",
+    "$y' \\cdot y'$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Think of $\\frac{d}{dx}\\left(\\frac{d}{dx}\\,y\\right)$: two $d$ on top, two $dx$ below.",
+    "options": [
+     "That is the first derivative, squared.",
+     "Right: $\\frac{d}{dx}$ is applied twice.",
+     "The 2 stands at the $d$ on top and at the $x$ below.",
+     "That is a product of first derivatives."
+    ]
+   }
+  },
+  {
+   "id": "ccl-higher-derivatives-10",
+   "unit": "derivative-rules",
+   "topic": "higher-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $f''(x)$ for $f(x) = x^5 - \\frac{4}{x}$.",
+   "why": {
+    "correct": "$f'(x) = 5x^4 + 4x^{-2}$ and $f''(x) = 20x^3 - 8x^{-3}$."
+   },
+   "expr": {
+    "answer": "20x^3-8/x^3",
+    "lhs": "f''(x) =",
+    "domain": [
+     0.5,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "5x^4+4/x^2",
+      "why": "That is $f'(x)$. Differentiate again."
+     },
+     {
+      "expr": "20x^3+8/x^3",
+      "why": "$4x^{-2}$ has the derivative $-8x^{-3}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-higher-derivatives-11",
+   "unit": "derivative-rules",
+   "topic": "higher-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $y''$ for $y = \\tan x$ near $x = 0$.",
+   "why": {
+    "correct": "$y' = \\sec^2 x = (\\sec x)^2$. Chain rule: $y'' = 2\\sec x \\cdot \\sec x\\tan x = 2\\sec^2 x\\tan x$."
+   },
+   "expr": {
+    "answer": "2sec(x)^2*tan(x)",
+    "lhs": "y'' =",
+    "domain": [
+     -1.2,
+     1.2
+    ],
+    "mistakes": [
+     {
+      "expr": "2sec(x)",
+      "why": "Multiply by the inner derivative, $\\sec x\\tan x$."
+     },
+     {
+      "expr": "sec(x)^2",
+      "why": "That is $y'$. Differentiate again."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-higher-derivatives-12",
+   "unit": "derivative-rules",
+   "topic": "higher-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find $f''(x)$ for $f(x) = (x^2 + 1)^4$.",
+   "why": {
+    "correct": "$f'(x) = 8x(x^2 + 1)^3$. Now use the product rule: $f''(x) = 8(x^2 + 1)^3 + 8x \\cdot 3(x^2 + 1)^2 \\cdot 2x = 8(x^2 + 1)^2(7x^2 + 1)$."
+   },
+   "expr": {
+    "answer": "8(x^2+1)^2*(7x^2+1)",
+    "lhs": "f''(x) =",
+    "domain": [
+     -1.5,
+     1.5
+    ],
+    "mistakes": [
+     {
+      "expr": "12(x^2+1)^2",
+      "why": "The inner derivative $2x$ is missing in the first step."
+     },
+     {
+      "expr": "48x^2*(x^2+1)^2",
+      "why": "$f'$ is a product, $8x \\cdot (x^2 + 1)^3$. Both factors have to take a turn."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-higher-derivatives-13",
+   "unit": "derivative-rules",
+   "topic": "higher-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Differentiate $y = xe^x$ a few times and find the pattern. What is the 20th derivative?",
+   "why": {
+    "correct": "$y' = (x + 1)e^x$, $y'' = (x + 2)e^x$, $y''' = (x + 3)e^x$. Each step adds 1, so the 20th derivative is $(x + 20)e^x$."
+   },
+   "expr": {
+    "answer": "(x+20)e^x",
+    "lhs": "y^{(20)} =",
+    "domain": [
+     -3,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "20x*e^x",
+      "why": "Each derivative adds $e^x$ once more. It does not multiply."
+     },
+     {
+      "expr": "x*e^x",
+      "why": "The product rule adds a term $e^x$ at each step."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-higher-derivatives-14",
+   "unit": "derivative-rules",
+   "topic": "higher-derivatives",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the 50th derivative of $\\sin x$?",
+   "options": [
+    "$\\sin x$",
+    "$\\cos x$",
+    "$-\\sin x$",
+    "$-\\cos x$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The pattern is $\\sin x$, $\\cos x$, $-\\sin x$, $-\\cos x$, and then it starts again.",
+    "options": [
+     "That is the derivative number 48 or 52.",
+     "That is number 49.",
+     "Right: the pattern repeats after 4 steps, and $50 = 4 \\cdot 12 + 2$.",
+     "That is number 51."
+    ]
+   }
+  },
+  {
+   "id": "ccl-higher-derivatives-15",
+   "unit": "derivative-rules",
+   "topic": "higher-derivatives",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which function is the 4th derivative 0 for each $x$? Select all that apply.",
+   "options": [
+    "$x^4$",
+    "$6x^3 - 7x$",
+    "$\\cos x$",
+    "$x^{3/2}$",
+    "$e^x$"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Each derivative lowers the degree of a polynomial by 1. A cubic is used up after four.",
+    "options": [
+     "Its 4th derivative is 24. The fifth one is 0.",
+     "Right: $18x^2 - 7$, then $36x$, then 36, then 0.",
+     "After 4 steps you are back at $\\cos x$.",
+     "A fractional exponent does not run down to 0. It turns negative.",
+     "It stays $e^x$ in each step."
+    ]
+   }
+  },
+  {
+   "id": "ccl-higher-derivatives-16",
+   "unit": "derivative-rules",
+   "topic": "higher-derivatives",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which positive number $k$ does $y = e^{kx}$ satisfy $y'' - y' - 6y = 0$?",
+   "why": {
+    "correct": "$y' = ke^{kx}$ and $y'' = k^2e^{kx}$. So $(k^2 - k - 6)e^{kx} = 0$, and $k^2 - k - 6 = (k - 3)(k + 2) = 0$ gives $k = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        1,
+        {
+         "fn": "sqrt",
+         "args": [
+          25
+         ]
+        }
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "The factors are $(k - 3)(k + 2)$, so the solutions are 3 and −2."
+     },
+     {
+      "value": 6,
+      "why": "Put in $y'' = k^2e^{kx}$ and solve the quadratic equation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-higher-derivatives-17",
+   "unit": "derivative-rules",
+   "topic": "higher-derivatives",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A weight on a spring has the height $s(t) = 3\\cos 2t$ cm. What is its acceleration, in cm/s², when $s = 1.5$?",
+   "why": {
+    "correct": "$v = -6\\sin 2t$ and $a = -12\\cos 2t = -4s$. At $s = 1.5$ this is $-6$. The weight is above the middle and is pulled down."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -4,
+      1.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "The acceleration points back to the middle, so its sign is opposite to that of $s$."
+     },
+     {
+      "value": -1.5,
+      "why": "The chain rule brings a factor 2 in each of the two steps."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-higher-derivatives-18",
+   "unit": "derivative-rules",
+   "topic": "higher-derivatives",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$p$ is a quadratic polynomial with $p(1) = 2$, $p'(1) = 5$ and $p''(1) = 4$. Find $p(3)$.",
+   "why": {
+    "correct": "Write $p(x) = 2 + 5(x - 1) + c(x - 1)^2$. Then $p'' = 2c = 4$, so $c = 2$, and $p(3) = 2 + 10 + 8 = 20$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        2,
+        {
+         "fn": "mul",
+         "args": [
+          5,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the tangent line at 3. The quadratic term adds more."
+     },
+     {
+      "value": 28,
+      "why": "$p'' = 2c$, so $c$ is 2 and not 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-higher-derivatives-19",
+   "unit": "derivative-rules",
+   "topic": "higher-derivatives",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$P(t)$ is the price of a basket of food. A newspaper writes: \"Prices are still rising, but more slowly than last year.\" What does this say about $P$?",
+   "options": [
+    "$P' \\gt 0$ and $P'' \\lt 0$",
+    "$P' \\lt 0$ and $P'' \\lt 0$",
+    "$P' \\gt 0$ and $P'' \\gt 0$",
+    "$P' \\lt 0$ and $P'' \\gt 0$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "$P'$ says rising or falling. $P''$ says whether that rate itself goes up or down.",
+    "options": [
+     "Right: the slope is positive, and it is getting smaller.",
+     "Then the prices themselves would be falling.",
+     "Then prices would rise faster and faster.",
+     "Then prices would be falling, though less and less."
+    ]
+   }
+  }
+ ]
+}

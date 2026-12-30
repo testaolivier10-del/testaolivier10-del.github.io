@@ -1,0 +1,155 @@
+{
+ "id": "frq-derivative-rules-one-family",
+ "type": "problem",
+ "points": 9,
+ "title": "One family of curves, one shared point",
+ "units": [
+  "derivative-rules"
+ ],
+ "topics": [
+  "product-rule",
+  "chain-rule",
+  "exponential-derivative"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A family with a parameter",
+  "invented": true,
+  "text": "For each number $k$, let $f_k(x) = (x^2 + k)e^{-x}$. The table shows three members of the family.",
+  "table": {
+   "caption": "Three members (invented for practice)",
+   "cols": [
+    "$k$",
+    "$f_k(x)$"
+   ],
+   "rows": [
+    [
+     "−3",
+     "$(x^2 - 3)e^{-x}$"
+    ],
+    [
+     "1",
+     "$(x^2 + 1)e^{-x}$"
+    ],
+    [
+     "4",
+     "$(x^2 + 4)e^{-x}$"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Show that $f_k'(x) = (2x - x^2 - k)e^{-x}$. Name the rules you use.",
+   "rubric": [
+    {
+     "point": "Uses the product rule with both terms.",
+     "accept": [
+      "f'g + fg' set up with x² + k and e to the −x"
+     ]
+    },
+    {
+     "point": "Uses the chain rule for $(e^{-x})' = -e^{-x}$.",
+     "accept": [
+      "the factor −1 is shown"
+     ]
+    },
+    {
+     "point": "Factors out $e^{-x}$ and reaches the given form.",
+     "accept": [
+      "correct algebra to the stated result"
+     ]
+    }
+   ],
+   "sample": "Product rule: $f_k'(x) = 2x \\cdot e^{-x} + (x^2 + k) \\cdot (e^{-x})'$. By the chain rule $(e^{-x})' = -e^{-x}$. So $f_k'(x) = 2xe^{-x} - (x^2 + k)e^{-x} = (2x - x^2 - k)e^{-x}$."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Take $k = -3$. Find the $x$-coordinates of all points with a horizontal tangent line.",
+   "rubric": [
+    {
+     "point": "Sets $2x - x^2 + 3 = 0$ and says that $e^{-x}$ is not 0.",
+     "accept": [
+      "x² − 2x − 3 = 0 with the reason"
+     ]
+    },
+    {
+     "point": "$x = -1$ and $x = 3$.",
+     "accept": [
+      "both solutions"
+     ]
+    }
+   ],
+   "sample": "$e^{-x}$ is positive for each $x$, so the derivative is 0 only when $2x - x^2 + 3 = 0$. That is $(x - 3)(x + 1) = 0$, so $x = -1$ and $x = 3$."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "For which $k$ does the graph have exactly one point with a horizontal tangent line? Justify your answer.",
+   "rubric": [
+    {
+     "point": "Uses the equation $x^2 - 2x + k = 0$ and asks for exactly one solution.",
+     "accept": [
+      "discriminant set to 0",
+      "complete square"
+     ]
+    },
+    {
+     "point": "$k = 1$, because $4 - 4k = 0$.",
+     "accept": [
+      "(x − 1)² = 1 − k has one solution when k = 1"
+     ]
+    }
+   ],
+   "sample": "The tangent is horizontal where $x^2 - 2x + k = 0$, or $(x - 1)^2 = 1 - k$. This has exactly one solution when $1 - k = 0$, so $k = 1$. The point is at $x = 1$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       4,
+       4
+      ]
+     },
+     "prob": false,
+     "tol": 0.01,
+     "mistakes": [
+      {
+       "value": 4,
+       "why": "The number under the root is $4 - 4k$. Set it equal to 0."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Show that the tangent lines at $x = 0$ of all curves of the family pass through one common point, and find that point.",
+   "rubric": [
+    {
+     "point": "$f_k(0) = k$ and $f_k'(0) = -k$, so the tangent is $y = k - kx$.",
+     "accept": [
+      "y = k(1 − x)"
+     ]
+    },
+    {
+     "point": "At $x = 1$ this is 0 for each $k$, so the point is $(1, 0)$.",
+     "accept": [
+      "(1, 0) with a reason that covers each k"
+     ]
+    }
+   ],
+   "sample": "$f_k(0) = k \\cdot 1 = k$ and $f_k'(0) = -k$. The tangent line is $y = k - kx = k(1 - x)$. For $x = 1$ the bracket is 0, whatever $k$ is. So each of these lines passes through $(1, 0)$."
+  }
+ ]
+}
