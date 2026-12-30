@@ -506,19 +506,18 @@
    "q": "Which statements compare Newton's method with bisection correctly? Select all that apply.",
    "options": [
     "Newton needs a derivative, bisection does not",
-    "Bisection is sure to work after a change of sign, Newton may fail",
+    "Newton is sure to work after a change of sign, bisection may fail",
     "Bisection usually needs fewer steps for ten decimals",
     "Newton gives the exact root after enough steps"
    ],
    "correct": [
-    0,
-    1
+    0
    ],
    "why": {
     "correct": "Many programs combine them: safe steps first, quick ones at the end.",
     "options": [
      "Right: bisection uses signs and nothing else.",
-     "Right: a continuous function and a change of sign are enough for bisection.",
+     "It is the other way round. For a continuous function a change of sign is enough for bisection.",
      "It gains about three decimals in ten steps. Newton often needs four or five steps in all.",
      "It gets very close. For most equations the exact root is not reached."
     ]
