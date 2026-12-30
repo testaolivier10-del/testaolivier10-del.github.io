@@ -381,7 +381,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5
    ],
    "searchPhrase": "freud and erikson explained"
   },
@@ -393,7 +396,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4
    ],
    "searchPhrase": "behaviorism and social learning explained"
   },
@@ -582,7 +587,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    3,
+    4
    ],
    "searchPhrase": "the fetal period explained"
   },
@@ -2556,6 +2562,188 @@
    ]
   },
   {
+   "id": "psychodynamic-theory",
+   "term": "psychodynamic theory",
+   "aliases": [
+    "psychodynamic",
+    "psychoanalytic theory",
+    "psychoanalysis"
+   ],
+   "taughtIn": "freud-erikson",
+   "dependsOn": []
+  },
+  {
+   "id": "unconscious",
+   "term": "unconscious",
+   "aliases": [],
+   "taughtIn": "freud-erikson",
+   "dependsOn": [
+    "psychodynamic-theory"
+   ]
+  },
+  {
+   "id": "id-ego-superego",
+   "term": "id, ego and superego",
+   "aliases": [
+    "id",
+    "ego",
+    "superego"
+   ],
+   "taughtIn": "freud-erikson",
+   "dependsOn": [
+    "unconscious"
+   ]
+  },
+  {
+   "id": "psychosexual-stages",
+   "term": "psychosexual stages",
+   "aliases": [
+    "psychosexual stage",
+    "psychosexual",
+    "oral stage",
+    "anal stage",
+    "phallic stage",
+    "latency stage",
+    "genital stage"
+   ],
+   "taughtIn": "freud-erikson",
+   "dependsOn": [
+    "psychodynamic-theory",
+    "discontinuous-development"
+   ]
+  },
+  {
+   "id": "psychosocial-stages",
+   "term": "psychosocial stages",
+   "aliases": [
+    "psychosocial stage",
+    "trust versus mistrust",
+    "autonomy versus shame and doubt",
+    "initiative versus guilt",
+    "industry versus inferiority",
+    "identity versus role confusion",
+    "intimacy versus isolation",
+    "generativity versus stagnation",
+    "integrity versus despair"
+   ],
+   "taughtIn": "freud-erikson",
+   "dependsOn": [
+    "psychosexual-stages"
+   ]
+  },
+  {
+   "id": "psychosocial-crisis",
+   "term": "psychosocial crisis",
+   "aliases": [
+    "psychosocial crises"
+   ],
+   "taughtIn": "freud-erikson",
+   "dependsOn": [
+    "psychosocial-stages"
+   ]
+  },
+  {
+   "id": "behaviorism",
+   "term": "behaviorism",
+   "aliases": [
+    "behaviorist",
+    "behaviorists"
+   ],
+   "taughtIn": "learning-theories-dev",
+   "dependsOn": []
+  },
+  {
+   "id": "classical-conditioning",
+   "term": "classical conditioning",
+   "aliases": [
+    "classically conditioned",
+    "unconditioned stimulus",
+    "unconditioned response",
+    "conditioned stimulus",
+    "conditioned response"
+   ],
+   "taughtIn": "learning-theories-dev",
+   "dependsOn": [
+    "behaviorism"
+   ]
+  },
+  {
+   "id": "operant-conditioning",
+   "term": "operant conditioning",
+   "aliases": [],
+   "taughtIn": "learning-theories-dev",
+   "dependsOn": [
+    "behaviorism"
+   ]
+  },
+  {
+   "id": "reinforcement",
+   "term": "reinforcement",
+   "aliases": [
+    "reinforcements",
+    "reinforcer",
+    "reinforce",
+    "reinforces",
+    "reinforced",
+    "positive reinforcement",
+    "negative reinforcement"
+   ],
+   "taughtIn": "learning-theories-dev",
+   "dependsOn": [
+    "operant-conditioning"
+   ]
+  },
+  {
+   "id": "punishment",
+   "term": "punishment",
+   "aliases": [
+    "punishments"
+   ],
+   "taughtIn": "learning-theories-dev",
+   "dependsOn": [
+    "operant-conditioning"
+   ]
+  },
+  {
+   "id": "extinction-learning",
+   "term": "extinction",
+   "aliases": [],
+   "taughtIn": "learning-theories-dev",
+   "dependsOn": [
+    "classical-conditioning",
+    "reinforcement"
+   ]
+  },
+  {
+   "id": "observational-learning",
+   "term": "observational learning",
+   "aliases": [
+    "learning by observation"
+   ],
+   "taughtIn": "learning-theories-dev",
+   "dependsOn": []
+  },
+  {
+   "id": "social-cognitive-theory",
+   "term": "social cognitive theory",
+   "aliases": [
+    "social learning theory"
+   ],
+   "taughtIn": "learning-theories-dev",
+   "dependsOn": [
+    "observational-learning"
+   ]
+  },
+  {
+   "id": "self-efficacy",
+   "term": "self-efficacy",
+   "aliases": [],
+   "taughtIn": "learning-theories-dev",
+   "dependsOn": [
+    "social-cognitive-theory"
+   ]
+  },
+  {
    "id": "gene",
    "term": "gene",
    "aliases": [
@@ -3214,6 +3402,86 @@
    "taughtIn": "germinal-embryonic",
    "dependsOn": [
     "menstrual-cycle"
+   ]
+  },
+  {
+   "id": "fetal-period",
+   "term": "fetal period",
+   "aliases": [
+    "fetal stage"
+   ],
+   "taughtIn": "fetal-period",
+   "dependsOn": [
+    "embryonic-period"
+   ]
+  },
+  {
+   "id": "fetus",
+   "term": "fetus",
+   "aliases": [
+    "fetuses"
+   ],
+   "taughtIn": "fetal-period",
+   "dependsOn": [
+    "embryo"
+   ]
+  },
+  {
+   "id": "trimester",
+   "term": "trimester",
+   "aliases": [
+    "trimesters"
+   ],
+   "taughtIn": "fetal-period",
+   "dependsOn": [
+    "gestational-age"
+   ]
+  },
+  {
+   "id": "viability",
+   "term": "age of viability",
+   "aliases": [
+    "viability"
+   ],
+   "taughtIn": "fetal-period",
+   "dependsOn": [
+    "gestational-age"
+   ]
+  },
+  {
+   "id": "quickening",
+   "term": "quickening",
+   "aliases": [],
+   "taughtIn": "fetal-period",
+   "dependsOn": [
+    "fetus"
+   ]
+  },
+  {
+   "id": "surfactant",
+   "term": "surfactant",
+   "aliases": [],
+   "taughtIn": "fetal-period",
+   "dependsOn": [
+    "fetus"
+   ]
+  },
+  {
+   "id": "vernix",
+   "term": "vernix",
+   "aliases": [],
+   "taughtIn": "fetal-period",
+   "dependsOn": [
+    "fetus"
+   ]
+  },
+  {
+   "id": "lanugo",
+   "term": "lanugo",
+   "aliases": [],
+   "taughtIn": "fetal-period",
+   "dependsOn": [
+    "fetus"
    ]
   }
  ],
