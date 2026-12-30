@@ -1,0 +1,803 @@
+{
+ "stimuli": {
+  "demography-s1": {
+   "kind": "quantitative",
+   "title": "One year on Sorrel Island",
+   "text": "An invented island had 40,000 people on January 1. The table shows what happened during the year.",
+   "invented": true,
+   "table": {
+    "caption": "Sorrel Island, one year (invented data for practice)",
+    "cols": [
+     "Event",
+     "People"
+    ],
+    "rows": [
+     [
+      "Births",
+      "360"
+     ],
+     [
+      "Deaths",
+      "480"
+     ],
+     [
+      "Moved in",
+      "700"
+     ],
+     [
+      "Moved out",
+      "300"
+     ]
+    ]
+   }
+  },
+  "demography-s2": {
+   "kind": "quantitative",
+   "title": "Births by the age of the mother",
+   "text": "Births in one year for each 1,000 women of the age group, United States.",
+   "source": "National Center for Health Statistics, Births in the United States, 2025 (Data Brief 571)",
+   "table": {
+    "caption": "Birth rates by age",
+    "cols": [
+     "Age",
+     "2024",
+     "2025"
+    ],
+    "rows": [
+     [
+      "10 to 14",
+      "0.2",
+      "0.1"
+     ],
+     [
+      "15 to 19",
+      "12.6",
+      "11.7"
+     ],
+     [
+      "20 to 24",
+      "55.8",
+      "52.3"
+     ],
+     [
+      "25 to 29",
+      "89.5",
+      "85.7"
+     ],
+     [
+      "30 to 34",
+      "93.7",
+      "96.3"
+     ],
+     [
+      "35 to 39",
+      "54.3",
+      "55.2"
+     ],
+     [
+      "40 to 44",
+      "12.7",
+      "12.8"
+     ],
+     [
+      "45 to 49",
+      "1.1",
+      "1.1"
+     ]
+    ]
+   }
+  },
+  "demography-s3": {
+   "kind": "quantitative",
+   "title": "Two healthy towns?",
+   "text": "Deaths in one year in two invented towns of 10,000 people each.",
+   "invented": true,
+   "table": {
+    "caption": "Deaths by age group (invented data for practice)",
+    "cols": [
+     "Town",
+     "People under 65",
+     "Deaths under 65",
+     "People 65 and over",
+     "Deaths 65 and over"
+    ],
+    "rows": [
+     [
+      "Marl (a college town)",
+      "9,000",
+      "18",
+      "1,000",
+      "40"
+     ],
+     [
+      "Fenwater (a retirement town)",
+      "5,000",
+      "8",
+      "5,000",
+      "175"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-demography-1",
+   "unit": "population-environment",
+   "topic": "demography",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which three things change the size of a population?",
+   "options": [
+    "Births, marriages and divorces",
+    "Wealth, health and education",
+    "Births, deaths and migration",
+    "Age, sex and income of the people who live there"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "New population = old population + births − deaths + people who come − people who go.",
+    "options": [
+     "Marriage and divorce change households, not the count of people.",
+     "These act on the count through births, deaths and moves.",
+     "Right: there is no fourth way in or out.",
+     "These describe the make-up of a population."
+    ]
+   }
+  },
+  {
+   "id": "sgy-demography-2",
+   "unit": "population-environment",
+   "topic": "demography",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the crude birth rate, for each 1,000 people?",
+   "stimulus": "demography-s1",
+   "why": {
+    "correct": "$\\frac{360}{40000} \\times 1000 = 9$ births for each 1,000 people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratePer",
+     "args": [
+      360,
+      40000,
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        360,
+        40000
+       ]
+      },
+      "why": "That is a percent. Demographers count for each 1,000."
+     },
+     {
+      "from": {
+       "fn": "ratePer",
+       "args": [
+        480,
+        40000,
+        1000
+       ]
+      },
+      "why": "That is the crude death rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-demography-3",
+   "unit": "population-environment",
+   "topic": "demography",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many people lived there at the end of the year?",
+   "stimulus": "demography-s1",
+   "why": {
+    "correct": "$360 - 480 = -120$. $700 - 300 = +400$. $40{,}000 - 120 + 400 = 40{,}280$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        40000,
+        120
+       ]
+      },
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        40000,
+        120
+       ]
+      },
+      "why": "You left out migration."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        40000,
+        520
+       ]
+      },
+      "why": "Deaths are more numerous than births here, so the 120 are taken away."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-demography-4",
+   "unit": "population-environment",
+   "topic": "demography",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The island's paper writes, \"Our families are growing again.\" Is this right?",
+   "stimulus": "demography-s1",
+   "options": [
+    "Yes, as the population has grown",
+    "Yes, as 360 babies were born",
+    "No, as the population of the island has become smaller than it was in January",
+    "No, the growth comes from people moving in"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask for the parts whenever you read that a place is growing. Each part has its own causes.",
+    "options": [
+     "It has grown by 280, for another reason.",
+     "480 people died in the same year.",
+     "It is larger by 280.",
+     "Right: deaths outnumber births by 120."
+    ]
+   }
+  },
+  {
+   "id": "sgy-demography-5",
+   "unit": "population-environment",
+   "topic": "demography",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Work out the total fertility rate for 2025. The rates add up to 315.2. Each group covers 5 years of life, and the rates are for 1,000 women.",
+   "stimulus": "demography-s2",
+   "why": {
+    "correct": "$\\frac{5 \\times 315.2}{1000} = 1.576$ children for each woman."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        315.2
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "children",
+    "tol": 0.006,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        315.2,
+        1000
+       ]
+      },
+      "why": "That counts one year in each age group. A woman spends five years in each."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5,
+        315.2
+       ]
+      },
+      "why": "That is the number for 1,000 women. Divide by 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-demography-6",
+   "unit": "population-environment",
+   "topic": "demography",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two columns show about when women have children?",
+   "stimulus": "demography-s2",
+   "options": [
+    "Births are moving to earlier ages",
+    "Births are moving to later ages",
+    "Birth rates fell in each age group",
+    "Births to women of 45 and over have more than doubled within a single year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The peak was at 25 to 29 until about 2016. It is now at 30 to 34.",
+    "options": [
+     "The rates for women under 30 fell.",
+     "Right: rates fell under 30 and rose from 30 to 44.",
+     "They rose from 30 to 44.",
+     "Their rate stayed at 1.1 for each 1,000."
+    ]
+   }
+  },
+  {
+   "id": "sgy-demography-7",
+   "unit": "population-environment",
+   "topic": "demography",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why can the total fertility rate fall for some years even if women end up with as many children as before?",
+   "stimulus": "demography-s2",
+   "options": [
+    "Women are having them later",
+    "Fewer women take part in the surveys that are used to work out the rate",
+    "The rate counts boys and leaves out girls",
+    "Children who are born later are counted twice"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The rate follows no real woman. It puts together the ages of a single year. How many children a cohort had is known for sure when its women are about 50.",
+    "options": [
+     "Right: births put off are missing now and arrive in later years.",
+     "Births are registered. No survey is needed.",
+     "It counts all births.",
+     "Each birth is counted once."
+    ]
+   }
+  },
+  {
+   "id": "sgy-demography-8",
+   "unit": "population-environment",
+   "topic": "demography",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the crude death rate of Fenwater, for each 1,000 people?",
+   "stimulus": "demography-s3",
+   "why": {
+    "correct": "$8 + 175 = 183$ deaths. $\\frac{183}{10000} \\times 1000 = 18.3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratePer",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        8,
+        175
+       ]
+      },
+      10000,
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ratePer",
+       "args": [
+        175,
+        5000,
+        1000
+       ]
+      },
+      "why": "That is the rate for people of 65 and over, 35."
+     },
+     {
+      "from": {
+       "fn": "ratePer",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          18,
+          40
+         ]
+        },
+        10000,
+        1000
+       ]
+      },
+      "why": "That is Marl, with 5.8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-demography-9",
+   "unit": "population-environment",
+   "topic": "demography",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the death rate of people 65 and over in Marl, for each 1,000 of them?",
+   "stimulus": "demography-s3",
+   "why": {
+    "correct": "$\\frac{40}{1000} \\times 1000 = 40$. In Fenwater it is $\\frac{175}{5000} \\times 1000 = 35$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratePer",
+     "args": [
+      40,
+      1000,
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ratePer",
+       "args": [
+        40,
+        10000,
+        1000
+       ]
+      },
+      "why": "Divide by the people of 65 and over, not by the whole town."
+     },
+     {
+      "from": {
+       "fn": "ratePer",
+       "args": [
+        175,
+        5000,
+        1000
+       ]
+      },
+      "why": "That is the rate of Fenwater. Use the row for Marl."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-demography-10",
+   "unit": "population-environment",
+   "topic": "demography",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Fenwater's crude death rate is more than three times Marl's. Is it the less healthy town?",
+   "stimulus": "demography-s3",
+   "options": [
+    "Yes, since more people die there",
+    "No, its rates are lower at each age",
+    "Yes, since a higher crude rate means worse hospitals and more dangerous work",
+    "No, since the two towns have the same number of people"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Crude means raw: all ages in one pot. This is why the United States can have a higher crude death rate than Guatemala.",
+    "options": [
+     "More people die since half of them are old.",
+     "Right: 1.6 against 2 under 65, and 35 against 40 above. It simply has more old people.",
+     "Crude rates mix health with age.",
+     "Equal size does not settle it. You have to compare within age groups."
+    ]
+   }
+  },
+  {
+   "id": "sgy-demography-11",
+   "unit": "population-environment",
+   "topic": "demography",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "From July 2024 to July 2025 the population of the United States grew by about 1.8 million. Net migration was about 1.3 million (Census Bureau, 2026). What percent of the growth was that?",
+   "why": {
+    "correct": "$\\frac{1.3}{1.8} \\approx 72\\%$. The rest, about 0.5 million, was natural increase."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1.3,
+      1.8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.5,
+        1.8
+       ]
+      },
+      "why": "That is the part from births and deaths."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.3,
+        341.8
+       ]
+      },
+      "why": "You divided by the whole population. The question is about its growth."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-demography-12",
+   "unit": "population-environment",
+   "topic": "demography",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A population pyramid is narrow at the bottom, bulges at 50 to 65 and is still wide at the top. What does it tell you?",
+   "options": [
+    "Many people of 20 to 30 have just moved in",
+    "Births are high, and few people reach old age",
+    "The country has had about the same number of births each year for a long time, with low death rates",
+    "Birth numbers have fallen for decades"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Read a pyramid from the bottom up. Each bar is a cohort with its own story: a war, a boom, a wave of arrivals.",
+    "options": [
+     "This would make a bulge at those ages.",
+     "That gives a wide base and a thin top.",
+     "That gives straight sides.",
+     "Right: each younger cohort is smaller than the one before."
+    ]
+   }
+  },
+  {
+   "id": "sgy-demography-13",
+   "unit": "population-environment",
+   "topic": "demography",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"We just never found the right time,\" say Ana and Joel, 38, without children. What can demography add to their story?",
+   "options": [
+    "They are to blame for the falling birth rate",
+    "Their story is proof that people today do not like children",
+    "Many in their cohort had the same trouble",
+    "Private matters are outside the reach of any study of numbers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some people do not want children, and others cannot have them. A rate does not tell these apart. Interviews can.",
+    "options": [
+     "Two people do not make a rate, and blame explains nothing.",
+     "Surveys find that many wish for more children than they have.",
+     "Right: long training, high rents and insecure jobs push the right time back for millions.",
+     "Birth, death and moving house are private, and they form steady patterns."
+    ]
+   }
+  },
+  {
+   "id": "sgy-demography-14",
+   "unit": "population-environment",
+   "topic": "demography",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which would raise the crude birth rate of a town even if couples have no more children than before? Select all that apply.",
+   "options": [
+    "A university opens, and 5,000 students of 18 to 22 move in for their studies",
+    "Many young couples move into new houses",
+    "A home for older people moves to the next town",
+    "Fewer people get married"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The crude rate depends on who lives there. The total fertility rate takes the age pattern out.",
+    "options": [
+     "Not right: few births come from this group. The rate is more likely to fall.",
+     "Right: there are more people of the age for having children.",
+     "Right: the total falls, and the births stay.",
+     "Not right: this would not raise the rate."
+    ]
+   }
+  },
+  {
+   "id": "sgy-demography-15",
+   "unit": "population-environment",
+   "topic": "demography",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on measures of birth.",
+   "why": {
+    "correct": "In 2025 the general fertility rate of the United States was 53.2 (National Center for Health Statistics)."
+   },
+   "specific": {
+    "frame": "Births for each 1,000 people of all ages give the ___ birth rate. Births for each 1,000 women from 15 to 44 give the ___ fertility rate. Children for each woman over a lifetime of today's rates give the ___ fertility rate.",
+    "slots": {
+     "a": {
+      "label": "All ages",
+      "options": [
+       "crude",
+       "natural"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Natural increase is births minus deaths."
+      }
+     },
+     "b": {
+      "label": "Women 15 to 44",
+      "options": [
+       "general",
+       "gross"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A gross rate is something else and is not used here."
+      }
+     },
+     "c": {
+      "label": "A whole lifetime",
+      "options": [
+       "total",
+       "annual"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An annual rate covers one year."
+      }
+     }
+    },
+    "model": "Births for each 1,000 people of all ages give the crude birth rate. Births for each 1,000 women from 15 to 44 give the general fertility rate. Children for each woman over a lifetime of today's rates give the total fertility rate."
+   }
+  },
+  {
+   "id": "sgy-demography-16",
+   "unit": "population-environment",
+   "topic": "demography",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "In 2025 there were 3,612,012 births in the United States, and the general fertility rate was 53.2 (National Center for Health Statistics). About how many million women from 15 to 44 were there?",
+   "why": {
+    "correct": "$\\\\frac{3{,}612{,}012}{53.2} \\\\times 1000 \\\\approx 67.9$ million women."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        3612012,
+        53.2
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3.612012,
+          53.2
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "The rate is births divided by women. To get the women, divide the births by the rate."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          3612012,
+          53.2
+         ]
+        },
+        1000000
+       ]
+      },
+      "why": "Remember that the rate is for each 1,000 women."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-demography-17",
+   "unit": "population-environment",
+   "topic": "demography",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The pyramid of a fishing village has very few men from 25 to 45. The bars for women of those ages are long. What is the most likely cause?",
+   "options": [
+    "Fewer boys than girls are born",
+    "Birth rates have been falling for a long time",
+    "Many men work far from home",
+    "Men live shorter lives than women and so are fewer in the upper bars"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A demographer would now ask about boats, building sites and money sent home. A graph raises questions that a visit can answer.",
+    "options": [
+     "A little more than half of all newborns are boys, and the gap would show at each age.",
+     "This narrows the base for both sexes.",
+     "Right: one sex and some ages missing points to moves for work.",
+     "That shows at the top, not at 25 to 45."
+    ]
+   }
+  }
+ ]
+}

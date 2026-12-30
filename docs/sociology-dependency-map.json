@@ -2075,7 +2075,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "the social construction of health explained"
   },
@@ -2239,7 +2243,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    3,
+    4,
+    6
    ],
    "searchPhrase": "births deaths and migration explained"
   },
@@ -2251,7 +2257,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4
    ],
    "searchPhrase": "the demographic transition explained"
   },
@@ -10925,6 +10933,82 @@
    ]
   },
   {
+   "id": "health-term",
+   "term": "health (WHO definition)",
+   "aliases": [],
+   "taughtIn": "social-construction-health",
+   "dependsOn": []
+  },
+  {
+   "id": "disease-illness",
+   "term": "disease (biology)",
+   "aliases": [
+    "illness (experience)",
+    "sickness (social)"
+   ],
+   "taughtIn": "social-construction-health",
+   "dependsOn": [
+    "health-term"
+   ]
+  },
+  {
+   "id": "biomedical-model",
+   "term": "biomedical model",
+   "aliases": [
+    "biomedical"
+   ],
+   "taughtIn": "social-construction-health",
+   "dependsOn": [
+    "disease-illness"
+   ]
+  },
+  {
+   "id": "biopsychosocial-model",
+   "term": "biopsychosocial model",
+   "aliases": [
+    "biopsychosocial"
+   ],
+   "taughtIn": "social-construction-health",
+   "dependsOn": [
+    "biomedical-model"
+   ]
+  },
+  {
+   "id": "social-construction-of-illness",
+   "term": "social construction of illness",
+   "aliases": [
+    "social construction of health"
+   ],
+   "taughtIn": "social-construction-health",
+   "dependsOn": [
+    "social-construction-reality",
+    "disease-illness"
+   ]
+  },
+  {
+   "id": "explanatory-model",
+   "term": "explanatory model of illness",
+   "aliases": [
+    "explanatory model",
+    "explanatory models"
+   ],
+   "taughtIn": "social-construction-health",
+   "dependsOn": [
+    "disease-illness"
+   ]
+  },
+  {
+   "id": "complementary-medicine",
+   "term": "complementary medicine",
+   "aliases": [
+    "alternative medicine"
+   ],
+   "taughtIn": "social-construction-health",
+   "dependsOn": [
+    "biomedical-model"
+   ]
+  },
+  {
    "id": "technological-determinism",
    "term": "technological determinism",
    "aliases": [
@@ -11272,6 +11356,149 @@
    "taughtIn": "theories-media",
    "dependsOn": [
     "technological-determinism"
+   ]
+  },
+  {
+   "id": "demography",
+   "term": "demography",
+   "aliases": [
+    "demographer",
+    "demographers"
+   ],
+   "taughtIn": "demography",
+   "dependsOn": [
+    "sociology"
+   ]
+  },
+  {
+   "id": "crude-birth-rate",
+   "term": "crude birth rate",
+   "aliases": [],
+   "taughtIn": "demography",
+   "dependsOn": [
+    "demography"
+   ]
+  },
+  {
+   "id": "general-fertility-rate",
+   "term": "general fertility rate",
+   "aliases": [],
+   "taughtIn": "demography",
+   "dependsOn": [
+    "crude-birth-rate"
+   ]
+  },
+  {
+   "id": "total-fertility-rate",
+   "term": "total fertility rate",
+   "aliases": [],
+   "taughtIn": "demography",
+   "dependsOn": [
+    "crude-birth-rate"
+   ]
+  },
+  {
+   "id": "crude-death-rate",
+   "term": "crude death rate",
+   "aliases": [],
+   "taughtIn": "demography",
+   "dependsOn": [
+    "demography"
+   ]
+  },
+  {
+   "id": "natural-increase",
+   "term": "natural increase",
+   "aliases": [
+    "natural change",
+    "natural decrease"
+   ],
+   "taughtIn": "demography",
+   "dependsOn": [
+    "crude-birth-rate",
+    "crude-death-rate"
+   ]
+  },
+  {
+   "id": "net-migration",
+   "term": "net migration",
+   "aliases": [],
+   "taughtIn": "demography",
+   "dependsOn": [
+    "international-migrant"
+   ]
+  },
+  {
+   "id": "population-pyramid",
+   "term": "population pyramid",
+   "aliases": [
+    "population pyramids"
+   ],
+   "taughtIn": "demography",
+   "dependsOn": [
+    "cohort"
+   ]
+  },
+  {
+   "id": "demographic-transition",
+   "term": "demographic transition",
+   "aliases": [
+    "demographic transition model"
+   ],
+   "taughtIn": "demographic-transition-soc",
+   "dependsOn": [
+    "natural-increase",
+    "industrial-society"
+   ]
+  },
+  {
+   "id": "doubling-time",
+   "term": "doubling time",
+   "aliases": [],
+   "taughtIn": "demographic-transition-soc",
+   "dependsOn": [
+    "natural-increase"
+   ]
+  },
+  {
+   "id": "replacement-level",
+   "term": "replacement-level fertility",
+   "aliases": [
+    "replacement level"
+   ],
+   "taughtIn": "demographic-transition-soc",
+   "dependsOn": [
+    "total-fertility-rate"
+   ]
+  },
+  {
+   "id": "population-momentum",
+   "term": "population momentum",
+   "aliases": [],
+   "taughtIn": "demographic-transition-soc",
+   "dependsOn": [
+    "replacement-level",
+    "population-pyramid"
+   ]
+  },
+  {
+   "id": "demographic-dividend",
+   "term": "demographic dividend",
+   "aliases": [],
+   "taughtIn": "demographic-transition-soc",
+   "dependsOn": [
+    "demographic-transition",
+    "old-age-dependency-ratio"
+   ]
+  },
+  {
+   "id": "second-demographic-transition",
+   "term": "second demographic transition",
+   "aliases": [],
+   "taughtIn": "demographic-transition-soc",
+   "dependsOn": [
+    "demographic-transition",
+    "individualized-marriage"
    ]
   }
  ],
