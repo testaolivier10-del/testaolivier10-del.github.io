@@ -1,0 +1,589 @@
+{
+ "stimuli": {
+  "biology-cognition-learning-s1": {
+   "kind": "quantitative",
+   "title": "What does the rat blame?",
+   "text": "In a design made famous by John Garcia and Robert Koelling in 1966, thirsty rats drink water that has a taste while a light flashes and a clicker sounds. Then some rats are made ill and others get a mild shock to the feet. Later the taste and the light with noise are tested apart. The numbers here are invented, but they show the kind of result that was found.",
+   "invented": true,
+   "table": {
+    "caption": "Water drunk in the test; rats without training drink 10 ml (invented data for practice)",
+    "cols": [
+     "What followed the drinking",
+     "Later test: tasty water",
+     "Later test: light and noise"
+    ],
+    "rows": [
+     [
+      "Illness",
+      "3 ml",
+      "9 ml"
+     ],
+     [
+      "Shock",
+      "10 ml",
+      "4 ml"
+     ]
+    ]
+   }
+  },
+  "biology-cognition-learning-s2": {
+   "kind": "quantitative",
+   "title": "Rats in a maze of twelve turns",
+   "text": "Three groups of rats run through a maze once a day. Group A finds food at the end from day 1. Group B never finds food. Group C finds food from day 9 on. An error is a turn into a dead end.",
+   "invented": true,
+   "table": {
+    "caption": "Average number of errors (invented data for practice)",
+    "cols": [
+     "Day",
+     "A: food from day 1",
+     "B: no food",
+     "C: food from day 9"
+    ],
+    "rows": [
+     [
+      "1",
+      "9",
+      "9",
+      "9"
+     ],
+     [
+      "5",
+      "5",
+      "8",
+      "8"
+     ],
+     [
+      "9",
+      "3",
+      "7",
+      "7"
+     ],
+     [
+      "10",
+      "3",
+      "7",
+      "3"
+     ],
+     [
+      "12",
+      "2",
+      "7",
+      "2"
+     ]
+    ]
+   }
+  },
+  "biology-cognition-learning-s3": {
+   "kind": "text",
+   "title": "Sofia and the drawings",
+   "text": "",
+   "source": "Invented passage for practice",
+   "passage": "<p>Sofia, 24, draws comics in the evening because she loves it. A website offers her 15 dollars for each page. For three months she draws for the website. Then it closes down. She notices that she no longer feels like drawing in the evening. \"What for?\" she says.</p><p>Her friend Milo, 25, never liked drawing much. The same website paid him to color the pages. While the money came, he became good at it. Now and then a reader wrote to praise his choice of colors. After the site closed, he went on coloring now and then for fun.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-biology-cognition-learning-1",
+   "unit": "learning",
+   "topic": "biology-cognition-learning",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did illness lower the drinking of tasty water, compared with rats without training?",
+   "stimulus": "biology-cognition-learning-s1",
+   "why": {
+    "correct": "$(10 - 3)/10 = 0.70$, a drop of 70%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        10,
+        3
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is the part that they still drink. The question asks for the drop."
+     },
+     {
+      "value": 7,
+      "why": "That is the drop in milliliters. Divide it by 10 ml."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-biology-cognition-learning-2",
+   "unit": "learning",
+   "topic": "biology-cognition-learning",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement sums up the table?",
+   "stimulus": "biology-cognition-learning-s1",
+   "options": [
+    "Taste is a stronger signal than light and noise in each case",
+    "Illness makes rats avoid each signal that came before it",
+    "Shock teaches rats more than illness does, whatever the signal",
+    "Illness is linked with taste, and shock with light and noise"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If any signal could be linked with any event, both rows would look alike.",
+    "options": [
+     "After a shock it was the light and noise that mattered.",
+     "Ill rats still drank 9 ml with the light and noise.",
+     "It depends on the signal. For tasty water, shock taught them nothing.",
+     "Right: each result stuck to one kind of signal."
+    ]
+   }
+  },
+  {
+   "id": "ips-biology-cognition-learning-3",
+   "unit": "learning",
+   "topic": "biology-cognition-learning",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is this readiness to form some links and not others called?",
+   "stimulus": "biology-cognition-learning-s1",
+   "options": [
+    "Spontaneous recovery",
+    "Biological preparedness",
+    "Latent learning",
+    "Learned helplessness"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pavlov thought that any signal would do. Findings like these showed that evolution has a say.",
+    "options": [
+     "No link had faded and come back.",
+     "Right: in the wild, food makes you ill and sounds warn of pain from outside.",
+     "This is learning that stays hidden until there is a reason to show it.",
+     "This is about giving up when nothing helps."
+    ]
+   }
+  },
+  {
+   "id": "ips-biology-cognition-learning-4",
+   "unit": "learning",
+   "topic": "biology-cognition-learning",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many fewer errors did group C make on day 10 than on day 9?",
+   "stimulus": "biology-cognition-learning-s2",
+   "why": {
+    "correct": "$7 - 3 = 4$ errors fewer, after one meal at the end of the maze."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      7,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is the drop from day 10 to day 12. Compare day 9 with day 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-biology-cognition-learning-5",
+   "unit": "learning",
+   "topic": "biology-cognition-learning",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the sudden drop in group C show?",
+   "stimulus": "biology-cognition-learning-s2",
+   "options": [
+    "Learning starts with the first reward, which for group C came on day 9",
+    "Food makes rats run faster through a maze that is new to them",
+    "Group C had been smarter than group A from the start",
+    "These rats already knew the maze"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Edward Tolman, who ran studies like this from the 1920s on, called it latent learning: learning and showing it are two things.",
+    "options": [
+     "If so, C should have needed several days to catch up with A.",
+     "The table counts errors, not speed, and the maze was not new.",
+     "Both groups made 9 errors on day 1.",
+     "Right: one meal cannot teach twelve turns. It gave them a reason to use what they knew."
+    ]
+   }
+  },
+  {
+   "id": "ips-biology-cognition-learning-6",
+   "unit": "learning",
+   "topic": "biology-cognition-learning",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a later test, the usual path is blocked and the rats can choose among several new ones. Many take the one that points toward the food. What does this suggest?",
+   "stimulus": "biology-cognition-learning-s2",
+   "options": [
+    "They know where the food lies",
+    "They follow the path that was reinforced most often",
+    "They choose by chance, since each path is new to them",
+    "They have formed a taste aversion to the old path"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Tolman’s name for it was cognitive map. You use one when your street is closed and you still get home.",
+    "options": [
+     "Right: a chain of learned turns would be useless in a new path. A mental map is not.",
+     "That path is blocked, and the new ones had never been taken.",
+     "By chance the choices would be spread evenly over the paths.",
+     "Nothing made them ill."
+    ]
+   }
+  },
+  {
+   "id": "ips-biology-cognition-learning-7",
+   "unit": "learning",
+   "topic": "biology-cognition-learning",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which idea explains Sofia’s case best?",
+   "stimulus": "biology-cognition-learning-s3",
+   "options": [
+    "The overjustification effect",
+    "Instinctive drift",
+    "Learned helplessness",
+    "Biological preparedness"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One explanation: she had begun to see the money as her reason. With the money gone, no reason seemed to be left.",
+    "options": [
+     "Right: an expected reward was attached to something she already loved, and the interest fell when it ended.",
+     "That is about trained animals sliding back to behavior of their species.",
+     "She did not learn that her actions have no effect. Each page was paid.",
+     "No link was easier to learn here because of her species."
+    ]
+   }
+  },
+  {
+   "id": "ips-biology-cognition-learning-8",
+   "unit": "learning",
+   "topic": "biology-cognition-learning",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did Milo not lose interest as Sofia did?",
+   "stimulus": "biology-cognition-learning-s3",
+   "options": [
+    "He colored pages, and coloring needs no motivation",
+    "He had little interest to lose at the start",
+    "He was older than Sofia, so rewards no longer affected him",
+    "He was paid for each page and so his work was reinforced"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Rewards are not poison. They help people start something dull, and praise that carries information does little harm.",
+    "options": [
+     "People need a reason for this as for anything else.",
+     "Right: the effect is about activities that people already enjoy. The praise, which told him that he was good, may even have raised his interest.",
+     "One year makes no difference here.",
+     "So was hers. This cannot explain the difference."
+    ]
+   }
+  },
+  {
+   "id": "ips-biology-cognition-learning-9",
+   "unit": "learning",
+   "topic": "biology-cognition-learning",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would turn this story into good evidence?",
+   "stimulus": "biology-cognition-learning-s3",
+   "options": [
+    "Asking Sofia and Milo to explain their feelings in more detail",
+    "Assigning many people who like drawing to be paid or not, then watching their free time",
+    "Paying Sofia again to see if she draws more pages",
+    "Finding ten more artists who lost interest after a website closed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Mark Lepper and colleagues did this in 1973 with children who liked drawing. Those who had been promised a prize later drew only about half as much in free time.",
+    "options": [
+     "Two people and their own theories remain an anecdote.",
+     "Right: random assignment and a measure of what people do when nobody pays.",
+     "That would show that money reinforces drawing. The question is what happens without it.",
+     "Cases that all fit the idea are chosen by the outcome. You need the others as well."
+    ]
+   }
+  },
+  {
+   "id": "ips-biology-cognition-learning-10",
+   "unit": "learning",
+   "topic": "biology-cognition-learning",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Jonas ate oysters and became ill six hours later. He knows that a stomach virus was going around. He still cannot look at oysters. Which feature of this case is unusual for classical conditioning?",
+   "options": [
+    "The learned response came without a decision",
+    "The signal was neutral before the illness",
+    "The event that followed the signal was unpleasant",
+    "The gap between signal and event was hours long"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "And one trial was enough. Knowing about the virus does not help, since the link is not formed by reasoning.",
+    "options": [
+     "This is usual for classical conditioning.",
+     "It usually is.",
+     "Many conditioned responses are built on unpleasant events.",
+     "Right: for most links a gap of a minute is already too long."
+    ]
+   }
+  },
+  {
+   "id": "ips-biology-cognition-learning-11",
+   "unit": "learning",
+   "topic": "biology-cognition-learning",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Robert Rescorla paired a tone with shock equally often in two groups of rats. In one group, extra shocks came without the tone. Only the group without extra shocks learned to fear the tone. What does this show?",
+   "options": [
+    "Rats are too upset to learn anything when a shock is involved",
+    "Extra shocks make rats deaf to tones",
+    "The number of pairings decides how strong the learning is",
+    "The tone has to predict the shock"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "So conditioning is more like working out what goes with what than like a stamp that is pressed again and again.",
+    "options": [
+     "One group did learn.",
+     "Their hearing was not the cause. The tone had become useless as a warning.",
+     "It was the same in both groups, and the results differed.",
+     "Right: with extra shocks, the tone gave no news, although the number of pairings was the same."
+    ]
+   }
+  },
+  {
+   "id": "ips-biology-cognition-learning-12",
+   "unit": "learning",
+   "topic": "biology-cognition-learning",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Trainers teach raccoons to put coins into a box for food. The raccoons learn it, but later they rub the coins together and dip them, as wild raccoons do with food. What is this?",
+   "options": [
+    "Shaping by successive approximations",
+    "Instinctive drift",
+    "Extinction",
+    "Latent learning"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Marian and Keller Breland, who had studied with Skinner, reported cases like this in 1961.",
+    "options": [
+     "Shaping built the behavior. This is what pulled it apart.",
+     "Right: behavior of the species pushes its way into the trained act.",
+     "The food still came for coins in the box.",
+     "Nothing hidden was shown when a reward came."
+    ]
+   }
+  },
+  {
+   "id": "ips-biology-cognition-learning-13",
+   "unit": "learning",
+   "topic": "biology-cognition-learning",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is learned helplessness?",
+   "options": [
+    "Failing at a task because nobody has explained how it is done",
+    "Being helpless as a newborn is, before any learning",
+    "Asking for help because it has been reinforced",
+    "Giving up after finding that nothing helps"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It was first described in the 1960s in animals that had met shocks they could not stop.",
+    "options": [
+     "Lack of skill is a different matter.",
+     "The word \"learned\" rules this out.",
+     "This is active behavior that pays.",
+     "Right: later, even when something would help, the learner does not try."
+    ]
+   }
+  },
+  {
+   "id": "ips-biology-cognition-learning-14",
+   "unit": "learning",
+   "topic": "biology-cognition-learning",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What should you know before you use learned helplessness to explain why a friend has given up on job applications? Select all that apply.",
+   "options": [
+    "Its founders later revised the theory",
+    "The idea has been shown to be false for people",
+    "Most of the first studies were done with animals in laboratories",
+    "It proves that people who give up are lazy"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "It is still a useful idea: small successes that a person has brought about are a good way back.",
+    "options": [
+     "Right: in 2016 Steven Maier and Martin Seligman wrote that passivity seems to be the starting reaction and that control is what is learned.",
+     "Studies with people found similar effects, though weaker and more varied.",
+     "Right: people also think about why they failed, and this changes what they do next.",
+     "It says the opposite: giving up can be the result of experience."
+    ]
+   }
+  },
+  {
+   "id": "ips-biology-cognition-learning-15",
+   "unit": "learning",
+   "topic": "biology-cognition-learning",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the 1973 study by Lepper, Greene and Nisbett, children who liked drawing were watched one to two weeks later. Those who had been promised a prize spent 8.6% of their free time drawing. Those who had received no prize spent 16.7%. How many times as much time did the children without a prize spend drawing?",
+   "why": {
+    "correct": "$16.7/8.6 = 1.94$, about twice as much. Children who had been surprised with a prize spent 18.1%, so it was the promise that did the harm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      16.7,
+      8.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 8.1,
+      "why": "You subtracted the two percents. \"How many times as much\" asks for a ratio."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8.6,
+        16.7
+       ]
+      },
+      "why": "You divided the other way round. The children without a prize go on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-biology-cognition-learning-16",
+   "unit": "learning",
+   "topic": "biology-cognition-learning",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which case shows insight learning?",
+   "options": [
+    "Cleo learns a dance by copying the teacher step by step",
+    "Dov flinches at a dentist’s chair before anything has happened",
+    "Bo turns the key a little further each time until the lock opens",
+    "Yara stares at a stuck window, sits down, and all at once sees that it slides"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Wolfgang Köhler described such moments in chimpanzees around 1914. How sudden they are is debated, because earlier play with the objects helps.",
+    "options": [
+     "This is learning by watching, the next topic.",
+     "This is a conditioned response.",
+     "This is gradual trial and result.",
+     "Right: a pause, then a sudden and complete solution."
+    ]
+   }
+  },
+  {
+   "id": "ips-biology-cognition-learning-17",
+   "unit": "learning",
+   "topic": "biology-cognition-learning",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Name the kind of motivation.",
+   "why": {
+    "correct": "Most of what we do is a mixture of the two."
+   },
+   "specific": {
+    "frame": "Reading a novel because you want to know how it ends is ___ motivation. Reading it because there is a quiz on Monday is ___ motivation.",
+    "slots": {
+     "a": {
+      "label": "To know how it ends",
+      "options": [
+       "intrinsic",
+       "extrinsic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The reason lies in the reading itself."
+      }
+     },
+     "b": {
+      "label": "A quiz on Monday",
+      "options": [
+       "extrinsic",
+       "intrinsic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The reason lies outside the reading: a grade."
+      }
+     }
+    },
+    "model": "Reading for the story is intrinsic motivation. Reading for the quiz is extrinsic motivation."
+   }
+  }
+ ]
+}
