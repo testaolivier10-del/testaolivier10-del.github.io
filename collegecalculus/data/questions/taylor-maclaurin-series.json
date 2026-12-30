@@ -1,0 +1,665 @@
+{
+ "stimuli": {
+  "taylor-maclaurin-series-s1": {
+   "kind": "quantitative",
+   "title": "Build from known series",
+   "text": "Find the Maclaurin series of each function from a series you know.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "Build from known series",
+    "cols": [
+     "Name",
+     "Function"
+    ],
+    "rows": [
+     [
+      "A",
+      "$x\\sin 2x$"
+     ],
+     [
+      "B",
+      "$\\ln(1 + x^2)$"
+     ],
+     [
+      "C",
+      "$e^{-x^2/2}$"
+     ],
+     [
+      "D",
+      "$\\sinh x = \\frac{e^x - e^{-x}}{2}$"
+     ]
+    ]
+   }
+  },
+  "taylor-maclaurin-series-s2": {
+   "kind": "visual",
+   "title": "Sizes of the terms",
+   "text": "The picture shows $\\frac{5^n}{n!}$, the terms of the Maclaurin series of $e^x$ at $x = 5$.",
+   "invented": true,
+   "figure": "taylor-maclaurin-series-factorial"
+  },
+  "taylor-maclaurin-series-s3": {
+   "kind": "quantitative",
+   "title": "Only the derivatives are known",
+   "text": "A function $f$ is equal to its Maclaurin series. Its derivatives at 0 are $f^{(n)}(0) = \\frac{n \\cdot n!}{4^n}$.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "Only the derivatives are known",
+    "cols": [
+     "$n$",
+     "$f^{(n)}(0)$"
+    ],
+    "rows": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "$\\frac{1}{4}$"
+     ],
+     [
+      "2",
+      "$\\frac{4}{16}$"
+     ],
+     [
+      "3",
+      "$\\frac{18}{64}$"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-taylor-maclaurin-series-1",
+   "unit": "power-taylor-series",
+   "topic": "taylor-maclaurin-series",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the first three terms that are not 0 for C.",
+   "stimulus": "taylor-maclaurin-series-s1",
+   "why": {
+    "correct": "Put $u = -\\frac{x^2}{2}$ into $1 + u + \\frac{u^2}{2!}$: $\\frac{1}{2} \\cdot \\frac{x^4}{4} = \\frac{x^4}{8}$."
+   },
+   "expr": {
+    "answer": "1-x^2/2+x^4/8",
+    "domain": [
+     -1.5,
+     1.5
+    ],
+    "mistakes": [
+     {
+      "expr": "1-x^2/2+x^4/4",
+      "why": "The factor $\\frac{1}{2!}$ is missing in the third term."
+     },
+     {
+      "expr": "1-x^2/2+x^4/24",
+      "why": "That is the cosine. Square $\\frac{x^2}{2}$ and divide by $2!$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-maclaurin-series-2",
+   "unit": "power-taylor-series",
+   "topic": "taylor-maclaurin-series",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the coefficient of $x^4$ for A. You may type a fraction.",
+   "stimulus": "taylor-maclaurin-series-s1",
+   "why": {
+    "correct": "$\\sin 2x = 2x - \\frac{8x^3}{6} + \\dots$ Multiply by $x$: the coefficient of $x^4$ is $-\\frac{8}{6} = -\\frac{4}{3}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -8,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": -0.3333,
+      "why": "The 2 gets the exponent, too: $(2x)^3 = 8x^3$."
+     },
+     {
+      "value": 1.3333,
+      "why": "The second term of the sine is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-maclaurin-series-3",
+   "unit": "power-taylor-series",
+   "topic": "taylor-maclaurin-series",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the coefficient of $x^6$ for B. You may type a fraction.",
+   "stimulus": "taylor-maclaurin-series-s1",
+   "why": {
+    "correct": "$\\ln(1 + u) = u - \\frac{u^2}{2} + \\frac{u^3}{3} - \\dots$ with $u = x^2$. So $\\frac{x^6}{3}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0.1667,
+      "why": "The logarithm has $n$ below, not $n!$. And $x^6 = u^3$."
+     },
+     {
+      "value": -0.1667,
+      "why": "$x^6$ is the third power of $u$, not the sixth."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-maclaurin-series-4",
+   "unit": "power-taylor-series",
+   "topic": "taylor-maclaurin-series",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which series belongs to D?",
+   "stimulus": "taylor-maclaurin-series-s1",
+   "options": [
+    "$\\sum \\frac{x^n}{n!}$",
+    "$\\sum \\frac{x^{2n+1}}{(2n + 1)!}$",
+    "$\\sum \\frac{x^{2n}}{(2n)!}$",
+    "$\\sum \\frac{(-1)^nx^{2n+1}}{(2n + 1)!}$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Subtract the two series term by term.",
+    "options": [
+     "That is $e^x$. The even powers cancel in $\\sinh x$.",
+     "Right: the odd powers double and are halved again. It is the sine without the alternating signs.",
+     "That is $\\cosh x$, an even function.",
+     "That is $\\sin x$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-maclaurin-series-5",
+   "unit": "power-taylor-series",
+   "topic": "taylor-maclaurin-series",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "From which $n$ on are all terms less than 1? Give the smallest one.",
+   "stimulus": "taylor-maclaurin-series-s2",
+   "why": {
+    "correct": "$\\frac{5^{11}}{11!} \\approx 1.22$ and $\\frac{5^{12}}{12!} \\approx 0.51$. After that each term is less than half of the one before."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      11,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "At $n = 11$ the term is still about 1.22."
+     },
+     {
+      "value": 5,
+      "why": "There the terms begin to fall. They are still about 26."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-maclaurin-series-6",
+   "unit": "power-taylor-series",
+   "topic": "taylor-maclaurin-series",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is this picture important for $e^x$ and its series?",
+   "stimulus": "taylor-maclaurin-series-s2",
+   "options": [
+    "It shows that $e^5$ is about 26",
+    "It shows that the terms rise, so the series diverges",
+    "It shows that the radius of convergence is 5",
+    "It shows why the bound for the remainder goes to 0"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$\\frac{|x|^n}{n!} \\to 0$ for each fixed $x$.",
+    "options": [
+     "26 is the largest term. The sum is about 148.",
+     "They rise only at the start.",
+     "The same happens for each $x$. The radius is infinite.",
+     "Right: $|R_n(5)| \\le e^5 \\cdot \\frac{5^{n+1}}{(n + 1)!}$, and the last factor goes to 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-maclaurin-series-7",
+   "unit": "power-taylor-series",
+   "topic": "taylor-maclaurin-series",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the exact sum of all the terms in the picture, if it went on forever?",
+   "stimulus": "taylor-maclaurin-series-s2",
+   "why": {
+    "correct": "$\\sum \\frac{5^n}{n!} = e^5 \\approx 148.4$."
+   },
+   "expr": {
+    "answer": "e^5",
+    "mistakes": [
+     {
+      "expr": "5e",
+      "why": "The 5 is the value of $x$, so it belongs in the exponent."
+     },
+     {
+      "expr": "e",
+      "why": "That is the sum for $x = 1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-maclaurin-series-8",
+   "unit": "power-taylor-series",
+   "topic": "taylor-maclaurin-series",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the coefficient of $x^3$? You may type a fraction.",
+   "stimulus": "taylor-maclaurin-series-s3",
+   "why": {
+    "correct": "$\\frac{f'''(0)}{3!} = \\frac{18}{64 \\cdot 6} = \\frac{3}{64}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      64
+     ]
+    },
+    "prob": false,
+    "tol": 0.0005,
+    "mistakes": [
+     {
+      "value": 0.28125,
+      "why": "That is the third derivative. Divide by $3!$."
+     },
+     {
+      "value": 0.09375,
+      "why": "Divide by $3! = 6$, not by 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-maclaurin-series-9",
+   "unit": "power-taylor-series",
+   "topic": "taylor-maclaurin-series",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the radius of convergence?",
+   "stimulus": "taylor-maclaurin-series-s3",
+   "why": {
+    "correct": "The series is $\\sum \\frac{n}{4^n}x^n$. The ratios go to $\\frac{|x|}{4}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "Solve $\\frac{|x|}{4} \\lt 1$ for $|x|$."
+     },
+     {
+      "value": 1,
+      "why": "The factor $4^n$ below makes the radius larger than 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-maclaurin-series-10",
+   "unit": "power-taylor-series",
+   "topic": "taylor-maclaurin-series",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $f(2)$. Use $\\sum_{n=1}^\\infty nu^n = \\frac{u}{(1 - u)^2}$.",
+   "stimulus": "taylor-maclaurin-series-s3",
+   "why": {
+    "correct": "$f(x) = \\sum n\\left(\\frac{x}{4}\\right)^n$. For $x = 2$, $u = \\frac{1}{2}$: $\\frac{1/2}{1/4} = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "x/(1-x)^2",
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "$\\frac{1}{(1 - u)^2} = 4$. The factor $u = \\frac{1}{2}$ is missing."
+     },
+     {
+      "value": 1,
+      "why": "That is $\\sum u^n$ from $n = 1$ on, without the factor $n$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-maclaurin-series-11",
+   "unit": "power-taylor-series",
+   "topic": "taylor-maclaurin-series",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "When is a function equal to its Taylor series at some $x$?",
+   "options": [
+    "As soon as the derivatives of each order exist at the center",
+    "As soon as the series converges at $x$",
+    "When $R_n(x) \\to 0$ as $n \\to \\infty$",
+    "When $x$ is less than 1 in size"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$f(x) - T_n(x) = R_n(x)$",
+    "options": [
+     "There are functions with all derivatives that differ from their series.",
+     "It may converge to another number.",
+     "Right: then the partial sums $T_n(x)$ go to $f(x)$.",
+     "For $e^x$ and $\\sin x$ it is true for all $x$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-maclaurin-series-12",
+   "unit": "power-taylor-series",
+   "topic": "taylor-maclaurin-series",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Look at the function $e^{-1/x^2}$ with $f(0) = 0$. All its derivatives at 0 are 0. What is its Maclaurin series?",
+   "options": [
+    "It is 0 for each $x$, though the function is not",
+    "It does not exist, since the coefficients are 0",
+    "It diverges for each $x$ except 0",
+    "It is $1 - \\frac{1}{x^2} + \\dots$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The function is too flat at 0 for the series to notice it.",
+    "options": [
+     "Right: the series converges, but only at $x = 0$ does it give the value of the function.",
+     "A series of zeros is a series. Its sum is 0.",
+     "$0 + 0 + 0 + \\dots$ converges.",
+     "Those are not powers $x^n$ with $n \\ge 0$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-maclaurin-series-13",
+   "unit": "power-taylor-series",
+   "topic": "taylor-maclaurin-series",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $T_3(x)$ of the Taylor series of $\\sin x$ with center $\\pi$. Type it with powers of $x - \\pi$.",
+   "why": {
+    "correct": "At $\\pi$ the derivatives are $0, -1, 0, 1$. So $-(x - \\pi) + \\frac{(x - \\pi)^3}{3!}$."
+   },
+   "expr": {
+    "answer": "-(x-pi)+(x-pi)^3/6",
+    "domain": [
+     1,
+     5
+    ],
+    "mistakes": [
+     {
+      "expr": "(x-pi)-(x-pi)^3/6",
+      "why": "$\\cos\\pi = -1$, so the first coefficient is negative."
+     },
+     {
+      "expr": "x-x^3/6",
+      "why": "That is the center 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-maclaurin-series-14",
+   "unit": "power-taylor-series",
+   "topic": "taylor-maclaurin-series",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $f^{(8)}(0)$ for $f(x) = x^2\\cos(x^3)$.",
+   "why": {
+    "correct": "$x^2\\left(1 - \\frac{x^6}{2} + \\dots\\right) = x^2 - \\frac{x^8}{2} + \\dots$ So $\\frac{f^{(8)}(0)}{8!} = -\\frac{1}{2}$, and $f^{(8)}(0) = -20{,}160$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        -1,
+        2
+       ]
+      },
+      {
+       "fn": "factorial",
+       "args": [
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": -0.5,
+      "why": "That is the coefficient. Multiply by $8!$."
+     },
+     {
+      "value": 20160,
+      "why": "The second term of the cosine is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-maclaurin-series-15",
+   "unit": "power-taylor-series",
+   "topic": "taylor-maclaurin-series",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the exact sum of $\\sum_{n=0}^\\infty \\frac{(-1)^n}{(2n)!}\\left(\\frac{\\pi}{3}\\right)^{2n}$.",
+   "why": {
+    "correct": "This is the series of the cosine at $\\frac{\\pi}{3}$, and $\\cos\\frac{\\pi}{3} = \\frac{1}{2}$."
+   },
+   "expr": {
+    "answer": "1/2",
+    "mistakes": [
+     {
+      "expr": "sqrt(3)/2",
+      "why": "The even powers with $(2n)!$ belong to the cosine, not to the sine."
+     },
+     {
+      "expr": "e^(-pi/3)",
+      "why": "The series of $e^x$ has all powers, not only the even ones."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-maclaurin-series-16",
+   "unit": "power-taylor-series",
+   "topic": "taylor-maclaurin-series",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the radius of convergence of the Taylor series of $\\frac{1}{x^2 - 9}$ with center 1?",
+   "why": {
+    "correct": "The function has trouble at 3 and at $-3$. The closer one is 3, at the distance 2 from the center."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "$-3$ has the distance 4, but 3 is closer."
+     },
+     {
+      "value": 3,
+      "why": "Measure from the center 1, not from 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-maclaurin-series-17",
+   "unit": "power-taylor-series",
+   "topic": "taylor-maclaurin-series",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do all methods give the same power series?",
+   "why": {
+    "correct": "This is the Taylor formula. A series found by substitution is the Taylor series, too."
+   },
+   "specific": {
+    "frame": "Suppose f(x) = c₀ + c₁x + c₂x² + c₃x³ + … near 0. Put in x = 0, and you get c₀ = ___. Differentiate first and then put in 0, and you get c₁ = ___. After two derivatives you get ___ = f″(0). So the coefficients are fixed by f.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "f(0)",
+       "0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "All powers of x are 0 there, but c₀ is left."
+      }
+     },
+     "b": {
+      "label": "Second",
+      "options": [
+       "f′(0)",
+       "f(1)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You put in 0, not 1."
+      }
+     },
+     "c": {
+      "label": "Third",
+      "options": [
+       "2c₂",
+       "c₂"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The second derivative of c₂x² is 2c₂."
+      }
+     }
+    },
+    "model": "Put in x = 0, and you get c₀ = f(0). Differentiate first and then put in 0, and you get c₁ = f′(0). After two derivatives you get 2c₂ = f″(0). So the coefficients are fixed by f."
+   }
+  },
+  {
+   "id": "ccl-taylor-maclaurin-series-18",
+   "unit": "power-taylor-series",
+   "topic": "taylor-maclaurin-series",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which functions does the Maclaurin series converge to the function for all real $x$? Select all that apply.",
+   "options": [
+    "$\\cos x$",
+    "$\\arctan x$",
+    "$e^{3x}$",
+    "$\\ln(1 + x)$"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The factorials below make the radius infinite.",
+    "options": [
+     "Right: $|R_n(x)| \\le \\frac{|x|^{n+1}}{(n + 1)!} \\to 0$.",
+     "Its series converges only for $|x| \\le 1$.",
+     "Right: put $3x$ into the series of $e^x$, which works for all numbers.",
+     "Its series needs $-1 \\lt x \\le 1$."
+    ]
+   }
+  }
+ ]
+}

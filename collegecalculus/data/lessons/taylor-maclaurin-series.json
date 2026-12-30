@@ -1,0 +1,76 @@
+{
+ "topic": "taylor-maclaurin-series",
+ "hook": "Each Taylor polynomial is better than the one before. What if you never stop? Then the copy may become the original. For the sine this is true for all angles: one point of the curve knows all the rest.",
+ "prereq": [
+  {
+   "q": "What is $T_3$ for $e^x$ with center 0?",
+   "options": [
+    "$1 + x + \\frac{x^2}{2} + \\frac{x^3}{6}$",
+    "$1 + x + x^2 + x^3$",
+    "$1 + x + \\frac{x^2}{2} + \\frac{x^3}{3}$"
+   ],
+   "correct": 0,
+   "why": "All derivatives at 0 are 1. Divide by the factorials.",
+   "review": "taylor-polynomials"
+  },
+  {
+   "q": "What does Taylor's inequality bound?",
+   "options": [
+    "The size of $f(x) - T_n(x)$",
+    "The size of $T_n(x)$",
+    "The number of terms"
+   ],
+   "correct": 0,
+   "why": "It bounds the remainder.",
+   "review": "taylor-remainder"
+  }
+ ],
+ "figure": {
+  "figure": "taylor-maclaurin-series-factorial",
+  "caption": "Powers grow fast, but factorials grow faster. That is why the series of eˣ, sin x and cos x work for all x."
+ },
+ "chain": [
+  {
+   "cause": "Find the derivatives of f at a",
+   "effect": "a pattern"
+  },
+  {
+   "cause": "Divide by the factorials",
+   "effect": "the coefficients of the Taylor series"
+  },
+  {
+   "cause": "Use the ratio test",
+   "effect": "the radius of convergence"
+  },
+  {
+   "cause": "Show that the remainder goes to 0",
+   "effect": "the series is equal to f"
+  },
+  {
+   "cause": "Or start from a known series",
+   "effect": "substitution is faster and gives the same result"
+  }
+ ],
+ "ideas": [
+  "Taylor series: $\\sum_{n=0}^\\infty \\frac{f^{(n)}(a)}{n!}(x - a)^n$. With $a = 0$: Maclaurin series.",
+  "For all $x$: $e^x = \\sum \\frac{x^n}{n!}$, $\\sin x = \\sum \\frac{(-1)^nx^{2n+1}}{(2n + 1)!}$, $\\cos x = \\sum \\frac{(-1)^nx^{2n}}{(2n)!}$.",
+  "There is only one power series for a function and a center.",
+  "Backward: $f^{(n)}(a) = n! \\cdot c_n$.",
+  "Converging is one thing, converging <i>to f</i> is another."
+ ],
+ "misconception": {
+  "wrong": "If the Taylor series converges, its sum is f(x).",
+  "right": "Almost always, for the functions of this course. But $e^{-1/x^2}$ has the series 0. The proof is that $R_n(x) \\to 0$."
+ },
+ "check": [
+  "ccl-taylor-maclaurin-series-11",
+  "ccl-taylor-maclaurin-series-1",
+  "ccl-taylor-maclaurin-series-2",
+  "ccl-taylor-maclaurin-series-5",
+  "ccl-taylor-maclaurin-series-8",
+  "ccl-taylor-maclaurin-series-10",
+  "ccl-taylor-maclaurin-series-14",
+  "ccl-taylor-maclaurin-series-17"
+ ],
+ "summary": "The Taylor series is the Taylor polynomial without an end. Its coefficients are the derivatives at the center divided by factorials. It is equal to the function where the remainder goes to 0. For eˣ, sin x and cos x this holds for all x. You find most other series from known ones, because a power series is unique."
+}

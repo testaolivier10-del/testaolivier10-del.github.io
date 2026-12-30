@@ -1,0 +1,63 @@
+<p>The Taylor polynomials of the cosine follow the curve farther and farther as the degree grows. This suggests something bold. If we take all terms, do we get the cosine itself, for each $x$?</p>
+
+<h2>All terms at once</h2>
+<p>If $f$ has derivatives of all orders at $a$, its <b>Taylor series</b> with center $a$ is</p>
+<p>$$\sum_{n=0}^\infty \frac{f^{(n)}(a)}{n!}(x - a)^n = f(a) + f'(a)(x - a) + \frac{f''(a)}{2!}(x - a)^2 + \dots$$</p>
+<p>For $a = 0$ it is also called the <b>Maclaurin series</b>. It is a power series, so you find its radius with the ratio test. Its partial sums are the polynomials $T_n$.</p>
+<div class="worked">
+<p><b>Worked problem: from the derivatives.</b> Find the Taylor series of $\ln x$ with center 3 and its radius.</p>
+<p><b>1. Derivatives:</b> $\frac{1}{x}$, $-\frac{1}{x^2}$, $\frac{2}{x^3}$, $-\frac{6}{x^4}$. Pattern: $f^{(n)}(x) = \frac{(-1)^{n-1}(n - 1)!}{x^n}$ for $n \ge 1$.</p>
+<p><b>2. At 3, divided by $n!$:</b> $\frac{(-1)^{n-1}(n - 1)!}{3^n \cdot n!} = \frac{(-1)^{n-1}}{n \cdot 3^n}$.</p>
+<p><b>3. Series:</b> $\ln 3 + \sum_{n=1}^\infty \frac{(-1)^{n-1}}{n \cdot 3^n}(x - 3)^n$. Do not forget the term for $n = 0$.</p>
+<p><b>4. Radius:</b> the ratios go to $\frac{|x - 3|}{3}$, so $R = 3$. That is the distance from 3 to 0, where the logarithm ends.</p>
+</div>
+
+<h2>Is the sum really f(x)?</h2>
+<p>The coefficients come from one single point. It is not obvious that they know the function far away. Since $f(x) = T_n(x) + R_n(x)$, there is a clear criterion: <b>$f$ is equal to its Taylor series at $x$ exactly if $R_n(x) \to 0$</b>.</p>
+<div class="worked">
+<p><b>Worked problem: the sine, for all x.</b> Show that $\sin x$ is equal to its Maclaurin series.</p>
+<p><b>1. Ceiling:</b> each derivative is $\pm\sin x$ or $\pm\cos x$. So $M = 1$ for all $n$.</p>
+<p><b>2. Taylor's inequality:</b> $|R_n(x)| \le \frac{|x|^{n+1}}{(n + 1)!}$.</p>
+<p><b>3. Limit:</b> $\sum \frac{|x|^n}{n!}$ converges by the ratio test, so its terms go to 0. The bound goes to 0, and so does $R_n(x)$.</p>
+<p><b>4. Conclusion:</b> $\sin x = \sum_{n=0}^\infty \frac{(-1)^nx^{2n+1}}{(2n + 1)!}$ for all $x$.</p>
+</div>
+<figure id="fig-factorial" data-fig="taylor-maclaurin-series-factorial"><figcaption>At x = 5 the terms first rise to 26. Then the factorial takes over. The larger x is, the later this happens, but it always does.</figcaption></figure>
+<p>Can it go wrong? Rarely, but yes. The function $e^{-1/x^2}$, with the value 0 at $x = 0$, is so flat at 0 that all its derivatives there are 0. Its Maclaurin series is $0 + 0x + 0x^2 + \dots$, which converges for all $x$. But the function is 0 only at one point.</p>
+<figure id="fig-flat" data-fig="taylor-maclaurin-series-flat"><figcaption>The series converges for all x, and it is still wrong for each x except 0.</figcaption></figure>
+
+<p>So there are two separate questions. Where does the series converge? The ratio test answers that. And is its sum the function? The remainder answers that. Apart from this example, for the functions of this course the answer to the second question is yes wherever the series converges. Still, a proof has to say why, and "the series converges" is not a reason.</p>
+
+<h2>The six series to know</h2>
+<table class="compare">
+<thead><tr><th>Function</th><th>Maclaurin series</th><th>Equal for</th></tr></thead>
+<tbody>
+<tr><th>$e^x$</th><td>$\sum \frac{x^n}{n!}$</td><td>all $x$</td></tr>
+<tr><th>$\sin x$</th><td>$\sum \frac{(-1)^nx^{2n+1}}{(2n + 1)!}$</td><td>all $x$</td></tr>
+<tr><th>$\cos x$</th><td>$\sum \frac{(-1)^nx^{2n}}{(2n)!}$</td><td>all $x$</td></tr>
+<tr><th>$\frac{1}{1 - x}$</th><td>$\sum x^n$</td><td>$|x| \lt 1$</td></tr>
+<tr><th>$\ln(1 + x)$</th><td>$\sum_{n \ge 1} \frac{(-1)^{n+1}x^n}{n}$</td><td>$-1 \lt x \le 1$</td></tr>
+<tr><th>$\arctan x$</th><td>$\sum \frac{(-1)^nx^{2n+1}}{2n + 1}$</td><td>$|x| \le 1$</td></tr>
+</tbody>
+</table>
+<p>All sums start at $n = 0$ except the logarithm.</p>
+
+<h2>One function, one series</h2>
+<p>Suppose $f(x) = \sum c_n(x - a)^n$ in some interval around $a$. Differentiate $n$ times and put in $x = a$. All terms but one vanish, and $f^{(n)}(a) = n!\,c_n$ is left. So the coefficients <i>have</i> to be the Taylor coefficients. A function has only one power series for each center.</p>
+<p>This saves a lot of work. If you find a power series by substitution, by multiplying with a power of $x$, or by integrating, it <i>is</i> the Taylor series. It also gives high derivatives almost for free.</p>
+<div class="worked">
+<p><b>Worked problem: a tenth derivative.</b> Find $f^{(10)}(0)$ for $f(x) = x^4e^{-x^2}$.</p>
+<p><b>1. Known series, $u = -x^2$:</b> $e^{-x^2} = 1 - x^2 + \frac{x^4}{2} - \frac{x^6}{6} + \dots$</p>
+<p><b>2. Times $x^4$:</b> the term with $x^{10}$ is $-\frac{x^{10}}{6}$.</p>
+<p><b>3. Backward:</b> $f^{(10)}(0) = 10! \cdot \left(-\frac{1}{6}\right) = -604{,}800$.</p>
+</div>
+<p>Ten derivatives by hand would take a page, with a product rule at each step. The series does it in three lines.</p>
+<p>So use the definition with its derivatives only if you have to: for a new center, or for a function that is not built from known ones. In all other cases start from the table. Write the known series with $u$, put in your expression for $u$, simplify the powers, and check the interval.</p>
+<p>You can also read known series from right to left. $1 - \frac{1}{2} + \frac{1}{4 \cdot 2!} - \frac{1}{8 \cdot 3!} + \dots$ is $e^x$ at $x = -\frac{1}{2}$, so the sum is $\frac{1}{\sqrt{e}}$.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up the bottoms.</b> $e^x$, sine and cosine have factorials. The logarithm and the arctangent have plain numbers.</li>
+<li><b>Substituting only halfway.</b> In $\sin 2x$ the third power is $(2x)^3 = 8x^3$.</li>
+<li><b>Using a center-0 series with $x - a$.</b> $\sin x$ with center $\pi$ needs the derivatives at $\pi$.</li>
+<li><b>Forgetting $n!$</b> when you go from the coefficient back to the derivative.</li>
+</ul>
