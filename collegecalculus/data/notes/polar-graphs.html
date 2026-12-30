@@ -1,0 +1,60 @@
+<p>In the last topic you turned some polar equations into equations in $x$ and $y$. For $r = 1 + 2\cos\theta$ this leads to a messy equation that tells you little. It is better to draw the curve directly. You only have to turn around once and watch what $r$ does.</p>
+
+<h2>Two pictures of one rule</h2>
+<p>A <b>polar curve</b> $r = f(\theta)$ consists of the points $(f(\theta), \theta)$. The best start is a picture that looks wrong at first: draw $r$ against $\theta$ like an ordinary graph, with $\theta$ to the right and $r$ up. Read this graph from left to right while you turn around the pole in your mind.</p>
+<ul>
+<li>Where $r$ rises, the point moves away from the pole. Where $r$ falls, it comes closer.</li>
+<li>Where $r = 0$, the curve runs through the pole.</li>
+<li>Where $r \lt 0$, the point lies on the opposite side.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: draw $r = 1 + 2\cos\theta$.</b></p>
+<p><b>1. Table:</b> $\theta = 0$ gives $r = 3$. $\theta = \frac{\pi}{2}$ gives 1. $\theta = \pi$ gives $-1$.</p>
+<p><b>2. Zeros:</b> $\cos\theta = -\frac{1}{2}$ at $\theta = \frac{2\pi}{3}$ and $\frac{4\pi}{3}$.</p>
+<p><b>3. From 0 to $\frac{2\pi}{3}$:</b> $r$ falls from 3 to 0. The curve starts at $(3, 0)$, goes over the top and comes into the pole.</p>
+<p><b>4. From $\frac{2\pi}{3}$ to $\pi$:</b> $r$ is negative. You face the upper left, but the points lie at the lower right. At $\theta = \pi$ the point is $(1, 0)$.</p>
+<p><b>5. Symmetry:</b> $\cos(-\theta) = \cos\theta$, so reflect everything in the $x$-axis.</p>
+</div>
+<figure id="fig-views" data-fig="polar-graphs-two-views"><figcaption>The orange piece lies below the axis on the left. On the right it is the inner loop.</figcaption></figure>
+
+<h2>Symmetry</h2>
+<p>Three quick tests can save half of the work.</p>
+<table class="compare">
+<thead><tr><th>If the rule gives the same $r$ for</th><th>the curve is symmetric about</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>$-\theta$</td><td>the $x$-axis</td><td>$r = 2 + \cos\theta$</td></tr>
+<tr><td>$\pi - \theta$</td><td>the $y$-axis</td><td>$r = 2 + \sin\theta$</td></tr>
+<tr><td>$\theta + \pi$</td><td>the pole</td><td>$r = 3 + \cos 2\theta$</td></tr>
+</tbody>
+</table>
+<p>The tests work in one direction only. A curve can be symmetric and still fail a test, because each point has several pairs of coordinates. For example, the rose $r = \sin 2\theta$ is symmetric about the $x$-axis, although $\sin(-2\theta)$ is not $\sin 2\theta$.</p>
+
+<h2>Curves worth knowing</h2>
+<figure id="fig-gallery" data-fig="polar-graphs-gallery"><figcaption>Each axis cross marks the pole.</figcaption></figure>
+<p><b>Limaçons</b> have the form $r = a + b\cos\theta$ or $r = a + b\sin\theta$. Compare the sizes of $a$ and $b$.</p>
+<ul>
+<li>$|a| \lt |b|$: $r$ changes its sign, and there is an <b>inner loop</b>.</li>
+<li>$|a| = |b|$: $r$ just touches 0. This is the <b>cardioid</b>, a heart with its point at the pole.</li>
+<li>$|a| \gt |b|$: the curve goes around the pole without touching it. Up to $|a| = 2|b|$ it has a dimple, and beyond that it does not.</li>
+</ul>
+<p><b>Roses</b> have the form $r = a\cos n\theta$ or $r = a\sin n\theta$. Each petal has the length $|a|$.</p>
+<div class="worked">
+<p><b>Worked problem: why 3 petals here and 4 there?</b> Compare $r = \cos 3\theta$ and $r = \cos 2\theta$.</p>
+<p><b>1. Count the waves:</b> from 0 to $2\pi$, $\cos 3\theta$ has 3 hills and 3 valleys. $\cos 2\theta$ has 2 hills and 2 valleys. Each hill and each valley draws one petal.</p>
+<p><b>2. Where do the valleys land?</b> A valley of $\cos 3\theta$ has its lowest point at $\theta = \pi$. There $r = -1$, which is the point $(1, 0)$. But the hill at $\theta = 0$ is at $(1, 0)$ already. So the petals fall on each other, and 3 are left.</p>
+<p><b>3. The even case:</b> $\cos 2\theta$ has a valley at $\theta = \frac{\pi}{2}$ with $r = -1$: the point $(0, -1)$. There is no hill in this direction. So the valleys make new petals, and you count 4.</p>
+</div>
+<p>The rule: $n$ petals if $n$ is odd, $2n$ if $n$ is even. For odd $n$ the whole rose is drawn between 0 and $\pi$.</p>
+<p><b>Spirals</b> are the curves for which $r$ keeps growing. For $r = a\theta$ the gap between two turns is always $2\pi a$, like the groove of a record. In $r = e^{a\theta}$ the gaps grow by the same factor each time.</p>
+
+<h2>Which interval?</h2>
+<p>For most rules with sine and cosine of $\theta$ the interval from 0 to $2\pi$ draws the curve once. But the circle $r = 2\cos\theta$ is finished after $\pi$, and $r = \cos\frac{\theta}{2}$ needs $4\pi$. This will matter a lot for areas and lengths. A curve that is drawn twice gives twice the area.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Leaving out negative $r$.</b> These points exist. Go backward.</li>
+<li><b>Reading $r$ as a height.</b> In the polar picture $r$ is a distance from the pole.</li>
+<li><b>Joining the points in the wrong order.</b> Follow the growing angle, not the nearest point.</li>
+<li><b>Counting petals too fast.</b> First ask whether $n$ is odd or even.</li>
+<li><b>Too few points.</b> Always add the angles at which $r = 0$ and at which $|r|$ is largest.</li>
+</ul>

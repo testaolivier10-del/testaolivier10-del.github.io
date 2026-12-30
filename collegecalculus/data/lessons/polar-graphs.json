@@ -1,0 +1,72 @@
+{
+ "topic": "polar-graphs",
+ "hook": "A singer turns the head away from the microphone, and the voice nearly disappears. Sound engineers draw how well a microphone hears in each direction. For one common type the drawing looks like a heart, and it is called a cardioid. Its equation is short: r = 0.5 + 0.5 cos θ.",
+ "prereq": [
+  {
+   "q": "Which point is $(-2, \\pi)$ in polar coordinates?",
+   "options": [
+    "$(2, 0)$ in $x$ and $y$",
+    "$(-2, 0)$ in $x$ and $y$",
+    "$(0, -2)$ in $x$ and $y$"
+   ],
+   "correct": 0,
+   "why": "Face to the left and go 2 backward. You end on the right.",
+   "review": "polar-coordinates"
+  },
+  {
+   "q": "What is the largest value of $3 + 2\\cos\\theta$?",
+   "options": [
+    "5",
+    "3",
+    "6"
+   ],
+   "correct": 0,
+   "why": "The cosine is at most 1.",
+   "review": "trig-review"
+  }
+ ],
+ "figure": {
+  "figure": "polar-graphs-two-views",
+  "caption": "Green on the left becomes the big loop. Orange, where r is negative, becomes the small one."
+ },
+ "chain": [
+  {
+   "cause": "Draw r against θ",
+   "effect": "you see where r grows, shrinks and is 0"
+  },
+  {
+   "cause": "Turn with θ and carry r along",
+   "effect": "the graph wraps around the pole"
+  },
+  {
+   "cause": "Mark the zeros of r",
+   "effect": "there the curve runs through the pole"
+  },
+  {
+   "cause": "Watch the sign of r",
+   "effect": "negative parts land on the opposite side"
+  }
+ ],
+ "ideas": [
+  "Make a small table: $\\theta = 0, \\frac{\\pi}{2}, \\pi, \\frac{3\\pi}{2}$, plus the angles with $r = 0$ and with the largest $|r|$.",
+  "Rules with $\\cos\\theta$ are symmetric about the $x$-axis, rules with $\\sin\\theta$ about the $y$-axis.",
+  "$r = a + b\\cos\\theta$: an inner loop if $|b| \\gt |a|$, a cardioid if $|a| = |b|$, else no point at the pole.",
+  "$r = a\\cos n\\theta$: $n$ petals for odd $n$, $2n$ petals for even $n$.",
+  "Always ask which interval of $\\theta$ draws the curve once."
+ ],
+ "misconception": {
+  "wrong": "The part with negative $r$ does not exist, so I leave it out.",
+  "right": "It exists. It lies on the opposite side of the pole. Without it a rose with 4 petals would have only 2, and a limaçon would lose its inner loop."
+ },
+ "check": [
+  "ccl-polar-graphs-14",
+  "ccl-polar-graphs-5",
+  "ccl-polar-graphs-6",
+  "ccl-polar-graphs-7",
+  "ccl-polar-graphs-1",
+  "ccl-polar-graphs-9",
+  "ccl-polar-graphs-10",
+  "ccl-polar-graphs-13"
+ ],
+ "summary": "To draw r = f(θ), first draw r against θ, then wrap it around the pole. Zeros of r are passages through the pole, and negative values land on the opposite side. Symmetry saves half of the work. Circles, limaçons, cardioids, roses and spirals are the curves you should know by sight."
+}

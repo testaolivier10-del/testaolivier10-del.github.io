@@ -1,0 +1,582 @@
+{
+ "stimuli": {
+  "polar-graphs-s1": {
+   "kind": "quantitative",
+   "title": "Which way does the microphone listen?",
+   "text": "How strongly a microphone picks up a sound depends on the angle $\\theta$ to its front. For many microphones the pattern is drawn as $r = A + B\\cos\\theta$ with $A + B = 1$. The strength is $|r|$.",
+   "source": "Standard values from audio engineering",
+   "table": {
+    "caption": "First-order microphone patterns",
+    "cols": [
+     "Type",
+     "$A$",
+     "$B$"
+    ],
+    "rows": [
+     [
+      "Omnidirectional",
+      "1",
+      "0"
+     ],
+     [
+      "Cardioid",
+      "0.5",
+      "0.5"
+     ],
+     [
+      "Hypercardioid",
+      "0.25",
+      "0.75"
+     ],
+     [
+      "Figure eight",
+      "0",
+      "1"
+     ]
+    ]
+   }
+  },
+  "polar-graphs-s2": {
+   "kind": "visual",
+   "title": "The curve $r = 1 + 2\\cos\\theta$",
+   "text": "The left picture shows $r$ against $\\theta$. The right one shows the polar curve.",
+   "source": "Computed for practice",
+   "figure": "polar-graphs-two-views"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-polar-graphs-1",
+   "unit": "parametric-polar",
+   "topic": "polar-graphs",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "How strongly does the cardioid type pick up a sound from the side, at $\\theta = \\frac{\\pi}{2}$?",
+   "stimulus": "polar-graphs-s1",
+   "why": {
+    "correct": "$\\cos\\frac{\\pi}{2} = 0$, so $r = 0.5$. That is half as strong as from the front."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "0.5+0.5*cos(x)",
+      {
+       "fn": "value",
+       "args": [
+        "pi/2",
+        0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is the value at the front, $\\theta = 0$."
+     },
+     {
+      "value": 0,
+      "why": "That is the value at the back, $\\theta = \\pi$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-graphs-2",
+   "unit": "parametric-polar",
+   "topic": "polar-graphs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which angle between 0 and $\\pi$ is the hypercardioid type deaf? Give radians with two decimals.",
+   "stimulus": "polar-graphs-s1",
+   "why": {
+    "correct": "$0.25 + 0.75\\cos\\theta = 0$ gives $\\cos\\theta = -\\frac{1}{3}$, so $\\theta \\approx 1.91$. That is about $109^\\circ$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "arccos(x)",
+      {
+       "fn": "div",
+       "args": [
+        -1,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 1.23,
+      "why": "$\\cos\\theta$ is negative, so the angle is larger than $\\frac{\\pi}{2}$."
+     },
+     {
+      "value": 3.14,
+      "why": "At the back $r = -0.5$, and that is not deaf."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-graphs-3",
+   "unit": "parametric-polar",
+   "topic": "polar-graphs",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of the four patterns, drawn as polar curves, has a small loop inside a large one?",
+   "stimulus": "polar-graphs-s1",
+   "options": [
+    "The cardioid",
+    "The omnidirectional one",
+    "The figure eight, since it has two parts",
+    "The hypercardioid"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An inner loop appears if $r$ changes its sign.",
+    "options": [
+     "Here $A = B$. The value is 0 at the back, but it does not get negative.",
+     "$r = 1$ is a circle around the pole.",
+     "$r = \\cos\\theta$ is one circle that is run twice. As a strength $|r|$ it looks like two circles side by side.",
+     "Right: $B \\gt A$, so $r$ gets negative around $\\theta = \\pi$. These angles make the small loop."
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-graphs-4",
+   "unit": "parametric-polar",
+   "topic": "polar-graphs",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For the hypercardioid type, $r = -0.5$ at $\\theta = \\pi$. What does this say about a sound from behind?",
+   "stimulus": "polar-graphs-s1",
+   "options": [
+    "It is picked up half as strongly as from the front",
+    "It is not picked up, as r is below 0",
+    "It is subtracted from the volume of the sound that comes from the front",
+    "It is louder than a sound from the front"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In the drawing, the point $(-0.5, \\pi)$ lies on the front side, at the end of the small loop.",
+    "options": [
+     "Right: the strength is $|r| = 0.5$. The sign only says that the signal is reversed.",
+     "Deaf means $r = 0$.",
+     "The pattern describes one sound at a time.",
+     "$|r| = 0.5$ is less than 1."
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-graphs-5",
+   "unit": "parametric-polar",
+   "topic": "polar-graphs",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the smallest $\\theta \\gt 0$ at which the curve passes through the pole.",
+   "stimulus": "polar-graphs-s2",
+   "why": {
+    "correct": "$1 + 2\\cos\\theta = 0$ gives $\\cos\\theta = -\\frac{1}{2}$, so $\\theta = \\frac{2\\pi}{3}$."
+   },
+   "expr": {
+    "answer": "2pi/3",
+    "mistakes": [
+     {
+      "expr": "pi/3",
+      "why": "There the cosine is $+\\frac{1}{2}$ and $r = 2$."
+     },
+     {
+      "expr": "pi/2",
+      "why": "There the cosine is 0 and $r = 1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-graphs-6",
+   "unit": "parametric-polar",
+   "topic": "polar-graphs",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where does the point for $\\theta = \\pi$ lie?",
+   "stimulus": "polar-graphs-s2",
+   "options": [
+    "At $(-1, 0)$",
+    "At $(3, 0)$",
+    "At $(1, 0)$",
+    "At $(0, 0)$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is the far end of the small loop.",
+    "options": [
+     "That would be $r = +1$ at $\\theta = \\pi$.",
+     "That is the point for $\\theta = 0$.",
+     "Right: $r = 1 - 2 = -1$. Turn to the left and go 1 backward.",
+     "The curve passes the pole a little earlier and a little later."
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-graphs-7",
+   "unit": "parametric-polar",
+   "topic": "polar-graphs",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do you need the interval from $\\pi$ to $2\\pi$ for, if you use the symmetry?",
+   "stimulus": "polar-graphs-s2",
+   "options": [
+    "For the small loop",
+    "For the points with a negative $r$, as these come later",
+    "For nothing new: it is the mirror image",
+    "For the part to the left of the $y$-axis"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A cosine rule gives symmetry about the $x$-axis, a sine rule about the $y$-axis.",
+    "options": [
+     "Half of the small loop is already drawn between $\\frac{2\\pi}{3}$ and $\\pi$.",
+     "$r$ gets negative at $\\frac{2\\pi}{3}$.",
+     "Right: $\\cos(-\\theta) = \\cos\\theta$, so the curve is symmetric about the $x$-axis. Draw 0 to $\\pi$ and reflect.",
+     "This part is reached for angles just above $\\frac{\\pi}{2}$ too."
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-graphs-8",
+   "unit": "parametric-polar",
+   "topic": "polar-graphs",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How high above the $x$-axis is the curve at $\\theta = \\frac{\\pi}{2}$?",
+   "stimulus": "polar-graphs-s2",
+   "why": {
+    "correct": "$r = 1$, straight up. So the point is $(0, 1)$, and the height is 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "1+2*cos(x)",
+      {
+       "fn": "value",
+       "args": [
+        "pi/2",
+        0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the value of $r$ at $\\theta = 0$."
+     },
+     {
+      "value": 2,
+      "why": "$\\cos\\frac{\\pi}{2} = 0$, so only the 1 is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-graphs-9",
+   "unit": "parametric-polar",
+   "topic": "polar-graphs",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many petals does the rose $r = 4\\cos 5\\theta$ have?",
+   "why": {
+    "correct": "5 is odd, so there are 5 petals. From $\\pi$ to $2\\pi$ the same petals are drawn again."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      5,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "You double the number for an even factor."
+     },
+     {
+      "value": 4,
+      "why": "That is the length of a petal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-graphs-10",
+   "unit": "parametric-polar",
+   "topic": "polar-graphs",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many petals does the rose $r = 4\\sin 6\\theta$ have?",
+   "why": {
+    "correct": "6 is even. The 6 petals with $r \\lt 0$ fall into the gaps, so there are $2 \\cdot 6 = 12$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "For an even factor the parts with negative $r$ are new petals."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-graphs-11",
+   "unit": "parametric-polar",
+   "topic": "polar-graphs",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which angle does the first petal of $r = 2\\sin 3\\theta$, $\\theta \\ge 0$, have its tip?",
+   "why": {
+    "correct": "$\\sin 3\\theta = 1$ for the first time at $3\\theta = \\frac{\\pi}{2}$, so $\\theta = \\frac{\\pi}{6}$."
+   },
+   "expr": {
+    "answer": "pi/6",
+    "mistakes": [
+     {
+      "expr": "pi/2",
+      "why": "That is the value of $3\\theta$."
+     },
+     {
+      "expr": "pi/3",
+      "why": "There $r = 0$ again, and the petal ends."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-graphs-12",
+   "unit": "parametric-polar",
+   "topic": "polar-graphs",
+   "type": "expr",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A hose is rolled up on the ground along the spiral $r = \\frac{\\theta}{2}$, in centimeters. How far apart are two neighboring turns? Give the exact value.",
+   "why": {
+    "correct": "After one more turn, $\\theta$ is larger by $2\\pi$. So $r$ is larger by $\\frac{2\\pi}{2} = \\pi \\approx 3.1$ cm."
+   },
+   "expr": {
+    "answer": "pi",
+    "mistakes": [
+     {
+      "expr": "1/2",
+      "why": "That is the growth for one radian."
+     },
+     {
+      "expr": "2pi",
+      "why": "Multiply the full turn by the factor $\\frac{1}{2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-graphs-13",
+   "unit": "parametric-polar",
+   "topic": "polar-graphs",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For which $\\theta$ is the curve $r = \\cos\\frac{\\theta}{2}$ drawn completely, once?",
+   "options": [
+    "$0 \\le \\theta \\le 4\\pi$",
+    "$0 \\le \\theta \\le 2\\pi$",
+    "$0 \\le \\theta \\le \\pi$",
+    "$0 \\le \\theta \\le 8\\pi$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Do not stop at $2\\pi$ out of habit. Ask when the pairs $(r, \\theta)$ begin to repeat as points.",
+    "options": [
+     "Right: the rule repeats after $4\\pi$. For $\\theta$ between $2\\pi$ and $4\\pi$ the values of $r$ have the other sign, so new points appear.",
+     "After one turn $r = \\cos\\pi = -1$, not 1. The curve is not closed yet.",
+     "That gives only a part of the upper half.",
+     "This draws the curve twice."
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-graphs-14",
+   "unit": "parametric-polar",
+   "topic": "polar-graphs",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does $r = 5 + 2\\sin\\theta$ look like?",
+   "options": [
+    "A heart shape with a sharp point at the pole",
+    "A curve with a small loop inside",
+    "A rose with two petals",
+    "An egg-like curve around the pole, a bit higher above than below"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look for the largest and the smallest $r$ first, and at which angles they occur.",
+    "options": [
+     "That needs $a = b$.",
+     "That needs $r$ to change its sign, but $r \\ge 3$.",
+     "A rose has the form $r = a\\sin n\\theta$, without a constant.",
+     "Right: $r$ runs between 3 and 7 and is largest at $\\theta = \\frac{\\pi}{2}$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-graphs-15",
+   "unit": "parametric-polar",
+   "topic": "polar-graphs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student draws $r = \\cos 2\\theta$ and gets two petals, one to the right and one to the left. What went wrong?",
+   "options": [
+    "The interval was too short",
+    "The parts with a negative $r$ were left out",
+    "The factor 2 was read as the length of a petal, not as a number",
+    "Nothing, since a factor 2 gives two petals"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each valley of the graph of $r$ against $\\theta$ draws a petal too.",
+    "options": [
+     "With 0 to $2\\pi$ and $r \\ge 0$ you get just these two petals.",
+     "Right: around $\\frac{\\pi}{2}$ and $\\frac{3\\pi}{2}$, $r$ is negative. These parts are the lower and the upper petal.",
+     "A petal has the length 1 here, and the drawing may be right about that.",
+     "For an even factor there are twice as many."
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-graphs-16",
+   "unit": "parametric-polar",
+   "topic": "polar-graphs",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which curves are symmetric about the $y$-axis? Select all that apply.",
+   "options": [
+    "$r = 3 + \\cos\\theta$",
+    "$r = 1 - \\sin\\theta$",
+    "$r = \\theta$, $\\theta \\ge 0$",
+    "$r = 4$"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Replace $\\theta$ by $\\pi - \\theta$. If $r$ stays the same, left and right are mirror images.",
+    "options": [
+     "It is symmetric about the $x$-axis: $\\cos(-\\theta) = \\cos\\theta$.",
+     "Right: $\\sin(\\pi - \\theta) = \\sin\\theta$.",
+     "A spiral has no such symmetry.",
+     "Right: a circle around the pole has each symmetry through the pole."
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-graphs-17",
+   "unit": "parametric-polar",
+   "topic": "polar-graphs",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How do you sketch a polar curve?",
+   "why": {
+    "correct": "The ordinary graph shows everything that r does. The polar curve wraps it around the pole."
+   },
+   "specific": {
+    "frame": "First draw r against θ as an ordinary graph. Where r rises, the point moves ___ the pole. Where r is 0, the curve ___. Where r is negative, the point lies ___.",
+    "slots": {
+     "a": {
+      "label": "Rising r",
+      "options": [
+       "away from",
+       "around"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It goes around the pole anyway, since θ grows."
+      }
+     },
+     "b": {
+      "label": "Zero",
+      "options": [
+       "passes through the pole",
+       "crosses the x-axis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "r is the distance from the pole, not a height."
+      }
+     },
+     "c": {
+      "label": "Negative r",
+      "options": [
+       "in the opposite direction",
+       "below the x-axis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It depends on the angle. A negative r sends you backward."
+      }
+     }
+    },
+    "model": "First draw r against θ as an ordinary graph. Where r rises, the point moves away from the pole. Where r is 0, the curve passes through the pole. Where r is negative, the point lies in the opposite direction."
+   }
+  }
+ ]
+}
