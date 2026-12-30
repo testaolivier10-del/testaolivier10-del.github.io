@@ -106,3 +106,4 @@ Doubts for a person, one line each.
 - Sociology chapters 18 and 19: facts written from general knowledge are listed in the two self reports.
 - Developmental Psychology 4.4 to 4.7 (alcohol, medicines and smoking in pregnancy, preeclampsia, Rh, pregnancy loss, prenatal testing and disability): a clinician or genetic counselor should read them once.
 - Developmental Psychology 4.5: CDC says most babies with Down syndrome have mothers under 35, NICHD says about half. The question says "about half or more".
+- Introductory Psychology 4.3: the prosopagnosia counts (3,341 people, 31 and 72) come from the Harvard news page; the paper's abstract gives 3,116 people aged 18 to 55. Settle which to print.
