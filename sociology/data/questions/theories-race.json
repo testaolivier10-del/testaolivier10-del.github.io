@@ -1,0 +1,622 @@
+{
+ "stimuli": {
+  "theories-race-s1": {
+   "kind": "quantitative",
+   "title": "The cannery at Orrin",
+   "text": "A cannery pays two groups for the same work. The owner is thinking of a change.",
+   "invented": true,
+   "table": {
+    "caption": "Two groups, one job (invented data for practice)",
+    "cols": [
+     "",
+     "Group A",
+     "Group B"
+    ],
+    "rows": [
+     [
+      "Workers now",
+      "100",
+      "0"
+     ],
+     [
+      "Pay per hour",
+      "\\$24",
+      "\\$15"
+     ],
+     [
+      "Hours a year for each worker",
+      "2,000",
+      "2,000"
+     ],
+     [
+      "Belong to the union",
+      "92",
+      "not admitted"
+     ]
+    ]
+   }
+  },
+  "theories-race-s2": {
+   "kind": "quantitative",
+   "title": "How newcomers are seen",
+   "text": "A survey asks people born in four counties if there are \"too many newcomers\".",
+   "invented": true,
+   "table": {
+    "caption": "Newcomers and opinions (invented data for practice)",
+    "cols": [
+     "County",
+     "Newcomers ten years ago",
+     "Newcomers now",
+     "Say \"too many\""
+    ],
+    "rows": [
+     [
+      "Ash",
+      "20%",
+      "21%",
+      "24%"
+     ],
+     [
+      "Birch",
+      "2%",
+      "12%",
+      "51%"
+     ],
+     [
+      "Cedar",
+      "11%",
+      "12%",
+      "26%"
+     ],
+     [
+      "Dale",
+      "1%",
+      "2%",
+      "30%"
+     ]
+    ]
+   }
+  },
+  "theories-race-s3": {
+   "kind": "text",
+   "title": "Four notebooks",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>Four students visit a hiring hall where day laborers of two groups wait on opposite sides of the room.</p><p><b>Notebook 1:</b> ‘Each side shares coffee and news of jobs. The split gives newcomers a home. It also wastes skill: the best roofer was not asked, since he stood on the wrong side.’</p><p><b>Notebook 2:</b> ‘Contractors tell each side what the other will accept. The price of a day has dropped twice this month.’</p><p><b>Notebook 3:</b> ‘A new man paused at the door and looked at faces. Someone waved. Now he belongs to a side.’</p><p><b>Notebook 4:</b> ‘The law here says that all may wait where they like. It was written by a council on which neither group had a seat, and it lets contractors choose by ‘fit’.’</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-theories-race-1",
+   "unit": "race-ethnicity",
+   "topic": "theories-race",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which question comes first for a conflict theorist who studies race?",
+   "options": [
+    "How does race help society to stay in balance?",
+    "Who gains from racial inequality?",
+    "What does race mean to people as they talk?",
+    "How many races are there in nature?"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Most conflict theories of race also ask who loses, and that includes many white workers.",
+    "options": [
+     "This is a functionalist question.",
+     "Right: power and profit are looked for behind the lines.",
+     "This is an interactionist question.",
+     "None of the main theories starts here."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-race-2",
+   "unit": "race-ethnicity",
+   "topic": "theories-race",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many dollars a year would the owner save by replacing 40 workers of group A with 40 of group B?",
+   "stimulus": "theories-race-s1",
+   "why": {
+    "correct": "$40 \\times 2{,}000 \\times (24 - 15) = \\$720{,}000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      40,
+      2000,
+      {
+       "fn": "sub",
+       "args": [
+        24,
+        15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "tol": 100,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        2000,
+        15
+       ]
+      },
+      "why": "That is the pay of the new workers. The saving is the difference in pay."
+     },
+     {
+      "value": 18000,
+      "why": "That is the saving for one worker."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-race-3",
+   "unit": "race-ethnicity",
+   "topic": "theories-race",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the theory of the split labor market expect group A to do?",
+   "stimulus": "theories-race-s1",
+   "options": [
+    "Welcome group B as customers of the cannery",
+    "Ask the owner to lower its own pay as well",
+    "Leave the union, since it has done its work",
+    "Try to keep group B out"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Bonacich developed the theory in 1972 from cases such as South Africa and the American West.",
+    "options": [
+     "It is about jobs, not about sales.",
+     "Workers seldom ask for that.",
+     "The union is its tool for keeping others out.",
+     "Right: cheaper workers threaten its wages, so exclusion looks like defense."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-race-4",
+   "unit": "race-ethnicity",
+   "topic": "theories-race",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A young worker of group A says, \"They are not our enemy. The two pay scales are.\" Which step follows from this view?",
+   "stimulus": "theories-race-s1",
+   "options": [
+    "Ask the town to send group B away",
+    "Ask for a rise for group A alone",
+    "Admit group B to the union and ask for one wage",
+    "Accept that the owner will do as he likes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Unions have done both: shut groups out, and organized across the line.",
+    "options": [
+     "This treats the people as the problem.",
+     "It would widen the gap and the owner's reason to replace them.",
+     "Right: with equal pay the owner has nothing to gain by playing them off.",
+     "The remark points to something that could be changed."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-race-5",
+   "unit": "race-ethnicity",
+   "topic": "theories-race",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Birch and Cedar have the same share of newcomers now. What sets Birch apart?",
+   "stimulus": "theories-race-s2",
+   "options": [
+    "How large the share is today",
+    "How fast the share has grown",
+    "How many people were asked",
+    "How old the county is"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A rapid change can feel like a loss of place, even where numbers are small.",
+    "options": [
+     "It is 12% in both.",
+     "Right: from 2% to 12%, against 11% to 12% in Cedar.",
+     "The table does not say.",
+     "The table does not say."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-race-6",
+   "unit": "race-ethnicity",
+   "topic": "theories-race",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which county is hardest to explain for a theory that says \"more newcomers, more hostility\"?",
+   "stimulus": "theories-race-s2",
+   "options": [
+    "Ash",
+    "Birch",
+    "Cedar",
+    "Dale"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In Ash people have long lived together. The contact hypothesis would point to that.",
+    "options": [
+     "Right: it has the largest share and the lowest percent who say \"too many\".",
+     "A strong rise goes with strong hostility here.",
+     "Its values are in the middle and fairly low.",
+     "Its share is small, and its hostility is a little above two others."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-race-7",
+   "unit": "race-ethnicity",
+   "topic": "theories-race",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In Birch 600 people were asked. How many said \"too many\"?",
+   "stimulus": "theories-race-s2",
+   "why": {
+    "correct": "$600 \\times 0.51 = 306$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      600,
+      0.51
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 294,
+      "why": "That is the number who did not say it."
+     },
+     {
+      "value": 51,
+      "why": "That is the percent. Take it of the 600."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-race-8",
+   "unit": "race-ethnicity",
+   "topic": "theories-race",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which notebook is written in the spirit of critical race theory?",
+   "stimulus": "theories-race-s3",
+   "options": [
+    "Notebook 1",
+    "Notebook 2",
+    "Notebook 4",
+    "Notebook 3"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Critical race theory began among legal scholars, so law is its home ground.",
+    "options": [
+     "It weighs functions and dysfunctions.",
+     "It shows profit from division: a conflict theory of the labor market.",
+     "Right: it asks who wrote a neutral law and what it allows.",
+     "It watches meaning being made in a moment."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-race-9",
+   "unit": "race-ethnicity",
+   "topic": "theories-race",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does Notebook 1 count among the dysfunctions?",
+   "stimulus": "theories-race-s3",
+   "options": [
+    "People on one side share news of jobs",
+    "The best roofer was not asked to work",
+    "Newcomers find a home on one side",
+    "Contractors lower the price of a day"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Arnold Rose made a list of such costs in 1951: wasted talent, bad relations with other countries, money spent on keeping people apart.",
+    "options": [
+     "This is a function for those inside.",
+     "Right: racial lines waste talent.",
+     "This is a function too.",
+     "This is from the second notebook."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-race-10",
+   "unit": "race-ethnicity",
+   "topic": "theories-race",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Can the second and the third notebook both be right?",
+   "stimulus": "theories-race-s3",
+   "options": [
+    "Yes, one explains who gains, the other how sides are made",
+    "No, since profit and meaning exclude each other",
+    "No, since the third one has seen a single case",
+    "Yes, since each theory is a matter of taste"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A full account joins the levels.",
+    "options": [
+     "Right: they work at different levels.",
+     "Contractors profit from a line that people draw each morning.",
+     "A single case can show how something happens.",
+     "Theories make claims that can fit the facts well or badly."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-race-11",
+   "unit": "race-ethnicity",
+   "topic": "theories-race",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Derrick Bell argued that the Supreme Court ended school segregation in 1954 partly because it hurt the image of the United States in the Cold War. Which idea does this illustrate?",
+   "options": [
+    "Internal colonialism",
+    "The split labor market",
+    "Status frustration",
+    "Interest convergence"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Critics answer that this leaves out moral conviction and decades of work by lawyers and marchers.",
+    "options": [
+     "That compares a group's position with that of a colony.",
+     "That is about two prices for the same work.",
+     "That is a theory of why some young people turn to gangs.",
+     "Right: a gain for Black Americans came when it also served those in power."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-race-12",
+   "unit": "race-ethnicity",
+   "topic": "theories-race",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are fair criticisms that scholars have made of critical race theory? Select all that apply.",
+   "options": [
+    "Stories of single persons cannot replace data on many",
+    "It gives too little weight to the progress since the 1960s",
+    "It says that one race is better than the others",
+    "It was invented to teach small children"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "A criticism is fair when the people criticized would recognize their own view in it.",
+    "options": [
+     "Right: some scholars question its use of storytelling as evidence.",
+     "Right: some legal scholars have argued this.",
+     "Not right: it holds that races are made by people and rejects ranking them.",
+     "Not right: it began in law schools in the 1970s and 1980s."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-race-13",
+   "unit": "race-ethnicity",
+   "topic": "theories-race",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a country 30 of every 100 workers belong to group B, which earns \\$16 an hour. The other 70 earn \\$20. If all were paid the present average, what would the wage be?",
+   "why": {
+    "correct": "$0.30 \\times 16 + 0.70 \\times 20 = 4.80 + 14.00 = \\$18.80$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.3,
+        16
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.7,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "tol": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "You gave both groups the same weight. There are more workers at \\$20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-race-14",
+   "unit": "race-ethnicity",
+   "topic": "theories-race",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A Marxist and a scholar of racial formation debate. The Marxist says, \"Race is a tool that owners use to split workers.\" What would the other object?",
+   "options": [
+    "Race has a history and politics that cannot be reduced to class",
+    "Race has nothing to do with work or pay",
+    "Race is a fact of nature that comes before politics",
+    "Owners have not gained from racial divisions"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Oliver Cox gave a classic Marxist account in 1948. The question of race and class is still open.",
+    "options": [
+     "Right: white workers have also drawn the line, at times against owners' wishes.",
+     "The theory accepts strong ties to the economy.",
+     "It says the reverse.",
+     "This can be shown in many cases, and it is not denied."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-race-15",
+   "unit": "race-ethnicity",
+   "topic": "theories-race",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "Name the level and the first question, and you can tell the theories apart."
+   },
+   "specific": {
+    "frame": "Functionalists ask what prejudice does ___. Conflict theorists look for those who ___. Interactionists study how lines are drawn ___.",
+    "slots": {
+     "a": {
+      "label": "Functionalists",
+      "options": [
+       "for the group and at what cost",
+       "in the genes of a people"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "None of the three looks there."
+      }
+     },
+     "b": {
+      "label": "Conflict theorists",
+      "options": [
+       "profit from it",
+       "feel sorry about it"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Feelings are not their first question."
+      }
+     },
+     "c": {
+      "label": "Interactionists",
+      "options": [
+       "in everyday contact",
+       "by the world market"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be a macro question."
+      }
+     }
+    },
+    "model": "Functionalists ask what prejudice does for the group and at what cost. Conflict theorists look for those who profit from it. Interactionists study how lines are drawn in everyday contact."
+   }
+  },
+  {
+   "id": "sgy-theories-race-16",
+   "unit": "race-ethnicity",
+   "topic": "theories-race",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"My uncle never met anyone from that group. He knew the jokes, though.\" Which idea fits best?",
+   "options": [
+    "The split labor market between two groups",
+    "Interest convergence between two sides",
+    "A culture of prejudice",
+    "Internal colonialism in one region of a country"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It explains how prejudice can be strong where the group is hardly present.",
+    "options": [
+     "No job or wage is in the case.",
+     "No rights are won here.",
+     "Right: pictures are handed down without any contact.",
+     "No group is governed like a colony."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-race-17",
+   "unit": "race-ethnicity",
+   "topic": "theories-race",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "Which finding would count against group threat theory?",
+   "options": [
+    "Hostility rises after a newspaper reports, wrongly, that a group will soon be the majority of the town",
+    "Hostility stays the same while a group's share and power grow quickly",
+    "Hostility falls when the economy grows and there are enough jobs for both groups in the region",
+    "Hostility is highest among those who fear for their own job, their home or their place in the town"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask of each theory: what would I see if it were wrong?",
+    "options": [
+     "The theory is about felt threat, so this fits it.",
+     "Right: the theory expects hostility to rise when position is felt to slip.",
+     "Less competition should bring less threat.",
+     "This is what the theory predicts."
+    ]
+   }
+  }
+ ]
+}
