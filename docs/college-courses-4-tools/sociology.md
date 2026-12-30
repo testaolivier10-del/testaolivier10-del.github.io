@@ -32,7 +32,7 @@ Second, quiet: tap a person to train them. **Moves:** people walk to a station a
 **Test yourself:** How many are left (compute). Who or how many (which number does this change move). Trouble or issue (a case with counts and years). Which remedy reaches this. Make it happen (on the picture).
 **Model:** 20 seekers, each trained or not; jobs open to all, and jobs that need training. Filled = the best possible match. Checked here: 14 open jobs leave 6 out whether 0, 4 or 8 people are trained.
 12 open jobs and 8 that need training leave 6, 4, 2, 0 out as 2, 4, 6, 8 are trained. Both must be on screen: that is what keeps the tool from taking a side. Left out: pay, time, moving, luck, jobs created by skill.
-**Nearest ours:** Microeconomics Factor lab (one firm hiring at a wage). It has no people left over and no question of level.
+**Nearest ours:** Microeconomics Factor lab (read in its code, not run): one employer hiring at a wage, with job seekers queuing at the gate under a minimum wage. It asks how many one firm hires, never who is left or whether the cause is the person or the number of jobs.
 
 ## 2. `third-variable-lab`
 **Idea:** compare people who are alike in the third variable, and a gap can vanish, shrink, stay or turn round.
