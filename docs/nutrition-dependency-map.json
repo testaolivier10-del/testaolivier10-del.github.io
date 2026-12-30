@@ -1842,7 +1842,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "iron explained"
   },
@@ -9361,6 +9365,75 @@
    "taughtIn": "mineral-bioavailability",
    "dependsOn": [
     "bioavailability"
+   ]
+  },
+  {
+   "id": "heme-iron",
+   "term": "heme iron",
+   "aliases": [],
+   "taughtIn": "iron",
+   "dependsOn": [
+    "bioavailability"
+   ]
+  },
+  {
+   "id": "nonheme-iron",
+   "term": "nonheme iron",
+   "aliases": [
+    "non-heme iron"
+   ],
+   "taughtIn": "iron",
+   "dependsOn": [
+    "heme-iron"
+   ]
+  },
+  {
+   "id": "myoglobin",
+   "term": "myoglobin",
+   "aliases": [],
+   "taughtIn": "iron",
+   "dependsOn": [
+    "heme-iron"
+   ]
+  },
+  {
+   "id": "iron-transferrin",
+   "term": "transferrin (iron carrier)",
+   "aliases": [
+    "transferrin saturation"
+   ],
+   "taughtIn": "iron",
+   "dependsOn": [
+    "nonheme-iron"
+   ]
+  },
+  {
+   "id": "ferritin",
+   "term": "ferritin",
+   "aliases": [],
+   "taughtIn": "iron",
+   "dependsOn": [
+    "iron-transferrin"
+   ]
+  },
+  {
+   "id": "hepcidin",
+   "term": "hepcidin",
+   "aliases": [],
+   "taughtIn": "iron",
+   "dependsOn": [
+    "ferritin"
+   ]
+  },
+  {
+   "id": "iron-recycling",
+   "term": "recycling of iron",
+   "aliases": [
+    "recycled iron"
+   ],
+   "taughtIn": "iron",
+   "dependsOn": [
+    "ferritin"
    ]
   }
  ],

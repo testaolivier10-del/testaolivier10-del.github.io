@@ -1,0 +1,656 @@
+{
+ "stimuli": {
+  "cancer-diet-s1": {
+   "kind": "quantitative",
+   "title": "Same group, different size",
+   "text": "The International Agency for Research on Cancer (IARC) put processed meat into Group 1 in 2015: there is enough evidence that it causes cancer. The table shows estimated cancer deaths a year in the whole world.",
+   "source": "IARC questions and answers on red and processed meat, 2015 (deaths from the Global Burden of Disease project)",
+   "table": {
+    "caption": "Five exposures and cancer deaths",
+    "cols": [
+     "Exposure",
+     "IARC group",
+     "Cancer deaths a year"
+    ],
+    "rows": [
+     [
+      "Tobacco smoking",
+      "1",
+      "about 1,000,000"
+     ],
+     [
+      "Alcohol",
+      "1",
+      "600,000"
+     ],
+     [
+      "Air pollution",
+      "1",
+      "more than 200,000"
+     ],
+     [
+      "Diets high in processed meat",
+      "1",
+      "34,000"
+     ],
+     [
+      "Diets high in red meat",
+      "2A (probably)",
+      "50,000, if the link is causal"
+     ]
+    ]
+   }
+  },
+  "cancer-diet-s2": {
+   "kind": "quantitative",
+   "title": "Six slices of ham",
+   "text": "In an invented country, 40 of 1,000 adults get cancer of the colon or rectum during their lives. A review finds that each daily portion of 50 g of processed meat raises this risk by 18%.",
+   "invented": true,
+   "table": {
+    "caption": "Risk of cancer of the colon or rectum (invented data for practice)",
+    "cols": [
+     "Group",
+     "Lifetime risk per 1,000"
+    ],
+    "rows": [
+     [
+      "Little processed meat",
+      "40"
+     ],
+     [
+      "50 g a day",
+      "to be calculated"
+     ]
+    ]
+   }
+  },
+  "cancer-diet-s3": {
+   "kind": "quantitative",
+   "title": "What could be prevented?",
+   "text": "A study by the American Cancer Society looked at cancers in US adults aged 30 and older in 2019. About 40% of the 1.78 million cases went back to risk factors that can be changed.",
+   "source": "Islami and colleagues, CA: A Cancer Journal for Clinicians, 2024, as reported by The ASCO Post",
+   "table": {
+    "caption": "Attributable share of cancer cases, US, 2019",
+    "cols": [
+     "Risk factor",
+     "Share of all cases"
+    ],
+    "rows": [
+     [
+      "Cigarette smoking",
+      "19.3%"
+     ],
+     [
+      "Excess body weight",
+      "7.6%"
+     ],
+     [
+      "Alcohol",
+      "5.4%"
+     ],
+     [
+      "Ultraviolet light",
+      "4.6%"
+     ],
+     [
+      "Physical inactivity",
+      "3.1%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-cancer-diet-1",
+   "unit": "antioxidants-vision",
+   "topic": "cancer-diet",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the first step toward a cancer?",
+   "options": [
+    "A tumor sends cells into the blood",
+    "The immune system attacks a healthy organ",
+    "A cell runs out of energy and dies",
+    "The DNA of a cell is changed for good"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One mutation is seldom enough. Several have to collect, and that takes years.",
+    "options": [
+     "That is a late step.",
+     "That is a different kind of disease.",
+     "A dead cell cannot become a cancer.",
+     "Right: such a mutation is passed on when the cell divides."
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-diet-2",
+   "unit": "antioxidants-vision",
+   "topic": "cancer-diet",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as many cancer deaths go back to tobacco as to diets high in processed meat?",
+   "stimulus": "cancer-diet-s1",
+   "why": {
+    "correct": "$\\frac{1000000}{34000} = 29$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000000,
+      34000
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1000000,
+        50000
+       ]
+      },
+      "why": "You used the row for red meat. Processed meat is 34,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-diet-3",
+   "unit": "antioxidants-vision",
+   "topic": "cancer-diet",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A headline says: \"Bacon as dangerous as smoking, says cancer agency.\" What went wrong?",
+   "stimulus": "cancer-diet-s1",
+   "options": [
+    "The agency put bacon and tobacco into two different groups",
+    "The group tells how sure it is, not how strong",
+    "The agency studied tobacco alone",
+    "Bacon is not a processed meat"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Sure and strong are two different questions.",
+    "options": [
+     "Both are in Group 1.",
+     "Right: the deaths in the table differ about thirtyfold.",
+     "It has rated many exposures.",
+     "It is: it is cured with salt and often smoked."
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-diet-4",
+   "unit": "antioxidants-vision",
+   "topic": "cancer-diet",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is red meat in Group 2A and not in Group 1?",
+   "stimulus": "cancer-diet-s1",
+   "options": [
+    "It is eaten less often than processed meat",
+    "It causes fewer deaths",
+    "Confounding could not be ruled out",
+    "It contains no iron"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Probably means: likely, and not settled.",
+    "options": [
+     "How often it is eaten does not decide the group.",
+     "The table even gives a larger number, if the link is causal.",
+     "Right: there was a link in people, but the evidence was limited.",
+     "It is rich in iron."
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-diet-5",
+   "unit": "antioxidants-vision",
+   "topic": "cancer-diet",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of 1,000 people who eat 50 g a day would get this cancer? Write the calculation.",
+   "stimulus": "cancer-diet-s2",
+   "why": {
+    "correct": "$40 \\times 1.18 = 47.2$, about 47 of 1,000."
+   },
+   "setup": {
+    "answer": "40 * 1.18",
+    "mistakes": [
+     {
+      "expr": "40 + 18",
+      "why": "Eighteen percent is a share of the risk, not 18 more people."
+     },
+     {
+      "expr": "40 * 0.18",
+      "why": "That is the added part, about 7 people. Add the 40."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       40,
+       1.18
+      ]
+     },
+     "prob": false,
+     "unit": "people",
+     "askUnit": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "ntr-cancer-diet-6",
+   "unit": "antioxidants-vision",
+   "topic": "cancer-diet",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many extra cases is that in 100 people, and not in 1,000?",
+   "stimulus": "cancer-diet-s2",
+   "why": {
+    "correct": "$47.2 - 40 = 7.2$ in 1,000, which is $0.72$ in 100: less than one person."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        47.2,
+        40
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        47.2,
+        40
+       ]
+      },
+      "why": "That is the number in 1,000 people. Divide by 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-diet-7",
+   "unit": "antioxidants-vision",
+   "topic": "cancer-diet",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sentence gives a reader both the relative and the absolute picture?",
+   "stimulus": "cancer-diet-s2",
+   "options": [
+    "The risk rises by 18%, from 40 to about 47 in 1,000",
+    "The risk rises by 18% for each person who has ever eaten ham",
+    "Almost nobody is affected, so the finding can be forgotten",
+    "The risk rises to 18 in 100"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Give the starting risk, and the percent falls into place.",
+    "options": [
+     "Right: the reader sees the change and what it is a change of.",
+     "The figure is for 50 g each day.",
+     "In a country of millions, 7 in 1,000 is many people.",
+     "The rise is 18% of the starting risk."
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-diet-8",
+   "unit": "antioxidants-vision",
+   "topic": "cancer-diet",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many thousand cases go back to alcohol?",
+   "stimulus": "cancer-diet-s3",
+   "why": {
+    "correct": "$1780 \\times 0.054 = 96$ thousand cases."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1780,
+      0.054
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1780,
+        0.54
+       ]
+      },
+      "why": "5.4% is 0.054, not 0.54."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1780,
+          0.4
+         ]
+        },
+        0.054
+       ]
+      },
+      "why": "The 5.4% is a share of all cases. Do not take 40% first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-diet-9",
+   "unit": "antioxidants-vision",
+   "topic": "cancer-diet",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which reading of the table is right?",
+   "stimulus": "cancer-diet-s3",
+   "options": [
+    "Each person with excess weight has a 7.6% risk of cancer",
+    "Without smoking there would be 40% fewer cancers",
+    "A person who avoids these five things is safe from cancer",
+    "Of 100 cases, about 5 go back to alcohol"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The other cases come from age, chance, inherited genes and causes that are not known.",
+    "options": [
+     "The figure is a share of cases in a country, not one person's risk.",
+     "That is the total for the listed and other factors. Smoking is 19.3%.",
+     "About 60% of cases have no known changeable cause in this study.",
+     "Right: that is what an attributable share means."
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-diet-10",
+   "unit": "antioxidants-vision",
+   "topic": "cancer-diet",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The five shares add up to 40.0%. The study counted more factors, such as infections and diet, and its total is still about 40%. How can that be?",
+   "stimulus": "cancer-diet-s3",
+   "options": [
+    "The study made an error in adding",
+    "Some cases have more than one cause",
+    "The other factors prevent as many cancers as they cause",
+    "Shares below 5% are left out of a total"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Overlapping shares cannot simply be added. The total has to be worked out from the cases.",
+    "options": [
+     "The sum is right. The reason lies in the cases.",
+     "Right: a cancer that goes back to smoking and alcohol is in both rows but counts once in the total.",
+     "Infections do not prevent cancer.",
+     "They are counted like the others."
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-diet-11",
+   "unit": "antioxidants-vision",
+   "topic": "cancer-diet",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a country, smoking falls by half over 20 years. What happens to the share of cancer cases that goes back to alcohol, if drinking stays the same?",
+   "options": [
+    "It rises, since there are fewer cases in all",
+    "It falls by half as well",
+    "It stays the same, since drinking does",
+    "It falls to zero"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A share can rise while nothing about the exposure has changed. For some cancers smoking and alcohol also act together, so a few alcohol cases would go too.",
+    "options": [
+     "Right: about the same number of cases is now part of a smaller total.",
+     "The number of cases from alcohol hardly changes with smoking.",
+     "The share also depends on the other causes.",
+     "Alcohol goes on causing cancer."
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-diet-12",
+   "unit": "antioxidants-vision",
+   "topic": "cancer-diet",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the making of a cancer in order.",
+   "why": {
+    "correct": "Diet can act at each stage: by damaging or protecting DNA, or by changing hormones that make cells divide."
+   },
+   "specific": {
+    "frame": "First ___: DNA is changed. Then ___: the changed cell divides more than its neighbors. In the last stage the cells become malignant, and some may ___.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "initiation",
+       "remission"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Remission means that signs of a cancer have gone after treatment."
+      }
+     },
+     "b": {
+      "label": "Then",
+      "options": [
+       "promotion",
+       "digestion"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Digestion has nothing to do with it."
+      }
+     },
+     "c": {
+      "label": "Last",
+      "options": [
+       "spread to other organs",
+       "turn back into fat"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cancer cells do not become fat."
+      }
+     }
+    },
+    "model": "First initiation: DNA is changed. Then promotion: the changed cell divides more than its neighbors. In the last stage the cells become malignant, and some may spread to other organs."
+   }
+  },
+  {
+   "id": "ntr-cancer-diet-13",
+   "unit": "antioxidants-vision",
+   "topic": "cancer-diet",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes in the kitchen lower the amount of heterocyclic amines in meat? Select all that apply.",
+   "options": [
+    "Stewing instead of frying at high heat",
+    "Cooking the meat until it is black outside",
+    "Adding salt at the table",
+    "Turning the meat often and removing charred parts"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The meat still has to be cooked through to kill germs. How much these substances add to human cancer is not certain.",
+    "options": [
+     "Right: they form at high, dry heat.",
+     "Not right: this forms the most.",
+     "Not right: salt after cooking changes nothing.",
+     "Right: the surface stays cooler, and the worst part is not eaten."
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-diet-14",
+   "unit": "antioxidants-vision",
+   "topic": "cancer-diet",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which exposure has a diet or drink been shown with strong evidence to cause cancer? Select all that apply.",
+   "options": [
+    "Sugar substitutes such as aspartame at usual intakes",
+    "Alcohol",
+    "Coffee",
+    "Fresh vegetables with traces of pesticides"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Even small amounts of alcohol raise the risk of breast cancer somewhat.",
+    "options": [
+     "Not right: IARC calls the evidence limited.",
+     "Right: it causes at least seven kinds of cancer, among them breast and liver cancer.",
+     "Not right: it goes along with less liver cancer, if anything.",
+     "Not right: people who eat more vegetables have less of several cancers."
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-diet-15",
+   "unit": "antioxidants-vision",
+   "topic": "cancer-diet",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How can excess body fat raise the risk of some cancers?",
+   "options": [
+    "It raises estrogen and insulin",
+    "Fat cells break off and grow into tumors",
+    "It keeps carcinogens out of the body",
+    "It lowers the number of cell divisions"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The link is firm for about 13 kinds, among them cancers of the womb lining, colon, kidney and breast after menopause.",
+    "options": [
+     "Right: these signals push cells to divide.",
+     "Common cancers start in other cells.",
+     "That would lower the risk.",
+     "Fewer divisions would mean fewer chances for error."
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-diet-16",
+   "unit": "antioxidants-vision",
+   "topic": "cancer-diet",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How may fiber lower the risk of colon cancer?",
+   "options": [
+    "It scrapes cancer cells off the wall with its sharp edges",
+    "It is absorbed and repairs DNA",
+    "It speeds up what passes and feeds bacteria",
+    "It replaces the vitamins lost in cooking"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The evidence is strongest for whole grains and foods that contain fiber, not for fiber powders.",
+    "options": [
+     "It does no such thing.",
+     "Fiber is not absorbed.",
+     "Right: less contact with harmful substances, and more short-chain fatty acids.",
+     "It holds no vitamins of its own."
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-diet-17",
+   "unit": "antioxidants-vision",
+   "topic": "cancer-diet",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A friend with a new cancer diagnosis reads that a strict juice diet \"starves the tumor\". What is the best answer?",
+   "options": [
+    "Try it for a month and then decide about the treatment, since juice is natural",
+    "No diet has been shown to cure cancer",
+    "Stop the treatment while on the juice",
+    "Drink juice and take high-dose antioxidants with it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "All cells use glucose, and the body keeps blood glucose up even without food. Chapter 17 looks at eating during treatment.",
+    "options": [
+     "Lost weight and lost time can both do harm.",
+     "Right: eating too little also weakens the body, so treatment and a dietitian on the care team come first.",
+     "Leaving treatment lowers the chance to survive.",
+     "High doses can get in the way of some treatments."
+    ]
+   }
+  }
+ ]
+}
