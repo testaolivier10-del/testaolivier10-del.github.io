@@ -794,7 +794,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5
    ],
    "searchPhrase": "the infant brain explained"
   },
@@ -4869,6 +4872,106 @@
    "taughtIn": "infant-growth",
    "dependsOn": [
     "growth-chart"
+   ]
+  },
+  {
+   "id": "neuron",
+   "term": "neuron (nerve cell)",
+   "aliases": [],
+   "taughtIn": "infant-brain",
+   "dependsOn": []
+  },
+  {
+   "id": "dendrite-axon",
+   "term": "dendrites and axon",
+   "aliases": [
+    "dendrite",
+    "dendrites",
+    "axon",
+    "axons"
+   ],
+   "taughtIn": "infant-brain",
+   "dependsOn": [
+    "neuron"
+   ]
+  },
+  {
+   "id": "synapse",
+   "term": "synapse",
+   "aliases": [
+    "synapses"
+   ],
+   "taughtIn": "infant-brain",
+   "dependsOn": [
+    "neuron"
+   ]
+  },
+  {
+   "id": "synaptogenesis",
+   "term": "synaptogenesis",
+   "aliases": [],
+   "taughtIn": "infant-brain",
+   "dependsOn": [
+    "synapse"
+   ]
+  },
+  {
+   "id": "synaptic-pruning",
+   "term": "synaptic pruning",
+   "aliases": [
+    "pruning"
+   ],
+   "taughtIn": "infant-brain",
+   "dependsOn": [
+    "synapse"
+   ]
+  },
+  {
+   "id": "myelination",
+   "term": "myelination",
+   "aliases": [
+    "myelin"
+   ],
+   "taughtIn": "infant-brain",
+   "dependsOn": [
+    "dendrite-axon"
+   ]
+  },
+  {
+   "id": "cerebral-cortex",
+   "term": "cerebral cortex",
+   "aliases": [
+    "cortex",
+    "frontal lobe",
+    "prefrontal cortex",
+    "visual cortex"
+   ],
+   "taughtIn": "infant-brain",
+   "dependsOn": [
+    "neuron"
+   ]
+  },
+  {
+   "id": "experience-expectant",
+   "term": "experience-expectant growth",
+   "aliases": [
+    "experience-expectant"
+   ],
+   "taughtIn": "infant-brain",
+   "dependsOn": [
+    "synaptic-pruning",
+    "sensitive-period"
+   ]
+  },
+  {
+   "id": "experience-dependent",
+   "term": "experience-dependent growth",
+   "aliases": [
+    "experience-dependent"
+   ],
+   "taughtIn": "infant-brain",
+   "dependsOn": [
+    "synaptogenesis"
    ]
   },
   {

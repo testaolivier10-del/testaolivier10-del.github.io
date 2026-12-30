@@ -1,0 +1,567 @@
+{
+ "stimuli": {
+  "attachment-theory-s1": {
+   "kind": "quantitative",
+   "title": "Two wire mothers",
+   "text": "In the late 1950s Harry Harlow raised baby rhesus monkeys away from their mothers, a practice that would hardly be approved today. Each could go to two figures: one of bare wire and one covered with soft cloth. For half of the monkeys the milk came from the wire figure, for half from the cloth one. The hours here are rounded, made-up values that follow the pattern he reported.",
+   "invented": true,
+   "table": {
+    "caption": "Time spent on each figure (invented data for practice)",
+    "cols": [
+     "Milk comes from",
+     "Hours a day on the cloth figure",
+     "Hours a day on the wire figure"
+    ],
+    "rows": [
+     [
+      "Cloth figure",
+      "17",
+      "0.5"
+     ],
+     [
+      "Wire figure",
+      "15",
+      "1.5"
+     ]
+    ]
+   }
+  },
+  "attachment-theory-s2": {
+   "kind": "text",
+   "title": "Saturday at the pool",
+   "source": "Invented case for practice",
+   "passage": "<p>Mateo is 15 months old. He sits next to his father on the edge of the paddling pool. After a while he wades three steps in, looks back, and wades on. A bigger child splashes him. Mateo gasps, turns, and goes straight to his father, who wraps him in a towel and says, \"That was a surprise!\" For half a minute Mateo holds on. Then he looks over the edge of the towel, points at a yellow boat, and wades back in.</p><p>When an unknown woman had offered him the same boat an hour earlier, he had hidden behind his father's leg.</p>"
+  },
+  "attachment-theory-s3": {
+   "kind": "quantitative",
+   "title": "Whom do they look for?",
+   "text": "A team asks 40 families in an invented town whom the baby looks for when upset. They ask when the baby is 8 months old and again at 18 months.",
+   "invented": true,
+   "table": {
+    "caption": "Number of babies (out of 40) (invented data for practice)",
+    "cols": [
+     "Age",
+     "One person",
+     "Two people",
+     "Three or more",
+     "Nobody in particular"
+    ],
+    "rows": [
+     [
+      "8 months",
+      "19",
+      "6",
+      "1",
+      "14"
+     ],
+     [
+      "18 months",
+      "6",
+      "15",
+      "18",
+      "1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-attachment-theory-1",
+   "unit": "infancy-social",
+   "topic": "attachment-theory",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is an attachment?",
+   "options": [
+    "Any friendly reaction to people",
+    "The love that parents feel for a baby from the day of birth",
+    "A habit of crying when hungry",
+    "A lasting tie to a certain person who gives comfort"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Certain person, lasting, comfort: three parts of one idea.",
+    "options": [
+     "Babies smile at many people without being attached to them.",
+     "The term here is about the child's tie to the parent.",
+     "Crying brings help from whoever is near.",
+     "Right: another kind person will not do as well when the child is upset."
+    ]
+   }
+  },
+  {
+   "id": "dvp-attachment-theory-2",
+   "unit": "infancy-social",
+   "topic": "attachment-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "When the wire figure gave the milk, how many times as long did the monkeys spend on the cloth figure as on the wire one?",
+   "stimulus": "attachment-theory-s1",
+   "why": {
+    "correct": "$\\frac{15}{1.5} = 10$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      15,
+      1.5
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        15,
+        1.5
+       ]
+      },
+      "why": "That is the difference in hours. Divide to compare."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-attachment-theory-3",
+   "unit": "infancy-social",
+   "topic": "attachment-theory",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would the idea \"babies love the one who feeds them\" have predicted for the second row?",
+   "stimulus": "attachment-theory-s1",
+   "options": [
+    "Equal time on both figures",
+    "More time on the wire figure",
+    "More time on the cloth figure",
+    "No time on either, because both figures are lifeless and return no affection"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Freud and the behaviorists both tied love to feeding. This result pulled the two apart.",
+    "options": [
+     "Equal time would mean that neither food nor softness mattered.",
+     "Right: it gave the milk. The monkeys went there to drink and then left.",
+     "That is what happened, and it speaks against the idea.",
+     "The monkeys did cling, for most of the day."
+    ]
+   }
+  },
+  {
+   "id": "dvp-attachment-theory-4",
+   "unit": "infancy-social",
+   "topic": "attachment-theory",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why was it important that half of the monkeys got milk from the cloth figure?",
+   "stimulus": "attachment-theory-s1",
+   "options": [
+    "It made the study cheaper",
+    "It kept the wire figure clean",
+    "It separates softness from food",
+    "It gave each monkey a chance to try both kinds of milk during the study"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Change one thing at a time, and compare.",
+    "options": [
+     "Cost is no reason in the logic of the design.",
+     "This has no bearing on the question.",
+     "Right: with both versions we can see what each of the two does.",
+     "The milk was the same."
+    ]
+   }
+  },
+  {
+   "id": "dvp-attachment-theory-5",
+   "unit": "infancy-social",
+   "topic": "attachment-theory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The monkeys raised this way later had serious trouble with other monkeys. Why should we be careful in applying this to children?",
+   "stimulus": "attachment-theory-s1",
+   "options": [
+    "They lacked all company, not just a mother",
+    "Monkeys do not form ties",
+    "Children do not need contact",
+    "The study took place long ago, and old studies lose their value as the years go by"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The studies also helped to start stricter rules for research with animals.",
+    "options": [
+     "Right: such isolation is far from the life of nearly any child.",
+     "They do, and strong ones.",
+     "Nothing in the study suggests that.",
+     "Age alone does not make a finding wrong."
+    ]
+   }
+  },
+  {
+   "id": "dvp-attachment-theory-6",
+   "unit": "infancy-social",
+   "topic": "attachment-theory",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "In which moment is the father a safe haven?",
+   "stimulus": "attachment-theory-s2",
+   "options": [
+    "When Mateo looks back and wades on",
+    "When Mateo hides from the unknown woman who offers him a yellow boat",
+    "When Mateo runs to him after the splash",
+    "When Mateo points at the boat"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two sides of one role: a base to leave from, a haven to come back to.",
+    "options": [
+     "Here his father is the base for exploring.",
+     "This shows wariness. The key moment of comfort comes later.",
+     "Right: upset, he returns to be comforted.",
+     "Calm again, he is turning to the world."
+    ]
+   }
+  },
+  {
+   "id": "dvp-attachment-theory-7",
+   "unit": "infancy-social",
+   "topic": "attachment-theory",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What tells us that Mateo has a working secure base?",
+   "stimulus": "attachment-theory-s2",
+   "options": [
+    "He goes back to play once he is calm",
+    "He holds on to his father for the rest of the day",
+    "He is not upset by the splash",
+    "He is friendly to the unknown woman and takes the boat from her hands"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A strong tie does not keep a child close. It lets the child go.",
+    "options": [
+     "Right: comfort works, and exploring starts again.",
+     "He lets go after half a minute.",
+     "He gasps and runs to his father.",
+     "He hid from her."
+    ]
+   }
+  },
+  {
+   "id": "dvp-attachment-theory-8",
+   "unit": "infancy-social",
+   "topic": "attachment-theory",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What might Mateo learn from hundreds of such moments, in Bowlby's view?",
+   "stimulus": "attachment-theory-s2",
+   "options": [
+    "That water is dangerous",
+    "That crying is the best way of getting toys from adults",
+    "That his father prefers dry children",
+    "That help comes when needed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Expectations of this kind go with a child into new relationships. They can also change there.",
+    "options": [
+     "He returns to the water.",
+     "He got comfort, not a toy.",
+     "Nothing in the text hints at that.",
+     "Right: this is an internal working model of others and of himself."
+    ]
+   }
+  },
+  {
+   "id": "dvp-attachment-theory-9",
+   "unit": "infancy-social",
+   "topic": "attachment-theory",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which baby is most likely in the phase that Bowlby called \"clear-cut attachment\"?",
+   "options": [
+    "A 3-week-old who calms down when a nurse holds him",
+    "A 10-month-old who crawls after her grandmother and cries when she leaves",
+    "A 3-month-old who smiles more at his mother than at others",
+    "A 4-year-old who agrees to wait until mother is back from the shop"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The clear tie shows from about 6 or 7 months on.",
+    "options": [
+     "He accepts comfort from anyone.",
+     "Right: she follows one certain person and protests.",
+     "He has begun to prefer, but still lets others comfort him.",
+     "She understands the plans of others, a sign of the last phase."
+    ]
+   }
+  },
+  {
+   "id": "dvp-attachment-theory-10",
+   "unit": "infancy-social",
+   "topic": "attachment-theory",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are attachment behaviors in Bowlby's sense? Select all that apply.",
+   "options": [
+    "Crying when alone in a dark room",
+    "Throwing a ball into a basket",
+    "Reaching up with both arms",
+    "Sleeping deeply"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Bowlby asked, like an ethologist, what these acts are good for. The answer: staying close keeps a baby safe.",
+    "options": [
+     "Correct: it brings the caregiver near.",
+     "This is play, away from the caregiver.",
+     "Correct: it asks for closeness.",
+     "A sleeping baby seeks no contact."
+    ]
+   }
+  },
+  {
+   "id": "dvp-attachment-theory-11",
+   "unit": "infancy-social",
+   "topic": "attachment-theory",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Erikson called the main task of the first year trust versus mistrust. Which statement connects his idea with Bowlby's? Select all that apply.",
+   "options": [
+    "Both say that a baby should be left to cry in order to grow strong",
+    "Both explain the tie by feeding alone",
+    "Both say that the outcome of the first year is final",
+    "Both say that dependable care teaches a baby what to expect from people"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Two theories, one core: experience becomes expectation.",
+    "options": [
+     "Neither says so.",
+     "Erikson stressed the whole quality of care, and Bowlby argued against the feeding idea.",
+     "Erikson saw later chances to repair, and Bowlby's working models can change.",
+     "Correct: trust for Erikson, a working model for Bowlby."
+    ]
+   }
+  },
+  {
+   "id": "dvp-attachment-theory-12",
+   "unit": "infancy-social",
+   "topic": "attachment-theory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A two-year-old lives with his mother, father and grandfather. He runs to any of the three when hurt, and to his mother first when all are there. What does this show?",
+   "options": [
+    "His tie to his mother is weak, since he accepts others",
+    "He is confused about who his parent is, since three adults comfort him",
+    "He has several attachments, with a favorite",
+    "His tie to the other two is mere habit"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In Schaffer and Emerson's study in Glasgow (1964) most babies had more than one tie by 18 months.",
+    "options": [
+     "Having several ties does not weaken one of them.",
+     "He has a clear order of preference.",
+     "Right: this is the usual case, in many forms around the world.",
+     "He seeks comfort from them, which is what attachment means."
+    ]
+   }
+  },
+  {
+   "id": "dvp-attachment-theory-13",
+   "unit": "infancy-social",
+   "topic": "attachment-theory",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison of attachment with imprinting.",
+   "why": {
+    "correct": "Bowlby borrowed the question from ethology and found a slower answer in humans."
+   },
+   "specific": {
+    "frame": "A gosling follows what it sees in its first ___. A human tie to a certain person grows over ___. Adopted children ___ form such ties with their new parents.",
+    "slots": {
+     "a": {
+      "label": "Gosling",
+      "options": [
+       "hours",
+       "months"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Imprinting is fast."
+      }
+     },
+     "b": {
+      "label": "Human",
+      "options": [
+       "months",
+       "minutes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The first hours after birth are not decisive."
+      }
+     },
+     "c": {
+      "label": "Adopted",
+      "options": [
+       "can",
+       "are unable to"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Many studies show that they do."
+      }
+     }
+    },
+    "model": "A gosling follows what it sees in its first hours. A human tie to a certain person grows over months. Adopted children can form such ties with their new parents."
+   }
+  },
+  {
+   "id": "dvp-attachment-theory-14",
+   "unit": "infancy-social",
+   "topic": "attachment-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the babies look for two or more people at 18 months?",
+   "stimulus": "attachment-theory-s3",
+   "why": {
+    "correct": "$\\frac{15+18}{40} = 82.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        15,
+        18
+       ]
+      },
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        15,
+        40
+       ]
+      },
+      "why": "That counts exactly two people. Add those with three or more."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        18,
+        40
+       ]
+      },
+      "why": "That counts three or more. Add those with two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-attachment-theory-15",
+   "unit": "infancy-social",
+   "topic": "attachment-theory",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the column \"Nobody in particular\" show?",
+   "stimulus": "attachment-theory-s3",
+   "options": [
+    "Clear ties are still forming at 8 months",
+    "A third of the babies will have no ties in life",
+    "Babies of 8 months do not get upset, so the question makes no sense for them",
+    "The families of these babies are cold"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ties begin in the second half of the first year. The exact month varies.",
+    "options": [
+     "Right: 14 of 40 show none yet, and 1 of 40 ten months later.",
+     "At 18 months just one baby is left in this group.",
+     "26 of them look for someone when upset.",
+     "A baby's age explains this better, since the number falls to 1."
+    ]
+   }
+  },
+  {
+   "id": "dvp-attachment-theory-16",
+   "unit": "infancy-social",
+   "topic": "attachment-theory",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How could the way of asking distort these results?",
+   "stimulus": "attachment-theory-s3",
+   "options": [
+    "The babies may have wanted to please the team",
+    "Parents may leave out others, such as a babysitter",
+    "Parents were asked twice, which makes each of their answers less honest than before",
+    "Forty families are too few to find a percent"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A report by one person about another is still a report.",
+    "options": [
+     "The babies were not asked.",
+     "Right: they report what they see or like to see. Watching the babies would help.",
+     "Asking twice does not make answers dishonest.",
+     "A percent can be found. How well it fits other towns is another matter."
+    ]
+   }
+  }
+ ]
+}
