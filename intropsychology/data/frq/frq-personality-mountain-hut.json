@@ -1,0 +1,202 @@
+{
+ "id": "frq-personality-mountain-hut",
+ "type": "problem",
+ "points": 10,
+ "title": "Who should run the mountain hut?",
+ "units": [
+  "personality"
+ ],
+ "topics": [
+  "trait-theories",
+  "social-cognitive-personality",
+  "personality-assessment"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two candidates and a season",
+  "invented": true,
+  "text": "A hiking club needs a warden for a mountain hut. The warden is alone for days, cooks for up to thirty guests, and keeps the weather log. Two candidates fill in a Big Five questionnaire (percentiles among adults). A former colleague of each fills in the same form about them. The club also has data on 80 earlier wardens: the correlation between conscientiousness and the share of complete log pages was 0.30 for the wardens’ own ratings and 0.40 for ratings by colleagues.",
+  "table": {
+   "caption": "Percentiles of the two candidates (invented data for practice)",
+   "cols": [
+    "Trait",
+    "Livia, own rating",
+    "Livia, colleague",
+    "Marek, own rating",
+    "Marek, colleague"
+   ],
+   "rows": [
+    [
+     "Conscientiousness",
+     "92",
+     "55",
+     "70",
+     "84"
+    ],
+    [
+     "Extraversion",
+     "81",
+     "85",
+     "30",
+     "28"
+    ],
+    [
+     "Neuroticism",
+     "20",
+     "48",
+     "35",
+     "33"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What does Marek’s own score of 30 for extraversion mean? Why does it not make him unfit to host guests?",
+   "rubric": [
+    {
+     "point": "About 30 percent of adults score lower (and 70 percent higher), so he is quieter than most.",
+     "accept": [
+      "he scores above 30 percent of adults",
+      "lower than about 70 percent of adults"
+     ]
+    },
+    {
+     "point": "Low extraversion is not shyness or unfriendliness, or a trait predicts averages and not each act, so he may host well.",
+     "accept": [
+      "introverted people can enjoy guests",
+      "kindness is another trait",
+      "the situation matters too"
+     ]
+    }
+   ],
+   "sample": "Marek scores higher than about 30 percent of adults, so he is quieter than most. This does not mean that he dislikes people. Friendliness belongs to another trait, and a trait does not settle how he acts on a given evening."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What percent of the differences in complete log pages goes with conscientiousness as rated by colleagues? Say what this means for a prediction about one warden.",
+   "rubric": [
+    {
+     "point": "0.40 squared is 0.16, or 16 percent.",
+     "accept": [
+      "16%"
+     ]
+    },
+    {
+     "point": "Most of the differences have other sources, so the prediction for one person is uncertain.",
+     "accept": [
+      "84 percent is not explained",
+      "weak for a single person"
+     ]
+    }
+   ],
+   "sample": "$0.40 \\times 0.40 = 0.16$, so 16%. The other 84 percent go with other things, so the trait is a hint about one person and not a certainty.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "mul",
+        "args": [
+         0.4,
+         0.4
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 40,
+       "why": "That is the correlation in percent. Square 0.40 first."
+      },
+      {
+       "value": 9,
+       "why": "That is the share for the wardens’ own ratings, 0.30 squared."
+      }
+     ],
+     "unit": "%",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Livia rates herself far better than her colleague does. Give one likely reason, and say whose rating the club should trust more here.",
+   "rubric": [
+    {
+     "point": "Social desirability: she wants the job and presents herself well.",
+     "accept": [
+      "she wants to look good",
+      "self-flattery"
+     ]
+    },
+    {
+     "point": "The colleague’s, since it predicted the log pages better (0.40 against 0.30).",
+     "accept": [
+      "informant report has the higher correlation"
+     ]
+    }
+   ],
+   "sample": "Livia wants the job, so she may show herself in the best light. The club should give more weight to the colleague. Ratings by colleagues predicted the log better, 0.40 against 0.30."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "In his first week a storm cuts the power. Marek thinks, \"I have repaired a generator before. I can do this.\" He repairs it, the guests cheer, and he offers to teach two of them. Use self-efficacy and reciprocal determinism to explain what happens.",
+   "rubric": [
+    {
+     "point": "Self-efficacy: he believes that he can do this task, because of an earlier success.",
+     "accept": [
+      "belief in his ability for the task",
+      "mastery experience"
+     ]
+    },
+    {
+     "point": "Reciprocal determinism: his belief leads to the act, the act changes the surroundings (cheers), and these strengthen the belief and lead to more action.",
+     "accept": [
+      "person, behavior and environment influence one another"
+     ]
+    }
+   ],
+   "sample": "Marek has high self-efficacy for this task, since he has done it before. His belief (person) leads him to act (behavior). The guests cheer (environment), and this strengthens his belief, so he offers to teach. The three influence one another."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The club thinks about using inkblots in place of the questionnaire next year. Give one argument against it and one better way to improve the choice.",
+   "rubric": [
+    {
+     "point": "Projective tests have lower reliability and support for some scores only, and none is known to predict a warden’s work.",
+     "accept": [
+      "raters may disagree",
+      "weak validity"
+     ]
+    },
+    {
+     "point": "A better way: a trial weekend in the hut, more informants, or the same structured questions for each candidate.",
+     "accept": [
+      "work sample",
+      "structured interview",
+      "ratings by several people"
+     ]
+    }
+   ],
+   "sample": "Inkblots are less reliable, and nobody has shown that they predict good work in a hut. The club could have each candidate run the hut for a trial weekend and rate both by the same list."
+  }
+ ]
+}
