@@ -9,13 +9,13 @@
   },
   "limits-at-infinity-s2": {
    "kind": "quantitative",
-   "title": "Learning to type",
-   "text": "A person who learns to type reaches $W(t) = \\frac{60t + 80}{t + 4}$ words per minute after $t$ weeks of practice.",
+   "title": "Folding paper cranes",
+   "text": "A class folds paper cranes for a wedding. After $t$ days of practice a new folder makes $W(t) = \\frac{60t + 80}{t + 4}$ cranes per hour.",
    "invented": true,
    "table": {
-    "caption": "Typing speed (a model) (invented data for practice)",
+    "caption": "Folding speed (a model) (invented data for practice)",
     "cols": [
-     "$t$ (weeks)",
+     "$t$ (days)",
      "0",
      "4",
      "16",
@@ -23,7 +23,7 @@
     ],
     "rows": [
      [
-      "$W$ (words per minute)",
+      "$W$ (cranes per hour)",
       "20",
       "40",
       "52",
@@ -188,7 +188,7 @@
    "practice": "2",
    "level": "apply",
    "diff": 1,
-   "q": "What is $\\lim_{t \\to \\infty} W(t)$, in words per minute?",
+   "q": "What is $\\lim_{t \\to \\infty} W(t)$, in cranes per hour?",
    "stimulus": "limits-at-infinity-s2",
    "why": {
     "correct": "Divide top and bottom by $t$: $\\frac{60 + 80/t}{1 + 4/t} \\to \\frac{60}{1}$."
@@ -202,7 +202,7 @@
      ]
     },
     "prob": false,
-    "unit": "words per minute",
+    "unit": "cranes per hour",
     "askUnit": false,
     "tol": 0.5,
     "mistakes": [
@@ -259,7 +259,7 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "The speed reaches 55 at some time $t$. Find $t$ in weeks.",
+   "q": "The speed reaches 55 at some time $t$. Find $t$ in days.",
    "stimulus": "limits-at-infinity-s2",
    "why": {
     "correct": "$60t + 80 = 55(t + 4) = 55t + 220$ gives $5t = 140$ and $t = 28$. Or use the gap: $\\frac{160}{t + 4} = 5$."
@@ -273,7 +273,7 @@
      ]
     },
     "prob": false,
-    "unit": "weeks",
+    "unit": "days",
     "askUnit": false,
     "tol": 0.1,
     "mistakes": [
@@ -295,16 +295,16 @@
    "q": "What does the limit mean for this person?",
    "stimulus": "limits-at-infinity-s2",
    "options": [
-    "The speed is 60 after about 60 weeks",
+    "The speed is 60 after about 60 days",
     "The speed reaches 60 and then falls",
     "The speed comes as close to 60 as you like, but stays below",
-    "The speed goes up by 60 words each week"
+    "The speed goes up by 60 cranes each day"
    ],
    "correct": 2,
    "why": {
     "correct": "A horizontal asymptote is a long run level. Its unit is the unit of the output.",
     "options": [
-     "After 60 weeks the model gives 57.5.",
+     "After 60 days the model gives 57.5.",
      "The gap $\\frac{160}{t + 4}$ is positive and keeps shrinking.",
      "Right: the gap goes to 0 without being 0.",
      "60 is a level, not a rate."
