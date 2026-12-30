@@ -3,7 +3,7 @@
   "judgment-heuristics-s1": {
    "kind": "quantitative",
    "title": "The quiet one",
-   "text": "At a festival there are 940 cooks and 60 magicians. Each has filled in a short description of themselves. One card, drawn at random, reads: \"I practice alone for hours, I like secrets, and I own a black cape.\" Suppose that this description fits 50% of the magicians and 10% of the cooks.",
+   "text": "At a second festival there are 960 cooks and 40 magicians. Each has filled in a short description of themselves. One card, drawn at random, reads: \"I practice alone for hours, I like secrets, and I own a black cape.\" Suppose that this description fits 50% of the magicians and 10% of the cooks.",
    "invented": true,
    "table": {
     "caption": "Who is at the festival? (invented data for practice)",
@@ -15,12 +15,12 @@
     "rows": [
      [
       "Cooks",
-      "940",
+      "960",
       "10%"
      ],
      [
       "Magicians",
-      "60",
+      "40",
       "50%"
      ]
     ]
@@ -98,13 +98,13 @@
    "q": "How many cooks does the description fit?",
    "stimulus": "judgment-heuristics-s1",
    "why": {
-    "correct": "$940 \\times 0.10 = 94$ cooks. For magicians it is $60 \\times 0.50 = 30$."
+    "correct": "$960 \\times 0.10 = 96$ cooks. For magicians it is $40 \\times 0.50 = 20$."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      940,
+      960,
       "1/10"
      ]
     },
@@ -117,7 +117,7 @@
       "from": {
        "fn": "mul",
        "args": [
-        60,
+        40,
         "1/2"
        ]
       },
@@ -137,18 +137,18 @@
    "q": "Of all people whom the description fits, what percent are magicians?",
    "stimulus": "judgment-heuristics-s1",
    "why": {
-    "correct": "It fits $30 + 94 = 124$ people, and 30 of them are magicians: $30/124 = 0.24$, about 24%."
+    "correct": "It fits $20 + 96 = 116$ people, and 20 of them are magicians: $20/116 = 0.17$, about 17%."
    },
    "numeric": {
     "from": {
      "fn": "pct",
      "args": [
-      30,
+      20,
       {
        "fn": "add",
        "args": [
-        30,
-        94
+        20,
+        96
        ]
       }
      ]
@@ -166,11 +166,11 @@
       "from": {
        "fn": "pct",
        "args": [
-        30,
-        94
+        20,
+        96
        ]
       },
-      "why": "Divide by everyone whom it fits, magicians included: 124."
+      "why": "Divide by everyone whom it fits, magicians included: 116."
      }
     ]
    }
@@ -213,9 +213,9 @@
    "q": "At which festival would \"magician\" be the better guess for the same card?",
    "stimulus": "judgment-heuristics-s1",
    "options": [
-    "One with 940 cooks and 30 magicians, where the magicians are rarer",
+    "One with 960 cooks and 20 magicians, where the magicians are rarer",
     "One with 500 cooks and 500 magicians",
-    "One with 1,880 cooks and 120 magicians",
+    "One with 1,920 cooks and 80 magicians",
     "One where the cards are printed in larger letters"
    ],
    "correct": 1,
@@ -224,7 +224,7 @@
     "options": [
      "Rarer magicians make \"magician\" an even worse guess.",
      "Right: it would fit 50 cooks and 250 magicians.",
-     "Both numbers have doubled, so the share stays at 24%.",
+     "Both numbers have doubled, so the share stays at 17%.",
      "Print size changes neither the match nor the base rate."
     ]
    }

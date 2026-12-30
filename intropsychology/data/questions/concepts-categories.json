@@ -120,16 +120,16 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "What percent of the people in the coffee group called container 4 a cup?",
+   "q": "What percent of the people in the potato group called container 4 a cup?",
    "stimulus": "concepts-categories-s1",
    "why": {
-    "correct": "$16/40 = 0.40$, or 40%."
+    "correct": "$6/40 = 0.15$, or 15%."
    },
    "numeric": {
     "from": {
      "fn": "pct",
      "args": [
-      16,
+      6,
       40
      ]
     },
@@ -139,18 +139,18 @@
     "tol": 0.4,
     "mistakes": [
      {
-      "value": 16,
+      "value": 6,
       "why": "That is the number of people. Divide it by the 40 people in the group."
      },
      {
       "from": {
        "fn": "pct",
        "args": [
-        6,
+        16,
         40
        ]
       },
-      "why": "You used the potato group. Read the coffee column."
+      "why": "You used the coffee group. Read the potato column."
      }
     ]
    }

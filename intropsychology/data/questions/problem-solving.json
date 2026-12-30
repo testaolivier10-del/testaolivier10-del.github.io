@@ -3,7 +3,7 @@
   "problem-solving-s1": {
    "kind": "quantitative",
    "title": "The missing passport",
-   "text": "Office staff look for a passport in one of 480 boxes. It takes 15 seconds to check a box. Fifty earlier searches for lost items were recorded.",
+   "text": "Office staff look for a passport in one of 420 boxes. It takes 15 seconds to check a box. Fifty earlier searches for lost items were recorded.",
    "invented": true,
    "table": {
     "caption": "Two search plans (invented data for practice)",
@@ -15,7 +15,7 @@
     "rows": [
      [
       "A: each box in order until it turns up",
-      "up to 480",
+      "up to 420",
       "50 of 50"
      ],
      [
@@ -122,7 +122,7 @@
    "q": "How many minutes does plan A take if the passport is in the last box?",
    "stimulus": "problem-solving-s1",
    "why": {
-    "correct": "$480 \\times 15 = 7{,}200$ seconds, and $7{,}200/60 = 120$ minutes."
+    "correct": "$420 \\times 15 = 6{,}300$ seconds, and $6{,}300/60 = 105$ minutes."
    },
    "numeric": {
     "from": {
@@ -131,7 +131,7 @@
       {
        "fn": "mul",
        "args": [
-        480,
+        420,
         15
        ]
       },
@@ -144,7 +144,7 @@
     "tol": 0.5,
     "mistakes": [
      {
-      "value": 7200,
+      "value": 6300,
       "why": "That is in seconds. Divide by 60."
      }
     ]
