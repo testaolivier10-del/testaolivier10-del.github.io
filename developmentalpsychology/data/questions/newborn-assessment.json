@@ -1,0 +1,606 @@
+{
+ "stimuli": {
+  "newborn-assessment-s1": {
+   "kind": "quantitative",
+   "title": "Three babies, one minute old",
+   "text": "A nurse notes what she sees in three newborns. Each sign gets 0, 1 or 2 points.",
+   "invented": true,
+   "table": {
+    "caption": "Notes at one minute (invented data for practice)",
+    "cols": [
+     "Sign",
+     "Viggo",
+     "Luz",
+     "Mateus"
+    ],
+    "rows": [
+     [
+      "Heart rate (beats a minute)",
+      "140",
+      "90",
+      "130"
+     ],
+     [
+      "Breathing",
+      "loud cry",
+      "slow, weak cry",
+      "loud cry"
+     ],
+     [
+      "Muscle tone",
+      "active movement",
+      "arms and legs a little bent",
+      "active movement"
+     ],
+     [
+      "Response to a touch in the nose",
+      "sneezes",
+      "grimaces",
+      "cries"
+     ],
+     [
+      "Color",
+      "body pink, hands and feet bluish",
+      "body pink, hands and feet bluish",
+      "pink all over"
+     ]
+    ]
+   }
+  },
+  "newborn-assessment-s2": {
+   "kind": "quantitative",
+   "title": "What a low score tells",
+   "text": "Researchers in Dallas studied more than 130,000 babies born at full term between 1988 and 1998. The table shows how many died in the first 28 days, by the score at five minutes.",
+   "source": "Casey, McIntire and Leveno, New England Journal of Medicine, 2001",
+   "table": {
+    "caption": "Deaths in the first 28 days, babies born at term",
+    "cols": [
+     "Apgar score at 5 minutes",
+     "Deaths per 1,000 babies"
+    ],
+    "rows": [
+     [
+      "0 to 3",
+      "244"
+     ],
+     [
+      "4 to 6",
+      "9"
+     ],
+     [
+      "7 to 10",
+      "0.2"
+     ]
+    ]
+   }
+  },
+  "newborn-assessment-s3": {
+   "kind": "text",
+   "title": "Day three",
+   "source": "Invented case for practice",
+   "passage": "<b>Mother:</b> She has lost weight! She was 3,500 grams, and today she is 3,255.<br><b>Nurse:</b> How often does she drink, and how many wet diapers were there?<br><b>Mother:</b> Nine or ten times a day. Four wet ones since yesterday. And she looks a bit yellow.<br><b>Nurse:</b> Where is she yellow?<br><b>Mother:</b> Her face. The whites of her eyes, a little.<br><b>Nurse:</b> Then we will measure that now. The light on the skin takes a second."
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-newborn-assessment-1",
+   "unit": "birth-newborn",
+   "topic": "newborn-assessment",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "When is the Apgar score usually given?",
+   "options": [
+    "At 1 and 5 minutes after birth",
+    "At 1 and 5 hours after birth",
+    "Once, before the cord is cut",
+    "On the day the baby goes home"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The first score shows how the birth went. The second shows how the baby is doing with air.",
+    "options": [
+     "Right: and again at 10 minutes if the second score is low.",
+     "By then the first danger has passed. The score is about the first minutes.",
+     "It is repeated, so that change can be seen.",
+     "Other checks are done on that day."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-assessment-2",
+   "unit": "birth-newborn",
+   "topic": "newborn-assessment",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Viggo's Apgar score?",
+   "stimulus": "newborn-assessment-s1",
+   "why": {
+    "correct": "Heart rate over 100, a loud cry, active movement and a sneeze earn 2 points each. Bluish hands and feet earn 1: $2+2+2+2+1 = 9$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            2,
+            2
+           ]
+          },
+          2
+         ]
+        },
+        2
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "Bluish hands and feet take a point off. Few babies get a 10 at one minute."
+     },
+     {
+      "value": 8,
+      "why": "One sign falls short, and by one point: the color."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-assessment-3",
+   "unit": "birth-newborn",
+   "topic": "newborn-assessment",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Luz's score?",
+   "stimulus": "newborn-assessment-s1",
+   "why": {
+    "correct": "Heart rate under 100, weak cry, some bending, a grimace and bluish hands and feet earn 1 point each: 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "A heart rate of 90 is under 100, so it earns 1 point."
+     },
+     {
+      "value": 0,
+      "why": "Each sign is present in part, so each earns 1 point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-assessment-4",
+   "unit": "birth-newborn",
+   "topic": "newborn-assessment",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Five minutes after birth Luz scores 9. What is the most sensible reading?",
+   "stimulus": "newborn-assessment-s1",
+   "options": [
+    "The first score was a mistake",
+    "She will have learning problems, since the first score was low",
+    "She needed help at first and has recovered well",
+    "She is healthier than Mateus, since she gained more points"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Staff do not wait for the score to act. They help first and count on the way.",
+    "options": [
+     "Babies often need a few minutes and a little help. Both scores can be right.",
+     "A low first score that rises quickly says little about later years.",
+     "Right: the change from 5 to 9 is the news.",
+     "Mateus had few points left to gain."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-assessment-5",
+   "unit": "birth-newborn",
+   "topic": "newborn-assessment",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the babies with a score of 0 to 3 were alive after 28 days?",
+   "stimulus": "newborn-assessment-s2",
+   "why": {
+    "correct": "244 per 1,000 is 24.4%. So $100\\% - 24.4\\% = 75.6\\%$ lived."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      24.4
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 24.4,
+      "why": "That is the percent who died."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-assessment-6",
+   "unit": "birth-newborn",
+   "topic": "newborn-assessment",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as high is the death rate for scores 4 to 6 as for scores 7 to 10?",
+   "stimulus": "newborn-assessment-s2",
+   "why": {
+    "correct": "$\\frac{9}{0.2} = 45$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      9,
+      0.2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        9,
+        0.2
+       ]
+      },
+      "why": "That is the difference per 1,000. Divide for \"how many times\"."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-assessment-7",
+   "unit": "birth-newborn",
+   "topic": "newborn-assessment",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The rate for scores of 4 to 6 is 45 times as high as for 7 to 10. Why would it still mislead to tell parents just that?",
+   "stimulus": "newborn-assessment-s2",
+   "options": [
+    "Because the study was done with too few babies",
+    "Because scores are guesses with no link to health",
+    "Because these babies recover fully within a day",
+    "Because 991 of 1,000 such babies live"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Give the ratio and the plain rate together.",
+    "options": [
+     "More than 130,000 is a large number.",
+     "The table shows a strong link.",
+     "A few do die or have lasting problems.",
+     "Right: a large ratio can sit on a small risk."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-assessment-8",
+   "unit": "birth-newborn",
+   "topic": "newborn-assessment",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of her weight at birth has the baby lost?",
+   "stimulus": "newborn-assessment-s3",
+   "why": {
+    "correct": "$\\frac{3500 - 3255}{3500} = \\frac{245}{3500} = 7\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        3500,
+        3255
+       ]
+      },
+      3500
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3255,
+        3500
+       ]
+      },
+      "why": "That is the share of her weight that is left."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          3500,
+          3255
+         ]
+        },
+        3255
+       ]
+      },
+      "why": "Divide by the weight at birth, 3,500 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-assessment-9",
+   "unit": "birth-newborn",
+   "topic": "newborn-assessment",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does this weight loss compare with what is typical?",
+   "stimulus": "newborn-assessment-s3",
+   "options": [
+    "It is a warning sign, since healthy babies gain from the first day",
+    "It is within the usual range",
+    "It is unusual, because babies fed with milk do not lose weight",
+    "It is too small to be real"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The baby gets rid of extra fluid, and milk comes in slowly over the first days.",
+    "options": [
+     "Nearly all babies lose weight at first.",
+     "Right: a loss of 5% to 10% is common, and most are back at their first weight by 10 to 14 days.",
+     "Breastfed and formula-fed babies both lose some.",
+     "245 g on a hospital scale is a real change."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-assessment-10",
+   "unit": "birth-newborn",
+   "topic": "newborn-assessment",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the nurse measure the yellow color and not just say that it is common?",
+   "stimulus": "newborn-assessment-s3",
+   "options": [
+    "Very high levels can harm the brain",
+    "Yellow skin shows that the mother eats too many carrots",
+    "The color shows that the baby is infected with a virus",
+    "Yellow babies have to stop drinking milk"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "On darker skin the color is easy to miss, which is another reason to measure.",
+    "options": [
+     "Right: more than half of newborns turn a little yellow, and few need treatment. Measuring finds those few, and light treatment protects them.",
+     "Bilirubin from old red blood cells causes the color.",
+     "In most newborns the cause is a liver that is still slow.",
+     "Frequent feeding helps to clear it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-assessment-11",
+   "unit": "birth-newborn",
+   "topic": "newborn-assessment",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A new father touches the top of his daughter's head and feels a soft place that pulses. What is it?",
+   "options": [
+    "An injury from the birth",
+    "A gap where the skull bones have not joined",
+    "A place where the brain is not covered",
+    "A sign that she was born too early"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The gaps let the bones slide at birth and leave room for the fast growth of the brain.",
+    "options": [
+     "A bruise or swelling is possible after birth, but this is a normal part of the head.",
+     "Right: a fontanelle. The one on top usually closes between 12 and 18 months.",
+     "A tough layer and skin cover it. Gentle touch does no harm.",
+     "Babies born at term have it as well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-assessment-12",
+   "unit": "birth-newborn",
+   "topic": "newborn-assessment",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the Brazelton scale look at that the Apgar score does not?",
+   "options": [
+    "Heart rate and breathing",
+    "Rare conditions found in the blood",
+    "Weight, length and the size of the head",
+    "How the baby responds, calms and settles"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Examiners also use it to show parents what their baby can already do.",
+    "options": [
+     "Those belong to the Apgar score.",
+     "The heel prick test looks for those.",
+     "Those are measured with a scale and a tape.",
+     "Right: it describes behavior over some 20 to 30 minutes, not survival in the first minutes."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-assessment-13",
+   "unit": "birth-newborn",
+   "topic": "newborn-assessment",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which checks are routine for newborns in the United States? Select all that apply.",
+   "options": [
+    "A hearing test before going home",
+    "A few drops of blood from the heel",
+    "A brain scan for each baby",
+    "An intelligence test in the first week"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "A sensor on hand and foot also checks the oxygen in the blood, to find heart defects.",
+    "options": [
+     "Routine: early help makes a large difference for language.",
+     "Routine: for PKU and dozens of other conditions.",
+     "Scans are used when there is a reason.",
+     "Nothing in the first week can measure that."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-assessment-14",
+   "unit": "birth-newborn",
+   "topic": "newborn-assessment",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two examiners score the same 40 newborns with the Apgar score. They agree well on heart rate, and poorly on color. Which statement follows? Select all that apply.",
+   "options": [
+    "Color tells us more about the baby than heart rate does",
+    "The scale has perfect reliability",
+    "Reliability is lower for color than for heart rate",
+    "Heart rate predicts intelligence"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Color is also harder to judge on darker skin, where staff look at lips, tongue and palms.",
+    "options": [
+     "Poor agreement makes a sign less useful, not more.",
+     "They disagree on one of the signs.",
+     "Follows: heart rate is counted, and color is judged by eye.",
+     "Agreement between examiners says nothing about that."
+    ]
+   }
+  },
+  {
+   "id": "dvp-newborn-assessment-15",
+   "unit": "birth-newborn",
+   "topic": "newborn-assessment",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match each check with its purpose.",
+   "why": {
+    "correct": "Three tools for three questions. None of them measures how clever a baby will be."
+   },
+   "specific": {
+    "frame": "How the baby copes in the first minutes: ___. Rare conditions that can be treated: ___. How the baby behaves and calms itself: ___.",
+    "slots": {
+     "a": {
+      "label": "First minutes",
+      "options": [
+       "the Apgar score",
+       "the heel prick test"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Results of that test take days."
+      }
+     },
+     "b": {
+      "label": "Rare conditions",
+      "options": [
+       "the heel prick test",
+       "the Brazelton scale"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That scale describes behavior."
+      }
+     },
+     "c": {
+      "label": "Behavior",
+      "options": [
+       "the Brazelton scale",
+       "the Apgar score"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That takes seconds and checks vital signs."
+      }
+     }
+    },
+    "model": "First minutes: the Apgar score. Rare conditions: the heel prick test. Behavior: the Brazelton scale."
+   }
+  }
+ ]
+}
