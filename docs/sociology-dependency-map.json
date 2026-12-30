@@ -1789,7 +1789,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "the hidden curriculum explained"
   },
@@ -1801,7 +1805,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "higher education and credentials explained"
   },
@@ -1813,7 +1821,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5
    ],
    "searchPhrase": "current debates in education explained"
   },
@@ -9396,6 +9407,222 @@
    ]
   },
   {
+   "id": "hidden-curriculum",
+   "term": "hidden curriculum",
+   "aliases": [],
+   "taughtIn": "hidden-curriculum",
+   "dependsOn": [
+    "latent-function",
+    "mass-education"
+   ]
+  },
+  {
+   "id": "formal-curriculum",
+   "term": "formal curriculum",
+   "aliases": [
+    "official curriculum"
+   ],
+   "taughtIn": "hidden-curriculum",
+   "dependsOn": [
+    "hidden-curriculum"
+   ]
+  },
+  {
+   "id": "correspondence-principle",
+   "term": "correspondence principle",
+   "aliases": [],
+   "taughtIn": "hidden-curriculum",
+   "dependsOn": [
+    "hidden-curriculum",
+    "capitalism"
+   ]
+  },
+  {
+   "id": "school-resistance",
+   "term": "resistance (schooling)",
+   "aliases": [],
+   "taughtIn": "hidden-curriculum",
+   "dependsOn": [
+    "correspondence-principle"
+   ]
+  },
+  {
+   "id": "exclusionary-discipline",
+   "term": "exclusionary discipline",
+   "aliases": [
+    "zero tolerance",
+    "zero-tolerance"
+   ],
+   "taughtIn": "hidden-curriculum",
+   "dependsOn": [
+    "hidden-curriculum"
+   ]
+  },
+  {
+   "id": "school-to-prison",
+   "term": "school-to-prison pipeline",
+   "aliases": [],
+   "taughtIn": "hidden-curriculum",
+   "dependsOn": [
+    "exclusionary-discipline"
+   ]
+  },
+  {
+   "id": "credential",
+   "term": "educational credential",
+   "aliases": [
+    "credentials",
+    "credential"
+   ],
+   "taughtIn": "higher-education",
+   "dependsOn": [
+    "social-placement"
+   ]
+  },
+  {
+   "id": "credentialism",
+   "term": "credentialism",
+   "aliases": [
+    "credential society"
+   ],
+   "taughtIn": "higher-education",
+   "dependsOn": [
+    "credential"
+   ]
+  },
+  {
+   "id": "credential-inflation",
+   "term": "credential inflation",
+   "aliases": [
+    "degree inflation"
+   ],
+   "taughtIn": "higher-education",
+   "dependsOn": [
+    "credentialism"
+   ]
+  },
+  {
+   "id": "human-capital",
+   "term": "human capital",
+   "aliases": [
+    "human capital theory"
+   ],
+   "taughtIn": "higher-education",
+   "dependsOn": []
+  },
+  {
+   "id": "signaling",
+   "term": "signaling theory",
+   "aliases": [
+    "screening theory"
+   ],
+   "taughtIn": "higher-education",
+   "dependsOn": [
+    "human-capital"
+   ]
+  },
+  {
+   "id": "first-generation-student",
+   "term": "first-generation student",
+   "aliases": [
+    "first-generation students"
+   ],
+   "taughtIn": "higher-education",
+   "dependsOn": [
+    "cultural-capital"
+   ]
+  },
+  {
+   "id": "undermatching",
+   "term": "undermatching",
+   "aliases": [
+    "undermatch"
+   ],
+   "taughtIn": "higher-education",
+   "dependsOn": [
+    "first-generation-student"
+   ]
+  },
+  {
+   "id": "school-choice",
+   "term": "school choice",
+   "aliases": [],
+   "taughtIn": "education-debates",
+   "dependsOn": [
+    "mass-education"
+   ]
+  },
+  {
+   "id": "charter-school",
+   "term": "charter school",
+   "aliases": [
+    "charter schools"
+   ],
+   "taughtIn": "education-debates",
+   "dependsOn": [
+    "school-choice"
+   ]
+  },
+  {
+   "id": "school-voucher",
+   "term": "school voucher",
+   "aliases": [
+    "school vouchers",
+    "voucher",
+    "vouchers",
+    "education savings account",
+    "education savings accounts"
+   ],
+   "taughtIn": "education-debates",
+   "dependsOn": [
+    "school-choice"
+   ]
+  },
+  {
+   "id": "cream-skimming",
+   "term": "cream skimming",
+   "aliases": [
+    "skimming the cream"
+   ],
+   "taughtIn": "education-debates",
+   "dependsOn": [
+    "school-choice"
+   ]
+  },
+  {
+   "id": "high-stakes-testing",
+   "term": "high-stakes testing",
+   "aliases": [
+    "high-stakes test",
+    "high-stakes tests"
+   ],
+   "taughtIn": "education-debates",
+   "dependsOn": [
+    "achievement-gap"
+   ]
+  },
+  {
+   "id": "campbells-law",
+   "term": "Campbell's law",
+   "aliases": [],
+   "taughtIn": "education-debates",
+   "dependsOn": [
+    "high-stakes-testing"
+   ]
+  },
+  {
+   "id": "admission-lottery",
+   "term": "admission lottery",
+   "aliases": [
+    "admission lotteries",
+    "lottery study"
+   ],
+   "taughtIn": "education-debates",
+   "dependsOn": [
+    "random-assignment"
+   ]
+  },
+  {
    "id": "religion-soc",
    "term": "religion (sociology)",
    "aliases": [],
@@ -9510,7 +9737,7 @@
   },
   {
    "id": "protestant-ethic",
-   "term": "Protestant ethic",
+   "term": "Protestant ethic (Weber)",
    "aliases": [
     "Protestant work ethic"
    ],
@@ -9777,10 +10004,8 @@
   },
   {
    "id": "economic-system",
-   "term": "economic system",
-   "aliases": [
-    "economic systems"
-   ],
+   "term": "economic system (sociology)",
+   "aliases": [],
    "taughtIn": "economic-systems",
    "dependsOn": [
     "social-institution"
@@ -9800,11 +10025,8 @@
   },
   {
    "id": "socialism",
-   "term": "socialism",
-   "aliases": [
-    "socialist",
-    "socialists"
-   ],
+   "term": "socialism (economy)",
+   "aliases": [],
    "taughtIn": "economic-systems",
    "dependsOn": [
     "economic-system",
@@ -10046,11 +10268,8 @@
   },
   {
    "id": "deskilling",
-   "term": "deskilling",
-   "aliases": [
-    "deskill",
-    "deskilled"
-   ],
+   "term": "deskilling (work)",
+   "aliases": [],
    "taughtIn": "automation-gig",
    "dependsOn": [
     "scientific-management",
