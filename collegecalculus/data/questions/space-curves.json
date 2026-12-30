@@ -62,6 +62,10 @@
      {
       "expr": "3/pi",
       "why": "A full turn is $2\\pi$, not $\\pi$."
+     },
+     {
+      "expr": "3/2*pi",
+      "why": "Typed as 3/2pi, this is read as $\\frac{3}{2} \\cdot \\pi$. Put brackets around the bottom: 3/(2pi)."
      }
     ]
    }
@@ -156,7 +160,7 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "The staircase is drawn as seen from straight above. What does the handrail look like?",
+   "q": "From far away you look at the staircase from the side, along the $x$-axis. What does the handrail look like?",
    "stimulus": "space-curves-s1",
    "options": [
     "A spiral that gets wider",
@@ -164,14 +168,14 @@
     "A straight line",
     "A circle"
    ],
-   "correct": 3,
+   "correct": 1,
    "why": {
-    "correct": "The shadow on the $xy$-plane has the equations $x = 2\\cos t$, $y = 2\\sin t$.",
+    "correct": "To see a view, leave out the coordinate along which you look.",
     "options": [
      "The distance from the axis stays at 2 m.",
-     "That is what you see from the side: $y = 2\\sin t$, $z = bt$.",
-     "From above you still see the turning.",
-     "Right: looking down removes $z$: $x^2 + y^2 = 4$."
+     "Right: this view removes $x$. What is left is $y = 2\\sin t$, $z = bt$, a sine curve that climbs.",
+     "The height grows evenly, but $y$ swings back and forth.",
+     "That is what you see from straight above, where $z$ is removed."
     ]
    }
   },
@@ -269,8 +273,8 @@
       "why": "Use the arccosine, not the arcsine."
      },
      {
-      "value": 29.6,
-      "why": "Use the velocities at the crossing, not the positions, and mind the sign of $-2$."
+      "value": 21.1,
+      "why": "The last product is $1 \\cdot (-2) = -2$, not $+2$."
      }
     ]
    }
@@ -348,21 +352,21 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "On which surface does the curve $\\left\\langle t\\cos t, t\\sin t, t \\right\\rangle $ lie?",
+   "q": "On which surface does the curve $\\left\\langle t\\cos t, t\\sin t, t^2 \\right\\rangle $ lie?",
    "options": [
     "On the cone $z^2 = x^2 + y^2$",
     "On the cylinder $x^2 + y^2 = 1$",
     "On the sphere $x^2 + y^2 + z^2 = 1$",
     "On the bowl $z = x^2 + y^2$"
    ],
-   "correct": 0,
+   "correct": 3,
    "why": {
     "correct": "Look for a combination of the coordinates in which $t$ disappears.",
     "options": [
-     "Right: $x^2 + y^2 = t^2(\\cos^2 t + \\sin^2 t) = t^2 = z^2$.",
+     "$x^2 + y^2$ is $t^2$, but $z^2$ is $t^4$.",
      "The distance from the axis is $|t|$. It grows.",
-     "The sum of the squares is $2t^2$, not a constant.",
-     "$x^2 + y^2$ is $t^2$, but $z$ is $t$."
+     "The sum of the squares is $t^2 + t^4$, not a constant.",
+     "Right: $x^2 + y^2 = t^2(\\cos^2 t + \\sin^2 t) = t^2 = z$."
     ]
    }
   },
