@@ -612,16 +612,16 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "$\\sum \\frac{1}{n^{1.1}}$ converges. By the bound $\\int_n^\\infty x^{-1.1}\\,dx$, how many terms guarantee a remainder below 0.1? You may type 1e6 for a million.",
+   "q": "$\\sum \\frac{1}{n^{1.2}}$ converges. By the bound $\\int_n^\\infty x^{-1.2}\\,dx$, how many terms guarantee a remainder below 0.05? You may type 1e6 for a million.",
    "why": {
-    "correct": "The bound is $\\frac{1}{0.1n^{0.1}} = \\frac{10}{n^{0.1}}$. For 0.1 you need $n^{0.1} = 100$, so $n = 100^{10} = 10^{20}$. No computer adds that many terms."
+    "correct": "The bound is $\\frac{1}{0.2n^{0.2}} = \\frac{5}{n^{0.2}}$. For 0.05 you need $n^{0.2} = 100$, so $n = 100^5 = 10^{10}$. That is ten billion terms for a single correct decimal."
    },
    "numeric": {
     "from": {
      "fn": "pow",
      "args": [
       10,
-      20
+      10
      ]
     },
     "prob": false,
@@ -629,7 +629,7 @@
     "mistakes": [
      {
       "value": 100,
-      "why": "That is $n^{0.1}$. Raise it to the power 10."
+      "why": "That is $n^{0.2}$. Raise it to the power 5."
      }
     ]
    }
@@ -642,7 +642,7 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "Which statement about p-series is right? Select all that apply.",
+   "q": "Which statements about p-series are right? Select all that apply.",
    "options": [
     "$\\sum \\frac{1}{n^p}$ converges for $p \\ge 1$",
     "$\\sum \\frac{1}{n^{1.0001}}$ converges",
