@@ -1,0 +1,653 @@
+{
+ "stimuli": {
+  "fat-metabolism-s1": {
+   "kind": "quantitative",
+   "title": "Cutting chains two by two",
+   "text": "Beta-oxidation takes two carbon atoms off the chain in each round. The last round leaves two pieces.",
+   "source": "Counted from the formulas",
+   "table": {
+    "caption": "Three fatty acids",
+    "cols": [
+     "Fatty acid",
+     "Carbon atoms",
+     "Pieces of acetyl-CoA",
+     "Rounds"
+    ],
+    "rows": [
+     [
+      "Lauric (coconut oil)",
+      "12",
+      "6",
+      "5"
+     ],
+     [
+      "Palmitic (palm oil)",
+      "16",
+      "8",
+      "7"
+     ],
+     [
+      "Oleic (olive oil)",
+      "18",
+      "?",
+      "?"
+     ]
+    ]
+   }
+  },
+  "fat-metabolism-s2": {
+   "kind": "quantitative",
+   "title": "A marmot sleeps through winter",
+   "text": "A marmot in a zoo study goes to sleep in October with 1,600 g of body fat. When it wakes 180 days later, 250 g are left. It ate nothing. Assume that it burned fat alone.",
+   "invented": true,
+   "table": {
+    "caption": "One marmot in autumn and spring (invented data for practice)",
+    "cols": [
+     "Date",
+     "Body fat (g)",
+     "Glucose in blood (mg/dL)"
+    ],
+    "rows": [
+     [
+      "Early October",
+      "1,600",
+      "115"
+     ],
+     [
+      "Early April",
+      "250",
+      "108"
+     ]
+    ]
+   }
+  },
+  "fat-metabolism-s3": {
+   "kind": "quantitative",
+   "title": "Three blood tests",
+   "text": "Three invented adults are tested on the same morning. Ketones and glucose are measured in the blood.",
+   "invented": true,
+   "table": {
+    "caption": "Ketones, glucose and acidity (invented data for practice)",
+    "cols": [
+     "Person",
+     "Situation",
+     "Ketones (mmol/L)",
+     "Glucose (mg/dL)",
+     "Acidity of the blood"
+    ],
+    "rows": [
+     [
+      "Ari",
+      "Ate dinner last night",
+      "0.2",
+      "88",
+      "Usual"
+     ],
+     [
+      "Bea",
+      "On a diet very low in carbohydrate for weeks, in a study with medical checks",
+      "1.8",
+      "82",
+      "Usual"
+     ],
+     [
+      "Cole",
+      "Has type 1 diabetes, and his insulin pump failed yesterday",
+      "14",
+      "460",
+      "Much too high"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-fat-metabolism-1",
+   "unit": "metabolism",
+   "topic": "fat-metabolism",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Into what does beta-oxidation cut a fatty acid?",
+   "options": [
+    "Glucose units",
+    "Glycerol and three chains",
+    "Amino acids",
+    "Pieces of acetyl-CoA"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Acetyl-CoA then goes into the citric acid cycle, like the acetyl-CoA from glucose.",
+    "options": [
+     "Fatty acids do not give glucose.",
+     "That is what lipase does to a triglyceride.",
+     "They hold nitrogen, and a fatty acid has none.",
+     "Right: two carbon atoms at a time."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-metabolism-2",
+   "unit": "metabolism",
+   "topic": "fat-metabolism",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many pieces of acetyl-CoA does oleic acid give?",
+   "stimulus": "fat-metabolism-s1",
+   "why": {
+    "correct": "$\\frac{18}{2} = 9$ pieces."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      18,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "Each piece holds two carbon atoms, so divide by 2."
+     },
+     {
+      "value": 8,
+      "why": "That is the number of rounds. The last round gives two pieces."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-metabolism-3",
+   "unit": "metabolism",
+   "topic": "fat-metabolism",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many rounds does it take to cut oleic acid up?",
+   "stimulus": "fat-metabolism-s1",
+   "why": {
+    "correct": "9 pieces need $9 - 1 = 8$ cuts."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        18,
+        2
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        18,
+        2
+       ]
+      },
+      "why": "Think of a rope: to get 9 pieces you cut 8 times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-metabolism-4",
+   "unit": "metabolism",
+   "topic": "fat-metabolism",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a gram of fat give more ATP than a gram of glucose?",
+   "stimulus": "fat-metabolism-s1",
+   "options": [
+    "Fat is burned in the fluid of the cell and without the help of oxygen",
+    "Fat holds more carbon and hydrogen and less oxygen",
+    "Fat has nitrogen, which gives extra energy",
+    "Fat skips the electron transport chain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "That is the chemistry behind 9 kcal against 4.",
+    "options": [
+     "It is burned in mitochondria and needs more oxygen, not less.",
+     "Right: it is further from being burned already, so more energy is left in it.",
+     "Triglyceride holds no nitrogen.",
+     "It depends on it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-metabolism-5",
+   "unit": "metabolism",
+   "topic": "fat-metabolism",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many grams of fat did the marmot burn on average each day?",
+   "stimulus": "fat-metabolism-s2",
+   "why": {
+    "correct": "$1600 - 250 = 1350$ g, and $\\frac{1350}{180} = 7.5$ g a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1600,
+        250
+       ]
+      },
+      180
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1600,
+        180
+       ]
+      },
+      "why": "250 g were left. Divide the fat that was burned."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-metabolism-6",
+   "unit": "metabolism",
+   "topic": "fat-metabolism",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many kilocalories a day is that?",
+   "stimulus": "fat-metabolism-s2",
+   "why": {
+    "correct": "$7.5 \\times 9 = 67.5$ kcal a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      7.5,
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        7.5,
+        4
+       ]
+      },
+      "why": "Fat gives 9 kcal per gram. The factor 4 is for carbohydrate and protein."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-metabolism-7",
+   "unit": "metabolism",
+   "topic": "fat-metabolism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Its blood glucose hardly fell, although it ate nothing. Where can new glucose come from?",
+   "stimulus": "fat-metabolism-s2",
+   "options": [
+    "Glycerol from fat, and some amino acids",
+    "The fatty acids of the burned fat",
+    "The oxygen in its breath",
+    "Glycogen that was stored in October"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Sleeping animals use very little glucose, and that helps.",
+    "options": [
+     "Right: both can be turned into glucose in the liver.",
+     "Acetyl-CoA from fatty acids cannot be turned back into pyruvate, so there is no net gain.",
+     "Oxygen holds no carbon.",
+     "A store of glycogen would last for a day or two, not for months."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-metabolism-8",
+   "unit": "metabolism",
+   "topic": "fat-metabolism",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Fat is a much better winter store than glycogen. Which fact explains that best?",
+   "stimulus": "fat-metabolism-s2",
+   "options": [
+    "Glycogen turns into fat in the cold",
+    "Glycogen gives no energy without food",
+    "Fat holds more energy and is almost dry",
+    "Fat can be burned in cells without mitochondria"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same energy as wet glycogen would weigh about eight to nine times as much.",
+    "options": [
+     "That does not happen because of cold.",
+     "It does. The store is just small and heavy.",
+     "Right: glycogen gives 4 kcal per gram and holds about 3 g of water with each gram.",
+     "Fat needs oxygen and mitochondria."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-metabolism-9",
+   "unit": "metabolism",
+   "topic": "fat-metabolism",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as high are the ketones of Cole as those of Bea?",
+   "stimulus": "fat-metabolism-s3",
+   "why": {
+    "correct": "$\\frac{14}{1.8} = 7.8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      14,
+      1.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        14,
+        1.8
+       ]
+      },
+      "why": "You subtracted. \"How many times\" asks for a division."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-metabolism-10",
+   "unit": "metabolism",
+   "topic": "fat-metabolism",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Who needs an ambulance, and why?",
+   "stimulus": "fat-metabolism-s3",
+   "options": [
+    "Ari, since 0.2 is too low",
+    "Bea, since any rise of ketones above 1 is an emergency",
+    "Cole, since this is ketoacidosis",
+    "Nobody, since ketones are a fuel"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ketosis and ketoacidosis share a word. They differ in amount and in danger.",
+    "options": [
+     "A low value after a normal dinner is usual.",
+     "Her ketones are raised, and her blood is not too acidic.",
+     "Right: high ketones, high glucose and acid blood together are an emergency.",
+     "They are a fuel, but at 14 they make the blood dangerously acidic."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-metabolism-11",
+   "unit": "metabolism",
+   "topic": "fat-metabolism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Bea makes ketones and does not get ketoacidosis. What holds her ketones in check?",
+   "stimulus": "fat-metabolism-s3",
+   "options": [
+    "The fiber in her food",
+    "Her insulin",
+    "Her blood glucose of 82",
+    "The ketones, which turn back into fat"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cole has almost no insulin, so nothing slows his fat cells.",
+    "options": [
+     "Fiber has no such effect.",
+     "Right: even a low level slows the release of fatty acids from fat cells.",
+     "Glucose itself does not stop fat cells. The hormone does.",
+     "They are burned. They do not go back into store."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-metabolism-12",
+   "unit": "metabolism",
+   "topic": "fat-metabolism",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Follow stored fat to the muscle.",
+   "why": {
+    "correct": "Each step can be slowed or sped up by hormones."
+   },
+   "specific": {
+    "frame": "When insulin is low, ___ frees fatty acids from fat cells. They travel in blood bound to ___. In the muscle, ___ cuts them into pieces.",
+    "slots": {
+     "a": {
+      "label": "In the fat cell",
+      "options": [
+       "lipolysis",
+       "glycolysis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glycolysis splits glucose. It does not touch triglyceride."
+      }
+     },
+     "b": {
+      "label": "In the blood",
+      "options": [
+       "albumin",
+       "glycogen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glycogen is a store inside cells. It does not travel in blood."
+      }
+     },
+     "c": {
+      "label": "In the muscle",
+      "options": [
+       "beta-oxidation",
+       "transcription"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Transcription copies a gene. It does not burn fuel."
+      }
+     }
+    },
+    "model": "When insulin is low, lipolysis frees fatty acids from fat cells. They travel in blood bound to albumin. In the muscle, beta-oxidation cuts them into pieces."
+   }
+  },
+  {
+   "id": "ntr-fat-metabolism-13",
+   "unit": "metabolism",
+   "topic": "fat-metabolism",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does a large meal rich in starch do to the burning of fat over the next hours?",
+   "options": [
+    "It stops the burning of any fuel for a few hours",
+    "It doubles the burning of fat",
+    "It has no effect on it",
+    "It lowers it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Over a whole day, what counts is the total of what goes in and what is burned.",
+    "options": [
+     "The body goes on burning, mainly glucose.",
+     "The opposite happens.",
+     "Insulin changes the mix of fuels.",
+     "Right: insulin rises and holds fatty acids in the fat cells, and cells burn more glucose."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-metabolism-14",
+   "unit": "metabolism",
+   "topic": "fat-metabolism",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about ketones are right? Select all that apply.",
+   "options": [
+    "They are made in red blood cells",
+    "The brain can use them as fuel",
+    "They are small acids",
+    "They are made when much glucose is burned"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The liver makes ketones and cannot burn them itself. It sends them out.",
+    "options": [
+     "Not right: the liver makes them. Red blood cells have no mitochondria.",
+     "Right: after days with little glucose they cover a large part of its needs.",
+     "Right: that is why a very large amount is dangerous.",
+     "Not right: they rise when glucose is short."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-metabolism-15",
+   "unit": "metabolism",
+   "topic": "fat-metabolism",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A rare inherited condition blocks beta-oxidation. Which problem is likely after a night without food? Select all that apply.",
+   "options": [
+    "Too much ketone in the blood",
+    "A liver that stores too much glycogen",
+    "Low blood glucose",
+    "Loss of fat in the stool"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Newborn screening looks for this condition. People who have it are told not to go long without eating.",
+    "options": [
+     "Not right: ketones are made from the acetyl-CoA of beta-oxidation, so they stay low.",
+     "Not right: that is another pathway.",
+     "Right: the cells burn glucose in place of fat, and the store runs out.",
+     "Not right: digestion and absorption work."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-metabolism-16",
+   "unit": "metabolism",
+   "topic": "fat-metabolism",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An advertisement says: \"Ketones in your urine prove that you are losing body fat.\" What is wrong with it?",
+   "options": [
+    "The burned fat may come from food",
+    "Ketones are made from protein and not from fat",
+    "Ketones do not reach the urine",
+    "Body fat is lost through the urine as fat"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Burning fat and losing body fat are two different counts.",
+    "options": [
+     "Right: ketones show that fat is burned. The store shrinks when more is burned than comes in.",
+     "Mostly they come from fatty acids.",
+     "They do, and test strips can show them.",
+     "Fat is not lost that way."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fat-metabolism-17",
+   "unit": "metabolism",
+   "topic": "fat-metabolism",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A muscle cell burns one palmitic acid and makes about 106 ATP. The same cell gets 31 from one glucose. About how many glucose molecules match one palmitic acid?",
+   "options": [
+    "About 1",
+    "About 3.4",
+    "About 75",
+    "About 30"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Palmitic acid has 16 carbon atoms and glucose has 6. That is part of the reason.",
+    "options": [
+     "The fatty acid gives over 100 ATP.",
+     "Right: 106 divided by 31 is 3.4.",
+     "You subtracted. Divide the two yields.",
+     "That is the ATP from one glucose."
+    ]
+   }
+  }
+ ]
+}
