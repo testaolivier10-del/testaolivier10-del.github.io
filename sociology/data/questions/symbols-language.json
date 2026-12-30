@@ -1,0 +1,588 @@
+{
+ "stimuli": {
+  "symbols-language-s1": {
+   "kind": "quantitative",
+   "title": "Languages at home",
+   "text": "The Census Bureau asks people aged five and over whether they speak a language other than English at home.",
+   "source": "U.S. Census Bureau, Language Use in the United States: 2019 (2022)",
+   "table": {
+    "caption": "Language spoken at home, United States, people aged five and over",
+    "cols": [
+     "Year",
+     "Speak another language at home (millions)",
+     "Speak English at home, no other (millions)"
+    ],
+    "rows": [
+     [
+      "1980",
+      "23.1",
+      "187.2"
+     ],
+     [
+      "2019",
+      "67.8",
+      "241.0"
+     ]
+    ]
+   }
+  },
+  "symbols-language-s2": {
+   "kind": "quantitative",
+   "title": "Two words for blue",
+   "text": "Russian has one basic word for lighter blues, <i>goluboy</i>, and another for darker blues, <i>siniy</i>. Volunteers saw three blue squares and pressed a key to show which of two matched the third. The table shows how much faster people were when the two choices fell on opposite sides of the Russian border than when they fell on the same side.",
+   "source": "Winawer and others, Proceedings of the National Academy of Sciences (2007)",
+   "table": {
+    "caption": "Similar shades of blue, about 21 people in each group",
+    "cols": [
+     "Group and task",
+     "Gain across the border (milliseconds)"
+    ],
+    "rows": [
+     [
+      "Russian speakers, no other task",
+      "124"
+     ],
+     [
+      "Russian speakers, holding a pattern of squares in mind",
+      "109"
+     ],
+     [
+      "Russian speakers, repeating digits silently",
+      "none (−64, not reliable)"
+     ],
+     [
+      "English speakers, any condition",
+      "none"
+     ]
+    ]
+   }
+  },
+  "symbols-language-s3": {
+   "kind": "text",
+   "title": "One day, four voices",
+   "text": "Read this account.",
+   "source": "Invented passage for practice",
+   "passage": "Amara is a nurse in Houston. At breakfast she talks with her mother in Igbo, with English words for anything to do with phones. On the ward she says \"The patient is stable.\" In the break room, with two friends, the same news becomes \"He's good, he's knocked out.\" A visiting manager walks in and Amara says, \"He is resting comfortably.\" Her friend grins at her. That evening she posts a string of laughing faces under a photo of her brother's haircut."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-symbols-language-1",
+   "unit": "culture",
+   "topic": "symbols-language",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes something a symbol?",
+   "options": [
+    "A group agrees on what it stands for",
+    "It looks like the thing that it stands for",
+    "It is old and has been handed down",
+    "It is drawn, painted or printed on some surface"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If the agreement changed, the meaning would change with it.",
+    "options": [
+     "Right: the meaning comes from agreement, not from the thing.",
+     "Some do. Most words and many signs look nothing like what they mean.",
+     "A new logo or emoji can be a symbol within weeks.",
+     "Words, gestures and sounds are symbols too."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbols-language-2",
+   "unit": "culture",
+   "topic": "symbols-language",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the percent of people who spoke another language at home in 2019. Then give the number.",
+   "stimulus": "symbols-language-s1",
+   "why": {
+    "correct": "$\\frac{67.8}{67.8 + 241.0} = \\frac{67.8}{308.8} = 22\\%$."
+   },
+   "setup": {
+    "answer": "67.8 / (67.8 + 241.0) * 100",
+    "mistakes": [
+     {
+      "expr": "67.8 / 241.0 * 100",
+      "why": "You divided by the other group. The base is everyone, so add the two groups first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       67.8,
+       {
+        "fn": "add",
+        "args": [
+         67.8,
+         241.0
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "sgy-symbols-language-3",
+   "unit": "culture",
+   "topic": "symbols-language",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent was it in 1980?",
+   "stimulus": "symbols-language-s1",
+   "why": {
+    "correct": "$\\frac{23.1}{23.1 + 187.2} = \\frac{23.1}{210.3} = 11\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      23.1,
+      {
+       "fn": "add",
+       "args": [
+        23.1,
+        187.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        23.1,
+        187.2
+       ]
+      },
+      "why": "You divided by those who spoke English at home. Add both groups to get the base."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbols-language-4",
+   "unit": "culture",
+   "topic": "symbols-language",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which sentence fits the table?",
+   "stimulus": "symbols-language-s1",
+   "options": [
+    "Fewer people spoke English at home in 2019 than in 1980",
+    "The share speaking another language at home doubled",
+    "One in five residents could not speak English in 2019",
+    "The share speaking another language at home nearly tripled"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Another language at home is an addition for most people, not a replacement.",
+    "options": [
+     "That number rose by more than 50 million.",
+     "Right: 11% became 22%. The number who spoke only English at home grew as well, from 187.2 to 241.0 million.",
+     "Speaking another language at home does not mean speaking no English. Most of them speak it well.",
+     "The number nearly tripled. The share doubled, since the population grew too."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbols-language-5",
+   "unit": "culture",
+   "topic": "symbols-language",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why were English speakers tested as well?",
+   "stimulus": "symbols-language-s2",
+   "options": [
+    "To check that the gain does not come from the colors",
+    "To find out whether English speakers can see blue",
+    "To make the total number of volunteers larger for the average",
+    "To teach them the two Russian words"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "They work like a control group, though nobody was assigned to a language by chance.",
+    "options": [
+     "Right: English has one basic word, blue, for both. Its speakers saw the same colors and showed no gain, so the language is the likely source.",
+     "Everyone in the study could see the shades.",
+     "The two groups were compared, not averaged together.",
+     "No teaching took place."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbols-language-6",
+   "unit": "culture",
+   "topic": "symbols-language",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The gain vanished when Russian speakers had to repeat digits to themselves. What does that suggest?",
+   "stimulus": "symbols-language-s2",
+   "options": [
+    "Repeating digits damages color vision",
+    "Russian speakers are poor at doing two things at once",
+    "The two words had changed how their eyes were built",
+    "Words were helping at the moment of choosing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Language seems to work here like a tool in use, not like a pair of glasses that you cannot take off.",
+    "options": [
+     "They could still do the task. The extra speed was what disappeared.",
+     "With the pattern of squares they kept the gain.",
+     "Then keeping words busy would have made no difference.",
+     "Right: when words were busy, the help was gone. A pattern of squares did not have that effect."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbols-language-7",
+   "unit": "culture",
+   "topic": "symbols-language",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which claim does this study support?",
+   "stimulus": "symbols-language-s2",
+   "options": [
+    "Linguistic determinism: people see just what they have a word for",
+    "Neither, since vision and language are unrelated",
+    "Linguistic relativity: language can influence quick judgments",
+    "Neither, since a tenth of a second is too short to be measured"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Influence, yes. Prison, no.",
+    "options": [
+     "English speakers saw the shades and matched them correctly.",
+     "The Russian speakers' gain links the two.",
+     "Right: the effect is real, small and limited to similar shades.",
+     "It was measured, and it was reliable."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbols-language-8",
+   "unit": "culture",
+   "topic": "symbols-language",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does Amara do when the manager walks in?",
+   "stimulus": "symbols-language-s3",
+   "options": [
+    "She corrects a mistake in her grammar",
+    "She code-switches",
+    "She stops telling the truth about the patient",
+    "She breaks a norm of the hospital"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "People who master several ways of speaking choose among them all day.",
+    "options": [
+     "Her break room speech follows rules of its own, and her friends share them. It is not a mistake.",
+     "Right: she changes her way of speaking to suit a new listener.",
+     "The news is the same in both versions.",
+     "She follows the norm for talking to managers."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbols-language-9",
+   "unit": "culture",
+   "topic": "symbols-language",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the friend grin?",
+   "stimulus": "symbols-language-s3",
+   "options": [
+    "The switch shows that they know the same unwritten rule",
+    "The manager has made a joke about the patient",
+    "Amara's English is poor when managers are present",
+    "He has not understood what she said to the manager"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A way of speaking tells people where they are and who counts as \"us\".",
+    "options": [
+     "Right: both know which voice is expected in front of whom.",
+     "The account mentions none.",
+     "It is formal, not poor.",
+     "He understands both the words and the change of voice."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbols-language-10",
+   "unit": "culture",
+   "topic": "symbols-language",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How do the laughing faces work as symbols?",
+   "stimulus": "symbols-language-s3",
+   "options": [
+    "They mean the same to people everywhere on Earth",
+    "They are pictures, so they need no agreement",
+    "They are not symbols, since they are not words",
+    "People who use them agree on what they mean, and tone depends on who sends them"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Emoji are young, and their meanings have already shifted between generations.",
+    "options": [
+     "Even simple signs are read differently by different groups and ages.",
+     "What a laughing face says about a haircut depends on shared understanding.",
+     "Symbols include pictures, gestures and objects.",
+     "Right: from a brother or sister, teasing reads as fondness."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbols-language-11",
+   "unit": "culture",
+   "topic": "symbols-language",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts speak against linguistic determinism? Select all that apply.",
+   "options": [
+    "People often feel that they cannot find the word for what they mean",
+    "New words are made for new ideas and things",
+    "Languages have different numbers of words for colors",
+    "People can learn a second language as adults",
+    "Russian speakers were faster with some shades of blue",
+    "Children learn the language that is spoken around them"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "The strong version fails. The mild version has support.",
+    "options": [
+     "Right: the thought is there before the word.",
+     "Right: someone had the idea first.",
+     "Not right: that is a difference between languages. It does not tell you by itself how people think.",
+     "Right: they grasp meanings that their first language did not name.",
+     "Not right: that is evidence that language has an influence.",
+     "Not right: this is true and says nothing about whether language limits thought."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbols-language-12",
+   "unit": "culture",
+   "topic": "symbols-language",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A visitor nods to say yes, and the shopkeeper takes back the offer. In this place a nod means no. What does the scene show?",
+   "options": [
+    "Gestures are natural and mean the same everywhere",
+    "A gesture gets its meaning from the group that uses it",
+    "The shopkeeper was rude to the visitor",
+    "Head movements are not symbols, but words are"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Bulgaria is the usual example of a country where a nod can mean no.",
+    "options": [
+     "Then the shopkeeper would have understood.",
+     "Right: the same movement stands for opposite things in two places.",
+     "The shopkeeper read the nod correctly, by local rules.",
+     "A nod that means yes or no is a symbol."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbols-language-13",
+   "unit": "culture",
+   "topic": "symbols-language",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a valley, grandparents speak the old language, parents understand it, and children answer in the national one. What is likely to happen?",
+   "options": [
+    "The language will be lost unless children start to use it",
+    "The language will be safe, because the grandparents speak it fluently",
+    "The language will become the national one",
+    "The children will take it up without help when they grow old"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Linguists watch the youngest speakers, not the number of speakers alone.",
+    "options": [
+     "Right: a language lives as long as children learn it.",
+     "They are the last to do so. Age makes that a warning, not a comfort.",
+     "It is losing speakers, not gaining them.",
+     "People seldom learn a language later that they did not speak when young."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbols-language-14",
+   "unit": "culture",
+   "topic": "symbols-language",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why might a family stop using its first language with its children?",
+   "options": [
+    "The first language is too simple for modern life",
+    "Children are unable to learn two languages at once",
+    "Languages wear out after some hundreds of years of use",
+    "Schools and employers reward the other language"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A language declines when speaking it costs people something.",
+    "options": [
+     "Every language can express new ideas and grows words for them.",
+     "They can, and in much of the world they do.",
+     "Languages change. They do not wear out.",
+     "Right: a private choice can follow from public arrangements."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbols-language-15",
+   "unit": "culture",
+   "topic": "symbols-language",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "\"Influences\" and \"sets limits\" are very different verbs."
+   },
+   "specific": {
+    "frame": "The strong claim, ___, says that you cannot think what you have no word for. The mild claim, ___, says that language influences attention and habit. Research supports ___.",
+    "slots": {
+     "a": {
+      "label": "Strong claim",
+      "options": [
+       "linguistic determinism",
+       "linguistic relativity"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the milder claim."
+      }
+     },
+     "b": {
+      "label": "Mild claim",
+      "options": [
+       "linguistic relativity",
+       "linguistic determinism"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the strong claim, that language sets limits."
+      }
+     },
+     "c": {
+      "label": "Evidence",
+      "options": [
+       "the mild claim",
+       "the strong claim",
+       "neither claim"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "People think things for which they have no words.",
+       "2": "Studies of color and other judgments find modest effects."
+      }
+     }
+    },
+    "model": "The strong claim is linguistic determinism. The mild claim is linguistic relativity. Research supports the mild claim."
+   }
+  },
+  {
+   "id": "sgy-symbols-language-16",
+   "unit": "culture",
+   "topic": "symbols-language",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do sociologists say that language makes culture possible?",
+   "options": [
+    "It allows people to make any sound that they like",
+    "It lets people share what is not in front of them",
+    "Animals are unable to send signals to one another",
+    "It is the same in each culture, so people understand each other"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Without it, each generation would have to start over.",
+    "options": [
+     "Making sounds is easy. Sharing meanings is the point.",
+     "Right: rules, plans, the past and the dead can all be talked about.",
+     "Many animals signal. Human language goes further, to the absent and the possible.",
+     "Languages differ greatly, and that is why translation is work."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbols-language-17",
+   "unit": "culture",
+   "topic": "symbols-language",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A union and a company both hang the same old photograph of the factory on their walls. For the company it stands for success, for the union for a lost strike. What does this show?",
+   "options": [
+    "One symbol can carry different meanings for different groups",
+    "One of the two groups has misunderstood the photograph",
+    "The photograph is not a symbol, since people disagree about it",
+    "The photograph is an example of code-switching"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Quarrels over flags, statues and names are often of this kind.",
+    "options": [
+     "Right: each group has its own agreement on what the picture stands for.",
+     "Both know what is in it. They attach different memories to it.",
+     "It is a symbol for both. They disagree on what it stands for.",
+     "That is a change in a way of speaking or acting, not a picture on a wall."
+    ]
+   }
+  }
+ ]
+}
