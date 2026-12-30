@@ -1,0 +1,710 @@
+{
+ "stimuli": {
+  "tangent-velocity-problems-s1": {
+   "kind": "quantitative",
+   "title": "A sled on a slope",
+   "text": "A sled starts from rest. After $t$ seconds it has moved $s(t) = 1.5t^2$ meters. A camera gives its position just after $t = 2$.",
+   "invented": true,
+   "table": {
+    "caption": "Position of the sled (invented data for practice)",
+    "cols": [
+     "$t$ (s)",
+     "$s$ (m)"
+    ],
+    "rows": [
+     [
+      "2",
+      "6"
+     ],
+     [
+      "2.1",
+      "6.615"
+     ],
+     [
+      "2.01",
+      "6.06015"
+     ],
+     [
+      "2.001",
+      "6.0060015"
+     ]
+    ]
+   }
+  },
+  "tangent-velocity-problems-s2": {
+   "kind": "visual",
+   "title": "Secants of a curve",
+   "text": "The point $P$ is $(2, 2)$ on the curve $y = \\frac{4}{x}$. A second point of the curve, at $x$, slides toward $P$.",
+   "invented": true,
+   "figure": "tangent-velocity-problems-secants"
+  },
+  "tangent-velocity-problems-s3": {
+   "kind": "quantitative",
+   "title": "A tram leaves a stop",
+   "text": "A passenger notes how far a tram has gone since it left the stop.",
+   "invented": true,
+   "table": {
+    "caption": "Distance of the tram (invented data for practice)",
+    "cols": [
+     "$t$ (s)",
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "rows": [
+     [
+      "Distance (m)",
+      "0",
+      "0.7",
+      "2.6",
+      "5.6",
+      "9.4",
+      "13.8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-tangent-velocity-problems-1",
+   "unit": "limits",
+   "topic": "tangent-velocity-problems",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a secant line of a curve?",
+   "options": [
+    "A line that touches the curve and has its direction there",
+    "A line that crosses the curve at a right angle",
+    "A line through two points of the curve",
+    "A line that does not meet the curve"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two points fix a line, so a secant slope can be computed right away.",
+    "options": [
+     "That describes a tangent line.",
+     "A right angle has nothing to do with it.",
+     "Right: its slope is the average rate of change between the two points.",
+     "A secant meets the curve in at least two points."
+    ]
+   }
+  },
+  {
+   "id": "ccl-tangent-velocity-problems-2",
+   "unit": "limits",
+   "topic": "tangent-velocity-problems",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the average velocity from $t = 2$ to $t = 2.1$, in m/s?",
+   "stimulus": "tangent-velocity-problems-s1",
+   "why": {
+    "correct": "$\\frac{6.615 - 6}{2.1 - 2} = \\frac{0.615}{0.1} = 6.15$ m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        6.615,
+        6
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        2.1,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6.615,
+        2.1
+       ]
+      },
+      "why": "That is the average from the start, $t = 0$. Use the change in position over the change in time."
+     },
+     {
+      "value": 0.615,
+      "why": "That is the distance. Divide it by 0.1 s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-tangent-velocity-problems-3",
+   "unit": "limits",
+   "topic": "tangent-velocity-problems",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find the average velocity from $t = 2$ to $t = 2 + h$, simplified, for $h \\ne 0$.",
+   "stimulus": "tangent-velocity-problems-s1",
+   "why": {
+    "correct": "$\\frac{1.5(2 + h)^2 - 6}{h} = \\frac{6 + 6h + 1.5h^2 - 6}{h} = 6 + 1.5h$."
+   },
+   "expr": {
+    "answer": "6 + 1.5h",
+    "vars": [
+     "h"
+    ],
+    "domain": [
+     0.05,
+     2
+    ],
+    "forbid": [
+     "(",
+     "/h"
+    ],
+    "mistakes": [
+     {
+      "expr": "6h + 1.5h^2",
+      "why": "That is the distance. Divide by the time $h$."
+     },
+     {
+      "expr": "1.5h",
+      "why": "You wrote $(2+h)^2$ as $4 + h^2$. The middle term is $4h$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-tangent-velocity-problems-4",
+   "unit": "limits",
+   "topic": "tangent-velocity-problems",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the instantaneous velocity at $t = 2$, in m/s?",
+   "stimulus": "tangent-velocity-problems-s1",
+   "why": {
+    "correct": "The averages 6.15, 6.015 and 6.0015 settle on 6. The formula $6 + 1.5h$ says the same: as $h$ shrinks to 0, it comes as close to 6 as you like."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.5,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "askUnit": false,
+    "tol": 0.0008,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is $\\frac{s(2)}{2}$, the average over the first 2 seconds."
+     },
+     {
+      "value": 6.15,
+      "why": "That is still an average, over a tenth of a second."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-tangent-velocity-problems-5",
+   "unit": "limits",
+   "topic": "tangent-velocity-problems",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why not just put $h = 0$ into $\\frac{s(2 + h) - s(2)}{h}$ ?",
+   "stimulus": "tangent-velocity-problems-s1",
+   "options": [
+    "The answer would come out negative",
+    "It gives $\\frac{0}{0}$, which has no value",
+    "It gives the average over the whole trip",
+    "It would be right, but less exact"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One moment has no length, so \"distance over time\" fails there. That is the problem this chapter solves.",
+    "options": [
+     "No sign is involved. The trouble is the fraction itself.",
+     "Right: no time passes and no distance is covered. You have to simplify first and see what the averages come close to.",
+     "The whole trip would need $t = 0$ as the starting time.",
+     "There is no number there at all."
+    ]
+   }
+  },
+  {
+   "id": "ccl-tangent-velocity-problems-6",
+   "unit": "limits",
+   "topic": "tangent-velocity-problems",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the slope of the secant through $P$ and the point at $x = 4$ ?",
+   "stimulus": "tangent-velocity-problems-s2",
+   "why": {
+    "correct": "The second point is $(4, 1)$. $\\frac{1 - 2}{4 - 2} = -\\frac{1}{2}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        2
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        4,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": -2,
+      "why": "That is run over rise. Put the change in $y$ on top."
+     },
+     {
+      "value": 0.5,
+      "why": "The line goes down from left to right, so its slope is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-tangent-velocity-problems-7",
+   "unit": "limits",
+   "topic": "tangent-velocity-problems",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find the slope of the secant through $P$ and $\\left(x, \\frac{4}{x}\\right)$, simplified, for $x \\ne 2$.",
+   "stimulus": "tangent-velocity-problems-s2",
+   "why": {
+    "correct": "$\\frac{\\frac{4}{x} - 2}{x - 2} = \\frac{4 - 2x}{x(x - 2)} = \\frac{-2(x - 2)}{x(x - 2)} = -\\frac{2}{x}$."
+   },
+   "expr": {
+    "answer": "-2/x",
+    "domain": [
+     2.2,
+     6
+    ],
+    "forbid": [
+     "("
+    ],
+    "mistakes": [
+     {
+      "expr": "2/x",
+      "why": "$4 - 2x = -2(x - 2)$. Keep the minus sign."
+     },
+     {
+      "expr": "-2",
+      "why": "A factor $x$ stays in the bottom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-tangent-velocity-problems-8",
+   "unit": "limits",
+   "topic": "tangent-velocity-problems",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "As $x$ slides to 2, the secant slope $-\\frac{2}{x}$ settles on −1. Write the equation of the tangent line at $P$.",
+   "stimulus": "tangent-velocity-problems-s2",
+   "why": {
+    "correct": "The tangent line passes through $(2, 2)$ with slope −1: $y = 2 - (x - 2) = 4 - x$."
+   },
+   "expr": {
+    "answer": "4 - x",
+    "lhs": "y =",
+    "mistakes": [
+     {
+      "expr": "-x+2",
+      "why": "Use the point: at $x = 2$ the line has to give 2."
+     },
+     {
+      "expr": "x",
+      "why": "The slope is −1, not 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-tangent-velocity-problems-9",
+   "unit": "limits",
+   "topic": "tangent-velocity-problems",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The second point comes from the left, at $x = 1.9$. How does its secant compare with the tangent line at $P$ ?",
+   "stimulus": "tangent-velocity-problems-s2",
+   "options": [
+    "It has the same slope",
+    "It is less steep",
+    "It slopes upward",
+    "It is slightly steeper"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "From one side the secants are a little too steep, from the other a little too flat. The tangent slope lies between them.",
+    "options": [
+     "$-\\frac{2}{1.9} \\approx -1.05$, which is close to −1 but not equal.",
+     "That is the case from the right: at $x = 2.1$ the slope is about −0.95.",
+     "The curve falls everywhere here, so each secant slopes down.",
+     "Right: its slope is about −1.05."
+    ]
+   }
+  },
+  {
+   "id": "ccl-tangent-velocity-problems-10",
+   "unit": "limits",
+   "topic": "tangent-velocity-problems",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the average velocity over the 5 seconds, in m/s?",
+   "stimulus": "tangent-velocity-problems-s3",
+   "why": {
+    "correct": "$\\frac{13.8 - 0}{5 - 0} = 2.76$ m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      13.8,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        13.8,
+        6
+       ]
+      },
+      "why": "There are six readings but only 5 seconds between the first and the last."
+     },
+     {
+      "value": 5.35,
+      "why": "That averages the readings themselves. Use the change in distance over the change in time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-tangent-velocity-problems-11",
+   "unit": "limits",
+   "topic": "tangent-velocity-problems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Give the best estimate of the velocity at $t = 3$ that uses the readings on both sides.",
+   "stimulus": "tangent-velocity-problems-s3",
+   "why": {
+    "correct": "From $t = 2$ to $t = 4$: $\\frac{9.4 - 2.6}{4 - 2} = 3.4$ m/s. It is also the average of the two neighbors, 3.0 and 3.8."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        9.4,
+        2.6
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5.6,
+        3
+       ]
+      },
+      "why": "That is the average since the start. The tram was slower then."
+     },
+     {
+      "value": 6.8,
+      "why": "Divide by the 2 seconds between the readings."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-tangent-velocity-problems-12",
+   "unit": "limits",
+   "topic": "tangent-velocity-problems",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the average over the 5 seconds a poor estimate for $t = 3$ ?",
+   "stimulus": "tangent-velocity-problems-s3",
+   "options": [
+    "The tram speeds up, so slow early seconds pull it down",
+    "The tram moves at a steady velocity",
+    "The average uses the wrong unit",
+    "The tram stops before 5 seconds are over"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The shorter the interval around a moment, the better the average fits that moment.",
+    "options": [
+     "Right: near $t = 3$ it covers 3 to 4 m a second, more than 2.76.",
+     "The distances grow from 0.7 m to 4.4 m a second, so it does not.",
+     "Both are in meters per second.",
+     "It covers the most distance in the last second."
+    ]
+   }
+  },
+  {
+   "id": "ccl-tangent-velocity-problems-13",
+   "unit": "limits",
+   "topic": "tangent-velocity-problems",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the slope of the secant of $y = x^2$ through the points at $x = a$ and $x = a + h$, simplified.",
+   "why": {
+    "correct": "$\\frac{(a + h)^2 - a^2}{h} = \\frac{2ah + h^2}{h} = 2a + h$. As $h$ shrinks, the slope settles on $2a$."
+   },
+   "expr": {
+    "answer": "2a + h",
+    "vars": [
+     "a",
+     "h"
+    ],
+    "domain": [
+     0.1,
+     3
+    ],
+    "forbid": [
+     "("
+    ],
+    "mistakes": [
+     {
+      "expr": "h",
+      "why": "You wrote $(a+h)^2$ as $a^2 + h^2$. The middle term is $2ah$."
+     },
+     {
+      "expr": "2a",
+      "why": "That is what the slope settles on. For a secant the $h$ is still there."
+     },
+     {
+      "expr": "2ah+h^2",
+      "why": "That is the change in height. Divide by $h$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-tangent-velocity-problems-14",
+   "unit": "limits",
+   "topic": "tangent-velocity-problems",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A swimmer swims one lap of a 50 m pool, there and back, in 80 s. What is the average velocity for the lap, in m/s?",
+   "why": {
+    "correct": "The swimmer ends where the lap began, so the change in position is 0 and the average velocity is 0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        50,
+        50
+       ]
+      },
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "askUnit": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 1.25,
+      "why": "That is the average speed, 100 m in 80 s. Velocity uses the change in position."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-tangent-velocity-problems-15",
+   "unit": "limits",
+   "topic": "tangent-velocity-problems",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about a tangent line is right? Select all that apply.",
+   "options": [
+    "It meets the curve at just one point",
+    "It may not cross the curve where it touches it",
+    "Its slope is what the secant slopes settle on",
+    "You need two points of the curve to draw it"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "\"Touches once\" works for a circle. For other curves, think of the direction of the curve at the point.",
+    "options": [
+     "Not right: the tangent line of $y = x^3$ at $x = 1$ meets the curve again at $x = -2$.",
+     "Not right: at $(0, 0)$ the tangent line of $y = x^3$ is the $x$-axis, and the curve crosses it there.",
+     "Right: that is how you find it, as the second point slides toward the first.",
+     "Not right: two points give a secant. A tangent needs one point and a slope."
+    ]
+   }
+  },
+  {
+   "id": "ccl-tangent-velocity-problems-16",
+   "unit": "limits",
+   "topic": "tangent-velocity-problems",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "For $y = e^x$, find the slope of the secant from $x = 0$ to $x = 0.01$. Give three decimals.",
+   "why": {
+    "correct": "$\\frac{e^{0.01} - 1}{0.01} = \\frac{0.01005}{0.01} = 1.005$. The tangent line at $(0, 1)$ has slope 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "exp",
+         "args": [
+          0.01
+         ]
+        },
+        1
+       ]
+      },
+      0.01
+     ]
+    },
+    "prob": false,
+    "tol": 0.0011,
+    "mistakes": [
+     {
+      "value": 0.01005,
+      "why": "That is the change in height. Divide it by 0.01."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "exp",
+         "args": [
+          0.01
+         ]
+        },
+        0.01
+       ]
+      },
+      "why": "Subtract $e^0 = 1$ before you divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-tangent-velocity-problems-17",
+   "unit": "limits",
+   "topic": "tangent-velocity-problems",
+   "type": "expr",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Printing $x$ posters costs $C(x) = 200 + 8x - 0.01x^2$ dollars. Find the average rate of change of the cost from 100 posters to $100 + h$ posters, simplified.",
+   "why": {
+    "correct": "$C(100 + h) - C(100) = 8h - 0.01(200h + h^2) = 6h - 0.01h^2$. Divide by $h$: $6 - 0.01h$ dollars per poster."
+   },
+   "expr": {
+    "answer": "6 - 0.01h",
+    "vars": [
+     "h"
+    ],
+    "domain": [
+     1,
+     100
+    ],
+    "forbid": [
+     "("
+    ],
+    "mistakes": [
+     {
+      "expr": "8 - 0.01h",
+      "why": "$(100 + h)^2$ has the middle term $200h$, and $0.01 \\cdot 200h = 2h$."
+     },
+     {
+      "expr": "6h - 0.01h^2",
+      "why": "That is the change in cost. Divide by the $h$ extra posters."
+     }
+    ]
+   }
+  }
+ ]
+}

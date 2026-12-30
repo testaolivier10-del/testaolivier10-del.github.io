@@ -1,0 +1,53 @@
+<p>Two questions gave birth to calculus. How fast is something moving <i>at one moment</i>? And how steep is a curve <i>at one point</i>? They sound different, but they are the same question. This page shows where the difficulty lies and how to get around it.</p>
+
+<h2>Average velocity is easy</h2>
+<p>A sled slides down a slope. After $t$ seconds it has moved $s(t) = 1.5t^2$ meters. At $t = 2$ it is at 6 m, and at $t = 3$ it is at 13.5 m. In that second it moved 7.5 m, so its <b>average velocity</b> was 7.5 m/s:</p>
+<p>$$\text{average velocity} = \frac{\text{change in position}}{\text{change in time}} = \frac{s(b) - s(a)}{b - a}$$</p>
+<p>The same fraction makes sense for any function, moving or not. Then it is called the <b>average rate of change</b>. Its unit is the output unit per input unit.</p>
+<figure id="fig-average" data-fig="tangent-velocity-problems-average"><figcaption>Rise over run between two points of the position graph is an average velocity.</figcaption></figure>
+<p>A line through two points of a curve is a <b>secant line</b>. So an average velocity is the slope of a secant line of the position graph.</p>
+
+<h2>One moment is hard</h2>
+<p>What does the sled's speedometer show at exactly $t = 2$? The fraction needs two moments. If you use the same moment twice, you get $\frac{0}{0}$, and that is not a number.</p>
+<p>So do not use the same moment. Use a second one very close by, and watch.</p>
+<table class="compare">
+<thead><tr><th>From $t = 2$ to</th><th>Distance (m)</th><th>Time (s)</th><th>Average velocity (m/s)</th></tr></thead>
+<tbody>
+<tr><th>3</th><td>7.5</td><td>1</td><td>7.5</td></tr>
+<tr><th>2.1</th><td>0.615</td><td>0.1</td><td>6.15</td></tr>
+<tr><th>2.01</th><td>0.06015</td><td>0.01</td><td>6.015</td></tr>
+<tr><th>2.001</th><td>0.0060015</td><td>0.001</td><td>6.0015</td></tr>
+</tbody>
+</table>
+<p>The averages settle on 6. We <i>call</i> that number the <b>instantaneous velocity</b> at $t = 2$: 6 m/s.</p>
+<div class="worked">
+<p><b>Worked problem: all short intervals at once.</b> Show that the averages for the sled really settle on 6, and not on 6.0003.</p>
+<p><b>1. Use a letter for the length:</b> look at the interval from 2 to $2 + h$, with $h \ne 0$.</p>
+<p><b>2. Position at the end:</b> $1.5(2 + h)^2 = 1.5(4 + 4h + h^2) = 6 + 6h + 1.5h^2$.</p>
+<p><b>3. Average velocity:</b> $\frac{6 + 6h + 1.5h^2 - 6}{h} = \frac{6h + 1.5h^2}{h} = 6 + 1.5h$.</p>
+<p><b>4. Shrink $h$:</b> $1.5h$ becomes as small as you like, so the averages come as close to 6 as you like. A negative $h$, an interval that ends at $t = 2$, gives the same number.</p>
+</div>
+<p>Step 3 is the trick of the whole chapter. While $h$ is not 0 you may cancel it, and after canceling nothing is divided by 0 any more.</p>
+
+<h2>The same thing with a curve</h2>
+<p>Take a point $P$ on a curve and a second point $Q$. Draw the secant line through both. Now slide $Q$ along the curve toward $P$. The secant turns, and it settles into one position. The line in that position is the <b>tangent line</b> at $P$.</p>
+<figure id="fig-secants" data-fig="tangent-velocity-problems-secants"><figcaption>Two secants (dashed) and the tangent line (orange) at $P$ on $y = \frac{4}{x}$.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a tangent line.</b> Find the tangent line of $y = x^2 - 3x$ at $x = 4$.</p>
+<p><b>1. The point:</b> $16 - 12 = 4$, so $P = (4, 4)$.</p>
+<p><b>2. Secant slope to the point at $x$:</b> $\frac{x^2 - 3x - 4}{x - 4} = \frac{(x - 4)(x + 1)}{x - 4} = x + 1$ for $x \ne 4$.</p>
+<p><b>3. Slide $x$ to 4:</b> the slopes settle on 5.</p>
+<p><b>4. The line:</b> $y = 4 + 5(x - 4)$, or $y = 5x - 16$.</p>
+</div>
+<p>You may have learned that a tangent touches a curve once. That is true for a circle. For other curves the tangent line can meet the curve again somewhere else, and it can even cross it at the point itself. What matters is the direction of the curve at $P$.</p>
+
+<h2>When you have only data</h2>
+<p>With a table there is no $h$ to shrink. Take the closest readings on both sides of the moment. For a tram at 2.6 m after 2 s and 9.4 m after 4 s, a good estimate at $t = 3$ is $\frac{9.4 - 2.6}{2} = 3.4$ m/s.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing the position by the time.</b> $\frac{s(2)}{2}$ is the average since $t = 0$, not the velocity at 2.</li>
+<li><b>Mixing up velocity and speed.</b> Velocity has a sign. A round trip has average velocity 0.</li>
+<li><b>Setting $h = 0$ too early.</b> Simplify first.</li>
+<li><b>Losing a minus sign</b> when a fraction sits inside a fraction. Multiply top and bottom by the small denominator.</li>
+</ul>

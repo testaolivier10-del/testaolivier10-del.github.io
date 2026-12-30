@@ -1,0 +1,71 @@
+{
+ "topic": "tangent-velocity-problems",
+ "hook": "A sled passes a camera. The camera takes a photo that lasts no time at all. In that photo the sled covers no distance. So how can it have a speed? This old puzzle is where calculus starts.",
+ "prereq": [
+  {
+   "q": "A line passes through $(2, 6)$ and $(4, 14)$. What is its slope?",
+   "options": [
+    "4",
+    "8",
+    "2"
+   ],
+   "correct": 0,
+   "why": "$\\frac{14 - 6}{4 - 2} = 4$.",
+   "review": "function-families"
+  },
+  {
+   "q": "$f(x) = x^2$. What is $f(3 + h)$ ?",
+   "options": [
+    "$9 + 6h + h^2$",
+    "$9 + h^2$",
+    "$9 + h$"
+   ],
+   "correct": 0,
+   "why": "$(3 + h)^2$ has the middle term $6h$.",
+   "review": "function-basics"
+  }
+ ],
+ "figure": {
+  "figure": "tangent-velocity-problems-secants",
+  "caption": "The closer the second point is to P, the closer the secant is to the tangent line."
+ },
+ "chain": [
+  {
+   "cause": "You take two moments, or two points of a curve",
+   "effect": "change in output over change in input gives an average"
+  },
+  {
+   "cause": "You bring the second one closer",
+   "effect": "the averages change less and less"
+  },
+  {
+   "cause": "The averages settle on one number",
+   "effect": "that number is the velocity at the moment, or the slope of the tangent line"
+  },
+  {
+   "cause": "You put the two together right away",
+   "effect": "you get $\\frac{0}{0}$, so you have to simplify first"
+  }
+ ],
+ "ideas": [
+  "Average velocity: $\\frac{s(b) - s(a)}{b - a}$. On a graph, it is the slope of the secant line.",
+  "Velocity at a moment and slope of the tangent line are one problem in two settings.",
+  "From a table, use the nearest readings on both sides.",
+  "With a formula: write the average over an interval of length $h$, simplify, and see what is left as $h$ shrinks."
+ ],
+ "misconception": {
+  "wrong": "The velocity at $t = 2$ is $\\frac{s(2)}{2}$.",
+  "right": "$\\frac{s(2)}{2}$ is the average since the start. The velocity at $t = 2$ is what the averages over shorter and shorter intervals at $t = 2$ settle on."
+ },
+ "check": [
+  "ccl-tangent-velocity-problems-6",
+  "ccl-tangent-velocity-problems-7",
+  "ccl-tangent-velocity-problems-8",
+  "ccl-tangent-velocity-problems-9",
+  "ccl-tangent-velocity-problems-10",
+  "ccl-tangent-velocity-problems-11",
+  "ccl-tangent-velocity-problems-12",
+  "ccl-tangent-velocity-problems-14"
+ ],
+ "summary": "An average velocity is a change in position over a change in time, and on a graph it is the slope of a secant line. The velocity at one moment is the number these averages settle on when the interval shrinks, and on the graph it is the slope of the tangent line. You cannot just set the interval to zero, because that gives 0/0. You simplify first."
+}
