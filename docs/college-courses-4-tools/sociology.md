@@ -5,7 +5,7 @@
 |---|---|
 | `job-chairs-lab` | Built 2026-12-30, reviewed 2026-12-30: PASS (three small fixes) (`docs/tools-v2-job-chairs-lab-brief.md`) |
 | `crime-count-lab` | Built 2026-12-30, reviewed 2026-12-30: PASS (one small fix) (`docs/tools-v2-crime-count-lab-brief.md`) |
-| `third-variable-lab` | Waits for Introductory Psychology's version |
+| `third-variable-lab` | Built 2026-12-30, waiting for the independent review (`docs/tools-v2-sgy-third-variable-lab-brief.md`) |
 
 **For the next builder.** `sgy-tools.js`, `sgy-tool-math.js` and the validator frame work as forked; nothing in them needed a change. Fixed: `scripts/preview-sociology.sh` (its default
 chapter was one of Genetics, and it stopped because an unpublished course has no path file). Added: `"cast": true` on a tool in `sociology/data/pages.json` loads `assets/course/people/cast.js`, so a tool can
