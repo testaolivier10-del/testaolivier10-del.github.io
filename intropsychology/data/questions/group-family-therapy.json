@@ -1,0 +1,607 @@
+{
+ "stimuli": {
+  "group-family-therapy-s1": {
+   "kind": "quantitative",
+   "title": "The dinner fight",
+   "text": "The Moreau family comes to a therapist because of Theo, 19, who lives at home and shouts. The therapist writes down one evening.",
+   "invented": true,
+   "table": {
+    "caption": "One evening, step by step (invented data for practice)",
+    "cols": [
+     "Step",
+     "What happens"
+    ],
+    "rows": [
+     [
+      "1",
+      "The parents begin to argue about money"
+     ],
+     [
+      "2",
+      "Theo throws his plate into the sink and shouts"
+     ],
+     [
+      "3",
+      "The parents stop arguing and turn to Theo together"
+     ],
+     [
+      "4",
+      "Theo goes to his room. The evening is quiet"
+     ],
+     [
+      "5",
+      "Next evening the parents argue about money"
+     ]
+    ]
+   }
+  },
+  "group-family-therapy-s2": {
+   "kind": "text",
+   "title": "First meeting of a grief group",
+   "text": "",
+   "source": "Invented passage for practice",
+   "passage": "<p>Eight adults sit in a circle. Each has lost someone in the past year. Agata says, \"I still set two cups on the table.\" There is a silence. Then Bilal says, \"I iron his shirts.\" A few laugh, and a few cry. \"I thought I was going mad,\" says Agata. At the end Chloe, who has said nothing, shows Bilal how she wrote to her bank after the death. The therapist has spoken perhaps five sentences.</p>"
+  },
+  "group-family-therapy-s3": {
+   "kind": "quantitative",
+   "title": "Eight weeks, two formats",
+   "text": "A clinic assigns 72 adults with social anxiety by chance to CBT alone with a therapist or in groups of six. Each format costs the clinic therapist hours.",
+   "invented": true,
+   "table": {
+    "caption": "CBT for social anxiety (invented data for practice)",
+    "cols": [
+     "",
+     "Alone",
+     "Group"
+    ],
+    "rows": [
+     [
+      "People",
+      "36",
+      "36"
+     ],
+     [
+      "Improved clearly",
+      "20",
+      "18"
+     ],
+     [
+      "Therapist hours in total",
+      "432",
+      "144"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-group-family-therapy-1",
+   "unit": "treatment",
+   "topic": "group-family-therapy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does Theo’s shouting do in this family?",
+   "stimulus": "group-family-therapy-s1",
+   "options": [
+    "It shows that Theo hates both parents",
+    "It ends the parents’ fight",
+    "It starts the parents’ fight",
+    "It keeps Theo from doing homework"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A family therapist asks what a symptom does for the whole family.",
+    "options": [
+     "A feeling cannot be read off from this.",
+     "Right: nobody planned it, but it works each time.",
+     "The fight comes first.",
+     "Homework is not mentioned."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-family-therapy-2",
+   "unit": "treatment",
+   "topic": "group-family-therapy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who has the problem, in the view of family systems?",
+   "stimulus": "group-family-therapy-s1",
+   "options": [
+    "The pattern between them",
+    "Theo",
+    "The father, since he earns the money",
+    "The parents alone, since they argue"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This spreads the work over all shoulders and takes the label off one person.",
+    "options": [
+     "Right: change one link, and the others have to move as well.",
+     "This was the family’s view when they came.",
+     "Nothing shows that he is to blame.",
+     "They argue, he shouts, they stop. All three keep it going."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-family-therapy-3",
+   "unit": "treatment",
+   "topic": "group-family-therapy",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which first step fits this view best?",
+   "stimulus": "group-family-therapy-s1",
+   "options": [
+    "The family stops having dinner together",
+    "Theo moves out tonight",
+    "Money talks at a fixed time without Theo",
+    "Theo gets a punishment for each plate that he throws"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Small changes in a circle can have large effects.",
+    "options": [
+     "They would lose a good thing along with the bad.",
+     "He may want to one day. As a first step it just removes a player.",
+     "Right: if the fight has its own place, nobody has to stop it with a plate.",
+     "It leaves the rest of the circle as it is."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-family-therapy-4",
+   "unit": "treatment",
+   "topic": "group-family-therapy",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What helped whom?",
+   "stimulus": "group-family-therapy-s2",
+   "why": {
+    "correct": "A person alone with a therapist can hardly experience the last one. In a group everybody can also be a helper."
+   },
+   "specific": {
+    "frame": "Agata found {a}. Bilal got {b}. Chloe gained {c}.",
+    "slots": {
+     "a": {
+      "label": "Agata",
+      "options": [
+       "that others do the same",
+       "a cure for grief",
+       "a new diagnosis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Grief is no illness, and nobody claimed to cure it.",
+       "2": "She found that she needs none."
+      }
+     },
+     "b": {
+      "label": "Bilal",
+      "options": [
+       "practical information",
+       "a medicine",
+       "a scolding"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No medicine is mentioned.",
+       "2": "Nobody blamed him."
+      }
+     },
+     "c": {
+      "label": "Chloe",
+      "options": [
+       "the feeling of being useful",
+       "a leading role in the group",
+       "distance from the others"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She helped with one letter.",
+       "2": "She moved closer to them."
+      }
+     }
+    },
+    "model": "Agata found that others do the same. Bilal got practical information. Chloe gained the feeling of being useful."
+   }
+  },
+  {
+   "id": "ips-group-family-therapy-5",
+   "unit": "treatment",
+   "topic": "group-family-therapy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the name for Agata’s \"I thought I was going mad\"?",
+   "stimulus": "group-family-therapy-s2",
+   "options": [
+    "Universality",
+    "Desensitization",
+    "Resistance",
+    "Transference"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many people say afterward that this was the most helpful moment of all.",
+    "options": [
+     "Right: the relief that one is not the only one.",
+     "No fear is being unlearned here.",
+     "She speaks openly.",
+     "She does not carry feelings over from an old relationship."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-family-therapy-6",
+   "unit": "treatment",
+   "topic": "group-family-therapy",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The therapist said little. What was the work?",
+   "stimulus": "group-family-therapy-s2",
+   "options": [
+    "Finding out who grieves most",
+    "Making it safe for the others to speak",
+    "There was no work, so a therapist is not needed",
+    "Explaining the stages of grief"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In groups that teach skills, such as those for social anxiety, the therapist talks more.",
+    "options": [
+     "Grief is not a contest.",
+     "Right: rules, respect, holding a silence, and stepping in when someone is hurt.",
+     "Groups can also go wrong. One harsh voice can silence the rest.",
+     "Research does not support fixed stages."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-family-therapy-7",
+   "unit": "treatment",
+   "topic": "group-family-therapy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many therapist hours did the group format need per person who improved?",
+   "stimulus": "group-family-therapy-s3",
+   "why": {
+    "correct": "$144/18 = 8$ hours. For the other format it is $432/20 = 21.6$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      144,
+      18
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        144,
+        36
+       ]
+      },
+      "why": "This is hours per person treated. Divide by those who improved."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        432,
+        20
+       ]
+      },
+      "why": "This is the other format."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-group-family-therapy-8",
+   "unit": "treatment",
+   "topic": "group-family-therapy",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is a fair summary for the clinic?",
+   "stimulus": "group-family-therapy-s3",
+   "options": [
+    "Groups work better than single sessions",
+    "Single sessions are a waste",
+    "Similar results in fewer hours",
+    "Groups save hours but help hardly anyone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With 36 people in each format the study is too small to show a small difference. It could go either way.",
+    "options": [
+     "Slightly fewer people improved in the groups.",
+     "They helped 20 of 36 people.",
+     "Right: 20 against 18 of 36 is a small gap, and the group needed 144 hours in place of 432.",
+     "Half of the people improved."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-family-therapy-9",
+   "unit": "treatment",
+   "topic": "group-family-therapy",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why might a group be especially useful for social anxiety, in spite of the fear?",
+   "stimulus": "group-family-therapy-s3",
+   "options": [
+    "People with social anxiety like groups",
+    "Groups are better for each disorder",
+    "In a group nobody has to speak",
+    "The feared thing is right there"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Some begin alone and join a group later.",
+    "options": [
+     "They fear them. This is the point.",
+     "For some people a group is too much at first.",
+     "Then little would be learned.",
+     "Right: speaking in front of others is exposure and feedback at once."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-family-therapy-10",
+   "unit": "treatment",
+   "topic": "group-family-therapy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a family therapist mean by a system?",
+   "options": [
+    "Each member’s behavior affects the others and is affected by them",
+    "A list of rules that hangs on the kitchen wall",
+    "The brain circuits that relatives share",
+    "The order in which the children were born, from the oldest down to the youngest"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So the question \"Who started it?\" gives way to \"How does it go on?\"",
+    "options": [
+     "Right: like a mobile over a crib.",
+     "Rules are part of a family. The word means more.",
+     "Genes are shared. This is not what is meant here.",
+     "Birth order says surprisingly little about personality."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-family-therapy-11",
+   "unit": "treatment",
+   "topic": "group-family-therapy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented trial, 12 of 48 people with schizophrenia relapsed within a year when their families took part in a course. Without the course it was 24 of 48. By how many percentage points was the share lower?",
+   "why": {
+    "correct": "$50\\% - 25\\% = 25$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        24,
+        48
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        12,
+        48
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        24,
+        12
+       ]
+      },
+      "why": "This is the difference in people. Turn both into percents of 48."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-group-family-therapy-12",
+   "unit": "treatment",
+   "topic": "group-family-therapy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A website of a mutual help group says, \"95 percent of our members are sober.\" What should you ask first?",
+   "options": [
+    "If sobriety is a good goal",
+    "How old the founder was",
+    "If the members like the coffee",
+    "How many people came once and left"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You met the same trap with the clinic that counted those who finished its program.",
+    "options": [
+     "For many people it is. The question here is about the number.",
+     "This says nothing about results.",
+     "It may keep them coming, but it does not test the claim.",
+     "Right: members are those who stayed. The others are not in the count."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-family-therapy-13",
+   "unit": "treatment",
+   "topic": "group-family-therapy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the difference between group therapy and a mutual help group?",
+   "options": [
+    "The first is free, the second is costly",
+    "The first is for adults, the second for teenagers",
+    "The first works, the second does not",
+    "A professional leads just the first"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The two can go together.",
+    "options": [
+     "It is usually the other way around.",
+     "Both exist for all ages.",
+     "Mutual help has evidence too. A 2020 review found that programs leading into Alcoholics Anonymous did at least as well as other treatments in helping people stay sober.",
+     "Right: Alcoholics Anonymous is the best known example of the second."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-family-therapy-14",
+   "unit": "treatment",
+   "topic": "group-family-therapy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Irma says, \"We never talk!\" Jan leaves the room. She follows him and speaks louder. He locks the door. What is this?",
+   "options": [
+    "Universality",
+    "Stimulus generalization",
+    "Expressed emotion toward an ill person",
+    "A demand-withdraw pattern"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each sees just the other’s part: \"I press because he runs\", \"I run because she presses.\"",
+    "options": [
+     "This is a relief that groups can bring.",
+     "This is about signals that resemble each other.",
+     "Neither of them is described as ill.",
+     "Right: her pressing makes him pull back, and his pulling back makes her press."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-family-therapy-15",
+   "unit": "treatment",
+   "topic": "group-family-therapy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would a couple therapist try with Irma and Jan, and why not simply ask who started it?",
+   "options": [
+    "Advise them to part, since such fights do not end",
+    "Show them the circle they share",
+    "Treat Jan alone, since he locks the door",
+    "Find the guilty one, so that he or she can apologize"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One exception is important: where there is violence or fear, safety comes first, and talking therapy as a couple is not the way to begin.",
+    "options": [
+     "That decision is theirs. Many couples get out of the pattern.",
+     "Right: in a circle there is no beginning. She may ask more softly, and he may say, \"Give me ten minutes, then I will come back.\"",
+     "This leaves her half untouched.",
+     "Then one of them wins and the couple loses."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-family-therapy-16",
+   "unit": "treatment",
+   "topic": "group-family-therapy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Families of people with schizophrenia sometimes criticize a great deal, out of fear. What have studies found?",
+   "options": [
+    "High expressed emotion raises relapse",
+    "Families should stay away from the ill person",
+    "Families have no influence on relapse",
+    "Criticism causes schizophrenia"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is no reason for blame. Living with a severe illness wears a family out, and it needs help as well.",
+    "options": [
+     "Right: this has been found in many countries. Families can learn about the illness and other ways to talk, and relapses fall.",
+     "Support from a calm family is one of the best things there is.",
+     "They have one, and this is good news.",
+     "It does not cause it. It can add stress to an illness that is there."
+    ]
+   }
+  },
+  {
+   "id": "ips-group-family-therapy-17",
+   "unit": "treatment",
+   "topic": "group-family-therapy",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For whom is an open therapy group probably <i>not</i> the right first step? Select all that apply.",
+   "options": [
+    "A widow who feels that nobody understands her",
+    "A man in the middle of a severe manic episode",
+    "A student with mild social anxiety who is willing to try",
+    "A woman who is in danger and has to be safe tonight"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "A good group leader talks with each person alone before the first meeting.",
+    "options": [
+     "This is just what a group can offer.",
+     "Right: he needs rest and medical care first, and the group would be overrun.",
+     "For him or her a group may be a very good choice.",
+     "Right: safety first, then the rest."
+    ]
+   }
+  }
+ ]
+}
