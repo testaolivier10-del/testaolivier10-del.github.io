@@ -1,0 +1,644 @@
+{
+ "stimuli": {
+  "lifespan-perspective-s1": {
+   "kind": "quantitative",
+   "title": "Three measures across adulthood",
+   "text": "Four groups of adults took the same three measures. Speed and word knowledge are scored so that an average 25-year-old gets about 50.",
+   "invented": true,
+   "table": {
+    "caption": "Mean scores by age group (invented data for practice)",
+    "cols": [
+     "Age group",
+     "Speed of matching symbols",
+     "Word knowledge",
+     "Calm days in the past week"
+    ],
+    "rows": [
+     [
+      "25",
+      "52",
+      "46",
+      "4.0"
+     ],
+     [
+      "45",
+      "48",
+      "51",
+      "4.5"
+     ],
+     [
+      "65",
+      "41",
+      "54",
+      "5.1"
+     ],
+     [
+      "80",
+      "33",
+      "50",
+      "5.0"
+     ]
+    ]
+   }
+  },
+  "lifespan-perspective-s2": {
+   "kind": "quantitative",
+   "title": "Learning a hand drum",
+   "text": "Nobody in the study had played before. Two groups had 20 lessons. The third had none and took the test twice. The score is the number of rhythms, out of 80, that a person can copy.",
+   "invented": true,
+   "table": {
+    "caption": "Rhythms copied correctly (invented data for practice)",
+    "cols": [
+     "Group",
+     "Before",
+     "10 weeks later"
+    ],
+    "rows": [
+     [
+      "Mean age 22, lessons",
+      "30",
+      "54"
+     ],
+     [
+      "Mean age 68, lessons",
+      "22",
+      "37"
+     ],
+     [
+      "Mean age 68, no lessons",
+      "22",
+      "24"
+     ]
+    ]
+   }
+  },
+  "lifespan-perspective-s3": {
+   "kind": "text",
+   "title": "Rosalind learns to read braille",
+   "source": "Invented case for practice",
+   "passage": "Rosalind is 59. Over three years she has lost most of her sight. She gave up driving, and for months she turned down invitations because she feared not recognizing faces. Then she began braille classes. At first her fingertips could not tell the dots apart. After eight months she reads slowly but well. At the class she made two close friends, and she now teaches beginners. She says that she listens to people better than she used to."
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-lifespan-perspective-1",
+   "unit": "studying-development",
+   "topic": "lifespan-perspective",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which statement fits the lifespan perspective?",
+   "options": [
+    "Development is over once the body reaches its adult height",
+    "Each part of life brings both gains and losses",
+    "Childhood brings growth, and adulthood brings decline",
+    "Change after age 60 is mostly a matter of illness"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The lifespan perspective looks for gain and loss at every age, not growth first and decline later.",
+    "options": [
+     "Growth in height ends, but thinking, relationships and health go on changing.",
+     "Right: that is one of its central claims, from infancy to old age.",
+     "This is the older view that the lifespan perspective was built to correct.",
+     "Older adults change in many ways, and some of them are gains."
+    ]
+   }
+  },
+  {
+   "id": "dvp-lifespan-perspective-2",
+   "unit": "studying-development",
+   "topic": "lifespan-perspective",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent is the speed score of the 80-year-olds lower than that of the 25-year-olds?",
+   "stimulus": "lifespan-perspective-s1",
+   "why": {
+    "correct": "The difference is $52 - 33 = 19$ points, and $\\frac{19}{52} = 0.365$, or 36.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "pctChange",
+       "args": [
+        52,
+        33
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 19,
+      "why": "That is the difference in points. Divide it by the score of the 25-year-olds."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        19,
+        33
+       ]
+      },
+      "why": "You divided by the older group. The question compares with the 25-year-olds, so 52 goes underneath."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-lifespan-perspective-3",
+   "unit": "studying-development",
+   "topic": "lifespan-perspective",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Between 25 and 65, speed falls while word knowledge rises. Which idea does this pattern show?",
+   "stimulus": "lifespan-perspective-s1",
+   "options": [
+    "Plasticity",
+    "A single direction of change with age",
+    "The end of development in midlife",
+    "Development that is multidirectional"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask which way each line goes. If the answers differ, development is multidirectional.",
+    "options": [
+     "Plasticity is change that comes from experience or practice. The table shows no training.",
+     "Two measures move in opposite directions here.",
+     "All three measures are still changing after 45.",
+     "Right: different abilities take different directions in the same years."
+    ]
+   }
+  },
+  {
+   "id": "dvp-lifespan-perspective-4",
+   "unit": "studying-development",
+   "topic": "lifespan-perspective",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A classmate reads the table and says, \"Word knowledge peaks at 65 in every person.\" What is wrong with that?",
+   "stimulus": "lifespan-perspective-s1",
+   "options": [
+    "The highest mean for word knowledge is at 45",
+    "Word knowledge does not change across these groups",
+    "Group means say nothing certain about any one person",
+    "The scores were measured in points and not in words"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A mean describes a group. People of the same age differ, and often by more than the age groups do.",
+    "options": [
+     "The mean is 54 at 65 and 51 at 45.",
+     "The means run from 46 to 54.",
+     "Right: some people in the group rose early, some late and some not at all.",
+     "The unit does not matter for this claim."
+    ]
+   }
+  },
+  {
+   "id": "dvp-lifespan-perspective-5",
+   "unit": "studying-development",
+   "topic": "lifespan-perspective",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The four groups are different people, each tested once. Why does that matter for the claim \"speed falls as people age\"?",
+   "stimulus": "lifespan-perspective-s1",
+   "options": [
+    "The groups also differ in when they were born and schooled",
+    "People tested once give less honest answers than people tested twice",
+    "Speed can be measured in young adults but not in older adults",
+    "Four groups are too few to show any difference"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Differences between age groups may come from age, from growing up in different times, or from both. A later topic in this chapter deals with this problem.",
+    "options": [
+     "Right: a person who is 80 grew up in another time than a person who is 25, so age is not the one difference.",
+     "Honesty is not the issue. A matching task does not depend on it.",
+     "All four groups have a speed score.",
+     "Four means can show a difference. The question is what caused it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-lifespan-perspective-6",
+   "unit": "studying-development",
+   "topic": "lifespan-perspective",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many rhythms of the older learners' gain are left after you take away the change seen in the group without lessons?",
+   "stimulus": "lifespan-perspective-s2",
+   "why": {
+    "correct": "The learners gained $37 - 22 = 15$. The group without lessons gained $24 - 22 = 2$ just from a second try. The lessons account for about $15 - 2 = 13$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        37,
+        22
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        24,
+        22
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the whole gain. Part of it came from taking the test a second time."
+     },
+     {
+      "value": 2,
+      "why": "That is the gain without lessons. Subtract it from the gain with lessons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-lifespan-perspective-7",
+   "unit": "studying-development",
+   "topic": "lifespan-perspective",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which comparison is the best evidence of plasticity in older adults?",
+   "stimulus": "lifespan-perspective-s2",
+   "options": [
+    "Age 22 before lessons with age 68 before lessons",
+    "Age 68 with lessons with age 68 without lessons",
+    "Age 22 after lessons with age 68 after lessons",
+    "Age 22 before lessons with age 22 after lessons"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Plasticity means change with experience. Compare people of the same age with and without the experience.",
+    "options": [
+     "That shows an age difference at the start. Nothing has been practiced yet.",
+     "Right: the ages match, so the larger gain points to the lessons.",
+     "That mixes age with the starting level.",
+     "That is about young adults."
+    ]
+   }
+  },
+  {
+   "id": "dvp-lifespan-perspective-8",
+   "unit": "studying-development",
+   "topic": "lifespan-perspective",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which summary fits all of the data?",
+   "stimulus": "lifespan-perspective-s2",
+   "options": [
+    "Older adults learned as much as younger adults did",
+    "The older adults had reached their limit before the lessons",
+    "The lessons removed the age difference",
+    "Both ages improved, and the younger group improved more"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Plasticity lasts through life, and it tends to shrink with age. Both halves of that sentence are in the table.",
+    "options": [
+     "They gained 15 and the younger group gained 24.",
+     "They gained 15 rhythms, so they were not at a limit.",
+     "The gap grew from 8 rhythms to 17.",
+     "Right: gains of 24 and 15. Plasticity was present at 68, though smaller."
+    ]
+   }
+  },
+  {
+   "id": "dvp-lifespan-perspective-9",
+   "unit": "studying-development",
+   "topic": "lifespan-perspective",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusions does the study support? Select all that apply.",
+   "stimulus": "lifespan-perspective-s2",
+   "options": [
+    "Adults near 68 can learn a new skill with practice",
+    "Drum lessons improve memory for names",
+    "A second try at a test can raise a score a little",
+    "The gains will still be there a year later"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Stay with what was measured: rhythms copied, over 10 weeks.",
+    "options": [
+     "Right: 15 rhythms gained with lessons against 2 without.",
+     "Not supported: memory for names was not measured.",
+     "Right: the group without lessons went from 22 to 24.",
+     "Not supported: the study ended after 10 weeks."
+    ]
+   }
+  },
+  {
+   "id": "dvp-lifespan-perspective-10",
+   "unit": "studying-development",
+   "topic": "lifespan-perspective",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which detail is a loss in the body that brought a change in her relationships?",
+   "stimulus": "lifespan-perspective-s3",
+   "options": [
+    "She lost sight and then turned down invitations",
+    "She learned braille and then taught beginners",
+    "She made friends and then listened better",
+    "She could not feel the dots and then could"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The parts of development are studied one at a time, but in a life they pull on each other.",
+    "options": [
+     "Right: a change in one part of life spread to another.",
+     "That is a gain, and it starts with learning.",
+     "Neither of these is a loss in the body.",
+     "That is a gain in touch and skill."
+    ]
+   }
+  },
+  {
+   "id": "dvp-lifespan-perspective-11",
+   "unit": "studying-development",
+   "topic": "lifespan-perspective",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the description of the case.",
+   "stimulus": "lifespan-perspective-s3",
+   "why": {
+    "correct": "Direction asks \"up or down?\" Dimension asks \"which part of the person?\""
+   },
+   "specific": {
+    "frame": "Losing sight while gaining a skill shows that development is ___. Learning to feel the dots at 59 shows ___. Changes in body, thinking and friendships together show that development is ___.",
+    "slots": {
+     "a": {
+      "label": "Losing and gaining",
+      "options": [
+       "multidirectional",
+       "finished by 59",
+       "the same for everyone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She is still changing in several ways.",
+       "2": "The case is about one person and says nothing about that."
+      }
+     },
+     "b": {
+      "label": "Learning at 59",
+      "options": [
+       "plasticity",
+       "decline",
+       "growth in height"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Her touch became better with practice.",
+       "2": "Nothing in the case is about height."
+      }
+     },
+     "c": {
+      "label": "Several kinds of change",
+      "options": [
+       "multidimensional",
+       "one-sided",
+       "limited to childhood"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Three kinds of change are named.",
+       "2": "Rosalind is 59, so these changes come well after childhood."
+      }
+     }
+    },
+    "model": "Losing sight while gaining a skill shows that development is multidirectional. Learning to feel the dots at 59 shows plasticity. Changes in body, thinking and friendships together show that development is multidimensional."
+   }
+  },
+  {
+   "id": "dvp-lifespan-perspective-12",
+   "unit": "studying-development",
+   "topic": "lifespan-perspective",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would a researcher with a lifespan perspective be most likely to ask about Rosalind?",
+   "stimulus": "lifespan-perspective-s3",
+   "options": [
+    "At what age did her development stop?",
+    "Which childhood event caused her loss of sight?",
+    "What helped her adapt, and would it have helped 30 years ago?",
+    "How far below a 20-year-old does she score?"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It asks what changes, what makes up for a loss, and how time and place matter.",
+    "options": [
+     "The perspective assumes that it has not stopped.",
+     "Nothing in the case points to childhood.",
+     "Right: it looks for growth after loss and for the effect of the time she lives in.",
+     "Using youth as the yardstick leaves out what she gained."
+    ]
+   }
+  },
+  {
+   "id": "dvp-lifespan-perspective-13",
+   "unit": "studying-development",
+   "topic": "lifespan-perspective",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which question belongs to developmental psychology?",
+   "options": [
+    "How does a neuron send a signal to a muscle?",
+    "Which of two brands of tea do shoppers prefer?",
+    "How many beds does a children's hospital need?",
+    "Do shy 4-year-olds tend to become shy adults?"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look for age or time in the question. Staying the same counts as much as changing.",
+    "options": [
+     "That is a question about the nervous system. It says nothing about change with age.",
+     "That is about consumer choice at one moment.",
+     "That is about planning a service.",
+     "Right: it asks about change and sameness over time."
+    ]
+   }
+  },
+  {
+   "id": "dvp-lifespan-perspective-14",
+   "unit": "studying-development",
+   "topic": "lifespan-perspective",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A retired bus driver, 74, walks more slowly than he did at 50 but settles family quarrels better. A friend says, \"He is past his development.\" Which reply uses the lifespan perspective?",
+   "options": [
+    "He is past it, because walking speed is what counts",
+    "He has losses and gains, so he is still developing",
+    "He is developing, because no ability falls before 80",
+    "He is past it, because retirement ends development"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Development is change over time. It does not have to be improvement.",
+    "options": [
+     "One ability does not stand for the whole person.",
+     "Right: slower walking is a loss, and better handling of quarrels is a gain.",
+     "His walking speed has fallen.",
+     "Leaving a job is itself a change that people adapt to."
+    ]
+   }
+  },
+  {
+   "id": "dvp-lifespan-perspective-15",
+   "unit": "studying-development",
+   "topic": "lifespan-perspective",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are claims of the lifespan perspective? Select all that apply.",
+   "options": [
+    "Abilities rise to a peak in young adulthood and then fall together",
+    "History and culture shape how people develop",
+    "With enough practice a person of any age can reach any level",
+    "The first three years settle how a life will turn out"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Early life matters, practice matters and age matters. The perspective refuses to let one of them explain everything.",
+    "options": [
+     "Not a claim: different abilities rise and fall at different times.",
+     "Right: the time and place of a life are part of the explanation.",
+     "Not a claim: plasticity has limits.",
+     "Not a claim: early years matter, and so do later ones."
+    ]
+   }
+  },
+  {
+   "id": "dvp-lifespan-perspective-16",
+   "unit": "studying-development",
+   "topic": "lifespan-perspective",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a training study, older adults' memory score rose from 40 to 46, and the score of similar adults without training rose from 40 to 42. What percent of the trained group's gain is left after the change without training is taken away? Answer to the nearest whole percent.",
+   "why": {
+    "correct": "The gain with training is 6 and without it 2. That leaves 4 of the 6 points: $\\frac{4}{6} = 67\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        6,
+        2
+       ]
+      },
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2,
+        6
+       ]
+      },
+      "why": "That is the share that would have happened anyway. Subtract it from the whole."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4,
+        40
+       ]
+      },
+      "why": "You divided by the starting score. The question asks for a share of the gain of 6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-lifespan-perspective-17",
+   "unit": "studying-development",
+   "topic": "lifespan-perspective",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"A newborn mind is a blank sheet, and experience does the writing.\" Which thinker does this echo?",
+   "options": [
+    "Jean-Jacques Rousseau, who trusted a natural plan of growth",
+    "John Locke, who traced the mind to experience",
+    "Paul Baltes, who described gains and losses across life",
+    "Rousseau and Locke, who agreed on this point"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Locke put the weight on experience, Rousseau on natural growth. The argument is still alive in newer forms.",
+    "options": [
+     "He thought that children unfold in their own way and that adults should not rush them.",
+     "Right: Locke compared the mind at the start of life with blank paper.",
+     "He gave the lifespan perspective its best-known form in the 1980s.",
+     "They disagreed: Rousseau stressed what children bring with them."
+    ]
+   }
+  }
+ ]
+}
