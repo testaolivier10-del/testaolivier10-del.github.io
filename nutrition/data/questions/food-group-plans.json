@@ -1,0 +1,677 @@
+{
+ "stimuli": {
+  "food-group-plans-s1": {
+   "kind": "quantitative",
+   "title": "A day in standard servings",
+   "text": "The guidelines for 2025 to 2030 come with a table of servings. The columns below are for two energy levels. The last column shows one day of Dario, an invented adult who eats about 2,000 kcal a day.",
+   "source": "USDA and HHS, Daily Servings by Calorie Level, 2026 (first three columns); Dario's day is invented",
+   "table": {
+    "caption": "Servings a day",
+    "cols": [
+     "Group (one serving)",
+     "2,000 kcal",
+     "2,800 kcal",
+     "Dario's day"
+    ],
+    "rows": [
+     [
+      "Vegetables (1 cup)",
+      "3",
+      "4 1/4",
+      "1 1/2"
+     ],
+     [
+      "Fruits (1 cup)",
+      "2",
+      "2 1/2",
+      "2"
+     ],
+     [
+      "Dairy (1 cup milk or 1 oz cheese)",
+      "3",
+      "3",
+      "1"
+     ],
+     [
+      "Protein foods (3 oz meat, 1 egg or 1/2 cup beans)",
+      "3 to 4",
+      "4 to 5",
+      "4"
+     ],
+     [
+      "Whole grains (1 slice or 1/2 cup cooked)",
+      "2 to 4",
+      "3 1/4 to 6 1/2",
+      "1"
+     ]
+    ]
+   }
+  },
+  "food-group-plans-s2": {
+   "kind": "quantitative",
+   "title": "Portions then and now",
+   "text": "An invented diner kept its old menus. It lists the size of three items in 1985 and 2025.",
+   "invented": true,
+   "table": {
+    "caption": "Sizes on two menus (invented data for practice)",
+    "cols": [
+     "Item",
+     "1985",
+     "2025"
+    ],
+    "rows": [
+     [
+      "Soda",
+      "200 mL",
+      "590 mL"
+     ],
+     [
+      "Bagel",
+      "85 g",
+      "130 g"
+     ],
+     [
+      "Pasta, cooked",
+      "1 1/2 cups",
+      "3 1/4 cups"
+     ]
+    ]
+   }
+  },
+  "food-group-plans-s3": {
+   "kind": "quantitative",
+   "title": "One plate, two guides",
+   "text": "Canada's Food Guide (2019) fills half of the plate with vegetables and fruits, a quarter with whole grain foods and a quarter with protein foods. An invented student, Femi, photographs a dinner plate: 30% vegetables, 45% white rice and 25% fish.",
+   "source": "Canada's Food Guide, Health Canada, 2019 (guide column); Femi's plate is invented",
+   "table": {
+    "caption": "A plate and a guide",
+    "cols": [
+     "Part of the plate",
+     "Guide (%)",
+     "Femi's plate (%)"
+    ],
+    "rows": [
+     [
+      "Vegetables and fruits",
+      "50",
+      "30"
+     ],
+     [
+      "Grain foods",
+      "25 (whole grain)",
+      "45 (white rice)"
+     ],
+     [
+      "Protein foods",
+      "25",
+      "25"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-food-group-plans-1",
+   "unit": "diet-planning",
+   "topic": "food-group-plans",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why are milk, yogurt and cheese put in one food group?",
+   "options": [
+    "They come from the same animal",
+    "They bring similar nutrients",
+    "They are best eaten cold",
+    "They hold the same amount of energy"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Groups are built around nutrients. That is why butter, which has fat but almost no protein or calcium, is counted with the fats.",
+    "options": [
+     "Beef does too, and it is in another group.",
+     "Right: protein and calcium above all.",
+     "Temperature has nothing to do with it.",
+     "A cup of milk and an ounce of cheese are similar, but butter, also from milk, is not in the group."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-group-plans-2",
+   "unit": "diet-planning",
+   "topic": "food-group-plans",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "In which groups does Dario fall short of the pattern for 2,000 kcal?",
+   "stimulus": "food-group-plans-s1",
+   "options": [
+    "Fruits, dairy and protein foods",
+    "Vegetables and dairy, and no others",
+    "Vegetables, dairy and whole grains",
+    "Protein foods and whole grains"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Go down the table one row at a time.",
+    "options": [
+     "His fruit and protein foods match the pattern.",
+     "Whole grains are short as well: 1 against 2 to 4.",
+     "Right: 1 1/2 of 3, 1 of 3, and 1 of 2 to 4.",
+     "Four servings of protein foods is inside 3 to 4."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-group-plans-3",
+   "unit": "diet-planning",
+   "topic": "food-group-plans",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the pattern for vegetables does Dario reach?",
+   "stimulus": "food-group-plans-s1",
+   "why": {
+    "correct": "$\\frac{1.5}{3} \\times 100 = 50\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1.5,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "You divided the pattern by his intake. His intake goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-group-plans-4",
+   "unit": "diet-planning",
+   "topic": "food-group-plans",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "From 2,000 to 2,800 kcal, dairy stays at 3 servings while the others grow. What is the best reason?",
+   "stimulus": "food-group-plans-s1",
+   "options": [
+    "Three servings already supply the calcium that adults need",
+    "People who eat more energy are unable to digest more dairy",
+    "Dairy holds no energy, so it does not matter for the total",
+    "The table has a printing error in the row for dairy"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A pattern grows where the needs grow. Nutrients set the floor, and energy sets the size of the rest.",
+    "options": [
+     "Right: extra energy comes from other groups that bring other nutrients.",
+     "Digestion does not change with the energy level.",
+     "It holds a good deal.",
+     "It stays at 3 from 1,600 to 3,200 kcal."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-group-plans-5",
+   "unit": "diet-planning",
+   "topic": "food-group-plans",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Dario does not like milk. Which swap keeps to the same group and nutrients?",
+   "stimulus": "food-group-plans-s1",
+   "options": [
+    "A cup of orange juice without added calcium",
+    "A tablespoon of butter on his morning toast",
+    "A cup of coffee with a splash of cream",
+    "Three quarters of a cup of plain yogurt"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A group is a list of swaps. People who avoid dairy can use fortified soy milk, which many guides count here.",
+    "options": [
+     "Juice belongs with fruit, and plain juice has little calcium or protein.",
+     "Butter is made from milk but counts as a fat.",
+     "A splash of cream brings little calcium.",
+     "Right: in this table that is one dairy serving."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-group-plans-6",
+   "unit": "diet-planning",
+   "topic": "food-group-plans",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Tell the terms apart.",
+   "why": {
+    "correct": "A serving is a measuring unit. A portion is what is on the plate."
+   },
+   "specific": {
+    "frame": "The recipe says half a cup of cooked rice counts as one. That is a ___. You fill your bowl with a cup and a half. That is your ___, and it equals ___.",
+    "slots": {
+     "a": {
+      "label": "Half a cup",
+      "options": [
+       "standard serving",
+       "portion"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A portion is what someone actually takes."
+      }
+     },
+     "b": {
+      "label": "Your bowl",
+      "options": [
+       "portion",
+       "standard serving"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The standard is fixed. Your bowl is your own choice."
+      }
+     },
+     "c": {
+      "label": "In servings",
+      "options": [
+       "3 servings",
+       "1 serving",
+       "1 1/2 servings"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A cup and a half is three times half a cup.",
+       "2": "Count in half cups, not in cups."
+      }
+     }
+    },
+    "model": "The recipe says half a cup of cooked rice counts as one. That is a standard serving. You fill your bowl with a cup and a half. That is your portion, and it equals 3 servings."
+   }
+  },
+  {
+   "id": "ntr-food-group-plans-7",
+   "unit": "diet-planning",
+   "topic": "food-group-plans",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "The soda holds 42 kcal in 100 mL. How many more kilocalories does the 2025 size bring?",
+   "stimulus": "food-group-plans-s2",
+   "why": {
+    "correct": "$590 - 200 = 390$ mL more, and $390 \\times \\frac{42}{100} = 164$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        42,
+        100
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        590,
+        200
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.42,
+        590
+       ]
+      },
+      "why": "That is the whole 2025 drink. The question asks for the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-group-plans-8",
+   "unit": "diet-planning",
+   "topic": "food-group-plans",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the bagel grow?",
+   "stimulus": "food-group-plans-s2",
+   "why": {
+    "correct": "$\\frac{130 - 85}{85} \\times 100 = 53\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      85,
+      130
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        45,
+        130
+       ]
+      },
+      "why": "You divided by the new size. Growth is measured from the old size, 85 g."
+     },
+     {
+      "value": 45,
+      "why": "That is the change in grams."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-group-plans-9",
+   "unit": "diet-planning",
+   "topic": "food-group-plans",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "One standard serving of cooked pasta is half a cup. How many servings is the 2025 plate?",
+   "stimulus": "food-group-plans-s2",
+   "why": {
+    "correct": "$\\frac{3.25}{0.5} = 6.5$ servings."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3.25,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "servings",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3.25,
+      "why": "Those are cups. Each cup is two servings."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.25,
+        0.5
+       ]
+      },
+      "why": "You multiplied by a half. Ask how many half cups fit in 3 1/4 cups."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-group-plans-10",
+   "unit": "diet-planning",
+   "topic": "food-group-plans",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In trials, people served larger portions tend to eat more, whether or not they are hungry. What follows for the diner?",
+   "stimulus": "food-group-plans-s2",
+   "options": [
+    "Its guests were surely hungrier in 2025 than back in 1985",
+    "The larger plates alone can raise what guests eat",
+    "Its guests will stop at the same point on any plate size",
+    "The larger plates change what a standard serving is"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "We judge \"one plate\" as one unit of eating, whatever its size.",
+    "options": [
+     "The effect shows up without any change in hunger.",
+     "Right: portion size is part of the food environment.",
+     "That is what the trials speak against.",
+     "The standard stays at half a cup. The portion changed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-group-plans-11",
+   "unit": "diet-planning",
+   "topic": "food-group-plans",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What did the USDA plate of 2011 (MyPlate) show?",
+   "options": [
+    "Half a plate of fruits and vegetables",
+    "A pyramid with grains at the wide base",
+    "A pyramid with grains at the narrow tip",
+    "A table of vitamins with a row for each age"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The picture has changed several times: a pyramid in 1992, a new version in 2005, a plate in 2011 and an upside-down pyramid in 2026.",
+    "options": [
+     "Right: grains and protein foods shared the other half, with a cup of dairy at the side.",
+     "That was the picture of 1992.",
+     "That is the picture of 2026.",
+     "That is a DRI table, not a picture of food."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-group-plans-12",
+   "unit": "diet-planning",
+   "topic": "food-group-plans",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which part of Femi's plate matches the guide?",
+   "stimulus": "food-group-plans-s3",
+   "options": [
+    "The vegetables",
+    "The grain foods",
+    "Protein foods",
+    "No part of it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The plate method needs no scale. A look is enough.",
+    "options": [
+     "30% against 50%.",
+     "45% against 25%, and the rice is white.",
+     "Right: 25% in both.",
+     "The fish fills a quarter, as in the guide."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-group-plans-13",
+   "unit": "diet-planning",
+   "topic": "food-group-plans",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which single change brings the plate closest to the guide?",
+   "stimulus": "food-group-plans-s3",
+   "options": [
+    "More fish in place of vegetables",
+    "Brown rice in place of white rice, same amount",
+    "A larger plate with the same shares",
+    "Vegetables in place of some of the rice"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Shares change when one food takes the place of another.",
+    "options": [
+     "That moves two parts away from the guide.",
+     "It fixes the kind of grain. The grain part is still 45%.",
+     "The shares stay the same.",
+     "Right: moving 20 points from rice to vegetables gives 50, 25 and 25."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-group-plans-14",
+   "unit": "diet-planning",
+   "topic": "food-group-plans",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the plate method unable to show?",
+   "stimulus": "food-group-plans-s3",
+   "options": [
+    "How much energy and salt the meal holds",
+    "Whether vegetables are on the plate",
+    "Whether one group crowds out another",
+    "Whether protein foods are missing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A simple tool is easy to use and leaves things out. Know what it leaves out.",
+    "options": [
+     "Right: oil, sauces and salt hardly show, and plates differ in size.",
+     "That is the first thing it shows.",
+     "The parts of the plate show it at a glance.",
+     "A missing quarter is easy to see."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-group-plans-15",
+   "unit": "diet-planning",
+   "topic": "food-group-plans",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Food guides differ from country to country. Which statement gives a sound reason? Select all that apply.",
+   "options": [
+    "People in different countries need different vitamins",
+    "Guides are built around foods that people there know and can buy",
+    "Science about food gives a different answer in each country",
+    "Countries pick their pictures at random"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "China uses a pagoda, Japan a spinning top, Canada a plate. The advice under the pictures overlaps a great deal.",
+    "options": [
+     "Needs are much the same everywhere.",
+     "Right: the nutrients are similar, and the foods that carry them differ.",
+     "The evidence is shared. How it is weighed and shown can differ.",
+     "They are tested, debated and sometimes lobbied over."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-group-plans-16",
+   "unit": "diet-planning",
+   "topic": "food-group-plans",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Beans can count as a vegetable or as a protein food. Why?",
+   "options": [
+    "They are neither, so guides place them by chance",
+    "They are a grain in some countries and not in others",
+    "They share nutrients with both of the groups",
+    "They turn into protein when they are cooked"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Groups are tools made by people. A few foods sit on the border.",
+    "options": [
+     "Their nutrients fit both groups well.",
+     "Beans are not grains anywhere.",
+     "Right: fiber and minerals like vegetables, protein like meat. A serving is counted once.",
+     "Cooking does not make protein."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-group-plans-17",
+   "unit": "diet-planning",
+   "topic": "food-group-plans",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cook makes a pot of beans that holds 9 cups. Half a cup is one serving of protein foods. If each of 6 people eats the same amount and the pot is emptied, write the setup for the servings each person gets. Then give the number.",
+   "why": {
+    "correct": "$\\frac{9}{0.5} = 18$ servings in the pot, and $\\frac{18}{6} = 3$ servings each."
+   },
+   "setup": {
+    "answer": "9/0.5/6",
+    "mistakes": [
+     {
+      "expr": "9*1/6",
+      "why": "Those are cups for each person. Each cup is two servings."
+     },
+     {
+      "expr": "9*0.5/6",
+      "why": "You multiplied by a half. Ask how many half cups fit in 9 cups."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         9,
+         0.5
+        ]
+       },
+       6
+      ]
+     },
+     "prob": false,
+     "unit": "servings",
+     "askUnit": false,
+     "tol": 0.05
+    }
+   }
+  }
+ ]
+}
