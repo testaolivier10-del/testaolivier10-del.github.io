@@ -1,0 +1,572 @@
+{
+ "stimuli": {
+  "cross-product-s1": {
+   "kind": "visual",
+   "title": "A tarp against the rain",
+   "text": "A triangular tarp is stretched between three points: $A = (0, 0, 3)$, $B = (4, 0, 2)$ and $C = (0, 6, 1)$, in meters. The ground is the plane $z = 0$.",
+   "invented": true,
+   "figure": "cross-product-tarp"
+  },
+  "cross-product-s2": {
+   "kind": "quantitative",
+   "title": "A wrench on a bolt",
+   "text": "A bolt sits at the origin, and it can turn about the $z$-axis. A hand pulls at the end of a wrench, at $\\mathbf{r} = \\left\\langle 0.2, 0.1, 0 \\right\\rangle $ (in meters), with the force $\\mathbf{F} = \\left\\langle -30, 60, 20 \\right\\rangle $ (in newtons). The torque is $\\mathbf{r} \\times \\mathbf{F}$.",
+   "invented": true,
+   "table": {
+    "caption": "A wrench on a bolt (invented data for practice)",
+    "cols": [
+     "",
+     "$x$",
+     "$y$",
+     "$z$"
+    ],
+    "rows": [
+     [
+      "$\\mathbf{r}$ (m)",
+      "0.2",
+      "0.1",
+      "0"
+     ],
+     [
+      "$\\mathbf{F}$ (N)",
+      "−30",
+      "60",
+      "20"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-cross-product-1",
+   "unit": "three-dimensions",
+   "topic": "cross-product",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $\\mathbf{a}$ lead from $A$ to $B$ and $\\mathbf{b}$ from $A$ to $C$. Find the second component of $\\mathbf{a} \\times \\mathbf{b}$.",
+   "stimulus": "cross-product-s1",
+   "why": {
+    "correct": "$\\mathbf{a} = \\left\\langle 4, 0, -1 \\right\\rangle $ and $\\mathbf{b} = \\left\\langle 0, 6, -2 \\right\\rangle $. The second component is $a_3b_1 - a_1b_3 = (-1) \\cdot 0 - 4 \\cdot (-2) = 8$. The whole vector is $\\left\\langle 6, 8, 24 \\right\\rangle $."
+   },
+   "expr": {
+    "answer": "8",
+    "mistakes": [
+     {
+      "expr": "-8",
+      "why": "The middle component has the order $a_3b_1 - a_1b_3$. Here signs get lost most often."
+     },
+     {
+      "expr": "6",
+      "why": "That is the first component."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-cross-product-2",
+   "unit": "three-dimensions",
+   "topic": "cross-product",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How large is the tarp, in square meters?",
+   "stimulus": "cross-product-s1",
+   "why": {
+    "correct": "$|\\left\\langle 6, 8, 24 \\right\\rangle | = \\sqrt{36 + 64 + 576} = 26$. That is the parallelogram. The triangle is half of it: 13 m²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "value",
+       "args": [
+        "sqrt(6^2+8^2+x^2)",
+        24
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 26,
+      "why": "That is the area of the parallelogram. The tarp is a triangle."
+     },
+     {
+      "value": 12,
+      "why": "That is the area of the shadow on the ground."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-cross-product-3",
+   "unit": "three-dimensions",
+   "topic": "cross-product",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "How steep is the tarp? Give the angle between it and the ground in degrees, rounded to a whole number.",
+   "stimulus": "cross-product-s1",
+   "why": {
+    "correct": "This is the angle between the two normals $\\left\\langle 6, 8, 24 \\right\\rangle $ and $\\left\\langle 0, 0, 1 \\right\\rangle $: $\\cos\\theta = \\frac{24}{26}$, so $\\theta \\approx 23^\\circ$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "arccos(x/26)*180/pi",
+      24
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 67,
+      "why": "That is the angle between the normal and the ground."
+     },
+     {
+      "value": 0.39,
+      "why": "That is the angle in radians."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-cross-product-4",
+   "unit": "three-dimensions",
+   "topic": "cross-product",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The shadow on the ground has an area of 12 m². Which component of $\\mathbf{a} \\times \\mathbf{b}$ shows this?",
+   "stimulus": "cross-product-s1",
+   "options": [
+    "The third one: it is 24, and half of it is 12",
+    "The first one, because it belongs to the $x$-axis",
+    "No component, since a shadow has no normal",
+    "The magnitude, because it does not depend on the direction"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each component of a cross product is the area of a shadow, on one of the coordinate planes.",
+    "options": [
+     "Right: looking straight down removes the $z$-coordinates, and $a_1b_2 - a_2b_1$ is the area of what you then see.",
+     "The first component gives the area of the shadow on the $yz$-plane.",
+     "The shadow lies in the $xy$-plane, and its normal is vertical.",
+     "The magnitude gives the tarp itself, 13 m²."
+    ]
+   }
+  },
+  {
+   "id": "ccl-cross-product-5",
+   "unit": "three-dimensions",
+   "topic": "cross-product",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Only the $z$-component of the torque turns the bolt. Find it, in N·m.",
+   "stimulus": "cross-product-s2",
+   "why": {
+    "correct": "$r_1F_2 - r_2F_1 = 0.2 \\cdot 60 - 0.1 \\cdot (-30) = 12 + 3 = 15$ N·m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.2,
+        60
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.1,
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "$-0.1 \\cdot (-30)$ is $+3$."
+     },
+     {
+      "value": 12,
+      "why": "You left out the part with $F_1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-cross-product-6",
+   "unit": "three-dimensions",
+   "topic": "cross-product",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the magnitude of the whole torque, in N·m. Round to one decimal.",
+   "stimulus": "cross-product-s2",
+   "why": {
+    "correct": "$\\mathbf{r} \\times \\mathbf{F} = \\left\\langle 0.1 \\cdot 20 - 0,\\ 0 - 0.2 \\cdot 20,\\ 15 \\right\\rangle  = \\left\\langle 2, -4, 15 \\right\\rangle $. The magnitude is $\\sqrt{4 + 16 + 225} \\approx 15.7$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "sqrt(2^2+4^2+x^2)",
+      15
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 13,
+      "why": "Do not add the components."
+     },
+     {
+      "value": 245,
+      "why": "Take the square root of the sum of the squares."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-cross-product-7",
+   "unit": "three-dimensions",
+   "topic": "cross-product",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone pulls with the same strength, but exactly along the wrench, away from the bolt. What happens?",
+   "stimulus": "cross-product-s2",
+   "options": [
+    "The torque is largest, because the whole force is used",
+    "The bolt turns the other way",
+    "Nothing turns, because the torque is zero",
+    "The torque stays the same, since the strength is the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The cross product of parallel vectors is the zero vector.",
+    "options": [
+     "It is largest at a right angle to the wrench.",
+     "That happens if the force points to the other side of the wrench.",
+     "Right: $\\mathbf{r}$ and $\\mathbf{F}$ are parallel, so $\\sin\\theta = 0$.",
+     "The angle between wrench and force counts as well."
+    ]
+   }
+  },
+  {
+   "id": "ccl-cross-product-8",
+   "unit": "three-dimensions",
+   "topic": "cross-product",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The hand slides down and holds the wrench at half the distance from the bolt. The force stays the same. What is the turning part now?",
+   "stimulus": "cross-product-s2",
+   "options": [
+    "The same, since the force has not changed",
+    "Twice as large, because the hand is closer to the bolt",
+    "Half as large",
+    "A quarter as large"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$(c\\mathbf{a}) \\times \\mathbf{b} = c(\\mathbf{a} \\times \\mathbf{b})$.",
+    "options": [
+     "The distance from the axis counts just as much.",
+     "Closer means less turning effect. That is why wrenches are long.",
+     "Right: $\\mathbf{r}$ becomes $\\frac{1}{2}\\mathbf{r}$, and a number can be pulled out of the cross product.",
+     "The distance appears only once in the product."
+    ]
+   }
+  },
+  {
+   "id": "ccl-cross-product-9",
+   "unit": "three-dimensions",
+   "topic": "cross-product",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the second component of $\\left\\langle 1, 2, 3 \\right\\rangle  \\times \\left\\langle -1, 0, 4 \\right\\rangle $.",
+   "why": {
+    "correct": "$a_3b_1 - a_1b_3 = 3 \\cdot (-1) - 1 \\cdot 4 = -7$. The whole vector is $\\left\\langle 8, -7, 2 \\right\\rangle $."
+   },
+   "expr": {
+    "answer": "-7",
+    "mistakes": [
+     {
+      "expr": "7",
+      "why": "The middle component is $a_3b_1 - a_1b_3$. You used the opposite order."
+     },
+     {
+      "expr": "1",
+      "why": "$3 \\cdot (-1) = -3$, and $-3 - 4 = -7$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-cross-product-10",
+   "unit": "three-dimensions",
+   "topic": "cross-product",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is $\\mathbf{i} \\times \\mathbf{k}$?",
+   "options": [
+    "$-\\mathbf{j}$",
+    "$\\mathbf{j}$",
+    "0",
+    "$\\mathbf{i}$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "$\\mathbf{i} \\times \\mathbf{j} = \\mathbf{k}$, $\\mathbf{j} \\times \\mathbf{k} = \\mathbf{i}$, $\\mathbf{k} \\times \\mathbf{i} = \\mathbf{j}$.",
+    "options": [
+     "Right: in the circle $\\mathbf{i}, \\mathbf{j}, \\mathbf{k}$ you go backward, so there is a minus sign.",
+     "That is $\\mathbf{k} \\times \\mathbf{i}$.",
+     "The dot product is 0. The cross product of two orthogonal unit vectors is a unit vector.",
+     "The result has to be perpendicular to both."
+    ]
+   }
+  },
+  {
+   "id": "ccl-cross-product-11",
+   "unit": "three-dimensions",
+   "topic": "cross-product",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find the volume of the slanted box with the edges $\\left\\langle 2, 0, 1 \\right\\rangle $, $\\left\\langle 1, 3, 0 \\right\\rangle $ and $\\left\\langle 0, 1, 4 \\right\\rangle $.",
+   "why": {
+    "correct": "$\\left\\langle 1, 3, 0 \\right\\rangle  \\times \\left\\langle 0, 1, 4 \\right\\rangle  = \\left\\langle 12, -4, 1 \\right\\rangle $, and $\\left\\langle 2, 0, 1 \\right\\rangle  \\cdot \\left\\langle 12, -4, 1 \\right\\rangle  = 24 + 0 + 1 = 25$."
+   },
+   "expr": {
+    "answer": "25",
+    "mistakes": [
+     {
+      "expr": "24",
+      "why": "You left out the product of the last components."
+     },
+     {
+      "expr": "17",
+      "why": "The second component of the cross product does not matter here, because it is multiplied by 0. Check the signs of the others."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-cross-product-12",
+   "unit": "three-dimensions",
+   "topic": "cross-product",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two vectors have the magnitudes 5 and 4, and the angle between them is $\\frac{\\pi}{6}$. Find $|\\mathbf{a} \\times \\mathbf{b}|$.",
+   "why": {
+    "correct": "$5 \\cdot 4 \\cdot \\sin\\frac{\\pi}{6} = 20 \\cdot \\frac{1}{2} = 10$."
+   },
+   "expr": {
+    "answer": "10",
+    "mistakes": [
+     {
+      "expr": "10sqrt(3)",
+      "why": "That is the dot product. The cross product has the sine."
+     },
+     {
+      "expr": "20",
+      "why": "Multiply by the sine of the angle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-cross-product-13",
+   "unit": "three-dimensions",
+   "topic": "cross-product",
+   "type": "expr",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For which $k$ do $\\left\\langle 1, 1, 0 \\right\\rangle $, $\\left\\langle 0, 1, 1 \\right\\rangle $ and $\\left\\langle k, 3, 1 \\right\\rangle $ lie in one plane?",
+   "why": {
+    "correct": "Then the box they span is flat, with the volume 0. $\\left\\langle 1, 1, 0 \\right\\rangle  \\times \\left\\langle 0, 1, 1 \\right\\rangle  = \\left\\langle 1, -1, 1 \\right\\rangle $, and the dot product with the third vector is $k - 3 + 1 = 0$."
+   },
+   "expr": {
+    "answer": "2",
+    "lhs": "k =",
+    "mistakes": [
+     {
+      "expr": "4",
+      "why": "The dot product is $k - 3 + 1$, not $k - 3 - 1$."
+     },
+     {
+      "expr": "-2",
+      "why": "$k - 3 + 1 = 0$ gives $k = 2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-cross-product-14",
+   "unit": "three-dimensions",
+   "topic": "cross-product",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A triangle has the corners $(0, 0, 0)$, $(2, 2, 1)$ and $(1, 0, 1)$. Find its area. Give the exact value.",
+   "why": {
+    "correct": "$\\left\\langle 2, 2, 1 \\right\\rangle  \\times \\left\\langle 1, 0, 1 \\right\\rangle  = \\left\\langle 2, -1, -2 \\right\\rangle $ with the magnitude 3. The triangle is half of the parallelogram: $\\frac{3}{2}$."
+   },
+   "expr": {
+    "answer": "3/2",
+    "mistakes": [
+     {
+      "expr": "3",
+      "why": "That is the parallelogram. Take half of it."
+     },
+     {
+      "expr": "9/2",
+      "why": "Take the root of $4 + 1 + 4$ first, then divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-cross-product-15",
+   "unit": "three-dimensions",
+   "topic": "cross-product",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For two vectors in space, both different from zero, $\\mathbf{a} \\times \\mathbf{b}$ is the zero vector. What follows?",
+   "options": [
+    "They are orthogonal",
+    "They are equal",
+    "Nothing, because the order matters",
+    "They are parallel"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The dot product tests for right angles, the cross product for parallel vectors.",
+    "options": [
+     "Then the sine is 1 and the magnitude is as large as possible.",
+     "They may have different lengths or opposite directions.",
+     "If the order is swapped, only the sign changes. Zero stays zero.",
+     "Right: $\\sin\\theta = 0$ means $\\theta = 0$ or $\\theta = \\pi$. The parallelogram is flat."
+    ]
+   }
+  },
+  {
+   "id": "ccl-cross-product-16",
+   "unit": "three-dimensions",
+   "topic": "cross-product",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which rules hold for the cross product? Select all that apply.",
+   "options": [
+    "$\\mathbf{a} \\times \\mathbf{b} = \\mathbf{b} \\times \\mathbf{a}$",
+    "$\\mathbf{a} \\cdot (\\mathbf{a} \\times \\mathbf{b}) = 0$",
+    "$(\\mathbf{a} \\times \\mathbf{b}) \\times \\mathbf{c} = \\mathbf{a} \\times (\\mathbf{b} \\times \\mathbf{c})$",
+    "$\\mathbf{a} \\times (\\mathbf{b} + \\mathbf{c}) = \\mathbf{a} \\times \\mathbf{b} + \\mathbf{a} \\times \\mathbf{c}$"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "It is a product with an order. Do not swap, and do not move brackets.",
+    "options": [
+     "Swapping the two turns the result around.",
+     "Right: the cross product is perpendicular to both.",
+     "Try $(\\mathbf{i} \\times \\mathbf{i}) \\times \\mathbf{j} = 0$ and $\\mathbf{i} \\times (\\mathbf{i} \\times \\mathbf{j}) = -\\mathbf{j}$.",
+     "Right: you may multiply out, if you keep the order."
+    ]
+   }
+  },
+  {
+   "id": "ccl-cross-product-17",
+   "unit": "three-dimensions",
+   "topic": "cross-product",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Compare the two products of vectors.",
+   "why": {
+    "correct": "The cosine is in the one, the sine in the other."
+   },
+   "specific": {
+    "frame": "The dot product gives a ___, the cross product a ___. The dot product is zero for perpendicular vectors. The cross product is zero for ___ vectors.",
+    "slots": {
+     "a": {
+      "label": "Dot",
+      "options": [
+       "number",
+       "vector"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The products of the components are added up to one number."
+      }
+     },
+     "b": {
+      "label": "Cross",
+      "options": [
+       "vector",
+       "number"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It has a direction, perpendicular to both."
+      }
+     },
+     "c": {
+      "label": "Zero for",
+      "options": [
+       "parallel",
+       "perpendicular"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There the cross product has its largest magnitude."
+      }
+     }
+    },
+    "model": "The dot product gives a number, the cross product a vector. The dot product is zero for perpendicular vectors. The cross product is zero for parallel vectors."
+   }
+  }
+ ]
+}
