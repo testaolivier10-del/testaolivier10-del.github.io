@@ -1,0 +1,617 @@
+{
+ "stimuli": {
+  "infant-emotions-s1": {
+   "kind": "quantitative",
+   "title": "The new clown",
+   "text": "At a street fair a clown bends over the strollers. A student notes the reaction of babies who sit on their parent's lap.",
+   "invented": true,
+   "table": {
+    "caption": "Reactions to a clown (invented data for practice)",
+    "cols": [
+     "Age",
+     "Babies watched",
+     "Smile or stare with interest",
+     "Turn away, fuss or cry"
+    ],
+    "rows": [
+     [
+      "4 months",
+      "20",
+      "18",
+      "2"
+     ],
+     [
+      "8 months",
+      "25",
+      "13",
+      "12"
+     ],
+     [
+      "12 months",
+      "25",
+      "8",
+      "17"
+     ],
+     [
+      "24 months",
+      "20",
+      "12",
+      "8"
+     ]
+    ]
+   }
+  },
+  "infant-emotions-s2": {
+   "kind": "quantitative",
+   "title": "The deep step",
+   "text": "James Sorce and colleagues (1985) put 12-month-olds on a table with a sheet of strong glass. Under the glass was a drop of about 30 cm, just deep enough to make a baby hesitate. On the far side stood a toy and the baby's mother, who had been asked to show one face.",
+   "source": "Sorce, Emde, Campos and Klinnert, Developmental Psychology, 1985",
+   "table": {
+    "caption": "Babies who crossed the step",
+    "cols": [
+     "Mother's face",
+     "Babies who looked up at her",
+     "Babies who crossed"
+    ],
+    "rows": [
+     [
+      "Joy",
+      "19",
+      "14"
+     ],
+     [
+      "Fear",
+      "17",
+      "0"
+     ]
+    ]
+   }
+  },
+  "infant-emotions-s3": {
+   "kind": "quantitative",
+   "title": "Goodbye at the nursery",
+   "text": "A nursery in an invented study notes how long children cry after a parent leaves, on their first day and after four weeks.",
+   "invented": true,
+   "table": {
+    "caption": "Average crying time after the goodbye (invented data for practice)",
+    "cols": [
+     "Age at start",
+     "First day (minutes)",
+     "After four weeks (minutes)"
+    ],
+    "rows": [
+     [
+      "6 months",
+      "4",
+      "2"
+     ],
+     [
+      "14 months",
+      "21",
+      "5"
+     ],
+     [
+      "30 months",
+      "12",
+      "3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-infant-emotions-1",
+   "unit": "infancy-social",
+   "topic": "infant-emotions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which smile is a social smile?",
+   "options": [
+    "A newborn smiles in her sleep",
+    "A baby of 8 weeks smiles at her father's face",
+    "A baby of 3 days smiles as soon as he has drunk his milk and drifts off",
+    "A baby's mouth twitches when stroked"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Parents often say that this is the moment when the baby \"becomes a person\".",
+    "options": [
+     "Such smiles come from inner states of the sleeping brain.",
+     "Right: it answers a person.",
+     "He is relaxing. The smile is not aimed at anyone.",
+     "A touch on the cheek sets off a reflex."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-emotions-2",
+   "unit": "infancy-social",
+   "topic": "infant-emotions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the 12-month-olds turned away, fussed or cried?",
+   "stimulus": "infant-emotions-s1",
+   "why": {
+    "correct": "$\\frac{17}{25} = 68\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      17,
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 17,
+      "why": "That is the number of babies. Divide it by 25."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        8,
+        25
+       ]
+      },
+      "why": "That is the other reaction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-emotions-3",
+   "unit": "infancy-social",
+   "topic": "infant-emotions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which pattern do the four ages show?",
+   "stimulus": "infant-emotions-s1",
+   "options": [
+    "Wariness is there from birth and fades",
+    "Wariness is the same at each age",
+    "Wariness grows with each year of life, as children learn more about the dangers of the world",
+    "Wariness rises in the first year, then falls"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Fear of strangers has a typical course: late in the first year it is common, and later it eases.",
+    "options": [
+     "At 4 months just 2 of 20 are wary.",
+     "It runs from 10% to 68%.",
+     "It is lower again at 24 months.",
+     "Right: 10%, 48%, 68%, 40%."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-emotions-4",
+   "unit": "infancy-social",
+   "topic": "infant-emotions",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 12 months 8 of 25 babies looked with interest. What does this tell us?",
+   "stimulus": "infant-emotions-s1",
+   "options": [
+    "Not each baby goes through strong stranger anxiety",
+    "These 8 babies are behind in their development",
+    "These 8 babies already knew the clown from an earlier fair in the same town",
+    "The student recorded them wrongly"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The mood of the baby, the lap, the distance and the stranger's behavior all change the reaction.",
+    "options": [
+     "Right: it is common, and it is neither shown by all nor needed for healthy growth.",
+     "A calm reaction is no sign of a delay.",
+     "Nothing in the notes says so.",
+     "There is no reason to think so."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-emotions-5",
+   "unit": "infancy-social",
+   "topic": "infant-emotions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The babies sat on a parent's lap. How would the results probably differ if the babies sat alone, two meters away?",
+   "stimulus": "infant-emotions-s1",
+   "options": [
+    "Fewer of them would be wary",
+    "Nothing would change, since fear depends on age and on age alone",
+    "More of them would be wary",
+    "The youngest would be the most wary"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fear is not just in the baby. It depends on the situation.",
+    "options": [
+     "Distance from a parent makes wariness more likely, not less.",
+     "The same baby reacts differently in different places.",
+     "Right: closeness to a trusted person lowers fear.",
+     "At 4 months few babies show fear of strangers at all."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-emotions-6",
+   "unit": "infancy-social",
+   "topic": "infant-emotions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the babies who saw a joyful face crossed?",
+   "stimulus": "infant-emotions-s2",
+   "why": {
+    "correct": "$\\frac{14}{19} = 74\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      14,
+      19
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "That is the number of babies. Divide it by 19."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-emotions-7",
+   "unit": "infancy-social",
+   "topic": "infant-emotions",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is this use of the mother's face called?",
+   "stimulus": "infant-emotions-s2",
+   "options": [
+    "Joint attention, because both look at the toy",
+    "Social referencing",
+    "Separation anxiety, since a sheet of glass and a drop lie between them",
+    "Habituation"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You do the same when you glance at the flight attendant during a bump.",
+    "options": [
+     "The baby looks at her face to learn how to judge the step.",
+     "Right: she is the reference when things are uncertain.",
+     "The babies were not distressed by a parting.",
+     "Nothing is repeated until it becomes dull."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-emotions-8",
+   "unit": "infancy-social",
+   "topic": "infant-emotions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With a much deeper drop nearly no baby crosses, and with a flat table nearly all cross, whatever the mother's face. What does this tell us about social referencing?",
+   "stimulus": "infant-emotions-s2",
+   "options": [
+    "It works best when the danger is greatest",
+    "It is a matter of obeying one's mother",
+    "It is found with mothers and with no other person",
+    "It matters when the case is unclear"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is why the team first had to find a depth that made babies unsure.",
+    "options": [
+     "With a deep drop the face makes hardly any difference.",
+     "Babies ignore the face when they can see for themselves.",
+     "The depth tells us nothing about that. Babies use other trusted people too.",
+     "Right: the face helps to decide what the eyes leave open."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-emotions-9",
+   "unit": "infancy-social",
+   "topic": "infant-emotions",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Selma, 10 months, plays happily. Her grandmother goes to the kitchen, and Selma howls. At 4 months she did not mind this. Which change in thinking helps to explain it?",
+   "options": [
+    "She can now keep an absent person in mind",
+    "She has learned the word \"kitchen\"",
+    "She has lost trust in her grandmother",
+    "She has forgotten who her grandmother is within a few minutes, and so she is afraid"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Separation anxiety needs object permanence and does not yet have a sense of time: \"back in two minutes\" means little.",
+    "options": [
+     "Right: she can miss someone she has in mind but cannot see.",
+     "Knowing the word would not make her cry.",
+     "Crying at a parting is typical and is no sign of lost trust.",
+     "Then she would have no reason to miss her."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-emotions-10",
+   "unit": "infancy-social",
+   "topic": "infant-emotions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which feeling is typically the last of these four to be seen clearly?",
+   "options": [
+    "Distress",
+    "Joy at a face",
+    "Fear of strangers",
+    "Interest"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fear comes when babies can compare what they see with what they know.",
+    "options": [
+     "Newborns show it from the first day.",
+     "Social smiles come at about 6 to 8 weeks.",
+     "Right: it shows in the second half of the first year.",
+     "Newborns already look with interest at faces and patterns."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-emotions-11",
+   "unit": "infancy-social",
+   "topic": "infant-emotions",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are examples of co-regulation? Select all that apply.",
+   "options": [
+    "A father rocks his crying daughter until she is quiet",
+    "A baby sucks her thumb when she is alone in the crib",
+    "A baby cries more loudly when nobody comes",
+    "A nurse hums to a baby during a blood test and strokes his head"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "First with help, later alone: calming grows from shared to own skill.",
+    "options": [
+     "Correct: his calm movements help her to calm down.",
+     "She calms herself. This is self-soothing.",
+     "Nobody helps here.",
+     "Correct: another person helps to lower his distress."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-emotions-12",
+   "unit": "infancy-social",
+   "topic": "infant-emotions",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the still-face procedure a mother plays, then goes blank for two minutes, then plays again. Most babies of 2 to 9 months look away, smile less and fuss during the blank time. Which conclusion fits? Select all that apply.",
+   "options": [
+    "Babies are harmed for life by two minutes of this",
+    "Babies expect a partner to respond",
+    "Babies notice voices and ignore faces",
+    "Babies wish to be left alone"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Edward Tronick described this in the 1970s, and the result has been found many times.",
+    "options": [
+     "The effect is short, and most babies recover during the second play time.",
+     "Correct: the change upsets them, so they must have expected the give and take to go on.",
+     "The blank face is part of what upsets them.",
+     "Many try hard to win the mother back: they smile, babble and reach."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-emotions-13",
+   "unit": "infancy-social",
+   "topic": "infant-emotions",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the time line of the first year.",
+   "why": {
+    "correct": "Typical ages. Babies born early are often later by the weeks that they came too soon."
+   },
+   "specific": {
+    "frame": "At about 6 to 8 weeks babies start to smile at ___. At about 3 to 4 months they ___. From about 8 months many cry when a caregiver ___.",
+    "slots": {
+     "a": {
+      "label": "Smile at",
+      "options": [
+       "people",
+       "nobody"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the sleepy smile of the newborn."
+      }
+     },
+     "b": {
+      "label": "Then",
+      "options": [
+       "laugh",
+       "feel guilt"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Guilt needs a sense of self and comes after the first birthday."
+      }
+     },
+     "c": {
+      "label": "Cry when",
+      "options": [
+       "leaves",
+       "smiles"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A smile of a trusted person calms them."
+      }
+     }
+    },
+    "model": "At about 6 to 8 weeks babies start to smile at people. At about 3 to 4 months they laugh. From about 8 months many cry when a caregiver leaves."
+   }
+  },
+  {
+   "id": "dvp-infant-emotions-14",
+   "unit": "infancy-social",
+   "topic": "infant-emotions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did crying fall in the 14-month group after four weeks? Give a positive number.",
+   "stimulus": "infant-emotions-s3",
+   "why": {
+    "correct": "$\\frac{21-5}{21} = 76\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          21,
+          5
+         ]
+        },
+        21
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        21,
+        5
+       ]
+      },
+      "why": "That is the fall in minutes. Divide it by 21."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        5,
+        21
+       ]
+      },
+      "why": "That is what is left, not the fall."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-emotions-15",
+   "unit": "infancy-social",
+   "topic": "infant-emotions",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the 14-month-olds cry longest on the first day?",
+   "stimulus": "infant-emotions-s3",
+   "options": [
+    "They understand least of the three groups",
+    "Separation anxiety is near its peak",
+    "They are hungry at that time of the day, and the others are not",
+    "They dislike other children"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "All three groups cry less after four weeks, as the place and the people become familiar.",
+    "options": [
+     "The youngest understand least, and they cry the shortest time.",
+     "Right: it is typically strongest between 12 and 18 months.",
+     "Nothing in the table points to hunger.",
+     "Crying follows the goodbye and falls within weeks among the same children."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-emotions-16",
+   "unit": "infancy-social",
+   "topic": "infant-emotions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A parent says, \"He cries when I leave, so he must be unhappy there all day.\" What do the numbers suggest?",
+   "stimulus": "infant-emotions-s3",
+   "options": [
+    "The parent is right, since crying shows how the day goes",
+    "The parent should slip out without a goodbye, so that he does not notice",
+    "Crying at the goodbye is short and fades",
+    "The child does not care about the parent"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A strong moment at the door is easy to take for the whole day.",
+    "options": [
+     "The crying lasts 21 minutes on the first day and 5 later.",
+     "The table does not test this.",
+     "Right: it says little about the rest of the day, which would have to be watched as well.",
+     "Protest at parting shows the opposite."
+    ]
+   }
+  }
+ ]
+}
