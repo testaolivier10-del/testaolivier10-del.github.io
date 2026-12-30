@@ -1,0 +1,199 @@
+{
+ "id": "frq-the-reading-room-on-quill-street",
+ "type": "problem",
+ "points": 10,
+ "title": "The reading room on Quill Street",
+ "units": [
+  "social-change"
+ ],
+ "topics": [
+  "causes-social-change",
+  "movement-theories",
+  "social-movements",
+  "collective-behavior"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two districts, one plan",
+  "invented": true,
+  "text": "In January a city says that it will close the reading rooms of two poor districts, Quill Street and Marsh End, to save money. People in both are angry. In Quill Street a tenants' club with a hall, a treasurer and a phone list calls a meeting. Its leaflet says: \"The money went into the new plaza. Give back 2% of it. Last year we won the crossing light together.\" In March 1,400 people sit down in front of the city hall, refuse to leave and let themselves be carried away. In April the mayor's party splits before an election. In May the city keeps the room in Quill Street open. The one in Marsh End closes without a protest.",
+  "table": {
+   "caption": "Survey of 500 adults in each district in February (invented data for practice)",
+   "cols": [
+    "",
+    "Quill Street",
+    "Marsh End"
+   ],
+   "rows": [
+    [
+     "Say that the plan is unfair",
+     "82%",
+     "85%"
+    ],
+    [
+     "Belong to a club or congregation",
+     "46%",
+     "14%"
+    ],
+    [
+     "Were asked by someone to come to a protest",
+     "38%",
+     "4%"
+    ],
+    [
+     "Think that protest can change the plan",
+     "57%",
+     "18%"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many of the 500 people asked in Quill Street had been asked to come to a protest, and how many times as high was this share as in Marsh End?",
+   "rubric": [
+    {
+     "point": "500 × 0.38 = 190 people.",
+     "accept": [
+      "190"
+     ]
+    },
+    {
+     "point": "38 ÷ 4 = 9.5 times as high.",
+     "accept": [
+      "9.5 times"
+     ]
+    }
+   ],
+   "sample": "In Quill Street 500 × 0.38 = 190 people had been asked. The share is 38 ÷ 4 = 9.5 times as high as in Marsh End.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       38,
+       4
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         38,
+         4
+        ]
+       },
+       "why": "That is the gap in percentage points. \"Times as high\" asks for a ratio."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "A student says, \"Quill Street protested because people there were angrier.\" Use the table to reply, and name the theory that explains the difference better.",
+   "rubric": [
+    {
+     "point": "Anger was about equal: 82% and 85% called the plan unfair, and Marsh End was slightly higher.",
+     "accept": [
+      "82% and 85%",
+      "no more anger in Quill Street"
+     ]
+    },
+    {
+     "point": "Resource mobilization: Quill Street had a hall, a treasurer, a phone list and members (46% against 14%).",
+     "accept": [
+      "resource mobilization",
+      "club, hall, phone list"
+     ]
+    }
+   ],
+   "sample": "The table does not support this. In Marsh End 85% called the plan unfair, against 82% in Quill Street. Resource mobilization theory explains more. Quill Street had a hall, a treasurer and a phone list, and 46% belonged to some group, against 14% in Marsh End."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Break the leaflet down into the three tasks of a collective action frame. Which row of the table fits its last sentence?",
+   "rubric": [
+    {
+     "point": "Diagnosis: the money went into the plaza. Cure: give back 2%. Reason to act: we won the crossing light together.",
+     "accept": [
+      "problem, solution, call",
+      "money went to the plaza",
+      "give back 2%"
+     ]
+    },
+    {
+     "point": "The last row: belief that protest can change the plan (57% against 18%), or cognitive liberation.",
+     "accept": [
+      "57% against 18%",
+      "cognitive liberation",
+      "belief that acting works"
+     ]
+    }
+   ],
+   "sample": "The leaflet names the problem (the money went into the plaza), offers a solution (give back 2%) and gives a reason to act (we won before). The last sentence is about the belief that acting can work. This fits the last row, 57% against 18%. McAdam calls it cognitive liberation."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "What kind of action took place in March? Then explain how the split in the mayor's party may have mattered, using one concept.",
+   "rubric": [
+    {
+     "point": "Civil disobedience: open, without violence, with the penalty accepted.",
+     "accept": [
+      "civil disobedience",
+      "sit-in"
+     ]
+    },
+    {
+     "point": "Political opportunity: a divided party before an election needs votes and is more open to pressure.",
+     "accept": [
+      "political opportunity",
+      "opening",
+      "divided leaders"
+     ]
+    }
+   ],
+   "sample": "It was civil disobedience. People broke a rule openly and without violence, and let themselves be carried away. The split in April was a political opportunity. A divided party that faces an election cannot ignore a district that has just shown its strength."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Does this story prove that the protest saved the reading room? Give one other explanation and one thing that you would check.",
+   "rubric": [
+    {
+     "point": "Another explanation, for example: the city may have found money or wanted votes in Quill Street anyway, or the room there was used more.",
+     "accept": [
+      "election",
+      "room was used more",
+      "other money"
+     ]
+    },
+    {
+     "point": "A check, for example: records of the city's talks before March, visitor numbers of both rooms, or other cities with and without protests.",
+     "accept": [
+      "council records",
+      "visitor numbers",
+      "compare other cities"
+     ]
+    }
+   ],
+   "sample": "No. Two districts are a comparison, not an experiment. The room in Quill Street may have had more visitors, or the party may have needed that district's votes with or without the protest. I would read the notes of the council from before March, compare the visitor numbers of the two rooms, and look at other cities that planned such closings."
+  }
+ ]
+}
