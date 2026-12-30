@@ -1,0 +1,609 @@
+{
+ "stimuli": {
+  "control-theory-s1": {
+   "kind": "text",
+   "title": "Four people at two in the morning",
+   "text": "The till of an empty gas station stands open. Four people walk past, one after the other, and each sees it. Each keeps walking. Later they say why.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Rhea:</b> ‘I thought of my grandmother's face.'<br><b>Stefan:</b> ‘I start as an apprentice on Monday. I've worked two years for that place.'<br><b>Tala:</b> ‘I hardly noticed. I was late for the bakery shift, and after that there's practice.'<br><b>Uri:</b> ‘It's wrong. It would be wrong if it were one dollar.'"
+  },
+  "control-theory-s2": {
+   "kind": "quantitative",
+   "title": "Would someone step in?",
+   "text": "A city health office asks people in three neighborhoods with similar incomes whether their neighbors would act if children skipped school and hung about, and whether neighbors can be trusted. It also counts how many residents have moved in within the last two years.",
+   "invented": true,
+   "table": {
+    "caption": "Three neighborhoods with similar incomes (invented data for practice)",
+    "cols": [
+     "",
+     "Alder Park",
+     "Birch Row",
+     "Cedar Flats"
+    ],
+    "rows": [
+     [
+      "Say that neighbors would step in",
+      "78%",
+      "52%",
+      "24%"
+     ],
+     [
+      "Say that neighbors can be trusted",
+      "74%",
+      "55%",
+      "30%"
+     ],
+     [
+      "Moved in within two years",
+      "12%",
+      "31%",
+      "58%"
+     ],
+     [
+      "Assaults and robberies per 1,000 people in a year",
+      "6",
+      "13",
+      "24"
+     ]
+    ]
+   }
+  },
+  "control-theory-s3": {
+   "kind": "quantitative",
+   "title": "Where the bikes go",
+   "text": "A college counts 400 bikes parked at four places for a month, 100 at each.",
+   "invented": true,
+   "table": {
+    "caption": "Bike thefts in a month (invented data for practice)",
+    "cols": [
+     "Place",
+     "Lock",
+     "People passing by",
+     "Stolen"
+    ],
+    "rows": [
+     [
+      "Main square",
+      "good",
+      "many",
+      "1"
+     ],
+     [
+      "Main square",
+      "poor",
+      "many",
+      "4"
+     ],
+     [
+      "Behind the gym",
+      "good",
+      "few",
+      "5"
+     ],
+     [
+      "Behind the gym",
+      "poor",
+      "few",
+      "20"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-control-theory-1",
+   "unit": "deviance-crime",
+   "topic": "control-theory",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What question does social control theory start from?",
+   "options": [
+    "Why do some people learn to be criminals?",
+    "Who decides what counts as a crime?",
+    "Why do most people follow the rules?",
+    "What does crime do for society?"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Hirschi turned the usual question around in 1969: not \"Why did they do it?\" but \"Why don't we all?\"",
+    "options": [
+     "That is where Sutherland starts.",
+     "That is the question of conflict and labeling theories.",
+     "Right: temptation is taken for granted. What needs explaining is restraint.",
+     "That is Durkheim's question about functions."
+    ]
+   }
+  },
+  {
+   "id": "sgy-control-theory-2",
+   "unit": "deviance-crime",
+   "topic": "control-theory",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which part of the social bond holds Stefan back?",
+   "stimulus": "control-theory-s1",
+   "options": [
+    "Attachment",
+    "Commitment",
+    "Belief",
+    "Involvement"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Commitment is about what you stand to lose.",
+    "options": [
+     "That is Rhea, who thinks of a person she loves.",
+     "Right: he has put years into a future that he could lose.",
+     "That is Uri, who speaks of right and wrong.",
+     "That is Tala, whose night is full."
+    ]
+   }
+  },
+  {
+   "id": "sgy-control-theory-3",
+   "unit": "deviance-crime",
+   "topic": "control-theory",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rhea's grandmother will never hear of the till. Why does attachment work all the same?",
+   "stimulus": "control-theory-s1",
+   "options": [
+    "She carries the other person's view with her",
+    "She expects the police to tell her grandmother",
+    "Her grandmother taught her that tills are kept locked",
+    "She has no time to stop at the gas station"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why control theory looks at ties and not only at supervision.",
+    "options": [
+     "Right: caring about people makes their judgment present even when they are away.",
+     "She does not speak of being caught.",
+     "This one was open. What counts is the face she thinks of.",
+     "That would be Tala's reason."
+    ]
+   }
+  },
+  {
+   "id": "sgy-control-theory-4",
+   "unit": "deviance-crime",
+   "topic": "control-theory",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A critic says: \"The four tell us why they think they walked on. That may not be the real cause.\" What study would answer the critic best?",
+   "stimulus": "control-theory-s1",
+   "options": [
+    "One that asks forty more people outside the gas station",
+    "One that asks the same four people again on another day",
+    "One that asks thieves why they stole",
+    "One that measures ties first and rule breaking years later"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Hirschi's own survey of about 4,000 students asked for ties and offenses at one time, a limit that later long studies have worked on.",
+    "options": [
+     "More stories told afterward have the same weakness.",
+     "The same people may repeat the same story.",
+     "This reverses the outcome and keeps the problem.",
+     "Right: the ties are then recorded before anyone has a story to tell."
+    ]
+   }
+  },
+  {
+   "id": "sgy-control-theory-5",
+   "unit": "deviance-crime",
+   "topic": "control-theory",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which idea do the first two rows measure?",
+   "stimulus": "control-theory-s2",
+   "options": [
+    "Self-control",
+    "Attachment to parents",
+    "Collective efficacy",
+    "Differential association"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Robert Sampson and colleagues used questions of this kind in 343 parts of Chicago in 1995.",
+    "options": [
+     "That belongs to a person and not to a street.",
+     "The questions are about neighbors.",
+     "Right: trust and readiness to act for the common good, taken together.",
+     "That is about learning reasons for crime."
+    ]
+   }
+  },
+  {
+   "id": "sgy-control-theory-6",
+   "unit": "deviance-crime",
+   "topic": "control-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as high is the rate of assaults and robberies in Cedar Flats as in Alder Park?",
+   "stimulus": "control-theory-s2",
+   "why": {
+    "correct": "$\\frac{24}{6} = 4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      24,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is the difference per 1,000 people. The question asks how many times as high."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-control-theory-7",
+   "unit": "deviance-crime",
+   "topic": "control-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cedar Flats has 8,500 residents. How many such offenses were counted there in the year?",
+   "stimulus": "control-theory-s2",
+   "why": {
+    "correct": "24 per 1,000 people, and 8.5 thousand people: $24 \\times 8.5 = 204$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8.5,
+      24
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        8500,
+        24
+       ]
+      },
+      "why": "The rate is per 1,000 people. Divide the residents by 1,000 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-control-theory-8",
+   "unit": "deviance-crime",
+   "topic": "control-theory",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A council member says: \"More trust will bring down violence.\" What else in the table could lie behind both?",
+   "stimulus": "control-theory-s2",
+   "options": [
+    "The incomes of the three neighborhoods",
+    "The number of people who were asked in each place",
+    "The weather, which is warmer in some parts of a city",
+    "The share of people who have just moved in"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Violence can also make people move away and trust each other less. The arrow may run both ways.",
+    "options": [
+     "They are similar, so they cannot explain the gap.",
+     "That would affect how exact the percents are, not violence.",
+     "Within one city it hardly differs, and it is not in the table.",
+     "Right: where residents keep changing, trust has little time to grow, and strangers are hard to tell from neighbors."
+    ]
+   }
+  },
+  {
+   "id": "sgy-control-theory-9",
+   "unit": "deviance-crime",
+   "topic": "control-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the 400 bikes were stolen?",
+   "stimulus": "control-theory-s3",
+   "why": {
+    "correct": "$1 + 4 + 5 + 20 = 30$ bikes, and $\\frac{30}{400} = 7.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      30,
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is the number of bikes. Divide it by 400."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-control-theory-10",
+   "unit": "deviance-crime",
+   "topic": "control-theory",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do \"people passing by\" stand for in routine activity theory?",
+   "stimulus": "control-theory-s3",
+   "options": [
+    "The motivated offender",
+    "The guardian",
+    "The suitable target",
+    "The social bond of the thief"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Lawrence Cohen and Marcus Felson, 1979: offender, target, no guardian. Take away one and the crime does not happen.",
+    "options": [
+     "A thief may be among them, but many eyes make theft harder.",
+     "Right: ordinary eyes protect a target, whether or not a guard is on duty.",
+     "The target is the bike with a poor lock.",
+     "The theory leaves the thief's ties aside."
+    ]
+   }
+  },
+  {
+   "id": "sgy-control-theory-11",
+   "unit": "deviance-crime",
+   "topic": "control-theory",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The college cannot change who wants a bike. Which step does the table support most?",
+   "stimulus": "control-theory-s3",
+   "options": [
+    "Move the racks from the gym to the square",
+    "Teach thieves about the value of honesty",
+    "Close the main square at noon",
+    "Give out poor locks for free"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The theory looks at places and moments and has less to say about why someone wants to steal.",
+    "options": [
+     "Right: with the same locks the losses at the square are a fifth as large.",
+     "The table offers nothing on that, and the thieves are unknown.",
+     "That would take away the many eyes.",
+     "Poor locks go with four times the losses."
+    ]
+   }
+  },
+  {
+   "id": "sgy-control-theory-12",
+   "unit": "deviance-crime",
+   "topic": "control-theory",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Michael Gottfredson and Hirschi moved in 1990 from social bonds to self-control. What changed in the explanation?",
+   "options": [
+    "The cause moved from the person to the neighborhood",
+    "The cause moved from crime to the law",
+    "The cause moved from childhood to the first job",
+    "The cause moved from present ties to habits learned as a child"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Robert Sampson and John Laub disagree. In their long study, marriage, work or the army turned many offenders away from crime as adults.",
+    "options": [
+     "It moved the other way, further into the person.",
+     "They kept to the question of who breaks rules.",
+     "They pointed back to the way children are raised.",
+     "Right: in their view self-control is set by about age ten and stays with a person."
+    ]
+   }
+  },
+  {
+   "id": "sgy-control-theory-13",
+   "unit": "deviance-crime",
+   "topic": "control-theory",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which steps would social disorganization theory recommend to a neighborhood with much crime? Select all that apply.",
+   "options": [
+    "Help tenants to stay longer in their homes",
+    "Support a street association and a youth club",
+    "Look for families with bad blood and make them leave",
+    "Raise the rents so that people move more often"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Clifford Shaw and Henry McKay found in 1942 that certain parts of Chicago had high rates for decades, whichever group lived there.",
+    "options": [
+     "Right: people who stay come to know each other.",
+     "Right: local groups build ties and shared watchfulness.",
+     "Not right: the theory blames conditions and not the kind of people.",
+     "Not right: more moving is part of the problem."
+    ]
+   }
+  },
+  {
+   "id": "sgy-control-theory-14",
+   "unit": "deviance-crime",
+   "topic": "control-theory",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which finding would count against broken windows theory? Select all that apply.",
+   "options": [
+    "Cities that did not fine people for small offenses saw crime fall just as fast",
+    "Crime is higher on streets with much litter",
+    "Residents say that litter makes them afraid",
+    "A cleaned street stays clean for a year"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Crime fell in most large American cities in the 1990s, with and without such policing. Experts still argue about its share.",
+    "options": [
+     "Right: the fall then needs another explanation.",
+     "Not right: this fits the theory, though poverty could cause both.",
+     "Not right: fear is one of the steps in the theory.",
+     "Not right: this fits the idea that order keeps itself up."
+    ]
+   }
+  },
+  {
+   "id": "sgy-control-theory-15",
+   "unit": "deviance-crime",
+   "topic": "control-theory",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two theories look at a boy whose friends all steal. How do Sutherland and Hirschi differ about the friends?",
+   "options": [
+    "For Sutherland they teach him, for Hirschi loose ties let him drift to them",
+    "For Sutherland they are a sign of weak self-control, and for Hirschi they are the teachers who cause it",
+    "For both the friends make the law and decide what counts as theft",
+    "For both the friends have no bearing on what the boy does next"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Studies that follow teenagers over time find some of each: friends teach, and like seeks like.",
+    "options": [
+     "Right: in one view the friends are a cause, in the other mostly a sign.",
+     "This turns the two around.",
+     "Neither theory is about making law.",
+     "Sutherland gives them the leading part."
+    ]
+   }
+  },
+  {
+   "id": "sgy-control-theory-16",
+   "unit": "deviance-crime",
+   "topic": "control-theory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A well paid manager with a family, a full calendar and a seat on the school board hides company losses for years. Why is this case awkward for the social bond?",
+   "options": [
+    "The manager has no commitment to lose",
+    "The case shows that managers have no friends",
+    "The manager broke a norm and not a law",
+    "The manager seems well tied in and breaks the law"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A defender could say that belief was weak. A critic would add that the bonds themselves, such as a bonus and loyalty to the team, can push toward the fraud.",
+    "options": [
+     "A career and a good name are just that.",
+     "Nothing in it says so.",
+     "Hiding losses from owners is fraud.",
+     "Right: attachment, commitment and involvement all look strong."
+    ]
+   }
+  },
+  {
+   "id": "sgy-control-theory-17",
+   "unit": "deviance-crime",
+   "topic": "control-theory",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Name the four parts of the social bond in these cases.",
+   "why": {
+    "correct": "People, stake, time, conviction."
+   },
+   "specific": {
+    "frame": "Caring what your coach thinks is ___. Having a career to lose is ___. Having no free evening is ___. Thinking that stealing is wrong is ___.",
+    "slots": {
+     "a": {
+      "label": "The coach",
+      "options": [
+       "attachment",
+       "belief"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Belief is about right and wrong, not about a person."
+      }
+     },
+     "b": {
+      "label": "The career",
+      "options": [
+       "commitment",
+       "involvement"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Involvement is about time."
+      }
+     },
+     "c": {
+      "label": "No free evening",
+      "options": [
+       "involvement",
+       "attachment"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Attachment is about people you care for."
+      }
+     },
+     "d": {
+      "label": "Stealing is wrong",
+      "options": [
+       "belief",
+       "commitment"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Commitment is about what you could lose."
+      }
+     }
+    },
+    "model": "Caring what your coach thinks is attachment. Having a career to lose is commitment. Having no free evening is involvement. Thinking that stealing is wrong is belief."
+   }
+  }
+ ]
+}
