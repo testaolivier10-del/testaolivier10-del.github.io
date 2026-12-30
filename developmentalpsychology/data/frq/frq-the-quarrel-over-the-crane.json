@@ -1,0 +1,186 @@
+{
+ "id": "frq-the-quarrel-over-the-crane",
+ "type": "problem",
+ "points": 9,
+ "title": "The quarrel over the crane: aggression, discipline and a trial",
+ "units": [
+  "early-childhood-social"
+ ],
+ "topics": [
+  "discipline",
+  "siblings-peers",
+  "early-aggression-media"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A crane and a trial",
+  "invented": true,
+  "text": "In the sand yard Anton, 4, wants the toy crane that Lea is using. He pushes her over and takes it. Later Lea stumbles and knocks down his sand road. \"You did that on purpose!\" he shouts, and he slaps her. In the same town, 120 preschoolers rated as aggressive take part in a study. By lot, half of their teachers learn two things: to point out to a child how the other one feels, and to practice with the children why someone might bump into you by accident. After six months observers who do not know the groups count acts of physical aggression.",
+  "table": {
+   "caption": "Children with fewer than two aggressive acts a week after six months (invented data for practice)",
+   "cols": [
+    "Group",
+    "Children",
+    "Fewer than two acts a week"
+   ],
+   "rows": [
+    [
+     "Trained teachers",
+     "60",
+     "39"
+    ],
+    [
+     "Usual practice",
+     "60",
+     "24"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Classify Anton's push and his slap. For each, name the kind of aggression by its aim or trigger and give the evidence.",
+   "rubric": [
+    {
+     "point": "The push is instrumental (or proactive) aggression: it is a means to get the crane.",
+     "accept": [
+      "instrumental aggression, he wants the crane"
+     ]
+    },
+    {
+     "point": "The slap is reactive (or hostile) aggression: an angry answer to a felt attack.",
+     "accept": [
+      "reactive aggression, he feels attacked",
+      "hostile aggression, he wants to hurt her back"
+     ]
+    }
+   ],
+   "sample": "The push is instrumental: Anton uses it to get the crane. The slap is reactive: he is angry because he feels attacked, and he strikes back."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Lea stumbled. Name the bias that shows in what Anton shouts, and explain how it could make his conflicts more frequent over time.",
+   "rubric": [
+    {
+     "point": "Hostile attribution bias: he reads hostile intent into an accident or an unclear act.",
+     "accept": [
+      "hostile attribution"
+     ]
+    },
+    {
+     "point": "He strikes back at accidents, others then dislike or attack him, and this seems to confirm his view.",
+     "accept": [
+      "others really become hostile, so the belief is strengthened"
+     ]
+    }
+   ],
+   "sample": "He shows a hostile attribution bias, since he takes an accident for an attack. If he often strikes back in such moments, other children will come to avoid him or hit him. Then the world really is less friendly, and his belief grows stronger."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find the percent of children with fewer than two acts a week in each group and the difference in percentage points.",
+   "rubric": [
+    {
+     "point": "39/60 = 65% and 24/60 = 40%.",
+     "accept": [
+      "65% and 40%"
+     ]
+    },
+    {
+     "point": "A difference of 25 percentage points.",
+     "accept": [
+      "25 points"
+     ]
+    }
+   ],
+   "sample": "With trained teachers it is 39/60 = 65%, with usual practice 24/60 = 40%. The difference is 25 percentage points.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "pct",
+        "args": [
+         39,
+         60
+        ]
+       },
+       {
+        "fn": "pct",
+        "args": [
+         24,
+         60
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         39,
+         24
+        ]
+       },
+       "why": "That is the difference in children. Turn each number into a percent of 60 first."
+      },
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         39,
+         60
+        ]
+       },
+       "why": "That is the share in one group. Subtract the share in the other."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Give two features of this study that support the conclusion that the training caused the difference, and one question that it cannot answer.",
+   "rubric": [
+    {
+     "point": "Assignment by lot makes the groups alike on average at the start.",
+     "accept": [
+      "random assignment",
+      "groups formed by lot"
+     ]
+    },
+    {
+     "point": "The observers did not know the groups, so their hopes could not color the counts.",
+     "accept": [
+      "blind observers",
+      "a control group shows what happens without training"
+     ]
+    },
+    {
+     "point": "An open question, such as which of the two parts worked, whether the effect lasts, or whether it holds in other places or at home.",
+     "accept": [
+      "which part of the training mattered",
+      "whether it lasts beyond six months"
+     ]
+    }
+   ],
+   "sample": "The groups were formed by lot, so they should have been alike at the start. The observers did not know who was in which group, so they could not favor one. The study cannot tell which part of the training did the work, since all trained teachers learned both."
+  }
+ ]
+}
