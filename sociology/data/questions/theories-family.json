@@ -1,0 +1,587 @@
+{
+ "stimuli": {
+  "theories-family-s1": {
+   "kind": "quantitative",
+   "title": "One family over thirty years",
+   "text": "A researcher asked an invented couple, Halima and Oskar, to look back over their weeks at four stages. The figures are hours of unpaid work at home a week.",
+   "invented": true,
+   "table": {
+    "caption": "Unpaid work at home by stage (invented data for practice)",
+    "cols": [
+     "Stage",
+     "Halima",
+     "Oskar"
+    ],
+    "rows": [
+     [
+      "New couple",
+      "9",
+      "7"
+     ],
+     [
+      "Two small children",
+      "38",
+      "14"
+     ],
+     [
+      "Two teenagers",
+      "21",
+      "12"
+     ],
+     [
+      "Empty nest",
+      "11",
+      "9"
+     ]
+    ]
+   }
+  },
+  "theories-family-s2": {
+   "kind": "text",
+   "title": "Grandma's hip",
+   "text": "A student writes about one winter.",
+   "source": "Invented passage for practice",
+   "passage": "In November my grandmother broke her hip. My mother cut her hours to look after her, so we had less money. My brother gave up the trip with his class. I moved home from the dorm to drive people around, and my grades went down. My father learned to cook, badly, and now he likes it. In March she walked again. On Sundays she calls us one by one and asks what we ate. If someone has not called back by six, we all hear about it."
+  },
+  "theories-family-s3": {
+   "kind": "text",
+   "title": "Two talks on one evening",
+   "text": "Two scholars spoke about the same figures: later marriage, fewer births, more one-parent homes.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Speaker A.</b> Children need time and stable adults. For two generations we have put the wishes of adults first. The bill comes later, in schools, in courts and in lonely old age. An institution that asks for nothing holds nothing together.<br><b>Speaker B.</b> The family that my colleague misses lasted about fifteen years and kept a good many women in the kitchen against their will. Children need care, money and peace. I have seen homes with two parents and none of the three, and homes with one parent and all of them."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-theories-family-1",
+   "unit": "family",
+   "topic": "theories-family",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which question would a functionalist ask first about the family?",
+   "options": [
+    "Who gains from the way work is shared at home?",
+    "How do members make one another feel like a family?",
+    "What does each partner get and give?",
+    "What does it do for society?"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "George Murdock looked at 250 societies in 1949 and named four functions: ordering sexual ties, having children, sharing work and goods, and raising the young.",
+    "options": [
+     "That is where conflict and feminist theories begin.",
+     "That is an interactionist question.",
+     "That is an exchange theorist's question.",
+     "Right: the view starts from needs such as raising children."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-family-2",
+   "unit": "family",
+   "topic": "theories-family",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What share of the unpaid work did Halima do while the children were small? Give a percent.",
+   "stimulus": "theories-family-s1",
+   "why": {
+    "correct": "$38 + 14 = 52$ hours. $\\frac{38}{52} = 73.1\\%$. As a new couple her share was $\\frac{9}{16} = 56\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      38,
+      {
+       "fn": "add",
+       "args": [
+        38,
+        14
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        14,
+        52
+       ]
+      },
+      "why": "That is Oskar's share."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        38,
+        14
+       ]
+      },
+      "why": "That is a ratio: she did 2.7 times as much. The question asks for her share of the total."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-family-3",
+   "unit": "family",
+   "topic": "theories-family",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The table is built on which idea?",
+   "stimulus": "theories-family-s1",
+   "options": [
+    "The family decline thesis",
+    "The family life cycle",
+    "Exogamy",
+    "The Davis-Moore thesis"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Critics note that many families do not follow the list: some skip children, part, or start again at fifty.",
+    "options": [
+     "It compares periods of history, not stages of one family.",
+     "Right: tasks change as a family moves from stage to stage.",
+     "That is a rule on whom one may marry.",
+     "That explains unequal pay between jobs."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-family-4",
+   "unit": "family",
+   "topic": "theories-family",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would a socialist feminist say about the row \"Two small children\"?",
+   "stimulus": "theories-family-s1",
+   "options": [
+    "Unpaid work keeps the economy supplied",
+    "It shows a sensible division of roles that keeps the couple stable",
+    "It shows that Oskar is an unkind person",
+    "The hours are not work, since nobody pays for them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Friedrich Engels linked the family to property in 1884. Feminist scholars of the 1970s added the housework.",
+    "options": [
+     "Right: employers get today's workers and tomorrow's without paying for the care.",
+     "That is close to Parsons.",
+     "The theory looks at arrangements and not at one man's character.",
+     "The theory says the reverse: it is work, and it is hidden because it is unpaid."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-family-5",
+   "unit": "family",
+   "topic": "theories-family",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why should we be careful with the figures of Halima and Oskar?",
+   "stimulus": "theories-family-s1",
+   "options": [
+    "Two people are too many for a case study",
+    "The figures are in hours and not in minutes",
+    "Halima's figures are higher, so she has probably been counted twice",
+    "They are recalled years later"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Time diaries filled in on the day do better. In many studies the two partners' own estimates add up to more than 100%.",
+    "options": [
+     "A case study can be of one.",
+     "Hours are fine for this purpose.",
+     "Nothing suggests this. Higher figures are the finding.",
+     "Right: people misremember hours, and couples tend to give themselves credit."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-family-6",
+   "unit": "family",
+   "topic": "theories-family",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which idea fits the first half of the story best?",
+   "stimulus": "theories-family-s2",
+   "options": [
+    "Homogamy",
+    "Sense of entitlement",
+    "Linked lives",
+    "Serial monogamy"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The life course view, which you met in chapter 6, adds two more ideas: timing, and the period of history in which it happens.",
+    "options": [
+     "That is about partners who are alike.",
+     "That is the feeling that one may ask for special treatment.",
+     "Right: one fall changed the work, school and plans of four other people.",
+     "That is several partners, one after another."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-family-7",
+   "unit": "family",
+   "topic": "theories-family",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The Sunday calls show what David Morgan and others call doing family. Why?",
+   "stimulus": "theories-family-s2",
+   "options": [
+    "The calls are required by law",
+    "The tie is kept up by repeated acts",
+    "The calls prove that they are related by blood",
+    "The calls serve to pass on property"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Janet Finch added that families also display themselves, with photos on the wall or a table in a restaurant, so that others see them as one.",
+    "options": [
+     "No law asks for them.",
+     "Right: calling, asking and scolding are what make them a family that week.",
+     "Many blood relatives do not call, and many callers are not related.",
+     "Nothing is handed over but news about supper."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-family-8",
+   "unit": "family",
+   "topic": "theories-family",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How would family systems theory describe the father who learns to cook?",
+   "stimulus": "theories-family-s2",
+   "options": [
+    "One part shifts to steady the whole",
+    "He wants to win power over his wife",
+    "He carries out the expressive role that nature gave him",
+    "He is a case of retreatism, giving up both goals and means"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The theory came from therapists. Critics say that a smooth system can hide who carries the load.",
+    "options": [
+     "Right: when the mother's time went elsewhere, his role moved.",
+     "The story gives no sign of a contest.",
+     "No theory here says that nature gave it to him, and he learned it.",
+     "That is Merton's term for dropping out. He is stepping in."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-family-9",
+   "unit": "family",
+   "topic": "theories-family",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which position does speaker A take?",
+   "stimulus": "theories-family-s3",
+   "options": [
+    "Exchange theory",
+    "The view that families are becoming more varied and not worse",
+    "Symbolic interactionism",
+    "The family decline thesis"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "David Popenoe argued this in the 1990s. The other side was argued by Judith Stacey and Stephanie Coontz, among others.",
+    "options": [
+     "It would count what each partner gives and gets.",
+     "That is speaker B.",
+     "It would look at how members make meaning day by day.",
+     "Right: weaker ties are seen as a loss for children and society."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-family-10",
+   "unit": "family",
+   "topic": "theories-family",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which finding would count against speaker B's view that form matters little?",
+   "stimulus": "theories-family-s3",
+   "options": [
+    "One-parent homes have less money on average",
+    "Many women disliked life in the 1950s",
+    "At equal income, children of one parent still do somewhat worse",
+    "The number of one-parent homes has grown since 1960"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many studies find such a remaining gap, smaller than the raw one. B could answer that conflict and moves before the parting explain part of it too.",
+    "options": [
+     "B says this too: money is one of the three needs.",
+     "That supports B.",
+     "Right: then money alone does not explain the gap.",
+     "Both speakers know it. It does not tell what follows for children."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-family-11",
+   "unit": "family",
+   "topic": "theories-family",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would settle less of this dispute than people hope?",
+   "stimulus": "theories-family-s3",
+   "options": [
+    "An agreement on what \"stable\" means",
+    "One more table of numbers",
+    "A study that follows children over many years",
+    "A look at families in other times and countries"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Good theories can be compared with evidence. Values have to be argued for openly.",
+    "options": [
+     "That would help both to talk about the same thing.",
+     "Right: the two also differ on what adults owe children and each other.",
+     "It would answer part of the dispute.",
+     "This would test the claim about what is normal."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-family-12",
+   "unit": "family",
+   "topic": "theories-family",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Parsons said that industrial society had taken many tasks away from the family. Which two did he think were left to it?",
+   "options": [
+    "Raising small children, steadying adults",
+    "Making goods and defending the village",
+    "Teaching science and curing illness",
+    "Voting and collecting taxes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Critics asked for whom the home was a rest. For many wives it was the place of work.",
+    "options": [
+     "Right: the home shapes the young and gives grown-ups rest from work.",
+     "These had moved to factories, armies and police.",
+     "These had moved to schools and hospitals.",
+     "These belong to the state."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-family-13",
+   "unit": "family",
+   "topic": "theories-family",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A daughter drives her father to the clinic each week. \"He drove me to practice for ten years,\" she says. Which theory does her sentence fit best?",
+   "options": [
+    "Conflict theory",
+    "Functionalism",
+    "Queer theory",
+    "Social exchange theory"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Exchange inside families is loose. Parents and children rarely keep an exact account, and most would be offended by one.",
+    "options": [
+     "She names no struggle over scarce goods.",
+     "It would speak of what the care does for society.",
+     "It asks how ideas of what is normal are made.",
+     "Right: she speaks of a favor returned, as reciprocity."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-family-14",
+   "unit": "family",
+   "topic": "theories-family",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 1933 and in 1955 many American couples had small children. The first group often took in relatives and boarders, the second bought houses in new suburbs. What does the family life cycle miss here?",
+   "options": [
+    "That small children need care",
+    "That couples in 1933 did not love their children",
+    "The times in which the stage is lived",
+    "That stages have an order"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Glen Elder followed children of the 1930s for decades and made history part of the life course view.",
+    "options": [
+     "It names this as the main task of the stage.",
+     "Nothing suggests this.",
+     "Right: depression and boom made the same stage very different.",
+     "The order is what the idea is best at."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-family-15",
+   "unit": "family",
+   "topic": "theories-family",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A year of unpaid care in one home comes to 30 hours a week for 52 weeks. A paid helper would cost \\$17 an hour. What would the care cost, in dollars?",
+   "why": {
+    "correct": "$30 \\times 52 = 1{,}560$ hours. $1{,}560 \\times 17 = \\$26{,}520$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        30,
+        52
+       ]
+      },
+      17
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "tol": 10,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        30,
+        17
+       ]
+      },
+      "why": "That is the cost of one week."
+     },
+     {
+      "value": 1560,
+      "why": "That is the number of hours. Multiply by the pay."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-family-16",
+   "unit": "family",
+   "topic": "theories-family",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are fair criticisms of the functionalist view of the family? Select all that apply.",
+   "options": [
+    "It takes one kind of family as the measure for all",
+    "It says little about violence and unequal power at home",
+    "It denies that children need to be raised",
+    "It claims that families are of no use to society"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "In its strongest form the view still asks a good question: if families stop doing something, who will?",
+    "options": [
+     "Right: the homes of the 1950s middle class stood in for the family as such.",
+     "Right: dysfunction is there in theory and was seldom studied.",
+     "Not right: raising children is at its center.",
+     "Not right: it claims the reverse."
+    ]
+   }
+  },
+  {
+   "id": "sgy-theories-family-17",
+   "unit": "family",
+   "topic": "theories-family",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison of three views of the same dinner table.",
+   "why": {
+    "correct": "One table, three questions."
+   },
+   "specific": {
+    "frame": "\"It teaches the children how to behave\" is a ___ remark. \"And who cooked and who will wash up?\" is a ___ remark. \"We are a family because we do this each Friday\" is the view of ___ family.",
+    "slots": {
+     "a": {
+      "label": "Teaches",
+      "options": [
+       "functionalist",
+       "postmodern"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That view doubts large stories. It would not start from what dinner does for society."
+      }
+     },
+     "b": {
+      "label": "Who washes up?",
+      "options": [
+       "feminist",
+       "functionalist"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That view asks what the dinner does, more than who pays for it."
+      }
+     },
+     "c": {
+      "label": "Each Friday",
+      "options": [
+       "doing",
+       "nuclear"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That names who lives in a home and not what they do."
+      }
+     }
+    },
+    "model": "\"It teaches the children how to behave\" is a functionalist remark. \"And who cooked and who will wash up?\" is a feminist remark. \"We are a family because we do this each Friday\" is the view of doing family."
+   }
+  }
+ ]
+}
