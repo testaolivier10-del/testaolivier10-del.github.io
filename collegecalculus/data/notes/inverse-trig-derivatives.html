@@ -1,10 +1,9 @@
 <p>The arcsine, the arccosine and the arctangent turn a number into an angle. You might expect their slopes to be full of sines and cosines. They are not. All that is left are squares and square roots, and this makes these three functions far more useful than they look.</p>
 
 <h2>The arcsine</h2>
-<p>Let $y = \arcsin x$. By its definition $\sin y = x$, with $y$ between $-\frac{\pi}{2}$ and $\frac{\pi}{2}$. Differentiate both sides with respect to $x$:</p>
-<p>$$\cos y \cdot \frac{dy}{dx} = 1, \quad \text{so} \quad \frac{dy}{dx} = \frac{1}{\cos y}$$</p>
-<p>We want $x$ in the answer. The Pythagorean identity gives $\cos y = \pm\sqrt{1 - \sin^2 y} = \pm\sqrt{1 - x^2}$. For angles from $-\frac{\pi}{2}$ to $\frac{\pi}{2}$ the cosine is not negative, so we take the plus sign:</p>
-<p>$$\frac{d}{dx}(\arcsin x) = \frac{1}{\sqrt{1 - x^2}}, \quad -1 \lt x \lt 1$$</p>
+<p>The arcsine undoes the sine, so the inverse function rule applies. At the angle $y$ the sine has the slope $\cos y$. Its inverse therefore has the slope $\frac{1}{\cos y}$ at the matching number $x = \sin y$.</p>
+<p>All that is left is to write $\cos y$ with the letter $x$. Draw a right triangle with the angle $y$ and a longest side of 1. The side opposite the angle is $x$, so the third side is $\sqrt{1 - x^2}$, and that is $\cos y$. The arcsine returns angles from $-\frac{\pi}{2}$ to $\frac{\pi}{2}$. There the cosine is never negative, so the root needs no minus sign. The result:</p>
+<p>$$(\arcsin x)' = \frac{1}{\sqrt{1 - x^2}}, \quad -1 \lt x \lt 1$$</p>
 <p>At $x = 0$ the slope is 1. Toward $\pm 1$ the bottom goes to 0 and the graph becomes vertical. This is why the endpoints are left out of the rule although they are in the domain of the function.</p>
 
 <h2>The arccosine</h2>
@@ -16,7 +15,7 @@
 <p>With $y = \arctan x$ we have $\tan y = x$ and $\sec^2 y \cdot \frac{dy}{dx} = 1$. Now $\sec^2 y = 1 + \tan^2 y = 1 + x^2$. So</p>
 <p>$$\frac{d}{dx}(\arctan x) = \frac{1}{1 + x^2}$$</p>
 <figure id="fig-arctan" data-fig="inverse-trig-derivatives-arctan"><figcaption>The arctangent climbs everywhere. It is steepest at 0 and flattens out as it gets close to its two horizontal asymptotes.</figcaption></figure>
-<p>This one holds for every real $x$, without any root and without any exception. You will meet the fraction $\frac{1}{1 + x^2}$ again and again when you learn to run derivatives backward.</p>
+<p>This rule holds for every real $x$, without any root and without any exception. You will meet the fraction $\frac{1}{1 + x^2}$ again and again when you learn to run derivatives backward.</p>
 <table class="compare">
 <thead><tr><th>Function</th><th>Derivative</th><th>Where</th><th>Slope at 0</th></tr></thead>
 <tbody>
