@@ -1,0 +1,662 @@
+{
+ "stimuli": {
+  "energy-expenditure-s1": {
+   "kind": "quantitative",
+   "title": "What do the organs use?",
+   "text": "Measurements show how much energy each kilogram of an organ uses in a day at rest. The weights belong to an invented adult.",
+   "source": "Rates for each kilogram: classic estimates by Elia (1992). The weights are invented",
+   "table": {
+    "caption": "Energy use at rest",
+    "cols": [
+     "Organ",
+     "Weight (kg)",
+     "Energy for each kg (kcal a day)"
+    ],
+    "rows": [
+     [
+      "Brain",
+      "1.4",
+      "240"
+     ],
+     [
+      "Heart and kidneys",
+      "0.6",
+      "440"
+     ],
+     [
+      "Liver",
+      "1.8",
+      "200"
+     ],
+     [
+      "Muscle",
+      "28",
+      "13"
+     ],
+     [
+      "Fat tissue",
+      "18",
+      "4.5"
+     ]
+    ]
+   }
+  },
+  "energy-expenditure-s2": {
+   "kind": "quantitative",
+   "title": "Two working days",
+   "text": "Two invented adults have the same age, height, weight and resting rate. They differ in their work.",
+   "invented": true,
+   "table": {
+    "caption": "Energy use in 24 hours (invented data for practice)",
+    "cols": [
+     "Part of the day",
+     "Office clerk (kcal)",
+     "Mail carrier (kcal)"
+    ],
+    "rows": [
+     [
+      "Resting metabolism",
+      "1,560",
+      "1,560"
+     ],
+     [
+      "Digesting food",
+      "210",
+      "270"
+     ],
+     [
+      "Work and daily movement",
+      "330",
+      "870"
+     ],
+     [
+      "Exercise",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "energy-expenditure-s3": {
+   "kind": "quantitative",
+   "title": "Three test drinks",
+   "text": "On three mornings a rested volunteer drinks 400 kcal: once as protein, once as carbohydrate, once as fat. The energy use above the resting level is measured for 6 hours.",
+   "invented": true,
+   "table": {
+    "caption": "The cost of handling food (invented data for practice)",
+    "cols": [
+     "Drink",
+     "Energy in the drink (kcal)",
+     "Extra energy used (kcal)"
+    ],
+    "rows": [
+     [
+      "Protein",
+      "400",
+      "96"
+     ],
+     [
+      "Carbohydrate",
+      "400",
+      "28"
+     ],
+     [
+      "Fat",
+      "400",
+      "10"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-energy-expenditure-1",
+   "unit": "energy-weight",
+   "topic": "energy-expenditure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the largest part of energy use in most adults?",
+   "options": [
+    "Resting metabolism",
+    "Digesting and storing food",
+    "Planned exercise",
+    "Thinking hard"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Being alive is the biggest job.",
+    "options": [
+     "Right: it makes up about 60 to 70% in people who do not do heavy work.",
+     "That is about 10%.",
+     "In most people it is a small part.",
+     "The brain uses much energy at rest. Hard thinking adds very little."
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-expenditure-2",
+   "unit": "energy-weight",
+   "topic": "energy-expenditure",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many kilocalories does the muscle use at rest in a day?",
+   "stimulus": "energy-expenditure-s1",
+   "why": {
+    "correct": "$28 \\times 13 = 364$ kcal a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      28,
+      13
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        28,
+        13
+       ]
+      },
+      "why": "The rate is for each kilogram. Multiply by the 28 kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-expenditure-3",
+   "unit": "energy-weight",
+   "topic": "energy-expenditure",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the brain compare with the muscle?",
+   "stimulus": "energy-expenditure-s1",
+   "options": [
+    "It uses far less in total, since it is so small",
+    "It uses the same amount for each kilogram",
+    "It uses nearly as much in total",
+    "It uses nothing while a person rests"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Small organs do much of the resting work.",
+    "options": [
+     "1.4 × 240 = 336 kcal. That is close to the 364 of the muscle.",
+     "240 against 13 is about 18 times as much.",
+     "Right: 336 kcal from 1.4 kg, next to 364 kcal from 28 kg.",
+     "It works all the time."
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-expenditure-4",
+   "unit": "energy-weight",
+   "topic": "energy-expenditure",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The adult trains and gains 2 kg of muscle. By how many kilocalories a day does the resting use of the muscle rise?",
+   "stimulus": "energy-expenditure-s1",
+   "why": {
+    "correct": "$2 \\times 13 = 26$ kcal a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      13
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        30,
+        13
+       ]
+      },
+      "why": "That is for all of the muscle after training. The question asks about the 2 kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-expenditure-5",
+   "unit": "energy-weight",
+   "topic": "energy-expenditure",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An advertisement says \"Each pound of muscle burns 50 kcal a day at rest\". What do these numbers say?",
+   "stimulus": "energy-expenditure-s1",
+   "options": [
+    "It is right",
+    "It is too low",
+    "Muscle uses no energy at rest",
+    "It is much too high"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Training is good for health in many ways. A large jump in resting use is not one of them.",
+    "options": [
+     "At 13 kcal for a kilogram, a pound uses about 6.",
+     "The measured value is lower, not higher.",
+     "It uses some, and there is a lot of it.",
+     "Right: 13 kcal for a kilogram is about 6 for a pound. The claim is about eight times that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-expenditure-6",
+   "unit": "energy-weight",
+   "topic": "energy-expenditure",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the clerk's total is resting metabolism?",
+   "stimulus": "energy-expenditure-s2",
+   "why": {
+    "correct": "$1560 + 210 + 330 = 2100$, and $\\frac{1560}{2100} \\times 100 = 74\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1560,
+      2100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1560,
+        2700
+       ]
+      },
+      "why": "2,700 is the total of the mail carrier."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-expenditure-7",
+   "unit": "energy-weight",
+   "topic": "energy-expenditure",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many more kilocalories does the mail carrier use in the day?",
+   "stimulus": "energy-expenditure-s2",
+   "why": {
+    "correct": "$2700 - 2100 = 600$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2700,
+      2100
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 540,
+      "why": "That is the difference in movement. The mail carrier also uses more for digestion."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-expenditure-8",
+   "unit": "energy-weight",
+   "topic": "energy-expenditure",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Neither of them exercises. What is the name for the part that makes most of the difference?",
+   "stimulus": "energy-expenditure-s2",
+   "options": [
+    "Basal metabolic rate",
+    "NEAT",
+    "Thermic effect of food",
+    "Metabolic adaptation"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Between two people of the same size, NEAT can differ by hundreds of kilocalories a day.",
+    "options": [
+     "It is the same in both.",
+     "Right: movement that is not planned exercise.",
+     "It differs by 60 kcal, a small part.",
+     "Nobody here lost weight or ate too little."
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-expenditure-9",
+   "unit": "energy-weight",
+   "topic": "energy-expenditure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The mail carrier uses more for digestion. Why?",
+   "stimulus": "energy-expenditure-s2",
+   "options": [
+    "This person eats more",
+    "Walking makes food harder to digest",
+    "The mail carrier has a larger stomach than the clerk",
+    "Mail carriers eat faster than clerks"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The thermic effect is a share of the energy that is eaten.",
+    "options": [
+     "Right: the cost of digestion grows with the size of the meals.",
+     "Nothing in the table says so.",
+     "The size of the stomach does not set this cost.",
+     "Speed is not what counts here."
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-expenditure-10",
+   "unit": "energy-weight",
+   "topic": "energy-expenditure",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the energy in the protein drink went into handling it?",
+   "stimulus": "energy-expenditure-s3",
+   "why": {
+    "correct": "$\\frac{96}{400} \\times 100 = 24\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      96,
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        400,
+        96
+       ]
+      },
+      "why": "You turned the fraction around. The part goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-expenditure-11",
+   "unit": "energy-weight",
+   "topic": "energy-expenditure",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does protein cost the most?",
+   "stimulus": "energy-expenditure-s3",
+   "options": [
+    "It holds the most energy for each gram",
+    "It is not digested well by most people",
+    "Building and making urea use ATP",
+    "It is burned without any oxygen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Storing fat from food takes few steps, so it is cheap.",
+    "options": [
+     "Fat does, and it costs the least.",
+     "Most of it is digested well.",
+     "Right: joining amino acids and clearing nitrogen are costly steps.",
+     "It needs oxygen like other fuels."
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-expenditure-12",
+   "unit": "energy-weight",
+   "topic": "energy-expenditure",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A shop sells \"foods that burn more Calories than they contain\". What does the table say about this?",
+   "stimulus": "energy-expenditure-s3",
+   "options": [
+    "It is true for protein",
+    "None of the drinks comes near that",
+    "It is true for fat",
+    "It is true if one drinks slowly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "No known food costs more energy than it brings.",
+    "options": [
+     "Handling took 24% of the energy, not more than 100%.",
+     "Right: the highest cost is about a quarter.",
+     "Fat has the lowest cost, about 3%.",
+     "The table does not test speed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-expenditure-13",
+   "unit": "energy-weight",
+   "topic": "energy-expenditure",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentence about measuring.",
+   "why": {
+    "correct": "This is indirect calorimetry. Direct calorimetry measures the heat itself."
+   },
+   "specific": {
+    "frame": "A person lies under a clear hood. The machine measures ___ used and ___ given off. From these it works out ___.",
+    "slots": {
+     "a": {
+      "label": "Used",
+      "options": [
+       "oxygen",
+       "glucose"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glucose in the blood is not measured by the hood."
+      }
+     },
+     "b": {
+      "label": "Given off",
+      "options": [
+       "carbon dioxide",
+       "ATP"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "ATP stays inside the cells. It cannot be breathed out."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "energy use",
+       "blood pressure"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Blood pressure is measured with a cuff."
+      }
+     }
+    },
+    "model": "The machine measures oxygen used and carbon dioxide given off. From these it works out energy use."
+   }
+  },
+  {
+   "id": "ntr-energy-expenditure-14",
+   "unit": "energy-weight",
+   "topic": "energy-expenditure",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A resting adult uses 15 L of oxygen in an hour. Each liter stands for 4.8 kcal. How many kilocalories does the adult use in that hour?",
+   "why": {
+    "correct": "$15 \\times 4.8 = 72$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      15,
+      4.8
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        15,
+        4.8
+       ]
+      },
+      "why": "Each liter stands for 4.8 kcal, so multiply by the liters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-expenditure-15",
+   "unit": "energy-weight",
+   "topic": "energy-expenditure",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Metabolism crashes at 30,\" says a video. A study of 2021 measured energy use, corrected for body size, in more than 6,000 people. What did it find?",
+   "options": [
+    "A sharp fall at about 30 years",
+    "A steady rise from 20 to 60",
+    "A fall in women at 40 and no fall in men",
+    "No change from about 20 to 60, then a slow fall"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Muscle, movement and sleep change more in these years than the resting rate does.",
+    "options": [
+     "No such fall was seen.",
+     "The value did not rise either.",
+     "The pattern was alike in both.",
+     "Right: age by itself changes little in midlife."
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-expenditure-16",
+   "unit": "energy-weight",
+   "topic": "energy-expenditure",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which factors raise the resting metabolic rate? Select all that apply.",
+   "options": [
+    "More fat-free tissue",
+    "Going without food for days",
+    "Too little thyroid hormone",
+    "Fever"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Size of the body, above all of its lean part, explains most of the difference between people.",
+    "options": [
+     "Right: organs and muscle use most of the energy at rest.",
+     "Not right: the rate falls somewhat.",
+     "Not right: that lowers it.",
+     "Right: about 7 to 13% for each degree Celsius."
+    ]
+   }
+  },
+  {
+   "id": "ntr-energy-expenditure-17",
+   "unit": "energy-weight",
+   "topic": "energy-expenditure",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After losing weight in a study, an adult uses 7% less energy at rest than people who have the same new size and never lost weight. What follows? Select all that apply.",
+   "options": [
+    "The adult has a disease of the thyroid",
+    "The body uses less than its size explains",
+    "The adult has lost the use of the liver",
+    "The measurement is wrong"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "It is one reason why lost weight tends to come back.",
+    "options": [
+     "Not right: a gap like this is common after weight loss.",
+     "Right: this is metabolic adaptation.",
+     "Not right: nothing here points to that.",
+     "Not right: the same has been seen in many studies."
+    ]
+   }
+  }
+ ]
+}
