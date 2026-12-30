@@ -1,0 +1,729 @@
+{
+ "stimuli": {
+  "social-epidemiology-s1": {
+   "kind": "quantitative",
+   "title": "Lung fever in Tillow",
+   "text": "Tillow is an invented town of 25,000 people. Its health office counted cases of an invented illness, lung fever, during one year.",
+   "invented": true,
+   "table": {
+    "caption": "Lung fever in one year (invented data for practice)",
+    "cols": [
+     "",
+     "People"
+    ],
+    "rows": [
+     [
+      "Had it on January 1",
+      "400"
+     ],
+     [
+      "Fell ill during the year",
+      "150"
+     ],
+     [
+      "Got well during the year",
+      "90"
+     ],
+     [
+      "Died of it during the year",
+      "10"
+     ]
+    ]
+   }
+  },
+  "social-epidemiology-s2": {
+   "kind": "quantitative",
+   "title": "A ladder of five steps",
+   "text": "In an invented country people aged 45 to 64 were sorted by household income into five equal groups.",
+   "invented": true,
+   "table": {
+    "caption": "Deaths and smoking by income, ages 45 to 64 (invented data for practice)",
+    "cols": [
+     "Income group",
+     "Deaths a year for every 1,000",
+     "Smokers"
+    ],
+    "rows": [
+     [
+      "Lowest fifth",
+      "12",
+      "32%"
+     ],
+     [
+      "Second",
+      "9",
+      "26%"
+     ],
+     [
+      "Middle",
+      "7",
+      "21%"
+     ],
+     [
+      "Fourth",
+      "5",
+      "15%"
+     ],
+     [
+      "Highest fifth",
+      "4",
+      "10%"
+     ]
+    ]
+   }
+  },
+  "social-epidemiology-s3": {
+   "kind": "quantitative",
+   "title": "Two counties, one death rate each",
+   "text": "Pine Flats and Coral Shore are invented counties. The table gives deaths in one year by age.",
+   "invented": true,
+   "table": {
+    "caption": "People and deaths by age (invented data for practice)",
+    "cols": [
+     "",
+     "Pine Flats",
+     "Coral Shore"
+    ],
+    "rows": [
+     [
+      "People under 65",
+      "90,000",
+      "60,000"
+     ],
+     [
+      "Deaths under 65",
+      "270",
+      "150"
+     ],
+     [
+      "People 65 and over",
+      "10,000",
+      "40,000"
+     ],
+     [
+      "Deaths 65 and over",
+      "500",
+      "1,800"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-social-epidemiology-1",
+   "unit": "health-medicine",
+   "topic": "social-epidemiology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the social gradient in health say?",
+   "options": [
+    "The poor are ill, and everyone else is equally healthy",
+    "Health falls as countries grow richer",
+    "Illness makes people poor",
+    "Each step up brings better health"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Michael Marmot and colleagues found it among British civil servants. None was poor, all had health care, and still each lower grade had higher death rates than the one above.",
+    "options": [
+     "The middle is healthier than the bottom and less healthy than the top.",
+     "The gradient is about people within a society.",
+     "This happens too. The term names the pattern and not this cause.",
+     "Right: the pattern runs through the whole ladder."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-epidemiology-2",
+   "unit": "health-medicine",
+   "topic": "social-epidemiology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the incidence, in new cases for every 1,000 people?",
+   "stimulus": "social-epidemiology-s1",
+   "why": {
+    "correct": "$\\frac{150}{25000} \\times 1000 = 6$ per 1,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratePer",
+     "args": [
+      150,
+      25000,
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "per 1,000",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ratePer",
+       "args": [
+        550,
+        25000,
+        1000
+       ]
+      },
+      "why": "You added the 400 old cases. Incidence counts new ones."
+     },
+     {
+      "from": {
+       "fn": "ratePer",
+       "args": [
+        400,
+        25000,
+        1000
+       ]
+      },
+      "why": "That is the prevalence on January 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-epidemiology-3",
+   "unit": "health-medicine",
+   "topic": "social-epidemiology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the prevalence at the end of the year, for every 1,000 people? (Use 25,000 for the population.)",
+   "stimulus": "social-epidemiology-s1",
+   "why": {
+    "correct": "Cases at the end: $400 + 150 - 90 - 10 = 450$. $\\frac{450}{25000} \\times 1000 = 18$ per 1,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratePer",
+     "args": [
+      450,
+      25000,
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "per 1,000",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ratePer",
+       "args": [
+        550,
+        25000,
+        1000
+       ]
+      },
+      "why": "Take off those who got well and those who died."
+     },
+     {
+      "from": {
+       "fn": "ratePer",
+       "args": [
+        400,
+        25000,
+        1000
+       ]
+      },
+      "why": "That is the figure at the start of the year."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-epidemiology-4",
+   "unit": "health-medicine",
+   "topic": "social-epidemiology",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A new drug keeps people with lung fever alive for longer but does not cure them. What will it do to the two numbers?",
+   "stimulus": "social-epidemiology-s1",
+   "options": [
+    "Prevalence rises, incidence stays",
+    "Prevalence falls, incidence stays",
+    "Both fall, since the drug works well",
+    "Incidence rises, prevalence stays"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So a rising prevalence can be good news. This happened with HIV once good treatment came in the 1990s.",
+    "options": [
+     "Right: people with the illness remain in the count for longer.",
+     "It would fall if people were cured.",
+     "The drug does not prevent new cases, and it keeps old ones alive.",
+     "The number who fall ill does not depend on this drug."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-epidemiology-5",
+   "unit": "health-medicine",
+   "topic": "social-epidemiology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as high is the death rate in the lowest fifth as in the highest?",
+   "stimulus": "social-epidemiology-s2",
+   "why": {
+    "correct": "$12 \\div 4 = 3$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        12,
+        4
+       ]
+      },
+      "why": "That is the difference for every 1,000 people. Divide to find how many times."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12,
+        7
+       ]
+      },
+      "why": "That compares the lowest with the middle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-epidemiology-6",
+   "unit": "health-medicine",
+   "topic": "social-epidemiology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does this table speak against the idea that poverty alone is the problem?",
+   "stimulus": "social-epidemiology-s2",
+   "options": [
+    "The lowest group has the highest rate",
+    "Smoking is found in each group",
+    "The fourth group does worse than the top one",
+    "The groups are of equal size"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Rank, control over one's work, safety, stress and schooling change step by step, and health changes with them.",
+    "options": [
+     "This would fit the idea as well.",
+     "It is, and this says nothing on the pattern of deaths.",
+     "Right: people far from poverty still differ in health.",
+     "This is how they were made, and it has no bearing on the point."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-epidemiology-7",
+   "unit": "health-medicine",
+   "topic": "social-epidemiology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A reader says, \"It is just the smoking.\" How could one test this?",
+   "stimulus": "social-epidemiology-s2",
+   "options": [
+    "Ask smokers whether they know the risks",
+    "Compare death rates by income among nonsmokers",
+    "Add the two columns for each group",
+    "Look at the group with the most smokers"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In studies of this kind the gradient gets smaller and stays. Then the next question follows: why does smoking itself follow the ladder?",
+    "options": [
+     "It tells what they know and not why death rates differ.",
+     "Right: if the ladder is still there, smoking is not all.",
+     "Adding a rate and a percent gives a number without meaning.",
+     "This tells nothing on those who do not smoke."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-epidemiology-8",
+   "unit": "health-medicine",
+   "topic": "social-epidemiology",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In 1950 smoking was about as common among the well-off as among others. Once the danger was known, the well-off quit first. Which theory does this support?",
+   "stimulus": "social-epidemiology-s2",
+   "options": [
+    "Fundamental cause theory",
+    "Parsons's sick role",
+    "The biomedical model",
+    "Statistical discrimination"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Bruce Link and Jo Phelan (1995) argue that this is why the gap between rich and poor outlives each single disease. When one threat is removed, the next is again met more easily from above.",
+    "options": [
+     "Right: knowledge and means help those who have them, whatever the threat is.",
+     "That is about the rights and duties of people who are ill.",
+     "It explains what smoke does to a lung and not who stops smoking.",
+     "No one judges a person by a group average here."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-epidemiology-9",
+   "unit": "health-medicine",
+   "topic": "social-epidemiology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the death rate in Coral Shore for all ages together, for every 1,000 people?",
+   "stimulus": "social-epidemiology-s3",
+   "why": {
+    "correct": "$\\frac{150 + 1800}{100000} \\times 1000 = 19.5$ per 1,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratePer",
+     "args": [
+      1950,
+      100000,
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "per 1,000",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ratePer",
+       "args": [
+        770,
+        100000,
+        1000
+       ]
+      },
+      "why": "That is the rate for Pine Flats, 7.7."
+     },
+     {
+      "from": {
+       "fn": "ratePer",
+       "args": [
+        1800,
+        40000,
+        1000
+       ]
+      },
+      "why": "That is the rate for people of 65 and over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-epidemiology-10",
+   "unit": "health-medicine",
+   "topic": "social-epidemiology",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The overall rate is 7.7 in Pine Flats and 19.5 in Coral Shore. Which county is healthier, by the table?",
+   "stimulus": "social-epidemiology-s3",
+   "options": [
+    "Pine Flats, since its overall rate is lower",
+    "They are equal",
+    "Coral Shore",
+    "It is not possible to tell from ages and deaths"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Under 65: 3.0 against 2.5 per 1,000. Over 65: 50 against 45. A place where many people retire has many deaths, however healthy it is.",
+    "options": [
+     "Its overall rate is lower since it has fewer old people.",
+     "Compare 3.0 with 2.5, and 50 with 45.",
+     "Right: its death rates are lower in both age groups.",
+     "The rates by age settle it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-epidemiology-11",
+   "unit": "health-medicine",
+   "topic": "social-epidemiology",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does an age-adjusted rate do with this problem?",
+   "stimulus": "social-epidemiology-s3",
+   "options": [
+    "It leaves out people of 65 and over",
+    "It gives both places the same mix of ages",
+    "It adds years to the lives of the old",
+    "It takes the average of the two overall rates"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Without this step a comparison of states, countries or decades can point in the wrong direction. Check for the word \"age-adjusted\" before you compare.",
+    "options": [
+     "They are counted, with the same weight in both places.",
+     "Right: what is left is a difference in risk.",
+     "It changes the calculation and no one's life.",
+     "The average would mix the two places and compare nothing."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-epidemiology-12",
+   "unit": "health-medicine",
+   "topic": "social-epidemiology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In 2025 life expectancy at birth in the United States was 81.8 years for women and 76.8 for men (National Center for Health Statistics). How many years is the gap?",
+   "why": {
+    "correct": "$81.8 - 76.8 = 5$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      81.8,
+      76.8
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "average",
+       "args": [
+        [
+         81.8,
+         76.8
+        ]
+       ]
+      },
+      "why": "That is the middle between the two. Subtract to find the gap."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-epidemiology-13",
+   "unit": "health-medicine",
+   "topic": "social-epidemiology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented city 21 of 3,500 babies born alive in one year died before their first birthday. What was the infant mortality rate?",
+   "why": {
+    "correct": "$\\frac{21}{3500} \\times 1000 = 6$ per 1,000 live births."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratePer",
+     "args": [
+      21,
+      3500,
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "per 1,000",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        21,
+        3500
+       ]
+      },
+      "why": "That is a percent. The rate is given for every 1,000 births."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3500,
+        21
+       ]
+      },
+      "why": "Turn the fraction around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-epidemiology-14",
+   "unit": "health-medicine",
+   "topic": "social-epidemiology",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements are about incidence and not prevalence? Select all that apply.",
+   "options": [
+    "\"Last month 40 people in the county caught measles.\"",
+    "\"One adult in ten lives with diabetes.\"",
+    "\"Each year about 2 in 1,000 workers here injure their backs.\"",
+    "\"On the day of the survey 12% had a cold.\""
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Think of a bathtub. Incidence is the water that runs in. Prevalence is the level.",
+    "options": [
+     "Right: these are new cases in a period.",
+     "Not right: this counts all who have it at one time.",
+     "Right: these are new injuries in a year.",
+     "Not right: this is a share at a point in time."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-epidemiology-15",
+   "unit": "health-medicine",
+   "topic": "social-epidemiology",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences about three reports.",
+   "why": {
+    "correct": "Who, where, when: these three questions start each study."
+   },
+   "specific": {
+    "frame": "A report on how asthma is spread over rich and poor streets is a work of social ___. The share of students who have asthma today is its ___. The number who get it for the first time this year is its ___.",
+    "slots": {
+     "a": {
+      "label": "The report",
+      "options": [
+       "epidemiology",
+       "stratification"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Stratification is about the layers of society as such."
+      }
+     },
+     "b": {
+      "label": "The share today",
+      "options": [
+       "prevalence",
+       "incidence"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Incidence counts new cases over a period."
+      }
+     },
+     "c": {
+      "label": "First cases this year",
+      "options": [
+       "incidence",
+       "mortality"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Mortality is about deaths."
+      }
+     }
+    },
+    "model": "A report on how asthma is spread over rich and poor streets is a work of social epidemiology. The share of students who have asthma today is its prevalence. The number who get it for the first time this year is its incidence."
+   }
+  },
+  {
+   "id": "sgy-social-epidemiology-16",
+   "unit": "health-medicine",
+   "topic": "social-epidemiology",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Dora, 50, is a cleaner and has high blood pressure. Her doctor says, \"Eat well and rest more.\" What does the gradient add to the advice?",
+   "options": [
+    "People in jobs like hers have less room to do so",
+    "Dora should ask for a second opinion on her blood pressure",
+    "Advice of this kind is wrong for patients",
+    "Cleaners have weaker hearts by birth"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The gradient describes groups. It does not say what will happen to Dora, and it does say where to look beyond her will.",
+    "options": [
+     "Right: time, pay and control over work are part of the cause.",
+     "The number is not in doubt.",
+     "It may be sound. It is easier to follow in some lives than in others.",
+     "The gradient follows rank and work, and it can change within a generation."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-epidemiology-17",
+   "unit": "health-medicine",
+   "topic": "social-epidemiology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In an invented country poorer people have worse health. Two readings: income shapes health, or illness costs people their income. Which finding speaks for the first?",
+   "options": [
+    "Ill people earn less than healthy people of the same age and trade",
+    "Many people lose their jobs after a stroke",
+    "Rich people see the doctor more often",
+    "Poor children become ill more often as adults"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When two arrows are possible, look at the order in time. Both arrows are real, and here the question is how strong each is.",
+    "options": [
+     "This fits both readings, or even the second one better.",
+     "This supports the second reading.",
+     "It says nothing on what came first.",
+     "Right: here the income came first."
+    ]
+   }
+  }
+ ]
+}
