@@ -1,0 +1,199 @@
+{
+ "id": "frq-functions-review-pedal-height",
+ "type": "problem",
+ "points": 9,
+ "title": "The height of a pedal",
+ "units": [
+  "functions-review"
+ ],
+ "topics": [
+  "trig-review",
+  "inverse-trig-functions",
+  "inverse-functions"
+ ],
+ "practices": [
+  "4",
+  "2",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A bicycle on a stand",
+  "invented": true,
+  "text": "A bicycle stands on a repair stand while someone turns the pedals at a steady speed. At $t = 0$ seconds the left pedal is at its lowest point. Let $h(t)$ be its height above the floor in centimeters.",
+  "table": {
+   "caption": "The bicycle (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Height of the axle that carries the cranks",
+     "28 cm"
+    ],
+    [
+     "Length of a crank",
+     "17 cm"
+    ],
+    [
+     "Speed",
+     "50 turns per minute"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Give the amplitude and the period of $h$, with units.",
+   "rubric": [
+    {
+     "point": "The amplitude is 17 cm.",
+     "accept": [
+      "17 centimeters"
+     ]
+    },
+    {
+     "point": "The period is 1.2 s.",
+     "accept": [
+      "60 seconds divided by 50 turns"
+     ]
+    }
+   ],
+   "sample": "The pedal moves 17 cm above and below the axle, so the amplitude is 17 cm. Fifty turns take 60 s, so one turn takes 1.2 s. That is the period."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Write a formula for $h(t)$. Use radians.",
+   "rubric": [
+    {
+     "point": "Uses the middle value 28 and the number $\\frac{2\\pi}{1.2} = \\frac{5\\pi}{3}$ inside.",
+     "accept": [
+      "any wave with middle 28 and period 1.2"
+     ]
+    },
+    {
+     "point": "The wave starts at its lowest point, 11 cm.",
+     "accept": [
+      "$28 - 17\\cos\\frac{5\\pi t}{3}$",
+      "an equal form with a shifted sine"
+     ]
+    }
+   ],
+   "sample": "The middle is 28 and $B = \\frac{2\\pi}{1.2} = \\frac{5\\pi}{3}$. The pedal starts at the lowest point, so $h(t) = 28 - 17\\cos\\frac{5\\pi t}{3}$. Check: $h(0) = 11$ and $h(0.6) = 45$."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "When is the pedal first 34 cm above the floor? Give the time to three decimals.",
+   "rubric": [
+    {
+     "point": "Reaches $\\cos\\frac{5\\pi t}{3} = -\\frac{6}{17}$.",
+     "accept": [
+      "an equal equation"
+     ]
+    },
+    {
+     "point": "$t = \\frac{3}{5\\pi}\\arccos\\left(-\\frac{6}{17}\\right) \\approx 0.369$ s.",
+     "accept": [
+      "0.37 s with the exact form shown"
+     ]
+    }
+   ],
+   "sample": "$28 - 17\\cos\\frac{5\\pi t}{3} = 34$ gives $\\cos\\frac{5\\pi t}{3} = -\\frac{6}{17}$. So $\\frac{5\\pi t}{3} = \\arccos\\left(-\\frac{6}{17}\\right) \\approx 1.9315$ and $t \\approx 0.369$ s.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         0.6,
+         3.141592653589793
+        ]
+       },
+       {
+        "fn": "value",
+        "args": [
+         "arccos(x)",
+         {
+          "fn": "div",
+          "args": [
+           -6,
+           17
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "s",
+     "askUnit": false,
+     "tol": 0.002,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           0.6,
+           3.141592653589793
+          ]
+         },
+         {
+          "fn": "value",
+          "args": [
+           "arccos(x)",
+           {
+            "fn": "div",
+            "args": [
+             6,
+             17
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "You lost the minus sign. The height is above the axle, so the cosine has to be negative."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Explain why $h$ has no inverse on the domain $t \\ge 0$. Then give a restricted domain that starts at 0 and is as long as possible, and find the inverse there.",
+   "rubric": [
+    {
+     "point": "Says that $h$ is not one-to-one: the pedal passes the same height again and again.",
+     "accept": [
+      "fails the horizontal line test"
+     ]
+    },
+    {
+     "point": "Restricts the domain to $0 \\le t \\le 0.6$.",
+     "accept": [
+      "the way from the lowest to the highest point"
+     ]
+    },
+    {
+     "point": "$h^{-1}(y) = \\frac{3}{5\\pi}\\arccos\\frac{28 - y}{17}$.",
+     "accept": [
+      "an equal formula solved for $t$"
+     ]
+    }
+   ],
+   "sample": "The pedal reaches each height between 11 cm and 45 cm many times, so $h$ is not one-to-one. From $t = 0$ to $t = 0.6$ it climbs from the lowest to the highest point and takes each height once. There $\\cos\\frac{5\\pi t}{3} = \\frac{28 - y}{17}$, so $h^{-1}(y) = \\frac{3}{5\\pi}\\arccos\\frac{28 - y}{17}$ for $11 \\le y \\le 45$."
+  }
+ ]
+}
