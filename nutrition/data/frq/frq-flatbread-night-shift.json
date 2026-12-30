@@ -1,0 +1,220 @@
+{
+ "id": "frq-flatbread-night-shift",
+ "type": "problem",
+ "points": 10,
+ "title": "Iron in the flatbread of a night shift",
+ "units": [
+  "nutrition-science"
+ ],
+ "topics": [
+  "nutrition-research",
+  "evaluating-claims",
+  "nutrition-status",
+  "calories-food"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A year of two flatbreads",
+  "invented": true,
+  "text": "A bakery cooperative feeds workers on night shifts in several warehouses. For one year, 1,200 workers with healthy blood at the start get flatbread every night. A computer assigns each worker by chance to bread with added iron or to bread that looks and tastes the same without it. At the end a clinic tests everyone's blood. The company that sells the iron mix paid for the study.",
+  "table": {
+   "caption": "Results after one year (invented data for practice)",
+   "cols": [
+    "Bread",
+    "Workers",
+    "Low iron stores",
+    "Low stores and low hemoglobin",
+    "Visible signs"
+   ],
+   "rows": [
+    [
+     "With added iron",
+     "600",
+     "54",
+     "12",
+     "2"
+    ],
+    [
+     "Without added iron",
+     "600",
+     "108",
+     "30",
+     "3"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Name the design of this study, and explain what the assignment by chance achieves.",
+   "rubric": [
+    {
+     "point": "It is a randomized controlled trial.",
+     "accept": [
+      "randomized trial with a placebo or control bread"
+     ]
+    },
+    {
+     "point": "Chance spreads other differences, such as diet at home, sex or income, across both groups, so they do not act as confounders.",
+     "accept": [
+      "the groups start out alike",
+      "it guards against confounders"
+     ]
+    }
+   ],
+   "sample": "This is a randomized controlled trial with a look-alike control bread. Because chance made the groups, things like diet at home, sex and income should be spread evenly, so they cannot easily explain a difference at the end."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Calculate the risk ratio for low iron stores, bread with iron compared with bread without.",
+   "rubric": [
+    {
+     "point": "Risks: 54/600 = 9% and 108/600 = 18%.",
+     "accept": [
+      "0.09 and 0.18"
+     ]
+    },
+    {
+     "point": "Risk ratio = 0.50.",
+     "accept": [
+      "half the risk"
+     ]
+    }
+   ],
+   "sample": "With iron: 54/600 = 9%. Without: 108/600 = 18%. The ratio is 9/18 = 0.50.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "riskRatio",
+      "args": [
+       54,
+       600,
+       108,
+       600
+      ]
+     },
+     "prob": false,
+     "askUnit": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "value": 2,
+       "why": "That compares the plain bread with the iron bread. Put the iron bread on top."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "A poster says: \"Our mix cuts low iron in half!\" Find the absolute risk difference, and say how many workers must eat the iron bread for a year to prevent one case of low iron stores.",
+   "rubric": [
+    {
+     "point": "Difference: 18% − 9% = 9 percentage points.",
+     "accept": [
+      "9 fewer in 100"
+     ]
+    },
+    {
+     "point": "1/0.09 = about 11 workers.",
+     "accept": [
+      "11 or 12 workers"
+     ]
+    }
+   ],
+   "sample": "The difference is 18% − 9% = 9 percentage points, or 9 fewer cases in 100 workers. So 1/0.09 = 11 workers eat the bread for a year for each case prevented.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1,
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           108,
+           600
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           54,
+           600
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "askUnit": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "value": 54,
+       "why": "That is how many fewer cases there were in 600 workers. Divide 600 by 54."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "In the plain bread group, 108 workers have low stores but only 3 have visible signs. Explain why the numbers differ so much, and name the state of the workers in between.",
+   "rubric": [
+    {
+     "point": "Stores fall first and visible signs come last, so few people with low stores show any.",
+     "accept": [
+      "signs are the last stage"
+     ]
+    },
+    {
+     "point": "They have a subclinical deficiency.",
+     "accept": [
+      "subclinical iron deficiency"
+     ]
+    }
+   ],
+   "sample": "A lack moves from diet to stores to function to signs. Most of the 108 workers are in the early stages, where only a blood test shows the problem. They have a subclinical deficiency."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Who paid for the study is a conflict of interest. Give one feature of the study that makes its result more trustworthy anyway, and one step that would raise trust further.",
+   "rubric": [
+    {
+     "point": "A sound feature: assignment by chance, look-alike bread, or a blood test for everyone in place of opinions.",
+     "accept": [
+      "a control group",
+      "a blinded comparison"
+     ]
+    },
+    {
+     "point": "A further step: a repeat by people with nothing to gain, or a systematic review of all such trials.",
+     "accept": [
+      "replication by an independent team",
+      "publishing the plan and all the data"
+     ]
+    }
+   ],
+   "sample": "The computer assigned the bread by chance and the two breads looked the same, so the sponsor could not easily tilt the result. Trust would rise if an independent team repeated the trial and found the same."
+  }
+ ]
+}
