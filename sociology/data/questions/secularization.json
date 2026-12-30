@@ -1,0 +1,715 @@
+{
+ "stimuli": {
+  "secularization-s1": {
+   "kind": "quantitative",
+   "title": "Faith by year of birth",
+   "text": "The table shows the share of adults in the United States who gave each answer.",
+   "source": "Pew Research Center, surveys of 2025 and 2026 combined, report of October 28, 2026",
+   "table": {
+    "caption": "Religiosity by birth cohort, United States",
+    "cols": [
+     "Born",
+     "Age",
+     "Attend monthly",
+     "Pray daily",
+     "Identify with a religion"
+    ],
+    "rows": [
+     [
+      "Before 1950",
+      "77 and over",
+      "43%",
+      "58%",
+      "85%"
+     ],
+     [
+      "1970s",
+      "47 to 56",
+      "33%",
+      "49%",
+      "74%"
+     ],
+     [
+      "1990s",
+      "27 to 36",
+      "26%",
+      "35%",
+      "58%"
+     ],
+     [
+      "2000 to 2003",
+      "23 to 26",
+      "27%",
+      "26%",
+      "50%"
+     ],
+     [
+      "2004 to 2008",
+      "18 to 22",
+      "41%",
+      "34%",
+      "59%"
+     ]
+    ]
+   }
+  },
+  "secularization-s2": {
+   "kind": "quantitative",
+   "title": "Nobody changed their mind",
+   "text": "In an invented town each cohort keeps the same share of religious people all its life. The table shows how large each cohort was among adults.",
+   "invented": true,
+   "table": {
+    "caption": "Three cohorts in one town (invented data for practice)",
+    "cols": [
+     "Cohort",
+     "Religious",
+     "Part of adults in 1990",
+     "Part of adults in 2020"
+    ],
+    "rows": [
+     [
+      "Born before 1945",
+      "80%",
+      "60%",
+      "25%"
+     ],
+     [
+      "Born 1945 to 1972",
+      "50%",
+      "40%",
+      "45%"
+     ],
+     [
+      "Born 1973 to 2002",
+      "30%",
+      "0%",
+      "30%"
+     ]
+    ]
+   }
+  },
+  "secularization-s3": {
+   "kind": "text",
+   "title": "Two letters to a journal",
+   "text": "Read the letters. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Dr. Ekwall:</b> ‘Schools, hospitals and poor relief were once in the hands of the church. Now the state and experts run them. A farmer who has insurance prays less about hail. As a country grows rich and safe, faith becomes a hobby. Look at Sweden.’<br><b>Dr. Obi:</b> ‘A church that is paid by the state need not care whether anyone comes. Where a hundred groups have to win their members, they find out what people need. Look at the United States, rich and still full of churches.’<br><b>Dr. Ekwall:</b> ‘Yet there too the share without a religion has nearly doubled since 2007.’"
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-secularization-1",
+   "unit": "religion",
+   "topic": "secularization",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do sociologists mean by religious nones?",
+   "options": [
+    "People without a belief of any kind",
+    "Women who live in a religious order",
+    "People who name no religion",
+    "People who left a religion as adults"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In 2023-24 they were 29% of adults in the United States. Two thirds of them chose \"nothing in particular\" (Pew Research Center).",
+    "options": [
+     "Many of them believe in God, a soul or something beyond this world.",
+     "That is a nun. The two words only sound alike.",
+     "Right: atheists, agnostics and those who say \"nothing in particular\".",
+     "Many did, and others grew up without one."
+    ]
+   }
+  },
+  {
+   "id": "sgy-secularization-2",
+   "unit": "religion",
+   "topic": "secularization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points does daily prayer differ between those born before 1950 and those born from 2000 to 2003?",
+   "stimulus": "secularization-s1",
+   "why": {
+    "correct": "$58 - 26 = 32$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      58,
+      26
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        85,
+        50
+       ]
+      },
+      "why": "That is the gap in identifying with a religion."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        43,
+        27
+       ]
+      },
+      "why": "That is the gap in attendance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-secularization-3",
+   "unit": "religion",
+   "topic": "secularization",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Read the column on attendance from top to bottom. Which cohort breaks the pattern?",
+   "stimulus": "secularization-s1",
+   "options": [
+    "Those born from 2004 to 2008",
+    "Those born in the 1970s",
+    "Those born in the 1990s",
+    "Those born before 1950"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "News stories in 2025 and 2026 spoke of a religious revival among the young. A good reader asks what else could be behind the number.",
+    "options": [
+     "Right: at 41% they come close to the oldest group.",
+     "Their 33% lies between the older and the younger group, as expected.",
+     "They continue the fall.",
+     "They start the pattern with the highest share."
+    ]
+   }
+  },
+  {
+   "id": "sgy-secularization-4",
+   "unit": "religion",
+   "topic": "secularization",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which fact calls for the most caution about a \"revival\" among those of 18 to 22?",
+   "stimulus": "secularization-s1",
+   "options": [
+    "They pray daily less often than the oldest group",
+    "The survey asked about more than one religion",
+    "People born before 1950 attend more",
+    "Many of them still live with parents who attend"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Only time can tell. If the share is still about 41% when they are 30, the revival was real.",
+    "options": [
+     "This is so, and it was to be expected. It does not explain the 41%.",
+     "It should. That is no reason for doubt.",
+     "This says nothing about how lasting the habits of the young are.",
+     "Right: earlier cohorts often stopped going after they left home."
+    ]
+   }
+  },
+  {
+   "id": "sgy-secularization-5",
+   "unit": "religion",
+   "topic": "secularization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The youngest group had 443 people, with a margin of error of 5.7 points. What is the low end of the range for its attendance?",
+   "stimulus": "secularization-s1",
+   "why": {
+    "correct": "$41 - 5.7 = 35.3\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      41,
+      5.7
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        41,
+        5.7
+       ]
+      },
+      "why": "That is the high end."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        41,
+        0.943
+       ]
+      },
+      "why": "The margin is in percentage points. Subtract it, do not take a percent of 41."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-secularization-6",
+   "unit": "religion",
+   "topic": "secularization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of all adults were religious in 2020?",
+   "stimulus": "secularization-s2",
+   "why": {
+    "correct": "$0.25 \\times 80 + 0.45 \\times 50 + 0.30 \\times 30 = 20 + 22.5 + 9 = 51.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          80,
+          0.25
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          50,
+          0.45
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        30,
+        0.3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "average",
+       "args": [
+        [
+         80,
+         50,
+         30
+        ]
+       ]
+      },
+      "why": "The cohorts are not of equal size. Weight each share by its part of the adults."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          80,
+          0.6
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          50,
+          0.4
+         ]
+        }
+       ]
+      },
+      "why": "That is the figure for 1990."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-secularization-7",
+   "unit": "religion",
+   "topic": "secularization",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In 1990 the figure was 68%. Why did it fall although no cohort changed?",
+   "stimulus": "secularization-s2",
+   "options": [
+    "Older people died and less religious ones came of age",
+    "Many people lost their faith in middle age",
+    "The town asked a new question in 2020",
+    "People born before 1945 moved away from religion"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is cohort replacement. It is slow, steady and hard to notice, since nobody can point to a day when it happened.",
+    "options": [
+     "Right: the mix of adults changed.",
+     "The text says that each cohort kept its share.",
+     "Nothing points to a change in the question.",
+     "Their share stayed at 80%."
+    ]
+   }
+  },
+  {
+   "id": "sgy-secularization-8",
+   "unit": "religion",
+   "topic": "secularization",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would have to be true for the fall in this town to stop?",
+   "stimulus": "secularization-s2",
+   "options": [
+    "People born before 1945 become more religious",
+    "The town grows in size",
+    "Fewer people take part in the survey",
+    "New cohorts are as religious as the town as a whole"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same logic works for any trait that people pick up young and keep: a language, a party, a taste in music.",
+    "options": [
+     "They are already at 80%, and their part of the town shrinks each year.",
+     "Growth alone does not change a share.",
+     "That would change the data and not the town.",
+     "Right: then each exchange of old for young leaves the share as it is."
+    ]
+   }
+  },
+  {
+   "id": "sgy-secularization-9",
+   "unit": "religion",
+   "topic": "secularization",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which theory does each letter writer defend?",
+   "stimulus": "secularization-s3",
+   "options": [
+    "Ekwall religious economy, Obi secularization",
+    "Both defend secularization",
+    "Ekwall secularization, Obi religious economy",
+    "Ekwall conflict theory, Obi feminist theory"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each can point to a country that fits. That is why comparing many countries matters more than one good example.",
+    "options": [
+     "This turns the two around.",
+     "Obi argues that religion can thrive in a rich, modern country.",
+     "Right: one sees modern life at work, the other competition for members.",
+     "Neither writes about class rule or gender."
+    ]
+   }
+  },
+  {
+   "id": "sgy-secularization-10",
+   "unit": "religion",
+   "topic": "secularization",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which finding would be hardest for Dr. Obi to explain?",
+   "stimulus": "secularization-s3",
+   "options": [
+    "A state church with empty pews",
+    "A country with many competing groups and falling attendance",
+    "A country where a ban on churches ends and new groups grow fast",
+    "A rich country with high attendance"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The United States since 2007 comes close to this case, as Ekwall's last line suggests. Defenders reply that other things changed as well, such as politics and marriage.",
+    "options": [
+     "This is just what the view expects.",
+     "Right: free choice should have kept religion lively.",
+     "This fits as well: new sellers enter an open market.",
+     "This was Obi's own example."
+    ]
+   }
+  },
+  {
+   "id": "sgy-secularization-11",
+   "unit": "religion",
+   "topic": "secularization",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does Dr. Ekwall's farmer with insurance illustrate?",
+   "stimulus": "secularization-s3",
+   "options": [
+    "Safety takes away one reason to pray",
+    "Insurance firms compete with one another",
+    "Farmers were not religious to begin with",
+    "The state has banned prayers about the weather"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pippa Norris and Ronald Inglehart (2004) made this case with data from many countries: religion is strongest where people face hunger, illness and war.",
+    "options": [
+     "Right: when life is less risky, faith is needed less.",
+     "They may. The letter is about the farmer's need for faith.",
+     "The letter says that they pray less now, so they prayed more before.",
+     "No ban is mentioned."
+    ]
+   }
+  },
+  {
+   "id": "sgy-secularization-12",
+   "unit": "religion",
+   "topic": "secularization",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At a monument, a crowd stands in silence, a band plays the anthem, and a speaker says that the soldiers' blood made the ground holy. No church takes part. What is this?",
+   "options": [
+    "Fundamentalism",
+    "Liberation theology",
+    "A denomination",
+    "Civil religion"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Robert Bellah used the term for the United States in 1967. Durkheim would have felt at home at the monument.",
+    "options": [
+     "No one calls for a return to the basic truths of a faith.",
+     "That is about faith on the side of the poor.",
+     "No religious organization is in charge here.",
+     "Right: the nation is treated as sacred."
+    ]
+   }
+  },
+  {
+   "id": "sgy-secularization-13",
+   "unit": "religion",
+   "topic": "secularization",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A movement rejects new readings of its holy book, sets up its own schools and spreads its message with excellent videos. Why do scholars see fundamentalism as modern, although it looks back?",
+   "options": [
+    "It accepts whatever modern life offers",
+    "It began in the last ten years",
+    "It arises in answer to modern change",
+    "It gives up the old texts for new ones"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The word is used for movements in several faiths. Many of those meant by it find it insulting, so say what the group believes and does.",
+    "options": [
+     "It takes up some tools and turns down many values.",
+     "The word goes back to Protestant writings in the United States around 1910 to 1915.",
+     "Right: without the challenge there would be nothing to defend.",
+     "It holds the old texts up as the measure of everything."
+    ]
+   }
+  },
+  {
+   "id": "sgy-secularization-14",
+   "unit": "religion",
+   "topic": "secularization",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are cases of religion helping to bring about social change? Select all that apply.",
+   "options": [
+    "Black churches give the civil rights movement meeting places, leaders and songs.",
+    "A priest in a poor quarter helps tenants to form a union, citing the gospel.",
+    "A congregation repaints its hall.",
+    "A preacher tells laborers to accept their lot."
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The same faith can be on both sides. In the civil rights years there were pastors who marched and pastors who told people to wait.",
+    "options": [
+     "Right: the churches were its backbone in many towns.",
+     "Right: this is liberation theology in practice.",
+     "Not right: nothing in society changes by it.",
+     "Not right: this supports things as they are."
+    ]
+   }
+  },
+  {
+   "id": "sgy-secularization-15",
+   "unit": "religion",
+   "topic": "secularization",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sofia stopped going to church when she went to college. \"It was my own decision,\" she says. In her cohort millions made the same one. How would the sociological imagination put these together?",
+   "options": [
+    "Her choice was real, and conditions that many shared made it likely",
+    "Her choice was not a choice, since society decided for her",
+    "Millions of separate choices just happened to agree",
+    "Her case proves that college turns people against religion"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same holds for a person who joins a church in a town where nearly everyone does.",
+    "options": [
+     "Right: moving, later marriage and friends without a religion all play a part.",
+     "Patterns make some choices more likely. They do not make them for anyone.",
+     "Chance does not produce so steady a trend.",
+     "One case cannot prove this, and people without college have left as well."
+    ]
+   }
+  },
+  {
+   "id": "sgy-secularization-16",
+   "unit": "religion",
+   "topic": "secularization",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Three meanings of secularization: complete the sentences.",
+   "why": {
+    "correct": "José Casanova (1994) showed that the three can come apart. In the United States church and state were separate early, while belief stayed strong."
+   },
+   "specific": {
+    "frame": "When the state takes over schools and courts from the church, ___ separate. When fewer people pray, religious ___ falls. When faith is seen as a matter for the home, it becomes ___.",
+    "slots": {
+     "a": {
+      "label": "First meaning",
+      "options": [
+       "institutions",
+       "cohorts"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cohorts are groups of people born in the same years."
+      }
+     },
+     "b": {
+      "label": "Second meaning",
+      "options": [
+       "practice",
+       "diaspora",
+       "tension"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a people spread over many lands.",
+       "2": "Tension is about how far a group stands from society."
+      }
+     },
+     "c": {
+      "label": "Third meaning",
+      "options": [
+       "private",
+       "sacred"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It may be sacred all along. The point is where it belongs."
+      }
+     }
+    },
+    "model": "When the state takes over schools and courts from the church, institutions separate. When fewer people pray, religious practice falls. When faith is seen as a matter for the home, it becomes private."
+   }
+  },
+  {
+   "id": "sgy-secularization-17",
+   "unit": "religion",
+   "topic": "secularization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Worldwide, about 3.2 adults left the religion of their childhood for each adult who took one up after growing up without (Pew Research Center, 2025). If a region followed this ratio and 250 adults took up a religion, what would be the net loss?",
+   "why": {
+    "correct": "$250 \\times 3.2 = 800$ left. $800 - 250 = 550$ adults."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        250,
+        3.2
+       ]
+      },
+      250
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        250,
+        3.2
+       ]
+      },
+      "why": "That is the number who left. Take off the 250 who joined."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        250,
+        3.2
+       ]
+      },
+      "why": "More people left than joined, so multiply to find the number who left."
+     }
+    ]
+   }
+  }
+ ]
+}
