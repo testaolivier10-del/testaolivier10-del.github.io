@@ -1,0 +1,696 @@
+{
+ "stimuli": {
+  "product-rule-s1": {
+   "kind": "quantitative",
+   "title": "Three wind farms",
+   "text": "A wind farm has $n$ turbines, and each delivers $p$ megawatts (MW) on average. The farm delivers $P = np$. The table shows the numbers for this year and how fast they change.",
+   "invented": true,
+   "table": {
+    "caption": "Three wind farms (invented data for practice)",
+    "cols": [
+     "Farm",
+     "$n$ (turbines)",
+     "$n'$ (per year)",
+     "$p$ (MW each)",
+     "$p'$ (MW per year)"
+    ],
+    "rows": [
+     [
+      "North",
+      "80",
+      "+6",
+      "2.1",
+      "+0.05"
+     ],
+     [
+      "Ridge",
+      "50",
+      "−2",
+      "1.8",
+      "+0.09"
+     ],
+     [
+      "Coast",
+      "120",
+      "−5",
+      "2.5",
+      "−0.02"
+     ]
+    ]
+   }
+  },
+  "product-rule-s2": {
+   "kind": "visual",
+   "title": "A parabola times an exponential",
+   "text": "The graph shows $f(x) = (x^2 - x - 1)e^x$. It has turning points at $x = -2$ and $x = 1$.",
+   "invented": true,
+   "figure": "product-rule-curve"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-product-rule-1",
+   "unit": "derivative-rules",
+   "topic": "product-rule",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $P'$ for the North farm in MW per year.",
+   "stimulus": "product-rule-s1",
+   "why": {
+    "correct": "$P' = n'p + np' = 6 \\cdot 2.1 + 80 \\cdot 0.05 = 12.6 + 4 = 16.6$ MW per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        6,
+        2.1
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        80,
+        0.05
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0.3,
+      "why": "You multiplied the two rates. Each rate is multiplied by the other <i>quantity</i>."
+     },
+     {
+      "value": 12.6,
+      "why": "The new turbines are one part. The old ones also deliver more each year: add $80 \\cdot 0.05$."
+     },
+     {
+      "value": 168,
+      "why": "That is $P$ itself. The question asks for its rate of change."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-product-rule-2",
+   "unit": "derivative-rules",
+   "topic": "product-rule",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The Ridge farm is losing turbines. What happens to the power it delivers?",
+   "stimulus": "product-rule-s1",
+   "options": [
+    "It falls by 3.6 MW per year",
+    "It rises by 0.9 MW per year",
+    "It rises by 4.5 MW per year",
+    "It falls by 0.18 MW per year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The two effects pull in opposite directions, and the gain in output is a little stronger.",
+    "options": [
+     "That counts the lost turbines only. The remaining ones improve.",
+     "Right: $-2 \\cdot 1.8 + 50 \\cdot 0.09 = -3.6 + 4.5 = 0.9$.",
+     "That counts the better output only. Two turbines a year are lost.",
+     "That is $n' \\cdot p'$. A product does not change that way."
+    ]
+   }
+  },
+  {
+   "id": "ccl-product-rule-3",
+   "unit": "derivative-rules",
+   "topic": "product-rule",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For the North farm, what does the term $np' = 4$ stand for?",
+   "stimulus": "product-rule-s1",
+   "options": [
+    "The power that the six new turbines deliver",
+    "The extra output of one single turbine",
+    "A small error that you may leave out",
+    "The gain from the 80 turbines that stand already"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each term lets one quantity change while the other holds still.",
+    "options": [
+     "That is the other term, $n'p = 12.6$.",
+     "One turbine gains $p' = 0.05$ MW per year.",
+     "It is a quarter of the total. What may be left out in the limit is the corner.",
+     "Right: each of the 80 delivers 0.05 MW more per year."
+    ]
+   }
+  },
+  {
+   "id": "ccl-product-rule-4",
+   "unit": "derivative-rules",
+   "topic": "product-rule",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The Coast farm loses 5 turbines a year. What would $p'$ have to be to keep $P$ steady? Answer in MW per year, to three decimals.",
+   "stimulus": "product-rule-s1",
+   "why": {
+    "correct": "$P' = -5 \\cdot 2.5 + 120p' = 0$ gives $p' = \\frac{12.5}{120} \\approx 0.104$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        2.5
+       ]
+      },
+      120
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 12.5,
+      "why": "That is the yearly loss of the whole farm. Share it among 120 turbines."
+     },
+     {
+      "value": 0.0417,
+      "why": "$\\frac{5}{120}$ is the share of turbines lost. Multiply by the 2.5 MW each delivers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-product-rule-5",
+   "unit": "derivative-rules",
+   "topic": "product-rule",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $f'(x)$.",
+   "stimulus": "product-rule-s2",
+   "why": {
+    "correct": "$f'(x) = (2x - 1)e^x + (x^2 - x - 1)e^x = (x^2 + x - 2)e^x$."
+   },
+   "expr": {
+    "answer": "(x^2+x-2)e^x",
+    "lhs": "f'(x) =",
+    "domain": [
+     -2,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "(2x-1)e^x",
+      "why": "That multiplies the two derivatives. Add the second term, $(x^2 - x - 1)e^x$."
+     },
+     {
+      "expr": "(x^2-x-1)e^x",
+      "why": "The first factor changes too. Add $(2x - 1)e^x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-product-rule-6",
+   "unit": "derivative-rules",
+   "topic": "product-rule",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where is the graph falling?",
+   "stimulus": "product-rule-s2",
+   "options": [
+    "$-2 \\lt x \\lt 1$",
+    "$x \\lt -2$ and $x \\gt 1$",
+    "$-0.62 \\lt x \\lt 1.62$",
+    "$x \\lt 1$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "$e^x$ is positive for each $x$, so the sign comes from $(x + 2)(x - 1)$.",
+    "options": [
+     "Right: $f'(x) = (x + 2)(x - 1)e^x$ is negative between its zeros.",
+     "The curve climbs there. On the left it does so very slowly.",
+     "There the graph lies below the axis. That is about heights.",
+     "Left of −2 the curve still climbs a little."
+    ]
+   }
+  },
+  {
+   "id": "ccl-product-rule-7",
+   "unit": "derivative-rules",
+   "topic": "product-rule",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The tangent line at $x = 0$ crosses the $x$-axis. At which $x$? Type a fraction or a decimal.",
+   "stimulus": "product-rule-s2",
+   "why": {
+    "correct": "$f(0) = -1$ and $f'(0) = -2$. The line $y = -1 - 2x$ is 0 at $x = -\\frac{1}{2}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -1,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "Check the signs: $-1 - 2x = 0$ gives $2x = -1$."
+     },
+     {
+      "value": -2,
+      "why": "That is the slope at 0. Write the line first, then set it equal to 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-product-rule-8",
+   "unit": "derivative-rules",
+   "topic": "product-rule",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is $f'(x) = 0$ at only two inputs?",
+   "stimulus": "product-rule-s2",
+   "options": [
+    "$e^x$ is 0 at the other inputs",
+    "$f$ itself has two zeros",
+    "Only the factor $x^2 + x - 2$ can be 0",
+    "The two terms of the product rule cancel twice"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Factor the derivative before you look for zeros.",
+    "options": [
+     "$e^x$ is positive for each $x$. It has no zeros.",
+     "It does, near −0.62 and 1.62, but the turning points are elsewhere.",
+     "Right: a product is 0 when one of its factors is, and $e^x$ never is.",
+     "They cancel where $x^2 + x - 2 = 0$. That still has to be solved, and it does not say why there are two."
+    ]
+   }
+  },
+  {
+   "id": "ccl-product-rule-9",
+   "unit": "derivative-rules",
+   "topic": "product-rule",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which formula is the product rule?",
+   "options": [
+    "$(fg)' = f'g'$",
+    "$(fg)' = f'g + fg'$",
+    "$(fg)' = f'g - fg'$",
+    "$(fg)' = f'g + f'g'$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In words: derivative of the first times the second, plus the first times the derivative of the second.",
+    "options": [
+     "Try $x \\cdot x$: this would give 1, but $x^2$ has the derivative $2x$.",
+     "Right: one factor changes while the other holds still, then the other way around.",
+     "Both changes add to the product, so the sign between them is a plus.",
+     "In each term one factor is left as it was."
+    ]
+   }
+  },
+  {
+   "id": "ccl-product-rule-10",
+   "unit": "derivative-rules",
+   "topic": "product-rule",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The corner of the rectangle has the area $\\Delta f \\cdot \\Delta g$. Why is there no third term in the product rule?",
+   "options": [
+    "$\\Delta f$ and $\\Delta g$ have opposite signs",
+    "The corner is already part of the two strips",
+    "Divided by $h$, the corner tends to $f'(x) \\cdot 0$",
+    "The corner has the area 0 for each $h$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Dividing by $h$ takes care of one small factor. The other one still goes to 0.",
+    "options": [
+     "They can have any signs. The rule does not depend on it.",
+     "It is a piece of its own, next to both strips.",
+     "Right: $\\frac{\\Delta f}{h} \\to f'(x)$, and $\\Delta g \\to 0$ because $g$ is continuous.",
+     "For a step $h \\ne 0$ the corner usually has some area."
+    ]
+   }
+  },
+  {
+   "id": "ccl-product-rule-11",
+   "unit": "derivative-rules",
+   "topic": "product-rule",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\frac{dy}{dx}$ for $y = (5 - 2x)e^x$.",
+   "why": {
+    "correct": "$-2 \\cdot e^x + (5 - 2x)e^x = (3 - 2x)e^x$."
+   },
+   "expr": {
+    "answer": "(3-2x)e^x",
+    "lhs": "\\frac{dy}{dx} =",
+    "domain": [
+     -2,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "-2e^x",
+      "why": "That is the product of the derivatives. The rule has two terms."
+     },
+     {
+      "expr": "(7-2x)e^x",
+      "why": "The derivative of $5 - 2x$ is $-2$, so the 5 becomes 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-product-rule-12",
+   "unit": "derivative-rules",
+   "topic": "product-rule",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $g'(x)$ for $g(x) = \\sqrt{x}\\,e^x$ with $x \\gt 0$.",
+   "why": {
+    "correct": "$g'(x) = \\frac{1}{2\\sqrt{x}} \\cdot e^x + \\sqrt{x} \\cdot e^x$. You may also write it as $\\frac{(1 + 2x)e^x}{2\\sqrt{x}}$."
+   },
+   "expr": {
+    "answer": "e^x/(2sqrt(x))+sqrt(x)*e^x",
+    "lhs": "g'(x) =",
+    "domain": [
+     0.3,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "e^x/(2sqrt(x))",
+      "why": "That is one of the two terms, or the product of the derivatives. Add $\\sqrt{x}\\,e^x$."
+     },
+     {
+      "expr": "2sqrt(x)*e^x+sqrt(x)*e^x",
+      "why": "$\\sqrt{x} = x^{1/2}$ has the derivative $\\frac{1}{2}x^{-1/2} = \\frac{1}{2\\sqrt{x}}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-product-rule-13",
+   "unit": "derivative-rules",
+   "topic": "product-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the slope of $y = (x^3 + 1)(2 - x^4)$ at $x = 1$.",
+   "why": {
+    "correct": "$\\frac{dy}{dx} = 3x^2(2 - x^4) + (x^3 + 1)(-4x^3)$. At 1 this is $3 \\cdot 1 + 2 \\cdot (-4) = -5$. Put the number in right away, without multiplying out."
+   },
+   "numeric": {
+    "from": {
+     "fn": "derivAt",
+     "args": [
+      "(x^3+1)(2-x^4)",
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -12,
+      "why": "That is $3 \\cdot (-4)$, the product of the two slopes."
+     },
+     {
+      "value": 11,
+      "why": "The derivative of $2 - x^4$ is $-4x^3$. Mind the minus sign."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-product-rule-14",
+   "unit": "derivative-rules",
+   "topic": "product-rule",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find $\\frac{dy}{dx}$ for $y = x^2(x + 1)e^x$, a product of three factors.",
+   "why": {
+    "correct": "One term for each factor: $2x(x + 1)e^x + x^2 e^x + x^2(x + 1)e^x$. Collected, this is $(x^3 + 4x^2 + 2x)e^x$."
+   },
+   "expr": {
+    "answer": "(x^3+4x^2+2x)e^x",
+    "lhs": "\\frac{dy}{dx} =",
+    "domain": [
+     -2,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "2x*e^x",
+      "why": "That multiplies the three derivatives. You need three terms, each with one factor differentiated."
+     },
+     {
+      "expr": "(3x^2+2x)e^x",
+      "why": "You differentiated $x^2(x + 1)$ and left out the term in which $e^x$ is differentiated."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-product-rule-15",
+   "unit": "derivative-rules",
+   "topic": "product-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $p(x) = x f(x)$ with $f(5) = 7$ and $f'(5) = -2$. Find $p'(5)$.",
+   "why": {
+    "correct": "$p'(x) = 1 \\cdot f(x) + x f'(x)$, so $p'(5) = 7 + 5 \\cdot (-2) = -3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      7,
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        -2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -2,
+      "why": "That is $f'(5)$ times the derivative of $x$. The product rule has two terms."
+     },
+     {
+      "value": -10,
+      "why": "Add the first term, $1 \\cdot f(5) = 7$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-product-rule-16",
+   "unit": "derivative-rules",
+   "topic": "product-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$f(2) = 3$, $f'(2) = -1$ and $g(2) = 4$. The product $fg$ has the slope 10 at $x = 2$. Find $g'(2)$. Type a fraction or three decimals.",
+   "why": {
+    "correct": "$10 = f'(2)g(2) + f(2)g'(2) = -4 + 3g'(2)$, so $g'(2) = \\frac{14}{3} \\approx 4.667$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        10,
+        4
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": -10,
+      "why": "That comes from $f'g' = 10$. The rule has two terms."
+     },
+     {
+      "value": 2,
+      "why": "$f'(2)g(2) = -4$ is negative. Moving it to the other side adds 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-product-rule-17",
+   "unit": "derivative-rules",
+   "topic": "product-rule",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$f$ is differentiable. Write the derivative of $[f(x)]^2$, using $u$ for $f(x)$ and $v$ for $f'(x)$.",
+   "why": {
+    "correct": "$[f(x)]^2 = f(x) \\cdot f(x)$, so the derivative is $f'(x)f(x) + f(x)f'(x) = 2f(x)f'(x)$."
+   },
+   "expr": {
+    "answer": "2u*v",
+    "vars": [
+     "u",
+     "v"
+    ],
+    "mistakes": [
+     {
+      "expr": "2u",
+      "why": "For $x^2$ the second factor $f'(x)$ is 1, so you do not see it. Here it stays."
+     },
+     {
+      "expr": "v^2",
+      "why": "That is the product of the derivatives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-product-rule-18",
+   "unit": "derivative-rules",
+   "topic": "product-rule",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which of these products is the product rule the only rule you have so far that works? Select all that apply.",
+   "options": [
+    "$x^3 \\cdot x^5$",
+    "$\\sqrt{x}\\,(x + 4)$",
+    "$x^2 e^x$",
+    "$6 \\cdot e^x$",
+    "$(x - 1)(x + 1)$"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Look for a simpler form first. The rule works for all of them, but it is often the long way.",
+    "options": [
+     "Add the exponents: $x^8$. Then the power rule is enough.",
+     "You can multiply out: $x^{3/2} + 4x^{1/2}$.",
+     "Right: algebra cannot turn it into a sum of powers and exponentials.",
+     "The 6 is a constant factor. It stays in front.",
+     "Multiply out: $x^2 - 1$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-product-rule-19",
+   "unit": "derivative-rules",
+   "topic": "product-rule",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Complete the step in the proof of the product rule.",
+   "why": {
+    "correct": "A differentiable function is continuous. Without that, the second factor could settle somewhere else or nowhere."
+   },
+   "specific": {
+    "frame": "In $\\frac{f(x + h) - f(x)}{h} \\cdot g(x + h)$, the fraction tends to {a}, and $g(x + h)$ tends to {b} because $g$ is {c}.",
+    "slots": {
+     "a": {
+      "label": "Limit of the fraction",
+      "options": [
+       "$f'(x)$",
+       "$f(x)$",
+       "0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The fraction is the difference quotient of $f$, not $f$ itself.",
+       "2": "The top goes to 0 and so does the bottom. The quotient has another limit."
+      }
+     },
+     "b": {
+      "label": "Limit of the factor",
+      "options": [
+       "$g(x)$",
+       "$g'(x)$",
+       "$g(h)$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No quotient stands here, so no derivative of $g$ appears.",
+       "2": "It is $h$ that goes to 0, and $x$ stays."
+      }
+     },
+     "c": {
+      "label": "Property of the function",
+      "options": [
+       "continuous",
+       "positive",
+       "increasing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The sign of the function has no part in this limit.",
+       "2": "The limit works for falling functions as well."
+      }
+     }
+    },
+    "model": "The fraction tends to $f'(x)$, and $g(x + h)$ tends to $g(x)$ because $g$ is continuous, which follows from being differentiable."
+   }
+  }
+ ]
+}

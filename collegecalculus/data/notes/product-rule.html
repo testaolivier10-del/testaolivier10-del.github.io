@@ -1,0 +1,58 @@
+<p>The derivative of a sum is the sum of the derivatives. It would be nice if products worked the same way, but they do not. For $x^2 = x \cdot x$, multiplying the two derivatives gives $1 \cdot 1 = 1$, and the correct answer is $2x$. This page shows what really happens when both factors change at once.</p>
+
+<h2>A rectangle with two moving sides</h2>
+<p>Think of $f \cdot g$ as the area of a rectangle with the sides $f$ and $g$. Both sides depend on $x$. When $x$ moves a little, by $h$, the sides change by $\Delta f$ and $\Delta g$.</p>
+<figure id="fig-rect" data-fig="product-rule-rectangle"><figcaption>Growth on the right: $\Delta f \cdot g$. Growth on top: $f \cdot \Delta g$. The corner is tiny.</figcaption></figure>
+<p>The area gains a strip on the right, a strip on top and a corner. Divide each piece by $h$:</p>
+<p>$$\frac{\Delta f}{h} \cdot g + f \cdot \frac{\Delta g}{h} + \frac{\Delta f}{h} \cdot \Delta g$$</p>
+<p>In the limit the first two quotients become $f'$ and $g'$. In the corner term, one factor becomes $f'$ and the other factor $\Delta g$ goes to 0, so the term is gone. What is left is the <b>product rule</b>:</p>
+<p>$$(fg)' = f'g + fg'$$</p>
+<p>In Leibniz notation, $\frac{d}{dx}(uv) = \frac{du}{dx}\,v + u\,\frac{dv}{dx}$. Say it aloud a few times: the derivative of the first times the second, plus the first times the derivative of the second. Each factor takes one turn, while the other one waits.</p>
+<p><b>Conditions.</b> Both $f$ and $g$ have to be differentiable at the input. We used this twice: for the two quotients, and for $\Delta g \to 0$, since a differentiable function is continuous. If a side shrinks, its $\Delta$ is negative and the strip is taken away. The formula stays the same.</p>
+
+<h2>Using the rule</h2>
+<div class="worked">
+<p><b>Worked problem: find the level points.</b> Where does $y = (x^2 - 3x + 3)e^x$ have a horizontal tangent line?</p>
+<p><b>1. Name the factors:</b> $f = x^2 - 3x + 3$ and $g = e^x$, so $f' = 2x - 3$ and $g' = e^x$.</p>
+<p><b>2. Rule:</b> $y' = (2x - 3)e^x + (x^2 - 3x + 3)e^x$.</p>
+<p><b>3. Factor out $e^x$:</b> $y' = (x^2 - x)e^x = x(x - 1)e^x$.</p>
+<p><b>4. Solve:</b> $e^x$ is positive for each $x$, so $y' = 0$ at $x = 0$ and $x = 1$.</p>
+</div>
+<p>Step 3 is worth the effort. A sum of two terms does not show its zeros. A product does.</p>
+<p>When only a number is asked, do not tidy up at all. Write the four pieces $f$, $f'$, $g$ and $g'$ at that input and put them in. That is also how you work from a table, when there is no formula to simplify.</p>
+<div class="worked">
+<p><b>Worked problem: a business with two trends.</b> A ferry carries $N$ passengers a day and earns $E$ dollars from each. Today $N = 900$ and falls by 10 a week. $E = 14$ dollars and rises by 0.25 dollars a week. How does the daily income $I = NE$ change?</p>
+<p><b>1. Rule:</b> $I' = N'E + NE'$.</p>
+<p><b>2. Numbers:</b> $I' = -10 \cdot 14 + 900 \cdot 0.25 = -140 + 225 = 85$.</p>
+<p><b>3. Unit:</b> passengers per week times dollars per passenger gives dollars per week, in both terms.</p>
+<p><b>4. Sentence:</b> the daily income is growing by about 85 dollars each week. Fewer passengers cost 140 of it, and higher fares bring 225.</p>
+</div>
+<p>The units give a good check. Both terms have to carry the same unit, or you could not add them. The false rule $N'E'$ gives passengers per week times dollars per passenger per week, which is not a rate of income at all.</p>
+
+<h2>When you do not need it</h2>
+<table class="compare">
+<thead><tr><th>Product</th><th>Quicker way</th></tr></thead>
+<tbody>
+<tr><th>$7 \cdot e^x$</th><td>constant factor: $7e^x$</td></tr>
+<tr><th>$x^4 \cdot x^3$</th><td>add the exponents: $x^7$</td></tr>
+<tr><th>$x(x^2 - 5)$</th><td>multiply out: $x^3 - 5x$</td></tr>
+<tr><th>$x^3 e^x$</th><td>none: use the product rule</td></tr>
+<tr><th>$(x^2 + 1)^2$</th><td>multiply out, or use the rule with two equal factors</td></tr>
+</tbody>
+</table>
+<p>The rule is never wrong for these. It is just longer. If you have time in a test, do a problem both ways and compare.</p>
+
+<h2>Three factors</h2>
+<p>Group two of them, use the rule twice, and you find a pattern that is easy to keep in mind. The <b>product rule for three factors</b> is</p>
+<p>$$(fgk)' = f'gk + fg'k + fgk'$$</p>
+<p>There are three terms, and in each one exactly one factor is differentiated. For $y = x(x + 2)e^x$ this gives $(x + 2)e^x + xe^x + x(x + 2)e^x$, which collects to $(x^2 + 4x + 2)e^x$. Think of a box with three moving sides. It gains three slabs, one for each side.</p>
+<p>The same pattern explains the power rule once more. $x^n$ is a product of $n$ equal factors. Each factor takes its turn, has the derivative 1, and leaves $x^{n - 1}$ behind. That makes $n$ equal terms.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Multiplying the derivatives.</b> $f'g'$ is the most common mistake in this chapter. Test it on $x \cdot x$ and you see why it fails.</li>
+<li><b>Differentiating both factors in one term.</b> Each term keeps one factor as it was.</li>
+<li><b>Losing brackets.</b> In $(x^2 + 1)(-2x)$ the bracket holds the whole first factor.</li>
+<li><b>Dividing by $e^x$ and losing it.</b> $e^x$ is a factor of the derivative. When you look for zeros you may ignore it, but it belongs in the formula.</li>
+<li><b>Thinking that $f' = 0$ and $g' = 0$ are needed for a level point.</b> The two terms can also cancel each other.</li>
+</ul>
