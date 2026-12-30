@@ -1,0 +1,607 @@
+{
+ "stimuli": {
+  "death-understanding-s1": {
+   "kind": "quantitative",
+   "title": "The old goat",
+   "text": "Hilde, the goat of a school farm, has died in the night. The teacher writes down what children say.",
+   "invented": true,
+   "table": {
+    "caption": "Four children on the same morning (invented data for practice)",
+    "cols": [
+     "Child",
+     "Says"
+    ],
+    "rows": [
+     [
+      "Desta, 4",
+      "\"When she has slept enough, she can have my apple.\""
+     ],
+     [
+      "Zofia, 6",
+      "\"She is dead. But will she not be cold in the ground?\""
+     ],
+     [
+      "Arvid, 7",
+      "\"Old goats die. My grandma will not. She does gymnastics.\""
+     ],
+     [
+      "Ilona, 10",
+      "\"Her heart was old and it stopped. That happens to everyone some day.\""
+     ]
+    ]
+   }
+  },
+  "death-understanding-s2": {
+   "kind": "quantitative",
+   "title": "Who understands what?",
+   "text": "Sixty children of each age talk with a researcher about a dead bird. She notes for each part whether the child has understood it.",
+   "invented": true,
+   "table": {
+    "caption": "Number of children out of 60 (invented data for practice)",
+    "cols": [
+     "Part of the idea",
+     "Age 4",
+     "Age 6",
+     "Age 8"
+    ],
+    "rows": [
+     [
+      "It cannot be undone",
+      "24",
+      "48",
+      "57"
+     ],
+     [
+      "The body stops working",
+      "18",
+      "45",
+      "57"
+     ],
+     [
+      "All living things die",
+      "15",
+      "39",
+      "54"
+     ]
+    ]
+   }
+  },
+  "death-understanding-s3": {
+   "kind": "text",
+   "title": "What shall we tell him?",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>Great-uncle Clemens has died. Four relatives discuss what to tell Ekon, who is 5.</p><p><b>Aunt:</b> “Say that he has gone on a long journey.” <b>Grandfather:</b> “Say that he fell asleep.” <b>Cousin:</b> “Say nothing. He is too small to notice.”</p><p>His mother sits down beside Ekon. “Uncle Clemens has died,” she says. “His body was very old and very ill, and it stopped working. He cannot come back. We are sad, and it is all right to be sad.” Ekon thinks. “Can I have his hat?” An hour later he asks, “Is he coming on Sunday?”</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-death-understanding-1",
+   "unit": "death-dying",
+   "topic": "death-understanding",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which part of the idea of death has Desta not yet understood?",
+   "stimulus": "death-understanding-s1",
+   "options": [
+    "That it cannot be undone",
+    "That it happens to other goats as well",
+    "That it has a cause",
+    "That one may be sad about it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This part is called irreversibility. Many children grasp it between 4 and 6.",
+    "options": [
+     "Right: for him it is like sleep, and one wakes from sleep.",
+     "He may not know this either, but his sentence is about waking up.",
+     "He says nothing about a cause.",
+     "He is being kind: he is saving an apple."
+    ]
+   }
+  },
+  {
+   "id": "dvp-death-understanding-2",
+   "unit": "death-dying",
+   "topic": "death-understanding",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Zofia knows that Hilde is dead. What is she still working out?",
+   "stimulus": "death-understanding-s1",
+   "options": [
+    "Irreversibility",
+    "Universality",
+    "That the dead feel nothing",
+    "Object permanence, since she is asking about something that she can no longer see in front of her"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Children often accept early that the dead do not eat or walk, and only later that they do not feel or think.",
+    "options": [
+     "She does not expect her back.",
+     "She is not asking who else will die.",
+     "Right: nonfunctionality, the end of breathing, feeling and thinking.",
+     "This was settled in her first year. The goat still exists for her, all too well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-death-understanding-3",
+   "unit": "death-dying",
+   "topic": "death-understanding",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does Arvid's remark show about universality?",
+   "stimulus": "death-understanding-s1",
+   "options": [
+    "He has it",
+    "He does not know that goats die",
+    "He thinks that gymnastics makes people immortal, which is a sign of a delay in development at 7",
+    "He grants it for goats and exempts someone he loves"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "His exception also protects him. A calm answer could be: \"Most people live until they are very old. I expect to be here for a long time.\"",
+    "options": [
+     "He makes an exception.",
+     "He says it himself.",
+     "Such exceptions are common at this age.",
+     "Right: children often accept it last for their own people and for themselves."
+    ]
+   }
+  },
+  {
+   "id": "dvp-death-understanding-4",
+   "unit": "death-dying",
+   "topic": "death-understanding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the 6-year-olds had understood that all living things die?",
+   "stimulus": "death-understanding-s2",
+   "why": {
+    "correct": "$\\frac{39}{60} = 65\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      39,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        48,
+        60
+       ]
+      },
+      "why": "This is the first row."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        54,
+        60
+       ]
+      },
+      "why": "These are the 8-year-olds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-death-understanding-5",
+   "unit": "death-dying",
+   "topic": "death-understanding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points does the first part rise between 4 and 6?",
+   "stimulus": "death-understanding-s2",
+   "why": {
+    "correct": "$\\frac{48}{60} - \\frac{24}{60} = 80\\% - 40\\% = 40$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        48,
+        60
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        24,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        48,
+        24
+       ]
+      },
+      "why": "That is the number of children. Divide by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-death-understanding-6",
+   "unit": "death-dying",
+   "topic": "death-understanding",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Another study finds that children on farms and children who have lost a relative understand earlier. What follows?",
+   "stimulus": "death-understanding-s2",
+   "options": [
+    "Age has nothing to do with it",
+    "Experience and plain talk matter, and not age alone",
+    "Children should see as many dead animals as possible",
+    "Farm children are more intelligent, because they breathe better air and get up early in the morning"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Children who are seriously ill themselves often know much more than adults think. Myra Bluebond-Langner showed this in 1978 with children in a leukemia ward.",
+    "options": [
+     "Age makes a large difference in each study.",
+     "Right: ages are typical ranges, not dates.",
+     "This does not follow, and may frighten them.",
+     "The study says nothing about this."
+    ]
+   }
+  },
+  {
+   "id": "dvp-death-understanding-7",
+   "unit": "death-dying",
+   "topic": "death-understanding",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the risk of the grandfather's sentence?",
+   "stimulus": "death-understanding-s3",
+   "options": [
+    "It is too sad",
+    "It is too long",
+    "Ekon may become afraid to fall asleep, or wait for him to wake up",
+    "It will keep him from ever learning about death, since first explanations stay for life"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The aunt's sentence has the same trouble: journeys end with a return. Then why did he not say goodbye?",
+    "options": [
+     "It is meant to be mild.",
+     "It has five words.",
+     "Right: young children take words as they are said.",
+     "He will learn it. For now it may frighten or confuse him."
+    ]
+   }
+  },
+  {
+   "id": "dvp-death-understanding-8",
+   "unit": "death-dying",
+   "topic": "death-understanding",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Can I have his hat?\" and \"Is he coming on Sunday?\" How should one understand this?",
+   "stimulus": "death-understanding-s3",
+   "options": [
+    "As normal at 5: he is sorting it out in small pieces",
+    "As a sign that he did not love his uncle",
+    "As proof that his mother explained it badly",
+    "As a serious sign, for which he should be seen by a doctor within the next two or three days"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The best answer to the repeated question is the same plain sentence, given again with patience.",
+    "options": [
+     "Right: a short sad moment, then play, then the same question again.",
+     "The hat may be his way of keeping something.",
+     "Her words were clear. The idea needs time.",
+     "Nothing here is unusual."
+    ]
+   }
+  },
+  {
+   "id": "dvp-death-understanding-9",
+   "unit": "death-dying",
+   "topic": "death-understanding",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which parts of the mother's words are recommended by specialists? Select all that apply.",
+   "stimulus": "death-understanding-s3",
+   "options": [
+    "The word \"died,\" and what it means for the body",
+    "Saying that sadness is all right",
+    "Leaving out that he will not come back",
+    "Promising that nobody else will ever die"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "A family's beliefs, for example about heaven, can be added. Many children hold both kinds of explanation side by side: the body stopped, and something goes on.",
+    "options": [
+     "Correct: plain and concrete.",
+     "Correct: he sees sad faces and may otherwise think that he caused them.",
+     "She said it: \"He cannot come back.\"",
+     "She did not, and it could not be kept."
+    ]
+   }
+  },
+  {
+   "id": "dvp-death-understanding-10",
+   "unit": "death-dying",
+   "topic": "death-understanding",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which four parts make up a mature concept of death?",
+   "options": [
+    "Denial, anger, fear, acceptance",
+    "It cannot be undone, the body stops working, it happens to all, and it has causes",
+    "Birth, growth, age, death",
+    "Heart, lungs, brain and brainstem, each of which has to stop before a person can be said to have died"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Most children understand the main parts by about 7 to 10.",
+    "options": [
+     "These are feelings.",
+     "Right: irreversibility, nonfunctionality, universality, causality.",
+     "These are parts of a life.",
+     "This is about how doctors determine death."
+    ]
+   }
+  },
+  {
+   "id": "dvp-death-understanding-11",
+   "unit": "death-dying",
+   "topic": "death-understanding",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A boy of 9 asks a doctor and later a priest about his dead grandfather. To the doctor he says, \"His heart stopped.\" To the priest he says, \"He can see me.\" What does this show?",
+   "options": [
+    "He is lying to one of them",
+    "He uses a bodily and a spiritual way of thinking side by side",
+    "He has not understood that death is for good",
+    "He has not reached the stage at which children can tell a doctor from a priest, or a fact from a wish"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Belief in a life after death is no sign of a missing part of the concept.",
+    "options": [
+     "He means both.",
+     "Right: many adults do the same, and the question decides which one is used.",
+     "He knows that the body has stopped for good.",
+     "He tells them apart so well that he answers each in his own terms."
+    ]
+   }
+  },
+  {
+   "id": "dvp-death-understanding-12",
+   "unit": "death-dying",
+   "topic": "death-understanding",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A class of 7-year-olds has lost a classmate. Which plan is best?",
+   "options": [
+    "Remove the chair overnight and carry on",
+    "Let the children guess what happened",
+    "Tell them plainly in their own classroom, answer questions, keep the day in order",
+    "Read them a poem about a boat that sails away over the sea to a land without tears, and leave it at that"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The family of the child is asked first what may be told.",
+    "options": [
+     "The children will notice, and learn that one may not speak of it.",
+     "Guesses are often worse than the facts.",
+     "Right: clear words, familiar people and a steady routine help. The parents are told as well.",
+     "It is beautiful for adults, and unclear at 7."
+    ]
+   }
+  },
+  {
+   "id": "dvp-death-understanding-13",
+   "unit": "death-dying",
+   "topic": "death-understanding",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A teenager of 16 can define death perfectly and still drives as if it did not apply to him. What explains this best?",
+   "options": [
+    "His concept of death is that of a 4-year-old",
+    "He wants to die",
+    "He has not yet seen a dead person, and people do not understand death before they have seen it",
+    "Knowing that all die is not the same as feeling \"me, too\""
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is an old finding: understanding a fact and living by it are two things, at each age.",
+    "options": [
+     "He knows well that it is final.",
+     "Risky driving is usually not that. If anyone worries about it, they should ask him directly.",
+     "He understands it. Applying it to himself is another step.",
+     "Right: the personal fable and the pull of friends in the car keep the thought far away."
+    ]
+   }
+  },
+  {
+   "id": "dvp-death-understanding-14",
+   "unit": "death-dying",
+   "topic": "death-understanding",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In many surveys fear of death is highest in young adults and lower after 60. Which reading is most careful?",
+   "options": [
+    "Old people do not know that they will die soon",
+    "Fear of death falls because memory gets worse",
+    "Fear may fall with age, but the groups also differ in cohort and in faith",
+    "Young people should be told less about death, since they are the ones who suffer from it most"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Asked what they fear, older adults more often name dying in pain or being a burden than death itself.",
+    "options": [
+     "They know it better than anybody.",
+     "There is no evidence for this.",
+     "Right: most of these surveys compare people of different ages at one time.",
+     "A survey on fear does not show that talk does harm."
+    ]
+   }
+  },
+  {
+   "id": "dvp-death-understanding-15",
+   "unit": "death-dying",
+   "topic": "death-understanding",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Terror management theory says that being reminded of death makes people hold on more tightly to their own group and values. In 2022 a large project in many laboratories repeated a classic experiment and did not find the effect. What is the best conclusion?",
+   "options": [
+    "This way of testing the idea is in doubt, and claims should be modest",
+    "People do not think about death",
+    "The theory is proved, because the first study found the effect",
+    "Large projects are worthless, since a laboratory that expects no effect will not find one either"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The theory comes from Jeff Greenberg, Sheldon Solomon and Tom Pyszczynski. It builds on the thought that people alone know that they will die.",
+    "options": [
+     "Right: the broad idea may still hold in other forms, but this evidence for it is weaker than was thought.",
+     "The experiment did not ask this.",
+     "A result that does not repeat proves little.",
+     "Many laboratories with a shared plan are stronger evidence than one."
+    ]
+   }
+  },
+  {
+   "id": "dvp-death-understanding-16",
+   "unit": "death-dying",
+   "topic": "death-understanding",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A grandmother has died. Which would be a reason to seek help for a child of 6? Select all that apply.",
+   "options": [
+    "She plays \"funeral\" with her dolls",
+    "She laughs an hour after crying",
+    "She asks each evening whether Mama will die too",
+    "For months she has refused to go to school, sleeps badly and says that it was her fault"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Young children often think that their wishes or bad deeds caused a death. It is worth saying unasked: \"It was nobody's fault.\"",
+    "options": [
+     "Play is how children work on such things.",
+     "Children feel sadness in short spells.",
+     "This is common in the first weeks, and calls for a calm answer.",
+     "Correct: it lasts, it stops her daily life, and she blames herself."
+    ]
+   }
+  },
+  {
+   "id": "dvp-death-understanding-17",
+   "unit": "death-dying",
+   "topic": "death-understanding",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match the statement and the part of the idea.",
+   "why": {
+    "correct": "The scientific words are nonfunctionality, universality and irreversibility."
+   },
+   "specific": {
+    "frame": "\"Dead people do not get hungry\" is about ___. \"It will happen to me, too\" is about ___. \"He will not wake up again\" is about ___.",
+    "slots": {
+     "a": {
+      "label": "Hungry",
+      "options": [
+       "the body having stopped working",
+       "how final death is"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Hunger is a function of the body."
+      }
+     },
+     "b": {
+      "label": "Me, too",
+      "options": [
+       "death coming to all",
+       "the cause of death"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No cause is named."
+      }
+     },
+     "c": {
+      "label": "Wake up",
+      "options": [
+       "how final death is",
+       "death coming to all"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is about him alone."
+      }
+     }
+    },
+    "model": "\"Dead people do not get hungry\" is about the body having stopped working. \"It will happen to me, too\" is about death coming to all. \"He will not wake up again\" is about how final death is."
+   }
+  }
+ ]
+}
