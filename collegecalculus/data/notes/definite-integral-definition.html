@@ -1,0 +1,56 @@
+<p>So far we added rectangles under positive functions. But a Riemann sum does not care about pictures. It multiplies outputs by widths and adds. If some outputs are negative, so are their products. If you let the pieces shrink, you still get a limit. That limit deserves its own name and its own symbol.</p>
+
+<h2>The definition</h2>
+<p>Cut $[a, b]$ into $n$ equal pieces of width $\Delta x$ and choose a sample point $x_k^*$ in each. The <b>definite integral</b> of $f$ from $a$ to $b$ is</p>
+<p>$$\int_a^b f(x)\,dx = \lim_{n \to \infty} \sum_{k=1}^{n} f(x_k^*)\,\Delta x$$</p>
+<p>provided that the limit exists and is the same for each choice of sample points. In that case $f$ is <b>integrable</b> on $[a, b]$.</p>
+<p>The notation tells the story of the sum. The sign $\int$ is a long S, for "sum". The product $f(x)\,dx$ is the area of one very thin strip. The numbers $a$ and $b$ are the <b>limits of integration</b>. Here "limit" is meant as in "city limits". It has nothing to do with the limit in the definition.</p>
+<p>Some books allow pieces of different widths. Such a <b>partition of an interval</b> needs a stronger condition: the width of the <i>widest</i> piece has to go to 0. For the functions in this course both versions give the same number.</p>
+
+<h2>A number, not a function</h2>
+<p>The symbols look alike, but $\int f(x)\,dx$ and $\int_a^b f(x)\,dx$ are different things. The first is a family of functions. The second is a number. The variable inside is only a counter, like the index of a sum. So $\int_0^4 x^2\,dx$ and $\int_0^4 t^2\,dt$ are the same number. That antiderivatives and areas share a symbol looks like a strange choice right now. In two topics you will see the reason.</p>
+
+<h2>Signed area</h2>
+<p>A strip below the axis has a negative output, so it lowers the sum. The definite integral therefore is a <b>signed area</b>:</p>
+<p>$$\int_a^b f(x)\,dx = \text{(area above the axis)} - \text{(area below the axis)}$$</p>
+<figure id="fig-signed" data-fig="definite-integral-definition-signed"><figcaption>From 0 to about 1.73 the strips count as negative. The positive strips at the end cannot make up for them.</figcaption></figure>
+<p>If the graph consists of line segments and parts of circles, you do not need any limit. Use the formulas for triangles, rectangles and circles, and put in the signs. A sketch is worth the half minute it takes, because it shows you where the graph crosses the axis.</p>
+<div class="worked">
+<p><b>Worked problem: read it off the graph.</b> Find $\int_{-3}^{5} (3 - x)\,dx$.</p>
+<p><b>1. Crossing:</b> $3 - x = 0$ at $x = 3$.</p>
+<p><b>2. Left part:</b> from −3 to 3 the line is above the axis. The triangle has base 6 and height $3 - (-3) = 6$, so its area is 18.</p>
+<p><b>3. Right part:</b> from 3 to 5 the line is below the axis. The triangle has base 2 and height 2, so its area is 2.</p>
+<p><b>4. Integral:</b> $18 - 2 = 16$. (The total area, without signs, would be 20.)</p>
+</div>
+
+<h2>Straight from the definition</h2>
+<p>For polynomials of low degree the power sum formulas do the work.</p>
+<div class="worked">
+<p><b>Worked problem: the curve in the picture.</b> Find $\int_0^2 (x^3 - 3x)\,dx$.</p>
+<p><b>1. Pieces:</b> $\Delta x = \frac{2}{n}$, and with right ends $x_k = \frac{2k}{n}$.</p>
+<p><b>2. Sum:</b> $\sum_{k=1}^{n} \left(\frac{8k^3}{n^3} - \frac{6k}{n}\right)\frac{2}{n} = \frac{16}{n^4}\sum_{k=1}^{n} k^3 - \frac{12}{n^2}\sum_{k=1}^{n} k$.</p>
+<p><b>3. Formulas:</b> $\frac{16}{n^4} \cdot \frac{n^2(n + 1)^2}{4} - \frac{12}{n^2} \cdot \frac{n(n + 1)}{2} = \frac{4(n + 1)^2}{n^2} - \frac{6(n + 1)}{n}$.</p>
+<p><b>4. Limit:</b> $4 - 6 = -2$.</p>
+</div>
+<p>You can also go in the other direction. Given $\lim_{n \to \infty} \sum_{k=1}^{n} \cos\left(1 + \frac{4k}{n}\right) \cdot \frac{4}{n}$, look for the width first. It is $\frac{4}{n}$, so the interval has the length 4. The sample points $1 + \frac{4k}{n}$ run from 1 to 5. What happens to them? The cosine. So the limit is $\int_1^5 \cos x\,dx$. (Someone else may start at 0 and write $\int_0^4 \cos(1 + x)\,dx$. That is the same number.)</p>
+
+<h2>Which functions are integrable?</h2>
+<p>More than you might expect. The proofs belong to a later course, but the results are easy to use.</p>
+<table class="compare">
+<thead><tr><th>On $[a, b]$ the function is</th><th>Integrable?</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>continuous</th><td>yes</td><td>$\sqrt{x}$ on $[0, 4]$</td></tr>
+<tr><th>bounded, with a finite number of jumps</th><td>yes</td><td>the floor function on $[0, 3]$</td></tr>
+<tr><th>unbounded</th><td>no</td><td>$\frac{1}{x}$ on $[0, 1]$, with any value at 0</td></tr>
+</tbody>
+</table>
+<p>A single point does not matter. If you change $f$ at one input, the strip at this input gets thinner and thinner, and its share goes to 0. Unbounded functions get a second chance much later, with a new kind of limit.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading each integral as an area.</b> A negative integral is perfectly fine. A negative area is not.</li>
+<li><b>Reading 0 as "nothing there".</b> It can mean that plus and minus are in balance.</li>
+<li><b>Losing the start value.</b> If the sample points begin at 2, so does the integral.</li>
+<li><b>Leaving out $dx$.</b> It carries the width and names the variable.</li>
+<li><b>Adding $+ C$.</b> A definite integral is one number.</li>
+</ul>

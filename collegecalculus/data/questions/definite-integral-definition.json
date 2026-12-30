@@ -1,0 +1,648 @@
+{
+ "stimuli": {
+  "definite-integral-definition-s1": {
+   "kind": "visual",
+   "title": "A triangle and a half circle",
+   "text": "The graph of $f$ consists of two line segments and a half circle with radius 2.",
+   "invented": true,
+   "figure": "definite-integral-definition-graph"
+  },
+  "definite-integral-definition-s2": {
+   "kind": "quantitative",
+   "title": "Sums that shrink",
+   "text": "For $f(x) = 4x - 3x^2$ on $[0, 2]$ a program computed right sums $R_n$ and left sums $L_n$ with $n$ equal pieces.",
+   "source": "Computed from the definition",
+   "table": {
+    "caption": "Sums that shrink",
+    "cols": [
+     "$n$",
+     "4",
+     "10",
+     "100",
+     "1000"
+    ],
+    "rows": [
+     [
+      "$R_n$",
+      "−1.25",
+      "−0.44",
+      "−0.0404",
+      "−0.004004"
+     ],
+     [
+      "$L_n$",
+      "0.75",
+      "0.36",
+      "0.0396",
+      "0.003996"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-definite-integral-definition-1",
+   "unit": "definite-integral",
+   "topic": "definite-integral-definition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\int_0^4 f(x)\\,dx$.",
+   "stimulus": "definite-integral-definition-s1",
+   "why": {
+    "correct": "A triangle with base 4 and height 3 has the area $\\frac{4 \\cdot 3}{2} = 6$. It lies above the axis, so it counts as positive."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        3
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the rectangle around the triangle. Take half of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-definite-integral-definition-2",
+   "unit": "definite-integral",
+   "topic": "definite-integral-definition",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_4^8 f(x)\\,dx$. Give the exact value.",
+   "stimulus": "definite-integral-definition-s1",
+   "why": {
+    "correct": "A half circle with radius 2 has the area $\\frac{1}{2}\\pi \\cdot 2^2 = 2\\pi$. It lies below the axis, so the integral is $-2\\pi$."
+   },
+   "expr": {
+    "answer": "-2pi",
+    "lhs": "\\int_4^8 f(x)\\,dx =",
+    "mistakes": [
+     {
+      "expr": "2pi",
+      "why": "The region lies below the axis. Which sign do its heights have?"
+     },
+     {
+      "expr": "-4pi",
+      "why": "That is the full circle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-definite-integral-definition-3",
+   "unit": "definite-integral",
+   "topic": "definite-integral-definition",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the total area of the two shaded regions? Give the exact value.",
+   "stimulus": "definite-integral-definition-s1",
+   "why": {
+    "correct": "As plain areas both count as positive: $6 + 2\\pi$. The integral from 0 to 8 is a different number, $6 - 2\\pi$."
+   },
+   "expr": {
+    "answer": "6+2pi",
+    "lhs": "A =",
+    "mistakes": [
+     {
+      "expr": "6-2pi",
+      "why": "That is the integral from 0 to 8. An area is never negative, so add both parts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-definite-integral-definition-4",
+   "unit": "definite-integral",
+   "topic": "definite-integral-definition",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which $b$ in $[0, 8]$ is $\\int_0^b f(x)\\,dx$ largest?",
+   "stimulus": "definite-integral-definition-s1",
+   "options": [
+    "$b = 1$, where the graph is highest",
+    "$b = 4$",
+    "$b = 8$, since the whole interval is the longest one",
+    "$b = 6$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Move $b$ to the right and ask of each new strip: plus or minus?",
+    "options": [
+     "After 1 the heights shrink, but they are still positive, so the total grows.",
+     "Right: up to 4 you add positive pieces, and after 4 negative ones.",
+     "From 4 on, each new strip makes the total smaller.",
+     "Here the graph is lowest, and the total falls fastest."
+    ]
+   }
+  },
+  {
+   "id": "ccl-definite-integral-definition-5",
+   "unit": "definite-integral",
+   "topic": "definite-integral-definition",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Work out $R_n$ as a formula in $n$ without a sigma.",
+   "stimulus": "definite-integral-definition-s2",
+   "why": {
+    "correct": "With $x_k = \\frac{2k}{n}$ and $\\Delta x = \\frac{2}{n}$: $R_n = \\frac{16}{n^2} \\cdot \\frac{n(n + 1)}{2} - \\frac{24}{n^3} \\cdot \\frac{n(n + 1)(2n + 1)}{6} = \\frac{8n(n + 1) - 4(n + 1)(2n + 1)}{n^2} = -\\frac{4(n + 1)}{n^2}$. For $n = 4$ this is $-1.25$, as in the table."
+   },
+   "expr": {
+    "answer": "-4(n+1)/n^2",
+    "lhs": "R_n =",
+    "vars": [
+     "n"
+    ],
+    "domain": [
+     1,
+     12
+    ],
+    "mistakes": [
+     {
+      "expr": "4(n+1)/n^2",
+      "why": "Compare with the table. $R_4$ is negative."
+     },
+     {
+      "expr": "-2(n+1)/n",
+      "why": "Each of the two sums needs the width $\\frac{2}{n}$ as a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-definite-integral-definition-6",
+   "unit": "definite-integral",
+   "topic": "definite-integral-definition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is $\\int_0^2 (4x - 3x^2)\\,dx$?",
+   "stimulus": "definite-integral-definition-s2",
+   "why": {
+    "correct": "$R_n = -\\frac{4(n + 1)}{n^2}$ goes to 0, and the left sums go to 0 as well. So the integral is 0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      8,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": -4,
+      "why": "The denominator $n^2$ grows faster than $n + 1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-definite-integral-definition-7",
+   "unit": "definite-integral",
+   "topic": "definite-integral-definition",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the value 0 tell you about the graph of $f$ on $[0, 2]$?",
+   "stimulus": "definite-integral-definition-s2",
+   "options": [
+    "It is the $x$-axis",
+    "It has no area next to it, neither above nor below",
+    "It has equal areas above and below the axis",
+    "It starts and ends at height 0"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An integral adds signed areas.",
+    "options": [
+     "$f(1) = 1$, so it is not.",
+     "There is some of both, but the parts cancel.",
+     "Right: above it up to $\\frac{4}{3}$, below it after that.",
+     "$f(2) = 8 - 12 = -4$. The heights at the ends do not decide it."
+    ]
+   }
+  },
+  {
+   "id": "ccl-definite-integral-definition-8",
+   "unit": "definite-integral",
+   "topic": "definite-integral-definition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Find $R_{50} - L_{50}$ without computing the two sums.",
+   "stimulus": "definite-integral-definition-s2",
+   "why": {
+    "correct": "The sums share all heights except $f(0) = 0$, which only $L_{50}$ uses, and $f(2) = -4$, which only $R_{50}$ uses. So the difference is $(-4 - 0) \\cdot \\frac{2}{50} = -0.16$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -4,
+      {
+       "fn": "div",
+       "args": [
+        2,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.16,
+      "why": "The right sum is the smaller one, as in each column of the table."
+     },
+     {
+      "value": -4,
+      "why": "Multiply the difference of the heights by the width $\\frac{2}{50}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-definite-integral-definition-9",
+   "unit": "definite-integral",
+   "topic": "definite-integral-definition",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What kind of object is $\\int_1^5 f(x)\\,dx$, compared with $\\int f(x)\\,dx$?",
+   "options": [
+    "A family of functions, just like the other one",
+    "A function of $x$",
+    "The slope of $f$ between the two inputs 1 and 5",
+    "A number"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With limits of integration the integral is a number. Without them it is a set of antiderivatives.",
+    "options": [
+     "That is the indefinite integral, the one without limits.",
+     "The $x$ is used up inside, like the index of a sum.",
+     "That would be a difference quotient.",
+     "Right: a limit of sums, while $\\int f(x)\\,dx$ is a family of functions."
+    ]
+   }
+  },
+  {
+   "id": "ccl-definite-integral-definition-10",
+   "unit": "definite-integral",
+   "topic": "definite-integral-definition",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which integral is $\\lim_{n \\to \\infty} \\sum_{k=1}^{n} \\left(2 + \\frac{3k}{n}\\right)^2 \\cdot \\frac{3}{n}$?",
+   "options": [
+    "$\\int_2^5 x^2\\,dx$",
+    "$\\int_0^3 x^2\\,dx$",
+    "$\\int_2^3 x^2\\,dx$",
+    "$\\int_2^5 (2 + 3x)^2\\,dx$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for $\\Delta x$ first. Then ask where the sample points begin and end, and what is done to them.",
+    "options": [
+     "Right: the width is $\\frac{3}{n}$, the sample points $2 + \\frac{3k}{n}$ run from 2 to 5, and each one is squared.",
+     "The sample points start at 2, not at 0.",
+     "The length of the interval is 3, so the upper end is $2 + 3$.",
+     "You used the shift by 2 twice, in the limits and in the function."
+    ]
+   }
+  },
+  {
+   "id": "ccl-definite-integral-definition-11",
+   "unit": "definite-integral",
+   "topic": "definite-integral-definition",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_0^6 \\sqrt{36 - x^2}\\,dx$ from a picture. Give the exact value.",
+   "why": {
+    "correct": "$y = \\sqrt{36 - x^2}$ is the upper half of the circle $x^2 + y^2 = 36$. From 0 to 6 you have a quarter of it: $\\frac{1}{4}\\pi \\cdot 36 = 9\\pi$."
+   },
+   "expr": {
+    "answer": "9pi",
+    "lhs": "\\int_0^6 \\sqrt{36 - x^2}\\,dx =",
+    "mistakes": [
+     {
+      "expr": "18pi",
+      "why": "That is the half circle from −6 to 6."
+     },
+     {
+      "expr": "36pi",
+      "why": "That is the whole circle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-definite-integral-definition-12",
+   "unit": "definite-integral",
+   "topic": "definite-integral-definition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_{-1}^{4} (2x - 4)\\,dx$ with triangles.",
+   "why": {
+    "correct": "The line crosses the axis at 2. On the left is a triangle below the axis with base 3 and height 6, area 9. On the right is one above the axis with base 2 and height 4, area 4. So the integral is $4 - 9 = -5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          4
+         ]
+        },
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          6
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 13,
+      "why": "That is the total area. The left triangle counts as negative."
+     },
+     {
+      "value": 5,
+      "why": "The larger triangle lies below the axis, so the result is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-definite-integral-definition-13",
+   "unit": "definite-integral",
+   "topic": "definite-integral-definition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_{-2}^{3} |x - 1|\\,dx$.",
+   "why": {
+    "correct": "The graph is a V with its lowest point at 1. Two triangles above the axis: base 3 and height 3, then base 2 and height 2. The total is $4.5 + 2 = 6.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          3
+         ]
+        },
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          2
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -2.5,
+      "why": "That is the integral without the bars. With the bars both triangles lie above the axis."
+     },
+     {
+      "value": 2.5,
+      "why": "Add the two triangles. Neither is below the axis."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-definite-integral-definition-14",
+   "unit": "definite-integral",
+   "topic": "definite-integral-definition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "$g$ is known at four inputs: $g(0) = 5$, $g(1) = 2$, $g(3) = -1$, $g(6) = -3$. Find the right sum for $[0, 6]$ with the three pieces between these inputs.",
+   "why": {
+    "correct": "The widths are 1, 2 and 3. So the sum is $1 \\cdot 2 + 2 \\cdot (-1) + 3 \\cdot (-3) = 2 - 2 - 9 = -9$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        2,
+        -2
+       ]
+      },
+      -9
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -4,
+      "why": "That multiplies each height by 2. The pieces have the widths 1, 2 and 3."
+     },
+     {
+      "value": 6,
+      "why": "That is the left sum, $1 \\cdot 5 + 2 \\cdot 2 + 3 \\cdot (-1)$. Use the right ends."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-definite-integral-definition-15",
+   "unit": "definite-integral",
+   "topic": "definite-integral-definition",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which functions are integrable on $[0, 2]$? Select all that apply.",
+   "options": [
+    "$f(x) = |x - 1|$",
+    "$f(x) = \\frac{1}{(x - 1)^2}$ with $f(1) = 0$",
+    "The floor function",
+    "$f(x) = 1$ for rational $x$, and 0 for the rest"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Continuous functions are integrable, and so are bounded functions with finitely many jumps.",
+    "options": [
+     "Right: it is continuous, and a corner does no harm.",
+     "It grows without bound near 1, so a badly chosen sample point makes a sum as large as you like.",
+     "Right: it has jumps, but a finite number of them, and it is bounded.",
+     "Rational sample points give the sum 2 and the others give 0, however thin the pieces are."
+    ]
+   }
+  },
+  {
+   "id": "ccl-definite-integral-definition-16",
+   "unit": "definite-integral",
+   "topic": "definite-integral-definition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Water flows into a tank at the rate $r(t)$ in liters per minute. A negative rate means that water flows out. What does $\\int_0^{10} r(t)\\,dt = -30$ tell you?",
+   "options": [
+    "After 10 minutes there are 30 liters less than at the start",
+    "After 10 minutes 30 liters are missing until the tank is full",
+    "Water flowed out during the whole 10 minutes",
+    "At the time 10 the rate is −30 liters per minute"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Liters per minute times minutes gives liters.",
+    "options": [
+     "Right: the integral adds up all small gains and losses.",
+     "The integral compares with the start, not with a full tank.",
+     "It could have flowed in for some of the time. We know the balance, not the course.",
+     "That would be $r(10)$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-definite-integral-definition-17",
+   "unit": "definite-integral",
+   "topic": "definite-integral-definition",
+   "type": "specific",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Match the parts of the integral sign with the parts of a Riemann sum.",
+   "why": {
+    "correct": "Read the symbol aloud as \"add up f(x) times dx, from a to b\"."
+   },
+   "specific": {
+    "frame": "In the symbol ∫ₐᵇ f(x) dx, the long S reminds you of a ___. The factor f(x) stands for the ___ of a thin strip and dx for its ___. The numbers a and b are the ___.",
+    "slots": {
+     "a": {
+      "label": "Long S",
+      "options": [
+       "sum",
+       "slope"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Leibniz took the S from the Latin word summa, which means sum."
+      }
+     },
+     "b": {
+      "label": "f(x)",
+      "options": [
+       "height",
+       "area"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The area of a strip is the product f(x) dx."
+      }
+     },
+     "c": {
+      "label": "dx",
+      "options": [
+       "width",
+       "height"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It comes from Δx, the width of a piece."
+      }
+     },
+     "d": {
+      "label": "a and b",
+      "options": [
+       "ends of the interval",
+       "smallest and largest outputs"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They are inputs. They say where to start and stop."
+      }
+     }
+    },
+    "model": "In the symbol ∫ₐᵇ f(x) dx, the long S reminds you of a sum. The factor f(x) stands for the height of a thin strip and dx for its width. The numbers a and b are the ends of the interval."
+   }
+  }
+ ]
+}

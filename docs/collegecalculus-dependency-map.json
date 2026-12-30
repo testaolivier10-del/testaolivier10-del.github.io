@@ -1071,7 +1071,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5,
+    6
    ],
    "searchPhrase": "the definite integral explained"
   },
@@ -4399,6 +4402,61 @@
    "dependsOn": [
     "riemann-sum",
     "limit-at-infinity"
+   ]
+  },
+  {
+   "id": "definite-integral",
+   "term": "definite integral",
+   "aliases": [
+    "definite integrals"
+   ],
+   "taughtIn": "definite-integral-definition",
+   "dependsOn": [
+    "riemann-sum",
+    "area-as-limit"
+   ]
+  },
+  {
+   "id": "limits-of-integration",
+   "term": "limits of integration",
+   "aliases": [
+    "limit of integration"
+   ],
+   "taughtIn": "definite-integral-definition",
+   "dependsOn": [
+    "definite-integral"
+   ]
+  },
+  {
+   "id": "signed-area",
+   "term": "signed area",
+   "aliases": [
+    "net area",
+    "signed areas"
+   ],
+   "taughtIn": "definite-integral-definition",
+   "dependsOn": [
+    "definite-integral"
+   ]
+  },
+  {
+   "id": "integrable",
+   "term": "integrable",
+   "aliases": [
+    "integrability"
+   ],
+   "taughtIn": "definite-integral-definition",
+   "dependsOn": [
+    "definite-integral"
+   ]
+  },
+  {
+   "id": "partition-interval",
+   "term": "partition of an interval",
+   "aliases": [],
+   "taughtIn": "definite-integral-definition",
+   "dependsOn": [
+    "subinterval"
    ]
   }
  ],
