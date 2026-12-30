@@ -1,0 +1,622 @@
+{
+ "stimuli": {
+  "global-migration-s1": {
+   "kind": "quantitative",
+   "title": "Migrants as a share of the people",
+   "text": "The United Nations counts as migrants all who live outside the country of their birth. In 2024 there were about 304 million in the world, and about 52 million of them lived in the United States.",
+   "source": "United Nations estimates for 2024, as given by the Migration Policy Institute, 2025",
+   "table": {
+    "caption": "Migrants in five countries, 2024",
+    "cols": [
+     "Country",
+     "Migrants, share of the population"
+    ],
+    "rows": [
+     [
+      "Qatar",
+      "76.7%"
+     ],
+     [
+      "Switzerland",
+      "31.1%"
+     ],
+     [
+      "Australia",
+      "30.4%"
+     ],
+     [
+      "Canada",
+      "22.2%"
+     ],
+     [
+      "United States",
+      "15.2%"
+     ]
+    ]
+   }
+  },
+  "global-migration-s2": {
+   "kind": "quantitative",
+   "title": "From Yacal to Norrby",
+   "text": "A researcher asked people from the village of Yacal how they came to the city of Norrby, in another country.",
+   "invented": true,
+   "table": {
+    "caption": "Arrivals from one village (invented data for practice)",
+    "cols": [
+     "Year of arrival",
+     "People who came",
+     "Had a relative or friend there",
+     "Pay in Norrby compared with home"
+    ],
+    "rows": [
+     [
+      "1995",
+      "8",
+      "1",
+      "5 times"
+     ],
+     [
+      "2005",
+      "60",
+      "45",
+      "4 times"
+     ],
+     [
+      "2015",
+      "150",
+      "129",
+      "3 times"
+     ]
+    ]
+   }
+  },
+  "global-migration-s3": {
+   "kind": "text",
+   "title": "Sunday, 9 p.m.",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>On Sundays Lorna calls home. She earns \\$1,800 a month as a nanny for two small girls in another country, and she sends \\$630 back. It pays for her mother’s medicine and a tutor for her son.</p><p>Her son holds up a drawing. A neighbor, Grace, looks after him for \\$90 a month. Grace’s own daughter, who is eleven, cooks at home on those days.</p><p>‘I vote here by mail, I pay for the roof there,’ Lorna tells a friend. ‘Ask me where I live, and I need two answers.’</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-global-migration-1",
+   "unit": "global-inequality",
+   "topic": "global-migration",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What separates a refugee from an internally displaced person?",
+   "options": [
+    "A refugee has crossed a border",
+    "A refugee has left by choice",
+    "A refugee has a paid job in the new place",
+    "A refugee has lost a home to a flood or fire"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The border matters because other states then have duties under treaties.",
+    "options": [
+     "Right: the other has fled within the country.",
+     "Refugees flee war or persecution.",
+     "Work has nothing to do with the definition.",
+     "That can happen to either, and refugee law is about persecution."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-migration-2",
+   "unit": "global-inequality",
+   "topic": "global-migration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the world's migrants lived in the United States?",
+   "stimulus": "global-migration-s1",
+   "why": {
+    "correct": "$\\frac{52}{304} = 17.1\\%$, more than in any other country."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      52,
+      304
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 15.2,
+      "why": "That is the share of migrants among people in the United States."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        304,
+        52
+       ]
+      },
+      "why": "Turn the fraction around: the part goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-migration-3",
+   "unit": "global-inequality",
+   "topic": "global-migration",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A news item says, \"No country takes in migrants like the United States.\" Which statement fits the figures best?",
+   "stimulus": "global-migration-s1",
+   "options": [
+    "It has the most in number and the highest share",
+    "It has fewer migrants than Switzerland or Canada",
+    "It has the most in number and is not highest in share",
+    "It has the highest share and a middling number"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask for both the count and the share.",
+    "options": [
+     "Its share, 15.2%, is the lowest of the five.",
+     "A higher share of a small population can be a smaller number.",
+     "Right: 52 million is the largest count, and four countries in the table have a larger share.",
+     "It is the other way round."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-migration-4",
+   "unit": "global-inequality",
+   "topic": "global-migration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The 304 million were 3.7% of all people. What percent of the world lived in the country of their birth?",
+   "stimulus": "global-migration-s1",
+   "why": {
+    "correct": "$100 - 3.7 = 96.3\\%$. At any one time nearly all people live in the country they were born in."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      3.7
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 3.7,
+      "why": "That is the share who live in another country."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-migration-5",
+   "unit": "global-inequality",
+   "topic": "global-migration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of those who came in 2015 already knew someone in Norrby?",
+   "stimulus": "global-migration-s2",
+   "why": {
+    "correct": "$\\frac{129}{150} = 86\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      129,
+      150
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "That is the share who knew nobody."
+     },
+     {
+      "value": 129,
+      "why": "That is the number of people. Divide it by the 150."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-migration-6",
+   "unit": "global-inequality",
+   "topic": "global-migration",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which fact would surprise someone who thinks that migration depends on the wage gap alone?",
+   "stimulus": "global-migration-s2",
+   "options": [
+    "People came although pay in Norrby was higher than at home",
+    "Some people came without knowing anyone",
+    "Pay was higher in Norrby in each of the three years",
+    "More people came while the gap got smaller"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Money may start a flow. Something else keeps it going.",
+    "options": [
+     "Higher pay would be the reason for going.",
+     "A wage gap would explain that.",
+     "This fits the wage idea.",
+     "Right: from 8 to 150 a year, while pay fell from 5 to 3 times."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-migration-7",
+   "unit": "global-inequality",
+   "topic": "global-migration",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which idea explains the growth best?",
+   "stimulus": "global-migration-s2",
+   "options": [
+    "Structural mobility",
+    "Statistical chance",
+    "Cumulative causation",
+    "Culture shock"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Douglas Massey and others found this pattern between Mexican towns and cities in the United States.",
+    "options": [
+     "That is movement between jobs because the mix of jobs changes.",
+     "Counts of 8, 60 and 150 along with rising ties are no accident.",
+     "Right: each arrival lowers the cost and risk for the next.",
+     "That might keep people away. It does not bring them."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-migration-8",
+   "unit": "global-inequality",
+   "topic": "global-migration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of her pay does Lorna send home?",
+   "stimulus": "global-migration-s3",
+   "why": {
+    "correct": "$\\frac{630}{1{,}800} = 35\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      630,
+      1800
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1800,
+        630
+       ]
+      },
+      "why": "You divided the wrong way round."
+     },
+     {
+      "value": 65,
+      "why": "That is the share she keeps."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-migration-9",
+   "unit": "global-inequality",
+   "topic": "global-migration",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Three children in three homes are looked after along one line of women. What is this called?",
+   "stimulus": "global-migration-s3",
+   "options": [
+    "A global care chain",
+    "A primary group",
+    "A commodity chain for household goods",
+    "A bureaucracy"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Arlie Hochschild made the term known in 2000. The last child in the line often gets the least care.",
+    "options": [
+     "Right: care is passed down from richer to poorer homes.",
+     "Each home is one, but the term does not name the links.",
+     "The chain is like it, but what is passed on here is care.",
+     "No office runs this."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-migration-10",
+   "unit": "global-inequality",
+   "topic": "global-migration",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does Lorna's \"I need two answers\" show?",
+   "stimulus": "global-migration-s3",
+   "options": [
+    "Assimilation into the new country",
+    "A lack of loyalty to either place",
+    "Role exit, since she has left the role of mother",
+    "A transnational life"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Older theories expected migrants to cut the cord. Cheap calls and flights changed that.",
+    "options": [
+     "She has kept strong ties to the old one.",
+     "She supports both, and one sentence is no proof of disloyalty.",
+     "She calls, pays and decides. She mothers from afar.",
+     "Right: family, money and voting tie her to two countries at once."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-migration-11",
+   "unit": "global-inequality",
+   "topic": "global-migration",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How would a neoclassical economist and a feminist sociologist each read Lorna's case?",
+   "stimulus": "global-migration-s3",
+   "options": [
+    "One sees a crime; the other sees a private matter",
+    "One asks about her feelings; the other asks about wages",
+    "One sees a gain in pay; the other asks why care is cheap and left to women",
+    "Both see an equal exchange between the two countries"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A theory is a choice of question.",
+    "options": [
+     "Neither view starts from law or privacy.",
+     "It is nearer the other way round.",
+     "Right: the two questions do not exclude each other.",
+     "The feminist view stresses what is unequal."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-migration-12",
+   "unit": "global-inequality",
+   "topic": "global-migration",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which are push factors? Select all that apply.",
+   "options": [
+    "Crops have failed for three years",
+    "Soldiers have entered the district",
+    "A cousin abroad has a spare room",
+    "A hospital overseas is hiring nurses"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Push works at the origin, pull at the destination. Most moves involve both.",
+    "options": [
+     "Right: it drives people away from home.",
+     "Right: danger drives people out.",
+     "Not right: this draws people to a place.",
+     "Not right: this is a pull factor."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-migration-13",
+   "unit": "global-inequality",
+   "topic": "global-migration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At the end of 2025 there were 41.6 million refugees. About 65% of refugees lived in a country next to their own. How many million is that?",
+   "why": {
+    "correct": "$41.6 \\times 0.65 = 27.0$ million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      41.6,
+      0.65
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 14.56,
+      "why": "That is the number who live farther away."
+     },
+     {
+      "value": 64,
+      "why": "41.6 divided by 0.65 is too large: a part cannot be more than the whole."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-migration-14",
+   "unit": "global-inequality",
+   "topic": "global-migration",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A country trains 200 doctors a year, and 90 leave. A minister calls it pure loss. Which finding would weaken this claim?",
+   "options": [
+    "The doctors who leave earn more than they did at home",
+    "Rural clinics have waited for years for a doctor",
+    "Other countries lose doctors too",
+    "More young people study medicine because they hope to go abroad"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Brain drain and brain gain are both real. Which is larger depends on the country and the job.",
+    "options": [
+     "This explains why they go. It does not help the country by itself.",
+     "This would strengthen the claim.",
+     "That does not make the loss smaller.",
+     "Right: some of them stay, so the country may end up with more doctors."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-migration-15",
+   "unit": "global-inequality",
+   "topic": "global-migration",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement.",
+   "why": {
+    "correct": "At the end of 2025 there were 68.7 million internally displaced people (UNHCR)."
+   },
+   "specific": {
+    "frame": "War in one region forces people out. This is a ___ factor. People who flee inside their country are ___. Most refugees stay ___.",
+    "slots": {
+     "a": {
+      "label": "Kind of factor",
+      "options": [
+       "push",
+       "pull"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A pull factor draws people to a place."
+      }
+     },
+     "b": {
+      "label": "Status",
+      "options": [
+       "internally displaced",
+       "refugees under international law"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They have not crossed a border."
+      }
+     },
+     "c": {
+      "label": "Where refugees go",
+      "options": [
+       "in countries near their own",
+       "in the richest countries"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Low- and middle-income countries host about two thirds of them."
+      }
+     }
+    },
+    "model": "War is a push factor. People who flee inside their country are internally displaced. Most refugees stay in countries near their own."
+   }
+  },
+  {
+   "id": "sgy-global-migration-16",
+   "unit": "global-inequality",
+   "topic": "global-migration",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A reporter interviews 40 migrants in a city to learn why people leave a village. What is the main weakness of this plan?",
+   "options": [
+    "Forty people are too few for any kind of interview study",
+    "Those who stayed are left out",
+    "Migrants do not remember why they left their village",
+    "A city is no place to do social research"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To explain an event, you also need cases in which it did not happen.",
+    "options": [
+     "Interview studies are often smaller and can still teach a lot.",
+     "Right: without them you cannot see what makes leavers different.",
+     "Memory has limits, and people can usually give their reasons.",
+     "Much good research has been done in cities."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-migration-17",
+   "unit": "global-inequality",
+   "topic": "global-migration",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Nurses move from Kerala to hospitals in London. Which explanation belongs to world-systems theory?",
+   "options": [
+    "The core draws trained labor from poorer parts of the world economy",
+    "The nurses have weighed the costs and gains and expect a better life in London",
+    "The nurses follow aunts and classmates who already work in the same hospitals",
+    "The nurses learn to see themselves in a new way through the eyes of patients"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The four answers can all be true at once. They sit at different levels.",
+    "options": [
+     "Right: the move is one more flow from the edge toward the center.",
+     "This is the view of rational choice.",
+     "This is the network explanation.",
+     "This is an interactionist question."
+    ]
+   }
+  }
+ ]
+}
