@@ -1,0 +1,692 @@
+{
+ "stimuli": {
+  "pregnancy-needs-s1": {
+   "kind": "quantitative",
+   "title": "Before and during",
+   "text": "Reference intakes for women of 19 to 30.",
+   "source": "Dietary Reference Intakes, National Academies",
+   "table": {
+    "caption": "Six nutrients, two situations",
+    "cols": [
+     "Nutrient (a day)",
+     "Not pregnant",
+     "Pregnant"
+    ],
+    "rows": [
+     [
+      "Iron (RDA)",
+      "18 mg",
+      "27 mg"
+     ],
+     [
+      "Folate (RDA)",
+      "400 mcg DFE",
+      "600 mcg DFE"
+     ],
+     [
+      "Iodine (RDA)",
+      "150 mcg",
+      "220 mcg"
+     ],
+     [
+      "Protein (RDA)",
+      "46 g",
+      "71 g"
+     ],
+     [
+      "Calcium (RDA)",
+      "1,000 mg",
+      "1,000 mg"
+     ],
+     [
+      "Vitamin A (RDA)",
+      "700 mcg RAE",
+      "770 mcg RAE"
+     ]
+    ]
+   }
+  },
+  "pregnancy-needs-s2": {
+   "kind": "quantitative",
+   "title": "Where does the weight go?",
+   "text": "Rounded textbook values for a pregnancy with a gain of 29 lb.",
+   "invented": true,
+   "table": {
+    "caption": "Parts of the gain (typical values, invented total for practice) (invented data for practice)",
+    "cols": [
+     "Part",
+     "Weight (lb)"
+    ],
+    "rows": [
+     [
+      "Baby",
+      "7.5"
+     ],
+     [
+      "Placenta",
+      "1.5"
+     ],
+     [
+      "Fluid around the baby",
+      "2"
+     ],
+     [
+      "Uterus and breasts",
+      "3.5"
+     ],
+     [
+      "Extra blood",
+      "4"
+     ],
+     [
+      "Extra fluid in tissues",
+      "3.5"
+     ],
+     [
+      "Stores of the mother",
+      "7"
+     ]
+    ]
+   }
+  },
+  "pregnancy-needs-s3": {
+   "kind": "quantitative",
+   "title": "Hemoglobin on the way",
+   "text": "Priya, an invented patient, has blood tests at three visits. At the third visit her ferritin is 42 mcg per L.",
+   "invented": true,
+   "table": {
+    "caption": "Blood of one patient (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Week",
+     "Plasma (L)",
+     "Red blood cells (L)",
+     "Hemoglobin (g per dL)"
+    ],
+    "rows": [
+     [
+      "8",
+      "2.6",
+      "1.5",
+      "13.1"
+     ],
+     [
+      "20",
+      "3.3",
+      "1.6",
+      "11.6"
+     ],
+     [
+      "30",
+      "3.8",
+      "1.8",
+      "11.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-pregnancy-needs-1",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-needs",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent does the RDA for iodine rise in pregnancy?",
+   "stimulus": "pregnancy-needs-s1",
+   "why": {
+    "correct": "$\\frac{220 - 150}{150} \\times 100 = 47\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      150,
+      220
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        150,
+        220
+       ]
+      },
+      "why": "That is the old value as a share of the new one. Divide the difference by 150."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-needs-2",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-needs",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Energy needs in late pregnancy rise by roughly a fifth. What do the rises for iron, folate and iodine, about half each, mean for food?",
+   "stimulus": "pregnancy-needs-s1",
+   "options": [
+    "Twice the amount of the usual food is needed",
+    "The usual food is enough, eaten more slowly",
+    "More nutrients are needed in each bite",
+    "Food matters less than before, since the baby lives on the stores of the mother"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Eating for two\" is a poor guide. Eating better is closer to it than eating double.",
+    "options": [
+     "That would bring far more energy than is needed.",
+     "Speed does not add iron.",
+     "Right: needs for nutrients grow faster than the need for energy.",
+     "Some stores help, and food still brings most of it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-needs-3",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-needs",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The baby takes about 30 g of calcium from the mother, yet the RDA stays the same. How is this possible?",
+   "stimulus": "pregnancy-needs-s1",
+   "options": [
+    "The baby makes its own calcium from the protein of the mother",
+    "The gut absorbs about twice the share",
+    "The placenta stores calcium from the years before",
+    "Babies are born with soft bones that hold no calcium"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The body adapts before the baby needs it. For someone who eats very little calcium, bone still pays a part.",
+    "options": [
+     "Calcium is an element. No body can make it.",
+     "Right: more calcitriol raises absorption from early on.",
+     "It grows during the pregnancy.",
+     "They hold most of those 30 g."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-needs-4",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-needs",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person takes a prenatal supplement and two other products with vitamin A as retinol. Why does this table call for care?",
+   "stimulus": "pregnancy-needs-s1",
+   "options": [
+    "The need rises by just 70 mcg",
+    "The need falls in pregnancy",
+    "Vitamin A blocks folate from the food",
+    "Retinol is not absorbed during pregnancy, so that the pills are wasted"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Not every nutrient rises by half. Vitamin A rises by a tenth, and its upper limit stays in force.",
+    "options": [
+     "Right: extra retinol pills soon reach amounts that can harm the embryo.",
+     "It rises a little.",
+     "It does not.",
+     "It is absorbed well."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-needs-5",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-needs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the gain is the baby?",
+   "stimulus": "pregnancy-needs-s2",
+   "why": {
+    "correct": "$\\frac{7.5}{29} \\times 100 = 26\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      7.5,
+      29
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        9,
+        29
+       ]
+      },
+      "why": "You added the placenta. The question is about the baby alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-needs-6",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-needs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many pounds are neither the baby nor the stores of the mother?",
+   "stimulus": "pregnancy-needs-s2",
+   "why": {
+    "correct": "$29 - 7.5 - 7 = 14.5$ lb."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      29,
+      {
+       "fn": "add",
+       "args": [
+        7.5,
+        7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "lb",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        29,
+        7.5
+       ]
+      },
+      "why": "You left the stores in. Take them away too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-needs-7",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-needs",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What are the 7 lb of stores for?",
+   "stimulus": "pregnancy-needs-s2",
+   "options": [
+    "They keep the baby warm in the uterus",
+    "They are a sign of eating too much, with no use",
+    "They become the placenta in the last month",
+    "They help to pay for making milk after the birth"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The body puts them on mainly in the middle of pregnancy and uses them later.",
+    "options": [
+     "The uterus is as warm as the body around it.",
+     "They are a normal part of pregnancy.",
+     "The placenta grows on its own from the start.",
+     "Right: part of the energy of the first months of milk comes from them."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-needs-8",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-needs",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the plasma grow from week 8 to week 30?",
+   "stimulus": "pregnancy-needs-s3",
+   "why": {
+    "correct": "$\\frac{3.8 - 2.6}{2.6} \\times 100 = 46\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      2.6,
+      3.8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        1.5,
+        1.8
+       ]
+      },
+      "why": "That is the growth of the red blood cells. Use the plasma column."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-needs-9",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-needs",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What explains the fall of hemoglobin best?",
+   "stimulus": "pregnancy-needs-s3",
+   "options": [
+    "Her iron stores are empty",
+    "Plasma grew faster than red blood cells",
+    "She has lost blood through the placenta",
+    "Her marrow has stopped making red blood cells since week 8"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why the line for anemia is set lower in pregnancy: 11 g per dL in the first and last trimester and 10.5 in the middle one.",
+    "options": [
+     "A ferritin of 42 speaks against that.",
+     "Right: this is hemodilution. She has more red cells than before, in even more fluid.",
+     "The bloods do not mix, and her red cells increased.",
+     "Their volume rose from 1.5 to 1.8 L."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-needs-10",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-needs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would point to a real lack of iron in Priya?",
+   "stimulus": "pregnancy-needs-s3",
+   "options": [
+    "A further rise of plasma",
+    "Hemoglobin of 11.4 in week 30",
+    "A ferritin of 8 and small red blood cells",
+    "A larger number of red blood cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Hemoglobin alone cannot tell thinning from a lack. Ferritin helps to tell them apart.",
+    "options": [
+     "That is expected.",
+     "It is above the line of 11.",
+     "Right: empty stores and small cells go with a lack of iron.",
+     "That needs iron, and it shows that she has it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-needs-11",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-needs",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the placenta do?",
+   "options": [
+    "It lets nutrients and wastes pass between two bloods",
+    "It mixes the blood of mother and baby",
+    "It digests food for the baby",
+    "It stores a supply of food for the first months after the birth of the baby"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Alcohol, many medicines and some germs cross it as well.",
+    "options": [
+     "Right: they come close, and they do not mix.",
+     "They stay apart, separated by a thin layer.",
+     "The mother digests it. The placenta passes on glucose, amino acids and more.",
+     "It leaves the body right after the birth."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-needs-12",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-needs",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The iron cost of a pregnancy is estimated as 300 mg for baby and placenta, 450 mg for new red blood cells and 250 mg for usual losses. How much must be absorbed a day over 280 days? Write the calculation.",
+   "why": {
+    "correct": "$\\frac{300 + 450 + 250}{280} = 3.6$ mg a day, absorbed."
+   },
+   "setup": {
+    "answer": "(300 + 450 + 250) / 280",
+    "mistakes": [
+     {
+      "expr": "(300 + 450) / 280",
+      "why": "The usual losses go on in pregnancy. Add the 250 mg."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1000,
+       280
+      ]
+     },
+     "prob": false,
+     "unit": "mg",
+     "askUnit": false,
+     "tol": 0.06
+    }
+   }
+  },
+  {
+   "id": "ntr-pregnancy-needs-13",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-needs",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone absorbs 25% of the iron in food in late pregnancy and has to take up 5 mg a day then. How much iron does the food have to hold?",
+   "why": {
+    "correct": "$\\frac{5}{0.25} = 20$ mg a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5,
+      0.25
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5,
+        0.25
+       ]
+      },
+      "why": "That is a quarter of 5 mg. The food has to hold more than what is absorbed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-needs-14",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-needs",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the energy story as CDC gives it.",
+   "why": {
+    "correct": "340 kcal is about a sandwich and a glass of milk. These are averages for one baby."
+   },
+   "specific": {
+    "frame": "In the first trimester the extra energy needed is about ___ kcal a day. In the second it is about ___ kcal, and in the third about ___ kcal.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "0",
+       "500",
+       "300"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The baby is still tiny. No extra energy is needed.",
+       "2": "The need rises from the second trimester on."
+      }
+     },
+     "b": {
+      "label": "Second",
+      "options": [
+       "340",
+       "1,000",
+       "100"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is far too much. It would be half a day of food.",
+       "2": "It is more: roughly a small meal."
+      }
+     },
+     "c": {
+      "label": "Third",
+      "options": [
+       "450",
+       "900",
+       "200"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is twice the estimate.",
+       "2": "The need goes up further in the last months."
+      }
+     }
+    },
+    "model": "None at first, then about 340 kcal, then about 450 kcal a day."
+   }
+  },
+  {
+   "id": "ntr-pregnancy-needs-15",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-needs",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes in the body help to cover the needs of pregnancy? Select all that apply.",
+   "options": [
+    "The gut absorbs a larger share of iron",
+    "The kidneys stop making urine at night",
+    "The stomach empties faster, so more meals fit into a day",
+    "More calcium is taken up from food"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The body does a part of the work. Food and sometimes supplements do the rest.",
+    "options": [
+     "Right: it rises step by step as stores fall.",
+     "They filter more blood than before, day and night.",
+     "Food moves more slowly, which gives more time for absorption.",
+     "Right: about twice the share."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-needs-16",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-needs",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the winter of 1944 to 1945 people in Dutch cities had very little to eat for about half a year. Babies who were in the third trimester then were born lighter. Babies conceived then and born after the famine had about usual weights, but more heart disease as adults. What does this suggest?",
+   "options": [
+    "Food during pregnancy has no effect",
+    "Birth weight tells everything about later health",
+    "Famine harms adults more than babies",
+    "The effect depends on the time of the lack"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such studies are observational. War brought cold and fear as well, so hunger may not explain it all.",
+    "options": [
+     "Both groups show an effect, of different kinds.",
+     "The second group had usual weights and still more disease.",
+     "The study compared babies with babies.",
+     "Right: late hunger slows growth, and early hunger may change how organs are set up."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-needs-17",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-needs",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A colleague of 24 is pregnant with one baby and follows a vegan pattern without supplements. Which lack would harm the brain of the baby most surely?",
+   "options": [
+    "Fiber",
+    "Vitamin B12",
+    "Vitamin C",
+    "Folate, which is found in meat and hardly in plants"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A well-planned vegan pattern can cover a pregnancy. It needs a source of B12, and a look at iodine, iron, choline and DHA.",
+    "options": [
+     "Vegan patterns bring plenty.",
+     "Right: plants hold almost none, and the baby fills its stores from the mother.",
+     "Fruits and vegetables bring it.",
+     "Beans and leafy greens are among the best sources."
+    ]
+   }
+  }
+ ]
+}
