@@ -1,0 +1,231 @@
+{
+ "id": "frq-protein-after-the-accident",
+ "type": "problem",
+ "points": 9,
+ "title": "After the accident",
+ "units": [
+  "protein"
+ ],
+ "topics": [
+  "protein-functions",
+  "nitrogen-balance",
+  "protein-synthesis-turnover"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Three days in a hospital stay",
+  "invented": true,
+  "text": "A healthy adult of 80 kg is badly injured in a road accident. The table shows three days. Nitrogen balance is estimated as protein eaten divided by 6.25, minus the urea nitrogen in the urine and 4 g for other losses.",
+  "table": {
+   "caption": "Protein, urea nitrogen and albumin (invented data for practice)",
+   "cols": [
+    "",
+    "Day 3",
+    "Day 10",
+    "Day 40"
+   ],
+   "rows": [
+    [
+     "Protein eaten (g)",
+     "50",
+     "100",
+     "120"
+    ],
+    [
+     "Urea nitrogen in urine (g)",
+     "16.0",
+     "17.0",
+     "13.2"
+    ],
+    [
+     "Albumin in blood (g/dL)",
+     "2.6",
+     "2.8",
+     "3.9"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the nitrogen balance on day 3, with its sign.",
+   "rubric": [
+    {
+     "point": "In: $\\frac{50}{6.25} = 8.0$ g of nitrogen.",
+     "accept": [
+      "8 g"
+     ]
+    },
+    {
+     "point": "Balance: $8.0 - (16.0 + 4) = -12.0$ g.",
+     "accept": [
+      "minus 12 g"
+     ]
+    }
+   ],
+   "sample": "Nitrogen in: $\\frac{50}{6.25} = 8.0$ g. Nitrogen out: $16.0 + 4 = 20.0$ g. Balance: $8.0 - 20.0 = -12.0$ g.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "nitrogenBalance",
+      "args": [
+       50,
+       16
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 12,
+       "why": "More leaves than enters, so the sign is minus."
+      },
+      {
+       "value": -8,
+       "why": "Add the 4 g of other losses."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 1,
+   "prompt": "How many grams of body protein does the loss on day 3 stand for?",
+   "rubric": [
+    {
+     "point": "$12.0 \\times 6.25 = 75$ g.",
+     "accept": [
+      "75 g"
+     ]
+    }
+   ],
+   "sample": "$12.0 \\times 6.25 = 75$ g of body protein.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       12,
+       6.25
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         12,
+         6.25
+        ]
+       },
+       "why": "There is more protein than nitrogen, so multiply."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain where this protein comes from and what the body uses it for.",
+   "rubric": [
+    {
+     "point": "It comes mostly from muscle, whose breakdown is faster than building.",
+     "accept": [
+      "muscle is broken down"
+     ]
+    },
+    {
+     "point": "The amino acids go to defense, to healing and to making glucose, and some are burned.",
+     "accept": [
+      "used for antibodies, blood clotting, new tissue or fuel"
+     ]
+    }
+   ],
+   "sample": "It comes mostly from muscle, where breakdown is now faster than building. The amino acids are used for defense proteins and for healing, and some are turned into glucose or burned."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "On day 3 a visitor says: \"The albumin is low because of the poor food here.\" Give two reasons why this is not convincing.",
+   "rubric": [
+    {
+     "point": "Albumin has a half-life of about 18 days, so three days of eating little can lower it only a little.",
+     "accept": [
+      "albumin is replaced slowly"
+     ]
+    },
+    {
+     "point": "Injury and inflammation lower albumin quickly, whatever the diet.",
+     "accept": [
+      "the liver shifts to other proteins",
+      "fluid leaks out of the vessels"
+     ]
+    }
+   ],
+   "sample": "Albumin has a half-life of about 18 days, so three days of eating little cannot explain such a drop. Injury and inflammation lower albumin quickly: the liver shifts to other proteins, and albumin leaks out of the vessels."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "What do the numbers of day 40 say about the body as a whole? Support your answer with the nitrogen balance.",
+   "rubric": [
+    {
+     "point": "$\\frac{120}{6.25} - (13.2 + 4) = 19.2 - 17.2 = +2.0$ g.",
+     "accept": [
+      "plus 2 g"
+     ]
+    },
+    {
+     "point": "The balance is positive, so the body is rebuilding protein.",
+     "accept": [
+      "recovery; muscle and other tissue are being built"
+     ]
+    }
+   ],
+   "sample": "In: $\\frac{120}{6.25} = 19.2$ g. Out: $13.2 + 4 = 17.2$ g. The balance is $+2.0$ g. More nitrogen stays than leaves, so the body is rebuilding protein.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "nitrogenBalance",
+      "args": [
+       120,
+       13.2
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         19.2,
+         13.2
+        ]
+       },
+       "why": "Add the 4 g of other losses to what leaves."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

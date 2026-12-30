@@ -23,3 +23,5 @@ Doubts for a person, one line each.
 - Sociology 8.8 and 8.9: police reform, bail, and Alexander's argument with Forman's reply are told as positions. Please read the wording once.
 - Introductory Psychology chapters 6 and 7: facts written from memory are listed in `college-courses-4-reviews/intropsychology-learning-self.md` and `intropsychology-memory-self.md`.
 - Introductory Psychology 6.7: the size of the link between violent games and aggression is debated; the page names no source or date. Settle the wording from a current review.
+- Nutrition 6.8: the protein RDA (0.80 g per kg) and the 2025-2030 guidelines (1.2 to 1.6 g per kg) are both given, without a verdict. Please read the wording once.
+- Nutrition chapter 6: facts written from memory are listed in `college-courses-4-reviews/nutrition-protein-self.md`.
