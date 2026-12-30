@@ -1,0 +1,731 @@
+{
+ "stimuli": {
+  "income-wealth-s1": {
+   "kind": "quantitative",
+   "title": "Five equal groups, five unequal shares",
+   "text": "The Census Bureau lines up all households by income and cuts the line into five groups of equal size. This is the share of all household income that each group received in 2024, before taxes.",
+   "source": "U.S. Census Bureau, Income in the United States: 2024 (P60-286)",
+   "table": {
+    "caption": "Income shares in the United States, 2024",
+    "cols": [
+     "Fifth of households",
+     "Share of all income"
+    ],
+    "rows": [
+     [
+      "Lowest",
+      "3.1%"
+     ],
+     [
+      "Second",
+      "8.2%"
+     ],
+     [
+      "Third",
+      "13.9%"
+     ],
+     [
+      "Fourth",
+      "22.6%"
+     ],
+     [
+      "Highest",
+      "52.2%"
+     ]
+    ]
+   }
+  },
+  "income-wealth-s2": {
+   "kind": "quantitative",
+   "title": "Three families on paper",
+   "text": "The three families all live in one town.",
+   "invented": true,
+   "table": {
+    "caption": "What comes in, what they own, what they owe (invented data for practice)",
+    "cols": [
+     "Family",
+     "Income a year",
+     "Home",
+     "Savings and shares",
+     "Debts"
+    ],
+    "rows": [
+     [
+      "Lindgren",
+      "\\$92,000",
+      "\\$0 (they rent)",
+      "\\$6,000",
+      "\\$41,000"
+     ],
+     [
+      "Abara",
+      "\\$58,000",
+      "\\$240,000",
+      "\\$35,000",
+      "\\$90,000"
+     ],
+     [
+      "Costa",
+      "\\$90,000",
+      "\\$310,000",
+      "\\$120,000",
+      "\\$160,000"
+     ]
+    ]
+   }
+  },
+  "income-wealth-s3": {
+   "kind": "quantitative",
+   "title": "Typical wealth by race and ethnicity",
+   "text": "Every three years the Federal Reserve asks thousands of families what they own and owe. This is the median net worth of each group, in thousands of 2025 dollars.",
+   "source": "Federal Reserve Board, Changes in U.S. Family Finances from 2022 to 2025 (October 2026)",
+   "table": {
+    "caption": "Median net worth, thousands of dollars",
+    "cols": [
+     "Group",
+     "2022",
+     "2025"
+    ],
+    "rows": [
+     [
+      "White, not Hispanic",
+      "311.9",
+      "332.1"
+     ],
+     [
+      "Black, not Hispanic",
+      "49.1",
+      "36.8"
+     ],
+     [
+      "Hispanic or Latino",
+      "67.4",
+      "79.6"
+     ],
+     [
+      "Asian",
+      "586.6",
+      "677.6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-income-wealth-1",
+   "unit": "social-class",
+   "topic": "income-wealth",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between income and wealth?",
+   "options": [
+    "Income is money from work, wealth is money from a gift",
+    "Income flows in over time, wealth is what you hold",
+    "Income is taxed, wealth is money that is hidden from the tax office",
+    "Income is for individuals, wealth is for whole countries"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Wealth is usually measured as net worth: what you own minus what you owe.",
+    "options": [
+     "Rent and interest are income too, and wealth can be saved from wages.",
+     "Right: one is like the water from the tap, the other like the water in the tub.",
+     "Taxes do not define either one.",
+     "Both can be measured for a person, a household or a country."
+    ]
+   }
+  },
+  {
+   "id": "sgy-income-wealth-2",
+   "unit": "social-class",
+   "topic": "income-wealth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What share of all income did the lowest two fifths receive together?",
+   "stimulus": "income-wealth-s1",
+   "why": {
+    "correct": "$3.1 + 8.2 = 11.3\\%$. These are 40% of the households."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3.1,
+      8.2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 8.2,
+      "why": "That is the second fifth alone. Add the lowest fifth."
+     },
+     {
+      "value": 40,
+      "why": "That is their share of the households. The question asks about income."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-income-wealth-3",
+   "unit": "social-class",
+   "topic": "income-wealth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as much income did the highest fifth receive as the lowest fifth?",
+   "stimulus": "income-wealth-s1",
+   "why": {
+    "correct": "$\\frac{52.2}{3.1} = 16.8$ times. The groups are the same size, so the shares can be compared directly."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      52.2,
+      3.1
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.15,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        52.2,
+        3.1
+       ]
+      },
+      "why": "That is the difference in percentage points. Divide to get how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-income-wealth-4",
+   "unit": "social-class",
+   "topic": "income-wealth",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If incomes were exactly equal, what would the table show?",
+   "stimulus": "income-wealth-s1",
+   "options": [
+    "The same shares as now, since each group has the same size",
+    "100% in the highest row",
+    "20% in each row",
+    "50% in the first two rows together"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The straight line of a Lorenz curve is this case.",
+    "options": [
+     "The groups are equal in size. Their incomes are not.",
+     "That would be the most unequal case.",
+     "Right: each fifth of the households would receive a fifth of the income.",
+     "Two fifths of the households would get two fifths of the income, 40%."
+    ]
+   }
+  },
+  {
+   "id": "sgy-income-wealth-5",
+   "unit": "social-class",
+   "topic": "income-wealth",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A classmate says, \"The table proves that poor families stay poor.\" What is wrong with that?",
+   "stimulus": "income-wealth-s1",
+   "options": [
+    "It shows that poor families have become richer since last year",
+    "It is a snapshot, so it cannot follow families over time",
+    "It leaves out the poorest fifth",
+    "It counts money and not percents of money"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To see whether people stay, you need data on social movement. That is a topic of its own.",
+    "options": [
+     "One year cannot show a change.",
+     "Right: a household can be in one fifth this year and in another in ten years.",
+     "The lowest fifth is in the first row.",
+     "The rows are percents of all income."
+    ]
+   }
+  },
+  {
+   "id": "sgy-income-wealth-6",
+   "unit": "social-class",
+   "topic": "income-wealth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the net worth of the Abara family, in dollars?",
+   "stimulus": "income-wealth-s2",
+   "why": {
+    "correct": "$240{,}000 + 35{,}000 - 90{,}000 = \\$185{,}000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        240000,
+        35000
+       ]
+      },
+      90000
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "tol": 10,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 275000,
+      "why": "You added what they own. Now take away what they owe."
+     },
+     {
+      "value": 365000,
+      "why": "Debts count against wealth. Subtract them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-income-wealth-7",
+   "unit": "social-class",
+   "topic": "income-wealth",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which two families would you compare to show that similar incomes can hide very different wealth?",
+   "stimulus": "income-wealth-s2",
+   "options": [
+    "Lindgren and Abara",
+    "Abara and Costa",
+    "Abara and the town as a whole",
+    "Lindgren and Costa"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Net worth can be below zero. That happens when debts are larger than what is owned.",
+    "options": [
+     "Their incomes differ by \\$34,000.",
+     "Their incomes differ by \\$32,000.",
+     "The table gives no figures for the town.",
+     "Right: \\$92,000 and \\$90,000 come in, while net worth is about −\\$35,000 against \\$270,000."
+    ]
+   }
+  },
+  {
+   "id": "sgy-income-wealth-8",
+   "unit": "social-class",
+   "topic": "income-wealth",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Both earners in each family lose their jobs for six months. Which family is in the most trouble first, and why?",
+   "stimulus": "income-wealth-s2",
+   "options": [
+    "Abara, since they have the lowest income",
+    "Costa, since they have the largest debts of the three families",
+    "Lindgren, since they have debts and little to fall back on",
+    "The three are in equal trouble, since each of them loses two paychecks"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Wealth works as a cushion. It also pays for college, a move, or a lawyer.",
+    "options": [
+     "Their income stops like everyone else's. They have \\$35,000 and a house.",
+     "They also own far more than they owe.",
+     "Right: savings of \\$6,000 cover a few weeks, and there is no house to borrow against.",
+     "What differs is what they can live on until new work turns up."
+    ]
+   }
+  },
+  {
+   "id": "sgy-income-wealth-9",
+   "unit": "social-class",
+   "topic": "income-wealth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2025, how many times as large as the median wealth of Black families was the median wealth of white families?",
+   "stimulus": "income-wealth-s3",
+   "why": {
+    "correct": "$\\frac{332.1}{36.8} = 9.0$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      332.1,
+      36.8
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.12,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        311.9,
+        49.1
+       ]
+      },
+      "why": "That is the ratio for 2022."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        332.1,
+        36.8
+       ]
+      },
+      "why": "That is the gap in thousands of dollars. The question asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-income-wealth-10",
+   "unit": "social-class",
+   "topic": "income-wealth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the median wealth of Black families change from 2022 to 2025? Use a minus sign for a fall.",
+   "stimulus": "income-wealth-s3",
+   "why": {
+    "correct": "$\\frac{36.8 - 49.1}{49.1} = -25\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      49.1,
+      36.8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        36.8,
+        49.1
+       ]
+      },
+      "why": "That is the change in thousands of dollars. Divide it by 49.1."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          36.8,
+          49.1
+         ]
+        },
+        36.8
+       ]
+      },
+      "why": "Divide by the starting value, 49.1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-income-wealth-11",
+   "unit": "social-class",
+   "topic": "income-wealth",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which account of the racial wealth gap do most sociologists put first?",
+   "stimulus": "income-wealth-s3",
+   "options": [
+    "Differences in how much people care about saving",
+    "Differences in income this year",
+    "The way in which the survey rounds its figures to the nearest hundred dollars",
+    "Past exclusion from land, homes and credit, passed on by inheritance"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Homes have been the main wealth of ordinary families. For decades Black families were refused mortgages that white families could get.",
+    "options": [
+     "At the same income, Black and white families save at similar rates in many studies, and the gap stays large.",
+     "Income gaps matter, but the gap in wealth is much wider than the gap in income.",
+     "Rounding cannot create a gap of this size.",
+     "Right: wealth builds over generations, so old barriers leave long traces."
+    ]
+   }
+  },
+  {
+   "id": "sgy-income-wealth-12",
+   "unit": "social-class",
+   "topic": "income-wealth",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In 2025 the median net worth of families in the United States was about \\$216,000 and the mean about \\$1,242,000 (Federal Reserve). Why is the mean so much higher?",
+   "options": [
+    "The mean leaves out families with debts",
+    "The median counts income, and the mean counts wealth",
+    "A small number of huge fortunes pull it up",
+    "Most families have more than a million dollars"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With money, the median tells you more about a typical family.",
+    "options": [
+     "Both figures include them.",
+     "Both are net worth.",
+     "Right: the median is the family in the middle, and it does not move when the richest get richer.",
+     "Half of them have less than \\$216,000."
+    ]
+   }
+  },
+  {
+   "id": "sgy-income-wealth-13",
+   "unit": "social-class",
+   "topic": "income-wealth",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Country A has a Gini index of 0.27 and country B has one of 0.51. What follows?",
+   "options": [
+    "A is the richer country",
+    "Income is spread more evenly in A",
+    "In B half of the people have no income",
+    "A has a smaller population than B"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A rich and a poor country can have the same Gini index.",
+    "options": [
+     "The index describes how income is shared, not how much there is.",
+     "Right: the closer to 0, the more even the shares.",
+     "0.51 is not a share of people.",
+     "Population does not enter into it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-income-wealth-14",
+   "unit": "social-class",
+   "topic": "income-wealth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the second quarter of 2026 the richest 1% of households held 32.5% of all household wealth, the next 9% held 36.4% and the next 40% held 28.8% (Federal Reserve). What percent did the bottom half hold?",
+   "why": {
+    "correct": "$100 - 32.5 - 36.4 - 28.8 = 2.3\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          32.5,
+          36.4
+         ]
+        },
+        28.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is their share of the households, not of the wealth."
+     },
+     {
+      "value": 31.1,
+      "why": "You left the next 40% inside the remainder. Take away 28.8 as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-income-wealth-15",
+   "unit": "social-class",
+   "topic": "income-wealth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2025 the median household income in the United States was \\$87,460 before taxes and \\$76,060 after taxes and credits (Census Bureau). By what percent is the second figure lower than the first?",
+   "why": {
+    "correct": "$87{,}460 - 76{,}060 = 11{,}400$ and $\\frac{11{,}400}{87{,}460} = 13\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        87460,
+        76060
+       ]
+      },
+      87460
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 11400,
+      "why": "That is the difference in dollars. Divide it by the first figure."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        76060,
+        87460
+       ]
+      },
+      "why": "That is what is left as a percent of the first figure. The question asks how much lower."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-income-wealth-16",
+   "unit": "social-class",
+   "topic": "income-wealth",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements report a fact that data could check, and not a view about what is fair? Select all that apply.",
+   "options": [
+    "The top tax rate on income is lower today than it was in 1960",
+    "The share of workers in unions has fallen since 1983",
+    "The rich pay too much tax",
+    "Large fortunes are the just reward for good ideas"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Data can show how unequal a society is, and what a law does to it. How much inequality is acceptable is a political and moral question.",
+    "options": [
+     "Right: tax tables settle it.",
+     "Right: labor statistics settle it.",
+     "Not right: \"too much\" rests on a view of fairness.",
+     "Not right: what is just is a question of values."
+    ]
+   }
+  },
+  {
+   "id": "sgy-income-wealth-17",
+   "unit": "social-class",
+   "topic": "income-wealth",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the summary.",
+   "why": {
+    "correct": "The curve gives the picture, and the index puts it into one number."
+   },
+   "specific": {
+    "frame": "A Lorenz curve that sags further below the straight line means ___ inequality and a Gini index that is ___. A tax that takes a larger percent of high incomes is called ___.",
+    "slots": {
+     "a": {
+      "label": "Inequality",
+      "options": [
+       "more",
+       "less"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The straight line stands for equal shares. Far from it means unequal."
+      }
+     },
+     "b": {
+      "label": "Gini index",
+      "options": [
+       "higher",
+       "lower"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A lower index goes with a curve close to the line."
+      }
+     },
+     "c": {
+      "label": "Tax",
+      "options": [
+       "progressive",
+       "equal",
+       "subjective"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The same percent for all would be a flat tax.",
+       "2": "That word belongs to how people name their own class."
+      }
+     }
+    },
+    "model": "A Lorenz curve that sags further below the straight line means more inequality and a Gini index that is higher. A tax that takes a larger percent of high incomes is called progressive."
+   }
+  }
+ ]
+}

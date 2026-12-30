@@ -765,7 +765,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4
    ],
    "searchPhrase": "nature nurture and isolation explained"
   },
@@ -777,7 +779,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5
    ],
    "searchPhrase": "cooley mead and the self explained"
   },
@@ -789,7 +794,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5
    ],
    "searchPhrase": "family and school explained"
   },
@@ -4394,6 +4402,185 @@
    "taughtIn": "emotions-society",
    "dependsOn": [
     "surface-acting"
+   ]
+  },
+  {
+   "id": "socialization-term",
+   "term": "socialization",
+   "aliases": [
+    "socialize",
+    "socialized"
+   ],
+   "taughtIn": "nature-nurture-soc",
+   "dependsOn": [
+    "culture",
+    "norm"
+   ]
+  },
+  {
+   "id": "nature-and-nurture",
+   "term": "nature and nurture",
+   "aliases": [
+    "nature versus nurture",
+    "nature or nurture"
+   ],
+   "taughtIn": "nature-nurture-soc",
+   "dependsOn": [
+    "socialization-term"
+   ]
+  },
+  {
+   "id": "twin-study",
+   "term": "twin study",
+   "aliases": [
+    "twin studies"
+   ],
+   "taughtIn": "nature-nurture-soc",
+   "dependsOn": [
+    "nature-and-nurture"
+   ]
+  },
+  {
+   "id": "social-isolation",
+   "term": "social isolation",
+   "aliases": [],
+   "taughtIn": "nature-nurture-soc",
+   "dependsOn": [
+    "socialization-term"
+   ]
+  },
+  {
+   "id": "sensitive-period",
+   "term": "sensitive period",
+   "aliases": [],
+   "taughtIn": "nature-nurture-soc",
+   "dependsOn": [
+    "socialization-term"
+   ]
+  },
+  {
+   "id": "self-soc",
+   "term": "self (sociology)",
+   "aliases": [
+    "sense of self"
+   ],
+   "taughtIn": "theories-self",
+   "dependsOn": [
+    "socialization-term"
+   ]
+  },
+  {
+   "id": "looking-glass-self",
+   "term": "looking-glass self",
+   "aliases": [],
+   "taughtIn": "theories-self",
+   "dependsOn": [
+    "self-soc"
+   ]
+  },
+  {
+   "id": "role-taking",
+   "term": "role-taking",
+   "aliases": [
+    "taking the role of the other",
+    "take the role of the other"
+   ],
+   "taughtIn": "theories-self",
+   "dependsOn": [
+    "self-soc",
+    "role-social"
+   ]
+  },
+  {
+   "id": "significant-other",
+   "term": "significant other",
+   "aliases": [
+    "significant others"
+   ],
+   "taughtIn": "theories-self",
+   "dependsOn": [
+    "role-taking"
+   ]
+  },
+  {
+   "id": "generalized-other",
+   "term": "generalized other",
+   "aliases": [],
+   "taughtIn": "theories-self",
+   "dependsOn": [
+    "significant-other",
+    "norm"
+   ]
+  },
+  {
+   "id": "i-and-me",
+   "term": "\"I\" and \"me\" (Mead)",
+   "aliases": [],
+   "taughtIn": "theories-self",
+   "dependsOn": [
+    "self-soc"
+   ]
+  },
+  {
+   "id": "agent-of-socialization",
+   "term": "agent of socialization",
+   "aliases": [
+    "agents of socialization",
+    "socializing agent"
+   ],
+   "taughtIn": "agents-family-school",
+   "dependsOn": [
+    "socialization-term"
+   ]
+  },
+  {
+   "id": "primary-socialization",
+   "term": "primary socialization",
+   "aliases": [],
+   "taughtIn": "agents-family-school",
+   "dependsOn": [
+    "agent-of-socialization"
+   ]
+  },
+  {
+   "id": "secondary-socialization",
+   "term": "secondary socialization",
+   "aliases": [],
+   "taughtIn": "agents-family-school",
+   "dependsOn": [
+    "primary-socialization"
+   ]
+  },
+  {
+   "id": "particularistic-standard",
+   "term": "particularistic standard",
+   "aliases": [
+    "particularism"
+   ],
+   "taughtIn": "agents-family-school",
+   "dependsOn": [
+    "primary-socialization"
+   ]
+  },
+  {
+   "id": "universalistic-standard",
+   "term": "universalistic standard",
+   "aliases": [
+    "universalism"
+   ],
+   "taughtIn": "agents-family-school",
+   "dependsOn": [
+    "particularistic-standard",
+    "secondary-socialization"
+   ]
+  },
+  {
+   "id": "reverse-socialization",
+   "term": "reverse socialization",
+   "aliases": [],
+   "taughtIn": "agents-family-school",
+   "dependsOn": [
+    "agent-of-socialization"
    ]
   },
   {
