@@ -25,6 +25,6 @@ Content check, `checkFrq`, term order scan and map check pass for the chapter.
 - **Claimed:** BMR, RMR, thermic effect, NEAT, indirect calorimetry, metabolic adaptation, EER, doubly labeled water, PAL, underreporting, satiation, satiety, ghrelin, GLP-1, peptide YY, leptin, hypothalamus, body composition,
   fat-free mass, DXA, impedance, skinfold, BMI, overweight, underweight, waist circumference, heritability, set point, metabolic syndrome, fatty liver disease (MASLD), sleep apnea, osteoarthritis, low-grade inflammation, weight
   stigma, weight regain, adherence, popular diet, GLP-1 receptor agonist, bariatric surgery, dumping syndrome, unintentional weight loss, oral nutrition supplement, eating disorder and its four names.
-- **Left free, in plain words:** sarcopenia, cachexia, wasting, refeeding syndrome, low energy availability, intrinsic factor (8.10 says "a protein from the stomach"), amenorrhea, food insecurity (one mention, 8.11).
+- **Left free, in plain words:** sarcopenia, cachexia, wasting, refeeding syndrome, low energy availability, intrinsic factor (8.10 says "a protein from the stomach"), amenorrhea.
 ## Open points
 - `nutrition-status` names "body mass index" before 8.6 teaches it, so that alias carries a bracket and is not scanned. Approved drugs change fast: 8.10 is dated December 2026.
