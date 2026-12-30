@@ -1,0 +1,71 @@
+{
+ "topic": "derivative-function",
+ "hook": "Hike over a hill with a phone that shows only one number: how steep the path is under your feet. Write the number down at each step and you have a second graph. It is above zero while you climb, zero at the top and below zero on the way down. That second graph is the derivative.",
+ "prereq": [
+  {
+   "q": "$f'(2) = -3$. What does the graph of $f$ do at $x = 2$?",
+   "options": [
+    "It falls, with slope −3",
+    "Its height is −3",
+    "It has a highest point"
+   ],
+   "correct": 0,
+   "why": "$f'(2)$ is the slope of the tangent line at 2.",
+   "review": "derivative-at-point"
+  },
+  {
+   "q": "What is $\\lim_{h \\to 0} (6x + 3h - 1)$?",
+   "options": [
+    "$6x - 1$",
+    "$6x + 2$",
+    "$-1$"
+   ],
+   "correct": 0,
+   "why": "Only $h$ goes to 0. The $x$ stays as it is.",
+   "review": "limit-laws"
+  }
+ ],
+ "figure": {
+  "figure": "derivative-function-slopes-to-heights",
+  "caption": "Each slope of the upper curve is a height of the lower one."
+ },
+ "chain": [
+  {
+   "cause": "Put $x$ in place of the fixed number $a$",
+   "effect": "one calculation covers all inputs at once"
+  },
+  {
+   "cause": "Simplify the quotient and let $h \\to 0$",
+   "effect": "you get a formula, $f'(x)$"
+  },
+  {
+   "cause": "Put in a number, such as $f'(5)$",
+   "effect": "you get the slope at that input"
+  },
+  {
+   "cause": "Draw the outputs of $f'$",
+   "effect": "their sign shows where $f$ rises and falls"
+  }
+ ],
+ "ideas": [
+  "$f'(x) = \\lim_{h \\to 0} \\frac{f(x + h) - f(x)}{h}$. Treat $x$ as fixed while $h$ moves.",
+  "$f'(x)$, $y'$, $\\frac{dy}{dx}$ and $\\frac{d}{dx} f(x)$ all mean the same.",
+  "$f$ rising: $f' \\gt 0$. $f$ falling: $f' \\lt 0$. Horizontal tangent: $f' = 0$.",
+  "Moving a graph up or down does not change its derivative."
+ ],
+ "misconception": {
+  "wrong": "Where $f$ is large, $f'$ is large.",
+  "right": "Height and slope are separate. At the top of a hill the height is greatest and the slope is 0."
+ },
+ "check": [
+  "ccl-derivative-function-1",
+  "ccl-derivative-function-2",
+  "ccl-derivative-function-3",
+  "ccl-derivative-function-4",
+  "ccl-derivative-function-6",
+  "ccl-derivative-function-7",
+  "ccl-derivative-function-8",
+  "ccl-derivative-function-15"
+ ],
+ "summary": "Do the limit once with $x$ instead of a number and you get a new function, $f'$, that gives the slope at each input. Its sign tells you whether $f$ rises or falls, and its zeros mark horizontal tangents. You will see it written as $f'(x)$ or as $\\frac{dy}{dx}$; both mean the derivative."
+}

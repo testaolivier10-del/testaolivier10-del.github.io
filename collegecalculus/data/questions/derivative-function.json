@@ -1,0 +1,626 @@
+{
+ "stimuli": {
+  "derivative-function-s1": {
+   "kind": "visual",
+   "title": "Slopes along a curve",
+   "text": "The graph shows $f(x) = 2x - \\frac{x^3}{6}$ on $[-4, 4]$. Its lowest and highest turning points are at $x = -2$ and $x = 2$.",
+   "invented": true,
+   "figure": "derivative-function-read-slopes"
+  },
+  "derivative-function-s2": {
+   "kind": "quantitative",
+   "title": "Water temperature and depth",
+   "text": "A sensor is lowered into a lake in summer. $T(d)$ is the temperature in °C at a depth of $d$ meters.",
+   "invented": true,
+   "table": {
+    "caption": "Temperature by depth (invented data for practice)",
+    "cols": [
+     "Depth $d$ (m)",
+     "0",
+     "5",
+     "10",
+     "15",
+     "20",
+     "25"
+    ],
+    "rows": [
+     [
+      "$T(d)$ (°C)",
+      "22.0",
+      "21.4",
+      "18.0",
+      "10.5",
+      "7.5",
+      "6.9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-derivative-function-1",
+   "unit": "derivative-idea",
+   "topic": "derivative-function",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "$f$ is a function. What is the output of $f'$ at an input $x$?",
+   "options": [
+    "The height of the graph of $f$ at $x$",
+    "The equation of the tangent line at $x$",
+    "The slope of the graph of $f$ at $x$",
+    "The area under the graph of $f$ up to $x$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Same inputs, new outputs: heights are replaced by slopes.",
+    "options": [
+     "That is $f(x)$ itself.",
+     "The line needs a point and a slope. $f'(x)$ is only the slope.",
+     "Right: feed in an input, and the derivative function returns the slope there.",
+     "That is a different idea, and it comes much later."
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-function-2",
+   "unit": "derivative-idea",
+   "topic": "derivative-function",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "On which part of $(-4, 4)$ is $f'(x)$ positive?",
+   "stimulus": "derivative-function-s1",
+   "options": [
+    "$0 \\lt x \\lt 3$",
+    "$-2 \\lt x \\lt 2$",
+    "$-4 \\lt x \\lt -2$",
+    "$2 \\lt x \\lt 4$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A positive derivative means that the curve is climbing.",
+    "options": [
+     "That is close to where the <i>heights</i> are positive. Look at the slope.",
+     "Right: the curve goes up from left to right exactly there.",
+     "The curve falls there, so its slope is negative.",
+     "The curve falls there, so its slope is negative."
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-function-3",
+   "unit": "derivative-idea",
+   "topic": "derivative-function",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Use the definition of the derivative to find $f'(x)$. Recall that $(x + h)^3 = x^3 + 3x^2h + 3xh^2 + h^3$.",
+   "stimulus": "derivative-function-s1",
+   "why": {
+    "correct": "The quotient is $\\frac{2h - \\frac{1}{6}(3x^2h + 3xh^2 + h^3)}{h} = 2 - \\frac{x^2}{2} - \\frac{xh}{2} - \\frac{h^2}{6}$. As $h \\to 0$ this approaches $2 - \\frac{x^2}{2}$."
+   },
+   "expr": {
+    "answer": "2 - x^2/2",
+    "lhs": "f'(x) =",
+    "mistakes": [
+     {
+      "expr": "2 - 3x^2",
+      "why": "Keep the factor $\\frac{1}{6}$: $\\frac{1}{6} \\cdot 3x^2 = \\frac{x^2}{2}$."
+     },
+     {
+      "expr": "2 + x^2/2",
+      "why": "The minus sign in front of the cubic term stays."
+     },
+     {
+      "expr": "-x^2/2",
+      "why": "The term $2x$ also has a slope, 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-function-4",
+   "unit": "derivative-idea",
+   "topic": "derivative-function",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the graph of $f'$ look like?",
+   "stimulus": "derivative-function-s1",
+   "options": [
+    "A parabola opening up, crossing the $x$-axis at −2 and 2",
+    "A parabola opening down, with its top at $x = 2$",
+    "A curve of the same shape as $f$, moved to the left",
+    "A parabola opening down, crossing the $x$-axis at −2 and 2"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Zeros of the slope sit under the turning points. Then fix the sign between them.",
+    "options": [
+     "Then the slope would be negative between −2 and 2, but $f$ climbs there.",
+     "$f$ itself is highest at 2. Its slope is 0 there.",
+     "Slopes of a cubic form a parabola.",
+     "Right: slope 0 at both turning points and positive between them."
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-function-5",
+   "unit": "derivative-idea",
+   "topic": "derivative-function",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the steepest upward slope of $f$ on $[-4, 4]$?",
+   "stimulus": "derivative-function-s1",
+   "why": {
+    "correct": "$f'(x) = 2 - \\frac{x^2}{2}$ is largest when $x = 0$, and $f'(0) = 2$. On the graph, the climb is steepest as the curve passes through the origin."
+   },
+   "numeric": {
+    "from": {
+     "fn": "derivAt",
+     "args": [
+      "2x-x^3/6",
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2.667,
+      "why": "That is the greatest height of $f$. The question asks for a slope."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-function-6",
+   "unit": "derivative-idea",
+   "topic": "derivative-function",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate $T'(10)$ from the readings on both sides of it, at 5 m and 15 m. The unit is °C per meter.",
+   "stimulus": "derivative-function-s2",
+   "why": {
+    "correct": "$\\frac{T(15) - T(5)}{15 - 5} = \\frac{10.5 - 21.4}{10} = -1.09$ °C per meter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        10.5,
+        21.4
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.09,
+      "why": "The water gets colder with depth, so the rate is negative."
+     },
+     {
+      "value": -10.9,
+      "why": "Divide the change in temperature by the 10 meters between the readings."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          18,
+          21.4
+         ]
+        },
+        5
+       ]
+      },
+      "why": "You used 5 m and 10 m. The question asks for the readings on both sides of 10 m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-function-7",
+   "unit": "derivative-idea",
+   "topic": "derivative-function",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does $T'(10) \\approx -1.09$ say about the lake?",
+   "stimulus": "derivative-function-s2",
+   "options": [
+    "The water at 10 m has a temperature of −1.09 °C",
+    "Near 10 m, one meter deeper is about 1.1 °C colder",
+    "The water cools by 1.09 °C each minute at 10 m",
+    "From the surface down to 10 m it cools by 1.09 °C"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read a derivative as \"output unit per input unit, at this input\".",
+    "options": [
+     "That would be $T(10)$, which is 18.0 °C.",
+     "Right: the output is a temperature, the input is a depth, and the sign shows a fall.",
+     "The input is depth, not time, so the rate is per meter.",
+     "It cools by 4.0 °C over that distance. The derivative describes the neighborhood of 10 m."
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-function-8",
+   "unit": "derivative-idea",
+   "topic": "derivative-function",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Between which readings does the temperature change fastest with depth?",
+   "stimulus": "derivative-function-s2",
+   "options": [
+    "5 m and 10 m",
+    "10 m and 15 m",
+    "15 m and 20 m",
+    "20 m and 25 m"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Swimmers know this layer: warm water above, and suddenly cold water below.",
+    "options": [
+     "The slope there is $\\frac{18.0 - 21.4}{5} = -0.68$ °C per meter.",
+     "Right: $\\frac{10.5 - 18.0}{5} = -1.5$ °C per meter is the steepest of all.",
+     "The slope there is $\\frac{7.5 - 10.5}{5} = -0.6$ °C per meter.",
+     "The slope there is only −0.12 °C per meter."
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-function-9",
+   "unit": "derivative-idea",
+   "topic": "derivative-function",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would the graph of $T'$ look like?",
+   "stimulus": "derivative-function-s2",
+   "options": [
+    "Below the axis, lowest near 12 m",
+    "Above the axis, falling from 22 to 7",
+    "Above the axis, highest near 12 m",
+    "Below the axis, lowest at 25 m"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Heights of $T'$ are slopes of $T$, sign included.",
+    "options": [
+     "Right: the slopes are negative, and the strongest fall is between 10 m and 15 m.",
+     "Those are the temperatures. The slopes are small negative numbers.",
+     "The size is right, but a falling temperature has a negative slope.",
+     "The curve of $T$ is nearly flat at 25 m, so its slope there is near 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-function-10",
+   "unit": "derivative-idea",
+   "topic": "derivative-function",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Use the definition to find the derivative of $f(x) = 5x - 2x^2$.",
+   "why": {
+    "correct": "The quotient is $\\frac{5h - 4xh - 2h^2}{h} = 5 - 4x - 2h$, which approaches $5 - 4x$."
+   },
+   "expr": {
+    "answer": "5 - 4x",
+    "lhs": "f'(x) =",
+    "mistakes": [
+     {
+      "expr": "5 - 2x",
+      "why": "Check the expansion: $2(x + h)^2$ contains $4xh$."
+     },
+     {
+      "expr": "5x - 4x",
+      "why": "The slope of $5x$ is 5, a number without $x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-function-11",
+   "unit": "derivative-idea",
+   "topic": "derivative-function",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\frac{dy}{dx}$ for $y = \\frac{1}{2x + 1}$ from the definition.",
+   "why": {
+    "correct": "$\\frac{1}{2x + 2h + 1} - \\frac{1}{2x + 1} = \\frac{-2h}{(2x + 2h + 1)(2x + 1)}$. Divide by $h$ and let $h \\to 0$: $\\frac{-2}{(2x + 1)^2}$."
+   },
+   "expr": {
+    "answer": "-2/(2x+1)^2",
+    "lhs": "\\frac{dy}{dx} =",
+    "domain": [
+     0,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "-1/(2x+1)^2",
+      "why": "The step $h$ is multiplied by 2 inside the function, so the top is $-2h$."
+     },
+     {
+      "expr": "2/(2x+1)^2",
+      "why": "Old bottom minus new bottom gives $-2h$. The function falls, so the slope is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-function-12",
+   "unit": "derivative-idea",
+   "topic": "derivative-function",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the derivative of $g(x) = \\sqrt{x + 3}$ from the definition.",
+   "why": {
+    "correct": "Multiply $\\frac{\\sqrt{x + h + 3} - \\sqrt{x + 3}}{h}$ by the sum of the roots over itself. The top becomes $h$, and $\\frac{1}{\\sqrt{x + h + 3} + \\sqrt{x + 3}}$ is left. As $h \\to 0$: $\\frac{1}{2\\sqrt{x + 3}}$."
+   },
+   "expr": {
+    "answer": "1/(2*sqrt(x+3))",
+    "lhs": "g'(x) =",
+    "domain": [
+     -2,
+     5
+    ],
+    "mistakes": [
+     {
+      "expr": "1/sqrt(x+3)",
+      "why": "Both roots in the bottom approach the same value, so together they make two of them."
+     },
+     {
+      "expr": "2*sqrt(x+3)",
+      "why": "The roots end up in the bottom of the fraction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-function-13",
+   "unit": "derivative-idea",
+   "topic": "derivative-function",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Simplify the difference quotient $\\frac{f(x + h) - f(x)}{h}$ for $f(x) = x^2 - x$ and $h \\ne 0$. Leave the $h$ in; do not take the limit.",
+   "why": {
+    "correct": "$\\frac{2xh + h^2 - h}{h} = 2x + h - 1$."
+   },
+   "expr": {
+    "answer": "2x + h - 1",
+    "vars": [
+     "x",
+     "h"
+    ],
+    "domain": {
+     "x": [
+      -3,
+      3
+     ],
+     "h": [
+      0.1,
+      2
+     ]
+    },
+    "mistakes": [
+     {
+      "expr": "2x - 1",
+      "why": "That is already the limit. The quotient still contains $h$."
+     },
+     {
+      "expr": "2x + h + 1",
+      "why": "Subtract all of $f(x)$ and keep $-(x + h)$ in brackets: it leaves $-h$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-function-14",
+   "unit": "derivative-idea",
+   "topic": "derivative-function",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "For $y = f(x)$, which of these mean the derivative of $f$? Select all that apply.",
+   "options": [
+    "$\\frac{dy}{dx}$",
+    "$y'$",
+    "$\\frac{y}{x}$",
+    "$\\frac{d}{dx} f(x)$",
+    "$f(x')$"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Books switch between these freely, sometimes within one line.",
+    "options": [
+     "Right: this is Leibniz notation.",
+     "Right: a prime on the output variable.",
+     "This divides the output by the input. A derivative compares <i>changes</i>.",
+     "Right: $\\frac{d}{dx}$ is the instruction \"find the derivative with respect to $x$\".",
+     "Here the prime sits on the input, not on the function."
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-function-15",
+   "unit": "derivative-idea",
+   "topic": "derivative-function",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $y = x^2 + 5x$. Find $\\left.\\frac{dy}{dx}\\right|_{x = 3}$.",
+   "why": {
+    "correct": "From the definition $\\frac{dy}{dx} = 2x + 5$. The bar says \"at $x = 3$\": $2(3) + 5 = 11$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "derivAt",
+     "args": [
+      "x^2+5x",
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is $y$ at 3. The symbol asks for the slope."
+     },
+     {
+      "value": 6,
+      "why": "The term $5x$ adds 5 to the slope."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-function-16",
+   "unit": "derivative-idea",
+   "topic": "derivative-function",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "$g(x) = f(x) + 7$. How are $g'$ and $f'$ related?",
+   "options": [
+    "$g'(x) = f'(x)$",
+    "$g'(x) = f'(x) + 7$",
+    "$g'(x) = 7f'(x)$",
+    "$g'(x) = f'(x + 7)$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "$\\frac{[f(x + h) + 7] - [f(x) + 7]}{h}$ is the same quotient as for $f$.",
+    "options": [
+     "Right: moving a graph up changes no slope. In the quotient the 7s cancel.",
+     "The heights go up by 7. The steepness stays.",
+     "That would need the graph to be stretched, not moved.",
+     "That fits a graph moved to the left by 7."
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-function-17",
+   "unit": "derivative-idea",
+   "topic": "derivative-function",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$f$ is an even function and $f'(3) = 4$. What is $f'(-3)$?",
+   "why": {
+    "correct": "The left side of the graph is the mirror image of the right side. A climb of 4 on the right is a fall of 4 on the left, so the slope is −4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "The heights at 3 and −3 agree. In a mirror, a climb turns into a fall."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-function-18",
+   "unit": "derivative-idea",
+   "topic": "derivative-function",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$f(x) = \\sqrt{x + 3}$ is defined for $x \\ge -3$. For which $x$ is $f'(x)$ defined?",
+   "options": [
+    "$x \\ge -3$",
+    "$x \\ge 0$",
+    "$x \\gt -3$",
+    "$x \\ne -3$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The domain of $f'$ is never larger than that of $f$, and it can be smaller.",
+    "options": [
+     "At −3 the formula $\\frac{1}{2\\sqrt{x + 3}}$ divides by 0.",
+     "Inputs between −3 and 0 work: at $x = -2$ the slope is $\\frac{1}{2}$.",
+     "Right: the input −3 has a value but no slope, because the graph starts out vertical.",
+     "$f$ needs $x \\ge -3$, and $f'$ cannot be defined where $f$ is not."
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-function-19",
+   "unit": "derivative-idea",
+   "topic": "derivative-function",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The graph of $f'$ is the horizontal line $y = -2$. What is the graph of $f$?",
+   "options": [
+    "Also the line $y = -2$",
+    "A parabola opening down",
+    "A line through $(0, -2)$ with some slope",
+    "A line with slope −2, at some height"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A constant derivative means constant steepness, so the graph is straight.",
+    "options": [
+     "That line has slope 0.",
+     "Its slope changes from point to point.",
+     "The −2 is the slope. The height at 0 is not known.",
+     "Right: the slope is −2 everywhere, and the height cannot be told from the slope."
+    ]
+   }
+  }
+ ]
+}
