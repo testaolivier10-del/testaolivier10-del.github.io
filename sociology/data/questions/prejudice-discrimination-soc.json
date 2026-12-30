@@ -1,0 +1,599 @@
+{
+ "stimuli": {
+  "prejudice-discrimination-soc-s1": {
+   "kind": "quantitative",
+   "title": "Asked by letter, met at the door",
+   "text": "In the early 1930s the sociologist Richard LaPiere traveled across the United States with a young Chinese couple. Prejudice against Chinese people was open at the time. Six months later he wrote to the places they had visited and asked if they would accept Chinese guests.",
+   "source": "Richard LaPiere, \"Attitudes vs. Actions\", Social Forces, 1934",
+   "table": {
+    "caption": "Visits and letters",
+    "cols": [
+     "What happened",
+     "Number"
+    ],
+    "rows": [
+     [
+      "Hotels, camps and restaurants visited together",
+      "251"
+     ],
+     [
+      "Of these, refused to serve them",
+      "1"
+     ],
+     [
+      "Places that answered the later letter",
+      "128"
+     ],
+     [
+      "Of these, said they would not accept Chinese guests",
+      "about 92%"
+     ]
+    ]
+   }
+  },
+  "prejudice-discrimination-soc-s2": {
+   "kind": "text",
+   "title": "Four people behind counters",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Alma</b> runs a guesthouse. She thinks badly of Roma people and tells callers with Roma names that she is full.</p><p><b>Bertil</b> thinks badly of them too. He lets them rooms because the law could cost him his license.</p><p><b>Clara</b> has nothing against anyone. Her boss tells her to keep Roma guests in the back rooms, and she does it to keep her job.</p><p><b>Dov</b> has nothing against anyone, and when his partner made a rule against Roma guests, he said no and tore it up.</p>"
+  },
+  "prejudice-discrimination-soc-s3": {
+   "kind": "quantitative",
+   "title": "The same call, two names",
+   "text": "In an experiment, 400 people called a clinic to book a visit. By chance half used a name common among white families and half a name common in an immigrant group. The words were the same.",
+   "invented": true,
+   "table": {
+    "caption": "How the clinic answered (invented data for practice)",
+    "cols": [
+     "",
+     "First name type",
+     "Second name type"
+    ],
+    "rows": [
+     [
+      "Calls",
+      "200",
+      "200"
+     ],
+     [
+      "Offered a visit within a week",
+      "120",
+      "96"
+     ],
+     [
+      "Asked for proof of insurance first",
+      "30",
+      "66"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-prejudice-discrimination-soc-1",
+   "unit": "race-ethnicity",
+   "topic": "prejudice-discrimination-soc",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between prejudice and discrimination?",
+   "options": [
+    "Prejudice is an attitude, discrimination is an act",
+    "Prejudice is learned, discrimination is inborn",
+    "Prejudice is legal, discrimination is legal too",
+    "Prejudice is mild, discrimination is a strong prejudice"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each can occur without the other.",
+    "options": [
+     "Right: one is in the head, the other is in what people or rules do.",
+     "Both are learned.",
+     "Many acts of discrimination are against the law.",
+     "They differ in kind, not in strength."
+    ]
+   }
+  },
+  {
+   "id": "sgy-prejudice-discrimination-soc-2",
+   "unit": "race-ethnicity",
+   "topic": "prejudice-discrimination-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the places visited refused to serve them?",
+   "stimulus": "prejudice-discrimination-soc-s1",
+   "why": {
+    "correct": "$\\frac{1}{251} = 0.4\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1,
+      251
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        250,
+        251
+       ]
+      },
+      "why": "That is the share that did serve them."
+     },
+     {
+      "value": 92,
+      "why": "That is what places wrote later, not what they did."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-prejudice-discrimination-soc-3",
+   "unit": "race-ethnicity",
+   "topic": "prejudice-discrimination-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the comparison show?",
+   "stimulus": "prejudice-discrimination-soc-s1",
+   "options": [
+    "The places had not been prejudiced at the time of the visit",
+    "People lie in letters and tell the truth at the door",
+    "Attitudes and acts can point in different directions",
+    "Discrimination against Chinese people did not exist"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A couple with a white professor, good clothes and luggage was not an easy guest to turn away.",
+    "options": [
+     "Their letters suggest that many were.",
+     "Either may hide something. The point is that they differ.",
+     "Right: nine in ten said no on paper, and nearly all had said yes at the door.",
+     "Immigration law itself shut them out at that time."
+    ]
+   }
+  },
+  {
+   "id": "sgy-prejudice-discrimination-soc-4",
+   "unit": "race-ethnicity",
+   "topic": "prejudice-discrimination-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which is a real weakness of this study?",
+   "stimulus": "prejudice-discrimination-soc-s1",
+   "options": [
+    "The visits took place in many states and in three kinds of places",
+    "The person who wrote the reply may not have been the one at the door",
+    "The study looked at acts as well as attitudes, which mixes up two things",
+    "The study is from the 1930s, so its numbers are wrong"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Later audit studies use matched testers to get around such problems.",
+    "options": [
+     "A wide range of places makes the result stronger.",
+     "Right: then the two measures come from different people.",
+     "Comparing the two was the purpose.",
+     "Old numbers can be right for their time."
+    ]
+   }
+  },
+  {
+   "id": "sgy-prejudice-discrimination-soc-5",
+   "unit": "race-ethnicity",
+   "topic": "prejudice-discrimination-soc",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Who discriminates without being prejudiced?",
+   "stimulus": "prejudice-discrimination-soc-s2",
+   "options": [
+    "Clara",
+    "Alma",
+    "Bertil",
+    "Dov"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Robert Merton sorted people in this way in 1949. He called people like Clara fair-weather liberals.",
+    "options": [
+     "Right: she treats guests unequally under pressure, not from dislike.",
+     "She has the attitude and acts on it.",
+     "He has the attitude and does not act on it.",
+     "He has neither, and resists the rule."
+    ]
+   }
+  },
+  {
+   "id": "sgy-prejudice-discrimination-soc-6",
+   "unit": "race-ethnicity",
+   "topic": "prejudice-discrimination-soc",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A new law with heavy fines comes into force. Whose behavior is most likely to change, and whose attitude?",
+   "stimulus": "prejudice-discrimination-soc-s2",
+   "options": [
+    "Dov may change his behavior; his attitude may stay",
+    "Bertil may change his attitude; his behavior gets worse",
+    "Clara may change her attitude; her behavior stays",
+    "Alma may change her behavior; her attitude may stay"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Some studies find that attitudes slowly follow when behavior has been made normal.",
+    "options": [
+     "He already treats guests alike.",
+     "Fines give him no reason to treat guests worse.",
+     "She has no prejudice to lose. The fine might change her boss.",
+     "Right: law reaches acts first. She would become like Bertil."
+    ]
+   }
+  },
+  {
+   "id": "sgy-prejudice-discrimination-soc-7",
+   "unit": "race-ethnicity",
+   "topic": "prejudice-discrimination-soc",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is Clara's case important for a sociologist?",
+   "stimulus": "prejudice-discrimination-soc-s2",
+   "options": [
+    "It shows that people like her are the main cause of prejudice",
+    "It proves that prejudice has no effect on what people do",
+    "Unequal treatment can go on without anybody's dislike",
+    "It shows that each worker is free to do what seems right"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The next topic builds on this: discrimination in rules and institutions.",
+    "options": [
+     "She carries out a rule. She did not make the attitude.",
+     "Alma's case shows an effect.",
+     "Right: rules and pressure keep it running.",
+     "She fears for her job."
+    ]
+   }
+  },
+  {
+   "id": "sgy-prejudice-discrimination-soc-8",
+   "unit": "race-ethnicity",
+   "topic": "prejudice-discrimination-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many percentage points lower is the rate of quick visits for the second type of name?",
+   "stimulus": "prejudice-discrimination-soc-s3",
+   "why": {
+    "correct": "$60\\% - 48\\% = 12$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        120,
+        200
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        96,
+        200
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the difference in people out of 200. Turn both into percents."
+     },
+     {
+      "value": 20,
+      "why": "That is the fall as a percent of the first rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-prejudice-discrimination-soc-9",
+   "unit": "race-ethnicity",
+   "topic": "prejudice-discrimination-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as often were callers with the second type of name asked for proof of insurance?",
+   "stimulus": "prejudice-discrimination-soc-s3",
+   "why": {
+    "correct": "$\\frac{66}{30} = 2.2$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      66,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 36,
+      "why": "That is the difference in calls. Divide to compare."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-prejudice-discrimination-soc-10",
+   "unit": "race-ethnicity",
+   "topic": "prejudice-discrimination-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A clerk says, \"I had no idea I did that.\" Which conclusion is the most careful?",
+   "stimulus": "prejudice-discrimination-soc-s3",
+   "options": [
+    "The clerk is lying, since the figures are so clear",
+    "Nothing unequal took place, since nothing was meant",
+    "The clerk is prejudiced against the whole group",
+    "The unequal treatment is shown, its motive is not"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An experiment finds the act. Finding the reason needs other evidence.",
+    "options": [
+     "People can act on links they do not notice.",
+     "The treatment differed because of the name, whatever was meant.",
+     "The data show acts. They do not open the clerk's mind.",
+     "Right: dislike, habit, or a guess about insurance could each lie behind it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-prejudice-discrimination-soc-11",
+   "unit": "race-ethnicity",
+   "topic": "prejudice-discrimination-soc",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a factory closes, a newspaper blames a small group of newcomers who never worked there. What is this?",
+   "options": [
+    "Statistical discrimination",
+    "The contact hypothesis",
+    "Scapegoating",
+    "Implicit bias"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Studies of hard times find that such blame often rises when jobs fall.",
+    "options": [
+     "That uses a group average to guess about a person.",
+     "That is about lowering prejudice by meeting.",
+     "Right: anger is turned on a weak group that did not cause the trouble.",
+     "The blame here is open and printed."
+    ]
+   }
+  },
+  {
+   "id": "sgy-prejudice-discrimination-soc-12",
+   "unit": "race-ethnicity",
+   "topic": "prejudice-discrimination-soc",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Under which conditions does contact work best against prejudice? Select all that apply.",
+   "options": [
+    "Both groups have equal standing in the situation",
+    "They work together toward a shared goal",
+    "One group serves the other",
+    "They compete for the same few prizes"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Gordon Allport named four in 1954. A review of more than 500 studies found that contact usually helps, and more so when they are met.",
+    "options": [
+     "Right: this is one of Allport's four conditions.",
+     "Right: shared goals and cooperation are among the conditions.",
+     "Not right: unequal contact can confirm old pictures.",
+     "Not right: competition tends to sharpen lines."
+    ]
+   }
+  },
+  {
+   "id": "sgy-prejudice-discrimination-soc-13",
+   "unit": "race-ethnicity",
+   "topic": "prejudice-discrimination-soc",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An employer cannot check an applicant's record and thinks, \"People from that neighborhood quit more often, so I will pass.\" Which term fits best?",
+   "options": [
+    "Statistical discrimination",
+    "Scapegoating",
+    "Reverse socialization",
+    "A microaggression"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The belief may be false. Even if the average were right, it is unfair to the person who would have stayed.",
+    "options": [
+     "Right: a belief about a group stands in for facts about the person.",
+     "No blame for a wider trouble is laid on the applicant.",
+     "That is children teaching parents.",
+     "That is an everyday slight, often in words."
+    ]
+   }
+  },
+  {
+   "id": "sgy-prejudice-discrimination-soc-14",
+   "unit": "race-ethnicity",
+   "topic": "prejudice-discrimination-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A one-hour training on bias raises scores on a quiz, and a year later hiring has not changed. What is the best lesson?",
+   "options": [
+    "Bias does not exist, since the training had no effect",
+    "The quiz was wrong, since people have learned nothing",
+    "Hiring is fair, since it has stayed the same",
+    "Knowing about bias is not the same as changing how decisions are made"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Tests of implicit bias also predict what one person will do only weakly. This is debated among researchers.",
+    "options": [
+     "An effect of training and the existence of bias are two questions.",
+     "They may have learned facts and still decide as before.",
+     "Staying the same says nothing about fairness.",
+     "Right: clear criteria and records reach the act itself."
+    ]
+   }
+  },
+  {
+   "id": "sgy-prejudice-discrimination-soc-15",
+   "unit": "race-ethnicity",
+   "topic": "prejudice-discrimination-soc",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the chain.",
+   "why": {
+    "correct": "A thought, a feeling, an act."
+   },
+   "specific": {
+    "frame": "\"They are lazy\" is a ___. Disliking them for it is ___. Turning down their job application is ___.",
+    "slots": {
+     "a": {
+      "label": "The picture",
+      "options": [
+       "stereotype",
+       "scapegoat"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A scapegoat is the one who is blamed."
+      }
+     },
+     "b": {
+      "label": "The attitude",
+      "options": [
+       "prejudice",
+       "statistical discrimination"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be an act based on a group average."
+      }
+     },
+     "c": {
+      "label": "The act",
+      "options": [
+       "discrimination",
+       "implicit bias"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A bias is a link in the mind, not an act."
+      }
+     }
+    },
+    "model": "\"They are lazy\" is a stereotype. Disliking them for it is prejudice. Turning down their job application is discrimination."
+   }
+  },
+  {
+   "id": "sgy-prejudice-discrimination-soc-16",
+   "unit": "race-ethnicity",
+   "topic": "prejudice-discrimination-soc",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How would a functionalist, in the strongest form of the argument, explain why prejudice lasts although it harms people?",
+   "options": [
+    "It keeps wages low for each group and so it brings more profit to the owners of firms",
+    "It binds the in-group together, at a high cost to the whole",
+    "It is learned anew in each talk between two people who meet face to face",
+    "It is a fixed part of human biology and will stay the same in each society and age"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To name a function is not to approve. Functionalists count the dysfunctions too.",
+    "options": [
+     "This is a conflict view.",
+     "Right: shared dislike can create a feeling of \"us\", and talent and peace are lost.",
+     "This is an interactionist view.",
+     "Prejudice differs greatly by place and time."
+    ]
+   }
+  },
+  {
+   "id": "sgy-prejudice-discrimination-soc-17",
+   "unit": "race-ethnicity",
+   "topic": "prejudice-discrimination-soc",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a store a guard follows Marcus, who is Black, on each visit. The manager says, \"It is just one guard.\" What would help most to see if it is more than that?",
+   "options": [
+    "Compare how often guards follow Black and white shoppers",
+    "Ask Marcus if he has ever thought about stealing something",
+    "Ask the guard if he sees himself as a fair person",
+    "Count how many shoppers the store has in a week"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One case raises the question. A comparison answers it.",
+    "options": [
+     "Right: a pattern shows up in many cases side by side.",
+     "This treats the person followed as the problem.",
+     "Most people do. It would not show what is done.",
+     "The number of shoppers says nothing about who is followed."
+    ]
+   }
+  }
+ ]
+}
