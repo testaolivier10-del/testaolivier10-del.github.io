@@ -1578,7 +1578,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "puberty explained"
   },
@@ -1765,7 +1769,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5
    ],
    "searchPhrase": "depression and suicide prevention explained"
   },
@@ -1777,7 +1783,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "delinquency explained"
   },
@@ -8668,6 +8678,100 @@
    "dependsOn": []
   },
   {
+   "id": "puberty",
+   "term": "puberty",
+   "aliases": [
+    "pubertal"
+   ],
+   "taughtIn": "puberty",
+   "dependsOn": []
+  },
+  {
+   "id": "hpg-axis",
+   "term": "HPG axis",
+   "aliases": [
+    "hypothalamic-pituitary-gonadal axis",
+    "GnRH",
+    "LH and FSH"
+   ],
+   "taughtIn": "puberty",
+   "dependsOn": [
+    "puberty"
+   ]
+  },
+  {
+   "id": "adrenarche",
+   "term": "adrenarche",
+   "aliases": [
+    "adrenal androgens"
+   ],
+   "taughtIn": "puberty",
+   "dependsOn": [
+    "puberty"
+   ]
+  },
+  {
+   "id": "primary-secondary-sex-characteristics",
+   "term": "primary and secondary sex characteristics",
+   "aliases": [
+    "primary sex characteristics",
+    "secondary sex characteristics",
+    "secondary sex characteristic",
+    "primary sex characteristic"
+   ],
+   "taughtIn": "puberty",
+   "dependsOn": [
+    "puberty"
+   ]
+  },
+  {
+   "id": "adolescent-growth-spurt",
+   "term": "adolescent growth spurt",
+   "aliases": [
+    "growth spurt",
+    "peak height velocity"
+   ],
+   "taughtIn": "puberty",
+   "dependsOn": [
+    "puberty",
+    "growth-hormone"
+   ]
+  },
+  {
+   "id": "menarche",
+   "term": "menarche",
+   "aliases": [
+    "first menstrual period"
+   ],
+   "taughtIn": "puberty",
+   "dependsOn": [
+    "menstrual-cycle"
+   ]
+  },
+  {
+   "id": "spermarche",
+   "term": "spermarche",
+   "aliases": [
+    "first ejaculation"
+   ],
+   "taughtIn": "puberty",
+   "dependsOn": [
+    "puberty"
+   ]
+  },
+  {
+   "id": "tanner-stages",
+   "term": "Tanner stages",
+   "aliases": [
+    "Tanner stage",
+    "sexual maturity rating"
+   ],
+   "taughtIn": "puberty",
+   "dependsOn": [
+    "primary-secondary-sex-characteristics"
+   ]
+  },
+  {
    "id": "identity-exploration-commitment",
    "term": "identity exploration and commitment",
    "aliases": [
@@ -9015,6 +9119,156 @@
    ],
    "taughtIn": "teen-romance-sexuality",
    "dependsOn": []
+  },
+  {
+   "id": "depression-in-adolescence",
+   "term": "depression in adolescence",
+   "aliases": [
+    "adolescent depression",
+    "teen depression",
+    "major depressive episode"
+   ],
+   "taughtIn": "teen-depression-suicide",
+   "dependsOn": [
+    "childhood-anxiety-depression"
+   ]
+  },
+  {
+   "id": "warning-signs-of-suicide",
+   "term": "warning signs of suicide",
+   "aliases": [],
+   "taughtIn": "teen-depression-suicide",
+   "dependsOn": [
+    "depression-in-adolescence"
+   ]
+  },
+  {
+   "id": "lifeline-988",
+   "term": "988 Suicide and Crisis Lifeline",
+   "aliases": [
+    "988 Lifeline"
+   ],
+   "taughtIn": "teen-depression-suicide",
+   "dependsOn": [
+    "warning-signs-of-suicide"
+   ]
+  },
+  {
+   "id": "asking-directly",
+   "term": "asking directly about suicide",
+   "aliases": [],
+   "taughtIn": "teen-depression-suicide",
+   "dependsOn": [
+    "warning-signs-of-suicide"
+   ]
+  },
+  {
+   "id": "gatekeeper-training",
+   "term": "gatekeeper training",
+   "aliases": [
+    "gatekeeper",
+    "gatekeepers"
+   ],
+   "taughtIn": "teen-depression-suicide",
+   "dependsOn": [
+    "warning-signs-of-suicide"
+   ]
+  },
+  {
+   "id": "talk-therapy-for-depression",
+   "term": "talking treatments for teenage depression",
+   "aliases": [
+    "cognitive behavioral therapy",
+    "CBT",
+    "interpersonal therapy"
+   ],
+   "taughtIn": "teen-depression-suicide",
+   "dependsOn": [
+    "depression-in-adolescence"
+   ]
+  },
+  {
+   "id": "juvenile-delinquency",
+   "term": "delinquency",
+   "aliases": [
+    "juvenile delinquency",
+    "delinquent"
+   ],
+   "taughtIn": "delinquency",
+   "dependsOn": []
+  },
+  {
+   "id": "status-offense",
+   "term": "status offense",
+   "aliases": [
+    "status offenses"
+   ],
+   "taughtIn": "delinquency",
+   "dependsOn": [
+    "juvenile-delinquency"
+   ]
+  },
+  {
+   "id": "age-crime-curve",
+   "term": "age-crime curve",
+   "aliases": [],
+   "taughtIn": "delinquency",
+   "dependsOn": [
+    "juvenile-delinquency"
+   ]
+  },
+  {
+   "id": "life-course-persistent",
+   "term": "life-course-persistent antisocial behavior",
+   "aliases": [
+    "life-course-persistent",
+    "life-course persistent"
+   ],
+   "taughtIn": "delinquency",
+   "dependsOn": [
+    "age-crime-curve"
+   ]
+  },
+  {
+   "id": "adolescence-limited",
+   "term": "adolescence-limited antisocial behavior",
+   "aliases": [
+    "adolescence-limited",
+    "adolescence limited"
+   ],
+   "taughtIn": "delinquency",
+   "dependsOn": [
+    "age-crime-curve"
+   ]
+  },
+  {
+   "id": "maturity-gap",
+   "term": "maturity gap",
+   "aliases": [],
+   "taughtIn": "delinquency",
+   "dependsOn": [
+    "adolescence-limited"
+   ]
+  },
+  {
+   "id": "multisystemic-therapy",
+   "term": "multisystemic therapy",
+   "aliases": [
+    "MST"
+   ],
+   "taughtIn": "delinquency",
+   "dependsOn": [
+    "juvenile-delinquency"
+   ]
+  },
+  {
+   "id": "positive-youth-development",
+   "term": "positive youth development",
+   "aliases": [],
+   "taughtIn": "delinquency",
+   "dependsOn": [
+    "protective-factor"
+   ]
   }
  ],
  "circularDependencies": []
