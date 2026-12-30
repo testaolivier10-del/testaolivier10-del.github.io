@@ -1,0 +1,173 @@
+{
+ "id": "frq-court-or-circle",
+ "type": "problem",
+ "points": 8,
+ "title": "Court or a circle",
+ "units": [
+  "deviance-crime"
+ ],
+ "topics": [
+  "stigma",
+  "mass-incarceration",
+  "interactionist-deviance"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two ways to answer a first offense",
+  "invented": true,
+  "text": "In one county, teenagers caught for a first theft may be sent to court or to a circle. In the circle the teenager meets the person who lost the goods, both families and a helper. They agree on how to repair the harm. No record is kept. In the first years a judge chose who went where. Since 2022 names are drawn by lot. All are followed for two years. One teenager who went to court says: \"At school I was ‘the thief'. The store where I had a summer job did not want me back. I thought, fine, then I'll be one.\"",
+  "table": {
+   "caption": "New offense within two years (invented data for practice)",
+   "cols": [
+    "",
+    "Teenagers",
+    "New offense"
+   ],
+   "rows": [
+    [
+     "Judge chose: court",
+     "200",
+     "90"
+    ],
+    [
+     "Judge chose: circle",
+     "100",
+     "15"
+    ],
+    [
+     "Drawn by lot: court",
+     "150",
+     "60"
+    ],
+    [
+     "Drawn by lot: circle",
+     "150",
+     "45"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Name the approach to justice that the circle stands for, and say how it differs from retribution.",
+   "rubric": [
+    {
+     "point": "Restorative justice.",
+     "accept": [
+      "restorative"
+     ]
+    },
+    {
+     "point": "It aims to repair the harm with those involved. Retribution aims to give a deserved punishment.",
+     "accept": [
+      "repair, not desert"
+     ]
+    }
+   ],
+   "sample": "The circle is restorative justice. It asks who was harmed and how that can be repaired, with everyone involved. Retribution asks what punishment the act deserves."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Work out the gap in new offenses between court and circle, in percentage points, when the judge chose and when lots were drawn. Which gap tells more about the effect of the circle, and why?",
+   "rubric": [
+    {
+     "point": "Judge: 45% against 15%, a gap of 30 points. Lot: 40% against 30%, a gap of 10 points.",
+     "accept": [
+      "30 points and 10 points"
+     ]
+    },
+    {
+     "point": "The gap from the lot.",
+     "accept": [
+      "the 10 points"
+     ]
+    },
+    {
+     "point": "The judge probably sent teenagers with better chances to the circle. The lot makes the groups alike at the start.",
+     "accept": [
+      "selection",
+      "random assignment"
+     ]
+    }
+   ],
+   "sample": "When the judge chose, the rates were 45% and 15%, a gap of 30 points. By lot they were 40% and 30%, a gap of 10 points. The second gap tells more. The judge may have picked low-risk teenagers for the circle, and the lot makes the two groups alike.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "pct",
+        "args": [
+         60,
+         150
+        ]
+       },
+       {
+        "fn": "pct",
+        "args": [
+         45,
+         150
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "percentage points",
+     "askUnit": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "value": 15,
+       "why": "That is the difference in teenagers. Turn both into percents of 150 first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Use labeling theory to explain the teenager's words. Name the stage that begins at the end of the quotation.",
+   "rubric": [
+    {
+     "point": "The label \"thief\" changed how others treated the teenager: classmates and the store.",
+     "accept": [
+      "the reaction shut doors"
+     ]
+    },
+    {
+     "point": "The teenager takes on the label: this is where secondary deviance can begin.",
+     "accept": [
+      "secondary deviance"
+     ]
+    }
+   ],
+   "sample": "After court others saw only ‘the thief'. Classmates used the word and the store took the job away. With \"fine, then I'll be one\" the teenager starts to live by the label. That is the beginning of secondary deviance."
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "The teenager's sister is no longer invited to a friend's house. Name the concept and explain it.",
+   "rubric": [
+    {
+     "point": "Courtesy stigma: a mark that spreads to people who are close to the person marked.",
+     "accept": [
+      "stigma by association"
+     ]
+    }
+   ],
+   "sample": "This is courtesy stigma. The sister did nothing, but the mark on her brother or sister spreads to her because they belong to one family."
+  }
+ ]
+}

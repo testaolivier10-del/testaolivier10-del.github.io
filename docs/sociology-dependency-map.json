@@ -666,7 +666,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4
    ],
    "searchPhrase": "types of societies explained"
   },
@@ -1059,7 +1060,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "stigma and medicalization explained"
   },
@@ -3861,6 +3866,98 @@
    ]
   },
   {
+   "id": "hunting-gathering-society",
+   "term": "hunting and gathering society",
+   "aliases": [
+    "hunting and gathering societies",
+    "hunter-gatherers",
+    "hunter-gatherer"
+   ],
+   "taughtIn": "types-societies",
+   "dependsOn": [
+    "society"
+   ]
+  },
+  {
+   "id": "pastoral-society",
+   "term": "pastoral society",
+   "aliases": [
+    "pastoral societies",
+    "herding society"
+   ],
+   "taughtIn": "types-societies",
+   "dependsOn": [
+    "society"
+   ]
+  },
+  {
+   "id": "horticultural-society",
+   "term": "horticultural society",
+   "aliases": [
+    "horticultural societies"
+   ],
+   "taughtIn": "types-societies",
+   "dependsOn": [
+    "society"
+   ]
+  },
+  {
+   "id": "food-surplus",
+   "term": "food surplus",
+   "aliases": [
+    "surplus"
+   ],
+   "taughtIn": "types-societies",
+   "dependsOn": [
+    "horticultural-society"
+   ]
+  },
+  {
+   "id": "agrarian-society",
+   "term": "agrarian society",
+   "aliases": [
+    "agrarian societies"
+   ],
+   "taughtIn": "types-societies",
+   "dependsOn": [
+    "food-surplus"
+   ]
+  },
+  {
+   "id": "division-of-labor",
+   "term": "division of labor",
+   "aliases": [],
+   "taughtIn": "types-societies",
+   "dependsOn": [
+    "food-surplus"
+   ]
+  },
+  {
+   "id": "industrial-society",
+   "term": "industrial society",
+   "aliases": [
+    "industrial societies"
+   ],
+   "taughtIn": "types-societies",
+   "dependsOn": [
+    "agrarian-society",
+    "division-of-labor"
+   ]
+  },
+  {
+   "id": "postindustrial-society",
+   "term": "postindustrial society",
+   "aliases": [
+    "postindustrial societies",
+    "postindustrial",
+    "information society"
+   ],
+   "taughtIn": "types-societies",
+   "dependsOn": [
+    "industrial-society"
+   ]
+  },
+  {
    "id": "social-group",
    "term": "social group",
    "aliases": [],
@@ -4947,6 +5044,74 @@
    "taughtIn": "mass-incarceration",
    "dependsOn": [
     "criminal-justice-system"
+   ]
+  },
+  {
+   "id": "stigma",
+   "term": "stigma",
+   "aliases": [
+    "stigmatize",
+    "stigmatized"
+   ],
+   "taughtIn": "stigma",
+   "dependsOn": [
+    "deviance",
+    "labeling-theory"
+   ]
+  },
+  {
+   "id": "discreditable",
+   "term": "discreditable (stigma)",
+   "aliases": [
+    "discredited person"
+   ],
+   "taughtIn": "stigma",
+   "dependsOn": [
+    "stigma"
+   ]
+  },
+  {
+   "id": "courtesy-stigma",
+   "term": "courtesy stigma",
+   "aliases": [],
+   "taughtIn": "stigma",
+   "dependsOn": [
+    "stigma"
+   ]
+  },
+  {
+   "id": "medicalization",
+   "term": "medicalization",
+   "aliases": [
+    "medicalize",
+    "medicalized"
+   ],
+   "taughtIn": "stigma",
+   "dependsOn": [
+    "deviance",
+    "social-control"
+   ]
+  },
+  {
+   "id": "demedicalization",
+   "term": "demedicalization",
+   "aliases": [
+    "demedicalized"
+   ],
+   "taughtIn": "stigma",
+   "dependsOn": [
+    "medicalization"
+   ]
+  },
+  {
+   "id": "contested-illness",
+   "term": "contested diagnosis",
+   "aliases": [
+    "contested diagnoses"
+   ],
+   "taughtIn": "stigma",
+   "dependsOn": [
+    "medicalization"
    ]
   }
  ],
