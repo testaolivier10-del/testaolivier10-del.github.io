@@ -884,7 +884,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5,
+    6
    ],
    "searchPhrase": "increasing decreasing and the first derivative test explained"
   },
@@ -3698,6 +3701,48 @@
    "taughtIn": "mean-value-theorem",
    "dependsOn": [
     "zero-derivative-theorem"
+   ]
+  },
+  {
+   "id": "increasing-on-interval",
+   "term": "increasing on an interval",
+   "aliases": [
+    "decreasing on an interval"
+   ],
+   "taughtIn": "first-derivative-test",
+   "dependsOn": [
+    "mean-value-theorem"
+   ]
+  },
+  {
+   "id": "increasing-decreasing-test",
+   "term": "increasing and decreasing test",
+   "aliases": [],
+   "taughtIn": "first-derivative-test",
+   "dependsOn": [
+    "increasing-on-interval"
+   ]
+  },
+  {
+   "id": "sign-chart",
+   "term": "sign chart",
+   "aliases": [
+    "sign charts"
+   ],
+   "taughtIn": "first-derivative-test",
+   "dependsOn": [
+    "increasing-decreasing-test",
+    "critical-number"
+   ]
+  },
+  {
+   "id": "first-derivative-test",
+   "term": "first derivative test",
+   "aliases": [],
+   "taughtIn": "first-derivative-test",
+   "dependsOn": [
+    "sign-chart",
+    "local-maximum"
    ]
   }
  ],

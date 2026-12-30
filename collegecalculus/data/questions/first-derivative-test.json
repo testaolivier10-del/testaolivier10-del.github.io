@@ -1,0 +1,577 @@
+{
+ "stimuli": {
+  "first-derivative-test-s1": {
+   "kind": "visual",
+   "title": "Reading a graph of slopes",
+   "text": "The graph shows the derivative $f'(x) = \\frac{x^2(3 - x)}{2}$ of a function $f$. The function $f$ itself is not shown.",
+   "invented": true,
+   "figure": "first-derivative-test-slopes"
+  },
+  "first-derivative-test-s2": {
+   "kind": "quantitative",
+   "title": "Dye in a stream",
+   "text": "A bucket of harmless dye is poured into a stream to find out how fast the water moves. A sensor downstream measures $S(t) = \\frac{90t}{t^2 + 25}$ milligrams per liter, $t$ minutes after the pouring.",
+   "invented": true,
+   "table": {
+    "caption": "The model at a few times, rounded (invented data for practice)",
+    "cols": [
+     "$t$ (min)",
+     "0",
+     "2",
+     "8",
+     "20"
+    ],
+    "rows": [
+     [
+      "$S(t)$ (mg/L)",
+      "0",
+      "6.21",
+      "8.09",
+      "4.24"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-first-derivative-test-1",
+   "unit": "graph-behavior",
+   "topic": "first-derivative-test",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where is $f$ increasing?",
+   "stimulus": "first-derivative-test-s1",
+   "options": [
+    "On $(-\\infty, 0)$ and on $(3, \\infty)$",
+    "On $(0, 2)$, where the curve goes up",
+    "On $(-\\infty, 3)$",
+    "On $(-\\infty, 2)$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look at the height of $f'$, not at its direction.",
+    "options": [
+     "On the second one $f'$ is below the axis.",
+     "That is where the slope of $f$ grows. $f$ increases as long as $f'$ is above the axis.",
+     "Right: $f'$ is positive there, apart from the single point 0, and one such point does not stop the rise.",
+     "At 2 the slope is largest. After that it is still positive until 3."
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-derivative-test-2",
+   "unit": "graph-behavior",
+   "topic": "first-derivative-test",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does $f$ have at $x = 0$?",
+   "stimulus": "first-derivative-test-s1",
+   "options": [
+    "Neither a maximum nor a minimum",
+    "A local minimum",
+    "A local maximum",
+    "A corner with no slope"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A critical number where $f'$ keeps its sign gives no local extreme value.",
+    "options": [
+     "Right: $f'$ touches the axis and stays positive on both sides. There is no change of sign.",
+     "That is what $f'$ has there. For $f$ you need a change of sign of $f'$.",
+     "For that the slope would have to turn negative after 0.",
+     "The slope exists. It is $f'(0) = 0$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-derivative-test-3",
+   "unit": "graph-behavior",
+   "topic": "first-derivative-test",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "At which $x$ does $f$ have a local maximum?",
+   "stimulus": "first-derivative-test-s1",
+   "why": {
+    "correct": "At 3 the slope changes from positive to negative, so $f$ stops rising and begins to fall."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the peak of $f'$. The slope is largest there, and $f$ is still going up."
+     },
+     {
+      "value": 0,
+      "why": "The slope is 0 there but positive on both sides."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-derivative-test-4",
+   "unit": "graph-behavior",
+   "topic": "first-derivative-test",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Let $g(x) = f(x) - x$. Then $g'(x) = f'(x) - 1$, and $g'(1) = 0$. What does $g$ have at $x = 1$?",
+   "stimulus": "first-derivative-test-s1",
+   "options": [
+    "A local maximum",
+    "A local minimum",
+    "Neither a maximum nor a minimum",
+    "A root, since the derivative is 0 there"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Taking away $x$ lowers each slope by 1. So look where the curve crosses the line at height 1.",
+    "options": [
+     "Look just left of 1: the curve is below height 1 there, so $g'$ is negative first.",
+     "Right: near 1 the curve passes height 1 on its way up, so $g'$ goes from negative to positive.",
+     "The curve crosses height 1 there. It does not just touch it.",
+     "$g'(1) = 0$ says that the slope is 0. It does not give the height of $g$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-derivative-test-5",
+   "unit": "graph-behavior",
+   "topic": "first-derivative-test",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $S'(t)$.",
+   "stimulus": "first-derivative-test-s2",
+   "why": {
+    "correct": "By the quotient rule, $S'(t) = \\frac{90(t^2 + 25) - 90t \\cdot 2t}{(t^2 + 25)^2} = \\frac{90(25 - t^2)}{(t^2 + 25)^2}$."
+   },
+   "expr": {
+    "answer": "90(25-t^2)/(t^2+25)^2",
+    "lhs": "S'(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0.5,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "90/(2t)",
+      "why": "The derivative of a quotient is not the quotient of the derivatives."
+     },
+     {
+      "expr": "90(25+t^2)/(t^2+25)^2",
+      "why": "Subtract $180t^2$: the top becomes $90 \\cdot 25 - 90t^2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-derivative-test-6",
+   "unit": "graph-behavior",
+   "topic": "first-derivative-test",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the highest reading of the sensor, in mg/L?",
+   "stimulus": "first-derivative-test-s2",
+   "why": {
+    "correct": "$S'(t)$ has the sign of $25 - t^2$. So $S$ rises until $t = 5$ and falls after that. The highest reading is $S(5) = \\frac{450}{50} = 9$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "90x/(x^2+25)",
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the time of the highest reading. Put it into $S$."
+     },
+     {
+      "value": 8.09,
+      "why": "That is the largest entry in the table, not of the function."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-derivative-test-7",
+   "unit": "graph-behavior",
+   "topic": "first-derivative-test",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the reading at 5 minutes the largest of all, and not merely a local maximum?",
+   "stimulus": "first-derivative-test-s2",
+   "options": [
+    "Because $S'(5) = 0$",
+    "Because the table shows smaller values",
+    "Because the dye is gone after 5 minutes",
+    "Because $S$ rises before 5 and falls after it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If a continuous function rises up to one point and falls from there on, that point gives the absolute maximum.",
+    "options": [
+     "A slope of 0 alone does not even make it a local maximum.",
+     "Four readings cannot rule out a higher one in between.",
+     "The model still gives 4.24 mg/L at 20 minutes.",
+     "Right: there is a single turn, so no later value can be higher."
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-derivative-test-8",
+   "unit": "graph-behavior",
+   "topic": "first-derivative-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The dye can be seen while $S(t) \\ge 7.2$. For how many minutes is it visible?",
+   "stimulus": "first-derivative-test-s2",
+   "why": {
+    "correct": "$90t = 7.2(t^2 + 25)$ becomes $t^2 - 12.5t + 25 = 0$, with solutions 2.5 and 10. Between them the reading is above 7.2, so 7.5 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      10,
+      2.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "The dye is not visible from the start. Subtract the 2.5 minutes before."
+     },
+     {
+      "value": 12.5,
+      "why": "That is the sum of the two times. Take the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-derivative-test-9",
+   "unit": "graph-behavior",
+   "topic": "first-derivative-test",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "$f'(x) \\lt 0$ for each $x$ in $(2, 6)$. What do you know?",
+   "options": [
+    "$f$ is decreasing on $(2, 6)$",
+    "$f$ is negative on $(2, 6)$",
+    "$f$ has a local maximum at 2",
+    "$f'$ is decreasing on $(2, 6)$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The sign of $f'$ gives the direction of $f$. Keep height, direction and slope apart.",
+    "options": [
+     "Right: a negative slope means falling.",
+     "The slope says nothing about the height. A falling function can be high above the axis.",
+     "You would need to know what happens before 2.",
+     "The sign of $f'$ does not tell you its direction."
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-derivative-test-10",
+   "unit": "graph-behavior",
+   "topic": "first-derivative-test",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "$f$ is continuous, $c$ is a critical number, and $f'$ changes from positive to negative at $c$. What is at $c$?",
+   "options": [
+    "A local minimum of $f$",
+    "A local maximum of $f$",
+    "A place where $f$ crosses the axis",
+    "A place where $f$ falls fastest"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Draw it: a stroke going up, then a stroke going down.",
+    "options": [
+     "That needs the other change, from negative to positive.",
+     "Right: up before, down after.",
+     "A change of sign of $f'$ is a turn, not a root of $f$.",
+     "At $c$ the slope is 0 or missing."
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-derivative-test-11",
+   "unit": "graph-behavior",
+   "topic": "first-derivative-test",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "On which interval is $f(x) = x^2 - 8\\ln x$ decreasing? The domain is $x \\gt 0$.",
+   "options": [
+    "$(-2, 2)$",
+    "$(2, \\infty)$",
+    "$(0, 4)$",
+    "$(0, 2)$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Write the derivative as one fraction, then read the signs of top and bottom.",
+    "options": [
+     "The function does not exist for negative $x$ or at 0.",
+     "Try 4: $f'(4) = 8 - 2 = 6$, which is positive.",
+     "Solve $2x = \\frac{8}{x}$. That gives $x^2 = 4$.",
+     "Right: $f'(x) = 2x - \\frac{8}{x} = \\frac{2(x^2 - 4)}{x}$ is negative there."
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-derivative-test-12",
+   "unit": "graph-behavior",
+   "topic": "first-derivative-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the local maximum <b>value</b> of $f(x) = 2x^3 + 3x^2 - 36x + 5$.",
+   "why": {
+    "correct": "$f'(x) = 6(x + 3)(x - 2)$ changes from positive to negative at −3. The value is $f(-3) = -54 + 27 + 108 + 5 = 86$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "2x^3+3x^2-36x+5",
+      -3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -3,
+      "why": "That is where it happens. The value is $f(-3)$."
+     },
+     {
+      "value": -39,
+      "why": "That is $f(2)$, the local minimum value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-derivative-test-13",
+   "unit": "graph-behavior",
+   "topic": "first-derivative-test",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which $x$ does $f(x) = xe^{4x}$ have its local minimum?",
+   "why": {
+    "correct": "$f'(x) = e^{4x} + 4xe^{4x} = e^{4x}(1 + 4x)$. The sign is that of $1 + 4x$, so it changes from negative to positive at $-\\frac{1}{4}$."
+   },
+   "expr": {
+    "answer": "-1/4",
+    "lhs": "x =",
+    "mistakes": [
+     {
+      "expr": "-1",
+      "why": "The derivative of $e^{4x}$ is $4e^{4x}$, so the bracket is $1 + 4x$."
+     },
+     {
+      "expr": "0",
+      "why": "$f'(0) = 1$, so 0 is not a critical number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-derivative-test-14",
+   "unit": "graph-behavior",
+   "topic": "first-derivative-test",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The derivative of $f$ is $f'(x) = (x + 5)(x - 1)^2(x - 4)^3$. Where does $f$ have a local extreme value? Select all that apply.",
+   "options": [
+    "−5",
+    "1",
+    "4",
+    "0"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A factor with an odd power changes sign at its root. A factor with an even power does not.",
+    "options": [
+     "Right: $x + 5$ changes its sign, and the other factors do not. The slope goes from positive to negative.",
+     "The factor is squared, so it is positive on both sides. No change of sign.",
+     "Right: an odd power changes its sign. The slope goes from negative to positive.",
+     "$f'(0)$ is not 0, so 0 is not a critical number."
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-derivative-test-15",
+   "unit": "graph-behavior",
+   "topic": "first-derivative-test",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$f(x) = \\frac{x^2 + 3}{x - 1}$ has a local maximum value of −2 at −1 and a local minimum value of 6 at 3. How can the maximum be lower than the minimum?",
+   "options": [
+    "There is a sign mistake in the work",
+    "The function has the two names the wrong way round",
+    "The graph has two pieces, with a vertical asymptote at 1",
+    "Local extreme values are inputs, not outputs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A local extreme value is compared with its neighbors, not with the rest of the graph.",
+    "options": [
+     "Both values are right. Check with $f(-2) = -\\frac{7}{3}$ and $f(2) = 7$.",
+     "The test names them by the change of sign, and it gives this result.",
+     "Right: local means close by. The two points are on different pieces.",
+     "−2 and 6 are outputs."
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-derivative-test-16",
+   "unit": "graph-behavior",
+   "topic": "first-derivative-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$f(x) = x^3 + kx^2 + 9x$ has a critical number at 1. At which $x$ does it have its local minimum?",
+   "why": {
+    "correct": "$f'(x) = 3x^2 + 2kx + 9$. From $f'(1) = 12 + 2k = 0$ you get $k = -6$. Then $f'(x) = 3(x - 1)(x - 3)$, which changes from negative to positive at 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      9,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "At 1 the slope changes from positive to negative. That is the local maximum."
+     },
+     {
+      "value": -6,
+      "why": "That is $k$. Put it into the derivative and find the other root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-derivative-test-17",
+   "unit": "graph-behavior",
+   "topic": "first-derivative-test",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Explain why $f'(x) \\gt 0$ on an interval makes $f$ increasing there.",
+   "why": {
+    "correct": "This is the step from slopes, which are about points, to directions, which are about whole intervals."
+   },
+   "specific": {
+    "frame": "Take u < v in the interval. By the ___, f(v) − f(u) = f ′(c) · (v − u) for some c ___. Both factors are ___, so f(v) is ___ f(u).",
+    "slots": {
+     "a": {
+      "label": "Theorem",
+      "options": [
+       "mean value theorem",
+       "extreme value theorem"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That one gives a largest output. Here you need a link between change and slope."
+      }
+     },
+     "b": {
+      "label": "Where c is",
+      "options": [
+       "between u and v",
+       "at the left end u"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The theorem promises some place inside, and it does not say which."
+      }
+     },
+     "c": {
+      "label": "Sign",
+      "options": [
+       "positive",
+       "0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The slope is positive everywhere here, and v is larger than u."
+      }
+     },
+     "d": {
+      "label": "Result",
+      "options": [
+       "larger than",
+       "equal to"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A positive change makes the output larger."
+      }
+     }
+    },
+    "model": "Take u < v in the interval. By the mean value theorem, f(v) − f(u) = f ′(c) · (v − u) for some c between u and v. Both factors are positive, so f(v) is larger than f(u)."
+   }
+  }
+ ]
+}

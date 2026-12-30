@@ -1,0 +1,61 @@
+<p>You can tell from the derivative where a graph goes up, where it goes down and where it turns. You do not need the picture. In fact you can draw the picture from the signs.</p>
+
+<h2>Sign of the slope, direction of the graph</h2>
+<p>$f$ is <b>increasing on an interval</b> if larger inputs give larger outputs there: $u \lt v$ leads to $f(u) \lt f(v)$. It is decreasing if larger inputs give smaller outputs.</p>
+<p>The <b>increasing and decreasing test</b> connects this with the derivative:</p>
+<table class="compare">
+<thead><tr><th>On an interval</th><th>The function is</th></tr></thead>
+<tbody>
+<tr><th>$f'(x) \gt 0$</th><td>increasing</td></tr>
+<tr><th>$f'(x) \lt 0$</th><td>decreasing</td></tr>
+<tr><th>$f'(x) = 0$ for each $x$</th><td>constant</td></tr>
+</tbody>
+</table>
+<p>The reason is the mean value theorem. For $u \lt v$ it gives $f(v) - f(u) = f'(c)(v - u)$. The second factor is positive, so the change in $f$ has the sign of $f'(c)$.</p>
+<p>A single point with slope 0 does not stop a rise. $x^3$ is increasing on the whole number line although its slope at 0 is 0.</p>
+
+<h2>The sign chart</h2>
+<p>A derivative can change its sign at two kinds of place: where it is 0 or does not exist, and at gaps in the domain. Between two such places the sign stays the same, so one test is enough for a whole piece. This is the plan:</p>
+<ol>
+<li>Find $f'$ and factor it.</li>
+<li>Mark the critical numbers on a number line. Mark numbers outside the domain too, with an open dot.</li>
+<li>Pick an easy number in each piece and find the sign of $f'$ there. You need the sign, not the value.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: three critical numbers.</b> Where does $f(x) = 3x^5 - 20x^3$ rise and fall?</p>
+<p><b>1. Derivative:</b> $f'(x) = 15x^4 - 60x^2 = 15x^2(x - 2)(x + 2)$. The critical numbers are −2, 0 and 2.</p>
+<p><b>2. Signs:</b> $15x^2$ is positive on every piece. So look at $(x - 2)(x + 2)$. At −3 it is positive, at −1 negative, at 1 negative, at 3 positive.</p>
+<p><b>3. Answer:</b> $f$ increases on $(-\infty, -2)$ and on $(2, \infty)$. It decreases on $(-2, 2)$. The level spot at 0 does not matter.</p>
+</div>
+<figure id="fig-signs" data-fig="first-derivative-test-signs"><figcaption>The sign chart under the graph. Two critical numbers are turns, and the middle one is not.</figcaption></figure>
+<p>Books differ on the ends. Some write $[-2, 2]$ and some $(-2, 2)$. Both are fine for a continuous function, so follow the habit of your class.</p>
+
+<h2>The first derivative test</h2>
+<p>A sign chart also sorts the critical numbers. Let $c$ be a critical number and let $f$ be continuous at $c$.</p>
+<ul>
+<li>$f'$ changes from positive to negative at $c$: local maximum.</li>
+<li>$f'$ changes from negative to positive at $c$: local minimum.</li>
+<li>$f'$ has the same sign on both sides: neither.</li>
+</ul>
+<p>This is the <b>first derivative test</b>. It works for corners and cusps as well, because it does not use the slope at $c$ itself.</p>
+<p>When there is just one turn on the whole interval, the test gives more. If $f$ increases up to $c$ and decreases after it, then $f(c)$ is the absolute maximum, even on an interval without ends. You will use this often in optimization problems.</p>
+<div class="worked">
+<p><b>Worked problem: a gap in the domain.</b> Find the local extreme values of $f(x) = \frac{x^2 + 3}{x - 1}$.</p>
+<p><b>1. Derivative:</b> $f'(x) = \frac{2x(x - 1) - (x^2 + 3)}{(x - 1)^2} = \frac{x^2 - 2x - 3}{(x - 1)^2} = \frac{(x - 3)(x + 1)}{(x - 1)^2}$.</p>
+<p><b>2. Cuts:</b> critical numbers −1 and 3. The number 1 is not in the domain, but it cuts the line.</p>
+<p><b>3. Signs:</b> the bottom is a square, so the top decides. The four pieces have the signs +, −, −, +.</p>
+<p><b>4. Turns:</b> at −1 the sign goes from + to −, so $f(-1) = -2$ is a local maximum. At 3 it goes from − to +, so $f(3) = 6$ is a local minimum.</p>
+</div>
+<p>The local maximum is lower than the local minimum. That is not a mistake. The graph has a vertical asymptote at 1, and the two points lie on different branches.</p>
+
+<h2>Reading a graph of the derivative</h2>
+<p>Often you are given the graph of $f'$ and asked about $f$. Say to yourself: the height of this curve is the slope of $f$. Above the axis $f$ rises, below the axis $f$ falls. Where the curve crosses the axis $f$ turns, and where it only touches the axis $f$ goes on in the same direction. A peak of $f'$ is not a peak of $f$. It is the place where $f$ rises fastest.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Testing $f$ instead of $f'$.</b> The chart is about the sign of the derivative.</li>
+<li><b>Leaving out a gap in the domain.</b> The sign can change there although nothing is critical.</li>
+<li><b>Joining two intervals into one.</b> "Increasing on $(-\infty, -2)$ and on $(2, \infty)$" is right. The function does not increase from one to the other.</li>
+<li><b>Calling each critical number a turn.</b> Look for the change of sign.</li>
+<li><b>Multiplying out.</b> Signs are easy to read from factors and hard to read from a sum.</li>
+</ul>
