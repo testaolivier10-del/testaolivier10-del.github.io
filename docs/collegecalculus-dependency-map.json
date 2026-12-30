@@ -371,8 +371,9 @@
    "chapter": "limits",
    "kind": "concept",
    "practices": [
-    1,
-    2
+    2,
+    4,
+    6
    ],
    "searchPhrase": "the tangent and velocity problems explained"
   },
@@ -560,7 +561,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4,
+    6
    ],
    "searchPhrase": "rates of change in science and economics explained"
   },
@@ -2360,6 +2363,57 @@
    ]
   },
   {
+   "id": "average-rate-of-change",
+   "term": "average rate of change",
+   "aliases": [
+    "average rates of change"
+   ],
+   "taughtIn": "tangent-velocity-problems",
+   "dependsOn": [
+    "linear-function"
+   ]
+  },
+  {
+   "id": "average-velocity",
+   "term": "average velocity",
+   "aliases": [
+    "average velocities"
+   ],
+   "taughtIn": "tangent-velocity-problems",
+   "dependsOn": [
+    "average-rate-of-change"
+   ]
+  },
+  {
+   "id": "instantaneous-velocity",
+   "term": "instantaneous velocity",
+   "aliases": [
+    "instantaneous velocities"
+   ],
+   "taughtIn": "tangent-velocity-problems",
+   "dependsOn": [
+    "average-velocity"
+   ]
+  },
+  {
+   "id": "secant-line",
+   "term": "secant line",
+   "aliases": [],
+   "taughtIn": "tangent-velocity-problems",
+   "dependsOn": [
+    "average-rate-of-change"
+   ]
+  },
+  {
+   "id": "tangent-line",
+   "term": "tangent line",
+   "aliases": [],
+   "taughtIn": "tangent-velocity-problems",
+   "dependsOn": [
+    "secant-line"
+   ]
+  },
+  {
    "id": "continuous-at-point",
    "term": "continuous at a point",
    "aliases": [
@@ -2620,6 +2674,62 @@
    "taughtIn": "differentiability",
    "dependsOn": [
     "differentiable"
+   ]
+  },
+  {
+   "id": "velocity-as-derivative",
+   "term": "velocity as a derivative",
+   "aliases": [],
+   "taughtIn": "rates-of-change",
+   "dependsOn": [
+    "derivative-function"
+   ]
+  },
+  {
+   "id": "speed-as-size",
+   "term": "speed (size of velocity)",
+   "aliases": [],
+   "taughtIn": "rates-of-change",
+   "dependsOn": [
+    "velocity-as-derivative"
+   ]
+  },
+  {
+   "id": "linear-density",
+   "term": "linear density",
+   "aliases": [],
+   "taughtIn": "rates-of-change",
+   "dependsOn": [
+    "derivative-function"
+   ]
+  },
+  {
+   "id": "rate-of-reaction",
+   "term": "rate of reaction",
+   "aliases": [
+    "reaction rate"
+   ],
+   "taughtIn": "rates-of-change",
+   "dependsOn": [
+    "derivative-function"
+   ]
+  },
+  {
+   "id": "marginal-cost",
+   "term": "marginal cost",
+   "aliases": [],
+   "taughtIn": "rates-of-change",
+   "dependsOn": [
+    "derivative-function"
+   ]
+  },
+  {
+   "id": "marginal-revenue",
+   "term": "marginal revenue",
+   "aliases": [],
+   "taughtIn": "rates-of-change",
+   "dependsOn": [
+    "derivative-function"
    ]
   }
  ],
