@@ -1,0 +1,169 @@
+{
+ "id": "frq-differential-equations-four-views",
+ "type": "problem",
+ "points": 10,
+ "title": "Four views of one equation",
+ "units": [
+  "differential-equations"
+ ],
+ "topics": [
+  "slope-fields",
+  "eulers-method",
+  "linear-first-order"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3"
+ ],
+ "stimulus": "<p>Let $y = f(x)$ be the solution of $y' = x(2 - y)$ with $f(0) = 0$.</p>",
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "At which points of the plane does the slope field have level segments? Which constant function is a solution?",
+   "rubric": [
+    {
+     "point": "On the line $x = 0$ (the $y$-axis) and on the line $y = 2$.",
+     "accept": [
+      "both lines named"
+     ]
+    },
+    {
+     "point": "The constant solution is $y = 2$.",
+     "accept": [
+      "$y = 2$ makes both sides 0 for all $x$"
+     ]
+    }
+   ],
+   "sample": "The product $x(2 - y)$ is 0 on the $y$-axis and on the line $y = 2$. The line $y = 2$ is a level line, so $y = 2$ is a solution. The $y$-axis is not the graph of a function."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Estimate $f(1)$ with Euler's method and two steps.",
+   "rubric": [
+    {
+     "point": "First step: slope 0, so $f(0.5) \\approx 0$.",
+     "accept": [
+      "a table row with slope 0"
+     ]
+    },
+    {
+     "point": "Second step: slope $0.5 \\cdot 2 = 1$, so $f(1) \\approx 0.5$.",
+     "accept": [
+      "0.5"
+     ]
+    }
+   ],
+   "sample": "At $(0, 0)$ the slope is 0, so $f(0.5) \\approx 0$. At $(0.5, 0)$ the slope is $0.5 \\cdot 2 = 1$, so $f(1) \\approx 0 + 0.5 \\cdot 1 = 0.5$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "euler",
+      "args": [
+       "x*(2-y)",
+       0,
+       0,
+       0.5,
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.004,
+     "mistakes": [
+      {
+       "value": 0,
+       "why": "The slope changes: at $(0.5, 0)$ it is 1."
+      },
+      {
+       "value": 1,
+       "why": "Multiply the slope by the step size 0.5."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Find $f(x)$ with an integrating factor.",
+   "rubric": [
+    {
+     "point": "Standard form $y' + xy = 2x$ and factor $e^{x^2/2}$.",
+     "accept": [
+      "the factor with any constant in front"
+     ]
+    },
+    {
+     "point": "$\\left(e^{x^2/2}y\\right)' = 2xe^{x^2/2}$.",
+     "accept": [
+      "the right side multiplied too"
+     ]
+    },
+    {
+     "point": "$f(x) = 2 - 2e^{-x^2/2}$.",
+     "accept": [
+      "$2\\left(1 - e^{-x^2/2}\\right)$"
+     ]
+    }
+   ],
+   "sample": "$y' + xy = 2x$ has the integrating factor $e^{x^2/2}$. Then $\\left(e^{x^2/2}y\\right)' = 2xe^{x^2/2}$, so $e^{x^2/2}y = 2e^{x^2/2} + C$. With $f(0) = 0$: $C = -2$ and $f(x) = 2 - 2e^{-x^2/2}$."
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "Is the estimate from part b too small or too large? Give the true value $f(1)$ to two decimals.",
+   "rubric": [
+    {
+     "point": "$f(1) = 2 - 2e^{-1/2} \\approx 0.79$, so the estimate is too small.",
+     "accept": [
+      "0.787 and \"too small\""
+     ]
+    }
+   ],
+   "sample": "$f(1) = 2 - 2e^{-1/2} \\approx 0.79$. The estimate 0.5 is too small. That fits, because the solution bends upward between 0 and 1.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "value",
+      "args": [
+       "2-2*e^(-0.5)",
+       0
+      ]
+     },
+     "prob": false,
+     "tol": 0.006,
+     "mistakes": [
+      {
+       "value": 1.26,
+       "why": "The exponent is $-\\frac{1}{2}$, not $-1$."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Differentiate the equation and find the inflection point of the graph of $f$ for $x \\gt 0$.",
+   "rubric": [
+    {
+     "point": "$y'' = (2 - y) - xy' = (2 - y)(1 - x^2)$.",
+     "accept": [
+      "$f''(x) = 2(1 - x^2)e^{-x^2/2}$"
+     ]
+    },
+    {
+     "point": "$y''$ changes sign at $x = 1$, so the inflection point is $(1, f(1)) \\approx (1, 0.79)$.",
+     "accept": [
+      "$x = 1$ with the change of sign named"
+     ]
+    }
+   ],
+   "sample": "By the product rule $y'' = (2 - y) - xy' = (2 - y) - x^2(2 - y) = (2 - y)(1 - x^2)$. Since $f(x) \\lt 2$, the sign is that of $1 - x^2$. It changes from plus to minus at $x = 1$. The inflection point is about $(1, 0.79)$."
+  }
+ ]
+}
