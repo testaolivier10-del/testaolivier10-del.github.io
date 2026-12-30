@@ -2,8 +2,8 @@
  "stimuli": {
   "tangent-velocity-problems-s1": {
    "kind": "quantitative",
-   "title": "A sled on a slope",
-   "text": "A sled starts from rest. After $t$ seconds it has moved $s(t) = 1.5t^2$ meters. A camera gives its position just after $t = 2$.",
+   "title": "A sled on a steeper slope",
+   "text": "Another sled starts from rest. After $t$ seconds it has moved $s(t) = 2t^2$ meters. A camera gives its position just after $t = 3$.",
    "invented": true,
    "table": {
     "caption": "Position of the sled (invented data for practice)",
@@ -13,20 +13,20 @@
     ],
     "rows": [
      [
-      "2",
-      "6"
+      "3",
+      "18"
      ],
      [
-      "2.1",
-      "6.615"
+      "3.1",
+      "19.22"
      ],
      [
-      "2.01",
-      "6.06015"
+      "3.01",
+      "18.1202"
      ],
      [
-      "2.001",
-      "6.0060015"
+      "3.001",
+      "18.012002"
      ]
     ]
    }
@@ -103,10 +103,10 @@
    "practice": "2",
    "level": "apply",
    "diff": 1,
-   "q": "What is the average velocity from $t = 2$ to $t = 2.1$, in m/s?",
+   "q": "What is the average velocity from $t = 3$ to $t = 3.1$, in m/s?",
    "stimulus": "tangent-velocity-problems-s1",
    "why": {
-    "correct": "$\\frac{6.615 - 6}{2.1 - 2} = \\frac{0.615}{0.1} = 6.15$ m/s."
+    "correct": "$\\frac{19.22 - 18}{3.1 - 3} = \\frac{1.22}{0.1} = 12.2$ m/s."
    },
    "numeric": {
     "from": {
@@ -115,15 +115,15 @@
       {
        "fn": "sub",
        "args": [
-        6.615,
-        6
+        19.22,
+        18
        ]
       },
       {
        "fn": "sub",
        "args": [
-        2.1,
-        2
+        3.1,
+        3
        ]
       }
      ]
@@ -137,14 +137,14 @@
       "from": {
        "fn": "div",
        "args": [
-        6.615,
-        2.1
+        19.22,
+        3.1
        ]
       },
       "why": "That is the average from the start, $t = 0$. Use the change in position over the change in time."
      },
      {
-      "value": 0.615,
+      "value": 1.22,
       "why": "That is the distance. Divide it by 0.1 s."
      }
     ]
@@ -158,13 +158,13 @@
    "practice": "2",
    "level": "analyze",
    "diff": 3,
-   "q": "Find the average velocity from $t = 2$ to $t = 2 + h$, simplified, for $h \\ne 0$.",
+   "q": "Find the average velocity from $t = 3$ to $t = 3 + h$, simplified, for $h \\ne 0$.",
    "stimulus": "tangent-velocity-problems-s1",
    "why": {
-    "correct": "$\\frac{1.5(2 + h)^2 - 6}{h} = \\frac{6 + 6h + 1.5h^2 - 6}{h} = 6 + 1.5h$."
+    "correct": "$\\frac{2(3 + h)^2 - 18}{h} = \\frac{18 + 12h + 2h^2 - 18}{h} = 12 + 2h$."
    },
    "expr": {
-    "answer": "6 + 1.5h",
+    "answer": "12 + 2h",
     "vars": [
      "h"
     ],
@@ -178,12 +178,12 @@
     ],
     "mistakes": [
      {
-      "expr": "6h + 1.5h^2",
+      "expr": "12h + 2h^2",
       "why": "That is the distance. Divide by the time $h$."
      },
      {
-      "expr": "1.5h",
-      "why": "You wrote $(2+h)^2$ as $4 + h^2$. The middle term is $4h$."
+      "expr": "2h",
+      "why": "You wrote $(3+h)^2$ as $9 + h^2$. The middle term is $6h$."
      }
     ]
    }
@@ -196,17 +196,17 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "What is the instantaneous velocity at $t = 2$, in m/s?",
+   "q": "What is the instantaneous velocity at $t = 3$, in m/s?",
    "stimulus": "tangent-velocity-problems-s1",
    "why": {
-    "correct": "The averages 6.15, 6.015 and 6.0015 settle on 6. The formula $6 + 1.5h$ says the same: as $h$ shrinks to 0, it comes as close to 6 as you like."
+    "correct": "The averages 12.2, 12.02 and 12.002 settle on 12. The formula $12 + 2h$ says the same: as $h$ shrinks to 0, it comes as close to 12 as you like."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      1.5,
-      4
+      2,
+      6
      ]
     },
     "prob": false,
@@ -215,11 +215,11 @@
     "tol": 0.0008,
     "mistakes": [
      {
-      "value": 3,
-      "why": "That is $\\frac{s(2)}{2}$, the average over the first 2 seconds."
+      "value": 6,
+      "why": "That is $\\frac{s(3)}{3}$, the average over the first 3 seconds."
      },
      {
-      "value": 6.15,
+      "value": 12.2,
       "why": "That is still an average, over a tenth of a second."
      }
     ]
@@ -233,7 +233,7 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Why not just put $h = 0$ into $\\frac{s(2 + h) - s(2)}{h}$ ?",
+   "q": "Why not just put $h = 0$ into $\\frac{s(3 + h) - s(3)}{h}$ ?",
    "stimulus": "tangent-velocity-problems-s1",
    "options": [
     "The answer would come out negative",
@@ -341,7 +341,7 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "As $x$ slides to 2, the secant slope $-\\frac{2}{x}$ settles on −1. Write the equation of the tangent line at $P$.",
+   "q": "As $x$ slides to 2, the secant slopes settle on −1. Write the equation of the tangent line at $P$.",
    "stimulus": "tangent-velocity-problems-s2",
    "why": {
     "correct": "The tangent line passes through $(2, 2)$ with slope −1: $y = 2 - (x - 2) = 4 - x$."
@@ -594,10 +594,10 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "Which statement about a tangent line is right? Select all that apply.",
+   "q": "Which statements about a tangent line are right? Select all that apply.",
    "options": [
     "It meets the curve at just one point",
-    "It may not cross the curve where it touches it",
+    "It is not allowed to cross the curve where it touches it",
     "Its slope is what the secant slopes settle on",
     "You need two points of the curve to draw it"
    ],
