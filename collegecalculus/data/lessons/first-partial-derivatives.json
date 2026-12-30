@@ -1,0 +1,72 @@
+{
+ "topic": "first-partial-derivatives",
+ "hook": "How cold does it feel outside? That depends on the temperature and on the wind. How high is your rent? That depends on the size and on the place. Most quantities depend on more than one thing. The first idea for such cases is simple: change one thing at a time.",
+ "prereq": [
+  {
+   "q": "What is the derivative of $7x^3$ by $x$?",
+   "options": [
+    "$21x^2$",
+    "$7x^2$",
+    "$21x^3$"
+   ],
+   "correct": 0,
+   "why": "The constant factor stays.",
+   "review": "power-sum-rules"
+  },
+  {
+   "q": "Which plane goes through $(1, 1, 3)$ and has the normal vector $\\left\\langle 2, 1, 1 \\right\\rangle $?",
+   "options": [
+    "$2x + y + z = 6$",
+    "$2x + y + z = 3$",
+    "$x + y + 3z = 6$"
+   ],
+   "correct": 0,
+   "why": "$2 + 1 + 3 = 6$.",
+   "review": "lines-planes"
+  }
+ ],
+ "figure": {
+  "figure": "first-partial-derivatives-slopes",
+  "caption": "Through one point of the surface run two curves. Each has its own slope."
+ },
+ "chain": [
+  {
+   "cause": "Let z depend on x and y",
+   "effect": "the graph is a surface"
+  },
+  {
+   "cause": "Hold y fixed",
+   "effect": "you cut the surface and get a curve"
+  },
+  {
+   "cause": "Differentiate by x",
+   "effect": "you get its slope, the partial derivative"
+  },
+  {
+   "cause": "Do the same with x fixed",
+   "effect": "two slopes, and together they give the tangent plane"
+  }
+ ],
+ "ideas": [
+  "$\\frac{\\partial f}{\\partial x} = f_x$: treat $y$ as a constant. $\\frac{\\partial f}{\\partial y} = f_y$: treat $x$ as a constant.",
+  "Say what is fixed: \"$\\frac{\\partial T}{\\partial h}$ is the change per hour at a fixed depth.\"",
+  "Level curves $f(x, y) = c$ show the surface as a map. Close together means steep.",
+  "Tangent plane at $(a, b)$: $z = f(a, b) + f_x(a, b)(x - a) + f_y(a, b)(y - b)$.",
+  "Mixed derivatives agree, $f_{xy} = f_{yx}$, if they are continuous."
+ ],
+ "misconception": {
+  "wrong": "For $f = x^2y^3$, $f_x = 2x \\cdot 3y^2$.",
+  "right": "Only $x$ changes. $y^3$ is a constant factor, like the 7 in $7x^2$. So $f_x = 2xy^3$."
+ },
+ "check": [
+  "ccl-first-partial-derivatives-17",
+  "ccl-first-partial-derivatives-5",
+  "ccl-first-partial-derivatives-6",
+  "ccl-first-partial-derivatives-7",
+  "ccl-first-partial-derivatives-1",
+  "ccl-first-partial-derivatives-9",
+  "ccl-first-partial-derivatives-10",
+  "ccl-first-partial-derivatives-14"
+ ],
+ "summary": "A function of two variables has a surface as its graph and level curves as its map. A partial derivative is an ordinary derivative in one variable, with the other held constant. It is the slope of a cut through the surface. The two slopes at a point determine the tangent plane, which gives good estimates nearby."
+}

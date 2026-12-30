@@ -1,0 +1,614 @@
+{
+ "stimuli": {
+  "first-partial-derivatives-s1": {
+   "kind": "quantitative",
+   "title": "Warm ground",
+   "text": "On a spring day the temperature $T$ of the soil depends on the depth $d$ and on the hour $h$.",
+   "invented": true,
+   "table": {
+    "caption": "Warm ground (invented data for practice)",
+    "cols": [
+     "Depth $d$ (cm)",
+     "$h = 10$",
+     "$h = 12$",
+     "$h = 14$"
+    ],
+    "rows": [
+     [
+      "0",
+      "18 °C",
+      "24 °C",
+      "28 °C"
+     ],
+     [
+      "10",
+      "15 °C",
+      "17 °C",
+      "20 °C"
+     ],
+     [
+      "20",
+      "14 °C",
+      "14.5 °C",
+      "15.5 °C"
+     ]
+    ]
+   }
+  },
+  "first-partial-derivatives-s2": {
+   "kind": "visual",
+   "title": "A small hill",
+   "text": "A hill has the height $f(x, y) = 4 - x^2 - \\frac{1}{2}y^2$. The picture shows the point above $(1, 1)$.",
+   "source": "Computed for practice",
+   "figure": "first-partial-derivatives-slopes"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-first-partial-derivatives-1",
+   "unit": "three-dimensions",
+   "topic": "first-partial-derivatives",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate $\\frac{\\partial T}{\\partial h}$ at a depth of 10 cm at 12 o\\'clock, from the values at 10 and 14 o\\'clock. Give °C per hour.",
+   "stimulus": "first-partial-derivatives-s1",
+   "why": {
+    "correct": "Stay in the row for 10 cm: $\\frac{20 - 15}{14 - 10} = \\frac{5}{4} = 1.25$ °C per hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "Divide the change by the 4 hours."
+     },
+     {
+      "value": 0.375,
+      "why": "That is the row for 20 cm. Stay at 10 cm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-partial-derivatives-2",
+   "unit": "three-dimensions",
+   "topic": "first-partial-derivatives",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate $\\frac{\\partial T}{\\partial d}$ at a depth of 10 cm at 12 o'clock, from the values at 0 and 20 cm. Give °C per cm.",
+   "stimulus": "first-partial-derivatives-s1",
+   "why": {
+    "correct": "Stay in the column for 12 hours: $\\frac{14.5 - 24}{20 - 0} = -0.475$ °C per cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -9.5,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": -9.5,
+      "why": "Divide the change by the 20 cm."
+     },
+     {
+      "value": 0.475,
+      "why": "It gets colder with depth, so the sign is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-partial-derivatives-3",
+   "unit": "three-dimensions",
+   "topic": "first-partial-derivatives",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the negative sign of $\\frac{\\partial T}{\\partial d}$ mean?",
+   "stimulus": "first-partial-derivatives-s1",
+   "options": [
+    "The soil cools down as time goes on",
+    "The temperature is below zero",
+    "It is colder at noon than in the morning",
+    "At this hour, it gets colder as you go deeper"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Name what changes and what is held fixed.",
+    "options": [
+     "That would be $\\frac{\\partial T}{\\partial h}$, and it is positive here.",
+     "The value is 17 °C. The sign belongs to the change.",
+     "The table shows the opposite. And this compares hours, not depths.",
+     "Right: the time is held fixed, only the depth changes."
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-partial-derivatives-4",
+   "unit": "three-dimensions",
+   "topic": "first-partial-derivatives",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where does the temperature change fastest with time?",
+   "stimulus": "first-partial-derivatives-s1",
+   "options": [
+    "At a depth of 10 cm",
+    "At the surface",
+    "At a depth of 20 cm",
+    "It is the same at each depth"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare $T(d, 14) - T(d, 10)$ for the three depths.",
+    "options": [
+     "The rise there is 5 °C in four hours.",
+     "Right: from 10 to 14 o\\'clock it rises by 10 °C there, but only by 5 °C at 10 cm and by 1.5 °C at 20 cm.",
+     "There the soil hardly notices the time of day.",
+     "Compare the three rows."
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-partial-derivatives-5",
+   "unit": "three-dimensions",
+   "topic": "first-partial-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $f_x(1, 1)$.",
+   "stimulus": "first-partial-derivatives-s2",
+   "why": {
+    "correct": "Hold $y$ fixed: $f_x = -2x$, so $f_x(1, 1) = -2$. This is the slope of the orange curve."
+   },
+   "expr": {
+    "answer": "-2",
+    "lhs": "f_x(1, 1) =",
+    "mistakes": [
+     {
+      "expr": "-1",
+      "why": "That is $f_y(1, 1)$."
+     },
+     {
+      "expr": "2.5",
+      "why": "That is the height $f(1, 1)$, not a slope."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-partial-derivatives-6",
+   "unit": "three-dimensions",
+   "topic": "first-partial-derivatives",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You stand at $(1, 1)$ and want to stay at the same height. Which curve on the map do you follow?",
+   "stimulus": "first-partial-derivatives-s2",
+   "options": [
+    "$x^2 + \\frac{1}{2}y^2 = \\frac{5}{2}$",
+    "$x^2 + \\frac{1}{2}y^2 = \\frac{3}{2}$",
+    "$y = 1$",
+    "$x^2 + y^2 = 2$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Along a level curve $f$ has the same value.",
+    "options": [
+     "Subtract the height from 4: $4 - 2.5 = 1.5$.",
+     "Right: the height is $f(1, 1) = 2.5$, and $4 - x^2 - \\frac{1}{2}y^2 = 2.5$ gives this ellipse.",
+     "Along this line the height changes with the slope $-2$.",
+     "This circle goes through $(1, 1)$, but at $(\\sqrt{2}, 0)$ the height is 2."
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-partial-derivatives-7",
+   "unit": "three-dimensions",
+   "topic": "first-partial-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find the tangent plane at $(1, 1)$. Type $z$ in terms of $x$ and $y$.",
+   "stimulus": "first-partial-derivatives-s2",
+   "why": {
+    "correct": "$z = 2.5 - 2(x - 1) - (y - 1) = 5.5 - 2x - y$."
+   },
+   "expr": {
+    "answer": "5.5-2x-y",
+    "lhs": "z =",
+    "vars": [
+     "x",
+     "y"
+    ],
+    "domain": [
+     0,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "2.5-2x-y",
+      "why": "Use $x - 1$ and $y - 1$. The plane has to go through $(1, 1, 2.5)$."
+     },
+     {
+      "expr": "5.5-x-2y",
+      "why": "You swapped the two slopes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-partial-derivatives-8",
+   "unit": "three-dimensions",
+   "topic": "first-partial-derivatives",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use the tangent plane to estimate the height at $(1.1, 0.9)$.",
+   "stimulus": "first-partial-derivatives-s2",
+   "why": {
+    "correct": "$2.5 - 2 \\cdot 0.1 - 1 \\cdot (-0.1) = 2.5 - 0.2 + 0.1 = 2.4$. The true height is 2.385."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        2.5,
+        0.2
+       ]
+      },
+      0.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "rel": 0,
+    "mistakes": [
+     {
+      "value": 2.2,
+      "why": "$y$ goes down by 0.1, so the second part is $+0.1$."
+     },
+     {
+      "value": 2.385,
+      "why": "That is the exact height. The question asks for the estimate with the plane."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-partial-derivatives-9",
+   "unit": "three-dimensions",
+   "topic": "first-partial-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Let $f(x, y) = x^3y^2 + 5y$. Find $f_x$.",
+   "why": {
+    "correct": "Treat $y$ as a number: $y^2$ is a constant factor, and $5y$ is a constant."
+   },
+   "expr": {
+    "answer": "3x^2*y^2",
+    "lhs": "f_x =",
+    "vars": [
+     "x",
+     "y"
+    ],
+    "domain": [
+     0.5,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "3x^2*y^2+5",
+      "why": "$5y$ has no $x$, so its derivative is 0."
+     },
+     {
+      "expr": "6x^2*y",
+      "why": "You differentiated both factors. Only $x$ changes here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-partial-derivatives-10",
+   "unit": "three-dimensions",
+   "topic": "first-partial-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $f(x, y) = e^{xy}$. Find $f_y$.",
+   "why": {
+    "correct": "The inner function is $xy$, and its derivative with respect to $y$ is $x$. By the chain rule $f_y = xe^{xy}$."
+   },
+   "expr": {
+    "answer": "x*e^(x*y)",
+    "lhs": "f_y =",
+    "vars": [
+     "x",
+     "y"
+    ],
+    "domain": [
+     0.3,
+     1.8
+    ],
+    "mistakes": [
+     {
+      "expr": "y*e^(x*y)",
+      "why": "That is $f_x$. Here $y$ is the variable that changes."
+     },
+     {
+      "expr": "e^(x*y)",
+      "why": "The chain rule gives a factor $x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-partial-derivatives-11",
+   "unit": "three-dimensions",
+   "topic": "first-partial-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Let $f(x, y) = \\frac{x}{x + y}$ for $x, y \\gt 0$. Find $f_x$.",
+   "why": {
+    "correct": "Quotient rule with $y$ fixed: $\\frac{1 \\cdot (x + y) - x \\cdot 1}{(x + y)^2} = \\frac{y}{(x + y)^2}$."
+   },
+   "expr": {
+    "answer": "y/(x+y)^2",
+    "lhs": "f_x =",
+    "vars": [
+     "x",
+     "y"
+    ],
+    "domain": [
+     0.5,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "-x/(x+y)^2",
+      "why": "That is $f_y$. Here $x$ is the variable that changes."
+     },
+     {
+      "expr": "1",
+      "why": "The bottom also contains $x$. Use the quotient rule."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-partial-derivatives-12",
+   "unit": "three-dimensions",
+   "topic": "first-partial-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $f(x, y) = x^2y^3 - 4x$. Find the mixed second partial derivative $f_{xy}$.",
+   "why": {
+    "correct": "$f_x = 2xy^3 - 4$, and its derivative with respect to $y$ is $6xy^2$. The other order gives the same: $f_y = 3x^2y^2$, then $6xy^2$."
+   },
+   "expr": {
+    "answer": "6x*y^2",
+    "lhs": "f_{xy} =",
+    "vars": [
+     "x",
+     "y"
+    ],
+    "domain": [
+     0.5,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "2y^3",
+      "why": "That is $f_{xx}$. The second step is by $y$."
+     },
+     {
+      "expr": "6x*y^2-4",
+      "why": "The $-4$ is a constant and disappears in the second step."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-partial-derivatives-13",
+   "unit": "three-dimensions",
+   "topic": "first-partial-derivatives",
+   "type": "expr",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cylinder has the volume $V = \\pi r^2h$. Find $\\frac{\\partial V}{\\partial h}$.",
+   "why": {
+    "correct": "With $r$ fixed, $\\pi r^2$ is a constant factor. The result is the area of the base: if $h$ grows a little, a thin disk is added on top."
+   },
+   "expr": {
+    "answer": "pi*r^2",
+    "vars": [
+     "r",
+     "h"
+    ],
+    "domain": [
+     0.5,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "2pi*r*h",
+      "why": "That is $\\frac{\\partial V}{\\partial r}$, the area of the side wall."
+     },
+     {
+      "expr": "2pi*r",
+      "why": "Only $h$ changes. Do not differentiate $r^2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-partial-derivatives-14",
+   "unit": "three-dimensions",
+   "topic": "first-partial-derivatives",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On a hiking map, lines of equal height are drawn for each 20 m. In one place they lie very close together. What does this mean?",
+   "options": [
+    "The ground is flat there",
+    "There is a summit",
+    "The place is higher than its surroundings",
+    "The ground is steep there"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Large partial derivatives mean closely spaced level curves.",
+    "options": [
+     "On flat ground the lines are far apart.",
+     "Around a summit the lines are closed loops. They need not be close together.",
+     "The distance between the lines says how fast the height changes, not how high you are.",
+     "Right: a short way on the map crosses many lines, so the height changes quickly."
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-partial-derivatives-15",
+   "unit": "three-dimensions",
+   "topic": "first-partial-derivatives",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is true for $f(x, y) = x^2 - y^2$ at the point $(0, 0)$? Select all that apply.",
+   "options": [
+    "Both partial derivatives are 0",
+    "$f$ has a local maximum there",
+    "$f$ has a local minimum there",
+    "The tangent plane is level"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "In two variables, \"both slopes are 0\" does not yet mean top or bottom. The point can be a pass.",
+    "options": [
+     "Right: $f_x = 2x$ and $f_y = -2y$.",
+     "Along the $x$-axis $f$ goes up from 0.",
+     "Along the $y$-axis $f$ goes down from 0.",
+     "Right: it is $z = 0$. The surface is a saddle."
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-partial-derivatives-16",
+   "unit": "three-dimensions",
+   "topic": "first-partial-derivatives",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For a function $f(x, y)$ you know that $f_x(2, 3) = 4$. What does this tell you? Select all that apply.",
+   "options": [
+    "$f(2, 3) = 4$",
+    "If $x$ grows a little from 2 and $y$ stays 3, $f$ grows about 4 times as much",
+    "If $x$ and $y$ both grow a little, $f$ grows about 4 times as much",
+    "The level curve through $(2, 3)$ has the slope 4"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A partial derivative looks in one direction only.",
+    "options": [
+     "4 is a rate, not the value of $f$.",
+     "Right: that is the slope in the $x$-direction.",
+     "For this you also need $f_y(2, 3)$.",
+     "Along a level curve $f$ does not change."
+    ]
+   }
+  },
+  {
+   "id": "ccl-first-partial-derivatives-17",
+   "unit": "three-dimensions",
+   "topic": "first-partial-derivatives",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How do you find a partial derivative?",
+   "why": {
+    "correct": "No new rule is needed. You only have to remember which letter moves."
+   },
+   "specific": {
+    "frame": "To find ∂f/∂x, treat y like ___ and differentiate by x with the usual rules. On the surface, this is the slope of the curve that you get by cutting with a plane ___. To find ∂f/∂y, ___.",
+    "slots": {
+     "a": {
+      "label": "y is",
+      "options": [
+       "a constant",
+       "a function of x"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is implicit differentiation. Here x and y do not depend on each other."
+      }
+     },
+     "b": {
+      "label": "Plane",
+      "options": [
+       "y = constant",
+       "x = constant"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "On that cut only y changes."
+      }
+     },
+     "c": {
+      "label": "Other one",
+      "options": [
+       "swap the roles",
+       "take one over ∂f/∂x"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The two slopes have nothing to do with each other in general."
+      }
+     }
+    },
+    "model": "To find ∂f/∂x, treat y like a constant and differentiate by x with the usual rules. On the surface, this is the slope of the curve that you get by cutting with a plane y = constant. To find ∂f/∂y, swap the roles."
+   }
+  }
+ ]
+}
