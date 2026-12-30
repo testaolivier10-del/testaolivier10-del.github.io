@@ -1,0 +1,597 @@
+{
+ "stimuli": {
+  "immigration-citizenship-s1": {
+   "kind": "quantitative",
+   "title": "Who are the immigrants, by law?",
+   "text": "In 2023 about 51.8 million people living in the United States had been born abroad without being citizens at birth.",
+   "source": "Pew Research Center estimates, published August 21, 2025",
+   "table": {
+    "caption": "Immigrants by legal status, 2023",
+    "cols": [
+     "Status",
+     "Share of immigrants"
+    ],
+    "rows": [
+     [
+      "Naturalized citizens",
+      "46%"
+     ],
+     [
+      "Lawful permanent residents",
+      "23%"
+     ],
+     [
+      "Lawful temporary residents",
+      "4%"
+     ],
+     [
+      "Unauthorized immigrants",
+      "27%"
+     ]
+    ]
+   }
+  },
+  "immigration-citizenship-s2": {
+   "kind": "text",
+   "title": "Dinner at the Rivas home",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>Four people sit at the table. Elena came from Honduras nineteen years ago and has no papers. Her husband Óscar has a green card. Their son Mateo, 17, was born in Tucson. Their niece Dani, 24, was brought over the border when she was three. She has permission to work under DACA and renews it every two years.</p><p>Mateo drives his mother to work, because a traffic stop could mean that she is sent away. When the landlord did not repair the heating, Elena asked them all not to complain. ‘We are one family,’ says Mateo, ‘with four kinds of papers.’</p>"
+  },
+  "immigration-citizenship-s3": {
+   "kind": "quantitative",
+   "title": "Paid less than promised",
+   "text": "Researchers asked 900 kitchen workers in three cities if they had been paid less than they were owed in the past year, and if they had complained to an office.",
+   "invented": true,
+   "table": {
+    "caption": "Underpaid and silent (invented data for practice)",
+    "cols": [
+     "Status",
+     "Workers asked",
+     "Were underpaid",
+     "Of these, complained"
+    ],
+    "rows": [
+     [
+      "Citizens",
+      "300",
+      "45",
+      "27"
+     ],
+     [
+      "Permanent residents",
+      "300",
+      "60",
+      "24"
+     ],
+     [
+      "Unauthorized",
+      "300",
+      "120",
+      "6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-immigration-citizenship-1",
+   "unit": "race-ethnicity",
+   "topic": "immigration-citizenship",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is naturalization?",
+   "options": [
+    "The gift of citizenship at birth",
+    "The right to live and work in a country for good, without a time limit",
+    "The return of a migrant to the country of birth",
+    "The legal steps by which a foreign citizen becomes a citizen"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In 2023 almost half of the immigrants in the United States were naturalized citizens.",
+    "options": [
+     "That is birthright citizenship.",
+     "That is permanent residence.",
+     "That is return migration.",
+     "Right: they include years of residence and a test."
+    ]
+   }
+  },
+  {
+   "id": "sgy-immigration-citizenship-2",
+   "unit": "race-ethnicity",
+   "topic": "immigration-citizenship",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of immigrants lived in the country with legal permission in 2023?",
+   "stimulus": "immigration-citizenship-s1",
+   "why": {
+    "correct": "$46 + 23 + 4 = 73\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      46,
+      23,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 27,
+      "why": "That is the share without legal permission."
+     },
+     {
+      "value": 69,
+      "why": "You left out the 4% who are there for a limited time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-immigration-citizenship-3",
+   "unit": "race-ethnicity",
+   "topic": "immigration-citizenship",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many million immigrants were lawful permanent residents?",
+   "stimulus": "immigration-citizenship-s1",
+   "why": {
+    "correct": "$51.8 \\times 0.23 = 11.9$ million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      51.8,
+      0.23
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "tol": 0.15,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 23.8,
+      "why": "That is the number of naturalized citizens."
+     },
+     {
+      "value": 23,
+      "why": "That is the percent. Take it of the 51.8 million."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-immigration-citizenship-4",
+   "unit": "race-ethnicity",
+   "topic": "immigration-citizenship",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The number of unauthorized immigrants cannot be read from a list. Researchers take all people born abroad and subtract those with a known legal status. What follows for the figure of 27%?",
+   "stimulus": "immigration-citizenship-s1",
+   "options": [
+    "It is an estimate with some room for error",
+    "It is a guess without any basis",
+    "It is exact, since it comes from a sum",
+    "It is too high, since people hide"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pew, the government and others get different totals. Give the source and the year.",
+    "options": [
+     "Right: both numbers in the subtraction have limits.",
+     "It rests on surveys and official records.",
+     "A sum is as good as the numbers that go in.",
+     "Hiding would make it too low, and researchers adjust for that."
+    ]
+   }
+  },
+  {
+   "id": "sgy-immigration-citizenship-5",
+   "unit": "race-ethnicity",
+   "topic": "immigration-citizenship",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A post claims, \"Most immigrants are here illegally.\" What do the figures say?",
+   "stimulus": "immigration-citizenship-s1",
+   "options": [
+    "About half were, and the rest were citizens",
+    "The table leaves this open, since it shows shares",
+    "Hardly any were, since most held a green card at the time",
+    "About one in four was unauthorized"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You can check a claim like this and leave open what policy should be.",
+    "options": [
+     "27% is far from half, and there are other legal groups.",
+     "Shares are what the claim is about.",
+     "27% is far more than hardly any, and 23% had permanent residence.",
+     "Right: nearly twice as many were citizens."
+    ]
+   }
+  },
+  {
+   "id": "sgy-immigration-citizenship-6",
+   "unit": "race-ethnicity",
+   "topic": "immigration-citizenship",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do sociologists call such a household?",
+   "stimulus": "immigration-citizenship-s2",
+   "options": [
+    "A transnational family",
+    "A dual-career family",
+    "A mixed-status family",
+    "A panethnic family"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Millions of citizen children in the United States have a parent without legal status.",
+    "options": [
+     "These four live in one country.",
+     "Two jobs are not the point.",
+     "Right: its members stand differently before the law.",
+     "A panethnic label joins several ethnic groups."
+    ]
+   }
+  },
+  {
+   "id": "sgy-immigration-citizenship-7",
+   "unit": "race-ethnicity",
+   "topic": "immigration-citizenship",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mateo is a citizen. How does his mother's status still shape his life?",
+   "stimulus": "immigration-citizenship-s2",
+   "options": [
+    "He may lose his citizenship when he turns 18",
+    "He carries her risk in daily choices",
+    "He is not allowed to go to a public school",
+    "It does not, since the law looks at persons one by one"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Researchers speak of spillover: a legal status affects people who do not hold it.",
+    "options": [
+     "He is a citizen by birth and stays one.",
+     "Right: he drives, stays silent about the heating, and may fear losing her.",
+     "He may go. Children without papers may as well, by a ruling of 1982.",
+     "The law does. A family shares its worries."
+    ]
+   }
+  },
+  {
+   "id": "sgy-immigration-citizenship-8",
+   "unit": "race-ethnicity",
+   "topic": "immigration-citizenship",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The landlord has never threatened the family. Why is Elena silent all the same?",
+   "stimulus": "immigration-citizenship-s2",
+   "options": [
+    "Her status gives him unspoken power",
+    "She does not know that the heating is broken",
+    "She has no right to heating under any law",
+    "She is ashamed of her niece"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Legal status is a layer of stratification. It decides what other rights are worth in practice.",
+    "options": [
+     "Right: the chance of removal works like a quiet form of control.",
+     "She asked the others not to complain about it.",
+     "Housing rules mostly protect tenants whatever their papers. Using them is the problem.",
+     "Nothing in the passage says so."
+    ]
+   }
+  },
+  {
+   "id": "sgy-immigration-citizenship-9",
+   "unit": "race-ethnicity",
+   "topic": "immigration-citizenship",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the underpaid unauthorized workers complained?",
+   "stimulus": "immigration-citizenship-s3",
+   "why": {
+    "correct": "$\\frac{6}{120} = 5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      6,
+      120
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "You divided by all 300. Take those who were underpaid."
+     },
+     {
+      "value": 6,
+      "why": "That is the number of workers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-immigration-citizenship-10",
+   "unit": "race-ethnicity",
+   "topic": "immigration-citizenship",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as likely were unauthorized workers to be underpaid as citizens?",
+   "stimulus": "immigration-citizenship-s3",
+   "why": {
+    "correct": "$\\frac{120}{300} = 40\\%$ and $\\frac{45}{300} = 15\\%$: $\\frac{40}{15} = 2.7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      120,
+      45
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is the gap in percentage points. Divide to compare."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-immigration-citizenship-11",
+   "unit": "race-ethnicity",
+   "topic": "immigration-citizenship",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An office reports, \"Complaints come mostly from citizens, so citizens are the ones being cheated.\" What did it overlook?",
+   "stimulus": "immigration-citizenship-s3",
+   "options": [
+    "Citizens do not work in kitchens as a rule",
+    "Those cheated most often complain least",
+    "Complaints are the best measure of underpayment",
+    "The office has counted some complaints twice"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the dark figure of crime: official counts miss what is not reported.",
+    "options": [
+     "The researchers found 300 of them.",
+     "Right: a count of complaints measures who dares to speak.",
+     "The table shows that they are a poor one.",
+     "Nothing points to that."
+    ]
+   }
+  },
+  {
+   "id": "sgy-immigration-citizenship-12",
+   "unit": "race-ethnicity",
+   "topic": "immigration-citizenship",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "One person wants fewer immigrants admitted, another wants more. Which pair of reasons states each side at its best?",
+   "options": [
+    "To protect wages, public budgets and order; to help the economy, families and people in danger",
+    "To keep away people one dislikes; to break the laws of the country",
+    "To help foreign governments; to weaken the government at home",
+    "To follow the census; to follow the calendar"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Sociology can test claims about wages, crime or budgets. How to weigh the aims is for voters.",
+    "options": [
+     "Right: each names aims that many fair-minded people share.",
+     "This gives the worst motive to each side.",
+     "Neither side argues for this.",
+     "These are not reasons at all."
+    ]
+   }
+  },
+  {
+   "id": "sgy-immigration-citizenship-13",
+   "unit": "race-ethnicity",
+   "topic": "immigration-citizenship",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about law in the United States were correct at the end of 2026? Select all that apply.",
+   "options": [
+    "A child born in the country is a citizen even if the parents have no legal status",
+    "A permanent resident may work without a further permit",
+    "A permanent resident may vote for president",
+    "Marriage to a citizen makes a person a citizen at once"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The first point follows the Fourteenth Amendment of 1868. Children of foreign diplomats are an old exception.",
+    "options": [
+     "Right: the Supreme Court confirmed this on June 30, 2026, in Trump v. Barbara.",
+     "Right: the green card includes it.",
+     "Not right: this takes citizenship.",
+     "Not right: it can open the way to a green card, and later to naturalization."
+    ]
+   }
+  },
+  {
+   "id": "sgy-immigration-citizenship-14",
+   "unit": "race-ethnicity",
+   "topic": "immigration-citizenship",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "From 1790 to 1870 the law let \"free white persons\" become citizens by naturalization. The last racial bars fell in 1952. How does this connect with the topic of racial formation?",
+   "options": [
+    "The law ended the use of racial categories in the courts of the country",
+    "The law was about language and schooling and not about race",
+    "It made race a condition for membership",
+    "The law left the question of race to each family"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Think of Ozawa and Thind in the 1920s.",
+    "options": [
+     "It used them for more than a century and a half.",
+     "The text named race.",
+     "Right: courts had to decide who was white in order to decide who could join.",
+     "Judges decided it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-immigration-citizenship-15",
+   "unit": "race-ethnicity",
+   "topic": "immigration-citizenship",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement.",
+   "why": {
+    "correct": "The persecution must be for race, religion, nationality, political opinion or membership in a particular social group."
+   },
+   "specific": {
+    "frame": "A refugee usually applies from ___ the United States. A person who asks for asylum is already ___. Both must show a well-founded fear of ___.",
+    "slots": {
+     "a": {
+      "label": "Refugee",
+      "options": [
+       "outside",
+       "inside"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That describes the person who asks for asylum."
+      }
+     },
+     "b": {
+      "label": "Asylum",
+      "options": [
+       "in the country or at its border",
+       "a citizen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A citizen needs no asylum."
+      }
+     },
+     "c": {
+      "label": "Reason",
+      "options": [
+       "persecution",
+       "a badly paid job"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Poverty alone does not count under this law."
+      }
+     }
+    },
+    "model": "A refugee applies from outside the United States. A person who asks for asylum is already in the country or at its border. Both must show a well-founded fear of persecution."
+   }
+  },
+  {
+   "id": "sgy-immigration-citizenship-16",
+   "unit": "race-ethnicity",
+   "topic": "immigration-citizenship",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two sisters have the same grades. One is a citizen, the other is not and has no papers. The second learns at 17 that she cannot get federal aid for college. Which idea fits her position best?",
+   "options": [
+    "An ascribed status that closes doors",
+    "An achieved status that she has earned by her own effort at school",
+    "A role conflict between being a sister and being a student in one home",
+    "A case of downward mobility within the working life of one person"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Interviews show that many young people learn what their status means only when they want to drive, work or apply to college.",
+    "options": [
+     "Right: she did not choose where she was born, and the law builds on it.",
+     "Her grades are achieved. Her legal status is not.",
+     "The two roles do not clash here.",
+     "She has not started work, and the block is legal."
+    ]
+   }
+  },
+  {
+   "id": "sgy-immigration-citizenship-17",
+   "unit": "race-ethnicity",
+   "topic": "immigration-citizenship",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How would a conflict theorist most likely explain why a law against hiring unauthorized workers is seldom enforced on big farms?",
+   "options": [
+    "Farm work gives newcomers a chance to learn the language and customs of the land",
+    "Inspectors and farmers work out what the law means when they meet at the gate",
+    "People weigh the gain from farm work against the risk of being found and choose",
+    "Owners gain from workers who are afraid to complain"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The claim can be tested: compare inspections, fines and lobbying across trades.",
+    "options": [
+     "This looks for a useful function for the whole.",
+     "This is an interactionist view.",
+     "This is rational choice.",
+     "Right: those who profit have influence on what is enforced."
+    ]
+   }
+  }
+ ]
+}
