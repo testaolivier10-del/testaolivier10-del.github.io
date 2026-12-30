@@ -1,0 +1,71 @@
+{
+ "topic": "extreme-values",
+ "hook": "A flight computer shows that your plane reached 11,300 meters today. At that moment, was the plane level? Yes, unless the highest moment was the very start or end of the recording. That small \"unless\" is most of this lesson.",
+ "prereq": [
+  {
+   "q": "What is true of a function that is continuous on $[2, 9]$?",
+   "options": [
+    "Its graph has no breaks there, ends included",
+    "Its graph has a slope at each point",
+    "It rises from 2 to 9"
+   ],
+   "correct": 0,
+   "why": "Continuity is about breaks. Corners are allowed, and so are ups and downs.",
+   "review": "types-discontinuity"
+  },
+  {
+   "q": "Which function has no derivative at 0?",
+   "options": [
+    "$|x|$",
+    "$x^2$",
+    "$\\cos x$"
+   ],
+   "correct": 0,
+   "why": "The slopes from the left and from the right are −1 and 1.",
+   "review": "differentiability"
+  }
+ ],
+ "figure": {
+  "figure": "extreme-values-map",
+  "caption": "Which dots have a horizontal tangent line, and which one has none? The highest dot is at an end, where no slope is needed."
+ },
+ "chain": [
+  {
+   "cause": "$f$ is continuous on a closed interval",
+   "effect": "an absolute maximum and an absolute minimum exist"
+  },
+  {
+   "cause": "An extreme value lies inside the interval",
+   "effect": "it is also a local one"
+  },
+  {
+   "cause": "A local extreme value has a slope there",
+   "effect": "the slope is 0"
+  },
+  {
+   "cause": "So each extreme value is at a critical number or an end",
+   "effect": "a short list of outputs settles it"
+  }
+ ],
+ "ideas": [
+  "Critical numbers are inputs in the domain where the derivative is 0 or does not exist.",
+  "On a closed interval: list the critical numbers inside, add the two ends, compare the outputs.",
+  "The maximum value is an output. The place where it happens is an input. Read which one is asked for.",
+  "A critical number can be a dead end: the graph may be level there and go on in the same direction."
+ ],
+ "misconception": {
+  "wrong": "$f'(c) = 0$, so $f$ has a maximum or a minimum at $c$.",
+  "right": "The theorem goes the other way. $x^3$ has slope 0 at 0 and rises on both sides."
+ },
+ "check": [
+  "ccl-extreme-values-9",
+  "ccl-extreme-values-1",
+  "ccl-extreme-values-2",
+  "ccl-extreme-values-3",
+  "ccl-extreme-values-5",
+  "ccl-extreme-values-6",
+  "ccl-extreme-values-10",
+  "ccl-extreme-values-14"
+ ],
+ "summary": "A continuous function on a closed interval has a largest and a smallest output. Each of them is at a critical number or at an end. So find where the derivative is 0 or missing, throw out numbers outside the interval, and compare the outputs, ends included."
+}

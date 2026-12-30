@@ -1,0 +1,569 @@
+{
+ "stimuli": {
+  "extreme-values-s1": {
+   "kind": "visual",
+   "title": "Read the graph",
+   "text": "The graph shows a continuous function $f$ on the interval $[-1, 7]$. It has a corner at $x = 3$ and a horizontal tangent line at $x = 5$.",
+   "invented": true,
+   "figure": "extreme-values-read-graph"
+  },
+  "extreme-values-s2": {
+   "kind": "quantitative",
+   "title": "A balloon on a rope",
+   "text": "A hot-air balloon is tied to the ground with a long rope for a short ride. The model gives its height as $h(t) = 4t^3 - 42t^2 + 120t$ feet after $t$ minutes, for $0 \\le t \\le 6$.",
+   "invented": true,
+   "table": {
+    "caption": "The model at a few times (invented data for practice)",
+    "cols": [
+     "$t$ (min)",
+     "0",
+     "1",
+     "3",
+     "6"
+    ],
+    "rows": [
+     [
+      "$h(t)$ (ft)",
+      "0",
+      "82",
+      "90",
+      "72"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-extreme-values-1",
+   "unit": "graph-behavior",
+   "topic": "extreme-values",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many critical numbers does $f$ have between −1 and 7?",
+   "stimulus": "extreme-values-s1",
+   "why": {
+    "correct": "There are three: 1, where the slope is 0, 3, where there is no slope, and 5, where the slope is 0 again."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Two of them have slope 0. Add the corner, where the derivative does not exist."
+     },
+     {
+      "value": 5,
+      "why": "The ends −1 and 7 are not counted here. They are checked separately."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-extreme-values-2",
+   "unit": "graph-behavior",
+   "topic": "extreme-values",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which inputs does $f$ have a local maximum or a local minimum? Select all that apply.",
+   "stimulus": "extreme-values-s1",
+   "options": [
+    "1",
+    "3",
+    "5",
+    "4"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "A critical number is a candidate. You still have to compare it with its neighbors.",
+    "options": [
+     "Right: −2 is lower than the outputs on both sides.",
+     "Right: 4 is higher than the outputs on both sides, corner or not.",
+     "The graph is level there for an instant, but it falls before and after.",
+     "The graph is simply falling there."
+    ]
+   }
+  },
+  {
+   "id": "ccl-extreme-values-3",
+   "unit": "graph-behavior",
+   "topic": "extreme-values",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the absolute minimum value of $f$ on $[-1, 7]$?",
+   "stimulus": "extreme-values-s1",
+   "why": {
+    "correct": "The lowest dot is $(1, -2)$. The value is the output, −2. It lies below the right end, which has height −1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is the input. The minimum value is the height there."
+     },
+     {
+      "value": -1,
+      "why": "That is the height at the right end. The dip at 1 goes lower."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-extreme-values-4",
+   "unit": "graph-behavior",
+   "topic": "extreme-values",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Now look at $f$ on $[4, 7]$ and nowhere else. Where is its absolute maximum?",
+   "stimulus": "extreme-values-s1",
+   "options": [
+    "At $x = 5$, the single critical number inside",
+    "At $x = 4$, the left end",
+    "At $x = 3$, where the graph has its corner",
+    "Nowhere, since there is no peak inside"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When the interval changes, the answer may change. The ends are always candidates.",
+    "options": [
+     "The tangent line is level there, but the graph was higher just before.",
+     "Right: the graph falls from 4 to 7, so its highest point is where it starts.",
+     "3 is not in the interval, so it does not count.",
+     "$f$ is continuous and $[4, 7]$ is closed, so a maximum exists."
+    ]
+   }
+  },
+  {
+   "id": "ccl-extreme-values-5",
+   "unit": "graph-behavior",
+   "topic": "extreme-values",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $h'(t)$.",
+   "stimulus": "extreme-values-s2",
+   "why": {
+    "correct": "Differentiate term by term. In factored form it is $12(t - 2)(t - 5)$."
+   },
+   "expr": {
+    "answer": "12t^2 - 84t + 120",
+    "lhs": "h'(t) =",
+    "vars": [
+     "t"
+    ],
+    "mistakes": [
+     {
+      "expr": "12t^2 - 42t + 120",
+      "why": "The derivative of $42t^2$ is $84t$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-extreme-values-6",
+   "unit": "graph-behavior",
+   "topic": "extreme-values",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the greatest height of the ride, in feet?",
+   "stimulus": "extreme-values-s2",
+   "why": {
+    "correct": "$h'(t) = 0$ at 2 and 5. Compare $h(0) = 0$, $h(2) = 104$, $h(5) = 50$ and $h(6) = 72$. The greatest is 104 feet."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "4x^3-42x^2+120x",
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the time in minutes. Put it into $h$ to get the height."
+     },
+     {
+      "value": 90,
+      "why": "The table skips the best moment. Use the derivative to find it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-extreme-values-7",
+   "unit": "graph-behavior",
+   "topic": "extreme-values",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A photographer watches from $t = 2$ to $t = 6$. What is the lowest height in that time, in feet?",
+   "stimulus": "extreme-values-s2",
+   "why": {
+    "correct": "Now the candidates are 2, 5 and 6, with heights 104, 50 and 72. The lowest is 50 feet."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "4x^3-42x^2+120x",
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "At $t = 0$ the height is 0, but that is before the photographer looks."
+     },
+     {
+      "value": 72,
+      "why": "That is the right end. The critical number 5 is inside the interval and lower."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-extreme-values-8",
+   "unit": "graph-behavior",
+   "topic": "extreme-values",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do you know, before any calculation, that a greatest height exists?",
+   "stimulus": "extreme-values-s2",
+   "options": [
+    "Because $h$ has two critical numbers",
+    "Because the balloon starts on the ground",
+    "Because the table has a largest entry, 90",
+    "Because $h$ is continuous on $[0, 6]$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The theorem tells you that the search will succeed. Then comparing the candidates is enough.",
+    "options": [
+     "You learn that from the derivative. Critical numbers alone promise no maximum.",
+     "A function can start at 0 and rise without end.",
+     "Between the times in the table the height may be greater, and it is.",
+     "Right: those are the two conditions of the extreme value theorem, a continuous function and a closed interval."
+    ]
+   }
+  },
+  {
+   "id": "ccl-extreme-values-9",
+   "unit": "graph-behavior",
+   "topic": "extreme-values",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a critical number of $f$?",
+   "options": [
+    "An input where $f(x) = 0$",
+    "Any input where the graph of $f$ has a peak",
+    "An input in the domain with $f'(c) = 0$ or no derivative",
+    "An output where $f'$ changes its sign"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "These inputs are the candidates for local extreme values.",
+    "options": [
+     "That is a root of $f$. A critical number is about the derivative.",
+     "A peak happens at a critical number, but some critical numbers have no peak.",
+     "Right: both kinds count, and $c$ has to be in the domain.",
+     "A critical number is an input, and a change of sign is not required."
+    ]
+   }
+  },
+  {
+   "id": "ccl-extreme-values-10",
+   "unit": "graph-behavior",
+   "topic": "extreme-values",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the critical number of $f(x) = x^2 - 7x + 1$.",
+   "why": {
+    "correct": "$f'(x) = 2x - 7$ is 0 at $x = \\frac{7}{2}$. The derivative exists everywhere, so there are no others."
+   },
+   "expr": {
+    "answer": "7/2",
+    "lhs": "c =",
+    "mistakes": [
+     {
+      "expr": "7",
+      "why": "Solve $2x - 7 = 0$ to the end: divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-extreme-values-11",
+   "unit": "graph-behavior",
+   "topic": "extreme-values",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which numbers are critical numbers of $g(x) = x^{1/3}(x - 8)$? Its derivative is $g'(x) = \\frac{4(x - 2)}{3x^{2/3}}$. Select all that apply.",
+   "options": [
+    "0",
+    "2",
+    "8",
+    "−2",
+    "4"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Set the top equal to 0, then set the bottom equal to 0, and check that each number is in the domain.",
+    "options": [
+     "Right: the derivative does not exist there, and $g(0) = 0$ does.",
+     "Right: the top of the fraction is 0.",
+     "That is a root of $g$. The slope there is 2, not 0.",
+     "$g'(-2)$ is a number other than 0.",
+     "The factor 4 on top is not a root of anything."
+    ]
+   }
+  },
+  {
+   "id": "ccl-extreme-values-12",
+   "unit": "graph-behavior",
+   "topic": "extreme-values",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For $f(x) = \\frac{1}{x^2}$, the derivative does not exist at 0. Is 0 a critical number?",
+   "options": [
+    "No, since $f(0)$ does not exist",
+    "Yes, since $f'(0)$ does not exist",
+    "Yes, since the graph is highest near 0",
+    "No, since $f'(x) = 0$ has a solution elsewhere"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Keep such an input in mind all the same: the graph can change direction there.",
+    "options": [
+     "Right: a critical number has to be in the domain. Here there is a vertical asymptote.",
+     "That would be enough if 0 were in the domain.",
+     "The heights grow without end there, so there is no highest point.",
+     "$f'(x) = -\\frac{2}{x^3}$ is never 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-extreme-values-13",
+   "unit": "graph-behavior",
+   "topic": "extreme-values",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the critical number of $f(x) = xe^{-x/3}$.",
+   "why": {
+    "correct": "The product rule gives $f'(x) = e^{-x/3} - \\frac{x}{3}e^{-x/3} = e^{-x/3}\\left(1 - \\frac{x}{3}\\right)$. The exponential is never 0, so $x = 3$."
+   },
+   "expr": {
+    "answer": "3",
+    "lhs": "c =",
+    "mistakes": [
+     {
+      "expr": "1",
+      "why": "The chain rule gives the factor $-\\frac{1}{3}$, so the bracket is $1 - \\frac{x}{3}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-extreme-values-14",
+   "unit": "graph-behavior",
+   "topic": "extreme-values",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the absolute maximum value of $f(x) = x^4 - 18x^2 + 20$ on $[-1, 4]$.",
+   "why": {
+    "correct": "$f'(x) = 4x(x - 3)(x + 3)$. Inside the interval the critical numbers are 0 and 3. Then $f(-1) = 3$, $f(0) = 20$, $f(3) = -61$ and $f(4) = -12$. The largest is 20."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "x^4-18x^2+20",
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -61,
+      "why": "That is the smallest of the four outputs."
+     },
+     {
+      "value": 0,
+      "why": "That is the input. Give the output $f(0)$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-extreme-values-15",
+   "unit": "graph-behavior",
+   "topic": "extreme-values",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find the absolute maximum value of $f(x) = x + 2\\cos x$ on $\\left[0, \\frac{\\pi}{2}\\right]$. Give the exact value.",
+   "why": {
+    "correct": "$f'(x) = 1 - 2\\sin x = 0$ gives $x = \\frac{\\pi}{6}$. There $f = \\frac{\\pi}{6} + \\sqrt{3} \\approx 2.26$. The ends give $f(0) = 2$ and $f\\left(\\frac{\\pi}{2}\\right) = \\frac{\\pi}{2} \\approx 1.57$."
+   },
+   "expr": {
+    "answer": "pi/6+sqrt(3)",
+    "lhs": "f(c) =",
+    "mistakes": [
+     {
+      "expr": "pi/6",
+      "why": "That is where the maximum happens. Put it into $f$."
+     },
+     {
+      "expr": "2",
+      "why": "That is $f(0)$. The critical number inside gives a little more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-extreme-values-16",
+   "unit": "graph-behavior",
+   "topic": "extreme-values",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "$f$ has a derivative at each real number, and $f$ has a local minimum at 4. What follows?",
+   "options": [
+    "$f(4) = 0$",
+    "$f'(4) = 0$",
+    "$f(4)$ is the smallest output of $f$",
+    "$f'(x) \\gt 0$ for each $x$ near 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read the theorem in one direction: from an extreme value to slope 0.",
+    "options": [
+     "The height can be any number.",
+     "Right: this is Fermat's theorem. If the slope were not 0, the graph would be lower on one side.",
+     "A local minimum is compared with its neighbors, not with far away outputs.",
+     "To the left of a low point the graph does not rise."
+    ]
+   }
+  },
+  {
+   "id": "ccl-extreme-values-17",
+   "unit": "graph-behavior",
+   "topic": "extreme-values",
+   "type": "specific",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student writes: \"$f(x) = (x - 6)^3$ has $f'(6) = 0$, so it has a local extreme value at 6.\" Correct this.",
+   "why": {
+    "correct": "Slope 0 makes 6 a candidate, no more. The graph passes through $(6, 0)$ on its way up."
+   },
+   "specific": {
+    "frame": "The number 6 is ___. On the left of 6 the outputs are ___ and on the right they are ___. So f has ___ at 6.",
+    "slots": {
+     "a": {
+      "label": "What 6 is",
+      "options": [
+       "a critical number",
+       "not a critical number"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The derivative is 0 there, so it is one."
+      }
+     },
+     "b": {
+      "label": "Left side",
+      "options": [
+       "negative",
+       "positive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The cube of a negative number is negative."
+      }
+     },
+     "c": {
+      "label": "Right side",
+      "options": [
+       "positive",
+       "negative"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The cube of a positive number is positive."
+      }
+     },
+     "d": {
+      "label": "Conclusion",
+      "options": [
+       "no local extreme value",
+       "a local minimum"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The outputs on the left are lower than f(6) = 0."
+      }
+     }
+    },
+    "model": "The number 6 is a critical number. On the left of 6 the outputs are negative and on the right they are positive. So f has no local extreme value at 6."
+   }
+  }
+ ]
+}
