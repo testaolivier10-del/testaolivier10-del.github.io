@@ -1,0 +1,611 @@
+{
+ "stimuli": {
+  "grandparenting-s1": {
+   "kind": "quantitative",
+   "title": "How often are you in touch?",
+   "text": "Pew Research Center asked US grandparents aged 65 and over in September 2025 how often they are in touch with their grandchildren, in person, by phone or by text.",
+   "source": "Pew Research Center, 6 facts about grandparents in the U.S., September 2026",
+   "table": {
+    "caption": "Contact with grandchildren",
+    "cols": [
+     "How often",
+     "Share"
+    ],
+    "rows": [
+     [
+      "Daily",
+      "15%"
+     ],
+     [
+      "A few times a week",
+      "27%"
+     ],
+     [
+      "A few times a month",
+      "28%"
+     ],
+     [
+      "Once a month",
+      "10%"
+     ],
+     [
+      "Less often",
+      "20%"
+     ]
+    ]
+   }
+  },
+  "grandparenting-s2": {
+   "kind": "text",
+   "title": "Three grandparents of Amparo",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Grandmother Eunice</b> lives two streets away. She sees Amparo, 9, most Sundays. They bake and play cards, and Amparo goes home before supper. “Bringing her up is her parents' job,” says Eunice. “Mine is the dessert.”</p><p><b>Grandfather Tadeusz</b> lives in another country. He sends a parcel at New Year and a card in June. They have met four times.</p><p><b>Grandmother Rufina</b> has a key to the flat. She picks Amparo up from school each day, checks the homework, and says no to a second hour of screen time.</p>"
+  },
+  "grandparenting-s3": {
+   "kind": "quantitative",
+   "title": "Whose home?",
+   "text": "A state follows children who could not stay with their parents. Some went to live with grandparents or other relatives. Others went to foster parents who had not known them.",
+   "invented": true,
+   "table": {
+    "caption": "Moves after the first placement (invented data for practice)",
+    "cols": [
+     "Placed with",
+     "Children",
+     "Moved to another home within 2 years"
+    ],
+    "rows": [
+     [
+      "Relatives",
+      "250",
+      "55"
+     ],
+     [
+      "Foster parents, not related",
+      "250",
+      "95"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-grandparenting-1",
+   "unit": "late-adulthood-social",
+   "topic": "grandparenting",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent are in touch at least a few times a month?",
+   "stimulus": "grandparenting-s1",
+   "why": {
+    "correct": "$15 + 27 + 28 = 70\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        15,
+        27
+       ]
+      },
+      28
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "This is that row alone. \"At least\" takes in those who are in touch more often."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            15,
+            27
+           ]
+          },
+          28
+         ]
+        },
+        10
+       ]
+      },
+      "why": "This adds those with contact once a month."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-grandparenting-2",
+   "unit": "late-adulthood-social",
+   "topic": "grandparenting",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this survey not tell us?",
+   "stimulus": "grandparenting-s1",
+   "options": [
+    "Whether daily contact is rare",
+    "Whether contact by phone counts",
+    "How the grandchildren feel about it",
+    "How many of the grandparents are in touch less often than once a month with their grandchildren"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In another Pew survey of 2025, 36% of adults with a living grandparent said that they are extremely or very close, and 38% not too or not at all close.",
+    "options": [
+     "It is 15%.",
+     "It does. The question says so.",
+     "Right: only one side was asked.",
+     "This is 20%."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grandparenting-3",
+   "unit": "late-adulthood-social",
+   "topic": "grandparenting",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would you expect to matter most for how often a grandparent sees a child of 4?",
+   "stimulus": "grandparenting-s1",
+   "options": [
+    "The number of toys in the grandparent's home",
+    "Distance, and how the grandparent gets on with the parents",
+    "Whether the grandparent has reached 70 yet",
+    "The personality of the child, since a child of 4 decides with whom the weekend will be spent"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With a teenager the balance shifts. He or she can write or call without the parents.",
+    "options": [
+     "Children like toys, but this is not what brings them there.",
+     "Right: the middle generation opens the door or keeps it shut.",
+     "Age matters less, unless health fails.",
+     "At 4 the parents decide."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grandparenting-4",
+   "unit": "late-adulthood-social",
+   "topic": "grandparenting",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which style of grandparenting is Eunice's?",
+   "stimulus": "grandparenting-s2",
+   "options": [
+    "Companionate",
+    "Remote",
+    "Involved",
+    "Authoritative, as she is warm and at the same time clear about what belongs to whom"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In a US study by Andrew Cherlin and Frank Furstenberg (1986), a little more than half of the grandparents were of this kind.",
+    "options": [
+     "Right: warm and playful, and leaving the upbringing to the parents.",
+     "She sees the child nearly each week.",
+     "She sets no rules and has no daily duties.",
+     "This word is for parenting styles."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grandparenting-5",
+   "unit": "late-adulthood-social",
+   "topic": "grandparenting",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Eunice says that bringing up the child is the parents' job. Which rule is she following?",
+   "stimulus": "grandparenting-s2",
+   "options": [
+    "The rule of the extended family",
+    "Reciprocity",
+    "Dual protection",
+    "The norm of noninterference"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is strong in the US middle class. In many other places a grandmother who does not correct a child would seem uncaring.",
+    "options": [
+     "In many extended families grandparents do take part in it.",
+     "She is not paying anything back.",
+     "This has to do with infections and pregnancy.",
+     "Right: be there, and keep your advice to yourself."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grandparenting-6",
+   "unit": "late-adulthood-social",
+   "topic": "grandparenting",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Rufina is 71 and does this five days a week. When does looking after a grandchild tend to be good for the grandparent?",
+   "stimulus": "grandparenting-s2",
+   "options": [
+    "Whatever the amount is",
+    "When it is a moderate amount and freely chosen",
+    "When it replaces the parents entirely",
+    "When it is unpaid, since money would turn the love between the two into a kind of business"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The healthier ones are also asked more often. So part of the link is selection.",
+    "options": [
+     "Very heavy care goes with more strain.",
+     "Right: such grandparents often do as well as others or better.",
+     "This is the hardest case.",
+     "Payment has not been found to be the point."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grandparenting-7",
+   "unit": "late-adulthood-social",
+   "topic": "grandparenting",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points is the share of children who had to move again lower among those with relatives?",
+   "stimulus": "grandparenting-s3",
+   "why": {
+    "correct": "$\\frac{95}{250} = 38\\%$ and $\\frac{55}{250} = 22\\%$, so $38 - 22 = 16$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        95,
+        250
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        55,
+        250
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        95,
+        55
+       ]
+      },
+      "why": "That is a number of children. Turn both into percents."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-grandparenting-8",
+   "unit": "late-adulthood-social",
+   "topic": "grandparenting",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Can one conclude that living with relatives causes the lower number of moves?",
+   "stimulus": "grandparenting-s3",
+   "options": [
+    "Yes, since the groups are equally large",
+    "Yes, since relatives love the child",
+    "Not from this alone: children with greater needs may more often go to foster parents",
+    "No, and therefore it makes no difference to a child whether he or she stays within the family"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Real studies that take such differences into account still tend to find steadier homes with kin.",
+    "options": [
+     "Equal size does not make groups alike.",
+     "They may. This does not show it.",
+     "Right: nobody drew lots, so the groups may have differed from the start.",
+     "Not proven does not mean no effect."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grandparenting-9",
+   "unit": "late-adulthood-social",
+   "topic": "grandparenting",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do grandparents who take over a child often need? Select all that apply.",
+   "stimulus": "grandparenting-s3",
+   "options": [
+    "Legal rights to sign for school and doctor",
+    "Money and a break from time to time",
+    "A course on how to be stricter",
+    "To cut the child's ties with the parents for good"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "In 2022 about 1.1 million US grandparents aged 60 and over were responsible for most of the basic care of a grandchild who lived with them. In 46% of these homes no parent was present (2023 Profile of Older Americans).",
+    "options": [
+     "Correct: without papers a simple form can become a wall.",
+     "Correct: many live on a pension, and some are ill themselves.",
+     "There is no sign that this is what is lacking.",
+     "Contact that is safe is usually in the child's interest."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grandparenting-10",
+   "unit": "late-adulthood-social",
+   "topic": "grandparenting",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a grandfamily?",
+   "options": [
+    "A home in which grandparents bring up grandchildren without the parents",
+    "A family with more than six children",
+    "A holiday with three generations",
+    "A family in which the grandparents live next door and are asked for advice in each important question"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Common reasons are a parent's illness, death, addiction, prison, military service or work far away.",
+    "options": [
+     "Right: it is also called a skipped-generation household.",
+     "The size has nothing to do with it.",
+     "A nice plan, and another matter.",
+     "The parents are there and in charge."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grandparenting-11",
+   "unit": "late-adulthood-social",
+   "topic": "grandparenting",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In one study of US grandparents 55% were companionate, 29% remote and 16% involved. How many of 200 such grandparents would not be companionate?",
+   "why": {
+    "correct": "$200 \\times (0.29 + 0.16) = 200 \\times 0.45 = 90$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          29,
+          16
+         ]
+        },
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        200,
+        0.55
+       ]
+      },
+      "why": "These are the companionate ones. The question asks for the others."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-grandparenting-12",
+   "unit": "late-adulthood-social",
+   "topic": "grandparenting",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Vern Bengtson described several kinds of solidarity between generations. Which one is shown when a daughter and her father hold the same views on politics and faith?",
+   "options": [
+    "Solidarity of contact",
+    "Solidarity of help",
+    "Solidarity of distance, since people who agree can live farther apart without losing touch",
+    "Solidarity of shared views"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A family can be strong in one and weak in another: much help and few shared views is a common pair.",
+    "options": [
+     "This is how often they meet.",
+     "This is who does what for whom.",
+     "Living near is one of his kinds, but views are another.",
+     "Right: he called it consensual."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grandparenting-13",
+   "unit": "late-adulthood-social",
+   "topic": "grandparenting",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Benedikt, 74, says of his son: \"I am so proud of him. And I could wring his neck. He tells me how to drive.\" What is the best term?",
+   "options": [
+    "Contempt",
+    "Intergenerational ambivalence",
+    "A coercive cycle",
+    "The end of solidarity, since a son who criticizes his father has stopped respecting him as a parent"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Karl Pillemer and Kurt Lüscher argued that this is the normal state and not a failure. It grows when a parent begins to need help and wants to decide alone.",
+    "options": [
+     "He is annoyed, and warm at the same time.",
+     "Right: warm and cross feelings toward the same person at once.",
+     "There is no trade of threats here.",
+     "Mixed feelings are ordinary, even in close families."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grandparenting-14",
+   "unit": "late-adulthood-social",
+   "topic": "grandparenting",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the United States, which way does more money flow between parents over 65 and their grown children, on average?",
+   "options": [
+    "From children to parents",
+    "Neither way",
+    "From parents to children",
+    "It flows from children to parents from the day of the 65th birthday, when wages stop coming in"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Help in the form of time turns around earlier: rides, shopping, forms.",
+    "options": [
+     "This happens, though less often in the US. In some countries it is the rule.",
+     "Gifts and loans are common.",
+     "Right: until very late in life parents give more than they get.",
+     "No such switch has been found."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grandparenting-15",
+   "unit": "late-adulthood-social",
+   "topic": "grandparenting",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Kristen Hawkes watched Hadza foragers in Tanzania and argued that long life after menopause evolved because grandmothers' food helped grandchildren survive. Which finding would support this most?",
+   "options": [
+    "Children whose grandmothers dig more food for them grow better",
+    "Grandmothers in cities enjoy visits",
+    "Some people live to be 100",
+    "Women stop having children at about 50, in the past as well as today and in each society studied"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The idea is called the grandmother hypothesis. Other explanations exist, and the debate goes on.",
+    "options": [
+     "Right: a direct link between her work and the child's chances.",
+     "This tells about joy today, not about evolution.",
+     "That long life exists is what has to be explained.",
+     "This is the puzzle, not the answer."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grandparenting-16",
+   "unit": "late-adulthood-social",
+   "topic": "grandparenting",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes make grandparenthood different today from a hundred years ago? Select all that apply.",
+   "options": [
+    "People share more years with their grandchildren",
+    "Grandparents have more grandchildren each",
+    "Grandparents no longer help",
+    "Contact is possible over a great distance"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "In 2024 two thirds of US adults of 65 and over were grandparents (Pew).",
+    "options": [
+     "Correct: with longer lives, many know them as adults.",
+     "Families are smaller, so it is fewer.",
+     "They help a great deal.",
+     "Correct: a call with a picture costs nothing."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grandparenting-17",
+   "unit": "late-adulthood-social",
+   "topic": "grandparenting",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Zdenek, 8, has lived with his grandmother since his mother went to prison. He is angry, and tests each rule. She asks, \"Am I too old for this?\" Which reply fits the research best?",
+   "options": [
+    "\"Yes. A child needs parents under 50.\"",
+    "\"His anger fits what he has lost. A steady home helps, and you should have help too.\"",
+    "\"He behaves like this because you spoil him.\"",
+    "\"Do not mention his mother, and he will have forgotten her in a year or two, as children do.\""
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Schools, kinship programs and other grandfamilies can help. In the US, state kinship navigator programs show what is available.",
+    "options": [
+     "Age alone is not what decides.",
+     "Right: many such children arrive with stress behind them. Support for her is support for him.",
+     "This blames her for what came before.",
+     "He will not, and silence makes it harder."
+    ]
+   }
+  }
+ ]
+}
