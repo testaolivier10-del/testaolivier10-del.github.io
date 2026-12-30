@@ -2491,7 +2491,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "genetically engineered foods explained"
   },
@@ -12730,6 +12734,87 @@
    "taughtIn": "organic-foods",
    "dependsOn": [
     "conventional-farming"
+   ]
+  },
+  {
+   "id": "gene-dna",
+   "term": "gene (stretch of DNA)",
+   "aliases": [],
+   "taughtIn": "food-biotechnology",
+   "dependsOn": []
+  },
+  {
+   "id": "genetic-engineering",
+   "term": "genetic engineering",
+   "aliases": [
+    "genetically modified",
+    "GMO",
+    "GMOs"
+   ],
+   "taughtIn": "food-biotechnology",
+   "dependsOn": [
+    "gene-dna"
+   ]
+  },
+  {
+   "id": "gene-editing",
+   "term": "gene editing",
+   "aliases": [
+    "gene-edited",
+    "CRISPR"
+   ],
+   "taughtIn": "food-biotechnology",
+   "dependsOn": [
+    "genetic-engineering"
+   ]
+  },
+  {
+   "id": "bt-crop",
+   "term": "Bt crop",
+   "aliases": [
+    "Bt crops",
+    "Bt corn",
+    "Bt cotton"
+   ],
+   "taughtIn": "food-biotechnology",
+   "dependsOn": [
+    "genetic-engineering"
+   ]
+  },
+  {
+   "id": "herbicide-tolerant-crop",
+   "term": "herbicide-tolerant crop",
+   "aliases": [
+    "herbicide-tolerant crops",
+    "herbicide-tolerant",
+    "glyphosate"
+   ],
+   "taughtIn": "food-biotechnology",
+   "dependsOn": [
+    "genetic-engineering"
+   ]
+  },
+  {
+   "id": "resistant-weed",
+   "term": "resistance (of weeds or insects)",
+   "aliases": [
+    "resistant weed",
+    "resistant weeds"
+   ],
+   "taughtIn": "food-biotechnology",
+   "dependsOn": [
+    "herbicide-tolerant-crop"
+   ]
+  },
+  {
+   "id": "bioengineered-label",
+   "term": "bioengineered (disclosure on food)",
+   "aliases": [
+    "bioengineered"
+   ],
+   "taughtIn": "food-biotechnology",
+   "dependsOn": [
+    "genetic-engineering"
    ]
   }
  ],

@@ -1,0 +1,672 @@
+{
+ "stimuli": {
+  "food-biotechnology-s1": {
+   "kind": "quantitative",
+   "title": "From rare to usual",
+   "text": "The table shows what share of US fields was planted with engineered seed.",
+   "source": "USDA Economic Research Service, updated December 12, 2025",
+   "table": {
+    "caption": "Share of the acres of each crop",
+    "cols": [
+     "Crop and trait",
+     "1997",
+     "2001",
+     "2025"
+    ],
+    "rows": [
+     [
+      "Soybeans, herbicide-tolerant",
+      "17%",
+      "68%",
+      "96%"
+     ],
+     [
+      "Cotton, insect-resistant (Bt)",
+      "15%",
+      "37%",
+      "91%"
+     ]
+    ]
+   }
+  },
+  "food-biotechnology-s2": {
+   "kind": "quantitative",
+   "title": "Eggplants and caterpillars",
+   "text": "In an invented study, 80 farms in one district grow eggplants. Half plant a Bt variety, half the usual one. Which farm got which was decided by lot.",
+   "invented": true,
+   "table": {
+    "caption": "Results of one season (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Average for each farm",
+     "Bt variety",
+     "Usual variety"
+    ],
+    "rows": [
+     [
+      "Sprays against insects in a season",
+      "9",
+      "31"
+     ],
+     [
+      "Fruits with caterpillars",
+      "3%",
+      "38%"
+     ],
+     [
+      "Harvest sold (tonnes per hectare)",
+      "27",
+      "18"
+     ],
+     [
+      "Farmers with skin or eye irritation",
+      "6 of 40",
+      "17 of 40"
+     ]
+    ]
+   }
+  },
+  "food-biotechnology-s3": {
+   "kind": "quantitative",
+   "title": "The weed that would not die",
+   "text": "On an invented field, soybeans that survive glyphosate are grown each year, and the field is sprayed with glyphosate each year.",
+   "invented": true,
+   "table": {
+    "caption": "Weed counts (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Year",
+     "Weeds left after spraying (per 100 square meters)"
+    ],
+    "rows": [
+     [
+      "1",
+      "2"
+     ],
+     [
+      "4",
+      "3"
+     ],
+     [
+      "7",
+      "19"
+     ],
+     [
+      "10",
+      "140"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-food-biotechnology-1",
+   "unit": "food-safety",
+   "topic": "food-biotechnology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did the share of herbicide-tolerant soybeans rise from 1997 to 2025?",
+   "stimulus": "food-biotechnology-s1",
+   "why": {
+    "correct": "$96 - 17 = 79$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      96,
+      17
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        17,
+        96
+       ]
+      },
+      "why": "That is the change in percent. Percentage points are a plain difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-biotechnology-2",
+   "unit": "food-safety",
+   "topic": "food-biotechnology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as large was the share of Bt cotton in 2025 as in 1997?",
+   "stimulus": "food-biotechnology-s1",
+   "why": {
+    "correct": "$\\frac{91}{15} = 6.1$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      91,
+      15
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        91,
+        37
+       ]
+      },
+      "why": "That compares with 2001."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-biotechnology-3",
+   "unit": "food-safety",
+   "topic": "food-biotechnology",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this table not show?",
+   "stimulus": "food-biotechnology-s1",
+   "options": [
+    "That farmers took up the seed quickly",
+    "That most US soybeans are engineered",
+    "That cotton and soybeans have different traits",
+    "That the seed is good for farmers in each country"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Farmers who adopt a seed expect a benefit. How large it is has to be measured.",
+    "options": [
+     "The numbers of 1997 and 2001 show it.",
+     "96% in 2025.",
+     "The first column names them.",
+     "Right: the data are from the US, and adoption alone is no proof of benefit."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-biotechnology-4",
+   "unit": "food-safety",
+   "topic": "food-biotechnology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent were the sprays against insects lower on the farms with the Bt variety?",
+   "stimulus": "food-biotechnology-s2",
+   "why": {
+    "correct": "$\\frac{31 - 9}{31} \\times 100 = 71\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        31,
+        9
+       ]
+      },
+      31
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        9,
+        31
+       ]
+      },
+      "why": "That is the share that was left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-biotechnology-5",
+   "unit": "food-safety",
+   "topic": "food-biotechnology",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did farmers still spray nine times?",
+   "stimulus": "food-biotechnology-s2",
+   "options": [
+    "The Bt protein fades after the first rain",
+    "Bt protein kills certain caterpillars and spares other pests",
+    "Bt plants need sprays in order to grow",
+    "The farmers did not trust the seed and sprayed out of habit on each day of the season"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "That narrow action is also an advantage: bees and people are not harmed by it.",
+    "options": [
+     "It is made inside the plant.",
+     "Right: aphids and mites need other means.",
+     "They do not.",
+     "The table does not say so, and nine times is not each day."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-biotechnology-6",
+   "unit": "food-safety",
+   "topic": "food-biotechnology",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Calculate the risk ratio for irritation: usual variety divided by Bt variety.",
+   "stimulus": "food-biotechnology-s2",
+   "why": {
+    "correct": "$\\frac{17/40}{6/40} = \\frac{0.425}{0.15} = 2.8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "riskRatio",
+     "args": [
+      17,
+      40,
+      6,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "riskRatio",
+       "args": [
+        6,
+        40,
+        17,
+        40
+       ]
+      },
+      "why": "That is Bt divided by usual. The question asks for the reverse."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-biotechnology-7",
+   "unit": "food-safety",
+   "topic": "food-biotechnology",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What makes this study stronger than a comparison of farms that chose their seed themselves?",
+   "stimulus": "food-biotechnology-s2",
+   "options": [
+    "Chance decided, so richer or more skilled farmers were spread over both groups",
+    "More farms took part than in other studies",
+    "It lasted for many seasons",
+    "The farmers knew which seed they had"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Studies of this kind in South Asia found results in the same direction.",
+    "options": [
+     "Right: otherwise the farmer and not the seed could explain the harvest.",
+     "80 is not a large number.",
+     "It lasted one.",
+     "That is a weakness, if anything."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-biotechnology-8",
+   "unit": "food-safety",
+   "topic": "food-biotechnology",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happened on this field?",
+   "stimulus": "food-biotechnology-s3",
+   "options": [
+    "The spray made the weeds change on purpose",
+    "The soybeans turned into weeds",
+    "A few weeds that survived by chance left the most seeds",
+    "The spray lost its strength in the bottle over the ten years"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is evolution by selection. It happens with any weed killer that is used alone, also without engineered crops.",
+    "options": [
+     "Plants do not plan.",
+     "They are a different plant.",
+     "Right: year by year, the resistant ones took over.",
+     "It was bought new, and other fields show no such change."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-biotechnology-9",
+   "unit": "food-safety",
+   "topic": "food-biotechnology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which plan would have slowed this down?",
+   "stimulus": "food-biotechnology-s3",
+   "options": [
+    "Spray twice as much each year",
+    "Rotate crops, and use several ways of weeding",
+    "Plant the same soybeans closer together and stay with the plan",
+    "Stop counting the weeds"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For Bt crops farmers plant a strip without Bt nearby, a refuge, so that insects that are not resistant survive and mate.",
+    "options": [
+     "That selects even harder.",
+     "Right: weeds that survive one method meet another.",
+     "The selection goes on.",
+     "They grow whether they are counted or not."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-biotechnology-10",
+   "unit": "food-safety",
+   "topic": "food-biotechnology",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Is this field an argument against genetic engineering as such?",
+   "stimulus": "food-biotechnology-s3",
+   "options": [
+    "Yes, since the soybeans made the weeds resistant with their gene",
+    "No, since resistant weeds do not cost anything",
+    "Yes, since such weeds were unknown before 1996",
+    "It is one against using a single weed killer year after year"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It helps to judge a trait and its use one by one, not the method as a whole.",
+    "options": [
+     "The weeds got no gene from the soybeans here.",
+     "They cost harvest, sprays and work.",
+     "Resistant weeds were known decades earlier.",
+     "Right: the seed made that easy, and the habit did the harm."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-biotechnology-11",
+   "unit": "food-safety",
+   "topic": "food-biotechnology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is genetic engineering?",
+   "options": [
+    "Changing the DNA of a living thing in the laboratory",
+    "Crossing two plants and choosing the best seeds",
+    "Growing plants without soil",
+    "Adding vitamins to a food in the factory after harvest"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Breeding changes genes as well: thousands at once, and without knowing which.",
+    "options": [
+     "Right: often by adding one or a few genes.",
+     "That is classical breeding.",
+     "That is a way of farming called hydroponics.",
+     "That is fortification."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-biotechnology-12",
+   "unit": "food-safety",
+   "topic": "food-biotechnology",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"I do not want genes in my food.\" What is the most helpful reply?",
+   "options": [
+    "Then you should eat organic food",
+    "Genes are destroyed when food is grown well",
+    "All plants and animals we eat hold genes, and we digest them",
+    "Genes in food are found in fruit, and grains and meat are free of them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "DNA is cut up in the gut like other large molecules.",
+    "options": [
+     "Organic plants are full of genes too.",
+     "They are in each cell.",
+     "Right: the question is what a certain gene does.",
+     "Each living thing has them."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-biotechnology-13",
+   "unit": "food-safety",
+   "topic": "food-biotechnology",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A company wants to add a gene from a nut to soybeans. Which checks matter most for people who will eat them? Select all that apply.",
+   "options": [
+    "Is the new protein a known allergen?",
+    "Does the plant look the same?",
+    "Is the company from this country?",
+    "Did the nutrients or natural poisons of the bean change?"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Both checks look at the product, whichever method made it.",
+    "options": [
+     "Right: a real project was stopped in the 1990s because a nut protein caused reactions.",
+     "Looks tell little about safety.",
+     "It has no bearing on safety.",
+     "Right: the crop is compared with its usual form."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-biotechnology-14",
+   "unit": "food-safety",
+   "topic": "food-biotechnology",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Read the label rules.",
+   "why": {
+    "correct": "The rule has applied since January 2022. A company can use text, a symbol or a code to scan."
+   },
+   "specific": {
+    "frame": "US food with engineered material that can be found carries the word ___. The rule is about ___. Meat from cows that ate engineered corn ___.",
+    "slots": {
+     "a": {
+      "label": "Word",
+      "options": [
+       "bioengineered",
+       "unnatural",
+       "fortified"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is not a legal word on labels.",
+       "2": "That means added nutrients."
+      }
+     },
+     "b": {
+      "label": "Purpose",
+      "options": [
+       "information",
+       "a warning about safety",
+       "the price"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The rule does not say that such food is less safe.",
+       "2": "It does not speak about prices."
+      }
+     },
+     "c": {
+      "label": "Case",
+      "options": [
+       "does not need it",
+       "has to carry it",
+       "is banned"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Feed does not count under the rule.",
+       "2": "It is sold widely."
+      }
+     }
+    },
+    "model": "The word is \"bioengineered\", it gives information, and meat from animals fed such corn does not need it."
+   }
+  },
+  {
+   "id": "ntr-food-biotechnology-15",
+   "unit": "food-safety",
+   "topic": "food-biotechnology",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does gene editing often differ from the older kind of genetic engineering?",
+   "options": [
+    "It works without DNA",
+    "It is done in the field on grown plants and needs no laboratory at all",
+    "It changes thousands of genes at random",
+    "It changes a chosen spot, often without a gene from another species"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Countries differ on whether edited crops fall under the same rules as other engineered ones.",
+    "options": [
+     "It changes DNA, as the older methods do.",
+     "It is laboratory work.",
+     "That fits breeding with rays or chemicals.",
+     "Right: CRISPR is the best known tool."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-biotechnology-16",
+   "unit": "food-safety",
+   "topic": "food-biotechnology",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Two people argue. Ana says: \"Reviews show that the approved foods are safe to eat.\" Ben says: \"But a few companies control the seed.\" Which comment is fair?",
+   "options": [
+    "Ben has refuted Ana",
+    "They talk about two questions, and each needs its own evidence",
+    "Ana has refuted Ben",
+    "One of them has to be lying, since both sentences are about the same crops"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Splitting a debate into its questions is often the first step out of it.",
+    "options": [
+     "He speaks about something else.",
+     "Right: safety and power over seed are separate.",
+     "Safe food can come from a market with few sellers.",
+     "Both statements can be true."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-biotechnology-17",
+   "unit": "food-safety",
+   "topic": "food-biotechnology",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Bt seed for one acre costs 98 dollars, and usual seed 71. The Bt seed saves a spray of 14 dollars and brings 5 more bushels at 4.20 dollars each. What does the farmer gain on that acre? Write the calculation.",
+   "why": {
+    "correct": "Extra cost: $98 - 71 = 27$ dollars. Benefit: $14 + 5 \\times 4.20 = 35$ dollars. Gain: $35 - 27 = 8$ dollars."
+   },
+   "setup": {
+    "answer": "14 + 5 * 4.20 - (98 - 71)",
+    "mistakes": [
+     {
+      "expr": "14 + 5 * 4.20",
+      "why": "That is the benefit. Take off the extra cost of the seed."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         14,
+         {
+          "fn": "mul",
+          "args": [
+           5,
+           4.2
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         98,
+         71
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "dollars",
+     "askUnit": false,
+     "tol": 0.05
+    }
+   }
+  }
+ ]
+}
