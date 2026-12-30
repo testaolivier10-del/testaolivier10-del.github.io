@@ -1,0 +1,75 @@
+{
+ "topic": "other-indeterminate-forms",
+ "hook": "A bank offers 100% interest a year. Paid once, it doubles your money. Paid monthly, it gives more, because interest earns interest. Paid every second, it still does not make you rich: you end up with about 2.718 times your money. Two forces fight here, and the result is a famous number.",
+ "prereq": [
+  {
+   "q": "For which forms may you use L'Hôpital's rule directly?",
+   "options": [
+    "$\\frac{0}{0}$ and $\\frac{\\infty}{\\infty}$",
+    "each form with an $\\infty$ in it",
+    "$\\frac{0}{0}$ and $\\frac{1}{0}$"
+   ],
+   "correct": 0,
+   "why": "The rule is about quotients, and just these two forms qualify.",
+   "review": "lhospital-rule"
+  },
+  {
+   "q": "Which is $\\ln\\left(x^x\\right)$ for $x \\gt 0$?",
+   "options": [
+    "$x\\ln x$",
+    "$(\\ln x)^x$",
+    "$\\ln x + \\ln x$"
+   ],
+   "correct": 0,
+   "why": "A logarithm brings the exponent down as a factor.",
+   "review": "exponentials-logs"
+  }
+ ],
+ "figure": {
+  "figure": "other-indeterminate-forms-x-ln-x",
+  "caption": "Near 0 one factor goes to 0 and the other to −∞. The graph shows who wins: the product goes back to 0."
+ },
+ "chain": [
+  {
+   "cause": "Form $0 \\cdot \\infty$",
+   "effect": "move one factor to the bottom"
+  },
+  {
+   "cause": "Form $\\infty - \\infty$",
+   "effect": "combine the terms into one"
+  },
+  {
+   "cause": "Forms $1^\\infty$, $0^0$, $\\infty^0$",
+   "effect": "take the logarithm: the power becomes a product"
+  },
+  {
+   "cause": "Now it is $\\frac{0}{0}$ or $\\frac{\\infty}{\\infty}$",
+   "effect": "L'Hôpital's rule applies"
+  },
+  {
+   "cause": "You took a logarithm on the way",
+   "effect": "raise $e$ to the result at the end"
+  }
+ ],
+ "ideas": [
+  "Each of the five other forms can be turned into a quotient.",
+  "In a product, leave the logarithm on top.",
+  "For a power: logarithm, limit, then $e$ to that number.",
+  "$\\left(1 + \\frac{a}{n}\\right)^n$ goes to $e^a$. That is where continuous growth comes from."
+ ],
+ "misconception": {
+  "wrong": "$1^\\infty = 1$, since 1 to any power is 1.",
+  "right": "The base is close to 1, not equal to 1, while the exponent grows. The limit can be any positive number, 0 or $\\infty$."
+ },
+ "check": [
+  "ccl-other-indeterminate-forms-9",
+  "ccl-other-indeterminate-forms-1",
+  "ccl-other-indeterminate-forms-2",
+  "ccl-other-indeterminate-forms-3",
+  "ccl-other-indeterminate-forms-5",
+  "ccl-other-indeterminate-forms-6",
+  "ccl-other-indeterminate-forms-10",
+  "ccl-other-indeterminate-forms-12"
+ ],
+ "summary": "Products, differences and powers can be indeterminate too. Rewrite a product as a quotient, combine a difference into one term, and take the logarithm of a power. Then use the rule from the last topic. After a logarithm, do not forget the last step, e to the limit."
+}
