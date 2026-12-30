@@ -1,0 +1,582 @@
+{
+ "stimuli": {
+  "high-popular-culture-s1": {
+   "kind": "quantitative",
+   "title": "Who goes to art museums?",
+   "text": "In 2022 a national survey asked U.S. adults whether they had visited an art museum or gallery in the past year.",
+   "source": "National Endowment for the Arts, Survey of Public Participation in the Arts, 2022",
+   "table": {
+    "caption": "Art museum or gallery visits by schooling, 2022",
+    "cols": [
+     "Schooling",
+     "Visited in the past year (%)"
+    ],
+    "rows": [
+     [
+      "High school graduate",
+      "8.1"
+     ],
+     [
+      "Some college",
+      "14.3"
+     ],
+     [
+      "College graduate",
+      "28.9"
+     ],
+     [
+      "Graduate school",
+      "38.3"
+     ]
+    ]
+   }
+  },
+  "high-popular-culture-s2": {
+   "kind": "quantitative",
+   "title": "Before and after",
+   "text": "The same survey was taken in 2017 and in 2022, after the pandemic had closed many venues.",
+   "source": "National Endowment for the Arts, Arts Participation Patterns in 2022",
+   "table": {
+    "caption": "U.S. adults who attended at least once",
+    "cols": [
+     "Attended in the past year",
+     "2017 (%)",
+     "2022 (%)"
+    ],
+    "rows": [
+     [
+      "Movies",
+      "58.6",
+      "43.1"
+     ],
+     [
+      "Musical play",
+      "16.5",
+      "10.3"
+     ],
+     [
+      "Classical music",
+      "8.6",
+      "4.6"
+     ],
+     [
+      "Opera",
+      "2.2",
+      "0.7"
+     ]
+    ]
+   }
+  },
+  "high-popular-culture-s3": {
+   "kind": "text",
+   "title": "A quilt climbs a wall",
+   "text": "Read this account.",
+   "source": "Invented passage for practice",
+   "passage": "In 1931 Ruth Tolliver sewed a quilt from work shirts to keep her children warm. The pattern came from her aunt, who had it from hers. In the 1970s a company printed the pattern on two million bedspreads. In 2003 a museum hung the original in a white room, with a card that spoke of \"bold rhythm\" and a value of 90,000 dollars. A visitor who grew up under such a quilt said, \"My grandmother would laugh. That one is for the dog.\""
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-high-popular-culture-1",
+   "unit": "culture",
+   "topic": "high-popular-culture",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes something high culture, in the sociological sense?",
+   "options": [
+    "It is ranked as refined",
+    "It is better made than popular works are",
+    "It is older than the popular works of its time",
+    "It is hard to understand without a guide"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask who ranks it, and who is expected to enjoy it.",
+    "options": [
+     "Right: and it is linked with the upper classes. People make the ranking, and it can change.",
+     "The term describes a ranking in society. It is not a verdict on quality.",
+     "Some of it is new, and much that is old was never ranked high.",
+     "Some popular games are very hard to understand too."
+    ]
+   }
+  },
+  {
+   "id": "sgy-high-popular-culture-2",
+   "unit": "culture",
+   "topic": "high-popular-culture",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as likely to have visited were people with graduate schooling as high school graduates?",
+   "stimulus": "high-popular-culture-s1",
+   "why": {
+    "correct": "$\\frac{38.3}{8.1} = 4.7$ times as likely."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      38.3,
+      8.1
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 30.2,
+      "why": "That is the difference in percentage points. The question asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-high-popular-culture-3",
+   "unit": "culture",
+   "topic": "high-popular-culture",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"People with graduate degrees love art museums.\" What does the table say about that?",
+   "stimulus": "high-popular-culture-s1",
+   "options": [
+    "It is right, since they have the highest figure",
+    "It is wrong, since high school graduates go more often",
+    "Most of them had not visited one in the past year",
+    "It is unclear, since art museums are left undefined"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"More likely than others\" and \"likely\" are different claims.",
+    "options": [
+     "Highest among the groups is not the same as most of the group.",
+     "They have the lowest figure of the four.",
+     "Right: 38.3% had, so about six in ten had not.",
+     "The question named art museums and galleries. The figure answers it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-high-popular-culture-4",
+   "unit": "culture",
+   "topic": "high-popular-culture",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which list gives possible reasons for the pattern besides a love of art?",
+   "stimulus": "high-popular-culture-s1",
+   "options": [
+    "Eyesight, height, age at entering school and family name",
+    "Entry fees, free time, distance and feeling welcome",
+    "The number of paintings, their size and their colors",
+    "The year of the survey, its length and its sponsor"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A barrier can look like a lack of interest.",
+    "options": [
+     "There is no reason to link these with museum visits.",
+     "Right: schooling goes with money, with where people live and with being at ease in such places.",
+     "These are the same for each visitor.",
+     "These are the same for all groups in the table."
+    ]
+   }
+  },
+  {
+   "id": "sgy-high-popular-culture-5",
+   "unit": "culture",
+   "topic": "high-popular-culture",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the percent change in the share who attended classical music? Type a minus sign for a fall.",
+   "stimulus": "high-popular-culture-s2",
+   "why": {
+    "correct": "$\\frac{4.6 - 8.6}{8.6} = \\frac{-4.0}{8.6} = -47\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      8.6,
+      4.6
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": -4,
+      "why": "That is the change in percentage points. Divide it by 8.6."
+     },
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        4.6,
+        8.6
+       ]
+      },
+      "why": "You measured the change from 2022 back to 2017. Start with the earlier year."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-high-popular-culture-6",
+   "unit": "culture",
+   "topic": "high-popular-culture",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which form lost the largest part of its audience, compared with where it began?",
+   "stimulus": "high-popular-culture-s2",
+   "options": [
+    "Movies, which fell by 15.5 points",
+    "Musical plays, which fell by 6.2 points",
+    "Classical music, which fell by 4.0 points",
+    "Opera, from 2.2% to 0.7%"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A small audience can lose most of itself and hardly show on a graph.",
+    "options": [
+     "That is the largest fall in points. Compared with 58.6% it is a fall of 26%.",
+     "That is a fall of 38%.",
+     "That is a fall of 47%.",
+     "Right: that is a fall of 68%. It kept less than a third of its share."
+    ]
+   }
+  },
+  {
+   "id": "sgy-high-popular-culture-7",
+   "unit": "culture",
+   "topic": "high-popular-culture",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"High culture is dying, and popular culture is winning.\" What is the best comment on this use of the table?",
+   "stimulus": "high-popular-culture-s2",
+   "options": [
+    "It is right, because opera had the lowest figure in both years",
+    "It is right, because classical music fell by nearly half",
+    "Movies fell too, so the pandemic may explain much of it",
+    "It is wrong, because more people went to operas in 2022"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two years, with a pandemic in between, cannot show a lasting trend.",
+    "options": [
+     "A low level is not a trend, and opera was not the only one to fall.",
+     "It did, but the claim is that popular forms gained.",
+     "Right: all four forms fell between the two years.",
+     "Fewer did."
+    ]
+   }
+  },
+  {
+   "id": "sgy-high-popular-culture-8",
+   "unit": "culture",
+   "topic": "high-popular-culture",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Place the quilt in each period.",
+   "stimulus": "high-popular-culture-s3",
+   "why": {
+    "correct": "One pattern, three places in the ranking."
+   },
+   "specific": {
+    "frame": "In 1931 it belongs to ___. The printed bedspreads belong to ___. In the museum it is treated as ___.",
+    "slots": {
+     "a": {
+      "label": "1931",
+      "options": [
+       "folk culture",
+       "high culture"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A woman made it for warmth, by a pattern handed down in her family."
+      }
+     },
+     "b": {
+      "label": "1970s",
+      "options": [
+       "popular culture",
+       "folk culture"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They were factory made and sold to millions."
+      }
+     },
+     "c": {
+      "label": "2003",
+      "options": [
+       "high culture",
+       "popular culture"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A single piece in a white room with a critic's words is treated as fine art."
+      }
+     }
+    },
+    "model": "In 1931 it belongs to folk culture. The printed bedspreads belong to popular culture. In the museum it is treated as high culture."
+   }
+  },
+  {
+   "id": "sgy-high-popular-culture-9",
+   "unit": "culture",
+   "topic": "high-popular-culture",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What changed between 1931 and 2003?",
+   "stimulus": "high-popular-culture-s3",
+   "options": [
+    "Who showed the quilt, where, and what they said about it",
+    "The quality of the sewing, which improved with age",
+    "The pattern, which was redrawn by an artist",
+    "The purpose for which it was made in the first place"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "High and low are judgments that people make, and institutions make them stick.",
+    "options": [
+     "Right: the cloth was the same. The ranking was given by a museum.",
+     "Cloth wears with age. It does not improve.",
+     "The museum hung the original.",
+     "That lies in the past and cannot change."
+    ]
+   }
+  },
+  {
+   "id": "sgy-high-popular-culture-10",
+   "unit": "culture",
+   "topic": "high-popular-culture",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What role does the museum play in this story?",
+   "stimulus": "high-popular-culture-s3",
+   "options": [
+    "A subculture",
+    "A cultural omnivore",
+    "A counterculture",
+    "A cultural gatekeeper"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Critics, publishers, radio stations and playlist editors do the same work.",
+    "options": [
+     "A museum is an institution, not a group with its own way of life.",
+     "That is a person with broad tastes.",
+     "It does not oppose the values of the society. It helps to set them.",
+     "Right: it can turn a household object into art by choosing to show it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-high-popular-culture-11",
+   "unit": "culture",
+   "topic": "high-popular-culture",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which findings fit the idea of the cultural omnivore? Select all that apply.",
+   "options": [
+    "People in high-status jobs like more kinds of music than others do",
+    "People in high-status jobs listen to classical music and nothing else",
+    "A judge enjoys both chamber music and wrestling",
+    "A shop worker and a surgeon live on the same street"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Richard Peterson and Roger Kern described this shift in the United States in 1996.",
+    "options": [
+     "Right: breadth is what the idea is about.",
+     "Not right: that is the older picture, sometimes called the snob.",
+     "Right: the judge moves across the ranking.",
+     "Not right: this says nothing about tastes."
+    ]
+   }
+  },
+  {
+   "id": "sgy-high-popular-culture-12",
+   "unit": "culture",
+   "topic": "high-popular-culture",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Pierre Bourdieu argued that taste draws lines between classes. Which scene fits his idea best?",
+   "options": [
+    "Two old friends disagree on whether a new film is much too long",
+    "A guest who names the wrong wine is left out of the talk",
+    "A cook adds more salt because the soup is bland",
+    "A child refuses to eat spinach at a birthday party"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For Bourdieu, taste feels personal and is learned in a certain social position.",
+    "options": [
+     "They disagree as equals. No line between classes is drawn.",
+     "Right: a small display of taste sorts those who belong from those who do not.",
+     "This is about salt, not standing.",
+     "Most children do, in any class."
+    ]
+   }
+  },
+  {
+   "id": "sgy-high-popular-culture-13",
+   "unit": "culture",
+   "topic": "high-popular-culture",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In much of the 1800s, Shakespeare's plays drew noisy mixed crowds in American towns, between songs and jugglers. Later they became an evening for the educated. What does this history show?",
+   "options": [
+    "The line between high and popular moves over time",
+    "Popular works turn into high culture as soon as they are old",
+    "The crowds of the 1800s were better educated than today's",
+    "The plays were of poor quality until the 1900s"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The historian Lawrence Levine told this story in a book of 1988.",
+    "options": [
+     "Right: the plays stayed the same, and their audience and setting changed.",
+     "Most old popular works are forgotten.",
+     "More people have schooling now. Education does not explain the shift.",
+     "The texts did not change."
+    ]
+   }
+  },
+  {
+   "id": "sgy-high-popular-culture-14",
+   "unit": "culture",
+   "topic": "high-popular-culture",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A critic says that popular culture is made to sell and keeps people passive. Which reply comes from the other side of this debate?",
+   "options": [
+    "Popular culture is not made for sale",
+    "Popular culture has no influence on anyone",
+    "High culture is made to sell and popular culture is not",
+    "Audiences use it in their own ways"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Critical theorists stress the makers. Others stress what audiences do with it.",
+    "options": [
+     "Most of it is, and both sides agree on that.",
+     "Then neither side would find it worth a debate.",
+     "This turns the facts upside down.",
+     "Right: fans argue, remix and find words for their own lives in it, and some of it challenges power."
+    ]
+   }
+  },
+  {
+   "id": "sgy-high-popular-culture-15",
+   "unit": "culture",
+   "topic": "high-popular-culture",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a survey, 60 of 80 managers and 90 of 150 cleaners say that they like hip hop. Who is more likely to like it?",
+   "options": [
+    "The cleaners, 90 against 60",
+    "The cleaners, 60% against 53%",
+    "The managers, 75% against 60%",
+    "Neither, since the two shares are equal"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Work out percents in each group before you compare tastes.",
+    "options": [
+     "These are counts from groups of different size.",
+     "60 of 80 is 75%, not 53%.",
+     "Right: the counts mislead because more cleaners were asked.",
+     "75% and 60% differ by 15 points."
+    ]
+   }
+  },
+  {
+   "id": "sgy-high-popular-culture-16",
+   "unit": "culture",
+   "topic": "high-popular-culture",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lullaby has been sung in one valley for longer than anyone remembers. Nobody knows who made it, and each family sings it a little differently. What is it?",
+   "options": [
+    "High culture, since it is very old",
+    "Folk culture",
+    "Popular culture, since many people sing it",
+    "A counterculture, since it is not on the radio"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An unknown author and many versions are typical signs.",
+    "options": [
+     "Age does not decide the rank. No museum or concert hall set it apart.",
+     "Right: it lives in a community and changes from voice to voice.",
+     "It is not made for a market or spread by companies.",
+     "It challenges nothing."
+    ]
+   }
+  },
+  {
+   "id": "sgy-high-popular-culture-17",
+   "unit": "culture",
+   "topic": "high-popular-culture",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A researcher wants to know whether growing up with museum visits leads to visits later in life, whatever a person's schooling. Which comparison helps most?",
+   "options": [
+    "Adults with equal schooling, taken as children or not",
+    "Adults with much schooling against adults with little schooling",
+    "Museums in large cities against museums in small towns",
+    "Visitors in summer against visitors in the winter months"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Even then, parents who take children to museums may differ in other ways.",
+    "options": [
+     "Right: schooling is held steady, so it cannot explain a difference.",
+     "That brings back the variable she wants to set aside.",
+     "That compares places, not childhoods.",
+     "The season tells her nothing about how people grew up."
+    ]
+   }
+  }
+ ]
+}
