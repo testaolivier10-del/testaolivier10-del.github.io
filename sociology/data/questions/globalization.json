@@ -1,0 +1,603 @@
+{
+ "stimuli": {
+  "globalization-s1": {
+   "kind": "quantitative",
+   "title": "A call to the other side of the world",
+   "text": "A phone company in Oslo lists what a three-minute call to Manila cost. All prices are in today's money.",
+   "invented": true,
+   "table": {
+    "caption": "The falling price of distance (invented data for practice)",
+    "cols": [
+     "Year",
+     "Price of a three-minute call"
+    ],
+    "rows": [
+     [
+      "1965",
+      "\\$90.00"
+     ],
+     [
+      "1985",
+      "\\$18.00"
+     ],
+     [
+      "2005",
+      "\\$0.90"
+     ],
+     [
+      "2025",
+      "close to zero over the internet"
+     ]
+    ]
+   }
+  },
+  "globalization-s2": {
+   "kind": "quantitative",
+   "title": "When the sock mill left",
+   "text": "The town of Pell had one large employer. This is what a researcher found before the mill moved abroad and five years later.",
+   "invented": true,
+   "table": {
+    "caption": "Pell before and after (invented data for practice)",
+    "cols": [
+     "",
+     "Before",
+     "Five years later"
+    ],
+    "rows": [
+     [
+      "Jobs in the mill",
+      "1,200",
+      "0"
+     ],
+     [
+      "Of former mill workers: in work",
+      "1,200",
+      "780"
+     ],
+     [
+      "Median yearly pay of those in work",
+      "\\$41,000",
+      "\\$33,000"
+     ],
+     [
+      "Price of six pairs of socks in the shops",
+      "\\$12.00",
+      "\\$9.60"
+     ]
+    ]
+   }
+  },
+  "globalization-s3": {
+   "kind": "text",
+   "title": "Three views of a factory",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>A clothing plant has opened in a zone near the port of Lanao. Its owners pay no import tax for ten years.</p><p><b>Rosa, 22, sewer:</b> ‘It pays twice what I had as a maid. My brother is in school from this money. My eyes hurt at night, and we are fined if we talk.’</p><p><b>Mr. Basit, union organizer:</b> ‘Unions are kept out of the zone. When we asked for a doctor, they said that the next country has no doctor either.’</p><p><b>Ms. Oyelaran, economist:</b> ‘Nearly each rich country had a stage like this. The question is whether the zone teaches skills that spread, or stays an island.’</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-globalization-1",
+   "unit": "global-inequality",
+   "topic": "globalization",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does globalization mean in sociology?",
+   "options": [
+    "The rise in the number of people on the globe",
+    "Growing ties of many kinds across borders",
+    "The spread of one culture to each place",
+    "The rule of the whole world by one government"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The word has been common since the 1980s. Long-distance trade is thousands of years old.",
+    "options": [
+     "That is population growth.",
+     "Right: trade is one of them, next to money, media, travel and law.",
+     "Some fear this. It is one claimed effect, not the meaning.",
+     "No such government exists."
+    ]
+   }
+  },
+  {
+   "id": "sgy-globalization-2",
+   "unit": "global-inequality",
+   "topic": "globalization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the price fall between 1965 and 1985?",
+   "stimulus": "globalization-s1",
+   "why": {
+    "correct": "$\\frac{90 - 18}{90} = 80\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "pctChange",
+       "args": [
+        90,
+        18
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 72,
+      "why": "That is the fall in dollars. Divide it by the starting price."
+     },
+     {
+      "value": 400,
+      "why": "You divided by the later price. Use the price at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-globalization-3",
+   "unit": "global-inequality",
+   "topic": "globalization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many calls in 2005 cost as much as one call in 1965?",
+   "stimulus": "globalization-s1",
+   "why": {
+    "correct": "$\\frac{90}{0.90} = 100$ calls."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      0.9
+     ]
+    },
+    "prob": false,
+    "unit": "calls",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 89.1,
+      "why": "That is the difference in dollars. Divide to compare."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-globalization-4",
+   "unit": "global-inequality",
+   "topic": "globalization",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A nurse from Manila works in Oslo and reads a story to her son by video each night. Which idea does the case show best?",
+   "stimulus": "globalization-s1",
+   "options": [
+    "Iron cage",
+    "Import substitution",
+    "Time-space compression",
+    "Cultural relativism"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The distance is still there at bedtime. Fast contact changes a separation, and it does not end it.",
+    "options": [
+     "That is Weber's image for life ruled by efficient procedures.",
+     "That is a policy of making goods at home.",
+     "Right: cheap, fast contact makes a great distance feel small.",
+     "That is judging a culture by its own standards."
+    ]
+   }
+  },
+  {
+   "id": "sgy-globalization-5",
+   "unit": "global-inequality",
+   "topic": "globalization",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion goes too far?",
+   "stimulus": "globalization-s1",
+   "options": [
+    "Talking across the world became much cheaper",
+    "All of Manila now has cheap contact",
+    "The largest fall in dollars came before 1985",
+    "Firms could direct work abroad more easily in 2005 than in 1965"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The benefits of cheap contact depend on income, power supply and signal.",
+    "options": [
+     "The figures show this.",
+     "Right: the table gives a price, not who can pay it or get online.",
+     "From \\$90 to \\$18 is \\$72, more than any later fall.",
+     "Cheap calls make this possible, and it is a cautious statement."
+    ]
+   }
+  },
+  {
+   "id": "sgy-globalization-6",
+   "unit": "global-inequality",
+   "topic": "globalization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the former mill workers were in work five years later?",
+   "stimulus": "globalization-s2",
+   "why": {
+    "correct": "$\\frac{780}{1{,}200} = 65\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      780,
+      1200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 35,
+      "why": "That is the share without work."
+     },
+     {
+      "value": 780,
+      "why": "That is the number. Divide it by the 1,200."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-globalization-7",
+   "unit": "global-inequality",
+   "topic": "globalization",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A family in another state buys five packs of six pairs a year. What does the table show about gains and losses?",
+   "stimulus": "globalization-s2",
+   "options": [
+    "The town gains most, since its people buy cheaper socks",
+    "Buyers and workers lose alike, since wages have fallen",
+    "Nobody gains, since the saving is so small",
+    "Many gain a little, and a few lose a lot"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This helps to explain why trade can raise total income and still make many people angry.",
+    "options": [
+     "Its people save a few dollars and have lost much of their pay.",
+     "The other family has not lost anything.",
+     "Small savings add up over millions of buyers.",
+     "Right: the family saves \\$12 a year, while a former worker earns \\$8,000 less or has no job."
+    ]
+   }
+  },
+  {
+   "id": "sgy-globalization-8",
+   "unit": "global-inequality",
+   "topic": "globalization",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The firm says, \"If Pell had cut its taxes, we would have stayed. Three other towns offered us five years free of tax.\" What would a critic call this?",
+   "stimulus": "globalization-s2",
+   "options": [
+    "Cultural leveling",
+    "Exchange mobility",
+    "A race to the bottom",
+    "Time-space compression"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Others reply that firms also look for skills, roads and stable law, so low taxes alone do not win.",
+    "options": [
+     "That is places becoming alike in culture.",
+     "That is people trading places in the ranks.",
+     "Right: places underbid each other, and the public pays.",
+     "That is the shrinking of distance."
+    ]
+   }
+  },
+  {
+   "id": "sgy-globalization-9",
+   "unit": "global-inequality",
+   "topic": "globalization",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the plant's location called?",
+   "stimulus": "globalization-s3",
+   "options": [
+    "A core country",
+    "An export processing zone",
+    "A total institution",
+    "A free city"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Thousands of such zones exist. In many of them most workers are young women.",
+    "options": [
+     "The zone lies in a country that offers cheap labor.",
+     "Right: low taxes and light rules draw firms that make goods for abroad.",
+     "That is a place that cuts people off from outside life, such as a prison.",
+     "The zone still belongs to the country."
+    ]
+   }
+  },
+  {
+   "id": "sgy-globalization-10",
+   "unit": "global-inequality",
+   "topic": "globalization",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Can Rosa's words settle whether the plant is good for the region?",
+   "stimulus": "globalization-s3",
+   "options": [
+    "No, hers is one case at one time",
+    "Yes, she works there and so knows the truth about it",
+    "Yes, her pay has doubled, and pay is what counts",
+    "No, workers are not able to judge their own situation"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Good research would take her words seriously and ask many more people.",
+    "options": [
+     "Right: you would need wages, safety and jobs over years, for many people.",
+     "Her view is real evidence about her case.",
+     "Health, rights and the future count as well.",
+     "They can. One case is still one case."
+    ]
+   }
+  },
+  {
+   "id": "sgy-globalization-11",
+   "unit": "global-inequality",
+   "topic": "globalization",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Match two speakers with the theories they come closest to.",
+   "stimulus": "globalization-s3",
+   "options": [
+    "Ms. Oyelaran: dependency. Mr. Basit: modernization",
+    "Ms. Oyelaran: labeling. Mr. Basit: functionalism",
+    "Ms. Oyelaran: feminist theory. Mr. Basit: exchange theory",
+    "Ms. Oyelaran: modernization. Mr. Basit: world-systems theory"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The economist also adds a test: do skills spread?",
+    "options": [
+     "She expects that the stage may pass, and he criticizes the owners' power.",
+     "Neither speaks of labels or of parts that serve the whole.",
+     "Both views are possible on a zone like this, but these two do not take them.",
+     "Right: she sees a stage on a path. He sees places played off against each other."
+    ]
+   }
+  },
+  {
+   "id": "sgy-globalization-12",
+   "unit": "global-inequality",
+   "topic": "globalization",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are examples of global governance? Select all that apply.",
+   "options": [
+    "Countries agree on one form for ship safety",
+    "The World Trade Organization hears a dispute between two states",
+    "A firm opens shops in forty countries",
+    "A town council bans plastic bags"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Such bodies depend on states to follow the rules. They have no police of their own.",
+    "options": [
+     "Right: a rule is made above the single state.",
+     "Right: a shared body applies shared rules.",
+     "Not right: this is a firm growing, not a rule for all.",
+     "Not right: this rule is local."
+    ]
+   }
+  },
+  {
+   "id": "sgy-globalization-13",
+   "unit": "global-inequality",
+   "topic": "globalization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A country puts a tariff of 25% on a \\$48 pair of imported shoes. If the shop passes on the full tax, what is the new price in dollars?",
+   "why": {
+    "correct": "$48 \\times 1.25 = \\$60$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      48,
+      1.25
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the tariff. Add it to the price."
+     },
+     {
+      "value": 73,
+      "why": "You added 25 dollars. The tariff is 25 percent of 48."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-globalization-14",
+   "unit": "global-inequality",
+   "topic": "globalization",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which pair gives the strongest case for tariffs and the strongest case against them?",
+   "options": [
+    "They can save jobs in one industry; they raise prices for buyers",
+    "They make goods cheaper for buyers; they bring in no income to the government that sets them",
+    "They bring trade to a stop; they make each country richer",
+    "They are popular; they are unpopular in other countries"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "How to weigh saved jobs against higher prices is a political choice.",
+    "options": [
+     "Right: both effects have been found, and other countries often answer with tariffs of their own.",
+     "A tax on imports raises prices, and it does bring in revenue.",
+     "A tariff reduces trade in the taxed goods. It does not end trade.",
+     "This is about opinion, not about effects."
+    ]
+   }
+  },
+  {
+   "id": "sgy-globalization-15",
+   "unit": "global-inequality",
+   "topic": "globalization",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement.",
+   "why": {
+    "correct": "A firm can do both at once: hand the work to another firm in another country."
+   },
+   "specific": {
+    "frame": "When a bank moves its call center from Ohio to Manila to save money, this is ___. When it hires another firm in Ohio to run the calls, this is ___. Both became easier as the cost of ___ fell.",
+    "slots": {
+     "a": {
+      "label": "The first case",
+      "options": [
+       "offshoring",
+       "a tariff"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A tariff is a tax on imported goods."
+      }
+     },
+     "b": {
+      "label": "The second case",
+      "options": [
+       "outsourcing at home",
+       "offshoring"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The work stays in the country."
+      }
+     },
+     "c": {
+      "label": "What became cheap",
+      "options": [
+       "communication",
+       "land"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The price of land is not the point here."
+      }
+     }
+    },
+    "model": "Moving the call center from Ohio to Manila is offshoring. Hiring a firm in Ohio is outsourcing at home. Both became easier as communication became cheap."
+   }
+  },
+  {
+   "id": "sgy-globalization-16",
+   "unit": "global-inequality",
+   "topic": "globalization",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A US coffee chain in Seoul serves rice cake drinks and lets groups book rooms for the evening. Which reading of cultural globalization fits?",
+   "options": [
+    "Local culture has been replaced by a foreign one",
+    "The chain has failed to become a global firm",
+    "A global form takes on local content",
+    "Culture and trade have nothing to do with each other"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Leveling and local change can both happen, sometimes in one shop.",
+    "options": [
+     "The drinks and the rooms are local habits inside a foreign shop.",
+     "It is global and adapts, which is often why it does well.",
+     "Right: this is glocalization, from the chapter on culture.",
+     "The case shows the two at work together."
+    ]
+   }
+  },
+  {
+   "id": "sgy-globalization-17",
+   "unit": "global-inequality",
+   "topic": "globalization",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Dina, 51, lost her job when a furniture plant left her county. Her neighbor says, \"She should have learned to code.\" What does a sociological view add?",
+   "options": [
+    "Dina's own choices have no effect on what happens to her from now on",
+    "The plant's move hit a whole county, and few new jobs came",
+    "The neighbor is right, since learning is open to each person at any age",
+    "The move shows that the plant's owners acted from personal dislike"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Studies of factory towns find that many people do not or cannot move to where the new jobs are.",
+    "options": [
+     "They matter. They are made within narrow limits.",
+     "Right: a public issue stands behind her private trouble.",
+     "Time, money and nearby jobs for a new coder at 51 are not a given.",
+     "Costs explain the move better than feelings."
+    ]
+   }
+  }
+ ]
+}
