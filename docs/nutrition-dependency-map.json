@@ -539,7 +539,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5
    ],
    "searchPhrase": "the gut microbiome explained"
   },
@@ -3448,6 +3451,73 @@
    "taughtIn": "digestive-control",
    "dependsOn": [
     "hormone"
+   ]
+  },
+  {
+   "id": "gut-microbiome",
+   "term": "gut microbiome",
+   "aliases": [
+    "gut microbiota",
+    "microbiome"
+   ],
+   "taughtIn": "gut-microbiome",
+   "dependsOn": [
+    "large-intestine"
+   ]
+  },
+  {
+   "id": "fermentation",
+   "term": "fermentation",
+   "aliases": [],
+   "taughtIn": "gut-microbiome",
+   "dependsOn": [
+    "gut-microbiome"
+   ]
+  },
+  {
+   "id": "short-chain-fatty-acid",
+   "term": "short-chain fatty acid",
+   "aliases": [
+    "short-chain fatty acids",
+    "butyrate"
+   ],
+   "taughtIn": "gut-microbiome",
+   "dependsOn": [
+    "fermentation",
+    "fatty-acid"
+   ]
+  },
+  {
+   "id": "prebiotic",
+   "term": "prebiotic",
+   "aliases": [
+    "prebiotics"
+   ],
+   "taughtIn": "gut-microbiome",
+   "dependsOn": [
+    "fermentation"
+   ]
+  },
+  {
+   "id": "probiotic",
+   "term": "probiotic",
+   "aliases": [
+    "probiotics"
+   ],
+   "taughtIn": "gut-microbiome",
+   "dependsOn": [
+    "gut-microbiome"
+   ]
+  },
+  {
+   "id": "fecal-microbiota-transplant",
+   "term": "fecal microbiota transplant",
+   "aliases": [
+    "fecal transplant"
+   ],
+   "taughtIn": "gut-microbiome",
+   "dependsOn": [
+    "gut-microbiome"
    ]
   }
  ],

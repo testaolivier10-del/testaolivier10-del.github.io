@@ -1,0 +1,703 @@
+{
+ "stimuli": {
+  "amdr-s1": {
+   "kind": "quantitative",
+   "title": "Three days of eating",
+   "text": "Three invented adults, each at a steady weight, had a typical day analyzed. None drinks alcohol.",
+   "invented": true,
+   "table": {
+    "caption": "A typical day for three adults (invented data for practice)",
+    "cols": [
+     "Person",
+     "Carbohydrate (g)",
+     "Protein (g)",
+     "Fat (g)",
+     "Total energy (kcal)"
+    ],
+    "rows": [
+     [
+      "Alma",
+      "310",
+      "75",
+      "60",
+      "2,080"
+     ],
+     [
+      "Bruno",
+      "190",
+      "120",
+      "124",
+      "2,356"
+     ],
+     [
+      "Cleo",
+      "255",
+      "45",
+      "40",
+      "1,560"
+     ]
+    ]
+   }
+  },
+  "amdr-s2": {
+   "kind": "quantitative",
+   "title": "Two lunches with the same grams",
+   "text": "A cafe lists two lunches. Each has 90 grams of macronutrients.",
+   "invented": true,
+   "table": {
+    "caption": "What is in two lunches (invented data for practice)",
+    "cols": [
+     "Lunch",
+     "Carbohydrate (g)",
+     "Protein (g)",
+     "Fat (g)"
+    ],
+    "rows": [
+     [
+      "Rice bowl",
+      "65",
+      "17",
+      "8"
+     ],
+     [
+      "Fried platter",
+      "30",
+      "20",
+      "40"
+     ]
+    ]
+   }
+  },
+  "amdr-s3": {
+   "kind": "quantitative",
+   "title": "Fat and carbohydrate in a long study",
+   "text": "In an invented cohort, 90,000 adults were followed for 20 years. The table gives deaths per 1,000 people for groups with different shares of energy from carbohydrate.",
+   "invented": true,
+   "table": {
+    "caption": "Carbohydrate share and deaths (invented data for practice)",
+    "cols": [
+     "Energy from carbohydrate (%)",
+     "Deaths per 1,000 people"
+    ],
+    "rows": [
+     [
+      "Under 35",
+      "148"
+     ],
+     [
+      "35 to 44",
+      "131"
+     ],
+     [
+      "45 to 54",
+      "119"
+     ],
+     [
+      "55 to 64",
+      "121"
+     ],
+     [
+      "65 or more",
+      "140"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-amdr-1",
+   "unit": "diet-planning",
+   "topic": "amdr",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "The AMDR for fat in adults is 20 to 35%. Percent of what?",
+   "options": [
+    "Of the weight of the food eaten in a day",
+    "Of the energy eaten in a day",
+    "Of the fat stored in the body",
+    "Of the RDA for fat in adults"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "So the first step is to turn grams into kilocalories.",
+    "options": [
+     "Weight includes water, and a gram of fat is not worth the same as a gram of starch.",
+     "Right: AMDRs are shares of kilocalories.",
+     "They describe the diet, not the body.",
+     "There is no RDA for total fat in adults."
+    ]
+   }
+  },
+  {
+   "id": "ntr-amdr-2",
+   "unit": "diet-planning",
+   "topic": "amdr",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of Alma's energy comes from fat?",
+   "stimulus": "amdr-s1",
+   "why": {
+    "correct": "$60 \\times 9 = 540$ kcal, and $\\frac{540}{2080} \\times 100 = 26\\%$. That is inside 20 to 35%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctKcal",
+     "args": [
+      60,
+      9,
+      2080
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        60,
+        445
+       ]
+      },
+      "why": "That is the share by weight. Turn grams into kilocalories first."
+     },
+     {
+      "from": {
+       "fn": "pctKcal",
+       "args": [
+        60,
+        4,
+        2080
+       ]
+      },
+      "why": "You used 4 kcal per gram. Fat gives 9."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-amdr-3",
+   "unit": "diet-planning",
+   "topic": "amdr",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of Bruno's energy comes from carbohydrate?",
+   "stimulus": "amdr-s1",
+   "why": {
+    "correct": "$190 \\times 4 = 760$ kcal, and $\\frac{760}{2356} \\times 100 = 32\\%$. That is below the AMDR of 45 to 65%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctKcal",
+     "args": [
+      190,
+      4,
+      2356
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        190,
+        434
+       ]
+      },
+      "why": "That is the share of the weight. Multiply by 4 kcal per gram first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-amdr-4",
+   "unit": "diet-planning",
+   "topic": "amdr",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Bruno's protein is 20% of his energy. Which macronutrient lies above its AMDR in his diet?",
+   "stimulus": "amdr-s1",
+   "options": [
+    "Fat, at 47%",
+    "Protein, at 20%",
+    "Carbohydrate, at 32%",
+    "Not one of them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "32 + 20 + 47 = 99, with rounding. A quick sum is a good check.",
+    "options": [
+     "Right: $124 \\times 9 = 1{,}116$ kcal, which is 47% of 2,356.",
+     "That is inside 10 to 35%.",
+     "That is below its range, not above it.",
+     "The shares add to 100, so if one is low, look for one that is high."
+    ]
+   }
+  },
+  {
+   "id": "ntr-amdr-5",
+   "unit": "diet-planning",
+   "topic": "amdr",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cleo gets 12% of energy from protein, inside the AMDR. Cleo weighs 70 kg, and the RDA for protein is 0.8 g per kg. What is true?",
+   "stimulus": "amdr-s1",
+   "options": [
+    "The protein is enough, since it is inside the AMDR",
+    "The protein is enough, since 45 g is more than 0.8 g",
+    "The protein is too much, since 45 g is over the limit",
+    "The protein is below the RDA of 56 g, despite the AMDR"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Check both the share and the grams. When total energy is low, a normal share can bring too few grams.",
+    "options": [
+     "A share can be fine while the amount is short.",
+     "The 0.8 g is for each kilogram of body weight.",
+     "The RDA is no limit, and 45 g is under it.",
+     "Right: $0.8 \\times 70 = 56$ g, and Cleo gets 45 g."
+    ]
+   }
+  },
+  {
+   "id": "ntr-amdr-6",
+   "unit": "diet-planning",
+   "topic": "amdr",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Carbohydrate gives 55% of a day with 2,400 kcal. How many grams is that?",
+   "why": {
+    "correct": "$0.55 \\times 2400 = 1{,}320$ kcal, and $\\frac{1320}{4} = 330$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gramsFor",
+     "args": [
+      55,
+      2400,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 1320,
+      "why": "Those are kilocalories. Divide by 4 kcal per gram."
+     },
+     {
+      "from": {
+       "fn": "gramsFor",
+       "args": [
+        55,
+        2400,
+        9
+       ]
+      },
+      "why": "You divided by 9, the value for fat."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-amdr-7",
+   "unit": "diet-planning",
+   "topic": "amdr",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A menu for an invented canteen has 1,800 kcal a day. Write the setup for the most fat, in grams, that stays inside the AMDR. Then give the number.",
+   "why": {
+    "correct": "The top of the range is 35%: $\\frac{0.35 \\times 1800}{9} = \\frac{630}{9} = 70$ g."
+   },
+   "setup": {
+    "answer": "0.35*1800/9",
+    "mistakes": [
+     {
+      "expr": "0.35*1800",
+      "why": "Those are kilocalories. Divide by 9 for grams."
+     },
+     {
+      "expr": "0.20*1800/9",
+      "why": "That is the bottom of the range. The most fat goes with 35%."
+     },
+     {
+      "expr": "0.35*1800/4",
+      "why": "Fat gives 9 kcal per gram."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "gramsFor",
+      "args": [
+       35,
+       1800,
+       9
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "askUnit": false,
+     "tol": 0.7
+    }
+   }
+  },
+  {
+   "id": "ntr-amdr-8",
+   "unit": "diet-planning",
+   "topic": "amdr",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the AMDR for carbohydrate have a top end of 65%?",
+   "options": [
+    "More than that much carbohydrate is a poison to the body",
+    "The body is unable to digest more than 65% of its energy as starch",
+    "Above it, little room is left for enough fat and protein",
+    "It is the average that people in the United States eat"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Very high shares of carbohydrate, above all from refined grains and sugar, are also linked with higher blood fats.",
+    "options": [
+     "No such line exists. The reason is about balance.",
+     "It can digest it. Some peoples have lived on more.",
+     "Right: the shares add up to 100, so one crowds out the others.",
+     "The average is lower, about half of energy. The range was not set by habit."
+    ]
+   }
+  },
+  {
+   "id": "ntr-amdr-9",
+   "unit": "diet-planning",
+   "topic": "amdr",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many kilocalories does the fried platter hold?",
+   "stimulus": "amdr-s2",
+   "why": {
+    "correct": "$30 \\times 4 + 20 \\times 4 + 40 \\times 9 = 120 + 80 + 360 = 560$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "kcal",
+     "args": [
+      30,
+      20,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 360,
+      "why": "That is the fat alone. Add the carbohydrate and the protein."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        90,
+        4
+       ]
+      },
+      "why": "You used 4 for each gram. Fat gives 9."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-amdr-10",
+   "unit": "diet-planning",
+   "topic": "amdr",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the rice bowl's energy comes from fat?",
+   "stimulus": "amdr-s2",
+   "why": {
+    "correct": "Total: $65 \\times 4 + 17 \\times 4 + 8 \\times 9 = 400$ kcal. Fat: $\\frac{72}{400} \\times 100 = 18\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctKcal",
+     "args": [
+      8,
+      9,
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        8,
+        90
+       ]
+      },
+      "why": "That is the share by weight. Fat is 9% of the grams and 18% of the energy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-amdr-11",
+   "unit": "diet-planning",
+   "topic": "amdr",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The fried platter is 64% fat by energy. Does this put the person who eats it outside the AMDR?",
+   "stimulus": "amdr-s2",
+   "options": [
+    "Yes, since each meal has to fall between 20 and 35%",
+    "Not by itself, since the AMDR is about the whole diet",
+    "Yes, since a food above 35% is outside the guidelines",
+    "No, since 40 g of 90 g is less than half the weight"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "AMDRs, like all DRIs, describe a usual diet.",
+    "options": [
+     "The range is for the whole diet over days, not for one plate.",
+     "Right: what counts is the balance over days.",
+     "Olive oil is 100% fat by energy. No single food is judged this way.",
+     "The weight has no part in it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-amdr-12",
+   "unit": "diet-planning",
+   "topic": "amdr",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the adult ranges.",
+   "why": {
+    "correct": "The ranges are wide because many different diets can support good health."
+   },
+   "specific": {
+    "frame": "Adults are advised to get ___ of energy from carbohydrate, ___ from fat and ___ from protein.",
+    "slots": {
+     "a": {
+      "label": "Carbohydrate",
+      "options": [
+       "45 to 65%",
+       "10 to 35%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the range for protein."
+      }
+     },
+     "b": {
+      "label": "Fat",
+      "options": [
+       "20 to 35%",
+       "45 to 65%",
+       "5 to 10%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the range for carbohydrate.",
+       "2": "That is far too low for total fat."
+      }
+     },
+     "c": {
+      "label": "Protein",
+      "options": [
+       "10 to 35%",
+       "45 to 65%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the range for carbohydrate."
+      }
+     }
+    },
+    "model": "Adults are advised to get 45 to 65% of energy from carbohydrate, 20 to 35% from fat and 10 to 35% from protein."
+   }
+  },
+  {
+   "id": "ntr-amdr-13",
+   "unit": "diet-planning",
+   "topic": "amdr",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A diet has 50% carbohydrate, 35% fat and 15% protein. Fat is cut to 25% while protein and total energy stay the same. What has to happen?",
+   "options": [
+    "Carbohydrate falls to 40%",
+    "Carbohydrate stays at 50%",
+    "Protein rises to 25%",
+    "Carbohydrate rises to 60%"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "At the same energy, less of one always means more of another. \"Low fat\" and \"low carb\" both raise the question: replaced by what?",
+    "options": [
+     "Then the shares would add to 80%.",
+     "Then 10% of the energy would be missing.",
+     "Protein stays the same in this case.",
+     "Right: $100 - 25 - 15 = 60$."
+    ]
+   }
+  },
+  {
+   "id": "ntr-amdr-14",
+   "unit": "diet-planning",
+   "topic": "amdr",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "For children aged 1 to 3 the AMDR for fat is 30 to 40%, higher than for adults. What is the best reason?",
+   "options": [
+    "They need a lot of energy in small meals",
+    "They are unable to digest starch until age 4",
+    "They burn fat faster because they are lighter",
+    "They have no need for protein at this age"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The ranges change with age: children 1 to 3 have 30 to 40% for fat, and ages 4 to 18 have 25 to 35%.",
+    "options": [
+     "Right: fat packs the most energy into the least food, and the growing brain uses it too.",
+     "They digest it well.",
+     "Body size alone does not set the share of fat.",
+     "They need it for growth. Their range is 5 to 20%."
+    ]
+   }
+  },
+  {
+   "id": "ntr-amdr-15",
+   "unit": "diet-planning",
+   "topic": "amdr",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which description fits the table?",
+   "stimulus": "amdr-s3",
+   "options": [
+    "The more carbohydrate, the more deaths",
+    "A U shape, with the fewest deaths in the middle",
+    "The more carbohydrate, the fewer deaths",
+    "No pattern, since the numbers go up and down"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The two rows with the fewest deaths are the ones inside the AMDR, 45 to 65%.",
+    "options": [
+     "The lowest group has the most deaths.",
+     "Right: 119 and 121 in the middle, higher at both ends.",
+     "The top group has more deaths than the middle.",
+     "They fall and then rise in order. That is a pattern."
+    ]
+   }
+  },
+  {
+   "id": "ntr-amdr-16",
+   "unit": "diet-planning",
+   "topic": "amdr",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the risk ratio for \"under 35\" compared with \"45 to 54\"?",
+   "stimulus": "amdr-s3",
+   "why": {
+    "correct": "$\\frac{148}{119} = 1.24$, a risk 24% higher."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      148,
+      119
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 29,
+      "why": "That is the difference per 1,000. The ratio divides."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        119,
+        148
+       ]
+      },
+      "why": "That is the other way round."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-amdr-17",
+   "unit": "diet-planning",
+   "topic": "amdr",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which fact would most weaken the claim that low carbohydrate itself caused the extra deaths?",
+   "stimulus": "amdr-s3",
+   "options": [
+    "The groups did not hold the same number of people",
+    "The people were followed for 20 years and not for 10",
+    "Many in the lowest group smoked and ate few vegetables",
+    "Some people in the middle groups also died"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What replaces the carbohydrate matters as well: beans and nuts, or processed meat. The share alone does not say.",
+    "options": [
+     "Deaths per 1,000 already allow for that.",
+     "A longer time makes the study stronger.",
+     "Right: those would be confounders.",
+     "People die in every group. The question is how many."
+    ]
+   }
+  }
+ ]
+}
