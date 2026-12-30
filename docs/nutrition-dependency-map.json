@@ -1289,7 +1289,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "body composition explained"
   },
@@ -1301,7 +1305,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "bmi waist measures and their limits explained"
   },
@@ -7317,6 +7324,150 @@
    "taughtIn": "hunger-regulation",
    "dependsOn": [
     "appetite"
+   ]
+  },
+  {
+   "id": "body-composition",
+   "term": "body composition",
+   "aliases": [],
+   "taughtIn": "body-composition",
+   "dependsOn": [
+    "adipose-tissue"
+   ]
+  },
+  {
+   "id": "fat-free-mass",
+   "term": "fat-free mass",
+   "aliases": [
+    "lean mass",
+    "lean body mass"
+   ],
+   "taughtIn": "body-composition",
+   "dependsOn": [
+    "body-composition"
+   ]
+  },
+  {
+   "id": "percent-body-fat",
+   "term": "percent body fat",
+   "aliases": [
+    "body fat percentage"
+   ],
+   "taughtIn": "body-composition",
+   "dependsOn": [
+    "body-composition"
+   ]
+  },
+  {
+   "id": "dxa",
+   "term": "DXA",
+   "aliases": [
+    "dual-energy x-ray absorptiometry",
+    "DEXA"
+   ],
+   "taughtIn": "body-composition",
+   "dependsOn": [
+    "body-composition"
+   ]
+  },
+  {
+   "id": "bioelectrical-impedance",
+   "term": "bioelectrical impedance",
+   "aliases": [
+    "bioelectrical impedance analysis",
+    "impedance"
+   ],
+   "taughtIn": "body-composition",
+   "dependsOn": [
+    "body-composition"
+   ]
+  },
+  {
+   "id": "skinfold",
+   "term": "skinfold",
+   "aliases": [
+    "skinfolds",
+    "skinfold thickness"
+   ],
+   "taughtIn": "body-composition",
+   "dependsOn": [
+    "subcutaneous-fat"
+   ]
+  },
+  {
+   "id": "body-density",
+   "term": "body density",
+   "aliases": [
+    "underwater weighing"
+   ],
+   "taughtIn": "body-composition",
+   "dependsOn": [
+    "body-composition"
+   ]
+  },
+  {
+   "id": "bmi",
+   "term": "BMI",
+   "aliases": [
+    "body mass index (BMI)",
+    "BMIs"
+   ],
+   "taughtIn": "bmi-measures",
+   "dependsOn": [
+    "anthropometric-measurement"
+   ]
+  },
+  {
+   "id": "overweight",
+   "term": "overweight",
+   "aliases": [],
+   "taughtIn": "bmi-measures",
+   "dependsOn": [
+    "bmi"
+   ]
+  },
+  {
+   "id": "underweight",
+   "term": "underweight",
+   "aliases": [],
+   "taughtIn": "bmi-measures",
+   "dependsOn": [
+    "bmi"
+   ]
+  },
+  {
+   "id": "waist-circumference",
+   "term": "waist circumference",
+   "aliases": [
+    "waist measure",
+    "waist measures"
+   ],
+   "taughtIn": "bmi-measures",
+   "dependsOn": [
+    "visceral-fat"
+   ]
+  },
+  {
+   "id": "waist-to-height-ratio",
+   "term": "waist-to-height ratio",
+   "aliases": [
+    "waist to height ratio"
+   ],
+   "taughtIn": "bmi-measures",
+   "dependsOn": [
+    "waist-circumference"
+   ]
+  },
+  {
+   "id": "screening-measure",
+   "term": "screening measure",
+   "aliases": [
+    "screening measures",
+    "screening tool"
+   ],
+   "taughtIn": "bmi-measures",
+   "dependsOn": [
+    "anthropometric-measurement"
    ]
   }
  ],

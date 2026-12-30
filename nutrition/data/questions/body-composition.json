@@ -1,0 +1,657 @@
+{
+ "stimuli": {
+  "body-composition-s1": {
+   "kind": "quantitative",
+   "title": "Same weight, forty years apart",
+   "text": "Mrs. Halvorsen, an invented adult, was scanned at 35 and again at 75.",
+   "invented": true,
+   "table": {
+    "caption": "Two scans of one person (invented data for practice)",
+    "cols": [
+     "Age",
+     "Weight (kg)",
+     "Fat mass (kg)",
+     "Fat-free mass (kg)"
+    ],
+    "rows": [
+     [
+      "35",
+      "68",
+      "20",
+      "48"
+     ],
+     [
+      "75",
+      "68",
+      "27",
+      "?"
+     ]
+    ]
+   }
+  },
+  "body-composition-s2": {
+   "kind": "quantitative",
+   "title": "One person, four methods",
+   "text": "On one morning an invented adult is measured in four ways. A few hours later, after a long shower and a lot of water, two of the tests are repeated.",
+   "invented": true,
+   "table": {
+    "caption": "Four answers to one question (invented data for practice)",
+    "cols": [
+     "Method",
+     "Percent body fat, 8 a.m.",
+     "Percent body fat, noon"
+    ],
+    "rows": [
+     [
+      "DXA scan",
+      "31",
+      "31"
+     ],
+     [
+      "Skinfolds, nurse 1",
+      "27",
+      "not repeated"
+     ],
+     [
+      "Skinfolds, nurse 2",
+      "34",
+      "not repeated"
+     ],
+     [
+      "Bathroom scale with impedance",
+      "29",
+      "25"
+     ]
+    ]
+   }
+  },
+  "body-composition-s3": {
+   "kind": "quantitative",
+   "title": "Weighed under water",
+   "text": "Fat has a density of about 0.90 kg per liter and fat-free tissue about 1.10. A common equation turns the density D of a whole body into percent fat: 495 ÷ D − 450.",
+   "invented": true,
+   "table": {
+    "caption": "Weight and volume (invented data for practice)",
+    "cols": [
+     "Person",
+     "Weight (kg)",
+     "Volume of the body (L)"
+    ],
+    "rows": [
+     [
+      "Ilse",
+      "63.0",
+      "60.6"
+     ],
+     [
+      "Omar",
+      "88.4",
+      "83.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-body-composition-1",
+   "unit": "energy-weight",
+   "topic": "body-composition",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is fat-free mass?",
+   "options": [
+    "The muscles alone",
+    "A body without any water",
+    "All of the body except its fat",
+    "The weight of the bones"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Body weight = fat mass + fat-free mass.",
+    "options": [
+     "Muscle is a large part of it, and there is more.",
+     "Water is the largest part of fat-free mass.",
+     "Right: water, muscle, organs and bone.",
+     "Bones are one part of it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-composition-2",
+   "unit": "energy-weight",
+   "topic": "body-composition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the fat-free mass at 75?",
+   "stimulus": "body-composition-s1",
+   "why": {
+    "correct": "$68 - 27 = 41$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      68,
+      27
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        68,
+        20
+       ]
+      },
+      "why": "That is the value at 35. Use the fat mass at 75."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-composition-3",
+   "unit": "energy-weight",
+   "topic": "body-composition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the percent body fat at 35?",
+   "stimulus": "body-composition-s1",
+   "why": {
+    "correct": "$\\frac{20}{68} \\times 100 = 29\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      20,
+      68
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        20,
+        48
+       ]
+      },
+      "why": "Divide by the whole weight, not by the fat-free mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-composition-4",
+   "unit": "energy-weight",
+   "topic": "body-composition",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The scale showed 68 kg both times. What did it miss?",
+   "stimulus": "body-composition-s1",
+   "options": [
+    "That her height is the same",
+    "That fat had replaced other tissue",
+    "That she had eaten less food for forty years",
+    "That her bones had turned into fat"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Loss of muscle can hide behind a steady weight.",
+    "options": [
+     "Height is not measured by a scale, and it tends to fall with age.",
+     "Right: 7 kg more fat and 7 kg less fat-free mass add up to no change.",
+     "A scan cannot tell that.",
+     "One tissue does not turn into the other."
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-composition-5",
+   "unit": "energy-weight",
+   "topic": "body-composition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does this change mean for her resting energy use?",
+   "stimulus": "body-composition-s1",
+   "options": [
+    "It is lower at 75",
+    "It is higher at 75, since fat burns more",
+    "It is the same, since weight is the same",
+    "It has stopped"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Strength training slows the loss of muscle at any age.",
+    "options": [
+     "Right: fat-free tissue uses most of the energy at rest, and there is less of it.",
+     "Fat tissue uses little energy for each kilogram.",
+     "Weight alone does not set it.",
+     "It goes on as long as a person lives."
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-composition-6",
+   "unit": "energy-weight",
+   "topic": "body-composition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the difference between the two nurses show?",
+   "stimulus": "body-composition-s2",
+   "options": [
+    "The person gained fat between the two tests",
+    "Skinfolds measure bone",
+    "One nurse used an x-ray by mistake",
+    "The result depends on who pinches"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With one trained person and the same spots each time, skinfolds can still show a trend.",
+    "options": [
+     "Both tests took place on one morning.",
+     "They measure a fold of skin and fat.",
+     "Nothing points to that.",
+     "Right: place, angle and training all matter."
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-composition-7",
+   "unit": "energy-weight",
+   "topic": "body-composition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did the bathroom scale give a lower value at noon?",
+   "stimulus": "body-composition-s2",
+   "options": [
+    "The person burned 4% body fat in a long, hot shower",
+    "The scale became more exact by noon",
+    "Water let the current pass more easily",
+    "Wet feet add body fat to the reading"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The device measures resistance. Fat is a guess from that.",
+    "options": [
+     "That is not possible in a few hours.",
+     "It drifted away from the DXA value.",
+     "Right: the scale reads easy flow as more fat-free mass.",
+     "If anything, wet feet lower the resistance."
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-composition-8",
+   "unit": "energy-weight",
+   "topic": "body-composition",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which method gave the same value both times?",
+   "stimulus": "body-composition-s2",
+   "options": [
+    "DXA",
+    "Skinfolds",
+    "The bathroom scale",
+    "Two of the four methods"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "DXA is a common reference, but it also has an error of a few points between machines.",
+    "options": [
+     "Right: it depends less on water and on the person who does it.",
+     "They were not repeated.",
+     "It moved from 29 to 25.",
+     "One method was repeated with the same value."
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-composition-9",
+   "unit": "energy-weight",
+   "topic": "body-composition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points did the reading of the bathroom scale change?",
+   "stimulus": "body-composition-s2",
+   "why": {
+    "correct": "$29 - 25 = 4$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      29,
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4,
+        29
+       ]
+      },
+      "why": "That is the change in percent of the first value. Points are a plain difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-composition-10",
+   "unit": "energy-weight",
+   "topic": "body-composition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the body density of Omar in kilograms per liter?",
+   "stimulus": "body-composition-s3",
+   "why": {
+    "correct": "$\\frac{88.4}{83.4} = 1.06$ kg/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      88.4,
+      83.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "unit": "kg/L",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        83.4,
+        88.4
+       ]
+      },
+      "why": "Density is weight divided by volume. You turned it around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-composition-11",
+   "unit": "energy-weight",
+   "topic": "body-composition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Use the density 1.06 to find the percent body fat of Omar.",
+   "stimulus": "body-composition-s3",
+   "why": {
+    "correct": "$\\frac{495}{1.06} - 450 = 467 - 450 = 17\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        495,
+        1.06
+       ]
+      },
+      450
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        495,
+        1.06
+       ]
+      },
+      "why": "You left out the last step. Subtract 450."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-composition-12",
+   "unit": "energy-weight",
+   "topic": "body-composition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The density of Ilse is 1.04. How does her share of fat compare with that of Omar, and why?",
+   "stimulus": "body-composition-s3",
+   "options": [
+    "Lower, since a lower density means less fat",
+    "Higher, since fat is the lighter tissue",
+    "The same, since both sink in water",
+    "It is not comparable, since she weighs far less than he does"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Women have more body fat than men on average. It is needed for hormones, pregnancy and milk.",
+    "options": [
+     "Fat has the lower density, so more fat lowers the value.",
+     "Right: 495 ÷ 1.04 − 450 is about 26%.",
+     "Both are close to the density of water. The small difference counts.",
+     "Density does not depend on the size of the body."
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-composition-13",
+   "unit": "energy-weight",
+   "topic": "body-composition",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match the method with what it uses.",
+   "why": {
+    "correct": "No method weighs the fat itself. Each one measures something else and works back."
+   },
+   "specific": {
+    "frame": "DXA uses ___. Impedance uses ___. Calipers measure ___.",
+    "slots": {
+     "a": {
+      "label": "DXA",
+      "options": [
+       "weak x-rays",
+       "sound waves"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is ultrasound, another method."
+      }
+     },
+     "b": {
+      "label": "Impedance",
+      "options": [
+       "a small current",
+       "a magnet"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is used in MRI, a method for research."
+      }
+     },
+     "c": {
+      "label": "Calipers",
+      "options": [
+       "a fold of skin and fat",
+       "the length of a bone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That does not tell the share of fat."
+      }
+     }
+    },
+    "model": "DXA uses weak x-rays. Impedance uses a small current. Calipers measure a fold of skin and fat."
+   }
+  },
+  {
+   "id": "ntr-body-composition-14",
+   "unit": "energy-weight",
+   "topic": "body-composition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented adult weighs 90 kg with 32% body fat. How many kilograms of fat-free mass is that?",
+   "why": {
+    "correct": "$100 - 32 = 68\\%$ is not fat, and $0.68 \\times 90 = 61.2$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      90,
+      0.68
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        90,
+        0.32
+       ]
+      },
+      "why": "That is the fat mass. Subtract it from the weight."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-composition-15",
+   "unit": "energy-weight",
+   "topic": "body-composition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A clinic wants to see whether a strength class helps older adults keep muscle. Which plan is best?",
+   "options": [
+    "Weigh each person on one scale before and after the class",
+    "Ask them how strong they feel",
+    "Use a different method at the end",
+    "Use the same DXA machine before and after"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A control group without the class would make the plan stronger.",
+    "options": [
+     "Weight does not tell muscle from fat.",
+     "That can help, but it does not measure tissue.",
+     "Then a change could come from the method.",
+     "Right: the same tool under the same conditions shows a change best."
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-composition-16",
+   "unit": "energy-weight",
+   "topic": "body-composition",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about body composition are right? Select all that apply.",
+   "options": [
+    "Two people with the same weight can have different amounts of fat",
+    "Fat has no use in the body",
+    "Where fat lies matters for health",
+    "Muscle turns into fat when training stops"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The number is a description of a body and not a grade.",
+    "options": [
+     "Right: that is the reason to look beyond the scale.",
+     "Not right: it stores energy, makes hormones, cushions and keeps warm.",
+     "Right: much fat deep in the belly is linked with more risk.",
+     "Not right: muscle shrinks, and fat may grow. They are separate tissues."
+    ]
+   }
+  },
+  {
+   "id": "ntr-body-composition-17",
+   "unit": "energy-weight",
+   "topic": "body-composition",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gym prints \"Body fat: 22.47%\" from a hand grip device. Which criticism is right? Select all that apply.",
+   "options": [
+    "Body fat above 20% is impossible",
+    "The digits promise more than the device can give",
+    "A hand grip device measures bone",
+    "Percent body fat should be given in kilograms"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Watch a trend with the same device at the same time of day, if the number is needed at all.",
+    "options": [
+     "Not right: most adults have more.",
+     "Right: such devices can be off by several points.",
+     "Not right: it measures the resistance to a small current.",
+     "Not right: a percent has no kilograms."
+    ]
+   }
+  }
+ ]
+}
