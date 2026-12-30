@@ -1,0 +1,678 @@
+{
+ "stimuli": {
+  "mental-health-society-s1": {
+   "kind": "quantitative",
+   "title": "Mental illness among adults in the United States",
+   "text": "A yearly survey asks adults about signs of mental illness and about treatment in the past year.",
+   "source": "Substance Abuse and Mental Health Services Administration, 2025 National Survey on Drug Use and Health (July 27, 2026)",
+   "table": {
+    "caption": "Mental illness and treatment, 2025",
+    "cols": [
+     "Adults 18 and over, 2025",
+     "Share",
+     "People"
+    ],
+    "rows": [
+     [
+      "Any mental illness",
+      "20.6%",
+      "54.6 million"
+     ],
+     [
+      "Serious mental illness",
+      "6.9%",
+      "18.2 million"
+     ],
+     [
+      "Received treatment, among those with any mental illness",
+      "50.9%",
+      "27.8 million"
+     ],
+     [
+      "Received treatment, among those with serious mental illness",
+      "67.7%",
+      "12.3 million"
+     ]
+    ]
+   }
+  },
+  "mental-health-society-s2": {
+   "kind": "quantitative",
+   "title": "Hard year, good neighbors",
+   "text": "In an invented city 1,600 adults were sorted by two questions: did you have a hard year (illness, job loss, eviction), and do you have people you can count on? The table shows how many in each group had strong signs of depression.",
+   "invented": true,
+   "table": {
+    "caption": "Hardship, support and signs of depression (invented data for practice)",
+    "cols": [
+     "Group",
+     "Adults",
+     "Strong signs"
+    ],
+    "rows": [
+     [
+      "Few hardships, many to count on",
+      "400",
+      "24"
+     ],
+     [
+      "Few hardships, few to count on",
+      "400",
+      "32"
+     ],
+     [
+      "Hard year, many to count on",
+      "400",
+      "48"
+     ],
+     [
+      "Hard year, few to count on",
+      "400",
+      "120"
+     ]
+    ]
+   }
+  },
+  "mental-health-society-s3": {
+   "kind": "text",
+   "title": "The house on Fenn Road",
+   "text": "Read about an invented place. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "Until 1974 the state hospital at Fenn Road held 1,900 patients. Some had come for a month and stayed for thirty years. \"You got up at six, all of you, and you wore what was on the pile,\" Agnes recalls. Then came new medicines, court rulings and a law. The wards were closed. The state promised twelve small centers in the towns. It opened three.<br>Agnes got a room, a job in a bakery and a nurse who came on Thursdays. \"I had a key,\" she says. Her friend Wendell got a bus ticket. He slept in the station, was arrested for it nine times, and was treated, now and then, in the county jail."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-mental-health-society-1",
+   "unit": "health-medicine",
+   "topic": "mental-health-society",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the social causation view say?",
+   "options": [
+    "Mental illness leads people into hardship",
+    "Hardship can bring about mental illness",
+    "Mental illness is an invention of doctors",
+    "Mental illness runs in families"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Both views are supported by evidence, and their weight differs from one condition to another.",
+    "options": [
+     "This is the social selection view.",
+     "Right: strain comes first, illness second.",
+     "This is closer to a radical version of labeling theory.",
+     "It often does. This view is about conditions of life."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mental-health-society-2",
+   "unit": "health-medicine",
+   "topic": "mental-health-society",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of adults with any mental illness did not receive treatment?",
+   "stimulus": "mental-health-society-s1",
+   "why": {
+    "correct": "$100 - 50.9 = 49.1\\%$. This is the treatment gap."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      50.9
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.15,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        67.7
+       ]
+      },
+      "why": "That is the gap for serious mental illness."
+     },
+     {
+      "value": 50.9,
+      "why": "That is the share who did receive it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-mental-health-society-3",
+   "unit": "health-medicine",
+   "topic": "mental-health-society",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many million adults with serious mental illness did not receive treatment?",
+   "stimulus": "mental-health-society-s1",
+   "why": {
+    "correct": "$18.2 - 12.3 = 5.9$ million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      18.2,
+      12.3
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "tol": 0.06,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        54.6,
+        27.8
+       ]
+      },
+      "why": "That is the number for any mental illness."
+     },
+     {
+      "value": 12.3,
+      "why": "That is the number who were treated."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-mental-health-society-4",
+   "unit": "health-medicine",
+   "topic": "mental-health-society",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The survey visits households. Whom does it miss, and in which direction does this push the 6.9%?",
+   "stimulus": "mental-health-society-s1",
+   "options": [
+    "People in jail, in hospital or on the street, so it is too high",
+    "Rich people in large houses, so it is too low",
+    "People in jail, in hospital or on the street, so it is too low",
+    "No one is missed, so it is exact"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Always ask who had no chance to be asked. The survey also relies on people's own answers, and stigma keeps some from giving them.",
+    "options": [
+     "Those missed have higher rates, so leaving them out lowers the figure.",
+     "Nothing suggests that they are left out or have higher rates.",
+     "Right: serious mental illness is more common among them.",
+     "A survey of households can't reach those who have none."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mental-health-society-5",
+   "unit": "health-medicine",
+   "topic": "mental-health-society",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which reason for the treatment gap is a structural one?",
+   "stimulus": "mental-health-society-s1",
+   "options": [
+    "Some people think that they will manage alone",
+    "Too few therapists, and high costs",
+    "A person forgets the appointment",
+    "Many people with mental illness are too weak to call"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In surveys people name cost, not knowing where to go, and the wish to handle it alone. The first two can be changed by policy.",
+    "options": [
+     "This is an attitude, though a culture may teach it.",
+     "Right: these lie outside the person.",
+     "It happens, and it does not explain a gap of millions.",
+     "This turns the gap into a flaw in people."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mental-health-society-6",
+   "unit": "health-medicine",
+   "topic": "mental-health-society",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Among adults with a hard year, by how many percentage points is the share with strong signs higher for those with few to count on?",
+   "stimulus": "mental-health-society-s2",
+   "why": {
+    "correct": "$\\frac{120}{400} = 30\\%$ and $\\frac{48}{400} = 12\\%$. $30 - 12 = 18$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        120,
+        400
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        48,
+        400
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "pct",
+         "args": [
+          32,
+          400
+         ]
+        },
+        {
+         "fn": "pct",
+         "args": [
+          24,
+          400
+         ]
+        }
+       ]
+      },
+      "why": "That is the gap among those with few hardships."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        120,
+        48
+       ]
+      },
+      "why": "That is the difference in people. Turn both into percents."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-mental-health-society-7",
+   "unit": "health-medicine",
+   "topic": "mental-health-society",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Among adults with few hardships support makes a difference of just 2 points. Which idea fits the whole table?",
+   "stimulus": "mental-health-society-s2",
+   "options": [
+    "Social selection",
+    "Deinstitutionalization",
+    "The gender paradox",
+    "Stress buffering"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Support works like an umbrella. On a dry day it hardly matters who has one.",
+    "options": [
+     "The table does not show people drifting down the ladder.",
+     "No hospital has been closed here.",
+     "Women and men are not listed apart.",
+     "Right: support matters most when life is hard."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mental-health-society-8",
+   "unit": "health-medicine",
+   "topic": "mental-health-society",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why might the table overstate what support does?",
+   "stimulus": "mental-health-society-s2",
+   "options": [
+    "The four groups are of the same size",
+    "The survey was done in one city",
+    "Depression can make friends drift away",
+    "A hard year was defined by illness, job loss or eviction, and other blows were left out"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "To test the direction, follow people over time: measure support first and signs of depression a year later.",
+    "options": [
+     "This makes the comparison easy and biases nothing.",
+     "It limits how far the result reaches and does not push it upward.",
+     "Right: then the few to count on would be a result.",
+     "This might blur the groups. It gives no reason why support would look stronger than it is."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mental-health-society-9",
+   "unit": "health-medicine",
+   "topic": "mental-health-society",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the closing of such hospitals called?",
+   "stimulus": "mental-health-society-s3",
+   "options": [
+    "Medicalization",
+    "Deinstitutionalization",
+    "Social selection",
+    "Demedicalization"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In the United States about 560,000 people lived in state mental hospitals in 1955. By the 1990s it was fewer than 80,000.",
+    "options": [
+     "The trouble was already seen as a medical one.",
+     "Right: people moved from large hospitals into the community.",
+     "That is a drift down the ladder due to illness.",
+     "Both Agnes and Wendell still have an illness that calls for care."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mental-health-society-10",
+   "unit": "health-medicine",
+   "topic": "mental-health-society",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"I had a key.\" What does the key stand for, in the terms of Goffman's total institution?",
+   "stimulus": "mental-health-society-s3",
+   "options": [
+    "Control over her own day and door",
+    "Her rise into a higher social class",
+    "Proof that she is cured",
+    "A sign that the hospital trusted her"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The pile of clothes and the key belong together. The first took the self apart, and the second gave some of it back.",
+    "options": [
+     "Right: the ward had taken this from her.",
+     "A room and a job in a bakery hardly mean this.",
+     "She still sees a nurse on Thursdays.",
+     "The hospital is closed, and the key is to her own room."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mental-health-society-11",
+   "unit": "health-medicine",
+   "topic": "mental-health-society",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A critic says, \"Closing the hospitals was a mistake.\" Another says, \"Not building the centers was.\" What evidence would separate the two claims?",
+   "stimulus": "mental-health-society-s3",
+   "options": [
+    "How large the old hospital was",
+    "What Agnes thinks of her years at Fenn Road",
+    "How many people live in towns today",
+    "How people fared where centers were built"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Studies of programs that followed people closely in the community found fewer days in hospital and no more harm. Where money did not follow the patients, many ended up on the street or in jail.",
+    "options": [
+     "Size tells nothing on what came after.",
+     "It matters and it is one voice. Both speakers might accept it.",
+     "It is not linked to either claim.",
+     "Right: compare towns with a center and towns without one."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mental-health-society-12",
+   "unit": "health-medicine",
+   "topic": "mental-health-society",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For depression, researchers find that poverty in childhood comes before the illness. For schizophrenia, patients often end lower on the ladder than their parents. Which reading fits?",
+   "options": [
+    "Selection for the first, causation for the second",
+    "Causation for both",
+    "Causation for the first, selection for the second",
+    "Neither, since both are genetic"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In most cases both arrows are at work. A person who is poor falls ill, loses work and grows poorer.",
+    "options": [
+     "This turns the two around.",
+     "For schizophrenia the drop comes after the illness begins.",
+     "Right: the order in time differs.",
+     "Genes play a part in both. The findings are about the order of poverty and illness."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mental-health-society-13",
+   "unit": "health-medicine",
+   "topic": "mental-health-society",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are examples of labeling theory applied to mental illness? Select all that apply.",
+   "options": [
+    "After a stay in a clinic, a man's anger at a parking ticket is called \"a symptom\"",
+    "A woman hides her diagnosis since she expects landlords to refuse her",
+    "A drug lowers the level of a substance in the brain",
+    "People with secure housing recover faster"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Thomas Scheff argued in 1966 that the label itself can fix a person in a role. Bruce Link's softer version has held up better: a label does not create the illness, but fear of rejection adds harm.",
+    "options": [
+     "Right: the label colors what he does.",
+     "Right: she has learned what the label brings.",
+     "Not right: this is about the body.",
+     "Not right: this is about resources and not about a label."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mental-health-society-14",
+   "unit": "health-medicine",
+   "topic": "mental-health-society",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Tomas, 24, is anxious each month before rent is due. His rent takes 60% of his pay, and three of his friends feel the same. What would C. Wright Mills say?",
+   "options": [
+    "This is a public issue as well as a private trouble",
+    "Tomas needs to breathe more slowly",
+    "Tomas's friends have made him anxious by talking about it",
+    "This is not a matter for sociology"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Therapy and lower rent do not exclude each other. The question is what we miss if we look at just one of them.",
+    "options": [
+     "Right: many share it, and its source is in the housing market.",
+     "It may help tonight. It leaves the rent where it is.",
+     "They share a situation, and not just a mood.",
+     "How feelings are linked to conditions of life is a core question of it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mental-health-society-15",
+   "unit": "health-medicine",
+   "topic": "mental-health-society",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences about three findings.",
+   "why": {
+    "correct": "Three words, three questions: what protects, what comes first, and who is left out?"
+   },
+   "specific": {
+    "frame": "Friends who weaken the harm done by a layoff act as a ___. That an illness makes people slide down the ladder is called social ___. The share of people with a condition who get no care is the treatment ___.",
+    "slots": {
+     "a": {
+      "label": "The friends",
+      "options": [
+       "buffer",
+       "stressor"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A stressor is what does the harm. Here it is the layoff."
+      }
+     },
+     "b": {
+      "label": "The slide",
+      "options": [
+       "selection",
+       "causation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be hardship that brings on the illness."
+      }
+     },
+     "c": {
+      "label": "The share",
+      "options": [
+       "gap",
+       "plan"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A plan is what a clinic writes for one patient."
+      }
+     }
+    },
+    "model": "Friends who weaken the harm done by a layoff act as a buffer. That an illness makes people slide down the ladder is called social selection. The share of people with a condition who get no care is the treatment gap."
+   }
+  },
+  {
+   "id": "sgy-mental-health-society-16",
+   "unit": "health-medicine",
+   "topic": "mental-health-society",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "More young people say in surveys that they feel anxious than twenty years ago. Which pair names two explanations that a researcher should tell apart?",
+   "options": [
+    "Weaker characters, or stronger ones",
+    "More young people, or fewer",
+    "More distress, or more willingness to report it",
+    "Better phones, or worse ones"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look for signs that do not depend on what people call their feelings, and for surveys that kept the same questions. Many researchers think that both explanations hold in part.",
+    "options": [
+     "Neither can be measured, and both blame a cohort.",
+     "The surveys give shares, so numbers of people do not matter.",
+     "Right: a rise in answers can come from either.",
+     "Phones are one possible cause of the first explanation. The pair does not name two readings of the data."
+    ]
+   }
+  },
+  {
+   "id": "sgy-mental-health-society-17",
+   "unit": "health-medicine",
+   "topic": "mental-health-society",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented county 1,500 of 6,000 renters and 1,080 of 9,000 homeowners report strong distress. How many times as common is it among renters?",
+   "why": {
+    "correct": "Renters: $\\frac{1500}{6000} = 25\\%$. Homeowners: $\\frac{1080}{9000} = 12\\%$. $25 \\div 12 = 2.08$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        1500,
+        6000
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        1080,
+        9000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.04,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1500,
+        1080
+       ]
+      },
+      "why": "That compares numbers of people. The groups differ in size, so use the rates."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        25,
+        12
+       ]
+      },
+      "why": "That is the gap in percentage points. Divide to find how many times."
+     }
+    ]
+   }
+  }
+ ]
+}

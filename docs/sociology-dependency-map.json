@@ -2171,7 +2171,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "mental health and society explained"
   },
@@ -11487,6 +11491,86 @@
    "dependsOn": [
     "global-stratification",
     "social-determinants-health"
+   ]
+  },
+  {
+   "id": "mental-disorder-soc",
+   "term": "mental disorder (definition)",
+   "aliases": [],
+   "taughtIn": "mental-health-society",
+   "dependsOn": [
+    "disease-illness"
+   ]
+  },
+  {
+   "id": "social-causation",
+   "term": "social causation",
+   "aliases": [
+    "social causation hypothesis"
+   ],
+   "taughtIn": "mental-health-society",
+   "dependsOn": [
+    "mental-disorder-soc",
+    "social-gradient"
+   ]
+  },
+  {
+   "id": "social-selection",
+   "term": "social selection",
+   "aliases": [
+    "downward drift",
+    "drift hypothesis"
+   ],
+   "taughtIn": "mental-health-society",
+   "dependsOn": [
+    "social-causation"
+   ]
+  },
+  {
+   "id": "stress-process",
+   "term": "stress process",
+   "aliases": [
+    "stress process model",
+    "stressor",
+    "stressors"
+   ],
+   "taughtIn": "mental-health-society",
+   "dependsOn": [
+    "social-causation"
+   ]
+  },
+  {
+   "id": "stress-buffering",
+   "term": "stress buffering",
+   "aliases": [
+    "buffering effect",
+    "buffer against stress"
+   ],
+   "taughtIn": "mental-health-society",
+   "dependsOn": [
+    "stress-process",
+    "social-support"
+   ]
+  },
+  {
+   "id": "deinstitutionalization-mental",
+   "term": "deinstitutionalization (mental health)",
+   "aliases": [
+    "community mental health"
+   ],
+   "taughtIn": "mental-health-society",
+   "dependsOn": [
+    "total-institution",
+    "mental-disorder-soc"
+   ]
+  },
+  {
+   "id": "treatment-gap",
+   "term": "treatment gap",
+   "aliases": [],
+   "taughtIn": "mental-health-society",
+   "dependsOn": [
+    "mental-disorder-soc"
    ]
   },
   {
