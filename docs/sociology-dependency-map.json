@@ -1630,7 +1630,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "family forms across societies explained"
   },
@@ -1786,7 +1790,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "religion as a social institution explained"
   },
@@ -8561,6 +8569,171 @@
    "taughtIn": "disability-society",
    "dependsOn": [
     "disability-soc"
+   ]
+  },
+  {
+   "id": "family-soc",
+   "term": "family (sociology)",
+   "aliases": [],
+   "taughtIn": "family-forms",
+   "dependsOn": [
+    "social-institution"
+   ]
+  },
+  {
+   "id": "kinship",
+   "term": "kinship",
+   "aliases": [
+    "kinship system"
+   ],
+   "taughtIn": "family-forms",
+   "dependsOn": [
+    "family-soc"
+   ]
+  },
+  {
+   "id": "nuclear-family",
+   "term": "nuclear family",
+   "aliases": [
+    "nuclear families"
+   ],
+   "taughtIn": "family-forms",
+   "dependsOn": [
+    "family-soc"
+   ]
+  },
+  {
+   "id": "extended-family",
+   "term": "extended family",
+   "aliases": [
+    "extended families"
+   ],
+   "taughtIn": "family-forms",
+   "dependsOn": [
+    "nuclear-family"
+   ]
+  },
+  {
+   "id": "monogamy",
+   "term": "monogamy",
+   "aliases": [
+    "monogamous"
+   ],
+   "taughtIn": "family-forms",
+   "dependsOn": []
+  },
+  {
+   "id": "polygamy",
+   "term": "polygamy",
+   "aliases": [
+    "polygyny",
+    "polyandry",
+    "polygamous"
+   ],
+   "taughtIn": "family-forms",
+   "dependsOn": [
+    "monogamy"
+   ]
+  },
+  {
+   "id": "descent-rule",
+   "term": "patrilineal descent",
+   "aliases": [
+    "matrilineal descent",
+    "bilateral descent",
+    "patrilineal",
+    "matrilineal"
+   ],
+   "taughtIn": "family-forms",
+   "dependsOn": [
+    "kinship"
+   ]
+  },
+  {
+   "id": "residence-rule",
+   "term": "patrilocal residence",
+   "aliases": [
+    "matrilocal residence",
+    "neolocal residence",
+    "patrilocal",
+    "matrilocal",
+    "neolocal"
+   ],
+   "taughtIn": "family-forms",
+   "dependsOn": [
+    "kinship"
+   ]
+  },
+  {
+   "id": "chosen-family",
+   "term": "chosen family",
+   "aliases": [
+    "fictive kin",
+    "chosen families"
+   ],
+   "taughtIn": "family-forms",
+   "dependsOn": [
+    "kinship"
+   ]
+  },
+  {
+   "id": "religion-soc",
+   "term": "religion (sociology)",
+   "aliases": [],
+   "taughtIn": "religion-sociology",
+   "dependsOn": [
+    "social-institution"
+   ]
+  },
+  {
+   "id": "substantive-definition",
+   "term": "substantive definition of religion",
+   "aliases": [
+    "substantive definition"
+   ],
+   "taughtIn": "religion-sociology",
+   "dependsOn": [
+    "religion-soc"
+   ]
+  },
+  {
+   "id": "functional-definition",
+   "term": "functional definition of religion",
+   "aliases": [
+    "functional definition"
+   ],
+   "taughtIn": "religion-sociology",
+   "dependsOn": [
+    "religion-soc",
+    "social-function"
+   ]
+  },
+  {
+   "id": "religiosity",
+   "term": "religiosity",
+   "aliases": [],
+   "taughtIn": "religion-sociology",
+   "dependsOn": [
+    "religion-soc",
+    "operational-definition"
+   ]
+  },
+  {
+   "id": "believing-without-belonging",
+   "term": "believing without belonging",
+   "aliases": [],
+   "taughtIn": "religion-sociology",
+   "dependsOn": [
+    "religiosity"
+   ]
+  },
+  {
+   "id": "methodological-agnosticism",
+   "term": "methodological agnosticism",
+   "aliases": [],
+   "taughtIn": "religion-sociology",
+   "dependsOn": [
+    "value-neutrality"
    ]
   }
  ],

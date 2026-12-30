@@ -1,0 +1,656 @@
+{
+ "stimuli": {
+  "religion-sociology-s1": {
+   "kind": "quantitative",
+   "title": "The valley of Orrin",
+   "text": "A student surveyed 500 adults in a valley. Each person answered all four questions. Everyone who attends services also belongs to a religious group.",
+   "invented": true,
+   "table": {
+    "caption": "Answers of 500 adults (invented data for practice)",
+    "cols": [
+     "Question",
+     "Yes"
+    ],
+    "rows": [
+     [
+      "I belong to a religious group",
+      "340"
+     ],
+     [
+      "I believe in God or a higher power",
+      "390"
+     ],
+     [
+      "I pray at least once a week",
+      "230"
+     ],
+     [
+      "I attend a service at least once a month",
+      "120"
+     ]
+    ]
+   }
+  },
+  "religion-sociology-s2": {
+   "kind": "text",
+   "title": "The walk to the singer's house",
+   "text": "Read the field notes. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "Every August about 300 people walk nine miles to the house where the singer Marla Quill died. They wear a green ribbon. Nobody talks for the last mile. At the gate they sing three of her songs, always the same three, and each takes a leaf from the hedge. A nurse who has come for eleven years told me: ‘My sister and I had stopped speaking. We met again here.’ A man said: ‘I do not think she hears us. She is dead. But I am a better man in September.’"
+  },
+  "religion-sociology-s3": {
+   "kind": "quantitative",
+   "title": "Three answers over nineteen years",
+   "text": "The table shows the share of adults in the United States who gave each answer.",
+   "source": "Pew Research Center, Religious Landscape Studies (2007) and National Public Opinion Reference Survey (2020, 2026), report of October 28, 2026",
+   "table": {
+    "caption": "Four measures of religiosity, United States",
+    "cols": [
+     "Year",
+     "Identify with a religion",
+     "Pray daily",
+     "Religion is very important",
+     "Attend monthly"
+    ],
+    "rows": [
+     [
+      "2007",
+      "83%",
+      "58%",
+      "56%",
+      "not comparable"
+     ],
+     [
+      "2020",
+      "71%",
+      "48%",
+      "45%",
+      "33%"
+     ],
+     [
+      "2026",
+      "70%",
+      "47%",
+      "44%",
+      "34%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-religion-sociology-1",
+   "unit": "religion",
+   "topic": "religion-sociology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a sociologist of religion leave open while doing research?",
+   "options": [
+    "How often people attend services",
+    "What the believers do for one another in hard times",
+    "Whether the beliefs are true",
+    "Who leads and who follows in the group"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The rule is called methodological agnosticism. It holds for believers and nonbelievers in the job alike.",
+    "options": [
+     "This can be counted, and often is.",
+     "This can be watched and asked about.",
+     "Right: no survey or field note can settle that.",
+     "This is a standard question about any group."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religion-sociology-2",
+   "unit": "religion",
+   "topic": "religion-sociology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the adults say that they believe in God or a higher power?",
+   "stimulus": "religion-sociology-s1",
+   "why": {
+    "correct": "$\\frac{390}{500} = 78\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      390,
+      500
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        340,
+        500
+       ]
+      },
+      "why": "That is the row for belonging. Read the row for belief."
+     },
+     {
+      "value": 390,
+      "why": "That is the number of people. Divide by 500."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-religion-sociology-3",
+   "unit": "religion",
+   "topic": "religion-sociology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of the people who belong to a religious group, what percent attend at least once a month?",
+   "stimulus": "religion-sociology-s1",
+   "why": {
+    "correct": "$\\frac{120}{340} = 35.3\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      120,
+      340
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        120,
+        500
+       ]
+      },
+      "why": "You divided by all adults. The question is about those who belong."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        120,
+        390
+       ]
+      },
+      "why": "You divided by the believers. Use the 340 who belong."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-religion-sociology-4",
+   "unit": "religion",
+   "topic": "religion-sociology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A headline reads, \"Orrin: three in four are religious.\" What is wrong with it?",
+   "stimulus": "religion-sociology-s1",
+   "options": [
+    "It should have said that nobody in Orrin is religious",
+    "A survey is unable to ask about belief",
+    "The number should be about half of what the table shows",
+    "It hides which measure of religiosity was used"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "State the question with the number: 78% believe, 24% attend each month. Both are true of the same valley.",
+    "options": [
+     "Each of the four counts is well above zero.",
+     "It can ask. It records what people say.",
+     "The table supports 78% for belief. The trouble is the word \"religious\".",
+     "Right: the share runs from 24% to 78% with the question."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religion-sociology-5",
+   "unit": "religion",
+   "topic": "religion-sociology",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At least 50 people in the valley believe but belong to no group. What name do sociologists give to this pattern?",
+   "stimulus": "religion-sociology-s1",
+   "options": [
+    "Belonging without believing",
+    "Methodological agnosticism",
+    "Believing without belonging",
+    "A substantive definition of religion"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "390 believe and 340 belong, so at least 50 believers are not members. Grace Davie coined the phrase in 1994, writing about Britain.",
+    "options": [
+     "This would be members who do not hold the beliefs. It exists too.",
+     "That is a rule for researchers, not a pattern among people.",
+     "Right: the belief is there, the membership is not.",
+     "That is a way to say what religion is."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religion-sociology-6",
+   "unit": "religion",
+   "topic": "religion-sociology",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Under a functional definition of religion, why might the walk count?",
+   "stimulus": "religion-sociology-s2",
+   "options": [
+    "The walkers believe that the singer is a god",
+    "It binds people together and gives them meaning",
+    "Three hundred people is enough to form a religion",
+    "The walk is held at the same time each year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ribbon, silence, song and leaf work much as they would in a service.",
+    "options": [
+     "The man says that she is dead and does not hear them.",
+     "Right: the definition asks what the practice does.",
+     "Neither kind of definition sets a number.",
+     "So is a tax deadline. A fixed date alone does not count."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religion-sociology-7",
+   "unit": "religion",
+   "topic": "religion-sociology",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which line in the notes would lead a researcher with a substantive definition to say no?",
+   "stimulus": "religion-sociology-s2",
+   "options": [
+    "\"I do not think she hears us. She is dead.\"",
+    "\"We met again here.\"",
+    "\"But I am a better man in September.\"",
+    "\"Nobody talks for the last mile.\""
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A substantive definition asks for belief in God, gods, spirits or another reality.",
+    "options": [
+     "Right: no being or world beyond this one is claimed.",
+     "This shows a tie being mended. It is about what the walk does.",
+     "This shows an effect on conduct, a point for the other definition.",
+     "A shared silence tells you about practice, not about belief."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religion-sociology-8",
+   "unit": "religion",
+   "topic": "religion-sociology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the main cost of using a functional definition?",
+   "stimulus": "religion-sociology-s2",
+   "options": [
+    "It leaves out each group that has no building",
+    "It forces the researcher to believe",
+    "It misses what members of a faith do for each other in daily life",
+    "It may take in so much that the word loses its use"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The other definition has the opposite cost. If it asks for a god, some forms of Buddhism fall outside, although their members and scholars call them a religion.",
+    "options": [
+     "It says nothing on buildings. It looks at effects.",
+     "A definition of this kind makes no demand on the researcher's faith.",
+     "That is just what it looks at.",
+     "Right: teams, nations and fan clubs may all count."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religion-sociology-9",
+   "unit": "religion",
+   "topic": "religion-sociology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did the share who pray daily fall from 2007 to 2026?",
+   "stimulus": "religion-sociology-s3",
+   "why": {
+    "correct": "$58 - 47 = 11$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      58,
+      47
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        58,
+        47
+       ]
+      },
+      "why": "That is the percent change. The question asks for points."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        83,
+        70
+       ]
+      },
+      "why": "That is the fall in the share who identify with a religion."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-religion-sociology-10",
+   "unit": "religion",
+   "topic": "religion-sociology",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement fits the whole table?",
+   "stimulus": "religion-sociology-s3",
+   "options": [
+    "The fall was as fast after 2020 as before it",
+    "Most of the fall came before 2020",
+    "Religion has nearly vanished from the country",
+    "Prayer fell while the share who identify rose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two periods, two stories. A report that gives 2007 and 2026 and nothing between would hide the change of pace.",
+    "options": [
+     "From 2007 to 2020 the first three fell by 10 to 12 points, after that by 1.",
+     "Right: each share moved by one point from 2020 to 2026.",
+     "In 2026 seven in ten still identified with one.",
+     "Both fell from 2007 to 2020."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religion-sociology-11",
+   "unit": "religion",
+   "topic": "religion-sociology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The 2007 survey was done by phone, the later ones mostly online or on paper. Why does Pew not compare attendance across the two?",
+   "stimulus": "religion-sociology-s3",
+   "options": [
+    "People report more attendance to a live interviewer",
+    "Attendance is beyond the reach of a survey",
+    "Nobody was asked about attendance in 2007",
+    "Online surveys reach people who stay at home, so they are useless"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is social desirability bias at work. When the way of asking changes, the numbers may move though nobody's habits have.",
+    "options": [
+     "Right: part of any drop could come from the method.",
+     "It can, with care, as long as the method stays the same.",
+     "They were asked, in another way.",
+     "They have limits, and the later years can still be compared with each other."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religion-sociology-12",
+   "unit": "religion",
+   "topic": "religion-sociology",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Wen moved to a new city, had no friends there and began to go to a temple. \"I went for the dumplings,\" she says. \"I stayed for the people.\" Which side of religion does this show?",
+   "options": [
+    "Belief in spirits",
+    "Social control through rules",
+    "A private trouble that has nothing to do with society",
+    "Belonging"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Studies of people who join a religious group find again and again that a friend or relative inside it came first.",
+    "options": [
+     "She does not mention any belief.",
+     "She names no rule that she had to keep.",
+     "Many newcomers are alone, and such groups help them. That is a social pattern.",
+     "Right: ties came first, and belief may or may not follow."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religion-sociology-13",
+   "unit": "religion",
+   "topic": "religion-sociology",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A town's churches, mosque and synagogue run its food bank, and also taught for decades that women should not lead. How would a functionalist and a conflict theorist divide this sentence?",
+   "options": [
+    "Both would study the food bank and pass over the rule",
+    "The first takes the rule on women, the second the food bank",
+    "The first takes the food bank, the second the rule on women",
+    "Neither has anything to say about religion"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An interactionist would ask a third thing: what the meal, the prayer or the empty pulpit means to those in the room.",
+    "options": [
+     "A conflict theorist would hardly pass over the rule.",
+     "This turns the two around.",
+     "Right: one sees support, the other unequal power.",
+     "Both have said a great deal, since the first days of the field."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religion-sociology-14",
+   "unit": "religion",
+   "topic": "religion-sociology",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A researcher who belongs to no religion studies a group that prays for rain. Which sentence belongs in the report?",
+   "options": [
+    "Members wrongly think that prayer calls the rain, and they pray together",
+    "Members say that prayer calls the rain, and they pray together",
+    "Prayer brought the rain on the ninth of May",
+    "Members pretend to believe that prayer calls the rain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Members should be able to recognize themselves in the report, even if they would have written it in another way.",
+    "options": [
+     "\"Wrongly\" is a verdict that the study did not test.",
+     "Right: it reports belief and practice without a verdict.",
+     "This too is a verdict, in the other direction.",
+     "This claims to know their minds, against what they say."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religion-sociology-15",
+   "unit": "religion",
+   "topic": "religion-sociology",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which questions about a religious group could sociological research answer? Select all that apply.",
+   "options": [
+    "Do people who attend each week give more time to charity?",
+    "Does God hear the prayers of the group?",
+    "How do new members learn what to do in a service?",
+    "Is this faith better than the others?"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The two questions that are left over matter a great deal to many people. Theology, philosophy and faith deal with them.",
+    "options": [
+     "Right: both parts can be measured.",
+     "Not right: no evidence of the kind that sociologists collect can decide it.",
+     "Right: field notes and interviews can show it.",
+     "Not right: that is a judgment of value and of faith."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religion-sociology-16",
+   "unit": "religion",
+   "topic": "religion-sociology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented city, 1,260 of 1,800 people asked in person said they had been to a service last week. A count at the doors that week found 54% of the same people. By how many percentage points did the answers exceed the count?",
+   "why": {
+    "correct": "Said: $\\frac{1260}{1800} = 70\\%$. Gap: $70 - 54 = 16$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        1260,
+        1800
+       ]
+      },
+      54
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1260,
+        1800
+       ]
+      },
+      "why": "That is the share who said yes. Subtract the 54% who were counted."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        70,
+        54
+       ]
+      },
+      "why": "That is a ratio. The question asks for a difference in points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-religion-sociology-17",
+   "unit": "religion",
+   "topic": "religion-sociology",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on how religion is defined and measured.",
+   "why": {
+    "correct": "\"Methodological\" is the word to notice: it is a rule for doing the study, not the private view of the person who does it."
+   },
+   "specific": {
+    "frame": "A definition that asks what religion does for a group is ___. How religious a person is, on several measures, is ___. Leaving open whether a faith is true is methodological ___.",
+    "slots": {
+     "a": {
+      "label": "The definition",
+      "options": [
+       "functional",
+       "substantive",
+       "operational"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That kind says what religion is, for example belief in a god.",
+       "2": "That is the exact way in which a study measures an idea."
+      }
+     },
+     "b": {
+      "label": "The measure",
+      "options": [
+       "religiosity",
+       "reliability"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is whether a measure gives the same result again."
+      }
+     },
+     "c": {
+      "label": "The rule",
+      "options": [
+       "agnosticism",
+       "atheism",
+       "relativism"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Atheism is the view that there is no God. The rule takes no such view.",
+       "2": "Cultural relativism is about judging a culture by its own standards."
+      }
+     }
+    },
+    "model": "A definition that asks what religion does for a group is functional. How religious a person is, on several measures, is religiosity. Leaving open whether a faith is true is methodological agnosticism."
+   }
+  }
+ ]
+}
