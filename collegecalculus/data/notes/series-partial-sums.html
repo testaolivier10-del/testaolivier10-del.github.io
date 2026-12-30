@@ -1,0 +1,60 @@
+<p>Paint half of a wall on Monday. On Tuesday paint half of what is still white, on Wednesday half of the new rest. You go on like this forever. The painted parts are $\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \dots$, and none of them is 0. Yet together they never cover more than one wall. It looks as if you could add infinitely many numbers and get 1. This page says exactly what that means.</p>
+
+<h2>Adding without an end</h2>
+<p>An <b>infinite series</b>, or just a series, is a sum of the terms of a sequence that does not stop:</p>
+<p>$$\sum_{n=1}^{\infty} a_n = a_1 + a_2 + a_3 + \dots$$</p>
+<p>In daily speech "sequence" and "series" mean nearly the same. In calculus they do not. A sequence is a list, with commas. A series has plus signs.</p>
+<p>Nobody can carry out infinitely many additions. So we do something else. We stop after $n$ terms and look at the result:</p>
+<p>$$S_n = a_1 + a_2 + \dots + a_n$$</p>
+<p>This is the $n$th <b>partial sum</b>. It is an ordinary number. The partial sums $S_1, S_2, S_3, \dots$ form a new sequence, and with sequences we know what to do: ask for the limit.</p>
+<p>If $S_n \to S$, the series is <b>convergent</b>, and we call $S$ its <b>sum</b>. If the partial sums have no limit, the series is <b>divergent</b>. Then it has no sum at all. So "the sum of a series" is a short way to say "the limit of the partial sums".</p>
+<figure id="fig-square" data-fig="series-partial-sums-square"><figcaption>After n days the painted part is 1 − 1/2ⁿ. This is the partial sum, and it goes to 1.</figcaption></figure>
+
+<h2>Two sequences, one series</h2>
+<p>Each series brings two lists with it: the terms $a_n$ and the partial sums $S_n$. Most errors in this chapter come from mixing them up. Think of a bank account. The terms are the deposits, and the partial sums are the balance. The question "does the series converge?" is about the balance.</p>
+<figure id="fig-bars" data-fig="series-partial-sums-bars"><figcaption>The whole bar is the balance, the orange piece is the last deposit. Both have a limit here: the bars go to 3, and the pieces go to 0.</figcaption></figure>
+<p>You can go from one list to the other. From terms to partial sums you add. From partial sums to terms you subtract neighbors: $a_n = S_n - S_{n-1}$ for $n \ge 2$, and $a_1 = S_1$.</p>
+<div class="worked">
+<p><b>Worked problem: from the partial sums back to the terms.</b> A series has $S_n = \frac{5n}{2n + 3}$. Find its sum, $a_1$ and $a_6$.</p>
+<p><b>1. Sum:</b> $\lim_{n \to \infty} \frac{5n}{2n + 3} = \frac{5}{2}$.</p>
+<p><b>2. First term:</b> $a_1 = S_1 = \frac{5}{5} = 1$.</p>
+<p><b>3. Sixth term:</b> $a_6 = S_6 - S_5 = \frac{30}{15} - \frac{25}{13} = 2 - 1.923 = 0.077$.</p>
+<p><b>4. Look back:</b> after six terms the sum so far is 2, and the remaining terms together give $\frac{1}{2}$.</p>
+</div>
+
+<h2>Three ways it can go</h2>
+<table class="compare">
+<thead><tr><th>Series</th><th>Partial sums</th><th>Result</th></tr></thead>
+<tbody>
+<tr><th>$\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \dots$</th><td>0.5, 0.75, 0.875</td><td>converges to 1</td></tr>
+<tr><th>$1 + 2 + 3 + \dots$</th><td>1, 3, 6, 10</td><td>diverges, grows without bound</td></tr>
+<tr><th>$1 - 1 + 1 - 1 + \dots$</th><td>1, 0, 1, 0</td><td>diverges, never settles</td></tr>
+</tbody>
+</table>
+<p>The last series once caused long arguments. If you set brackets one way, you get 0. If you set them another way, you get 1. The definition ends the debate. The partial sums have no limit, so there is no sum. It is also a warning: in an infinite sum you may not move brackets as you like, unless you know that the series converges.</p>
+
+<h2>Rules you can rely on</h2>
+<p>Since a sum is a limit, the limit laws carry over. If $\sum a_n$ and $\sum b_n$ both converge, then</p>
+<p>$$\sum (a_n + b_n) = \sum a_n + \sum b_n \qquad \sum c\,a_n = c\sum a_n$$</p>
+<p>There is no such rule for products. $\sum a_n b_n$ is not the product of the two sums, just as with ordinary finite sums.</p>
+<p>What remains after some first terms is called the <b>tail</b> of the series. Dropping ten terms, or changing them, shifts all later partial sums by one fixed amount. So the tail converges exactly when the whole series does. The value changes, of course.</p>
+<div class="worked">
+<p><b>Worked problem: use the rules.</b> We know that $\sum_{n=1}^{\infty} \frac{1}{2^n} = 1$ and that $\sum_{n=1}^{\infty} b_n = 6$, with $b_1 = 2.5$. Find $\sum_{n=2}^{\infty} \left(\frac{8}{2^n} - b_n\right)$.</p>
+<p><b>1. Both series converge,</b> so splitting is allowed.</p>
+<p><b>2. First part from $n = 2$:</b> $\sum_{n=2}^{\infty} \frac{1}{2^n} = 1 - \frac{1}{2} = \frac{1}{2}$, times 8 gives 4.</p>
+<p><b>3. Second part from $n = 2$:</b> $6 - 2.5 = 3.5$.</p>
+<p><b>4. Together:</b> $4 - 3.5 = 0.5$.</p>
+</div>
+
+<h2>When all terms are positive</h2>
+<p>If no term is negative, the partial sums cannot fall. They form an increasing sequence. From the last topic you know what this means: either there is a ceiling, and the series converges, or there is none, and the sum grows without bound. Jumping back and forth is impossible. This simple remark will carry most of the tests in the next chapter.</p>
+<p>In most cases we will not find the sum itself. A formula for $S_n$ is a piece of luck. But it is worth a lot to know whether there is a sum, because then a computer can give you its value to as many digits as you need.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Taking the limit of the terms for the sum.</b> For the wall, the terms go to 0 and the sum is 1.</li>
+<li><b>Reading $S_5$ as the fifth term.</b> It is the sum of the first five.</li>
+<li><b>Losing count when the index starts at 0 or 2.</b> Write out three terms.</li>
+<li><b>Splitting a series into two divergent ones.</b> The rule for sums needs two convergent series.</li>
+<li><b>Trusting a table.</b> A sum that looks settled after a thousand terms may still creep upward.</li>
+</ul>

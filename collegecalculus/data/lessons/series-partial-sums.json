@@ -1,0 +1,72 @@
+{
+ "topic": "series-partial-sums",
+ "hook": "Paint half of a wall today. Tomorrow paint half of what is left, and so on. You never finish, and still nobody would say that you need infinitely much paint. All the pieces together are exactly one wall. How can infinitely many numbers have a sum?",
+ "prereq": [
+  {
+   "q": "What does it mean that $a_n \\to L$?",
+   "options": [
+    "From some place on, all terms lie in any band around $L$",
+    "Some term is equal to $L$",
+    "The terms get closer at each step"
+   ],
+   "correct": 0,
+   "why": "A limit is a promise about the far end.",
+   "review": "sequences"
+  },
+  {
+   "q": "What is $\\sum_{k=1}^{4} \\frac{1}{2^k}$?",
+   "options": [
+    "$\\frac{15}{16}$",
+    "1",
+    "$\\frac{1}{16}$"
+   ],
+   "correct": 0,
+   "why": "$\\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} + \\frac{1}{16}$.",
+   "review": "sigma-notation"
+  }
+ ],
+ "figure": {
+  "figure": "series-partial-sums-square",
+  "caption": "Each new piece is half of the white part. The pieces never fill the square, but they leave no room for a sum below 1."
+ },
+ "chain": [
+  {
+   "cause": "Add the first n terms",
+   "effect": "the partial sum: an ordinary number"
+  },
+  {
+   "cause": "Do this for n = 1, 2, 3 and so on",
+   "effect": "a new sequence, the partial sums"
+  },
+  {
+   "cause": "Take the limit of this sequence",
+   "effect": "the sum of the series"
+  },
+  {
+   "cause": "No limit?",
+   "effect": "the series diverges, and it has no sum"
+  }
+ ],
+ "ideas": [
+  "$S_n = a_1 + a_2 + \\dots + a_n$ and $a_n = S_n - S_{n-1}$.",
+  "The sum of a series is $\\lim S_n$.",
+  "There are two sequences: the terms $a_n$ and the partial sums $S_n$. Keep them apart.",
+  "First terms change the value of the sum. They do not change whether there is one.",
+  "If all terms are positive, the partial sums rise. Then a ceiling is enough for convergence."
+ ],
+ "misconception": {
+  "wrong": "The terms go to 0, so the sum is 0.",
+  "right": "The limit of the terms and the limit of the partial sums are two different things. In the painted square the terms go to 0, and the sum is 1."
+ },
+ "check": [
+  "ccl-series-partial-sums-9",
+  "ccl-series-partial-sums-1",
+  "ccl-series-partial-sums-2",
+  "ccl-series-partial-sums-3",
+  "ccl-series-partial-sums-4",
+  "ccl-series-partial-sums-14",
+  "ccl-series-partial-sums-15",
+  "ccl-series-partial-sums-18"
+ ],
+ "summary": "To add infinitely many numbers, add the first n of them and let n go to infinity. The results of these additions are the partial sums. If they have a limit, the series converges and the limit is its sum. If not, it diverges. A term is the difference of two neighboring partial sums. Changing or dropping finitely many terms never decides between convergence and divergence."
+}

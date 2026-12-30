@@ -1527,7 +1527,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "improper integrals on infinite intervals explained"
   },
@@ -1700,7 +1703,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4
    ],
    "searchPhrase": "series and partial sums explained"
   },
@@ -5838,6 +5843,57 @@
    ]
   },
   {
+   "id": "improper-integral",
+   "term": "improper integral",
+   "aliases": [
+    "improper integrals"
+   ],
+   "taughtIn": "improper-infinite-interval",
+   "dependsOn": [
+    "definite-integral",
+    "limit-at-infinity"
+   ]
+  },
+  {
+   "id": "convergent-improper-integral",
+   "term": "convergent improper integral",
+   "aliases": [
+    "divergent improper integral",
+    "convergent integral",
+    "divergent integral",
+    "integral converges",
+    "integral diverges"
+   ],
+   "taughtIn": "improper-infinite-interval",
+   "dependsOn": [
+    "improper-integral"
+   ]
+  },
+  {
+   "id": "p-integral",
+   "term": "p-integral",
+   "aliases": [
+    "p-integrals"
+   ],
+   "taughtIn": "improper-infinite-interval",
+   "dependsOn": [
+    "improper-integral",
+    "reverse-power-rule"
+   ]
+  },
+  {
+   "id": "two-sided-improper-integral",
+   "term": "two-sided improper integral",
+   "aliases": [
+    "two-sided improper integrals"
+   ],
+   "taughtIn": "improper-infinite-interval",
+   "dependsOn": [
+    "improper-integral",
+    "interval-additivity"
+   ]
+  },
+  {
    "id": "sequence",
    "term": "sequence",
    "aliases": [
@@ -5974,6 +6030,75 @@
    "taughtIn": "monotone-bounded",
    "dependsOn": [
     "recursive-sequence"
+   ]
+  },
+  {
+   "id": "infinite-series",
+   "term": "infinite series",
+   "aliases": [
+    "series",
+    "terms of a series"
+   ],
+   "taughtIn": "series-partial-sums",
+   "dependsOn": [
+    "sequence",
+    "sigma-notation"
+   ]
+  },
+  {
+   "id": "partial-sum",
+   "term": "partial sum",
+   "aliases": [
+    "sequence of partial sums"
+   ],
+   "taughtIn": "series-partial-sums",
+   "dependsOn": [
+    "infinite-series"
+   ]
+  },
+  {
+   "id": "sum-of-a-series",
+   "term": "sum of a series",
+   "aliases": [],
+   "taughtIn": "series-partial-sums",
+   "dependsOn": [
+    "partial-sum",
+    "limit-of-a-sequence"
+   ]
+  },
+  {
+   "id": "convergent-series",
+   "term": "convergent series",
+   "aliases": [
+    "divergent series",
+    "series converges",
+    "series diverges"
+   ],
+   "taughtIn": "series-partial-sums",
+   "dependsOn": [
+    "sum-of-a-series"
+   ]
+  },
+  {
+   "id": "tail-of-a-series",
+   "term": "tail of a series",
+   "aliases": [
+    "tail of the series"
+   ],
+   "taughtIn": "series-partial-sums",
+   "dependsOn": [
+    "infinite-series"
+   ]
+  },
+  {
+   "id": "series-laws",
+   "term": "series laws",
+   "aliases": [
+    "laws for convergent series"
+   ],
+   "taughtIn": "series-partial-sums",
+   "dependsOn": [
+    "convergent-series"
    ]
   }
  ],

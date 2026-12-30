@@ -1,0 +1,665 @@
+{
+ "stimuli": {
+  "series-partial-sums-s1": {
+   "kind": "visual",
+   "title": "Bars that grow",
+   "text": "The bars show the partial sums $S_n = \\frac{3n}{n + 2}$ of a series $\\sum_{n=1}^{\\infty} a_n$. The orange piece on top of bar $n$ is the term $a_n$.",
+   "invented": true,
+   "figure": "series-partial-sums-bars"
+  },
+  "series-partial-sums-s2": {
+   "kind": "quantitative",
+   "title": "Three series, seen through their partial sums",
+   "text": "For each series the table shows some partial sums, rounded to three decimals.",
+   "source": "Computed for practice",
+   "table": {
+    "caption": "Partial sums",
+    "cols": [
+     "$n$",
+     "10",
+     "100",
+     "1,000",
+     "10,000"
+    ],
+    "rows": [
+     [
+      "$P_n$, for $\\sum p_n$",
+      "1.550",
+      "1.635",
+      "1.644",
+      "1.645"
+     ],
+     [
+      "$Q_n$, for $\\sum q_n$",
+      "5.021",
+      "18.590",
+      "61.801",
+      "198.545"
+     ],
+     [
+      "$R_n$, for $\\sum r_n$",
+      "2.000",
+      "0.000",
+      "2.000",
+      "0.000"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-series-partial-sums-1",
+   "unit": "sequences-series",
+   "topic": "series-partial-sums",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the sum of the series.",
+   "stimulus": "series-partial-sums-s1",
+   "why": {
+    "correct": "The sum is the limit of the partial sums: $\\frac{3n}{n + 2} \\to 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is $S_1$, the first bar."
+     },
+     {
+      "value": 1.5,
+      "why": "Compare the highest powers: $\\frac{3n}{n}$ gives 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-series-partial-sums-2",
+   "unit": "sequences-series",
+   "topic": "series-partial-sums",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $a_4$, the orange piece of the fourth bar. You may type a fraction.",
+   "stimulus": "series-partial-sums-s1",
+   "why": {
+    "correct": "$a_4 = S_4 - S_3 = \\frac{12}{6} - \\frac{9}{5} = 2 - 1.8 = 0.2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        12,
+        6
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        9,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is $S_4$, the whole bar. Subtract the bar before it."
+     },
+     {
+      "value": 1.8,
+      "why": "That is $S_3$, the third bar."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-series-partial-sums-3",
+   "unit": "sequences-series",
+   "topic": "series-partial-sums",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find a formula for $a_n$, for $n \\ge 1$.",
+   "stimulus": "series-partial-sums-s1",
+   "why": {
+    "correct": "$S_n - S_{n-1} = \\frac{3n}{n + 2} - \\frac{3(n - 1)}{n + 1} = \\frac{3n(n + 1) - 3(n - 1)(n + 2)}{(n + 1)(n + 2)} = \\frac{6}{(n + 1)(n + 2)}$. Check: $a_1 = \\frac{6}{6} = 1 = S_1$."
+   },
+   "expr": {
+    "answer": "6/((n+1)(n+2))",
+    "lhs": "a_n =",
+    "vars": [
+     "n"
+    ],
+    "domain": [
+     1,
+     9
+    ],
+    "mistakes": [
+     {
+      "expr": "3n/(n+2)",
+      "why": "That is the partial sum $S_n$. The term is the difference of two partial sums."
+     },
+     {
+      "expr": "6/((n+2)(n+3))",
+      "why": "That is $S_{n+1} - S_n$, the next term."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-series-partial-sums-4",
+   "unit": "sequences-series",
+   "topic": "series-partial-sums",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How much do all terms after the tenth add up to?",
+   "stimulus": "series-partial-sums-s1",
+   "options": [
+    "0, since the bars have almost stopped growing",
+    "0.5",
+    "2.5",
+    "The rest has no end, so it has no sum"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The gap between a bar and the dashed line is the tail.",
+    "options": [
+     "The tenth bar has the height 2.5. There is still a gap to 3.",
+     "Right: the whole sum is 3 and $S_{10} = \\frac{30}{12} = 2.5$.",
+     "That is what the first ten terms add up to.",
+     "The rest is a series too. Its sum is 3 minus the first ten terms."
+    ]
+   }
+  },
+  {
+   "id": "ccl-series-partial-sums-5",
+   "unit": "sequences-series",
+   "topic": "series-partial-sums",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the table suggest?",
+   "stimulus": "series-partial-sums-s2",
+   "options": [
+    "The three series converge, but $\\sum p_n$ does so fastest",
+    "$\\sum q_n$ converges, since its partial sums grow more and more slowly",
+    "$\\sum r_n$ converges to 1, the average of 0 and 2",
+    "$\\sum p_n$ converges, the others diverge"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Read each row as a sequence and ask whether it has a limit.",
+    "options": [
+     "The other two rows do not settle.",
+     "From 1,000 to 10,000 terms it still gains 137.",
+     "Its partial sums do not come near 1. They keep jumping.",
+     "Right: one row settles, one grows, and one jumps back and forth."
+    ]
+   }
+  },
+  {
+   "id": "ccl-series-partial-sums-6",
+   "unit": "sequences-series",
+   "topic": "series-partial-sums",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the terms $q_{11}$ to $q_{100}$ add up to?",
+   "stimulus": "series-partial-sums-s2",
+   "why": {
+    "correct": "$Q_{100} - Q_{10} = 18.590 - 5.021 = 13.569$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      18.59,
+      5.021
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 18.59,
+      "why": "That also contains the first ten terms."
+     },
+     {
+      "value": 23.611,
+      "why": "Subtract the two partial sums. Adding them counts the first ten terms twice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-series-partial-sums-7",
+   "unit": "sequences-series",
+   "topic": "series-partial-sums",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the table not a proof?",
+   "stimulus": "series-partial-sums-s2",
+   "options": [
+    "It shows four partial sums, and a limit depends on all that follow",
+    "Its numbers are rounded to three decimals, and that can change the limit of the partial sums",
+    "It shows partial sums, but convergence is about the terms",
+    "It leaves out the first nine partial sums"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Tables give you a guess. A limit needs an argument.",
+    "options": [
+     "Right: a very slow series can look settled and still grow without bound.",
+     "Rounding is a small matter here. More digits would not help.",
+     "Convergence is defined with the partial sums.",
+     "The first ones have no influence on whether there is a limit."
+    ]
+   }
+  },
+  {
+   "id": "ccl-series-partial-sums-8",
+   "unit": "sequences-series",
+   "topic": "series-partial-sums",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which rule could give $\\sum r_n$, starting at $n = 1$?",
+   "stimulus": "series-partial-sums-s2",
+   "options": [
+    "$r_n = 2$",
+    "$r_n = \\frac{2}{n}$",
+    "A list such as $2, 0, 0, \\dots$, with some terms $-2$ and $2$ later on",
+    "$r_n = (-1)^{n+1}$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Partial sums change only by the terms you add.",
+    "options": [
+     "Then the partial sums would grow: 2, 4, 6.",
+     "All terms are positive, so the partial sums could not fall back to 0.",
+     "Right: the partial sums stay at 2 for a while and drop to 0 when a $-2$ comes.",
+     "Its partial sums are 1, 0, 1, 0. The value 2 does not occur."
+    ]
+   }
+  },
+  {
+   "id": "ccl-series-partial-sums-9",
+   "unit": "sequences-series",
+   "topic": "series-partial-sums",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the sum of an infinite series?",
+   "options": [
+    "The limit of its terms",
+    "The limit of its partial sums",
+    "The result after infinitely many additions, done one by one",
+    "The largest of its partial sums"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A series has a sum if the sequence $S_n$ has a limit.",
+    "options": [
+     "The terms can go to 0 while the sum is 3.",
+     "Right: add the first $n$ terms, and then let $n$ go to infinity.",
+     "Nobody can finish these additions. That is why we need a limit.",
+     "With negative terms, the partial sums can pass the limit and come back."
+    ]
+   }
+  },
+  {
+   "id": "ccl-series-partial-sums-10",
+   "unit": "sequences-series",
+   "topic": "series-partial-sums",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A painter paints half of a wall on day 1, half of the rest on day 2, half of what is then left on day 3, and so on. What fraction of the wall is painted after 5 days? You may type a fraction.",
+   "why": {
+    "correct": "Each day the white part is halved, so after 5 days $\\frac{1}{32}$ is white. Painted: $\\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} + \\frac{1}{16} + \\frac{1}{32} = \\frac{31}{32}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.03125,
+      "why": "That is the part that is still white."
+     },
+     {
+      "value": 0.9375,
+      "why": "That is the state after 4 days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-series-partial-sums-11",
+   "unit": "sequences-series",
+   "topic": "series-partial-sums",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "$\\sum_{n=1}^{\\infty} a_n = 12$ and $\\sum_{n=1}^{\\infty} b_n = 5$. Find $\\sum_{n=1}^{\\infty} (2a_n - 3b_n)$.",
+   "why": {
+    "correct": "Both series converge, so you may work term by term: $2 \\cdot 12 - 3 \\cdot 5 = 9$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        12
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "mistakes": [
+     {
+      "value": 39,
+      "why": "The second series is subtracted."
+     },
+     {
+      "value": 7,
+      "why": "The factors 2 and 3 are missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-series-partial-sums-12",
+   "unit": "sequences-series",
+   "topic": "series-partial-sums",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "$\\sum_{n=1}^{\\infty} a_n = 7$, with $a_1 = 4$ and $a_2 = 1.5$. Find $\\sum_{n=3}^{\\infty} a_n$.",
+   "why": {
+    "correct": "Remove the first two terms: $7 - 4 - 1.5 = 1.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      7,
+      {
+       "fn": "add",
+       "args": [
+        4,
+        1.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "You removed only $a_1$. The new sum starts at $n = 3$."
+     },
+     {
+      "value": 12.5,
+      "why": "The first terms have to be taken away, not added."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-series-partial-sums-13",
+   "unit": "sequences-series",
+   "topic": "series-partial-sums",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A series begins $\\frac{1}{3} + \\frac{4}{9} + \\frac{7}{27} + \\frac{10}{81} + \\dots$ Find a formula for $a_n$, starting at $n = 1$.",
+   "why": {
+    "correct": "The tops go up by 3 and start at 1: $3n - 2$. The bottoms are powers of 3: $3^n$."
+   },
+   "expr": {
+    "answer": "(3n-2)/3^n",
+    "lhs": "a_n =",
+    "vars": [
+     "n"
+    ],
+    "domain": [
+     1,
+     7
+    ],
+    "mistakes": [
+     {
+      "expr": "(3n-2)/(3n)",
+      "why": "The bottoms are 3, 9, 27, 81. They are multiplied by 3 each time."
+     },
+     {
+      "expr": "(3n+1)/3^n",
+      "why": "For $n = 1$ this gives 4 on top. The first top is 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-series-partial-sums-14",
+   "unit": "sequences-series",
+   "topic": "series-partial-sums",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The terms of a series are positive, and all partial sums are below 50. What follows?",
+   "options": [
+    "The sum is 50",
+    "Nothing, since bounded sequences can jump back and forth",
+    "The terms get smaller at each step",
+    "The series converges, to 50 or less"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Positive terms mean increasing partial sums.",
+    "options": [
+     "50 is a ceiling. The lowest ceiling can be smaller.",
+     "These cannot: with positive terms the partial sums only rise.",
+     "They may go up and down on the way, such as 1, 0.1, 0.5, 0.05.",
+     "Right: the partial sums rise and have a ceiling. The monotone convergence theorem does the rest."
+    ]
+   }
+  },
+  {
+   "id": "ccl-series-partial-sums-15",
+   "unit": "sequences-series",
+   "topic": "series-partial-sums",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens if you change the first 20 terms of a convergent series? Select all that apply.",
+   "options": [
+    "The series may now diverge",
+    "The sum stays the same",
+    "It still converges, perhaps to another sum",
+    "The terms no longer go to 0"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Convergence is decided by the tail. The value depends on all terms.",
+    "options": [
+     "The tail after term 20 is the same as before, and it converges.",
+     "The sum changes by the difference of the first 20 terms.",
+     "Right: finitely many terms shift all later partial sums by one fixed number.",
+     "The far terms have not changed."
+    ]
+   }
+  },
+  {
+   "id": "ccl-series-partial-sums-16",
+   "unit": "sequences-series",
+   "topic": "series-partial-sums",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sum is equal to $\\sum_{n=1}^{\\infty} \\frac{1}{(n + 3)^2}$?",
+   "options": [
+    "$\\sum_{n=4}^{\\infty} \\frac{1}{n^2}$",
+    "$\\sum_{n=1}^{\\infty} \\frac{1}{n^2} + 9$",
+    "$\\sum_{n=-2}^{\\infty} \\frac{1}{n^2}$",
+    "$\\sum_{n=1}^{\\infty} \\frac{1}{n^2 + 9}$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Write out three terms of each.",
+    "options": [
+     "Right: both are $\\frac{1}{16} + \\frac{1}{25} + \\frac{1}{36} + \\dots$",
+     "The first terms are different, and a constant is no replacement.",
+     "That would contain a division by 0.",
+     "$(n + 3)^2$ is not $n^2 + 9$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-series-partial-sums-17",
+   "unit": "sequences-series",
+   "topic": "series-partial-sums",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$S_n = \\frac{4n^2}{n^2 + 5}$ are the partial sums of a series. How far is $S_{15}$ from the sum of the series? Give three decimals.",
+   "why": {
+    "correct": "The sum is 4, and $S_{15} = \\frac{900}{230} \\approx 3.913$. The rest is $\\frac{20}{230} \\approx 0.087$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4,
+      {
+       "fn": "div",
+       "args": [
+        900,
+        230
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 3.913,
+      "why": "That is the partial sum. Subtract it from the sum 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-series-partial-sums-18",
+   "unit": "sequences-series",
+   "topic": "series-partial-sums",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Decide whether $3 - 3 + 3 - 3 + \\dots$ has a sum.",
+   "why": {
+    "correct": "Pairing the terms as $(3 - 3) + (3 - 3)$ gives 0, and $3 - (3 - 3) - \\dots$ gives 3. Brackets are not allowed to decide."
+   },
+   "specific": {
+    "frame": "The partial sums are ___. They ___. So the series ___.",
+    "slots": {
+     "a": {
+      "label": "Partial sums",
+      "options": [
+       "3, 0, 3, 0, and so on",
+       "3, −3, 3, −3, and so on"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These are the terms. Add them up one after the other."
+      }
+     },
+     "b": {
+      "label": "Behavior",
+      "options": [
+       "have no limit",
+       "have the limit 1.5"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "1.5 is their average. No partial sum comes closer to it than 1.5."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "diverges and has no sum",
+       "converges to 0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You can get 0 by pairing the terms, but then every second partial sum is skipped."
+      }
+     }
+    },
+    "model": "The partial sums are 3, 0, 3, 0, and so on. They have no limit. So the series diverges and has no sum."
+   }
+  }
+ ]
+}
