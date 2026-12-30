@@ -1,0 +1,742 @@
+{
+ "stimuli": {
+  "absorption-s1": {
+   "kind": "quantitative",
+   "title": "Why folding matters",
+   "text": "Take a small intestine as a smooth tube 3.0 m long and 2.5 cm wide. Its inside surface is 0.236 m², a little less than a hand towel. Then add the folds.",
+   "source": "Factors from Helander and Fändriks, Scandinavian Journal of Gastroenterology, 2014",
+   "table": {
+    "caption": "How much each kind of fold adds",
+    "cols": [
+     "Kind of fold",
+     "Multiplies the surface by"
+    ],
+    "rows": [
+     [
+      "Large folds you can see",
+      "1.57"
+     ],
+     [
+      "Villi",
+      "6.5"
+     ],
+     [
+      "Microvilli",
+      "13"
+     ]
+    ]
+   }
+  },
+  "absorption-s2": {
+   "kind": "quantitative",
+   "title": "Two nutrients, two patterns",
+   "text": "A piece of gut lining sits between two baths. The researcher raises the concentration of a nutrient on the food side and measures how fast it is taken in. Units are arbitrary.",
+   "invented": true,
+   "table": {
+    "caption": "Uptake at rising concentration (invented data for practice)",
+    "cols": [
+     "Concentration",
+     "Uptake of nutrient P",
+     "Uptake of nutrient Q"
+    ],
+    "rows": [
+     [
+      "1",
+      "5",
+      "23"
+     ],
+     [
+      "2",
+      "10",
+      "36"
+     ],
+     [
+      "4",
+      "20",
+      "51"
+     ],
+     [
+      "8",
+      "40",
+      "65"
+     ],
+     [
+      "16",
+      "80",
+      "76"
+     ]
+    ]
+   }
+  },
+  "absorption-s3": {
+   "kind": "quantitative",
+   "title": "Name the route",
+   "text": "Uptake of three nutrients by gut cells, first under usual conditions, then with the cells' energy supply blocked, then with a lot of a look-alike molecule added.",
+   "invented": true,
+   "table": {
+    "caption": "Uptake under three conditions (invented data for practice)",
+    "cols": [
+     "Nutrient",
+     "Usual",
+     "Energy blocked",
+     "Look-alike added"
+    ],
+    "rows": [
+     [
+      "X",
+      "60",
+      "8",
+      "20"
+     ],
+     [
+      "Y",
+      "35",
+      "34",
+      "12"
+     ],
+     [
+      "Z",
+      "40",
+      "39",
+      "40"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-absorption-1",
+   "unit": "digestion-absorption",
+   "topic": "absorption",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where in the tract are most nutrients taken in?",
+   "options": [
+    "In the stomach",
+    "In the large intestine",
+    "In the small intestine",
+    "In the liver"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The small intestine is long, folded and lined with cells made for this job.",
+    "options": [
+     "It takes in little besides some alcohol and a few medicines.",
+     "It takes in water, some minerals and what bacteria make.",
+     "Right: it has the largest surface and the carriers.",
+     "Nutrients reach the liver after they have been taken in."
+    ]
+   }
+  },
+  {
+   "id": "ntr-absorption-2",
+   "unit": "digestion-absorption",
+   "topic": "absorption",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the surface with all three kinds of folds, in m²?",
+   "stimulus": "absorption-s1",
+   "why": {
+    "correct": "$0.236 \\times 1.57 \\times 6.5 \\times 13 = 31$ m², about the floor of a small studio apartment."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.236,
+      {
+       "fn": "mul",
+       "args": [
+        1.57,
+        {
+         "fn": "mul",
+         "args": [
+          6.5,
+          13
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m²",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.236,
+        {
+         "fn": "add",
+         "args": [
+          1.57,
+          {
+           "fn": "add",
+           "args": [
+            6.5,
+            13
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The factors multiply. Each kind of fold sits on top of the one before it."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.57,
+        {
+         "fn": "mul",
+         "args": [
+          6.5,
+          13
+         ]
+        }
+       ]
+      },
+      "why": "That is the total factor. Multiply it by 0.236 m²."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-absorption-3",
+   "unit": "digestion-absorption",
+   "topic": "absorption",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A disease flattens the villi completely but leaves the large folds and the microvilli. What percent of the full surface is lost?",
+   "stimulus": "absorption-s1",
+   "why": {
+    "correct": "Without villi the surface is $\\frac{1}{6.5} = 15\\%$ of what it was, so 85% is lost."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          6.5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        6.5
+       ]
+      },
+      "why": "That is the share that is left. Subtract it from 100%."
+     },
+     {
+      "value": 6.5,
+      "why": "That is the factor, not a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-absorption-4",
+   "unit": "digestion-absorption",
+   "topic": "absorption",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which kind of fold adds the most surface?",
+   "stimulus": "absorption-s1",
+   "options": [
+    "The large folds, because you can see them",
+    "The microvilli",
+    "The villi",
+    "The three add the same"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The smallest folds do the most, because there are so many of them.",
+    "options": [
+     "They multiply the surface by only 1.57.",
+     "Right: a factor of 13, from folds far too small to see.",
+     "Their factor is 6.5, half that of the microvilli.",
+     "The factors are 1.57, 6.5 and 13."
+    ]
+   }
+  },
+  {
+   "id": "ntr-absorption-5",
+   "unit": "digestion-absorption",
+   "topic": "absorption",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which nutrient most likely crosses by simple diffusion?",
+   "stimulus": "absorption-s2",
+   "options": [
+    "P, because its uptake doubles each time",
+    "Q, because its uptake is higher at first",
+    "Q, because its uptake levels off",
+    "Neither, because both of them rise"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Simple diffusion gives a straight line. Carriers give a curve that flattens.",
+    "options": [
+     "Right: more on one side means more crossing, with no ceiling in sight.",
+     "A high start is typical of carriers.",
+     "Leveling off points to a limited number of carriers.",
+     "The way they rise is what differs."
+    ]
+   }
+  },
+  {
+   "id": "ntr-absorption-6",
+   "unit": "digestion-absorption",
+   "topic": "absorption",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the uptake of Q level off?",
+   "stimulus": "absorption-s2",
+   "options": [
+    "Q has been used up in the bath",
+    "The cells have died by the time the dose is high",
+    "Q becomes too large to cross",
+    "Its carriers are nearly all busy"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A carrier needs a moment for each molecule. When all are working, extra nutrient has to wait.",
+    "options": [
+     "The researcher adds more Q at each step.",
+     "P goes on rising in the same tissue.",
+     "The size of a molecule does not depend on its concentration.",
+     "Right: like a store where every checkout is in use."
+    ]
+   }
+  },
+  {
+   "id": "ntr-absorption-7",
+   "unit": "digestion-absorption",
+   "topic": "absorption",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What uptake of nutrient P do you predict at a concentration of 10?",
+   "stimulus": "absorption-s2",
+   "why": {
+    "correct": "P rises by 5 for each unit of concentration. $5 \\times 10 = 50$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "average",
+       "args": [
+        [
+         40,
+         80
+        ]
+       ]
+      },
+      "why": "That is the middle of 40 and 80. A concentration of 10 is closer to 8 than to 16."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-absorption-8",
+   "unit": "digestion-absorption",
+   "topic": "absorption",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which nutrient is taken in by active transport?",
+   "stimulus": "absorption-s3",
+   "options": [
+    "X",
+    "Y",
+    "Z",
+    "X, Y and Z alike"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Blocking energy stops active transport and leaves the other routes alone.",
+    "options": [
+     "Right: uptake collapses when the cell has no energy to spend.",
+     "Its uptake hardly changes without energy.",
+     "Neither treatment changes it.",
+     "Two of the three do not need energy."
+    ]
+   }
+  },
+  {
+   "id": "ntr-absorption-9",
+   "unit": "digestion-absorption",
+   "topic": "absorption",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How does nutrient Y cross, and how do you know?",
+   "stimulus": "absorption-s3",
+   "options": [
+    "Simple diffusion, because it needs no energy",
+    "Active transport, because the look-alike slows it",
+    "Facilitated diffusion, since a look-alike slows it and energy is not needed",
+    "It does not cross, because the look-alike blocks its way"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two questions sort the routes. Is there a carrier? Is energy spent?",
+    "options": [
+     "It needs no energy, but the look-alike would not matter in simple diffusion.",
+     "Then blocking energy would slow it too.",
+     "Right: it uses a carrier, and it runs downhill.",
+     "Uptake is 35 under usual conditions."
+    ]
+   }
+  },
+  {
+   "id": "ntr-absorption-10",
+   "unit": "digestion-absorption",
+   "topic": "absorption",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Most of a meal's Z has been taken in, and its level is now equal in the lumen and in the cell. What happens to the uptake of Z?",
+   "stimulus": "absorption-s3",
+   "options": [
+    "It speeds up because there is less left",
+    "Net uptake stops until blood carries some away",
+    "The cell starts to pump Z in",
+    "It goes on at 40 for as long as the meal lasts"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Blood flow keeps the difference going by carrying nutrients off.",
+    "options": [
+     "Less in the lumen means a weaker push.",
+     "Right: diffusion needs a difference between the two sides.",
+     "Z has no pump. Blocking energy did not matter.",
+     "40 was measured with much more Z outside."
+    ]
+   }
+  },
+  {
+   "id": "ntr-absorption-11",
+   "unit": "digestion-absorption",
+   "topic": "absorption",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A cup of yogurt has 280 mg of calcium, and an adult takes in 32% of it. How many mg is that?",
+   "why": {
+    "correct": "$0.32 \\times 280 = 90$ mg. The rest leaves in the stool."
+   },
+   "numeric": {
+    "from": {
+     "fn": "absorbed",
+     "args": [
+      280,
+      32
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        280,
+        0.68
+       ]
+      },
+      "why": "That is the part that is not taken in."
+     },
+     {
+      "value": 32,
+      "why": "That is the percent. Multiply it by the 280 mg in the cup."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-absorption-12",
+   "unit": "digestion-absorption",
+   "topic": "absorption",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Over one day an adult eats 80 g of fat, and 4 g of fat leaves in the stool. What percent of the fat was absorbed?",
+   "why": {
+    "correct": "$80 - 4 = 76$ g was absorbed. $\\frac{76}{80} \\times 100 = 95\\%$, a typical value for a healthy gut."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        80,
+        4
+       ]
+      },
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4,
+        80
+       ]
+      },
+      "why": "That is the share that was lost. The question asks for the share absorbed."
+     },
+     {
+      "value": 76,
+      "why": "That is the amount in grams. Divide it by the 80 g eaten."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-absorption-13",
+   "unit": "digestion-absorption",
+   "topic": "absorption",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Meal 1 has 6.0 mg of iron, of which 5% is absorbed. Meal 2 has 2.0 mg, of which 20% is absorbed. Write the setup for how many more mg are absorbed from meal 2. Then give the number.",
+   "why": {
+    "correct": "$2.0 \\times 0.20 - 6.0 \\times 0.05 = 0.40 - 0.30 = 0.10$ mg more, from a meal with a third of the iron."
+   },
+   "setup": {
+    "answer": "2.0*0.20 - 6.0*0.05",
+    "mistakes": [
+     {
+      "expr": "6.0*0.05 - 2.0*0.20",
+      "why": "That is meal 1 minus meal 2, so the sign is wrong."
+     },
+     {
+      "expr": "2.0*20 - 6.0*5",
+      "why": "Turn the percents into decimals first: 20% is 0.20."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "absorbed",
+        "args": [
+         2.0,
+         20
+        ]
+       },
+       {
+        "fn": "absorbed",
+        "args": [
+         6.0,
+         5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mg",
+     "tol": 0.005
+    }
+   }
+  },
+  {
+   "id": "ntr-absorption-14",
+   "unit": "digestion-absorption",
+   "topic": "absorption",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Follow a glucose molecule from the food into the blood.",
+   "why": {
+    "correct": "Two crossings: into the cell, then out of it toward the blood."
+   },
+   "specific": {
+    "frame": "From the ___, it is pulled into a lining cell by ___. It leaves the other side of the cell and enters a ___.",
+    "slots": {
+     "a": {
+      "label": "Starting place",
+      "options": [
+       "lumen",
+       "villus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The villus is the finger of tissue. The food is in the space around it."
+      }
+     },
+     "b": {
+      "label": "Way in",
+      "options": [
+       "active transport",
+       "peristalsis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That moves the food along the gut, not into a cell."
+      }
+     },
+     "c": {
+      "label": "Vessel",
+      "options": [
+       "capillary",
+       "bile duct"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The bile duct carries bile into the gut."
+      }
+     }
+    },
+    "model": "From the lumen, it is pulled into a lining cell by active transport. It leaves the other side of the cell and enters a capillary."
+   }
+  },
+  {
+   "id": "ntr-absorption-15",
+   "unit": "digestion-absorption",
+   "topic": "absorption",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An adult has had the last part of the ileum removed. Which nutrient needs watching most?",
+   "options": [
+    "Glucose",
+    "Water",
+    "Amino acids from meat, milk and beans",
+    "Vitamin B12"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Most nutrients have several chances. Vitamin B12 has one place.",
+    "options": [
+     "It is taken in mostly before the ileum.",
+     "The rest of the gut takes back most of it.",
+     "Most have been taken in before the ileum.",
+     "Right: its carriers sit in the ileum and nowhere else."
+    ]
+   }
+  },
+  {
+   "id": "ntr-absorption-16",
+   "unit": "digestion-absorption",
+   "topic": "absorption",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about lining cells are right? Select all that apply.",
+   "options": [
+    "They are replaced every few days",
+    "They let through whatever is in the lumen",
+    "They carry enzymes that finish digestion",
+    "They are found in the liver"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The lining cell is the last place of digestion and the first of absorption.",
+    "options": [
+     "Right: about 3 to 5 days is typical.",
+     "Not right: the membrane and its carriers choose.",
+     "Right: these sit on the brush border.",
+     "Not right: enterocytes line the intestine."
+    ]
+   }
+  },
+  {
+   "id": "ntr-absorption-17",
+   "unit": "digestion-absorption",
+   "topic": "absorption",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which route can move a nutrient from less to more? Select all that apply.",
+   "options": [
+    "Simple diffusion",
+    "Active transport",
+    "Facilitated diffusion",
+    "The flow of water through the lumen"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Going uphill costs energy. Only one of the routes pays it.",
+    "options": [
+     "Not right: it runs from more to less.",
+     "Right: energy from the cell makes this possible.",
+     "Not right: it uses a carrier, but it still runs from more to less.",
+     "Not right: that moves food along, not into cells."
+    ]
+   }
+  }
+ ]
+}
