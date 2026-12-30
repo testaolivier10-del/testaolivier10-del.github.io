@@ -48,3 +48,6 @@ Doubts for a person, one line each.
 - Introductory Psychology 9.9: sexual orientation, gender identity and intersex are taught as three separate questions, and attempts to change orientation are called ineffective and linked with harm. Please read the wording once.
 - Introductory Psychology 9.8: grief is taught with three courses from a 2018 review, with no method and no case material. A clinician should read the page once.
 - Introductory Psychology 9.2: the page says no safe amount of alcohol in pregnancy is known and that blame is out of place. Please read the wording once.
+- Nutrition chapters 9 and 10: facts written from memory are listed in `college-courses-4-reviews/nutrition-water-electrolytes-self.md` and `nutrition-vitamins-overview-self.md`.
+- Nutrition 9.6: the debate on very low sodium intakes is told in one paragraph, without a verdict. Please read the wording once.
+- Nutrition 10.4, 10.5 and 10.7: folic acid before pregnancy, B12 treatment, warfarin and the vitamin K shot. A clinician should read these lines once.
