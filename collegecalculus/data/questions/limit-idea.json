@@ -400,52 +400,52 @@
    "practice": "1",
    "level": "apply",
    "diff": 2,
-   "q": "Let $f(x) = \\frac{x^2 - 4}{x - 2}$. Complete the statement.",
+   "q": "Let $f(x) = \\frac{x^2 - 9}{x - 3}$. Complete the statement.",
    "why": {
     "correct": "The limit does not care about the missing point."
    },
    "specific": {
-    "frame": "$f(2)$ is ___ . For $x \\ne 2$, $f(x)$ equals ___ . So the limit of $f(x)$ as $x \\to 2$ is ___ .",
+    "frame": "$f(3)$ is ___ . For $x \\ne 3$, $f(x)$ equals ___ . So the limit of $f(x)$ as $x \\to 3$ is ___ .",
     "slots": {
      "a": {
-      "label": "Value at 2",
+      "label": "Value at 3",
       "options": [
        "undefined",
        "0",
-       "4"
+       "6"
       ],
       "correct": 0,
       "why": {
        "1": "Top and bottom are both 0, and $\\frac{0}{0}$ is not 0.",
-       "2": "4 is the limit. The function itself has no value there."
+       "2": "6 is the limit. The function itself has no value there."
       }
      },
      "b": {
       "label": "Simplified form",
       "options": [
-       "$x + 2$",
-       "$x - 2$"
+       "$x + 3$",
+       "$x - 3$"
       ],
       "correct": 0,
       "why": {
-       "1": "$x^2 - 4 = (x - 2)(x + 2)$. The factor $x - 2$ cancels."
+       "1": "$x^2 - 9 = (x - 3)(x + 3)$. The factor $x - 3$ cancels."
       }
      },
      "c": {
       "label": "Limit",
       "options": [
-       "4",
-       "2",
+       "6",
+       "3",
        "undefined"
       ],
       "correct": 0,
       "why": {
-       "1": "2 is the input. Put it into $x + 2$.",
+       "1": "3 is the input. Put it into $x + 3$.",
        "2": "The value is undefined, but the outputs nearby settle on a number."
       }
      }
     },
-    "model": "$f(2)$ is undefined. For $x \\ne 2$, $f(x)$ equals $x + 2$. So the limit of $f(x)$ as $x \\to 2$ is 4."
+    "model": "$f(3)$ is undefined. For $x \\ne 3$, $f(x)$ equals $x + 3$. So the limit of $f(x)$ as $x \\to 3$ is 6."
    }
   },
   {
@@ -516,7 +516,7 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "Which statement follows from $\\lim_{x \\to 4} f(x) = 9$ ? Select all that apply.",
+   "q": "Which statements follow from $\\lim_{x \\to 4} f(x) = 9$ ? Select all that apply.",
    "options": [
     "$f(4) = 9$",
     "$f(4.1)$ is closer to 9 than $f(4.2)$ is",
