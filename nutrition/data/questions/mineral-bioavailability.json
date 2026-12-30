@@ -1,0 +1,606 @@
+{
+ "stimuli": {
+  "mineral-bioavailability-s1": {
+   "kind": "quantitative",
+   "title": "Three flatbreads, one kind of flour",
+   "text": "A lab bakes three flatbreads from the same whole wheat flour. Ten volunteers eat each of them on different days, and the zinc is traced.",
+   "invented": true,
+   "table": {
+    "caption": "Zinc from three flatbreads (invented data for practice)",
+    "cols": [
+     "Bread",
+     "Zinc in one bread (mg)",
+     "Zinc absorbed (mg)",
+     "Phytate left (%)"
+    ],
+    "rows": [
+     [
+      "Baked right after mixing",
+      "2.0",
+      "0.24",
+      "100"
+     ],
+     [
+      "Yeast dough, 2 hours",
+      "2.0",
+      "0.44",
+      "60"
+     ],
+     [
+      "Sourdough, overnight",
+      "2.0",
+      "0.64",
+      "20"
+     ]
+    ]
+   }
+  },
+  "mineral-bioavailability-s2": {
+   "kind": "quantitative",
+   "title": "The gut turns the dial on copper",
+   "text": "Volunteers eat diets with very little or very much copper, and researchers measure the share that is absorbed.",
+   "source": "NIH Office of Dietary Supplements, copper fact sheet for health professionals (read December 2026)",
+   "table": {
+    "caption": "Copper absorption at a low and a high intake",
+    "cols": [
+     "Copper in the diet (mg a day)",
+     "Share absorbed"
+    ],
+    "rows": [
+     [
+      "0.4",
+      "75%"
+     ],
+     [
+      "7.5",
+      "12%"
+     ]
+    ]
+   }
+  },
+  "mineral-bioavailability-s3": {
+   "kind": "quantitative",
+   "title": "Pairs on the same tray",
+   "text": "A clinic hands out this overview of what helps or hinders minerals in one meal.",
+   "source": "Summary in our own words, after fact sheets of the NIH Office of Dietary Supplements (read December 2026)",
+   "table": {
+    "caption": "What minerals meet in the gut",
+    "cols": [
+     "Together in one meal",
+     "What happens"
+    ],
+    "rows": [
+     [
+      "Beans and red pepper",
+      "Vitamin C keeps the iron of the beans in a form that is absorbed"
+     ],
+     [
+      "Whole grain porridge and black tea",
+      "Phytate and plant compounds of the tea hold iron back"
+     ],
+     [
+      "Zinc pill with a high dose, for months",
+      "Copper is trapped in gut cells and lost"
+     ],
+     [
+      "Spinach",
+      "Oxalate holds most of its calcium"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-mineral-bioavailability-1",
+   "unit": "trace-minerals",
+   "topic": "mineral-bioavailability",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the zinc is absorbed from the bread that was baked right after mixing?",
+   "stimulus": "mineral-bioavailability-s1",
+   "why": {
+    "correct": "$\\frac{0.24}{2.0} \\times 100 = 12\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      0.24,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.64,
+        2
+       ]
+      },
+      "why": "That is the sourdough. Use the first row."
+     },
+     {
+      "value": 0.12,
+      "why": "That is the fraction. Multiply by 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-mineral-bioavailability-2",
+   "unit": "trace-minerals",
+   "topic": "mineral-bioavailability",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as much zinc does the sourdough bread deliver as the bread baked right away?",
+   "stimulus": "mineral-bioavailability-s1",
+   "why": {
+    "correct": "$\\frac{0.64}{0.24} = 2.7$ times as much, from the same flour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.64,
+      0.24
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.64,
+        0.24
+       ]
+      },
+      "why": "That is the difference in milligrams. Divide to find how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-mineral-bioavailability-3",
+   "unit": "trace-minerals",
+   "topic": "mineral-bioavailability",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the long rise raise the absorption of zinc?",
+   "stimulus": "mineral-bioavailability-s1",
+   "options": [
+    "Yeast adds zinc to the dough, so each bread holds more",
+    "Enzymes break phytate apart",
+    "Acid turns iron into zinc",
+    "Longer baking kills the germs that eat zinc"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Enzymes of the grain and of the sourdough bacteria cut phytate during the hours of rising.",
+    "options": [
+     "The table shows 2.0 mg in each bread.",
+     "Right: less phytate is left, so more zinc is free.",
+     "One element does not become another.",
+     "The time is for rising, and germs do not take the zinc."
+    ]
+   }
+  },
+  {
+   "id": "ntr-mineral-bioavailability-4",
+   "unit": "trace-minerals",
+   "topic": "mineral-bioavailability",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A label gives 2.0 mg of zinc for each of the three breads. What does the label leave out?",
+   "stimulus": "mineral-bioavailability-s1",
+   "options": [
+    "The weight of the zinc",
+    "The share that can be absorbed",
+    "The Daily Value of zinc for a child under four",
+    "The zinc from the water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Food tables and labels list what is in the food. Bioavailability is a separate question.",
+    "options": [
+     "The 2.0 mg is a weight.",
+     "Right: the label gives the amount in the food.",
+     "That exists, but it does not explain the difference between the breads.",
+     "A little water changes nothing here."
+    ]
+   }
+  },
+  {
+   "id": "ntr-mineral-bioavailability-5",
+   "unit": "trace-minerals",
+   "topic": "mineral-bioavailability",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many milligrams of copper are absorbed from the low diet in a day?",
+   "stimulus": "mineral-bioavailability-s2",
+   "why": {
+    "correct": "$0.4 \\times 0.75 = 0.30$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "absorbed",
+     "args": [
+      0.4,
+      75
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "absorbed",
+       "args": [
+        7.5,
+        75
+       ]
+      },
+      "why": "You took the intake of the high diet."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-mineral-bioavailability-6",
+   "unit": "trace-minerals",
+   "topic": "mineral-bioavailability",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many milligrams are absorbed from the high diet in a day?",
+   "stimulus": "mineral-bioavailability-s2",
+   "why": {
+    "correct": "$7.5 \\times 0.12 = 0.90$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "absorbed",
+     "args": [
+      7.5,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "absorbed",
+       "args": [
+        7.5,
+        75
+       ]
+      },
+      "why": "75% belongs to the low diet."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-mineral-bioavailability-7",
+   "unit": "trace-minerals",
+   "topic": "mineral-bioavailability",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The high diet holds about 19 times as much copper. About 3 times as much is absorbed. What does this show?",
+   "stimulus": "mineral-bioavailability-s2",
+   "options": [
+    "Absorption falls as supply grows",
+    "Most copper is destroyed in the stomach at a high intake",
+    "The volunteers on the high diet were ill",
+    "Copper from food is too small to measure"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This protects against a lack and against an excess.",
+    "options": [
+     "Right: the gut takes a smaller share of a large supply.",
+     "An element cannot be destroyed by acid.",
+     "Nothing says so, and healthy people show the same pattern.",
+     "It was measured in both diets."
+    ]
+   }
+  },
+  {
+   "id": "ntr-mineral-bioavailability-8",
+   "unit": "trace-minerals",
+   "topic": "mineral-bioavailability",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person moves from the high diet to the low one and stays on it. What will the gut probably do over the next weeks?",
+   "stimulus": "mineral-bioavailability-s2",
+   "options": [
+    "Absorb the same 12%",
+    "Stop absorbing copper",
+    "Turn zinc into copper to fill the gap",
+    "Absorb a larger share"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The dial has limits. A diet with next to nothing still ends in a lack.",
+    "options": [
+     "The share is not fixed. It moves with the supply.",
+     "That would make a shortage worse.",
+     "The body cannot change one element into another.",
+     "Right: when little comes in, the share goes up."
+    ]
+   }
+  },
+  {
+   "id": "ntr-mineral-bioavailability-9",
+   "unit": "trace-minerals",
+   "topic": "mineral-bioavailability",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Someone with low iron eats bean stew and drinks black tea with it. Which change would help most without a new recipe?",
+   "stimulus": "mineral-bioavailability-s3",
+   "options": [
+    "Hotter tea",
+    "Twice as much tea, so that the iron is washed down faster",
+    "Tea two hours later",
+    "A pinch of baking soda in the stew"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Timing is enough, since the effect happens inside one meal.",
+    "options": [
+     "The temperature does not change what its plant compounds do.",
+     "More tea binds more iron.",
+     "Right: then its plant compounds do not meet the iron.",
+     "That does not free iron. It would lower acidity, which does not help."
+    ]
+   }
+  },
+  {
+   "id": "ntr-mineral-bioavailability-10",
+   "unit": "trace-minerals",
+   "topic": "mineral-bioavailability",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the second and the fourth row have in common?",
+   "stimulus": "mineral-bioavailability-s3",
+   "options": [
+    "The food holds no minerals",
+    "Two minerals compete for one carrier",
+    "A plant substance holds a mineral back",
+    "A vitamin helps a mineral"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Binding and competing are two different obstacles.",
+    "options": [
+     "Both foods hold them. They are not free to be absorbed.",
+     "That is the pattern of zinc and copper in the third row.",
+     "Right: phytate and tea compounds in one, oxalate in the other.",
+     "That is the first row."
+    ]
+   }
+  },
+  {
+   "id": "ntr-mineral-bioavailability-11",
+   "unit": "trace-minerals",
+   "topic": "mineral-bioavailability",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the zinc pill hurt copper, while the zinc in a steak does not?",
+   "stimulus": "mineral-bioavailability-s3",
+   "options": [
+    "Zinc in a steak is a different element from zinc in a pill",
+    "The pill brings far more zinc at once",
+    "A steak holds more copper than a person needs in a week, which covers any loss",
+    "Pills are absorbed in the stomach"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Food rarely brings one mineral in such excess. Pills do.",
+    "options": [
+     "It is the same element.",
+     "Right: competition matters when one side has a large majority.",
+     "Steak has only a little copper.",
+     "Both are absorbed in the small intestine."
+    ]
+   }
+  },
+  {
+   "id": "ntr-mineral-bioavailability-12",
+   "unit": "trace-minerals",
+   "topic": "mineral-bioavailability",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does bioavailability mean?",
+   "options": [
+    "The share of a nutrient that is absorbed and used",
+    "The amount of a nutrient printed on the label",
+    "The number of foods in a store that hold a nutrient",
+    "The highest safe daily intake"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It can differ from food to food and from person to person.",
+    "options": [
+     "Right: it can be 5% or 80%.",
+     "That is the content of the food.",
+     "That is about supply in shops.",
+     "That is the UL."
+    ]
+   }
+  },
+  {
+   "id": "ntr-mineral-bioavailability-13",
+   "unit": "trace-minerals",
+   "topic": "mineral-bioavailability",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Spinach has more calcium than the same weight of milk, so it is the better source of calcium.\" What is missing?",
+   "options": [
+    "The price of the two",
+    "The color of the leaves",
+    "The share of water, since spinach holds more than nine tenths water and milk does too",
+    "How much is absorbed from each"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Kale and bok choy hold little oxalate, and much of their calcium is absorbed.",
+    "options": [
+     "Price does not change how much calcium the body gets.",
+     "It has no bearing on calcium.",
+     "The amounts are already given by weight.",
+     "Right: about 5% from spinach against about 30% from milk."
+    ]
+   }
+  },
+  {
+   "id": "ntr-mineral-bioavailability-14",
+   "unit": "trace-minerals",
+   "topic": "mineral-bioavailability",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are trace minerals? Select all that apply.",
+   "options": [
+    "Iron",
+    "Iodine",
+    "Calcium",
+    "Potassium"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Trace minerals are needed in amounts below 100 mg a day.",
+    "options": [
+     "Right: adults need 8 to 18 mg a day.",
+     "Right: 150 mcg a day is enough for most adults.",
+     "Not right: 1,000 mg or more a day makes it a major mineral.",
+     "Not right: it is needed in grams."
+    ]
+   }
+  },
+  {
+   "id": "ntr-mineral-bioavailability-15",
+   "unit": "trace-minerals",
+   "topic": "mineral-bioavailability",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A kitchen wants people to absorb more zinc from chickpeas. Which steps help? Select all that apply.",
+   "options": [
+    "Soak them and throw the water away",
+    "Let them sprout",
+    "Serve them with extra bran",
+    "Serve them with black coffee"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "These steps are older than nutrition science. Many food cultures soak, sprout or ferment.",
+    "options": [
+     "Right: some phytate leaves with the water, and enzymes break down more.",
+     "Right: the young plant uses up its phytate.",
+     "Not right: bran is rich in phytate.",
+     "Not right: that does not free zinc, and it holds iron back."
+    ]
+   }
+  },
+  {
+   "id": "ntr-mineral-bioavailability-16",
+   "unit": "trace-minerals",
+   "topic": "mineral-bioavailability",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about phytate is right? Select all that apply.",
+   "options": [
+    "It is a poison that has to be avoided",
+    "It matters most when a diet is almost all grain and beans",
+    "It is found in meat and milk",
+    "It destroys minerals"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "In a mixed diet, phytate rarely causes a lack.",
+    "options": [
+     "Not right: foods with phytate, such as beans and whole grains, are linked with good health.",
+     "Right: then there is little other zinc or iron to make up for it.",
+     "Not right: it is a store in seeds.",
+     "Not right: it holds them, and they leave with the stool."
+    ]
+   }
+  },
+  {
+   "id": "ntr-mineral-bioavailability-17",
+   "unit": "trace-minerals",
+   "topic": "mineral-bioavailability",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An invented village eats porridge from local corn. Wells and soil hold little zinc, and the porridge is cooked fast without soaking. Which two obstacles does the zinc meet?",
+   "options": [
+    "Too much iodine and too much salt",
+    "A shortage of stomach acid and a shortage of bile",
+    "Too little fiber, and too much vitamin C from the corn",
+    "Little in the soil, much bound in the gut"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Content and bioavailability multiply. If both are halved, a quarter is left.",
+    "options": [
+     "Neither is mentioned, and they do not block zinc.",
+     "Nothing in the story points to that.",
+     "Whole corn has fiber, and it has hardly any vitamin C.",
+     "Right: a low content and a low share absorbed."
+    ]
+   }
+  }
+ ]
+}

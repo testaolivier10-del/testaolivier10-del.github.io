@@ -1726,7 +1726,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "cancer and diet explained"
   },
@@ -9211,6 +9215,110 @@
    ],
    "taughtIn": "phytochemicals",
    "dependsOn": []
+  },
+  {
+   "id": "mutation",
+   "term": "mutation",
+   "aliases": [
+    "mutations"
+   ],
+   "taughtIn": "cancer-diet",
+   "dependsOn": [
+    "oxidative-stress"
+   ]
+  },
+  {
+   "id": "tumor",
+   "term": "tumor",
+   "aliases": [
+    "tumors"
+   ],
+   "taughtIn": "cancer-diet",
+   "dependsOn": [
+    "mutation"
+   ]
+  },
+  {
+   "id": "metastasis",
+   "term": "metastasis",
+   "aliases": [
+    "metastases"
+   ],
+   "taughtIn": "cancer-diet",
+   "dependsOn": [
+    "tumor"
+   ]
+  },
+  {
+   "id": "carcinogen",
+   "term": "carcinogen (cause of cancer)",
+   "aliases": [],
+   "taughtIn": "cancer-diet",
+   "dependsOn": [
+    "mutation"
+   ]
+  },
+  {
+   "id": "stages-of-cancer",
+   "term": "initiation, promotion and progression",
+   "aliases": [
+    "cancer initiation",
+    "cancer promotion",
+    "cancer progression"
+   ],
+   "taughtIn": "cancer-diet",
+   "dependsOn": [
+    "mutation",
+    "tumor"
+   ]
+  },
+  {
+   "id": "heterocyclic-amine",
+   "term": "heterocyclic amine",
+   "aliases": [
+    "heterocyclic amines",
+    "HCAs"
+   ],
+   "taughtIn": "cancer-diet",
+   "dependsOn": [
+    "carcinogen"
+   ]
+  },
+  {
+   "id": "n-nitroso-compound",
+   "term": "N-nitroso compound",
+   "aliases": [
+    "N-nitroso compounds"
+   ],
+   "taughtIn": "cancer-diet",
+   "dependsOn": [
+    "carcinogen"
+   ]
+  },
+  {
+   "id": "attributable-fraction",
+   "term": "attributable fraction",
+   "aliases": [
+    "attributable share",
+    "attributable fractions"
+   ],
+   "taughtIn": "cancer-diet",
+   "dependsOn": [
+    "risk-ratio"
+   ]
+  },
+  {
+   "id": "iarc-group",
+   "term": "IARC groups of evidence",
+   "aliases": [
+    "IARC",
+    "Group 1",
+    "Group 2A"
+   ],
+   "taughtIn": "cancer-diet",
+   "dependsOn": [
+    "carcinogen"
+   ]
   },
   {
    "id": "bioavailability",
