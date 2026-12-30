@@ -1,0 +1,672 @@
+{
+ "stimuli": {
+  "parenting-class-s1": {
+   "kind": "quantitative",
+   "title": "After school",
+   "text": "In a survey, American parents of children aged 6 to 17 said what their children had done in the past 12 months.",
+   "source": "Pew Research Center, Parenting in America, December 17, 2015 (parents of children aged 6 to 17; past 12 months)",
+   "table": {
+    "caption": "Children's activities by family income",
+    "cols": [
+     "Activity",
+     "Family income under \\$30,000",
+     "\\$75,000 or more"
+    ],
+    "rows": [
+     [
+      "Sports",
+      "59%",
+      "84%"
+     ],
+     [
+      "Music, dance or art lessons",
+      "41%",
+      "62%"
+     ],
+     [
+      "Volunteer work",
+      "37%",
+      "64%"
+     ],
+     [
+      "Parents call the child's schedule too hectic",
+      "8%",
+      "about 20%"
+     ]
+    ]
+   }
+  },
+  "parenting-class-s2": {
+   "kind": "text",
+   "title": "Two Saturdays",
+   "text": "A researcher spent a Saturday with each of two families in the same town. Both boys are nine.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Anselm.</b> 8:00 swim meet. 10:30 violin. At lunch he says that the soup is too salty. \"Tell me why you think so,\" says his father, and they discuss it for ten minutes. 1:30 birthday party. 4:00 math club online. At seven he says, \"There's nothing to do.\"<br><b>Corey.</b> Sleeps until nine. Rides bikes with two cousins all morning and settles a quarrel about the rules. His aunt calls them in for lunch. \"Eat it,\" she says about the soup, and he eats it. In the afternoon they build a ramp from old doors. At seven his mother comes home from work. He shows her the ramp."
+  },
+  "parenting-class-s3": {
+   "kind": "quantitative",
+   "title": "When the hours were cut",
+   "text": "Researchers in an invented city followed 600 families for a year in which a big employer cut shifts.",
+   "invented": true,
+   "table": {
+    "caption": "Money, worry and quarrels (invented data for practice)",
+    "cols": [
+     "Income over the year",
+     "Families",
+     "Parents with high worry",
+     "Homes with frequent harsh quarrels"
+    ],
+    "rows": [
+     [
+      "Steady",
+      "300",
+      "45",
+      "30"
+     ],
+     [
+      "Fell by a fifth or more",
+      "300",
+      "165",
+      "84"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-parenting-class-1",
+   "unit": "family",
+   "topic": "parenting-class",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does Lareau mean by the accomplishment of natural growth?",
+   "options": [
+    "Parents let children do as they like, since growing takes care of itself",
+    "Children grow better in the country than in the city",
+    "Parents plan lessons and teams to bring out a child's talents",
+    "Parents secure love, safety and rules, and children fill their own time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Lareau describes two ways of raising children and does not rank them.",
+    "options": [
+     "Rules are firm, and keeping a child fed and safe is work.",
+     "The term is about ways of raising children, not places.",
+     "That is concerted cultivation.",
+     "Right: it takes effort, which is why she says accomplishment."
+    ]
+   }
+  },
+  {
+   "id": "sgy-parenting-class-2",
+   "unit": "family",
+   "topic": "parenting-class",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "For which size of gap, in percentage points, does volunteer work stand?",
+   "stimulus": "parenting-class-s1",
+   "why": {
+    "correct": "$64 - 37 = 27$ points. That is the widest gap of the first three rows: sports 25, lessons 21."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      64,
+      37
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        84,
+        59
+       ]
+      },
+      "why": "That is the gap for sports."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        64,
+        37
+       ]
+      },
+      "why": "That is a ratio. Points come from subtracting."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-parenting-class-3",
+   "unit": "family",
+   "topic": "parenting-class",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Poor parents do not care for sports.\" How does the table answer?",
+   "stimulus": "parenting-class-s1",
+   "options": [
+    "It proves the claim, since 59 is less than 84",
+    "Nearly six in ten lower-income children play",
+    "It says nothing about lower-income families",
+    "It shows that sports matter more than lessons for how children turn out later"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A gap between groups is not a wall between them. Most lower-income children play, and one in six better-off children does not.",
+    "options": [
+     "A lower share is not a lack of care. Fees, rides and work hours may explain it.",
+     "Right: the gap is real and the claim is false.",
+     "The first column is about them.",
+     "Nothing in the table is about results."
+    ]
+   }
+  },
+  {
+   "id": "sgy-parenting-class-4",
+   "unit": "family",
+   "topic": "parenting-class",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which explanation of the gap in sports looks at social structure?",
+   "stimulus": "parenting-class-s1",
+   "options": [
+    "Teams cost fees, gear and a ride at four o'clock",
+    "Some children are shy",
+    "Better-off parents love their children more",
+    "Lower-income children prefer to rest"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Where schools offer free teams and a late bus, such gaps tend to be smaller.",
+    "options": [
+     "Right: money and work hours decide who can say yes.",
+     "This is true in each income group and explains no gap.",
+     "The table measures activities, not love, and studies give no support for this.",
+     "The survey did not ask, and it would turn a pattern of money into a taste."
+    ]
+   }
+  },
+  {
+   "id": "sgy-parenting-class-5",
+   "unit": "family",
+   "topic": "parenting-class",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which details show concerted cultivation in Anselm's day?",
+   "stimulus": "parenting-class-s2",
+   "options": [
+    "His boredom at seven",
+    "The swim meet took place at 8:00, before the other boy was awake",
+    "He is nine years old",
+    "The full calendar and the talk about the soup"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "His father treats the complaint as an opening for an argument. The boy is learning to give reasons to adults.",
+    "options": [
+     "It may be a result of a day run by others. It is not a mark of the style.",
+     "The hour alone shows nothing.",
+     "So is Corey.",
+     "Right: planned activities and reasoning are its two main marks."
+    ]
+   }
+  },
+  {
+   "id": "sgy-parenting-class-6",
+   "unit": "family",
+   "topic": "parenting-class",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is Corey getting that Anselm gets less of?",
+   "stimulus": "parenting-class-s2",
+   "options": [
+    "Practice in talking with professionals",
+    "Instruction by paid teachers",
+    "Practice in running his own time with kin",
+    "Attention from adults for each opinion he has"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Lareau noted that the working-class and poor children she watched were often less tired and closer to their cousins, and that they fought less with their brothers and sisters.",
+    "options": [
+     "Anselm gets more of that.",
+     "He gets none on this Saturday.",
+     "Right: he sets rules, settles a quarrel and builds something without adults.",
+     "The aunt's \"Eat it\" shows a different rule."
+    ]
+   }
+  },
+  {
+   "id": "sgy-parenting-class-7",
+   "unit": "family",
+   "topic": "parenting-class",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Lareau's team watched twelve families closely in the 1990s and interviewed many more. What is the main limit of such a design?",
+   "stimulus": "parenting-class-s2",
+   "options": [
+    "Watching families gives no information about what they do",
+    "A few families cannot show how common a pattern is",
+    "Families act the same whether or not they are watched",
+    "The study is worthless, since it is about children"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Later surveys with thousands of families found the same class patterns on average, with a great deal of overlap.",
+    "options": [
+     "It gives more detail than a form would.",
+     "Right: for that, a survey of many families is needed.",
+     "If that were so it would be a strength. The worry is that they may not.",
+     "Children can be studied with consent and care."
+    ]
+   }
+  },
+  {
+   "id": "sgy-parenting-class-8",
+   "unit": "family",
+   "topic": "parenting-class",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the families whose income fell had parents with high worry?",
+   "stimulus": "parenting-class-s3",
+   "why": {
+    "correct": "$\\frac{165}{300} = 55\\%$. Among families with steady income it was 15%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      165,
+      300
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        45,
+        300
+       ]
+      },
+      "why": "That is the group with steady income."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        165,
+        210
+       ]
+      },
+      "why": "You divided by all worried parents. Divide by the families in this row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-parenting-class-9",
+   "unit": "family",
+   "topic": "parenting-class",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as common were frequent harsh quarrels where income fell?",
+   "stimulus": "parenting-class-s3",
+   "why": {
+    "correct": "$28\\% \\div 10\\% = 2.8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        84,
+        300
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        30,
+        300
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        28,
+        10
+       ]
+      },
+      "why": "That is the gap in points. Divide the two shares."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        165,
+        45
+       ]
+      },
+      "why": "That compares worry, not quarrels."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-parenting-class-10",
+   "unit": "family",
+   "topic": "parenting-class",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which account fits this table best?",
+   "stimulus": "parenting-class-s3",
+   "options": [
+    "The accomplishment of natural growth",
+    "Concerted cultivation",
+    "The family stress model",
+    "Culture of poverty, since these families were poor for generations"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Glen Elder saw the same chain in families of the Great Depression. Most homes in the second row had no such quarrels, which is part of the result too.",
+    "options": [
+     "That describes how free time is run and not what a loss of pay does.",
+     "That is about planned activities and reasoning.",
+     "Right: lost income goes with worry, and worry with harsher homes.",
+     "They lost pay this year, because an employer cut shifts."
+    ]
+   }
+  },
+  {
+   "id": "sgy-parenting-class-11",
+   "unit": "family",
+   "topic": "parenting-class",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At the doctor's, a girl of ten interrupts: \"Actually, I have a question about that.\" Her mother had told her in the car to think of one. What is the girl learning?",
+   "options": [
+    "A sense of constraint",
+    "A sense of entitlement",
+    "Bad manners",
+    "The accomplishment of natural growth"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Here entitlement is not an insult. It means the feeling that one has a right to ask, and institutions tend to reward it.",
+    "options": [
+     "That would be keeping quiet and nodding.",
+     "Right: she learns that an expert's time is hers to use.",
+     "Some would say so. The doctor probably will not, and that is the point.",
+     "The mother planned the moment, which points to the other style."
+    ]
+   }
+  },
+  {
+   "id": "sgy-parenting-class-12",
+   "unit": "family",
+   "topic": "parenting-class",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does Bourdieu's idea of cultural capital fit Lareau's findings?",
+   "options": [
+    "Schools reward the talk that some homes teach",
+    "Reasoning with children is better in itself than giving clear orders, in each time and place",
+    "Children inherit good manners in their genes",
+    "Better-off families own more books and paintings"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same behavior would earn less in a setting with other rules, for example on a crew where talking back is a danger.",
+    "options": [
+     "Right: the skill counts because teachers and doctors use the same style.",
+     "Bourdieu would ask who set the standard.",
+     "The styles are learned at home, day by day.",
+     "They often do, and the main thing here is a way of speaking and acting."
+    ]
+   }
+  },
+  {
+   "id": "sgy-parenting-class-13",
+   "unit": "family",
+   "topic": "parenting-class",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A study reports that children who eat dinner with their parents get better grades. A school sends all families a letter: \"Eat together, and grades will rise.\" What is the weak step?",
+   "options": [
+    "Dinner is a private matter, so it is closed to research",
+    "Grades are not open to being measured",
+    "The letter should have gone to the children",
+    "Families who can eat together differ in other ways"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When studies compare families alike in income and schooling, much of the link disappears.",
+    "options": [
+     "It has been studied often.",
+     "They are measured each term.",
+     "That changes who reads the claim, not whether it is true.",
+     "Right: steady day shifts and enough money go with both."
+    ]
+   }
+  },
+  {
+   "id": "sgy-parenting-class-14",
+   "unit": "family",
+   "topic": "parenting-class",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Surveys find that parents of all classes now say children should have lessons, talk and lots of time with adults. Yet better-off parents spend far more on them. What does this suggest?",
+   "options": [
+    "Poorer parents have not heard of the ideal",
+    "Class no longer has a part in how children are raised",
+    "The ideal is shared, and the means are not",
+    "Parents' answers in surveys are worth nothing, since what people say and do may differ"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The ideal is called intensive parenting. It falls hardest on mothers, as Sharon Hays wrote in 1996, and leaves many parents tired and guilty.",
+    "options": [
+     "They name it as often as others do.",
+     "The gap in spending has grown in recent decades.",
+     "Right: many parents fall short of a standard they believe in.",
+     "The gap between the two is the finding."
+    ]
+   }
+  },
+  {
+   "id": "sgy-parenting-class-15",
+   "unit": "family",
+   "topic": "parenting-class",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In an invented study 45% of children with a desk of their own read well, against 27% of children without one. Among families of like income it is 36% and 30%. What percent of the raw gap goes away when income is held about the same?",
+   "why": {
+    "correct": "Raw gap: $45 - 27 = 18$ points. Gap at like income: $36 - 30 = 6$ points. $\\frac{18 - 6}{18} = 66.7\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          45,
+          27
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          36,
+          30
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        45,
+        27
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        6,
+        18
+       ]
+      },
+      "why": "That is the part that stays. The question asks how much goes away."
+     },
+     {
+      "value": 12,
+      "why": "That is the drop in points. Divide it by the raw gap."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-parenting-class-16",
+   "unit": "family",
+   "topic": "parenting-class",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are parental investment in the sense used here? Select all that apply.",
+   "options": [
+    "Paying more rent to live near a good school",
+    "Reading to a child each evening",
+    "Buying shares in a company for the parents' own old age",
+    "A father's grief over the loss of his job"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The two paths, investment and stress, work side by side.",
+    "options": [
+     "Right: money goes into the child's chances.",
+     "Right: time counts as well as money.",
+     "Not right: this is a money investment for the parents.",
+     "Not right: that belongs to the stress path."
+    ]
+   }
+  },
+  {
+   "id": "sgy-parenting-class-17",
+   "unit": "family",
+   "topic": "parenting-class",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on calendars, rules and the feeling that one may ask.",
+   "why": {
+    "correct": "A gardener's words: one plant is trained along a wire, the other is given soil and light."
+   },
+   "specific": {
+    "frame": "A week full of lessons and long talks about reasons is concerted ___. Clear rules and free afternoons with cousins fit natural ___. A child who feels that questions are unwelcome has a sense of ___.",
+    "slots": {
+     "a": {
+      "label": "Lessons and talks",
+      "options": [
+       "cultivation",
+       "capital"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cultural capital is what the style may produce."
+      }
+     },
+     "b": {
+      "label": "Free afternoons",
+      "options": [
+       "growth",
+       "selection"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a term from biology and has no place here."
+      }
+     },
+     "c": {
+      "label": "Better not ask",
+      "options": [
+       "constraint",
+       "entitlement"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the feeling that one may ask."
+      }
+     }
+    },
+    "model": "A week full of lessons and long talks about reasons is concerted cultivation. Clear rules and free afternoons with cousins fit natural growth. A child who feels that questions are unwelcome has a sense of constraint."
+   }
+  }
+ ]
+}
