@@ -1,0 +1,72 @@
+{
+ "topic": "curvature",
+ "hook": "Roller coaster loops are not circles. In early days some were, and riders got hurt in the neck at the entrance: from one moment to the next, a straight track became a tight bend. Today the track bends more and more, little by little. To plan this you need a number for \"how much it bends\".",
+ "prereq": [
+  {
+   "q": "What is the length of $\\mathbf{r}'(t)$ for $\\mathbf{r} = \\left\\langle 4\\cos t, 4\\sin t, 3t \\right\\rangle $?",
+   "options": [
+    "5",
+    "7",
+    "25"
+   ],
+   "correct": 0,
+   "why": "$\\sqrt{16 + 9} = 5$.",
+   "review": "space-curves"
+  },
+  {
+   "q": "What is the unit vector in the direction of $\\left\\langle 3, 0, 4 \\right\\rangle $?",
+   "options": [
+    "$\\left\\langle 0.6, 0, 0.8 \\right\\rangle $",
+    "$\\left\\langle 3, 0, 4 \\right\\rangle $",
+    "$\\left\\langle 1, 0, 1 \\right\\rangle $"
+   ],
+   "correct": 0,
+   "why": "Divide by the magnitude, 5.",
+   "review": "space-vectors"
+  }
+ ],
+ "figure": {
+  "figure": "curvature-turning",
+  "caption": "All arrows have the length 1, and their starting points are equally far apart along the curve."
+ },
+ "chain": [
+  {
+   "cause": "Integrate the speed",
+   "effect": "you get the length s of the curve"
+  },
+  {
+   "cause": "Divide the velocity by the speed",
+   "effect": "you get T, a pure direction"
+  },
+  {
+   "cause": "Ask how fast T turns per unit of length",
+   "effect": "you get the curvature κ"
+  },
+  {
+   "cause": "Take 1/κ",
+   "effect": "you get the radius of the circle that fits best"
+  }
+ ],
+ "ideas": [
+  "Length: $L = \\int_a^b |\\mathbf{r}'(t)|\\,dt$.",
+  "$\\mathbf{T} = \\frac{\\mathbf{r}'}{|\\mathbf{r}'|}$, $\\kappa = \\frac{|\\mathbf{T}'|}{|\\mathbf{r}'|}$, $\\mathbf{N} = \\frac{\\mathbf{T}'}{|\\mathbf{T}'|}$.",
+  "In space, quicker: $\\kappa = \\frac{|\\mathbf{r}' \\times \\mathbf{r}''|}{|\\mathbf{r}'|^3}$. For a graph: $\\kappa = \\frac{|y''|}{(1 + (y')^2)^{3/2}}$.",
+  "Circle: $\\kappa = \\frac{1}{R}$. Line: $\\kappa = 0$.",
+  "In a bend you feel the acceleration $v^2\\kappa$ toward the inside."
+ ],
+ "misconception": {
+  "wrong": "The curvature of a graph is its second derivative.",
+  "right": "Only where the tangent is level. On a slope you have to divide by $(1 + (y')^2)^{3/2}$, because a step in $x$ is then a longer way on the curve."
+ },
+ "check": [
+  "ccl-curvature-13",
+  "ccl-curvature-5",
+  "ccl-curvature-6",
+  "ccl-curvature-7",
+  "ccl-curvature-1",
+  "ccl-curvature-9",
+  "ccl-curvature-10",
+  "ccl-curvature-12"
+ ],
+ "summary": "The length of a space curve is the integral of the speed. The unit tangent T shows the direction, and the curvature κ says how fast T turns per unit of length. A circle with the radius R has the curvature 1/R. The curvature depends on the shape alone, not on how fast the curve is run. In a bend, the acceleration to the side is v²κ."
+}

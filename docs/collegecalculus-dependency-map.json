@@ -2301,7 +2301,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5,
+    6
    ],
    "searchPhrase": "arc length and curvature explained"
   },
@@ -8692,6 +8695,77 @@
    "dependsOn": [
     "space-curve",
     "quadric-surface"
+   ]
+  },
+  {
+   "id": "arc-length-space-curve",
+   "term": "length of a space curve",
+   "aliases": [],
+   "taughtIn": "curvature",
+   "dependsOn": [
+    "space-curve",
+    "parametric-arc-length"
+   ]
+  },
+  {
+   "id": "arc-length-parameter",
+   "term": "arc length as the parameter",
+   "aliases": [
+    "parametrized by arc length",
+    "arc length parameter"
+   ],
+   "taughtIn": "curvature",
+   "dependsOn": [
+    "arc-length-space-curve",
+    "arc-length-function"
+   ]
+  },
+  {
+   "id": "unit-tangent-vector",
+   "term": "unit tangent vector",
+   "aliases": [
+    "unit tangent"
+   ],
+   "taughtIn": "curvature",
+   "dependsOn": [
+    "unit-vector",
+    "velocity-vector"
+   ]
+  },
+  {
+   "id": "curvature-of-a-curve",
+   "term": "curvature",
+   "aliases": [
+    "curvatures"
+   ],
+   "taughtIn": "curvature",
+   "dependsOn": [
+    "unit-tangent-vector",
+    "arc-length-parameter"
+   ]
+  },
+  {
+   "id": "radius-of-curvature",
+   "term": "radius of curvature",
+   "aliases": [
+    "osculating circle",
+    "osculating circles"
+   ],
+   "taughtIn": "curvature",
+   "dependsOn": [
+    "curvature-of-a-curve"
+   ]
+  },
+  {
+   "id": "unit-normal-vector",
+   "term": "unit normal vector",
+   "aliases": [
+    "principal normal vector",
+    "unit normal"
+   ],
+   "taughtIn": "curvature",
+   "dependsOn": [
+    "unit-tangent-vector"
    ]
   }
  ],
