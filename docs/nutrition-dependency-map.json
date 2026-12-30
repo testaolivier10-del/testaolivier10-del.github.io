@@ -2219,7 +2219,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "school-age children explained"
   },
@@ -2295,7 +2299,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "tube feeding and feeding by vein explained"
   },
@@ -11453,6 +11461,60 @@
    ]
   },
   {
+   "id": "national-school-lunch-program",
+   "term": "National School Lunch Program",
+   "aliases": [
+    "school lunch program"
+   ],
+   "taughtIn": "school-age-nutrition",
+   "dependsOn": []
+  },
+  {
+   "id": "school-breakfast-program",
+   "term": "School Breakfast Program",
+   "aliases": [],
+   "taughtIn": "school-age-nutrition",
+   "dependsOn": [
+    "national-school-lunch-program"
+   ]
+  },
+  {
+   "id": "expectancy-effect",
+   "term": "expectancy effect",
+   "aliases": [
+    "expectancy effects"
+   ],
+   "taughtIn": "school-age-nutrition",
+   "dependsOn": [
+    "placebo"
+   ]
+  },
+  {
+   "id": "food-marketing-children",
+   "term": "food marketing to children",
+   "aliases": [
+    "food marketing"
+   ],
+   "taughtIn": "school-age-nutrition",
+   "dependsOn": []
+  },
+  {
+   "id": "plate-waste",
+   "term": "plate waste",
+   "aliases": [],
+   "taughtIn": "school-age-nutrition",
+   "dependsOn": []
+  },
+  {
+   "id": "peer-modeling",
+   "term": "peer modeling (learning from other children)",
+   "aliases": [
+    "peer modeling"
+   ],
+   "taughtIn": "school-age-nutrition",
+   "dependsOn": []
+  },
+  {
    "id": "therapeutic-diet",
    "term": "therapeutic diet",
    "aliases": [
@@ -11538,6 +11600,86 @@
    "taughtIn": "therapeutic-diets",
    "dependsOn": [
     "aspiration-airway"
+   ]
+  },
+  {
+   "id": "nutrition-support",
+   "term": "nutrition support",
+   "aliases": [],
+   "taughtIn": "enteral-parenteral-nutrition",
+   "dependsOn": [
+    "therapeutic-diet"
+   ]
+  },
+  {
+   "id": "enteral-nutrition",
+   "term": "enteral nutrition",
+   "aliases": [
+    "tube feeding",
+    "tube feedings",
+    "enteral"
+   ],
+   "taughtIn": "enteral-parenteral-nutrition",
+   "dependsOn": [
+    "nutrition-support"
+   ]
+  },
+  {
+   "id": "nasogastric-tube",
+   "term": "nasogastric tube",
+   "aliases": [
+    "nasogastric tubes"
+   ],
+   "taughtIn": "enteral-parenteral-nutrition",
+   "dependsOn": [
+    "enteral-nutrition"
+   ]
+  },
+  {
+   "id": "gastrostomy-tube",
+   "term": "gastrostomy tube",
+   "aliases": [
+    "gastrostomy",
+    "gastrostomy tubes"
+   ],
+   "taughtIn": "enteral-parenteral-nutrition",
+   "dependsOn": [
+    "enteral-nutrition"
+   ]
+  },
+  {
+   "id": "parenteral-nutrition",
+   "term": "parenteral nutrition",
+   "aliases": [
+    "parenteral"
+   ],
+   "taughtIn": "enteral-parenteral-nutrition",
+   "dependsOn": [
+    "nutrition-support"
+   ]
+  },
+  {
+   "id": "central-line",
+   "term": "central line",
+   "aliases": [
+    "central lines",
+    "central venous catheter"
+   ],
+   "taughtIn": "enteral-parenteral-nutrition",
+   "dependsOn": [
+    "parenteral-nutrition"
+   ]
+  },
+  {
+   "id": "refeeding-syndrome",
+   "term": "refeeding syndrome",
+   "aliases": [
+    "refeeding"
+   ],
+   "taughtIn": "enteral-parenteral-nutrition",
+   "dependsOn": [
+    "hypophosphatemia",
+    "insulin"
    ]
   }
  ],

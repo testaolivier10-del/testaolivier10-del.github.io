@@ -1,0 +1,646 @@
+{
+ "stimuli": {
+  "school-age-nutrition-s1": {
+   "kind": "quantitative",
+   "title": "On any given day",
+   "text": "A national survey asks what children ate the day before. The table shows who ate any fruit and any vegetable.",
+   "source": "National Center for Health Statistics, Health E-Stat 123, September 2026",
+   "table": {
+    "caption": "Children in the US, August 2021 to August 2023",
+    "cols": [
+     "Age",
+     "Any fruit",
+     "Any vegetable"
+    ],
+    "rows": [
+     [
+      "2 to 5",
+      "91.8%",
+      "91.0%"
+     ],
+     [
+      "6 to 11",
+      "83.3%",
+      "90.0%"
+     ],
+     [
+      "12 to 19",
+      "66.2%",
+      "92.0%"
+     ]
+    ]
+   }
+  },
+  "school-age-nutrition-s2": {
+   "kind": "quantitative",
+   "title": "The birthday party test",
+   "text": "Twenty-four children of 6 to 10 drink a sweet lemonade on one day and one with aspartame on another. They cannot tell which is which. Parents then rate how restless their child is, from 0 to 10. On a third day all get the drink with aspartame, but the parents are told it is full of sugar.",
+   "invented": true,
+   "table": {
+    "caption": "Ratings by parents (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Day",
+     "What was in the drink",
+     "What parents were told",
+     "Restlessness (average)"
+    ],
+    "rows": [
+     [
+      "1",
+      "sugar",
+      "nothing",
+      "4.1"
+     ],
+     [
+      "2",
+      "aspartame",
+      "nothing",
+      "4.0"
+     ],
+     [
+      "3",
+      "aspartame",
+      "\"full of sugar\"",
+      "5.6"
+     ]
+    ]
+   }
+  },
+  "school-age-nutrition-s3": {
+   "kind": "quantitative",
+   "title": "Recess first",
+   "text": "An elementary school moves recess from after lunch to before lunch. Staff weigh what is left on the trays for a week before and a week after.",
+   "invented": true,
+   "table": {
+    "caption": "Plate waste in one school (invented data for practice) (invented data for practice)",
+    "cols": [
+     "",
+     "Recess after lunch",
+     "Recess before lunch"
+    ],
+    "rows": [
+     [
+      "Vegetables served (g a child)",
+      "80",
+      "80"
+     ],
+     [
+      "Vegetables thrown away (g a child)",
+      "52",
+      "28"
+     ],
+     [
+      "Milk finished",
+      "58% of children",
+      "74% of children"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-school-age-nutrition-1",
+   "unit": "childhood-aging-nutrition",
+   "topic": "school-age-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a school with 600 children of 6 to 11, how many would you expect to have eaten no fruit on a given day?",
+   "stimulus": "school-age-nutrition-s1",
+   "why": {
+    "correct": "$100 - 83.3 = 16.7\\%$. $600 \\times 0.167 = 100$ children."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      600,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.833
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "children",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        600,
+        0.833
+       ]
+      },
+      "why": "Those are the children who did eat fruit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-school-age-nutrition-2",
+   "unit": "childhood-aging-nutrition",
+   "topic": "school-age-nutrition",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which pattern does the table show?",
+   "stimulus": "school-age-nutrition-s1",
+   "options": [
+    "Both fall with age",
+    "Vegetables fall with age, fruit does not",
+    "Fruit falls with age, vegetables hold steady",
+    "Both rise with age"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Small children are handed fruit as a snack. Older ones choose for themselves.",
+    "options": [
+     "The share for vegetables stays near 90%.",
+     "It is the other way round.",
+     "Right: from 92% to 66% for fruit.",
+     "Fruit falls by a quarter."
+    ]
+   }
+  },
+  {
+   "id": "ntr-school-age-nutrition-3",
+   "unit": "childhood-aging-nutrition",
+   "topic": "school-age-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A reporter writes: \"Nine in ten children eat enough vegetables.\" What is wrong?",
+   "stimulus": "school-age-nutrition-s1",
+   "options": [
+    "The number for vegetables in the table is lower than nine in ten",
+    "\"Any\" is not \"enough\"",
+    "The survey left out children under twelve",
+    "A survey about one day tells nothing about a group"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Always look at what exactly was counted.",
+    "options": [
+     "It is 90% or more in each row.",
+     "Right: one spoon of peas or the lettuce on a burger counts as any.",
+     "Two of the rows are about them.",
+     "For a large group it gives a fair average picture."
+    ]
+   }
+  },
+  {
+   "id": "ntr-school-age-nutrition-4",
+   "unit": "childhood-aging-nutrition",
+   "topic": "school-age-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do days 1 and 2 show together?",
+   "stimulus": "school-age-nutrition-s2",
+   "options": [
+    "Sugar made no real difference",
+    "Aspartame calms children",
+    "Sugar makes children restless",
+    "Parents are not able to judge their children"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Real trials, many of them blinded in this way, came to the same result.",
+    "options": [
+     "Right: 4.1 and 4.0 are nearly the same.",
+     "Without a day with plain water you cannot tell, and the values hardly differ.",
+     "The rating rose by 0.1, which is noise.",
+     "They judged both days alike, which fits the finding."
+    ]
+   }
+  },
+  {
+   "id": "ntr-school-age-nutrition-5",
+   "unit": "childhood-aging-nutrition",
+   "topic": "school-age-nutrition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent was the rating higher on day 3 than on day 2, with the same drink?",
+   "stimulus": "school-age-nutrition-s2",
+   "why": {
+    "correct": "$\\frac{5.6 - 4.0}{4.0} \\times 100 = 40\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      4.0,
+      5.6
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        4.1,
+        5.6
+       ]
+      },
+      "why": "That compares with day 1, when the drink had sugar. Day 2 had the same drink as day 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-school-age-nutrition-6",
+   "unit": "childhood-aging-nutrition",
+   "topic": "school-age-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the rise on day 3?",
+   "stimulus": "school-age-nutrition-s2",
+   "options": [
+    "The dose of aspartame was higher",
+    "The children had learned to like the drink",
+    "Sugar from day 1 was still in the blood",
+    "Parents saw what they expected to see"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Parties are loud and exciting. The cake gets the blame for the company.",
+    "options": [
+     "The text gives no sign of that.",
+     "Liking would not make them restless in the eyes of parents.",
+     "It is cleared within hours.",
+     "Right: this is an expectancy effect."
+    ]
+   }
+  },
+  {
+   "id": "ntr-school-age-nutrition-7",
+   "unit": "childhood-aging-nutrition",
+   "topic": "school-age-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the served vegetables was eaten when recess came first?",
+   "stimulus": "school-age-nutrition-s3",
+   "why": {
+    "correct": "$\\frac{80 - 28}{80} \\times 100 = 65\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        80,
+        28
+       ]
+      },
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        28,
+        80
+       ]
+      },
+      "why": "That is the share thrown away. The question asks for the share eaten."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-school-age-nutrition-8",
+   "unit": "childhood-aging-nutrition",
+   "topic": "school-age-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which explanation fits the change?",
+   "stimulus": "school-age-nutrition-s3",
+   "options": [
+    "The vegetables had more vitamins after recess",
+    "Children no longer rushed lunch to get outside, and they were hungrier",
+    "Children were served less",
+    "Milk makes vegetables taste better, so those who drank it ate more"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Settings shape eating. This school improved diets without a word about food.",
+    "options": [
+     "The food was the same.",
+     "Right: time and movement changed, not the menu.",
+     "80 g in both weeks.",
+     "The table cannot show such a cause."
+    ]
+   }
+  },
+  {
+   "id": "ntr-school-age-nutrition-9",
+   "unit": "childhood-aging-nutrition",
+   "topic": "school-age-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would make the finding more convincing?",
+   "stimulus": "school-age-nutrition-s3",
+   "options": [
+    "A longer list of vegetables",
+    "Asking the children if they liked recess",
+    "Several schools, some changing and some not, over the same weeks",
+    "Weighing the children before and after the week"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Before and after in one school leaves room for other reasons.",
+    "options": [
+     "That changes the menu, not the evidence.",
+     "Liking is not eating.",
+     "Right: then weather or a new cook could not explain it.",
+     "A week is far too short, and weight is not the question."
+    ]
+   }
+  },
+  {
+   "id": "ntr-school-age-nutrition-10",
+   "unit": "childhood-aging-nutrition",
+   "topic": "school-age-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the National School Lunch Program?",
+   "options": [
+    "A federal program that supports school lunches which meet nutrition rules",
+    "A law that forbids lunches from home",
+    "A company that sells lunches to schools",
+    "A course in which children learn to cook at school and take the food home for dinner"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It serves close to 30 million children on a school day.",
+    "options": [
+     "Right: many children get them free or at a low price.",
+     "Children may bring their own.",
+     "It is run by the US Department of Agriculture.",
+     "Some schools do this, under other programs."
+    ]
+   }
+  },
+  {
+   "id": "ntr-school-age-nutrition-11",
+   "unit": "childhood-aging-nutrition",
+   "topic": "school-age-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "From age 9 the RDA for calcium rises from 1,000 to 1,300 mg. What is the reason?",
+   "options": [
+    "Children start to lose bone at nine",
+    "The gut stops absorbing calcium",
+    "Milk has less calcium than it used to",
+    "The skeleton is about to grow fastest"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Dairy, fortified soy drink, tofu set with calcium and some greens are the usual sources.",
+    "options": [
+     "They build it.",
+     "It absorbs a large share at this age.",
+     "It has not changed.",
+     "Right: the years around puberty lay down the most bone."
+    ]
+   }
+  },
+  {
+   "id": "ntr-school-age-nutrition-12",
+   "unit": "childhood-aging-nutrition",
+   "topic": "school-age-nutrition",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cereal has 12 g of added sugars in a serving of 40 g. What percent of its weight is sugar? Write the calculation.",
+   "why": {
+    "correct": "$\\frac{12}{40} \\times 100 = 30\\%$."
+   },
+   "setup": {
+    "answer": "12 / 40 * 100",
+    "mistakes": [
+     {
+      "expr": "12 / 50 * 100",
+      "why": "50 g is the Daily Value for adults. The question is about the weight of the cereal."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       12,
+       40
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "ntr-school-age-nutrition-13",
+   "unit": "childhood-aging-nutrition",
+   "topic": "school-age-nutrition",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the chain of a cereal ad.",
+   "why": {
+    "correct": "Young children cannot yet tell an ad from a story. That is why several countries limit such ads."
+   },
+   "specific": {
+    "frame": "An ad with a cartoon figure is an example of ___. The child asks for the cereal at the shop. The parent buys it, although the ___ shows a third of it is sugar. In trials, children who see such ads eat ___ right after.",
+    "slots": {
+     "a": {
+      "label": "Term",
+      "options": [
+       "food marketing to children",
+       "peer modeling",
+       "an expectancy effect"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is learning from other children.",
+       "2": "That is seeing what you expect."
+      }
+     },
+     "b": {
+      "label": "Where to look",
+      "options": [
+       "Nutrition Facts label",
+       "picture on the front",
+       "price tag"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Pictures are chosen by the seller.",
+       "2": "It shows the price, not the sugar."
+      }
+     },
+     "c": {
+      "label": "Effect",
+      "options": [
+       "more snacks",
+       "fewer snacks",
+       "more vegetables"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The studies found the opposite.",
+       "2": "Vegetables are hardly advertised."
+      }
+     }
+    },
+    "model": "Food marketing to children works at the shop and right after the ad: children eat more snacks."
+   }
+  },
+  {
+   "id": "ntr-school-age-nutrition-14",
+   "unit": "childhood-aging-nutrition",
+   "topic": "school-age-nutrition",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which habits at home go along with better diets in school-age children? Select all that apply.",
+   "options": [
+    "Meals together on most days",
+    "A ban on sweets at home and with friends",
+    "Children help to choose and cook",
+    "Comments on the size of the child"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Most of this evidence is observational. The habits do no harm and cost little.",
+    "options": [
+     "Right: children see adults eat a variety of foods.",
+     "Strict bans tend to raise interest in the banned food.",
+     "Right: they are more willing to taste what they made.",
+     "They harm mood and eating, and help no one."
+    ]
+   }
+  },
+  {
+   "id": "ntr-school-age-nutrition-15",
+   "unit": "childhood-aging-nutrition",
+   "topic": "school-age-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Studies find that children who eat breakfast do better at school. Which question should come first?",
+   "options": [
+    "Which cereal is the best brand?",
+    "Do these children also sleep more?",
+    "Do children learn anything at school?",
+    "Is breakfast eaten by their teachers too?"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For children who are hungry, breakfast at school helps attention in trials. For the well fed, the effect is small.",
+    "options": [
+     "That comes long after the main question.",
+     "Right: sleep, and money at home too, are possible confounders.",
+     "That is not in doubt.",
+     "It does not explain differences between the children."
+    ]
+   }
+  },
+  {
+   "id": "ntr-school-age-nutrition-16",
+   "unit": "childhood-aging-nutrition",
+   "topic": "school-age-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A pediatrician finds that the growth of a girl of eight has changed course on her chart. What fits current thinking?",
+   "options": [
+    "Tell her to eat half portions",
+    "Ignore the chart until she is an adult",
+    "Look for causes, with the whole family",
+    "Compare her with her classmates while the whole family listens"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The goal at this age is health and growth. The words adults choose stay with a child.",
+    "options": [
+     "Restriction can harm growth and lead to disordered eating.",
+     "A change of course is worth a look.",
+     "Right: sleep, movement, drinks, medicines and stress, with no blame.",
+     "Shame does harm and changes nothing."
+    ]
+   }
+  },
+  {
+   "id": "ntr-school-age-nutrition-17",
+   "unit": "childhood-aging-nutrition",
+   "topic": "school-age-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Lunch at a school lasts 12 minutes, and standing in line takes 5 of them. What would a longer lunch most likely change?",
+   "options": [
+    "The vitamins in the vegetables",
+    "The number of children who bring an allergy",
+    "The price of a meal, which would fall by half",
+    "How much of the slow foods is eaten"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Studies of lunch time found more fruit and vegetables eaten when children had about 20 minutes or more at the table.",
+    "options": [
+     "They stay the same on the tray.",
+     "Time at the table does not cause allergies.",
+     "Food and staff cost the same.",
+     "Right: fruit and vegetables take longer to chew and are left first."
+    ]
+   }
+  }
+ ]
+}
