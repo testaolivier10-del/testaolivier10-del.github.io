@@ -1,0 +1,629 @@
+{
+ "stimuli": {
+  "midlife-body-s1": {
+   "kind": "quantitative",
+   "title": "How close is still comfortable?",
+   "text": "An old formula by Hofstetter gives the average focusing power of the eye at each age. People can read for a while without strain if they use about half of that power. The table shows the closest distance at which this works.",
+   "source": "Computed from Hofstetter’s formula for average focusing power (18.5 minus 0.3 times age)",
+   "table": {
+    "caption": "How close is still comfortable?",
+    "cols": [
+     "Age",
+     "Closest comfortable distance (cm)"
+    ],
+    "rows": [
+     [
+      "20",
+      "16"
+     ],
+     [
+      "30",
+      "21"
+     ],
+     [
+      "40",
+      "31"
+     ],
+     [
+      "50",
+      "57"
+     ]
+    ]
+   }
+  },
+  "midlife-body-s2": {
+   "kind": "quantitative",
+   "title": "The window side",
+   "text": "Sunlight comes in through the side window of a bus. An invented study rates the wrinkles on each side of the face of 60 bus drivers in a country where drivers sit on the left (0 means none, 10 means very many).",
+   "invented": true,
+   "table": {
+    "caption": "Average wrinkle rating (invented data for practice)",
+    "cols": [
+     "Years as a driver",
+     "Left side (window)",
+     "Right side"
+    ],
+    "rows": [
+     [
+      "5",
+      "2.2",
+      "2.0"
+     ],
+     [
+      "15",
+      "3.9",
+      "3.0"
+     ],
+     [
+      "25",
+      "6.0",
+      "4.2"
+     ]
+    ]
+   }
+  },
+  "midlife-body-s3": {
+   "kind": "text",
+   "title": "Thirty years after school",
+   "text": "At a class reunion four people of 48 talk about their bodies. Read what they say. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Corin:</b> “My metabolism died on my fortieth birthday. That is why my belt got shorter.”</p><p><b>Abena:</b> “In this noise I hear that you talk, but not what you say. Consonants just vanish.”</p><p><b>Wendell:</b> “I smoked for thirty years. On the stairs up here I had to stop twice.”</p><p><b>Estrid:</b> “I still swim the lake. It takes me four minutes longer than it did at 25.”</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-midlife-body-1",
+   "unit": "middle-adulthood",
+   "topic": "midlife-body",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What causes presbyopia?",
+   "options": [
+    "Too many hours at a screen",
+    "The lens of the eye grows stiff",
+    "The eye itself becomes too long during middle age, as it does in many children",
+    "The nerve of the eye dies off"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The lens stiffens slowly from childhood on. In the forties the loss reaches the distance at which people read.",
+    "options": [
+     "Screens tire the eyes. They do not stiffen the lens.",
+     "Right: it can no longer round itself enough for near things.",
+     "A long eye makes far things blurry, and it mostly develops in school years.",
+     "That happens in some eye diseases, not here."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-body-2",
+   "unit": "middle-adulthood",
+   "topic": "midlife-body",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many centimeters does the distance grow from 40 to 50?",
+   "stimulus": "midlife-body-s1",
+   "why": {
+    "correct": "$57 - 31 = 26$ cm in one decade."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      57,
+      31
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        31,
+        21
+       ]
+      },
+      "why": "That is the decade from 30 to 40."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        57,
+        16
+       ]
+      },
+      "why": "That is the change since 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-body-3",
+   "unit": "middle-adulthood",
+   "topic": "midlife-body",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "People hold a book about 40 cm away. What follows from the table?",
+   "stimulus": "midlife-body-s1",
+   "options": [
+    "Most people need reading glasses by 30",
+    "At 50 the book is still easy to read",
+    "The trouble starts in the forties",
+    "The lens changes suddenly at 45, and before that birthday it does not change"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A slow change is noticed at the moment it crosses a limit of daily life.",
+    "options": [
+     "At 30 the closest distance is 21 cm, far inside 40.",
+     "At 50 the comfortable distance starts at 57 cm.",
+     "Right: 31 cm at 40 is still inside 40 cm, and 57 cm at 50 is outside.",
+     "The distance grows in each decade shown."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-body-4",
+   "unit": "middle-adulthood",
+   "topic": "midlife-body",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Dunja, 47, holds her phone farther and farther away. Which reading of this is best?",
+   "stimulus": "midlife-body-s1",
+   "options": [
+    "The usual course at her age",
+    "An early sign of blindness",
+    "Proof that she reads too little",
+    "A result of poor habits, so with enough effort and eye training she could go back to 20 cm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An eye check still makes sense from about 40, because some eye diseases start without any sign.",
+    "options": [
+     "Right: it starts in the forties for most people, and glasses solve it.",
+     "Presbyopia does not lead to blindness.",
+     "Practice does not keep the lens soft.",
+     "The change comes in people with every kind of habit. This is primary aging."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-body-5",
+   "unit": "middle-adulthood",
+   "topic": "midlife-body",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How large is the gap between the two sides after 25 years?",
+   "stimulus": "midlife-body-s2",
+   "why": {
+    "correct": "$6.0 - 4.2 = 1.8$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      6.0,
+      4.2
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        3.9,
+        3.0
+       ]
+      },
+      "why": "That is the gap after 15 years."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        6.0,
+        2.2
+       ]
+      },
+      "why": "That compares two groups of drivers on the same side."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-body-6",
+   "unit": "middle-adulthood",
+   "topic": "midlife-body",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What makes the comparison of two sides of one face so strong?",
+   "stimulus": "midlife-body-s2",
+   "options": [
+    "Wrinkles are easy to count",
+    "Drivers sleep badly, which speeds up aging of the skin on both sides at once",
+    "Sixty drivers stand for the whole population",
+    "Age, genes and habits are the same"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It works like a twin study with the closest twins possible.",
+    "options": [
+     "The rating may even be a weak point.",
+     "This would raise both sides, not the gap.",
+     "They do not, and the argument does not need it.",
+     "Right: both sides belong to one person. What differs is mainly the light."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-body-7",
+   "unit": "middle-adulthood",
+   "topic": "midlife-body",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part of the table is the best estimate of secondary aging?",
+   "stimulus": "midlife-body-s2",
+   "options": [
+    "The rise on the right side",
+    "The gap between the sides",
+    "The rating after 5 years",
+    "The sum of both sides, since together they give the age of the whole face"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The right side is not free of sun either. So the gap may even be a little too small.",
+    "options": [
+     "This side gets less light, so its rise is closer to primary aging.",
+     "Right: it comes from the surroundings, and it grows with the years of light.",
+     "It mixes everything that came before.",
+     "Adding the sides hides the difference that we want."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-body-8",
+   "unit": "middle-adulthood",
+   "topic": "midlife-body",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does research on energy use say about Corin's claim?",
+   "stimulus": "midlife-body-s3",
+   "options": [
+    "He is right, and the day can be measured",
+    "He is right about men but wrong about women",
+    "Energy use for a given body size stays level from 20 to 60",
+    "Energy use rises in middle age, and this is why people of 48 get tired so early in the evening"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Weight at midlife changes mostly because people move less, lose some muscle, and eat as before.",
+    "options": [
+     "No sudden drop at 40 has been found.",
+     "The finding holds for both.",
+     "Right: a study of more than 6,400 people found the decline after about 60.",
+     "It neither rises nor falls much in these years."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-body-9",
+   "unit": "middle-adulthood",
+   "topic": "midlife-body",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Abena misses consonants in a noisy room. Which change fits?",
+   "stimulus": "midlife-body-s3",
+   "options": [
+    "High tones are lost first",
+    "Low tones are lost first",
+    "She has stopped paying attention",
+    "Her memory for words is failing, because vocabulary shrinks quickly after about 45"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Hearing for high tones fades slowly from early adulthood. Years of loud noise add to it.",
+    "options": [
+     "Right: s, f, t and k are high and soft, so they go before the vowels do.",
+     "Then vowels and men’s voices would fade first.",
+     "She hears that people talk and tries to follow.",
+     "Vocabulary holds up well through midlife."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-body-10",
+   "unit": "middle-adulthood",
+   "topic": "midlife-body",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Whose remark shows secondary aging most clearly?",
+   "stimulus": "midlife-body-s3",
+   "options": [
+    "Estrid's",
+    "Abena's",
+    "Corin's, since a change of the belt is a change that one can see and measure",
+    "Wendell's"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Estrid and Wendell are the same age. Most of the distance between them was not made by birthdays.",
+    "options": [
+     "A slower time in a fit swimmer is close to primary aging.",
+     "Partly, if she worked in noise. She does not say so.",
+     "What he names as the cause is not one.",
+     "Right: smoke damages lungs and vessels far beyond what age does."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-body-11",
+   "unit": "middle-adulthood",
+   "topic": "midlife-body",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes are typical in the years from 40 to 65? Select all that apply.",
+   "options": [
+    "Muscle strength rises slowly",
+    "Skin gets thinner and less firm",
+    "Most people lose their sense of taste",
+    "The highest heart rate in hard effort falls"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Each change is small in one year. Together, over 25 years, they are plain to see.",
+    "options": [
+     "It falls slowly, and faster after about 60.",
+     "Correct: there is less collagen.",
+     "Taste changes a little. Most people notice nothing.",
+     "Correct: by roughly 7 beats a decade."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-body-12",
+   "unit": "middle-adulthood",
+   "topic": "midlife-body",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A common estimate of the highest heart rate is 208 minus 0.7 times the age. What does it give at 50?",
+   "why": {
+    "correct": "$208 - 0.7 \\times 50 = 208 - 35 = 173$ beats per minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      208,
+      {
+       "fn": "mul",
+       "args": [
+        0.7,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "beats per minute",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        208,
+        50
+       ]
+      },
+      "why": "Multiply the age by 0.7 first."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.7,
+        50
+       ]
+      },
+      "why": "That is the part to subtract from 208."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-body-13",
+   "unit": "middle-adulthood",
+   "topic": "midlife-body",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Bone is lost when removal runs ahead of building. In which case is that so? Select all that apply.",
+   "options": [
+    "Old bone removed 5 units, new bone built 7 units",
+    "Old bone removed 6 units, new bone built 6 units",
+    "Old bone removed 7 units, new bone built 5 units",
+    "Old bone removed 0 units, new bone built 1 unit"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Bone remodeling goes on through life. Age shifts the balance, and in women it shifts faster around the end of the periods.",
+    "options": [
+     "This is growth, as in a teenager.",
+     "The balance is even, as at about 30.",
+     "Correct: the balance is minus 2 units.",
+     "Bone would grow, and old bone would pile up."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-body-14",
+   "unit": "middle-adulthood",
+   "topic": "midlife-body",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Average grip strength falls from 40 to 60. What does the average hide?",
+   "options": [
+    "That strength is hard to measure",
+    "That people of 60 differ widely",
+    "That strength rises in most people up to about 60 and then falls",
+    "That muscles do not answer to training any more after the age of 50"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "People grow less alike with age, since habits, work and illness add up.",
+    "options": [
+     "Grip strength is one of the easier measures.",
+     "Right: some at 60 are stronger than the average at 40.",
+     "On average it falls slowly before that.",
+     "They do. Training builds strength even at 90."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-body-15",
+   "unit": "middle-adulthood",
+   "topic": "midlife-body",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Total body weight stays the same from 45 to 60, yet the waist grows. What is the most likely change?",
+   "options": [
+    "Less muscle, more fat",
+    "Heavier bones",
+    "More water in the body",
+    "Nothing has changed, because health depends on the number that the scale shows"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Visceral fat, deep in the belly, is linked more closely to diabetes and heart disease than fat under the skin.",
+    "options": [
+     "Right: the scale adds both and does not show the trade.",
+     "Bones lose a little mineral in these years.",
+     "The share of water falls a little.",
+     "Where weight sits matters, too, above all around the organs."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-body-16",
+   "unit": "middle-adulthood",
+   "topic": "midlife-body",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Gudrun, 52, sees flashes of light and a dark curtain at the edge of one eye since this morning. How does this differ from presbyopia?",
+   "options": [
+    "It does not differ, since both make reading hard",
+    "It is the later stage of the same change of the lens, and it comes to most people sooner or later",
+    "It is sudden and in one eye",
+    "It is milder, because it hurts less"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Primary aging is slow and mostly alike on both sides. Sudden or one-sided changes are a warning sign.",
+    "options": [
+     "The signs are quite different.",
+     "A stiff lens causes no flashes and no curtain.",
+     "Right: this can be a torn retina and needs an eye doctor the same day.",
+     "Neither one hurts. Pain is no guide here."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-body-17",
+   "unit": "middle-adulthood",
+   "topic": "midlife-body",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences on two kinds of aging.",
+   "why": {
+    "correct": "In real people the two are mixed, and we can often just estimate the shares."
+   },
+   "specific": {
+    "frame": "Changes that reach nearly everyone are ___ aging. Damage from smoke, noise or illness is ___ aging. The second kind is the one that ___.",
+    "slots": {
+     "a": {
+      "label": "First kind",
+      "options": [
+       "primary",
+       "secondary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Secondary aging differs from person to person."
+      }
+     },
+     "b": {
+      "label": "Second kind",
+      "options": [
+       "secondary",
+       "primary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Primary aging does not depend on smoke or noise."
+      }
+     },
+     "c": {
+      "label": "Point",
+      "options": [
+       "can partly be prevented",
+       "comes to all at the same age"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its size and time depend on life and surroundings."
+      }
+     }
+    },
+    "model": "Changes that reach nearly everyone are primary aging. Damage from smoke, noise or illness is secondary aging. The second kind is the one that can partly be prevented."
+   }
+  }
+ ]
+}
