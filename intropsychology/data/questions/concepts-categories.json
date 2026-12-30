@@ -1,0 +1,627 @@
+{
+ "stimuli": {
+  "concepts-categories-s1": {
+   "kind": "quantitative",
+   "title": "Cup or bowl?",
+   "text": "Eighty adults see drawings of five containers with a handle. Each one is a little wider than the one before. They write down what they would call it. Half are told that it holds coffee, half that it holds mashed potato.",
+   "invented": true,
+   "table": {
+    "caption": "Answers by width and by content (invented data for practice)",
+    "cols": [
+     "Container",
+     "Called a cup, with coffee",
+     "Called a cup, with potato"
+    ],
+    "rows": [
+     [
+      "1 (narrow)",
+      "40 of 40",
+      "36 of 40"
+     ],
+     [
+      "2",
+      "38 of 40",
+      "30 of 40"
+     ],
+     [
+      "3",
+      "30 of 40",
+      "14 of 40"
+     ],
+     [
+      "4",
+      "16 of 40",
+      "6 of 40"
+     ],
+     [
+      "5 (wide)",
+      "4 of 40",
+      "1 of 40"
+     ]
+    ]
+   }
+  },
+  "concepts-categories-s2": {
+   "kind": "quantitative",
+   "title": "Is it a tool?",
+   "text": "Adults read sentences such as \"A hammer is a tool\" and press \"true\" or \"false\" as fast as they can. Another group had rated how good an example each thing is, from 1 (poor) to 7 (excellent).",
+   "invented": true,
+   "table": {
+    "caption": "Ratings and answer times (invented data for practice)",
+    "cols": [
+     "Thing",
+     "Rating",
+     "Mean time to answer \"true\""
+    ],
+    "rows": [
+     [
+      "Hammer",
+      "6.9",
+      "610 ms"
+     ],
+     [
+      "Screwdriver",
+      "6.7",
+      "630 ms"
+     ],
+     [
+      "Ladder",
+      "3.8",
+      "745 ms"
+     ],
+     [
+      "Tape measure",
+      "3.6",
+      "775 ms"
+     ]
+    ]
+   }
+  },
+  "concepts-categories-s3": {
+   "kind": "text",
+   "title": "What counts as a boat?",
+   "text": "",
+   "source": "Invented passage for practice",
+   "passage": "<p>A harbor museum is sorting its storeroom. Three helpers argue about an old hovercraft, a vehicle that glides over water on a cushion of air.</p><p>Aldo: \"Easy. A boat is a vessel that floats on water. This one hovers, so it is out.\"</p><p>Bea: \"When I think of a boat, I see a small wooden thing with a pointed front. This looks nothing like it. So I would say no, but I am not sure.\"</p><p>Cem: \"I grew up on this coast. It reminds me of the ferry I took to school, and of the rescue boat. Put it with the boats.\"</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-concepts-categories-1",
+   "unit": "thinking-language",
+   "topic": "concepts-categories",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a concept, in the sense used in psychology?",
+   "options": [
+    "A rule that solves a problem step by step",
+    "A word that names one particular thing or one particular person",
+    "A picture that is stored in the eye",
+    "A mental category for things of the same kind"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Concepts let you treat a new thing as an old kind of thing.",
+    "options": [
+     "That describes a method for solving problems, not a category.",
+     "A name such as \"Paris\" picks out one thing. A concept covers many.",
+     "Concepts are held in the mind, and many have no picture, for example \"fairness\".",
+     "Right: \"chair\", \"promise\" and \"holiday\" are all concepts."
+    ]
+   }
+  },
+  {
+   "id": "ips-concepts-categories-2",
+   "unit": "thinking-language",
+   "topic": "concepts-categories",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the people in the coffee group called container 4 a cup?",
+   "stimulus": "concepts-categories-s1",
+   "why": {
+    "correct": "$16/40 = 0.40$, or 40%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      16,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is the number of people. Divide it by the 40 people in the group."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        6,
+        40
+       ]
+      },
+      "why": "You used the potato group. Read the coffee column."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-concepts-categories-3",
+   "unit": "thinking-language",
+   "topic": "concepts-categories",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For container 3, by how many percentage points does the share who say \"cup\" fall when coffee is replaced by potato?",
+   "stimulus": "concepts-categories-s1",
+   "why": {
+    "correct": "With coffee it is $30/40 = 75\\%$. With potato it is $14/40 = 35\\%$. The gap is 40 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        30,
+        40
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        14,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "You subtracted the counts. Turn each count into a percent of 40 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-concepts-categories-4",
+   "unit": "thinking-language",
+   "topic": "concepts-categories",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the coffee column show about the border between \"cup\" and \"bowl\"?",
+   "stimulus": "concepts-categories-s1",
+   "options": [
+    "It lies at one exact width that people agree on",
+    "It depends on whether the container has a handle",
+    "There is no border, since the names are used at random",
+    "It is gradual, with cases on which people disagree"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many everyday concepts have fuzzy edges.",
+    "options": [
+     "Then the numbers would jump from 40 to 0 between two containers.",
+     "Each container had a handle, so this study cannot show an effect of handles.",
+     "The names follow the width closely. Random use would give a flat column.",
+     "Right: the share falls step by step from 100% to 10%, with no sudden jump."
+    ]
+   }
+  },
+  {
+   "id": "ips-concepts-categories-5",
+   "unit": "thinking-language",
+   "topic": "concepts-categories",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which view of concepts are these answers a problem?",
+   "stimulus": "concepts-categories-s1",
+   "options": [
+    "That we compare things with examples we remember",
+    "That a list of defining features settles each case",
+    "That we compare things with a typical example",
+    "That what a thing is used for matters to its category"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same object changed its category when its use changed.",
+    "options": [
+     "People remember cups of coffee and bowls of potato, so the shift makes sense.",
+     "Right: a fixed list should give one answer for each container, whatever it holds.",
+     "This view expects fuzzy edges: container 3 is about as far from one typical case as from the other.",
+     "The potato column supports this idea."
+    ]
+   }
+  },
+  {
+   "id": "ips-concepts-categories-6",
+   "unit": "thinking-language",
+   "topic": "concepts-categories",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many milliseconds faster are people, on average, for the two highly rated things than for the other two?",
+   "stimulus": "concepts-categories-s2",
+   "why": {
+    "correct": "The high pair averages $(610 + 630)/2 = 620$ ms. The low pair averages $(745 + 775)/2 = 760$ ms. The gap is $760 - 620 = 140$ ms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "average",
+       "args": [
+        [
+         745,
+         775
+        ]
+       ]
+      },
+      {
+       "fn": "average",
+       "args": [
+        [
+         610,
+         630
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 280,
+      "why": "You compared the sums of the pairs. Divide each sum by 2 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-concepts-categories-7",
+   "unit": "thinking-language",
+   "topic": "concepts-categories",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is this pattern called?",
+   "stimulus": "concepts-categories-s2",
+   "options": [
+    "A concept hierarchy",
+    "The typicality effect",
+    "Sensory adaptation",
+    "The placebo effect"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It has been found for many categories, from birds to furniture.",
+    "options": [
+     "A hierarchy arranges broad and narrow concepts. Here each thing is compared with one concept, \"tool\".",
+     "Right: better examples are recognized faster.",
+     "That is a weaker response to an unchanging stimulus.",
+     "No treatment is given, so there is no effect of believing in one."
+    ]
+   }
+  },
+  {
+   "id": "ips-concepts-categories-8",
+   "unit": "thinking-language",
+   "topic": "concepts-categories",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A critic says, \"Maybe people just read short words faster.\" Which new comparison would answer this best?",
+   "stimulus": "concepts-categories-s2",
+   "options": [
+    "Typical and unusual things with names of equal length",
+    "Ratings on a scale from 1 to 10 in place of 1 to 7",
+    "The same four sentences on a larger screen, so that each word can be read easily",
+    "Twice as many people and the same four sentences"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Word length is a confound: it changes along with typicality.",
+    "options": [
+     "Right: if the gap remains when length is equal, length is not the cause.",
+     "The scale does not change how long the words take to read.",
+     "The long words would still be the long words.",
+     "More people give a more exact estimate of the same confounded gap."
+    ]
+   }
+  },
+  {
+   "id": "ips-concepts-categories-9",
+   "unit": "thinking-language",
+   "topic": "concepts-categories",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Whose argument relies on defining features?",
+   "stimulus": "concepts-categories-s3",
+   "options": [
+    "Cem's",
+    "Both Bea's and Cem's",
+    "Aldo's",
+    "Bea's"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Rules work well for some concepts, such as \"triangle\" or \"even number\".",
+    "options": [
+     "Cem compares with boats that Cem remembers.",
+     "Both compare the hovercraft with examples. Neither gives a rule.",
+     "Right: Aldo has a rule. A thing that meets it is in, and anything else is out.",
+     "Bea compares with one typical picture. There is no rule, and Bea is unsure."
+    ]
+   }
+  },
+  {
+   "id": "ips-concepts-categories-10",
+   "unit": "thinking-language",
+   "topic": "concepts-categories",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does Bea's argument fit prototype theory, and Cem's exemplar theory?",
+   "stimulus": "concepts-categories-s3",
+   "options": [
+    "Bea says no, and Cem says yes",
+    "Bea uses one typical boat, and Cem several real ones",
+    "Bea looks at the shape, and Cem at the color",
+    "Bea is unsure of the answer, while Cem has decided and will not give way"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The two theories often predict the same answer, which makes them hard to tell apart.",
+    "options": [
+     "Either theory can lead to a yes or a no.",
+     "Right: a prototype is a kind of average. Exemplars are separate remembered cases.",
+     "Neither mentions color.",
+     "How sure they are does not separate the theories."
+    ]
+   }
+  },
+  {
+   "id": "ips-concepts-categories-11",
+   "unit": "thinking-language",
+   "topic": "concepts-categories",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would Aldo's rule do with a rowboat that is stored in the attic of the museum?",
+   "stimulus": "concepts-categories-s3",
+   "options": [
+    "Show that a rowboat is the prototype of a boat",
+    "Nothing, because a rule like this one covers each possible case",
+    "Create a doubt, since it is not floating",
+    "Prove that the attic is part of the harbor"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why few everyday concepts can be captured by a short rule.",
+    "options": [
+     "It may well be typical, but a rule does not deal in typical cases.",
+     "The rule says \"floats\". The stored boat does not float at the moment.",
+     "Right: the rule needs repairs, such as \"made to float\". Lists of defining features often need one repair after another.",
+     "The rule is about the vessel and says nothing about places."
+    ]
+   }
+  },
+  {
+   "id": "ips-concepts-categories-12",
+   "unit": "thinking-language",
+   "topic": "concepts-categories",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is a basic level category?",
+   "options": [
+    "Dog",
+    "Living thing",
+    "Beagle",
+    "Animal"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Children also tend to learn many basic level names early.",
+    "options": [
+     "Right: it is the word most people would use first for the animal in front of them.",
+     "This is broader still.",
+     "This is a narrower level.",
+     "This is a broader level. Its members share few visible features."
+    ]
+   }
+  },
+  {
+   "id": "ips-concepts-categories-13",
+   "unit": "thinking-language",
+   "topic": "concepts-categories",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bird guide looks at a photo and says at once \"a black-capped chickadee\". Most visitors say \"a bird\". What does this show?",
+   "options": [
+    "The visitors do not notice the bird, since they lack a concept for it",
+    "The guide does not have a basic level for birds",
+    "Basic level names are the same for each person",
+    "Knowledge can shift the level that comes to mind first"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The basic level depends partly on what a person has learned.",
+    "options": [
+     "They see it well. They use a broader name.",
+     "The guide has that concept too, and uses it for example with children.",
+     "The two groups gave different names to the same photo.",
+     "Right: experts often name things in their field at a narrower level."
+    ]
+   }
+  },
+  {
+   "id": "ips-concepts-categories-14",
+   "unit": "thinking-language",
+   "topic": "concepts-categories",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Kai's car breaks down in a village. A sign says \"garage\", and Kai expects tools, a lift and someone who repairs cars, although Kai has never been there. What did the concept \"garage\" do?",
+   "options": [
+    "It gave Kai a picture of this very building",
+    "It let Kai use old knowledge in a new place",
+    "It kept Kai from noticing how this garage differs from other garages",
+    "It proved that the garage is open"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "We treat the unknown case as one of a known kind, and usually we are right.",
+    "options": [
+     "Kai has not seen it. The concept supplies what garages usually have.",
+     "Right: this is the main benefit of concepts.",
+     "Kai can still notice differences on arrival.",
+     "A concept leads to expectations, and these can be wrong."
+    ]
+   }
+  },
+  {
+   "id": "ips-concepts-categories-15",
+   "unit": "thinking-language",
+   "topic": "concepts-categories",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about prototypes are true? Select all that apply.",
+   "options": [
+    "They are the first example of a category that a person ever saw",
+    "A thing far from the prototype can still belong to the category",
+    "They are lists of features that a member has to have",
+    "They can differ between places and cultures"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "A prototype is a mental summary, so it follows a person's experience.",
+    "options": [
+     "A prototype is a typical case, built from many meetings with the category.",
+     "Right: an ostrich is an unusual bird, but it is a bird.",
+     "That describes defining features.",
+     "Right: a typical breakfast in Osaka is not a typical breakfast in Omaha."
+    ]
+   }
+  },
+  {
+   "id": "ips-concepts-categories-16",
+   "unit": "thinking-language",
+   "topic": "concepts-categories",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the description.",
+   "why": {
+    "correct": "Three ideas in one example: the hierarchy, the basic level and typicality."
+   },
+   "specific": {
+    "frame": "On the ladder from broad to narrow, \"furniture\", \"chair\" and \"rocking chair\" form a ___. People would usually call the thing a ___. They would accept a kitchen chair faster than a beanbag because it is closer to the ___.",
+    "slots": {
+     "a": {
+      "label": "Arrangement",
+      "options": [
+       "concept hierarchy",
+       "typicality effect"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a difference in speed between good and poor examples."
+      }
+     },
+     "b": {
+      "label": "Usual name",
+      "options": [
+       "chair",
+       "piece of furniture"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is correct but broad. People choose the middle level first."
+      }
+     },
+     "c": {
+      "label": "Compared with",
+      "options": [
+       "prototype",
+       "broadest level"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The broadest level here is furniture, which has no typical look."
+      }
+     }
+    },
+    "model": "A hierarchy runs from broad to narrow, the middle level gives the usual name, and typical members are accepted faster."
+   }
+  },
+  {
+   "id": "ips-concepts-categories-17",
+   "unit": "thinking-language",
+   "topic": "concepts-categories",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Things to rescue from a flooded basement\" is a category as well: photos, tools, the cat. What does it add to our picture of concepts?",
+   "options": [
+    "Members of a category look alike",
+    "Some categories are made on the spot to serve a goal",
+    "Concepts are fixed from birth",
+    "Categories need a word of their own before people can use them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Even here some members are better examples than others.",
+    "options": [
+     "Photos and a cat do not, and still the category works.",
+     "Right: the members look nothing alike. What unites them is the aim.",
+     "Nobody is born with this one.",
+     "This one has no single word, and yet you understand it."
+    ]
+   }
+  }
+ ]
+}

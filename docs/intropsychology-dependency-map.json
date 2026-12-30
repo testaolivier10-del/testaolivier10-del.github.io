@@ -833,8 +833,9 @@
    "chapter": "learning",
    "kind": "concept",
    "practices": [
-    1,
-    2
+    2,
+    3,
+    4
    ],
    "searchPhrase": "classical conditioning explained"
   },
@@ -1026,7 +1027,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4
    ],
    "searchPhrase": "concepts and categories explained"
   },
@@ -1852,7 +1854,10 @@
    "hypnotized",
    "identical twins",
    "insomnia",
+   "learning",
    "meditation",
+   "memories",
+   "memory",
    "naloxone",
    "perception",
    "perceptions",
@@ -5849,6 +5854,102 @@
    "taughtIn": "hypnosis-meditation",
    "dependsOn": [
     "meditation"
+   ]
+  },
+  {
+   "id": "learning",
+   "term": "learning",
+   "aliases": [],
+   "taughtIn": "classical-conditioning",
+   "dependsOn": [
+    "behavior"
+   ]
+  },
+  {
+   "id": "associative-learning",
+   "term": "associative learning",
+   "aliases": [],
+   "taughtIn": "classical-conditioning",
+   "dependsOn": [
+    "learning"
+   ]
+  },
+  {
+   "id": "habituation",
+   "term": "habituation",
+   "aliases": [
+    "habituate",
+    "habituates",
+    "habituated"
+   ],
+   "taughtIn": "classical-conditioning",
+   "dependsOn": [
+    "learning"
+   ]
+  },
+  {
+   "id": "classical-conditioning",
+   "term": "classical conditioning",
+   "aliases": [
+    "classically conditioned",
+    "Pavlovian conditioning"
+   ],
+   "taughtIn": "classical-conditioning",
+   "dependsOn": [
+    "associative-learning",
+    "reflex"
+   ]
+  },
+  {
+   "id": "unconditioned-stimulus",
+   "term": "unconditioned stimulus",
+   "aliases": [
+    "unconditioned stimuli"
+   ],
+   "taughtIn": "classical-conditioning",
+   "dependsOn": []
+  },
+  {
+   "id": "unconditioned-response",
+   "term": "unconditioned response",
+   "aliases": [
+    "unconditioned responses"
+   ],
+   "taughtIn": "classical-conditioning",
+   "dependsOn": [
+    "unconditioned-stimulus"
+   ]
+  },
+  {
+   "id": "neutral-stimulus",
+   "term": "neutral stimulus",
+   "aliases": [
+    "neutral stimuli"
+   ],
+   "taughtIn": "classical-conditioning",
+   "dependsOn": []
+  },
+  {
+   "id": "conditioned-stimulus",
+   "term": "conditioned stimulus",
+   "aliases": [
+    "conditioned stimuli"
+   ],
+   "taughtIn": "classical-conditioning",
+   "dependsOn": [
+    "neutral-stimulus",
+    "unconditioned-stimulus"
+   ]
+  },
+  {
+   "id": "conditioned-response",
+   "term": "conditioned response",
+   "aliases": [
+    "conditioned responses"
+   ],
+   "taughtIn": "classical-conditioning",
+   "dependsOn": [
+    "conditioned-stimulus"
    ]
   },
   {
