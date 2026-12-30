@@ -1,0 +1,593 @@
+{
+ "stimuli": {
+  "partnerships-marriage-s1": {
+   "kind": "quantitative",
+   "title": "Marriage and living together",
+   "text": "Pew Research Center surveyed US adults in 2019. The first two rows are from a national health survey of people aged 18 to 44.",
+   "source": "Pew Research Center, Marriage and Cohabitation in the U.S., November 2019",
+   "table": {
+    "caption": "Marriage and cohabitation in the United States",
+    "cols": [
+     "Statement",
+     "Earlier",
+     "Later"
+    ],
+    "rows": [
+     [
+      "Have ever lived with an unmarried partner (18 to 44)",
+      "54% (2002)",
+      "59% (2013 to 2017)"
+     ],
+     [
+      "Have ever been married (18 to 44)",
+      "60% (2002)",
+      "50% (2013 to 2017)"
+     ],
+     [
+      "Married adults who say things are going very well",
+      "not given",
+      "58% (2019)"
+     ],
+     [
+      "Cohabiting adults who say so",
+      "not given",
+      "41% (2019)"
+     ]
+    ]
+   }
+  },
+  "partnerships-marriage-s2": {
+   "kind": "text",
+   "title": "The dishes, again",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Ivo:</b> “The dishes are still there.”</p><p><b>Jasper:</b> “I worked late.”</p><p><b>Ivo:</b> “You never think of anybody. You are just a lazy person.”</p><p><b>Jasper:</b> “Me? Who forgot the rent in May?”</p><p><b>Ivo</b> (rolls his eyes, laughs): “Listen to him. Poor little prince.”</p><p><b>Jasper</b> looks at his phone and says nothing more. Ivo follows him into the next room, talking louder.</p>"
+  },
+  "partnerships-marriage-s3": {
+   "kind": "quantitative",
+   "title": "How did they move in?",
+   "text": "An invented study follows 300 couples for five years after they moved in together.",
+   "invented": true,
+   "table": {
+    "caption": "Two ways of moving in together (invented data for practice)",
+    "cols": [
+     "How it began",
+     "Couples",
+     "Still together after 5 years"
+    ],
+    "rows": [
+     [
+      "After a clear decision to share their lives",
+      "150",
+      "108"
+     ],
+     [
+      "It \"just happened\", since one lease ran out",
+      "150",
+      "84"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-partnerships-marriage-1",
+   "unit": "early-adulthood",
+   "topic": "partnerships-marriage",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does cohabitation mean?",
+   "options": [
+    "Living together as a couple without being married",
+    "Living with roommates",
+    "Being engaged",
+    "Having a second home, which the couple uses at weekends and in the summer"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In the US most couples who marry today have lived together before.",
+    "options": [
+     "Right: for some a step on the way to marriage, for others in place of it.",
+     "They share a flat, not a life as a couple.",
+     "Engaged couples may live together or apart.",
+     "This has nothing to do with the word."
+    ]
+   }
+  },
+  {
+   "id": "dvp-partnerships-marriage-2",
+   "unit": "early-adulthood",
+   "topic": "partnerships-marriage",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did the share who have ever been married fall?",
+   "stimulus": "partnerships-marriage-s1",
+   "why": {
+    "correct": "$60 - 50 = 10$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      60,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        59,
+        54
+       ]
+      },
+      "why": "That is the rise in living together."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-partnerships-marriage-3",
+   "unit": "early-adulthood",
+   "topic": "partnerships-marriage",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What changed in the order of the two experiences?",
+   "stimulus": "partnerships-marriage-s1",
+   "options": [
+    "Nothing: marriage is still the more common one",
+    "Nobody marries any more",
+    "More people have now lived with a partner than have married",
+    "People now live together after a marriage instead of before it, as the order of the rows shows"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Marriage comes later, and many of those aged 18 to 30 will still marry.",
+    "options": [
+     "In the later survey it is 50% against 59%.",
+     "Half of this age group has married.",
+     "Right: 59% against 50%. In 2002 it was the other way round.",
+     "The rows do not give the order in a life."
+    ]
+   }
+  },
+  {
+   "id": "dvp-partnerships-marriage-4",
+   "unit": "early-adulthood",
+   "topic": "partnerships-marriage",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"58% against 41%: marrying makes couples happier.\" What speaks against this quick reading?",
+   "stimulus": "partnerships-marriage-s1",
+   "options": [
+    "The survey was made in the United States",
+    "Couples who do well are more likely to marry",
+    "Married people do not tell the truth in surveys",
+    "17 percentage points is too small a gap to be worth talking about"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Studies that follow the same couples find a small lift around the wedding, and then a slow return.",
+    "options": [
+     "This limits where it holds, not what it means.",
+     "Right: a selection effect. Married couples also differ in age and income.",
+     "Nothing suggests that they lie more than others.",
+     "It is quite a large gap."
+    ]
+   }
+  },
+  {
+   "id": "dvp-partnerships-marriage-5",
+   "unit": "early-adulthood",
+   "topic": "partnerships-marriage",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which line shows contempt, in John Gottman's sense?",
+   "stimulus": "partnerships-marriage-s2",
+   "options": [
+    "“The dishes are still there.”",
+    "“I worked late.”",
+    "“Who forgot the rent in May?”",
+    "“Poor little prince,” with rolled eyes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The other three are criticism (\"You are lazy\"), defending, and shutting down.",
+    "options": [
+     "This is a complaint about a fact, and quite harmless.",
+     "This gives a reason.",
+     "This is defending oneself by striking back.",
+     "Right: mocking from above. Gottman found it the worst sign of the four."
+    ]
+   }
+  },
+  {
+   "id": "dvp-partnerships-marriage-6",
+   "unit": "early-adulthood",
+   "topic": "partnerships-marriage",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is happening at the end, when Ivo follows and Jasper is silent?",
+   "stimulus": "partnerships-marriage-s2",
+   "options": [
+    "Demand and withdraw",
+    "A happy end",
+    "Self-disclosure",
+    "Sliding, since Jasper slides out of the room without a decision"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two men fight here as other couples do. Studies find the same patterns, and similar satisfaction, in same-sex couples and in couples of a woman and a man.",
+    "options": [
+     "Right: the more one presses, the more the other backs off, and the other way round.",
+     "Neither of them has been heard.",
+     "Nobody tells anything private.",
+     "The word belongs to how couples move in together."
+    ]
+   }
+  },
+  {
+   "id": "dvp-partnerships-marriage-7",
+   "unit": "early-adulthood",
+   "topic": "partnerships-marriage",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How could Ivo have begun, following the advice from this research?",
+   "stimulus": "partnerships-marriage-s2",
+   "options": [
+    "Say nothing, and wash the dishes for the next ten years",
+    "Say, \"You leave the whole house to me.\"",
+    "Say, \"I am worn out. Could you do them before I get home?\"",
+    "Wait until both are tired and hungry, since people are more honest at that time of the day"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Gottman calls this a soft start. In his recordings the first minutes often foretold how a talk would end.",
+    "options": [
+     "Silent anger tends to come out later.",
+     "This attacks the person and invites a defense.",
+     "Right: my feeling, one matter, one wish.",
+     "Tired people fight worse, not better."
+    ]
+   }
+  },
+  {
+   "id": "dvp-partnerships-marriage-8",
+   "unit": "early-adulthood",
+   "topic": "partnerships-marriage",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points do the two groups differ in the share still together?",
+   "stimulus": "partnerships-marriage-s3",
+   "why": {
+    "correct": "$\\frac{108}{150} = 72\\%$ and $\\frac{84}{150} = 56\\%$, so $72 - 56 = 16$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        108,
+        150
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        84,
+        150
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        108,
+        84
+       ]
+      },
+      "why": "That is the difference in couples. Turn both numbers into percents first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-partnerships-marriage-9",
+   "unit": "early-adulthood",
+   "topic": "partnerships-marriage",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Scott Stanley and Galena Rhoades speak of sliding and deciding. Why might sliding be risky?",
+   "stimulus": "partnerships-marriage-s3",
+   "options": [
+    "People who slide do not love each other",
+    "Shared rent, dog and furniture make it hard to leave before one has chosen to stay",
+    "Moving in together is a bad idea for couples of each kind",
+    "It costs more, since two people who move in together have to buy new furniture"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Older studies found more divorce among couples who had lived together before marriage. In newer ones this link is weak, above all for those with clear plans.",
+    "options": [
+     "They may love each other a lot.",
+     "Right: ties grow faster than commitment.",
+     "Those who decided did better, and they moved in, too.",
+     "Living together mostly saves money."
+    ]
+   }
+  },
+  {
+   "id": "dvp-partnerships-marriage-10",
+   "unit": "early-adulthood",
+   "topic": "partnerships-marriage",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which other difference between the groups should the researchers check first?",
+   "stimulus": "partnerships-marriage-s3",
+   "options": [
+    "Age and money: the second group may be younger and poorer",
+    "Whether the couples have names that go well together",
+    "Whether 150 is an even number",
+    "Whether they were still together after five years, as this was left out of the table"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Young age at moving in or marrying is one of the strongest predictors of breakup.",
+    "options": [
+     "Right: both raise the odds of a breakup by themselves.",
+     "There is no reason to think that it matters.",
+     "It has no meaning here.",
+     "It is in the table."
+    ]
+   }
+  },
+  {
+   "id": "dvp-partnerships-marriage-11",
+   "unit": "early-adulthood",
+   "topic": "partnerships-marriage",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which go with a lower risk of divorce, on average? Select all that apply.",
+   "options": [
+    "Marrying after the mid twenties",
+    "Having many arguments that end in mocking",
+    "Having a low and unsteady income",
+    "A college degree"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "About four in ten first marriages in the US end in divorce. The rate has fallen since about 1980.",
+    "options": [
+     "Correct: very early marriages end far more often.",
+     "Contempt is a bad sign.",
+     "Money trouble strains couples.",
+     "Correct: in the US these marriages last longer, partly because of age and income."
+    ]
+   }
+  },
+  {
+   "id": "dvp-partnerships-marriage-12",
+   "unit": "early-adulthood",
+   "topic": "partnerships-marriage",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which describes intimate partner violence? Select all that apply.",
+   "options": [
+    "Two partners shout once and both are sorry",
+    "A partner wants to live in another city",
+    "A partner takes the other's bank card, checks the car's mileage and threatens to take the children",
+    "A partner forgets a birthday"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "It happens in couples of each kind and income. In the US the National Domestic Violence Hotline is 1-800-799-7233, day and night.",
+    "options": [
+     "A loud quarrel without fear or control is not what the term means.",
+     "This is a conflict of wishes.",
+     "Correct: control and threats belong to it, also without blows.",
+     "It hurts, and it is not violence."
+    ]
+   }
+  },
+  {
+   "id": "dvp-partnerships-marriage-13",
+   "unit": "early-adulthood",
+   "topic": "partnerships-marriage",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Studies that follow people for years find that singles are, on average, slightly less satisfied than people in good partnerships and more satisfied than people in bad ones. What follows for a person of 34 without a partner?",
+   "options": [
+    "He or she should marry soon, whoever the partner is",
+    "He or she is unhappy",
+    "Being single is a phase that ends for each person sooner or later",
+    "How good the bonds are matters more than the status"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Singlehood is chosen by some and not by others. Those who like it describe freedom and close friends.",
+    "options": [
+     "A bad partnership goes with less satisfaction than none.",
+     "An average does not tell about one person.",
+     "For many it lasts, by choice or not.",
+     "Right: friends and family count, and so does whether one wants a partner."
+    ]
+   }
+  },
+  {
+   "id": "dvp-partnerships-marriage-14",
+   "unit": "early-adulthood",
+   "topic": "partnerships-marriage",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In Gottman's studies stable couples had about five good moments for each bad one, even while they argued. What does this say about conflict?",
+   "options": [
+    "Good couples do not argue",
+    "It is not the quarrel, but what surrounds it",
+    "Couples should count to five before they speak",
+    "After each bad moment a couple needs exactly five gifts, or the marriage will be over"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "His claim that he can predict divorce with more than 90% accuracy is debated, since the formulas were mostly fitted to couples whose outcome was known.",
+    "options": [
+     "They did argue in the laboratory.",
+     "Right: a smile, a nod, a joke that both can laugh about.",
+     "This is good advice of another kind.",
+     "The ratio is an average that was observed. It is not a recipe."
+    ]
+   }
+  },
+  {
+   "id": "dvp-partnerships-marriage-15",
+   "unit": "early-adulthood",
+   "topic": "partnerships-marriage",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Leonie's partner is loving in the morning. In the evening he wants to see her phone, decides whom she may meet, and says that she would lose everything if she left. A friend says, \"All couples fight.\" What is the best reply?",
+   "options": [
+    "\"True, and it will pass with the years.\"",
+    "\"This is not a fight. It is control, and there are people who can help.\"",
+    "\"She should tell him to stop, and then he will.\"",
+    "\"It is her own fault, since she could have chosen a partner with a better character.\""
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A friend can listen, believe her, and pass on a number. Decisions and timing belong to her.",
+    "options": [
+     "Control tends to grow, not to pass.",
+     "Right: name it, and point to help without pushing her.",
+     "This may put her in danger.",
+     "Blame lies with the person who controls and threatens."
+    ]
+   }
+  },
+  {
+   "id": "dvp-partnerships-marriage-16",
+   "unit": "early-adulthood",
+   "topic": "partnerships-marriage",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In 1975 people in the US often married at 21 to 24. Today it is 28 to 31. Which effect on divorce would you expect, going by what you know?",
+   "options": [
+    "Fewer divorces, since very young marriages end most often",
+    "More divorces, since people are more set in their ways at 30",
+    "No effect, since age has nothing to do with divorce",
+    "More divorces, because there are now more years left between the wedding and old age"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A second reason: people with less money and schooling now marry less often, so that they do not appear among the divorces.",
+    "options": [
+     "Right: this is one reason why the US rate has fallen since about 1980.",
+     "The data point the other way up to the early thirties.",
+     "Age at marriage is one of the best predictors.",
+     "There are fewer years left, not more."
+    ]
+   }
+  },
+  {
+   "id": "dvp-partnerships-marriage-17",
+   "unit": "early-adulthood",
+   "topic": "partnerships-marriage",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the summary.",
+   "why": {
+    "correct": "In some countries parents choose or suggest the partner. In such marriages love is expected to grow after the wedding."
+   },
+   "specific": {
+    "frame": "In 2025 the median age at first marriage in the US was about ___. Many couples first ___. Marriages on average last longer when partners marry ___.",
+    "slots": {
+     "a": {
+      "label": "Age",
+      "options": [
+       "28 for women and 31 for men",
+       "21 for women and 24 for men"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These are the numbers of 1975, rounded."
+      }
+     },
+     "b": {
+      "label": "First",
+      "options": [
+       "live together",
+       "buy a house"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Some do, but it is not the usual first step."
+      }
+     },
+     "c": {
+      "label": "When",
+      "options": [
+       "after their mid twenties",
+       "in their teens"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Teenage marriages have the highest risk."
+      }
+     }
+    },
+    "model": "In 2025 the median age at first marriage in the US was about 28 for women and 31 for men. Many couples first live together. Marriages on average last longer when partners marry after their mid twenties."
+   }
+  }
+ ]
+}
