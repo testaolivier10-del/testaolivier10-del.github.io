@@ -1,0 +1,54 @@
+<p>How can you find $\sqrt{49.7}$ without a calculator? You know $\sqrt{49} = 7$, and you know how steep the square root is there. For a small step, "start height plus slope times step" is nearly perfect. This is the oldest use of the derivative, and engineers still use it every day.</p>
+
+<h2>Curves are straight up close</h2>
+<p>Zoom in on a smooth curve and it straightens out. The line it turns into is the tangent line.</p>
+<figure id="fig-zoom" data-fig="linear-approximation-zoom"><figcaption>The parabola $y = \frac{x^2}{2}$ and its tangent line at $(2, 2)$. The last window is twenty times narrower than the first.</figcaption></figure>
+<p>So near $x = a$ you can use the line in place of the curve. Its height at $x$ is</p>
+<p>$$L(x) = f(a) + f'(a)(x - a)$$</p>
+<p>The function $L$ is the <b>linearization</b> of $f$ at $a$. The estimate $f(x) \approx L(x)$ is called the <b>linear approximation</b>, or tangent line approximation. The one condition is that $f$ has a derivative at $a$.</p>
+<p>To use it, choose $a$ with care. It should be close to the $x$ you want, and $f(a)$ and $f'(a)$ should be easy to find.</p>
+<div class="worked">
+<p><b>Worked problem: a root.</b> Estimate $\sqrt[4]{82}$.</p>
+<p><b>1. A good neighbor:</b> $a = 81$, because $\sqrt[4]{81} = 3$.</p>
+<p><b>2. The slope:</b> $f(x) = x^{1/4}$ has $f'(x) = \frac{1}{4}x^{-3/4}$. At 81 this is $\frac{1}{4} \cdot \frac{1}{27} = \frac{1}{108}$.</p>
+<p><b>3. The line:</b> $L(x) = 3 + \frac{1}{108}(x - 81)$.</p>
+<p><b>4. The estimate:</b> $L(82) = 3 + \frac{1}{108} \approx 3.00926$. A calculator gives 3.00922.</p>
+</div>
+
+<h2>Too high or too low?</h2>
+<figure id="fig-root" data-fig="linear-approximation-cube-root"><figcaption>This curve bends down from its tangent line, so each estimate is a little too large. The gap grows with the distance from 8.</figcaption></figure>
+<p>If the curve bends down, away from the line, the line is above it and the estimate is too large. Roots and logarithms behave like this. If the curve bends up, as $e^x$ or $x^2$ does, the estimate is too small. For the size of the error there is a handy rule of thumb: on a smooth curve, half the step means about a quarter of the error. With $x^2$ at $a = 1$ you can see it exactly. There $L(1 + h) = 1 + 2h$, the true value is $1 + 2h + h^2$, and the error is $h^2$.</p>
+
+<h2>Short formulas for small x</h2>
+<p>The tangent lines at 0 are used so often that they are worth knowing. All of them hold for $x$ close to 0.</p>
+<table class="compare">
+<thead><tr><th>Function</th><th>Height at 0</th><th>Slope at 0</th><th>Estimate</th></tr></thead>
+<tbody>
+<tr><th>$(1 + x)^k$</th><td>1</td><td>$k$</td><td>$1 + kx$</td></tr>
+<tr><th>$e^x$</th><td>1</td><td>1</td><td>$1 + x$</td></tr>
+<tr><th>$\ln(1 + x)$</th><td>0</td><td>1</td><td>$x$</td></tr>
+<tr><th>$\sin x$</th><td>0</td><td>1</td><td>$x$</td></tr>
+<tr><th>$\cos x$</th><td>1</td><td>0</td><td>$1$</td></tr>
+</tbody>
+</table>
+<p>$\sin x \approx x$ is the <b>small-angle approximation</b>. Physics uses it for swinging pendulums and for light that passes through a lens. At 0.1 radian, almost 6 degrees, it is off by less than 0.2 percent. It works in radians and not in degrees, because the slope of the sine at 0 is 1 in radians alone.</p>
+<p>The first line of the table explains quick mental arithmetic. A price that goes up by 3% five times is multiplied by $1.03^5 \approx 1 + 5 \cdot 0.03 = 1.15$. The true factor is 1.159. The difference is interest on interest.</p>
+
+<h2>When you have no formula</h2>
+<div class="worked">
+<p><b>Worked problem: two numbers from a report.</b> At noon a reservoir holds 640 million liters and loses 5 million liters per hour. Estimate the amount at 14:30 and say what could go wrong.</p>
+<p><b>1. Known:</b> $f(12) = 640$ and $f'(12) = -5$.</p>
+<p><b>2. Step:</b> $14.5 - 12 = 2.5$ hours.</p>
+<p><b>3. Estimate:</b> $640 + (-5) \cdot 2.5 = 627.5$ million liters.</p>
+<p><b>4. Trust:</b> the estimate assumes that the rate stays near $-5$. If a valve is opened at 13:00, it is worthless.</p>
+</div>
+<p>That is the honest way to read a tangent line: "if things go on at the present rate". It is a fine answer for a short time and a poor one for a long time.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using $x$ as the step.</b> The step is $x - a$.</li>
+<li><b>Leaving $x$ in the slope.</b> Put $a$ into $f'$. If powers of $x$ remain, it is not a line.</li>
+<li><b>Losing the sign of the step.</b> To the left of $a$ it is negative.</li>
+<li><b>Choosing a poor center.</b> To estimate $\sqrt{49.7}$, 36 is a perfect square too, but it is much too far away.</li>
+<li><b>Using degrees</b> in $\sin x \approx x$.</li>
+</ul>

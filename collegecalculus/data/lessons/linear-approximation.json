@@ -1,0 +1,71 @@
+{
+ "topic": "linear-approximation",
+ "hook": "The river stands at 2.85 m and rises by 10 cm an hour. When does it reach the road at 3 m? You did it in your head: in an hour and a half. You have just used a tangent line. You assumed that the present rate holds for a little while.",
+ "prereq": [
+  {
+   "q": "$f(5) = 12$ and $f'(5) = 3$. Which line is tangent to the graph at 5?",
+   "options": [
+    "$y = 12 + 3(x - 5)$",
+    "$y = 3 + 12(x - 5)$",
+    "$y = 12 + 3x$"
+   ],
+   "correct": 0,
+   "why": "Start at the point and add slope times step.",
+   "review": "derivative-at-point"
+  },
+  {
+   "q": "What is the derivative of $\\sqrt{x}$?",
+   "options": [
+    "$\\frac{1}{2\\sqrt{x}}$",
+    "$\\frac{1}{\\sqrt{x}}$",
+    "$2\\sqrt{x}$"
+   ],
+   "correct": 0,
+   "why": "$\\frac{1}{2}x^{-1/2}$ by the power rule.",
+   "review": "power-sum-rules"
+  }
+ ],
+ "figure": {
+  "figure": "linear-approximation-zoom",
+  "caption": "Up close a smooth curve and its tangent line are almost the same thing."
+ },
+ "chain": [
+  {
+   "cause": "A function has a derivative at $a$",
+   "effect": "near $a$ its graph looks like a line"
+  },
+  {
+   "cause": "Replace the curve by its tangent line",
+   "effect": "$f(x) \\approx f(a) + f'(a)(x - a)$"
+  },
+  {
+   "cause": "Make the step smaller",
+   "effect": "the error shrinks even faster than the step"
+  },
+  {
+   "cause": "Go far from $a$",
+   "effect": "the curve bends away and the estimate fails"
+  }
+ ],
+ "ideas": [
+  "$L(x) = f(a) + f'(a)(x - a)$: height plus slope times step.",
+  "Choose $a$ close by, where the function is easy.",
+  "Line above the curve: the estimate is too large. Line below: too small.",
+  "For small $x$: $(1 + x)^k \\approx 1 + kx$, and $\\sin x \\approx x$ in radians."
+ ],
+ "misconception": {
+  "wrong": "$\\sqrt{49.7} \\approx 7 + \\frac{49.7}{14}$",
+  "right": "The slope is multiplied by the <i>step</i>, $49.7 - 49 = 0.7$, not by the whole input. So the estimate is $7 + \\frac{0.7}{14} = 7.05$."
+ },
+ "check": [
+  "ccl-linear-approximation-9",
+  "ccl-linear-approximation-10",
+  "ccl-linear-approximation-11",
+  "ccl-linear-approximation-1",
+  "ccl-linear-approximation-2",
+  "ccl-linear-approximation-3",
+  "ccl-linear-approximation-14",
+  "ccl-linear-approximation-15"
+ ],
+ "summary": "Close to $a$ you can replace a function by its tangent line: $f(x) \\approx f(a) + f'(a)(x - a)$. Take an easy point nearby, keep the sign of the step, and look which way the curve bends to see whether the estimate is too large or too small."
+}
