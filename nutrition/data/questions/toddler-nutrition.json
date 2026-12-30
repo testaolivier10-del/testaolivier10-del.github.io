@@ -1,0 +1,691 @@
+{
+ "stimuli": {
+  "toddler-nutrition-s1": {
+   "kind": "quantitative",
+   "title": "Two age groups",
+   "text": "Reference intakes for young children, for a day.",
+   "source": "Dietary Reference Intakes, National Academies",
+   "table": {
+    "caption": "Young children",
+    "cols": [
+     "Nutrient",
+     "1 to 3 years",
+     "4 to 8 years"
+    ],
+    "rows": [
+     [
+      "Iron (RDA)",
+      "7 mg",
+      "10 mg"
+     ],
+     [
+      "Calcium (RDA)",
+      "700 mg",
+      "1,000 mg"
+     ],
+     [
+      "Protein (RDA)",
+      "13 g",
+      "19 g"
+     ],
+     [
+      "Fiber (AI)",
+      "19 g",
+      "25 g"
+     ],
+     [
+      "Fat (AMDR)",
+      "30 to 40% of energy",
+      "25 to 35% of energy"
+     ]
+    ]
+   }
+  },
+  "toddler-nutrition-s2": {
+   "kind": "quantitative",
+   "title": "What is in the cup?",
+   "text": "Lars is two. For a week his parents write down what he drinks and eats. Whole milk has 19 kcal in an ounce and almost no iron. On most days he eats and drinks about 1,000 kcal in all.",
+   "invented": true,
+   "table": {
+    "caption": "Milk and meals (invented data for practice) (invented data for practice)",
+    "cols": [
+     "",
+     "Week 1",
+     "Week 4"
+    ],
+    "rows": [
+     [
+      "Milk (oz a day)",
+      "32",
+      "16"
+     ],
+     [
+      "Iron from food (mg a day)",
+      "2.9",
+      "6.8"
+     ],
+     [
+      "At dinner",
+      "plays with his food",
+      "asks for more lentils"
+     ]
+    ]
+   }
+  },
+  "toddler-nutrition-s3": {
+   "kind": "quantitative",
+   "title": "The tenth bite",
+   "text": "Preschoolers who refuse red pepper are drawn into two groups for ten days. One group is offered a small taste each day without pressure. The other is promised a sticker for finishing a portion. Two weeks later both get pepper with no comment.",
+   "invented": true,
+   "table": {
+    "caption": "Learning to like red pepper (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Group",
+     "Children",
+     "Eat pepper on day 1",
+     "Eat pepper two weeks later"
+    ],
+    "rows": [
+     [
+      "Taste each day",
+      "40",
+      "4",
+      "24"
+     ],
+     [
+      "Sticker for finishing",
+      "40",
+      "5",
+      "11"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-toddler-nutrition-1",
+   "unit": "childhood-aging-nutrition",
+   "topic": "toddler-nutrition",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which row shows that small children should not eat \"low-fat\" like some adults?",
+   "stimulus": "toddler-nutrition-s1",
+   "options": [
+    "Iron",
+    "Protein",
+    "Fiber",
+    "Fat"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Small stomachs need foods with enough energy, and the brain is still building myelin from fat.",
+    "options": [
+     "It says nothing about fat.",
+     "The amounts are small and easy to reach.",
+     "It is about plants, not about fat.",
+     "Right: up to 40% of energy at 1 to 3 years, more than the 20 to 35% for adults."
+    ]
+   }
+  },
+  {
+   "id": "ntr-toddler-nutrition-2",
+   "unit": "childhood-aging-nutrition",
+   "topic": "toddler-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "A toddler has 1 cup of milk (290 mg of calcium), 1/2 cup of yogurt (210 mg) and other foods with 160 mg. What percent of the RDA for 1 to 3 years is that?",
+   "stimulus": "toddler-nutrition-s1",
+   "why": {
+    "correct": "$290 + 210 + 160 = 660$ mg. $\\frac{660}{700} \\times 100 = 94\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        290,
+        {
+         "fn": "add",
+         "args": [
+          210,
+          160
+         ]
+        }
+       ]
+      },
+      700
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        660,
+        1000
+       ]
+      },
+      "why": "That is the RDA for 4 to 8 years. Use 700 mg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-toddler-nutrition-3",
+   "unit": "childhood-aging-nutrition",
+   "topic": "toddler-nutrition",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An egg has 6 g of protein and a cup of milk 8 g. What does this say about protein powder for a child of two?",
+   "stimulus": "toddler-nutrition-s1",
+   "options": [
+    "It is not needed",
+    "It is needed, since growing children need more protein than adults",
+    "It is needed on days without meat",
+    "It is needed to reach the fiber goal"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Iron and fiber are the nutrients that small children miss most often. Protein seldom is.",
+    "options": [
+     "Right: an egg and a cup of milk already pass the RDA of 13 g.",
+     "Per kilogram they need more, in total far less.",
+     "Milk, beans, eggs and grains cover it.",
+     "Powder brings hardly any fiber."
+    ]
+   }
+  },
+  {
+   "id": "ntr-toddler-nutrition-4",
+   "unit": "childhood-aging-nutrition",
+   "topic": "toddler-nutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of his energy came from milk in week 1?",
+   "stimulus": "toddler-nutrition-s2",
+   "why": {
+    "correct": "$32 \\times 19 = 608$ kcal. $\\frac{608}{1000} \\times 100 = 61\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        32,
+        19
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          16,
+          19
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That is week 4. In week 1 he drank 32 oz."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-toddler-nutrition-5",
+   "unit": "childhood-aging-nutrition",
+   "topic": "toddler-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did his iron intake more than double, although nobody gave him iron?",
+   "stimulus": "toddler-nutrition-s2",
+   "options": [
+    "Milk destroys iron in the blood",
+    "Less milk left room for food with iron",
+    "Children absorb more iron at 25 months than at 24",
+    "The milk of week 4 was a brand with added iron"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Large amounts of milk also lower absorption, and in some small children they cause tiny bleeds in the gut.",
+    "options": [
+     "It does not touch the iron in blood.",
+     "Right: a full stomach had kept him from eating.",
+     "The table shows what he ate, not what he absorbed.",
+     "The text says nothing of that kind."
+    ]
+   }
+  },
+  {
+   "id": "ntr-toddler-nutrition-6",
+   "unit": "childhood-aging-nutrition",
+   "topic": "toddler-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which reply to his parents fits CDC's advice of about two servings of dairy a day?",
+   "stimulus": "toddler-nutrition-s2",
+   "options": [
+    "Stop milk altogether",
+    "Give the milk in a bottle through the night",
+    "Milk with meals from a cup, and water between them",
+    "Change to a sweet \"toddler milk\" with iron"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "CDC asks doctors to test for anemia at about 12 months. A child like Lars is a reason to test again.",
+    "options": [
+     "Milk is a good source of calcium and vitamin D. The amount was the trouble.",
+     "That brings tooth decay and leaves no hunger for breakfast.",
+     "Right: he comes to the table hungry.",
+     "It adds sugar. Pediatricians say it is not needed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-toddler-nutrition-7",
+   "unit": "childhood-aging-nutrition",
+   "topic": "toddler-nutrition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points did the share that eats pepper rise in the group with a taste each day?",
+   "stimulus": "toddler-nutrition-s3",
+   "why": {
+    "correct": "$\\frac{24}{40} = 60\\%$ and $\\frac{4}{40} = 10\\%$. The rise is 50 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          24,
+          40
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          4,
+          40
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        24,
+        4
+       ]
+      },
+      "why": "That is the number of children. Turn it into shares of 40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-toddler-nutrition-8",
+   "unit": "childhood-aging-nutrition",
+   "topic": "toddler-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why might a prize for eating work against liking?",
+   "stimulus": "toddler-nutrition-s3",
+   "options": [
+    "Prizes are unhealthy for the teeth",
+    "Stickers dull the sense of taste for some days",
+    "It tells the child that the food is something to get through",
+    "The children in this group disliked pepper more at the start"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Results differ in real studies: small prizes for tasting can help. Pressure to finish mostly does not.",
+    "options": [
+     "A sticker is no candy.",
+     "They have no effect on taste.",
+     "Right: the prize becomes the good part, and the food the price.",
+     "5 and 4 of 40 are nearly the same."
+    ]
+   }
+  },
+  {
+   "id": "ntr-toddler-nutrition-9",
+   "unit": "childhood-aging-nutrition",
+   "topic": "toddler-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes the comparison between the two groups fair?",
+   "stimulus": "toddler-nutrition-s3",
+   "options": [
+    "Chance decided which child was in which group",
+    "Both groups got stickers",
+    "The children chose their own group",
+    "Both groups ate the same number of peppers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is a small randomized trial. With 40 children in a group, chance still plays a part.",
+    "options": [
+     "Right: so habits and tastes are spread alike.",
+     "One of them did.",
+     "Then keen eaters might have picked one of them.",
+     "The table does not say so, and they did not."
+    ]
+   }
+  },
+  {
+   "id": "ntr-toddler-nutrition-10",
+   "unit": "childhood-aging-nutrition",
+   "topic": "toddler-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many children in the group with a taste each day still refuse pepper two weeks later?",
+   "stimulus": "toddler-nutrition-s3",
+   "why": {
+    "correct": "$40 - 24 = 16$ children."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      40,
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "children",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        40,
+        11
+       ]
+      },
+      "why": "That is the group with stickers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-toddler-nutrition-11",
+   "unit": "childhood-aging-nutrition",
+   "topic": "toddler-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is food neophobia?",
+   "options": [
+    "An allergy to new foods",
+    "The wish to avoid foods that are new",
+    "A sudden love for one single food",
+    "A dislike of eating at the same table as people from outside the family"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For our ancestors it may have protected children who had just learned to walk from eating unknown berries.",
+    "options": [
+     "It is a feeling, not a reaction of the immune system.",
+     "Right: it peaks between two and six years.",
+     "That is a food jag.",
+     "It is about the food, not the company."
+    ]
+   }
+  },
+  {
+   "id": "ntr-toddler-nutrition-12",
+   "unit": "childhood-aging-nutrition",
+   "topic": "toddler-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "At one year a child eats with great appetite. At two and a half, the same child picks at the plate and grows well. What is the best explanation?",
+   "options": [
+    "Growth has slowed, so hunger has too",
+    "The child is ill",
+    "The gut has become too small for its body",
+    "The child has lost its sense of taste"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Parents often worry most at the age when a small appetite is most normal.",
+    "options": [
+     "Right: from about 6 kg a year in the first year to about 2 kg.",
+     "A child who grows and plays well is probably not.",
+     "It grows with the body.",
+     "Taste is keen at this age."
+    ]
+   }
+  },
+  {
+   "id": "ntr-toddler-nutrition-13",
+   "unit": "childhood-aging-nutrition",
+   "topic": "toddler-nutrition",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the rule for family meals.",
+   "why": {
+    "correct": "This division of responsibility keeps structure and leaves room for hunger and fullness."
+   },
+   "specific": {
+    "frame": "The adult decides ___, when and where. The child decides ___ and ___.",
+    "slots": {
+     "a": {
+      "label": "Adult",
+      "options": [
+       "what is served",
+       "how much is swallowed",
+       "which bite comes first"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is for the child.",
+       "2": "The child can choose the order."
+      }
+     },
+     "b": {
+      "label": "Child, first part",
+      "options": [
+       "whether to eat",
+       "whether there is dinner",
+       "when the shop is visited"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is for the adult.",
+       "2": "That is not a decision for a two-year-old."
+      }
+     },
+     "c": {
+      "label": "Child, second part",
+      "options": [
+       "how much",
+       "what is cooked",
+       "where the family eats"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The adult plans the food.",
+       "2": "The adult sets the place."
+      }
+     }
+    },
+    "model": "The adult decides what, when and where. The child decides whether and how much."
+   }
+  },
+  {
+   "id": "ntr-toddler-nutrition-14",
+   "unit": "childhood-aging-nutrition",
+   "topic": "toddler-nutrition",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A food label shows 480 mg of sodium in a small can of pasta. The Dietary Guidelines for Americans, 2025-2030, set a limit of 1,200 mg a day for ages 1 to 3. What percent is one can? Write the calculation.",
+   "why": {
+    "correct": "$\\frac{480}{1200} \\times 100 = 40\\%$."
+   },
+   "setup": {
+    "answer": "480 / 1200 * 100",
+    "mistakes": [
+     {
+      "expr": "480 / 2300 * 100",
+      "why": "2,300 mg is the limit from age 14 on. A small child has a smaller one."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       480,
+       1200
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "ntr-toddler-nutrition-15",
+   "unit": "childhood-aging-nutrition",
+   "topic": "toddler-nutrition",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which foods are a choking danger for a child of two in the form named? Select all that apply.",
+   "options": [
+    "Popcorn",
+    "Scrambled egg",
+    "A hot dog cut into round coins",
+    "Ripe banana slices, cut into quarters"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Most choking deaths from food happen before age four. Sitting down to eat is half of the safety.",
+    "options": [
+     "Right: light, dry and easy to breathe in.",
+     "It is soft and falls apart.",
+     "Right: a coin fits the airway like a plug. Cut it lengthwise into strips, then small.",
+     "They are soft and small."
+    ]
+   }
+  },
+  {
+   "id": "ntr-toddler-nutrition-16",
+   "unit": "childhood-aging-nutrition",
+   "topic": "toddler-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An online shop sells vitamin gummies \"for picky eaters\". A child of three eats few vegetables, some fruit, milk, eggs and bread, and grows well. What does the evidence support?",
+   "options": [
+    "Gummies are needed for each child who refuses vegetables",
+    "Gummies are harmless in any number",
+    "Gummies replace vegetables, since vitamins are what vegetables are for",
+    "Keep offering, and ask the pediatrician about real gaps"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A supplement can close a known gap. It does not teach a child to eat.",
+    "options": [
+     "Most of these children are not short of vitamins.",
+     "They look like candy, and a handful with iron or vitamin A can poison.",
+     "They lack fiber and the taste a child has to learn.",
+     "Right: vitamin D or iron may be low in some children, and a doctor can check."
+    ]
+   }
+  },
+  {
+   "id": "ntr-toddler-nutrition-17",
+   "unit": "childhood-aging-nutrition",
+   "topic": "toddler-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do small children need snacks as well as meals?",
+   "options": [
+    "Their stomachs empty into the blood at night",
+    "Sugar in snacks keeps their growth going",
+    "A small stomach holds little, and their needs per kilogram are high",
+    "They burn no energy while they sleep, so the daytime needs double"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Set times are better than grazing. A child who nibbles all day is never quite hungry.",
+    "options": [
+     "A stomach does not empty into the blood.",
+     "Growth does not depend on sugar.",
+     "Right: three meals and two or three small ones suit them.",
+     "They burn energy in sleep too."
+    ]
+   }
+  }
+ ]
+}
