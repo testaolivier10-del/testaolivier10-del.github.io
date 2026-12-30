@@ -129,7 +129,7 @@ Right hand rule study ([arXiv 1507.02364](https://arxiv.org/pdf/1507.02364)), 27
 **Rule 10**
 - a. [CalcPlot3D, Vector Explorations, Cross Product](https://c3d.libretexts.org/CalcPlot3D/index.html), opened to that exploration and read at its starting vectors. [Math Insight](https://mathinsight.org/cross_product) did not load: try again.
 - b. Smart: a switch between red × blue and blue × red; angle and length always printed.
-- c. Fix: the shaded patch is the plane, not the parallelogram: with two vectors of length 2 at a right angle it covers 16 square units beside a printed length of 4. No hand is shown, and the starting view has a loose text box over it.
+- c. Fix: the shaded patch is the plane, not the parallelogram: with two vectors of length 2 at a right angle it covers 16 square units beside a printed length of 4. No hand is shown.
 - d. Ours shades exactly the parallelogram, gives it the same number as the arrow, and shows a hand that curls the short way.
 
 **Picture.** The tarp from the notes: two poles from one corner, the cloth between them, and a mast standing on it. A drawn right hand curls from the first pole to the second.
