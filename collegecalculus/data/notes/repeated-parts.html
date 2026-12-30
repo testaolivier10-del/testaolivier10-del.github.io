@@ -1,0 +1,57 @@
+<p>One round of parts is often not enough. Take $\int x^2e^{3x}\,dx$. After the first round the $x^2$ has become an $x$, and a product is still there. That is no reason to give up. The new integral is a smaller copy of the old one, so do the same thing again.</p>
+
+<h2>Round after round</h2>
+<p><b>Repeated integration by parts</b> works whenever each round makes things simpler. Two rules keep it safe. Keep the roles: if the power was $u$ in the first round, it is $u$ in the second. And keep brackets around the second integral, because a minus sign waits in front of it.</p>
+<p>For a polynomial times $e^{kx}$, $\sin kx$ or $\cos kx$ the number of rounds is the degree of the polynomial. With $x^2$ you need two, with $x^6$ you would need six. Nobody wants to write that out.</p>
+
+<h2>The tabular method</h2>
+<p>The <b>tabular method</b> is a way to write all rounds at once. Some books call it tabular integration or the DI method, for differentiate and integrate. Put the polynomial in the left column and differentiate it until you reach 0. Put the other factor in the right column and integrate it just as often. Then multiply along the diagonals, and let the signs alternate, starting with plus.</p>
+<figure id="fig-table" data-fig="repeated-parts-table"><figcaption>Three arrows, three terms. The row with 0 ends the table.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: read the table.</b> Find $\int x^2e^{3x}\,dx$.</p>
+<p><b>1. First arrow, plus:</b> $x^2 \cdot \frac{1}{3}e^{3x}$.</p>
+<p><b>2. Second arrow, minus:</b> $-2x \cdot \frac{1}{9}e^{3x}$.</p>
+<p><b>3. Third arrow, plus:</b> $2 \cdot \frac{1}{27}e^{3x}$.</p>
+<p><b>4. Together:</b> $e^{3x}\left(\frac{x^2}{3} - \frac{2x}{9} + \frac{2}{27}\right) + C$.</p>
+</div>
+<p>Why is this right? The first arrow is the $uv$ of round one. The second is the $uv$ of round two, and it carries the minus sign from the formula. In round three two minus signs meet, so the sign is plus again. The table is not a new method. It is bookkeeping for the one you know.</p>
+<p>The table is meant for polynomials. With a logarithm in the left column you never arrive at 0. Then do the rounds one by one. For $\int x(\ln x)^2\,dx$ two rounds with the logarithm as $u$ are enough, since each round takes away one power of $\ln x$.</p>
+
+<h2>When the integral comes back</h2>
+<p>What about $\int e^{x}\sin 2x\,dx$? Neither factor ever gets simpler. Try it anyway, and something nice happens.</p>
+<div class="worked">
+<p><b>Worked problem: solve for the integral.</b> Find $I = \int e^{x}\sin 2x\,dx$.</p>
+<p><b>1. Round one,</b> $u = \sin 2x$, $dv = e^x\,dx$: $I = e^x\sin 2x - 2\int e^x\cos 2x\,dx$.</p>
+<p><b>2. Round two,</b> $u = \cos 2x$, $dv = e^x\,dx$: $\int e^x\cos 2x\,dx = e^x\cos 2x + 2\int e^x\sin 2x\,dx$.</p>
+<p><b>3. Put together:</b> $I = e^x\sin 2x - 2e^x\cos 2x - 4I$.</p>
+<p><b>4. Solve:</b> $5I = e^x(\sin 2x - 2\cos 2x)$, so $I = \frac{1}{5}e^x(\sin 2x - 2\cos 2x) + C$.</p>
+</div>
+<p>This is an <b>integral that returns</b>. You treat it as an unknown number in an equation. It works because the integral comes back with the coefficient $-4$ and not with 1. If you swap the roles between the rounds, you undo your own work and end with $I = I$. That is true and worthless.</p>
+<p>Which factor should be $u$ here? For once it does not matter. The exponential and the sine are equally good, as long as you stay with your decision.</p>
+
+<h2>Reduction formulas</h2>
+<p>If the same step repeats for each power, do it once with a letter $n$. The result is a <b>reduction formula</b>. It writes the integral with the power $n$ by means of the integral with a lower power.</p>
+<p>Take $\int \sin^n x\,dx$ with $n \ge 2$. Split off one sine: $u = \sin^{n-1} x$ and $dv = \sin x\,dx$. Then $v = -\cos x$, and</p>
+<p>$$\int \sin^n x\,dx = -\sin^{n-1} x\cos x + (n - 1)\int \sin^{n-2} x\cos^2 x\,dx$$</p>
+<p>Now use $\cos^2 x = 1 - \sin^2 x$. The last integral splits in two, and one part is the integral you started with. It returns, so solve for it:</p>
+<p>$$\int \sin^n x\,dx = -\frac{1}{n}\sin^{n-1} x\cos x + \frac{n - 1}{n}\int \sin^{n-2} x\,dx$$</p>
+<p>For $n = 2$ this gives $\int \sin^2 x\,dx = -\frac{1}{2}\sin x\cos x + \frac{x}{2} + C$. You could not do this integral before. From 0 to $\frac{\pi}{2}$ the first term vanishes at both ends, and the formula turns into a simple chain of fractions.</p>
+<table class="compare">
+<thead><tr><th>Integral</th><th>One step</th><th>Ends with</th></tr></thead>
+<tbody>
+<tr><th>$\int x^ne^x\,dx$</th><td>$x^ne^x - n\int x^{n-1}e^x\,dx$</td><td>$\int e^x\,dx$</td></tr>
+<tr><th>$\int (\ln x)^n\,dx$</th><td>$x(\ln x)^n - n\int (\ln x)^{n-1}\,dx$</td><td>$\int 1\,dx$</td></tr>
+<tr><th>$\int \sin^n x\,dx$</th><td>$-\frac{1}{n}\sin^{n-1} x\cos x + \frac{n - 1}{n}\int \sin^{n-2} x\,dx$</td><td>power 1 or 0</td></tr>
+</tbody>
+</table>
+<figure id="fig-logs" data-fig="repeated-parts-logs"><figcaption>With limits a reduction formula produces a list of numbers. The areas under these curves are 1 for n = 1, about 0.72 for n = 2 and about 0.40 for n = 5.</figcaption></figure>
+<p>Do not learn such formulas by heart. Learn how they arise. On a test the formula is usually given, and your task is to derive it or to use it.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Wrong signs in the table.</b> The sign belongs to the diagonal. The antiderivatives may bring minus signs of their own, and both count.</li>
+<li><b>Multiplying straight across a row.</b> The arrows go down by one row.</li>
+<li><b>Forgetting to divide at the end.</b> $5I$ is not yet $I$.</li>
+<li><b>Swapping roles between rounds.</b></li>
+<li><b>Stopping a reduction one step early.</b> With an even power the chain ends at the power 0, and that integral still gives a factor.</li>
+</ul>

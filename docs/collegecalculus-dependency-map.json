@@ -1316,7 +1316,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "work pumping a liquid explained"
   },
@@ -5164,6 +5168,53 @@
    "taughtIn": "work-springs-ropes",
    "dependsOn": [
     "work-physics"
+   ]
+  },
+  {
+   "id": "weight-density",
+   "term": "weight density",
+   "aliases": [
+    "weight per cubic meter"
+   ],
+   "taughtIn": "work-pumping",
+   "dependsOn": [
+    "work-physics"
+   ]
+  },
+  {
+   "id": "liquid-layer",
+   "term": "layer of a liquid",
+   "aliases": [
+    "layer of water",
+    "layers of water"
+   ],
+   "taughtIn": "work-pumping",
+   "dependsOn": [
+    "volume-by-slicing"
+   ]
+  },
+  {
+   "id": "lifting-distance",
+   "term": "lifting distance",
+   "aliases": [
+    "lifting distances"
+   ],
+   "taughtIn": "work-pumping",
+   "dependsOn": [
+    "liquid-layer",
+    "work-physics"
+   ]
+  },
+  {
+   "id": "pumping-work",
+   "term": "work to pump a liquid",
+   "aliases": [
+    "pumping work"
+   ],
+   "taughtIn": "work-pumping",
+   "dependsOn": [
+    "lifting-distance",
+    "weight-density"
    ]
   },
   {
