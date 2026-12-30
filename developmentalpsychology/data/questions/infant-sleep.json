@@ -1,0 +1,609 @@
+{
+ "stimuli": {
+  "infant-sleep-s1": {
+   "kind": "quantitative",
+   "title": "Rates before and after a campaign",
+   "text": "In 1992 the American Academy of Pediatrics advised against sleep on the belly, and in 1994 a national campaign, \"Back to Sleep\", began. The table shows deaths from SIDS and from all sudden unexpected causes.",
+   "source": "CDC, data on SUID and SIDS",
+   "table": {
+    "caption": "US rates in two years",
+    "cols": [
+     "Year",
+     "SIDS (per 100,000 births)",
+     "All sudden unexpected infant deaths (per 100,000 births)"
+    ],
+    "rows": [
+     [
+      "1990",
+      "130.3",
+      "154.6"
+     ],
+     [
+      "2020",
+      "38.4",
+      "92.9"
+     ]
+    ]
+   }
+  },
+  "infant-sleep-s2": {
+   "kind": "quantitative",
+   "title": "Four beds",
+   "text": "A nurse visits families and looks at where the baby sleeps.",
+   "invented": true,
+   "table": {
+    "caption": "Notes from four visits (invented data for practice)",
+    "cols": [
+     "Family",
+     "Where and how the baby (3 months) sleeps"
+    ],
+    "rows": [
+     [
+      "Sato",
+      "on the back in a bare crib beside the parents' bed"
+     ],
+     [
+      "Reyes",
+      "on the back in a crib with a pillow, a thick blanket and two soft toys"
+     ],
+     [
+      "Novak",
+      "on the father's chest on the sofa, both asleep"
+     ],
+     [
+      "Owusu",
+      "on the back in a cardboard baby box with a firm mattress, next to the mother's bed"
+     ]
+    ]
+   }
+  },
+  "infant-sleep-s3": {
+   "kind": "quantitative",
+   "title": "Learning the night",
+   "text": "A mother writes down when her son sleeps.",
+   "invented": true,
+   "table": {
+    "caption": "Sleep of one boy (invented data for practice)",
+    "cols": [
+     "Age",
+     "Sleep at night (hours)",
+     "Sleep by day (hours)",
+     "Longest sleep without waking (hours)"
+    ],
+    "rows": [
+     [
+      "2 weeks",
+      "8",
+      "8",
+      "3"
+     ],
+     [
+      "3 months",
+      "9.5",
+      "5.5",
+      "5"
+     ],
+     [
+      "9 months",
+      "11",
+      "3",
+      "8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-infant-sleep-1",
+   "unit": "infancy-physical",
+   "topic": "infant-sleep",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In which position should a baby be put down to sleep, according to US health authorities?",
+   "options": [
+    "On the back",
+    "On the side",
+    "On the belly",
+    "Half sitting in a car seat"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A baby who can roll both ways alone may stay in the position it finds, after being put down on the back.",
+    "options": [
+     "Right: for each sleep, until the first birthday.",
+     "It is easy to roll from the side to the belly.",
+     "This position goes along with a much higher risk of SIDS.",
+     "The head can fall forward and block the airway. Car seats are for travel."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-sleep-2",
+   "unit": "infancy-physical",
+   "topic": "infant-sleep",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the SIDS rate fall?",
+   "stimulus": "infant-sleep-s1",
+   "why": {
+    "correct": "$\\frac{130.3 - 38.4}{130.3} = 71\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        130.3,
+        38.4
+       ]
+      },
+      130.3
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        38.4,
+        130.3
+       ]
+      },
+      "why": "That is the share that is left."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        130.3,
+        38.4
+       ]
+      },
+      "why": "That is the fall per 100,000 births. Divide it by the rate in 1990."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-sleep-3",
+   "unit": "infancy-physical",
+   "topic": "infant-sleep",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the rate of all sudden unexpected deaths fall?",
+   "stimulus": "infant-sleep-s1",
+   "why": {
+    "correct": "$\\frac{154.6 - 92.9}{154.6} = 40\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        154.6,
+        92.9
+       ]
+      },
+      154.6
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        92.9,
+        154.6
+       ]
+      },
+      "why": "That is the share that is left."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          130.3,
+          38.4
+         ]
+        },
+        130.3
+       ]
+      },
+      "why": "That is the fall for SIDS alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-sleep-4",
+   "unit": "infancy-physical",
+   "topic": "infant-sleep",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is the second percent so much smaller than the first?",
+   "stimulus": "infant-sleep-s1",
+   "options": [
+    "Fewer babies were born in 2020",
+    "Sleep on the back protects boys and not girls",
+    "Some deaths now get another name",
+    "SIDS became more common after 2020"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "When a category changes its meaning, look at the wider total. Here the wider total fell as well, though by less.",
+    "options": [
+     "Rates already take the number of births into account.",
+     "It protects babies of both sexes.",
+     "Right: investigators now more often write \"suffocation\" or \"unknown\". So part of the fall is a change of labels.",
+     "The table ends in 2020."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-sleep-5",
+   "unit": "infancy-physical",
+   "topic": "infant-sleep",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which situation is the most dangerous?",
+   "stimulus": "infant-sleep-s2",
+   "options": [
+    "Sato",
+    "Novak",
+    "Reyes",
+    "Owusu"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A sofa has gaps and soft edges, and an adult who dozes off does not notice.",
+    "options": [
+     "This is what the guidelines describe.",
+     "Right: sleeping with a baby on a sofa or armchair carries one of the highest risks.",
+     "The soft things should go, but the baby lies alone on its back.",
+     "A firm, flat, bare bed on its own is fine."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-sleep-6",
+   "unit": "infancy-physical",
+   "topic": "infant-sleep",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "What should the Reyes family change?",
+   "stimulus": "infant-sleep-s2",
+   "options": [
+    "Put the baby on its belly, so that it can hold on to the toys",
+    "Move the crib to another room",
+    "Add a second blanket, since babies lose heat fast",
+    "Take out the pillow, blanket and toys"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Bare is the word to remember.",
+    "options": [
+     "That would add the largest risk of all.",
+     "Sharing a room is advised for at least six months.",
+     "Too much warmth adds to the risk.",
+     "Right: a sleep sack keeps a baby warm without anything loose."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-sleep-7",
+   "unit": "infancy-physical",
+   "topic": "infant-sleep",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mrs. Owusu says, \"At home, no one would put a baby in a room alone. It would be cruel.\" What does research say about this?",
+   "stimulus": "infant-sleep-s2",
+   "options": [
+    "In much of the world babies sleep next to their mothers",
+    "Most peoples have long let babies sleep in a room of their own",
+    "Babies in separate rooms become independent faster",
+    "Culture has no influence on sleep"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Room sharing fits her custom and the guidelines. The point of safety is the surface, not the closeness.",
+    "options": [
+     "Right: a separate room for a baby is a custom of a few rich countries, and rather a new one.",
+     "It is the other way round.",
+     "Good evidence for this is missing.",
+     "It shapes place, time and customs around sleep."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-sleep-8",
+   "unit": "infancy-physical",
+   "topic": "infant-sleep",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What share of his sleep falls into the night at 9 months, in percent?",
+   "stimulus": "infant-sleep-s3",
+   "why": {
+    "correct": "$\\frac{11}{11 + 3} = 79\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      11,
+      {
+       "fn": "add",
+       "args": [
+        11,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        11,
+        24
+       ]
+      },
+      "why": "That is the share of the whole day. Divide by all his sleep, 14 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-sleep-9",
+   "unit": "infancy-physical",
+   "topic": "infant-sleep",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement describes the change from 2 weeks to 9 months?",
+   "stimulus": "infant-sleep-s3",
+   "options": [
+    "He sleeps much less at night",
+    "He needs twice as much sleep",
+    "Total sleep shrinks a little and gathers in the night",
+    "He has stopped waking at night"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An inner clock and a larger stomach both help.",
+    "options": [
+     "Night sleep grows from 8 to 11 hours.",
+     "The total falls from 16 to 14 hours.",
+     "Right: this gathering is called sleep consolidation.",
+     "His longest stretch is 8 of 11 hours, so he wakes at least once."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-sleep-10",
+   "unit": "infancy-physical",
+   "topic": "infant-sleep",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A friend says, \"Mine slept through at six weeks. Yours is nine months old and still wakes up. Something is wrong.\" What fits the evidence?",
+   "stimulus": "infant-sleep-s3",
+   "options": [
+    "The friend is right, since healthy babies sleep through by three months",
+    "Waking at night is common at this age",
+    "Babies who wake at night have bad parents",
+    "Waking at night slows growth"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "All babies wake briefly at night. Some go back to sleep without a sound, so nobody knows.",
+    "options": [
+     "Many healthy babies do not.",
+     "Right: many babies wake and some call out. The range is wide.",
+     "No such link is known.",
+     "In studies, night waking within the usual range did not go along with slower growth."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-sleep-11",
+   "unit": "infancy-physical",
+   "topic": "infant-sleep",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the triple-risk model, three things meet. Which case shows all three?",
+   "options": [
+    "A healthy boy of 11 months who sleeps on his back",
+    "A girl of 3 months who was born early and sleeps on her back in a bare crib",
+    "A healthy girl of 3 months in a smoke-free room",
+    "A boy of 3 months with an unknown weakness in the control of breathing, face down on a soft mattress"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Nobody can see the hidden weakness. The outside stress is the part that families can change.",
+    "options": [
+     "None of the three is clear here.",
+     "Two are present: a possible weakness and the age. The stress from outside is missing.",
+     "Just the age is present.",
+     "Right: hidden weakness, sensitive age, and outside stress."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-sleep-12",
+   "unit": "infancy-physical",
+   "topic": "infant-sleep",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which lower the risk of SIDS, according to large studies? Select all that apply.",
+   "options": [
+    "A home free of smoke, before and after birth",
+    "A monitor from the store that tracks the baby's breath",
+    "Breast milk",
+    "Extra clothes and a hat in bed"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A pacifier at sleep time has also been linked to a lower risk.",
+    "options": [
+     "Lowers it: smoking is one of the strongest risk factors.",
+     "No home monitor has been shown to prevent SIDS.",
+     "Lowers it, and more so when it goes on for months.",
+     "Overheating raises the risk."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-sleep-13",
+   "unit": "infancy-physical",
+   "topic": "infant-sleep",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Studies of families who let babies \"cry it out\", or who shorten their stay at the bedside step by step, find less night waking after some weeks. A follow-up of one trial at age 6 found no differences in emotions, behavior or closeness to parents. Which conclusions are sound? Select all that apply.",
+   "options": [
+    "Parents who do not do this harm their child",
+    "Such methods can work for babies past about six months",
+    "The methods are right for a baby of three weeks",
+    "No lasting harm was found in the trial, five years later"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "This is a choice for families, on which cultures and experts differ.",
+    "options": [
+     "Nothing in the results says so. Children in both groups did well.",
+     "Sound: most trials used babies of about that age or older.",
+     "Newborns need to be fed at night. They were not studied.",
+     "Sound, with the limit that small effects could be missed."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-sleep-14",
+   "unit": "infancy-physical",
+   "topic": "infant-sleep",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An online shop sells a sock that tracks a baby's pulse. \"No customer's baby has died,\" says the advertisement. Why does this show little?",
+   "options": [
+    "Such deaths are rare, with or without the sock",
+    "Pulse has nothing to do with sleep",
+    "The shop is not allowed to talk about its customers",
+    "Socks do not fit small feet"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A fair test would need very many babies and a comparison group.",
+    "options": [
+     "Right: with fewer than 1 in 1,000, thousands of families would see none in any case.",
+     "Pulse changes with sleep. The question is whether the sock prevents deaths.",
+     "That does not bear on the evidence.",
+     "Even a perfect fit would not make the claim a test."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-sleep-15",
+   "unit": "infancy-physical",
+   "topic": "infant-sleep",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about terms.",
+   "why": {
+    "correct": "The peak is between about 1 and 4 months."
+   },
+   "specific": {
+    "frame": "Any sudden death of a baby whose cause is not clear at first is called ___. If it stays unexplained after a full investigation, it is called ___. Most such deaths happen before the age of ___.",
+    "slots": {
+     "a": {
+      "label": "Wide term",
+      "options": [
+       "SUID",
+       "SIDS"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the narrower term."
+      }
+     },
+     "b": {
+      "label": "Narrow term",
+      "options": [
+       "SIDS",
+       "suffocation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a known cause."
+      }
+     },
+     "c": {
+      "label": "Age",
+      "options": [
+       "6 months",
+       "3 years"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The terms are used for the first year."
+      }
+     }
+    },
+    "model": "Any sudden death whose cause is not clear at first is called SUID. If it stays unexplained, it is called SIDS. Most happen before the age of 6 months."
+   }
+  }
+ ]
+}
