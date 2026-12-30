@@ -1,0 +1,629 @@
+{
+ "stimuli": {
+  "retirement-s1": {
+   "kind": "quantitative",
+   "title": "Still at work",
+   "text": "Share of people in the United States who have a job or are looking for one. (For 2025 the month of October is missing.)",
+   "source": "US Bureau of Labor Statistics, The Economics Daily, 2026 (Current Population Survey)",
+   "table": {
+    "caption": "Older people in the labor force",
+    "cols": [
+     "Group",
+     "2005",
+     "2025"
+    ],
+    "rows": [
+     [
+      "Women, 65 to 69",
+      "23.7%",
+      "28.9%"
+     ],
+     [
+      "Men, 65 to 69",
+      "33.6%",
+      "38.1%"
+     ],
+     [
+      "Women, 75 and over",
+      "4.5%",
+      "6.6%"
+     ],
+     [
+      "Men, 75 and over",
+      "9.4%",
+      "11.1%"
+     ]
+    ]
+   }
+  },
+  "retirement-s2": {
+   "kind": "text",
+   "title": "A diary of eighteen months",
+   "text": "Read the diary. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>June.</b> Last day at the post office. Cake. I handed in the keys after thirty-eight years.</p><p><b>August.</b> Sicily! And no alarm clock. Why did I not do this sooner?</p><p><b>January.</b> Rain. I cleaned the shed twice. Nobody rings before noon. At the bakery they still call me “the post office,” and I did not know what to say.</p><p><b>April.</b> Went to the reading café at the school. Three children, one of them wild. Going again on Thursday.</p><p><b>December.</b> Mondays: long walk. Tuesdays and Thursdays: school. Fridays: Gustavo and chess. I would not want five days of anything any more.</p>"
+  },
+  "retirement-s3": {
+   "kind": "quantitative",
+   "title": "Chosen or not?",
+   "text": "A study asks 400 people one year after they stopped working how content they are, from 0 to 10. The same people had been asked while they still worked.",
+   "invented": true,
+   "table": {
+    "caption": "Contentment before and after (invented data for practice)",
+    "cols": [
+     "How they stopped",
+     "People",
+     "Before",
+     "One year after"
+    ],
+    "rows": [
+     [
+      "By their own choice",
+      "260",
+      "7.1",
+      "7.4"
+     ],
+     [
+      "Because of illness, dismissal or a sick relative",
+      "140",
+      "6.8",
+      "5.6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-retirement-1",
+   "unit": "late-adulthood-social",
+   "topic": "retirement",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did the share rise among women of 65 to 69?",
+   "stimulus": "retirement-s1",
+   "why": {
+    "correct": "$28.9 - 23.7 = 5.2$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      28.9,
+      23.7
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        38.1,
+        33.6
+       ]
+      },
+      "why": "This is the row for men."
+     },
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        23.7,
+        28.9
+       ]
+      },
+      "why": "This is the change in percent. The question asks for points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-retirement-2",
+   "unit": "late-adulthood-social",
+   "topic": "retirement",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which summary fits the table?",
+   "stimulus": "retirement-s1",
+   "options": [
+    "Most Americans now work until 70",
+    "More people work past 65 than in 2005, though most do not",
+    "Older men are leaving work, and women take their place",
+    "Nearly everyone stops at 65 today, as was the case in 2005, so that hardly anything has changed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Better health, more schooling, less physical jobs, later pensions and need for money all play a part.",
+    "options": [
+     "At 65 to 69 it is fewer than four in ten.",
+     "Right: each row rose, and each is still far below half.",
+     "The men's rows rose as well.",
+     "Each of the four rows went up."
+    ]
+   }
+  },
+  {
+   "id": "dvp-retirement-3",
+   "unit": "late-adulthood-social",
+   "topic": "retirement",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"Look at the last two rows: working keeps people alive until 75.\" What is the flaw?",
+   "stimulus": "retirement-s1",
+   "options": [
+    "People over 75 do not work",
+    "The numbers are from the wrong country",
+    "Women live longer than men although a smaller share of them go out to work after 75",
+    "Healthy people are the ones who can go on working"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is a selection effect. It troubles nearly each study of whether retirement is good or bad for people.",
+    "options": [
+     "Some do.",
+     "The country is not the point.",
+     "This speaks against the claim, but it is not the main flaw.",
+     "Right: health leads to work at least as much as work to health."
+    ]
+   }
+  },
+  {
+   "id": "dvp-retirement-4",
+   "unit": "late-adulthood-social",
+   "topic": "retirement",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of Robert Atchley's phases does the entry of January show?",
+   "stimulus": "retirement-s2",
+   "options": [
+    "The honeymoon",
+    "Remote time before retirement",
+    "Disenchantment",
+    "Stability, since he has a clean shed and has by then got used to the new life without a job"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Not everybody goes through it. For many, the change is smooth.",
+    "options": [
+     "That was August.",
+     "He has left already.",
+     "Right: the holiday is over, and the days are empty.",
+     "He sounds lost."
+    ]
+   }
+  },
+  {
+   "id": "dvp-retirement-5",
+   "unit": "late-adulthood-social",
+   "topic": "retirement",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"They still call me the post office, and I did not know what to say.\" What has he lost besides the work?",
+   "stimulus": "retirement-s2",
+   "options": [
+    "A role that told him and others who he was",
+    "His memory",
+    "His friends",
+    "His pension, as people who are no longer greeted by the title of their job lose their claim to it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Work also gives a daily order, goals and people to see. Each may need a new source.",
+    "options": [
+     "Right: a job gives a name, a place in town and a reason to be greeted.",
+     "He remembers everything well.",
+     "He plays chess with Gustavo.",
+     "A pension does not depend on greetings."
+    ]
+   }
+  },
+  {
+   "id": "dvp-retirement-6",
+   "unit": "late-adulthood-social",
+   "topic": "retirement",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What in April and December points to a new balance? Select all that apply.",
+   "stimulus": "retirement-s2",
+   "options": [
+    "He works five days a week again",
+    "He has a new task that others count on",
+    "His week has a rhythm of his own",
+    "He has gone back to Sicily"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Atchley called this part reorientation, followed by a time of routine.",
+    "options": [
+     "He says that he would not want that.",
+     "Correct: the school expects him on Thursday.",
+     "Correct: he chose it, and it has gaps.",
+     "Nothing is said about it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-retirement-7",
+   "unit": "late-adulthood-social",
+   "topic": "retirement",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many points do the changes in the two groups differ?",
+   "stimulus": "retirement-s3",
+   "why": {
+    "correct": "The first group rose by $0.3$, the second fell by $1.2$. The difference is $0.3 - (-1.2) = 1.5$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        7.4,
+        7.1
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        5.6,
+        6.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        7.4,
+        5.6
+       ]
+      },
+      "why": "This compares the scores after one year. The groups had not started at the same level."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1.2,
+        0.3
+       ]
+      },
+      "why": "One change is a rise and the other a fall, so the distance between them is their sum."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-retirement-8",
+   "unit": "late-adulthood-social",
+   "topic": "retirement",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table suggest?",
+   "stimulus": "retirement-s3",
+   "options": [
+    "Retirement makes people unhappy",
+    "How work ends matters more than that it ends",
+    "People should keep on working as long as they are able to",
+    "Those who left by choice had been much happier for years, which explains the whole result by itself"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In surveys a third or more of US retirees say that they stopped earlier than they had planned.",
+    "options": [
+     "For most of this group it did not.",
+     "Right: the choice, and what stands behind it, makes the difference.",
+     "The table compares ways of stopping, not stopping with working on.",
+     "They began only 0.3 points higher."
+    ]
+   }
+  },
+  {
+   "id": "dvp-retirement-9",
+   "unit": "late-adulthood-social",
+   "topic": "retirement",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why should one be careful before saying that the forced ending caused the fall?",
+   "stimulus": "retirement-s3",
+   "options": [
+    "The illness or the sick relative may lower contentment by itself",
+    "The scale goes from 0 to 10",
+    "The people were asked twice",
+    "One year is too short for people to notice that they are no longer going to work in the morning"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One could compare people who were ill and stopped with people who were ill and could stay.",
+    "options": [
+     "Right: they would hurt also if the person had not been working.",
+     "This is a usual scale.",
+     "This is a strength.",
+     "They notice on the first day."
+    ]
+   }
+  },
+  {
+   "id": "dvp-retirement-10",
+   "unit": "late-adulthood-social",
+   "topic": "retirement",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a bridge job?",
+   "options": [
+    "A job in road building",
+    "A first job after school",
+    "Work without pay for a good cause",
+    "A job between the main career and full retirement, often part time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In the US a large share of older workers takes one. Some want it, some need the money.",
+    "options": [
+     "The word is a picture.",
+     "This lies at the other end of a career.",
+     "This is volunteering.",
+     "Right: many people do not stop in one step."
+    ]
+   }
+  },
+  {
+   "id": "dvp-retirement-11",
+   "unit": "late-adulthood-social",
+   "topic": "retirement",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the US the full amount of a Social Security pension is paid from 67 for people born in 1960 or later. Starting at 62 lowers it by 30% for life. Aurea's full amount would be \\$1,900 a month. What would she get if she started at 62?",
+   "why": {
+    "correct": "$1900 \\times (1 - 0.30) = \\$1{,}330$ a month."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1900,
+      0.7
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1900,
+        0.3
+       ]
+      },
+      "why": "This is what she would lose. Subtract it from the full amount."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-retirement-12",
+   "unit": "late-adulthood-social",
+   "topic": "retirement",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Hartmut was a surgeon for 40 years and nothing else. Mirela was a nurse, sang in a choir and coached a girls' team. Both stop at 66. Who will probably find it harder, and why?",
+   "options": [
+    "Mirela, as she has more to give up",
+    "Hartmut, as one role held up his whole picture of himself",
+    "Both alike, since people of the same age go through the same phases at the same speed",
+    "Mirela, since nurses do not get a pension"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is a tendency and not a rule. Some surgeons are glad to sleep through the night.",
+    "options": [
+     "She gives up one of three things.",
+     "Right: if it goes, little is left to stand on. He may need time to build something new.",
+     "The path depends on the person, the work and the money.",
+     "This is not so."
+    ]
+   }
+  },
+  {
+   "id": "dvp-retirement-13",
+   "unit": "late-adulthood-social",
+   "topic": "retirement",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What goes with a good adjustment to retirement? Select all that apply.",
+   "options": [
+    "Enough money and fair health",
+    "Having had no friends outside work",
+    "Leaving earlier than one had wished",
+    "People to see and something to do that matters"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Planning helps, and not the kind about money alone: \"What will I do on a wet Tuesday in January?\"",
+    "options": [
+     "Correct: these are among the strongest predictors.",
+     "These people lose more.",
+     "A forced end makes it harder.",
+     "Correct: ties and a purpose take the place of what work gave."
+    ]
+   }
+  },
+  {
+   "id": "dvp-retirement-14",
+   "unit": "late-adulthood-social",
+   "topic": "retirement",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When two partners retire at different times, the first months are often tense. Why?",
+   "options": [
+    "They no longer love each other",
+    "Two pensions are less than two wages, and that is the whole trouble",
+    "Time, chores and say at home have to be settled anew",
+    "One of the two is sure to become ill in the year after leaving work, and the other has to nurse"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It resembles the time after a first baby: a change in the family calls for a new sharing of work.",
+    "options": [
+     "This does not follow.",
+     "Money can matter, but the tension shows in couples with enough of it, too.",
+     "Right: one is at home all day in a place that the other was used to running.",
+     "Illness after retirement is not the rule."
+    ]
+   }
+  },
+  {
+   "id": "dvp-retirement-15",
+   "unit": "late-adulthood-social",
+   "topic": "retirement",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A firm lets a machinist of 64 work four days a week, then three, then two, while she trains the person who will follow her. What is this called, and what does it make easier?",
+   "options": [
+    "Involuntary retirement: it gets people used to being sent away",
+    "Phased retirement: role, order and pay change in steps",
+    "A bridge job: she has gone to a new employer in another field, as many do",
+    "Disenchantment: she sees that she is no longer needed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Not many US firms offer it formally. Many people arrange it by themselves, by changing to part-time work.",
+    "options": [
+     "She was not sent away.",
+     "Right: and her knowledge stays in the firm.",
+     "She is in the same firm and the same job.",
+     "She is needed for the training."
+    ]
+   }
+  },
+  {
+   "id": "dvp-retirement-16",
+   "unit": "late-adulthood-social",
+   "topic": "retirement",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Does retirement harm the mind? What does research say so far?",
+   "options": [
+    "Results are mixed, and depend on the job and on what replaces it",
+    "It causes dementia in most people",
+    "It has been shown to make people cleverer within a year",
+    "Nobody has looked at the question, because retired people do not take part in studies of memory"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Some studies use pension laws as a natural experiment: people born a little later must work a little longer.",
+    "options": [
+     "Right: leaving dull or hard work may help. Leaving stimulating work and doing little may not.",
+     "No study shows this.",
+     "Nothing of this kind has been shown.",
+     "There are large studies in many countries."
+    ]
+   }
+  },
+  {
+   "id": "dvp-retirement-17",
+   "unit": "late-adulthood-social",
+   "topic": "retirement",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the summary of Atchley's phases.",
+   "why": {
+    "correct": "The phases describe a common path. People skip some, and some never have the money for a honeymoon."
+   },
+   "specific": {
+    "frame": "Right after the last working day many people enjoy ___. For some a time of ___ follows. In the end most find ___.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "a honeymoon",
+       "a second childhood"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nobody goes back to being a child."
+      }
+     },
+     "b": {
+      "label": "Then",
+      "options": [
+       "disenchantment",
+       "steady growth in income"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Income usually falls."
+      }
+     },
+     "c": {
+      "label": "In the end",
+      "options": [
+       "a routine that suits them",
+       "their old job again"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Some do go back, but it is not the usual end."
+      }
+     }
+    },
+    "model": "Right after the last working day many people enjoy a honeymoon. For some a time of disenchantment follows. In the end most find a routine that suits them."
+   }
+  }
+ ]
+}
