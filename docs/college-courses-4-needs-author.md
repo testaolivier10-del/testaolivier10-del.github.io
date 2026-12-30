@@ -31,3 +31,7 @@ Doubts for a person, one line each.
 - Sociology 9.5 and 9.8: the culture of poverty and false consciousness are told with their critics. Please read the wording once.
 - Developmental Psychology 9.4 (maltreatment, reporting) and 10.6 (autism): a clinician should read both once. 10.6 says that the CDC changed its page on vaccines and autism in November 2025 and that pediatricians disagree: check on the day of launch.
 - Developmental Psychology 9 and 10: main statistics were read in their sources; the remaining facts to check are listed in the two self reports (growth values for boys and the autism counts of 2000 to 2020 first).
+- Developmental Psychology 11.3: gender identity is told in three neutral sentences, without medical questions. Please read the wording once.
+- Developmental Psychology 12.4: one paragraph on average test score differences between ethnic groups in the US and why heritability does not explain them. Please read the wording once.
+- Developmental Psychology 12.7: ADHD, dyslexia and US school law (IDEA, Section 504) are simplified in our own words. A clinician or school psychologist should read them once.
+- Developmental Psychology chapters 11 and 12: which figures were read in a source and which come from memory is listed in the two self reports.
