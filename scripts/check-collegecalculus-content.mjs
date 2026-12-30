@@ -57,7 +57,7 @@ export function apWords(t) {
 }
 /* Every $...$ in a piece of text renders in the course's TeX subset. */
 export function mathProblems(t) { return Tex.check(String(t ?? '')); }
-const RAW = new Set(['lhs', 'domain', 'answer', 'expr', 'id', 'topic', 'unit', 'units', 'type', 'kind', 'stimulus', 'figure', 'practice', 'level', 'answerTex', 'set', 'mode', 'bind', 'mustUse', 'mustNotUse', 'from', 'source', 'sex', 'mode', 'carrierMark', 'parents', 'partners']);
+const RAW = new Set(['lhs', 'domain', 'answer', 'expr', 'id', 'topic', 'unit', 'units', 'type', 'kind', 'stimulus', 'figure', 'practice', 'level', 'answerTex', 'set', 'mode', 'forbid', 'bind', 'mustUse', 'mustNotUse', 'from', 'source', 'sex', 'mode', 'carrierMark', 'parents', 'partners']);
 const allStrings = v => typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(allStrings)
   : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => k === 'plot' || k === 'chart' || (RAW.has(k) && typeof x !== 'object') ? [] : allStrings(x)) : [];
 export const MIN_ITEMS = 15, MIN_HIGHER = 0.6, MIN_PROBLEMS = 0.5, MIN_IN_SETS = 0.4, SET_MIN = 3, SET_MAX = 5, LONGEST_MAX = 0.4;
@@ -227,6 +227,7 @@ export function exprProblems(E) {
     if (c.equal) bad(`expr.mistakes[${i}] (${m.expr}) is equivalent to the key, so it is graded right and its feedback never shows`);
     if (!m.why || strip(m.why).trim().length < 20) bad(`expr.mistakes[${i}] needs a "why" that names the slip and how to fix it`);
   }
+  if (E.forbid !== undefined && !(Array.isArray(E.forbid) && E.forbid.length && E.forbid.every(f => typeof f === 'string' && f && !/\s/.test(f)))) bad('expr.forbid must be a list of signs without spaces');
   // The key graded through the runtime: right as written, and with + C when it is an antiderivative.
   const g = Cas.grade({ expr: E }, E.answer + (E.mode === 'constant' ? ' + C' : ''));
   if (!g.correct) bad('expr.answer is not graded right by CclCas.grade');

@@ -273,7 +273,7 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "For $20 < t \\le 120$, write $C(t)$ in the form $mt + b$.",
+   "q": "For $20 < t \\le 120$, write $C(t)$ in the form $mt + b$, with no brackets.",
    "stimulus": "function-basics-s2",
    "why": {
     "correct": "$1.50 + 0.18t - 0.18 \\cdot 20 = 0.18t + 1.50 - 3.60 = 0.18t - 2.10$. The negative constant is no problem, because this formula is not used near $t = 0$."
@@ -287,6 +287,9 @@
     "domain": [
      21,
      120
+    ],
+    "forbid": [
+     "("
     ],
     "mistakes": [
      {
@@ -344,6 +347,9 @@
     "vars": [
      "x",
      "h"
+    ],
+    "forbid": [
+     "("
     ],
     "mistakes": [
      {
@@ -628,6 +634,10 @@
     "domain": [
      -5,
      1.9
+    ],
+    "forbid": [
+     "|",
+     "abs"
     ],
     "mistakes": [
      {

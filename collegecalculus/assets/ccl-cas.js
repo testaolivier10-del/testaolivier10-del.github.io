@@ -386,7 +386,9 @@
   }
 
   /* Grades an `expr` item. item: { expr: { answer, vars?, domain?, mode?,
-     needC?, mistakes?: [{ expr, why }] } }. A wrong answer gets the first
+     needC?, forbid?, mistakes?: [{ expr, why }] } }. forbid: signs that may
+     not be left in the answer (['(', 'abs', '|']) when the question gives a
+     form and asks for a simpler one; such an answer is sent back, not marked. A wrong answer gets the first
      authored mistake it matches, else a note on sign, a constant factor or a
      constant; an antiderivative without + C is graded wrong with that note. */
   function gradeItem(item, typed){
@@ -395,6 +397,8 @@
     if(!String(typed == null ? '' : typed).trim()) return { valid: false, correct: false, score: 0, error: 'Type an expression.' };
     var res = compare(String(typed), E.answer, opts);
     if(!res.valid) return { valid: false, correct: false, score: 0, error: res.error };
+    var left = (E.forbid || []).filter(function(f){ return normalize(typed).replace(/\s/g, '').indexOf(f) > -1; })[0];
+    if(left && res.equal) return { valid: false, correct: false, score: 0, error: 'That still has ' + (left === '(' ? 'brackets' : '"' + left + '"') + ' in it. Simplify it further.' };
     var notes = [], mistake = null, correct = !!res.equal;
     var needC = mode === 'constant' && E.needC !== false;
     if(correct && needC && !res.hasC){ correct = false; notes.push('Add + C: an indefinite integral is a whole family of antiderivatives, not one of them.'); }
