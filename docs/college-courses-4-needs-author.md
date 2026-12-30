@@ -8,9 +8,9 @@ Doubts for a person, one line each.
 - Developmental Psychology 1.8: the four risk levels simplify United States rules (45 CFR 46.404 to 46.407). The second reader compared the table with the HHS text and it agrees; a person who sits on a review board could still read it once.
 - Sociology 4.5: the Amish are keyed as a subculture "for most writers". Some textbooks print them as a counterculture. Keep both named?
 - Sociology 3.8 and 4.7: Laud Humphreys' covert study (3.8) and cultural appropriation (4.7) are told neutrally, without a verdict. Please read the wording once.
-- Introductory Psychology 5.8: how many Vietnam veterans became addicted to heroin again (sources give 5% to 12%, over different times); the page says about one in ten.
-- Introductory Psychology 5.7: hallucinogens "are being tested as treatments": check current FDA decisions before launch. 5.7 and 5.8 use 2025 US figures that change every year.
-- Introductory Psychology chapter 5: facts written from memory are listed in `college-courses-4-reviews/intropsychology-consciousness-self.md`.
+- Introductory Psychology 5.8: the page says that about one in ten of the addicted Vietnam veterans became addicted again in the first years, "reports give 5% to 12%". One page read gives 12% in the first year, a 2016 review gives lower shares. Open Robins's own report to settle it.
+- Introductory Psychology 5.7: says that in December 2026 the FDA was reviewing psilocybin for depression and had not decided (target date July 4, 2027, may come earlier). Check on the day of launch. 5.7 and 5.8 use 2025 US figures that change every year.
+- Introductory Psychology chapters 5 and 6: what still comes from memory is listed in `college-courses-4-reviews/intropsychology-consciousness-accuracy.md` and `intropsychology-learning-accuracy.md`.
 - Introductory Psychology `sensation-perception`: facts written from memory are listed in `college-courses-4-reviews/intropsychology-sensation-perception-self.md`; the visual cliff counts come from a secondary page.
 - Developmental Psychology 7.3: open Hartshorn and others 1998 or Rovee-Collier 1999 for the memory table (2, 6, 9, 12, 15 months); only 3 and 18 months were confirmed, and later texts differ at 2 and 6 months.
 - Developmental Psychology 8.4: look once at Table 1 of van IJzendoorn and Kroonenberg 1988 for the percentages of the five countries; our tools could not read it.
@@ -22,7 +22,7 @@ Doubts for a person, one line each.
 - Sociology chapters 7 and 8: the main figures were read by a second reader; those still from general knowledge (Gallup, drug law grams, ADHD, prison rates before 2012, recidivism, jails and others) are listed in the two accuracy reports. Check before launch.
 - Sociology 8.8 and 8.9: police reform, bail, and Alexander's argument with Forman's reply are told as positions. Please read the wording once.
 - Introductory Psychology chapters 6 and 7: facts written from memory are listed in `college-courses-4-reviews/intropsychology-learning-self.md` and `intropsychology-memory-self.md`.
-- Introductory Psychology 6.7: the size of the link between violent games and aggression is debated; the page names no source or date. Settle the wording from a current review.
+- Introductory Psychology 6.7: violent games now follow the APA release of March 2020, with the critics in one sentence. Please read the wording once.
 - Nutrition 6.8: the protein RDA (0.80 g per kg) and the 2025-2030 guidelines (1.2 to 1.6 g per kg) are both given, without a verdict. Please read the wording once.
 - Nutrition chapter 6: facts written from memory are listed in `college-courses-4-reviews/nutrition-protein-self.md`.
 - Sociology chapters 5 and 6: theorists' dates and findings written from general knowledge are listed in the two self reports; the agriculture shares (5.1) and the distances (5.6) come from secondary pages.
