@@ -1,0 +1,62 @@
+<p>Calculus has two big ideas. The derivative measures slopes, and the integral measures areas. On the face of it, they have nothing in common. This page shows that they are two sides of one thing.</p>
+
+<h2>An area that grows</h2>
+<p>Take a continuous function $f$ and a fixed starting point $a$. Now let the right end of the interval move. For each $x$ we get a number, the signed area from $a$ to $x$:</p>
+<p>$$A(x) = \int_a^x f(t)\,dt$$</p>
+<p>This is an <b>accumulation function</b>. It says how much has been collected on the way from $a$ to $x$. If $f$ is the flow of water into a tub, $A$ is the water that has come in so far.</p>
+<p>Why $t$ and not $x$ inside? The $x$ is already taken: it marks the end of the interval. The $t$ runs from $a$ to $x$ and disappears when the integral is done. It is a <b>dummy variable</b>. You may call it $u$ or $s$, but not $x$.</p>
+
+<h2>How fast does it grow?</h2>
+<p>Move $x$ on by a small step $h$. The area grows by a thin strip.</p>
+<figure id="fig-strip" data-fig="ftc-part-one-strip"><figcaption>A strip of width h is nearly a rectangle. The smaller h is, the better this fits.</figcaption></figure>
+<p>The strip is about $f(x)$ high and $h$ wide, so $A(x + h) - A(x) \approx f(x) \cdot h$. Divide by $h$ and let $h$ go to 0. The left side becomes $A'(x)$, and the approximation becomes exact. This is the <b>fundamental theorem of calculus, part 1</b>:</p>
+<p>$$\text{If } f \text{ is continuous, then } \frac{d}{dx}\int_a^x f(t)\,dt = f(x)$$</p>
+<p>The picture is nearly a proof. To make it complete, trap the strip between two boxes. Let $m$ be the smallest and $M$ the largest output between $x$ and $x + h$. Then the strip has an area between $mh$ and $Mh$, and the difference quotient lies between $m$ and $M$. Because $f$ is continuous, both close in on $f(x)$ as $h \to 0$. The squeeze theorem does the rest.</p>
+<p>(A word on names: some books call this part 2 and swap the two parts, or call it the "first" and "second" theorem. The content is the same. Check which numbers your class uses.)</p>
+
+<h2>What it gives you</h2>
+<p>First, a promise that we made earlier is now kept. <i>Each continuous function has an antiderivative</i>, namely its accumulation function. It may have no formula with the usual functions, as for $e^{-x^2}$, but it exists, it has a graph, and a computer can tabulate it.</p>
+<p>Second, the graph of $f$ tells you all about $A$, since $f$ is its derivative.</p>
+<table class="compare">
+<thead><tr><th>$f$</th><th>$A$</th></tr></thead>
+<tbody>
+<tr><th>is positive</th><td>increases</td></tr>
+<tr><th>is negative</th><td>decreases</td></tr>
+<tr><th>changes from + to −</th><td>has a local maximum</td></tr>
+<tr><th>increases</th><td>is concave up</td></tr>
+<tr><th>has a local extreme value</th><td>has an inflection point</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: a function you cannot write down.</b> Let $g(x) = \int_0^x \frac{t^2 - 9}{t^4 + 1}\,dt$. Where does $g$ increase, and where does it have local extreme values?</p>
+<p><b>1. Derivative:</b> the integrand is continuous, so $g'(x) = \frac{x^2 - 9}{x^4 + 1}$.</p>
+<p><b>2. Critical numbers:</b> the denominator is positive, so $g'(x) = 0$ at −3 and 3.</p>
+<p><b>3. Signs:</b> positive for $x \lt -3$, negative between −3 and 3, positive for $x \gt 3$.</p>
+<p><b>4. Answer:</b> $g$ increases on $(-\infty, -3)$ and on $(3, \infty)$. It has a local maximum at −3 and a local minimum at 3.</p>
+</div>
+
+<h2>Limits that move</h2>
+<p>If the upper limit is a function $u(x)$, you have a composite function $A(u(x))$, and the chain rule gives</p>
+<p>$$\frac{d}{dx}\int_a^{u(x)} f(t)\,dt = f(u(x)) \cdot u'(x)$$</p>
+<p>If $x$ sits in the lower limit, reverse the limits first and collect a minus sign. If both limits move, cut the integral at some constant.</p>
+<div class="worked">
+<p><b>Worked problem: both ends in motion.</b> Find $\frac{d}{dx}\int_{2x}^{\sin x} e^{t^3}\,dt$.</p>
+<p><b>1. Cut at 0:</b> $\int_0^{\sin x} e^{t^3}\,dt - \int_0^{2x} e^{t^3}\,dt$.</p>
+<p><b>2. Upper end:</b> $e^{\sin^3 x} \cdot \cos x$.</p>
+<p><b>3. Lower end:</b> $e^{(2x)^3} \cdot 2 = 2e^{8x^3}$.</p>
+<p><b>4. Answer:</b> $e^{\sin^3 x}\cos x - 2e^{8x^3}$.</p>
+</div>
+
+<h2>The logarithm, seen again</h2>
+<p>The reverse power rule had one gap: $\frac{1}{x}$. Here is another way to fill it. Look at $\int_1^x \frac{1}{t}\,dt$ for $x \gt 0$. Its derivative is $\frac{1}{x}$, and at $x = 1$ it is 0. Both are true for $\ln x$ as well. Two functions with the same derivative on an interval differ by a constant, and here the constant is 0. So</p>
+<p>$$\ln x = \int_1^x \frac{1}{t}\,dt$$</p>
+<p>This is the <b>logarithm as an integral</b>. Some books turn the order around. They use this equation as the <i>definition</i> of $\ln x$, define $e^x$ as its inverse, and then prove all the rules. If your class does that, you get the same functions by another road.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Subtracting something for the lower limit.</b> The derivative of a constant is 0.</li>
+<li><b>Differentiating the integrand.</b> The derivative cancels the integral. What remains is $f$ itself.</li>
+<li><b>Forgetting the inner derivative</b> when the limit is $x^2$ or $3x$.</li>
+<li><b>Mixing up heights.</b> A high point of $f$ is where $A$ is steepest, not where $A$ is highest.</li>
+<li><b>Skipping the condition.</b> At a jump of $f$ the function $A$ has a corner, and no derivative there.</li>
+</ul>

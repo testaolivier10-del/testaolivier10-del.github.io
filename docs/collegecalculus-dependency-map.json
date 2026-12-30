@@ -1101,7 +1101,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5,
+    6
    ],
    "searchPhrase": "the fundamental theorem part 1 explained"
   },
@@ -4501,6 +4504,50 @@
    "taughtIn": "integral-properties",
    "dependsOn": [
     "definite-integral"
+   ]
+  },
+  {
+   "id": "accumulation-function",
+   "term": "accumulation function",
+   "aliases": [
+    "accumulation functions"
+   ],
+   "taughtIn": "ftc-part-one",
+   "dependsOn": [
+    "definite-integral"
+   ]
+  },
+  {
+   "id": "ftc-1",
+   "term": "fundamental theorem of calculus, part 1",
+   "aliases": [
+    "fundamental theorem of calculus",
+    "fundamental theorem"
+   ],
+   "taughtIn": "ftc-part-one",
+   "dependsOn": [
+    "accumulation-function",
+    "comparison-property"
+   ]
+  },
+  {
+   "id": "dummy-variable",
+   "term": "dummy variable",
+   "aliases": [
+    "dummy variables"
+   ],
+   "taughtIn": "ftc-part-one",
+   "dependsOn": [
+    "accumulation-function"
+   ]
+  },
+  {
+   "id": "log-as-integral",
+   "term": "logarithm as an integral",
+   "aliases": [],
+   "taughtIn": "ftc-part-one",
+   "dependsOn": [
+    "ftc-1"
    ]
   }
  ],
