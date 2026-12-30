@@ -5,8 +5,7 @@ Doubts for a person, one line each.
 - Introductory Psychology 1.4: BLS pay and job numbers (May 2025) and the nine prescribing states (July 2026) change every year; check before launch.
 - Introductory Psychology 2.9: how much the 2015 replication project says about psychology is debated; the page says so and takes no side.
 - Introductory Psychology `brainstem-limbic`, `endocrine-behavior`, `studying-brain`: facts written from memory are listed in `college-courses-4-reviews/intropsychology-brain-behavior-self.md`.
-- Developmental Psychology 1.8: the four risk levels simplify United States rules (45 CFR 46.404 to 46.407). A person who sits on a review board should read the table once.
-- Developmental Psychology 2.3: confirm in the 1943 paper that Maslow gives 85, 70, 50, 40 and 10 percent as his example.
+- Developmental Psychology 1.8: the four risk levels simplify United States rules (45 CFR 46.404 to 46.407). The second reader compared the table with the HHS text and it agrees; a person who sits on a review board could still read it once.
 - Sociology 4.5: the Amish are keyed as a subculture "for most writers". Some textbooks print them as a counterculture. Keep both named?
 - Sociology 3.8 and 4.7: Laud Humphreys' covert study (3.8) and cultural appropriation (4.7) are told neutrally, without a verdict. Please read the wording once.
 - Introductory Psychology 5.8: how many Vietnam veterans became addicted to heroin again (sources give 5% to 12%, over different times); the page says about one in ten.
