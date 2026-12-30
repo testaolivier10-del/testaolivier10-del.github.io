@@ -1202,7 +1202,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "volumes by slicing explained"
   },
@@ -4758,6 +4761,50 @@
    "dependsOn": [
     "region-between-curves",
     "demand-function"
+   ]
+  },
+  {
+   "id": "cross-section-solid",
+   "term": "cross section of a solid",
+   "aliases": [
+    "cross-sectional area",
+    "cross-sectional areas",
+    "slice of a solid"
+   ],
+   "taughtIn": "volume-slicing",
+   "dependsOn": []
+  },
+  {
+   "id": "volume-by-slicing",
+   "term": "volume by slicing",
+   "aliases": [
+    "volumes by slicing",
+    "slicing method"
+   ],
+   "taughtIn": "volume-slicing",
+   "dependsOn": [
+    "cross-section-solid",
+    "riemann-sum",
+    "definite-integral"
+   ]
+  },
+  {
+   "id": "base-of-solid",
+   "term": "base of a solid",
+   "aliases": [],
+   "taughtIn": "volume-slicing",
+   "dependsOn": [
+    "cross-section-solid",
+    "region-between-curves"
+   ]
+  },
+  {
+   "id": "cavalieris-principle",
+   "term": "Cavalieri's principle",
+   "aliases": [],
+   "taughtIn": "volume-slicing",
+   "dependsOn": [
+    "volume-by-slicing"
    ]
   }
  ],

@@ -1,0 +1,603 @@
+{
+ "stimuli": {
+  "substitution-definite-s1": {
+   "kind": "visual",
+   "title": "A cloudburst",
+   "text": "In a short storm the rain falls at the rate $r(t) = 10te^{-t^2}$ millimeters per hour, $t$ hours after it began. The picture shows this rate and what the substitution $u = t^2$ makes of it.",
+   "invented": true,
+   "figure": "substitution-definite-limits"
+  },
+  "substitution-definite-s2": {
+   "kind": "visual",
+   "title": "An even and an odd function",
+   "text": "$f$ is even and $g$ is odd. Both are continuous. You know $\\int_0^3 f(x)\\,dx = 4$ and $\\int_0^3 g(x)\\,dx = -1.5$.",
+   "invented": true,
+   "figure": "substitution-definite-symmetry"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-substitution-definite-1",
+   "unit": "definite-integral",
+   "topic": "substitution-definite",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much rain falls in the first 2 hours, in millimeters? Round to two decimals.",
+   "stimulus": "substitution-definite-s1",
+   "why": {
+    "correct": "$u = t^2$, $du = 2t\\,dt$, and the limits 0 and 2 become 0 and 4. So $\\int_0^2 10te^{-t^2}\\,dt = 5\\int_0^4 e^{-u}\\,du = 5(1 - e^{-4}) \\approx 4.91$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "exp",
+         "args": [
+          -4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "value": 4.323,
+      "why": "You kept the upper limit 2. For $u = t^2$ it becomes 4."
+     },
+     {
+      "value": 9.817,
+      "why": "$10t\\,dt$ is $5\\,du$, not $10\\,du$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-substitution-definite-2",
+   "unit": "definite-integral",
+   "topic": "substitution-definite",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find a formula for the amount $A(T)$ of rain in the first $T$ hours.",
+   "stimulus": "substitution-definite-s1",
+   "why": {
+    "correct": "With the new upper limit $T^2$: $5\\int_0^{T^2} e^{-u}\\,du = 5(1 - e^{-T^2})$."
+   },
+   "expr": {
+    "answer": "5-5e^(-T^2)",
+    "lhs": "A(T) =",
+    "vars": [
+     "T"
+    ],
+    "domain": [
+     0.1,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "5-5e^(-T)",
+      "why": "For $t = T$ the variable $u$ is $T^2$."
+     },
+     {
+      "expr": "-5e^(-T^2)",
+      "why": "Subtract the value at the lower limit, $-5e^0 = -5$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-substitution-definite-3",
+   "unit": "definite-integral",
+   "topic": "substitution-definite",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After how many hours have 2.5 mm fallen? Round to two decimals.",
+   "stimulus": "substitution-definite-s1",
+   "why": {
+    "correct": "$5(1 - e^{-T^2}) = 2.5$ gives $e^{-T^2} = \\frac{1}{2}$, so $T^2 = \\ln 2$ and $T = \\sqrt{\\ln 2} \\approx 0.83$ hours, about 50 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.693,
+      "why": "That is $T^2$. Take the root."
+     },
+     {
+      "value": 1.0,
+      "why": "After 1 hour about 3.16 mm have fallen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-substitution-definite-4",
+   "unit": "definite-integral",
+   "topic": "substitution-definite",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The storm keeps going by this formula for a whole day. How much rain falls at most?",
+   "stimulus": "substitution-definite-s1",
+   "options": [
+    "More each hour, without any bound",
+    "Just under 5 mm",
+    "Exactly 10 mm",
+    "About 4.91 mm, since the rate is 0 after 2 hours"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at $5(1 - e^{-T^2})$ for large $T$.",
+    "options": [
+     "The rate shrinks so fast that the sum stays bounded.",
+     "Right: $5(1 - e^{-T^2})$ is smaller than 5 and comes as close to it as you like.",
+     "The factor 10 belongs to the rate. In the amount there is a 5.",
+     "The rate is small then, but not 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-substitution-definite-5",
+   "unit": "definite-integral",
+   "topic": "substitution-definite",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\int_{-3}^{3} (f(x) + g(x))\\,dx$.",
+   "stimulus": "substitution-definite-s2",
+   "why": {
+    "correct": "The even part counts twice: $2 \\cdot 4 = 8$. The odd part contributes 0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "You doubled both. For an odd function the two halves cancel."
+     },
+     {
+      "value": 2.5,
+      "why": "That is the right half alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-substitution-definite-6",
+   "unit": "definite-integral",
+   "topic": "substitution-definite",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_{-3}^{0} g(x)\\,dx$.",
+   "stimulus": "substitution-definite-s2",
+   "why": {
+    "correct": "The two halves have to add up to 0. The right half is −1.5, so the left half is 1.5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      -1.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -1.5,
+      "why": "That would be right for an even function."
+     },
+     {
+      "value": 0,
+      "why": "The integral over the whole interval from −3 to 3 is 0, not over one half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-substitution-definite-7",
+   "unit": "definite-integral",
+   "topic": "substitution-definite",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_0^1 f(3x)\\,dx$. Two decimals are enough.",
+   "stimulus": "substitution-definite-s2",
+   "why": {
+    "correct": "$u = 3x$, $du = 3\\,dx$, and the limits become 0 and 3. So the integral is $\\frac{1}{3}\\int_0^3 f(u)\\,du = \\frac{4}{3} \\approx 1.33$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "$dx = \\frac{1}{3}du$. Divide by 3, do not multiply."
+     },
+     {
+      "value": 4,
+      "why": "The limits become 0 and 3, but $dx$ also brings a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-substitution-definite-8",
+   "unit": "definite-integral",
+   "topic": "substitution-definite",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is $\\int_{-3}^{3} f(x)g(x)\\,dx$?",
+   "stimulus": "substitution-definite-s2",
+   "options": [
+    "0",
+    "−6",
+    "−12",
+    "It depends on more details of $f$ and $g$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What happens to the product if you replace $x$ by $-x$?",
+    "options": [
+     "Right: $f(-x)g(-x) = -f(x)g(x)$, so the product is odd.",
+     "There is no product rule for integrals.",
+     "Even times odd is odd, so there is nothing to double.",
+     "For the interval from 0 to 3 it would. Here the symmetry is enough."
+    ]
+   }
+  },
+  {
+   "id": "ccl-substitution-definite-9",
+   "unit": "definite-integral",
+   "topic": "substitution-definite",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "You use $u = x^2 + 1$ in $\\int_0^3 xf(x^2 + 1)\\,dx$. What are the new limits?",
+   "options": [
+    "0 and 3",
+    "0 and 10",
+    "1 and 4",
+    "1 and 10"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Put the old limits into the formula for $u$.",
+    "options": [
+     "Those are values of $x$.",
+     "At $x = 0$ the value of $u$ is 1.",
+     "$3^2 + 1$ is 10.",
+     "Right: $u(0) = 1$ and $u(3) = 10$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-substitution-definite-10",
+   "unit": "definite-integral",
+   "topic": "substitution-definite",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_0^2 x^2\\sqrt{x^3 + 1}\\,dx$. Round to two decimals.",
+   "why": {
+    "correct": "$u = x^3 + 1$ runs from 1 to 9, and $x^2\\,dx = \\frac{1}{3}du$. So $\\frac{1}{3} \\cdot \\frac{2}{3}\\Big[u^{3/2}\\Big]_1^9 = \\frac{2}{9}(27 - 1) = \\frac{52}{9} \\approx 5.78$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        2,
+        9
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        27,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "At the lower limit $u$ is 1, not 0. Subtract $\\frac{2}{9}$."
+     },
+     {
+      "value": 17.33,
+      "why": "The factor $\\frac{1}{3}$ from $du = 3x^2\\,dx$ is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-substitution-definite-11",
+   "unit": "definite-integral",
+   "topic": "substitution-definite",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_0^{\\pi/2} \\frac{\\cos x}{1 + \\sin^2 x}\\,dx$. Give the exact value.",
+   "why": {
+    "correct": "$u = \\sin x$ runs from 0 to 1, and $du = \\cos x\\,dx$. So the integral is $\\int_0^1 \\frac{1}{1 + u^2}\\,du = \\arctan 1 = \\frac{\\pi}{4}$."
+   },
+   "expr": {
+    "answer": "pi/4",
+    "lhs": "=",
+    "mistakes": [
+     {
+      "expr": "ln(2)",
+      "why": "The top is $\\cos x$. For a logarithm it would have to be $2\\sin x\\cos x$."
+     },
+     {
+      "expr": "arctan(pi/2)",
+      "why": "You used the old upper limit. For $u = \\sin x$ it is 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-substitution-definite-12",
+   "unit": "definite-integral",
+   "topic": "substitution-definite",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_1^e \\frac{(\\ln x)^2}{x}\\,dx$. Give the exact value.",
+   "why": {
+    "correct": "$u = \\ln x$ runs from 0 to 1. So the integral is $\\int_0^1 u^2\\,du = \\frac{1}{3}$."
+   },
+   "expr": {
+    "answer": "1/3",
+    "lhs": "=",
+    "mistakes": [
+     {
+      "expr": "(e^3-1)/3",
+      "why": "You kept the limits 1 and $e$. For $u = \\ln x$ they are 0 and 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-substitution-definite-13",
+   "unit": "definite-integral",
+   "topic": "substitution-definite",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find $\\int_0^{\\pi/3} \\tan x\\,dx$. Give the exact value.",
+   "why": {
+    "correct": "$u = \\cos x$ runs from 1 down to $\\frac{1}{2}$, and $\\sin x\\,dx = -du$. So $-\\int_1^{1/2} \\frac{1}{u}\\,du = \\int_{1/2}^1 \\frac{1}{u}\\,du = 0 - \\ln\\frac{1}{2} = \\ln 2$."
+   },
+   "expr": {
+    "answer": "ln(2)",
+    "lhs": "=",
+    "mistakes": [
+     {
+      "expr": "-ln(2)",
+      "why": "The tangent is positive on this interval, so the integral is too. Mind the sign in $du = -\\sin x\\,dx$."
+     },
+     {
+      "expr": "3",
+      "why": "That is $\\sec^2\\frac{\\pi}{3} - 1$, the change of the derivative of the tangent. You need an antiderivative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-substitution-definite-14",
+   "unit": "definite-integral",
+   "topic": "substitution-definite",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_{-2}^{2} (x^5\\cos x - 3x^2 + 1)\\,dx$.",
+   "why": {
+    "correct": "$x^5\\cos x$ is odd, so it contributes 0. The rest is even: $2\\Big[x - x^3\\Big]_0^2 = 2(2 - 8) = -12$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "sub",
+       "args": [
+        2,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -6,
+      "why": "That is the half from 0 to 2. Double it."
+     },
+     {
+      "value": -20,
+      "why": "The integral of 1 is 4, and it is added."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-substitution-definite-15",
+   "unit": "definite-integral",
+   "topic": "substitution-definite",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Somebody uses $u = x^2$ for $\\int_{-1}^{1} x^2\\,dx$. Both new limits are 1, so the answer seems to be 0. What is wrong?",
+   "options": [
+    "The new limits should be −1 and 1",
+    "The integral is 0 because of symmetry",
+    "$dx$ is $\\frac{du}{2\\sqrt{u}}$ on the right half, but not on the left",
+    "A substitution needs an odd function"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Solve $u = x^2$ for $x$. On $[-1, 1]$ there are two answers.",
+    "options": [
+     "$(-1)^2 = 1$. They have been computed correctly.",
+     "$x^2$ is even and positive. The value is $\\frac{2}{3}$.",
+     "Right: on the left $x = -\\sqrt{u}$, which changes the sign. Cut the interval at 0.",
+     "It works for all kinds of functions."
+    ]
+   }
+  },
+  {
+   "id": "ccl-substitution-definite-16",
+   "unit": "definite-integral",
+   "topic": "substitution-definite",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A student writes $\\int_0^1 (2x + 1)^3\\,dx = \\frac{1}{2}\\left[\\frac{u^4}{4}\\right]_0^1 = \\frac{1}{8}$. Which correction is right?",
+   "options": [
+    "The factor should be 2, so the result is $\\frac{1}{2}$",
+    "The limits have to be 1 and 3, so the result is 10",
+    "The limits have to be 0 and 3, so the result is $\\frac{81}{8}$",
+    "Nothing has to be corrected"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The bracket contains $u$, so the limits have to be values of $u$.",
+    "options": [
+     "$du = 2\\,dx$, so $\\frac{1}{2}$ is right.",
+     "Right: $\\frac{1}{8}(81 - 1) = 10$.",
+     "At $x = 0$, $u = 1$.",
+     "The function is at least 1 on $[0, 1]$, so the integral cannot be smaller than 1."
+    ]
+   }
+  },
+  {
+   "id": "ccl-substitution-definite-17",
+   "unit": "definite-integral",
+   "topic": "substitution-definite",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Show that an odd function has the integral 0 from −a to a.",
+   "why": {
+    "correct": "The two minus signs from dx and from f cancel. The reversed limits bring the third one."
+   },
+   "specific": {
+    "frame": "Cut at 0. In the left part put u = ___. Then dx = ___, and the limits −a and 0 become a and 0. Since f(−u) = ___, the left part is the integral of f from a to 0. That is ___ the right part, so the sum is 0.",
+    "slots": {
+     "a": {
+      "label": "u",
+      "options": [
+       "−x",
+       "x²"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You want to walk through the left half as if it were the right half."
+      }
+     },
+     "b": {
+      "label": "dx",
+      "options": [
+       "−du",
+       "du"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "From u = −x follows du = −dx."
+      }
+     },
+     "c": {
+      "label": "f(−u)",
+      "options": [
+       "−f(u)",
+       "f(u)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the rule for even functions."
+      }
+     },
+     "d": {
+      "label": "Left part",
+      "options": [
+       "minus",
+       "twice"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The limits are reversed, so only the sign differs."
+      }
+     }
+    },
+    "model": "Cut at 0. In the left part put u = −x. Then dx = −du, and the limits −a and 0 become a and 0. Since f(−u) = −f(u), the left part is the integral of f from a to 0. That is minus the right part, so the sum is 0."
+   }
+  }
+ ]
+}

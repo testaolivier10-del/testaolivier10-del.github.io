@@ -1,0 +1,71 @@
+{
+ "topic": "substitution-definite",
+ "hook": "When you change money at a border, you change the prices too. A substitution is such a border. You enter with x and leave with u, and everything has to be converted: the function, the dx, and also the two limits. People forget the limits most often.",
+ "prereq": [
+  {
+   "q": "Find $\\int xe^{x^2}\\,dx$.",
+   "options": [
+    "$\\frac{1}{2}e^{x^2} + C$",
+    "$e^{x^2} + C$",
+    "$\\frac{x^2}{2}e^{x^2} + C$"
+   ],
+   "correct": 0,
+   "why": "With $u = x^2$, $x\\,dx = \\frac{1}{2}du$.",
+   "review": "u-substitution"
+  },
+  {
+   "q": "$g$ is odd and $g(2) = 5$. What is $g(-2)$?",
+   "options": [
+    "−5",
+    "5",
+    "0"
+   ],
+   "correct": 0,
+   "why": "For an odd function $g(-x) = -g(x)$.",
+   "review": "function-basics"
+  }
+ ],
+ "figure": {
+  "figure": "substitution-definite-limits",
+  "caption": "The two regions look very different. The left interval has the length 2 and the right one the length 4. Still, both areas are the same number."
+ },
+ "chain": [
+  {
+   "cause": "Choose $u$",
+   "effect": "the integrand becomes simpler"
+  },
+  {
+   "cause": "Convert $dx$",
+   "effect": "a factor appears"
+  },
+  {
+   "cause": "Convert the two limits",
+   "effect": "the integral lives completely in $u$"
+  },
+  {
+   "cause": "Evaluate",
+   "effect": "the number is the answer, no way back needed"
+  }
+ ],
+ "ideas": [
+  "New variable, new limits: put $a$ and $b$ into the formula for $u$.",
+  "After that you never return to $x$.",
+  "The new lower limit may be larger than the upper one. Leave them in this order.",
+  "On an interval from $-a$ to $a$ look for odd and even parts first."
+ ],
+ "misconception": {
+  "wrong": "$\\int_0^2 xe^{x^2}\\,dx = \\frac{1}{2}\\int_0^2 e^u\\,du$.",
+  "right": "The limits 0 and 2 belong to $x$. For $u = x^2$ they become 0 and 4."
+ },
+ "check": [
+  "ccl-substitution-definite-9",
+  "ccl-substitution-definite-1",
+  "ccl-substitution-definite-2",
+  "ccl-substitution-definite-5",
+  "ccl-substitution-definite-6",
+  "ccl-substitution-definite-7",
+  "ccl-substitution-definite-10",
+  "ccl-substitution-definite-12"
+ ],
+ "summary": "In a definite integral a substitution changes the limits as well: a and b become u(a) and u(b). Then you can evaluate in u without going back. On an interval that is symmetric about 0, odd functions have the integral 0 and even functions twice the integral over the right half."
+}
