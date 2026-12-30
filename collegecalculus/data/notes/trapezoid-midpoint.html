@@ -1,0 +1,59 @@
+<p>The integral of $\sqrt{1 + x^3}$ has no formula with the functions you know. The flow of sap in a tree has no formula at all, only readings. In both cases you can still find a number that is close to the integral. This is <b>numerical integration</b>, and it is what your calculator does when you press the integral key.</p>
+<p>You already know one way: add up rectangles. Left and right sums work, but they need very many strips. The two rules on this page need far fewer.</p>
+
+<h2>The midpoint rule</h2>
+<p>Cut $[a, b]$ into $n$ strips of the width $h = \frac{b - a}{n}$. (Many books write $\Delta x$ for $h$.) Take the height in the middle $m_k$ of each strip. The midpoint sum you met with Riemann sums, used as an estimate, is called the <b>midpoint rule</b>:</p>
+<p>$$M_n = h\,\big(f(m_1) + f(m_2) + \dots + f(m_n)\big)$$</p>
+
+<h2>The trapezoidal rule</h2>
+<p>Now join the points of the graph at the ends of the strips by straight segments. Under each segment lies a trapezoid. Its area is the average of its two heights times the width. Add them:</p>
+<p>$$T_n = h\left(\frac{f(x_0) + f(x_1)}{2} + \frac{f(x_1) + f(x_2)}{2} + \dots + \frac{f(x_{n-1}) + f(x_n)}{2}\right)$$</p>
+<p>Each inner height appears twice, once in the trapezoid on its left and once in the one on its right. The two outer heights appear once. So</p>
+<p>$$T_n = h\left(\frac{f(x_0)}{2} + f(x_1) + f(x_2) + \dots + f(x_{n-1}) + \frac{f(x_n)}{2}\right)$$</p>
+<p>This is the <b>trapezoidal rule</b>. Many books pull out the half and write $\frac{h}{2}\big(f(x_0) + 2f(x_1) + \dots + 2f(x_{n-1}) + f(x_n)\big)$. That is the same number. Each trapezoid is also the average of the left and the right rectangle, so $T_n = \frac{L_n + R_n}{2}$.</p>
+<div class="worked">
+<p><b>Worked problem: both rules.</b> Estimate $\int_0^2 \sqrt{4 + x^3}\,dx$ with four strips.</p>
+<p><b>1. Width:</b> $h = \frac{2 - 0}{4} = 0.5$.</p>
+<p><b>2. Ends of the strips:</b> at 0, 0.5, 1, 1.5 and 2 the heights are 2, 2.0310, 2.2361, 2.7157 and 3.4641.</p>
+<p><b>3. Trapezoids:</b> $T_4 = 0.5\left(\frac{2 + 3.4641}{2} + 2.0310 + 2.2361 + 2.7157\right) \approx 4.857$.</p>
+<p><b>4. Middles:</b> at 0.25, 0.75, 1.25 and 1.75 the heights are 2.0039, 2.1028, 2.4398 and 3.0594.</p>
+<p><b>5. Midpoint rule:</b> $M_4 = 0.5 \cdot 9.6059 \approx 4.803$.</p>
+<p>The value to three decimals is 4.821. Four strips already give one good decimal.</p>
+</div>
+
+<h2>Which one is too large?</h2>
+<p>Look at one strip of an arch that bends downward. The trapezoid lies under the chord, and the chord runs below the graph. So the trapezoidal rule is too small there.</p>
+<figure id="fig-chord" data-fig="trapezoid-midpoint-chord-tangent"><figcaption>The level line on the right is the top of the midpoint rectangle. Tilted into a tangent line, it encloses the same area.</figcaption></figure>
+<p>For the midpoint rule there is a nice trick. Take the rectangle and tilt its top around the middle point, until it is the tangent line. What you add on one side you lose on the other, so the area does not change. But now you see it: the tangent line runs above the arch. The midpoint rule is too large there.</p>
+<table class="compare">
+<thead><tr><th>Shape of the graph</th><th>Trapezoidal rule</th><th>Midpoint rule</th></tr></thead>
+<tbody>
+<tr><th>concave up ($f'' \gt 0$)</th><td>too large</td><td>too small</td></tr>
+<tr><th>concave down ($f'' \lt 0$)</th><td>too small</td><td>too large</td></tr>
+</tbody>
+</table>
+<p>So if a graph bends one way on the whole interval, the integral is caught between the two estimates. We call that <b>bracketing an integral</b>. In the worked problem, the graph bends upward, and indeed 4.803 is below the true value and 4.857 above it. If the bend changes inside the interval, the table holds only on each piece.</p>
+<p>The picture shows one more thing. The gap at the tangent line is smaller than the gap at the chord. As a rule the midpoint error is about half as large as the trapezoidal error, and it has the opposite sign.</p>
+
+<h2>From a table of readings</h2>
+<figure id="fig-strips" data-fig="trapezoid-midpoint-two-strips"><figcaption>Heights 6, 3 and 2 are all you need for two trapezoids. The rule would be the same if nobody had told you the formula.</figcaption></figure>
+<p>With measured data you cannot choose the inputs. Readings at the ends of the strips call for trapezoids. If you want midpoints, you have to join two strips into one, so that a reading lands in the middle.</p>
+<div class="worked">
+<p><b>Worked problem: unequal gaps.</b> A hiker's watch notes a climbing rate of 5 meters per minute at the start, 9 after 10 minutes, 8 after 15 minutes and 4 after 35 minutes. Estimate the climb.</p>
+<p><b>1. Three trapezoids with their own widths:</b> 10, 5 and 20 minutes.</p>
+<p><b>2. Areas:</b> $\frac{5 + 9}{2} \cdot 10 = 70$, then $\frac{9 + 8}{2} \cdot 5 = 42.5$, then $\frac{8 + 4}{2} \cdot 20 = 120$.</p>
+<p><b>3. Sum:</b> $70 + 42.5 + 120 = 232.5$, so about 230 meters.</p>
+</div>
+<p>The short formula for $T_n$ needs equal widths. For unequal ones, add single trapezoids. The last strip is long, and nobody knows what happened in it. So do not report too many digits.</p>
+
+<h2>Doubling the strips</h2>
+<p>If four strips are not enough, take eight. The old ends stay, and the middles become new ends. Therefore you can reuse all the work: $T_{2n} = \frac{T_n + M_n}{2}$.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Full weight at the ends.</b> In $T_n$ the first and the last height count half.</li>
+<li><b>Counting points as strips.</b> Seven readings make six strips.</li>
+<li><b>Averaging heights for the midpoint rule.</b> You need the height at the middle, and that is not the average of the two end heights.</li>
+<li><b>Looking at the slope instead of the bend.</b> Whether the graph rises or falls says nothing about $T_n$ and $M_n$.</li>
+<li><b>Degrees.</b> Heights of trig functions need radian mode.</li>
+</ul>

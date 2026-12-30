@@ -1,0 +1,662 @@
+{
+ "stimuli": {
+  "trapezoid-midpoint-s1": {
+   "kind": "quantitative",
+   "title": "Sap in a birch",
+   "text": "A sensor on the trunk of a birch measures how fast sap flows up on a day in June.",
+   "invented": true,
+   "table": {
+    "caption": "Sap in a birch (invented data for practice)",
+    "cols": [
+     "Clock time",
+     "6:00",
+     "8:00",
+     "10:00",
+     "12:00",
+     "14:00",
+     "16:00",
+     "18:00"
+    ],
+    "rows": [
+     [
+      "Flow (L/h)",
+      "0",
+      "1.4",
+      "3.0",
+      "4.8",
+      "4.4",
+      "2.2",
+      "0.4"
+     ]
+    ]
+   }
+  },
+  "trapezoid-midpoint-s2": {
+   "kind": "visual",
+   "title": "Two strips under a hyperbola",
+   "text": "The picture shows $y = \\frac{12}{x + 1}$ and two trapezoids of width 2.",
+   "invented": true,
+   "figure": "trapezoid-midpoint-two-strips"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-trapezoid-midpoint-1",
+   "unit": "numerical-improper",
+   "topic": "trapezoid-midpoint",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Use the trapezoidal rule with all seven readings. How many liters flowed up between 6:00 and 18:00?",
+   "stimulus": "trapezoid-midpoint-s1",
+   "why": {
+    "correct": "The width is 2 hours. The two end readings count half: $2\\left(\\frac{0}{2} + 1.4 + 3.0 + 4.8 + 4.4 + 2.2 + \\frac{0.4}{2}\\right) = 2 \\cdot 16.0 = 32.0$ liters."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "add",
+       "args": [
+        0,
+        1.4,
+        3.0,
+        4.8,
+        4.4,
+        2.2,
+        0.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "unit": "L",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 32.4,
+      "why": "The first and the last reading belong to one trapezoid each. They count half."
+     },
+     {
+      "value": 16,
+      "why": "That is the sum in the bracket. Multiply by the width, 2 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trapezoid-midpoint-2",
+   "unit": "numerical-improper",
+   "topic": "trapezoid-midpoint",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Now use the midpoint rule with three strips of 4 hours. What do you get, in liters?",
+   "stimulus": "trapezoid-midpoint-s1",
+   "why": {
+    "correct": "The strips run from 6 to 10, from 10 to 14 and from 14 to 18. Their middles are 8:00, 12:00 and 16:00: $4(1.4 + 4.8 + 2.2) = 33.6$ liters."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      {
+       "fn": "add",
+       "args": [
+        1.4,
+        4.8,
+        2.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "unit": "L",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 16.8,
+      "why": "Each strip is 4 hours wide here, not 2."
+     },
+     {
+      "value": 31.2,
+      "why": "You took the right ends 10:00, 14:00 and 18:00. The middles are 8:00, 12:00 and 16:00."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trapezoid-midpoint-3",
+   "unit": "numerical-improper",
+   "topic": "trapezoid-midpoint",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the midpoint rule with six strips of 2 hours not possible with this table?",
+   "stimulus": "trapezoid-midpoint-s1",
+   "options": [
+    "The flow is 0 at the start, so the first rectangle has no height",
+    "It needs the flow at 7:00, 9:00 and so on, which nobody measured",
+    "Six is an even number, and the rule asks for an odd number of strips",
+    "The flow first rises and then falls"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Where are the middles of the six strips?",
+    "options": [
+     "A rectangle of height 0 would be allowed. It adds 0.",
+     "Right: with data, the readings decide which rule you can use.",
+     "Each number of strips is fine for the midpoint rule.",
+     "The rule does not care about that."
+    ]
+   }
+  },
+  {
+   "id": "ccl-trapezoid-midpoint-4",
+   "unit": "numerical-improper",
+   "topic": "trapezoid-midpoint",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On another day the readings are the same, but the one at 10:00 is missing. Estimate the liters with trapezoids over the unequal strips.",
+   "stimulus": "trapezoid-midpoint-s1",
+   "why": {
+    "correct": "From 8:00 to 12:00 there is one trapezoid, 4 hours wide: $\\frac{1.4 + 4.8}{2} \\cdot 4 = 12.4$. The others are 2 hours wide: $1.4 + 12.4 + 9.2 + 6.6 + 2.6 = 32.2$ liters."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1.4,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        6.2
+       ]
+      },
+      9.2,
+      6.6,
+      2.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "unit": "L",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 26,
+      "why": "A missing reading is not a flow of 0, and the strip from 8:00 to 12:00 is 4 hours wide."
+     },
+     {
+      "value": 33.6,
+      "why": "That is the midpoint estimate, which does not need the 10:00 reading. The question asks for trapezoids."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trapezoid-midpoint-5",
+   "unit": "numerical-improper",
+   "topic": "trapezoid-midpoint",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Read the heights and find the trapezoidal estimate $T_2$ for $\\int_1^5 \\frac{12}{x + 1}\\,dx$.",
+   "stimulus": "trapezoid-midpoint-s2",
+   "why": {
+    "correct": "The heights are 6, 3 and 2: $T_2 = 2\\left(\\frac{6}{2} + 3 + \\frac{2}{2}\\right) = 14$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "trapSum",
+     "args": [
+      "12/(x+1)",
+      1,
+      5,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 22,
+      "why": "The heights 6 and 2 count half."
+     },
+     {
+      "value": 7,
+      "why": "Multiply by the width of a strip, 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trapezoid-midpoint-6",
+   "unit": "numerical-improper",
+   "topic": "trapezoid-midpoint",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the midpoint estimate $M_2$ for the same integral. One decimal.",
+   "stimulus": "trapezoid-midpoint-s2",
+   "why": {
+    "correct": "The middles are 2 and 4. The heights there are $\\frac{12}{3} = 4$ and $\\frac{12}{5} = 2.4$, so $M_2 = 2(4 + 2.4) = 12.8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "midSum",
+     "args": [
+      "12/(x+1)",
+      1,
+      5,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "That is $T_2$ from the ends of the strips. Use the heights at $x = 2$ and $x = 4$."
+     },
+     {
+      "value": 18,
+      "why": "You used the left ends of the strips, $x = 1$ and $x = 3$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trapezoid-midpoint-7",
+   "unit": "numerical-improper",
+   "topic": "trapezoid-midpoint",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the integral exactly.",
+   "stimulus": "trapezoid-midpoint-s2",
+   "why": {
+    "correct": "$12\\Big[\\ln(x + 1)\\Big]_1^5 = 12(\\ln 6 - \\ln 2) = 12\\ln 3 \\approx 13.18$."
+   },
+   "expr": {
+    "answer": "12ln(3)",
+    "lhs": "=",
+    "mistakes": [
+     {
+      "expr": "12ln(5)",
+      "why": "The inner function is $x + 1$. At the limits it is 6 and 2."
+     },
+     {
+      "expr": "12ln(4)",
+      "why": "$\\ln 6 - \\ln 2 = \\ln\\frac{6}{2}$, not $\\ln(6 - 2)$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trapezoid-midpoint-8",
+   "unit": "numerical-improper",
+   "topic": "trapezoid-midpoint",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How could you know, without the exact value, that it lies between 12.8 and 14?",
+   "stimulus": "trapezoid-midpoint-s2",
+   "options": [
+    "The graph bends upward: chords run above it, tangent lines below it",
+    "The graph falls, and for a falling graph the trapezoidal rule is too large",
+    "The exact value is the average of the two estimates",
+    "Two strips are too few, so both estimates are off by about the same amount"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The second derivative $\\frac{24}{(x + 1)^3}$ is positive here.",
+    "options": [
+     "Right: so $T_2$ is too large and $M_2$ is too small.",
+     "What counts is how the graph bends. A falling graph that bends downward has the opposite order.",
+     "The average is 13.4, and that is not the exact value.",
+     "They are off in opposite directions, and not by the same amount."
+    ]
+   }
+  },
+  {
+   "id": "ccl-trapezoid-midpoint-9",
+   "unit": "numerical-improper",
+   "topic": "trapezoid-midpoint",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In the trapezoidal rule with $n$ strips, why do the inner heights count twice as much as the two end heights?",
+   "options": [
+    "They are larger than the end heights",
+    "They lie closer to the average height",
+    "Each inner height is a side of two trapezoids",
+    "The rule doubles them to make up for the curve"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Draw three trapezoids side by side and count the sides.",
+    "options": [
+     "The rule is the same if the graph dips in the middle.",
+     "The weights do not depend on the function.",
+     "Right: it is counted once on its left and once on its right.",
+     "It uses straight segments and does not correct for the curve."
+    ]
+   }
+  },
+  {
+   "id": "ccl-trapezoid-midpoint-10",
+   "unit": "numerical-improper",
+   "topic": "trapezoid-midpoint",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "One strip runs from $x = a$ to $x = a + h$. The graph has the height $p$ at the left end and $q$ at the right end. Write the area of the trapezoid.",
+   "why": {
+    "correct": "Average height times width: $\\frac{p + q}{2} \\cdot h$."
+   },
+   "expr": {
+    "answer": "h(p+q)/2",
+    "lhs": "A =",
+    "vars": [
+     "h",
+     "p",
+     "q"
+    ],
+    "domain": [
+     1,
+     5
+    ],
+    "mistakes": [
+     {
+      "expr": "h(p+q)",
+      "why": "That is twice the area. Use the average of the two heights."
+     },
+     {
+      "expr": "(p+q)/2",
+      "why": "That is the average height. Multiply by the width $h$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trapezoid-midpoint-11",
+   "unit": "numerical-improper",
+   "topic": "trapezoid-midpoint",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate $\\int_1^3 \\cos\\frac{1}{x}\\,dx$ with the trapezoidal rule and four strips. Three decimals, radians.",
+   "why": {
+    "correct": "$h = 0.5$, and the heights at 1, 1.5, 2, 2.5 and 3 are 0.5403, 0.7859, 0.8776, 0.9211 and 0.9450. So $0.5\\left(\\frac{0.5403 + 0.9450}{2} + 0.7859 + 0.8776 + 0.9211\\right) \\approx 1.664$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "trapSum",
+     "args": [
+      "cos(1/x)",
+      1,
+      3,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.0025,
+    "mistakes": [
+     {
+      "value": 1.562,
+      "why": "That is the left sum. The first and the last height each count half."
+     },
+     {
+      "value": 3.327,
+      "why": "Multiply by the width, which is 0.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trapezoid-midpoint-12",
+   "unit": "numerical-improper",
+   "topic": "trapezoid-midpoint",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate $\\int_0^3 \\ln(1 + x^2)\\,dx$ with the midpoint rule and three strips. Two decimals.",
+   "why": {
+    "correct": "The middles are 0.5, 1.5 and 2.5, and each width is 1: $\\ln 1.25 + \\ln 3.25 + \\ln 7.25 \\approx 0.223 + 1.179 + 1.981 = 3.38$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "midSum",
+     "args": [
+      "ln(1+x^2)",
+      0,
+      3,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.008,
+    "mistakes": [
+     {
+      "value": 3.4539,
+      "why": "That is the trapezoidal estimate. Use the middles 0.5, 1.5 and 2.5."
+     },
+     {
+      "value": 2.3026,
+      "why": "You used the left ends 0, 1 and 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trapezoid-midpoint-13",
+   "unit": "numerical-improper",
+   "topic": "trapezoid-midpoint",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "For one integral the left sum with 10 strips is 8.2, and the right sum is 9.6. What does the trapezoidal rule with 10 strips give?",
+   "why": {
+    "correct": "In each strip the trapezoid is the average of the left and the right rectangle. So $T_{10} = \\frac{L_{10} + R_{10}}{2} = \\frac{8.2 + 9.6}{2} = 8.9$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "average",
+     "args": [
+      [
+       8.2,
+       9.6
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 17.8,
+      "why": "Take half of the sum."
+     },
+     {
+      "value": 1.4,
+      "why": "That is the difference of the two sums. You need their average."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trapezoid-midpoint-14",
+   "unit": "numerical-improper",
+   "topic": "trapezoid-midpoint",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You know $T_4 = 5.20$ and $M_4 = 5.06$ for the same integral. Find $T_8$ without any new height.",
+   "why": {
+    "correct": "$T_8$ uses the ends of the four strips and their middles, all with half the old width. So $T_8 = \\frac{T_4 + M_4}{2} = 5.13$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "average",
+     "args": [
+      [
+       5.2,
+       5.06
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 10.26,
+      "why": "Halving the width of the strips halves the sum. Take the average."
+     },
+     {
+      "value": 5.1067,
+      "why": "That mixture, with weight 2 on $M_4$, belongs to another rule. For $T_8$ both count the same."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trapezoid-midpoint-15",
+   "unit": "numerical-improper",
+   "topic": "trapezoid-midpoint",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On $[a, b]$ the function is positive, $f' \\gt 0$ and $f'' \\lt 0$. Which order is right for the same number of strips?",
+   "options": [
+    "$L \\lt M \\lt T \\lt R$",
+    "$R \\lt M \\lt T \\lt L$",
+    "$T \\lt L \\lt R \\lt M$",
+    "$L \\lt T \\lt M \\lt R$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sketch a rising graph that flattens out, and one strip.",
+    "options": [
+     "For a graph that bends downward, chords run below it, so $T$ is smaller than the integral and $M$ is larger.",
+     "The function rises, so the right sum is the largest.",
+     "$T$ is the average of $L$ and $R$, so it lies between them.",
+     "Right: the exact value lies between $T$ and $M$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-trapezoid-midpoint-16",
+   "unit": "numerical-improper",
+   "topic": "trapezoid-midpoint",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A graph on $[0, 4]$ falls and bends upward. Which estimates are larger than the integral? Select all that apply.",
+   "options": [
+    "the left sum",
+    "the midpoint sum",
+    "the trapezoidal sum",
+    "the right sum"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Falling or rising decides about left and right. The bend decides about chord and tangent line.",
+    "options": [
+     "Right: the graph falls, so the left end is the highest point of each strip.",
+     "The tangent line at the middle runs below the graph.",
+     "Right: each chord runs above the graph.",
+     "For a falling graph the right end is the lowest point."
+    ]
+   }
+  },
+  {
+   "id": "ccl-trapezoid-midpoint-17",
+   "unit": "numerical-improper",
+   "topic": "trapezoid-midpoint",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fill in the steps for the trapezoidal rule with three strips on the integral of 1/x from 1 to 7.",
+   "why": {
+    "correct": "Three strips have four ends. The exact value is ln 7, about 1.95, so the estimate is too large, as it has to be for a graph that bends upward."
+   },
+   "specific": {
+    "frame": "The width is ___. The heights are taken at x = ___. The weighted sum in the bracket is ___. The estimate is ___.",
+    "slots": {
+     "a": {
+      "label": "Width",
+      "options": [
+       "2",
+       "3"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Three is the number of strips. The width is (7 − 1)/3."
+      }
+     },
+     "b": {
+      "label": "Inputs",
+      "options": [
+       "1, 3, 5, 7",
+       "2, 4, 6"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are the middles of the strips."
+      }
+     },
+     "c": {
+      "label": "Weighted sum",
+      "options": [
+       "1/2 + 1/3 + 1/5 + 1/14",
+       "1 + 1/3 + 1/5 + 1/7"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The first height, 1, and the last height, 1/7, count half."
+      }
+     },
+     "d": {
+      "label": "Estimate",
+      "options": [
+       "about 2.21",
+       "about 1.10"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Multiply the bracket by the width, 2."
+      }
+     }
+    },
+    "model": "The width is 2. The heights are taken at x = 1, 3, 5, 7. The weighted sum in the bracket is 1/2 + 1/3 + 1/5 + 1/14. The estimate is about 2.21."
+   }
+  }
+ ]
+}

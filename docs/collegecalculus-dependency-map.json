@@ -1482,7 +1482,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "the midpoint and trapezoidal rules explained"
   },
@@ -5680,6 +5683,52 @@
    "dependsOn": [
     "midpoint-sum",
     "ftc-2"
+   ]
+  },
+  {
+   "id": "numerical-integration",
+   "term": "numerical integration",
+   "aliases": [
+    "numerical integral",
+    "numerical integrals"
+   ],
+   "taughtIn": "trapezoid-midpoint",
+   "dependsOn": [
+    "definite-integral",
+    "riemann-sum"
+   ]
+  },
+  {
+   "id": "midpoint-rule",
+   "term": "midpoint rule",
+   "aliases": [],
+   "taughtIn": "trapezoid-midpoint",
+   "dependsOn": [
+    "midpoint-sum"
+   ]
+  },
+  {
+   "id": "trapezoidal-rule",
+   "term": "trapezoidal rule",
+   "aliases": [
+    "trapezoid rule",
+    "trapezoidal sum",
+    "trapezoidal estimate"
+   ],
+   "taughtIn": "trapezoid-midpoint",
+   "dependsOn": [
+    "left-sum"
+   ]
+  },
+  {
+   "id": "bracketing-an-integral",
+   "term": "bracketing an integral",
+   "aliases": [],
+   "taughtIn": "trapezoid-midpoint",
+   "dependsOn": [
+    "trapezoidal-rule",
+    "midpoint-rule",
+    "concavity"
    ]
   }
  ],
