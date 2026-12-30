@@ -1,0 +1,201 @@
+{
+ "id": "frq-numerical-improper-spring-after-rain",
+ "type": "problem",
+ "points": 10,
+ "title": "A spring after the rain",
+ "units": [
+  "numerical-improper"
+ ],
+ "topics": [
+  "simpsons-rule",
+  "improper-infinite-interval",
+  "improper-comparison"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": "<p>After a heavy rain, a spring in the hills gives more water than usual. A gauge notes the extra flow every 2 hours. After 12 hours the gauge fails.</p><table><thead><tr><th>Hours $t$</th><th>0</th><th>2</th><th>4</th><th>6</th><th>8</th><th>10</th><th>12</th></tr></thead><tbody><tr><th>Extra flow (m³/h)</th><td>0</td><td>14</td><td>26</td><td>30</td><td>24</td><td>18</td><td>12</td></tr></tbody></table><p>From $t = 12$ on, the extra flow is modeled by $12e^{-(t - 12)/5}$ cubic meters per hour. (All numbers are invented for practice.)</p>",
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Estimate the extra water of the first 12 hours with Simpson's rule. Give the unit.",
+   "rubric": [
+    {
+     "point": "Six strips of the width 2 and the factor $\\frac{2}{3}$.",
+     "accept": [
+      "the factor written as 0.667"
+     ]
+    },
+    {
+     "point": "Weights 1, 4, 2, 4, 2, 4, 1 on the seven readings.",
+     "accept": [
+      "$4(14 + 30 + 18) + 2(26 + 24) + 0 + 12$"
+     ]
+    },
+    {
+     "point": "240 cubic meters.",
+     "accept": [
+      "240 m³"
+     ]
+    }
+   ],
+   "sample": "$\\frac{2}{3}\\big(0 + 4(14 + 30 + 18) + 2(26 + 24) + 12\\big) = \\frac{2}{3} \\cdot 360 = 240$ cubic meters.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       "2/3",
+       360
+      ]
+     },
+     "prob": false,
+     "tol": 0.6,
+     "unit": "m³",
+     "askUnit": false,
+     "mistakes": [
+      {
+       "value": 236,
+       "why": "That is the trapezoidal estimate. Simpson's rule has the weights 1, 4, 2, …, 4, 1."
+      },
+      {
+       "value": 224,
+       "why": "The weights 4 and 2 are swapped."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How much extra water comes after the first 12 hours, if the model holds without end?",
+   "rubric": [
+    {
+     "point": "Sets up $\\int_{12}^\\infty 12e^{-(t - 12)/5}\\,dt$ as a limit.",
+     "accept": [
+      "$\\lim_{b \\to \\infty} \\int_{12}^b 12e^{-(t - 12)/5}\\,dt$",
+      "the same with $s = t - 12$ from 0"
+     ]
+    },
+    {
+     "point": "60 cubic meters.",
+     "accept": [
+      "60 m³"
+     ]
+    }
+   ],
+   "sample": "$\\lim_{b \\to \\infty}\\Big[-60e^{-(t - 12)/5}\\Big]_{12}^b = 0 + 60 = 60$ cubic meters.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       12,
+       5
+      ]
+     },
+     "prob": false,
+     "tol": 0.2,
+     "unit": "m³",
+     "askUnit": false,
+     "mistakes": [
+      {
+       "value": 2.4,
+       "why": "Dividing by $-\\frac{1}{5}$ is multiplying by $-5$."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "How many hours after the rain began has 95% of all the extra water come out? Use your answers from parts a and b.",
+   "rubric": [
+    {
+     "point": "The total is 300, so 15 cubic meters are still to come.",
+     "accept": [
+      "285 have come out, 45 of them after $t = 12$"
+     ]
+    },
+    {
+     "point": "$60e^{-(t - 12)/5} = 15$.",
+     "accept": [
+      "$60 - 60e^{-(t - 12)/5} = 45$"
+     ]
+    },
+    {
+     "point": "$t = 12 + 5\\ln 4 \\approx 18.9$ hours.",
+     "accept": [
+      "18.93 hours",
+      "a value that follows from earlier errors"
+     ]
+    }
+   ],
+   "sample": "The total is $240 + 60 = 300$. When 95% are out, 5% or 15 cubic meters are missing. The water still to come at the time $t$ is $60e^{-(t - 12)/5}$. Set it equal to 15: $\\frac{t - 12}{5} = \\ln 4$, so $t = 12 + 5\\ln 4 \\approx 18.9$ hours.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       12,
+       {
+        "fn": "mul",
+        "args": [
+         5,
+         {
+          "fn": "ln",
+          "args": [
+           4
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "unit": "h",
+     "askUnit": false,
+     "mistakes": [
+      {
+       "value": 6.93,
+       "why": "That is the time after the gauge failed. Add 12 hours."
+      },
+      {
+       "value": 26.98,
+       "why": "95% of all the water is 285 cubic meters, and 240 of them came in the first 12 hours."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A second model for $t \\ge 12$ is $\\frac{60}{t - 7}$ cubic meters per hour. It also gives 12 at $t = 12$. Decide whether it can hold without end, and give a reason.",
+   "rubric": [
+    {
+     "point": "$\\int_{12}^\\infty \\frac{60}{t - 7}\\,dt$ diverges.",
+     "accept": [
+      "$60\\ln(b - 7) - 60\\ln 5$ grows without bound"
+     ]
+    },
+    {
+     "point": "So the spring would give more water than any amount of rain. The model can hold only for a limited time.",
+     "accept": [
+      "the rain brought a finite amount of water"
+     ]
+    }
+   ],
+   "sample": "$\\int_{12}^b \\frac{60}{t - 7}\\,dt = 60\\ln\\frac{b - 7}{5}$, and this grows without bound. In this model the spring would in the end give more extra water than the rain brought. So it cannot hold without end, although the flow goes to 0."
+  }
+ ]
+}
