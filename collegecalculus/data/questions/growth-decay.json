@@ -42,17 +42,17 @@
    "practice": "3",
    "level": "apply",
    "diff": 1,
-   "q": "How much activity is left after 330 minutes, in MBq?",
+   "q": "How much activity is left after 440 minutes, in MBq?",
    "stimulus": "growth-decay-s1",
    "why": {
-    "correct": "330 minutes are three half-lives: $800 \\cdot \\frac{1}{2} \\cdot \\frac{1}{2} \\cdot \\frac{1}{2} = 100$."
+    "correct": "440 minutes are four half-lives: $800 \\cdot \\left(\\frac{1}{2}\\right)^4 = \\frac{800}{16} = 50$."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
       800,
-      8
+      16
      ]
     },
     "prob": false,
@@ -65,10 +65,14 @@
        "fn": "div",
        "args": [
         800,
-        3
+        4
        ]
       },
-      "why": "Halve three times. Do not divide by 3."
+      "why": "Halve four times. Do not divide by 4."
+     },
+     {
+      "value": 100,
+      "why": "That is what is left after 330 minutes. One more half-life passes until 440."
      },
      {
       "value": 0,
@@ -275,7 +279,7 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "Write $A$ as a function of $t$ that fits the table. Use $1.3$ or $e$.",
+   "q": "Write $A$ as a function of $t$ that fits the table. Use $1.3$ or $e$, and type exact numbers such as $\\ln(1.3)$, not rounded ones.",
    "stimulus": "growth-decay-s2",
    "why": {
     "correct": "The factor 1.3 belongs to 3 days, so $A = 40 \\cdot 1.3^{t/3}$. With $e$: $A = 40e^{kt}$, where $k = \\frac{\\ln 1.3}{3} \\approx 0.0875$."
@@ -302,6 +306,10 @@
      {
       "expr": "40+4t",
       "why": "That is a line through the first two points. It misses the later ones."
+     },
+     {
+      "expr": "40*e^(0.0875*t)",
+      "why": "The idea is right, but 0.0875 is rounded. Type the exact constant, ln(1.3)/3, in the exponent."
      }
     ]
    }
