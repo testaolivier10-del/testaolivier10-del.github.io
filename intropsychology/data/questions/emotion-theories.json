@@ -1,0 +1,552 @@
+{
+ "stimuli": {
+  "emotion-theories-s1": {
+   "kind": "text",
+   "title": "The elevator drops",
+   "text": "",
+   "source": "Invented passage for practice",
+   "passage": "<p>Four coworkers are in an elevator when it drops half a meter and stops. Later they talk about it.</p><p><b>Aisha:</b> \"My knees shook and my heart pounded. I noticed that, and so I was afraid. No pounding, no fear.\"</p><p><b>Bruno:</b> \"For me the fear and the pounding came at the same moment. Neither was the cause of the other.\"</p><p><b>Chen:</b> \"My heart was racing. I looked for a reason, saw the stuck door, and thought: this is fear. In a gym I would have taken the same racing for effort.\"</p><p><b>Dana:</b> \"I repair elevators. I knew at once that the brake had done its job. I was annoyed, not scared.\"</p>"
+  },
+  "emotion-theories-s2": {
+   "kind": "quantitative",
+   "title": "After the roller coaster",
+   "text": "Visitors of a fair look at a photo of a stranger and rate how attractive the person is, from 1 to 10. Some are asked in the line before a wild ride, others right after it. Half of the visitors are first told: \"A ride like this keeps the heart racing for ten minutes.\"",
+   "invented": true,
+   "table": {
+    "caption": "Average rating of the same photo (invented data for practice)",
+    "cols": [
+     "Told about the racing heart?",
+     "Before the ride",
+     "Right after the ride"
+    ],
+    "rows": [
+     [
+      "No",
+      "5.4",
+      "6.8"
+     ],
+     [
+      "Yes",
+      "5.3",
+      "5.5"
+     ]
+    ]
+   }
+  },
+  "emotion-theories-s3": {
+   "kind": "quantitative",
+   "title": "Feelings after a spinal cord injury",
+   "text": "People with an injury high in the spinal cord get much less feedback from the body below the neck. They and a comparison group rate how strongly they felt emotions in the past month, from 0 to 10.",
+   "invented": true,
+   "table": {
+    "caption": "Average strength of emotions (invented data for practice)",
+    "cols": [
+     "Emotion",
+     "Injury high in the cord",
+     "No injury"
+    ],
+    "rows": [
+     [
+      "Joy",
+      "7.4",
+      "7.6"
+     ],
+     [
+      "Fear",
+      "5.8",
+      "6.3"
+     ],
+     [
+      "Anger",
+      "6.0",
+      "6.2"
+     ],
+     [
+      "Sadness",
+      "6.9",
+      "6.6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-emotion-theories-1",
+   "unit": "motivation-emotion",
+   "topic": "emotion-theories",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Who speaks like the James-Lange theory?",
+   "stimulus": "emotion-theories-s1",
+   "options": [
+    "Aisha",
+    "Bruno",
+    "Chen",
+    "Dana"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "William James put it this way in 1884: we are afraid because we tremble.",
+    "options": [
+     "Right: first the body, then the feeling, and the feeling is made of the body’s changes.",
+     "He says that both came together, which is the Cannon-Bard theory.",
+     "Chen adds a search for a label, which is the two-factor theory.",
+     "Dana stresses what the event meant, which is appraisal."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-theories-2",
+   "unit": "motivation-emotion",
+   "topic": "emotion-theories",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which theory does Chen describe?",
+   "stimulus": "emotion-theories-s1",
+   "options": [
+    "The two-factor theory",
+    "The theory of a fast pathway for fear",
+    "The Cannon-Bard theory",
+    "The James-Lange theory"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The gym is the test case: same body, other label, other emotion.",
+    "options": [
+     "Right: arousal plus a label for its cause.",
+     "That is about a short route in the brain, not about naming a cause.",
+     "That theory has no step in which a cause is looked for.",
+     "There, each emotion has its own body pattern, and no label is needed."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-theories-3",
+   "unit": "motivation-emotion",
+   "topic": "emotion-theories",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Dana stood in the same elevator and felt something else. Which idea explains this most directly?",
+   "stimulus": "emotion-theories-s1",
+   "options": [
+    "The thalamus sends two messages at once",
+    "Cognitive appraisal",
+    "Homeostasis",
+    "Bodily changes come first"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For Richard Lazarus, an emotion starts with what the event means to you.",
+    "options": [
+     "Then everyone in the elevator should have felt the same.",
+     "Right: Dana judged the event as harmless and as a nuisance.",
+     "No body condition had to be brought back into balance.",
+     "That alone does not tell us why Dana’s emotion differed."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-theories-4",
+   "unit": "motivation-emotion",
+   "topic": "emotion-theories",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Among visitors who were told nothing, how much higher is the rating after the ride?",
+   "stimulus": "emotion-theories-s2",
+   "why": {
+    "correct": "$6.8 - 5.4 = 1.4$ points. With the explanation it is $0.2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      6.8,
+      5.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0.2,
+      "why": "That is the difference for visitors who were told."
+     },
+     {
+      "value": 1.3,
+      "why": "You compared the two groups after the ride. Compare before with after in the first row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-theories-5",
+   "unit": "motivation-emotion",
+   "topic": "emotion-theories",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would the two-factor theory call the effect in the first row?",
+   "stimulus": "emotion-theories-s2",
+   "options": [
+    "Misattribution of arousal",
+    "Sensory adaptation",
+    "Drive reduction",
+    "Mood-congruent memory"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "People look for a cause that is near and makes sense.",
+    "options": [
+     "Right: the racing heart came from the ride and was credited to the photo.",
+     "The rating went up. Adaptation would weaken a response.",
+     "No need was filled.",
+     "Nothing had to be remembered."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-theories-6",
+   "unit": "motivation-emotion",
+   "topic": "emotion-theories",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the second row important?",
+   "stimulus": "emotion-theories-s2",
+   "options": [
+    "It repeats the first row to make the sample larger",
+    "It shows that people do not listen to instructions",
+    "It shows that the effect fades when the real cause is known",
+    "It shows that the ride did not raise the heart rate in this group"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A good control rules out another story. Here the other story was: \"Fun makes everyone look better.\"",
+    "options": [
+     "The rows differ in what the visitors were told.",
+     "The information changed the result, so they did listen.",
+     "Right: this speaks for a wrong label and against a simple effect of good mood.",
+     "They took the same ride. They had an explanation for it."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-theories-7",
+   "unit": "motivation-emotion",
+   "topic": "emotion-theories",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The visitors \"before\" and \"after\" were different people who happened to be there. What would make the study stronger?",
+   "stimulus": "emotion-theories-s2",
+   "options": [
+    "Assigning visitors at random to be asked before or after",
+    "Letting the visitors choose when to be asked",
+    "Asking people who say that they love roller coasters",
+    "Showing a different photo after the ride"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A famous field study of 1974, with men on a high, swaying bridge, had this very weakness.",
+    "options": [
+     "Right: else people who enjoy wild rides or stay to the end may differ from the rest.",
+     "Choice brings in new differences between the groups.",
+     "The sample would be narrower, and the doubt would remain.",
+     "Then the photo and the ride would change together."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-theories-8",
+   "unit": "motivation-emotion",
+   "topic": "emotion-theories",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average rating over the four emotions in the group with an injury?",
+   "stimulus": "emotion-theories-s3",
+   "why": {
+    "correct": "$(7.4 + 5.8 + 6.0 + 6.9)/4 = 26.1/4 = 6.5$. The other group has $6.7$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "average",
+     "args": [
+      [
+       7.4,
+       5.8,
+       6.0,
+       6.9
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 26.1,
+      "why": "That is the sum. Divide by the four emotions."
+     },
+     {
+      "value": 6.7,
+      "why": "This is close to the average of the group without an injury."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-theories-9",
+   "unit": "motivation-emotion",
+   "topic": "emotion-theories",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do these ratings mean for the James-Lange theory?",
+   "stimulus": "emotion-theories-s3",
+   "options": [
+    "The theory is confirmed, since fear is a bit weaker",
+    "The body has no influence on what people feel in daily life",
+    "People with an injury do not know their feelings",
+    "Feedback from the body cannot be the whole of a feeling"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Real studies are mixed. An early one reported weaker feelings, and later ones with better comparisons found little change.",
+    "options": [
+     "A gap of 0.5 is small. The strong form of the theory predicts far weaker emotions.",
+     "Much feedback was lost, but not that from the face and head. A small part may remain.",
+     "Nothing suggests that their reports are less accurate.",
+     "Right: with much of it cut off, feelings were nearly as strong."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-theories-10",
+   "unit": "motivation-emotion",
+   "topic": "emotion-theories",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is a group without an injury needed?",
+   "stimulus": "emotion-theories-s3",
+   "options": [
+    "To give a placebo to half of the volunteers",
+    "To make sure that the injury was caused by chance",
+    "To turn the study into an experiment with random assignment",
+    "To know how strong the feelings of other people are"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The two groups should also be alike in age and in how long ago they were last in a hospital.",
+    "options": [
+     "Nobody was treated in this study.",
+     "A comparison group says nothing about the cause of an injury.",
+     "People are not assigned to an injury. It stays a quasi-experiment.",
+     "Right: 5.8 for fear means little until you know that others report 6.3."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-theories-11",
+   "unit": "motivation-emotion",
+   "topic": "emotion-theories",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What are the three parts of an emotion?",
+   "options": [
+    "Anger, fear, and joy",
+    "A stimulus, a reward and the habit that links the two",
+    "Body changes, expression or action, and feeling",
+    "Mood, temperament, and personality"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The theories agree on the parts. They argue about the order.",
+    "options": [
+     "These are three emotions, not the parts of one.",
+     "These words belong to learning.",
+     "Right: heart, face and what it is like from inside.",
+     "A mood lasts longer and has no clear object. The other two are lasting tendencies."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-theories-12",
+   "unit": "motivation-emotion",
+   "topic": "emotion-theories",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "You jump back from a curved shape on the path. Half a second later you see that it is a garden hose. What does this show best?",
+   "options": [
+    "A label has to come before any reaction",
+    "The cortex, where objects are identified, plays no part in emotion",
+    "Fear of snakes is the same as fear of hoses",
+    "A reaction can start before the object is identified"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Joseph LeDoux described the two routes in rats. A false alarm costs a second, but a missed snake can cost a life.",
+    "options": [
+     "The label came after the jump.",
+     "It is the cortex that calmed you down.",
+     "The hose was taken for a snake for a moment.",
+     "Right: the short route from thalamus to amygdala is fast and rough. The route through the cortex is slower and exact."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-theories-13",
+   "unit": "motivation-emotion",
+   "topic": "emotion-theories",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Walter Cannon noted that the heart also races in fever and after running. Which theory did he mean to weaken?",
+   "options": [
+    "The two-factor theory",
+    "The James-Lange theory",
+    "Appraisal theory",
+    "The Cannon-Bard theory, which he worked out himself"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Later research found some differences between the body patterns of emotions, but they are not as clear as fingerprints.",
+    "options": [
+     "It came decades later, and it agrees that arousal alone is too vague.",
+     "Right: if the same body change goes with fear, fever and running, it cannot by itself tell you which emotion you have.",
+     "It also came later and does not rest on the pattern of the body.",
+     "This is his own."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-theories-14",
+   "unit": "motivation-emotion",
+   "topic": "emotion-theories",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In 1962, Stanley Schachter and Jerome Singer injected volunteers with epinephrine. Some were told what it does, and some were not. Then an actor behaved in a happy or an angry way. What is true of this study? Select all that apply.",
+   "options": [
+    "It showed that epinephrine makes people happy",
+    "Later attempts to repeat it did not find the same pattern",
+    "It measured emotions in animals",
+    "It inspired the two-factor theory’s fame although its results were weak"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "The idea that people can mistake the cause of arousal has fared better than this one experiment.",
+    "options": [
+     "Epinephrine speeds up the heart. It has no built-in good mood.",
+     "Right: two attempts published in 1979 did not support it, and unexplained arousal mostly felt unpleasant.",
+     "The volunteers were young men.",
+     "Right: several differences were small or not significant."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-theories-15",
+   "unit": "motivation-emotion",
+   "topic": "emotion-theories",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement would a supporter of the Cannon-Bard theory make? Select all that apply.",
+   "options": [
+    "\"Your heart and your fear start together\"",
+    "\"You are angry because you judged the remark as an insult\"",
+    "\"You are sad because you cry\"",
+    "\"You are afraid because you named your racing heart fear\""
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Listen for the word \"because\". In this theory, neither part is the cause of the other.",
+    "options": [
+     "Right: the signal goes to the body and to the cortex at the same time.",
+     "This is an appraisal.",
+     "This is James and Lange.",
+     "This is Schachter and Singer."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-theories-16",
+   "unit": "motivation-emotion",
+   "topic": "emotion-theories",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Lisa Feldman Barrett argues that the brain builds an emotion from body signals, past experience and the concepts that a culture supplies. What would she expect?",
+   "options": [
+    "The same feeling each time the heart races, whatever the situation",
+    "One brain area for each emotion, the same in each person on Earth",
+    "People from different cultures may sort feelings differently",
+    "Babies are born with the full set of adult emotions"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Other researchers hold that a few emotions are built in. You will meet that debate in the next topic.",
+    "options": [
+     "The meaning of the racing depends on the situation and the concept.",
+     "She argues against this. Reviews of brain scans have not found one area for each.",
+     "Right: other concepts, other emotions.",
+     "They would have to learn the concepts first."
+    ]
+   }
+  },
+  {
+   "id": "ips-emotion-theories-17",
+   "unit": "motivation-emotion",
+   "topic": "emotion-theories",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two friends get the same news: the concert is canceled. Lea, who had looked forward to it, is sad. Finn, who had to work that night, is relieved. What does an appraisal theorist say?",
+   "options": [
+    "The event caused different body changes, and these made the feelings",
+    "Their thalamus sent the news to different places",
+    "The event had a different meaning for each goal",
+    "Finn has misread his arousal"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Change the goal, and the same news brings another emotion.",
+    "options": [
+     "This is what James and Lange would say.",
+     "The route is the same for both. The meaning is not.",
+     "Right: it blocked what she wanted and removed a worry of his.",
+     "Nothing points to arousal from another source."
+    ]
+   }
+  }
+ ]
+}
