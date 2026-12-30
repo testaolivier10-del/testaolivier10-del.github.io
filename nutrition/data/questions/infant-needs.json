@@ -1,0 +1,702 @@
+{
+ "stimuli": {
+  "infant-needs-s1": {
+   "kind": "quantitative",
+   "title": "The first year",
+   "text": "Average weight of babies, girls and boys together.",
+   "source": "Typical values, rounded",
+   "table": {
+    "caption": "Average weight in the first year",
+    "cols": [
+     "Age (months)",
+     "Weight (kg)"
+    ],
+    "rows": [
+     [
+      "0",
+      "3.3"
+     ],
+     [
+      "2",
+      "5.3"
+     ],
+     [
+      "4",
+      "6.7"
+     ],
+     [
+      "6",
+      "7.6"
+     ],
+     [
+      "9",
+      "8.6"
+     ],
+     [
+      "12",
+      "9.3"
+     ]
+    ]
+   }
+  },
+  "infant-needs-s2": {
+   "kind": "quantitative",
+   "title": "Three lines on a chart",
+   "text": "Weight percentiles of three invented babies who were born on time.",
+   "invented": true,
+   "table": {
+    "caption": "Percentiles for weight (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Baby",
+     "2 months",
+     "4 months",
+     "6 months",
+     "9 months"
+    ],
+    "rows": [
+     [
+      "Ada",
+      "12th",
+      "13th",
+      "11th",
+      "12th"
+     ],
+     [
+      "Ben",
+      "65th",
+      "63rd",
+      "38th",
+      "9th"
+     ],
+     [
+      "Cleo",
+      "88th",
+      "85th",
+      "86th",
+      "84th"
+     ]
+    ]
+   }
+  },
+  "infant-needs-s3": {
+   "kind": "quantitative",
+   "title": "Small body, large needs",
+   "text": "An invented baby and an invented adult on an ordinary day.",
+   "invented": true,
+   "table": {
+    "caption": "A baby and an adult (invented data for practice)",
+    "cols": [
+     "",
+     "Baby, 5 months",
+     "Adult"
+    ],
+    "rows": [
+     [
+      "Weight (kg)",
+      "7",
+      "70"
+     ],
+     [
+      "Energy (kcal)",
+      "590",
+      "2,450"
+     ],
+     [
+      "Water (L)",
+      "0.8",
+      "3.0"
+     ],
+     [
+      "Protein (g)",
+      "10",
+      "60"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-infant-needs-1",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-needs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times the birth weight is the weight at 12 months?",
+   "stimulus": "infant-needs-s1",
+   "why": {
+    "correct": "$\\frac{9.3}{3.3} = 2.8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      9.3,
+      3.3
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        9.3,
+        3.3
+       ]
+      },
+      "why": "That is the gain in kg. Divide the two weights."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-needs-2",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-needs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many grams a day do babies gain on average in the first two months (60 days)?",
+   "stimulus": "infant-needs-s1",
+   "why": {
+    "correct": "$\\frac{5300 - 3300}{60} = 33$ g a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "sub",
+         "args": [
+          5.3,
+          3.3
+         ]
+        }
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5300,
+        60
+       ]
+      },
+      "why": "You used the whole weight. The question is about the gain, 2,000 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-needs-3",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-needs",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to the speed of growth over the year?",
+   "stimulus": "infant-needs-s1",
+   "options": [
+    "It stays the same from month to month",
+    "It speeds up, since older babies eat more",
+    "It slows down",
+    "It stops at six months, when solid foods begin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "No later time of life has such fast growth, not even the teens.",
+    "options": [
+     "The gain is 2 kg in the first two months and 0.7 kg in the last three.",
+     "They eat more, and most of it runs a larger, more active body.",
+     "Right: from about 33 g a day to less than 10.",
+     "The weight still rises by almost 2 kg after that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-needs-4",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-needs",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "About a third of the energy of a newborn goes into growth, and at 12 months a few percent. Which need per kilogram falls most between the two ages?",
+   "stimulus": "infant-needs-s1",
+   "options": [
+    "Energy and protein",
+    "Oxygen for the brain",
+    "Iron",
+    "Vitamin D"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In total the older baby eats more. Per kilogram it eats less.",
+    "options": [
+     "Right: with slower growth, each kilogram asks for less.",
+     "The brain stays very active.",
+     "The need rises steeply at about six months.",
+     "It stays at 10 mcg a day in the first year."
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-needs-5",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-needs",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Whose growth calls for a closer look?",
+   "stimulus": "infant-needs-s2",
+   "options": [
+    "Ada, since she is small",
+    "Ben",
+    "Cleo, since she is heavy",
+    "Ada and Cleo, since both are far from the 50th"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The course of the line tells more than one point on it.",
+    "options": [
+     "She follows her own line. Someone has to be at the 12th percentile.",
+     "Right: he falls from the 65th to the 9th percentile in five months.",
+     "She follows her line too.",
+     "The 50th is a middle, not a goal."
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-needs-6",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-needs",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the 12th percentile mean for Ada?",
+   "stimulus": "infant-needs-s2",
+   "options": [
+    "She has 12% less weight than she should have",
+    "She gets 12% of the milk that she needs",
+    "She has a chance of 12% to fall ill",
+    "About 12 of 100 girls of her age weigh less"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In a group of healthy babies, one in ten lies below the 10th percentile by definition.",
+    "options": [
+     "It is a rank, not a percent of a goal.",
+     "A percentile says nothing about milk.",
+     "It is not a risk.",
+     "Right: and about 88 weigh more."
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-needs-7",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-needs",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ben is fed on demand by breast. His mother says he sleeps through most feeds. Which step comes first?",
+   "stimulus": "infant-needs-s2",
+   "options": [
+    "Wait for the next check in three months",
+    "Give him water between feeds to wake his appetite",
+    "Look at feeding, illness and stools with a clinician",
+    "Tell the mother that her milk is too thin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Faltering growth is a sign, not a verdict on a parent. Heart disease, celiac disease and too few feeds can all look like this.",
+    "options": [
+     "He has dropped across several lines.",
+     "Water has no energy and can lower his blood sodium.",
+     "Right: is he drinking enough, absorbing it, or losing energy to an illness?",
+     "Milk of poor quality is hardly ever the reason."
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-needs-8",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-needs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as much energy per kilogram does the baby need as the adult?",
+   "stimulus": "infant-needs-s3",
+   "why": {
+    "correct": "$\\frac{590}{7} = 84$ and $\\frac{2450}{70} = 35$ kcal per kg. $\\frac{84}{35} = 2.4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        590,
+        7
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        2450,
+        70
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2450,
+        590
+       ]
+      },
+      "why": "That compares the totals the other way round. Divide each by body weight first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-needs-9",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-needs",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do babies dry out faster than adults when they have diarrhea?",
+   "stimulus": "infant-needs-s3",
+   "options": [
+    "They have less water in each kilogram of body",
+    "They turn over more water for their size",
+    "Their kidneys save water better than those of adults",
+    "They drink too rarely to replace it, since babies feel no thirst until they are one"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "They have a large surface for their weight, and they depend on others for each sip.",
+    "options": [
+     "They have more, about 75% at birth.",
+     "Right: 0.11 L per kg a day compared with 0.04.",
+     "They do it less well.",
+     "They feel it but cannot get a cup."
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-needs-10",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-needs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare protein in the same way. How many grams per kilogram does the baby get?",
+   "stimulus": "infant-needs-s3",
+   "why": {
+    "correct": "$\\frac{10}{7} = 1.4$ g per kg. The adult gets $\\frac{60}{70} = 0.86$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10,
+      7
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        70
+       ]
+      },
+      "why": "That is the adult. Use the column of the baby."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-needs-11",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-needs",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "For how long does the iron store from birth last in a baby born on time?",
+   "options": [
+    "About one week",
+    "About four to six months",
+    "About two years",
+    "For life, since iron is recycled"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It was filled in the last three months of pregnancy. A preterm infant missed part of that time.",
+    "options": [
+     "Then all babies would be anemic in the first month.",
+     "Right: after that, iron has to come from food, formula or drops.",
+     "By then a toddler without iron in food is long short of it.",
+     "It is, but a growing body needs more and more of it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-needs-12",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-needs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The RDA for iron at 7 to 12 months is 11 mg. Human milk has about 0.35 mg in a liter. A baby drinks 600 mL. What percent of the RDA is that?",
+   "why": {
+    "correct": "$0.6 \\times 0.35 = 0.21$ mg. $\\frac{0.21}{11} \\times 100 = 1.9\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.6,
+        0.35
+       ]
+      },
+      11
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.35,
+        11
+       ]
+      },
+      "why": "That is for a whole liter. The baby drinks 0.6 L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-needs-13",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-needs",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The AI for protein in the first six months is 1.5 g per kg. Human milk has 1.0 g in 100 mL. How many mL would a baby of 5 kg need for that? Write the calculation.",
+   "why": {
+    "correct": "$1.5 \\times 5 = 7.5$ g. At 1.0 g in 100 mL that is 750 mL."
+   },
+   "setup": {
+    "answer": "1.5 * 5 / 1.0 * 100",
+    "mistakes": [
+     {
+      "expr": "1.5 * 5",
+      "why": "That is the protein in grams. Now find the milk that holds it."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       7.5,
+       100
+      ]
+     },
+     "prob": false,
+     "unit": "mL",
+     "askUnit": false,
+     "tol": 5
+    }
+   }
+  },
+  {
+   "id": "ntr-infant-needs-14",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-needs",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the table of extras for a healthy breastfed baby in the US.",
+   "why": {
+    "correct": "A pediatrician sets the amounts. Babies who drink enough formula get vitamin D and iron from it."
+   },
+   "specific": {
+    "frame": "At birth the baby gets a shot of ___. From the first days on it gets drops with ___. At four months, the AAP advises extra ___ until foods that contain it are eaten.",
+    "slots": {
+     "a": {
+      "label": "At birth",
+      "options": [
+       "vitamin K",
+       "vitamin C",
+       "calcium"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Human milk has enough of it.",
+       "2": "Milk brings it."
+      }
+     },
+     "b": {
+      "label": "From the first days",
+      "options": [
+       "vitamin D",
+       "vitamin A",
+       "fluoride"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Milk has enough if the mother has.",
+       "2": "It is not given before six months."
+      }
+     },
+     "c": {
+      "label": "From four months",
+      "options": [
+       "iron",
+       "sodium",
+       "potassium"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Babies need little of it.",
+       "2": "Milk covers it."
+      }
+     }
+    },
+    "model": "Vitamin K at birth, vitamin D in the first days, iron from about four months."
+   }
+  },
+  {
+   "id": "ntr-infant-needs-15",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-needs",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A baby of three weeks is fed when it shows hunger. Which are early signs of hunger? Select all that apply.",
+   "options": [
+    "Turning the head and opening the mouth when the cheek is touched",
+    "Hard crying with a red face",
+    "Pushing the bottle away",
+    "Sucking on hands and smacking lips"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "A newborn drinks 8 to 12 times in 24 hours. The baby sets the amount, and nobody has to finish the bottle.",
+    "options": [
+     "Right: this is a reflex for finding the nipple.",
+     "That is a late sign. A calm baby drinks better.",
+     "That is a sign of being full.",
+     "Right: early and easy to see."
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-needs-16",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-needs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A mother eats a vegan diet without B12 supplements and breastfeeds. At seven months her baby has become limp and no longer sits. Which lack fits?",
+   "options": [
+    "Vitamin C",
+    "Iron, since beans and grains are poor in it",
+    "Lactose",
+    "Vitamin B12"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Early treatment works well. Late treatment may leave lasting harm.",
+    "options": [
+     "It leads to bleeding gums and painful bones, and vegan diets have plenty.",
+     "They hold a good deal, and a lack of it does not take away a skill within weeks.",
+     "It is a sugar in the milk, and no essential nutrient.",
+     "Right: the baby had small stores and got little in the milk. Nerves are damaged first."
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-needs-17",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-needs",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a hot day a grandmother wants to give water to a baby of two months. What is the best answer?",
+   "options": [
+    "Milk feeds more often are enough",
+    "A cup of water after each feed is needed",
+    "Fruit juice is better than water",
+    "Tea with honey calms and cools"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Small amounts of water can start with solid foods at about six months.",
+    "options": [
+     "Right: human milk is about 87% water, and formula is similar.",
+     "It fills the stomach and thins blood sodium.",
+     "Juice has no place before 12 months.",
+     "Honey can cause botulism before 12 months."
+    ]
+   }
+  }
+ ]
+}
