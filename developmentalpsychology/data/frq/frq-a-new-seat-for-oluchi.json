@@ -1,0 +1,183 @@
+{
+ "id": "frq-a-new-seat-for-oluchi",
+ "type": "problem",
+ "points": 9,
+ "title": "A new seat for Oluchi: status, bullying and a trial",
+ "units": [
+  "middle-childhood-social"
+ ],
+ "topics": [
+  "peer-status-friendship",
+  "bullying",
+  "industry-self-esteem"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Oluchi and the lunch tables",
+  "invented": true,
+  "text": "Oluchi, 10, came to her school in September. When each of 25 classmates names three children they like and three they do not, she is named once as liked and not at all as disliked. Since November two girls whom everyone watches have told others to move away when she sits down. It happens nearly each day. Oluchi used to say, \"I am good at chess and I like how I am.\" Now she says, \"I am no good at anything.\" In the same town 24 schools take part in a study. By lot 12 get a program that trains classes to stand by a target, and 12 go on as usual. In spring pupils answer without names.",
+  "table": {
+   "caption": "Pupils in spring who say that they are bullied at least twice a month (invented data for practice)",
+   "cols": [
+    "Schools",
+    "Pupils",
+    "Bullied"
+   ],
+   "rows": [
+    [
+     "Program",
+     "2,400",
+     "216"
+    ],
+    [
+     "As usual",
+     "2,500",
+     "325"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which peer status did Oluchi have when the names were given? Use both numbers, and explain why this status alone is no cause for alarm.",
+   "rubric": [
+    {
+     "point": "Neglected: she is seldom named in either way (1 and 0).",
+     "accept": [
+      "neglected, few names of both kinds"
+     ]
+    },
+    {
+     "point": "Neglected children mostly do as well as average ones, or: the status says little about later problems.",
+     "accept": [
+      "most neglected children are content and do well"
+     ]
+    }
+   ],
+   "sample": "She is neglected: just one classmate names her as liked and nobody as disliked, so the class hardly mentions her. By itself this says little. Most neglected children develop as well as average ones."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Show that what has happened since November meets each of the three marks of bullying.",
+   "rubric": [
+    {
+     "point": "Meant to harm: the girls tell others to leave her alone on purpose.",
+     "accept": [
+      "intent, they do it on purpose to shut her out"
+     ]
+    },
+    {
+     "point": "Repeated: nearly each day since November.",
+     "accept": [
+      "it happens again and again"
+     ]
+    },
+    {
+     "point": "Unequal power: two girls with high standing against one new pupil.",
+     "accept": [
+      "they have more standing, she is new and alone"
+     ]
+    }
+   ],
+   "sample": "It is meant to hurt, since the girls order others to move away. It is repeated, nearly each day since November. The power is unequal: two girls with high standing against one new child without friends."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find the percent of bullied pupils in each kind of school and the difference in percentage points.",
+   "rubric": [
+    {
+     "point": "216/2,400 = 9% and 325/2,500 = 13%.",
+     "accept": [
+      "9% and 13%"
+     ]
+    },
+    {
+     "point": "A difference of 4 percentage points.",
+     "accept": [
+      "4 points"
+     ]
+    }
+   ],
+   "sample": "Program schools: 216/2,400 = 9%. Other schools: 325/2,500 = 13%. The difference is 4 percentage points.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "pct",
+        "args": [
+         325,
+         2500
+        ]
+       },
+       {
+        "fn": "pct",
+        "args": [
+         216,
+         2400
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         325,
+         216
+        ]
+       },
+       "why": "This is the difference in pupils. The groups differ in size, so use percents."
+      },
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         216,
+         2400
+        ]
+       },
+       "why": "This is the share in the program schools. Subtract it from the share in the others."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Explain how the change in what Oluchi says fits Harter's idea of self-esteem, and name one thing that adults should do first.",
+   "rubric": [
+    {
+     "point": "She has gone from liking herself as a whole to a low view of herself, because acceptance by classmates matters to her.",
+     "accept": [
+      "global self-esteem fell since being accepted counts for her"
+     ]
+    },
+    {
+     "point": "First end the exclusion and make her safe, before work on her skills or a talk between the sides.",
+     "accept": [
+      "stop the bullying first",
+      "an adult acts and watches the lunch room"
+     ]
+    }
+   ],
+   "sample": "Global self-esteem depends on areas that matter to a child and on being accepted. Oluchi is still good at chess, but her classmates now shut her out, and this pulls down her view of herself as a whole. Adults should first stop the exclusion and make lunch safe for her."
+  }
+ ]
+}
