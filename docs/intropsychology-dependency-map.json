@@ -678,7 +678,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4
    ],
    "searchPhrase": "gestalt principles explained"
   },
@@ -805,7 +806,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4
    ],
    "searchPhrase": "tolerance and substance use disorder explained"
   },
@@ -1833,6 +1835,8 @@
  "everydayWords": {
   "about": "Common words a student already knows. They may be used in their plain meaning before the topic that teaches them; the technical terms of the same concept stay strict.",
   "words": [
+   "addicted",
+   "addiction",
    "color blind",
    "color-blind",
    "conscious",
@@ -5666,6 +5670,99 @@
    "dependsOn": [
     "opioid",
     "antagonist"
+   ]
+  },
+  {
+   "id": "drug-tolerance",
+   "term": "tolerance",
+   "aliases": [
+    "drug tolerance"
+   ],
+   "taughtIn": "substance-use-disorder",
+   "dependsOn": [
+    "psychoactive-drug"
+   ]
+  },
+  {
+   "id": "withdrawal",
+   "term": "withdrawal",
+   "aliases": [
+    "withdrawal symptoms"
+   ],
+   "taughtIn": "substance-use-disorder",
+   "dependsOn": [
+    "drug-tolerance"
+   ]
+  },
+  {
+   "id": "physical-dependence",
+   "term": "physical dependence",
+   "aliases": [
+    "physically dependent"
+   ],
+   "taughtIn": "substance-use-disorder",
+   "dependsOn": [
+    "drug-tolerance",
+    "withdrawal"
+   ]
+  },
+  {
+   "id": "substance-use-disorder",
+   "term": "substance use disorder",
+   "aliases": [
+    "substance use disorders",
+    "alcohol use disorder"
+   ],
+   "taughtIn": "substance-use-disorder",
+   "dependsOn": [
+    "psychoactive-drug"
+   ]
+  },
+  {
+   "id": "addiction",
+   "term": "addiction",
+   "aliases": [
+    "addicted",
+    "addictive"
+   ],
+   "taughtIn": "substance-use-disorder",
+   "dependsOn": [
+    "substance-use-disorder"
+   ]
+  },
+  {
+   "id": "craving",
+   "term": "craving",
+   "aliases": [
+    "cravings"
+   ],
+   "taughtIn": "substance-use-disorder",
+   "dependsOn": [
+    "addiction"
+   ]
+  },
+  {
+   "id": "wanting-liking",
+   "term": "wanting and liking",
+   "aliases": [
+    "incentive sensitization"
+   ],
+   "taughtIn": "substance-use-disorder",
+   "dependsOn": [
+    "craving",
+    "dopamine"
+   ]
+  },
+  {
+   "id": "relapse",
+   "term": "relapse",
+   "aliases": [
+    "relapses",
+    "relapsed"
+   ],
+   "taughtIn": "substance-use-disorder",
+   "dependsOn": [
+    "substance-use-disorder"
    ]
   }
  ],

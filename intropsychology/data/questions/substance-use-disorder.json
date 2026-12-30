@@ -1,0 +1,629 @@
+{
+ "stimuli": {
+  "substance-use-disorder-s1": {
+   "kind": "quantitative",
+   "title": "Nico and the coffee",
+   "text": "Nico starts to drink coffee each morning. For a study he rates how alert he feels, from 0 to 100, before the cup and one hour after it.",
+   "invented": true,
+   "table": {
+    "caption": "Alertness ratings (invented data for practice)",
+    "cols": [
+     "Day",
+     "Before the coffee",
+     "One hour after"
+    ],
+    "rows": [
+     [
+      "1",
+      "60",
+      "85"
+     ],
+     [
+      "10",
+      "52",
+      "70"
+     ],
+     [
+      "30",
+      "45",
+      "60"
+     ],
+     [
+      "31 (no coffee)",
+      "42",
+      "35, with a headache"
+     ]
+    ]
+   }
+  },
+  "substance-use-disorder-s2": {
+   "kind": "quantitative",
+   "title": "Four people, four patterns",
+   "text": "Four people have used a substance for a year or more.",
+   "invented": true,
+   "table": {
+    "caption": "What each person reports (invented data for practice)",
+    "cols": [
+     "Person",
+     "Needs more than before",
+     "Feels ill without it",
+     "Has tried to stop and failed",
+     "Use has cost a job or a friendship"
+    ],
+    "rows": [
+     [
+      "Agnes takes an opioid as prescribed after surgery",
+      "Yes",
+      "Yes",
+      "No",
+      "No"
+     ],
+     [
+      "Beto drinks alcohol",
+      "Yes",
+      "Yes",
+      "Yes, five times",
+      "Yes"
+     ],
+     [
+      "Carys has wine on birthdays",
+      "No",
+      "No",
+      "No",
+      "No"
+     ],
+     [
+      "Dov uses cocaine at weekends",
+      "A little",
+      "Tired and low",
+      "Yes, twice",
+      "Yes"
+     ]
+    ]
+   }
+  },
+  "substance-use-disorder-s3": {
+   "kind": "quantitative",
+   "title": "How many people?",
+   "text": "The national survey on drug use asks people aged 12 and older about the past year.",
+   "source": "SAMHSA, 2025 National Survey on Drug Use and Health, released July 2026",
+   "table": {
+    "caption": "United States, people aged 12 and older",
+    "cols": [
+     "Past year, 2025",
+     "Millions of people"
+    ],
+    "rows": [
+     [
+      "Any substance use disorder",
+      "44.6"
+     ],
+     [
+      "Alcohol use disorder",
+      "25.7"
+     ],
+     [
+      "Drug use disorder (cannabis included)",
+      "26.0"
+     ],
+     [
+      "Needed treatment",
+      "47.2"
+     ],
+     [
+      "Received treatment",
+      "7.6"
+     ]
+    ]
+   }
+  },
+  "substance-use-disorder-s4": {
+   "kind": "text",
+   "title": "Coming home",
+   "text": "",
+   "source": "Our summary of the studies by Robins and colleagues, 1970s",
+   "passage": "<p>In the early 1970s Lee Robins and her team interviewed almost 900 American soldiers who had returned from the war in Vietnam. Heroin had been cheap and easy to get there. More than four in ten had tried heroin or opium, and about one in five had become addicted. Doctors expected a wave of addiction at home. It did not come. Of those who had been addicted in Vietnam, only about one in ten became addicted again after they came home.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-substance-use-disorder-1",
+   "unit": "consciousness",
+   "topic": "substance-use-disorder",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is tolerance to a drug?",
+   "options": [
+    "The same amount has less effect than before",
+    "Feeling sick when the drug is stopped",
+    "Being able to stop at any time without trouble",
+    "Accepting other people who use drugs"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is a change in the body and not a strength. A person who \"can hold\" a lot of alcohol is still harmed by it.",
+    "options": [
+     "Right: the brain has adjusted, so the person needs more to feel the same.",
+     "That is withdrawal.",
+     "Tolerance often goes with trouble in stopping.",
+     "That is the everyday meaning of the word, not the one used for drugs."
+    ]
+   }
+  },
+  {
+   "id": "ips-substance-use-disorder-2",
+   "unit": "consciousness",
+   "topic": "substance-use-disorder",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many points did the coffee raise Nico's alertness on day 30?",
+   "stimulus": "substance-use-disorder-s1",
+   "why": {
+    "correct": "$60 - 45 = 15$ points, against 25 on day 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      60,
+      45
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        85,
+        60
+       ]
+      },
+      "why": "That is day 1. Read the row for day 30."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-substance-use-disorder-3",
+   "unit": "consciousness",
+   "topic": "substance-use-disorder",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which two signs does the table show by the end of the month?",
+   "stimulus": "substance-use-disorder-s1",
+   "options": [
+    "Withdrawal and an overdose",
+    "Craving and a substance use disorder",
+    "Tolerance and withdrawal",
+    "Tolerance and a memory gap"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Caffeine withdrawal is mild and passes in some days.",
+    "options": [
+     "Day 31 is a day without coffee, not with too much.",
+     "A headache after a day off does not show harm or loss of control.",
+     "Right: the same cup does less, and leaving it out brings a headache and low alertness.",
+     "Nothing in the table is about memory."
+    ]
+   }
+  },
+  {
+   "id": "ips-substance-use-disorder-4",
+   "unit": "consciousness",
+   "topic": "substance-use-disorder",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On day 30, coffee lifts Nico to 60. What does this suggest about his morning cup?",
+   "stimulus": "substance-use-disorder-s1",
+   "options": [
+    "It has raised his alertness for good",
+    "It has no effect any longer",
+    "It works better than on day 1",
+    "It mostly brings him back to where he started"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With stronger drugs the same pattern can take over a life: use begins for pleasure and goes on to avoid feeling bad.",
+    "options": [
+     "His rating before the cup has fallen from 60 to 45.",
+     "It still lifts him by 15 points.",
+     "On day 1 it lifted him to 85.",
+     "Right: before he drank coffee at all, he was at 60. Now he needs the cup to get there."
+    ]
+   }
+  },
+  {
+   "id": "ips-substance-use-disorder-5",
+   "unit": "consciousness",
+   "topic": "substance-use-disorder",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about Agnes is right?",
+   "stimulus": "substance-use-disorder-s2",
+   "options": [
+    "She is physically dependent but shows no sign of addiction",
+    "She should stop at once without telling anybody about it",
+    "She has neither tolerance nor withdrawal",
+    "She has a severe substance use disorder, because she feels ill without the drug"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Mixing up dependence and addiction can keep people in pain from getting proper care.",
+    "options": [
+     "Right: her body has adjusted, but she has control, and the use follows a plan.",
+     "Stopping suddenly can be unpleasant or risky. Her doctor can lower the medicine step by step.",
+     "She reports both.",
+     "Withdrawal alone is not enough. It is expected after long medical use."
+    ]
+   }
+  },
+  {
+   "id": "ips-substance-use-disorder-6",
+   "unit": "consciousness",
+   "topic": "substance-use-disorder",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which people show signs of a substance use disorder?",
+   "stimulus": "substance-use-disorder-s2",
+   "options": [
+    "Agnes and Beto",
+    "Beto and Dov",
+    "Beto and Carys",
+    "Agnes and Dov"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Dov is a reminder that someone can have a disorder without using each day.",
+    "options": [
+     "Agnes shows body changes but no loss of control and no harm.",
+     "Right: failed attempts to stop and use in spite of real harm.",
+     "Carys has none of the signs.",
+     "Dov does, but Agnes does not."
+    ]
+   }
+  },
+  {
+   "id": "ips-substance-use-disorder-7",
+   "unit": "consciousness",
+   "topic": "substance-use-disorder",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Beto decides to stop drinking tomorrow, alone at home. Why should he talk to a doctor first?",
+   "stimulus": "substance-use-disorder-s2",
+   "options": [
+    "Alcohol withdrawal after heavy use can be life-threatening",
+    "Doctors have to give permission before a person may stop drinking",
+    "It is safer to go on drinking for as long as he can",
+    "Stopping is pointless after five failed attempts"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Withdrawal from opioids feels terrible but is less often deadly by itself. Alcohol and sedatives are the ones to fear.",
+    "options": [
+     "Right: it can bring seizures and confusion. With medical help it can be made safe.",
+     "Nobody needs permission. It is a matter of safety.",
+     "Drinking on carries its own serious harm. The safe way is to stop with help.",
+     "Many people succeed after several tries."
+    ]
+   }
+  },
+  {
+   "id": "ips-substance-use-disorder-8",
+   "unit": "consciousness",
+   "topic": "substance-use-disorder",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "How many million people had both an alcohol use disorder and a drug use disorder?",
+   "stimulus": "substance-use-disorder-s3",
+   "why": {
+    "correct": "$25.7 + 26.0 = 51.7$ million. This counts people with both twice, so subtract the total: $51.7 - 44.6 = 7.1$ million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          25.7,
+          26.0
+         ]
+        },
+        44.6
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 51.7,
+      "why": "That sum counts people with both disorders twice. Subtract the 44.6 million."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-substance-use-disorder-9",
+   "unit": "consciousness",
+   "topic": "substance-use-disorder",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the people who needed treatment received it?",
+   "stimulus": "substance-use-disorder-s3",
+   "why": {
+    "correct": "$7.6/47.2 = 0.161$, about 16%: one person in six."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      7.6,
+      47.2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        7.6,
+        44.6
+       ]
+      },
+      "why": "You divided by those with a disorder. Use those who needed treatment, 47.2 million."
+     },
+     {
+      "value": 7.6,
+      "why": "That is the number in millions. Divide it by 47.2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-substance-use-disorder-10",
+   "unit": "consciousness",
+   "topic": "substance-use-disorder",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Most of those who were not treated said that they did not need or want treatment. What should a careful reader keep in mind?",
+   "stimulus": "substance-use-disorder-s3",
+   "options": [
+    "Treatment does not work, and so people refuse it",
+    "People who say no to treatment have no problem",
+    "The survey probably counted the wrong people",
+    "The survey says who met the signs of a disorder, and people may see themselves differently"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cost, shame and not knowing where to go keep others away.",
+    "options": [
+     "The table says nothing about results. Several treatments do work.",
+     "They met the signs of a disorder in the survey.",
+     "A gap between signs and self-image is common.",
+     "Right: some have mild problems and recover without treatment, and some do not see how serious theirs are."
+    ]
+   }
+  },
+  {
+   "id": "ips-substance-use-disorder-11",
+   "unit": "consciousness",
+   "topic": "substance-use-disorder",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does this suggest about addiction?",
+   "stimulus": "substance-use-disorder-s4",
+   "options": [
+    "Heroin has no addictive power",
+    "Soldiers have genes that protect them from addiction",
+    "Once addicted, a person stays addicted for life",
+    "Surroundings matter a great deal, not just the drug"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The result shocked many experts, because heroin had been seen as a one-way street.",
+    "options": [
+     "One in five became addicted in Vietnam.",
+     "Then so many would not have become addicted in the first place.",
+     "For most of these men the opposite was true.",
+     "Right: at home the drug was hard to get, the friends were different and the war was over."
+    ]
+   }
+  },
+  {
+   "id": "ips-substance-use-disorder-12",
+   "unit": "consciousness",
+   "topic": "substance-use-disorder",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A clinic says, \"Our patients relapse far more often than Robins's soldiers, so her numbers must be wrong.\" What else could explain the gap?",
+   "stimulus": "substance-use-disorder-s4",
+   "options": [
+    "People in a clinic are those who could not stop by themselves",
+    "The soldiers were older than the patients",
+    "Interviews give no useful information about drugs",
+    "A study from the 1970s has nothing to say about people today"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Judging a problem by those in treatment makes it look worse than it is on average.",
+    "options": [
+     "Right: the clinic never sees those who quit without help. That is a biased sample of all users.",
+     "Most soldiers were young, and nothing is said about the patients' age.",
+     "Her team also used urine tests, so the men could not simply hide their use.",
+     "Age of a study is a reason for care, not for throwing it out."
+    ]
+   }
+  },
+  {
+   "id": "ips-substance-use-disorder-13",
+   "unit": "consciousness",
+   "topic": "substance-use-disorder",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Eli was treated for months in a clinic far away and did well. Back on his old street, he passes the bar where he used to buy drugs, and a strong urge comes over him. What is this called, and why now?",
+   "stimulus": "substance-use-disorder-s4",
+   "options": [
+    "Withdrawal, since his body still holds the drug",
+    "Tolerance, since he has been away for months",
+    "Craving, set off by a place linked with the drug",
+    "Physical dependence, brought on by the smell of the street"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The next chapter explains how a place can turn into a signal. Treatment prepares people for such moments.",
+    "options": [
+     "After months the drug is long gone.",
+     "Tolerance is a weaker effect of the drug. He has not used any.",
+     "Right: the bar has become a signal for the drug. The clinic had no such signals.",
+     "A place can wake an urge. It does not make a body dependent."
+    ]
+   }
+  },
+  {
+   "id": "ips-substance-use-disorder-14",
+   "unit": "consciousness",
+   "topic": "substance-use-disorder",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After years of use, Fay says, \"I do not even enjoy it anymore, but I cannot think of anything else.\" Which idea does this fit?",
+   "options": [
+    "She has chosen a habit that she could drop whenever she likes",
+    "She has lost her tolerance",
+    "Wanting has grown while liking has faded",
+    "Liking has grown while wanting has faded"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It answers a common question: why would anyone go on with something that no longer feels good?",
+    "options": [
+     "Her words describe a loss of control.",
+     "Less pleasure from the same drug is a sign of tolerance.",
+     "Right: the pull and the pleasure run on partly separate systems, and dopamine is tied more to the pull.",
+     "She says the reverse."
+    ]
+   }
+  },
+  {
+   "id": "ips-substance-use-disorder-15",
+   "unit": "consciousness",
+   "topic": "substance-use-disorder",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the time just after a break, for example after leaving a hospital or prison, so dangerous for a person who used opioids?",
+   "options": [
+    "Tolerance has faded, so an amount that once was usual can now stop the breathing",
+    "Withdrawal is strongest after several months",
+    "The brain treats an opioid as a stimulant after a break",
+    "Tolerance has grown during the break, so the drug has no effect"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why many programs hand out naloxone and start treatment before a person leaves.",
+    "options": [
+     "Right: the body has lost its adjustment, while the memory of the old amount is still there.",
+     "It is strongest in the first days and weeks.",
+     "The drug acts on the same receptor sites as before.",
+     "Tolerance grows with use and fades without it."
+    ]
+   }
+  },
+  {
+   "id": "ips-substance-use-disorder-16",
+   "unit": "consciousness",
+   "topic": "substance-use-disorder",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A newspaper changes \"addicts\" to \"people with a substance use disorder\" in its articles. What is the best reason?",
+   "options": [
+    "The new wording is shorter",
+    "The old word refers to people who use legal drugs",
+    "The label can change how readers and staff judge the person",
+    "The new wording hides that drugs are dangerous"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A person has a disorder. A person is not the disorder.",
+    "options": [
+     "It is longer.",
+     "It has been used for all kinds of drugs.",
+     "Right: studies in which people read the same case with different words found harsher judgments after the harsher label.",
+     "It names the disorder openly."
+    ]
+   }
+  },
+  {
+   "id": "ips-substance-use-disorder-17",
+   "unit": "consciousness",
+   "topic": "substance-use-disorder",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these raise the risk of a substance use disorder? Select all that apply.",
+   "options": [
+    "Being treated with respect by doctors",
+    "A close relative with the disorder",
+    "Having a weak character",
+    "Starting in the early teens"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "A risk is not a fate. Most people with an affected relative never develop the disorder.",
+    "options": [
+     "Shame keeps people away from help. Respect does the opposite.",
+     "Right: twin and adoption studies put the genetic share for alcohol at about half.",
+     "Character does not explain it. Genes, stress, age and access do.",
+     "Right: the brain is still developing, and early use goes with a higher risk later."
+    ]
+   }
+  }
+ ]
+}
