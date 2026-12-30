@@ -1,5 +1,5 @@
 {
- "about": "The app pages of sociology/. scripts/build-sociology.mjs writes each page's shell from this file; the page's behavior is its script in sociology/assets/<script>, mounted into #app. premium names the Premium feature. tools[] is empty until the course has tools: a tool with \"premium\": \"tools\" is Premium, one without is free (docs/college-courses-4.md).",
+ "about": "The app pages of sociology/. scripts/build-sociology.mjs writes each page's shell from this file; the page's behavior is its script in sociology/assets/<script>, mounted into #app. premium names the Premium feature. tools[]: a tool with \"premium\": \"tools\" is Premium, one without is free; \"cast\": true loads the rendered people, LevlCast (docs/college-courses-4.md).",
  "apps": [
   {
    "slug": "practice",
@@ -83,5 +83,19 @@
    "css": "pages/pages.css"
   }
  ],
- "tools": []
+ "tools": [
+  {
+   "slug": "job-chairs-lab",
+   "kind": "simulator",
+   "name": "Job Chairs Lab",
+   "title": "Job Chairs Lab",
+   "topic": "sociological-imagination",
+   "blurb": "Open jobs, train people, and see what changes who is left out and what changes how many.",
+   "lede": "Open jobs, train people, and see what changes who is left out and what changes how many.",
+   "desc": "See the sociological imagination at work: open or close jobs, give people certificates, and learn what changes who is left without a job and how many are.",
+   "studio": true,
+   "kit2": true,
+   "cast": true
+  }
+ ]
 }

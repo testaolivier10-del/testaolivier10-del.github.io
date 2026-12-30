@@ -1,5 +1,15 @@
 # Sociology: tools plan (planner, 2026-12-30)
 
+## Status (builder and reviewer: one line per tool)
+| Tool | State |
+|---|---|
+| `job-chairs-lab` | Built 2026-12-30, waiting for the independent review (`docs/tools-v2-job-chairs-lab-brief.md`) |
+
+**For the next builder.** `sgy-tools.js`, `sgy-tool-math.js` and the validator frame work as forked; nothing in them needed a change. Fixed: `scripts/preview-sociology.sh` (its default
+chapter was one of Genetics, and it stopped because an unpublished course has no path file). Added: `"cast": true` on a tool in `sociology/data/pages.json` loads `assets/course/people/cast.js`, so a tool can
+draw the rendered people sitting, writing, pointing. `job-chairs-lab.js` has code to copy: `frame()` and `dye()` (one person in one pose on a canvas, shirt recolored), `person()` with a walk made from the
+standing picture. Give named people in problems a look from the seed, never a fixed one.
+
 **Six picks, not eight.** Each passes both checks, the last one only just (its student evidence is thin and says so). Topic ids are from `docs/sociology-dependency-map.json`.
 Web: 25 searches. Outside tools were opened in the cloud browser; "ran" means used, "opened" means looked at only. Pages were read through WebFetch, which gives a summary: the builder
 reopens a source before quoting a number from it. Our own tools: Probability trees live; the locked ones from local previews of our own files.

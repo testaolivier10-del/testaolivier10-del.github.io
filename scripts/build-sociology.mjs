@@ -796,7 +796,7 @@ ${toolBand({ key: 'sociology', up: '../../', slug: t.slug, title: t.name, hand: 
 </main>
 ${footer(depth, `tool:${t.slug}`)}
 <link rel="stylesheet" href="${depth}assets/tools/sgy-tools.css">${existsSync(join(ROOT, 'sociology', 'assets', 'tools', `${t.slug}.css`)) ? `\n<link rel="stylesheet" href="${depth}assets/tools/${t.slug}.css">` : ''}${t.studio ? `\n<link rel="stylesheet" href="${depth}../assets/course/tool-studio.css">` : ''}${t.kit2 ? `\n<link rel="stylesheet" href="${depth}../assets/course/tool-kit2.css">\n<link rel="stylesheet" href="${depth}../assets/course/scene-fx.css">` : ''}
-${tail({ depth, section: 'tools', extra, premium: true, site: t.studio ? ['course/tool-studio.js', ...(t.kit2 ? ['course/tool-kit2.js', 'course/scene-fx.js'] : [])] : [] })}
+${tail({ depth, section: 'tools', extra, premium: true, site: t.studio ? ['course/tool-studio.js', ...(t.kit2 ? ['course/tool-kit2.js', 'course/scene-fx.js', ...(t.cast ? ['course/people/cast.js'] : [])] : [])] : [] })}
 </body>
 </html>
 `;
