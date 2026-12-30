@@ -24,7 +24,7 @@
   "ellipses-hyperbolas-s2": {
    "kind": "quantitative",
    "title": "Where is the whale?",
-   "text": "Two underwater microphones lie 10 km apart, at $(-5, 0)$ and $(5, 0)$. A whale calls. The microphone on the right hears it 4 seconds before the one on the left. In water, sound travels 1.5 km per second.",
+   "text": "Two underwater microphones lie 30 km apart, at $(-15, 0)$ and $(15, 0)$. A whale calls. The microphone on the right hears it 16 seconds before the one on the left. In water, sound travels 1.5 km per second.",
    "invented": true,
    "table": {
     "caption": "Where is the whale? (invented data for practice)",
@@ -36,12 +36,12 @@
     "rows": [
      [
       "Left",
-      "$(-5, 0)$",
-      "$t + 4$ s"
+      "$(-15, 0)$",
+      "$t + 16$ s"
      ],
      [
       "Right",
-      "$(5, 0)$",
+      "$(15, 0)$",
       "$t$ s"
      ]
     ]
@@ -189,13 +189,13 @@
    "q": "By how many kilometers is the whale farther from the left microphone than from the right one?",
    "stimulus": "ellipses-hyperbolas-s2",
    "why": {
-    "correct": "$4 \\cdot 1.5 = 6$ km. All places with this difference form a branch of a hyperbola with $2a = 6$."
+    "correct": "$16 \\cdot 1.5 = 24$ km. All places with this difference form a branch of a hyperbola with $2a = 24$."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      4,
+      16,
       1.5
      ]
     },
@@ -203,11 +203,11 @@
     "tol": 0.02,
     "mistakes": [
      {
-      "value": 2.67,
+      "value": 10.67,
       "why": "Multiply the time by the speed."
      },
      {
-      "value": 3,
+      "value": 12,
       "why": "That is $a$. The difference itself is $2a$."
      }
     ]
@@ -221,21 +221,21 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "The whale is on a hyperbola $\\frac{x^2}{9} - \\frac{y^2}{b^2} = 1$. Find $b^2$.",
+   "q": "The whale is on a hyperbola $\\frac{x^2}{144} - \\frac{y^2}{b^2} = 1$. Find $b^2$.",
    "stimulus": "ellipses-hyperbolas-s2",
    "why": {
-    "correct": "$a = 3$ and $c = 5$. For a hyperbola $c^2 = a^2 + b^2$, so $b^2 = 25 - 9 = 16$."
+    "correct": "$a = 12$ and $c = 15$. For a hyperbola $c^2 = a^2 + b^2$, so $b^2 = 225 - 144 = 81$."
    },
    "expr": {
-    "answer": "16",
+    "answer": "81",
     "lhs": "b^2 =",
     "mistakes": [
      {
-      "expr": "34",
+      "expr": "369",
       "why": "For a hyperbola $c$ is the longest of the three: $b^2 = c^2 - a^2$."
      },
      {
-      "expr": "4",
+      "expr": "9",
       "why": "That is $b$. The question asks for $b^2$."
      }
     ]
@@ -279,18 +279,18 @@
    "q": "The whale is far away. In which direction do you look for it? Give the positive slope of the line that the hyperbola approaches.",
    "stimulus": "ellipses-hyperbolas-s2",
    "why": {
-    "correct": "The asymptotes are $y = \\pm\\frac{b}{a}x = \\pm\\frac{4}{3}x$. A third microphone would tell which of the two directions is right."
+    "correct": "The asymptotes are $y = \\pm\\frac{b}{a}x = \\pm\\frac{9}{12}x = \\pm\\frac{3}{4}x$. A third microphone would tell which of the two directions is right."
    },
    "expr": {
-    "answer": "4/3",
+    "answer": "3/4",
     "mistakes": [
      {
-      "expr": "3/4",
+      "expr": "4/3",
       "why": "The slope is $\\frac{b}{a}$, with the number from below $y^2$ on top."
      },
      {
-      "expr": "16/9",
-      "why": "Take the roots: $b = 4$ and $a = 3$."
+      "expr": "9/16",
+      "why": "Take the roots: $b = 9$ and $a = 12$."
      }
     ]
    }
@@ -303,20 +303,20 @@
    "practice": "2",
    "level": "apply",
    "diff": 1,
-   "q": "How far are the foci of $9x^2 + 25y^2 = 225$ from the center?",
+   "q": "How far are the foci of $16x^2 + 25y^2 = 400$ from the center?",
    "why": {
-    "correct": "Divide by 225: $\\frac{x^2}{25} + \\frac{y^2}{9} = 1$. So $a = 5$, $b = 3$ and $c = \\sqrt{25 - 9} = 4$."
+    "correct": "Divide by 400: $\\frac{x^2}{25} + \\frac{y^2}{16} = 1$. So $a = 5$, $b = 4$ and $c = \\sqrt{25 - 16} = 3$."
    },
    "expr": {
-    "answer": "4",
+    "answer": "3",
     "lhs": "c =",
     "mistakes": [
      {
-      "expr": "sqrt(34)",
+      "expr": "sqrt(41)",
       "why": "For an ellipse $c^2 = a^2 - b^2$. The foci lie inside."
      },
      {
-      "expr": "16",
+      "expr": "9",
       "why": "That is $c^2$. Take the square root."
      }
     ]

@@ -3,7 +3,7 @@
   "parabolas-s1": {
    "kind": "quantitative",
    "title": "A solar cooker",
-   "text": "A cooker is a bowl that is lined with mirror foil. Its cross section is a parabola $y = ax^2$. The opening is 120 cm wide, and the bowl is 30 cm deep.",
+   "text": "A cooker is a bowl that is lined with mirror foil. Its cross section is a parabola $y = ax^2$. The opening is 120 cm wide, and the bowl is 36 cm deep.",
    "invented": true,
    "table": {
     "caption": "A solar cooker (invented data for practice)",
@@ -17,18 +17,34 @@
      [
       "$y$ (cm)",
       "0",
-      "7.5",
-      "30"
+      "9",
+      "36"
      ]
     ]
    }
   },
   "parabolas-s2": {
-   "kind": "visual",
-   "title": "The parabola $(y - 1)^2 = 8(x + 1)$",
-   "text": "The picture shows the parabola, its focus and its directrix.",
+   "kind": "quantitative",
+   "title": "The parabola $(y - 2)^2 = 12(x + 1)$",
+   "text": "The table shows three points of the parabola.",
    "source": "Computed for practice",
-   "figure": "parabolas-focus"
+   "table": {
+    "caption": "The parabola $(y - 2)^2 = 12(x + 1)$",
+    "cols": [
+     "$x$",
+     "−1",
+     "2",
+     "11"
+    ],
+    "rows": [
+     [
+      "$y$ (upper half)",
+      "2",
+      "8",
+      "14"
+     ]
+    ]
+   }
   }
  },
  "items": [
@@ -43,13 +59,13 @@
    "q": "Find $a$, in 1/cm. You may type a fraction.",
    "stimulus": "parabolas-s1",
    "why": {
-    "correct": "The rim is at $(60, 30)$: $30 = a \\cdot 60^2$, so $a = \\frac{1}{120}$."
+    "correct": "The rim is at $(60, 36)$: $36 = a \\cdot 60^2$, so $a = \\frac{1}{100}$."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      30,
+      36,
       3600
      ]
     },
@@ -57,11 +73,11 @@
     "tol": 5e-05,
     "mistakes": [
      {
-      "value": 0.002083,
+      "value": 0.0025,
       "why": "The opening is 120 cm wide, so the rim is at $x = 60$."
      },
      {
-      "value": 0.5,
+      "value": 0.6,
       "why": "Square the 60 before you divide."
      }
     ]
@@ -78,13 +94,13 @@
    "q": "How high above the lowest point should the pot hang, so that the light meets there? Give centimeters.",
    "stimulus": "parabolas-s1",
    "why": {
-    "correct": "$y = \\frac{x^2}{4p}$, so $4p = 120$ and $p = 30$ cm. The focus is at the height of the rim."
+    "correct": "$y = \\frac{x^2}{4p}$, so $4p = 100$ and $p = 25$ cm. The focus lies inside the bowl, below the rim."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      120,
+      100,
       4
      ]
     },
@@ -92,11 +108,11 @@
     "tol": 0.2,
     "mistakes": [
      {
-      "value": 120,
+      "value": 100,
       "why": "That is $4p$. Divide by 4."
      },
      {
-      "value": 7.5,
+      "value": 9,
       "why": "That is the height of the bowl at $x = 30$."
      }
     ]
@@ -110,13 +126,13 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "A second cooker has the same opening but is only 20 cm deep. Where is its focus?",
+   "q": "A second cooker has the same opening but is only 18 cm deep. Where is its focus?",
    "stimulus": "parabolas-s1",
    "options": [
-    "Lower, 20 cm above the lowest point, at the height of the rim",
+    "Lower, 18 cm above the lowest point, at the height of the rim",
     "At the same place, since the opening is the same",
     "It has no focus, because it is too flat",
-    "Higher, 45 cm above the lowest point"
+    "Higher, 50 cm above the lowest point"
    ],
    "correct": 3,
    "why": {
@@ -125,7 +141,7 @@
      "The focus is at the rim only for a special depth: a quarter of the width.",
      "Width and depth together fix the parabola.",
      "Each parabola has a focus.",
-     "Right: $20 = \\frac{3600}{4p}$ gives $p = 45$. A flatter bowl has a longer focal length."
+     "Right: $18 = \\frac{3600}{4p}$ gives $p = 50$. A flatter bowl has a longer focal length."
     ]
    }
   },
@@ -140,17 +156,17 @@
    "q": "How much space does the first bowl enclose, up to the rim? Give the exact value in cubic centimeters.",
    "stimulus": "parabolas-s1",
    "why": {
-    "correct": "Disks with $x^2 = 120y$: $\\pi\\int_0^{30} 120y\\,dy = 60\\pi \\cdot 900 = 54{,}000\\pi \\approx 170{,}000$ cm³, or 170 liters."
+    "correct": "Disks with $x^2 = 100y$: $\\pi\\int_0^{36} 100y\\,dy = 50\\pi \\cdot 1296 = 64{,}800\\pi \\approx 204{,}000$ cm³, or 204 liters."
    },
    "expr": {
-    "answer": "54000pi",
+    "answer": "64800pi",
     "mistakes": [
      {
-      "expr": "108000pi",
+      "expr": "129600pi",
       "why": "That is the cylinder around the bowl. The bowl takes half of it."
      },
      {
-      "expr": "36000pi",
+      "expr": "43200pi",
       "why": "That is a cone. A parabolic bowl holds more."
      }
     ]
@@ -167,18 +183,18 @@
    "q": "What is $p$, the distance from the vertex to the focus?",
    "stimulus": "parabolas-s2",
    "why": {
-    "correct": "Compare with $(y - k)^2 = 4p(x - h)$: $4p = 8$, so $p = 2$."
+    "correct": "Compare with $(y - k)^2 = 4p(x - h)$: $4p = 12$, so $p = 3$."
    },
    "expr": {
-    "answer": "2",
+    "answer": "3",
     "lhs": "p =",
     "mistakes": [
      {
-      "expr": "8",
+      "expr": "12",
       "why": "That is $4p$. Divide it by 4."
      },
      {
-      "expr": "4",
+      "expr": "6",
       "why": "That is the distance from the focus to the directrix, $2p$."
      }
     ]
@@ -195,26 +211,26 @@
    "q": "A point of the parabola has $x = 17$. How far is it from the focus?",
    "stimulus": "parabolas-s2",
    "why": {
-    "correct": "It is as far from the focus as from the directrix $x = -3$. That is $17 + 3 = 20$. You do not need $y$."
+    "correct": "The vertex is $(-1, 2)$ and $p = 3$, so the directrix is $x = -4$. The point is as far from the focus as from the directrix: $17 + 4 = 21$. You do not need $y$."
    },
    "numeric": {
     "from": {
      "fn": "add",
      "args": [
       17,
-      3
+      4
      ]
     },
     "prob": false,
     "tol": 0.05,
     "mistakes": [
      {
-      "value": 16,
+      "value": 15,
       "why": "That is only the horizontal part of the way to the focus."
      },
      {
       "value": 18,
-      "why": "Measure to the directrix at $x = -3$, not to the vertex."
+      "why": "Measure to the directrix at $x = -4$, not to the vertex."
      }
     ]
    }
@@ -227,21 +243,21 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Find the slope of the tangent at $(7, 9)$.",
+   "q": "Find the slope of the tangent at $(11, 14)$.",
    "stimulus": "parabolas-s2",
    "why": {
-    "correct": "Differentiate: $2(y - 1)y' = 8$, so $y' = \\frac{4}{y - 1} = \\frac{4}{8} = \\frac{1}{2}$."
+    "correct": "Differentiate: $2(y - 2)y' = 12$, so $y' = \\frac{6}{y - 2} = \\frac{6}{12} = \\frac{1}{2}$."
    },
    "expr": {
     "answer": "1/2",
     "mistakes": [
      {
       "expr": "4/3",
-      "why": "That is the slope of the line to the focus."
+      "why": "That is the slope of the line to the focus $(2, 2)$."
      },
      {
       "expr": "2",
-      "why": "Solve $2 \\cdot 8 \\cdot y' = 8$."
+      "why": "Solve $2 \\cdot 12 \\cdot y' = 12$."
      }
     ]
    }
@@ -254,12 +270,12 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "A lamp at the focus sends a ray to $(7, 9)$. In which direction does the parabola reflect it?",
+   "q": "A lamp at the focus sends a ray to $(11, 14)$. In which direction does the parabola reflect it?",
    "stimulus": "parabolas-s2",
    "options": [
     "Back to the focus",
     "Straight to the right, parallel to the axis",
-    "Along the tangent, with the slope $\\frac{1}{2}$",
+    "Along the tangent at this point",
     "To the left, to the directrix"
    ],
    "correct": 1,

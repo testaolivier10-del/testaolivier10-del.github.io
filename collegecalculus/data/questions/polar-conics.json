@@ -459,27 +459,27 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "When a body is 2 AU from the sun, its direction seen from the sun turns by 0.9 degrees a day. By how many degrees a day does it turn when it is 6 AU away?",
+   "q": "When a body is 2 AU from the sun, its direction seen from the sun turns by 1.6 degrees a day. By how many degrees a day does it turn when it is 8 AU away?",
    "why": {
-    "correct": "$r^2\\,\\frac{d\\theta}{dt}$ stays the same. The distance is 3 times as large, so the turning is $3^2 = 9$ times as slow: 0.1 degrees a day."
+    "correct": "$r^2\\,\\frac{d\\theta}{dt}$ stays the same. The distance is 4 times as large, so the turning is $4^2 = 16$ times as slow: 0.1 degrees a day."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      0.9,
-      9
+      1.6,
+      16
      ]
     },
     "prob": false,
     "tol": 0.003,
     "mistakes": [
      {
-      "value": 0.3,
+      "value": 0.4,
       "why": "The area contains $r^2$, not $r$."
      },
      {
-      "value": 8.1,
+      "value": 25.6,
       "why": "Farther out the body turns more slowly, not faster."
      }
     ]
