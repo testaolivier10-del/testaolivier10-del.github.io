@@ -122,3 +122,5 @@ Doubts for a person, one line each.
 - Calculus 19 (written problem "A loop of icing"): the curve is a scaled member of a well known family whose loop length is a common exercise. Keep it, or choose another loop.
 - Calculus 20 and 21: the facts from general knowledge (orbits of Mars and Earth, Halley's dates, early roller coaster loops) are listed in the two self reports. Please check them once.
 - Developmental Psychology 14.6: "In most states laws protect people who call for help" in an overdose was not confirmed on a page (it stands in the notes and in question 14). Check once before launch.
+- Introductory Psychology 13.2: open Festinger and Carlsmith 1959 (−0.45, +1.35, −0.05 from memory) and put the real ratings in place of the invented ones, in the table, figure and question 1.
+- Introductory Psychology 13.7 and 13.8: hiring by name, the IAT and violent games are told with their limits and critics. Please read the wording once. What else comes from memory is listed in `college-courses-4-reviews/intropsychology-social-psychology-accuracy.md`.
