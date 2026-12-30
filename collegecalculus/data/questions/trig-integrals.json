@@ -1,0 +1,705 @@
+{
+ "stimuli": {
+  "trig-integrals-s1": {
+   "kind": "visual",
+   "title": "Stretching a map",
+   "text": "On a Mercator map the line for latitude $\\theta$ lies at the height $y = R\\int_0^{\\theta} \\sec t\\,dt$ above the equator. $\\theta$ is in radians, and $2\\pi R$ is the width of the whole map. On a certain poster $R = 10$ cm. (Earth is treated as a sphere.)",
+   "invented": true,
+   "figure": "trig-integrals-map"
+  },
+  "trig-integrals-s2": {
+   "kind": "visual",
+   "title": "Light through a filter",
+   "text": "Light from a laptop screen passes a polarizing filter. When the filter is turned by the angle $\\theta$, the brightness behind it is $B(\\theta) = 240\\cos^2\\theta$ lux.",
+   "invented": true,
+   "figure": "trig-integrals-filter"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-trig-integrals-1",
+   "unit": "integration-techniques",
+   "topic": "trig-integrals",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far above the equator is the line for 45°, in centimeters? Round to one decimal.",
+   "stimulus": "trig-integrals-s1",
+   "why": {
+    "correct": "$10\\Big[\\ln|\\sec t + \\tan t|\\Big]_0^{\\pi/4} = 10\\ln(\\sqrt{2} + 1) \\approx 8.8$ cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      {
+       "fn": "integral",
+       "args": [
+        "sec(x)",
+        0,
+        0.7853981633974483
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 4.142,
+      "why": "That is $10(\\sec\\frac{\\pi}{4} - \\sec 0)$. Use the integral of the secant, not its derivative."
+     },
+     {
+      "value": 7.854,
+      "why": "That is $10 \\cdot \\frac{\\pi}{4}$, the height without any stretching."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-integrals-2",
+   "unit": "integration-techniques",
+   "topic": "trig-integrals",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "And the line for 60°? Round to one decimal.",
+   "stimulus": "trig-integrals-s1",
+   "why": {
+    "correct": "$\\sec\\frac{\\pi}{3} = 2$ and $\\tan\\frac{\\pi}{3} = \\sqrt{3}$, so the height is $10\\ln(2 + \\sqrt{3}) \\approx 13.2$ cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      {
+       "fn": "integral",
+       "args": [
+        "sec(x)",
+        0,
+        1.0471975511965976
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 6.931,
+      "why": "$\\ln|\\sec t|$ belongs to the tangent. For the secant take $\\ln|\\sec t + \\tan t|$."
+     },
+     {
+      "value": 10.472,
+      "why": "That is $10 \\cdot \\frac{\\pi}{3}$, without the factor $\\sec t$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-integrals-3",
+   "unit": "integration-techniques",
+   "topic": "trig-integrals",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the integrand say about the map near latitude 60°?",
+   "stimulus": "trig-integrals-s1",
+   "options": [
+    "A short step north is drawn just as long as at the equator, since the degrees are equal",
+    "A short step north is drawn twice as long as at the equator",
+    "A short step north is drawn half as long as at the equator",
+    "The line for 60° is twice as high as the line for 30°"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The fundamental theorem gives the rate of change of the height.",
+    "options": [
+     "That would need the factor 1. Here it is $\\sec\\theta$.",
+     "Right: $\\frac{dy}{d\\theta} = R\\sec\\theta$, and $\\sec\\frac{\\pi}{3} = 2$.",
+     "That is the cosine. The secant is its reciprocal.",
+     "The heights are values of the integral: about 13.2 cm and 5.5 cm."
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-integrals-4",
+   "unit": "integration-techniques",
+   "topic": "trig-integrals",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do such maps stop before they reach the pole?",
+   "stimulus": "trig-integrals-s1",
+   "options": [
+    "Because the integral of the secant is 0 there",
+    "Because the cosine is negative beyond 80°",
+    "Because the formula for the height breaks down at a latitude of 45 degrees or so",
+    "Because $\\ln|\\sec\\theta + \\tan\\theta|$ grows without bound"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look at the secant as the angle gets close to $\\frac{\\pi}{2}$.",
+    "options": [
+     "The heights grow toward the pole.",
+     "It is positive up to 90°.",
+     "It holds for each latitude below 90°.",
+     "Right: near $\\frac{\\pi}{2}$ both terms go to infinity, so the poster would never end."
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-integrals-5",
+   "unit": "integration-techniques",
+   "topic": "trig-integrals",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\cos^2\\theta\\,d\\theta$. Write $x$ for $\\theta$ and include $+ C$.",
+   "stimulus": "trig-integrals-s2",
+   "why": {
+    "correct": "$\\cos^2 x = \\frac{1}{2}(1 + \\cos 2x)$. Integrate both terms: $\\frac{x}{2} + \\frac{1}{4}\\sin 2x + C$."
+   },
+   "expr": {
+    "answer": "x/2+sin(2x)/4",
+    "lhs": "=",
+    "mode": "constant",
+    "mistakes": [
+     {
+      "expr": "cos(x)^3/3",
+      "why": "The reverse power rule needs the inner derivative $-\\sin x$ as a factor, and it is not there."
+     },
+     {
+      "expr": "x/2+sin(2x)/2",
+      "why": "$\\int \\cos 2x\\,dx = \\frac{1}{2}\\sin 2x$, and there is another $\\frac{1}{2}$ in front."
+     },
+     {
+      "expr": "x/2-sin(2x)/4",
+      "why": "That is the integral of the squared sine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-integrals-6",
+   "unit": "integration-techniques",
+   "topic": "trig-integrals",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the average brightness in lux while $\\theta$ goes from 0 to $\\frac{\\pi}{2}$.",
+   "stimulus": "trig-integrals-s2",
+   "why": {
+    "correct": "$\\frac{2}{\\pi} \\cdot 240\\Big[\\frac{\\theta}{2} + \\frac{1}{4}\\sin 2\\theta\\Big]_0^{\\pi/2} = \\frac{2}{\\pi} \\cdot 240 \\cdot \\frac{\\pi}{4} = 120$ lux."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      240,
+      {
+       "fn": "avgValue",
+       "args": [
+        "cos(x)^2",
+        0,
+        1.5707963267948966
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 188.5,
+      "why": "That is the integral. Divide it by the length $\\frac{\\pi}{2}$ of the interval."
+     },
+     {
+      "value": 240,
+      "why": "That is the largest brightness, not the average."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-integrals-7",
+   "unit": "integration-techniques",
+   "topic": "trig-integrals",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the average brightness in lux while $\\theta$ goes from 0 to $\\frac{\\pi}{6}$. Round to the nearest whole number.",
+   "stimulus": "trig-integrals-s2",
+   "why": {
+    "correct": "$\\frac{6}{\\pi} \\cdot 240\\left(\\frac{\\pi}{12} + \\frac{1}{4}\\sin\\frac{\\pi}{3}\\right) = 120 + \\frac{180\\sqrt{3}}{\\pi} \\approx 219$ lux."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      240,
+      {
+       "fn": "avgValue",
+       "args": [
+        "cos(x)^2",
+        0,
+        0.5235987755982988
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 210,
+      "why": "That is the mean of the values at the two ends. The curve does not run along a line."
+     },
+     {
+      "value": 115,
+      "why": "That is the integral. Divide it by $\\frac{\\pi}{6}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-integrals-8",
+   "unit": "integration-techniques",
+   "topic": "trig-integrals",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With three filters in a row, the brightness is $240\\sin^2\\theta\\cos^2\\theta$ lux. Find its average for $\\theta$ from 0 to $\\frac{\\pi}{2}$.",
+   "stimulus": "trig-integrals-s2",
+   "why": {
+    "correct": "$\\sin\\theta\\cos\\theta = \\frac{1}{2}\\sin 2\\theta$, so the square is $\\frac{1}{4}\\sin^2 2\\theta = \\frac{1}{8}(1 - \\cos 4\\theta)$. The cosine averages to 0, and $\\frac{240}{8} = 30$ lux."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      240,
+      {
+       "fn": "avgValue",
+       "args": [
+        "sin(x)^2*cos(x)^2",
+        0,
+        1.5707963267948966
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "The averages of the two factors may not be multiplied. Reduce the product first."
+     },
+     {
+      "value": 120,
+      "why": "That is the average of $240\\cos^2\\theta$ alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-integrals-9",
+   "unit": "integration-techniques",
+   "topic": "trig-integrals",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In $\\int \\sin^m x\\cos^n x\\,dx$, when can you split off one factor and substitute?",
+   "options": [
+    "When both powers are even",
+    "When $m$ and $n$ are equal, as in the example with two squares",
+    "When at least one power is odd",
+    "When $m$ is larger than $n$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "After you take one factor away, the rest has to be a square.",
+    "options": [
+     "Then you need the power-reducing identities.",
+     "That does not help by itself, for example with $\\sin^2 x\\cos^2 x$.",
+     "Right: take one factor of the odd power for $du$. An even power is left, and $\\sin^2 x + \\cos^2 x = 1$ rewrites it.",
+     "The size does not matter."
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-integrals-10",
+   "unit": "integration-techniques",
+   "topic": "trig-integrals",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\sin^3 x\\cos^2 x\\,dx$. Include $+ C$.",
+   "why": {
+    "correct": "Split off $\\sin x$ and write $\\sin^2 x = 1 - \\cos^2 x$. With $u = \\cos x$, $du = -\\sin x\\,dx$: $-\\int (1 - u^2)u^2\\,du = -\\frac{u^3}{3} + \\frac{u^5}{5} + C$."
+   },
+   "expr": {
+    "answer": "cos(x)^5/5-cos(x)^3/3",
+    "lhs": "=",
+    "mode": "constant",
+    "mistakes": [
+     {
+      "expr": "cos(x)^3/3-cos(x)^5/5",
+      "why": "$du = -\\sin x\\,dx$. The minus sign turns both terms around."
+     },
+     {
+      "expr": "sin(x)^4*cos(x)^3/12",
+      "why": "Each factor was integrated on its own. Substitute instead."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-integrals-11",
+   "unit": "integration-techniques",
+   "topic": "trig-integrals",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\cos^5 x\\,dx$. Include $+ C$.",
+   "why": {
+    "correct": "Split off $\\cos x$. The rest is $\\cos^4 x = (1 - \\sin^2 x)^2$. With $u = \\sin x$: $\\int (1 - 2u^2 + u^4)\\,du = u - \\frac{2u^3}{3} + \\frac{u^5}{5} + C$."
+   },
+   "expr": {
+    "answer": "sin(x)-2sin(x)^3/3+sin(x)^5/5",
+    "lhs": "\\int \\cos^5 x\\,dx =",
+    "mode": "constant",
+    "mistakes": [
+     {
+      "expr": "sin(x)-sin(x)^5/5",
+      "why": "$(1 - u^2)^2 = 1 - 2u^2 + u^4$. The middle term is missing."
+     },
+     {
+      "expr": "cos(x)^6/6",
+      "why": "For the reverse power rule a factor $-\\sin x$ would be needed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-integrals-12",
+   "unit": "integration-techniques",
+   "topic": "trig-integrals",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\int \\sin^2 3x\\,dx$. Include $+ C$.",
+   "why": {
+    "correct": "$\\sin^2 3x = \\frac{1}{2}(1 - \\cos 6x)$. So the integral is $\\frac{x}{2} - \\frac{1}{12}\\sin 6x + C$."
+   },
+   "expr": {
+    "answer": "x/2-sin(6x)/12",
+    "lhs": "=",
+    "mode": "constant",
+    "mistakes": [
+     {
+      "expr": "x/2-sin(6x)/2",
+      "why": "$\\int \\cos 6x\\,dx = \\frac{1}{6}\\sin 6x$. Divide by 6 as well."
+     },
+     {
+      "expr": "x/2-sin(2x)/4",
+      "why": "The double angle of $3x$ is $6x$."
+     },
+     {
+      "expr": "x/2+sin(6x)/12",
+      "why": "The plus sign belongs to the squared cosine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-integrals-13",
+   "unit": "integration-techniques",
+   "topic": "trig-integrals",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\tan^2 x\\sec^4 x\\,dx$. Include $+ C$.",
+   "why": {
+    "correct": "Split off $\\sec^2 x$ for $du$ with $u = \\tan x$. The other $\\sec^2 x$ is $1 + u^2$. So $\\int u^2(1 + u^2)\\,du = \\frac{u^3}{3} + \\frac{u^5}{5} + C$."
+   },
+   "expr": {
+    "answer": "tan(x)^3/3+tan(x)^5/5",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     -1.2,
+     1.2
+    ],
+    "mistakes": [
+     {
+      "expr": "tan(x)^3/3",
+      "why": "One $\\sec^2 x$ goes into $du$. The other one becomes $1 + \\tan^2 x$."
+     },
+     {
+      "expr": "tan(x)^3*sec(x)^5/15",
+      "why": "Each factor was integrated on its own."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-integrals-14",
+   "unit": "integration-techniques",
+   "topic": "trig-integrals",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find $\\int \\tan^3 x\\sec x\\,dx$. Include $+ C$.",
+   "why": {
+    "correct": "Split off $\\sec x\\tan x$ for $du$ with $u = \\sec x$. What is left is $\\tan^2 x = u^2 - 1$. So $\\int (u^2 - 1)\\,du = \\frac{\\sec^3 x}{3} - \\sec x + C$."
+   },
+   "expr": {
+    "answer": "1/(3cos(x)^3)-1/cos(x)",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     -1.2,
+     1.2
+    ],
+    "mistakes": [
+     {
+      "expr": "tan(x)^4/4",
+      "why": "For $u = \\tan x$ you need $\\sec^2 x$ as a factor. Here there is only $\\sec x$."
+     },
+     {
+      "expr": "1/(3cos(x)^3)+1/cos(x)",
+      "why": "$\\tan^2 x = \\sec^2 x - 1$, with a minus sign."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-integrals-15",
+   "unit": "integration-techniques",
+   "topic": "trig-integrals",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\tan^4 x\\,dx$. Include $+ C$.",
+   "why": {
+    "correct": "$\\tan^4 x = \\tan^2 x(\\sec^2 x - 1) = \\tan^2 x\\sec^2 x - \\sec^2 x + 1$. The three integrals are $\\frac{\\tan^3 x}{3}$, $\\tan x$ and $x$."
+   },
+   "expr": {
+    "answer": "tan(x)^3/3-tan(x)+x",
+    "lhs": "\\int \\tan^4 x\\,dx =",
+    "mode": "constant",
+    "domain": [
+     -1.2,
+     1.2
+    ],
+    "mistakes": [
+     {
+      "expr": "tan(x)^5/5",
+      "why": "That would need a factor $\\sec^2 x$."
+     },
+     {
+      "expr": "tan(x)^3/3-tan(x)",
+      "why": "$\\tan^2 x = \\sec^2 x - 1$ is needed twice. The last 1 gives $x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-integrals-16",
+   "unit": "integration-techniques",
+   "topic": "trig-integrals",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\sin 5x\\cos 3x\\,dx$. Include $+ C$.",
+   "why": {
+    "correct": "$\\sin 5x\\cos 3x = \\frac{1}{2}(\\sin 8x + \\sin 2x)$. So the integral is $-\\frac{1}{16}\\cos 8x - \\frac{1}{4}\\cos 2x + C$."
+   },
+   "expr": {
+    "answer": "-cos(8x)/16-cos(2x)/4",
+    "lhs": "=",
+    "mode": "constant",
+    "mistakes": [
+     {
+      "expr": "-cos(8x)/8-cos(2x)/2",
+      "why": "The factor $\\frac{1}{2}$ from the identity is missing."
+     },
+     {
+      "expr": "-cos(5x)*sin(3x)/15",
+      "why": "Each factor was integrated on its own. Turn the product into a sum first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-integrals-17",
+   "unit": "integration-techniques",
+   "topic": "trig-integrals",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $\\int \\sec^3 x\\,dx$ for $-\\frac{\\pi}{2} \\lt x \\lt \\frac{\\pi}{2}$. Include $+ C$.",
+   "why": {
+    "correct": "Parts with $u = \\sec x$, $dv = \\sec^2 x\\,dx$ gives $I = \\sec x\\tan x - \\int \\sec x\\tan^2 x\\,dx = \\sec x\\tan x - I + \\int \\sec x\\,dx$. So $2I = \\sec x\\tan x + \\ln|\\sec x + \\tan x|$. Divide by 2."
+   },
+   "expr": {
+    "answer": "(sec(x)tan(x)+ln(sec(x)+tan(x)))/2",
+    "lhs": "\\int \\sec^3 x\\,dx =",
+    "mode": "constant",
+    "domain": [
+     -1.2,
+     1.2
+    ],
+    "mistakes": [
+     {
+      "expr": "sec(x)tan(x)+ln(sec(x)+tan(x))",
+      "why": "The integral returns with a minus sign, so you have $2I$ on the left. Divide by 2."
+     },
+     {
+      "expr": "(sec(x)tan(x)-ln(sec(x)+tan(x)))/2",
+      "why": "$-\\int \\sec x(\\sec^2 x - 1)\\,dx$ contains $+\\int \\sec x\\,dx$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-integrals-18",
+   "unit": "integration-techniques",
+   "topic": "trig-integrals",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For $\\int \\sin x\\cos x\\,dx$ three students get $\\frac{1}{2}\\sin^2 x$, $-\\frac{1}{2}\\cos^2 x$ and $-\\frac{1}{4}\\cos 2x$, each with $+ C$. Who is right?",
+   "options": [
+    "All three",
+    "The first one, and the other two are wrong",
+    "The first two, because a double angle has no place in the answer",
+    "Nobody"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Differentiate each answer, or subtract two of them.",
+    "options": [
+     "Right: the three functions differ only by constants, since $\\sin^2 x + \\cos^2 x = 1$.",
+     "Differentiate the others. They give $\\sin x\\cos x$ too.",
+     "$\\cos 2x$ is just $1 - 2\\sin^2 x$ in another form.",
+     "The derivative of $\\frac{1}{2}\\sin^2 x$ is $\\sin x\\cos x$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-integrals-19",
+   "unit": "integration-techniques",
+   "topic": "trig-integrals",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which integrals does $u = \\cos x$ lead at once to a polynomial in $u$? Select all that apply.",
+   "options": [
+    "$\\int \\sin^5 x\\,dx$",
+    "$\\int \\cos^3 x\\,dx$",
+    "$\\int \\sin^2 x\\cos^2 x\\,dx$",
+    "$\\int \\sin^3 x\\cos^4 x\\,dx$"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "For $u = \\cos x$ you need one $\\sin x$ for $du$ and an even power of the sine in the rest.",
+    "options": [
+     "Right: split off $\\sin x$. The rest is $(1 - u^2)^2$.",
+     "Here $u = \\sin x$ works, since the cosine has the odd power.",
+     "Both powers are even. Reduce them first.",
+     "Right: split off $\\sin x$. The rest is $(1 - u^2)u^4$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-integrals-20",
+   "unit": "integration-techniques",
+   "topic": "trig-integrals",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fill in the steps for the integral of sin³ x.",
+   "why": {
+    "correct": "The minus sign from du has turned 1 − u² into u² − 1."
+   },
+   "specific": {
+    "frame": "Split off one ___ for du. The rest is sin² x = ___. With u = cos x, du = ___, so the integral is the integral of (u² − 1) du. The result is ___ + C.",
+    "slots": {
+     "a": {
+      "label": "Factor",
+      "options": [
+       "sin x",
+       "cos x"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No cosine is there. The odd power belongs to the sine."
+      }
+     },
+     "b": {
+      "label": "Rest",
+      "options": [
+       "1 − cos² x",
+       "(1 − cos 2x)/2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is true, but it brings in the double angle, and then u = cos x does not fit."
+      }
+     },
+     "c": {
+      "label": "du",
+      "options": [
+       "−sin x dx",
+       "sin x dx"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The derivative of the cosine has a minus sign."
+      }
+     },
+     "d": {
+      "label": "Result",
+      "options": [
+       "cos³ x/3 − cos x",
+       "cos x − cos³ x/3"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Differentiate it at a point such as π/2: the sign is wrong."
+      }
+     }
+    },
+    "model": "Split off one sin x for du. The rest is sin² x = 1 − cos² x. With u = cos x, du = −sin x dx, so the integral is the integral of (u² − 1) du. The result is cos³ x/3 − cos x + C."
+   }
+  }
+ ]
+}

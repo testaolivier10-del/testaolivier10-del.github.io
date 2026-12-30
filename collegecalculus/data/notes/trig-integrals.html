@@ -1,0 +1,62 @@
+<p>Edward Wright's table of 1599 told map makers how far from the equator to draw each line of latitude. He had added up secants by hand, in small steps. In the 1640s Henry Bond compared the table with a table of logarithms and noticed that the two matched. Nobody could say why until James Gregory proved it in 1668. Today the proof fits on one line, and you will see it below. First we need some order among the powers of sine and cosine.</p>
+<figure id="fig-map" data-fig="trig-integrals-map"><figcaption>A Mercator map. A degree of latitude is drawn longer and longer toward the pole, by the factor sec θ.</figcaption></figure>
+
+<h2>An odd power: split off one factor</h2>
+<p>In $\int \sin^m x\cos^n x\,dx$ look at the two powers. If one of them is odd, <b>split off one factor</b> of it and keep that factor for $du$. An even power is left, and $\sin^2 x + \cos^2 x = 1$ turns it into the other function.</p>
+<div class="worked">
+<p><b>Worked problem: an odd cosine.</b> Find $\int \sin^4 x\cos^3 x\,dx$.</p>
+<p><b>1. Split:</b> $\cos^3 x = \cos^2 x \cdot \cos x = (1 - \sin^2 x)\cos x$.</p>
+<p><b>2. Substitute:</b> $u = \sin x$, $du = \cos x\,dx$. This gives $\int u^4(1 - u^2)\,du$.</p>
+<p><b>3. Integrate:</b> $\frac{u^5}{5} - \frac{u^7}{7} + C$.</p>
+<p><b>4. Back:</b> $\frac{\sin^5 x}{5} - \frac{\sin^7 x}{7} + C$.</p>
+</div>
+<p>The other function may have any power at all, even a root. If both powers are odd, choose the smaller one for splitting. There is less to multiply out.</p>
+
+<h2>Only even powers: reduce them</h2>
+<p>With $\int \cos^2 x\,dx$ the trick fails. Take one cosine away, and the other one is not a square. Here a <b>double-angle identity</b> helps: $\cos 2x = 2\cos^2 x - 1 = 1 - 2\sin^2 x$. Solve it for the squares, and you have the <b>power-reducing identities</b>, which some books call half-angle identities:</p>
+<p>$$\sin^2 x = \frac{1 - \cos 2x}{2} \qquad \cos^2 x = \frac{1 + \cos 2x}{2}$$</p>
+<figure id="fig-filter" data-fig="trig-integrals-filter"><figcaption>A squared cosine swings evenly about its middle height. That is what the identity says: a constant one half plus half a cosine.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a fourth power.</b> Find $\int_0^{\pi} \sin^4 x\,dx$.</p>
+<p><b>1. Reduce once:</b> $\sin^4 x = \frac{1}{4}(1 - \cos 2x)^2 = \frac{1}{4}(1 - 2\cos 2x + \cos^2 2x)$.</p>
+<p><b>2. Reduce again:</b> $\cos^2 2x = \frac{1}{2}(1 + \cos 4x)$.</p>
+<p><b>3. Collect:</b> $\sin^4 x = \frac{3}{8} - \frac{1}{2}\cos 2x + \frac{1}{8}\cos 4x$.</p>
+<p><b>4. Integrate:</b> $\Big[\frac{3x}{8} - \frac{1}{4}\sin 2x + \frac{1}{32}\sin 4x\Big]_0^{\pi} = \frac{3\pi}{8} \approx 1.18$.</p>
+</div>
+<p>For high even powers the reduction formula from the previous topic is often faster. Both ways lead to the same value. The identity $\sin 2x = 2\sin x\cos x$ belongs to the same family, and it is handy when both functions appear with equal powers.</p>
+
+<h2>Tangent and secant</h2>
+<p>The same idea works with $\tan^2 x + 1 = \sec^2 x$. Now there are two possible packages for $du$.</p>
+<table class="compare">
+<thead><tr><th>What you see</th><th>Split off</th><th>Substitute</th></tr></thead>
+<tbody>
+<tr><th>even power of $\sec x$</th><td>$\sec^2 x$</td><td>$u = \tan x$</td></tr>
+<tr><th>odd power of $\tan x$, with at least one $\sec x$</th><td>$\sec x\tan x$</td><td>$u = \sec x$</td></tr>
+<tr><th>only $\tan x$</th><td>nothing: replace one $\tan^2 x$ by $\sec^2 x - 1$</td><td>$u = \tan x$ in the first part</td></tr>
+<tr><th>odd power of $\sec x$, even power of $\tan x$</th><td>nothing works at once</td><td>parts, then solve for the integral</td></tr>
+</tbody>
+</table>
+<p>For the <b>integral of the secant function</b> there is a famous trick. Multiply by a fraction that equals 1:</p>
+<p>$$\int \sec x\,dx = \int \frac{\sec x(\sec x + \tan x)}{\sec x + \tan x}\,dx = \ln|\sec x + \tan x| + C$$</p>
+<p>The top is $\sec^2 x + \sec x\tan x$, and that is exactly the derivative of the bottom. It feels like pulling a rabbit out of a hat, and it is fine to simply remember the result. In the same way $\int \csc x\,dx = -\ln|\csc x + \cot x| + C$. The third power, $\int \sec^3 x\,dx$, needs parts and turns up often. You will work it out in the questions.</p>
+
+<h2>Two different angles</h2>
+<p>For $\int \sin ax\cos bx\,dx$ with different numbers $a$ and $b$, a <b>product-to-sum identity</b> does the work:</p>
+<ul>
+<li>$\sin A\cos B = \frac{1}{2}(\sin(A + B) + \sin(A - B))$</li>
+<li>$\cos A\cos B = \frac{1}{2}(\cos(A - B) + \cos(A + B))$</li>
+<li>$\sin A\sin B = \frac{1}{2}(\cos(A - B) - \cos(A + B))$</li>
+</ul>
+<p>So $\int \cos 7x\cos 2x\,dx = \frac{1}{2}\int (\cos 5x + \cos 9x)\,dx = \frac{1}{10}\sin 5x + \frac{1}{18}\sin 9x + C$. A product has become a sum, and a sum is easy.</p>
+
+<h2>Do not fear a different answer</h2>
+<p>Trig integrals are famous for answers that look unlike the one in the book. Because of the identities, one function can wear many costumes. If your answer and another one differ by a constant, both are right. When in doubt, differentiate, or put in two values of $x$ and see whether the difference stays the same.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the power rule without the inner derivative.</b> $\int \cos^2 x\,dx$ is not $\frac{\cos^3 x}{3}$.</li>
+<li><b>Losing the minus sign</b> in $du = -\sin x\,dx$.</li>
+<li><b>Mixing up the two square identities.</b> At $x = 0$ the sine is 0, so $\sin^2 x$ needs the minus sign.</li>
+<li><b>Forgetting to double the angle.</b> For $\sin^2 5x$ the new angle is $10x$.</li>
+<li><b>Leaving out the middle term</b> when you square $1 - u^2$.</li>
+</ul>

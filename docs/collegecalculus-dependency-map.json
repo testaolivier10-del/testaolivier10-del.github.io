@@ -1332,7 +1332,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "hydrostatic force explained"
   },
@@ -5218,6 +5222,42 @@
    "dependsOn": [
     "lifting-distance",
     "weight-density"
+   ]
+  },
+  {
+   "id": "hydrostatic-pressure",
+   "term": "hydrostatic pressure",
+   "aliases": [
+    "pressure of a liquid",
+    "pressure in a liquid"
+   ],
+   "taughtIn": "hydrostatic-force",
+   "dependsOn": [
+    "weight-density"
+   ]
+  },
+  {
+   "id": "hydrostatic-force",
+   "term": "hydrostatic force",
+   "aliases": [
+    "hydrostatic forces"
+   ],
+   "taughtIn": "hydrostatic-force",
+   "dependsOn": [
+    "hydrostatic-pressure",
+    "horizontal-strip"
+   ]
+  },
+  {
+   "id": "strip-at-one-depth",
+   "term": "strip at one depth",
+   "aliases": [
+    "strips at one depth"
+   ],
+   "taughtIn": "hydrostatic-force",
+   "dependsOn": [
+    "horizontal-strip",
+    "hydrostatic-pressure"
    ]
   },
   {
