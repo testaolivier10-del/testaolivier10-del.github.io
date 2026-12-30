@@ -1,0 +1,679 @@
+{
+ "stimuli": {
+  "label-claims-s1": {
+   "kind": "quantitative",
+   "title": "Rules behind the words",
+   "text": "These are some US rules, for one serving.",
+   "source": "FDA rules in 21 CFR 101.54 to 101.62, as summarized by Clemson University Extension",
+   "table": {
+    "caption": "What the words must mean",
+    "cols": [
+     "Words on the package",
+     "Rule"
+    ],
+    "rows": [
+     [
+      "Low sodium",
+      "140 mg or less"
+     ],
+     [
+      "Low fat",
+      "3 g or less"
+     ],
+     [
+      "Fat free",
+      "less than 0.5 g"
+     ],
+     [
+      "Reduced (fat, sodium, sugar)",
+      "at least 25% less than the regular product"
+     ],
+     [
+      "Good source",
+      "10 to 19% of the Daily Value"
+     ],
+     [
+      "High, rich in, excellent source",
+      "20% or more of the Daily Value"
+     ]
+    ]
+   }
+  },
+  "label-claims-s2": {
+   "kind": "quantitative",
+   "title": "One shelf, four bottles",
+   "text": "A store sells four invented products. Each has a sentence on the front.",
+   "invented": true,
+   "table": {
+    "caption": "Four claims (invented data for practice)",
+    "cols": [
+     "Product",
+     "Sentence on the front",
+     "Small print"
+    ],
+    "rows": [
+     [
+      "Oat drink",
+      "\"Soluble fiber from oats, in a diet low in saturated fat and cholesterol, may reduce the risk of heart disease.\"",
+      "none"
+     ],
+     [
+      "Berry pills",
+      "\"Supports a healthy memory.\"",
+      "\"This statement has not been evaluated by the FDA.\""
+     ],
+     [
+      "Green tea",
+      "\"Some evidence suggests a link with a lower risk of cancer X, but the FDA finds it very limited.\"",
+      "none"
+     ],
+     [
+      "Root extract",
+      "\"Cures diabetes in 30 days.\"",
+      "\"Results vary.\""
+     ]
+    ]
+   }
+  },
+  "label-claims-s3": {
+   "kind": "quantitative",
+   "title": "The new meaning of \"healthy\"",
+   "text": "In December 2024 the FDA changed the rules for the word \"healthy\" on a package. A food now needs a set amount from a food group and has limits for added sugars, sodium and saturated fat. Makers have until February 2028 to follow. The old rule limited total fat and did not count added sugars.",
+   "source": "FDA, final rule on the term \"healthy\", December 27, 2024; news release and examples, shortened",
+   "table": {
+    "caption": "Examples of who may say \"healthy\"",
+    "cols": [
+     "Food",
+     "Old rule",
+     "New rule"
+    ],
+    "rows": [
+     [
+      "Salmon",
+      "no (too much fat)",
+      "yes"
+     ],
+     [
+      "Walnuts, plain",
+      "no (too much fat)",
+      "yes"
+     ],
+     [
+      "Sweet cereal, fortified, low in fat",
+      "yes",
+      "no (too much added sugar)"
+     ],
+     [
+      "White bread, low in fat",
+      "yes",
+      "no (no whole grain)"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-label-claims-1",
+   "unit": "diet-planning",
+   "topic": "label-claims",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "\"Good source of fiber\" on a box is which kind of claim?",
+   "options": [
+    "A health claim, since fiber is good for health",
+    "A nutrient content claim, about an amount",
+    "A structure/function claim, since fiber acts on the gut",
+    "A qualified health claim, since \"good\" is a vague word"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask what the words talk about: an amount, a disease or a function of the body.",
+    "options": [
+     "No disease is named.",
+     "Right: it says how much fiber a serving holds: 10 to 19% of the Daily Value.",
+     "The words do not say what fiber does.",
+     "\"Good source\" has an exact legal meaning."
+    ]
+   }
+  },
+  {
+   "id": "ntr-label-claims-2",
+   "unit": "diet-planning",
+   "topic": "label-claims",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A regular soup has 860 mg of sodium in a serving. What is the most that a \"reduced sodium\" version may have?",
+   "stimulus": "label-claims-s1",
+   "why": {
+    "correct": "At least 25% less: $860 \\times 0.75 = 645$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      860,
+      0.75
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        860,
+        0.25
+       ]
+      },
+      "why": "That is the cut. The question asks what may be left."
+     },
+     {
+      "value": 140,
+      "why": "That is the rule for \"low sodium\"."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-label-claims-3",
+   "unit": "diet-planning",
+   "topic": "label-claims",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The \"reduced sodium\" soup has 640 mg in a serving. What does the claim hide?",
+   "stimulus": "label-claims-s1",
+   "options": [
+    "That the cut is less than the law asks for",
+    "That it has less sodium than the regular soup",
+    "That it is also low in sodium",
+    "That a serving is still high in sodium"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Reduced\" compares a product with its older sibling. \"Low\" compares it with a fixed line.",
+    "options": [
+     "The law asks for 645 mg or less. The cut is large enough.",
+     "The claim says so openly.",
+     "Low means 140 mg or less.",
+     "Right: $\\frac{640}{2300} = 28\\%$ of the Daily Value."
+    ]
+   }
+  },
+  {
+   "id": "ntr-label-claims-4",
+   "unit": "diet-planning",
+   "topic": "label-claims",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The Daily Value for fiber is 28 g. What is the least fiber, in grams, that a serving needs to be called \"high fiber\" under the 20% rule?",
+   "stimulus": "label-claims-s1",
+   "why": {
+    "correct": "$0.20 \\times 28 = 5.6$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.2,
+      28
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.1,
+        28
+       ]
+      },
+      "why": "That is 10%, the rule for \"good source\"."
+     },
+     {
+      "value": 20,
+      "why": "That is the percent. Take 20% of 28 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-label-claims-5",
+   "unit": "diet-planning",
+   "topic": "label-claims",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cracker holds 3 g of fat and 210 mg of sodium in a serving. Which claim is allowed?",
+   "stimulus": "label-claims-s1",
+   "options": [
+    "Low fat",
+    "Fat free",
+    "Low sodium",
+    "Low fat and low sodium"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A true claim about one nutrient can draw the eye away from another.",
+    "options": [
+     "Right: 3 g or less.",
+     "That needs less than 0.5 g.",
+     "That needs 140 mg or less.",
+     "The fat fits. The sodium does not."
+    ]
+   }
+  },
+  {
+   "id": "ntr-label-claims-6",
+   "unit": "diet-planning",
+   "topic": "label-claims",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Sort three claims about calcium.",
+   "why": {
+    "correct": "Amount, disease, function. The three kinds have very different amounts of evidence behind them."
+   },
+   "specific": {
+    "frame": "\"Excellent source of calcium\" is a ___. \"Enough calcium and vitamin D may lower the risk of osteoporosis\" is a ___. \"Calcium builds strong bones\" is a ___.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "nutrient content claim",
+       "health claim"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It names no disease. It speaks of an amount."
+      }
+     },
+     "b": {
+      "label": "Second",
+      "options": [
+       "health claim",
+       "structure/function claim",
+       "nutrient content claim"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It names a disease, osteoporosis, and a lower risk of it.",
+       "2": "It gives no amount in the food."
+      }
+     },
+     "c": {
+      "label": "Third",
+      "options": [
+       "structure/function claim",
+       "health claim"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Strong bones are a normal feature of the body, not a disease."
+      }
+     }
+    },
+    "model": "\"Excellent source of calcium\" is a nutrient content claim. \"Enough calcium and vitamin D may lower the risk of osteoporosis\" is a health claim. \"Calcium builds strong bones\" is a structure/function claim."
+   }
+  },
+  {
+   "id": "ntr-label-claims-7",
+   "unit": "diet-planning",
+   "topic": "label-claims",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sentence has the strongest scientific review behind it?",
+   "stimulus": "label-claims-s2",
+   "options": [
+    "The one on the berry pills",
+    "The one on the green tea",
+    "The one on the oat drink",
+    "The one on the root extract"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The careful wording, \"in a diet low in\" and \"may\", is a sign of a reviewed claim.",
+    "options": [
+     "The small print says that nobody checked it.",
+     "Its own words say that the evidence is very limited.",
+     "Right: it is a health claim that the FDA has authorized.",
+     "A cure claim on a supplement is illegal."
+    ]
+   }
+  },
+  {
+   "id": "ntr-label-claims-8",
+   "unit": "diet-planning",
+   "topic": "label-claims",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do the berry pills say \"supports a healthy memory\" and not \"prevents dementia\"?",
+   "stimulus": "label-claims-s2",
+   "options": [
+    "The two mean the same, and the first is shorter",
+    "Naming a disease would call for approval of the claim",
+    "The maker has sent the FDA proof for memory but not for dementia",
+    "Dementia is a word that the public does not understand"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Supports\", \"maintains\" and \"promotes\" are the vocabulary of structure/function claims.",
+    "options": [
+     "To the law and to a scientist they are different.",
+     "Right: a claim about a disease has to pass FDA review first.",
+     "No such proof is sent. The maker keeps its own file.",
+     "It is widely known. The reason is legal."
+    ]
+   }
+  },
+  {
+   "id": "ntr-label-claims-9",
+   "unit": "diet-planning",
+   "topic": "label-claims",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the right thing to think about the root extract?",
+   "stimulus": "label-claims-s2",
+   "options": [
+    "It may be worth a try, since the results vary",
+    "It is safe, since it is made from a plant",
+    "It is approved, since it is sold in a store",
+    "It breaks the law and could delay real treatment"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The danger is often not the product alone. It is the care that a person gives up while trusting it.",
+    "options": [
+     "The phrase protects the seller, not the buyer.",
+     "Plants can be strong drugs or poisons.",
+     "Supplements are sold without approval in advance.",
+     "Right: a supplement may not claim to cure a disease."
+    ]
+   }
+  },
+  {
+   "id": "ntr-label-claims-10",
+   "unit": "diet-planning",
+   "topic": "label-claims",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What change in the science does the new rule follow?",
+   "stimulus": "label-claims-s3",
+   "options": [
+    "The kind of fat matters more than the total",
+    "Fat has turned out to have no energy",
+    "Fish and nuts hold less fat than we thought",
+    "Added vitamins make a cereal whole grain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A legal word lags behind the science. This one had been set in the 1990s, when total fat was the main worry.",
+    "options": [
+     "Right: salmon and nuts hold mostly unsaturated fat.",
+     "Fat gives 9 kcal per gram, as before.",
+     "Their fat content did not change. The view of it did.",
+     "Vitamins do not put the bran back."
+    ]
+   }
+  },
+  {
+   "id": "ntr-label-claims-11",
+   "unit": "diet-planning",
+   "topic": "label-claims",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Under the new rule, a serving of a grain food (3/4 ounce of whole grain or more) may hold up to 10% of the Daily Value of added sugars (50 g). A granola has 7 g. By how many grams is it over?",
+   "stimulus": "label-claims-s3",
+   "why": {
+    "correct": "The limit is $0.10 \\times 50 = 5$ g, and $7 - 5 = 2$ g over."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      7,
+      {
+       "fn": "mul",
+       "args": [
+        0.1,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the limit. Compare the 7 g with it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-label-claims-12",
+   "unit": "diet-planning",
+   "topic": "label-claims",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A bag of plain walnuts and a head of lettuce sit side by side. One says \"healthy\" and the other has no words at all. What follows?",
+   "stimulus": "label-claims-s3",
+   "options": [
+    "The lettuce fails the new rule for the word",
+    "The walnuts were tested by the FDA and passed",
+    "Nothing: a claim is something a seller chooses to print",
+    "The walnuts have more nutrients than the lettuce"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fresh foods rarely advertise. The loudest packages are not the ones with the most to offer.",
+    "options": [
+     "Vegetables without additions meet it.",
+     "The maker applies the rule. The FDA does not test each bag.",
+     "Right: many foods that qualify carry no claim.",
+     "The word sets a minimum. It does not rank foods."
+    ]
+   }
+  },
+  {
+   "id": "ntr-label-claims-13",
+   "unit": "diet-planning",
+   "topic": "label-claims",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which question helps most when a package says \"made with whole grain\"? Select all that apply.",
+   "options": [
+    "Is the package brown, with a picture of a wheat field?",
+    "Is the word \"natural\" printed close to the claim?",
+    "Is a whole grain the first word in the ingredient list?",
+    "Is the food also free of gluten and cholesterol?"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The front sells. The back informs. Turn the package round.",
+    "options": [
+     "Color and pictures are design.",
+     "\"Natural\" has only a loose policy behind it and says nothing about grain.",
+     "Right: \"made with\" can mean a small amount.",
+     "Those are other matters. Plants hold next to no cholesterol anyway."
+    ]
+   }
+  },
+  {
+   "id": "ntr-label-claims-14",
+   "unit": "diet-planning",
+   "topic": "label-claims",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In 2025 the FDA proposed a box for the front of packages that would rate saturated fat, sodium and added sugars as low, medium or high. As of mid 2026 it was not final. What effect would you predict, from the lesson on why we eat?",
+   "options": [
+    "No effect, since the same facts are on the back already",
+    "Some shoppers would switch, and some makers would cut salt",
+    "Shoppers would stop buying any food that is rated high",
+    "Foods would lose their taste, since salt would be banned"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A label changes the food environment. It informs the buyer and also nudges the maker.",
+    "options": [
+     "Ease matters. Many people never turn the package.",
+     "Right: other countries with front labels have seen both.",
+     "Taste and price still lead.",
+     "A label bans nothing."
+    ]
+   }
+  },
+  {
+   "id": "ntr-label-claims-15",
+   "unit": "diet-planning",
+   "topic": "label-claims",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A regular cookie has 12 g of sugar. A new version has 8.4 g. Write the setup for the percent cut in sugar, to see whether it may say \"reduced sugar\". Then give the number.",
+   "why": {
+    "correct": "$\\frac{12 - 8.4}{12} \\times 100 = 30\\%$. That is at least 25%, so the claim is allowed."
+   },
+   "setup": {
+    "answer": "(12-8.4)/12*100",
+    "mistakes": [
+     {
+      "expr": "(12-8.4)/8.4*100",
+      "why": "The cut is measured against the regular product, 12 g."
+     },
+     {
+      "expr": "8.4/12*100",
+      "why": "That is what is left. Take the difference first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         12,
+         8.4
+        ]
+       },
+       12
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "ntr-label-claims-16",
+   "unit": "diet-planning",
+   "topic": "label-claims",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A spray oil says \"fat free\" because a serving, a spray of a third of a second, has 0.25 g of fat. A cook sprays for 4 seconds. How many grams of fat is that?",
+   "why": {
+    "correct": "Four seconds hold 12 servings: $12 \\times 0.25 = 3$ g, about 27 kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        4,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          3
+         ]
+        }
+       ]
+      },
+      0.25
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "You multiplied 4 by 0.25. A serving is a third of a second, so 4 seconds hold 12 servings."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-label-claims-17",
+   "unit": "diet-planning",
+   "topic": "label-claims",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Four in five people who drank our tea for a month felt calmer.\" Suppose that this is true. What is the best question to ask about it?",
+   "options": [
+    "How many cups are in one box of the tea",
+    "Which four people out of five it helped",
+    "Whether the box carries a disclaimer",
+    "How many felt calmer without the tea"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The rules decide what may be printed. The tools from the last chapter decide what to believe.",
+    "options": [
+     "That is about price.",
+     "The names add nothing.",
+     "A disclaimer tells you the kind of claim, not whether the tea works.",
+     "Right: with no comparison group, the number has no meaning."
+    ]
+   }
+  }
+ ]
+}

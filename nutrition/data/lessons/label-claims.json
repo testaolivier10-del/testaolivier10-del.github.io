@@ -1,0 +1,72 @@
+{
+ "topic": "label-claims",
+ "hook": "A box of cereal can say \"high in fiber\", \"may lower the risk of heart disease\" and \"fuels your morning\" in the same cheerful letters. One is a measured amount, one was reviewed by scientists, and one means almost nothing.",
+ "prereq": [
+  {
+   "q": "A serving has 22% DV of sodium. Is that low or high?",
+   "options": [
+    "High",
+    "Low",
+    "In the middle"
+   ],
+   "correct": 0,
+   "why": "20% or more is high.",
+   "review": "nutrition-facts-label"
+  },
+  {
+   "q": "What is a systematic review?",
+   "options": [
+    "A summary of all studies on a question, by a set plan",
+    "One large trial",
+    "An expert's opinion"
+   ],
+   "correct": 0,
+   "why": "It gathers and judges all the evidence.",
+   "review": "evaluating-claims"
+  }
+ ],
+ "figure": {
+  "figure": "three-claims-on-a-box",
+  "caption": "Same box, same size of print, very different evidence."
+ },
+ "chain": [
+  {
+   "cause": "A maker wants to print a claim",
+   "effect": "the kind of claim decides the rule"
+  },
+  {
+   "cause": "It is about an amount",
+   "effect": "the food must meet the FDA's number"
+  },
+  {
+   "cause": "It is about a disease",
+   "effect": "the FDA must have reviewed the evidence first"
+  },
+  {
+   "cause": "It is about a normal function",
+   "effect": "nobody checks it in advance, so the reader has to"
+  }
+ ],
+ "ideas": [
+  "Nutrient content claim: how much. \"Low\", \"high\" and \"reduced\" have legal numbers.",
+  "Health claim: a disease. Authorized claims rest on strong agreement. Qualified claims must admit weak evidence.",
+  "Structure/function claim: a normal function. No approval in advance. Supplements must add a disclaimer.",
+  "\"Reduced\" means 25% less than the regular product. It does not mean low.",
+  "The new meaning of \"healthy\" (December 2024) looks at food groups, added sugars, sodium and saturated fat."
+ ],
+ "misconception": {
+  "wrong": "If a claim is on the package, the FDA has checked it.",
+  "right": "The FDA reviews claims about diseases before they are used. It sets numbers for words like \"low\". It does not approve claims about functions in advance."
+ },
+ "check": [
+  "ntr-label-claims-1",
+  "ntr-label-claims-2",
+  "ntr-label-claims-3",
+  "ntr-label-claims-6",
+  "ntr-label-claims-7",
+  "ntr-label-claims-8",
+  "ntr-label-claims-10",
+  "ntr-label-claims-11"
+ ],
+ "summary": "Claims on US packages come in three kinds. Nutrient content claims give amounts, by fixed rules. Health claims link a food with a disease and need review by the FDA. Structure/function claims speak of normal functions and get no review in advance. A true claim about one nutrient says nothing about the others, so read the back as well."
+}
