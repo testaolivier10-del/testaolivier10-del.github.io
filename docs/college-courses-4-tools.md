@@ -36,3 +36,5 @@ own process id. The status table of a course is at the top of its plan file: bui
 - The line under the picture: never the row of arrow pills (`K.cause().set`). The owner did not get what the pills add (2026-12-28); that spot says in one or two plain sentences what the student
   did and what it caused, or nothing where the picture says it all: `K.cause().say('You made Noor lighter, so [[less|41 of 100]] babies her age now weigh less than her.')`.
 - Every reader and builder works in a folder of their own; labels must not touch at any of the three widths (seen once: the 3rd and 15th lines of the growth chart).
+- Research uses only WebSearch, WebFetch and the cloud browser (`mcp__remote-browser__*`). Never use the owner's connectors (Firecrawl, Composio, ElevenLabs, Figma and the others): they spend his credits.
+  Firecrawl ran out of its daily credits on 2026-12-30 this way.
