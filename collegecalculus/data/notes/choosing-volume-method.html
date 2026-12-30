@@ -38,15 +38,15 @@
 <h2>One solid, two ways</h2>
 <p>If you have time, do a <b>two-method check</b>. The two integrals look different, and it is unlikely that both contain the same mistake.</p>
 <div class="worked">
-<p><b>Worked problem: washers against shells.</b> The region between $y = x^2$ and $y = 3x$ is turned about the $y$-axis. Find the volume twice.</p>
-<p><b>1. Shells (upright strips):</b> radius $x$, height $3x - x^2$, from 0 to 3. $V = 2\pi\int_0^3 (3x^2 - x^3)\,dx = 2\pi\left(27 - \frac{81}{4}\right) = \frac{27\pi}{2}$.</p>
-<p><b>2. Washers (flat strips):</b> the line is $x = \frac{y}{3}$ and the parabola $x = \sqrt{y}$, from $y = 0$ to $y = 9$. The parabola is farther out: $R = \sqrt{y}$, $r = \frac{y}{3}$.</p>
-<p>$V = \pi\int_0^9 \left(y - \frac{y^2}{9}\right)dy = \pi\left(\frac{81}{2} - 27\right) = \frac{27\pi}{2}$.</p>
-<p>Both give $\frac{27\pi}{2} \approx 42.4$.</p>
+<p><b>Worked problem: washers against shells.</b> The region between $y = x^3$ and $y = 4x$, for $x \ge 0$, is turned about the $y$-axis. Find the volume twice.</p>
+<p><b>1. Shells (upright strips):</b> radius $x$, height $4x - x^3$, from 0 to 2. $V = 2\pi\int_0^2 (4x^2 - x^4)\,dx = 2\pi\left(\frac{32}{3} - \frac{32}{5}\right) = \frac{128\pi}{15}$.</p>
+<p><b>2. Washers (flat strips):</b> the line is $x = \frac{y}{4}$ and the cubic curve is $x = \sqrt[3]{y}$, from $y = 0$ to $y = 8$. The cubic curve is farther out: $R = \sqrt[3]{y}$, $r = \frac{y}{4}$.</p>
+<p>$V = \pi\int_0^8 \left(y^{2/3} - \frac{y^2}{16}\right)dy = \pi\left(\frac{96}{5} - \frac{32}{3}\right) = \frac{128\pi}{15}$.</p>
+<p>Both give $\frac{128\pi}{15} \approx 26.8$.</p>
 </div>
 
 <h2>A quick estimate</h2>
-<p>You can also check without a second integral. Put the region into a rectangle and turn the rectangle. In the last problem the region fits into $0 \le x \le 3$, $0 \le y \le 9$. The rectangle makes a cylinder with the volume $\pi \cdot 9 \cdot 9 = 81\pi$. The answer has to be smaller. The region fills one sixth of the rectangle, so one sixth of $81\pi$, which is $13.5\pi$, is a fair guess. Here it even hits the exact value. As a rule expect only the right size.</p>
+<p>You can also check without a second integral. Put the region into a rectangle and turn the rectangle. In the last problem the region fits into $0 \le x \le 2$, $0 \le y \le 8$. The rectangle makes a cylinder with the volume $\pi \cdot 4 \cdot 8 = 32\pi$. The answer has to be smaller. The region fills one quarter of the rectangle (its area is 4), so one quarter of $32\pi$, about 25, is a fair guess. The exact value is a little larger. Expect only the right size.</p>
 
 <h2>Slips to watch for</h2>
 <ul>

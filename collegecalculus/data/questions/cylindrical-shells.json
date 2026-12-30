@@ -137,7 +137,7 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "The volume for the axis $x = 5$ is also $\\frac{63\\pi}{2}$. Why?",
+   "q": "The volume for the axis $x = 5$ is the same as for $x = -2$. Why?",
    "stimulus": "cylindrical-shells-s1",
    "options": [
     "Because the radius does not matter if the region stays the same",
@@ -182,7 +182,7 @@
     "mistakes": [
      {
       "value": 47.75,
-      "why": "Each tube is 2 m thick."
+      "why": "Two factors to check: the radius of each tube, and the thickness of 2 m."
      },
      {
       "value": 15.2,
@@ -190,7 +190,7 @@
      },
      {
       "value": 23.88,
-      "why": "You left out the radius. The outer tubes are much longer than the inner ones."
+      "why": "You left out the radius and the thickness of 2 m. The outer tubes are much longer than the inner ones."
      }
     ]
    }
@@ -230,20 +230,20 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "The heap covers a circle of radius 6 m. How high would the same gravel lie if it were spread evenly over this circle, in meters? Use 95.5 m³.",
+   "q": "A second heap holds 80 m³ of gravel and covers a circle of radius 5 m. How high would this gravel lie if it were spread evenly over the circle, in meters?",
    "stimulus": "cylindrical-shells-s2",
    "why": {
-    "correct": "The circle has the area $\\pi \\cdot 6^2 \\approx 113.1$ m². $\\frac{95.5}{113.1} \\approx 0.84$ m."
+    "correct": "The circle has the area $\\pi \\cdot 5^2 \\approx 78.5$ m². $\\frac{80}{78.5} \\approx 1.02$ m."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      95.5,
+      80,
       {
        "fn": "value",
        "args": [
-        "36pi",
+        "25pi",
         0
        ]
       }
@@ -253,12 +253,12 @@
     "tol": 0.02,
     "mistakes": [
      {
-      "value": 1.26,
-      "why": "That is the average of the readings. Most of the ground lies far out, where the heap is low."
+      "value": 3.2,
+      "why": "The area of the circle is $\\pi r^2$, not $r^2$."
      },
      {
-      "value": 2.65,
-      "why": "The area of the circle is $\\pi r^2$, not $r^2$."
+      "value": 2.546,
+      "why": "You divided by $2\\pi r$, the way around the circle. Divide by its area."
      }
     ]
    }
