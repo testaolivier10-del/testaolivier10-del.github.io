@@ -1,0 +1,585 @@
+{
+ "stimuli": {
+  "prenatal-newborn-s1": {
+   "kind": "quantitative",
+   "title": "Three days in a mouse pregnancy",
+   "text": "Mice are pregnant for about 20 days. Researchers give pregnant mice one dose of the same chemical on day 3, day 9 or day 17. A fourth group gets plain water. Then they examine the pups.",
+   "invented": true,
+   "table": {
+    "caption": "The same dose on different days (invented data for practice)",
+    "cols": [
+     "Day of the dose",
+     "Pups",
+     "Pups with a heart defect",
+     "Mean birth weight (g)"
+    ],
+    "rows": [
+     [
+      "Water",
+      "120",
+      "2",
+      "1.40"
+     ],
+     [
+      "Day 3",
+      "110",
+      "3",
+      "1.39"
+     ],
+     [
+      "Day 9",
+      "115",
+      "46",
+      "1.33"
+     ],
+     [
+      "Day 17",
+      "118",
+      "3",
+      "1.12"
+     ]
+    ]
+   }
+  },
+  "prenatal-newborn-s2": {
+   "kind": "text",
+   "title": "Crying with an accent?",
+   "text": "Read the summary. Then answer the questions.",
+   "source": "Summary of a 2009 study by Birgit Mampe, Kathleen Wermke and colleagues",
+   "passage": "<p>Researchers recorded the cries of 60 healthy newborns who were three to five days old. Half were born into French-speaking families and half into German-speaking families.</p><p>The cries of the French babies tended to rise in pitch toward the end. The cries of the German babies tended to start high and fall. The two languages differ in the same way: French phrases often end with a rise, and German phrases often with a fall.</p>"
+  },
+  "prenatal-newborn-s3": {
+   "kind": "quantitative",
+   "title": "Time on the tummy",
+   "text": "Parents of 100 newborns are assigned at random. One group is asked to put the baby on its tummy to play for 30 minutes a day while it is awake. The other group gets no such request. Parents note when each skill first appears.",
+   "invented": true,
+   "table": {
+    "caption": "Mean age in months (invented data for practice)",
+    "cols": [
+     "Skill",
+     "Tummy group",
+     "Other group"
+    ],
+    "rows": [
+     [
+      "Rolls over",
+      "4.4",
+      "5.0"
+     ],
+     [
+      "Crawls",
+      "7.9",
+      "9.1"
+     ],
+     [
+      "Walks alone",
+      "12.1",
+      "12.3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-prenatal-newborn-1",
+   "unit": "development",
+   "topic": "prenatal-newborn",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In which order do these names apply to a developing human?",
+   "options": [
+    "Zygote, embryo, fetus",
+    "Fetus, embryo, zygote",
+    "Embryo, zygote, fetus",
+    "Zygote, fetus, embryo"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The changes come at about two weeks and about eight weeks after conception.",
+    "options": [
+     "Right: a fertilized egg, then a body taking shape, then a body growing.",
+     "This is the reverse order.",
+     "The zygote comes first. It is a single cell.",
+     "The embryo comes before the fetus."
+    ]
+   }
+  },
+  {
+   "id": "ips-prenatal-newborn-2",
+   "unit": "development",
+   "topic": "prenatal-newborn",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the pups in the day 9 group had a heart defect?",
+   "stimulus": "prenatal-newborn-s1",
+   "why": {
+    "correct": "$46/115 = 0.40$, or 40%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      46,
+      115
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 46,
+      "why": "That is the number of pups. Divide it by the 115 pups of this group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-prenatal-newborn-3",
+   "unit": "development",
+   "topic": "prenatal-newborn",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the comparison of day 9 and day 17 show?",
+   "stimulus": "prenatal-newborn-s1",
+   "options": [
+    "The kind of harm depends on when the exposure happens",
+    "The chemical is harmless late in pregnancy",
+    "Heart defects appear a few days after birth and could not be seen earlier in this study",
+    "The dose was larger on day 9"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Organs are most at risk while they take shape.",
+    "options": [
+     "Right: on day 9 the heart was forming. On day 17 it was built, and growth suffered instead.",
+     "The pups of day 17 weighed 20% less than those of the water group.",
+     "They were found in 40% of one group, so they could be seen.",
+     "The dose was the same on each day."
+    ]
+   }
+  },
+  {
+   "id": "ips-prenatal-newborn-4",
+   "unit": "development",
+   "topic": "prenatal-newborn",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the group that got water needed for?",
+   "stimulus": "prenatal-newborn-s1",
+   "options": [
+    "It makes the sample larger, so that the other three groups are measured more exactly",
+    "It shows how many defects occur without the chemical",
+    "It keeps the mice from getting thirsty",
+    "It shows that water is dangerous"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Without a baseline nobody could say whether 3 defects are many or few.",
+    "options": [
+     "A control group does not make the other groups more exact.",
+     "Right: 2 of 120 pups had one anyway. This is the baseline.",
+     "They have water in any case. The group is there for comparison.",
+     "Two defects in 120 pups are the normal background."
+    ]
+   }
+  },
+  {
+   "id": "ips-prenatal-newborn-5",
+   "unit": "development",
+   "topic": "prenatal-newborn",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A website writes, \"Study proves that the chemical causes heart defects in 40% of human babies.\" What is the best comment?",
+   "stimulus": "prenatal-newborn-s1",
+   "options": [
+    "It is right, since mice and humans are both mammals",
+    "The study is a warning, but it cannot give the human risk",
+    "It is right, since the four groups of pregnant mice were compared with each other quite fairly",
+    "It is wrong, since animal studies say nothing about humans"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Thalidomide, a drug of the 1950s, did little to pregnant mice and rats and caused severe limb defects in human babies.",
+    "options": [
+     "Shared biology makes a risk plausible. The number does not carry over.",
+     "Right: species differ, and so do doses. Such a result calls for caution and more data.",
+     "A fair comparison among mice is still a comparison among mice.",
+     "They often give the first warning."
+    ]
+   }
+  },
+  {
+   "id": "ips-prenatal-newborn-6",
+   "unit": "development",
+   "topic": "prenatal-newborn",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What conclusion did the researchers draw?",
+   "stimulus": "prenatal-newborn-s2",
+   "options": [
+    "Babies pick up the melody of a language before birth",
+    "Babies are born with the grammar of their parents’ language",
+    "Babies understand words before birth",
+    "French babies are sadder than German babies in their first days"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Low sounds and melody reach the womb better than single speech sounds do.",
+    "options": [
+     "Right: in five days of life there is little time to learn it, so hearing in the womb is the likely source.",
+     "Melody is not grammar, and genes do not carry a certain language.",
+     "Nothing about words was tested.",
+     "The study looked at the melody and not at the reason for crying."
+    ]
+   }
+  },
+  {
+   "id": "ips-prenatal-newborn-7",
+   "unit": "development",
+   "topic": "prenatal-newborn",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which finding would best rule out that the difference comes from genes?",
+   "stimulus": "prenatal-newborn-s2",
+   "options": [
+    "French babies cry with a rise at two weeks as well",
+    "French and German adults speak with different melodies",
+    "Babies of French ancestry whose mothers speak German cry with a fall",
+    "A second study with 600 babies from the same two countries finds the same difference"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is the logic of adoption studies: find cases in which nature and nurture point in different directions.",
+    "options": [
+     "Genes and learning would both predict this.",
+     "This is known already and does not separate genes from hearing.",
+     "Right: here ancestry and language come apart, and the cry follows the language.",
+     "A larger sample makes the difference more certain, not its cause."
+    ]
+   }
+  },
+  {
+   "id": "ips-prenatal-newborn-8",
+   "unit": "development",
+   "topic": "prenatal-newborn",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose a later study with other recordings finds that cries differ from baby to baby but not by language. What is the most sensible view then?",
+   "stimulus": "prenatal-newborn-s2",
+   "options": [
+    "The idea is interesting and still open",
+    "The first study is right, since it was the first",
+    "The later study is right, since newer studies are better than older ones",
+    "The first study has to be a fraud"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "That a fetus hears is well supported by other evidence. The claim about cry melody is less certain.",
+    "options": [
+     "Right: one study for and one against call for larger studies that are planned in advance.",
+     "Being first is no sign of being right.",
+     "Newer does not mean better. Quality and size count.",
+     "Honest studies often disagree, above all when samples are small."
+    ]
+   }
+  },
+  {
+   "id": "ips-prenatal-newborn-9",
+   "unit": "development",
+   "topic": "prenatal-newborn",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many months earlier did the tummy group crawl on average?",
+   "stimulus": "prenatal-newborn-s3",
+   "why": {
+    "correct": "$9.1 - 7.9 = 1.2$ months."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      9.1,
+      7.9
+     ]
+    },
+    "prob": false,
+    "unit": "months",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "That is the difference for rolling over. Use the row for crawling."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-prenatal-newborn-10",
+   "unit": "development",
+   "topic": "prenatal-newborn",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do the data bear on maturation and experience?",
+   "stimulus": "prenatal-newborn-s3",
+   "options": [
+    "Practice changed the order of the skills",
+    "Experience plays no part, since both groups walked",
+    "Maturation plays no part, since the tummy group was ahead in each of the three skills",
+    "Practice moved the first skills, and walking came at about the same time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Maturation sets the frame, and experience moves things within it.",
+    "options": [
+     "Both groups rolled, then crawled, then walked.",
+     "The group with practice crawled more than a month earlier.",
+     "The order was the same in both groups, and walking differed by 0.2 months.",
+     "Right: experience sped up rolling and crawling. The order and the age of walking hardly changed."
+    ]
+   }
+  },
+  {
+   "id": "ips-prenatal-newborn-11",
+   "unit": "development",
+   "topic": "prenatal-newborn",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which weakness of this study should you worry about most?",
+   "stimulus": "prenatal-newborn-s3",
+   "options": [
+    "Parents knew their group and noted the ages themselves",
+    "The study has too many skills",
+    "Babies were on their tummies while awake and so could not sleep in that position",
+    "The parents were put into groups at random"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A visitor who does not know the group could test the babies on set dates.",
+    "options": [
+     "Right: parents in the tummy group may have watched more closely or expected progress.",
+     "Three skills are not many.",
+     "Safety advice asks for sleep on the back, and tummy time while awake fits it.",
+     "This is a strength. It makes the groups alike."
+    ]
+   }
+  },
+  {
+   "id": "ips-prenatal-newborn-12",
+   "unit": "development",
+   "topic": "prenatal-newborn",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How can alcohol that a pregnant woman drinks reach the fetus?",
+   "options": [
+    "Her blood flows directly through the body of the fetus",
+    "The fetus swallows it from her stomach",
+    "It passes from her blood through the placenta into the blood of the fetus",
+    "It does not reach the fetus, since the placenta is a tight wall against germs and drugs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "No amount of alcohol in pregnancy is known to be safe, which is why health agencies advise none at all.",
+    "options": [
+     "The two blood systems stay apart.",
+     "The stomach and the womb are not connected.",
+     "Right: the two bloods do not mix, but small molecules cross.",
+     "The placenta holds back some things and lets alcohol, nicotine and some viruses pass."
+    ]
+   }
+  },
+  {
+   "id": "ips-prenatal-newborn-13",
+   "unit": "development",
+   "topic": "prenatal-newborn",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A nurse examines a newborn. Name what she sees.",
+   "why": {
+    "correct": "Rooting and sucking help the baby feed. The grasping and the startle reflex fade within the first half year."
+   },
+   "specific": {
+    "frame": "She strokes the cheek, and the baby turns to the touch with an open mouth: the ___ reflex. She puts a finger into the palm, and the hand closes: the ___ reflex. A door slams, and the baby throws the arms wide and pulls them back: the ___ reflex.",
+    "slots": {
+     "a": {
+      "label": "Cheek",
+      "options": [
+       "rooting",
+       "grasping"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Grasping is a response of the hand."
+      }
+     },
+     "b": {
+      "label": "Palm",
+      "options": [
+       "grasping",
+       "rooting"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Rooting is a response to a touch near the mouth."
+      }
+     },
+     "c": {
+      "label": "Loud noise",
+      "options": [
+       "startle (Moro)",
+       "sucking"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sucking follows when something touches the inside of the mouth."
+      }
+     }
+    },
+    "model": "Turning toward a touch on the cheek is rooting, closing the hand is grasping, and throwing out the arms is the startle or Moro reflex."
+   }
+  },
+  {
+   "id": "ips-prenatal-newborn-14",
+   "unit": "development",
+   "topic": "prenatal-newborn",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sight would a baby of two days most probably look at longest?",
+   "options": [
+    "A face on the other side of the room, with a friendly smile and very fine details in it",
+    "A page of small print held 25 cm away",
+    "A pale gray sheet without any pattern",
+    "A simple face with strong contrast, 25 cm away"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is about the distance from the breast to the face of the person feeding.",
+    "options": [
+     "At several meters everything is a blur for a newborn.",
+     "The letters are too fine for a newborn’s eyes.",
+     "There is nothing on it to look at.",
+     "Right: newborns see best at about this distance, and faces with strong contrast attract them."
+    ]
+   }
+  },
+  {
+   "id": "ips-prenatal-newborn-15",
+   "unit": "development",
+   "topic": "prenatal-newborn",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The CDC list puts \"takes a few steps alone\" at 15 months. Lucia is 14 months old and does not walk. What does the list say about her?",
+   "options": [
+    "She is late, since the average child walks at 12 months",
+    "She is still within the usual range",
+    "She will be clumsy as an adult",
+    "She has to train until she can walk"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If a child misses a milestone at the listed age, the advice is to talk with a doctor. The list is not a diagnosis.",
+    "options": [
+     "Half of all children are later than the average. That is no sign of a problem.",
+     "Right: the list gives the age by which at least three in four children can do it, and she is not yet 15 months.",
+     "Small differences in the age of walking say little about later skill.",
+     "Children of this age need chances to move, not training."
+    ]
+   }
+  },
+  {
+   "id": "ips-prenatal-newborn-16",
+   "unit": "development",
+   "topic": "prenatal-newborn",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented clinic 250 babies are born in a year. Of these, 180 take a few steps by 15 months. What percent is that?",
+   "why": {
+    "correct": "$180/250 = 0.72$, so 72%, a little under the 75% the CDC list uses."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      180,
+      250
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 70,
+      "why": "That is the number who did not. The question asks for a percent of all 250."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-prenatal-newborn-17",
+   "unit": "development",
+   "topic": "prenatal-newborn",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these can act as a teratogen? Select all that apply.",
+   "options": [
+    "A frightening film",
+    "Certain prescribed medicines",
+    "Some viruses, such as rubella",
+    "Tobacco smoke"
+   ],
+   "correct": [
+    1,
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Most pregnancies end with a healthy baby. Knowing the risks prevents part of the harm.",
+    "options": [
+     "Being startled now and then does not harm a fetus.",
+     "Right: this is why a doctor reviews each medicine. Nobody should stop one on their own.",
+     "Right: rubella early in pregnancy can harm hearing, eyes and heart. A vaccine before pregnancy prevents this.",
+     "Right: it is linked to low birth weight and early birth."
+    ]
+   }
+  }
+ ]
+}
