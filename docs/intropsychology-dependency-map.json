@@ -556,8 +556,9 @@
    "chapter": "brain-behavior",
    "kind": "concept",
    "practices": [
-    1,
-    2
+    2,
+    3,
+    4
    ],
    "searchPhrase": "genes environment and behavior explained"
   },
@@ -1813,6 +1814,8 @@
  "everydayWords": {
   "about": "Common words a student already knows. They may be used in their plain meaning before the topic that teaches them; the technical terms of the same concept stay strict.",
   "words": [
+   "gene",
+   "genes",
    "hormone",
    "hormones"
   ]
@@ -3850,6 +3853,106 @@
    "aliases": [],
    "taughtIn": "studying-brain",
    "dependsOn": []
+  },
+  {
+   "id": "gene",
+   "term": "gene",
+   "aliases": [
+    "genes"
+   ],
+   "taughtIn": "genes-behavior",
+   "dependsOn": []
+  },
+  {
+   "id": "behavior-genetics",
+   "term": "behavior genetics",
+   "aliases": [
+    "behavioral genetics"
+   ],
+   "taughtIn": "genes-behavior",
+   "dependsOn": [
+    "gene"
+   ]
+  },
+  {
+   "id": "identical-twins",
+   "term": "identical twins",
+   "aliases": [
+    "identical twin",
+    "monozygotic"
+   ],
+   "taughtIn": "genes-behavior",
+   "dependsOn": [
+    "gene"
+   ]
+  },
+  {
+   "id": "fraternal-twins",
+   "term": "fraternal twins",
+   "aliases": [
+    "fraternal twin",
+    "dizygotic"
+   ],
+   "taughtIn": "genes-behavior",
+   "dependsOn": [
+    "gene"
+   ]
+  },
+  {
+   "id": "twin-study",
+   "term": "twin study",
+   "aliases": [
+    "twin studies"
+   ],
+   "taughtIn": "genes-behavior",
+   "dependsOn": [
+    "identical-twins",
+    "fraternal-twins"
+   ]
+  },
+  {
+   "id": "adoption-study",
+   "term": "adoption study",
+   "aliases": [
+    "adoption studies"
+   ],
+   "taughtIn": "genes-behavior",
+   "dependsOn": [
+    "behavior-genetics"
+   ]
+  },
+  {
+   "id": "heritability",
+   "term": "heritability",
+   "aliases": [
+    "heritable"
+   ],
+   "taughtIn": "genes-behavior",
+   "dependsOn": [
+    "twin-study"
+   ]
+  },
+  {
+   "id": "gene-environment-interaction",
+   "term": "gene-environment interaction",
+   "aliases": [
+    "gene-environment interactions"
+   ],
+   "taughtIn": "genes-behavior",
+   "dependsOn": [
+    "gene"
+   ]
+  },
+  {
+   "id": "epigenetics",
+   "term": "epigenetics",
+   "aliases": [
+    "epigenetic"
+   ],
+   "taughtIn": "genes-behavior",
+   "dependsOn": [
+    "gene"
+   ]
   }
  ],
  "circularDependencies": []

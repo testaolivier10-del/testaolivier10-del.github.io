@@ -1,0 +1,616 @@
+{
+ "stimuli": {
+  "statistical-inference-psych-s1": {
+   "kind": "quantitative",
+   "title": "Hold the line",
+   "text": "Forty callers are put on hold. By chance, 20 are told how long the wait will be and 20 are not. The informed callers stay on the line 5.0 minutes longer on average. To see what luck can do, a computer mixes the 40 times and deals them into two groups of 20, over and over, 1,000 times.",
+   "invented": true,
+   "table": {
+    "caption": "What luck alone gives, in either direction (invented data for practice)",
+    "cols": [
+     "Difference between the two dealt groups",
+     "How many of the 1,000 deals"
+    ],
+    "rows": [
+     [
+      "2 minutes or more",
+      "321"
+     ],
+     [
+      "3 minutes or more",
+      "130"
+     ],
+     [
+      "4 minutes or more",
+      "42"
+     ],
+     [
+      "5 minutes or more",
+      "12"
+     ]
+    ]
+   }
+  },
+  "statistical-inference-psych-s2": {
+   "kind": "quantitative",
+   "title": "Three trials of a memory course",
+   "text": "Three studies test the same kind of course. Each compares a course group with a control group. The number of words recalled has a standard deviation of 5.",
+   "invented": true,
+   "table": {
+    "caption": "Three studies (invented data for practice)",
+    "cols": [
+     "Study",
+     "People in all",
+     "Course group ahead by",
+     "<i>p</i> value"
+    ],
+    "rows": [
+     [
+      "1",
+      "50",
+      "2.5 words",
+      "0.08"
+     ],
+     [
+      "2",
+      "200",
+      "2.5 words",
+      "below 0.001"
+     ],
+     [
+      "3",
+      "12,000",
+      "0.2 words",
+      "0.03"
+     ]
+    ]
+   }
+  },
+  "statistical-inference-psych-s3": {
+   "kind": "quantitative",
+   "title": "A thousand new ideas",
+   "text": "Suppose that psychologists test 1,000 new ideas. Only 100 of them are true. Each study uses a cutoff of 0.05, and each has an 80% chance of detecting an effect that is real.",
+   "invented": true,
+   "table": {
+    "caption": "What comes out of 1,000 studies (invented data for practice)",
+    "cols": [
+     "The idea is...",
+     "Number of ideas",
+     "Studies with a significant result"
+    ],
+    "rows": [
+     [
+      "True",
+      "100",
+      "80"
+     ],
+     [
+      "False",
+      "900",
+      "45"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-statistical-inference-psych-1",
+   "unit": "research-methods",
+   "topic": "statistical-inference-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In what fraction of the deals was the difference 5 minutes or more? Give a decimal.",
+   "stimulus": "statistical-inference-psych-s1",
+   "why": {
+    "correct": "12 ÷ 1,000 = 0.012. This is an estimate of the <i>p</i> value."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.0006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        42,
+        1000
+       ]
+      },
+      "why": "That is for 4 minutes or more. The study found 5.0."
+     },
+     {
+      "value": 12,
+      "why": "That is the count. Divide it by 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-statistical-inference-psych-2",
+   "unit": "research-methods",
+   "topic": "statistical-inference-psych",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does that number mean?",
+   "stimulus": "statistical-inference-psych-s1",
+   "options": [
+    "The chance that telling callers the wait has no effect is 1.2%",
+    "Telling callers the wait works for 98.8% of them",
+    "If the message had no effect, luck would give a gap this large about 1% of the time",
+    "The callers stayed 1.2% longer when they were told"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A <i>p</i> value is always \"if there were no effect, how often...?\"",
+    "options": [
+     "This turns it around. The dealing <i>assumed</i> no effect, so it cannot give the chance of it.",
+     "It says nothing about how many callers were affected.",
+     "Right: the computer’s deals show a world in which only luck is at work.",
+     "They stayed 5.0 minutes longer. The number is about luck, not about time."
+    ]
+   }
+  },
+  {
+   "id": "ips-statistical-inference-psych-3",
+   "unit": "research-methods",
+   "topic": "statistical-inference-psych",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "With the usual cutoff of 0.05, what should the researchers report?",
+   "stimulus": "statistical-inference-psych-s1",
+   "options": [
+    "A statistically significant difference",
+    "A difference that is not statistically significant",
+    "Proof that the message works",
+    "That the null hypothesis is true"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Significant\" is short for \"luck alone would rarely do this\".",
+    "options": [
+     "Right: 0.012 is below 0.05.",
+     "That would need a <i>p</i> value of 0.05 or more.",
+     "Luck is unlikely, not impossible. One study is not proof.",
+     "The result speaks against it."
+    ]
+   }
+  },
+  {
+   "id": "ips-statistical-inference-psych-4",
+   "unit": "research-methods",
+   "topic": "statistical-inference-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the effect size (Cohen’s <i>d</i>) in study 1?",
+   "stimulus": "statistical-inference-psych-s2",
+   "why": {
+    "correct": "2.5 ÷ 5 = 0.5: the groups differ by half a standard deviation."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2.5,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2.5,
+      "why": "That is the difference in words. Divide it by the standard deviation."
+     },
+     {
+      "value": 2,
+      "why": "That is upside down. Divide the difference by the standard deviation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-statistical-inference-psych-5",
+   "unit": "research-methods",
+   "topic": "statistical-inference-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the effect size (Cohen’s <i>d</i>) in study 3?",
+   "stimulus": "statistical-inference-psych-s2",
+   "why": {
+    "correct": "0.2 ÷ 5 = 0.04, close to nothing."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.2,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.2,
+      "why": "Divide the difference in words by the standard deviation, 5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-statistical-inference-psych-6",
+   "unit": "research-methods",
+   "topic": "statistical-inference-psych",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Studies 1 and 2 found the same difference. Why is only study 2 statistically significant?",
+   "stimulus": "statistical-inference-psych-s2",
+   "options": [
+    "Its course was twice as good",
+    "Its people had better memories to start with",
+    "Its standard deviation was much smaller",
+    "Its larger groups leave less room for luck"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same effect gives a smaller <i>p</i> value in a larger study.",
+    "options": [
+     "The gain was 2.5 words in both.",
+     "The table gives no sign of that, and chance formed the groups.",
+     "It was 5 in all three studies.",
+     "Right: with 200 people, a gap of 2.5 words is hard to get by luck."
+    ]
+   }
+  },
+  {
+   "id": "ips-statistical-inference-psych-7",
+   "unit": "research-methods",
+   "topic": "statistical-inference-psych",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A company wants to advertise with study 3: \"Significant improvement in memory!\" What is the most honest comment?",
+   "stimulus": "statistical-inference-psych-s2",
+   "options": [
+    "It is false, since the <i>p</i> value is above 0.01",
+    "It is real but tiny: a fifth of a word",
+    "It is the best evidence, since the study is the largest",
+    "It shows that the course works for each of the 12,000 people"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask two questions: Is it luck? And is it big enough to care about?",
+    "options": [
+     "The usual cutoff is 0.05, so the word is used correctly.",
+     "Right: statistically significant, and of no practical use.",
+     "The size of the study makes the estimate exact. What it shows exactly is a very small effect.",
+     "An average difference says nothing about each person."
+    ]
+   }
+  },
+  {
+   "id": "ips-statistical-inference-psych-8",
+   "unit": "research-methods",
+   "topic": "statistical-inference-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of all the significant results are false positives?",
+   "stimulus": "statistical-inference-psych-s3",
+   "why": {
+    "correct": "80 + 45 = 125 significant results. 45 ÷ 125 = 36%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      45,
+      {
+       "fn": "add",
+       "args": [
+        80,
+        45
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the share of <i>false ideas</i> that come out significant. The question starts from the significant results."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        45,
+        80
+       ]
+      },
+      "why": "Divide by all 125 significant results."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-statistical-inference-psych-9",
+   "unit": "research-methods",
+   "topic": "statistical-inference-psych",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What are the 20 true ideas without a significant result?",
+   "stimulus": "statistical-inference-psych-s3",
+   "options": [
+    "False positives (Type I errors)",
+    "False negatives (Type II errors)",
+    "Proof that the 20 ideas are wrong",
+    "Results of a biased sample"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "No significant result means \"not shown\". It does not mean \"shown to be nothing\".",
+    "options": [
+     "Those are the 45 false ideas that looked true.",
+     "Right: the effect is real, and the study missed it.",
+     "The table says that they are true.",
+     "Even perfect samples miss real effects now and then."
+    ]
+   }
+  },
+  {
+   "id": "ips-statistical-inference-psych-10",
+   "unit": "research-methods",
+   "topic": "statistical-inference-psych",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would make it easier to trust a single surprising result?",
+   "stimulus": "statistical-inference-psych-s3",
+   "options": [
+    "Hearing that it was reported in many newspapers",
+    "Knowing that its authors are famous",
+    "Seeing it come out again in a new study",
+    "Seeing that <i>p</i> was exactly 0.049"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "When true ideas are rare, many first findings are false alarms. Repeating the study sorts them out.",
+    "options": [
+     "Newspapers copy one another. They do not test.",
+     "Fame does not change the chance of a false positive.",
+     "Right: a false idea has only a 5% chance each time, so it seldom passes twice.",
+     "That is only just below the cutoff, which is weak evidence."
+    ]
+   }
+  },
+  {
+   "id": "ips-statistical-inference-psych-11",
+   "unit": "research-methods",
+   "topic": "statistical-inference-psych",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the null hypothesis say?",
+   "options": [
+    "That there is no real effect",
+    "That the study has been done badly",
+    "That the effect is large",
+    "That the sample is random"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Null\" means nothing. Researchers ask whether the data fit badly with \"nothing\".",
+    "options": [
+     "Right: any difference in the sample is put down to luck.",
+     "It is an assumption about the world, not about quality.",
+     "It says the opposite: zero.",
+     "That is a matter of method."
+    ]
+   }
+  },
+  {
+   "id": "ips-statistical-inference-psych-12",
+   "unit": "research-methods",
+   "topic": "statistical-inference-psych",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two reading programs differ by 6 points on a test. The 95% confidence interval for the difference runs from 1 to 11 points. What does this tell you?",
+   "options": [
+    "That 95% of children gained between 1 and 11 points",
+    "That the difference may well be zero",
+    "That the true difference is 6 points",
+    "That average differences from 1 to 11 points fit the data"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An interval gives the size and the uncertainty at once.",
+    "options": [
+     "The interval is about the average difference, not about each child.",
+     "Zero lies outside the interval.",
+     "Six is the best estimate. The true value may be higher or lower.",
+     "Right: 6 is the best guess, and the interval shows how sure we are."
+    ]
+   }
+  },
+  {
+   "id": "ips-statistical-inference-psych-13",
+   "unit": "research-methods",
+   "topic": "statistical-inference-psych",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes raise the power of a study to find a real effect? Select all that apply.",
+   "options": [
+    "Testing more people",
+    "Using a stricter cutoff, 0.01 in place of 0.05",
+    "Measuring the outcome more precisely",
+    "Reporting the result in more journals"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Many older studies in psychology had low power because their samples were small.",
+    "options": [
+     "Right: luck matters less in large groups.",
+     "This lowers false positives, and it makes real effects easier to miss.",
+     "Right: less noise makes the same effect easier to see.",
+     "That comes after the data are in."
+    ]
+   }
+  },
+  {
+   "id": "ips-statistical-inference-psych-14",
+   "unit": "research-methods",
+   "topic": "statistical-inference-psych",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A study of 30 people finds no significant effect of a breathing exercise on test worry (<i>p</i> = 0.20). Which conclusion is sound? Select all that apply.",
+   "options": [
+    "The exercise has no effect",
+    "There is a 20% chance that the exercise works",
+    "The study does not settle the question",
+    "The exercise makes worry worse"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Say \"we did not find evidence of an effect\", not \"there is no effect\".",
+    "options": [
+     "Failing to find an effect in a small study does not show that none exists.",
+     "A <i>p</i> value is not the chance that an idea is true.",
+     "Right: a larger study might find an effect or show that it is close to zero.",
+     "Nothing here points in that direction."
+    ]
+   }
+  },
+  {
+   "id": "ips-statistical-inference-psych-15",
+   "unit": "research-methods",
+   "topic": "statistical-inference-psych",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two studies of the same training find the same average gain of 4 points. The 95% confidence interval is 3 to 5 in study A and −6 to 14 in study B. Which statement is right?",
+   "options": [
+    "Study B shows a larger gain, since its interval reaches 14",
+    "Study A is more precise, and only A rules out zero",
+    "Both studies show that the training works",
+    "Study B shows that the training is useless"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A wide interval usually means few people or a noisy measure.",
+    "options": [
+     "The best guess is 4 points in both. The width shows uncertainty.",
+     "Right: 3 to 5 is narrow and does not include 0.",
+     "Study B’s interval includes 0 and even a loss of 6 points.",
+     "Its interval fits a loss, no change and a large gain. It leaves the question open."
+    ]
+   }
+  },
+  {
+   "id": "ips-statistical-inference-psych-16",
+   "unit": "research-methods",
+   "topic": "statistical-inference-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A researcher tests 60 ideas, none of which is true, with a cutoff of 0.05. How many significant results should be expected by luck?",
+   "why": {
+    "correct": "0.05 × 60 = 3. Three \"discoveries\", and not one of them real."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      60,
+      0.05
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        0.05
+       ]
+      },
+      "why": "Multiply the number of tests by the chance of a false positive. Do not divide."
+     },
+     {
+      "value": 0,
+      "why": "Luck gives false positives even when no idea is true: 5% of the time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-statistical-inference-psych-17",
+   "unit": "research-methods",
+   "topic": "statistical-inference-psych",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A screening test tells a healthy person that they have a disorder. In the language of statistics, what is this?",
+   "options": [
+    "A false negative",
+    "A small effect size",
+    "A false positive",
+    "A null hypothesis"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Positive: \"something is there.\" False: it is not.",
+    "options": [
+     "That would be telling an ill person that they are healthy.",
+     "No size of a difference is involved.",
+     "Right: it reports something that is not there.",
+     "That is an assumption, not an error."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "topic": "statistical-inference-psych",
+ "hook": "Flip a coin ten times and get seven heads. Is the coin crooked, or was it luck? Each time a study finds a difference, researchers face the same question. Happily, luck is predictable.",
+ "prereq": [
+  {
+   "q": "Two groups have means of 14 and 18, and the standard deviation is 8. How far apart are they in standard deviations?",
+   "options": [
+    "0.5",
+    "4",
+    "2"
+   ],
+   "correct": 0,
+   "why": "(18 − 14) ÷ 8 = 0.5. That is an effect size, and it works just like a z score.",
+   "review": "describing-data-psych"
+  },
+  {
+   "q": "Groups formed by random assignment differ a little even before the treatment. Why?",
+   "options": [
+    "Chance never makes them exactly alike",
+    "The experimenter chose badly",
+    "The control group knows what is coming"
+   ],
+   "correct": 0,
+   "why": "So a small difference at the end might be luck too. This topic shows how to judge it.",
+   "review": "experimental-design"
+  }
+ ],
+ "figure": {
+  "figure": "inference-shuffle-luck",
+  "caption": "Deal the same 40 numbers again and again, and you see what luck can do."
+ },
+ "chain": [
+  {
+   "cause": "A study finds a difference between groups",
+   "effect": "it might be real, or it might be luck"
+  },
+  {
+   "cause": "Assume for a moment that there is no effect",
+   "effect": "you can work out how large luck’s differences usually are"
+  },
+  {
+   "cause": "The study’s difference is larger than luck usually gives",
+   "effect": "the p value is small, and the result is statistically significant"
+  },
+  {
+   "cause": "The effect size is worked out as well",
+   "effect": "you know whether the difference is large enough to matter"
+  }
+ ],
+ "ideas": [
+  "<i>p</i> <b>value</b>: if there were no effect, how often would luck give a result this large?",
+  "<b>Statistically significant</b> (usually <i>p</i> &lt; 0.05) does not mean large or important.",
+  "<b>Effect size</b> tells how large. <b>Confidence interval</b>: which values fit the data.",
+  "<b>False positive</b>: an effect that is not there. <b>False negative</b>: a real one that was missed."
+ ],
+ "misconception": {
+  "wrong": "p = 0.03 means that there is a 3% chance that the result is wrong.",
+  "right": "It means that <i>if</i> there were no effect, results this large would come up 3% of the time. How likely the idea is to be true depends on more than that."
+ },
+ "check": [
+  "ips-statistical-inference-psych-1",
+  "ips-statistical-inference-psych-2",
+  "ips-statistical-inference-psych-3",
+  "ips-statistical-inference-psych-6",
+  "ips-statistical-inference-psych-7",
+  "ips-statistical-inference-psych-11",
+  "ips-statistical-inference-psych-12",
+  "ips-statistical-inference-psych-15"
+ ],
+ "summary": "Inferential statistics ask whether a result could be luck. The p value says how often luck alone would give a result at least this large. Below 0.05 it is usually called statistically significant. That says nothing about size, so look at the effect size and the confidence interval too. Errors go both ways: false alarms and missed effects."
+}

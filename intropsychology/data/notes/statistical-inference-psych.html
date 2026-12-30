@@ -1,0 +1,57 @@
+<p>A town changes its bus signs, and in the next week 12 fewer people get lost. Is it the signs? Numbers go up and down every week. Before anyone celebrates, someone should ask, "How much do they move when nothing has changed?"</p>
+<p><b>Inferential statistics</b> answer that question. They help us go from a sample to the population, with an honest statement of doubt.</p>
+
+<h2>Could it be luck?</h2>
+<p>Start with the dull possibility: the <b>null hypothesis</b> says that there is no real effect and that any difference is luck. Then ask how surprising the data would be if that were so.</p>
+<p>Here is a way to see it. Forty callers are put on hold. Half are told how long the wait will be, and they stay 5.0 minutes longer on average. Now write the 40 waiting times on cards, shuffle them, and deal two piles of 20. The difference between the piles is pure luck. Do this 1,000 times.</p>
+<figure id="fig-luck" data-fig="inference-shuffle-luck"><figcaption>An invented study and a real computer simulation of 1,000 deals. Red bars are at least as far from 0 as the study’s own result.</figcaption></figure>
+<p>Only 12 of 1,000 deals gave a difference of 5 minutes or more, in either direction. So the <b><i>p</i> value</b> is about 0.012. It is the chance of a result at least this large <i>if the null hypothesis were true</i>.</p>
+<p>By custom, a result with <i>p</i> below 0.05 is called <b>statistically significant</b>. The line at 0.05 is a habit, not a law of nature. A result at 0.049 and one at 0.051 say nearly the same thing.</p>
+
+<h2>What <i>p</i> does not say</h2>
+<ul>
+<li>It is <b>not</b> the chance that the result is luck, and not the chance that the null hypothesis is true.</li>
+<li>It does <b>not</b> tell you how large the effect is.</li>
+<li>A large <i>p</i> does <b>not</b> show that there is no effect. The study may have been too small to see it.</li>
+</ul>
+
+<h2>How large is it?</h2>
+<p>An <b>effect size</b> answers this. For a difference between two means, a common one is Cohen’s <i>d</i>:</p>
+<p>$$d = \frac{\text{mean of one group} - \text{mean of the other}}{\text{standard deviation}}$$</p>
+<figure id="fig-sizes" data-fig="inference-effect-sizes"><figcaption>Even with a "large" effect, the two groups overlap a great deal. A difference between averages is not a difference between everyone.</figcaption></figure>
+<p>Jacob Cohen suggested calling 0.2 small, 0.5 medium and 0.8 large, and he warned against using the labels blindly. A small effect on heart attacks, spread over millions of people, matters a lot. For correlations, <i>r</i> itself is an effect size.</p>
+<div class="worked">
+<p><b>Worked problem: significant and small.</b> A sleep app is tested on 10,000 people. The app group sleeps 3 minutes longer a night. The standard deviation is 60 minutes, and <i>p</i> = 0.01. Should you be impressed?</p>
+<p><b>1. Luck?</b> 0.01 is below 0.05, so the result is statistically significant. Luck is an unlikely explanation.</p>
+<p><b>2. Size?</b> <i>d</i> = 3 ÷ 60 = 0.05. That is tiny.</p>
+<p><b>3. Meaning?</b> Three minutes a night will hardly be noticed.</p>
+<p><b>4. Why so significant, then?</b> With 10,000 people, even a very small difference stands out from luck.</p>
+</div>
+
+<h2>A range is better than a yes or no</h2>
+<p>A <b>confidence interval</b> gives a range of values that fit the data. "The course adds 4 points, 95% confidence interval 1 to 7" tells you the best guess (4), the uncertainty (1 to 7), and that zero does not fit well. A narrow interval means a precise study.</p>
+
+<h2>Two ways to be wrong</h2>
+<table class="compare">
+<thead><tr><th></th><th>There is no effect</th><th>There is an effect</th></tr></thead>
+<tbody>
+<tr><th>Result is significant</th><td><b>False positive</b> (Type I error)</td><td>Correct</td></tr>
+<tr><th>Result is not significant</th><td>Correct</td><td><b>False negative</b> (Type II error)</td></tr>
+</tbody>
+</table>
+<p>A cutoff of 0.05 means that when there is no effect, about 1 study in 20 will still say that there is. <b>Statistical power</b> is the chance of finding an effect that is there. Larger samples and better measures raise it.</p>
+<div class="worked">
+<p><b>Worked problem: one hit out of twenty.</b> A company tests whether 20 different colors of a button change clicks. None of them really does. How many "significant" results should it expect, and what should it do with one?</p>
+<p><b>1. Chance of a false positive in each test.</b> 0.05.</p>
+<p><b>2. Expected number in 20 tests.</b> 20 × 0.05 = 1.</p>
+<p><b>3. So one "winning" color is just what luck would give.</b></p>
+<p><b>4. What to do.</b> Test that one color again with new visitors. If it was luck, it will most likely fail.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading "significant" as "important".</b> Ask for the effect size.</li>
+<li><b>"We proved the null hypothesis."</b> You can only fail to find evidence against it.</li>
+<li><b>Mixing up the two errors.</b> False <i>positive</i>: you said yes and were wrong. False <i>negative</i>: you said no and were wrong.</li>
+<li><b>Forgetting the "if".</b> A <i>p</i> value always begins with "if there were no effect".</li>
+</ul>
