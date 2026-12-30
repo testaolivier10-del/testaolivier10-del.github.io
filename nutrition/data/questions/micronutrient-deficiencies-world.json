@@ -1,0 +1,668 @@
+{
+ "stimuli": {
+  "micronutrient-deficiencies-world-s1": {
+   "kind": "quantitative",
+   "title": "Which food should carry the iron?",
+   "text": "A health ministry wants to add iron to one food. It wants to reach poor families in villages above all.",
+   "invented": true,
+   "table": {
+    "caption": "Four possible carriers (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Food",
+     "Households that buy it",
+     "Eaten a day by an adult",
+     "Made in"
+    ],
+    "rows": [
+     [
+      "Wheat flour",
+      "88%",
+      "170 g",
+      "14 mills"
+     ],
+     [
+      "Corn meal, ground at home",
+      "6%",
+      "240 g",
+      "thousands of homes"
+     ],
+     [
+      "Breakfast cereal",
+      "9%",
+      "35 g",
+      "2 factories"
+     ],
+     [
+      "Bottled fish sauce",
+      "31%",
+      "12 g",
+      "40 workshops"
+     ]
+    ]
+   }
+  },
+  "micronutrient-deficiencies-world-s2": {
+   "kind": "quantitative",
+   "title": "White or orange?",
+   "text": "In an invented trial, 600 families in a dry region get cuttings of sweet potato. Half get their usual white kind, half an orange kind. After two years children are tested.",
+   "invented": true,
+   "table": {
+    "caption": "Two kinds of sweet potato (invented data for practice) (invented data for practice)",
+    "cols": [
+     "",
+     "White kind",
+     "Orange kind"
+    ],
+    "rows": [
+     [
+      "Beta-carotene in a cup, cooked (mcg)",
+      "0",
+      "9,600"
+     ],
+     [
+      "Children with low vitamin A in the blood",
+      "31%",
+      "19%"
+     ],
+     [
+      "Harvest (tonnes per hectare)",
+      "8.1",
+      "8.4"
+     ],
+     [
+      "Families who still plant it",
+      "96%",
+      "74%"
+     ]
+    ]
+   }
+  },
+  "micronutrient-deficiencies-world-s3": {
+   "kind": "quantitative",
+   "title": "Four ways, one budget",
+   "text": "A province with 200,000 young children compares four ways to prevent a lack of vitamin A.",
+   "invented": true,
+   "table": {
+    "caption": "Costs and reach (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Way",
+     "Cost for a child a year (dollars)",
+     "Children reached"
+    ],
+    "rows": [
+     [
+      "Capsules twice a year",
+      "1.20",
+      "85%"
+     ],
+     [
+      "Fortified oil",
+      "0.30",
+      "60%"
+     ],
+     [
+      "Powder packets for porridge",
+      "4.50",
+      "40%"
+     ],
+     [
+      "Home gardens with lessons",
+      "19.00",
+      "15%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-micronutrient-deficiencies-world-1",
+   "unit": "food-systems",
+   "topic": "micronutrient-deficiencies-world",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which food is the best carrier?",
+   "stimulus": "micronutrient-deficiencies-world-s1",
+   "options": [
+    "Corn meal, since people eat the most of it",
+    "Breakfast cereal, since two factories are easy to check",
+    "Wheat flour",
+    "Fish sauce, since a little is enough"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A good carrier is eaten by almost all, in steady amounts, and passes through few hands.",
+    "options": [
+     "Hardly anyone buys it, so no factory can add iron.",
+     "It reaches 9%, and not the poorest.",
+     "Right: most families buy it, eat it each day, and few mills make it.",
+     "It reaches less than a third."
+    ]
+   }
+  },
+  {
+   "id": "ntr-micronutrient-deficiencies-world-2",
+   "unit": "food-systems",
+   "topic": "micronutrient-deficiencies-world",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The flour is to bring 5.1 mg of iron a day in 170 g. How many milligrams of iron must be added to a kilogram of flour?",
+   "stimulus": "micronutrient-deficiencies-world-s1",
+   "why": {
+    "correct": "$170$ g $= 0.17$ kg. $\\frac{5.1}{0.17} = 30$ mg in a kilogram."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5.1,
+      0.17
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5.1,
+        0.17
+       ]
+      },
+      "why": "Divide the iron by the kilograms that carry it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-micronutrient-deficiencies-world-3",
+   "unit": "food-systems",
+   "topic": "micronutrient-deficiencies-world",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two years later iron deficiency has fallen in cities, but not in remote villages. What is the likely reason?",
+   "stimulus": "micronutrient-deficiencies-world-s1",
+   "options": [
+    "Villages grind their own corn and buy little flour",
+    "Iron works in cities and not in villages",
+    "People in villages have stored too much iron",
+    "The mills put the iron into the sacks for the cities first, and it sinks during the trip"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For such families another way is needed: supplements, powders or a better crop.",
+    "options": [
+     "Right: the program misses those who do not buy the carrier.",
+     "Bodies are the same.",
+     "They still lack it.",
+     "It is mixed into the flour."
+    ]
+   }
+  },
+  {
+   "id": "ntr-micronutrient-deficiencies-world-4",
+   "unit": "food-systems",
+   "topic": "micronutrient-deficiencies-world",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The body needs 12 mcg of beta-carotene from food for 1 mcg of vitamin A activity (RAE). A child eats a quarter of a cup of the orange kind. How many mcg RAE is that?",
+   "stimulus": "micronutrient-deficiencies-world-s2",
+   "why": {
+    "correct": "$\\frac{9{,}600}{4} = 2{,}400$ mcg of beta-carotene. $\\frac{2{,}400}{12} = 200$ mcg RAE."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        9600,
+        4
+       ]
+      },
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "mcg RAE",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9600,
+        12
+       ]
+      },
+      "why": "That is a whole cup. The child eats a quarter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-micronutrient-deficiencies-world-5",
+   "unit": "food-systems",
+   "topic": "micronutrient-deficiencies-world",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The RDA for a child of two is 300 mcg RAE. What does the quarter cup bring, and what helps it to be absorbed?",
+   "stimulus": "micronutrient-deficiencies-world-s2",
+   "options": [
+    "The whole RDA, and vitamin C helps",
+    "Two thirds of it, and a little fat helps",
+    "Two thirds of it, and cold water helps",
+    "A tenth of it, and nothing changes that"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A spoon of peanut paste or oil in the mash does the job.",
+    "options": [
+     "It brings two thirds.",
+     "Right: beta-carotene dissolves in fat.",
+     "Water does not dissolve it.",
+     "200 of 300 is 67%."
+    ]
+   }
+  },
+  {
+   "id": "ntr-micronutrient-deficiencies-world-6",
+   "unit": "food-systems",
+   "topic": "micronutrient-deficiencies-world",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A quarter of the families went back to the white kind. Which question is most useful now?",
+   "stimulus": "micronutrient-deficiencies-world-s2",
+   "options": [
+    "Why do these families not care about their children?",
+    "How can the white kind be banned?",
+    "Is the test for vitamin A wrong?",
+    "How do taste, cooking and storage compare for them?"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Breeders now ask cooks and children early. The best nutrient is the one that is eaten.",
+    "options": [
+     "It judges and does not ask.",
+     "People may have good reasons to keep it.",
+     "It has nothing to do with planting.",
+     "Right: a crop that is not liked helps nobody."
+    ]
+   }
+  },
+  {
+   "id": "ntr-micronutrient-deficiencies-world-7",
+   "unit": "food-systems",
+   "topic": "micronutrient-deficiencies-world",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does it cost in a year to reach 85% of the children with capsules?",
+   "stimulus": "micronutrient-deficiencies-world-s3",
+   "why": {
+    "correct": "$200{,}000 \\times 0.85 = 170{,}000$ children. $170{,}000 \\times 1.20 = 204{,}000$ dollars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        200000,
+        0.85
+       ]
+      },
+      1.2
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "askUnit": false,
+    "tol": 500,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        200000,
+        1.2
+       ]
+      },
+      "why": "That pays for each child. The program reaches 85% of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-micronutrient-deficiencies-world-8",
+   "unit": "food-systems",
+   "topic": "micronutrient-deficiencies-world",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A minister says: \"Gardens cost 60 times as much as oil, so gardens are a waste.\" What does this overlook?",
+   "stimulus": "micronutrient-deficiencies-world-s3",
+   "options": [
+    "Gardens are cheaper than oil",
+    "Gardens also bring other nutrients, food and income",
+    "Oil has no vitamin A",
+    "The number of children is too small to compare the ways"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cheap and quick ways suit an emergency. Slow ones may outlast the program.",
+    "options": [
+     "They cost far more in the table.",
+     "Right: the table counts vitamin A alone.",
+     "Fortified oil does.",
+     "200,000 is plenty."
+    ]
+   }
+  },
+  {
+   "id": "ntr-micronutrient-deficiencies-world-9",
+   "unit": "food-systems",
+   "topic": "micronutrient-deficiencies-world",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Money for the capsules ends after five years. What happens to the vitamin A of the children?",
+   "stimulus": "micronutrient-deficiencies-world-s3",
+   "options": [
+    "It stays high for life",
+    "It rises, since the body has learned to make it",
+    "It falls again, unless diets or foods have changed",
+    "It does not change, since vitamin A was fine before"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "So most plans use capsules as a bridge until better food is within reach.",
+    "options": [
+     "The liver holds a store for months, not for decades.",
+     "The body cannot learn that.",
+     "Right: a capsule treats the lack, not its cause.",
+     "The program began because it was low."
+    ]
+   }
+  },
+  {
+   "id": "ntr-micronutrient-deficiencies-world-10",
+   "unit": "food-systems",
+   "topic": "micronutrient-deficiencies-world",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does \"hidden hunger\" mean?",
+   "options": [
+    "A lack of vitamins or minerals that may not be seen",
+    "Hunger that people are ashamed to talk about",
+    "The hunger felt at night",
+    "A shortage of food that a government keeps secret from its people and from other countries"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Iron, zinc, vitamin A, iodine and folate are short most often.",
+    "options": [
+     "Right: calories can be sufficient.",
+     "That exists, but it is not the meaning.",
+     "That is appetite.",
+     "That is not the meaning."
+    ]
+   }
+  },
+  {
+   "id": "ntr-micronutrient-deficiencies-world-11",
+   "unit": "food-systems",
+   "topic": "micronutrient-deficiencies-world",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pairs of a lack and its harm are correct? Select all that apply.",
+   "options": [
+    "Iodine and night blindness",
+    "Folate and neural tube defects",
+    "Iron and soft bones",
+    "Zinc and more diarrhea in children"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Lacks often come together, since they share a cause: a diet of one staple with little else.",
+    "options": [
+     "Night blindness comes from a lack of vitamin A.",
+     "Right: the lack acts in the first weeks of pregnancy.",
+     "Soft bones come from a lack of vitamin D.",
+     "Right: zinc is needed by the gut and by defense cells."
+    ]
+   }
+  },
+  {
+   "id": "ntr-micronutrient-deficiencies-world-12",
+   "unit": "food-systems",
+   "topic": "micronutrient-deficiencies-world",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a region with malaria, anemia is common. Iron tablets help some children and not others. Why?",
+   "options": [
+    "Iron is not absorbed in warm countries, so tablets pass through",
+    "Anemia is a sign of too much iron",
+    "The children did not like the taste",
+    "Anemia has other causes too, such as malaria and worms"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In places with malaria, iron for children is given together with protection from malaria.",
+    "options": [
+     "Climate does not stop absorption.",
+     "It is mostly the reverse.",
+     "It may matter, but does not explain it well.",
+     "Right: iron cannot repair those."
+    ]
+   }
+  },
+  {
+   "id": "ntr-micronutrient-deficiencies-world-13",
+   "unit": "food-systems",
+   "topic": "micronutrient-deficiencies-world",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Name the approach.",
+   "why": {
+    "correct": "Several ways can work side by side, as long as someone checks that nobody gets too much."
+   },
+   "specific": {
+    "frame": "Salt with iodine is an example of ___. Beans bred to hold more iron are an example of ___. A packet stirred into porridge at home is ___.",
+    "slots": {
+     "a": {
+      "label": "Approach",
+      "options": [
+       "mass fortification",
+       "biofortification",
+       "dietary diversity"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There the crop itself is changed.",
+       "2": "Salt adds no food group."
+      }
+     },
+     "b": {
+      "label": "Approach",
+      "options": [
+       "biofortification",
+       "mass fortification",
+       "enrichment"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nothing is added in a factory.",
+       "2": "That puts back what milling took."
+      }
+     },
+     "c": {
+      "label": "Approach",
+      "options": [
+       "a micronutrient powder",
+       "a carrier food",
+       "a crop"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It carries nothing that a factory added to a staple.",
+       "2": "It is a product from a factory."
+      }
+     }
+    },
+    "model": "Iodized salt is mass fortification, iron beans are biofortification, and the packet is a micronutrient powder."
+   }
+  },
+  {
+   "id": "ntr-micronutrient-deficiencies-world-14",
+   "unit": "food-systems",
+   "topic": "micronutrient-deficiencies-world",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A refugee camp gets the same ration each day: white corn meal, oil, beans and salt. After three months some people have bleeding gums. What is missing?",
+   "options": [
+    "Iodine, since the food is dry",
+    "Protein, since there is no meat",
+    "Vitamin C, since nothing is fresh",
+    "Vitamin A, since corn meal is white"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fresh vegetables, vitamin C tablets or a fortified blend solve it within weeks.",
+    "options": [
+     "A lack of iodine shows at the thyroid.",
+     "Beans and corn bring protein.",
+     "Right: it is scurvy, and it has broken out in camps before.",
+     "A lack would show in the eyes first."
+    ]
+   }
+  },
+  {
+   "id": "ntr-micronutrient-deficiencies-world-15",
+   "unit": "food-systems",
+   "topic": "micronutrient-deficiencies-world",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A country starts to fortify oil with vitamin A, while capsules go on and sugar has been fortified for years. Which check matters most now?",
+   "options": [
+    "Do some children get more than the UL?",
+    "Does the oil still have calories?",
+    "Will adults stop using salt?",
+    "Can the capsules be made in a brighter color, so that small children like them more?"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Programs run by different offices often do not know about each other.",
+    "options": [
+     "Right: three programs add up in the same child.",
+     "It has, and this is not in doubt.",
+     "Salt is not part of this plan.",
+     "Color does not change the dose."
+    ]
+   }
+  },
+  {
+   "id": "ntr-micronutrient-deficiencies-world-16",
+   "unit": "food-systems",
+   "topic": "micronutrient-deficiencies-world",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is salt used for iodine in most countries, although people are advised to eat less salt?",
+   "options": [
+    "Salt makes iodine stronger",
+    "Nearly everyone eats a little of it each day",
+    "Iodine cures high blood pressure",
+    "Other foods lose their taste with iodine, and salt is the one food that hides it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The two aims fit together: less salt, and all of it iodized.",
+    "options": [
+     "It does not change its effect.",
+     "Right: the amount of iodine can be raised if people eat less salt.",
+     "It does not.",
+     "Milk or bread can carry it too."
+    ]
+   }
+  },
+  {
+   "id": "ntr-micronutrient-deficiencies-world-17",
+   "unit": "food-systems",
+   "topic": "micronutrient-deficiencies-world",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sugar is fortified with 15 mg of vitamin A in a kilogram. A child eats 20 g of sugar a day. How many mcg of vitamin A is that? Write the calculation.",
+   "why": {
+    "correct": "$20$ g $= 0.020$ kg. $15 \\times 0.020 = 0.30$ mg $= 300$ mcg."
+   },
+   "setup": {
+    "answer": "15 * 1000 * 20 / 1000",
+    "mistakes": [
+     {
+      "expr": "15 * 20 / 1000",
+      "why": "That is the answer in mg. Multiply by 1,000 to get mcg."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         20,
+         1000
+        ]
+       },
+       15000
+      ]
+     },
+     "prob": false,
+     "unit": "mcg",
+     "askUnit": false,
+     "tol": 2
+    }
+   }
+  }
+ ]
+}
