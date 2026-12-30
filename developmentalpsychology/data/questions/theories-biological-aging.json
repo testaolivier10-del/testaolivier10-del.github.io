@@ -1,0 +1,620 @@
+{
+ "stimuli": {
+  "theories-biological-aging-s1": {
+   "kind": "quantitative",
+   "title": "Cells in a dish",
+   "text": "An invented laboratory grows skin cells from three donors and counts how often the cells divide before they stop.",
+   "invented": true,
+   "table": {
+    "caption": "Number of divisions (invented data for practice)",
+    "cols": [
+     "Donor",
+     "Divisions until they stop"
+    ],
+    "rows": [
+     [
+      "Fetus",
+      "50"
+     ],
+     [
+      "Person of 35",
+      "41"
+     ],
+     [
+      "Person of 85",
+      "29"
+     ]
+    ]
+   }
+  },
+  "theories-biological-aging-s2": {
+   "kind": "quantitative",
+   "title": "Tablets against rust?",
+   "text": "Free radicals harm cells, and antioxidants catch them. So large trials gave people antioxidant tablets. This invented trial has a typical result: 10,000 people of 60, assigned by lot, followed for eight years.",
+   "invented": true,
+   "table": {
+    "caption": "Results after eight years (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Deaths in eight years"
+    ],
+    "rows": [
+     [
+      "Antioxidant tablets",
+      "5,000",
+      "460"
+     ],
+     [
+      "Tablets without effect",
+      "5,000",
+      "450"
+     ]
+    ]
+   }
+  },
+  "theories-biological-aging-s3": {
+   "kind": "text",
+   "title": "Four voices at a table",
+   "text": "Four students explain why living things age. Read what they say. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Nestor:</b> “A house gets cracks. You repair, but not each crack. One day there are too many.”</p><p><b>Vashti:</b> “Puberty has a timetable. Menopause has one. Why should old age not have one?”</p><p><b>Silvio:</b> “A mouse gets eaten within a year or two. Why should nature build it to last for thirty?”</p><p><b>Dunja:</b> “Some cells stop working and will not leave. They grumble and make the others sick.”</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-theories-biological-aging-1",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "theories-biological-aging",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What are telomeres?",
+   "options": [
+    "Cells that no longer divide",
+    "Caps at the ends of chromosomes",
+    "Molecules that attack the DNA",
+    "Genes that decide on the day on which a person will die"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With most divisions a small piece of the cap is lost.",
+    "options": [
+     "Those are senescent cells.",
+     "Right: they protect the ends, a little like the plastic tips of shoelaces.",
+     "Those are free radicals.",
+     "There are no such genes."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theories-biological-aging-2",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "theories-biological-aging",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many divisions fewer do the cells of the person of 85 manage than those of the fetus?",
+   "stimulus": "theories-biological-aging-s1",
+   "why": {
+    "correct": "$50 - 29 = 21$ divisions."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      50,
+      29
+     ]
+    },
+    "prob": false,
+    "unit": "divisions",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        41,
+        29
+       ]
+      },
+      "why": "That compares the two adults."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        50,
+        41
+       ]
+      },
+      "why": "That is the person of 35."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-theories-biological-aging-3",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "theories-biological-aging",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which kind of theory does this result fit best?",
+   "stimulus": "theories-biological-aging-s1",
+   "options": [
+    "Damage from sunlight",
+    "Poor food",
+    "Bad habits of the donors, since older people have had more time to pick them up",
+    "A built-in limit in the cell"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Leonard Hayflick described this limit in 1961. Before that, cells were thought to divide without end.",
+    "options": [
+     "The cells grew in the same dish without sun.",
+     "Each group of cells had the same food.",
+     "A dish does not know habits. And even cells of a fetus stop.",
+     "Right: the cells seem to count their divisions."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theories-biological-aging-4",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "theories-biological-aging",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"So people die when their cells have used up their divisions.\" What speaks against this?",
+   "stimulus": "theories-biological-aging-s1",
+   "options": [
+    "Cells of the person of 85 can still divide",
+    "Cells of old people do not divide",
+    "Cells in a dish live forever",
+    "The limit exists in the cells of a fetus and is gone in the cells of an adult person"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Heart muscle and most nerve cells hardly divide in adults at all. They age in some other way.",
+    "options": [
+     "Right: 29 divisions are left, far more than are needed in the rest of a life.",
+     "The table shows that they do.",
+     "They stop, as the table shows.",
+     "All three groups of cells reached a limit."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theories-biological-aging-5",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "theories-biological-aging",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the people with antioxidant tablets died?",
+   "stimulus": "theories-biological-aging-s2",
+   "why": {
+    "correct": "$\\frac{460}{5000} = 9.2\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      460,
+      5000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        460,
+        10000
+       ]
+      },
+      "why": "Divide by the people in this group, 5,000."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        450,
+        5000
+       ]
+      },
+      "why": "That is the other group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-theories-biological-aging-6",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "theories-biological-aging",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best conclusion from the trial?",
+   "stimulus": "theories-biological-aging-s2",
+   "options": [
+    "The tablets shorten life",
+    "The tablets lengthen life",
+    "The tablets did not lengthen life in this group",
+    "Free radicals do not exist, because catching them with tablets made no difference to how long people lived"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Real trials found the same, and in smokers high doses of beta carotene even raised the risk of lung cancer.",
+    "options": [
+     "A difference of 10 deaths among 10,000 people can easily be chance.",
+     "There is no sign of it: 9.2% against 9.0%.",
+     "Right: the two groups did about equally well.",
+     "They can be measured. The simple step from tablet to long life is what failed."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theories-biological-aging-7",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "theories-biological-aging",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the result mean for the free radical theory?",
+   "stimulus": "theories-biological-aging-s2",
+   "options": [
+    "It is proved",
+    "In its simple form it is in trouble",
+    "It is untouched, because theories about cells have nothing to do with people",
+    "It has to be right, since the harm that free radicals do to the DNA was seen in the laboratory"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cells also use small amounts of free radicals as signals. \"Fewer\" may not be \"better.\"",
+    "options": [
+     "A failed prediction does not prove a theory.",
+     "Right: if free radicals were the main cause, catching them should help.",
+     "A theory of human aging has to hold for humans.",
+     "Harm in a dish does not show that this is what ages a person."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theories-biological-aging-8",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "theories-biological-aging",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Who argues for a programmed theory?",
+   "stimulus": "theories-biological-aging-s3",
+   "options": [
+    "Nestor",
+    "Vashti",
+    "Silvio",
+    "Dunja, since the cells that she describes have a program that makes them grumble"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Menopause is the best case for a program. For the aging of the whole body there is no such clear clock.",
+    "options": [
+     "Cracks and repairs: this is a damage theory.",
+     "Right: she speaks of a built-in timetable.",
+     "He asks what evolution could favor.",
+     "She speaks of cells that disturb their neighbors."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theories-biological-aging-9",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "theories-biological-aging",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Silvio's thought is the disposable soma theory. What does it predict?",
+   "stimulus": "theories-biological-aging-s3",
+   "options": [
+    "Mice live longer than elephants",
+    "Animals stop aging if they are well fed",
+    "Each kind of animal lives as long as its heart can beat, whatever its enemies are",
+    "Animals with few enemies age more slowly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Soma\" is Greek for body. Energy that goes into young is missing for repair.",
+    "options": [
+     "It is the other way round, and the theory agrees.",
+     "Aging goes on in zoos, too.",
+     "This is another idea, about beats.",
+     "Right: where a long life is likely, repair pays off. Bats and big birds live long for their size."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theories-biological-aging-10",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "theories-biological-aging",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What are the cells that Dunja describes called?",
+   "stimulus": "theories-biological-aging-s3",
+   "options": [
+    "Senescent cells",
+    "Telomeres",
+    "Free radicals",
+    "Stem cells, since they stay in the body for the whole of life and can become other cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In old mice, removing such cells improved health. In people this is being tested, and it is too early to say more.",
+    "options": [
+     "Right: they have stopped dividing, and their signals feed inflammation.",
+     "These are parts of chromosomes.",
+     "These are molecules and not cells.",
+     "Stem cells renew tissue. Those in the text disturb it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theories-biological-aging-11",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "theories-biological-aging",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented sample the telomeres of white blood cells measure 8.0 units on average at age 20 and 6.5 at age 70. How many units are lost per decade?",
+   "why": {
+    "correct": "$8.0 - 6.5 = 1.5$ units in 50 years, or 5 decades: $\\frac{1.5}{5} = 0.3$ units per decade."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        8.0,
+        6.5
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "units per decade",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        8.0,
+        6.5
+       ]
+      },
+      "why": "That is the loss over all 50 years."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.5,
+        50
+       ]
+      },
+      "why": "That is the loss per year."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-theories-biological-aging-12",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "theories-biological-aging",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which observations fit damage theories? Select all that apply.",
+   "options": [
+    "Errors in the DNA of cells add up with age",
+    "Menopause comes at about 51 in most women",
+    "Smoke and strong sunlight age the skin faster",
+    "Cells of a fetus stop after about 50 divisions"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Most researchers think that both kinds of causes work together.",
+    "options": [
+     "Correct: repair misses some of them.",
+     "A fixed age fits a timetable better.",
+     "Correct: more damage, more aging.",
+     "This fits a built-in limit."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theories-biological-aging-13",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "theories-biological-aging",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A company sells a telomere test: \"Learn your true age!\" Which objection holds? Select all that apply.",
+   "options": [
+    "Telomeres do not exist in people",
+    "People of the same age differ widely in telomere length",
+    "Telomeres get longer with age in most people",
+    "The length of telomeres is the same in everyone"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Telomeres are useful in studies of groups. For one person the birth certificate is the better test.",
+    "options": [
+     "They do, in each cell with a nucleus.",
+     "Correct: the overlap is so large that one value says little about one person.",
+     "They get shorter on average.",
+     "Then a test would be of no use, but it is not so."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theories-biological-aging-14",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "theories-biological-aging",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Some people of 70 have a biological age of 62 by an epigenetic clock. What does the clock measure?",
+   "options": [
+    "How often the heart has beaten",
+    "The number of cells in the body",
+    "The pattern of methyl groups on the DNA",
+    "The order of the letters in the DNA, which is rewritten little by little in the course of life"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In groups, a clock that runs ahead goes with earlier illness. Whether slowing the clock lengthens life is not known.",
+    "options": [
+     "It does not look at the heart.",
+     "This does not change in a regular way.",
+     "Right: it changes with age in a fairly regular way.",
+     "The letters stay, apart from rare errors."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theories-biological-aging-15",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "theories-biological-aging",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Worms, flies and mice often live longer if they get less food than they would eat. Why should one not simply copy this?",
+   "options": [
+    "People do not eat",
+    "Mice and people share no genes",
+    "The animal studies were not real experiments, because animals are not able to give consent",
+    "Proof of longer life in people is missing, and harm is possible"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A result from a cage is a question for research and not a plan for a person.",
+    "options": [
+     "This is no serious answer.",
+     "They share most of them.",
+     "They were experiments, with groups and measures.",
+     "Right: older people above all can lose muscle and bone, and too little food is a danger."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theories-biological-aging-16",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "theories-biological-aging",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"The body wears out like a shoe, so rest as much as you can.\" Which fact speaks most clearly against this?",
+   "options": [
+    "Shoes are made of leather",
+    "Muscles and bones grow stronger when used",
+    "Old people sleep less than young ones",
+    "Joints can hurt after hard work, and in this case it is a good idea to rest them for some days"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Lying in bed for weeks makes a person lose strength quickly, at 25 and much more at 75.",
+    "options": [
+     "The material is not the point.",
+     "Right: a living body answers to load with repair and growth. A shoe does not.",
+     "This does not touch the claim.",
+     "This would rather support the claim."
+    ]
+   }
+  },
+  {
+   "id": "dvp-theories-biological-aging-17",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "theories-biological-aging",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences on aging cells.",
+   "why": {
+    "correct": "The limit has a good side: it stops many cells that are on the way to cancer."
+   },
+   "specific": {
+    "frame": "With most divisions the ___ become shorter. When they are very short, the cell ___. Aging of the whole body has ___.",
+    "slots": {
+     "a": {
+      "label": "Caps",
+      "options": [
+       "telomeres",
+       "free radicals"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These are reactive molecules."
+      }
+     },
+     "b": {
+      "label": "Cell",
+      "options": [
+       "stops dividing",
+       "divides faster"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cancer cells do divide without end. They keep their caps long."
+      }
+     },
+     "c": {
+      "label": "Cause",
+      "options": [
+       "several causes",
+       "one known cause"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No single theory explains all of it."
+      }
+     }
+    },
+    "model": "With most divisions the telomeres become shorter. When they are very short, the cell stops dividing. Aging of the whole body has several causes."
+   }
+  }
+ ]
+}
