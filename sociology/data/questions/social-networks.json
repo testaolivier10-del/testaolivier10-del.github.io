@@ -1,0 +1,642 @@
+{
+ "stimuli": {
+  "social-networks-s1": {
+   "kind": "visual",
+   "title": "Nine people at a print shop",
+   "text": "The drawing shows who asks whom for help at a print shop with two crews. Each line is a tie.",
+   "invented": true,
+   "figure": "two-crews-one-bridge"
+  },
+  "social-networks-s2": {
+   "kind": "quantitative",
+   "title": "How they heard about the job",
+   "text": "Mark Granovetter asked people in a Boston suburb who had found a new job through a personal contact how often they had seen that person around that time.",
+   "source": "Granovetter, 1973",
+   "table": {
+    "caption": "Contacts that led to a job",
+    "cols": [
+     "Saw the contact",
+     "Share of the 54 people"
+    ],
+    "rows": [
+     [
+      "Often (at least twice a week)",
+      "16.7%"
+     ],
+     [
+      "Occasionally",
+      "55.6%"
+     ],
+     [
+      "Rarely (once a year or less)",
+      "27.8%"
+     ]
+    ]
+   }
+  },
+  "social-networks-s3": {
+   "kind": "quantitative",
+   "title": "After the fire",
+   "text": "A fire empties a building of 120 households. A month later a researcher asks each one how many people nearby they could have called for help, and whether they have a new home.",
+   "invented": true,
+   "table": {
+    "caption": "Ties and finding a home (invented data for practice)",
+    "cols": [
+     "People to call",
+     "Households",
+     "In a new home within a month"
+    ],
+    "rows": [
+     [
+      "None or one",
+      "40",
+      "10"
+     ],
+     [
+      "Two to five",
+      "50",
+      "25"
+     ],
+     [
+      "Six or more",
+      "30",
+      "24"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-social-networks-1",
+   "unit": "groups-organizations",
+   "topic": "social-networks",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does a social network differ from a social group?",
+   "options": [
+    "A network exists online, a group exists in person",
+    "A network is larger than a million people",
+    "A network has a leader and written rules",
+    "A network is a web of ties, with no shared \"we\" needed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A group has a border. A network just keeps going.",
+    "options": [
+     "Both can exist in either place. Networks are far older than the internet.",
+     "It can have five people. Size is not the point.",
+     "Those are signs of an organization, not of a network.",
+     "Right: your friend's dentist is in your network and has never heard of you."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-networks-2",
+   "unit": "groups-organizations",
+   "topic": "social-networks",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "There are 14 ties in the drawing. What percent of all possible ties among the nine people is that?",
+   "stimulus": "social-networks-s1",
+   "why": {
+    "correct": "Nine people have $\\frac{9 \\times 8}{2} = 36$ possible ties, and $\\frac{14}{36} = 39\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      14,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          9,
+          8
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        14,
+        {
+         "fn": "mul",
+         "args": [
+          9,
+          8
+         ]
+        }
+       ]
+      },
+      "why": "You counted each possible tie twice. Divide 9 × 8 by 2 first."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        14,
+        9
+       ]
+      },
+      "why": "You compared ties with people. Compare them with the possible ties."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-networks-3",
+   "unit": "groups-organizations",
+   "topic": "social-networks",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Sol has two ties. Ada has three. Why might Sol still hear more news than Ada?",
+   "stimulus": "social-networks-s1",
+   "options": [
+    "Sol's ties are closer than Ada's are",
+    "Sol's ties lead into two separate crews",
+    "Sol has more ties than anyone else in the shop",
+    "Sol is the owner of the shop"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ronald Burt called the gap between two such clusters a structural hole. Whoever spans it hears things first.",
+    "options": [
+     "The drawing shows who is tied to whom, not how close they are.",
+     "Right: each crew knows things that the other does not.",
+     "Sol has the fewest. It is their place that counts.",
+     "Nothing in the drawing says so."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-networks-4",
+   "unit": "groups-organizations",
+   "topic": "social-networks",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Sol quits. What is the most likely effect on the shop?",
+   "stimulus": "social-networks-s1",
+   "options": [
+    "News stops passing between the crews",
+    "Each crew falls apart from within",
+    "The number of ties drops by half",
+    "The night crew takes over Sol's other tie"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A network can lose many ties and hold, or lose one and split.",
+    "options": [
+     "Right: Sol was the only link between them.",
+     "Inside each crew every pair is still tied.",
+     "It drops from 14 to 12.",
+     "That could happen later. The drawing gives no such tie now."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-networks-5",
+   "unit": "groups-organizations",
+   "topic": "social-networks",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of these people heard of the job from someone they did not see often?",
+   "stimulus": "social-networks-s2",
+   "why": {
+    "correct": "$55.6 + 27.8 = 83.4\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      55.6,
+      27.8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 27.8,
+      "why": "That is one of the two groups. \"Occasionally\" is not often either."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-networks-6",
+   "unit": "groups-organizations",
+   "topic": "social-networks",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the usual explanation?",
+   "stimulus": "social-networks-s2",
+   "options": [
+    "Close friends do not want to help each other find work",
+    "People we see rarely have better jobs than our friends",
+    "They move in other circles and hear other news",
+    "Employers prefer to hire people who have few friends"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Granovetter called this the strength of weak ties.",
+    "options": [
+     "They often want to help more. They have less that is new.",
+     "The study is about where news comes from, not about rank.",
+     "Right: close friends tend to know what we already know.",
+     "Nothing in the table is about what employers want."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-networks-7",
+   "unit": "groups-organizations",
+   "topic": "social-networks",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"So weak ties are always more useful than strong ones.\" What does the table leave out?",
+   "stimulus": "social-networks-s2",
+   "options": [
+    "Whether the people had in fact found a job",
+    "How many weak and strong ties each person had",
+    "What the word \"rarely\" meant in the study",
+    "Whether the shares add up to the whole group"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A test on LinkedIn, published in 2022, varied the ties that about 20 million people were shown. Moderately weak ties helped most, and the weakest helped less.",
+    "options": [
+     "All 54 had. That is how they were chosen.",
+     "Right: most people know far more acquaintances than close friends, so more leads would come from them by number alone.",
+     "The table states it: once a year or less.",
+     "They do, apart from rounding."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-networks-8",
+   "unit": "groups-organizations",
+   "topic": "social-networks",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the households with six or more people to call had a new home?",
+   "stimulus": "social-networks-s3",
+   "why": {
+    "correct": "$\\frac{24}{30} = 80\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      24,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        24,
+        120
+       ]
+      },
+      "why": "You divided by all 120 households. Use the 30 in this row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-networks-9",
+   "unit": "groups-organizations",
+   "topic": "social-networks",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as high is that share as the share among households with none or one?",
+   "stimulus": "social-networks-s3",
+   "why": {
+    "correct": "$\\frac{10}{40} = 25\\%$ and $\\frac{80}{25} = 3.2$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        24,
+        30
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        10,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 2.4,
+      "why": "You compared 24 with 10 households. The rows differ in size, so compare percents."
+     },
+     {
+      "value": 55,
+      "why": "That is the difference in points. The question asks how many times as high."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-networks-10",
+   "unit": "groups-organizations",
+   "topic": "social-networks",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which other explanation should the researcher check first?",
+   "stimulus": "social-networks-s3",
+   "options": [
+    "The fire may have started in a household with few ties",
+    "Some households may have liked their old home better",
+    "Households with many ties may also have had more money",
+    "The table may have too few rows for a percent"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare households with similar incomes. If the pattern is still there, ties look more important.",
+    "options": [
+     "How it began does not explain who found a home.",
+     "Liking it would not make a new one easier to find.",
+     "Right: then money, not ties, could have paid for the quick move.",
+     "A percent can be worked out for each row."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-networks-11",
+   "unit": "groups-organizations",
+   "topic": "social-networks",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In one town the same families meet at church, at the bakery and at each other's tables. They lend tools and watch each other's children. They distrust anyone from the next valley. What do they have?",
+   "options": [
+    "Much bridging capital and little bonding capital",
+    "Much bonding capital and little bridging capital",
+    "No social capital, since no money changes hands",
+    "A structural hole in the middle of the town"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Robert Putnam compared the first to glue and the second to oil.",
+    "options": [
+     "It is the reverse.",
+     "Right: ties are thick inside and thin toward the outside.",
+     "Lent tools and trust are what the term stands for.",
+     "The gap lies between the valleys, not inside the town."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-networks-12",
+   "unit": "groups-organizations",
+   "topic": "social-networks",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rosa knows 8 people. Each of them knows 15 people whom Rosa does not know, with no overlap. How many people can Rosa reach through one go-between, and why is the real number likely to be lower?",
+   "options": [
+    "120, but in life her friends' friends overlap",
+    "23, but in life some of them have moved away",
+    "120, but in life each person knows fewer than 15 others",
+    "960, but in life few people answer their phone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Homophily makes networks clustered, so reach grows more slowly than simple multiplication suggests.",
+    "options": [
+     "Right: $8 \\times 15 = 120$, and clusters mean that the same names turn up again and again.",
+     "Adding 8 and 15 mixes up two steps. Each of the 8 opens a door to 15.",
+     "Most people know many more. The trouble is the overlap.",
+     "That multiplies by 8 twice."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-networks-13",
+   "unit": "groups-organizations",
+   "topic": "social-networks",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two students have equal grades. One's aunt is a judge, and a neighbor runs a law office. The other knows no one with a law degree. How does the idea of social capital help here?",
+   "options": [
+    "It shows that the first student did not earn the grades",
+    "It shows that the second student should give up law",
+    "It shows that families have no effect on careers",
+    "It shows an unequal resource that no grade records"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Networks can open doors, and they can also pass advantage along inside the same circles.",
+    "options": [
+     "The grades are equal and nothing suggests cheating.",
+     "It describes a hurdle. It does not tell anyone what to do.",
+     "It shows one way in which they do.",
+     "Right: ties bring advice, summer jobs and a good word."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-networks-14",
+   "unit": "groups-organizations",
+   "topic": "social-networks",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are examples of homophily? Select all that apply.",
+   "options": [
+    "Most of Karim's friends are his age and went to similar schools",
+    "Nurses marry nurses more often than chance would lead you to expect",
+    "Two rivals learn to work together after a flood",
+    "A shy person has fewer friends than an outgoing one"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Part of it is choice. Part of it is who happens to live, study and work nearby.",
+    "options": [
+     "Right: like is tied to like.",
+     "Right: shared work brings similar people together.",
+     "Not right: that is about conflict and shared goals.",
+     "Not right: that is about the number of ties, not about likeness."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-networks-15",
+   "unit": "groups-organizations",
+   "topic": "social-networks",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which is an example of social support? Select all that apply.",
+   "options": [
+    "After surgery, Lena's friends take turns cooking for her",
+    "Lena's insurance pays the hospital",
+    "Lena reads about her illness on a website",
+    "Lena tells no one that she is ill"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Support can be comfort, a hand or advice. It runs along ties.",
+    "options": [
+     "Right: it is practical help through ties.",
+     "Not right: this comes from a contract with a firm.",
+     "Not right: no personal tie is involved.",
+     "Not right: she may have ties, but no support reaches her."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-networks-16",
+   "unit": "groups-organizations",
+   "topic": "social-networks",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How might a conflict theorist add to Putnam's praise of social capital?",
+   "options": [
+    "By asking whom the close circles keep out",
+    "By showing that trust lowers the cost of doing business",
+    "By asking what a handshake means to the two people",
+    "By saying that people have no ties under capitalism"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same web can lift some people and fence out others.",
+    "options": [
+     "Right: ties that help insiders to jobs shut the same doors to others.",
+     "That is a point in its favor and fits a functionalist or a rational choice view.",
+     "That is a question for an interactionist.",
+     "No conflict theorist claims that. The question is who gains from them."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-networks-17",
+   "unit": "groups-organizations",
+   "topic": "social-networks",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the summary.",
+   "why": {
+    "correct": "A person is best served by some of each."
+   },
+   "specific": {
+    "frame": "Close friends are ___ ties and good for ___. Acquaintances are ___ ties and good for ___.",
+    "slots": {
+     "a": {
+      "label": "Close friends",
+      "options": [
+       "strong",
+       "weak"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Weak ties are loose ones."
+      }
+     },
+     "b": {
+      "label": "Good for",
+      "options": [
+       "comfort and help in a crisis",
+       "news from other circles"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Close friends tend to share one circle."
+      }
+     },
+     "c": {
+      "label": "Acquaintances",
+      "options": [
+       "weak",
+       "strong"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A strong tie takes much time and trust."
+      }
+     },
+     "d": {
+      "label": "Good for",
+      "options": [
+       "new information",
+       "care during a long illness"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Few people ask that of an acquaintance."
+      }
+     }
+    },
+    "model": "Close friends are strong ties and good for comfort and help in a crisis. Acquaintances are weak ties and good for new information."
+   }
+  }
+ ]
+}
