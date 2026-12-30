@@ -1,0 +1,204 @@
+{
+ "id": "frq-pellworth-counts-its-people",
+ "type": "problem",
+ "points": 10,
+ "title": "Pellworth counts its people",
+ "units": [
+  "population-environment"
+ ],
+ "topics": [
+  "environmental-justice",
+  "demography",
+  "demographic-transition-soc",
+  "suburbs-gentrification"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Pellworth, 2015 to 2025",
+  "invented": true,
+  "text": "Pellworth had 200,000 people in 2015. The table shows what happened in ten years. The river quarter, a poor area next to the old tannery, got a tram and new flats. Its rents rose by 90%, against 35% in the rest of the city. The city now wants to move its waste yard from the river quarter to Fallow End, where rents are the lowest and few people are registered to vote. A columnist writes, \"Pellworth is booming. Families are having children again.\"",
+  "table": {
+   "caption": "Changes in Pellworth, 2015 to 2025 (invented data for practice)",
+   "cols": [
+    "Event",
+    "People"
+   ],
+   "rows": [
+    [
+     "Births",
+     "16,000"
+    ],
+    [
+     "Deaths",
+     "21,000"
+    ],
+    [
+     "Moved in",
+     "44,000"
+    ],
+    [
+     "Moved out",
+     "25,000"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Work out natural increase and net migration for the ten years, and the population in 2025.",
+   "rubric": [
+    {
+     "point": "Natural increase 16,000 − 21,000 = −5,000 (a natural decrease); net migration 44,000 − 25,000 = +19,000.",
+     "accept": [
+      "-5,000 and +19,000",
+      "natural decrease of 5,000"
+     ]
+    },
+    {
+     "point": "Population in 2025: 200,000 − 5,000 + 19,000 = 214,000.",
+     "accept": [
+      "214,000"
+     ]
+    }
+   ],
+   "sample": "Natural increase is 16,000 − 21,000 = −5,000, so it is a decrease. Net migration is 44,000 − 25,000 = 19,000. The population in 2025 is 200,000 − 5,000 + 19,000 = 214,000.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       200000,
+       -5000,
+       19000
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         200000,
+         19000
+        ]
+       },
+       "why": "You left out births and deaths. There were 5,000 more deaths than births."
+      },
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         200000,
+         5000,
+         19000
+        ]
+       },
+       "why": "Deaths outnumber births here, so take the 5,000 away."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Is the columnist right? Use the numbers, and name the stage of the demographic transition that Pellworth's births and deaths resemble.",
+   "rubric": [
+    {
+     "point": "The city has grown (by 14,000), but through migration; there were fewer births than deaths, so families are not the reason.",
+     "accept": [
+      "growth comes from migration",
+      "deaths exceed births"
+     ]
+    },
+    {
+     "point": "Late or final stage: births and deaths are both low, with deaths above births as the population ages.",
+     "accept": [
+      "stage 4 or 5",
+      "after the transition"
+     ]
+    }
+   ],
+   "sample": "The city did grow, by 14,000 people. The growth came from people moving in. Births were 5,000 fewer than deaths. This looks like the time after the demographic transition, in which births are low and deaths rise a little because many people are old."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What process is the river quarter going through? Explain it once with the rent gap and once with people's wishes.",
+   "rubric": [
+    {
+     "point": "Gentrification, explained by the rent gap: rents were far below what the land could bring once the tram came, so investors moved in.",
+     "accept": [
+      "gentrification",
+      "rent gap",
+      "land could earn more"
+     ]
+    },
+    {
+     "point": "Demand: better-off people want to live close to work, trams and city life.",
+     "accept": [
+      "wish to live near work",
+      "better-off newcomers"
+     ]
+    }
+   ],
+   "sample": "This is gentrification. By the rent gap the quarter earned little and could earn much more after the tram, so money flowed in. By the other view educated people with good pay wanted short trips and city life, and the new flats met this wish. Both are probably at work."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The columnist adds, \"The poor were thrown out of the river quarter.\" What figures would you need to test this, and why is a drop in the number of poor households not enough?",
+   "rubric": [
+    {
+     "point": "How many poor renters moved away each year, compared with a similar area without a tram (or with the years before).",
+     "accept": [
+      "rate of moving out",
+      "comparison area"
+     ]
+    },
+    {
+     "point": "The number can fall because fewer poor households move in, even if nobody leaves sooner than before.",
+     "accept": [
+      "fewer moving in",
+      "not eviction"
+     ]
+    }
+   ],
+   "sample": "I would need the share of poor renters who moved away each year, in the river quarter and in a similar area without a tram. A drop in numbers is not enough. Some renters move every year anyway. If the next ones to move in are better off, the number of poor households falls although no one was pushed out."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Apply the two parts of environmental justice to the plan for the waste yard, and give one step that would make the decision fairer.",
+   "rubric": [
+    {
+     "point": "Share of burdens and a real say: the yard goes to the poorest area, whose residents have the least power to object.",
+     "accept": [
+      "unfair share",
+      "no say",
+      "least power"
+     ]
+    },
+    {
+     "point": "A step, for example: hearings in the evening in Fallow End, notice in the languages spoken there, a count of the burdens already there, or several sites compared in public.",
+     "accept": [
+      "evening hearing in Fallow End",
+      "compare sites",
+      "count all burdens"
+     ]
+    }
+   ],
+   "sample": "The first part is about burdens: again a poor area gets the waste. The second is about voice: few people in Fallow End vote, so officials expect little trouble. The city could hold evening hearings there, send letters in the languages people speak, and publish a comparison of several sites with the burdens that each one carries already."
+  }
+ ]
+}
