@@ -1,0 +1,615 @@
+{
+ "stimuli": {
+  "u-substitution-s1": {
+   "kind": "quantitative",
+   "title": "Four integrals and a hint",
+   "text": "For each integral a friend suggests an inner function $u$.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "Four integrals and a hint",
+    "cols": [
+     "Integral",
+     "Suggested $u$"
+    ],
+    "rows": [
+     [
+      "$\\int \\frac{x^2}{\\sqrt{x^3 + 4}}\\,dx$",
+      "$x^3 + 4$"
+     ],
+     [
+      "$\\int e^{\\sin x}\\cos x\\,dx$",
+      "$\\sin x$"
+     ],
+     [
+      "$\\int \\frac{\\ln x}{x}\\,dx$",
+      "$\\ln x$"
+     ],
+     [
+      "$\\int x\\sqrt{x - 2}\\,dx$",
+      "$x - 2$"
+     ]
+    ]
+   }
+  },
+  "u-substitution-s2": {
+   "kind": "quantitative",
+   "title": "Work to correct",
+   "text": "A student wants to find $\\int x(3 - x^2)^4\\,dx$ and writes four lines.",
+   "invented": true,
+   "table": {
+    "caption": "Work to correct (invented data for practice)",
+    "cols": [
+     "Line",
+     "Work"
+    ],
+    "rows": [
+     [
+      "1",
+      "$u = 3 - x^2$"
+     ],
+     [
+      "2",
+      "$du = -2x\\,dx$"
+     ],
+     [
+      "3",
+      "$\\int x(3 - x^2)^4\\,dx = -2\\int u^4\\,du$"
+     ],
+     [
+      "4",
+      "$= -\\frac{2}{5}(3 - x^2)^5 + C$"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-u-substitution-1",
+   "unit": "definite-integral",
+   "topic": "u-substitution",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the first integral. Include $+ C$.",
+   "stimulus": "u-substitution-s1",
+   "why": {
+    "correct": "$du = 3x^2\\,dx$, so $x^2\\,dx = \\frac{1}{3}du$. The integral is $\\frac{1}{3}\\int u^{-1/2}\\,du = \\frac{2}{3}\\sqrt{u} + C$. Then put $u = x^3 + 4$ back."
+   },
+   "expr": {
+    "answer": "2sqrt(x^3+4)/3",
+    "lhs": "\\int \\frac{x^2}{\\sqrt{x^3 + 4}}\\,dx =",
+    "mode": "constant",
+    "domain": [
+     0,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "2sqrt(x^3+4)",
+      "why": "$du$ is $3x^2\\,dx$, and you have $x^2\\,dx$. Divide by 3."
+     },
+     {
+      "expr": "sqrt(x^3+4)/3",
+      "why": "$\\int u^{-1/2}\\,du = 2\\sqrt{u}$. The 2 is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-u-substitution-2",
+   "unit": "definite-integral",
+   "topic": "u-substitution",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the second integral. Include $+ C$.",
+   "stimulus": "u-substitution-s1",
+   "why": {
+    "correct": "$du = \\cos x\\,dx$ is there completely. So you have $\\int e^u\\,du = e^u + C = e^{\\sin x} + C$."
+   },
+   "expr": {
+    "answer": "e^(sin(x))",
+    "lhs": "\\int e^{\\sin x}\\cos x\\,dx =",
+    "mode": "constant",
+    "mistakes": [
+     {
+      "expr": "e^(sin(x))*sin(x)",
+      "why": "The factor $\\cos x\\,dx$ has turned into $du$. Do not integrate it a second time."
+     },
+     {
+      "expr": "e^(cos(x))",
+      "why": "Put $\\sin x$ back for $u$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-u-substitution-3",
+   "unit": "definite-integral",
+   "topic": "u-substitution",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the third integral. Include $+ C$.",
+   "stimulus": "u-substitution-s1",
+   "why": {
+    "correct": "$du = \\frac{1}{x}\\,dx$, so the integral is $\\int u\\,du = \\frac{u^2}{2} + C = \\frac{(\\ln x)^2}{2} + C$."
+   },
+   "expr": {
+    "answer": "ln(x)^2/2",
+    "lhs": "\\int \\frac{\\ln x}{x}\\,dx =",
+    "mode": "constant",
+    "domain": [
+     0.5,
+     5
+    ],
+    "mistakes": [
+     {
+      "expr": "ln(x)^2",
+      "why": "$\\int u\\,du = \\frac{u^2}{2}$. Divide by 2."
+     },
+     {
+      "expr": "ln(x^2)/2",
+      "why": "$(\\ln x)^2$ and $\\ln(x^2)$ are different functions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-u-substitution-4",
+   "unit": "definite-integral",
+   "topic": "u-substitution",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find the fourth integral. Include $+ C$.",
+   "stimulus": "u-substitution-s1",
+   "why": {
+    "correct": "$du = dx$ and $x = u + 2$. So you have $\\int (u + 2)\\sqrt{u}\\,du = \\int (u^{3/2} + 2u^{1/2})\\,du = \\frac{2}{5}u^{5/2} + \\frac{4}{3}u^{3/2} + C$."
+   },
+   "expr": {
+    "answer": "2(x-2)^(5/2)/5+4(x-2)^(3/2)/3",
+    "lhs": "\\int x\\sqrt{x - 2}\\,dx =",
+    "mode": "constant",
+    "domain": [
+     2.5,
+     7
+    ],
+    "mistakes": [
+     {
+      "expr": "x*2(x-2)^(3/2)/3",
+      "why": "$x$ is not a constant. Replace it by $u + 2$."
+     },
+     {
+      "expr": "2(x-2)^(5/2)/5+2(x-2)^(3/2)/3",
+      "why": "The second term is $2u^{1/2}$, with the factor 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-u-substitution-5",
+   "unit": "definite-integral",
+   "topic": "u-substitution",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which line has the first error?",
+   "stimulus": "u-substitution-s2",
+   "options": [
+    "Line 1: $u$ should be $x$",
+    "Line 2: the derivative of $3 - x^2$ is $2x$",
+    "Line 3",
+    "Line 4: the exponent has to stay 4 and not go up to 5"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Solve $du = -2x\\,dx$ for the piece that you have, $x\\,dx$.",
+    "options": [
+     "That would change nothing. The inner function is the right choice.",
+     "It is $-2x$.",
+     "Right: from $du = -2x\\,dx$ follows $x\\,dx = -\\frac{1}{2}du$.",
+     "$\\int u^4\\,du = \\frac{u^5}{5} + C$ is right."
+    ]
+   }
+  },
+  {
+   "id": "ccl-u-substitution-6",
+   "unit": "definite-integral",
+   "topic": "u-substitution",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the right answer? Include $+ C$.",
+   "stimulus": "u-substitution-s2",
+   "why": {
+    "correct": "$-\\frac{1}{2}\\int u^4\\,du = -\\frac{1}{2} \\cdot \\frac{u^5}{5} + C = -\\frac{(3 - x^2)^5}{10} + C$."
+   },
+   "expr": {
+    "answer": "-(3-x^2)^5/10",
+    "lhs": "\\int x(3 - x^2)^4\\,dx =",
+    "mode": "constant",
+    "domain": [
+     -1.5,
+     1.5
+    ],
+    "mistakes": [
+     {
+      "expr": "(3-x^2)^5/10",
+      "why": "Differentiate to check. The inner derivative $-2x$ brings a minus sign."
+     },
+     {
+      "expr": "-2(3-x^2)^5/5",
+      "why": "That is the line with the error. The factor is $-\\frac{1}{2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-u-substitution-7",
+   "unit": "definite-integral",
+   "topic": "u-substitution",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How could the student have found the error without help?",
+   "stimulus": "u-substitution-s2",
+   "options": [
+    "By differentiating line 4",
+    "By choosing another letter for $u$",
+    "By putting $x = 0$ into line 4",
+    "By adding $C$ in line 3 as well as in line 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each antiderivative can be checked with the chain rule.",
+    "options": [
+     "Right: it gives $4x(3 - x^2)^4$, which is four times too much.",
+     "The letter makes no difference.",
+     "One value of an antiderivative says nothing, because $C$ is free.",
+     "The constant does not repair a wrong factor."
+    ]
+   }
+  },
+  {
+   "id": "ccl-u-substitution-8",
+   "unit": "definite-integral",
+   "topic": "u-substitution",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Does $u = 3 - x^2$ also help with $\\int (3 - x^2)^4\\,dx$, without the factor $x$?",
+   "stimulus": "u-substitution-s2",
+   "options": [
+    "Yes, the result is $\\frac{(3 - x^2)^5}{5} + C$",
+    "Yes, if you divide by $-2x$ at the end",
+    "No, and this integral has no formula",
+    "No, but you can expand the power"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The inner derivative has to be present, up to a constant factor.",
+    "options": [
+     "Differentiate it: the factor $-2x$ shows up.",
+     "A variable factor cannot be moved out of an integral.",
+     "It has one. The integrand is a polynomial.",
+     "Right: no $x\\,dx$ is there to become $du$. Multiply out and integrate the terms."
+    ]
+   }
+  },
+  {
+   "id": "ccl-u-substitution-9",
+   "unit": "definite-integral",
+   "topic": "u-substitution",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which derivative rule does substitution reverse?",
+   "options": [
+    "The product rule",
+    "The chain rule",
+    "The quotient rule",
+    "The sum rule"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for an inner function whose derivative is also a factor.",
+    "options": [
+     "That one leads to another method, later in the course.",
+     "Right: the derivative of $F(u(x))$ is $f(u(x)) \\cdot u'(x)$.",
+     "Quotients appear, but the pattern is an inner function and its derivative.",
+     "It lets you split an integral, but it does not explain $du$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-u-substitution-10",
+   "unit": "definite-integral",
+   "topic": "u-substitution",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\tan x\\,dx$ on $\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$. Include $+ C$.",
+   "why": {
+    "correct": "Write $\\tan x = \\frac{\\sin x}{\\cos x}$ and take $u = \\cos x$, $du = -\\sin x\\,dx$. So the integral is $-\\int \\frac{1}{u}\\,du = -\\ln|\\cos x| + C$. The form $\\ln|\\sec x| + C$ is the same."
+   },
+   "expr": {
+    "answer": "-ln(cos(x))",
+    "lhs": "\\int \\tan x\\,dx =",
+    "mode": "constant",
+    "domain": [
+     -1.3,
+     1.3
+    ],
+    "mistakes": [
+     {
+      "expr": "ln(cos(x))",
+      "why": "The derivative of $\\cos x$ is $-\\sin x$. A minus sign is missing."
+     },
+     {
+      "expr": "1/cos(x)^2",
+      "why": "That is the derivative of the tangent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-u-substitution-11",
+   "unit": "definite-integral",
+   "topic": "u-substitution",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\frac{e^{2x}}{1 + e^{2x}}\\,dx$. Include $+ C$.",
+   "why": {
+    "correct": "Take $u = 1 + e^{2x}$, $du = 2e^{2x}\\,dx$. So $\\frac{1}{2}\\int \\frac{1}{u}\\,du = \\frac{1}{2}\\ln(1 + e^{2x}) + C$. The input is positive, so no bars are needed."
+   },
+   "expr": {
+    "answer": "ln(1+e^(2x))/2",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     -1.5,
+     1.5
+    ],
+    "mistakes": [
+     {
+      "expr": "ln(1+e^(2x))",
+      "why": "$du$ contains the factor 2. Divide by it."
+     },
+     {
+      "expr": "arctan(e^x)",
+      "why": "For the arctangent the top would have to be $e^x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-u-substitution-12",
+   "unit": "definite-integral",
+   "topic": "u-substitution",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\frac{1}{9 + x^2}\\,dx$. Include $+ C$.",
+   "why": {
+    "correct": "Factor out 9: $\\frac{1}{9}\\int \\frac{1}{1 + (x/3)^2}\\,dx$. With $u = \\frac{x}{3}$ and $dx = 3\\,du$ this is $\\frac{3}{9}\\arctan u + C = \\frac{1}{3}\\arctan\\frac{x}{3} + C$."
+   },
+   "expr": {
+    "answer": "arctan(x/3)/3",
+    "lhs": "=",
+    "mode": "constant",
+    "mistakes": [
+     {
+      "expr": "arctan(x/3)/9",
+      "why": "$dx = 3\\,du$ gives back a factor 3."
+     },
+     {
+      "expr": "arctan(x/3)",
+      "why": "Differentiate it: $\\frac{3}{9 + x^2}$. Divide by 3."
+     },
+     {
+      "expr": "ln(9+x^2)",
+      "why": "Its derivative has $2x$ on top. Here the top is constant."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-u-substitution-13",
+   "unit": "definite-integral",
+   "topic": "u-substitution",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\frac{\\sin\\sqrt{x}}{\\sqrt{x}}\\,dx$ for $x \\gt 0$. Include $+ C$.",
+   "why": {
+    "correct": "Take $u = \\sqrt{x}$, $du = \\frac{1}{2\\sqrt{x}}\\,dx$. So $\\frac{1}{\\sqrt{x}}\\,dx = 2\\,du$, and $2\\int \\sin u\\,du = -2\\cos\\sqrt{x} + C$."
+   },
+   "expr": {
+    "answer": "-2cos(sqrt(x))",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     0.5,
+     6
+    ],
+    "mistakes": [
+     {
+      "expr": "-cos(sqrt(x))/2",
+      "why": "$\\frac{1}{\\sqrt{x}}\\,dx$ is $2\\,du$, not $\\frac{1}{2}du$."
+     },
+     {
+      "expr": "2cos(sqrt(x))",
+      "why": "The antiderivative of the sine is minus the cosine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-u-substitution-14",
+   "unit": "definite-integral",
+   "topic": "u-substitution",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $\\int \\frac{x^3}{x^2 + 1}\\,dx$. Include $+ C$.",
+   "why": {
+    "correct": "Take $u = x^2 + 1$, so $x\\,dx = \\frac{1}{2}du$ and the remaining $x^2$ is $u - 1$. Then $\\frac{1}{2}\\int \\frac{u - 1}{u}\\,du = \\frac{1}{2}(u - \\ln u) + C$. With the constant $\\frac{1}{2}$ moved into $C$ this is $\\frac{x^2}{2} - \\frac{1}{2}\\ln(x^2 + 1) + C$."
+   },
+   "expr": {
+    "answer": "x^2/2-ln(x^2+1)/2",
+    "lhs": "=",
+    "mode": "constant",
+    "mistakes": [
+     {
+      "expr": "x^4/4*ln(x^2+1)",
+      "why": "There is no product rule backward. Express everything by $u$."
+     },
+     {
+      "expr": "x^2/2+ln(x^2+1)/2",
+      "why": "$x^2 = u - 1$, with a minus sign."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-u-substitution-15",
+   "unit": "definite-integral",
+   "topic": "u-substitution",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int \\frac{5}{\\sqrt{16 - x^2}}\\,dx$ for $-4 \\lt x \\lt 4$. Include $+ C$.",
+   "why": {
+    "correct": "Factor 16 out of the root: $\\sqrt{16 - x^2} = 4\\sqrt{1 - (x/4)^2}$. With $u = \\frac{x}{4}$ and $dx = 4\\,du$ the two fours cancel, and $5\\int \\frac{1}{\\sqrt{1 - u^2}}\\,du = 5\\arcsin\\frac{x}{4} + C$."
+   },
+   "expr": {
+    "answer": "5arcsin(x/4)",
+    "lhs": "=",
+    "mode": "constant",
+    "domain": [
+     -3,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "5arcsin(x/4)/4",
+      "why": "The 4 from the root and the 4 from $dx = 4\\,du$ cancel."
+     },
+     {
+      "expr": "5arcsin(x)",
+      "why": "The number under the root is 16. Scale $x$ first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-u-substitution-16",
+   "unit": "definite-integral",
+   "topic": "u-substitution",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which integrals does $u = x^2$ turn into a constant times $\\int e^u\\,du$? Select all that apply.",
+   "options": [
+    "$\\int e^{x^2}\\,dx$",
+    "$\\int x^2e^{x^2}\\,dx$",
+    "$\\int 5xe^{x^2}\\,dx$",
+    "$\\int \\frac{e^{x^2}}{x}\\,dx$"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "$du = 2x\\,dx$. You need exactly one factor $x$ next to $e^{x^2}$.",
+    "options": [
+     "No $x\\,dx$ is there to become $du$. This integral has no formula with the usual functions.",
+     "One $x$ goes into $du$, and the other one is left over.",
+     "Right: $5x\\,dx = \\frac{5}{2}du$.",
+     "The factor would have to be $x$, not $\\frac{1}{x}$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-u-substitution-17",
+   "unit": "definite-integral",
+   "topic": "u-substitution",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fill in the steps for $\\int 6x^2\\cos(x^3)\\,dx$.",
+   "why": {
+    "correct": "Check: the derivative of 2 sin(x³) is 2cos(x³) · 3x²."
+   },
+   "specific": {
+    "frame": "Choose u = ___, the inner function. Then du = ___ dx. The integrand 6x² dx is ___ du, so the integral is the integral of 2 cos u du = ___ + C. Finally replace u by its formula.",
+    "slots": {
+     "a": {
+      "label": "u",
+      "options": [
+       "x³",
+       "cos(x³)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Take what stands inside the cosine, because its derivative is a factor."
+      }
+     },
+     "b": {
+      "label": "Derivative",
+      "options": [
+       "3x²",
+       "x²"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The power rule brings the 3 down."
+      }
+     },
+     "c": {
+      "label": "Factor",
+      "options": [
+       "2",
+       "1/2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "6x² is twice 3x², so the factor is larger than 1."
+      }
+     },
+     "d": {
+      "label": "Result",
+      "options": [
+       "2 sin u",
+       "−2 sin u"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The derivative of the sine is the cosine, without a minus sign."
+      }
+     }
+    },
+    "model": "Choose u = x³, the inner function. Then du = 3x² dx. The integrand 6x² dx is 2 du, so the integral is the integral of 2 cos u du = 2 sin u + C. Finally replace u by its formula."
+   }
+  }
+ ]
+}
