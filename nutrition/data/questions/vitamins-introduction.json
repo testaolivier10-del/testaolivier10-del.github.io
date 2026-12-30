@@ -1,0 +1,650 @@
+{
+ "stimuli": {
+  "vitamins-introduction-s1": {
+   "kind": "quantitative",
+   "title": "Three unknown vitamins",
+   "text": "A lab in Nairobi tests three pure vitamins. It checks where they dissolve and how much turns up in the urine a day after a large dose.",
+   "invented": true,
+   "table": {
+    "caption": "Three vitamins in the lab (invented data for practice)",
+    "cols": [
+     "Vitamin",
+     "In water",
+     "In oil",
+     "Found in urine (% of the dose)"
+    ],
+    "rows": [
+     [
+      "P",
+      "Dissolves",
+      "Does not dissolve",
+      "82"
+     ],
+     [
+      "Q",
+      "Does not dissolve",
+      "Dissolves",
+      "1"
+     ],
+     [
+      "R",
+      "Dissolves",
+      "Does not dissolve",
+      "4"
+     ]
+    ]
+   }
+  },
+  "vitamins-introduction-s2": {
+   "kind": "quantitative",
+   "title": "How long would a store last?",
+   "text": "The amounts are rough values for an adult. The second column shows the need for one day.",
+   "source": "NIH Office of Dietary Supplements (stores of 25 to 30 mg and 1 to 5 mg); RDA of 1998",
+   "table": {
+    "caption": "Two B vitamins in store",
+    "cols": [
+     "Vitamin",
+     "Store in the body (mg)",
+     "Needed each day (mg)"
+    ],
+    "rows": [
+     [
+      "Thiamin",
+      "30",
+      "1.2"
+     ],
+     [
+      "Vitamin B12",
+      "3",
+      "0.0024"
+     ]
+    ]
+   }
+  },
+  "vitamins-introduction-s3": {
+   "kind": "quantitative",
+   "title": "Does a B vitamin pill give energy?",
+   "text": "In an invented trial, 160 tired adults get a pill with B vitamins or a placebo for eight weeks. A blood test at the start shows who is low in B vitamins. They rate their energy from 0 to 100.",
+   "invented": true,
+   "table": {
+    "caption": "Change in the energy rating (invented data for practice)",
+    "cols": [
+     "Group",
+     "Change with vitamins",
+     "Change with placebo"
+    ],
+    "rows": [
+     [
+      "Low at the start (40 people)",
+      "+21",
+      "+6"
+     ],
+     [
+      "Enough at the start (120 people)",
+      "+5",
+      "+6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-vitamins-introduction-1",
+   "unit": "vitamins-overview",
+   "topic": "vitamins-introduction",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which list has the four fat-soluble vitamins?",
+   "options": [
+    "A, B6, C and D",
+    "B12, C, E and K",
+    "Thiamin, riboflavin, niacin and folate",
+    "A, D, E and K"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Thirteen vitamins in all: four and nine.",
+    "options": [
+     "B6 and C dissolve in water.",
+     "B12 and C dissolve in water.",
+     "These are four of the eight B vitamins.",
+     "Right: the other nine dissolve in water."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamins-introduction-2",
+   "unit": "vitamins-overview",
+   "topic": "vitamins-introduction",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which one could be vitamin D?",
+   "stimulus": "vitamins-introduction-s1",
+   "options": [
+    "P",
+    "Q",
+    "R",
+    "Both P and R"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Test the solubility first. Then look at the urine.",
+    "options": [
+     "It dissolves in water.",
+     "Right: it dissolves in oil, and hardly any leaves in the urine.",
+     "Little leaves in urine, but it dissolves in water.",
+     "Both dissolve in water, and vitamin D does not."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamins-introduction-3",
+   "unit": "vitamins-overview",
+   "topic": "vitamins-introduction",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "R dissolves in water, and still little of it is lost. Which vitamin behaves like this?",
+   "stimulus": "vitamins-introduction-s1",
+   "options": [
+    "Vitamin B12",
+    "Vitamin C",
+    "Vitamin E",
+    "Riboflavin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Water-soluble vitamins are not stored\" is a rule with one large exception.",
+    "options": [
+     "Right: it is the B vitamin with a large store, in the liver.",
+     "Extra vitamin C leaves in the urine quickly.",
+     "It dissolves in fat.",
+     "Extra riboflavin colors the urine yellow within hours."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamins-introduction-4",
+   "unit": "vitamins-overview",
+   "topic": "vitamins-introduction",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone takes a very large dose of P each day. What is the most likely result?",
+   "stimulus": "vitamins-introduction-s1",
+   "options": [
+    "It builds up in the fat tissue and stays there for years",
+    "The body turns it into energy",
+    "Most of the extra goes into the urine",
+    "It blocks the uptake of water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That does not make high doses safe. Some, such as B6 and niacin, can still do harm.",
+    "options": [
+     "P does not dissolve in fat.",
+     "Vitamins give no energy.",
+     "Right: 82% of a dose came out within a day.",
+     "Nothing in the table points to that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamins-introduction-5",
+   "unit": "vitamins-overview",
+   "topic": "vitamins-introduction",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "If nothing came in and use stayed the same, for how many days would the thiamin last?",
+   "stimulus": "vitamins-introduction-s2",
+   "why": {
+    "correct": "$\\frac{30}{1.2} = 25$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      30,
+      1.2
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        30,
+        1.2
+       ]
+      },
+      "why": "Divide the store by what is used each day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamins-introduction-6",
+   "unit": "vitamins-overview",
+   "topic": "vitamins-introduction",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For how many years would the vitamin B12 last on the same reasoning? Use 365 days.",
+   "stimulus": "vitamins-introduction-s2",
+   "why": {
+    "correct": "$\\frac{3}{0.0024} = 1250$ days, and $\\frac{1250}{365} = 3.4$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        3,
+        0.0024
+       ]
+      },
+      365
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        0.0024
+       ]
+      },
+      "why": "That is in days. Divide by 365."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamins-introduction-7",
+   "unit": "vitamins-overview",
+   "topic": "vitamins-introduction",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of its store does the body need of thiamin in one day?",
+   "stimulus": "vitamins-introduction-s2",
+   "why": {
+    "correct": "$\\frac{1.2}{30} \\times 100 = 4\\%$. For vitamin B12 it is less than 0.1%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1.2,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.2,
+        30
+       ]
+      },
+      "why": "That is the fraction. Multiply by 100 for a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamins-introduction-8",
+   "unit": "vitamins-overview",
+   "topic": "vitamins-introduction",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Real stores do not run down in a straight line. As they shrink, less is used each day. What does this do to the estimates?",
+   "stimulus": "vitamins-introduction-s2",
+   "options": [
+    "The stores last for a shorter time than calculated",
+    "The stores last longer",
+    "The estimates stay exact",
+    "The stores grow again"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "So the sums give an order of size: weeks for thiamin, years for B12.",
+    "options": [
+     "Slower use means that they last longer.",
+     "Right: and illness can begin before they are empty.",
+     "They assume the same use on each day.",
+     "Without intake they cannot grow."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamins-introduction-9",
+   "unit": "vitamins-overview",
+   "topic": "vitamins-introduction",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the group that was low, how many points of the change come from the vitamins themselves?",
+   "stimulus": "vitamins-introduction-s3",
+   "why": {
+    "correct": "$21 - 6 = 15$ points. The placebo group shows what happens without them."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      21,
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "Part of it would have happened with a placebo as well. Take that away."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamins-introduction-10",
+   "unit": "vitamins-overview",
+   "topic": "vitamins-introduction",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What did the pill do for people who had enough?",
+   "stimulus": "vitamins-introduction-s3",
+   "options": [
+    "It raised their energy by 5 points",
+    "It harmed them",
+    "Nothing beyond the placebo",
+    "It helped them more than the others"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A vitamin repairs a lack. More than enough does not work better.",
+    "options": [
+     "The placebo raised it by 6.",
+     "A difference of 1 point is no sign of harm.",
+     "Right: 5 next to 6.",
+     "They gained far less."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamins-introduction-11",
+   "unit": "vitamins-overview",
+   "topic": "vitamins-introduction",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An advertisement says \"Tested: our B vitamins boost energy\". What is missing?",
+   "stimulus": "vitamins-introduction-s3",
+   "options": [
+    "That it held for people who were low",
+    "That B vitamins contain many kilocalories",
+    "That the trial had no control group",
+    "That tiredness is not a disease"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask who was tested before you apply a result to yourself.",
+    "options": [
+     "Right: three quarters of the people had no benefit over placebo.",
+     "They contain practically none.",
+     "It had one, with a placebo.",
+     "That does not touch the result."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamins-introduction-12",
+   "unit": "vitamins-overview",
+   "topic": "vitamins-introduction",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two ways through the body.",
+   "why": {
+    "correct": "The same two roads as for fat and for sugar."
+   },
+   "specific": {
+    "frame": "Vitamin E is absorbed together with ___ and leaves the gut cell in a ___. Vitamin C goes straight into the ___.",
+    "slots": {
+     "a": {
+      "label": "Absorbed with",
+      "options": [
+       "fat",
+       "fiber"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fiber is not absorbed."
+      }
+     },
+     "b": {
+      "label": "Leaves the cell in a",
+      "options": [
+       "chylomicron",
+       "red blood cell"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Red cells do not form in the gut."
+      }
+     },
+     "c": {
+      "label": "Straight into",
+      "options": [
+       "blood",
+       "lymph"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the road of fat and what travels with it."
+      }
+     }
+    },
+    "model": "Vitamin E is absorbed together with fat and leaves the gut cell in a chylomicron. Vitamin C goes straight into the blood."
+   }
+  },
+  {
+   "id": "ntr-vitamins-introduction-13",
+   "unit": "vitamins-overview",
+   "topic": "vitamins-introduction",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person with a disease of the pancreas absorbs fat poorly for years. Which lack is most likely?",
+   "options": [
+    "Vitamin C",
+    "Thiamin",
+    "Riboflavin",
+    "Vitamin K"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Doctors check these four when fat is not absorbed.",
+    "options": [
+     "It is absorbed without fat.",
+     "It is absorbed without fat.",
+     "It is absorbed without fat.",
+     "Right: with the fat, vitamins A, D, E and K are lost in the stool."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamins-introduction-14",
+   "unit": "vitamins-overview",
+   "topic": "vitamins-introduction",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cook boils 100 g of peas that hold 0.27 mg of thiamin and pours off the water. The peas keep 0.17 mg. What percent was lost?",
+   "why": {
+    "correct": "$\\frac{0.27 - 0.17}{0.27} \\times 100 = 37\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0.27,
+        0.17
+       ]
+      },
+      0.27
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.17,
+        0.27
+       ]
+      },
+      "why": "That is the share that was kept."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.1,
+        0.17
+       ]
+      },
+      "why": "Compare with the amount at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamins-introduction-15",
+   "unit": "vitamins-overview",
+   "topic": "vitamins-introduction",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is a provitamin?",
+   "options": [
+    "A vitamin sold in a pill",
+    "A substance that becomes a vitamin in the body",
+    "A vitamin with added protein",
+    "A vitamin that has passed the date printed on its label"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The amino acid tryptophan, which can become niacin, is another example.",
+    "options": [
+     "That is a supplement.",
+     "Right: the orange pigment in carrots can become vitamin A.",
+     "The \"pro\" here means \"before\".",
+     "The word has nothing to do with age."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamins-introduction-16",
+   "unit": "vitamins-overview",
+   "topic": "vitamins-introduction",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is true for all vitamins? Select all that apply.",
+   "options": [
+    "They contain carbon",
+    "They give 4 kcal per gram",
+    "Small amounts are enough",
+    "They withstand boiling for hours"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "They help reactions along. They are not the fuel.",
+    "options": [
+     "Right: vitamins are organic. Minerals are not.",
+     "Not right: vitamins give no energy.",
+     "Right: from a few micrograms to under 1 gram a day.",
+     "Not right: heat destroys vitamin C, thiamin and folate."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamins-introduction-17",
+   "unit": "vitamins-overview",
+   "topic": "vitamins-introduction",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sentence about high doses is right? Select all that apply.",
+   "options": [
+    "Vitamins are natural, so no dose can do harm",
+    "Harm comes mostly from supplements, not from ordinary food",
+    "Water-soluble vitamins have no upper limits",
+    "Fat-soluble vitamins leave quickly in the urine"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Where no upper limit is set, it can also mean that there is too little data.",
+    "options": [
+     "Not right: vitamin A, D, B6 and niacin can all do harm in high doses.",
+     "Right: it is hard to eat a harmful amount in normal meals.",
+     "Not right: niacin, B6, folic acid and vitamin C have one.",
+     "Not right: they are stored, so they can build up."
+    ]
+   }
+  }
+ ]
+}
