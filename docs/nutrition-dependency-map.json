@@ -1069,7 +1069,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "vegetarian and vegan patterns explained"
   },
@@ -1137,7 +1141,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "getting energy from fat explained"
   },
@@ -6357,6 +6365,90 @@
    ]
   },
   {
+   "id": "vegetarian-pattern",
+   "term": "vegetarian eating pattern",
+   "aliases": [
+    "vegetarian diet",
+    "vegetarian diets",
+    "lacto-vegetarian",
+    "ovo-vegetarian"
+   ],
+   "taughtIn": "vegetarian-diets",
+   "dependsOn": [
+    "eating-pattern"
+   ]
+  },
+  {
+   "id": "lacto-ovo-vegetarian",
+   "term": "lacto-ovo-vegetarian",
+   "aliases": [
+    "lacto-ovo-vegetarians"
+   ],
+   "taughtIn": "vegetarian-diets",
+   "dependsOn": [
+    "vegetarian-pattern"
+   ]
+  },
+  {
+   "id": "vegan-pattern",
+   "term": "vegan",
+   "aliases": [
+    "vegans",
+    "vegan diet",
+    "vegan diets"
+   ],
+   "taughtIn": "vegetarian-diets",
+   "dependsOn": [
+    "vegetarian-pattern"
+   ]
+  },
+  {
+   "id": "pescatarian",
+   "term": "pescatarian",
+   "aliases": [
+    "pescatarians"
+   ],
+   "taughtIn": "vegetarian-diets",
+   "dependsOn": [
+    "eating-pattern"
+   ]
+  },
+  {
+   "id": "flexitarian",
+   "term": "flexitarian",
+   "aliases": [
+    "flexitarians",
+    "semi-vegetarian"
+   ],
+   "taughtIn": "vegetarian-diets",
+   "dependsOn": [
+    "eating-pattern"
+   ]
+  },
+  {
+   "id": "plant-based-meat",
+   "term": "plant-based meat",
+   "aliases": [
+    "plant-based meats",
+    "meat alternative",
+    "meat alternatives"
+   ],
+   "taughtIn": "vegetarian-diets",
+   "dependsOn": [
+    "protein-quality"
+   ]
+  },
+  {
+   "id": "healthy-user-effect",
+   "term": "healthy user effect",
+   "aliases": [],
+   "taughtIn": "vegetarian-diets",
+   "dependsOn": [
+    "confounder",
+    "cohort-study"
+   ]
+  },
+  {
    "id": "metabolism",
    "term": "metabolism (all reactions in the body)",
    "aliases": [],
@@ -6487,6 +6579,61 @@
    "dependsOn": [
     "citric-acid-cycle",
     "atp"
+   ]
+  },
+  {
+   "id": "lipolysis",
+   "term": "lipolysis",
+   "aliases": [],
+   "taughtIn": "fat-metabolism",
+   "dependsOn": [
+    "triglyceride",
+    "adipocyte"
+   ]
+  },
+  {
+   "id": "beta-oxidation",
+   "term": "beta-oxidation",
+   "aliases": [
+    "beta oxidation"
+   ],
+   "taughtIn": "fat-metabolism",
+   "dependsOn": [
+    "fatty-acid",
+    "acetyl-coa"
+   ]
+  },
+  {
+   "id": "ketone-body",
+   "term": "ketone body",
+   "aliases": [
+    "ketone bodies",
+    "ketone",
+    "ketones"
+   ],
+   "taughtIn": "fat-metabolism",
+   "dependsOn": [
+    "acetyl-coa"
+   ]
+  },
+  {
+   "id": "ketosis",
+   "term": "ketosis",
+   "aliases": [],
+   "taughtIn": "fat-metabolism",
+   "dependsOn": [
+    "ketone-body"
+   ]
+  },
+  {
+   "id": "de-novo-lipogenesis",
+   "term": "de novo lipogenesis",
+   "aliases": [
+    "lipogenesis"
+   ],
+   "taughtIn": "fat-metabolism",
+   "dependsOn": [
+    "acetyl-coa"
    ]
   }
  ],
