@@ -107,3 +107,7 @@ Doubts for a person, one line each.
 - Developmental Psychology 4.4 to 4.7 (alcohol, medicines and smoking in pregnancy, preeclampsia, Rh, pregnancy loss, prenatal testing and disability): a clinician or genetic counselor should read them once.
 - Developmental Psychology 4.5: CDC says most babies with Down syndrome have mothers under 35, NICHD says about half. The question says "about half or more".
 - Introductory Psychology 4.3: the prosopagnosia counts (3,341 people, 31 and 72) come from the Harvard news page; the paper's abstract gives 3,116 people aged 18 to 55. Settle which to print.
+- Sociology 22.2: the table on nonviolent and violent campaigns (53% and 26%, Stephan and Chenoweth 2008) carries a source line and was written from general knowledge. Open the paper before launch, or drop the source line.
+- Sociology 21.3, 21.8: coerced birth control in India and China, and the federal order on environmental justice (1994, ended January 2025), are told in a few neutral lines. Please read the wording once.
+- Sociology 20.4, 21.6, 22.3: social media and young people, rent limits, and rival slogans on abortion are told as positions, no side taken. Please read the wording once.
+- Sociology chapters 20 to 22: theorists' dates and findings written from general knowledge are listed in the three self reports. Pew and ITU publish new figures each year (20.2, 20.3).
