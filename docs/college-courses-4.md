@@ -23,6 +23,17 @@ Done: topic lists; the five course shells, hidden and unpaid; identities (colors
 typed answers in Calculus (`expr` items, any equivalent form), tested in node only.
 Not done: every lesson, notes page, question, figure and written problem (0 of 677 topics); no page has been built or opened in a browser.
 
+## Go-ahead (2026-12-30, 11:07 CT)
+Olivier said "build them all", after being asked whether to use about ten helpers at once, with about the usage of the last five courses. Building only: no launch.
+
+## Work split (one author each; count what is done from `<key>/data/questions/`, not from this list)
+About ten authors at a time (two cores). The lead alone changes the topic lists, pushes, and runs page builds. First authors take chapters 1 and 2 of each course and fix the engine.
+- Calculus: 1-2, 3-4, 5, 6-7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19-20.
+- Introductory Psychology: 1-2, 3, 4, 5, 6-7, 8, 9, 10-11, 12, 13, 14, 15.
+- Sociology: 1-2, 3-4, 5-6, 7-8, 9, 10-11, 12-13, 14-15, 16-17, 18-19, 20-22.
+- Developmental Psychology: 1-2, 3-4, 5-6, 7-8, 9-10, 11-12, 13-14, 15-16, 17, 18-19, 20.
+- Nutrition: 1-2, 3, 4, 5, 6, 7-8, 9-10, 11-12, 13-14, 15-16, 17-18.
+
 ## Left, in order
 1. Outline check: the lists were written from course outlines read as search results (`docs/college-courses-4-reviews/outlines.md`), not opened in full. Before writing a
    course, open 5 or more outlines and add what is missing. `scripts/college-courses-4-outlines.py` holds the lists; it refuses to run over a map with concepts.

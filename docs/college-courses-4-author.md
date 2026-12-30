@@ -34,3 +34,8 @@ the reader's own numbers. Supplements: evidence and safety, never a dose to take
 
 **Eating disorders, suicide, substance use (all three courses).** Warning signs in general words, causes, treatment that works, how to help, and where to get help (988 in the US). Never
 weights, calorie amounts, methods, or tips that could be copied; no data sets, calculations or cases built on them. If a safety check stops you, skip the topic and say so.
+
+**Web:** at most 15 searches an author (the session has 1,000 for everyone). Open with WebFetch only an address your own WebSearch returned, exactly as returned; if it is refused, use another source or
+list the fact as not confirmed. Spend searches on health facts, statistics and study results first, then on lookalikes of written problems.
+**Shared folder:** ten authors commit here at once. Commit only your own paths, never `git add -A`, never push, stash, reset or switch branches. Never add, rename or reorder a topic: ask in your reply.
+Map edits go through `concepts(...)` (it locks the file) or a short script holding the same lock.
