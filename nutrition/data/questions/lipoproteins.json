@@ -1,0 +1,646 @@
+{
+ "stimuli": {
+  "lipoproteins-s1": {
+   "kind": "quantitative",
+   "title": "Fat in the blood after two drinks",
+   "text": "An invented volunteer has not eaten for 12 hours. On one day the drink is cream, on another day it is a sugar solution. A lab measures the triglyceride in two kinds of particles.",
+   "invented": true,
+   "table": {
+    "caption": "Triglyceride in two particles (invented data for practice)",
+    "cols": [
+     "Time and drink",
+     "In chylomicrons (mg/dL)",
+     "In VLDL (mg/dL)"
+    ],
+    "rows": [
+     [
+      "Before either drink",
+      "0",
+      "80"
+     ],
+     [
+      "4 hours after cream",
+      "150",
+      "85"
+     ],
+     [
+      "4 hours after sugar",
+      "0",
+      "95"
+     ]
+    ]
+   }
+  },
+  "lipoproteins-s2": {
+   "kind": "quantitative",
+   "title": "Same LDL cholesterol, different particles",
+   "text": "Each LDL particle carries exactly one large protein called apolipoprotein B (apoB). So the amount of apoB shows how many particles there are.",
+   "invented": true,
+   "table": {
+    "caption": "Two adults (invented data for practice)",
+    "cols": [
+     "Person",
+     "LDL cholesterol (mg/dL)",
+     "apoB on LDL (mg/dL)"
+    ],
+    "rows": [
+     [
+      "Anika",
+      "126",
+      "84"
+     ],
+     [
+      "Bruno",
+      "126",
+      "120"
+     ]
+    ]
+   }
+  },
+  "lipoproteins-s3": {
+   "kind": "quantitative",
+   "title": "Three rare inherited conditions",
+   "text": "Each adult has a change in one gene. Typical values are given for comparison.",
+   "invented": true,
+   "table": {
+    "caption": "After a night without food (invented data for practice)",
+    "cols": [
+     "Person",
+     "Triglyceride (mg/dL)",
+     "LDL cholesterol (mg/dL)",
+     "HDL cholesterol (mg/dL)"
+    ],
+    "rows": [
+     [
+      "Typical adult",
+      "100",
+      "110",
+      "52"
+     ],
+     [
+      "Mr. Oduya",
+      "105",
+      "320",
+      "48"
+     ],
+     [
+      "Ms. Lind",
+      "2,900",
+      "40",
+      "18"
+     ],
+     [
+      "Mr. Cano",
+      "110",
+      "105",
+      "8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-lipoproteins-1",
+   "unit": "lipids",
+   "topic": "lipoproteins",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does fat travel in blood inside lipoproteins?",
+   "options": [
+    "Blood is too warm for fat to stay firm",
+    "Fat does not mix with watery plasma",
+    "Fat has to be kept away from oxygen",
+    "Proteins need fat to move"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A lipoprotein is a drop of fat with a coat that suits water.",
+    "options": [
+     "Body temperature is not the problem.",
+     "Right: the coat of a lipoprotein mixes with water, and the oily cargo hides inside.",
+     "Red blood cells carry oxygen close by. That is not the reason for the coat.",
+     "Most blood proteins travel without any fat."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipoproteins-2",
+   "unit": "lipids",
+   "topic": "lipoproteins",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are there no chylomicrons before the drink?",
+   "stimulus": "lipoproteins-s1",
+   "options": [
+    "The volunteer has no fat in the body",
+    "Chylomicrons are made by the liver at night",
+    "Chylomicrons turn into VLDL by morning",
+    "No meal fat has come in for 12 hours"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why some blood tests ask people not to eat for a night.",
+    "options": [
+     "VLDL shows that the liver is sending out fat.",
+     "They are made by the lining of the small intestine.",
+     "They are cleared. VLDL comes from the liver.",
+     "Right: chylomicrons carry fat from a meal and are cleared within hours."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipoproteins-3",
+   "unit": "lipids",
+   "topic": "lipoproteins",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many mg/dL did total triglyceride rise 4 hours after the cream?",
+   "stimulus": "lipoproteins-s1",
+   "why": {
+    "correct": "$150 + 85 = 235$, and before it was $80$. The rise is $155$ mg/dL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        150,
+        85
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        0,
+        80
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg/dL",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "VLDL rose as well, by 5 mg/dL. Compare the totals."
+     },
+     {
+      "value": 235,
+      "why": "That is the level at 4 hours. Subtract the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipoproteins-4",
+   "unit": "lipids",
+   "topic": "lipoproteins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The sugar drink has no fat, yet VLDL rises. Where does its triglyceride come from?",
+   "stimulus": "lipoproteins-s1",
+   "options": [
+    "From the liver, which makes and sends out fat",
+    "From fat hidden in the sugar solution that was drunk",
+    "From chylomicrons that were packed again",
+    "From the wall of the arteries"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Over weeks, large amounts of sugar and alcohol raise triglycerides in many people.",
+    "options": [
+     "Right: it uses fatty acids from the blood and can also build some from sugar.",
+     "The drink holds no fat.",
+     "There were none on that day.",
+     "Arteries do not send out triglyceride."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipoproteins-5",
+   "unit": "lipids",
+   "topic": "lipoproteins",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The volunteer rests for the 4 hours after the cream. Where do most of the fatty acids from the chylomicrons go?",
+   "stimulus": "lipoproteins-s1",
+   "options": [
+    "Into the lungs, to be breathed out",
+    "Into the colon",
+    "Into fat tissue",
+    "Into the red blood cells, for later use"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If the volunteer went for a long walk, muscle would take more.",
+    "options": [
+     "Fatty acids are not breathed out. Their carbon leaves as carbon dioxide after they are burned.",
+     "They have been absorbed already.",
+     "Right: after a meal, lipoprotein lipase there is active, and muscle at rest needs little fuel.",
+     "Red blood cells use glucose and store no fat."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipoproteins-6",
+   "unit": "lipids",
+   "topic": "lipoproteins",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "For Anika, how many milligrams of cholesterol are there for each milligram of apoB?",
+   "stimulus": "lipoproteins-s2",
+   "why": {
+    "correct": "$\\frac{126}{84} = 1.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      126,
+      84
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        84,
+        126
+       ]
+      },
+      "why": "You divided apoB by cholesterol. Turn it around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipoproteins-7",
+   "unit": "lipids",
+   "topic": "lipoproteins",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many percent more LDL particles does Bruno have than Anika?",
+   "stimulus": "lipoproteins-s2",
+   "why": {
+    "correct": "$\\frac{120 - 84}{84} \\times 100 = 43\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      84,
+      120
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        36,
+        120
+       ]
+      },
+      "why": "Compare with Anika, so divide by 84."
+     },
+     {
+      "value": 36,
+      "why": "That is the difference in mg/dL. Divide by 84."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipoproteins-8",
+   "unit": "lipids",
+   "topic": "lipoproteins",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is true of the particles?",
+   "stimulus": "lipoproteins-s2",
+   "options": [
+    "Both people have the same number of particles",
+    "Those of Anika hold less cholesterol each",
+    "Those of Bruno hold less cholesterol each",
+    "Those of Bruno hold no cholesterol"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many researchers think the number of particles tells more about risk than the cholesterol in them.",
+    "options": [
+     "The apoB values differ.",
+     "Hers hold more: 1.5 mg per mg of apoB against 1.05.",
+     "Right: the same cholesterol is spread over more particles.",
+     "He has 126 mg/dL of LDL cholesterol."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipoproteins-9",
+   "unit": "lipids",
+   "topic": "lipoproteins",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In whom do LDL receptors work poorly?",
+   "stimulus": "lipoproteins-s3",
+   "options": [
+    "Mr. Oduya",
+    "Ms. Lind",
+    "Mr. Cano",
+    "The typical adult"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The common form is called familial hypercholesterolemia. About 1 person in 250 to 300 has it.",
+    "options": [
+     "Right: LDL is not taken out of the blood, so it piles up.",
+     "Her LDL cholesterol is low. Her problem is triglyceride.",
+     "His LDL cholesterol is typical. His HDL cholesterol is very low.",
+     "These values show receptors at work."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipoproteins-10",
+   "unit": "lipids",
+   "topic": "lipoproteins",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part most likely fails in Ms. Lind?",
+   "stimulus": "lipoproteins-s3",
+   "options": [
+    "The LDL receptor",
+    "Lipoprotein lipase",
+    "Lactase, in the lining of the gut",
+    "Lipase of the pancreas"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Blood plasma of such a person can look like cream. The treatment is a diet very low in fat.",
+    "options": [
+     "Then LDL would be high.",
+     "Right: without it, the triglyceride in chylomicrons and VLDL is not cut and stays in the blood.",
+     "It cuts milk sugar and has no part in this.",
+     "Then fat would be lost in the stool and would not pile up in blood."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipoproteins-11",
+   "unit": "lipids",
+   "topic": "lipoproteins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mr. Oduya eats a diet very low in cholesterol, and his LDL cholesterol falls by just 10%. Why not more?",
+   "stimulus": "lipoproteins-s3",
+   "options": [
+    "Food holds no cholesterol of any kind",
+    "His gut makes chylomicrons from fiber",
+    "His HDL turns into LDL as soon as he eats less",
+    "His problem is slow removal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "People with this condition usually need medicine as well as changes in diet.",
+    "options": [
+     "Animal foods do.",
+     "Fiber is not absorbed.",
+     "That is not where LDL comes from.",
+     "Right: the liver still sends out VLDL that becomes LDL, and too few receptors clear it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipoproteins-12",
+   "unit": "lipids",
+   "topic": "lipoproteins",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Follow the fat that the liver sends out.",
+   "why": {
+    "correct": "One particle changes its name as its cargo changes."
+   },
+   "specific": {
+    "frame": "The liver releases ___. As its triglyceride is cut away, the particle shrinks and becomes ___, which is caught by ___ on liver cells.",
+    "slots": {
+     "a": {
+      "label": "Particle",
+      "options": [
+       "VLDL",
+       "chylomicrons"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those come from the gut lining after a meal."
+      }
+     },
+     "b": {
+      "label": "What remains",
+      "options": [
+       "LDL",
+       "HDL"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "HDL is made on its own, small and rich in protein."
+      }
+     },
+     "c": {
+      "label": "Catcher",
+      "options": [
+       "receptors",
+       "micelles"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Micelles work in the gut."
+      }
+     }
+    },
+    "model": "The liver releases VLDL. As its triglyceride is cut away, it becomes LDL, which is caught by receptors on liver cells."
+   }
+  },
+  {
+   "id": "ntr-lipoproteins-13",
+   "unit": "lipids",
+   "topic": "lipoproteins",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Drugs were made that raise HDL cholesterol. In large trials they raised it well, and heart attacks fell little or not at all. What does that suggest?",
+   "options": [
+    "HDL does not carry cholesterol",
+    "High HDL cholesterol causes heart attacks",
+    "HDL cholesterol may be a sign of lower risk and not its cause",
+    "The trials were observational studies"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A marker and a cause can look the same in a cohort study. A trial can tell them apart.",
+    "options": [
+     "It does. That is what the test measures.",
+     "The trials did not show that either.",
+     "Right: people with high HDL often have other things in their favor.",
+     "They were randomized, and that is why they count."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipoproteins-14",
+   "unit": "lipids",
+   "topic": "lipoproteins",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about LDL and HDL are right? Select all that apply.",
+   "options": [
+    "LDL is a kind of cholesterol, and HDL is a kind of protein",
+    "HDL has the higher share of protein",
+    "LDL is made by the gut after a fatty meal",
+    "LDL carries most of the cholesterol in blood"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "The test reports the cholesterol inside each kind of particle.",
+    "options": [
+     "Not right: both are particles with cholesterol, phospholipid, triglyceride and protein.",
+     "Right: protein is denser than fat, and that gives HDL its name.",
+     "Not right: that is the chylomicron.",
+     "Right: in most adults it is well over half."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipoproteins-15",
+   "unit": "lipids",
+   "topic": "lipoproteins",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "More saturated fat in the diet lowers the number of LDL receptors on liver cells. Which results follow? Select all that apply.",
+   "options": [
+    "LDL stays longer in the blood",
+    "More LDL is caught each hour at the same level of LDL",
+    "Chylomicrons are no longer made",
+    "The liver stops making VLDL"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "This is the main way in which saturated fat raises LDL cholesterol.",
+    "options": [
+     "Right: with fewer receptors, each particle circulates for more time.",
+     "Not right: with fewer receptors, less is caught.",
+     "Not right: they are made in the gut lining and do not need this receptor for that.",
+     "Not right: fewer receptors do not stop it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipoproteins-16",
+   "unit": "lipids",
+   "topic": "lipoproteins",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The LDL cholesterol of an invented adult stays at 150 mg/dL. Receptors clear 8 dL of plasma of LDL each day. How many milligrams of LDL cholesterol enter the blood each day?",
+   "why": {
+    "correct": "The level is steady, so in equals out: $150 \\times 8 = 1200$ mg a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      150,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        150,
+        8
+       ]
+      },
+      "why": "Each dL that is cleared had 150 mg in it. Multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-lipoproteins-17",
+   "unit": "lipids",
+   "topic": "lipoproteins",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A medicine makes liver cells short of cholesterol. What do these cells do, and what happens to LDL in the blood?",
+   "options": [
+    "They put out more receptors, and LDL falls",
+    "They put out more receptors, and LDL rises",
+    "They put out fewer receptors, and LDL falls",
+    "They release more bile, and LDL turns into HDL in the blood"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The liver takes what it lacks from the blood.",
+    "options": [
+     "Right: this is how statins work.",
+     "More receptors catch more LDL, so less is left in the blood.",
+     "A cell short of cholesterol tries to catch more of it.",
+     "LDL does not turn into HDL."
+    ]
+   }
+  }
+ ]
+}
