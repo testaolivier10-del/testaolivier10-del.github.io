@@ -1,0 +1,705 @@
+{
+ "stimuli": {
+  "thiamin-riboflavin-niacin-s1": {
+   "kind": "quantitative",
+   "title": "What the mill takes away",
+   "text": "A mill in Louisiana sends three kinds of rice to a lab.",
+   "invented": true,
+   "table": {
+    "caption": "Three B vitamins in rice (invented data for practice)",
+    "cols": [
+     "Rice (100 g, dry)",
+     "Thiamin (mg)",
+     "Niacin (mg)",
+     "Riboflavin (mg)"
+    ],
+    "rows": [
+     [
+      "Brown",
+      "0.42",
+      "5.2",
+      "0.09"
+     ],
+     [
+      "White, not enriched",
+      "0.07",
+      "1.6",
+      "0.05"
+     ],
+     [
+      "White, enriched",
+      "0.56",
+      "4.1",
+      "0.05"
+     ]
+    ]
+   }
+  },
+  "thiamin-riboflavin-niacin-s2": {
+   "kind": "quantitative",
+   "title": "Niacin that is not on the label",
+   "text": "Niacin equivalents count both sources: mg NE = mg niacin + (mg tryptophan ÷ 60). The RDA for men is 16 mg NE.",
+   "invented": true,
+   "table": {
+    "caption": "Niacin and tryptophan in three foods (invented data for practice)",
+    "cols": [
+     "Food (one serving)",
+     "Niacin (mg)",
+     "Tryptophan (mg)"
+    ],
+    "rows": [
+     [
+      "Chicken",
+      "8.0",
+      "270"
+     ],
+     [
+      "Milk, 2 cups",
+      "0.4",
+      "200"
+     ],
+     [
+      "Corn porridge",
+      "1.0",
+      "24"
+     ]
+    ]
+   }
+  },
+  "thiamin-riboflavin-niacin-s3": {
+   "kind": "quantitative",
+   "title": "Four people at a clinic",
+   "text": "The people are invented. Each lacks one of the three vitamins.",
+   "invented": true,
+   "table": {
+    "caption": "Diets and signs (invented data for practice)",
+    "cols": [
+     "Person",
+     "Diet and history",
+     "Signs"
+    ],
+    "rows": [
+     [
+      "Ilse",
+      "Lives on corn meal and lard",
+      "Rough, dark skin on neck and hands, diarrhea, confusion"
+     ],
+     [
+      "Rafael",
+      "Heavy drinking for years, eats little",
+      "Confused, unsteady walk, eyes do not move well"
+     ],
+     [
+      "Suda",
+      "Polished rice and little else",
+      "Numb feet, weak legs, swollen ankles"
+     ],
+     [
+      "Tom",
+      "No milk, meat, eggs or enriched grain",
+      "Cracks at the corners of the mouth, sore red tongue"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-thiamin-riboflavin-niacin-1",
+   "unit": "vitamins-overview",
+   "topic": "thiamin-riboflavin-niacin",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do thiamin, riboflavin and niacin have in common?",
+   "options": [
+    "They help to release energy from food",
+    "They dissolve in fat and are stored in the liver",
+    "They are made in the skin by sunlight",
+    "They help blood to clot"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A lack of each has its own name and its own signs.",
+    "options": [
+     "Right: each is part of a coenzyme on that pathway.",
+     "All three dissolve in water.",
+     "That is vitamin D.",
+     "That is vitamin K."
+    ]
+   }
+  },
+  {
+   "id": "ntr-thiamin-riboflavin-niacin-2",
+   "unit": "vitamins-overview",
+   "topic": "thiamin-riboflavin-niacin",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the thiamin is lost when brown rice is made into white rice?",
+   "stimulus": "thiamin-riboflavin-niacin-s1",
+   "why": {
+    "correct": "$\\frac{0.42 - 0.07}{0.42} \\times 100 = 83\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0.42,
+        0.07
+       ]
+      },
+      0.42
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.07,
+        0.42
+       ]
+      },
+      "why": "That is what is left. Take it away from 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-thiamin-riboflavin-niacin-3",
+   "unit": "vitamins-overview",
+   "topic": "thiamin-riboflavin-niacin",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A woman eats rice made from 75 g of dry enriched rice, cooked so that nothing is poured away. What percent of her RDA for thiamin (1.1 mg) is that?",
+   "stimulus": "thiamin-riboflavin-niacin-s1",
+   "why": {
+    "correct": "$0.75 \\times 0.56 = 0.42$ mg, and $\\frac{0.42}{1.1} \\times 100 = 38\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.75,
+        0.56
+       ]
+      },
+      1.1
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.56,
+        1.1
+       ]
+      },
+      "why": "The table is for 100 g. She eats 75 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-thiamin-riboflavin-niacin-4",
+   "unit": "vitamins-overview",
+   "topic": "thiamin-riboflavin-niacin",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What did the enriching of this rice do?",
+   "stimulus": "thiamin-riboflavin-niacin-s1",
+   "options": [
+    "It restored the three vitamins to the level of brown rice",
+    "It put back thiamin and niacin",
+    "It put back the fiber",
+    "It changed the riboflavin and nothing else"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In the US riboflavin is often left out of rice, since it would color it yellow.",
+    "options": [
+     "Niacin is a little lower, and riboflavin did not change.",
+     "Right: thiamin is even higher than in brown rice.",
+     "The table does not show fiber, and enriching does not add it.",
+     "That is the one that stayed at 0.05."
+    ]
+   }
+  },
+  {
+   "id": "ntr-thiamin-riboflavin-niacin-5",
+   "unit": "vitamins-overview",
+   "topic": "thiamin-riboflavin-niacin",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cook washes the enriched rice several times and boils it in a lot of water that is poured away. What happens?",
+   "stimulus": "thiamin-riboflavin-niacin-s1",
+   "options": [
+    "Nothing, since vitamins do not dissolve",
+    "The niacin turns into protein",
+    "Part of the added vitamins goes down the drain",
+    "The rice gains vitamins from the water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cooking in just enough water keeps them.",
+    "options": [
+     "These three dissolve in water.",
+     "A vitamin does not become a protein.",
+     "Right: they sit on the surface and dissolve easily.",
+     "The movement goes the other way."
+    ]
+   }
+  },
+  {
+   "id": "ntr-thiamin-riboflavin-niacin-6",
+   "unit": "vitamins-overview",
+   "topic": "thiamin-riboflavin-niacin",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many mg NE does the chicken give? Write the calculation.",
+   "stimulus": "thiamin-riboflavin-niacin-s2",
+   "why": {
+    "correct": "$8.0 + \\frac{270}{60} = 8.0 + 4.5 = 12.5$ mg NE."
+   },
+   "setup": {
+    "answer": "8.0 + 270 / 60",
+    "mistakes": [
+     {
+      "expr": "8.0 + 270",
+      "why": "Tryptophan is turned into niacin at 60 to 1. Divide it by 60."
+     },
+     {
+      "expr": "(8.0 + 270) / 60",
+      "why": "Only the tryptophan is divided by 60."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       8,
+       {
+        "fn": "div",
+        "args": [
+         270,
+         60
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mg",
+     "askUnit": false,
+     "tol": 0.1
+    },
+    "units": [
+     "mg NE"
+    ]
+   }
+  },
+  {
+   "id": "ntr-thiamin-riboflavin-niacin-7",
+   "unit": "vitamins-overview",
+   "topic": "thiamin-riboflavin-niacin",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the niacin equivalents in the milk come from tryptophan?",
+   "stimulus": "thiamin-riboflavin-niacin-s2",
+   "why": {
+    "correct": "$\\frac{200}{60} = 3.3$ mg NE, the total is $3.3 + 0.4 = 3.7$, and $\\frac{3.3}{3.7} \\times 100 = 89\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        200,
+        60
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        0.4,
+        {
+         "fn": "div",
+         "args": [
+          200,
+          60
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.4,
+        {
+         "fn": "add",
+         "args": [
+          0.4,
+          {
+           "fn": "div",
+           "args": [
+            200,
+            60
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the part from niacin itself."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-thiamin-riboflavin-niacin-8",
+   "unit": "vitamins-overview",
+   "topic": "thiamin-riboflavin-niacin",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Milk has hardly any niacin. Why did doctors use it to treat a lack of niacin?",
+   "stimulus": "thiamin-riboflavin-niacin-s2",
+   "options": [
+    "It has much thiamin",
+    "Its fat protects the skin from the sun",
+    "Its sugar gives energy",
+    "Its protein has tryptophan"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This puzzled researchers until the role of tryptophan was found in 1945.",
+    "options": [
+     "Thiamin cannot replace niacin.",
+     "The skin signs come from inside.",
+     "That does not cure this disease.",
+     "Right: the body turns part of it into niacin."
+    ]
+   }
+  },
+  {
+   "id": "ntr-thiamin-riboflavin-niacin-9",
+   "unit": "vitamins-overview",
+   "topic": "thiamin-riboflavin-niacin",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does Ilse have?",
+   "stimulus": "thiamin-riboflavin-niacin-s3",
+   "options": [
+    "Pellagra",
+    "Beriberi",
+    "A lack of vitamin C",
+    "Celiac disease"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The diet fits too: corn has little tryptophan, and its niacin is bound.",
+    "options": [
+     "Right: skin, gut and mind are affected, and the skin signs follow the sun.",
+     "Its signs are weak nerves, muscles and heart.",
+     "That brings bleeding gums and wounds that do not heal.",
+     "That is a reaction to gluten, and corn has none."
+    ]
+   }
+  },
+  {
+   "id": "ntr-thiamin-riboflavin-niacin-10",
+   "unit": "vitamins-overview",
+   "topic": "thiamin-riboflavin-niacin",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the hospital Rafael should get thiamin before or together with glucose. Why?",
+   "stimulus": "thiamin-riboflavin-niacin-s3",
+   "options": [
+    "Glucose destroys thiamin in the blood",
+    "Burning glucose uses up thiamin",
+    "Thiamin turns glucose into glycogen in the brain",
+    "Thiamin lowers the alcohol in his blood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Doctors treat on suspicion, since waiting can cost the memory for good.",
+    "options": [
+     "It does not. It raises the need for it.",
+     "Right: glucose alone can use up the last of it and make the brain damage worse.",
+     "That is not its job.",
+     "Only time does that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-thiamin-riboflavin-niacin-11",
+   "unit": "vitamins-overview",
+   "topic": "thiamin-riboflavin-niacin",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which food would bring Suda the vitamin that is missing?",
+   "stimulus": "thiamin-riboflavin-niacin-s3",
+   "options": [
+    "More polished rice",
+    "Butter",
+    "Beans and pork",
+    "Apples"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Numb feet and weak legs on a diet of polished rice point to thiamin.",
+    "options": [
+     "That is where the trouble began.",
+     "It is nearly all fat.",
+     "Right: both are good sources of thiamin.",
+     "They have almost no thiamin."
+    ]
+   }
+  },
+  {
+   "id": "ntr-thiamin-riboflavin-niacin-12",
+   "unit": "vitamins-overview",
+   "topic": "thiamin-riboflavin-niacin",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Milk in a clear bottle has 0.45 mg of riboflavin per cup. After a day in a bright shop window it has 0.27 mg. What percent was destroyed?",
+   "why": {
+    "correct": "$\\frac{0.45 - 0.27}{0.45} \\times 100 = 40\\%$. A carton keeps the light out."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0.45,
+        0.27
+       ]
+      },
+      0.45
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.27,
+        0.45
+       ]
+      },
+      "why": "That is what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-thiamin-riboflavin-niacin-13",
+   "unit": "vitamins-overview",
+   "topic": "thiamin-riboflavin-niacin",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Place each vitamin on the pathway from glucose to ATP.",
+   "why": {
+    "correct": "No carriers, no electrons for the electron transport chain, and little ATP."
+   },
+   "specific": {
+    "frame": "Turning pyruvate into acetyl-CoA needs a coenzyme made from ___. The carrier NAD is made from ___, and the carrier FAD from ___.",
+    "slots": {
+     "a": {
+      "label": "Pyruvate to acetyl-CoA",
+      "options": [
+       "thiamin",
+       "vitamin D"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Vitamin D acts on calcium."
+      }
+     },
+     "b": {
+      "label": "NAD comes from",
+      "options": [
+       "niacin",
+       "vitamin C"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Vitamin C is not a part of NAD."
+      }
+     },
+     "c": {
+      "label": "FAD comes from",
+      "options": [
+       "riboflavin",
+       "vitamin K"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Vitamin K helps blood to clot."
+      }
+     }
+    },
+    "model": "Turning pyruvate into acetyl-CoA needs a coenzyme made from thiamin. The carrier NAD is made from niacin, and the carrier FAD from riboflavin."
+   }
+  },
+  {
+   "id": "ntr-thiamin-riboflavin-niacin-14",
+   "unit": "vitamins-overview",
+   "topic": "thiamin-riboflavin-niacin",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a severe lack of thiamin, which substance builds up in the blood?",
+   "options": [
+    "Glycogen",
+    "Acetyl-CoA",
+    "Cholesterol",
+    "Lactate"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What comes before a blocked step piles up.",
+    "options": [
+     "It is a store within cells.",
+     "That is what cannot be made well.",
+     "It is not on this pathway.",
+     "Right: pyruvate cannot move on, and cells turn it into lactate."
+    ]
+   }
+  },
+  {
+   "id": "ntr-thiamin-riboflavin-niacin-15",
+   "unit": "vitamins-overview",
+   "topic": "thiamin-riboflavin-niacin",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A man takes 500 mg of nicotinic acid for his cholesterol, without a doctor. What is the main concern?",
+   "options": [
+    "High doses can harm the liver",
+    "He will develop pellagra",
+    "It turns his skin yellow like carrots do",
+    "Nothing, since the vitamin is water-soluble"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Large trials also found that it changes blood fats without preventing heart attacks in people on modern drugs.",
+    "options": [
+     "Right: the UL for adults is 35 mg a day from supplements.",
+     "That is a lack. He takes far too much.",
+     "It makes the skin red and hot for a while.",
+     "High doses do harm all the same."
+    ]
+   }
+  },
+  {
+   "id": "ntr-thiamin-riboflavin-niacin-16",
+   "unit": "vitamins-overview",
+   "topic": "thiamin-riboflavin-niacin",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which signs belong to pellagra? Select all that apply.",
+   "options": [
+    "Rough, dark skin where the sun falls",
+    "Bleeding gums",
+    "Poor sight at dusk",
+    "Diarrhea and confusion"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Many books list \"the three Ds\": dermatitis, diarrhea and dementia. Untreated, a fourth follows: death.",
+    "options": [
+     "Right: often like a collar around the neck.",
+     "Not right: that is typical for a lack of vitamin C.",
+     "Not right: that points to vitamin A.",
+     "Right: the gut lining and the brain need niacin."
+    ]
+   }
+  },
+  {
+   "id": "ntr-thiamin-riboflavin-niacin-17",
+   "unit": "vitamins-overview",
+   "topic": "thiamin-riboflavin-niacin",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which food is a good source of riboflavin? Select all that apply.",
+   "options": [
+    "Sugar",
+    "Olive oil",
+    "Milk or yogurt",
+    "Polished rice that is not enriched"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Eggs, almonds, meat and mushrooms bring it too.",
+    "options": [
+     "Not right: it has no vitamins.",
+     "Not right: B vitamins do not dissolve in oil.",
+     "Right: a cup has about 0.5 mg, over a third of the daily need.",
+     "Not right: it has very little."
+    ]
+   }
+  }
+ ]
+}
