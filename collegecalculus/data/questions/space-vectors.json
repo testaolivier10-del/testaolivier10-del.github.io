@@ -1,0 +1,584 @@
+{
+ "stimuli": {
+  "space-vectors-s1": {
+   "kind": "quantitative",
+   "title": "In the climbing hall",
+   "text": "In a climbing hall the corner on the floor is the origin. The $x$-axis and the $y$-axis run along the walls, and $z$ is the height. All numbers are in meters.",
+   "invented": true,
+   "table": {
+    "caption": "In the climbing hall (invented data for practice)",
+    "cols": [
+     "Bolt",
+     "$x$",
+     "$y$",
+     "$z$"
+    ],
+    "rows": [
+     [
+      "A",
+      "1",
+      "2",
+      "0.5"
+     ],
+     [
+      "B",
+      "3",
+      "5",
+      "6.5"
+     ],
+     [
+      "C",
+      "3",
+      "2",
+      "2.5"
+     ]
+    ]
+   }
+  },
+  "space-vectors-s2": {
+   "kind": "quantitative",
+   "title": "One sphere",
+   "text": "A sphere has the equation $x^2 + y^2 + z^2 - 4x + 2z = 11$.",
+   "source": "Computed for practice",
+   "table": {
+    "caption": "Squares after completing",
+    "cols": [
+     "Term with",
+     "Square"
+    ],
+    "rows": [
+     [
+      "$x$",
+      "$(x - 2)^2$"
+     ],
+     [
+      "$y$",
+      "$y^2$"
+     ],
+     [
+      "$z$",
+      "$(z + 1)^2$"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-space-vectors-1",
+   "unit": "three-dimensions",
+   "topic": "space-vectors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long is a rope that is stretched straight from A to B?",
+   "stimulus": "space-vectors-s1",
+   "why": {
+    "correct": "The vector from A to B is $\\left\\langle 2, 3, 6 \\right\\rangle $. Its magnitude is $\\sqrt{4 + 9 + 36} = 7$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      49
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "Do not add the three differences. Square them, add, take the root."
+     },
+     {
+      "value": 3.61,
+      "why": "You left out the difference in height."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-vectors-2",
+   "unit": "three-dimensions",
+   "topic": "space-vectors",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "The wall that contains the $y$-axis is the plane $x = 0$. How far is B from this wall?",
+   "stimulus": "space-vectors-s1",
+   "why": {
+    "correct": "The distance from the plane $x = 0$ is the $x$-coordinate: 3 m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the distance from the other wall, $y = 0$."
+     },
+     {
+      "value": 6.5,
+      "why": "That is the height above the floor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-vectors-3",
+   "unit": "three-dimensions",
+   "topic": "space-vectors",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lamp hangs exactly in the middle between A and B. How high is it?",
+   "stimulus": "space-vectors-s1",
+   "why": {
+    "correct": "The midpoint has the average of the coordinates: $z = \\frac{0.5 + 6.5}{2} = 3.5$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "average",
+     "args": [
+      [
+       0.5,
+       6.5
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is half of the difference in height. Add the height of A."
+     },
+     {
+      "value": 6,
+      "why": "That is the difference in height."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-vectors-4",
+   "unit": "three-dimensions",
+   "topic": "space-vectors",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which vector leads from A to C?",
+   "stimulus": "space-vectors-s1",
+   "options": [
+    "$\\left\\langle 2, 0, 2 \\right\\rangle $",
+    "$\\left\\langle 4, 4, 3 \\right\\rangle $",
+    "$\\left\\langle -2, 0, -2 \\right\\rangle $",
+    "$\\left\\langle 2, 2, 2 \\right\\rangle $"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The way from one point to another is always end minus start.",
+    "options": [
+     "Right: end minus start: $3 - 1$, $2 - 2$, $2.5 - 0.5$.",
+     "You added the coordinates.",
+     "That is the way back from C to A.",
+     "Both bolts have the same $y$, so the second component is 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-vectors-5",
+   "unit": "three-dimensions",
+   "topic": "space-vectors",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the radius.",
+   "stimulus": "space-vectors-s2",
+   "why": {
+    "correct": "$(x - 2)^2 - 4 + y^2 + (z + 1)^2 - 1 = 11$, so $(x - 2)^2 + y^2 + (z + 1)^2 = 16$. The radius is 4."
+   },
+   "expr": {
+    "answer": "4",
+    "lhs": "r =",
+    "mistakes": [
+     {
+      "expr": "16",
+      "why": "That is $r^2$. Take the square root."
+     },
+     {
+      "expr": "sqrt(11)",
+      "why": "Completing the squares adds 4 and 1 to the right side."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-vectors-6",
+   "unit": "three-dimensions",
+   "topic": "space-vectors",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The $xy$-plane cuts the sphere in a circle. Find the radius of this circle. Give the exact value.",
+   "stimulus": "space-vectors-s2",
+   "why": {
+    "correct": "Set $z = 0$: $(x - 2)^2 + y^2 = 16 - 1 = 15$."
+   },
+   "expr": {
+    "answer": "sqrt(15)",
+    "mistakes": [
+     {
+      "expr": "4",
+      "why": "That would be the case if the plane went through the center. The center is 1 below it."
+     },
+     {
+      "expr": "15",
+      "why": "That is the square of the radius."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-vectors-7",
+   "unit": "three-dimensions",
+   "topic": "space-vectors",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where is the origin?",
+   "stimulus": "space-vectors-s2",
+   "options": [
+    "On the sphere",
+    "Outside of the sphere",
+    "Inside the sphere",
+    "At the center"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the distance from the center with the radius.",
+    "options": [
+     "Put in $(0, 0, 0)$: the left side is 0, not 11.",
+     "The distance from the center would have to be larger than 4.",
+     "Right: its distance from the center $(2, 0, -1)$ is $\\sqrt{4 + 0 + 1} = \\sqrt{5} \\approx 2.24$, less than 4.",
+     "The center is $(2, 0, -1)$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-vectors-8",
+   "unit": "three-dimensions",
+   "topic": "space-vectors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How far is the point $(2, 0, 7)$ from the nearest point of the sphere?",
+   "stimulus": "space-vectors-s2",
+   "why": {
+    "correct": "The distance from the center $(2, 0, -1)$ is 8. The nearest point of the sphere lies on this line, 4 from the center. So $8 - 4 = 4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      8,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is the distance from the center. Subtract the radius."
+     },
+     {
+      "value": 12,
+      "why": "That is the distance to the farthest point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-vectors-9",
+   "unit": "three-dimensions",
+   "topic": "space-vectors",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the magnitude of $\\left\\langle 4, -4, 2 \\right\\rangle $.",
+   "why": {
+    "correct": "$\\sqrt{16 + 16 + 4} = \\sqrt{36} = 6$."
+   },
+   "expr": {
+    "answer": "6",
+    "mistakes": [
+     {
+      "expr": "2",
+      "why": "Add the squares, not the components."
+     },
+     {
+      "expr": "2sqrt(5)",
+      "why": "You used only two of the three components."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-vectors-10",
+   "unit": "three-dimensions",
+   "topic": "space-vectors",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far is the point $(1, -2, 3)$ from the $z$-axis? Give the exact value.",
+   "why": {
+    "correct": "The nearest point of the axis is $(0, 0, 3)$. The distance is $\\sqrt{1^2 + (-2)^2} = \\sqrt{5}$."
+   },
+   "expr": {
+    "answer": "sqrt(5)",
+    "mistakes": [
+     {
+      "expr": "3",
+      "why": "That is the height above the $xy$-plane."
+     },
+     {
+      "expr": "sqrt(14)",
+      "why": "That is the distance from the origin."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-vectors-11",
+   "unit": "three-dimensions",
+   "topic": "space-vectors",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the last component of the unit vector in the direction of $\\left\\langle 1, 2, -2 \\right\\rangle $.",
+   "why": {
+    "correct": "The magnitude is $\\sqrt{1 + 4 + 4} = 3$. Divide each component by 3."
+   },
+   "expr": {
+    "answer": "-2/3",
+    "mistakes": [
+     {
+      "expr": "-2",
+      "why": "That vector has the magnitude 3. Divide by it."
+     },
+     {
+      "expr": "-2/9",
+      "why": "Divide by the magnitude, not by its square."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-vectors-12",
+   "unit": "three-dimensions",
+   "topic": "space-vectors",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the set of all points in space with $y = 4$?",
+   "options": [
+    "A line parallel to the $x$-axis",
+    "A single point on the $y$-axis",
+    "A plane parallel to the $xz$-plane",
+    "A plane parallel to the $xy$-plane"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One equation in space takes away one of three freedoms. Two are left.",
+    "options": [
+     "That is the picture in the plane. In space $z$ is free as well.",
+     "Only $(0, 4, 0)$ would be on the axis. All other $x$ and $z$ are allowed too.",
+     "Right: $x$ and $z$ are free, so you can move in two directions.",
+     "That would be $z = 4$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-vectors-13",
+   "unit": "three-dimensions",
+   "topic": "space-vectors",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two equations $x^2 + y^2 = 9$ and $z = 2$ describe together?",
+   "options": [
+    "A circle with the radius 3, at the height 2",
+    "A sphere with the radius 3",
+    "A disk with the radius 9",
+    "A circle around the origin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two equations in space usually leave a curve.",
+    "options": [
+     "Right: its center is $(0, 0, 2)$.",
+     "A sphere has $z^2$ in its equation too.",
+     "The radius is 3, and only the edge fits the equation.",
+     "All its points lie at the height 2."
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-vectors-14",
+   "unit": "three-dimensions",
+   "topic": "space-vectors",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The points $(1, 0, 2)$ and $(3, 4, -2)$ are the ends of a diameter of a sphere. Find the radius.",
+   "why": {
+    "correct": "The diameter is $\\sqrt{2^2 + 4^2 + (-4)^2} = \\sqrt{36} = 6$. So $r = 3$."
+   },
+   "expr": {
+    "answer": "3",
+    "lhs": "r =",
+    "mistakes": [
+     {
+      "expr": "6",
+      "why": "That is the diameter."
+     },
+     {
+      "expr": "sqrt(5)",
+      "why": "The difference in $z$ is $-2 - 2 = -4$, not 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-vectors-15",
+   "unit": "three-dimensions",
+   "topic": "space-vectors",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about points in space are true? Select all that apply.",
+   "options": [
+    "$(0, 5, 0)$ lies in the $xz$-plane",
+    "$(3, 0, -2)$ lies in the $xz$-plane",
+    "$(1, 1, 1)$ and $(1, 1, -1)$ are mirror images in the $xy$-plane",
+    "$(2, 3, 6)$ is 11 away from the origin"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "A coordinate is the distance from the plane of the other two axes, with a sign.",
+    "options": [
+     "It lies on the $y$-axis. In the $xz$-plane $y$ is 0.",
+     "Right: its $y$-coordinate is 0.",
+     "Right: only the sign of $z$ is different.",
+     "$\\sqrt{4 + 9 + 36} = 7$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-vectors-16",
+   "unit": "three-dimensions",
+   "topic": "space-vectors",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Point the fingers of your right hand along the first axis and curl them toward the second. The thumb gives the third. In which order do the axes form a right-handed system? Select all that apply.",
+   "options": [
+    "$y$, $x$, $z$",
+    "$x$, $z$, $y$",
+    "$z$, $y$, $x$",
+    "$y$, $z$, $x$"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Swapping two axes changes the hand. Passing them around in a circle does not.",
+    "options": [
+     "From $y$ to $x$ the thumb points down, against $z$.",
+     "From $x$ to $z$ the thumb points along $-y$.",
+     "From $z$ to $y$ the thumb points along $-x$.",
+     "Right: moving the first letter to the end keeps the order: $x, y, z$ becomes $y, z, x$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-vectors-17",
+   "unit": "three-dimensions",
+   "topic": "space-vectors",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Explain the distance formula in space.",
+   "why": {
+    "correct": "The formula for the plane just gets one more square."
+   },
+   "specific": {
+    "frame": "First stay in the xy-plane. There the distance between the shadows of the points is √(Δx² + Δy²). This is one side of a second right triangle. Its other side is ___. So by using ___ twice you get ___.",
+    "slots": {
+     "a": {
+      "label": "Other side",
+      "options": [
+       "Δz",
+       "Δx"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This one is already used in the first triangle."
+      }
+     },
+     "b": {
+      "label": "Tool",
+      "options": [
+       "the Pythagorean theorem",
+       "similar triangles"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You add squares of sides that meet at a right angle."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "√(Δx² + Δy² + Δz²)",
+       "Δx + Δy + Δz"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the way along the edges of the box."
+      }
+     }
+    },
+    "model": "First stay in the xy-plane. There the distance between the shadows of the points is √(Δx² + Δy²). This is one side of a second right triangle. Its other side is Δz. So by using the Pythagorean theorem twice you get √(Δx² + Δy² + Δz²)."
+   }
+  }
+ ]
+}

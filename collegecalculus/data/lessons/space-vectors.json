@@ -1,0 +1,72 @@
+{
+ "topic": "space-vectors",
+ "hook": "A camera hangs on cables above a football field. To send it to the right place, two numbers are not enough. It needs a third one for the height. With this one extra number, everything that you know about vectors in the plane also works in space.",
+ "prereq": [
+  {
+   "q": "What is the vector from $(1, 2)$ to $(4, 6)$?",
+   "options": [
+    "$\\left\\langle 3, 4 \\right\\rangle $",
+    "$\\left\\langle 5, 8 \\right\\rangle $",
+    "$\\left\\langle -3, -4 \\right\\rangle $"
+   ],
+   "correct": 0,
+   "why": "End minus start.",
+   "review": "plane-vectors"
+  },
+  {
+   "q": "Which circle is $x^2 + y^2 - 4x = 5$?",
+   "options": [
+    "Center $(2, 0)$, radius 3",
+    "Center $(-2, 0)$, radius 3",
+    "Center $(2, 0)$, radius $\\sqrt{5}$"
+   ],
+   "correct": 0,
+   "why": "$(x - 2)^2 + y^2 = 5 + 4 = 9$.",
+   "review": "ellipses-hyperbolas"
+  }
+ ],
+ "figure": {
+  "figure": "space-vectors-box",
+  "caption": "The green arrow is the diagonal of a box. Two right triangles give its length."
+ },
+ "chain": [
+  {
+   "cause": "Add a third axis",
+   "effect": "each point gets three coordinates"
+  },
+  {
+   "cause": "Use the Pythagorean theorem twice",
+   "effect": "you get distances in space"
+  },
+  {
+   "cause": "Fix the distance from a center",
+   "effect": "you get a sphere"
+  },
+  {
+   "cause": "Give a vector a third component",
+   "effect": "adding and scaling work as before"
+  }
+ ],
+ "ideas": [
+  "Distance: $\\sqrt{(\\Delta x)^2 + (\\Delta y)^2 + (\\Delta z)^2}$. Magnitude: $|\\left\\langle a, b, c \\right\\rangle | = \\sqrt{a^2 + b^2 + c^2}$.",
+  "One equation in space usually gives a surface. $x = 3$ is a plane, not a line.",
+  "Sphere: $(x - a)^2 + (y - b)^2 + (z - c)^2 = r^2$. Complete the squares to find center and radius.",
+  "$\\mathbf{i}$, $\\mathbf{j}$ and $\\mathbf{k}$ are the unit vectors along the three axes.",
+  "To cut a surface with a plane such as $z = 0$, put the value into the equation."
+ ],
+ "misconception": {
+  "wrong": "In space, $y = 4$ is a line, as it is in the plane.",
+  "right": "In the plane only $x$ is free, and you get a line. In space $x$ and $z$ are both free, and you get a whole plane."
+ },
+ "check": [
+  "ccl-space-vectors-13",
+  "ccl-space-vectors-1",
+  "ccl-space-vectors-2",
+  "ccl-space-vectors-3",
+  "ccl-space-vectors-9",
+  "ccl-space-vectors-10",
+  "ccl-space-vectors-12",
+  "ccl-space-vectors-15"
+ ],
+ "summary": "In space a point has three coordinates and a vector three components. Distances and magnitudes use three squares under the root. Vectors are added and scaled component by component, as in the plane. One equation usually describes a surface, such as a plane or a sphere, and two equations together a curve."
+}

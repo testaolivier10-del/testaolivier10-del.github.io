@@ -1,0 +1,52 @@
+<p>So far the whole course took place on a sheet of paper. But we live in space. This chapter takes the first steps there: points, vectors, planes, surfaces and curves. You need very little that is new. Most formulas only get a third term.</p>
+
+<h2>Three axes</h2>
+<p>Take the $x$-axis and the $y$-axis on the floor. Add a <b>$z$-axis</b> that points straight up from the origin. Now each point has three coordinates $(x, y, z)$. To get to $(3, 4, 3.5)$, go 3 along the $x$-axis, 4 parallel to the $y$-axis, and 3.5 up.</p>
+<figure id="fig-box" data-fig="space-vectors-box"><figcaption>In a drawing the x-axis usually comes toward you. The box helps you see where the point is.</figcaption></figure>
+<p>Two axes span a <b>coordinate plane</b>. The $xy$-plane is the floor, $z = 0$. The other two are walls: $x = 0$ is the $yz$-plane, and $y = 0$ is the $xz$-plane. They divide space into eight parts, the octants. In the first octant all three coordinates are positive.</p>
+<p>The axes are placed in a <b>right-handed</b> way. Curl the fingers of your right hand from the positive $x$-axis to the positive $y$-axis. Your thumb then shows the $z$-axis. This seems like a detail. It will matter for the cross product.</p>
+
+<h2>Distance</h2>
+<p>How far is $P$ from the origin? First look at its shadow on the floor, $(3, 4, 0)$. It is $\sqrt{3^2 + 4^2} = 5$ from the origin. Then there is a second right triangle: 5 along the floor and 3.5 up. So the distance is $\sqrt{5^2 + 3.5^2} \approx 6.1$. In general,</p>
+<p>$$d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}.$$</p>
+
+<h2>Equations are surfaces</h2>
+<p>In the plane, an equation in $x$ and $y$ usually gives a curve. In space, one equation usually gives a <b>surface</b>. The simplest are planes such as $z = 2$ (a ceiling at the height 2) or $x = 3$ (a wall). A letter that is missing in the equation is free.</p>
+<p>All points at the distance $r$ from a center $(a, b, c)$ form a <b>sphere</b>. Square the distance formula:</p>
+<p>$$(x - a)^2 + (y - b)^2 + (z - c)^2 = r^2$$</p>
+<div class="worked">
+<p><b>Worked problem: find the sphere and cut it.</b> Study $x^2 + y^2 + z^2 - 4y - 4z = 1$.</p>
+<p><b>1. Complete the squares:</b> $x^2 + (y - 2)^2 - 4 + (z - 2)^2 - 4 = 1$.</p>
+<p><b>2. Read:</b> $x^2 + (y - 2)^2 + (z - 2)^2 = 9$. The center is $(0, 2, 2)$, and the radius is 3.</p>
+<p><b>3. Cut with the floor:</b> put $z = 0$. Then $x^2 + (y - 2)^2 = 9 - 4 = 5$. That is a circle with the radius $\sqrt{5} \approx 2.24$.</p>
+</div>
+<figure id="fig-sphere" data-fig="space-vectors-sphere"><figcaption>One equation gives the sphere. Two equations together, the sphere and z = 0, give the orange circle.</figcaption></figure>
+<p>If the plane is farther from the center than the radius, the right side gets negative. Then there is no cut at all.</p>
+
+<h2>Vectors with three components</h2>
+<p>A vector in space is an arrow with three components, $\mathbf{v} = \left\langle a, b, c \right\rangle $. What you learned in the plane stays true:</p>
+<ul>
+<li>From $A$ to $B$: end minus start, in each coordinate.</li>
+<li>Magnitude: $|\mathbf{v}| = \sqrt{a^2 + b^2 + c^2}$.</li>
+<li>Add, subtract and scale component by component. Parallel means: one is a multiple of the other.</li>
+<li>Unit vector: divide by the magnitude.</li>
+</ul>
+<p>The unit vectors along the axes are $\mathbf{i} = \left\langle 1, 0, 0 \right\rangle $, $\mathbf{j} = \left\langle 0, 1, 0 \right\rangle $ and $\mathbf{k} = \left\langle 0, 0, 1 \right\rangle $. So $\left\langle 2, -1, 5 \right\rangle  = 2\mathbf{i} - \mathbf{j} + 5\mathbf{k}$.</p>
+<div class="worked">
+<p><b>Worked problem: a camera on the move.</b> A camera is at $A = (10, 4, 6)$ and has to move to $B = (4, 13, 4)$, in meters, in a straight line at 2 m/s. Where is it after 3 seconds?</p>
+<p><b>1. Vector:</b> $B - A = \left\langle -6, 9, -2 \right\rangle $.</p>
+<p><b>2. Distance:</b> $\sqrt{36 + 81 + 4} = \sqrt{121} = 11$ m. The way takes 5.5 s.</p>
+<p><b>3. Direction:</b> the unit vector is $\frac{1}{11}\left\langle -6, 9, -2 \right\rangle $.</p>
+<p><b>4. After 3 s:</b> the camera has moved 6 m: $\left\langle 10, 4, 6 \right\rangle  + \frac{6}{11}\left\langle -6, 9, -2 \right\rangle  \approx \left\langle 6.7, 8.9, 4.9 \right\rangle $.</p>
+</div>
+
+<h2>How to draw in space</h2>
+<p>A flat picture cannot show depth, so help the eye. Draw the three axes first, with $x$ toward you. Go along the axes step by step, and add the box or at least the dashed line straight down to the floor. Without this line, one dot in a drawing could be any of infinitely many points in space.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Thinking in the plane.</b> $x = 3$ is a plane now, and $x^2 + y^2 = 9$ is not just a circle.</li>
+<li><b>Signs of the center.</b> $(z + 1)^2$ means the center has $z = -1$.</li>
+<li><b>Forgetting the numbers you added.</b> When you complete a square, change the right side too.</li>
+<li><b>Left-handed axes.</b> If you swap $x$ and $y$ in a drawing, the $z$-axis should point the other way.</li>
+</ul>
