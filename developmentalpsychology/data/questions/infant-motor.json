@@ -1,0 +1,554 @@
+{
+ "stimuli": {
+  "infant-motor-s1": {
+   "kind": "quantitative",
+   "title": "When do healthy children walk?",
+   "text": "The World Health Organization followed 816 children in Ghana, India, Norway, Oman and the US and noted when each skill first appeared. The table shows the ages between which nearly all children (the middle 98%) began.",
+   "source": "WHO Multicentre Growth Reference Study, 2006",
+   "table": {
+    "caption": "Range of ages for four skills",
+    "cols": [
+     "Skill",
+     "Earliest (months)",
+     "Latest (months)"
+    ],
+    "rows": [
+     [
+      "Sitting without support",
+      "3.8",
+      "9.2"
+     ],
+     [
+      "Crawling on hands and knees",
+      "5.2",
+      "13.5"
+     ],
+     [
+      "Standing alone",
+      "6.9",
+      "16.9"
+     ],
+     [
+      "Walking alone",
+      "8.2",
+      "17.6"
+     ]
+    ]
+   }
+  },
+  "infant-motor-s2": {
+   "kind": "quantitative",
+   "title": "A list of skills by age",
+   "text": "The table gives some entries from the CDC list for parents. An entry stands at the age by which about three in four children, or more, have the skill.",
+   "source": "CDC, Learn the Signs. Act Early., list revised in 2022",
+   "table": {
+    "caption": "Some movement skills on the CDC list",
+    "cols": [
+     "Age",
+     "Movement"
+    ],
+    "rows": [
+     [
+      "4 months",
+      "holds head steady without support"
+     ],
+     [
+      "6 months",
+      "rolls from tummy to back"
+     ],
+     [
+      "9 months",
+      "sits without support"
+     ],
+     [
+      "12 months",
+      "pulls up to stand; picks things up with thumb and pointer finger"
+     ],
+     [
+      "15 months",
+      "takes a few steps alone"
+     ],
+     [
+      "18 months",
+      "walks without holding on to anyone or anything"
+     ]
+    ]
+   }
+  },
+  "infant-motor-s3": {
+   "kind": "text",
+   "title": "Two ways to spend a morning",
+   "source": "Invented passage, based on published descriptions of infant care",
+   "passage": "<b>Kisii, Kenya.</b> Nyaboke's son is six months old. Each day his grandmother digs a small hole in the ground, sets him in it with a cloth around his hips, and lets him watch the chickens. Later she holds him under the arms and bounces him on her knees until he pushes with his legs.<br><b>Leeds, England.</b> Oliver, also six months old, spends the morning on his back under a frame with hanging toys, in a car seat, and in his father's arms. He reaches for the toys and grabs his feet. Nobody has thought of practicing how to sit."
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-infant-motor-1",
+   "unit": "infancy-physical",
+   "topic": "infant-motor",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which is a fine motor skill?",
+   "options": [
+    "Rolling over",
+    "Picking up a pea with two fingers",
+    "Standing while holding on to a sofa",
+    "Kicking both legs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Gross means large here, not unpleasant.",
+    "options": [
+     "That uses the trunk and is a gross motor skill.",
+     "Right: small and exact, with thumb and finger.",
+     "Large muscles do this.",
+     "That is a movement of large muscles."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-motor-2",
+   "unit": "infancy-physical",
+   "topic": "infant-motor",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many months lie between the earliest and the latest typical age for walking alone?",
+   "stimulus": "infant-motor-s1",
+   "why": {
+    "correct": "$17.6 - 8.2 = 9.4$ months."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      17.6,
+      8.2
+     ]
+    },
+    "prob": false,
+    "unit": "months",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        16.9,
+        6.9
+       ]
+      },
+      "why": "That is the range for standing alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-motor-3",
+   "unit": "infancy-physical",
+   "topic": "infant-motor",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sunniva walks at 9 months, and her cousin Bao at 15 months. What does the table say about Bao?",
+   "stimulus": "infant-motor-s1",
+   "options": [
+    "He is behind, since his cousin was so much faster",
+    "He shows a warning sign and needs tests",
+    "He is within the typical range",
+    "He has probably skipped crawling"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Within the typical range, the age at the first step says next to nothing about later ability.",
+    "options": [
+     "One early cousin does not set the standard.",
+     "15 months is inside the range.",
+     "Right: healthy children start between about 8 and 18 months.",
+     "Nothing in his age for walking tells us that."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-motor-4",
+   "unit": "infancy-physical",
+   "topic": "infant-motor",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which child should be examined?",
+   "stimulus": "infant-motor-s1",
+   "options": [
+    "A girl of 8 months who does not crawl",
+    "A boy of 13 months who stands but does not walk",
+    "A girl of 7 months who topples over when she sits",
+    "A boy of 19 months who does not walk alone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the age with the late end of the range, not with the middle.",
+    "options": [
+     "The range for crawling goes up to 13.5 months, and some never crawl on hands and knees.",
+     "He has until about 18 months.",
+     "Sitting alone comes by about 9 months.",
+     "Right: he is past the point by which nearly all children walk."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-motor-5",
+   "unit": "infancy-physical",
+   "topic": "infant-motor",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "About 4 in 100 of these healthy children never crawled on hands and knees. What follows for lists of skills?",
+   "stimulus": "infant-motor-s1",
+   "options": [
+    "Crawling is a poor test of healthy development",
+    "These children will have trouble with reading",
+    "The children were watched badly",
+    "Crawling has to be taught to such children"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Children take different routes to the same place.",
+    "options": [
+     "Right: some scoot on their bottom or go straight to standing. In 2022 the CDC took crawling off its list.",
+     "This is often claimed. Good evidence for it is missing.",
+     "They were followed closely by trained staff.",
+     "They reached the next skills without it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-motor-6",
+   "unit": "infancy-physical",
+   "topic": "infant-motor",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a town with 640 babies aged exactly 12 months, about how many would you expect <i>not</i> yet to pull up to stand, if 75% do so?",
+   "stimulus": "infant-motor-s2",
+   "why": {
+    "correct": "25% do not: $0.25 \\times 640 = 160$ babies. Most of them will soon."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      640,
+      0.25
+     ]
+    },
+    "prob": false,
+    "unit": "babies",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        640,
+        0.75
+       ]
+      },
+      "why": "That is the number who do pull up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-motor-7",
+   "unit": "infancy-physical",
+   "topic": "infant-motor",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mateus is 9 months old and cannot sit without support. He was born at 30 weeks of pregnancy. How should his doctor use the list?",
+   "stimulus": "infant-motor-s2",
+   "options": [
+    "Skip the list, since it is for babies born at term",
+    "Look at the entries for about 6 to 7 months",
+    "Look at the entries for 9 months, as for any baby",
+    "Wait for his second birthday before checking"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Corrected age is used until about two years.",
+    "options": [
+     "It can be used if his age is corrected.",
+     "Right: he came 10 weeks early, so his corrected age is under 7 months.",
+     "That would make him look late when he is not.",
+     "Babies born early need checks sooner, not later."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-motor-8",
+   "unit": "infancy-physical",
+   "topic": "infant-motor",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the CDC tell parents to act early when a child misses an entry, and not to \"wait and see\"?",
+   "stimulus": "infant-motor-s2",
+   "options": [
+    "Because a missed entry proves that the child has a disability",
+    "Because skills learned late are lost again",
+    "Because help works best when it starts early",
+    "Because the list shows what the average child can do"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A screening test follows, and an examination if needed. Programs for early help are free or low in cost in all US states.",
+    "options": [
+     "It proves nothing. It starts a check.",
+     "They are not.",
+     "Right: and a check costs little if all is well.",
+     "It shows what about three in four can do, so a miss means more than being below the middle."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-motor-9",
+   "unit": "infancy-physical",
+   "topic": "infant-motor",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which boy will probably sit alone sooner, and why?",
+   "stimulus": "infant-motor-s3",
+   "options": [
+    "Nyaboke's son, because he practices it daily",
+    "Oliver, because he grabs his feet",
+    "Oliver, because he has more toys",
+    "Neither, because sitting depends on age and nothing else"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same babies were not early at skills that nobody practiced, such as crawling.",
+    "options": [
+     "Right: studies in Kenya by Charles Super and others found earlier sitting where it was trained.",
+     "That trains the hands and the belly, but not balance while upright.",
+     "Toys overhead do not train sitting.",
+     "Practice moves the date by weeks."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-motor-10",
+   "unit": "infancy-physical",
+   "topic": "infant-motor",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the 1970s some writers explained early sitting in Africa by genes alone. Which finding speaks against this?",
+   "stimulus": "infant-motor-s3",
+   "options": [
+    "Kenyan babies are heavier at birth than English babies",
+    "Early skills were the ones that were trained",
+    "Some English babies sit at five months",
+    "Babies in both places have the same reflexes at birth"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for the pattern across several skills, not for one difference.",
+    "options": [
+     "That is not generally so, and weight would not explain it.",
+     "Right: a general head start would show in untrained skills too.",
+     "That shows variation within a group. It does not tell what causes a gap between groups.",
+     "This would be true under either explanation."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-motor-11",
+   "unit": "infancy-physical",
+   "topic": "infant-motor",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Oliver's aunt says that he has been neglected. Which reply fits the evidence?",
+   "stimulus": "infant-motor-s3",
+   "options": [
+    "She is right, since sitting early leads to a better future",
+    "She is right, since car seats harm babies",
+    "She is wrong, since movement does not respond to training",
+    "She is wrong, since both paths lead to the same skills"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Different customs train what matters in daily life there.",
+    "options": [
+     "Children who sit later within the usual range do just as well.",
+     "A lot of time in seats leaves less time to move, but that is not neglect.",
+     "The Kenyan babies show that it does.",
+     "Right: customs change the date by weeks, and the result hardly at all."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-motor-12",
+   "unit": "infancy-physical",
+   "topic": "infant-motor",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Researchers filmed toddlers at play. In an hour they took about 2,400 steps and fell 17 times on average. How many steps came before each fall, on average?",
+   "why": {
+    "correct": "$\\frac{2400}{17} = 141$ steps for each fall."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2400,
+      17
+     ]
+    },
+    "prob": false,
+    "unit": "steps",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        17,
+        2400
+       ]
+      },
+      "why": "That is falls per step. Turn the fraction over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-motor-13",
+   "unit": "infancy-physical",
+   "topic": "infant-motor",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What helps a baby to reach for a toy with success? Select all that apply.",
+   "options": [
+    "Holding the head and trunk steady",
+    "The grasp reflex of the first weeks",
+    "Being able to walk",
+    "Seeing where the toy is"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Dynamic systems theory looks for parts like these that have to come together.",
+    "options": [
+     "Needed: without a steady base the arm misses.",
+     "It has to fade, so that the hand can open on purpose.",
+     "Reaching starts at about 3 to 5 months, long before.",
+     "Needed, although babies do not have to see their own hand."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-motor-14",
+   "unit": "infancy-physical",
+   "topic": "infant-motor",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Since the 1990s, US babies have been put on their backs to sleep. Many now roll over from the belly a little later than babies did before. Which conclusion is sound? Select all that apply.",
+   "options": [
+    "Babies should sleep on their bellies again",
+    "Back sleeping harms development in the long run",
+    "Awake time on the belly gives the practice that is missing",
+    "Rolling over is decided by the date of birth"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Asleep on the back, awake on the tummy: short and often, with someone watching.",
+    "options": [
+     "Sleeping on the back has saved many lives.",
+     "The small delay is gone by the time children walk.",
+     "Sound: this is why tummy time is advised.",
+     "Position and practice affect it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-motor-15",
+   "unit": "infancy-physical",
+   "topic": "infant-motor",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about hands.",
+   "why": {
+    "correct": "From the shoulder to the fingertips."
+   },
+   "specific": {
+    "frame": "At 4 months a baby bats at a toy with ___. By about 12 months most babies pick up small things with ___. This order is an example of the ___ pattern.",
+    "slots": {
+     "a": {
+      "label": "At 4 months",
+      "options": [
+       "the whole arm",
+       "thumb and finger"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That comes months later."
+      }
+     },
+     "b": {
+      "label": "At 12 months",
+      "options": [
+       "thumb and pointer finger",
+       "the whole palm"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That comes at about 6 months."
+      }
+     },
+     "c": {
+      "label": "Pattern",
+      "options": [
+       "proximodistal",
+       "cephalocaudal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That one runs from head to feet."
+      }
+     }
+    },
+    "model": "At 4 months a baby uses the whole arm. By about 12 months most use thumb and pointer finger. This is the proximodistal pattern."
+   }
+  }
+ ]
+}
