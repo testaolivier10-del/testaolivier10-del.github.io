@@ -1,4 +1,4 @@
-<p>How long will you wait for the next tram? How heavy is the next apple? Such numbers depend on chance, and they can be anything in some interval. With a die you can list the outcomes and give each a probability. Here you cannot: there are endlessly many possible waiting times. What you can do is to describe where the values crowd. And then an integral does the counting.</p>
+<p>How long will you wait for the next train? How heavy is the next apple? Such numbers depend on chance, and they can be anything in some interval. With a die you can list the outcomes and give each a probability. Here you cannot: there are endlessly many possible waiting times. What you can do is to describe where the values crowd. And then an integral does the counting.</p>
 
 <h2>Chance as an area</h2>
 <p>A quantity of this kind is a <b>continuous random variable</b>, usually written as a capital $X$. Its <b>probability density function</b> $f$ has two properties:</p>
@@ -31,8 +31,8 @@
 <p><b>2. Up to $b$:</b> $\Big[-xe^{-x/m}\Big]_0^b + \int_0^b e^{-x/m}\,dx = -be^{-b/m} + m - me^{-b/m}$.</p>
 <p><b>3. Limit:</b> $e^{b/m}$ grows faster than $b$, so $be^{-b/m} \to 0$. The value is $m$.</p>
 </div>
-<figure id="fig-rain" data-fig="probability-density-raindrops"><figcaption>Mean gap 4 seconds. The shaded tail is e⁻¹, about 37% of the area.</figcaption></figure>
-<p>A useful form is $P(X \gt t) = e^{-t/m}$. This density has no memory. If you have already waited for 6 seconds, the rest of your wait looks just like a fresh start.</p>
+<figure id="fig-rain" data-fig="probability-density-raindrops"><figcaption>The gaps between raindrops, with the mean 4 seconds. The shaded tail holds the gaps that are longer than the mean.</figcaption></figure>
+<p>A useful form is $P(X \gt t) = e^{-t/m}$. This density has no memory. However long you have waited, the rest of your wait looks just like a fresh start.</p>
 
 <h2>The bell-shaped curve</h2>
 <p>Heights, errors of measurement and filled jars often crowd around a middle value in the same way on both sides. The usual model is the <b>normal density</b></p>
@@ -41,7 +41,7 @@
 <table class="compare">
 <thead><tr><th>Density</th><th>Formula</th><th>Mean</th><th>Median</th></tr></thead>
 <tbody>
-<tr><th>level on $[a, b]$</th><td>$\frac{1}{b - a}$</td><td>$\frac{a + b}{2}$</td><td>$\frac{a + b}{2}$</td></tr>
+<tr><th>level on $[a, b]$</th><td>$\frac{1}{b - a}$</td><td>the middle</td><td>the middle</td></tr>
 <tr><th>exponential</th><td>$\frac{1}{m}e^{-x/m}$</td><td>$m$</td><td>$m\ln 2$</td></tr>
 <tr><th>normal</th><td>see above</td><td>$\mu$</td><td>$\mu$</td></tr>
 </tbody>

@@ -1,6 +1,6 @@
 {
  "topic": "probability-density",
- "hook": "The timetable says 8:14. Nobody can tell you when the tram will really come today. Yet you can say a lot about it: that it is rarely ten minutes late, that half of the days it is about two minutes. Chance has a shape. You draw it as a graph, and then each question about chance becomes a question about an area.",
+ "hook": "The timetable says 8:14. Nobody can tell you when the train will really come today. Yet you can say a lot about it: that it is rarely more than ten minutes late, that on most days the delay is short. Chance has a shape. You draw it as a graph, and then each question about chance becomes a question about an area.",
  "prereq": [
   {
    "q": "Find $\\int_0^\\infty e^{-3x}\\,dx$.",
@@ -27,7 +27,7 @@
  ],
  "figure": {
   "figure": "probability-density-tram",
-  "caption": "The whole area is 1, that is, 100% of the trams. The shaded part is the share that comes more than 5 minutes late."
+  "caption": "The whole area is 1, that is, 100% of the trains. The shaded part is the share that comes more than 6 minutes late."
  },
  "chain": [
   {
@@ -55,7 +55,7 @@
  ],
  "misconception": {
   "wrong": "Half of all values lie below the mean.",
-  "right": "Half of all values lie below the median. If the density has a long tail on the right, the mean lies farther right. For the raindrops, 63% of the gaps are shorter than the mean."
+  "right": "Half of all values lie below the median. If the density has a long tail on the right, the mean lies farther right. For waiting times, clearly more than half of the values are shorter than the mean."
  },
  "check": [
   "ccl-probability-density-9",

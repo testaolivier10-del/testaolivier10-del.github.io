@@ -198,6 +198,10 @@
      {
       "expr": "e^(-t/4)/4",
       "why": "That is the height of the density at $t$. You need the area to the right."
+     },
+     {
+      "expr": "e^(-t)/4",
+      "why": "Typed as e^-t/4, only $-t$ goes into the exponent. Write e^(-t/4)."
      }
     ]
    }
@@ -530,9 +534,9 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "A machine fills jars. The weights have a normal density with mean 500 g and standard deviation 4 g. With $z = \\frac{x - 500}{4}$, the share between 496 g and 504 g is $\\int_{-1}^{1} \\frac{1}{\\sqrt{2\\pi}}e^{-z^2/2}\\,dz$. Estimate it in percent with Simpson's rule and two or more strips. Round to a whole number.",
+   "q": "A machine fills jars. The weights have a normal density with mean 500 g and standard deviation 4 g. With $z = \\frac{x - 500}{4}$, the share between 498 g and 502 g is $\\int_{-0.5}^{0.5} \\frac{1}{\\sqrt{2\\pi}}e^{-z^2/2}\\,dz$. Estimate it in percent with Simpson's rule and two or more strips. Round to a whole number.",
    "why": {
-    "correct": "With two strips: $\\frac{1}{3} \\cdot \\frac{1}{\\sqrt{2\\pi}}\\left(e^{-1/2} + 4 + e^{-1/2}\\right) \\approx 0.694$. With four strips you get 0.683, and that is right to three decimals. About 68% of the jars are within one standard deviation."
+    "correct": "With two strips of width 0.5: $\\frac{0.5}{3} \\cdot \\frac{1}{\\sqrt{2\\pi}}\\left(e^{-1/8} + 4 + e^{-1/8}\\right) \\approx 0.383$. Four strips give 0.383 as well. So about 38% of the jars are within half a standard deviation of the mean."
    },
    "numeric": {
     "from": {
@@ -543,24 +547,24 @@
        "fn": "integral",
        "args": [
         "e^(-x^2/2)/sqrt(2*pi)",
-        -1,
-        1
+        -0.5,
+        0.5
        ]
       }
      ]
     },
     "prob": false,
-    "tol": 1.5,
+    "tol": 0.6,
     "unit": "%",
     "askUnit": false,
     "mistakes": [
      {
-      "value": 48.4,
-      "why": "That is the trapezoid from $-1$ to 1. The height in the middle counts four times."
+      "value": 35.2,
+      "why": "That is the trapezoid from $-0.5$ to 0.5. The height in the middle counts four times."
      },
      {
-      "value": 79.8,
-      "why": "That is the height in the middle times the width 2."
+      "value": 39.9,
+      "why": "That is the height in the middle times the width 1."
      }
     ]
    }
