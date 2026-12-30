@@ -27,7 +27,7 @@
   },
   "newtons-method-s2": {
    "kind": "visual",
-   "title": "Going round in a circle",
+   "title": "Two tangent lines",
    "text": "The graph shows $f(x) = x^3 - 5x$ with its roots $-\\sqrt{5}$, 0 and $\\sqrt{5}$, and two tangent lines.",
    "invented": true,
    "figure": "newtons-method-cycle"
@@ -164,17 +164,16 @@
    "practice": "2",
    "level": "apply",
    "diff": 1,
-   "q": "Start at $x_0 = 1$. What is $x_1$?",
+   "q": "Start at $x_0 = 1$. What is the slope of the tangent line that gives the first step?",
    "stimulus": "newtons-method-s2",
    "why": {
-    "correct": "$f(1) = -4$ and $f'(1) = 3 - 5 = -2$. So $x_1 = 1 - \\frac{-4}{-2} = 1 - 2 = -1$."
+    "correct": "$f'(x) = 3x^2 - 5$, so $f'(1) = -2$. With $f(1) = -4$ the step leads to $x_1 = 1 - \\frac{-4}{-2} = -1$, as in the picture."
    },
    "numeric": {
     "from": {
-     "fn": "newton",
+     "fn": "derivAt",
      "args": [
       "x^3-5x",
-      1,
       1
      ]
     },
@@ -182,8 +181,12 @@
     "tol": 0.01,
     "mistakes": [
      {
-      "value": 3,
-      "why": "$\\frac{-4}{-2}$ is positive 2, and you subtract it."
+      "value": 2,
+      "why": "The line falls from left to right, so its slope is negative."
+     },
+     {
+      "value": -4,
+      "why": "That is the height $f(1)$. The slope is the derivative."
      }
     ]
    }
@@ -196,13 +199,13 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "What happens if you keep going from there?",
+   "q": "You start at $x_0 = 1$ and keep going. What do the guesses do?",
    "stimulus": "newtons-method-s2",
    "options": [
-    "The guesses jump between 1 and −1 without end",
-    "The guesses close in on the root 0",
-    "The guesses run away to infinity",
-    "The method stops, since the slope is 0"
+    "They jump between 1 and −1 without end",
+    "They close in on the root 0",
+    "They run away to infinity",
+    "They stop, since the slope is 0"
    ],
    "correct": 0,
    "why": {
@@ -485,7 +488,7 @@
     "tol": 0.002,
     "mistakes": [
      {
-      "value": 2.125,
+      "value": -1.25,
       "why": "That step uses $g$ and $g'$. The root you want is a root of $g'$, so use $g'$ and $g''$."
      },
      {
@@ -508,10 +511,11 @@
     "Newton needs a derivative, bisection does not",
     "Newton is sure to work after a change of sign, bisection may fail",
     "Bisection usually needs fewer steps for ten decimals",
-    "Newton gives the exact root after enough steps"
+    "Both usually end with an approximation, not with the exact root"
    ],
    "correct": [
-    0
+    0,
+    3
    ],
    "why": {
     "correct": "Many programs combine them: safe steps first, quick ones at the end.",
@@ -519,7 +523,7 @@
      "Right: bisection uses signs and nothing else.",
      "It is the other way round. For a continuous function a change of sign is enough for bisection.",
      "It gains about three decimals in ten steps. Newton often needs four or five steps in all.",
-     "It gets very close. For most equations the exact root is not reached."
+     "Right: the guesses get as close as you like. For most equations the exact root is not reached."
     ]
    }
   },
