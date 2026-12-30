@@ -569,7 +569,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    4,
+    5
    ],
    "searchPhrase": "the germinal and embryonic periods explained"
   },
@@ -3108,6 +3109,111 @@
    "dependsOn": [
     "assisted-reproduction",
     "embryo"
+   ]
+  },
+  {
+   "id": "germinal-period",
+   "term": "germinal period",
+   "aliases": [
+    "germinal stage"
+   ],
+   "taughtIn": "germinal-embryonic",
+   "dependsOn": [
+    "zygote"
+   ]
+  },
+  {
+   "id": "blastocyst",
+   "term": "blastocyst",
+   "aliases": [],
+   "taughtIn": "germinal-embryonic",
+   "dependsOn": [
+    "germinal-period"
+   ]
+  },
+  {
+   "id": "implantation",
+   "term": "implantation",
+   "aliases": [
+    "implants",
+    "implanted"
+   ],
+   "taughtIn": "germinal-embryonic",
+   "dependsOn": [
+    "blastocyst"
+   ]
+  },
+  {
+   "id": "embryonic-period",
+   "term": "embryonic period",
+   "aliases": [
+    "embryonic stage"
+   ],
+   "taughtIn": "germinal-embryonic",
+   "dependsOn": [
+    "embryo",
+    "implantation"
+   ]
+  },
+  {
+   "id": "germ-layers",
+   "term": "germ layers",
+   "aliases": [
+    "ectoderm",
+    "mesoderm",
+    "endoderm"
+   ],
+   "taughtIn": "germinal-embryonic",
+   "dependsOn": [
+    "embryonic-period"
+   ]
+  },
+  {
+   "id": "neural-tube",
+   "term": "neural tube",
+   "aliases": [],
+   "taughtIn": "germinal-embryonic",
+   "dependsOn": [
+    "germ-layers"
+   ]
+  },
+  {
+   "id": "placenta",
+   "term": "placenta",
+   "aliases": [],
+   "taughtIn": "germinal-embryonic",
+   "dependsOn": [
+    "implantation"
+   ]
+  },
+  {
+   "id": "umbilical-cord",
+   "term": "umbilical cord",
+   "aliases": [],
+   "taughtIn": "germinal-embryonic",
+   "dependsOn": [
+    "placenta"
+   ]
+  },
+  {
+   "id": "amniotic-sac",
+   "term": "amniotic sac",
+   "aliases": [
+    "amniotic fluid",
+    "amnion"
+   ],
+   "taughtIn": "germinal-embryonic",
+   "dependsOn": [
+    "embryo"
+   ]
+  },
+  {
+   "id": "gestational-age",
+   "term": "gestational age",
+   "aliases": [],
+   "taughtIn": "germinal-embryonic",
+   "dependsOn": [
+    "menstrual-cycle"
    ]
   }
  ],

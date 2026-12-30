@@ -1,0 +1,583 @@
+{
+ "stimuli": {
+  "germinal-embryonic-s1": {
+   "kind": "quantitative",
+   "title": "Two ways to count weeks",
+   "text": "Doctors count a pregnancy from the first day of the last period, because that date is usually known. Textbooks on development count from conception. The two differ by about 2 weeks. Four events are listed by the time since conception.",
+   "invented": true,
+   "table": {
+    "caption": "Events in early pregnancy (invented data for practice)",
+    "cols": [
+     "Event",
+     "Weeks since conception"
+    ],
+    "rows": [
+     [
+      "heart begins to beat",
+      "3"
+     ],
+     [
+      "neural tube has closed",
+      "4"
+     ],
+     [
+      "fingers can be told apart",
+      "7"
+     ],
+     [
+      "end of the embryonic period",
+      "8"
+     ]
+    ]
+   }
+  },
+  "germinal-embryonic-s2": {
+   "kind": "quantitative",
+   "title": "Growing by the week",
+   "text": "A lab follows how long embryos are, on average, from the top of the head to the lower end of the trunk.",
+   "invented": true,
+   "table": {
+    "caption": "Length of the embryo (invented data for practice)",
+    "cols": [
+     "Weeks since conception",
+     "Length (mm)"
+    ],
+    "rows": [
+     [
+      "4",
+      "4"
+     ],
+     [
+      "5",
+      "8"
+     ],
+     [
+      "6",
+      "13"
+     ],
+     [
+      "7",
+      "20"
+     ],
+     [
+      "8",
+      "30"
+     ]
+    ]
+   }
+  },
+  "germinal-embryonic-s3": {
+   "kind": "quantitative",
+   "title": "What is forming when?",
+   "text": "A chart marks the weeks since conception in which each part takes shape most rapidly.",
+   "invented": true,
+   "table": {
+    "caption": "Timetable of early development (invented data for practice)",
+    "cols": [
+     "Part",
+     "Weeks of fastest formation"
+    ],
+    "rows": [
+     [
+      "Brain and spinal cord",
+      "3 to 5, and the brain goes on for years"
+     ],
+     [
+      "Heart",
+      "3 to 6"
+     ],
+     [
+      "Arms and legs",
+      "4 to 7"
+     ],
+     [
+      "Eyes",
+      "4 to 8"
+     ],
+     [
+      "Roof of the mouth",
+      "6 to 9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-germinal-embryonic-1",
+   "unit": "prenatal",
+   "topic": "germinal-embryonic",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What happens in the embryonic period?",
+   "options": [
+    "The body puts on fat and most of its weight",
+    "The main organs form",
+    "The zygote travels down the tube",
+    "The egg and the sperm are made"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Weeks 3 to 8 after conception build the plan. Growth comes later.",
+    "options": [
+     "That comes in the last weeks before birth.",
+     "Right: by the end of week 8 the heart, brain, limbs and other parts are laid down.",
+     "That is the germinal period.",
+     "That happens in the parents, long before."
+    ]
+   }
+  },
+  {
+   "id": "dvp-germinal-embryonic-2",
+   "unit": "prenatal",
+   "topic": "germinal-embryonic",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which statement about the placenta is right?",
+   "options": [
+    "It mixes the blood of mother and embryo",
+    "It filters out anything harmful",
+    "It passes oxygen and food across",
+    "It forms the skin of the embryo"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It works as lung, gut and kidney for the embryo, and it makes hormones as well.",
+    "options": [
+     "The two bloods flow close together but normally do not mix.",
+     "Alcohol, nicotine and some germs get across.",
+     "Right: they move from the mother's blood to the embryo's, and waste moves back.",
+     "Skin comes from the outer germ layer."
+    ]
+   }
+  },
+  {
+   "id": "dvp-germinal-embryonic-3",
+   "unit": "prenatal",
+   "topic": "germinal-embryonic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "At what gestational age, in weeks, does the heart begin to beat?",
+   "stimulus": "germinal-embryonic-s1",
+   "why": {
+    "correct": "Add the two weeks before conception: $3 + 2 = 5$ weeks."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "weeks",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Gestational age is the larger number. Add 2 weeks."
+     },
+     {
+      "value": 3,
+      "why": "That is the time since conception."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-germinal-embryonic-4",
+   "unit": "prenatal",
+   "topic": "germinal-embryonic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A scan report says \"9 weeks pregnant\". How many weeks ago was conception?",
+   "stimulus": "germinal-embryonic-s1",
+   "why": {
+    "correct": "The report counts from the last period: $9 - 2 = 7$ weeks."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      9,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "weeks",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "Conception came after the last period, so the time since then is shorter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-germinal-embryonic-5",
+   "unit": "prenatal",
+   "topic": "germinal-embryonic",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Yuki's period is one week late, and she takes a test. It is positive. Her cycle is 28 days long. What has already happened?",
+   "stimulus": "germinal-embryonic-s1",
+   "options": [
+    "The heart is about to start beating, or has just begun",
+    "The zygote is still on its way through the tube",
+    "The arms, fingers and toes have formed",
+    "The embryonic period has come to an end"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Much is under way before many people know. This is why advice for pregnancy starts before pregnancy.",
+    "options": [
+     "Right: she is 5 weeks pregnant by the doctor's count, which is 3 weeks after conception.",
+     "That was over about two weeks ago.",
+     "Fingers can be told apart about 4 weeks from now.",
+     "It has only been going for about a week."
+    ]
+   }
+  },
+  {
+   "id": "dvp-germinal-embryonic-6",
+   "unit": "prenatal",
+   "topic": "germinal-embryonic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times longer is the embryo at week 8 than at week 4?",
+   "stimulus": "germinal-embryonic-s2",
+   "why": {
+    "correct": "$\\frac{30}{4} = 7.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      30,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        30,
+        4
+       ]
+      },
+      "why": "That is the growth in millimeters. Divide to compare."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-germinal-embryonic-7",
+   "unit": "prenatal",
+   "topic": "germinal-embryonic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does the length grow from week 6 to week 7?",
+   "stimulus": "germinal-embryonic-s2",
+   "why": {
+    "correct": "$\\frac{20 - 13}{13} = 0.538$, about 54%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      13,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        13,
+        20
+       ]
+      },
+      "why": "Divide the increase by the starting length."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        20,
+        13
+       ]
+      },
+      "why": "That is the increase in millimeters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-germinal-embryonic-8",
+   "unit": "prenatal",
+   "topic": "germinal-embryonic",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At week 8 the embryo is about as long as a large grape. Why is this small size misleading?",
+   "stimulus": "germinal-embryonic-s2",
+   "options": [
+    "It already has the weight of a newborn",
+    "It could live outside the uterus",
+    "Its organs have finished growing",
+    "Its main organs are already in place"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Size and importance are different things.",
+    "options": [
+     "It weighs a few grams.",
+     "It cannot. That takes many more weeks.",
+     "They have formed, and they still have to grow and mature.",
+     "Right: the period is short and small in size, but this is when the body plan is laid down."
+    ]
+   }
+  },
+  {
+   "id": "dvp-germinal-embryonic-9",
+   "unit": "prenatal",
+   "topic": "germinal-embryonic",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Something harms development in week 7 and spares everything formed before. Which part is most likely to be affected?",
+   "stimulus": "germinal-embryonic-s3",
+   "options": [
+    "The closing of the neural tube",
+    "The roof of the mouth",
+    "The first beats of the heart",
+    "The germ layers"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Harm hits hardest what is forming at the time.",
+    "options": [
+     "The tube closes by the end of week 4.",
+     "Right: it is taking shape from week 6 to week 9.",
+     "They come in week 3 or 4.",
+     "They are laid down in week 3."
+    ]
+   }
+  },
+  {
+   "id": "dvp-germinal-embryonic-10",
+   "unit": "prenatal",
+   "topic": "germinal-embryonic",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A child is born with a spine that did not close. When did this begin?",
+   "stimulus": "germinal-embryonic-s3",
+   "options": [
+    "In weeks 3 to 4",
+    "In weeks 7 to 8",
+    "In the last month before birth",
+    "During birth itself"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The condition is called spina bifida. Folic acid before and early in pregnancy makes it less likely.",
+    "options": [
+     "Right: the neural tube folds and closes then, often before the pregnancy is noticed.",
+     "The tube has long been closed or has failed to close.",
+     "By then the spine is formed. A scan could have shown the opening months earlier.",
+     "Birth does not open the spine."
+    ]
+   }
+  },
+  {
+   "id": "dvp-germinal-embryonic-11",
+   "unit": "prenatal",
+   "topic": "germinal-embryonic",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which generalization fits the chart?",
+   "stimulus": "germinal-embryonic-s3",
+   "options": [
+    "Each part has a time of its own that is over before the next one starts",
+    "Later parts matter less than earlier ones",
+    "Several parts form at the same time, each on its own schedule",
+    "The brain is finished before the arms begin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why one exposure can affect more than one part, and why timing decides which.",
+    "options": [
+     "Several of the times overlap.",
+     "The order says nothing about importance.",
+     "Right: the weeks overlap and still differ from part to part.",
+     "The brain goes on developing for years."
+    ]
+   }
+  },
+  {
+   "id": "dvp-germinal-embryonic-12",
+   "unit": "prenatal",
+   "topic": "germinal-embryonic",
+   "type": "order",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put these events in order, from first to last.",
+   "options": [
+    "A sperm joins the egg",
+    "The zygote divides in the tube",
+    "The blastocyst settles in the uterus",
+    "The neural tube closes",
+    "Fingers can be told apart"
+   ],
+   "why": {
+    "correct": "Day 0, days 1 to 4, days 6 to 12, about day 28, about week 7."
+   }
+  },
+  {
+   "id": "dvp-germinal-embryonic-13",
+   "unit": "prenatal",
+   "topic": "germinal-embryonic",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these form from the inner cells of the blastocyst, not from its outer cells? Select all that apply.",
+   "options": [
+    "The heart of the embryo",
+    "The part of the placenta that grows into the uterus",
+    "The brain and spinal cord",
+    "The lining of the uterus"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Outer cells of the ball, outer layer of the embryo: two different things with similar names.",
+    "options": [
+     "Right: the embryo itself comes from the inner cells.",
+     "The outer cells build most of it.",
+     "Right: they come from the outer <i>germ layer</i> of the embryo, which itself comes from the inner cells.",
+     "That belongs to the mother."
+    ]
+   }
+  },
+  {
+   "id": "dvp-germinal-embryonic-14",
+   "unit": "prenatal",
+   "topic": "germinal-embryonic",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A biologist says that a large share of all zygotes are lost, most of them before a period is missed. Which statement fits? Select all that apply.",
+   "options": [
+    "Most of these losses are caused by stress at work",
+    "Women notice these losses in most cases",
+    "A loss means that a later pregnancy will fail",
+    "Many had the wrong number of chromosomes"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Estimates of the total differ widely, because the earliest losses are hard to detect.",
+    "options": [
+     "There is no good evidence for that. Many involve a wrong number of chromosomes.",
+     "Early ones often look like an ordinary or slightly late period.",
+     "Most people go on to have a healthy pregnancy.",
+     "Fits: such zygotes often stop dividing or do not settle."
+    ]
+   }
+  },
+  {
+   "id": "dvp-germinal-embryonic-15",
+   "unit": "prenatal",
+   "topic": "germinal-embryonic",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about weeks 3 and 4.",
+   "why": {
+    "correct": "The nervous system and the outer skin come from the same layer."
+   },
+   "specific": {
+    "frame": "The inner cells arrange themselves in three ___. The outer one folds into the ___, which becomes the brain and ___.",
+    "slots": {
+     "a": {
+      "label": "Structure",
+      "options": [
+       "germ layers",
+       "chromosomes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Every cell has 46 of those."
+      }
+     },
+     "b": {
+      "label": "Tube",
+      "options": [
+       "neural tube",
+       "fallopian tube",
+       "umbilical cord"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is part of the mother's body.",
+       "2": "That joins the embryo to the placenta."
+      }
+     },
+     "c": {
+      "label": "Part",
+      "options": [
+       "spinal cord",
+       "heart"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The heart comes from the middle layer."
+      }
+     }
+    },
+    "model": "The inner cells arrange themselves in three germ layers. The outer one folds into the neural tube, which becomes the brain and spinal cord."
+   }
+  }
+ ]
+}
