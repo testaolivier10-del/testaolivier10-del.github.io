@@ -340,22 +340,26 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "Up to which time $t$ is the error certainly at most 0.01 cm? Round to two decimals.",
+   "q": "Up to which time $t$ is the error certainly at most 0.01 cm? Round down to two decimals, so that the bound still holds.",
    "stimulus": "taylor-remainder-s3",
    "why": {
-    "correct": "$\\frac{0.6}{24}t^4 = 0.025t^4 \\le 0.01$ means $t^4 \\le 0.4$, so $t \\le 0.795$, about 0.80 h."
+    "correct": "$\\frac{0.6}{24}t^4 = 0.025t^4 \\le 0.01$ means $t^4 \\le 0.4$, so $t \\le 0.7953$. Rounded down: 0.79 h."
    },
    "numeric": {
     "from": {
-     "fn": "pow",
+     "fn": "div",
      "args": [
-      0.4,
-      0.25
+      79,
+      100
      ]
     },
     "prob": false,
-    "tol": 0.008,
+    "tol": 0.0056,
     "mistakes": [
+     {
+      "value": 0.8,
+      "why": "At $t = 0.80$ the bound is $0.025 \\cdot 0.4096 = 0.01024$, a little too much. Round down."
+     },
      {
       "value": 0.4,
       "why": "That is $t^4$. Take the fourth root."

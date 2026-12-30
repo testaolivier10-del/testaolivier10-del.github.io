@@ -9,7 +9,7 @@
 <figure id="fig-cosine" data-fig="taylor-remainder-cosine"><figcaption>For the cosine all derivatives are at most 1 in size. The bound with M = 1 stays above the true error, and close to 0 both are tiny.</figcaption></figure>
 
 <h2>Where does it come from?</h2>
-<p><b>Taylor's theorem</b> says a little more. If $f$ has $n + 1$ derivatives between $a$ and $x$, then there is a point $z$ between $a$ and $x$ with</p>
+<p><b>Taylor's theorem</b> says a little more. If $f^{(n)}$ is continuous from $a$ to $x$ and $f$ has $n + 1$ derivatives between them, then there is a point $z$ between $a$ and $x$ with</p>
 <p>$$R_n(x) = \frac{f^{(n+1)}(z)}{(n + 1)!}(x - a)^{n+1}$$</p>
 <p>This is the <b>Lagrange form</b> of the remainder. For $n = 0$ it reads $f(x) - f(a) = f'(z)(x - a)$, and that is the mean value theorem. As there, nobody tells you where $z$ is. So you take the worst case, and the worst case is $M$. (Some books write $c$ for this point.)</p>
 
@@ -20,7 +20,7 @@
 <li>A derivative that only falls or only grows: the largest value is at one end.</li>
 <li>Otherwise any safe number will do. For $e^x$ up to 1 you may take $M = 3$, since $e \lt 3$.</li>
 </ul>
-<figure id="fig-where" data-fig="taylor-remainder-where"><figcaption>For the square root with center 9 and x = 7, the third derivative is largest at 7. The value at the center would be too small for M.</figcaption></figure>
+<figure id="fig-where" data-fig="taylor-remainder-where"><figcaption>The third derivative of the square root, for the center 9 and x = 7. M has to be a ceiling for the whole band, so look at both ends before you choose.</figcaption></figure>
 <div class="worked">
 <p><b>Worked problem: how good is the cube root?</b> Bound the error of $T_2(9) = 2.07986$ for $\sqrt[3]{x}$ with center 8.</p>
 <p><b>1. Next derivative:</b> $n = 2$, so take $f'''(x) = \frac{10}{27}x^{-8/3}$.</p>
@@ -63,7 +63,7 @@
 <h2>Slips to watch for</h2>
 <ul>
 <li><b>Taking derivative number $n$.</b> For $T_2$ you need the third.</li>
-<li><b>Taking $M$ at the center out of habit.</b> For $\sqrt{7}$ from 9 this gives a "bound" of 0.0021, and the true error is 0.0024.</li>
+<li><b>Taking $M$ at the center out of habit.</b> For $\sqrt[3]{7}$ with $T_2$ and center 8 this gives a "bound" of 0.00024, and the true error is 0.00026.</li>
 <li><b>Leaving out the size signs.</b> For $x \lt a$ the power $(x - a)^3$ is negative. The bound uses $|x - a|$.</li>
 <li><b>Calling the bound the error.</b> The error is at most this large. Usually it is smaller.</li>
 </ul>
