@@ -336,7 +336,7 @@
    ],
    "correct": 1,
    "why": {
-    "correct": "Mark Lepper and colleagues did this in 1973 with children who liked drawing. Those who had been promised a prize later drew only about half as much in free time.",
+    "correct": "Mark Lepper and colleagues did this in 1973 with children who liked drawing. Those who had been promised a prize later showed about half as much interest as before.",
     "options": [
      "Two people and their own theories remain an anecdote.",
      "Right: random assignment and a measure of what people do when nobody pays.",
@@ -488,29 +488,35 @@
    "diff": 2,
    "q": "In the 1973 study by Lepper, Greene and Nisbett, children who liked drawing were watched one to two weeks later. Those who had been promised a prize spent 8.6% of their free time drawing. Those who had received no prize spent 16.7%. How many times as much time did the children without a prize spend drawing?",
    "why": {
-    "correct": "$16.7/8.6 = 1.94$, about twice as much. Children who had been surprised with a prize spent 18.1%, so it was the promise that did the harm."
+    "correct": "$18/9 = 2$ times as much. In the study of 1973, children who had been surprised with a prize did not lose interest. It was the promise that did the harm."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      16.7,
-      8.6
+      18,
+      9
      ]
     },
     "prob": false,
-    "tol": 0.06,
+    "tol": 0.03,
     "mistakes": [
      {
-      "value": 8.1,
+      "from": {
+       "fn": "sub",
+       "args": [
+        18,
+        9
+       ]
+      },
       "why": "You subtracted the two percents. \"How many times as much\" asks for a ratio."
      },
      {
       "from": {
        "fn": "div",
        "args": [
-        8.6,
-        16.7
+        9,
+        18
        ]
       },
       "why": "You divided the other way round. The children without a prize go on top."
