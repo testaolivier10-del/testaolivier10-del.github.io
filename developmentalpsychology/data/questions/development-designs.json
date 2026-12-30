@@ -1,0 +1,698 @@
+{
+ "stimuli": {
+  "development-designs-s1": {
+   "kind": "quantitative",
+   "title": "Reading a paper map",
+   "text": "A team tests how well adults read a paper map. Each row follows one cohort. The scale runs from 0 to 80.",
+   "invented": true,
+   "table": {
+    "caption": "Mean map score (age at the test) (invented data for practice)",
+    "cols": [
+     "Born",
+     "Tested in 2005",
+     "Tested in 2015",
+     "Tested in 2025"
+    ],
+    "rows": [
+     [
+      "1945",
+      "54 (age 60)",
+      "47 (age 70)",
+      "38 (age 80)"
+     ],
+     [
+      "1955",
+      "60 (age 50)",
+      "59 (age 60)",
+      "52 (age 70)"
+     ],
+     [
+      "1965",
+      "65 (age 40)",
+      "66 (age 50)",
+      "64 (age 60)"
+     ]
+    ]
+   }
+  },
+  "development-designs-s2": {
+   "kind": "quantitative",
+   "title": "Dunedin, New Zealand",
+   "text": "The Dunedin study has followed people born in one city hospital between April 1972 and March 1973. They have been tested again and again since they were 3.",
+   "source": "Dunedin Multidisciplinary Health and Development Study; published figures for the age 45 visit",
+   "table": {
+    "caption": "Dunedin Study at age 45",
+    "cols": [
+     "Fact",
+     "Number"
+    ],
+    "rows": [
+     [
+      "Babies in the study",
+      "1,037"
+     ],
+     [
+      "Members still alive at age 45",
+      "997"
+     ],
+     [
+      "Members tested at age 45",
+      "938"
+     ]
+    ]
+   }
+  },
+  "development-designs-s3": {
+   "kind": "quantitative",
+   "title": "Who came back?",
+   "text": "Five people of 70 take a memory test. Ten years later three of them come back.",
+   "invented": true,
+   "table": {
+    "caption": "Memory scores (invented data for practice)",
+    "cols": [
+     "Person",
+     "Score at 70",
+     "Score at 80"
+    ],
+    "rows": [
+     [
+      "Ottilie",
+      "22",
+      "20"
+     ],
+     [
+      "Percy",
+      "20",
+      "18"
+     ],
+     [
+      "Ruta",
+      "17",
+      "15"
+     ],
+     [
+      "Silas",
+      "14",
+      "did not return"
+     ],
+     [
+      "Thora",
+      "12",
+      "did not return"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-development-designs-1",
+   "unit": "studying-development",
+   "topic": "development-designs",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A researcher tests people of 20, 40 and 60 in the same month. Which design is this?",
+   "options": [
+    "Longitudinal",
+    "Cross-sectional",
+    "Sequential",
+    "Microgenetic, with many visits"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One time, several ages: cross-sectional.",
+    "options": [
+     "That would follow the same people as they get older.",
+     "Right: different ages, one time.",
+     "That would follow several cohorts over time.",
+     "That would watch the same people many times in a short period."
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-designs-2",
+   "unit": "studying-development",
+   "topic": "development-designs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Use the 2005 column alone. By how many points is the score at 60 lower than the score at 40?",
+   "stimulus": "development-designs-s1",
+   "why": {
+    "correct": "In 2005 the 40-year-olds scored 65 and the 60-year-olds 54: $65 - 54 = 11$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      65,
+      54
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That follows the 1965 cohort from 40 to 60. The question asks about 2005 alone."
+     },
+     {
+      "value": 6,
+      "why": "That compares 60 with 50 in 2005."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-designs-3",
+   "unit": "studying-development",
+   "topic": "development-designs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Now follow the people born in 1965. By how many points did their score fall from age 40 to age 60?",
+   "stimulus": "development-designs-s1",
+   "why": {
+    "correct": "They scored 65 in 2005 and 64 in 2025: a fall of 1 point."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      65,
+      64
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "That compares different people in 2005."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-designs-4",
+   "unit": "studying-development",
+   "topic": "development-designs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At age 60, how many points does the score rise with each cohort born ten years later, on average?",
+   "stimulus": "development-designs-s1",
+   "why": {
+    "correct": "At 60 the three cohorts score 54, 59 and 64. That is $\\frac{64 - 54}{2} = 5$ points for each ten years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        64,
+        54
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the rise over two steps, from 1945 to 1965. Divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-designs-5",
+   "unit": "studying-development",
+   "topic": "development-designs",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the 2005 column show a much larger fall between 40 and 60 than the 1965 row does?",
+   "stimulus": "development-designs-s1",
+   "options": [
+    "The people born in 1965 practiced for the test between the three visits",
+    "The test of 2005 was harder than the test of 2025",
+    "The column mixes age with birth year, and later cohorts do better",
+    "The row leaves out the people who are 60 years old"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The gap in the column is partly a cohort effect. That is the central weakness of cross-sectional studies.",
+    "options": [
+     "Nothing suggests this, and three tests in 20 years give little practice.",
+     "A harder test would lower the scores of all ages in 2005.",
+     "Right: at the same age of 60, people born later do better. The column counts this as aging.",
+     "The row ends at age 60."
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-designs-6",
+   "unit": "studying-development",
+   "topic": "development-designs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the living members were tested at 45?",
+   "stimulus": "development-designs-s2",
+   "why": {
+    "correct": "$\\frac{938}{997} = 94\\%$. Few long studies keep so many."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      938,
+      997
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        938,
+        1037
+       ]
+      },
+      "why": "You divided by all babies in the study. The question asks about living members."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-designs-7",
+   "unit": "studying-development",
+   "topic": "development-designs",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is this high share so valuable?",
+   "stimulus": "development-designs-s2",
+   "options": [
+    "Those who stay are then much like those who started",
+    "The results then hold for people in other countries",
+    "The study can then show what causes each illness",
+    "People tested often become better at the tests"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What matters is who leaves. The more people leave, the more room there is for a difference.",
+    "options": [
+     "Right: if few leave, their leaving cannot distort the results by much.",
+     "That depends on who was born in Dunedin, not on how many stayed.",
+     "Keeping people does not turn a study into an experiment.",
+     "That is a drawback, called a practice effect."
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-designs-8",
+   "unit": "studying-development",
+   "topic": "development-designs",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The members were born within one year. Which weakness remains even if nobody ever leaves?",
+   "stimulus": "development-designs-s2",
+   "options": [
+    "The study is unable to measure change in single people over the years",
+    "The study compares people of different ages at one time",
+    "The study rests on what the members can remember",
+    "The study cannot separate aging from this cohort's history"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One cohort gives one history.",
+    "options": [
+     "It can: that is its great strength.",
+     "They are all of nearly the same age.",
+     "They are tested at each visit.",
+     "Right: a person born in 1972 aged through one stretch of history. Those born in 2002 may age differently."
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-designs-9",
+   "unit": "studying-development",
+   "topic": "development-designs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mean change from 70 to 80 of the three people who came back? Give a minus sign for a fall.",
+   "stimulus": "development-designs-s3",
+   "why": {
+    "correct": "Each of the three lost 2 points: $20 - 22$, $18 - 20$ and $15 - 17$. The mean change is −2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "average",
+     "args": [
+      [
+       -2,
+       -2,
+       -2
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "average",
+         "args": [
+          [
+           20,
+           18,
+           15
+          ]
+         ]
+        },
+        {
+         "fn": "average",
+         "args": [
+          [
+           22,
+           20,
+           17,
+           14,
+           12
+          ]
+         ]
+        }
+       ]
+      },
+      "why": "You compared the three who came back with all five at the start. Use the same people both times."
+     },
+     {
+      "value": 2,
+      "why": "The size is right. The scores fell, so the change is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-designs-10",
+   "unit": "studying-development",
+   "topic": "development-designs",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The mean of all five at 70 is 17.0. The mean of the three at 80 is 17.7. A reporter writes, \"Memory improves after 70.\" What went wrong?",
+   "stimulus": "development-designs-s3",
+   "options": [
+    "The three people had practiced the test for ten years",
+    "The two lowest scorers left, which raised the mean",
+    "The mean of the five people at 70 was worked out wrongly",
+    "The people at 80 belong to another cohort than those at 70"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is selective attrition. Compare the same people at both times.",
+    "options": [
+     "Practice would show as gains, and each of the three lost points.",
+     "Right: the people changed, not the memories.",
+     "$\\frac{22 + 20 + 17 + 14 + 12}{5} = 17$ is correct.",
+     "They are the same cohort. Two of them are missing."
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-designs-11",
+   "unit": "studying-development",
+   "topic": "development-designs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the mean score at 70 of the two people who did not return?",
+   "stimulus": "development-designs-s3",
+   "why": {
+    "correct": "$\\frac{14 + 12}{2} = 13$. The three who stayed had a mean of 19.7 at 70, so those who left started much lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "average",
+     "args": [
+      [
+       14,
+       12
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "average",
+       "args": [
+        [
+         22,
+         20,
+         17
+        ]
+       ]
+      },
+      "why": "That is the mean at 70 of those who came back."
+     },
+     {
+      "value": 17,
+      "why": "That is the mean of all five."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-designs-12",
+   "unit": "studying-development",
+   "topic": "development-designs",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2024 a survey finds that 30% of people of 85 and 90% of people of 25 have used a video call to see a doctor. What is the most careful reading?",
+   "options": [
+    "People stop using video calls as they grow old",
+    "The gap may be a cohort effect, since the older group met this technology late",
+    "The gap shows practice effects in the younger group",
+    "The gap shows that the older people left the study early"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With new technology, suspect birth year before age.",
+    "options": [
+     "The people of 85 may never have started.",
+     "Right: they did not grow up with it. People who are 25 now may still use it at 85.",
+     "A practice effect is a gain from taking the same test again.",
+     "A survey at one time has no later visits to miss."
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-designs-13",
+   "unit": "studying-development",
+   "topic": "development-designs",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match each problem with its name.",
+   "why": {
+    "correct": "Cohort effects trouble cross-sectional studies. Practice and attrition trouble longitudinal ones."
+   },
+   "specific": {
+    "frame": "People do better because they have seen the test before: ___. People of 80 had less schooling than people of 30 had: ___. Ill people stop coming to the visits: ___.",
+    "slots": {
+     "a": {
+      "label": "Seen before",
+      "options": [
+       "practice effect",
+       "cohort effect",
+       "attrition"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about being born at different times.",
+       "2": "That is about people who leave."
+      }
+     },
+     "b": {
+      "label": "Less schooling",
+      "options": [
+       "cohort effect",
+       "practice effect",
+       "attrition"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about repeating a test.",
+       "2": "Nobody left here."
+      }
+     },
+     "c": {
+      "label": "Ill people leave",
+      "options": [
+       "attrition",
+       "cohort effect",
+       "practice effect"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They have the same birth years as those who stay.",
+       "2": "That would raise the scores of those who stay."
+      }
+     }
+    },
+    "model": "People do better because they have seen the test before: practice effect. People of 80 had less schooling than people of 30 had: cohort effect. Ill people stop coming to the visits: attrition."
+   }
+  },
+  {
+   "id": "dvp-development-designs-14",
+   "unit": "studying-development",
+   "topic": "development-designs",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A student has one semester to find out whether 8-year-olds use other memory tricks than 12-year-olds. Which design is realistic?",
+   "options": [
+    "A cross-sectional study of both ages",
+    "A longitudinal study that follows the 8-year-olds until they are 12",
+    "A sequential study with three cohorts over ten years",
+    "A case study of one child of 8 who has a very good memory"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The best design depends on the question, the time and the money.",
+    "options": [
+     "Right: it takes weeks. With a gap of 4 years, cohort effects are likely to be small.",
+     "It answers the question well and takes four years.",
+     "It is the strongest design and far too long for a semester.",
+     "One unusual child cannot stand for two ages."
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-designs-15",
+   "unit": "studying-development",
+   "topic": "development-designs",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Researchers film the same 12 babies each day for six weeks while they learn to crawl. What is the main reward for this effort?",
+   "options": [
+    "It removes differences between cohorts",
+    "It shows what is typical of babies in general",
+    "It shows how the change happens, step by step",
+    "It lets the researchers assign babies to groups"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a microgenetic study: many looks, short time, a skill in the middle of changing.",
+    "options": [
+     "The babies are one cohort, so there is nothing to compare.",
+     "Twelve babies are few for that.",
+     "Right: a visit once a year would miss the false starts and the leaps.",
+     "Filming assigns nobody."
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-designs-16",
+   "unit": "studying-development",
+   "topic": "development-designs",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are advantages of a longitudinal study over a cross-sectional one? Select all that apply.",
+   "options": [
+    "It costs less and ends sooner",
+    "It shows whether shy children become shy adults",
+    "It avoids practice effects",
+    "Its age differences are not differences between cohorts"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Follow people if the question is about change within a person.",
+    "options": [
+     "Not one: it takes years and a great deal of money.",
+     "Right: only the same people at both ages can show who stays the same.",
+     "Not one: repeated testing invites them.",
+     "Right: the people are the same, so their birth years do not change."
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-designs-17",
+   "unit": "studying-development",
+   "topic": "development-designs",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A sequential study tests people born in 1970, 1980 and 1990 in the years 2000, 2010 and 2020. Which comparison shows a cohort effect most directly? Select all that apply.",
+   "options": [
+    "The 1970 group in 2000 and in 2020",
+    "The three groups in 2010",
+    "The 1990 group in 2010 with the 1970 group in 2020",
+    "People at 30: the 1970 group in 2000 and the 1990 group in 2020"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Hold age still and let birth year change. The year of testing changes too, so a careful report mentions that.",
+    "options": [
+     "Not this one: same people at two ages, so it shows change with age and time.",
+     "Not this one: age and birth year differ together.",
+     "Not this one: ages 20 and 50 differ as well as birth years.",
+     "Right: the same age, and birth years 20 years apart."
+    ]
+   }
+  }
+ ]
+}
