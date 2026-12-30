@@ -1,0 +1,661 @@
+{
+ "stimuli": {
+  "brain-plasticity-s1": {
+   "kind": "quantitative",
+   "title": "Learning the streets of London",
+   "text": "To drive a black cab in London, trainees must memorize some 25,000 streets. Katherine Woollett and Eleanor Maguire scanned trainees and a control group before training and again three to four years later.",
+   "source": "Woollett and Maguire, 2011, Current Biology",
+   "table": {
+    "caption": "Before and after training",
+    "cols": [
+     "Group",
+     "People scanned twice",
+     "Training (hours per week)",
+     "Back part of the hippocampus"
+    ],
+    "rows": [
+     [
+      "Trainees who qualified",
+      "39",
+      "34.6",
+      "Grew"
+     ],
+     [
+      "Trainees who failed",
+      "20",
+      "16.7",
+      "No clear change"
+     ],
+     [
+      "Control group",
+      "31",
+      "none",
+      "No clear change"
+     ]
+    ]
+   }
+  },
+  "brain-plasticity-s2": {
+   "kind": "quantitative",
+   "title": "Holding back the good arm",
+   "text": "In the EXCITE trial, 222 people whose arm was weak after a stroke were assigned at random. One group wore a mitt on the stronger hand for two weeks and trained the weak arm for hours a day. The other got the usual care. Both were timed on a set of arm tasks.",
+   "source": "Wolf and others, 2006, JAMA",
+   "table": {
+    "caption": "Time for the arm tasks",
+    "cols": [
+     "Group",
+     "Mean time before (s)",
+     "Mean time 12 months later (s)"
+    ],
+    "rows": [
+     [
+      "Mitt and training",
+      "19.3",
+      "9.3"
+     ],
+     [
+      "Usual care",
+      "24.0",
+      "17.7"
+     ]
+    ]
+   }
+  },
+  "brain-plasticity-s3": {
+   "kind": "quantitative",
+   "title": "Connections by age",
+   "text": "The table is modeled on studies that counted synapses in human brain tissue. Values are percents of the adult level.",
+   "invented": true,
+   "table": {
+    "caption": "Number of synapses (invented data for practice)",
+    "cols": [
+     "Age",
+     "Visual area (%)",
+     "Prefrontal area (%)"
+    ],
+    "rows": [
+     [
+      "Birth",
+      "60",
+      "50"
+     ],
+     [
+      "1 year",
+      "150",
+      "130"
+     ],
+     [
+      "5 years",
+      "130",
+      "150"
+     ],
+     [
+      "15 years",
+      "100",
+      "125"
+     ],
+     [
+      "25 years",
+      "100",
+      "100"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-brain-plasticity-1",
+   "unit": "brain-behavior",
+   "topic": "brain-plasticity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does neuroplasticity mean?",
+   "options": [
+    "The brain is made of a soft, flexible material",
+    "The brain changes with experience and injury",
+    "The brain stops changing when childhood ends",
+    "The brain replaces its neurons over a few years"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Every lasting thing you learn leaves a physical change.",
+    "options": [
+     "The word is about change in organization, not about how the tissue feels.",
+     "Right: connections grow, weaken, appear and disappear throughout life.",
+     "Change is fastest early on, but it continues in adults.",
+     "Most neurons are as old as the person."
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-plasticity-2",
+   "unit": "brain-behavior",
+   "topic": "brain-plasticity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The trainees who qualified studied how many times as many hours a week as those who failed?",
+   "stimulus": "brain-plasticity-s1",
+   "why": {
+    "correct": "$34.6/16.7 = 2.07$, about twice as many."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      34.6,
+      16.7
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        34.6,
+        16.7
+       ]
+      },
+      "why": "That is the difference in hours. \"How many times\" asks you to divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-plasticity-3",
+   "unit": "brain-behavior",
+   "topic": "brain-plasticity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Earlier studies had compared drivers with other people at one point in time. What does scanning the same people before and after add?",
+   "stimulus": "brain-plasticity-s1",
+   "options": [
+    "It removes the need for a control group",
+    "It shows that the drivers were chosen at random",
+    "It shows that the difference was not there at the start",
+    "It proves that a bigger hippocampus makes better drivers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Before and after turns \"are they different?\" into \"did they change?\"",
+    "options": [
+     "The control group shows what a few years alone would do.",
+     "Trainees chose the job themselves.",
+     "Right: the groups looked alike before training, so a larger hippocampus did not come first.",
+     "The study measured change with training, not driving skill."
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-plasticity-4",
+   "unit": "brain-behavior",
+   "topic": "brain-plasticity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Trainees were not assigned at random to qualify or fail. Which explanation is therefore still possible?",
+   "stimulus": "brain-plasticity-s1",
+   "options": [
+    "Those who qualified had a larger hippocampus at the start",
+    "The control group had secretly learned the streets",
+    "Those who failed had skipped the training",
+    "Those who qualified had brains that change more easily"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The study is strong, yet the groups sorted themselves.",
+    "options": [
+     "The first scan showed no such difference.",
+     "There is no hint of this, and it would hide an effect rather than create one.",
+     "They trained about 17 hours a week.",
+     "Right: ability to change, or drive, may differ between the groups from the start."
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-plasticity-5",
+   "unit": "brain-behavior",
+   "topic": "brain-plasticity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An app promises, \"Ten minutes a day will grow your hippocampus. Science proved it with taxi drivers.\" What is the best reply?",
+   "stimulus": "brain-plasticity-s1",
+   "options": [
+    "The drivers' brains did not change",
+    "The drivers trained for years, on real streets",
+    "The brains of adults are fixed",
+    "The hippocampus is unrelated to finding the way"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask whether the evidence is about the thing being sold.",
+    "options": [
+     "The brains of those who qualified did.",
+     "Right: a brief game is a different activity at a tiny dose, and it needs its own test.",
+     "The study showed change in adults.",
+     "It is closely tied to it."
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-plasticity-6",
+   "unit": "brain-behavior",
+   "topic": "brain-plasticity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the mean time fall in the group with the mitt?",
+   "stimulus": "brain-plasticity-s2",
+   "why": {
+    "correct": "The time fell by 10.0 seconds, and $10.0/19.3 = 0.518$, about 52%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        19.3,
+        9.3
+       ]
+      },
+      19.3
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        9.3,
+        19.3
+       ]
+      },
+      "why": "That is what is left. The question asks how much is gone."
+     },
+     {
+      "value": 10,
+      "why": "That is the drop in seconds. Divide it by the starting time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-plasticity-7",
+   "unit": "brain-behavior",
+   "topic": "brain-plasticity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did it fall with usual care?",
+   "stimulus": "brain-plasticity-s2",
+   "why": {
+    "correct": "$24.0 - 17.7 = 6.3$, and $6.3/24.0 = 0.2625$, about 26%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        24.0,
+        17.7
+       ]
+      },
+      24.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          24.0,
+          17.7
+         ]
+        },
+        17.7
+       ]
+      },
+      "why": "You divided by the later time. Divide by the starting time, 24.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-plasticity-8",
+   "unit": "brain-behavior",
+   "topic": "brain-plasticity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The usual care group improved as well. Why does this matter for how we read the trial?",
+   "stimulus": "brain-plasticity-s2",
+   "options": [
+    "It shows that the treatment had no effect",
+    "It means that a control group was not needed",
+    "Part of the gain would have come without the mitt",
+    "It shows that the groups were mixed up"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Without the comparison we would have given the mitt credit for all of it.",
+    "options": [
+     "The treated group improved clearly more.",
+     "It is the control group that lets us see this.",
+     "Right: the effect of the treatment is the extra gain, not the whole 52%.",
+     "Some recovery is expected after a stroke."
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-plasticity-9",
+   "unit": "brain-behavior",
+   "topic": "brain-plasticity",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the most likely reason that forced use helps?",
+   "stimulus": "brain-plasticity-s2",
+   "options": [
+    "The stronger arm hands its muscles over to the weak one",
+    "The dead neurons come back to life after some weeks",
+    "Healthy areas take on more of the work of the weak arm",
+    "The mitt sends electrical signals into the hand"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If the good arm does everything, the brain gets no reason to rebuild the other.",
+    "options": [
+     "The change is in the brain. Muscles stay where they are.",
+     "Neurons that have died do not return.",
+     "Right: practice drives remapping, and avoiding the weak arm prevents it.",
+     "It just keeps the hand from being used."
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-plasticity-10",
+   "unit": "brain-behavior",
+   "topic": "brain-plasticity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does the number of synapses in the prefrontal area fall from age 5 to age 25?",
+   "stimulus": "brain-plasticity-s3",
+   "why": {
+    "correct": "It falls by 50 points from 150, and $50/150 = 0.333$, about 33%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        150,
+        100
+       ]
+      },
+      150
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the fall in points of the adult level. Divide by the value at age 5, which is 150."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-plasticity-11",
+   "unit": "brain-behavior",
+   "topic": "brain-plasticity",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which statement fits the table?",
+   "stimulus": "brain-plasticity-s3",
+   "options": [
+    "Small children have more synapses than adults",
+    "The two areas reach the adult level at the same age",
+    "Newborns have the same number as adults",
+    "Synapses increase steadily from birth to age 25"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "First too many, then a selection.",
+    "options": [
+     "Right: both areas rise well above 100% and then come down.",
+     "The visual area is there by 15, the prefrontal area later.",
+     "They start at 50% to 60%.",
+     "They peak early and then decline."
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-plasticity-12",
+   "unit": "brain-behavior",
+   "topic": "brain-plasticity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A parent reads this and worries: \"My child is losing connections every day!\" What is the best answer?",
+   "stimulus": "brain-plasticity-s3",
+   "options": [
+    "The loss can be stopped with more toys",
+    "Losing unused connections makes the network work better",
+    "The connections grow back in old age",
+    "The loss is a sign of early brain disease"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A garden with every seedling left in place does not give the best harvest.",
+    "options": [
+     "It should not be stopped, and toys would not do it.",
+     "Right: pruning keeps and strengthens what is used, and the child becomes more skilled as it goes on.",
+     "They do not return to childhood numbers.",
+     "It is a normal part of development."
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-plasticity-13",
+   "unit": "brain-behavior",
+   "topic": "brain-plasticity",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which behavior of teenagers might the last column help to explain?",
+   "stimulus": "brain-plasticity-s3",
+   "options": [
+    "Speech begins in the teenage years",
+    "Teenagers have fewer synapses than adults",
+    "Sight becomes sharper at 20 than at 15",
+    "Planning and self-control are still improving"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Still changing\" is not the same as \"unable\". Many teenagers plan very well.",
+    "options": [
+     "Children talk long before that.",
+     "They have more in this area at 15.",
+     "The visual area is at the adult level by 15.",
+     "Right: the prefrontal area reaches its adult level last. It is one part of the story, along with experience."
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-plasticity-14",
+   "unit": "brain-behavior",
+   "topic": "brain-plasticity",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about a violinist and a person who has lost a finger.",
+   "why": {
+    "correct": "Use it and it grows. Leave it and the neighbors move in."
+   },
+   "specific": {
+    "frame": "Years of practice can ___ the area of cortex for the fingers of the left hand. After the loss of a finger, its area is ___. Both are examples of ___.",
+    "slots": {
+     "a": {
+      "label": "Practice",
+      "options": [
+       "enlarge",
+       "erase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Use strengthens and widens an area."
+      }
+     },
+     "b": {
+      "label": "Loss",
+      "options": [
+       "taken over by its neighbors",
+       "left silent for life"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Neighboring areas move in over weeks and months."
+      }
+     },
+     "c": {
+      "label": "Name",
+      "options": [
+       "neuroplasticity",
+       "neurogenesis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the birth of new neurons. Here existing areas change their job."
+      }
+     }
+    },
+    "model": "Years of practice can enlarge the area for the fingers, the area of a lost finger is taken over by its neighbors, and both are examples of neuroplasticity."
+   }
+  },
+  {
+   "id": "ips-brain-plasticity-15",
+   "unit": "brain-behavior",
+   "topic": "brain-plasticity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When people who have been blind since birth read braille, parts of their occipital lobe become active. A magnetic pulse that disturbs this area for a moment makes them misread the dots. What does the pulse add to the finding?",
+   "options": [
+    "It shows that the area is needed for the reading",
+    "It shows that the parietal lobe is not used",
+    "It shows that braille is read with the eyes",
+    "It shows that the area still handles sight"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Activity tells you that an area takes part. Disturbing it tells you whether it matters.",
+    "options": [
+     "Right: activity alone could be a side effect. When the area is disturbed, the reading suffers.",
+     "The pulse was aimed at one area. It says nothing about the others.",
+     "It is read with the fingertips.",
+     "These people have never seen. The area has taken on a new job."
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-plasticity-16",
+   "unit": "brain-behavior",
+   "topic": "brain-plasticity",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Do adult humans grow new neurons in the hippocampus? Which statements fit the evidence as of 2025? Select all that apply.",
+   "options": [
+    "The question was settled in rats, so it is settled for people",
+    "It has been shown that exercise doubles their number in people",
+    "Studies have disagreed for years",
+    "A 2025 study found cells that can become neurons in some adults"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Some questions are still open. Say so, and say what each side found.",
+    "options": [
+     "Species differ. That is why human tissue has to be examined.",
+     "This has been shown for mice, not measured directly in human brains.",
+     "Right: one large study in 2018 found almost none in adults, and another in the same year found many.",
+     "Right: it found dividing cells of this kind, with large differences between people."
+    ]
+   }
+  },
+  {
+   "id": "ips-brain-plasticity-17",
+   "unit": "brain-behavior",
+   "topic": "brain-plasticity",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these can change in the healthy brain of a 60-year-old who learns to juggle? Select all that apply.",
+   "options": [
+    "The age at which pruning took place",
+    "The strength of synapses",
+    "The number of cerebral hemispheres",
+    "The side of the body that each hemisphere moves"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Adults change more slowly than children, and they do change.",
+    "options": [
+     "That lies in the past.",
+     "Right: this is the main way in which learning is stored at any age.",
+     "That is fixed long before birth.",
+     "The crossing of the pathways does not change with practice."
+    ]
+   }
+  }
+ ]
+}
