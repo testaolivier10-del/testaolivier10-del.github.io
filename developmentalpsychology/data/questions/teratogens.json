@@ -1,0 +1,591 @@
+{
+ "stimuli": {
+  "teratogens-s1": {
+   "kind": "quantitative",
+   "title": "When does it hit hardest?",
+   "text": "The chart gives the weeks after conception in which each part forms most rapidly. During that time, an exposure can disturb the structure itself. Afterwards it can still slow growth or affect how the part works.",
+   "invented": true,
+   "table": {
+    "caption": "Timetable of forming (invented data for practice)",
+    "cols": [
+     "Part",
+     "Weeks of forming"
+    ],
+    "rows": [
+     [
+      "Brain and spinal cord",
+      "3 to 6"
+     ],
+     [
+      "Heart",
+      "3 to 6"
+     ],
+     [
+      "Arms and legs",
+      "4 to 8"
+     ],
+     [
+      "Ears",
+      "4 to 12"
+     ],
+     [
+      "Roof of the mouth",
+      "6 to 9"
+     ]
+    ]
+   }
+  },
+  "teratogens-s2": {
+   "kind": "quantitative",
+   "title": "Alcohol in pregnancy, US surveys",
+   "text": "The CDC asked pregnant women aged 18 to 49 about the past 30 days, in surveys from 2021 to 2024.",
+   "source": "CDC, 2021 to 2024",
+   "table": {
+    "caption": "Drinking during pregnancy",
+    "cols": [
+     "Pattern",
+     "Share of pregnant women"
+    ],
+    "rows": [
+     [
+      "Any alcohol in the past 30 days",
+      "15.2%"
+     ],
+     [
+      "Four or more drinks on one occasion",
+      "4.9%"
+     ],
+     [
+      "Eight or more drinks in a week",
+      "2.2%"
+     ]
+    ]
+   }
+  },
+  "teratogens-s3": {
+   "kind": "quantitative",
+   "title": "Two groups of newborns",
+   "text": "Records from a hospital are sorted by whether the mother smoked during pregnancy. Low birth weight means under 2,500 g.",
+   "invented": true,
+   "table": {
+    "caption": "Birth weight and smoking in pregnancy (invented data for practice)",
+    "cols": [
+     "Group",
+     "Babies",
+     "Low birth weight"
+    ],
+    "rows": [
+     [
+      "Smoked",
+      "260",
+      "44"
+     ],
+     [
+      "Did not smoke",
+      "740",
+      "52"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-teratogens-1",
+   "unit": "prenatal",
+   "topic": "teratogens",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a teratogen?",
+   "options": [
+    "An outside influence that can harm development before birth",
+    "A gene that causes a defect in the body of the baby",
+    "A test that looks for problems in pregnancy",
+    "An organ that protects the fetus"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The word comes from a Greek word for monster, which says more about old attitudes than about the science.",
+    "options": [
+     "Right: drugs, infections, chemicals, radiation and severe hunger all count.",
+     "Genetic causes are a separate group.",
+     "That is prenatal testing.",
+     "The placenta protects it in part, and lets many things through."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teratogens-2",
+   "unit": "prenatal",
+   "topic": "teratogens",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A woman takes a harmful medicine for one week only, in week 5 after conception. Which part is least likely to be affected?",
+   "stimulus": "teratogens-s1",
+   "options": [
+    "The heart",
+    "The brain",
+    "The arms, which grow from small buds",
+    "The roof of the mouth"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask what is under construction that week.",
+    "options": [
+     "It is forming in weeks 3 to 6.",
+     "It is forming then as well.",
+     "Their forming runs from week 4 to week 8.",
+     "Right: it starts to form in week 6, after this exposure."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teratogens-3",
+   "unit": "prenatal",
+   "topic": "teratogens",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A different exposure happens in week 11 after conception. What kind of harm is most likely?",
+   "stimulus": "teratogens-s1",
+   "options": [
+    "A heart that did not form",
+    "Slower growth or effects on how the brain works",
+    "Arms that did not form",
+    "No effect of any kind, since the organs are formed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The brain has no safe window. It develops throughout pregnancy and for years after.",
+    "options": [
+     "The heart formed weeks earlier.",
+     "Right: after the main forming, exposures act mostly on growth and on function.",
+     "They were complete by week 8.",
+     "Development continues, above all in the brain."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teratogens-4",
+   "unit": "prenatal",
+   "topic": "teratogens",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does an exposure in the first two weeks after conception usually have a different result?",
+   "stimulus": "teratogens-s1",
+   "options": [
+    "The cells are too small to be harmed",
+    "The placenta is already fully formed by then",
+    "The ball of cells either dies or repairs itself",
+    "Nothing can reach the cells before they settle in"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sometimes called all or nothing. It is a rule of thumb, not a guarantee.",
+    "options": [
+     "Size is not what matters.",
+     "It is only beginning to form.",
+     "Right: in these first days the cells are not yet specialized, so the usual result is loss of the pregnancy or no effect at all.",
+     "They lie in the tube and the lining, where substances do reach them."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teratogens-5",
+   "unit": "prenatal",
+   "topic": "teratogens",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a clinic with 400 pregnant patients typical of these surveys, about how many would report any alcohol in the past 30 days?",
+   "stimulus": "teratogens-s2",
+   "why": {
+    "correct": "$0.152 \\times 400 = 61$ patients."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      400,
+      0.152
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        400,
+        0.049
+       ]
+      },
+      "why": "That uses the figure for four or more drinks on one occasion."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-teratogens-6",
+   "unit": "prenatal",
+   "topic": "teratogens",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What share of the women who drank at all reported four or more on one occasion?",
+   "stimulus": "teratogens-s2",
+   "why": {
+    "correct": "$\\frac{4.9}{15.2} = 32\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      4.9,
+      15.2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 4.9,
+      "why": "That is the share of all pregnant women. The question asks about those who drank."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-teratogens-7",
+   "unit": "prenatal",
+   "topic": "teratogens",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion do these data support?",
+   "stimulus": "teratogens-s2",
+   "options": [
+    "Most pregnant women in the US drink heavily",
+    "Drinking in pregnancy has become rare",
+    "Some drinking is common, heavy patterns much less so",
+    "These surveys show how many children end up with lasting effects"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Reports of one's own drinking are often too low, so the true shares may be higher.",
+    "options": [
+     "About 2% reported eight or more drinks in a week.",
+     "About one in seven reported some alcohol.",
+     "Right: 15.2% reported any alcohol and 4.9% four or more on one occasion.",
+     "They record what women reported about drinking, not outcomes in children."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teratogens-8",
+   "unit": "prenatal",
+   "topic": "teratogens",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Health agencies say that no amount of alcohol in pregnancy is known to be safe, although harm clearly rises with the amount. Are these two statements in conflict?",
+   "stimulus": "teratogens-s2",
+   "options": [
+    "Yes, a clear dose-response means that small amounts are safe",
+    "No, harm rises with the amount and no threshold is known",
+    "Yes, because the effects depend on the stage of the pregnancy too",
+    "No, because alcohol does not cross the placenta at low doses"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Studies of light drinking are hard to read, because women who drink little differ in many other ways from women who drink none.",
+    "options": [
+     "A dose-response curve does not show where harm begins.",
+     "Right: heavy drinking is clearly harmful, and studies have not identified a level below which there is no risk.",
+     "Timing matters as well as amount. Neither sets a safe amount.",
+     "It crosses at any dose, and the fetal level follows the mother's."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teratogens-9",
+   "unit": "prenatal",
+   "topic": "teratogens",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the babies of mothers who smoked had low birth weight?",
+   "stimulus": "teratogens-s3",
+   "why": {
+    "correct": "$\\frac{44}{260} = 16.9\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      44,
+      260
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        44,
+        96
+       ]
+      },
+      "why": "Divide by the 260 babies in that group."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        52,
+        740
+       ]
+      },
+      "why": "That is the other group, 7.0%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-teratogens-10",
+   "unit": "prenatal",
+   "topic": "teratogens",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times higher is the risk in the first group than in the second?",
+   "stimulus": "teratogens-s3",
+   "why": {
+    "correct": "$\\frac{44/260}{52/740} = \\frac{0.169}{0.070} = 2.4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "riskRatio",
+     "args": [
+      44,
+      260,
+      52,
+      740
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        44,
+        52
+       ]
+      },
+      "why": "That compares the counts. The groups are of different sizes, so compare the rates."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-teratogens-11",
+   "unit": "prenatal",
+   "topic": "teratogens",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why can this table alone not prove that smoking caused the difference?",
+   "stimulus": "teratogens-s3",
+   "options": [
+    "The groups are of different sizes",
+    "Birth weight is not affected by anything the mother does",
+    "The hospital may have weighed the babies at different times",
+    "Women were not assigned to smoke or not"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Evidence for cause here comes from many studies together: a dose-response, gains when women quit, and animal experiments.",
+    "options": [
+     "Rates can be compared across groups of different sizes.",
+     "Food, illness and smoking all affect it.",
+     "Weighing happens right after birth in both groups.",
+     "Right: smoking goes together with income, stress and other things that also affect birth weight."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teratogens-12",
+   "unit": "prenatal",
+   "topic": "teratogens",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A pregnant woman asks whether a prescribed medicine is safe. What is the best general answer?",
+   "options": [
+    "Medicines are unsafe in pregnancy and should be stopped",
+    "Any medicine sold without a prescription is safe",
+    "It depends on the medicine, the week and the illness",
+    "Medicines matter in the first two weeks and not after that"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Doctors weigh the risk of the medicine against the risk of leaving the condition untreated.",
+    "options": [
+     "Stopping a needed medicine can be more dangerous than taking it.",
+     "Being sold freely says nothing about effects before birth.",
+     "Right: an untreated illness carries its own risk, so the two are weighed against each other.",
+     "The brain keeps developing throughout."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teratogens-13",
+   "unit": "prenatal",
+   "topic": "teratogens",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Folic acid fortification of grain products in the US began in 1998, and the birth prevalence of neural tube defects then fell by 35%. If 2,000 such babies would have been born in a year without it, how many would be expected with it?",
+   "why": {
+    "correct": "$0.65 \\times 2000 = 1300$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2000,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.35
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 700,
+      "why": "That is the number prevented, not the number expected."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-teratogens-14",
+   "unit": "prenatal",
+   "topic": "teratogens",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are known teratogens? Select all that apply.",
+   "options": [
+    "Rubella early in pregnancy",
+    "A workplace that is loud but has no chemicals in the air",
+    "Folic acid at the recommended amount",
+    "Isotretinoin, a medicine for severe acne"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Most medicines are not teratogens. A few clearly are, and many are untested in pregnancy, which is why decisions are made case by case.",
+    "options": [
+     "Yes: it can damage hearing, sight and the heart.",
+     "Noise is not an established teratogen.",
+     "It lowers the risk of neural tube defects rather than raising any risk.",
+     "Yes: it causes serious defects, so it is used under strict conditions."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teratogens-15",
+   "unit": "prenatal",
+   "topic": "teratogens",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A woman learns at 7 weeks that she is pregnant and remembers two glasses of wine at a party in week 3. Which responses fit the evidence? Select all that apply.",
+   "options": [
+    "A single episode very early carries a low risk",
+    "The pregnancy will certainly show effects of the two glasses",
+    "Stopping now protects the rest of the pregnancy",
+    "A scan at 20 weeks will settle whether there was harm"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Fear and guilt are common. The useful question is what helps from today on.",
+    "options": [
+     "Fits: in the first two weeks the usual result is no effect or loss, and one episode is far from the heavy use that causes the syndrome.",
+     "Does not fit: one exposure does not determine the outcome.",
+     "Fits: the brain keeps developing, so later weeks still count.",
+     "A scan sees structure, not learning and behavior later on."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teratogens-16",
+   "unit": "prenatal",
+   "topic": "teratogens",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Four women are each exposed to the same amount of the same substance at the same week, and the outcomes differ. Which explanations are reasonable? Select all that apply.",
+   "options": [
+    "Their genes, and the genes of the fetus, differ",
+    "A teratogen harms some kinds of people and not others",
+    "They differ in food, health and other exposures",
+    "The substance changed the genes of three of the four"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "This is why a risk is given as a chance, not as a forecast for one pregnancy.",
+    "options": [
+     "Reasonable: genes affect how fast a substance is broken down.",
+     "Not a sound reason. Risk differs in degree, not in kind.",
+     "Reasonable: several risks together can add up, and chance also plays a part.",
+     "Nothing here points to a change in the DNA letters."
+    ]
+   }
+  }
+ ]
+}
