@@ -10,7 +10,7 @@
   "inverse-trig-functions-s2": {
    "kind": "quantitative",
    "title": "Three ramps",
-   "text": "A theater has three wheelchair and cart ramps. For each one the crew lists the height it climbs and the floor length it covers.",
+   "text": "A theater has three ramps for moving carts and scenery. For each one the crew lists the height it climbs and the floor length it covers.",
    "invented": true,
    "table": {
     "caption": "Ramp measurements (invented data for practice)",
@@ -365,6 +365,10 @@
       "expr": "pi/3",
       "why": "The sine of this angle is positive."
      }
+    ],
+    "forbid": [
+     "sin",
+     "cos"
     ]
    }
   },
@@ -395,6 +399,10 @@
       "expr": "-2pi/3",
       "why": "The cosine is right, but arccosine does not give negative angles."
      }
+    ],
+    "forbid": [
+     "sin",
+     "cos"
     ]
    }
   },
@@ -421,6 +429,10 @@
       "expr": "-pi/7",
       "why": "That angle has a negative sine, and $\\sin\\frac{6\\pi}{7}$ is positive."
      }
+    ],
+    "forbid": [
+     "sin",
+     "cos"
     ]
    }
   },
@@ -568,7 +580,7 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "Which statement about arctangent is right? Select all that apply.",
+   "q": "Which statements about arctangent are right? Select all that apply.",
    "options": [
     "Its inputs run from −1 to 1",
     "$\\arctan x = \\frac{\\arcsin x}{\\arccos x}$",
