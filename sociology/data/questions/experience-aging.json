@@ -1,0 +1,622 @@
+{
+ "stimuli": {
+  "experience-aging-s1": {
+   "kind": "quantitative",
+   "title": "Same skills, two dates",
+   "text": "Researchers in an invented city answered 600 job ads for office managers. For each ad, chance decided which of two applications was sent. They differed in one respect: the year of finishing high school, which suggested an age of about 35 or about 62.",
+   "invented": true,
+   "table": {
+    "caption": "Invitations by apparent age (invented data for practice)",
+    "cols": [
+     "Applicant",
+     "Applications sent",
+     "Invited to an interview"
+    ],
+    "rows": [
+     [
+      "About 35",
+      "300",
+      "54"
+     ],
+     [
+      "About 62",
+      "300",
+      "36"
+     ]
+    ]
+   }
+  },
+  "experience-aging-s2": {
+   "kind": "quantitative",
+   "title": "Who looks after whom?",
+   "text": "A national survey in 2025 asked adults in the United States whether they had given regular care to a family member or friend in the past year.",
+   "source": "AARP and the National Alliance for Caregiving, Caregiving in the US 2025, news release of July 24, 2025",
+   "table": {
+    "caption": "Family caregivers in the United States",
+    "cols": [
+     "Measure",
+     "2025"
+    ],
+    "rows": [
+     [
+      "Family caregivers",
+      "63 million"
+     ],
+     [
+      "Change since 2015",
+      "20 million more"
+     ],
+     [
+      "Give 40 hours a week or more",
+      "nearly 1 in 4"
+     ],
+     [
+      "Also have a paid job",
+      "6 in 10"
+     ],
+     [
+      "Also raise children under 18",
+      "nearly 1 in 3"
+     ]
+    ]
+   }
+  },
+  "experience-aging-s3": {
+   "kind": "text",
+   "title": "Sunday phone call",
+   "text": "Two sisters talk about their mother, Ilse, 84, who lives alone. She fell last month and has recovered. An aide comes twice a week.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Nadja.</b> She can't stay there. At her age you don't get better, you just get older. I have found a home with a nice garden.<br><b>Petra.</b> Have you asked her?<br><b>Nadja.</b> She would say no. You know how old people are.<br><b>Petra.</b> She knows the neighbors, the bus driver, the man at the bakery. If we put a rail in the bath and the aide comes four times, she can stay.<br><b>Nadja.</b> And who drives over when the aide is sick? Me. You live in Oregon."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-experience-aging-1",
+   "unit": "aging-disability",
+   "topic": "experience-aging",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which is an example of ageism?",
+   "options": [
+    "A clerk speaks slowly to a customer because she has gray hair",
+    "A pharmacy offers lower prices on Tuesdays",
+    "A doctor asks a patient of 80 which medicines he takes",
+    "A woman of 70 decides to stop driving at night after an eye test"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Robert Butler coined the word in 1969. The test is the same as for other prejudice: is the person judged, or the category?",
+    "options": [
+     "Right: he judges her hearing and mind by her age.",
+     "The offer is tied to a day and not to age.",
+     "A doctor asks this of patients of any age.",
+     "She acts on a test of her own eyes, not on a belief about old people."
+    ]
+   }
+  },
+  {
+   "id": "sgy-experience-aging-2",
+   "unit": "aging-disability",
+   "topic": "experience-aging",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the applications from the older applicant led to an invitation?",
+   "stimulus": "experience-aging-s1",
+   "why": {
+    "correct": "$\\frac{36}{300} = 12\\%$. For the younger applicant it was $\\frac{54}{300} = 18\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      36,
+      300
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        54,
+        300
+       ]
+      },
+      "why": "That is the younger applicant."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        36,
+        90
+       ]
+      },
+      "why": "You divided by all invitations. Divide by the applications sent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-experience-aging-3",
+   "unit": "aging-disability",
+   "topic": "experience-aging",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "On average, how many applications did the older applicant have to send for one invitation?",
+   "stimulus": "experience-aging-s1",
+   "why": {
+    "correct": "$\\frac{300}{36} \\approx 8.3$. The younger applicant needed about 5.6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      300,
+      36
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        300,
+        54
+       ]
+      },
+      "why": "That is the figure for the younger applicant."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        36,
+        300
+       ]
+      },
+      "why": "That is invitations for each application. Turn the fraction around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-experience-aging-4",
+   "unit": "aging-disability",
+   "topic": "experience-aging",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What makes this a strong test of age discrimination?",
+   "stimulus": "experience-aging-s1",
+   "options": [
+    "The researchers asked the employers whether they had anything against older people",
+    "The applications were alike apart from the date",
+    "There were more older than younger applicants",
+    "The jobs were ones that older people are known to like"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is an audit study. In the United States the Age Discrimination in Employment Act of 1967 protects workers from the age of 40. Real audit studies have often found such gaps, larger for women than for men.",
+    "options": [
+     "They did not ask. People may not admit it, or may not know it.",
+     "Right: so skill and experience cannot explain the gap.",
+     "There were 300 of each.",
+     "Liking the job has no part in the test."
+    ]
+   }
+  },
+  {
+   "id": "sgy-experience-aging-5",
+   "unit": "aging-disability",
+   "topic": "experience-aging",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the number of family caregivers rise from 2015 to 2025? Work out the number for 2015 first.",
+   "stimulus": "experience-aging-s2",
+   "why": {
+    "correct": "2015: $63 - 20 = 43$ million. $\\frac{20}{43} = 46.5\\%$. (The report, working from exact numbers, says 45%.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        63,
+        20
+       ]
+      },
+      63
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.6,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        20,
+        63
+       ]
+      },
+      "why": "You divided by the number in 2025. A change is measured from the start."
+     },
+     {
+      "value": 20,
+      "why": "That is the rise in millions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-experience-aging-6",
+   "unit": "aging-disability",
+   "topic": "experience-aging",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A woman of 48 takes her father to dialysis in the morning and her son to practice in the afternoon. Which row describes her?",
+   "stimulus": "experience-aging-s2",
+   "options": [
+    "Give 40 hours a week or more",
+    "Also have a paid job",
+    "Change since 2015",
+    "Also raise children under 18"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The row \"nearly 1 in 3\" makes this about 20 million people.",
+    "options": [
+     "It may be true, but we do not know her hours.",
+     "Nothing is said about a job.",
+     "That is about the country and not about one person.",
+     "Right: she cares for a parent and a child, so she is in the sandwich generation."
+    ]
+   }
+  },
+  {
+   "id": "sgy-experience-aging-7",
+   "unit": "aging-disability",
+   "topic": "experience-aging",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Such care is often called \"a private family matter\". Which fact turns it into a public issue in Mills's sense?",
+   "stimulus": "experience-aging-s2",
+   "options": [
+    "Each family has its own history and quarrels",
+    "Some people like giving care more than others do",
+    "Millions do it, and most also have jobs",
+    "Doctors know more about illness than relatives do"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If this care had to be bought, it would cost hundreds of billions of dollars a year. It appears in no one's paycheck.",
+    "options": [
+     "That is what makes it feel private.",
+     "Taste does not make a structure.",
+     "Right: so work rules, pay and pensions shape how it goes.",
+     "True, and it says nothing about who carries the load."
+    ]
+   }
+  },
+  {
+   "id": "sgy-experience-aging-8",
+   "unit": "aging-disability",
+   "topic": "experience-aging",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which idea is Petra arguing for?",
+   "stimulus": "experience-aging-s3",
+   "options": [
+    "Hospice",
+    "Aging in place",
+    "Resocialization",
+    "Anticipatory socialization of the mother for a nursing home"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Most older people say that they want this. Whether it works depends on stairs, buses, money and helpers.",
+    "options": [
+     "That is care near the end of life. Ilse has recovered.",
+     "Right: she wants her mother to stay at home with more help.",
+     "That is learning a new set of ways, for example in a total institution.",
+     "Petra wants to avoid the move, not to prepare it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-experience-aging-9",
+   "unit": "aging-disability",
+   "topic": "experience-aging",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which line is the clearest example of ageist thinking?",
+   "stimulus": "experience-aging-s3",
+   "options": [
+    "\"You know how old people are\"",
+    "\"And who drives over when the aide is sick?\"",
+    "\"She knows the neighbors, the bus driver, the man at the bakery\"",
+    "\"I have found a home with a nice garden\""
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ageism can come with love. It often sounds like protection.",
+    "options": [
+     "Right: it puts Ilse into a category and decides without asking her.",
+     "This is a fair question about who does the work.",
+     "This describes Ilse's own life.",
+     "Looking for a place is care. The trouble is deciding over her head."
+    ]
+   }
+  },
+  {
+   "id": "sgy-experience-aging-10",
+   "unit": "aging-disability",
+   "topic": "experience-aging",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does Nadja's last remark add that a debate about Ilse's rights would miss?",
+   "stimulus": "experience-aging-s3",
+   "options": [
+    "Ilse has no right to decide where she lives",
+    "Petra loves her mother less than Nadja does",
+    "The aide does poor work",
+    "Someone has to do the caring, and it falls to one daughter"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Both sisters have a point. Care decisions mix the wishes of one person with the time and strength of others, more often women's.",
+    "options": [
+     "Nadja does not say this. She points to the load.",
+     "Distance is no measure of love.",
+     "The remark is about days on which the aide is ill.",
+     "Right: a plan that ignores this may break down."
+    ]
+   }
+  },
+  {
+   "id": "sgy-experience-aging-11",
+   "unit": "aging-disability",
+   "topic": "experience-aging",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In long-term studies, people who held a brighter view of aging in middle age lived longer on average, even when their health at the start was taken into account. What does this suggest about internalized ageism?",
+   "options": [
+    "Old age is as pleasant as people wish it to be",
+    "Healthy people have no view of aging",
+    "A low view of old age may harm health",
+    "Being cheerful at 80 prevents death"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Becca Levy and coworkers reported this in 2002. It is a correlation with controls. It is not proof of a cause.",
+    "options": [
+     "Illness and loss are real. The link is with the view, on average.",
+     "They do have one, which is why health at the start was taken into account.",
+     "Right: people may care less for themselves or suffer more stress.",
+     "It lowers a risk in a group. It prevents nothing for certain."
+    ]
+   }
+  },
+  {
+   "id": "sgy-experience-aging-12",
+   "unit": "aging-disability",
+   "topic": "experience-aging",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A widow is told that she is \"still in denial\" because she laughed at a party four weeks after the funeral. What would a sociologist reply?",
+   "options": [
+    "Grief ends after four weeks, so she is late",
+    "The stages are common reactions, not a schedule",
+    "Denial is the fifth stage, so she is nearly done",
+    "She did not love her husband"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Kübler-Ross drew the stages in 1969 from talks with dying patients. Later research did not find that people pass through them in order. There is a feeling rule at work here too.",
+    "options": [
+     "No such limit exists. Norms on how long to mourn differ by culture.",
+     "Right: people skip stages, return to them and laugh in between.",
+     "It is named first, and the list is not a timetable.",
+     "A laugh tells us nothing of the kind."
+    ]
+   }
+  },
+  {
+   "id": "sgy-experience-aging-13",
+   "unit": "aging-disability",
+   "topic": "experience-aging",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A choir director tells a singer of 70, \"You're amazing for your age.\" She answers, \"I'm amazing for my practice.\" What does her answer point out?",
+   "options": [
+    "The praise measured her by age, not by singing",
+    "The director dislikes her voice",
+    "Singers of 70 sing better than young ones",
+    "Compliments are a formal sanction"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare \"for a man\" at the mending circle in Gender socialization. The same small words do the same work.",
+    "options": [
+     "Right: it treats skill in an old person as a surprise.",
+     "The director praised it. The trouble is the yardstick.",
+     "She makes no such claim. She credits her work.",
+     "Praise in talk is informal. A formal sanction would be a prize or a fine."
+    ]
+   }
+  },
+  {
+   "id": "sgy-experience-aging-14",
+   "unit": "aging-disability",
+   "topic": "experience-aging",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A survey finds that people of 65 and over report being lonely less often than people under 30. A writer concludes that people grow less lonely as they age. What else could explain it?",
+   "options": [
+    "The survey should have left out one of the two groups",
+    "Older people have more living friends of their own age than the young have",
+    "Loneliness is not open to being measured by questions",
+    "The two groups are also different cohorts"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "People who are very ill or in nursing homes are also hard to reach for a survey, so the older group may look better than it is.",
+    "options": [
+     "Then there would be nothing to compare.",
+     "They tend to have fewer, since friends die.",
+     "It is measured that way often, with known limits.",
+     "Right: those over 65 grew up with other habits and may answer differently."
+    ]
+   }
+  },
+  {
+   "id": "sgy-experience-aging-15",
+   "unit": "aging-disability",
+   "topic": "experience-aging",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are likely cases of disenfranchised grief? Select all that apply.",
+   "options": [
+    "A man mourns his former wife, and his friends ask why he is upset",
+    "A town closes its shops for the funeral of a firefighter",
+    "A nurse grieves for a patient she cared for over years and is told to be professional",
+    "A family receives cards and meals after a death"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Kenneth Doka introduced the term in 1989. Who may grieve, for whom and how long, is a matter of norms.",
+    "options": [
+     "Right: the tie counts as over, so his loss is not seen.",
+     "Not right: here the loss is recognized by all.",
+     "Right: her role is not supposed to include mourning.",
+     "Not right: this is support."
+    ]
+   }
+  },
+  {
+   "id": "sgy-experience-aging-16",
+   "unit": "aging-disability",
+   "topic": "experience-aging",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In 1900 most Americans died at home. By the 1970s most died in a hospital. In recent years home has become the most common place again, often with hospice care. What does this show?",
+   "options": [
+    "People choose the place of death freely, and have done so in each period",
+    "Dying is arranged by society",
+    "Hospitals have become worse since the 1970s",
+    "Death has the same meaning in each period, as it comes to each person"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In the hospital, death became a medical event. The hospice movement, begun by Cicely Saunders in London in 1967, tried to give it back to patients and families.",
+    "options": [
+     "Many wish to die at home and do not. Insurance, helpers and illness count.",
+     "Right: where and among whom people die follows medicine, money and norms.",
+     "The change does not rest on that.",
+     "The fact is the same. What surrounds it differs."
+    ]
+   }
+  },
+  {
+   "id": "sgy-experience-aging-17",
+   "unit": "aging-disability",
+   "topic": "experience-aging",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences.",
+   "why": {
+    "correct": "Three sides of aging: how others see it, who helps, how it ends."
+   },
+   "specific": {
+    "frame": "Unfair treatment because of age is ___. People who care for children and parents at once are the ___ generation. Care that aims at comfort near the end of life is ___.",
+    "slots": {
+     "a": {
+      "label": "Unfair treatment",
+      "options": [
+       "ageism",
+       "aging in place"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is growing old at home."
+      }
+     },
+     "b": {
+      "label": "Between two ages",
+      "options": [
+       "sandwich",
+       "silent",
+       "beat"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a name for a cohort born before 1946.",
+       "2": "That was a group of writers in the 1950s."
+      }
+     },
+     "c": {
+      "label": "End of life",
+      "options": [
+       "hospice",
+       "a safety net",
+       "gerontology"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a set of public programs.",
+       "2": "That is the study of aging."
+      }
+     }
+    },
+    "model": "Unfair treatment because of age is ageism. People who care for children and parents at once are the sandwich generation. Care that aims at comfort near the end of life is hospice."
+   }
+  }
+ ]
+}
