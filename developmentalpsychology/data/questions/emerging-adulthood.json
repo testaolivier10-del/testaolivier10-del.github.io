@@ -2,11 +2,11 @@
  "stimuli": {
   "emerging-adulthood-s1": {
    "kind": "quantitative",
-   "title": "Marrying and moving out",
-   "text": "The US Census Bureau compared 1975 with 2025. The median is the age by which half of the people marrying for the first time had married.",
+   "title": "Who lives with whom?",
+   "text": "The US Census Bureau compared 1975 with 2025. In the same years the median age at first marriage rose by about seven years.",
    "source": "US Census Bureau, press release on families and living arrangements, December 2025",
    "table": {
-    "caption": "First marriage and living at home, United States",
+    "caption": "Households and living at home, United States",
     "cols": [
      "Measure",
      "1975",
@@ -14,14 +14,14 @@
     ],
     "rows": [
      [
-      "Median age at first marriage, men",
-      "23.5",
-      "30.8"
+      "Share of households that are married couples",
+      "66%",
+      "47%"
      ],
      [
-      "Median age at first marriage, women",
-      "21.1",
-      "28.4"
+      "Share of households with one person",
+      "20%",
+      "29%"
      ],
      [
       "Aged 18 to 24 living in a parent's home",
@@ -119,34 +119,56 @@
    "type": "numeric",
    "practice": "4",
    "level": "apply",
-   "diff": 1,
-   "q": "By how many years did the median age at first marriage rise for women?",
+   "diff": 2,
+   "q": "By what percent did the share of married couples among households fall?",
    "stimulus": "emerging-adulthood-s1",
    "why": {
-    "correct": "$28.4 - 21.1 = 7.3$ years. For men it is $30.8 - 23.5 = 7.3$ years as well."
+    "correct": "$\\frac{66 - 47}{66} = 29\\%$ lower. In percentage points it is 19."
    },
    "numeric": {
     "from": {
-     "fn": "sub",
+     "fn": "pct",
      "args": [
-      28.4,
-      21.1
+      {
+       "fn": "sub",
+       "args": [
+        66,
+        47
+       ]
+      },
+      66
      ]
     },
     "prob": false,
-    "unit": "years",
+    "unit": "%",
     "askUnit": false,
-    "tol": 0.05,
+    "tol": 0.4,
     "mistakes": [
      {
       "from": {
        "fn": "sub",
        "args": [
-        30.8,
-        28.4
+        66,
+        47
        ]
       },
-      "why": "That is the gap between men and women in 2025."
+      "why": "That is the fall in percentage points. Divide it by the starting share, 66."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          66,
+          47
+         ]
+        },
+        47
+       ]
+      },
+      "why": "Divide by the starting share, 66, not by the last one."
      }
     ]
    }
@@ -536,7 +558,7 @@
    "practice": "1",
    "level": "apply",
    "diff": 2,
-   "q": "Complete the summary.",
+   "q": "Complete the summary of Arnett's period.",
    "why": {
     "correct": "A period of life can be made by history. Adolescence itself was hardly spoken of before about 1900."
    },
