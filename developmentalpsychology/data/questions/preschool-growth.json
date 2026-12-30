@@ -1,0 +1,608 @@
+{
+ "stimuli": {
+  "preschool-growth-s1": {
+   "kind": "quantitative",
+   "title": "How tall, how heavy?",
+   "text": "Half of all boys of an age are above the middle value and half are below it. The table shows middle values for US boys, rounded.",
+   "source": "CDC growth charts for the United States, 2000, rounded values",
+   "table": {
+    "caption": "Middle height and weight of boys",
+    "cols": [
+     "Age",
+     "Height",
+     "Weight"
+    ],
+    "rows": [
+     [
+      "2 years",
+      "86 cm",
+      "12.7 kg"
+     ],
+     [
+      "3 years",
+      "95 cm",
+      "14.3 kg"
+     ],
+     [
+      "4 years",
+      "102 cm",
+      "16.3 kg"
+     ],
+     [
+      "5 years",
+      "109 cm",
+      "18.4 kg"
+     ],
+     [
+      "6 years",
+      "115 cm",
+      "20.7 kg"
+     ]
+    ]
+   }
+  },
+  "preschool-growth-s2": {
+   "kind": "quantitative",
+   "title": "Which hand?",
+   "text": "A team in an invented study gives 60 children ten tasks: draw, cut, throw, pour and so on. A child who uses the same hand in at least 9 of the 10 has a clear preference. The same children come back twice.",
+   "invented": true,
+   "table": {
+    "caption": "Hand preference in 60 children (invented data for practice)",
+    "cols": [
+     "Age",
+     "Clear right",
+     "Clear left",
+     "Mixed"
+    ],
+    "rows": [
+     [
+      "2 years",
+      "27",
+      "3",
+      "30"
+     ],
+     [
+      "4 years",
+      "45",
+      "5",
+      "10"
+     ],
+     [
+      "6 years",
+      "51",
+      "6",
+      "3"
+     ]
+    ]
+   }
+  },
+  "preschool-growth-s3": {
+   "kind": "text",
+   "title": "Two people, one kind of injury",
+   "source": "Invented case for practice",
+   "passage": "<p>Dariusz was 4 when a blood clot damaged an area in the left half of his brain. For some weeks he hardly spoke. At 7 he speaks in full sentences. A scan shows that when he talks, areas in the right half work harder than in other children. Tests show that he finds words a little more slowly than his classmates.</p><p>His grandfather had a similar injury at 71. Three years later he understands much of what is said, and he speaks in short, effortful phrases.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-preschool-growth-1",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many centimeters a year do boys grow between 3 and 5, on average?",
+   "stimulus": "preschool-growth-s1",
+   "why": {
+    "correct": "$\\frac{109 - 95}{2} = 7$ cm a year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        109,
+        95
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "That is the gain in two years. Divide by 2."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        95,
+        86
+       ]
+      },
+      "why": "That is the gain from 2 to 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-growth-2",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A baby gains about 25 cm in length in the first year. How many times as fast is that as the growth from age 5 to age 6?",
+   "stimulus": "preschool-growth-s1",
+   "why": {
+    "correct": "From 5 to 6 a boy gains 6 cm. $\\frac{25}{6} \\approx 4.2$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      25,
+      {
+       "fn": "sub",
+       "args": [
+        115,
+        109
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        25,
+        6
+       ]
+      },
+      "why": "That is the difference in centimeters. The question asks how many times as fast."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-growth-3",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-growth",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A mother writes, \"My son is 4 and weighs 15 kg. He is underweight.\" What is missing in her reasoning?",
+   "stimulus": "preschool-growth-s1",
+   "options": [
+    "The weight of the other boys in his preschool group, measured on the same scale",
+    "The weight he will have as an adult",
+    "His height and earlier points on his own curve",
+    "Nothing, since 15 kg is below the middle value"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One number is a dot. A path tells the story, as in infancy.",
+    "options": [
+     "A handful of classmates says less than a chart.",
+     "Nobody knows it yet.",
+     "Right: half of healthy boys weigh less than 16.3 kg, and a steady path is reassuring.",
+     "Half of healthy boys are below the middle value."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-growth-4",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-growth",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the values show about growth from 2 to 6?",
+   "stimulus": "preschool-growth-s1",
+   "options": [
+    "Fairly steady, and much slower than in infancy",
+    "It stops at about 4",
+    "It speeds up from year to year until it reaches the pace of the first months",
+    "Weight rises while height stays the same"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Slower growth explains why many preschoolers eat less than their parents expect.",
+    "options": [
+     "Right: 6 to 9 cm and about 2 kg a year.",
+     "Height and weight still rise from 4 to 6.",
+     "The yearly gain in height gets a little smaller.",
+     "Both rise."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-growth-5",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-growth",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "About how much of its adult size has the brain reached by age 6?",
+   "options": [
+    "Half",
+    "90%",
+    "30%",
+    "110%, since the skull has to grow into it later"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Size is nearly complete. The wiring keeps changing into the twenties.",
+    "options": [
+     "It is past half before the first birthday.",
+     "Right: in size the brain is almost done, while the body has years to go.",
+     "A newborn's brain already has about a quarter.",
+     "The brain does not outgrow the adult size in this way."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-growth-6",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the children have a clear preference, right or left, at age 4?",
+   "stimulus": "preschool-growth-s2",
+   "why": {
+    "correct": "$\\frac{45 + 5}{60} = 83\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      50,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        45,
+        60
+       ]
+      },
+      "why": "You counted the right hand alone. Add the 5 children who prefer the left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-growth-7",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-growth",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement fits the table?",
+   "stimulus": "preschool-growth-s2",
+   "options": [
+    "Left-handed children learn to use the right hand by age 6",
+    "Hand preference is complete at 2",
+    "Children lose the use of one hand as they grow",
+    "Preference becomes steadier with age"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This was a longitudinal design: the same 60 children each time.",
+    "options": [
+     "The number with a clear left preference rises from 3 to 6.",
+     "Half of the children are mixed at 2.",
+     "A preference is not a loss.",
+     "Right: mixed children go from 30 to 3."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-growth-8",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-growth",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 4, Samira draws with her left hand and throws with her right. Her uncle wants to put the crayon in her right hand each time. What does research suggest?",
+   "stimulus": "preschool-growth-s2",
+   "options": [
+    "Switch her soon, because left-handed children think less clearly",
+    "Leave the choice to her",
+    "Have her brain scanned, since mixed use is a sign of damage",
+    "Tie the matter to school and wait until she can write her full name before she may draw"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In many places left-handed children were once made to switch. It gave trouble and no gain.",
+    "options": [
+     "There is no sound evidence for this. Left-handers are found in every profession.",
+     "Right: her preference grows out of her brain, and mixed use is common at 4.",
+     "10 of the 60 children in the table are mixed at 4.",
+     "Drawing now is good practice, with either hand."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-growth-9",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-growth",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "A child of 9 months uses his right hand for nearly everything and hardly moves the left. Why may this matter more than a clear preference at 4?",
+   "stimulus": "preschool-growth-s2",
+   "options": [
+    "It shows that he will be talented",
+    "Babies are normally left-handed at first",
+    "It may show a weakness of the left side",
+    "It does not matter, because hand preference is fixed on the day of birth and shows at once"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The question is less \"Which hand does he like?\" and more \"What can the other hand do?\"",
+    "options": [
+     "Early preference is not linked to talent.",
+     "They are not.",
+     "Right: before about 18 months a strong preference is unusual, so a doctor should look at the other hand.",
+     "In the table half of the children are mixed even at 2."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-growth-10",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-growth",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Children under 4 often clap or gallop unevenly, and by 6 both sides work together smoothly. Which change in the brain fits best?",
+   "options": [
+    "Growth of the corpus callosum",
+    "A sharp rise in the number of neurons",
+    "Loss of the right hemisphere's work",
+    "The end of myelination in the front of the brain, which is complete by the time a child goes to school"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "More fibers with thicker coats mean faster messages.",
+    "options": [
+     "Right: this band of fibers carries messages between the two halves, and it grows fast from 3 to 6.",
+     "Few new neurons form after birth.",
+     "Both halves keep working.",
+     "The front is the last part to finish, well after the teens."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-growth-11",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-growth",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"I am a left-brain person, so I am logical and not creative.\" Which facts speak against this idea? Select all that apply.",
+   "options": [
+    "Both halves take part in nearly every task",
+    "The left half does no work in language",
+    "Scans do not sort people into left and right types",
+    "The two halves are joined by a single nerve cell"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Lateralization is real for some tasks. \"Left-brain people\" are a myth.",
+    "options": [
+     "Correct: they share the work and exchange signals all the time.",
+     "In most people it does more of this work than the right half.",
+     "Correct: a study of about 1,000 people in 2013 found no such types.",
+     "The band that joins them has about 200 million fibers."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-growth-12",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At rest a 5-year-old's body uses about 850 kcal of energy a day. If the brain takes 60% of it, how many kcal are left for the rest of the body?",
+   "why": {
+    "correct": "The rest is 40%: $850 \\times 0.40 = 340$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      850,
+      0.4
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        850,
+        0.6
+       ]
+      },
+      "why": "That is the part of the brain. Take it away from 850."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-growth-13",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-growth",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which idea explains the difference between the two best?",
+   "stimulus": "preschool-growth-s3",
+   "options": [
+    "Conditioning",
+    "Stranger anxiety",
+    "Genes, since a boy and his grandfather share about a quarter of them",
+    "Plasticity"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You met plasticity in chapter 1: the power to change with experience. It is highest early.",
+    "options": [
+     "Nothing here was learned by reward or pairing.",
+     "This has nothing to do with injury.",
+     "Shared genes cannot explain a difference.",
+     "Right: a young brain can reassign work more easily."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-growth-14",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-growth",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the scan suggest about lateralization at age 4?",
+   "stimulus": "preschool-growth-s3",
+   "options": [
+    "It has not yet begun",
+    "It is under way and can still shift",
+    "It is complete and fixed",
+    "It depends on which hand the doctors use when they examine the child"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Division of labor grows with age. So does the cost of losing one of the workers.",
+    "options": [
+     "His speech was lost after damage on the left, so the left half was already doing much of the work.",
+     "Right: the left half mattered, and the right could take over part of it.",
+     "Then his right half could not have taken over.",
+     "The scan measures the child's brain at work."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-growth-15",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-growth",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Someone concludes, \"Brain injuries in young children do not matter, because they heal.\" Which detail speaks against this?",
+   "stimulus": "preschool-growth-s3",
+   "options": [
+    "He still finds words more slowly",
+    "He was 4 at the time",
+    "The right half works harder than in others",
+    "His grandfather understands much of what is said to him, although he speaks in short phrases"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Plastic does not mean invulnerable. And two cases are no proof: age was not the one difference between them.",
+    "options": [
+     "Right: recovery was good and not complete. Some effects show up years later.",
+     "His age does not speak against it.",
+     "This shows how he recovered.",
+     "This is about an old brain."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preschool-growth-16",
+   "unit": "early-childhood-physical",
+   "topic": "preschool-growth",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the summary of growth between 2 and 6.",
+   "why": {
+    "correct": "A toddler's round belly and short legs give way to the shape of a schoolchild."
+   },
+   "specific": {
+    "frame": "Children gain about ___ a year in height. The head looks smaller in relation to the body, because the ___ grow faster. The hormone behind it is released mostly in ___.",
+    "slots": {
+     "a": {
+      "label": "Height",
+      "options": [
+       "6 to 8 cm",
+       "20 to 25 cm"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is the pace of the first year of life."
+      }
+     },
+     "b": {
+      "label": "Which part",
+      "options": [
+       "legs and trunk",
+       "eyes and ears"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These change little. The change in shape comes from the longer body."
+      }
+     },
+     "c": {
+      "label": "When",
+      "options": [
+       "deep sleep",
+       "long meals"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Food matters for growth, but the hormone peaks in deep sleep."
+      }
+     }
+    },
+    "model": "Children gain about 6 to 8 cm a year in height. The head looks smaller in relation to the body, because the legs and trunk grow faster. The hormone behind it is released mostly in deep sleep."
+   }
+  }
+ ]
+}
