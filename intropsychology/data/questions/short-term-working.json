@@ -1,0 +1,569 @@
+{
+ "stimuli": {
+  "short-term-working-s1": {
+   "kind": "quantitative",
+   "title": "How many can you hold?",
+   "text": "A researcher reads lists aloud, one item each second, and 30 adults repeat them in order. \"Correct\" means that the whole list was right.",
+   "invented": true,
+   "table": {
+    "caption": "How many can you hold? (invented data for practice)",
+    "cols": [
+     "Length of the list",
+     "Digits: % correct",
+     "Unrelated words: % correct"
+    ],
+    "rows": [
+     [
+      "3",
+      "99",
+      "97"
+     ],
+     [
+      "5",
+      "95",
+      "72"
+     ],
+     [
+      "7",
+      "60",
+      "15"
+     ],
+     [
+      "9",
+      "14",
+      "1"
+     ]
+    ]
+   }
+  },
+  "short-term-working-s2": {
+   "kind": "quantitative",
+   "title": "Two things at once",
+   "text": "Ola does a task and at the same time a second one. The table gives the percent of the first task that Ola gets right.",
+   "invented": true,
+   "table": {
+    "caption": "Two things at once (invented data for practice)",
+    "cols": [
+     "First task",
+     "Alone",
+     "While saying \"tea, tea, tea\"",
+     "While following a moving dot"
+    ],
+    "rows": [
+     [
+      "Remember six spoken letters",
+      "90",
+      "55",
+      "86"
+     ],
+     [
+      "Remember where six squares were",
+      "88",
+      "85",
+      "50"
+     ]
+    ]
+   }
+  },
+  "short-term-working-s3": {
+   "kind": "text",
+   "title": "The waiter",
+   "text": "",
+   "source": "Our summary of research by K. Anders Ericsson and Peter Polson, 1988",
+   "passage": "<p>A psychologist studied a waiter who could take dinner orders from more than fifteen people without writing anything down. He did not simply repeat them. He handled guests in groups of four. For each group he noted the salad dressings by their first letters, so that blue cheese, oil and vinegar, oil and vinegar and Thousand Island became BOOT. Main courses he linked with the face of the person. Cooking times he pictured as a line that goes up from rare to well done.</p><p>In the laboratory he did just as well with new material, as long as it could be sorted in a similar way. With random material he had no special gift.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-short-term-working-1",
+   "unit": "memory",
+   "topic": "short-term-working",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The span of a group is the length that about half of the people can repeat. Which length comes closest for digits?",
+   "stimulus": "short-term-working-s1",
+   "options": [
+    "Nine",
+    "Five",
+    "Seven",
+    "Three"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "George Miller called it \"the magical number seven, plus or minus two\" in a famous article of 1956.",
+    "options": [
+     "By nine, only 14% succeed.",
+     "At five, 95% still manage it.",
+     "Right: 60% at seven, and 14% at nine.",
+     "Nearly everyone manages three."
+    ]
+   }
+  },
+  {
+   "id": "ips-short-term-working-2",
+   "unit": "memory",
+   "topic": "short-term-working",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The table shows that the number of items is not the whole story. How?",
+   "stimulus": "short-term-working-s1",
+   "options": [
+    "Longer lists are harder for digits and for words",
+    "Seven digits are held far better than seven words",
+    "Three items are nearly perfect for digits and words",
+    "Even the shortest lists were missed by a few of the people"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Digits are short and highly practiced. Long words take longer to say, so fewer can be kept going.",
+    "options": [
+     "This is true, and it is what a limit on the number would predict.",
+     "Right: 60% against 15%. The kind of item matters.",
+     "This does not separate the two ideas.",
+     "That says nothing about the kind of item."
+    ]
+   }
+  },
+  {
+   "id": "ips-short-term-working-3",
+   "unit": "memory",
+   "topic": "short-term-working",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "For lists of five, how many percentage points better were people with digits than with words?",
+   "stimulus": "short-term-working-s1",
+   "why": {
+    "correct": "$95 - 72 = 23$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      95,
+      72
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        60,
+        15
+       ]
+      },
+      "why": "That is the gap for lists of seven."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-short-term-working-4",
+   "unit": "memory",
+   "topic": "short-term-working",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does saying \"tea, tea, tea\" hurt memory for letters and hardly touch memory for squares?",
+   "stimulus": "short-term-working-s2",
+   "options": [
+    "It uses up the whole of working memory",
+    "It is a boring task, and letters are more boring than squares",
+    "It keeps the phonological loop busy",
+    "Letters are stored in sensory memory and squares are not"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two tasks get in each other’s way when they need the same part.",
+    "options": [
+     "Then memory for squares would suffer too.",
+     "Then following a dot should hurt letters as well.",
+     "Right: letters are kept there by silent speech. Places are kept elsewhere.",
+     "Both tasks last too long for sensory memory."
+    ]
+   }
+  },
+  {
+   "id": "ips-short-term-working-5",
+   "unit": "memory",
+   "topic": "short-term-working",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which part of working memory do the squares and the moving dot share?",
+   "stimulus": "short-term-working-s2",
+   "options": [
+    "The visuospatial sketchpad",
+    "The phonological loop",
+    "The hippocampus",
+    "Echoic memory"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why you can drive a familiar road while listening to a talk, but not while planning how to arrange your furniture.",
+    "options": [
+     "Right: both are about where things are.",
+     "That deals with sounds and words.",
+     "That is a part of the brain, not of the model. It matters in Topic 7.8.",
+     "That is a short record of sounds."
+    ]
+   }
+  },
+  {
+   "id": "ips-short-term-working-6",
+   "unit": "memory",
+   "topic": "short-term-working",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is it important that each second task hurts one first task and spares the other?",
+   "stimulus": "short-term-working-s2",
+   "options": [
+    "It rules out a general cost of doing two things",
+    "It shows that the tasks were too easy",
+    "It proves that memory for squares is stronger",
+    "It shows that Ola is bad at doing two different things at once"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is the same logic by which patients with opposite problems show that two abilities are separate.",
+    "options": [
+     "Right: such a cost would lower both. The crossed pattern points to two separate parts.",
+     "They are hard enough to show large drops.",
+     "Alone, the two are about equal.",
+     "Ola does quite well when the tasks use different parts."
+    ]
+   }
+  },
+  {
+   "id": "ips-short-term-working-7",
+   "unit": "memory",
+   "topic": "short-term-working",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is BOOT an example of?",
+   "stimulus": "short-term-working-s3",
+   "options": [
+    "Maintenance rehearsal",
+    "Habituation",
+    "Chunking",
+    "Iconic memory"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "His short-term memory still held a few items. Each item had become larger.",
+    "options": [
+     "He did not repeat the four dressings. He turned them into one unit.",
+     "Nothing here is about responding less to a repeated event.",
+     "Right: four orders became one word.",
+     "Iconic memory fades in a moment."
+    ]
+   }
+  },
+  {
+   "id": "ips-short-term-working-8",
+   "unit": "memory",
+   "topic": "short-term-working",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best evidence that the waiter’s skill came from his methods and not from an unusually large short-term memory?",
+   "stimulus": "short-term-working-s3",
+   "options": [
+    "With random material he was no better than others",
+    "He took care to look at the faces of the guests",
+    "He could remember more than fifteen orders",
+    "He had worked as a waiter for some years"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Chess masters show the same thing. They remember positions from real games far better than beginners do, but pieces placed at random hardly any better.",
+    "options": [
+     "Right: a larger store would help with any material.",
+     "It is one of his methods. It does not rule out a gift.",
+     "This is what we want to explain.",
+     "It suggests practice, but a gifted man could also have worked for years."
+    ]
+   }
+  },
+  {
+   "id": "ips-short-term-working-9",
+   "unit": "memory",
+   "topic": "short-term-working",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does chunking need long-term memory?",
+   "stimulus": "short-term-working-s3",
+   "options": [
+    "Chunks are stored in long-term memory and nowhere else",
+    "Without long-term memory, you would have no attention",
+    "You can group only what you recognize as a unit",
+    "Long-term memory makes short-term memory last longer"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "So knowledge feeds on itself: the more you know in a field, the more you can hold in mind when you work in it.",
+    "options": [
+     "You can hold a chunk in mind for a few seconds, like any item.",
+     "Attention and long-term memory are different things.",
+     "Right: BOOT works because you already know the word \"boot\".",
+     "The time limit stays. The items get richer."
+    ]
+   }
+  },
+  {
+   "id": "ips-short-term-working-10",
+   "unit": "memory",
+   "topic": "short-term-working",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Later work suggests a smaller limit than Miller’s. Complete the sentence.",
+   "why": {
+    "correct": "Nelson Cowan made the case for about four in 2001. Three to five is a fair range to remember."
+   },
+   "specific": {
+    "frame": "When people cannot group items or repeat them, they hold about ___ of them. Miller’s seven was partly the result of ___.",
+    "slots": {
+     "a": {
+      "label": "How many",
+      "options": [
+       "four",
+       "nine",
+       "one"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is the upper end of Miller’s range, reached with digits and some grouping.",
+       "2": "People can hold more than a single item."
+      }
+     },
+     "b": {
+      "label": "Why seven",
+      "options": [
+       "grouping and silent repeating",
+       "hearing problems"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nothing suggests that the listeners heard badly."
+      }
+     }
+    },
+    "model": "People hold about four items when they cannot group or repeat them. Miller’s seven was partly the result of grouping and silent repeating."
+   }
+  },
+  {
+   "id": "ips-short-term-working-11",
+   "unit": "memory",
+   "topic": "short-term-working",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The string 2 0 2 5 1 7 7 6 1 9 6 9 has twelve digits. Someone who knows some history reads it as 2025, 1776, 1969. By what factor has the number of items to hold been divided?",
+   "why": {
+    "correct": "Twelve digits have become 3 chunks: $12/3 = 4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the number of chunks. The question asks how many times fewer that is than twelve."
+     },
+     {
+      "value": 9,
+      "why": "You subtracted. \"By what factor\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-short-term-working-12",
+   "unit": "memory",
+   "topic": "short-term-working",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which task needs working memory and not just short-term storage?",
+   "options": [
+    "Hearing 4, 9, 2 and sorting them by size",
+    "Hearing 4, 9, 2 and repeating them at once without a change",
+    "Seeing a flash of light and a trace of it after",
+    "Recalling the name of your first school"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Working memory is a workbench. Short-term memory in the old sense is just a shelf.",
+    "options": [
+     "Right: you have to hold the numbers and work on them.",
+     "You hold them without changing anything.",
+     "That is iconic memory.",
+     "That is retrieval from long-term memory."
+    ]
+   }
+  },
+  {
+   "id": "ips-short-term-working-13",
+   "unit": "memory",
+   "topic": "short-term-working",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "You are on the phone, looking for a street on a map, and suddenly a truck honks. You drop the map and jump back. Which part of working memory sets the priorities?",
+   "options": [
+    "The visuospatial sketchpad",
+    "The episodic buffer",
+    "The phonological loop",
+    "The central executive"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is the least understood part. Critics say that the name describes a job without explaining how it is done.",
+    "options": [
+     "It holds the map. It does not choose between tasks.",
+     "It joins information into one scene. It is not the one in charge.",
+     "It keeps sounds going. It does not decide.",
+     "Right: it directs attention and decides what counts now."
+    ]
+   }
+  },
+  {
+   "id": "ips-short-term-working-14",
+   "unit": "memory",
+   "topic": "short-term-working",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In some languages the names of the digits take less time to say than in others. Speakers of these languages can repeat longer lists of digits. Which part of working memory explains this?",
+   "options": [
+    "Long-term memory for the history of numbers",
+    "The visuospatial sketchpad",
+    "The central executive",
+    "The phonological loop"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "So a longer list does not mean a better memory. Test scores from different languages have to be compared with care.",
+    "options": [
+     "Knowing the history does not make the words shorter.",
+     "The digits are heard and repeated, not pictured.",
+     "It directs attention. The time that a word takes is not its concern.",
+     "Right: the faster the words go round, the more of them can be kept from fading."
+    ]
+   }
+  },
+  {
+   "id": "ips-short-term-working-15",
+   "unit": "memory",
+   "topic": "short-term-working",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two students know the same amount of math. During a test one of them keeps thinking, \"If I fail, my parents will be furious.\" This student does worse on problems with many steps, but not on easy ones. Why?",
+   "options": [
+    "Worry takes up room in working memory",
+    "Worry wipes the rules of math out of long-term memory",
+    "Worry turns effortful processing into automatic processing",
+    "Worry makes the page harder to see"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Some studies find that writing the worries down before a test helps. The results are mixed.",
+    "options": [
+     "Right: long problems need all the room there is. Easy ones leave some to spare.",
+     "Then the easy problems would go wrong too.",
+     "Practice does this. Worry does not.",
+     "Easy and hard problems are printed alike."
+    ]
+   }
+  },
+  {
+   "id": "ips-short-term-working-16",
+   "unit": "memory",
+   "topic": "short-term-working",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A company sells brain games that train working memory. What does the evidence allow it to say? Select all that apply.",
+   "options": [
+    "People get better at the games they practice",
+    "Working memory has no limit once it is trained",
+    "The games raise intelligence in general",
+    "The games have been shown to prevent dementia"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "This is called the problem of transfer: getting better at a task is not the same as getting better at everything that needs the same ability.",
+    "options": [
+     "Right: this is found again and again.",
+     "The limit stays. People learn tricks for the trained task.",
+     "Large reviews find little or no lasting transfer to other abilities.",
+     "This has not been shown."
+    ]
+   }
+  },
+  {
+   "id": "ips-short-term-working-17",
+   "unit": "memory",
+   "topic": "short-term-working",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cook has to follow new instructions in a loud kitchen. Which changes lower the load on working memory? Select all that apply.",
+   "options": [
+    "A radio talk at the same time",
+    "Three groups of steps with a title each, in place of nine single steps",
+    "A card with the steps on the wall",
+    "The nine steps read aloud quickly, one time"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Good instructions respect the limit. Nobody has more room when it is loud and hot.",
+    "options": [
+     "Speech competes for the phonological loop.",
+     "Right: this offers ready-made chunks.",
+     "Right: what is on the wall need not be held in mind.",
+     "This fills the store and leaves no time to work on it."
+    ]
+   }
+  }
+ ]
+}
