@@ -1,0 +1,688 @@
+{
+ "stimuli": {
+  "protein-energy-malnutrition-s1": {
+   "kind": "quantitative",
+   "title": "Children under five in 2024",
+   "text": "Estimates for the whole world. One child can be in more than one row.",
+   "source": "UNICEF, WHO and World Bank, Joint Child Malnutrition Estimates, 2025 edition",
+   "table": {
+    "caption": "Child malnutrition, 2024",
+    "cols": [
+     "Condition",
+     "Children (millions)",
+     "Share of all children under five (%)"
+    ],
+    "rows": [
+     [
+      "Stunting: too short for the age",
+      "150.2",
+      "23.2"
+     ],
+     [
+      "Wasting: too thin for the height",
+      "42.8",
+      "6.6"
+     ],
+     [
+      "Severe wasting, a part of the row above",
+      "12.2",
+      "1.9"
+     ]
+    ]
+   }
+  },
+  "protein-energy-malnutrition-s2": {
+   "kind": "quantitative",
+   "title": "Four children at a health post",
+   "text": "All are two years old. A health worker measures the mid-upper arm circumference (MUAC). Under 115 mm means severe wasting, and 115 to 124 mm moderate wasting. Swelling of both feet from malnutrition counts as severe in any case.",
+   "invented": true,
+   "table": {
+    "caption": "Four children (invented data for practice)",
+    "cols": [
+     "Child",
+     "MUAC (mm)",
+     "Swelling of both feet",
+     "Height for age"
+    ],
+    "rows": [
+     [
+      "Amina",
+      "109",
+      "no",
+      "usual"
+     ],
+     [
+      "Bilal",
+      "120",
+      "no",
+      "low"
+     ],
+     [
+      "Chidi",
+      "129",
+      "yes",
+      "usual"
+     ],
+     [
+      "Dewi",
+      "141",
+      "no",
+      "very low"
+     ]
+    ]
+   }
+  },
+  "protein-energy-malnutrition-s3": {
+   "kind": "quantitative",
+   "title": "A program that treats at home",
+   "text": "Children with severe wasting and a good appetite get ready-to-use therapeutic food for some weeks. The table shows what became of 520 of them.",
+   "invented": true,
+   "table": {
+    "caption": "Results of a program (invented data for practice)",
+    "cols": [
+     "Result",
+     "Children"
+    ],
+    "rows": [
+     [
+      "Recovered",
+      "442"
+     ],
+     [
+      "Left the program",
+      "47"
+     ],
+     [
+      "Moved to a hospital",
+      "24"
+     ],
+     [
+      "Died",
+      "7"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-protein-energy-malnutrition-1",
+   "unit": "protein",
+   "topic": "protein-energy-malnutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What sets kwashiorkor apart from marasmus?",
+   "options": [
+    "It is found in adults and not in children",
+    "It is caused by too much food",
+    "It comes with edema",
+    "It lasts for a short time and heals without treatment"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some children have signs of both.",
+    "options": [
+     "Both are seen mostly in young children.",
+     "Both are forms of severe undernutrition.",
+     "Right: the feet, legs and face swell with fluid.",
+     "It is dangerous and needs treatment quickly."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-energy-malnutrition-2",
+   "unit": "protein",
+   "topic": "protein-energy-malnutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the children with wasting have the severe form?",
+   "stimulus": "protein-energy-malnutrition-s1",
+   "why": {
+    "correct": "$\\frac{12.2}{42.8} \\times 100 = 28.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      12.2,
+      42.8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 1.9,
+      "why": "That is the share of all children. The question asks about those with wasting."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        12.2,
+        150.2
+       ]
+      },
+      "why": "Divide by the row for wasting, not by the row for stunting."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-energy-malnutrition-3",
+   "unit": "protein",
+   "topic": "protein-energy-malnutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Use the row for stunting to work out how many children under five there were in the world, in millions.",
+   "stimulus": "protein-energy-malnutrition-s1",
+   "why": {
+    "correct": "$\\frac{150.2}{0.232} = 647$ million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      150.2,
+      0.232
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "askUnit": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        150.2,
+        0.232
+       ]
+      },
+      "why": "150.2 million is the part. The whole must be larger, so divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-energy-malnutrition-4",
+   "unit": "protein",
+   "topic": "protein-energy-malnutrition",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A reader adds the first two rows and says that 193 million children are malnourished. What is wrong?",
+   "stimulus": "protein-energy-malnutrition-s1",
+   "options": [
+    "The two rows are from different years",
+    "Some children are counted twice",
+    "Stunting is not a form of malnutrition",
+    "Severe wasting has to be added as a third number to get the full sum"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read the note under a table before you add.",
+    "options": [
+     "Both are for 2024.",
+     "Right: a child can be too short for the age and too thin for the height.",
+     "It is, and the most common one in the table.",
+     "It is already inside the second row."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-energy-malnutrition-5",
+   "unit": "protein",
+   "topic": "protein-energy-malnutrition",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which children need treatment for severe malnutrition? Select all that apply.",
+   "stimulus": "protein-energy-malnutrition-s2",
+   "options": [
+    "Amina",
+    "Bilal",
+    "Chidi",
+    "Dewi"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The tape misses kwashiorkor, so the feet are checked as well.",
+    "options": [
+     "Right: 109 mm is under 115 mm.",
+     "Not right: 120 mm means moderate wasting. Care is needed here too, but of another kind.",
+     "Right: swelling of both feet from malnutrition is a sign of the severe form, whatever the arm measures.",
+     "Not right: the arm is well above the limit and there is no swelling."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-energy-malnutrition-6",
+   "unit": "protein",
+   "topic": "protein-energy-malnutrition",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Dewi's arm is fine, but height for age is very low. What does this suggest?",
+   "stimulus": "protein-energy-malnutrition-s2",
+   "options": [
+    "A week without food",
+    "Edema",
+    "A mistake, since short children have thin arms",
+    "A lack that lasted for a long time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is stunting. It is harder to undo than wasting, above all after the first two years.",
+    "options": [
+     "That lowers weight, not height.",
+     "There is no swelling.",
+     "Height and arm size can go separate ways.",
+     "Right: growth in height slows when food is poor or illness frequent for months or years."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-energy-malnutrition-7",
+   "unit": "protein",
+   "topic": "protein-energy-malnutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can the arm of a child with kwashiorkor mislead?",
+   "stimulus": "protein-energy-malnutrition-s2",
+   "options": [
+    "Fluid adds to its size",
+    "The arm grows longer",
+    "Muscle grows in this illness",
+    "The tape does not fit children who are younger than five years"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For the same reason, weight can mislead.",
+    "options": [
+     "Right: the arm or the body can look fuller than it is, while muscle is being lost.",
+     "Length does not change the distance around it.",
+     "Muscle shrinks.",
+     "It was made for them."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-energy-malnutrition-8",
+   "unit": "protein",
+   "topic": "protein-energy-malnutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent recovered?",
+   "stimulus": "protein-energy-malnutrition-s3",
+   "why": {
+    "correct": "$\\frac{442}{520} \\times 100 = 85\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      442,
+      520
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        520,
+        442
+       ]
+      },
+      "why": "The part goes on top."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        47,
+        520
+       ]
+      },
+      "why": "That is the share who left the program."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-energy-malnutrition-9",
+   "unit": "protein",
+   "topic": "protein-energy-malnutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child of 7.0 kg is to get 170 kcal per kg a day. One packet has 500 kcal. How many packets is that a day?",
+   "stimulus": "protein-energy-malnutrition-s3",
+   "why": {
+    "correct": "$170 \\times 7.0 = 1190$ kcal, and $\\frac{1190}{500} = 2.4$ packets."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        170,
+        7
+       ]
+      },
+      500
+     ]
+    },
+    "prob": false,
+    "unit": "packets",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        170,
+        500
+       ]
+      },
+      "why": "That is for one kilogram. The child weighs 7.0 kg."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        170,
+        7
+       ]
+      },
+      "why": "Those are kilocalories. Divide by the energy of one packet."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-energy-malnutrition-10",
+   "unit": "protein",
+   "topic": "protein-energy-malnutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the paste suit homes without clean water?",
+   "stimulus": "protein-energy-malnutrition-s3",
+   "options": [
+    "It kills germs in the water that the child drinks",
+    "It contains enough water for the child for the whole day",
+    "It is eaten as it is, and germs hardly grow in it",
+    "It has to be cooked for a long time, which makes it safe"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Since the 2000s this has moved most care from hospitals to homes.",
+    "options": [
+     "It has no such effect.",
+     "It is nearly dry, and children need clean water with it.",
+     "Right: it is mostly fat, sugar and dry powder. Milk mixed with dirty water could make a child very ill.",
+     "It is not cooked at all."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-energy-malnutrition-11",
+   "unit": "protein",
+   "topic": "protein-energy-malnutrition",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the three words in their places.",
+   "why": {
+    "correct": "Thin points to the last weeks, and short to the last years."
+   },
+   "specific": {
+    "frame": "A child who is too thin for the height has ___. A child who is too short for the age has ___. Severe malnutrition with swelling is called ___.",
+    "slots": {
+     "a": {
+      "label": "Too thin",
+      "options": [
+       "wasting",
+       "edema"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Edema is swelling."
+      }
+     },
+     "b": {
+      "label": "Too short",
+      "options": [
+       "stunting",
+       "marasmus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Marasmus is severe thinness."
+      }
+     },
+     "c": {
+      "label": "With swelling",
+      "options": [
+       "kwashiorkor",
+       "anemia"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Anemia is too little hemoglobin in the blood."
+      }
+     }
+    },
+    "model": "A child who is too thin for the height has wasting. A child who is too short for the age has stunting. Severe malnutrition with swelling is called kwashiorkor."
+   }
+  },
+  {
+   "id": "ntr-protein-energy-malnutrition-12",
+   "unit": "protein",
+   "topic": "protein-energy-malnutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A malnourished child has diarrhea again and again. How do the two act on each other?",
+   "options": [
+    "They cancel each other out",
+    "Illness lowers intake and uptake, and lack of food weakens defense",
+    "Diarrhea builds defense, so the child needs less food",
+    "They have nothing to do with each other, since one is a disease of the gut"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Clean water and vaccines are nutrition programs too.",
+    "options": [
+     "Each makes the other worse.",
+     "Right: it is a circle, and it can be broken at either point.",
+     "Repeated infections take nutrients away.",
+     "The gut and its defense depend on nutrients."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-energy-malnutrition-13",
+   "unit": "protein",
+   "topic": "protein-energy-malnutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A donor wants to send protein powder to a camp where many children have wasting. What is the best answer?",
+   "options": [
+    "Good, since the children lack protein and little else",
+    "Good, since powder mixed with any water is safe",
+    "Better to send a food with energy, protein, vitamins and minerals",
+    "Bad, since children with wasting should get no protein during treatment"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Clean water, vaccines and treatment of infections belong to the package.",
+    "options": [
+     "They lack energy, vitamins and minerals as well.",
+     "Unsafe water with powder is a common cause of diarrhea.",
+     "Right: children need all of them, in a form that is safe without clean water.",
+     "They need protein to rebuild tissue."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-energy-malnutrition-14",
+   "unit": "protein",
+   "topic": "protein-energy-malnutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented patient with lung disease is heavy but has lost weight without trying, and the grip has become weak. What should the team consider?",
+   "options": [
+    "Malnutrition is ruled out by the high weight",
+    "Malnutrition, since muscle can be lost under fat",
+    "Kwashiorkor, since it is the form that is found in adults who live in rich countries",
+    "Stunting, since the illness is long"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Hospitals therefore screen all patients, whatever their size.",
+    "options": [
+     "Weight says nothing about muscle.",
+     "Right: weight loss without trying and a weak grip are warning signs at any size.",
+     "It is seen mostly in young children in poor regions.",
+     "Stunting is about height in childhood."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-energy-malnutrition-15",
+   "unit": "protein",
+   "topic": "protein-energy-malnutrition",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these adults are at higher risk of protein-energy malnutrition in a rich country? Select all that apply.",
+   "options": [
+    "A person with advanced cancer who has no appetite",
+    "An office worker who skips breakfast",
+    "A healthy vegetarian who eats beans, grains and dairy",
+    "An older person who lives alone and has trouble chewing"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "In rich countries it is found mostly in hospitals, in care homes and among people with little money.",
+    "options": [
+     "Right: illness raises needs and lowers intake.",
+     "Not right: one meal less does not empty the stores.",
+     "Not right: such a pattern covers energy and protein.",
+     "Right: loneliness, poor teeth and little money all lower intake."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-energy-malnutrition-16",
+   "unit": "protein",
+   "topic": "protein-energy-malnutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "A severely malnourished patient in a hospital starts to eat. Why do the doctors begin with small amounts and watch the minerals in the blood?",
+   "options": [
+    "A sudden flood of food shifts minerals into cells",
+    "The stomach would digest its own wall",
+    "Food has to be earned back step by step",
+    "Large meals would be stored as fat at once, which is the main danger here"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A later chapter explains this under the name refeeding syndrome.",
+    "options": [
+     "Right: insulin rises, and phosphate, potassium and magnesium in the blood can fall to dangerous levels.",
+     "Mucus still protects it.",
+     "Punishment has no place in treatment.",
+     "The danger is in the heart and the minerals, not in the fat."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-energy-malnutrition-17",
+   "unit": "protein",
+   "topic": "protein-energy-malnutrition",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An invented region has 48,000 children under five, and 6.5% have wasting. A program can treat 85% of those. Write the setup for the number of children who are treated. Then give the number.",
+   "why": {
+    "correct": "$48{,}000 \\times 0.065 = 3120$ children with wasting, and $3120 \\times 0.85 = 2652$ treated."
+   },
+   "setup": {
+    "answer": "48000 * 0.065 * 0.85",
+    "mistakes": [
+     {
+      "expr": "48000 * 0.85",
+      "why": "85% is a share of the children with wasting, not of all children."
+     },
+     {
+      "expr": "48000 * (0.065 + 0.85)",
+      "why": "A share of a share is found by multiplying."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         48000,
+         0.065
+        ]
+       },
+       0.85
+      ]
+     },
+     "prob": false,
+     "unit": "children",
+     "tol": 5
+    }
+   }
+  }
+ ]
+}
