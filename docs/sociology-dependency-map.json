@@ -1137,7 +1137,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "income and wealth inequality explained"
   },
@@ -5746,6 +5749,77 @@
    "taughtIn": "class-united-states",
    "dependsOn": [
     "occupational-prestige"
+   ]
+  },
+  {
+   "id": "income-soc",
+   "term": "income (sociology)",
+   "aliases": [],
+   "taughtIn": "income-wealth",
+   "dependsOn": [
+    "socioeconomic-status"
+   ]
+  },
+  {
+   "id": "net-worth",
+   "term": "net worth",
+   "aliases": [],
+   "taughtIn": "income-wealth",
+   "dependsOn": [
+    "income-soc"
+   ]
+  },
+  {
+   "id": "income-quintile",
+   "term": "income quintile",
+   "aliases": [
+    "quintile",
+    "quintiles"
+   ],
+   "taughtIn": "income-wealth",
+   "dependsOn": [
+    "income-soc"
+   ]
+  },
+  {
+   "id": "lorenz-curve",
+   "term": "Lorenz curve",
+   "aliases": [],
+   "taughtIn": "income-wealth",
+   "dependsOn": [
+    "income-quintile"
+   ]
+  },
+  {
+   "id": "gini-index",
+   "term": "Gini index",
+   "aliases": [
+    "Gini coefficient",
+    "Gini"
+   ],
+   "taughtIn": "income-wealth",
+   "dependsOn": [
+    "lorenz-curve"
+   ]
+  },
+  {
+   "id": "racial-wealth-gap",
+   "term": "racial wealth gap",
+   "aliases": [],
+   "taughtIn": "income-wealth",
+   "dependsOn": [
+    "net-worth"
+   ]
+  },
+  {
+   "id": "progressive-tax",
+   "term": "progressive tax",
+   "aliases": [
+    "progressive taxes"
+   ],
+   "taughtIn": "income-wealth",
+   "dependsOn": [
+    "income-soc"
    ]
   }
  ],
