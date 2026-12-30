@@ -1,0 +1,575 @@
+{
+ "stimuli": {
+  "urban-theories-s1": {
+   "kind": "text",
+   "title": "Two mornings",
+   "text": "Read two entries from the notebook of an invented student. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "Orla, population 900: ‘I bought bread. The baker asked about my mother's knee, my exam and why I had been seen on the lake road with a boy. I had told nobody.’ Vantage, population 4 million: ‘I bought bread. The baker said the price. On the tram a man played the saw. Nobody looked up. In the evening I went to a club for people who play the saw. There were thirty of us.’"
+  },
+  "urban-theories-s2": {
+   "kind": "quantitative",
+   "title": "Who would help you?",
+   "text": "An invented survey asked 500 people in each place whom they could ask for help in an emergency, and where these people live.",
+   "invented": true,
+   "table": {
+    "caption": "Close ties in two places (invented data for practice)",
+    "cols": [
+     "",
+     "Small town",
+     "Large city"
+    ],
+    "rows": [
+     [
+      "Close people named, on average",
+      "5.1",
+      "5.0"
+     ],
+     [
+      "Of these, living in the same neighborhood",
+      "3.6",
+      "1.5"
+     ],
+     [
+      "Of these, relatives",
+      "3.0",
+      "2.2"
+     ]
+    ]
+   }
+  },
+  "urban-theories-s3": {
+   "kind": "text",
+   "title": "The hearing on Pier 9",
+   "text": "Read this report on an invented city. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "The city wants a stadium on Pier 9. In favor spoke the owner of the pier, a building firm, the hotel league, the building workers' union and the editor of the largest paper, whose offices stand two streets away. ‘Growth is good for all of us,’ said the mayor. Against it spoke the people of the fish market and the renters on Dock Street. A study paid for by the city found that most new jobs would be on game days. The council voted 9 to 2 in favor."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-urban-theories-1",
+   "unit": "population-environment",
+   "topic": "urban-theories",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What holds people together in Gemeinschaft?",
+   "options": [
+    "Contracts, money and self-interest",
+    "The police and the courts, which make sure that each person keeps to the written law",
+    "Kinship, custom and shared place",
+    "A common employer"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ferdinand Tönnies set out the pair in 1887. They are ideal types: real places have some of each.",
+    "options": [
+     "This is Gesellschaft.",
+     "Written law matters more in Gesellschaft.",
+     "Right: people belong before they choose.",
+     "That is one tie of a modern kind."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urban-theories-2",
+   "unit": "population-environment",
+   "topic": "urban-theories",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Nobody on the tram looks up. How would Georg Simmel explain it?",
+   "stimulus": "urban-theories-s1",
+   "options": [
+    "As a sign that city people are born cold",
+    "As protection against too many impressions",
+    "As bad manners that a good school would correct",
+    "As fear of the man"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "He called it the blasé attitude, in an essay of 1903. He also saw what it brings: freedom from the eyes of others.",
+    "options": [
+     "He looked for the cause in the setting, not in the person.",
+     "Right: the mind of a city dweller would wear out if it answered each one.",
+     "Schools have little to do with it.",
+     "Fear would make people look."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urban-theories-3",
+   "unit": "population-environment",
+   "topic": "urban-theories",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The club for players of the saw fits one theory best. Which?",
+   "stimulus": "urban-theories-s1",
+   "options": [
+    "Claude Fischer's subcultural theory",
+    "Louis Wirth's urbanism",
+    "Tönnies's idea that contracts replace custom as life moves into large cities",
+    "The Chicago School's zones"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In Orla one person may play the saw. She will have to play alone.",
+    "options": [
+     "Right: a few in each hundred thousand add up to a club in a city of millions.",
+     "He expected thin and passing contacts.",
+     "The club has no contract and no purpose beyond the saw.",
+     "These are about where groups live."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urban-theories-4",
+   "unit": "population-environment",
+   "topic": "urban-theories",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the entry on Orla show about small places?",
+   "stimulus": "urban-theories-s1",
+   "options": [
+    "People there have no secrets worth keeping",
+    "Small places have no social control",
+    "The baker is a gossip, and a different baker would have left the student alone",
+    "Closeness and control come together"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why some long for the village and others flee it, and at times they are the same people.",
+    "options": [
+     "The student clearly thinks otherwise.",
+     "There is a good deal, and it is informal.",
+     "In a place of 900 the next person would know as well.",
+     "Right: the baker who cares about the knee also reports on the lake road."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urban-theories-5",
+   "unit": "population-environment",
+   "topic": "urban-theories",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the close people named in the large city live in the same neighborhood?",
+   "stimulus": "urban-theories-s2",
+   "why": {
+    "correct": "$\\frac{1.5}{5.0} = 30\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1.5,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3.6,
+        5.1
+       ]
+      },
+      "why": "That is the small town, 71%."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.5,
+        3.6
+       ]
+      },
+      "why": "You compared the two places. Divide by all the close people in the city."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-urban-theories-6",
+   "unit": "population-environment",
+   "topic": "urban-theories",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the figures say about the claim that the city destroys community?",
+   "stimulus": "urban-theories-s2",
+   "options": [
+    "The claim is right, since city people have fewer than half as many close people",
+    "Ties are as many, but they stretch farther",
+    "The claim is right for relatives, since city people did not name any",
+    "The claim is still open, since the survey asked the same question in the two places"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Barry Wellman found this in Toronto in the 1960s and 1970s. He wrote of community lost, saved, and freed from place.",
+    "options": [
+     "The numbers are almost the same.",
+     "Right: 5.0 against 5.1, with fewer of them next door.",
+     "They named 2.2 relatives on average.",
+     "Asking the same question is what makes them comparable."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urban-theories-7",
+   "unit": "population-environment",
+   "topic": "urban-theories",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The people in the large city are younger on average. Why does this matter for the comparison?",
+   "stimulus": "urban-theories-s2",
+   "options": [
+    "Age, not the city, may shape their ties",
+    "Young people are too busy to answer surveys",
+    "The averages were worked out from too few people for a comparison",
+    "It does not matter, since age has nothing to do with friendship"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Herbert Gans argued in 1962 that much of what Wirth called urban comes from age, class and family, and not from size and density.",
+    "options": [
+     "Right: young people anywhere may have more friends and fewer kin close by.",
+     "Five hundred people did answer.",
+     "Five hundred in each place is a fair number.",
+     "Ties change a good deal over life."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urban-theories-8",
+   "unit": "population-environment",
+   "topic": "urban-theories",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would John Logan and Harvey Molotch call the first group of speakers?",
+   "stimulus": "urban-theories-s3",
+   "options": [
+    "An urban village",
+    "A total institution",
+    "A triad, since the owners, the workers and the paper make three parties with one aim",
+    "A growth machine"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Their book Urban Fortunes appeared in 1987. For the renter a street is a home. For the owner it is a price.",
+    "options": [
+     "That is a neighborhood with close ties.",
+     "No one is shut in.",
+     "A triad is a group of three people.",
+     "Right: they compete in other matters and agree that land should pay more."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urban-theories-9",
+   "unit": "population-environment",
+   "topic": "urban-theories",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the report mention where the paper's offices stand?",
+   "stimulus": "urban-theories-s3",
+   "options": [
+    "It shows that the editor lives far from the city",
+    "It proves that the paper's reports on the stadium have been false",
+    "The editor may gain if land there grows dearer",
+    "It explains why the renters were against the plan"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Local papers need a growing city to sell to. Molotch noted that they seldom ask if the city should grow.",
+    "options": [
+     "The offices are two streets from the pier.",
+     "An interest is a reason to check, not a proof.",
+     "Right: this is an interest that readers should know about.",
+     "Their reasons are their homes and rents."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urban-theories-10",
+   "unit": "population-environment",
+   "topic": "urban-theories",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How would an early Chicago sociologist have described the change on the pier?",
+   "stimulus": "urban-theories-s3",
+   "options": [
+    "As a crime by the council",
+    "As a stronger use of land taking over from a weaker one",
+    "As proof that culture decides who lives where",
+    "As the return of village life to a part of the city that had long been without it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Critics said that this makes a fight over money look like nature. Someone owns the pier, and nine people voted.",
+    "options": [
+     "They described and did not accuse.",
+     "Right: zones shift through competition, almost like plants in a field.",
+     "That was the point of later critics.",
+     "A stadium is hardly a village."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urban-theories-11",
+   "unit": "population-environment",
+   "topic": "urban-theories",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented country 1 person in 40,000 plays the saw. How many players would you expect in a city of 5 million?",
+   "why": {
+    "correct": "$\\frac{5{,}000{,}000}{40{,}000} = 125$. In a town of 900 you would expect none."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5000000,
+      40000
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40000,
+        900
+       ]
+      },
+      "why": "You used the small town and divided the wrong way."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5000,
+        40000
+       ]
+      },
+      "why": "Mind the zeros: 5 million is 5,000,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-urban-theories-12",
+   "unit": "population-environment",
+   "topic": "urban-theories",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A planner replaces a street of shops and flats with offices and a large lawn. At night there are now more thefts. What would Jane Jacobs say?",
+   "options": [
+    "The lawn is too small",
+    "The offices attract people who are more likely to steal",
+    "The street needs a wall and a gate at each end to keep strangers out",
+    "The eyes on the street are gone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Her book on American cities appeared in 1961. Compare collective efficacy in Chapter 8. Studies find that lively streets help in some places and bring more chances for theft in others.",
+    "options": [
+     "She thought that empty green spaces could be part of the trouble.",
+     "This blames the workers without evidence.",
+     "She liked strangers. A mix of people at all hours keeps a street alive.",
+     "Right: no shopkeeper, no one at a window, no one walking home."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urban-theories-13",
+   "unit": "population-environment",
+   "topic": "urban-theories",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Herbert Gans lived in the West End of Boston in 1957 and 1958. He found families who had been neighbors for decades and spent each evening together. What did he call such people?",
+   "options": [
+    "Free riders",
+    "Blasé city people",
+    "Urban villagers",
+    "A reserve army"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The city called the area a slum and tore it down. Its people were scattered, and many grieved for it for years.",
+    "options": [
+     "These are people who use what others pay for.",
+     "They were anything but distant.",
+     "Right: close ties can live on in the middle of a large city.",
+     "This is Marx's word for people without work."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urban-theories-14",
+   "unit": "population-environment",
+   "topic": "urban-theories",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Maya moved to the city six months ago. She knows no one on her floor and thinks, \"I must be unfriendly.\" What would Louis Wirth point out?",
+   "options": [
+    "She should move back",
+    "Size and density make most contacts brief",
+    "City people are less able to love",
+    "Her floor is an exception, since most people in large cities know their neighbors well"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fischer would add: look for people who share something with you, and not just a floor.",
+    "options": [
+     "This is advice and leaves the pattern out.",
+     "Right: neighbors come and go, and no one can know thousands.",
+     "He wrote about contacts, not about the power to love.",
+     "He would have expected the reverse."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urban-theories-15",
+   "unit": "population-environment",
+   "topic": "urban-theories",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In an invented capital the rich live around the old palace in the center, and the poor live at the outer edge. What does this do to Burgess's rings?",
+   "options": [
+    "It shows that they fit one kind of city",
+    "It proves that rings can be found in each city of the world",
+    "It shows that groups do not compete for space",
+    "It means that the capital will turn into a second Chicago with time"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Paris and many Latin American cities have looked more like this capital than like Chicago.",
+    "options": [
+     "Right: where the rich settle depends on history, roads and prestige.",
+     "Here the order of the rings is turned round.",
+     "They may, and the palace makes the center the prize.",
+     "No law pushes cities toward one form."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urban-theories-16",
+   "unit": "population-environment",
+   "topic": "urban-theories",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which findings speak against Wirth's picture of city life? Select all that apply.",
+   "options": [
+    "City people have about as many close friends as others",
+    "Whole streets in large cities live by ties of kin",
+    "Riders on a train avoid each other's eyes",
+    "Many city people do not know who lives next door"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "City people do trust strangers less, and they help a stranger less often in some studies. Wirth was partly right about public places and mostly wrong about private life.",
+    "options": [
+     "Right: he expected few deep ties.",
+     "Right: this is Gans's urban village.",
+     "Not right: this fits his picture.",
+     "Not right: this fits as well."
+    ]
+   }
+  },
+  {
+   "id": "sgy-urban-theories-17",
+   "unit": "population-environment",
+   "topic": "urban-theories",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on the classic writers.",
+   "why": {
+    "correct": "Burgess had Chicago around 1925 in mind. Cities that grew around the car, or around a palace, look different."
+   },
+   "specific": {
+    "frame": "Close community was called ___ by Tönnies. Simmel described the city person's cool distance as the ___ attitude. Burgess drew the city as a set of ___.",
+    "slots": {
+     "a": {
+      "label": "Tönnies",
+      "options": [
+       "Gemeinschaft",
+       "Gesellschaft"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is the large society of contracts."
+      }
+     },
+     "b": {
+      "label": "Simmel",
+      "options": [
+       "blasé",
+       "legal-rational"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That word belongs to Weber."
+      }
+     },
+     "c": {
+      "label": "Burgess",
+      "options": [
+       "rings",
+       "ladders"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He drew circles around a center."
+      }
+     }
+    },
+    "model": "Close community was called Gemeinschaft by Tönnies. Simmel described the city person's cool distance as the blasé attitude. Burgess drew the city as a set of rings."
+   }
+  }
+ ]
+}
