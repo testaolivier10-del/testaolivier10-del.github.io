@@ -1,6 +1,6 @@
 # Introductory Psychology chapter 13, social psychology: second reader (2026-12-30)
 
-The 170 questions were solved before looking at the keys (the first ten of 13.1 were printed with their keys by mistake and solved again). The 22 numbers were worked out again in plain Python or by hand.
+The 170 questions were solved before looking at the keys (the first ten of 13.1 were printed with their keys by mistake and solved again). The 15 number questions were worked out again in plain Python.
 **No wrong keys.** The written problem was solved again (16 of 40 is 40%). All 10 figures were looked at, none changed.
 
 ## Milgram, orders by phone: right
@@ -33,4 +33,4 @@ the 1996 review of countries; Sherif 1930s and 1954; one in a thousand; the shar
 housing study 1950; classroom exposure; Gottman; Darley and Latané's seizure study; students in a hurry 1973. The author's own readings (Franzen and Mader, Kline, Paluck, Philpot, APA 2020, Pew, Burger, dissonance 2024) were not opened again.
 
 ## Not done
-No search for lookalikes (the author did one, for the flood problem). Overlap script: stock phrases only in the part read. No page was built or seen in a browser. Web use: 6 searches, 16 page calls.
+No search for lookalikes (the author did one, for the flood problem). Overlap script: stock phrases only. No page was built or seen in a browser. Web use: 6 searches, 15 page calls.
