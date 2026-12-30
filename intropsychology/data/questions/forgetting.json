@@ -1,0 +1,665 @@
+{
+ "stimuli": {
+  "forgetting-s1": {
+   "kind": "quantitative",
+   "title": "Ebbinghaus and one follower",
+   "text": "In the 1880s Hermann Ebbinghaus learned lists of meaningless syllables and later learned them again. He noted what percent of the learning time he saved. Jaap Murre and Joeri Dros published a repeat in 2015, in which Dros was the only learner.",
+   "source": "Murre and Dros, 2015, PLOS ONE",
+   "table": {
+    "caption": "Savings in relearning",
+    "cols": [
+     "Time after learning",
+     "Ebbinghaus: % saved",
+     "Dros: % saved"
+    ],
+    "rows": [
+     [
+      "20 minutes",
+      "58.2",
+      "47.2"
+     ],
+     [
+      "1 hour",
+      "44.2",
+      "37.3"
+     ],
+     [
+      "9 hours",
+      "35.8",
+      "27.6"
+     ],
+     [
+      "1 day",
+      "33.7",
+      "31.7"
+     ],
+     [
+      "2 days",
+      "27.8",
+      "23.0"
+     ],
+     [
+      "6 days",
+      "25.4",
+      "16.8"
+     ],
+     [
+      "31 days",
+      "21.1",
+      "4.1"
+     ]
+    ]
+   }
+  },
+  "forgetting-s2": {
+   "kind": "quantitative",
+   "title": "Two dances",
+   "text": "Four groups of 25 adults learn step patterns. On Monday some learn tango, some rest. On Tuesday some learn salsa, some rest. On Wednesday each group is tested on one dance.",
+   "invented": true,
+   "table": {
+    "caption": "Two dances (invented data for practice)",
+    "cols": [
+     "Group",
+     "Monday",
+     "Tuesday",
+     "Test on Wednesday",
+     "Steps correct (of 40)"
+    ],
+    "rows": [
+     [
+      "1",
+      "Tango",
+      "Salsa",
+      "Tango",
+      "18"
+     ],
+     [
+      "2",
+      "Tango",
+      "Rest",
+      "Tango",
+      "28"
+     ],
+     [
+      "3",
+      "Tango",
+      "Salsa",
+      "Salsa",
+      "24"
+     ],
+     [
+      "4",
+      "Rest",
+      "Salsa",
+      "Salsa",
+      "32"
+     ]
+    ]
+   }
+  },
+  "forgetting-s3": {
+   "kind": "quantitative",
+   "title": "Why did they forget?",
+   "text": "Each person fails to remember something. Look for the most likely cause.",
+   "invented": true,
+   "table": {
+    "caption": "Why did they forget? (invented data for practice)",
+    "cols": [
+     "Person",
+     "What happened"
+    ],
+    "rows": [
+     [
+      "Wanda",
+      "Has walked past the same fire extinguisher for a year and cannot say where in the hallway it hangs"
+     ],
+     [
+      "Xavier",
+      "Has a new door code and keeps typing the code of his old apartment"
+     ],
+     [
+      "Yusra",
+      "Cannot think of a word in an exam and recalls it on the stairs, where she had learned it"
+     ],
+     [
+      "Zoltan",
+      "Played the flute at school and forty years later knows none of the fingerings"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-forgetting-1",
+   "unit": "memory",
+   "topic": "forgetting",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that a list took Ebbinghaus 20 minutes to learn. With the savings after one day, how many minutes did he need to learn it again?",
+   "stimulus": "forgetting-s1",
+   "why": {
+    "correct": "He saved 33.7%, so he needed 66.3% of the time: $20 \\times 0.663 = 13.3$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.337
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        20,
+        0.337
+       ]
+      },
+      "why": "That is the time that he saved. The question asks for the time that he still needed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-forgetting-2",
+   "unit": "memory",
+   "topic": "forgetting",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the shape of forgetting in the first column of results?",
+   "stimulus": "forgetting-s1",
+   "options": [
+    "Slow at first, then faster and faster as the days go by",
+    "About the same loss each day",
+    "Fast at first, then slower and slower",
+    "No loss until the second day, then a sudden fall"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What survives the first days has a good chance of staying.",
+    "options": [
+     "The biggest losses come within the first hours.",
+     "From day 2 to day 31 less than 7 points are lost in 29 days.",
+     "Right: more is lost from 20 minutes to 1 hour than from 2 days to 31 days.",
+     "A third to a half is gone within the first hour."
+    ]
+   }
+  },
+  {
+   "id": "ips-forgetting-3",
+   "unit": "memory",
+   "topic": "forgetting",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Both curves come from one person each. What makes them worth trusting all the same, at least for the shape?",
+   "stimulus": "forgetting-s1",
+   "options": [
+    "Ebbinghaus was the first, so his numbers set the standard",
+    "Meaningless syllables are what people learn in daily life",
+    "One person tested many times is as good as a random sample",
+    "A careful repeat 130 years later gave a similar curve"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "He used nonsense on purpose, so that old knowledge would not help. That makes the study clean and the forgetting unusually fast.",
+    "options": [
+     "Being first does not make a result right.",
+     "They are not. Meaningful things are kept much better.",
+     "It gives precise numbers for that person. It says little about how people differ.",
+     "Right: the shape did not depend on one man, although the values at 31 days differ a good deal."
+    ]
+   }
+  },
+  {
+   "id": "ips-forgetting-4",
+   "unit": "memory",
+   "topic": "forgetting",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kind of forgetting does the comparison of groups 1 and 2 show?",
+   "stimulus": "forgetting-s2",
+   "options": [
+    "Proactive interference",
+    "Decay with time",
+    "Encoding failure",
+    "Retroactive interference"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Name it by the direction: \"retro\" means backward, so the new reaches back and disturbs the old.",
+    "options": [
+     "There the older learning disturbs the newer. This is seen in groups 3 and 4.",
+     "The time since the tango lesson is the same in both groups.",
+     "Both groups learned the tango in the same way on Monday.",
+     "Right: the newer dance, salsa, gets in the way of the older one, tango."
+    ]
+   }
+  },
+  {
+   "id": "ips-forgetting-5",
+   "unit": "memory",
+   "topic": "forgetting",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many steps did having learned tango first cost people in the salsa test?",
+   "stimulus": "forgetting-s2",
+   "why": {
+    "correct": "Compare groups 3 and 4: $32 - 24 = 8$ steps. This is proactive interference."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      32,
+      24
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        28,
+        18
+       ]
+      },
+      "why": "This is what salsa cost people in the tango test, groups 1 and 2."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        28,
+        24
+       ]
+      },
+      "why": "You compared tests of two different dances. Groups 3 and 4 were both tested on salsa."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-forgetting-6",
+   "unit": "memory",
+   "topic": "forgetting",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How would you change the study to make interference smaller?",
+   "stimulus": "forgetting-s2",
+   "options": [
+    "Teach a second dance that is even closer to the first",
+    "Test both dances in a room that nobody has seen",
+    "Teach a cooking recipe and not a second dance on Tuesday",
+    "Teach both dances within the same hour"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is why you should not study Spanish and Italian words back to back if you can avoid it.",
+    "options": [
+     "More likeness means more mix-ups.",
+     "A new room may cost a little. It does not touch the clash.",
+     "Right: interference is strongest between things that are alike.",
+     "This gives the two even more chance to mix."
+    ]
+   }
+  },
+  {
+   "id": "ips-forgetting-7",
+   "unit": "memory",
+   "topic": "forgetting",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is Xavier’s problem?",
+   "stimulus": "forgetting-s3",
+   "options": [
+    "Motivated forgetting",
+    "Proactive interference",
+    "Encoding failure of the old code",
+    "Retroactive interference"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pro means forward: the old reaches forward and disturbs the new.",
+    "options": [
+     "Nothing suggests that he wishes to forget the new code.",
+     "Right: the old code pushes itself in front of the new one.",
+     "He knows the old one only too well.",
+     "Then the new code would make him forget the old one."
+    ]
+   }
+  },
+  {
+   "id": "ips-forgetting-8",
+   "unit": "memory",
+   "topic": "forgetting",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Whose case is a retrieval failure?",
+   "stimulus": "forgetting-s3",
+   "options": [
+    "Zoltan’s",
+    "Yusra’s",
+    "Xavier’s",
+    "Wanda’s"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When a memory comes back, it cannot have been lost.",
+    "options": [
+     "This looks like storage that has faded, though relearning might show a trace.",
+     "Right: the word was there all along. The stairs gave her the cue.",
+     "His problem is a similar memory that gets in the way.",
+     "She never took in where it hangs. This is encoding failure."
+    ]
+   }
+  },
+  {
+   "id": "ips-forgetting-9",
+   "unit": "memory",
+   "topic": "forgetting",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Zoltan says, \"My flute memories have decayed.\" What would weaken this claim?",
+   "stimulus": "forgetting-s3",
+   "options": [
+    "He fails to name even the first fingering",
+    "He has not touched a flute for forty years",
+    "He relearns the fingerings in a tenth of the first time",
+    "He remembers the face of his flute teacher"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Decay is hard to prove, because you can hardly ever rule out that the memory is there and out of reach.",
+    "options": [
+     "This fits decay, although it does not prove it.",
+     "This is what the idea of decay would lead you to expect.",
+     "Right: such savings show that a good deal was still stored.",
+     "That is another memory. It can last while this one fades."
+    ]
+   }
+  },
+  {
+   "id": "ips-forgetting-10",
+   "unit": "memory",
+   "topic": "forgetting",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Rust eats iron as time passes, but time itself does not do it. Critics use this picture against the idea of decay. What do they mean?",
+   "options": [
+    "Memories are made of iron, so they last longer than people think",
+    "Forgetting happens mostly in sleep, when a person has no sense of time",
+    "Older memories are stronger, since rust protects what lies below",
+    "What happens during the time causes forgetting, not time itself"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Most researchers now accept some decay, but give interference and lost cues the larger part.",
+    "options": [
+     "The picture is about causes, not about materials.",
+     "Sleep protects memories better than the same time awake.",
+     "That is not the point of the comparison.",
+     "Right: new learning, similar memories and missing cues do the damage."
+    ]
+   }
+  },
+  {
+   "id": "ips-forgetting-11",
+   "unit": "memory",
+   "topic": "forgetting",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which plan makes the best use of the forgetting curve?",
+   "options": [
+    "No review, since what survives the first day will stay for good",
+    "Ten readings on the day of learning",
+    "A short review the next day, and another a week later",
+    "A long review a month later"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Topic 7.9 turns this into a plan.",
+    "options": [
+     "Losses go on after the first day, just more slowly.",
+     "It feels thorough, but it does little for the weeks that follow.",
+     "Right: the curve is steep at first, so an early review saves most, and each one makes the next stretch flatter.",
+     "By then most of it has gone, and you nearly start from zero."
+    ]
+   }
+  },
+  {
+   "id": "ips-forgetting-12",
+   "unit": "memory",
+   "topic": "forgetting",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "On five days Greta learns a new list of 10 words and is tested on it an hour later: 8, 6, 5, 4, 3 correct. All the words are names of animals. On the sixth day the list is names of tools, and she gets 8. What explains the jump?",
+   "options": [
+    "Proactive interference had built up and was released",
+    "Retroactive interference from the tools",
+    "She had grown tired by the fifth day of the study",
+    "Her memory for tools is far better than her memory for animals"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Changing the subject gives memory a fresh start. It works for a long study day as well.",
+    "options": [
+     "Right: the old animals got in the way more each day. Tools are different enough to escape.",
+     "These were learned last. They cannot have disturbed the lists before them on those days.",
+     "Then the sixth day should be no better.",
+     "She also had 8 on the first day, with animals."
+    ]
+   }
+  },
+  {
+   "id": "ips-forgetting-13",
+   "unit": "memory",
+   "topic": "forgetting",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is meant by decay of a memory?",
+   "options": [
+    "A detail is never taken in",
+    "A stored trace fades when it is not used",
+    "A memory is blocked by one that is similar",
+    "A memory cannot be found for lack of a hint"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is the first idea that comes to people’s minds and the hardest one to prove.",
+    "options": [
+     "This is encoding failure.",
+     "Right: time without use is the supposed cause.",
+     "This is interference.",
+     "This is retrieval failure."
+    ]
+   }
+  },
+  {
+   "id": "ips-forgetting-14",
+   "unit": "memory",
+   "topic": "forgetting",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In what ways can forgetting be useful? Select all that apply.",
+   "options": [
+    "You grasp what many cases have in common",
+    "You find today’s parking space and not that of last week",
+    "Forgotten facts come back by themselves when you need them",
+    "It makes room, since long-term memory would otherwise be full"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "A few people remember nearly each day of their lives. Some of them describe it as a burden.",
+    "options": [
+     "Right: letting go of details helps the general idea to stand out.",
+     "Right: old versions that are no longer needed get out of the way.",
+     "Some do, with a good cue. You cannot count on it.",
+     "No limit of long-term memory is known."
+    ]
+   }
+  },
+  {
+   "id": "ips-forgetting-15",
+   "unit": "memory",
+   "topic": "forgetting",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the two sentences.",
+   "why": {
+    "correct": "Ask which memory is the victim. If the victim is the old one, it is retroactive."
+   },
+   "specific": {
+    "frame": "You learned Portuguese, and now the Spanish words from school will not come. This is ___ interference. Your Spanish keeps slipping into your new Portuguese. This is ___ interference.",
+    "slots": {
+     "a": {
+      "label": "Spanish will not come",
+      "options": [
+       "retroactive",
+       "proactive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The newer language is disturbing the older one, so the effect reaches backward."
+      }
+     },
+     "b": {
+      "label": "Spanish slips into Portuguese",
+      "options": [
+       "proactive",
+       "retroactive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The older language is disturbing the newer one, so the effect reaches forward."
+      }
+     }
+    },
+    "model": "The first is retroactive interference. The second is proactive interference."
+   }
+  },
+  {
+   "id": "ips-forgetting-16",
+   "unit": "memory",
+   "topic": "forgetting",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a class, 40 students can name 32 parts of a car right after a lesson. A week later it is 20 on average. What percent of what they knew has been forgotten?",
+   "why": {
+    "correct": "$(32 - 20)/32 = 0.375$, or 37.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        32,
+        20
+       ]
+      },
+      32
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the number of parts. Divide it by the 32 that they knew at first."
+     },
+     {
+      "value": 62.5,
+      "why": "That is the share that they kept."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        12,
+        40
+       ]
+      },
+      "why": "You divided by the number of students. The base is the 32 parts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-forgetting-17",
+   "unit": "memory",
+   "topic": "forgetting",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone tells you, \"People push painful memories out of awareness, and they return years later, exact in each detail.\" What does research say?",
+   "options": [
+    "Painful events are usually remembered well, often too well",
+    "This has been shown in many experiments with volunteers",
+    "Painful events are usually forgotten within days",
+    "People have no influence on what they think about"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The next topic shows how a detailed and convincing memory can be wrong.",
+    "options": [
+     "Right: some people avoid thinking of them, and forgetting can happen. But exact copies that return after years are doubtful.",
+     "No experiment has shown it for real, painful events.",
+     "The usual complaint is the opposite: people cannot stop remembering.",
+     "With practice, people can make some memories harder to reach."
+    ]
+   }
+  }
+ ]
+}
