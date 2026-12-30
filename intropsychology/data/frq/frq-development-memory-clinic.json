@@ -1,0 +1,185 @@
+{
+ "id": "frq-development-memory-clinic",
+ "type": "problem",
+ "points": 10,
+ "title": "Three visitors to a memory clinic",
+ "units": [
+  "development"
+ ],
+ "topics": [
+  "late-adulthood",
+  "developmental-questions"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Three people, three courses",
+  "text": "A clinic serves a district with 4,000 residents aged 75 to 84. National figures for 2025 put the share of this age group with Alzheimer’s dementia at 13.2%. Three people arrive in one week. <b>Mr. Adeyemi, 78:</b> over two years he has got lost driving to his daughter’s house and has stopped cooking; his attention in the room is steady. <b>Mrs. Varga, 81:</b> two days ago she became confused and drowsy, and she drifts in and out through the interview; she has a urinary infection. <b>Mr. Doyle, 70:</b> he forgets names and remembers them later, and he runs his own accounts; he is worried because his mother had dementia.",
+  "table": {
+   "caption": "National rates, 2025 (Alzheimer’s Association)",
+   "cols": [
+    "Age group",
+    "Share with Alzheimer’s dementia"
+   ],
+   "rows": [
+    [
+     "65 to 74",
+     "5.0%"
+    ],
+    [
+     "75 to 84",
+     "13.2%"
+    ],
+    [
+     "85 and over",
+     "33.4%"
+    ]
+   ]
+  },
+  "source": "Alzheimer’s Association, 2025 Alzheimer’s Disease Facts and Figures"
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Using the national rate, estimate how many residents aged 75 to 84 in this district have Alzheimer’s dementia. Show your steps.",
+   "rubric": [
+    {
+     "point": "0.132 x 4,000.",
+     "accept": [
+      "multiply the rate by 4,000"
+     ]
+    },
+    {
+     "point": "About 528 people.",
+     "accept": [
+      "528"
+     ]
+    }
+   ],
+   "sample": "$0.132 \\times 4{,}000 = 528$ people.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "round",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         4000,
+         0.132
+        ]
+       },
+       0
+      ]
+     },
+     "prob": false,
+     "unit": "people",
+     "askUnit": false,
+     "tol": 3,
+     "mistakes": [
+      {
+       "value": 132,
+       "why": "That is the rate written as a number. Multiply the share by the 4,000 residents."
+      },
+      {
+       "value": 1336,
+       "why": "That is the rate for 85 and over applied to this group. Use 13.2%."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "For each of the three visitors, name the most likely explanation of what is described: usual aging, dementia or delirium. Give the feature that decides each one.",
+   "rubric": [
+    {
+     "point": "Mr. Adeyemi: dementia, from the gradual course over two years and the loss of daily functioning, with attention intact.",
+     "accept": [
+      "dementia",
+      "gradual, daily life affected"
+     ]
+    },
+    {
+     "point": "Mrs. Varga: delirium, from the onset in days, the fluctuating attention and the infection.",
+     "accept": [
+      "delirium",
+      "sudden, fluctuating, infection"
+     ]
+    },
+    {
+     "point": "Mr. Doyle: usual aging, since recall of a name that returns later does not interfere with daily life.",
+     "accept": [
+      "usual aging",
+      "normal change"
+     ]
+    }
+   ],
+   "sample": "Mr. Adeyemi fits dementia: a decline over two years that affects what he can do, with attention intact. Mrs. Varga fits delirium: it began in days, her attention fluctuates, and an infection can cause it. Mr. Doyle fits usual aging: names that return later, with his accounts still in his own hands."
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "Mrs. Varga’s son says that nothing can be done. Explain why that is wrong in her case.",
+   "rubric": [
+    {
+     "point": "Delirium is often reversible when its cause, here most likely the infection, is treated.",
+     "accept": [
+      "treatable",
+      "reversible",
+      "treat the infection"
+     ]
+    }
+   ],
+   "sample": "Delirium usually has a physical cause, here most likely the infection. Treating it often clears the confusion within days. Mistaking delirium for dementia costs a treatment that would have worked."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Mr. Doyle asks whether his own education protects him. Explain what cognitive reserve does and does not do.",
+   "rubric": [
+    {
+     "point": "Reserve lets a person cope longer with the same amount of damage, so symptoms appear later.",
+     "accept": [
+      "symptoms show later"
+     ]
+    },
+    {
+     "point": "It does not stop the disease process itself.",
+     "accept": [
+      "no protection against the disease"
+     ]
+    }
+   ],
+   "sample": "Cognitive reserve, built by education, demanding work and an active life, lets a person manage with more damage before symptoms show. It postpones the point at which the changes become visible. It does not prevent the underlying disease."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Mr. Adeyemi’s wife dies a year later. His son expects him to pass through five stages of grief in order and worries when he does not. What does the research show?",
+   "rubric": [
+    {
+     "point": "Studies find no fixed sequence of stages.",
+     "accept": [
+      "no fixed order",
+      "stages were not supported"
+     ]
+    },
+    {
+     "point": "Across 54 studies about 66% of people showed low distress throughout, about 21% high distress that eased, and about 11% lasting high distress.",
+     "accept": [
+      "three courses, most with low distress"
+     ]
+    }
+   ],
+   "sample": "There is no evidence for a fixed order of stages. A review of 54 studies found three courses: about 66% with low distress throughout, about 21% whose high distress eased over months, and about 11% whose distress lasted. Kübler-Ross described what dying patients told her, not a schedule for people who are grieving."
+  }
+ ]
+}
