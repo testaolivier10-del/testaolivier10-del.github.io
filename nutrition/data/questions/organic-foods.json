@@ -1,0 +1,692 @@
+{
+ "stimuli": {
+  "organic-foods-s1": {
+   "kind": "quantitative",
+   "title": "Can this granola carry the seal?",
+   "text": "A bakery mixes 1,000 g of granola. Salt does not count. To be called \"organic\", at least 95% of the counted weight must be organic. To be called \"made with organic ingredients\", at least 70%.",
+   "invented": true,
+   "table": {
+    "caption": "The recipe (invented data for practice)",
+    "cols": [
+     "Ingredient",
+     "Weight (g)",
+     "Organic?"
+    ],
+    "rows": [
+     [
+      "Oats",
+      "620",
+      "yes"
+     ],
+     [
+      "Honey",
+      "180",
+      "yes"
+     ],
+     [
+      "Almonds",
+      "140",
+      "no"
+     ],
+     [
+      "Raisins",
+      "50",
+      "yes"
+     ],
+     [
+      "Salt",
+      "10",
+      "not counted"
+     ]
+    ]
+   }
+  },
+  "organic-foods-s2": {
+   "kind": "quantitative",
+   "title": "Two wheat farms",
+   "text": "Two neighbors grow wheat on the same soil. One farm is certified organic, the other is conventional.",
+   "invented": true,
+   "table": {
+    "caption": "One season (invented data for practice; hectare = 2.5 acres, tonne = 1,000 kg) (invented data for practice)",
+    "cols": [
+     "For each hectare",
+     "Organic",
+     "Conventional"
+    ],
+    "rows": [
+     [
+      "Harvest (tonnes)",
+      "4.2",
+      "6.0"
+     ],
+     [
+      "Greenhouse gases (kg of carbon dioxide)",
+      "1,300",
+      "2,000"
+     ],
+     [
+      "Species of wild plants",
+      "19",
+      "8"
+     ],
+     [
+      "Synthetic pesticide sprays in a season",
+      "0",
+      "4"
+     ]
+    ]
+   }
+  },
+  "organic-foods-s3": {
+   "kind": "quantitative",
+   "title": "A week of switching",
+   "text": "In an invented trial 30 adults eat conventional food for one week and organic food for the next. Their urine is tested for traces of one group of insecticides.",
+   "invented": true,
+   "table": {
+    "caption": "Traces in urine (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Week",
+     "Average trace (mcg per liter)"
+    ],
+    "rows": [
+     [
+      "Conventional",
+      "3.2"
+     ],
+     [
+      "Organic",
+      "0.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-organic-foods-1",
+   "unit": "food-safety",
+   "topic": "organic-foods",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the counted weight is organic?",
+   "stimulus": "organic-foods-s1",
+   "why": {
+    "correct": "Organic: $620 + 180 + 50 = 850$ g. Counted: $1{,}000 - 10 = 990$ g. $\\frac{850}{990} \\times 100 = 86\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          620,
+          180
+         ]
+        },
+        50
+       ]
+      },
+      990
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.9,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        800,
+        990
+       ]
+      },
+      "why": "The raisins are organic too: add 50 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-organic-foods-2",
+   "unit": "food-safety",
+   "topic": "organic-foods",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What may the front of the bag say?",
+   "stimulus": "organic-foods-s1",
+   "options": [
+    "\"Organic\", with the USDA seal",
+    "\"Made with organic oats, honey and raisins\"",
+    "\"100% organic\"",
+    "Not a word about organic, not even in the ingredient list"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With this wording the bag may not show the seal.",
+    "options": [
+     "That needs 95%.",
+     "Right: 86% is above 70% and below 95%.",
+     "The almonds are not organic.",
+     "From 70% on, the front may name them."
+    ]
+   }
+  },
+  {
+   "id": "ntr-organic-foods-3",
+   "unit": "food-safety",
+   "topic": "organic-foods",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The bakery wants the seal. What is the simplest change?",
+   "stimulus": "organic-foods-s1",
+   "options": [
+    "Leave out the salt",
+    "Add more honey until the almonds hardly matter",
+    "Buy organic almonds",
+    "Call the granola \"natural\""
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An inspector has to certify the bakery as well, not just the farms.",
+    "options": [
+     "It does not count anyway.",
+     "It would take about 1,800 g more.",
+     "Right: then the whole counted weight is organic.",
+     "That word brings no seal."
+    ]
+   }
+  },
+  {
+   "id": "ntr-organic-foods-4",
+   "unit": "food-safety",
+   "topic": "organic-foods",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent is the harvest of the organic farm lower?",
+   "stimulus": "organic-foods-s2",
+   "why": {
+    "correct": "$\\frac{6.0 - 4.2}{6.0} \\times 100 = 30\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        6.0,
+        4.2
+       ]
+      },
+      6.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          6.0,
+          4.2
+         ]
+        },
+        4.2
+       ]
+      },
+      "why": "Compare with the conventional farm: divide by 6.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-organic-foods-5",
+   "unit": "food-safety",
+   "topic": "organic-foods",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many kilograms of greenhouse gases come with each tonne of organic wheat?",
+   "stimulus": "organic-foods-s2",
+   "why": {
+    "correct": "$\\frac{1300}{4.2} = 310$ kg for a tonne."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1300,
+      4.2
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2000,
+        6.0
+       ]
+      },
+      "why": "That is the conventional farm: 333 kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-organic-foods-6",
+   "unit": "food-safety",
+   "topic": "organic-foods",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The organic farm has 35% lower emissions for each hectare. For each tonne it is only about 7% lower (310 against 333 kg). What follows?",
+   "stimulus": "organic-foods-s2",
+   "options": [
+    "The answer depends on whether you count by land or by food",
+    "One of the two numbers is a mistake, since a farm has just one footprint",
+    "Organic farming has no benefit for nature",
+    "Conventional farming is better in each row"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If less grows on a field, more land is needed somewhere for the same bread.",
+    "options": [
+     "Right: a lower harvest spreads the emissions over less wheat.",
+     "Both are right, for different questions.",
+     "There are more than twice as many wild plants.",
+     "It leads in the harvest and trails in the other three."
+    ]
+   }
+  },
+  {
+   "id": "ntr-organic-foods-7",
+   "unit": "food-safety",
+   "topic": "organic-foods",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can this table not tell you?",
+   "stimulus": "organic-foods-s2",
+   "options": [
+    "Which farm sprayed more",
+    "Which farm harvested more",
+    "Which field had more wild plants",
+    "Whether bread from one farm is healthier"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Taste, price, soil and water would need their own measurements too.",
+    "options": [
+     "It is in the last row.",
+     "It is in the first row.",
+     "It is in the third row.",
+     "Right: nothing about the grain or about people was measured."
+    ]
+   }
+  },
+  {
+   "id": "ntr-organic-foods-8",
+   "unit": "food-safety",
+   "topic": "organic-foods",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the traces fall?",
+   "stimulus": "organic-foods-s3",
+   "why": {
+    "correct": "$\\frac{3.2 - 0.4}{3.2} \\times 100 = 87.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        3.2,
+        0.4
+       ]
+      },
+      3.2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.4,
+        3.2
+       ]
+      },
+      "why": "That is the share that remained."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-organic-foods-9",
+   "unit": "food-safety",
+   "topic": "organic-foods",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A seller writes: \"Proven: organic food makes you 87% healthier.\" What did the trial show?",
+   "stimulus": "organic-foods-s3",
+   "options": [
+    "Exactly that",
+    "That conventional food is poisonous at the amounts people eat",
+    "Less exposure, and nothing about health",
+    "That organic food has more vitamins"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Real trials show the same fall. Whether the difference matters at such small amounts is still open.",
+    "options": [
+     "It measured traces, not health.",
+     "The amounts may be far below the reference dose.",
+     "Right: no illness or symptom was measured.",
+     "The food itself was not analyzed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-organic-foods-10",
+   "unit": "food-safety",
+   "topic": "organic-foods",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Large cohort studies gave mixed answers on organic food and cancer. What makes them hard to read?",
+   "stimulus": "organic-foods-s3",
+   "options": [
+    "Cancer is too rare to be studied",
+    "People who buy organic food differ in income, smoking and diet",
+    "Organic food did not exist when they were done",
+    "Such studies are done in animals, so they say little about people"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A French study found fewer cancers among those who ate the most organic food. A larger British one found no difference overall.",
+    "options": [
+     "It is common, and these studies have thousands of cases.",
+     "Right: these are confounders.",
+     "They asked about it.",
+     "They follow people for years."
+    ]
+   }
+  },
+  {
+   "id": "ntr-organic-foods-11",
+   "unit": "food-safety",
+   "topic": "organic-foods",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the USDA Organic seal tell you about?",
+   "options": [
+    "How the food was produced and handled",
+    "How many vitamins the food has",
+    "That the food is free of germs",
+    "That the food was grown within 100 miles by a small family farm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is a promise about farming, checked once a year by an inspector.",
+    "options": [
+     "Right: it is about the process.",
+     "Nutrients are not part of the rules.",
+     "It has to be washed and cooked like any other.",
+     "Size and distance are not part of the rules."
+    ]
+   }
+  },
+  {
+   "id": "ntr-organic-foods-12",
+   "unit": "food-safety",
+   "topic": "organic-foods",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are forbidden in US organic farming? Select all that apply.",
+   "options": [
+    "Pesticides of any kind",
+    "Genetically engineered seed",
+    "Antibiotics for the animals whose meat is sold as organic",
+    "Machines with engines"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Synthetic fertilizer, irradiation and growth hormones are forbidden as well.",
+    "options": [
+     "Some are allowed, mostly natural ones such as copper and soap.",
+     "Right: seed made with these methods is excluded.",
+     "Right: a sick animal must be treated, and is then sold as conventional.",
+     "Tractors are allowed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-organic-foods-13",
+   "unit": "food-safety",
+   "topic": "organic-foods",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Organic means grown without pesticides.\" How would you correct this?",
+   "options": [
+    "It is correct as it stands",
+    "Organic farms use more synthetic pesticides than others, but later in the season",
+    "Organic crops have no pests, so sprays are not needed",
+    "Most synthetic ones are forbidden, some natural ones are allowed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Natural\" pesticides are tested by the EPA too, since a natural origin does not make a substance safe.",
+    "options": [
+     "Organic farms may use a list of approved substances.",
+     "They use hardly any.",
+     "They have the same pests.",
+     "Right: residues are lower on average, not absent."
+    ]
+   }
+  },
+  {
+   "id": "ntr-organic-foods-14",
+   "unit": "food-safety",
+   "topic": "organic-foods",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Read three labels.",
+   "why": {
+    "correct": "For meat the USDA defines \"natural\" as little processed and without artificial ingredients. It is silent about feed."
+   },
+   "specific": {
+    "frame": "A soup with the green and white USDA seal has at least ___ organic ingredients. A bar \"made with organic dates\" has at least ___. A juice that says \"all natural\" ___.",
+    "slots": {
+     "a": {
+      "label": "Share",
+      "options": [
+       "95%",
+       "50%",
+       "70%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is not one of the legal lines.",
+       "2": "That is the line for \"made with\"."
+      }
+     },
+     "b": {
+      "label": "Share",
+      "options": [
+       "70%",
+       "95%",
+       "10%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the line for the seal.",
+       "2": "A product with so little may name it in the ingredient list."
+      }
+     },
+     "c": {
+      "label": "Meaning",
+      "options": [
+       "tells nothing about farming",
+       "is organic by law",
+       "was made without heat"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The word is not tied to the organic rules.",
+       "2": "The word does not promise that."
+      }
+     }
+    },
+    "model": "The seal needs 95%, \"made with organic\" needs 70%, and \"natural\" tells nothing about farming."
+   }
+  },
+  {
+   "id": "ntr-organic-foods-15",
+   "unit": "food-safety",
+   "topic": "organic-foods",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A farmer stops all forbidden substances in spring 2027. Which harvest can first be sold as organic, and what does this mean for the farm?",
+   "options": [
+    "The harvest of 2027, so the higher price comes at once",
+    "The harvest of 2028, after one winter",
+    "No harvest, since land that was once sprayed is lost for good",
+    "That of 2030, after three years of lower harvests at the usual price"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Some countries and companies pay farmers during the change for this reason.",
+    "options": [
+     "The land has to wait.",
+     "One year is not enough.",
+     "It can change over.",
+     "Right: this step keeps many farms from changing."
+    ]
+   }
+  },
+  {
+   "id": "ntr-organic-foods-16",
+   "unit": "food-safety",
+   "topic": "organic-foods",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Apples cost 1.90 dollars a pound, organic ones 2.66 dollars. A family buys 3 pounds a week. How much more do organic apples cost in a year of 52 weeks? Write the calculation.",
+   "why": {
+    "correct": "$2.66 - 1.90 = 0.76$ dollars a pound. $0.76 \\times 3 \\times 52 = 118.56$ dollars."
+   },
+   "setup": {
+    "answer": "(2.66 - 1.90) * 3 * 52",
+    "mistakes": [
+     {
+      "expr": "2.66 * 3 * 52",
+      "why": "That is the full price. Take the difference."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           2.66,
+           1.9
+          ]
+         },
+         3
+        ]
+       },
+       52
+      ]
+     },
+     "prob": false,
+     "unit": "dollars",
+     "askUnit": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "ntr-organic-foods-17",
+   "unit": "food-safety",
+   "topic": "organic-foods",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A father on a tight budget asks whether he should buy fewer vegetables, so that he can afford organic ones. What does the evidence support?",
+   "options": [
+    "Yes, since conventional vegetables do more harm than good",
+    "Eating plenty of vegetables matters more than how they were grown",
+    "Yes, since organic vegetables have twice the vitamins",
+    "He should replace a part of the vegetables with vitamin pills"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Other reasons to choose organic, such as farm workers, wildlife or taste, are personal values. Science can inform them, not decide them.",
+    "options": [
+     "Studies link them with better health.",
+     "Right: the benefit is well supported.",
+     "Differences are small and vary.",
+     "Pills do not bring the same benefit."
+    ]
+   }
+  }
+ ]
+}
