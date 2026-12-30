@@ -1,0 +1,603 @@
+{
+ "stimuli": {
+  "symbolic-interactionism-s1": {
+   "kind": "quantitative",
+   "title": "\"See me after class\"",
+   "text": "A teacher writes the same words on the papers of two groups of students. A researcher asks each student what the note means.",
+   "invented": true,
+   "table": {
+    "caption": "How the note was read (invented data for practice)",
+    "cols": [
+     "Students",
+     "Number",
+     "\"I am in trouble\"",
+     "\"I will get help or praise\""
+    ],
+    "rows": [
+     [
+      "First term at the college",
+      "80",
+      "60",
+      "20"
+     ],
+     [
+      "Fourth year at the college",
+      "90",
+      "18",
+      "72"
+     ]
+    ]
+   }
+  },
+  "symbolic-interactionism-s2": {
+   "kind": "quantitative",
+   "title": "A rumor about bread",
+   "text": "One morning a message goes around a small town: the bakery will run out of bread today. The bakery had baked its usual amount, which is enough for an ordinary day.",
+   "invented": true,
+   "table": {
+    "caption": "One morning at the bakery (invented data for practice)",
+    "cols": [
+     "Hour",
+     "Customers",
+     "Loaves sold",
+     "Loaves left"
+    ],
+    "rows": [
+     [
+      "Opening",
+      "0",
+      "0",
+      "240"
+     ],
+     [
+      "7 to 8",
+      "40",
+      "60",
+      "180"
+     ],
+     [
+      "8 to 9",
+      "65",
+      "130",
+      "50"
+     ],
+     [
+      "9 to 10",
+      "25",
+      "50",
+      "0"
+     ]
+    ]
+   }
+  },
+  "symbolic-interactionism-s3": {
+   "kind": "text",
+   "title": "The red glove",
+   "text": "Read the field notes. Then answer the questions.",
+   "source": "Invented field notes for practice",
+   "passage": "<b>April.</b> A red glove hangs on the garden gate. I throw it into the lost and found. Three gardeners look at me. Nobody says a word.<br><b>May.</b> Ruth explains: a red glove on the gate means that the water is off, so do not plant today. She laughs. \"You were not to know.\"<br><b>June.</b> I see the glove and turn around at the gate, without thinking.<br><b>August.</b> Teenagers have started to hang the glove when they want the garden to themselves. The older gardeners argued about it. Now a red glove means \"water off\", and a red glove with a knot means \"leave us alone\"."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-symbolic-interactionism-1",
+   "unit": "theories",
+   "topic": "symbolic-interactionism",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do people act on, according to symbolic interactionism?",
+   "options": [
+    "The needs of the system as a whole",
+    "Their position as an owner or a worker",
+    "Instincts that they share with other animals",
+    "The meanings that things have for them"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Herbert Blumer gave the view its name in 1937, building on the teaching of George Herbert Mead in Chicago.",
+    "options": [
+     "That is the functionalist view.",
+     "That is where Marx starts.",
+     "Mead stressed what sets us apart: we use symbols.",
+     "Right: the same object calls for different actions when it means something else."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbolic-interactionism-2",
+   "unit": "theories",
+   "topic": "symbolic-interactionism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the first-term students read the note as trouble?",
+   "stimulus": "symbolic-interactionism-s1",
+   "why": {
+    "correct": "$\\frac{60}{80} = 75\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      60,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the number of students. Divide by 80."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbolic-interactionism-3",
+   "unit": "theories",
+   "topic": "symbolic-interactionism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points does that share differ between the two groups?",
+   "stimulus": "symbolic-interactionism-s1",
+   "why": {
+    "correct": "75% against $\\frac{18}{90} = 20\\%$: a difference of 55 points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        60,
+        80
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        18,
+        90
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        60,
+        18
+       ]
+      },
+      "why": "You subtracted the counts. The groups differ in size, so use percents."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbolic-interactionism-4",
+   "unit": "theories",
+   "topic": "symbolic-interactionism",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The words were the same. How does an interactionist explain the difference?",
+   "stimulus": "symbolic-interactionism-s1",
+   "options": [
+    "Older students have learned what the note stands for here",
+    "Older students work harder, so the note is a kinder one for them than for the others",
+    "The note has one true meaning, and the newcomers missed it",
+    "First-term students are more anxious by nature"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Meanings come out of dealings with others. They are not printed on the thing.",
+    "options": [
+     "Right: over the years they met teachers who used it to help, and the meaning changed.",
+     "The note was the same, and their work is not in the table.",
+     "A meaning is what a group makes of it. Newcomers bring one from their old school.",
+     "They are the same kind of people a few years earlier. What differs is experience."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbolic-interactionism-5",
+   "unit": "theories",
+   "topic": "symbolic-interactionism",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The teacher wants fewer students to panic. Which step fits this perspective best?",
+   "stimulus": "symbolic-interactionism-s1",
+   "options": [
+    "Write the note in a more pleasant color of ink",
+    "Give the note to fourth-year students and to no one else",
+    "Raise the grades of those who are worried",
+    "Say aloud in week one what the note means here"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If a problem comes from different meanings, work on the meaning.",
+    "options": [
+     "Color may help a little, but the meaning would still be a guess.",
+     "That leaves the newcomers without help.",
+     "That changes grades, not what the note stands for.",
+     "Right: it gives everyone the same meaning before the note arrives."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbolic-interactionism-6",
+   "unit": "theories",
+   "topic": "symbolic-interactionism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "On an ordinary day each customer buys 1.2 loaves. How many did each buy between 8 and 9 on this day?",
+   "stimulus": "symbolic-interactionism-s2",
+   "why": {
+    "correct": "$\\frac{130}{65} = 2$ loaves each."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      130,
+      65
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        65,
+        130
+       ]
+      },
+      "why": "That is upside down: loaves divided by customers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbolic-interactionism-7",
+   "unit": "theories",
+   "topic": "symbolic-interactionism",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The rumor was false at 7 a.m. and true by 10. What happened?",
+   "stimulus": "symbolic-interactionism-s2",
+   "options": [
+    "The bakery had baked too little bread for an ordinary morning in town",
+    "People acted on the belief, and their acts made it come true",
+    "The person who wrote the message knew the future",
+    "Customers were hungrier than on other days"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What people take to be real has real effects. W. I. and Dorothy Thomas made this point in 1928.",
+    "options": [
+     "It had baked the usual amount.",
+     "Right: they came early and bought more than usual, so the bread ran out.",
+     "The message caused the shortage. It did not foresee it.",
+     "Nothing suggests that. They were afraid of going without."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbolic-interactionism-8",
+   "unit": "theories",
+   "topic": "symbolic-interactionism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How would a conflict theorist look at the same morning?",
+   "stimulus": "symbolic-interactionism-s2",
+   "options": [
+    "Who could get there at 7, and who came too late",
+    "What the bakery does to keep the town united",
+    "What a loaf stands for on the family table",
+    "Which customer was the fittest"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The interactionist explains how the shortage arose. The conflict view asks who paid for it.",
+    "options": [
+     "Right: it asks who loses when something gets scarce, such as people on an early shift.",
+     "That is what a functionalist would ask.",
+     "That stays with meaning.",
+     "That is social Darwinism."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbolic-interactionism-9",
+   "unit": "theories",
+   "topic": "symbolic-interactionism",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which note shows that the writer has taken on the shared meaning?",
+   "stimulus": "symbolic-interactionism-s3",
+   "options": [
+    "April",
+    "May",
+    "August",
+    "June"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Learning a group's meanings is part of becoming a member.",
+    "options": [
+     "There the glove is just a lost glove to the writer.",
+     "There the meaning is explained. It is not yet a habit.",
+     "There the meaning itself is changing.",
+     "Right: the writer acts on it without having to think."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbolic-interactionism-10",
+   "unit": "theories",
+   "topic": "symbolic-interactionism",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the August note add?",
+   "stimulus": "symbolic-interactionism-s3",
+   "options": [
+    "Meanings stay fixed once a group has agreed on them",
+    "Older members decide what a sign means and the younger ones follow them",
+    "Meanings can be argued over and changed by those who use them",
+    "A sign with two meanings stops working"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Blumer stressed that people do not just receive meanings. They work on them.",
+    "options": [
+     "The note shows the opposite.",
+     "The teenagers' use was kept, with a knot.",
+     "Right: the teenagers gave the sign a new use, and the group settled on two signs.",
+     "It works again, since the knot tells the two apart."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbolic-interactionism-11",
+   "unit": "theories",
+   "topic": "symbolic-interactionism",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the writer learn that a count of gloves on gates would miss?",
+   "stimulus": "symbolic-interactionism-s3",
+   "options": [
+    "How many days a year the water is turned off",
+    "What the glove stands for to the gardeners",
+    "How many people garden there each summer",
+    "Which of the gardeners is the tallest"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why interactionists like long visits and open talks. It is close to Weber's verstehen.",
+    "options": [
+     "A count could show that quite well.",
+     "Right: a count shows how often it hangs there, not why people turn around.",
+     "That can be counted too.",
+     "That has no bearing on the matter."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbolic-interactionism-12",
+   "unit": "theories",
+   "topic": "symbolic-interactionism",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the three steps of the perspective.",
+   "why": {
+    "correct": "These are Blumer's three premises in our words."
+   },
+   "specific": {
+    "frame": "People act toward things according to ___. Such meanings come from ___. People then ___ as they use them.",
+    "slots": {
+     "a": {
+      "label": "What guides action",
+      "options": [
+       "what the things mean to them",
+       "what the system needs"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is functionalism."
+      }
+     },
+     "b": {
+      "label": "Where meaning comes from",
+      "options": [
+       "dealing with others",
+       "the thing itself"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A red glove has no message in its wool."
+      }
+     },
+     "c": {
+      "label": "What people do with it",
+      "options": [
+       "interpret and change them",
+       "obey them without a thought"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Habit is common, but people can stop, doubt and argue."
+      }
+     }
+    },
+    "model": "People act toward things according to what the things mean to them. Such meanings come from dealing with others. People then interpret and change them as they use them."
+   }
+  },
+  {
+   "id": "sgy-symbolic-interactionism-13",
+   "unit": "theories",
+   "topic": "symbolic-interactionism",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are common criticisms of symbolic interactionism? Select all that apply.",
+   "options": [
+    "It says little about large structures such as laws and wealth",
+    "It has no interest in how people talk to each other",
+    "Its close studies of small settings are hard to generalize",
+    "It treats people as puppets of the system"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The gap between a small scene and a whole society is the hardest one for this view.",
+    "options": [
+     "Right: a person's view of the situation does not pay the rent.",
+     "Not right: that is its main interest.",
+     "Right: one garden is not all gardens.",
+     "Not right: that charge is made against functionalism."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbolic-interactionism-14",
+   "unit": "theories",
+   "topic": "symbolic-interactionism",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which study fits this perspective? Select all that apply.",
+   "options": [
+    "Watching how a waiter and a guest come to agree on a joke",
+    "Comparing birth rates in ten countries since 1950",
+    "Tracing who owns the largest farms in a region",
+    "Measuring how a law changed the price of bread"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Look for people face to face, making sense of each other.",
+    "options": [
+     "Right: it follows meaning as two people build it.",
+     "Not right: that is macro, and it counts events.",
+     "Not right: that follows wealth and power.",
+     "Not right: that is a question for economics."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbolic-interactionism-15",
+   "unit": "theories",
+   "topic": "symbolic-interactionism",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two men shove each other in a schoolyard. One onlooker says \"fight\", another says \"brothers playing\". Why does it matter which definition of the situation wins?",
+   "options": [
+    "It decides who shoved the other one first",
+    "It decides what people do next",
+    "It decides how hard the shoves were",
+    "It decides which onlooker has the better eyesight"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Whoever gets to say what is going on has a kind of power. That is where this view meets conflict theory.",
+    "options": [
+     "That has already happened, whatever people call it.",
+     "Right: \"fight\" brings a teacher running, \"playing\" brings a smile.",
+     "The push is the same. How it is taken is not.",
+     "Both see the same thing. They read it differently."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbolic-interactionism-16",
+   "unit": "theories",
+   "topic": "symbolic-interactionism",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At a new job, Yusuf brings his own mug. On day three he learns that the hooks by the sink are \"earned\" after a year. What does he learn about the hooks?",
+   "options": [
+    "They stand for being a full member of the team",
+    "They are too weak to hold the mug of a new worker",
+    "They belong to the firm and may not be used",
+    "They keep the production of the firm in balance"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Small objects carry meanings that no handbook lists.",
+    "options": [
+     "Right: the hook is a hook. The group has made it a sign of belonging.",
+     "Nothing is said about their strength.",
+     "They are used by those who have been there a year.",
+     "That would be a claim about function, and a stretched one."
+    ]
+   }
+  },
+  {
+   "id": "sgy-symbolic-interactionism-17",
+   "unit": "theories",
+   "topic": "symbolic-interactionism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Doctors in one clinic call a patient \"difficult\". An interactionist follows the word for a month. What is the most likely focus of the study?",
+   "options": [
+    "Whether the patient has a gene for being difficult",
+    "How the clinic is paid by insurance firms",
+    "What share of patients in the country are called difficult by their doctors",
+    "How staff act once the word is attached to someone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A word in a chart can change how people treat each other. The chapter on breaking rules builds on this.",
+    "options": [
+     "That looks inside the body. The study is about dealings between people.",
+     "That matters, but it is a macro and meso question.",
+     "A national count is not the usual tool of this view.",
+     "Right: the word defines the situation: visits get shorter, and the patient complains more."
+    ]
+   }
+  }
+ ]
+}
