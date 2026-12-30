@@ -1,0 +1,50 @@
+<p>Why is a dam thicker at the bottom than at the top? Because the water pushes harder down there. This page finds the total push on a wall, a gate or a window. The new idea is small: the pressure changes with the depth, so once more we cut and add.</p>
+
+<h2>Pressure grows with depth</h2>
+<p>Pressure is force per area. A square meter at the depth $z$ carries a column of water that is $z$ meters tall. This column weighs $wz$, where $w$ is the weight density. So the <b>hydrostatic pressure</b> is</p>
+<p>$$P(z) = wz$$</p>
+<p>For fresh water $w \approx 9800$ N/m³ or 62.4 lb/ft³. Sea water is about 2.5% heavier. The unit N/m² is called a pascal (Pa). Many books write $P = \rho g z$, with the mass density $\rho$ and $g = 9.8$ m/s². That is the same, since $w = \rho g$.</p>
+<p>Two facts from physics matter here. First, a liquid at rest presses equally hard in all directions, so $wz$ is also the pressure on an upright wall. Second, the pressure depends on the depth alone. It makes no difference if the lake behind the wall is 10 m or 10 km long. (The air presses too, but it does so on both sides of the wall, and that cancels.)</p>
+<figure id="fig-p" data-fig="hydrostatic-force-pressure"><figcaption>Seen from the side: the push on the wall is 0 at the water level and grows in step with the depth.</figcaption></figure>
+
+<h2>From pressure to force</h2>
+<p>If the whole surface lies at one depth, like the floor of a pool, the force is pressure times area. An upright plate reaches through many depths. So cut it into thin level strips. Each one is a <b>strip at one depth</b>, and along it the pressure is constant. A strip with the width $L(z)$ and the height $\Delta z$ has the area $L(z)\,\Delta z$ and feels the force $wz \cdot L(z)\,\Delta z$. Add the strips to get the <b>hydrostatic force</b>:</p>
+<p>$$F = \int_a^b w\,z\,L(z)\,dz$$</p>
+<p>Here $a$ and $b$ are the depths of the upper and the lower edge of the plate.</p>
+<figure id="fig-gate" data-fig="hydrostatic-force-gate"><figcaption>Seen from the front: the width of the strip follows from the shape of the gate, and the pressure from its depth.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a rectangular gate.</b> A gate is 3 m wide and 2 m tall. Its upper edge lies 1 m below the level of a lake. Find the force on it.</p>
+<p><b>1. Depths:</b> from $z = 1$ to $z = 3$.</p>
+<p><b>2. Strip:</b> the width is 3 for each $z$.</p>
+<p><b>3. Integrate:</b> $F = 9800\int_1^3 3z\,dz = 9800 \cdot \frac{3}{2}(9 - 1) = 117{,}600$ N.</p>
+<p><b>4. Check:</b> the middle of the gate is at 2 m, where the pressure is 19,600 N/m². Times the area 6 m² this is 117,600 N.</p>
+</div>
+<p>The check works for rectangles, circles and other plates that look the same above and below their center. In general the force is the pressure at the balance point of the plate times its area. The next page shows how to find this point.</p>
+<div class="worked">
+<p><b>Worked problem: a parabola-shaped plate.</b> The end of a tank is the region above $y = x^2$ and below $y = 4$, in feet. It is full of water. Find the force on this end.</p>
+<p><b>1. Letters:</b> keep $y$ as the height above the lowest point. Then the depth is $4 - y$.</p>
+<p><b>2. Width:</b> from $x = -\sqrt{y}$ to $x = \sqrt{y}$, so $2\sqrt{y}$.</p>
+<p><b>3. Set up:</b> $F = 62.4\int_0^4 (4 - y) \cdot 2\sqrt{y}\,dy$.</p>
+<p><b>4. Integrate:</b> $\int_0^4 \left(8y^{1/2} - 2y^{3/2}\right)dy = \frac{16}{3} \cdot 8 - \frac{4}{5} \cdot 32 = \frac{128}{3} - \frac{128}{5} = \frac{256}{15}$.</p>
+<p><b>5. Force:</b> $62.4 \cdot \frac{256}{15} \approx 1{,}065$ lb.</p>
+</div>
+<p>As with the pumping problems you may measure from the top or from the bottom. If you use the height $y$, the depth has to be written as "water level minus $y$".</p>
+
+<h2>Slanted walls</h2>
+<p>On a slanted wall a level strip is still a strip at one depth, so the pressure is still $wz$. But the strip is wider than $dz$, because it is measured along the slope. If the wall goes down 3 m over a length of 5 m, then each meter of depth belongs to $\frac{5}{3}$ m of wall. Multiply by this factor. The water pushes at right angles to the wall, not level.</p>
+<table class="compare">
+<thead><tr><th>Surface</th><th>Force of the water</th></tr></thead>
+<tbody>
+<tr><th>level, at the depth $z$, area $A$</th><td>$wzA$, no integral</td></tr>
+<tr><th>upright, width $L(z)$</th><td>$\int wz\,L(z)\,dz$</td></tr>
+<tr><th>slanted, width $L(z)$, length along the slope $m$ times the depth</th><td>$\int wz\,L(z)\,m\,dz$</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Depth from the wrong place.</b> Measure from the water level. If the plate starts 1 m below it, the integral starts at 1.</li>
+<li><b>Upright strips.</b> Along such a strip the pressure changes. Use level ones.</li>
+<li><b>One pressure for the whole wall.</b> The pressure at the bottom gives a force that is too large. For a rectangle from the water level down it is exactly twice too large.</li>
+<li><b>Work and force mixed up.</b> Both integrals contain $w$ and a depth. For pumping you use the area of a level <i>layer</i> of water. Here you use the area of a strip of the <i>wall</i>.</li>
+</ul>

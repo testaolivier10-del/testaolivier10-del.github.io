@@ -1,0 +1,707 @@
+{
+ "stimuli": {
+  "hydrostatic-force-s1": {
+   "kind": "visual",
+   "title": "A gate in a canal",
+   "text": "A gate is 10 m wide at the water level and 6 m wide at its lower edge, 4 m down. The picture shows a level strip at the depth $z$. Fresh water has the weight density 9,800 N/m³.",
+   "invented": true,
+   "figure": "hydrostatic-force-gate"
+  },
+  "hydrostatic-force-s2": {
+   "kind": "quantitative",
+   "title": "A window in a sea aquarium",
+   "text": "An oddly shaped window reaches from 2 m to 5 m below the water level. Its width was measured in the middle of each of three level strips, 1 m tall. Salt water has the weight density 10,045 N/m³.",
+   "invented": true,
+   "table": {
+    "caption": "A window in a sea aquarium (invented data for practice)",
+    "cols": [
+     "Depth (m)",
+     "2.5",
+     "3.5",
+     "4.5"
+    ],
+    "rows": [
+     [
+      "Width of the window (m)",
+      "1.2",
+      "1.8",
+      "1.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-hydrostatic-force-1",
+   "unit": "physical-applications",
+   "topic": "hydrostatic-force",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How wide is the gate at the depth $z$, in meters?",
+   "stimulus": "hydrostatic-force-s1",
+   "why": {
+    "correct": "The width falls by 4 m over 4 m of depth, so by 1 m for each meter. It is $10 - z$. Check: at $z = 4$ this gives 6."
+   },
+   "expr": {
+    "answer": "10-z",
+    "vars": [
+     "z"
+    ],
+    "domain": [
+     0,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "6+z",
+      "why": "That is right if $z$ is measured up from the lower edge. Here it is a depth."
+     },
+     {
+      "expr": "10-4z",
+      "why": "The width falls by 4 m in all, not by 4 m for each meter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-hydrostatic-force-2",
+   "unit": "physical-applications",
+   "topic": "hydrostatic-force",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the force of the water on the gate, in kilonewtons (1 kN = 1000 N).",
+   "stimulus": "hydrostatic-force-s1",
+   "why": {
+    "correct": "$9800\\int_0^4 z(10 - z)\\,dz = 9800\\left(80 - \\frac{64}{3}\\right) \\approx 575{,}000$ N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "integral",
+       "args": [
+        "9800*x*(10-x)",
+        0,
+        4
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 313.6,
+      "why": "That is the area times 9800. The pressure also depends on the depth $z$."
+     },
+     {
+      "value": 1254.4,
+      "why": "You used the pressure at the lower edge for the whole gate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-hydrostatic-force-3",
+   "unit": "physical-applications",
+   "topic": "hydrostatic-force",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What part of this force acts on the upper half of the gate, from 0 to 2 m? Give a decimal.",
+   "stimulus": "hydrostatic-force-s1",
+   "why": {
+    "correct": "$\\int_0^2 (10z - z^2)\\,dz = 20 - \\frac{8}{3} \\approx 17.3$, and the whole gate gives $58.7$. $\\frac{17.3}{58.7} \\approx 0.30$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "integral",
+       "args": [
+        "x*(10-x)",
+        0,
+        2
+       ]
+      },
+      {
+       "fn": "integral",
+       "args": [
+        "x*(10-x)",
+        0,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.008,
+    "mistakes": [
+     {
+      "value": 0.5625,
+      "why": "That is the share of the area. The pressure up there is low."
+     },
+     {
+      "value": 0.5,
+      "why": "Pressure and width both change with the depth, so the halves are not equal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-hydrostatic-force-4",
+   "unit": "physical-applications",
+   "topic": "hydrostatic-force",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The average pressure on this gate is about 18.0 kPa. The pressure at half the depth, 2 m, is 19.6 kPa. Why is the average lower?",
+   "stimulus": "hydrostatic-force-s1",
+   "options": [
+    "Because the air pushes from the other side",
+    "Because the gate has more area near the top",
+    "Because the pressure grows with the square of the depth",
+    "Because the average of a pressure has to be less than the middle value"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The average is weighted by area. For a rectangle both numbers would agree.",
+    "options": [
+     "The air pressure cancels: it also acts on the water.",
+     "Right: the wide upper part lies at low pressure, and it counts more.",
+     "It grows in step with the depth. The force on a wall from 0 to $z$ grows with the square.",
+     "For a gate that is wider at the bottom it would be higher."
+    ]
+   }
+  },
+  {
+   "id": "ccl-hydrostatic-force-5",
+   "unit": "physical-applications",
+   "topic": "hydrostatic-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate the force of the water on the window, in kilonewtons.",
+   "stimulus": "hydrostatic-force-s2",
+   "why": {
+    "correct": "$10{,}045(2.5 \\cdot 1.2 + 3.5 \\cdot 1.8 + 4.5 \\cdot 1.0) = 10{,}045 \\cdot 13.8 \\approx 138{,}600$ N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        10045,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              2.5,
+              1.2
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              3.5,
+              1.8
+             ]
+            }
+           ]
+          },
+          4.5
+         ]
+        }
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 40.18,
+      "why": "That is the weight density times the area. Multiply each strip by its depth."
+     },
+     {
+      "value": 58.3,
+      "why": "You measured from the top of the window. The depth starts at the water level."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-hydrostatic-force-6",
+   "unit": "physical-applications",
+   "topic": "hydrostatic-force",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which strip feels the largest force?",
+   "stimulus": "hydrostatic-force-s2",
+   "options": [
+    "The lowest one, since the pressure is highest there",
+    "The highest one, since the pressure there has the smallest value",
+    "The middle one",
+    "The answer depends on the weight density"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Force is pressure times area, so compare depth times width.",
+    "options": [
+     "Its pressure is highest, but it is narrow: $4.5 \\cdot 1.0 = 4.5$.",
+     "That speaks against it: $2.5 \\cdot 1.2 = 3.0$.",
+     "Right: $3.5 \\cdot 1.8 = 6.3$ is the largest product.",
+     "That number is the same for each strip."
+    ]
+   }
+  },
+  {
+   "id": "ccl-hydrostatic-force-7",
+   "unit": "physical-applications",
+   "topic": "hydrostatic-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The water level rises by 0.5 m. By how much does the force on the window grow, in kilonewtons?",
+   "stimulus": "hydrostatic-force-s2",
+   "why": {
+    "correct": "Each strip lies 0.5 m deeper. The extra force is $10{,}045 \\cdot 0.5$ times the whole area, $1.2 + 1.8 + 1.0 = 4.0$ m². That is about 20,100 N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        10045,
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          4
+         ]
+        }
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 5.02,
+      "why": "That is the extra pressure in kPa. Multiply by the area, 4 m²."
+     },
+     {
+      "value": 69.3,
+      "why": "The force does not grow by one half. Only the depth grows, by 0.5 m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-hydrostatic-force-8",
+   "unit": "physical-applications",
+   "topic": "hydrostatic-force",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The tank is made twice as long, so that it holds twice as much water. The level stays the same. What happens to the force on the window?",
+   "stimulus": "hydrostatic-force-s2",
+   "options": [
+    "It doubles, since twice the water pushes",
+    "It grows a little",
+    "It gets smaller, since the water has more room to move away",
+    "Nothing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The length of the tank does not appear in weight density times depth times width.",
+    "options": [
+     "Only the water depth matters for the pressure.",
+     "Nothing in the integral changes.",
+     "At rest the pressure depends on the depth.",
+     "Right: weight density, depth and width of the window are the same as before."
+    ]
+   }
+  },
+  {
+   "id": "ccl-hydrostatic-force-9",
+   "unit": "physical-applications",
+   "topic": "hydrostatic-force",
+   "type": "numeric",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "What pressure does fresh water (9,800 N/m³) add at a depth of 12 m, in kilopascals? (1 kPa is 1000 newtons per square meter.)",
+   "why": {
+    "correct": "$9800 \\cdot 12 = 117{,}600$ N/m², or 117.6 kPa. That is more than the pressure of the air at sea level, about 101 kPa."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        9800,
+        12
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 816.7,
+      "why": "Multiply the weight density by the depth. Do not divide."
+     },
+     {
+      "value": 12,
+      "why": "You left out the weight density."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-hydrostatic-force-10",
+   "unit": "physical-applications",
+   "topic": "hydrostatic-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A pool is 20 ft wide and 30 ft long, with water 8 ft deep. What is the force of the water on the level floor, in pounds? Use 62.4 lb/ft³.",
+   "why": {
+    "correct": "All of the floor lies at one depth, so no integral is needed: $62.4 \\cdot 8 \\cdot 600 = 299{,}520$ lb. This is the weight of the water."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        62.4,
+        8
+       ]
+      },
+      600
+     ]
+    },
+    "prob": false,
+    "tol": 600,
+    "mistakes": [
+     {
+      "value": 149760,
+      "why": "That would be the average for an upright wall. The whole floor is at 8 ft."
+     },
+     {
+      "value": 37440,
+      "why": "You left out the depth."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-hydrostatic-force-11",
+   "unit": "physical-applications",
+   "topic": "hydrostatic-force",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A plate has the shape of a half disk with the radius 3 ft. Its straight edge lies at the water level. What is the force on one side, in pounds? Use 62.4 lb/ft³.",
+   "why": {
+    "correct": "At the depth $z$ the plate is $2\\sqrt{9 - z^2}$ wide. $62.4\\int_0^3 2z\\sqrt{9 - z^2}\\,dz = 62.4 \\cdot \\frac{2}{3} \\cdot 27 = 62.4 \\cdot 18 \\approx 1{,}123$ lb."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "62.4*2*x*sqrt(9-x^2)",
+      0,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 561.6,
+      "why": "The plate reaches to both sides: the width is twice the root."
+     },
+     {
+      "value": 882,
+      "why": "That is the area times 62.4. The depth is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-hydrostatic-force-12",
+   "unit": "physical-applications",
+   "topic": "hydrostatic-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A round porthole has the radius 0.5 m. Its center is 3 m below the level of fresh water. What is the force on it, in kilonewtons? (Hint: strips above and below the center balance.)",
+   "why": {
+    "correct": "Let $u$ be the depth below the center. $9800\\int_{-0.5}^{0.5} (3 + u) \\cdot 2\\sqrt{0.25 - u^2}\\,du$. The part with $u$ is an odd function and gives 0. The rest is 3 times the area of the circle: $9800 \\cdot 3 \\cdot 0.25\\pi \\approx 23{,}100$ N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "integral",
+       "args": [
+        "9800*3*pi*x*2",
+        0,
+        0.5
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 7.7,
+      "why": "That is the area times the weight density. Multiply by the depth of the center."
+     },
+     {
+      "value": 26.9,
+      "why": "You used the depth of the lowest point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-hydrostatic-force-13",
+   "unit": "physical-applications",
+   "topic": "hydrostatic-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A triangle-shaped plate has its <i>tip</i> at the water level. At the depth of 3 m it is 4 m wide. What is the force of fresh water on it, in kilonewtons?",
+   "why": {
+    "correct": "At the depth $z$ the width is $\\frac{4z}{3}$. $9800\\int_0^3 \\frac{4z^2}{3}\\,dz = 9800 \\cdot 12 = 117{,}600$ N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "integral",
+       "args": [
+        "9800*x*4*x/3",
+        0,
+        3
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 58.8,
+      "why": "That is the same plate with its tip down. Here the wide part is deep."
+     },
+     {
+      "value": 176.4,
+      "why": "You used the pressure at the lower edge for the whole plate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-hydrostatic-force-14",
+   "unit": "physical-applications",
+   "topic": "hydrostatic-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The side wall of a pond is a flat slope. It is 6 m wide, 5 m long along the slope, and reaches a depth of 3 m. What is the force of fresh water on it, in kilonewtons?",
+   "why": {
+    "correct": "A strip between the depths $z$ and $z + dz$ is $\\frac{5}{3}\\,dz$ tall, measured along the slope. $9800\\int_0^3 z \\cdot 6 \\cdot \\frac{5}{3}\\,dz = 9800 \\cdot 10 \\cdot 4.5 = 441{,}000$ N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "integral",
+       "args": [
+        "9800*x*6*5/3",
+        0,
+        3
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 264.6,
+      "why": "That is the force on an upright wall. The slope has more area at each depth."
+     },
+     {
+      "value": 735,
+      "why": "You used the distance along the slope as the depth."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-hydrostatic-force-15",
+   "unit": "physical-applications",
+   "topic": "hydrostatic-force",
+   "type": "expr",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A rectangular gate reaches from the water level down to the depth $h$. Down to which depth does it feel half of the whole force?",
+   "why": {
+    "correct": "The force down to $z$ is a constant times $z^2$. $z^2 = \\frac{h^2}{2}$ gives $z = \\frac{h}{\\sqrt{2}} \\approx 0.71h$."
+   },
+   "expr": {
+    "answer": "h/sqrt(2)",
+    "lhs": "z =",
+    "vars": [
+     "h"
+    ],
+    "domain": [
+     1,
+     5
+    ],
+    "mistakes": [
+     {
+      "expr": "h/2",
+      "why": "Down to half of the depth it feels just one quarter of the force."
+     },
+     {
+      "expr": "h/4",
+      "why": "Solve $z^2 = \\frac{h^2}{2}$, and take the root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-hydrostatic-force-16",
+   "unit": "physical-applications",
+   "topic": "hydrostatic-force",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about a liquid at rest are true? Select all that apply.",
+   "options": [
+    "At one depth the pressure is the same in all directions",
+    "A wide lake presses harder on a dam than a narrow one of the same depth",
+    "Twice the depth means twice the pressure",
+    "An upright wall of twice the depth feels twice the force"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Pressure grows in step with depth. The force on a wall also depends on the area at each depth.",
+    "options": [
+     "Right: a small plate feels the same pressure whichever way you turn it.",
+     "The width of the lake behind the dam does not matter.",
+     "Right: the pressure is weight density times depth.",
+     "Twice the area and twice the average pressure: four times the force."
+    ]
+   }
+  },
+  {
+   "id": "ccl-hydrostatic-force-17",
+   "unit": "physical-applications",
+   "topic": "hydrostatic-force",
+   "type": "specific",
+   "practice": "4",
+   "level": "recall",
+   "diff": 1,
+   "q": "Set up the force on an upright plate.",
+   "why": {
+    "correct": "Pressure times area for one strip, then add."
+   },
+   "specific": {
+    "frame": "Cut the plate into level strips, because the ___ is the same along each of them. It equals weight density times ___. Multiply by the ___ of the strip and integrate.",
+    "slots": {
+     "a": {
+      "label": "The same along a strip",
+      "options": [
+       "pressure",
+       "width of the plate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The width changes from strip to strip. What stays the same along one strip is the pressure."
+      }
+     },
+     "b": {
+      "label": "Factor",
+      "options": [
+       "depth",
+       "height above the bottom"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The pressure depends on how much water is above, not below."
+      }
+     },
+     "c": {
+      "label": "Last factor",
+      "options": [
+       "area",
+       "volume of water next to it"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The water behind the strip does not matter."
+      }
+     }
+    },
+    "model": "Cut the plate into level strips, because the pressure is the same along each of them. It equals weight density times depth. Multiply by the area of the strip and integrate."
+   }
+  }
+ ]
+}
