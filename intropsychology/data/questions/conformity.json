@@ -1,0 +1,596 @@
+{
+ "stimuli": {
+  "conformity-s1": {
+   "kind": "quantitative",
+   "title": "Which line is as long?",
+   "text": "In the 1950s Solomon Asch had students say aloud which of three lines matched a fourth. The answer was plain to see. The others in the group were actors, who on some rounds all gave the same wrong answer. In 2023 Axel Franzen and Sebastian Mader ran the test again with 202 people, mostly students, in Switzerland.",
+   "source": "Franzen and Mader (2023), PLOS ONE",
+   "table": {
+    "caption": "Going along with a wrong majority",
+    "cols": [
+     "Test",
+     "Wrong answers that followed the group"
+    ],
+    "rows": [
+     [
+      "Asch, 123 students",
+      "37%"
+     ],
+     [
+      "Switzerland, no money",
+      "33%"
+     ],
+     [
+      "Switzerland, 1 franc for each correct answer",
+      "25%"
+     ]
+    ]
+   }
+  },
+  "conformity-s2": {
+   "kind": "quantitative",
+   "title": "Towels, water and signs",
+   "text": "A hostel wants its guests to use their towels more than once. For a month, each room gets one of three cards by chance.",
+   "invented": true,
+   "table": {
+    "caption": "Three cards (invented data for practice)",
+    "cols": [
+     "Card",
+     "Rooms",
+     "Reused the towel"
+    ],
+    "rows": [
+     [
+      "\"Please help to save water\"",
+      "200",
+      "76"
+     ],
+     [
+      "\"Most guests in this hostel reuse their towel\"",
+      "200",
+      "98"
+     ],
+     [
+      "\"Too many guests waste towels. Stop it!\"",
+      "200",
+      "70"
+     ]
+    ]
+   }
+  },
+  "conformity-s3": {
+   "kind": "text",
+   "title": "Three evenings",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Monday.</b> At her first dinner in a fine restaurant, Farida does not know which fork to take. She watches the woman across from her and does the same.</p><p><b>Wednesday.</b> Everyone at work laughs at a joke that she finds mean. She laughs along. In the car she is annoyed with herself.</p><p><b>Friday.</b> She talks with an old friend. Her friend leans back and crosses her arms. A minute later Farida sits in the same way. She does not notice it.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-conformity-1",
+   "unit": "social-psychology",
+   "topic": "conformity",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do the first two rows show together?",
+   "stimulus": "conformity-s1",
+   "options": [
+    "Most answers in both tests followed the wrong majority",
+    "People today hardly conform any more",
+    "Asch’s finding held up some 70 years later in another country",
+    "Swiss students see worse than American students"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In the headlines Asch’s study is about sheep. The numbers show independence as well.",
+    "options": [
+     "In both tests about two thirds of the answers were correct.",
+     "A third of the answers still followed the group.",
+     "Right: 37 and 33 percent are close.",
+     "Alone, people make almost no errors in this task."
+    ]
+   }
+  },
+  {
+   "id": "ips-conformity-2",
+   "unit": "social-psychology",
+   "topic": "conformity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent, compared with the test without money, did wrong answers fall when correct answers were paid?",
+   "stimulus": "conformity-s1",
+   "why": {
+    "correct": "$(33 - 25)/33 = 0.24$, so about 24% lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        33,
+        25
+       ]
+      },
+      33
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "unit": "%",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is the fall in percentage points. Divide it by the starting value of 33."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          33,
+          25
+         ]
+        },
+        25
+       ]
+      },
+      "why": "You divided by the later value. The comparison starts from 33."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-conformity-3",
+   "unit": "social-psychology",
+   "topic": "conformity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kind of influence is at work for a student who sees the right line and still says the wrong one?",
+   "stimulus": "conformity-s1",
+   "options": [
+    "Informational influence",
+    "Automatic mimicry",
+    "Normative influence",
+    "Self-perception"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Asch’s students gave both reasons afterward. Some feared to look foolish, and some began to doubt their eyes.",
+    "options": [
+     "That applies when people believe that the group knows better.",
+     "The student notices the clash and decides what to say.",
+     "Right: the student knows the facts and does not want to stand out.",
+     "No attitude is being worked out from behavior."
+    ]
+   }
+  },
+  {
+   "id": "ips-conformity-4",
+   "unit": "social-psychology",
+   "topic": "conformity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row with the franc add?",
+   "stimulus": "conformity-s1",
+   "options": [
+    "Pressure from the group still works when an error costs something",
+    "The first study was badly done, since nobody was paid",
+    "Money removes conformity",
+    "People who are paid try to please the experimenter by making more errors"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A small prize makes the task a bit more like real life, where wrong answers have a price.",
+    "options": [
+     "Right: a quarter of the answers stayed wrong.",
+     "It asked another question. The new test builds on it.",
+     "It lowered it by a quarter and did not remove it.",
+     "They made fewer errors."
+    ]
+   }
+  },
+  {
+   "id": "ips-conformity-5",
+   "unit": "social-psychology",
+   "topic": "conformity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the rooms with the second card reused the towel?",
+   "stimulus": "conformity-s2",
+   "why": {
+    "correct": "$98/200 = 0.49$, so 49%. With the first card it was 38%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      98,
+      200
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "unit": "%",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 98,
+      "why": "That is the number of rooms. Divide it by 200."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        76,
+        200
+       ]
+      },
+      "why": "That is the share for the first card."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-conformity-6",
+   "unit": "social-psychology",
+   "topic": "conformity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kind of norm does the second card use?",
+   "stimulus": "conformity-s2",
+   "options": [
+    "A descriptive norm",
+    "An injunctive norm",
+    "A law that is written down",
+    "A minority’s view"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It works best with a group that feels close: this hostel, this street, people like me.",
+    "options": [
+     "Right: it tells what most people do.",
+     "That would say what people approve of.",
+     "There is no penalty and no text of law.",
+     "It speaks of most guests."
+    ]
+   }
+  },
+  {
+   "id": "ips-conformity-7",
+   "unit": "social-psychology",
+   "topic": "conformity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The third card was meant to shame people. Why might it have backfired?",
+   "stimulus": "conformity-s2",
+   "options": [
+    "Shame is the strongest way to change what people do in private",
+    "It was printed in smaller letters",
+    "It tells guests that wasting is what many people do",
+    "Guests do not care about any message on a card"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Posters against littering often show a park full of litter. That picture says, \"Everyone does it.\"",
+    "options": [
+     "Then the third card would have won.",
+     "The table says nothing about letters.",
+     "Right: the hidden message is a descriptive norm in the wrong direction.",
+     "The second card raised the share by 11 points."
+    ]
+   }
+  },
+  {
+   "id": "ips-conformity-8",
+   "unit": "social-psychology",
+   "topic": "conformity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which evening shows informational influence?",
+   "stimulus": "conformity-s3",
+   "options": [
+    "Wednesday",
+    "Friday",
+    "Monday",
+    "Each of the three evenings"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "New places, emergencies and hard questions bring out this kind.",
+    "options": [
+     "She knows what she thinks of the joke. She does not want to stand out.",
+     "She copies without thinking. No facts are needed.",
+     "Right: she is unsure and takes the other guest as a source of facts.",
+     "The three have different causes."
+    ]
+   }
+  },
+  {
+   "id": "ips-conformity-9",
+   "unit": "social-psychology",
+   "topic": "conformity",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is likely to follow from Friday’s copying, according to research on automatic mimicry?",
+   "stimulus": "conformity-s3",
+   "options": [
+    "The friend feels a bit closer to her",
+    "Farida starts to dislike her friend",
+    "Farida changes her attitude about arms",
+    "The friend begins to doubt her own opinion about the fork"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Effects are small, and copying on purpose can be noticed and annoy people.",
+    "options": [
+     "Right: being copied, without noticing it, tends to raise liking.",
+     "Nothing points in this direction.",
+     "No attitude is involved.",
+     "The fork was on Monday, and posture carries no such doubt."
+    ]
+   }
+  },
+  {
+   "id": "ips-conformity-10",
+   "unit": "social-psychology",
+   "topic": "conformity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On which evening did Farida’s private view most likely change?",
+   "stimulus": "conformity-s3",
+   "options": [
+    "Friday",
+    "Monday",
+    "Wednesday",
+    "On neither Monday nor Friday"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask what a person does when nobody is watching.",
+    "options": [
+     "Posture is not a view.",
+     "Right: next time she will take this fork, even when alone. With normative influence, people change what they say and keep what they think.",
+     "In the car she still finds the joke mean.",
+     "On Monday she learned something about forks."
+    ]
+   }
+  },
+  {
+   "id": "ips-conformity-11",
+   "unit": "social-psychology",
+   "topic": "conformity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is conformity?",
+   "options": [
+    "Working less hard when others work along",
+    "Adjusting to a group without being ordered to",
+    "Following an order from someone in charge",
+    "Agreeing because the arguments are strong"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Conformity can be useful. Driving on the same side of the road as the others is a good idea.",
+    "options": [
+     "That concerns effort in a group.",
+     "Right: the pressure may be silent, or imagined.",
+     "That is obedience, the subject of the next topic.",
+     "That is persuasion by the central route."
+    ]
+   }
+  },
+  {
+   "id": "ips-conformity-12",
+   "unit": "social-psychology",
+   "topic": "conformity",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In Asch’s other tests, one of the actors gave the correct answer before the student’s turn. What happened to conformity?",
+   "options": [
+    "It fell to zero for each student",
+    "It rose, because the group looked divided and confused",
+    "It fell sharply",
+    "It stayed the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If you disagree in a meeting, say so. You may be the ally that someone needs.",
+    "options": [
+     "Some errors remained.",
+     "A split group has less power.",
+     "Right: one ally is enough to make it far easier to stay with one’s own view.",
+     "This change was among the most powerful that Asch tried."
+    ]
+   }
+  },
+  {
+   "id": "ips-conformity-13",
+   "unit": "social-psychology",
+   "topic": "conformity",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Asch varied the number of actors. One actor had little effect, two had more, and three or four had about as much effect as larger groups. What does this mean for a group of twelve?",
+   "options": [
+    "Pressure will be about as strong as in a group of four",
+    "Nobody will conform, since twelve people are too many to agree",
+    "Pressure will be weaker, since people hide in large groups",
+    "Pressure will be three times as strong as in a group of four"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It matters more whether the group is of one mind than how large it is.",
+    "options": [
+     "Right: the curve goes flat early.",
+     "They agreed because they were told to.",
+     "Nothing of the kind was found.",
+     "That would be a straight line, and the results show a curve."
+    ]
+   }
+  },
+  {
+   "id": "ips-conformity-14",
+   "unit": "social-psychology",
+   "topic": "conformity",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which conditions make conformity more likely? Select all that apply.",
+   "options": [
+    "You do not care what this group thinks of you",
+    "You have written down your answer before the others speak",
+    "The task is hard and you are unsure",
+    "You must give your answer aloud"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Secret ballots exist for good reason.",
+    "options": [
+     "We conform more to groups to which we want to belong.",
+     "A commitment makes it easier to stay with it.",
+     "Right: then the others look like a source of facts.",
+     "Right: others will know if you stand apart."
+    ]
+   }
+  },
+  {
+   "id": "ips-conformity-15",
+   "unit": "social-psychology",
+   "topic": "conformity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did Asch also have students judge the lines alone?",
+   "options": [
+    "To make the sample representative of the whole population",
+    "To train them for the test with the group",
+    "To find students with poor eyesight and pay them less",
+    "To show that the task was easy without the group"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is the control group. Without it, 37 percent of wrong answers would mean little.",
+    "options": [
+     "Testing alone does not change who is in the sample.",
+     "Others were tested alone. Training would have blurred the result.",
+     "The point was to compare conditions.",
+     "Right: almost no errors alone means that the errors came from the group."
+    ]
+   }
+  },
+  {
+   "id": "ips-conformity-16",
+   "unit": "social-psychology",
+   "topic": "conformity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"People from collectivistic cultures are weak-willed, since they conform more in Asch’s test.\" What is wrong with this conclusion?",
+   "options": [
+    "Strength of will is measured best with a test of lines and nothing else",
+    "Going along can be read as tact and respect",
+    "Asch tested people from many countries himself",
+    "There is no difference in averages between countries"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same act can mean \"I am afraid\" in one place and \"I do not want to embarrass you\" in another.",
+    "options": [
+     "That is the assumption that the speaker makes.",
+     "Right: the average difference exists, and its meaning depends on the culture.",
+     "He tested American students.",
+     "A large review in 1996 did find one."
+    ]
+   }
+  },
+  {
+   "id": "ips-conformity-17",
+   "unit": "social-psychology",
+   "topic": "conformity",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences about a new student at a club meeting.",
+   "why": {
+    "correct": "In secret, nobody can be angry with him."
+   },
+   "specific": {
+    "frame": "Milo votes for a plan that he thinks is poor, so that nobody will be angry. This is {a} influence. Later the club looks for a venue, and he trusts the others because they know the town. This is {b} influence. A secret vote would mostly weaken the {c} kind.",
+    "slots": {
+     "a": {
+      "label": "So that nobody is angry",
+      "options": [
+       "normative",
+       "informational"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He does not think that the others know better."
+      }
+     },
+     "b": {
+      "label": "They know the town",
+      "options": [
+       "informational",
+       "normative"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He is after facts here, not after approval."
+      }
+     },
+     "c": {
+      "label": "Weakened by a secret vote",
+      "options": [
+       "normative",
+       "informational"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He would still trust their knowledge of the town in secret."
+      }
+     }
+    },
+    "model": "The first is normative influence and the second is informational influence. A secret vote mostly weakens the normative kind."
+   }
+  }
+ ]
+}
