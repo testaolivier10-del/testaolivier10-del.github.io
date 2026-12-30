@@ -1,0 +1,583 @@
+{
+ "stimuli": {
+  "adulthood-aging-s1": {
+   "kind": "quantitative",
+   "title": "Two generations, one country",
+   "text": "Figures for the United States from the Census Bureau, published in December 2025.",
+   "source": "US Census Bureau, December 2025",
+   "table": {
+    "caption": "America’s Families and Living Arrangements",
+    "cols": [
+     "Measure",
+     "1975",
+     "2025"
+    ],
+    "rows": [
+     [
+      "Median age at first marriage, men",
+      "23.5",
+      "30.8"
+     ],
+     [
+      "Median age at first marriage, women",
+      "21.1",
+      "28.4"
+     ],
+     [
+      "Households with one person",
+      "20%",
+      "29%"
+     ],
+     [
+      "Married-couple households",
+      "66%",
+      "47%"
+     ]
+    ]
+   }
+  },
+  "adulthood-aging-s2": {
+   "kind": "quantitative",
+   "title": "Did you have a midlife crisis?",
+   "text": "A national survey of 724 adults in the United States asked people whether they had ever had a midlife crisis, and what happened.",
+   "source": "Elaine Wethington, Midlife in the United States survey, reported 2000",
+   "table": {
+    "caption": "Reported midlife crises",
+    "cols": [
+     "Question",
+     "Answer"
+    ],
+    "rows": [
+     [
+      "Said yes, whole sample",
+      "About 1 in 4"
+     ],
+     [
+      "Said yes, among those aged 40 to 53",
+      "About 1 in 3"
+     ],
+     [
+      "Of those who said yes, described a stressful event such as illness or job loss",
+      "More than half"
+     ],
+     [
+      "Of those who said yes, linked it to realizing that time was passing",
+      "About 1 in 5"
+     ]
+    ]
+   }
+  },
+  "adulthood-aging-s3": {
+   "kind": "text",
+   "title": "Three people at 26",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Ola</b> finished an apprenticeship at 20, married at 22, has two children and owns a van.</p><p><b>Bea</b> is in the fourth year of a doctorate, shares a flat with three people and says she will think about children \"later, if at all\".</p><p><b>Tariq</b> has had five jobs in six years, lives with his mother to save money, and is not sure what he wants.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-adulthood-aging-1",
+   "unit": "development",
+   "topic": "adulthood-aging",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does \"emerging adulthood\" describe?",
+   "options": [
+    "The years right after retirement",
+    "A stage that Erikson described in the 1950s and placed after identity",
+    "Years that are neither adolescence nor settled adulthood",
+    "The moment of legal adulthood"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is tied to a time and place: it fits countries where education is long and work starts late.",
+    "options": [
+     "Those come at the other end of adult life.",
+     "Erikson went straight from identity to intimacy.",
+     "Right: Jeffrey Arnett named it for the years from about 18 to the mid twenties.",
+     "A birthday is not a stretch of years."
+    ]
+   }
+  },
+  {
+   "id": "ips-adulthood-aging-2",
+   "unit": "development",
+   "topic": "adulthood-aging",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many years did the median age at first marriage for women rise?",
+   "stimulus": "adulthood-aging-s1",
+   "why": {
+    "correct": "$28.4 - 21.1 = 7.3$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      28.4,
+      21.1
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 7.3999,
+      "why": "Check the subtraction: 28.4 minus 21.1."
+     },
+     {
+      "value": 28.4,
+      "why": "That is the 2025 figure. Subtract the 1975 figure."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-adulthood-aging-3",
+   "unit": "development",
+   "topic": "adulthood-aging",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points did the share of married-couple households fall?",
+   "stimulus": "adulthood-aging-s1",
+   "why": {
+    "correct": "$66 - 47 = 19$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      66,
+      47
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        19,
+        66
+       ]
+      },
+      "why": "That is the fall as a percent of the old share. The question asks for percentage points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-adulthood-aging-4",
+   "unit": "development",
+   "topic": "adulthood-aging",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion do these four rows support together?",
+   "stimulus": "adulthood-aging-s1",
+   "options": [
+    "The population is shrinking",
+    "Living alone is a choice made for reasons of cost",
+    "Americans as a whole have given up on partnership and marriage",
+    "Adult roles are taken on later and more variously"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A table of this kind describes a change. The reasons for it need other evidence.",
+    "options": [
+     "Nothing in the table is about population size.",
+     "Cost is one possible reason among several, and the table cannot sort them.",
+     "Most people still partner; many do it later or without marrying.",
+     "Right: later marriage, more people living alone, fewer married-couple households."
+    ]
+   }
+  },
+  {
+   "id": "ips-adulthood-aging-5",
+   "unit": "development",
+   "topic": "adulthood-aging",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A speaker says these numbers prove that young adults today refuse to grow up. What is the strongest objection?",
+   "stimulus": "adulthood-aging-s1",
+   "options": [
+    "The comparison should start a hundred years earlier, in 1875",
+    "Medians are meaningless",
+    "The same numbers fit longer schooling and costly housing",
+    "The Census Bureau does not collect data on marriage"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The Census Bureau also reports that in 2025, 58% of 18- to 24-year-olds and 16% of 25- to 34-year-olds lived in a parental home.",
+    "options": [
+     "Fifty years is a reasonable span, and good data exist for it.",
+     "A median is a reasonable summary of a skewed distribution.",
+     "Right: the data cannot tell a refusal from a forced delay.",
+     "It does, and these are its figures."
+    ]
+   }
+  },
+  {
+   "id": "ips-adulthood-aging-6",
+   "unit": "development",
+   "topic": "adulthood-aging",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If about 1 in 4 of the 724 adults said yes, roughly how many people is that?",
+   "stimulus": "adulthood-aging-s2",
+   "why": {
+    "correct": "$724/4 = 181$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        724,
+        4
+       ]
+      },
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "askUnit": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 290,
+      "why": "That would be about 40%. The share is about one quarter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-adulthood-aging-7",
+   "unit": "development",
+   "topic": "adulthood-aging",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the third row add to the popular picture of the midlife crisis?",
+   "stimulus": "adulthood-aging-s2",
+   "options": [
+    "Stressful events are rare in midlife",
+    "Much of what is called a crisis is a reaction to events",
+    "Nobody has a midlife crisis",
+    "Crises are brought on by the fortieth birthday itself"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The age may shape how an event is read, which is not the same as the age causing it.",
+    "options": [
+     "They are common, which is part of the point.",
+     "Right: illness and job loss can come at any age.",
+     "About a quarter said that they had one.",
+     "More than half pointed to an event rather than to an age."
+    ]
+   }
+  },
+  {
+   "id": "ips-adulthood-aging-8",
+   "unit": "development",
+   "topic": "adulthood-aging",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "People were asked to look back and say whether they had had a crisis. Which weakness does that bring?",
+   "stimulus": "adulthood-aging-s2",
+   "options": [
+    "Asking people about their own feelings is too vague to be useful",
+    "The study lacked a comparison group, so its percentages say nothing",
+    "Memory for one’s own past is shaped by beliefs",
+    "The sample was too small for any conclusion"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You met reconstructive memory in the chapter on memory. It applies to life stories too.",
+    "options": [
+     "Surveys ask about feelings all the time, with care.",
+     "The comparison is between age groups within the sample.",
+     "Right: a familiar idea gives people a frame to fit their past into.",
+     "724 people is a reasonable national sample."
+    ]
+   }
+  },
+  {
+   "id": "ips-adulthood-aging-9",
+   "unit": "development",
+   "topic": "adulthood-aging",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Erikson placed generativity against stagnation in middle adulthood. Which of these fits generativity best?",
+   "stimulus": "adulthood-aging-s2",
+   "options": [
+    "Training new people and running a youth team",
+    "Choosing a partner at 25",
+    "Buying a sports car at 48 after a hard year at work",
+    "Looking back over a life and judging it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Generativity shows itself at work, in families and in communities, and it does not need children.",
+    "options": [
+     "Right: producing and guiding what outlasts you.",
+     "That is his intimacy stage.",
+     "Famous as an image, but it is about the person alone.",
+     "That belongs to his last stage."
+    ]
+   }
+  },
+  {
+   "id": "ips-adulthood-aging-10",
+   "unit": "development",
+   "topic": "adulthood-aging",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which feature of emerging adulthood does Tariq show most clearly?",
+   "stimulus": "adulthood-aging-s3",
+   "options": [
+    "Generativity",
+    "Instability in jobs and living places",
+    "An empty nest",
+    "A foreclosed identity, committed without any exploring"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Arnett also named the sense of being in between, the focus on oneself and the feeling that many futures are open.",
+    "options": [
+     "That is about guiding the next generation.",
+     "Right: this is one of the features Arnett described.",
+     "That is about a parent after the children leave.",
+     "He has not committed to anything, so this does not fit."
+    ]
+   }
+  },
+  {
+   "id": "ips-adulthood-aging-11",
+   "unit": "development",
+   "topic": "adulthood-aging",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ola took on adult roles at the ages that were typical in 1975. What does that show about emerging adulthood?",
+   "stimulus": "adulthood-aging-s3",
+   "options": [
+    "Arnett’s description of these years has been refuted by such cases",
+    "Ola developed abnormally fast",
+    "Bea and Tariq are behind for their age",
+    "It is a common path, not a stage for everyone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is one reason researchers describe emerging adulthood as a feature of certain societies at certain times.",
+    "options": [
+     "One person’s path neither proves nor refutes a description of a pattern.",
+     "Nothing about his path is abnormal.",
+     "There is no fixed schedule to be behind.",
+     "Right: it depends on schooling, work and money, so it is not universal."
+    ]
+   }
+  },
+  {
+   "id": "ips-adulthood-aging-12",
+   "unit": "development",
+   "topic": "adulthood-aging",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the social clock describe?",
+   "stimulus": "adulthood-aging-s3",
+   "options": [
+    "The order in which Erikson’s stages come",
+    "The body clock that governs sleep",
+    "Shared expectations about the right age for things",
+    "The legal ages that a country sets for adult rights"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Clocks differ between countries and move over time, as the Census figures show.",
+    "options": [
+     "The clock is about ages, not about his tasks.",
+     "That is a different clock, in the chapter on consciousness.",
+     "Right: when to leave home, start work, partner, have children.",
+     "Laws are only one part of it."
+    ]
+   }
+  },
+  {
+   "id": "ips-adulthood-aging-13",
+   "unit": "development",
+   "topic": "adulthood-aging",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Across many studies, satisfaction with a marriage dips while young children are at home and rises later. Which reading is best supported?",
+   "options": [
+    "Children damage relationships for good",
+    "The dip means that most such marriages end",
+    "Parents are less in love than couples without children",
+    "Time and sleep are squeezed for some years"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Averages hide wide differences. Support from others and sharing the work go along with smaller dips.",
+    "options": [
+     "Satisfaction rises again, often above the earlier level.",
+     "Most do not.",
+     "The studies follow the same couples over time.",
+     "Right: the dip follows the load and is modest on average."
+    ]
+   }
+  },
+  {
+   "id": "ips-adulthood-aging-14",
+   "unit": "development",
+   "topic": "adulthood-aging",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about the empty nest is supported by research?",
+   "options": [
+    "Most parents fall into a lasting depression",
+    "The empty nest arrives earlier than it did fifty years ago",
+    "For most parents satisfaction rises after the last child leaves",
+    "Parents in paid work go through no adjustment when a child leaves"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The phrase was coined for a syndrome that turned out to be much less common than expected.",
+    "options": [
+     "A minority have a hard time, often where other losses come at once.",
+     "Children leave later now in many countries.",
+     "Right: more time together and fewer daily demands.",
+     "Everyone adjusts, in different ways."
+    ]
+   }
+  },
+  {
+   "id": "ips-adulthood-aging-15",
+   "unit": "development",
+   "topic": "adulthood-aging",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about menopause is accurate?",
+   "options": [
+    "It is dated after twelve months without a period",
+    "It happens suddenly, within a month",
+    "It ends sexual interest",
+    "It brings on serious depression in most women who go through it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Expectations shape the experience: surveys find that women who expect a difficult time report more trouble.",
+    "options": [
+     "Right: it usually falls in the early fifties, and hot flashes and sleep trouble are common around it.",
+     "The transition usually runs over several years.",
+     "It does not, although changes in the body can affect comfort and desire.",
+     "Most do not become depressed, though rates are somewhat raised during the transition."
+    ]
+   }
+  },
+  {
+   "id": "ips-adulthood-aging-16",
+   "unit": "development",
+   "topic": "adulthood-aging",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 1975, 45% of 25- to 34-year-olds in the United States had reached all four milestones of adulthood: living away from a parent, working, being married and having a child. By 2024 it was under 25%. By how many percentage points did it fall at least?",
+   "why": {
+    "correct": "$45 - 25 = 20$ percentage points, and the true fall is a little larger, since 2024 was under 25%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      45,
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        20,
+        45
+       ]
+      },
+      "why": "That is the fall as a percent of the 1975 figure. The question asks for percentage points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-adulthood-aging-17",
+   "unit": "development",
+   "topic": "adulthood-aging",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about thinking in adulthood are supported? Select all that apply.",
+   "options": [
+    "Knowledge of words and facts holds up or grows into later middle age",
+    "Speed of processing declines gradually from early adulthood",
+    "Expertise in a familiar field falls as fast as speed does",
+    "Cross-sectional studies make the decline look steeper than it is"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "You met fluid and crystallized abilities in the chapter on intelligence.",
+    "options": [
+     "Right: crystallized abilities behave differently from fluid ones.",
+     "Right: it shows up most on tasks done against the clock.",
+     "Experts hold their level in their own field far longer.",
+     "Right: cohort differences in schooling add to the gap."
+    ]
+   }
+  }
+ ]
+}
