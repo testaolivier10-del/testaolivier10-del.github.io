@@ -2,27 +2,31 @@
  "stimuli": {
   "conception-infertility-s1": {
    "kind": "quantitative",
-   "title": "Three cycles, three calendars",
-   "text": "The second half of the cycle is fairly steady: ovulation comes about 14 days before the next period. The first half varies. Three women note the length of their cycles. Day 1 is the first day of a period.",
+   "title": "Three diaries",
+   "text": "After ovulation the calendar is fairly steady: about 14 days pass until the next period. Before ovulation it varies. Three women kept a diary for a year. Day 1 of a cycle is the first day of a period.",
    "invented": true,
    "table": {
-    "caption": "Cycle lengths (invented data for practice)",
+    "caption": "Diary results (invented data for practice)",
     "cols": [
      "Woman",
-     "Usual cycle (days)"
+     "Typical cycle (days)",
+     "Shortest and longest cycle"
     ],
     "rows": [
      [
       "Freya",
-      "28"
+      "28",
+      "27 and 30"
      ],
      [
       "Hana",
-      "34"
+      "33",
+      "30 and 37"
      ],
      [
-      "Inez",
-      "25"
+      "Bruna",
+      "26",
+      "25 and 27"
      ]
     ]
    }
@@ -146,28 +150,28 @@
    "practice": "2",
    "level": "apply",
    "diff": 1,
-   "q": "On about which day of her cycle does Hana ovulate?",
+   "q": "On about which day does Hana ovulate in a typical cycle?",
    "stimulus": "conception-infertility-s1",
    "why": {
-    "correct": "Count back from the end: $34 - 14 = $ day 20."
+    "correct": "Count back from the end: $33 - 14 = $ day 19."
    },
    "numeric": {
     "from": {
      "fn": "sub",
      "args": [
-      34,
+      33,
       14
      ]
     },
     "prob": false,
-    "tol": 0.5,
+    "tol": 1,
     "mistakes": [
      {
       "value": 14,
       "why": "Day 14 fits a 28-day cycle. Count back 14 days from the end of hers."
      },
      {
-      "value": 17,
+      "value": 16.5,
       "why": "Half of the cycle is not the rule. The second half is about 14 days."
      }
     ]
@@ -181,10 +185,10 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Sperm can live for up to 5 days. What is the first day of Inez's fertile window?",
+   "q": "Sperm survive for up to 5 days. On which day of a typical cycle does Bruna's fertile window open?",
    "stimulus": "conception-infertility-s1",
    "why": {
-    "correct": "She ovulates around day $25 - 14 = 11$. Five days earlier is day 6."
+    "correct": "She ovulates around day $26 - 14 = 12$. Five days earlier is day 7."
    },
    "numeric": {
     "from": {
@@ -193,7 +197,7 @@
       {
        "fn": "sub",
        "args": [
-        25,
+        26,
         14
        ]
       },
@@ -201,10 +205,10 @@
      ]
     },
     "prob": false,
-    "tol": 0.5,
+    "tol": 1,
     "mistakes": [
      {
-      "value": 11,
+      "value": 12,
       "why": "That is the day of ovulation. The window opens 5 days before."
      },
      {
@@ -255,16 +259,16 @@
     "Its prediction will be right, since the average woman has 28 days",
     "It will place her ovulation a few days too late",
     "It will double the length of her window",
-    "It will place her ovulation about 6 days too early"
+    "It will place her ovulation about 5 days too early"
    ],
    "correct": 3,
    "why": {
-    "correct": "Cycles also vary from month to month in one woman, so any calendar is an estimate.",
+    "correct": "Her own cycles ran from 30 to 37 days, so any calendar is an estimate.",
     "options": [
      "An average says little about one person.",
-     "Hers comes on about day 20, later than day 14.",
+     "Hers comes on about day 19, later than day 14.",
      "The window has the same length. It is in another place.",
-     "Right: it says day 14, and she ovulates around day 20."
+     "Right: it says day 14, and in a typical cycle she ovulates around day 19."
     ]
    }
   },
