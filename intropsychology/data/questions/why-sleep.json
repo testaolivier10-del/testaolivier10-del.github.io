@@ -1,0 +1,611 @@
+{
+ "stimuli": {
+  "why-sleep-s1": {
+   "kind": "quantitative",
+   "title": "Who sleeps too little?",
+   "text": "The United States health interview survey asks adults how long they sleep. Experts recommend at least 7 hours a night for adults. \"Short\" means less than 7 hours on average.",
+   "source": "National Center for Health Statistics, Data Brief 559",
+   "table": {
+    "caption": "Sleep of US adults, 2024 (trouble: most days or every day)",
+    "cols": [
+     "Age",
+     "Short sleep",
+     "Trouble falling asleep",
+     "Trouble staying asleep"
+    ],
+    "rows": [
+     [
+      "18 to 34",
+      "27.2%",
+      "18.3%",
+      "12.7%"
+     ],
+     [
+      "35 to 49",
+      "33.4%",
+      "15.4%",
+      "16.9%"
+     ],
+     [
+      "50 to 64",
+      "34.5%",
+      "14.5%",
+      "22.3%"
+     ],
+     [
+      "65 and over",
+      "27.2%",
+      "12.8%",
+      "21.7%"
+     ]
+    ]
+   }
+  },
+  "why-sleep-s2": {
+   "kind": "text",
+   "title": "Two weeks of short nights",
+   "text": "",
+   "source": "Our summary of Van Dongen and colleagues, 2003, in the journal Sleep",
+   "passage": "<p>Hans Van Dongen and colleagues published this experiment in 2003. Forty-eight healthy adults lived in a laboratory. For two weeks some were allowed 8 hours in bed each night, some 6 and some 4. Another group stayed awake for three nights. Each person took the same tests of attention and memory many times a day and rated how sleepy they felt.</p><p>With 8 hours, performance stayed level. With 6 or 4 hours, it got worse day after day, and after two weeks the damage was as large as after one or two nights without any sleep. The ratings told another story. Sleepiness jumped in the first days and then hardly changed.</p>"
+  },
+  "why-sleep-s3": {
+   "kind": "quantitative",
+   "title": "Sleep on it",
+   "text": "A team teaches 160 students 40 pairs of words, such as \"kite, barrel\". Twelve hours later they are tested. Everyone sleeps at night as usual and nobody naps.",
+   "invented": true,
+   "table": {
+    "caption": "Average number of pairs recalled (invented data for practice)",
+    "cols": [
+     "Group",
+     "Learned at",
+     "Tested at",
+     "Pairs recalled"
+    ],
+    "rows": [
+     [
+      "1",
+      "9 am",
+      "9 pm the same day",
+      "22"
+     ],
+     [
+      "2",
+      "9 pm",
+      "9 am the next day",
+      "28"
+     ],
+     [
+      "3",
+      "9 am",
+      "9 am, after 24 hours",
+      "27"
+     ],
+     [
+      "4",
+      "9 pm",
+      "9 pm, after 24 hours",
+      "25"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-why-sleep-1",
+   "unit": "consciousness",
+   "topic": "why-sleep",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a sleep debt?",
+   "options": [
+    "The number of times a person wakes up in one night",
+    "A shortage of sleep that adds up over nights",
+    "A deep sleep in the first cycle",
+    "The time it takes to fall asleep after going to bed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You can pay back part of it with longer sleep, but one lazy Sunday does not clear a month.",
+    "options": [
+     "Waking up may add to a debt, but it is not the word for it.",
+     "Right: an hour less each night is seven hours less in a week.",
+     "That is N3, a normal part of the night.",
+     "That is about the start of one night."
+    ]
+   }
+  },
+  {
+   "id": "ips-why-sleep-2",
+   "unit": "consciousness",
+   "topic": "why-sleep",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which problem becomes less common from the youngest to the oldest group?",
+   "stimulus": "why-sleep-s1",
+   "options": [
+    "Trouble falling asleep",
+    "Trouble falling asleep and trouble staying asleep",
+    "Short sleep",
+    "Trouble staying asleep"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Young adults lie awake at the start of the night. Older adults wake in the middle of it.",
+    "options": [
+     "Right: it falls from 18.3% to 12.8%.",
+     "They move in opposite directions.",
+     "It rises in middle age and then comes back to 27.2%.",
+     "It rises from 12.7% to more than 20%."
+    ]
+   }
+  },
+  {
+   "id": "ips-why-sleep-3",
+   "unit": "consciousness",
+   "topic": "why-sleep",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A town has 8,000 adults aged 50 to 64. If the national figure holds there, how many of them sleep less than 7 hours?",
+   "stimulus": "why-sleep-s1",
+   "why": {
+    "correct": "$0.345 \\times 8000 = 2760$ people, more than one in three."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8000,
+      0.345
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 276,
+      "why": "That is a tenth of the right number. 34.5% is 0.345."
+     },
+     {
+      "value": 5240,
+      "why": "Those are the people who do get 7 hours. The question asks for the short sleepers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-why-sleep-4",
+   "unit": "consciousness",
+   "topic": "why-sleep",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the main weak point of these numbers?",
+   "stimulus": "why-sleep-s1",
+   "options": [
+    "Four age groups are too few to describe a country",
+    "People report their own sleep",
+    "A survey needs a control group",
+    "The survey asked adults who live in the United States"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Devices on the wrist often find that people sleep less than they say.",
+    "options": [
+     "The groups are broad, but that does not make the numbers wrong.",
+     "Right: many confuse time in bed with time asleep. A self-report is quick and cheap, but rough.",
+     "Surveys describe. They do not test a cause.",
+     "That is the population it wants to describe."
+    ]
+   }
+  },
+  {
+   "id": "ips-why-sleep-5",
+   "unit": "consciousness",
+   "topic": "why-sleep",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What did people on 6 hours get wrong about themselves?",
+   "stimulus": "why-sleep-s2",
+   "options": [
+    "They believed that the tests had been made easier",
+    "They thought that they had adjusted",
+    "They thought that they were sleeping for 8 hours",
+    "They felt far worse than their results showed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Feeling fine is weak evidence that you are fine.",
+    "options": [
+     "Nothing in the summary says so.",
+     "Right: they felt only a little sleepy while their results went on falling.",
+     "They knew their schedule. It was the effect that they misjudged.",
+     "It was the other way round."
+    ]
+   }
+  },
+  {
+   "id": "ips-why-sleep-6",
+   "unit": "consciousness",
+   "topic": "why-sleep",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why was the group with 8 hours in bed important?",
+   "stimulus": "why-sleep-s2",
+   "options": [
+    "It shows how much people sleep at home",
+    "It made the study double-blind",
+    "It shows that the lab and the repeated tests did not cause the decline",
+    "It gave the tired people someone to talk to"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Without that group, boredom would be a fair explanation.",
+    "options": [
+     "They were in a laboratory with a fixed schedule.",
+     "People knew how long they were allowed to sleep.",
+     "Right: this group had the same rooms and the same tests, and its results held steady.",
+     "That is not what a comparison group is for."
+    ]
+   }
+  },
+  {
+   "id": "ips-why-sleep-7",
+   "unit": "consciousness",
+   "topic": "why-sleep",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A manager says, \"The study proves that my night team, who are in their fifties, need 8 hours.\" Which limit matters most?",
+   "stimulus": "why-sleep-s2",
+   "options": [
+    "The people chose their own bedtimes",
+    "The study did not measure attention",
+    "The people tested were healthy and aged 21 to 38",
+    "Two weeks are too short to see an effect of sleep loss"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "And no single study can say how much sleep one given person needs. Needs differ.",
+    "options": [
+     "The laboratory set the hours.",
+     "It did, many times a day.",
+     "Right: the result may hold for older workers too, but this study did not test them.",
+     "An effect was seen within days."
+    ]
+   }
+  },
+  {
+   "id": "ips-why-sleep-8",
+   "unit": "consciousness",
+   "topic": "why-sleep",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the 40 pairs did group 2 recall?",
+   "stimulus": "why-sleep-s3",
+   "why": {
+    "correct": "$28/40 = 0.70$, or 70%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      28,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "That is the number of pairs. Divide it by 40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-why-sleep-9",
+   "unit": "consciousness",
+   "topic": "why-sleep",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Groups 1 and 2 both waited 12 hours. What makes it hard to say that sleep explains the gap between them?",
+   "stimulus": "why-sleep-s3",
+   "options": [
+    "One group had more students than was fair",
+    "They were also tested at different times of day",
+    "Sleep has no effect on memory in the first place",
+    "They learned different words"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Sleep and clock time go together in groups 1 and 2, so they are confounded.",
+    "options": [
+     "Nothing suggests that the sizes differ in a way that matters.",
+     "Right: people may simply do better at 9 am than at 9 pm.",
+     "That is the question. It cannot be the answer.",
+     "All groups learned the same 40 pairs."
+    ]
+   }
+  },
+  {
+   "id": "ips-why-sleep-10",
+   "unit": "consciousness",
+   "topic": "why-sleep",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Group 3 waited twice as long as group 1 and still recalled more. Which idea does this fit best?",
+   "stimulus": "why-sleep-s3",
+   "options": [
+    "Learning works better in the evening",
+    "Forgetting depends on time alone",
+    "Students learn new pairs in their dreams",
+    "Sleep protects or strengthens new memories"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Groups 2 and 4 add to it: they slept soon after learning, and that may help even more.",
+    "options": [
+     "Both groups learned at 9 am.",
+     "Then 24 hours would be worse than 12.",
+     "Nothing was taught at night, and nobody was asked about dreams.",
+     "Right: if memories simply faded with time, group 3 should be worse than group 1."
+    ]
+   }
+  },
+  {
+   "id": "ips-why-sleep-11",
+   "unit": "consciousness",
+   "topic": "why-sleep",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tired driver travels at 30 meters per second (about 67 miles per hour) and has a microsleep of 4 seconds. How many meters does the car travel in that time?",
+   "why": {
+    "correct": "$30 \\times 4 = 120$ meters, longer than a football field, with nobody at the wheel."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      30,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 7.5,
+      "why": "You divided. Each second the car covers 30 meters, so multiply by 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-why-sleep-12",
+   "unit": "consciousness",
+   "topic": "why-sleep",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suri needs 8 hours of sleep and gets 6 hours and 15 minutes on each of five work nights. How large is the shortage after the five nights, in hours?",
+   "why": {
+    "correct": "Each night is $8 - 6.25 = 1.75$ hours short, and $5 \\times 1.75 = 8.75$ hours: more than one whole night."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      {
+       "fn": "sub",
+       "args": [
+        8,
+        6.25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 1.75,
+      "why": "That is the shortage of one night. Multiply it by the five nights."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5,
+        {
+         "fn": "sub",
+         "args": [
+          8,
+          6.15
+         ]
+        }
+       ]
+      },
+      "why": "You wrote 15 minutes as 0.15 hours. A quarter of an hour is 0.25."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-why-sleep-13",
+   "unit": "consciousness",
+   "topic": "why-sleep",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which finding is hardest to explain if sleep did nothing but save energy and keep animals out of danger?",
+   "options": [
+    "Animals kept awake in a safe, warm cage with plenty of food still decline",
+    "Many animals that see poorly in the dark sleep at night",
+    "Small bats that hide in caves sleep for much of the day",
+    "Body temperature falls a little during sleep"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So the adaptive theory may be right about when animals sleep and incomplete about why they need to.",
+    "options": [
+     "Right: danger and energy are taken care of there, and yet the lack of sleep does harm.",
+     "This fits too: moving about would gain them little.",
+     "This fits the idea well.",
+     "A cooler body saves energy, as the idea predicts."
+    ]
+   }
+  },
+  {
+   "id": "ips-why-sleep-14",
+   "unit": "consciousness",
+   "topic": "why-sleep",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match each finding to the idea it supports best.",
+   "why": {
+    "correct": "The ideas do not exclude each other. Sleep may have started for one reason and taken on more jobs."
+   },
+   "specific": {
+    "frame": "Growth hormone is released mainly in deep sleep: ___. Large grazing animals that are hunted sleep a few hours a day, while a bat in a safe cave can sleep nearly 20: ___.",
+    "slots": {
+     "a": {
+      "label": "Growth hormone",
+      "options": [
+       "restoration theory",
+       "adaptive theory of sleep"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That theory is about safety and energy, not about repair."
+      }
+     },
+     "b": {
+      "label": "Bats and grazers",
+      "options": [
+       "adaptive theory of sleep",
+       "restoration theory"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "If repair decided it, a big, hard-working grazer should need more sleep than a small bat."
+      }
+     }
+    },
+    "model": "Growth hormone in deep sleep fits the restoration theory. Sleep times that follow danger and food fit the adaptive theory of sleep."
+   }
+  },
+  {
+   "id": "ips-why-sleep-15",
+   "unit": "consciousness",
+   "topic": "why-sleep",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For five nights a laboratory wakes Imre each time he enters REM sleep. On the sixth night he may sleep as he likes. What is most likely?",
+   "options": [
+    "More REM sleep than usual",
+    "No REM sleep, since the brain has unlearned it",
+    "More N1 and less of each other stage",
+    "The usual amount of REM sleep"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Alcohol and some medicines also hold REM sleep down, and vivid dreams can follow when a person stops.",
+    "options": [
+     "Right: this is REM rebound, a sign that the brain makes up for what it missed.",
+     "The opposite happens.",
+     "Nothing in the procedure would lead to that.",
+     "The brain acts as if it kept count."
+    ]
+   }
+  },
+  {
+   "id": "ips-why-sleep-16",
+   "unit": "consciousness",
+   "topic": "why-sleep",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A video says, \"During sleep your brain is washed clean. Science has proved it.\" What should a careful viewer know? Select all that apply.",
+   "options": [
+    "The idea has been shown to be false",
+    "A 2024 study in mice found slower clearing during sleep",
+    "The first evidence came from mice",
+    "The brain produces no waste that needs to be removed"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "\"Researchers disagree\" is a real answer. It tells you what to look for next.",
+    "options": [
+     "The findings conflict. That is not the same as proof that it is wrong.",
+     "Right: the methods differ, and the question is open.",
+     "Right: a well-known 2013 study reported faster clearing in sleeping mice.",
+     "It does produce waste, day and night."
+    ]
+   }
+  },
+  {
+   "id": "ips-why-sleep-17",
+   "unit": "consciousness",
+   "topic": "why-sleep",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which changes are typical after several nights of too little sleep? Select all that apply.",
+   "options": [
+    "A shorter temper",
+    "Slower reactions and lapses of attention",
+    "Sharper judgment of one's own state",
+    "Less appetite for sweet and fatty food"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Attention suffers first. That is why tired people can still hold a conversation but should not drive.",
+    "options": [
+     "Right: people react more strongly to small annoyances.",
+     "Right: these are among the first and clearest effects.",
+     "People tend to underrate how impaired they are.",
+     "Studies usually find more appetite for it."
+    ]
+   }
+  }
+ ]
+}
