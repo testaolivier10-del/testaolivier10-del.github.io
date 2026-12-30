@@ -1,0 +1,652 @@
+{
+ "stimuli": {
+  "voting-participation-s1": {
+   "kind": "quantitative",
+   "title": "Who voted in 2024?",
+   "text": "The Census Bureau asks adult citizens after each national election whether they were registered and whether they voted.",
+   "source": "Census Bureau, 2024 Presidential Election Voting and Registration Tables (April 30, 2025)",
+   "table": {
+    "caption": "Share of adult citizens who said they voted",
+    "cols": [
+     "Adult citizens",
+     "Voted in November 2024"
+    ],
+    "rows": [
+     [
+      "All",
+      "65.3%"
+     ],
+     [
+      "Men",
+      "63.7%"
+     ],
+     [
+      "Women",
+      "66.9%"
+     ],
+     [
+      "High school diploma, no college",
+      "52.5%"
+     ],
+     [
+      "Bachelor's degree",
+      "77.2%"
+     ],
+     [
+      "Advanced degree",
+      "82.5%"
+     ]
+    ]
+   }
+  },
+  "voting-participation-s2": {
+   "kind": "quantitative",
+   "title": "One vote count, two sets of rules",
+   "text": "In invented Pellworth 200,000 people vote for a council of 10 seats. Kites, Owls and Larks are the three parties.",
+   "invented": true,
+   "table": {
+    "caption": "Votes and seats in Pellworth (invented data for practice)",
+    "cols": [
+     "Party",
+     "Votes",
+     "Seats if each of 10 districts goes to the front-runner"
+    ],
+    "rows": [
+     [
+      "Kites",
+      "84,000",
+      "7"
+     ],
+     [
+      "Owls",
+      "76,000",
+      "3"
+     ],
+     [
+      "Larks",
+      "40,000",
+      "0"
+     ]
+    ]
+   }
+  },
+  "voting-participation-s3": {
+   "kind": "text",
+   "title": "Two speakers on one rule",
+   "text": "At an invented town meeting two people speak on a plan to require photo identification at the polls. Read what they say. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Mr. Adeyemi, in favor:</b> \"We show a card to board a plane or pick up a parcel. A vote is worth more than a parcel. If someone votes in your name, you may not find out. The card costs nothing under this plan. And people who trust the count accept the result, also when they lose.\"<br><b>Ms. Lindqvist, against:</b> \"Cases of one person voting as another are very rare, so the rule solves a problem that we do not have. The card is free. The birth certificate for it is not, and the office is an hour away and open on weekdays. Those who drive won't notice. Those who are old, poor or disabled will.\""
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-voting-participation-1",
+   "unit": "politics-power",
+   "topic": "voting-participation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does an interest group differ from a political party?",
+   "options": [
+    "It does not run candidates of its own",
+    "It works in secret",
+    "It speaks for business and not for workers or patients",
+    "It is not allowed to spend money"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The line can blur. Some movements begin as interest groups and later become parties.",
+    "options": [
+     "Right: it tries to influence those who govern.",
+     "Most are registered and seek attention.",
+     "Unions, patients and churches have such groups too.",
+     "Many spend a great deal, within the law."
+    ]
+   }
+  },
+  {
+   "id": "sgy-voting-participation-2",
+   "unit": "politics-power",
+   "topic": "voting-participation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points was turnout higher among people with an advanced degree than among those with a high school diploma?",
+   "stimulus": "voting-participation-s1",
+   "why": {
+    "correct": "$82.5 - 52.5 = 30$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      82.5,
+      52.5
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        77.2,
+        52.5
+       ]
+      },
+      "why": "That is the gap for a bachelor's degree."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        66.9,
+        63.7
+       ]
+      },
+      "why": "That is the gap between women and men."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-voting-participation-3",
+   "unit": "politics-power",
+   "topic": "voting-participation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the same survey 73.6% of adult citizens were registered. What percent of the registered said they voted?",
+   "stimulus": "voting-participation-s1",
+   "why": {
+    "correct": "$\\frac{65.3}{73.6} = 88.7\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      65.3,
+      73.6
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        73.6,
+        65.3
+       ]
+      },
+      "why": "That is the share of citizens who registered and did not vote."
+     },
+     {
+      "value": 65.3,
+      "why": "That is out of all adult citizens. Divide by the registered."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-voting-participation-4",
+   "unit": "politics-power",
+   "topic": "voting-participation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Counts of ballots give a lower turnout than this survey does. What is the most likely reason?",
+   "stimulus": "voting-participation-s1",
+   "options": [
+    "Many ballots are thrown out by officials after the voter has gone home",
+    "Some nonvoters say they voted",
+    "The survey leaves out people without a degree",
+    "Turnout changed after the election"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is social desirability bias. Compare groups within one source, and keep in mind that the level is a little high.",
+    "options": [
+     "Rejected ballots are a small share. They do not explain the gap.",
+     "Right: voting is what a good citizen is expected to do.",
+     "The table has a row for them.",
+     "The election was over when both numbers were made."
+    ]
+   }
+  },
+  {
+   "id": "sgy-voting-participation-5",
+   "unit": "politics-power",
+   "topic": "voting-participation",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which explanation of the gap by schooling uses social structure?",
+   "stimulus": "voting-participation-s1",
+   "options": [
+    "Schooling brings time, skills and contacts who ask you to vote",
+    "People without a degree care less for their country",
+    "Clever people both study and vote, and nothing else plays a part in it",
+    "Universities make voting a duty"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Verba, Schlozman and Brady (1995) summed up why people stay away: they can't, they don't want to, or nobody asked.",
+    "options": [
+     "Right: these come with a position in society.",
+     "The table shows no feelings, and surveys on national pride do not bear this out.",
+     "This puts everything into the person and overlooks what school and job provide.",
+     "None does so in the United States."
+    ]
+   }
+  },
+  {
+   "id": "sgy-voting-participation-6",
+   "unit": "politics-power",
+   "topic": "voting-participation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The council wants to share out the 10 seats in proportion to the votes. How many seats do the Larks get?",
+   "stimulus": "voting-participation-s2",
+   "why": {
+    "correct": "$\\frac{40000}{200000} = 20\\%$ of the votes. $0.20 \\times 10 = 2$ seats."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      {
+       "fn": "div",
+       "args": [
+        40000,
+        200000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "seats",
+    "tol": 0.01,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "That is their result under the district rule."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10,
+        0.4
+       ]
+      },
+      "why": "You read 40,000 as 40%. Divide by all 200,000 votes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-voting-participation-7",
+   "unit": "politics-power",
+   "topic": "voting-participation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which result of the district rule would its supporters point to first?",
+   "stimulus": "voting-participation-s2",
+   "options": [
+    "A council that mirrors the voters",
+    "More parties on the council",
+    "A clear winner who can govern alone",
+    "Fewer wasted votes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Those who prefer proportional rules answer that 42% of the votes should not bring 70% of the seats. Each side values something real.",
+    "options": [
+     "It does not. One voter in five has no seat.",
+     "There are two, and three under proportional rules.",
+     "Right: one party has seven of ten seats and can be held to account.",
+     "All 40,000 votes for the Larks elect no one."
+    ]
+   }
+  },
+  {
+   "id": "sgy-voting-participation-8",
+   "unit": "politics-power",
+   "topic": "voting-participation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "Rosa likes the Larks best and the Owls second. In her district she votes for the Owls. How do the rules explain her choice?",
+   "stimulus": "voting-participation-s2",
+   "options": [
+    "The rules forbid a vote for the Larks",
+    "A Lark vote would win no seat there",
+    "She has been socialized out of her real opinion by her parents and friends",
+    "Proportional rules punish small parties"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Maurice Duverger noted in the 1950s that this logic, repeated by many voters, favors two large parties. The United States is the best known case.",
+    "options": [
+     "The Larks were on the ballot and got 40,000 votes.",
+     "Right: so she backs the stronger of her two favorites.",
+     "Her opinion is unchanged. Her tactic follows the rules.",
+     "In her district the seat goes to the front-runner."
+    ]
+   }
+  },
+  {
+   "id": "sgy-voting-participation-9",
+   "unit": "politics-power",
+   "topic": "voting-participation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "On which point do the two speakers in fact agree?",
+   "stimulus": "voting-participation-s3",
+   "options": [
+    "The card itself would be free",
+    "Impersonation is common",
+    "The rule would keep some people from voting",
+    "A vote matters less than a parcel"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Finding what is shared shows what is really in dispute: how large the risk is, how large the burden is, and how to weigh the two.",
+    "options": [
+     "Right: he says so, and she grants it.",
+     "She calls it very rare, and he speaks of the risk and not of how often it happens.",
+     "He does not say so.",
+     "He says the opposite, and she does not touch on it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-voting-participation-10",
+   "unit": "politics-power",
+   "topic": "voting-participation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which study would best test Ms. Lindqvist's claim about who stays away?",
+   "stimulus": "voting-participation-s3",
+   "options": [
+    "Ask people whether they like the rule",
+    "Count how many adults have a driver's license",
+    "Look at one town in the year after the rule starts",
+    "Compare turnout by group in places with and without the rule, before and after"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such studies exist. A large one on the United States (Cantoni and Pons, 2021) found no clear effect on turnout, and none on fraud. Others find small effects for some groups.",
+    "options": [
+     "Approval is a different matter from turnout. Surveys in the United States find wide support for showing a card.",
+     "It shows who might be affected and not who stays away because of the rule.",
+     "Turnout goes up and down with each election, so one town and one year tell little.",
+     "Right: so other changes can be told apart from the rule."
+    ]
+   }
+  },
+  {
+   "id": "sgy-voting-participation-11",
+   "unit": "politics-power",
+   "topic": "voting-participation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part of the dispute can research not settle by itself?",
+   "stimulus": "voting-participation-s3",
+   "options": [
+    "How often people vote in another's name",
+    "How many adults lack a photo card",
+    "How much burden is worth how much security",
+    "Whether turnout fell where such a rule began"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Weber's rule on value neutrality applies. Research can say what a rule does. Citizens have to decide what they want.",
+    "options": [
+     "This can be studied, though it is not easy.",
+     "Surveys and records can count them.",
+     "Right: this is a question of values.",
+     "This can be measured and compared."
+    ]
+   }
+  },
+  {
+   "id": "sgy-voting-participation-12",
+   "unit": "politics-power",
+   "topic": "voting-participation",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Jonas has heard his parents argue about taxes since he was six. At 18 he votes as they do. Which idea describes this best?",
+   "options": [
+    "Gerrymandering",
+    "Political socialization",
+    "Political participation through an interest group",
+    "Routinization of charisma"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The parents' party is still one of the best predictors of a young person's own. School, friends, work and events such as a war can change it later.",
+    "options": [
+     "That is about the lines of districts.",
+     "Right: views and habits are learned, first of all at home.",
+     "No group of this kind appears.",
+     "That is about how movements outlive a leader."
+    ]
+   }
+  },
+  {
+   "id": "sgy-voting-participation-13",
+   "unit": "politics-power",
+   "topic": "voting-participation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A region has 50 voters for the Elms and 50 for the Pines, and five districts of 20 voters. One map packs 18 Elm voters into one district and splits the other 32 evenly, eight to each of the rest. How many districts do the Pines win?",
+   "options": [
+    "4",
+    "1",
+    "2 or 3, since support is even",
+    "5"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is gerrymandering: pack some of the rival's voters into one district and spread the rest thin. Both large US parties have done it where they drew the map.",
+    "options": [
+     "Right: in each of the other four they lead by 12 to 8.",
+     "That is the number the Elms win.",
+     "It would be so if the lines followed no plan.",
+     "In the packed district the Elms lead by 18 to 2."
+    ]
+   }
+  },
+  {
+   "id": "sgy-voting-participation-14",
+   "unit": "politics-power",
+   "topic": "voting-participation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are forms of political participation? Select all that apply.",
+   "options": [
+    "Signing a petition against a new road",
+    "Reading the sports pages",
+    "Paying a parking fine",
+    "Giving ten dollars to a campaign"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Voting is the most common form, and for many people the only one. The other forms are even more unequal by income and schooling.",
+    "options": [
+     "Right: it tries to influence a decision.",
+     "Not right: it has no aim to influence government.",
+     "Not right: it is obeying a rule and does not try to change one.",
+     "Right: money is one way of supporting a side."
+    ]
+   }
+  },
+  {
+   "id": "sgy-voting-participation-15",
+   "unit": "politics-power",
+   "topic": "voting-participation",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences about an election.",
+   "why": {
+    "correct": "Rules, maps and groups all shape what a vote can do."
+   },
+   "specific": {
+    "frame": "The share of citizens who cast a ballot is the ___. A teachers' group that presses lawmakers on class size is an ___. A map drawn to favor one side is the product of ___.",
+    "slots": {
+     "a": {
+      "label": "The share",
+      "options": [
+       "turnout",
+       "plurality"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A plurality is the largest number of votes for one candidate."
+      }
+     },
+     "b": {
+      "label": "The teachers' group",
+      "options": [
+       "interest group",
+       "electoral district"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A district is an area that elects a member."
+      }
+     },
+     "c": {
+      "label": "The map",
+      "options": [
+       "gerrymandering",
+       "proportional representation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That rule gives seats by share of votes, whatever the map."
+      }
+     }
+    },
+    "model": "The share of citizens who cast a ballot is the turnout. A teachers' group that presses lawmakers on class size is an interest group. A map drawn to favor one side is the product of gerrymandering."
+   }
+  },
+  {
+   "id": "sgy-voting-participation-16",
+   "unit": "politics-power",
+   "topic": "voting-participation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2024 the Pew Research Center followed adult citizens over three national elections (2020, 2022, 2024): 41% voted in all three and 26% in none. What percent voted in one or two?",
+   "why": {
+    "correct": "$100 - (41 + 26) = 33\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      {
+       "fn": "add",
+       "args": [
+        41,
+        26
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        41,
+        26
+       ]
+      },
+      "why": "That is the gap between the two groups."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        41,
+        26
+       ]
+      },
+      "why": "Those are the two groups at the ends. Take them off 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-voting-participation-17",
+   "unit": "politics-power",
+   "topic": "voting-participation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In Tariq's building 3 in 10 vote. Across the street, where most belong to a union with a hall on the corner, it is 6 in 10. Tariq says, \"I follow the news. I just never got around to it.\" Which reason fits his case best?",
+   "options": [
+    "Nobody asked him",
+    "He can't, since he lacks the right to vote",
+    "He doesn't want to, since politics bores him",
+    "The building has a weaker character than its neighbors across the street"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Being asked by someone you know is among the strongest nudges to vote. Groups do this as a matter of course.",
+    "options": [
+     "Right: he is interested, and no group draws him in.",
+     "Nothing in the case says so.",
+     "He follows the news.",
+     "A building has no character. The case points to membership."
+    ]
+   }
+  }
+ ]
+}
