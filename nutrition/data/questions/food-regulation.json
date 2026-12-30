@@ -1,0 +1,652 @@
+{
+ "stimuli": {
+  "food-regulation-s1": {
+   "kind": "quantitative",
+   "title": "One lunch, many offices",
+   "text": "A student looks up who is in charge of the food on a tray.",
+   "invented": true,
+   "table": {
+    "caption": "Who does what in the United States (invented data for practice)",
+    "cols": [
+     "Food",
+     "Lead agency"
+    ],
+    "rows": [
+     [
+      "Frozen pepperoni pizza",
+      "USDA (FSIS)"
+     ],
+     [
+      "Frozen cheese pizza",
+      "FDA"
+     ],
+     [
+      "Pesticide limit on the tomatoes",
+      "EPA"
+     ],
+     [
+      "Cleanliness of the cafeteria",
+      "County health department"
+     ],
+     [
+      "Counting the cases if people fall ill",
+      "CDC and state health departments"
+     ]
+    ]
+   }
+  },
+  "food-regulation-s2": {
+   "kind": "quantitative",
+   "title": "Soup with a plan",
+   "text": "A soup factory writes a plan against germs. The kettle must reach 165 °F for 15 seconds or more. After that the soup must fall from 135 to 70 °F within 2 hours.",
+   "invented": true,
+   "table": {
+    "caption": "Records of one day (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Batch",
+     "Kettle",
+     "Cooled from 135 to 70 °F in"
+    ],
+    "rows": [
+     [
+      "1",
+      "171 °F, 20 s",
+      "1 h 35 min"
+     ],
+     [
+      "2",
+      "168 °F, 18 s",
+      "2 h 50 min"
+     ],
+     [
+      "3",
+      "159 °F, 20 s",
+      "1 h 40 min"
+     ],
+     [
+      "4",
+      "166 °F, 16 s",
+      "1 h 55 min"
+     ]
+    ]
+   }
+  },
+  "food-regulation-s3": {
+   "kind": "quantitative",
+   "title": "Spinach on the way back",
+   "text": "On May 3 a company learns that its spinach may carry STEC. It packed 48,000 bags in this lot.",
+   "invented": true,
+   "table": {
+    "caption": "Course of the recall (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Day",
+     "Bags found and taken back"
+    ],
+    "rows": [
+     [
+      "May 4",
+      "19,200"
+     ],
+     [
+      "May 6",
+      "12,000"
+     ],
+     [
+      "May 10",
+      "4,800"
+     ],
+     [
+      "Later",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-food-regulation-1",
+   "unit": "food-safety",
+   "topic": "food-regulation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do the two pizzas have different agencies?",
+   "stimulus": "food-regulation-s1",
+   "options": [
+    "The pizza with cheese is frozen for longer, and time decides",
+    "Meat and poultry belong to the USDA, most other food to the FDA",
+    "The FDA looks after food without fat, and pepperoni has much of it",
+    "Cheese is made in fewer states than pepperoni"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The split is more than a hundred years old. It began with two laws passed on the same day in 1906.",
+    "options": [
+     "Both are frozen, and time plays no part.",
+     "Right: pepperoni is meat.",
+     "Fat has nothing to do with it.",
+     "The number of states does not decide it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-regulation-2",
+   "unit": "food-safety",
+   "topic": "food-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You find mouse droppings on the counter of a sandwich shop. Whom should you call?",
+   "stimulus": "food-regulation-s1",
+   "options": [
+    "The EPA",
+    "The Centers for Disease Control and Prevention",
+    "The FDA",
+    "The local health department"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many counties publish the results of inspections online.",
+    "options": [
+     "It sets pesticide limits.",
+     "It studies outbreaks and does not inspect shops.",
+     "It writes model rules, and others inspect shops.",
+     "Right: counties and states inspect restaurants."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-regulation-3",
+   "unit": "food-safety",
+   "topic": "food-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The CDC links 60 illnesses to one brand of cheese. Who can order the dairy to act?",
+   "stimulus": "food-regulation-s1",
+   "options": [
+    "The CDC, since it has counted the illnesses and knows the brand",
+    "The EPA, since farms use pesticides",
+    "The FDA or the state",
+    "A hospital that has treated the patients"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Finding and enforcing are kept apart. In an outbreak the agencies work as one team.",
+    "options": [
+     "It has no such power.",
+     "It does not act on outbreaks.",
+     "Right: the CDC finds the source, and others enforce.",
+     "Hospitals report cases."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-regulation-4",
+   "unit": "food-safety",
+   "topic": "food-regulation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which batches missed a critical limit?",
+   "stimulus": "food-regulation-s2",
+   "options": [
+    "2 and 3",
+    "1 and 4",
+    "2 and 4",
+    "3 and 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare each batch with both limits.",
+    "options": [
+     "Right: one cooled too slowly, the other did not get hot enough.",
+     "Both met both limits.",
+     "The last batch met both limits.",
+     "The last batch met both limits."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-regulation-5",
+   "unit": "food-safety",
+   "topic": "food-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What should happen with batch 3, which is still in the kettle?",
+   "stimulus": "food-regulation-s2",
+   "options": [
+    "It can be sold with a warning",
+    "It should be mixed with batch 1, so that the average is above 165 °F",
+    "Heat it again to the limit, and write down what was done",
+    "It has to be thrown away in each case"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For batch 2, heating again might leave a toxin. It is safer to discard it.",
+    "options": [
+     "The factory knows that it may be unsafe.",
+     "Averages do not kill germs.",
+     "Right: a plan names the correction in advance.",
+     "It has not cooled yet, so heating still works."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-regulation-6",
+   "unit": "food-safety",
+   "topic": "food-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the factory check each batch at two steps, and not the finished soup in a laboratory?",
+   "stimulus": "food-regulation-s2",
+   "options": [
+    "Laboratories do not have a test for germs in a soup that has been cooked",
+    "A sample can miss germs, and the steps protect each bowl",
+    "Tests change the taste of the soup",
+    "The law forbids tests of finished food"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The method was developed around 1960 to make food for astronauts safe.",
+    "options": [
+     "They have.",
+     "Right: this is the idea behind HACCP.",
+     "A few spoons are taken from one bowl.",
+     "Tests are allowed and used as an extra check."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-regulation-7",
+   "unit": "food-safety",
+   "topic": "food-regulation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the bags was taken back?",
+   "stimulus": "food-regulation-s3",
+   "why": {
+    "correct": "$19{,}200 + 12{,}000 + 4{,}800 = 36{,}000$. $\\frac{36{,}000}{48{,}000} \\times 100 = 75\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          19200,
+          12000
+         ]
+        },
+        4800
+       ]
+      },
+      48000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        19200,
+        48000
+       ]
+      },
+      "why": "That is the first day alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-regulation-8",
+   "unit": "food-safety",
+   "topic": "food-regulation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where are most of the other bags, probably?",
+   "stimulus": "food-regulation-s3",
+   "options": [
+    "Still on the shelves",
+    "In the hands of the inspectors",
+    "Still at the plant",
+    "Eaten or thrown away at home"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is why speed counts more than the final percent.",
+    "options": [
+     "Shops take food off quickly, and spinach would be old by then.",
+     "They need a few samples.",
+     "The company knows what it shipped.",
+     "Right: spinach is used within days."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-regulation-9",
+   "unit": "food-safety",
+   "topic": "food-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which class does this recall belong to?",
+   "stimulus": "food-regulation-s3",
+   "options": [
+    "Class I",
+    "Class II",
+    "Class III",
+    "It has no class, since the company called the food back on its own"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Most recalls are started by the companies. Since 2011 the FDA can order one.",
+    "options": [
+     "Right: STEC can cause kidney failure and death.",
+     "That is for a remote chance of serious harm.",
+     "That is for faults that are unlikely to harm.",
+     "The FDA gives a class to these as well."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-regulation-10",
+   "unit": "food-safety",
+   "topic": "food-regulation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With paper records it takes 6 days to find all shops that got a lot, with digital ones 0.5 days. A lot sells 1,500 bags a day. How many fewer bags are sold with digital records?",
+   "stimulus": "food-regulation-s3",
+   "why": {
+    "correct": "$6 - 0.5 = 5.5$ days. $5.5 \\times 1{,}500 = 8{,}250$ bags."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        6,
+        0.5
+       ]
+      },
+      1500
+     ]
+    },
+    "prob": false,
+    "unit": "bags",
+    "askUnit": false,
+    "tol": 10,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6,
+        1500
+       ]
+      },
+      "why": "With digital records half a day of sales still happens. Subtract it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-regulation-11",
+   "unit": "food-safety",
+   "topic": "food-regulation",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which foods are inspected by the USDA and not by the FDA? Select all that apply.",
+   "options": [
+    "Milk",
+    "Beef steaks",
+    "Apples",
+    "Chicken breasts"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Eggs are split: the FDA is in charge of eggs in the shell, the USDA of liquid egg.",
+    "options": [
+     "It belongs to the FDA and the states.",
+     "Right: an inspector is present when animals are slaughtered.",
+     "They belong to the FDA.",
+     "Right: poultry has its own law of 1957."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-regulation-12",
+   "unit": "food-safety",
+   "topic": "food-regulation",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"It is on sale, so the FDA must have approved it.\" What is wrong with this sentence?",
+   "options": [
+    "Nothing, since food needs a permit like a medicine",
+    "The USDA approves each food, not the FDA",
+    "Food is not approved one by one; companies have to make it safe",
+    "The FDA approves the price and not the content"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The FDA inspects, tests and acts on problems. Supplements, too, come to market without approval.",
+    "options": [
+     "It does not.",
+     "It does not either.",
+     "Right: additives and dyes are the exception.",
+     "It has no say in prices."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-regulation-13",
+   "unit": "food-safety",
+   "topic": "food-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cookie contains walnuts, but the label does not list them. Nobody is ill yet. Is a recall needed?",
+   "options": [
+    "No, since walnuts are a healthy food",
+    "Yes, an allergen that is missing on the label can kill",
+    "No, since a recall needs at least two ill people",
+    "It is enough to correct the label on the next batch of cookies and let shops sell the rest"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A recall is about what could happen.",
+    "options": [
+     "For some people they are deadly.",
+     "Right: this is one of the most common reasons for a recall.",
+     "A risk is enough.",
+     "The old ones would still be out there."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-regulation-14",
+   "unit": "food-safety",
+   "topic": "food-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What did the Food Safety Modernization Act of 2011 change?",
+   "options": [
+    "It put the weight on preventing problems",
+    "It moved meat from the USDA to the FDA",
+    "It made the states stop inspecting restaurants",
+    "It set the price that companies pay for each case of illness"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It also asks importers to check their suppliers abroad.",
+    "options": [
+     "Right: companies need written safety plans, and the FDA can order recalls.",
+     "The split remained.",
+     "They go on.",
+     "It has no such rule."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-regulation-15",
+   "unit": "food-safety",
+   "topic": "food-regulation",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A newspaper writes: \"Recalls doubled in ten years, so our food has become twice as dangerous.\" What is missing?",
+   "options": [
+    "Nothing, since recalls measure danger directly",
+    "The names of the companies",
+    "The price of the recalled food",
+    "Whether tests and rules changed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "DNA tests of germs now link patients who would have gone unnoticed twenty years ago.",
+    "options": [
+     "They measure what is found and called back.",
+     "They do not answer the question.",
+     "It has no bearing on safety.",
+     "Right: better detection raises the count too."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-regulation-16",
+   "unit": "food-safety",
+   "topic": "food-regulation",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the path of an outbreak.",
+   "why": {
+    "correct": "From the first patient to the recall often takes three to four weeks or more."
+   },
+   "specific": {
+    "frame": "Patients in several states carry the same strain of <i>Salmonella</i>. The ___ asks them what they ate. Shopping records lead to one farm, thanks to ___. The company starts ___.",
+    "slots": {
+     "a": {
+      "label": "Agency",
+      "options": [
+       "CDC, with the states",
+       "EPA",
+       "World Trade Organization"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It sets limits for pesticides.",
+       "2": "It deals with trade."
+      }
+     },
+     "b": {
+      "label": "Tool",
+      "options": [
+       "traceability",
+       "pasteurization",
+       "crop rotation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is brief heating.",
+       "2": "That is a way of farming."
+      }
+     },
+     "c": {
+      "label": "Step",
+      "options": [
+       "a recall",
+       "a health claim",
+       "a clinical trial"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a sentence on a label.",
+       "2": "No treatment is being tested."
+      }
+     }
+    },
+    "model": "The CDC and the states find the link, traceability leads to the farm, and a recall takes the food back."
+   }
+  },
+  {
+   "id": "ntr-food-regulation-17",
+   "unit": "food-safety",
+   "topic": "food-regulation",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A county has 1,260 restaurants, each to be inspected twice a year. An inspector manages 420 inspections a year. How many inspectors are needed? Write the calculation.",
+   "why": {
+    "correct": "$1{,}260 \\times 2 = 2{,}520$ inspections. $\\frac{2{,}520}{420} = 6$ inspectors."
+   },
+   "setup": {
+    "answer": "1260 * 2 / 420",
+    "mistakes": [
+     {
+      "expr": "1260 * 1 / 420",
+      "why": "Each restaurant is visited twice."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         1260,
+         2
+        ]
+       },
+       420
+      ]
+     },
+     "prob": false,
+     "unit": "inspectors",
+     "askUnit": false,
+     "tol": 0.05
+    }
+   }
+  }
+ ]
+}
