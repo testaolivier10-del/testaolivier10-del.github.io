@@ -16,6 +16,6 @@ Written problems: `frq-area-volume-wooden-bowl` (10 points), `frq-area-volume-on
   (that part was being written at the same time).
 - Integrals: each one is done by the power rule, a known antiderivative or substitution. None needs parts, a trigonometric integral or trigonometric substitution.
 - Facts: none from the web. All data tables (cistern, canoe, tree trunk, gravel heap) are invented and marked so.
-- Originality: overlap script run for the chapter, 9 words or more: only stock phrases and file syntax, one shared formula for a half circle. Standard forms that any course has: ball with a hole, wedge of a cylinder,
+- Originality: overlap script run for the chapter, 9 words or more: in the 60 longest runs only stock phrases, file syntax and one shared formula for a half circle. Standard forms that any course has: ball with a hole, wedge of a cylinder,
   pyramid, base disk with triangles, stack of cards. The bowl was searched (titles only, no match seen in them).
 - To look at: 11.3 item 13 (region on both sides of the axis) and 11.4 item 15 (axis through the region) test a case that some courses leave out.
