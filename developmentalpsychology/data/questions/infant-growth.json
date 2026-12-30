@@ -1,0 +1,662 @@
+{
+ "stimuli": {
+  "infant-growth-s1": {
+   "kind": "quantitative",
+   "title": "A year on the scale",
+   "text": "The World Health Organization measured healthy, breastfed children in six countries to see how children grow under good conditions. The table shows the middle weight for boys.",
+   "source": "WHO Child Growth Standards, 2006",
+   "table": {
+    "caption": "50th percentile of weight",
+    "cols": [
+     "Age (months)",
+     "Middle weight, boys (kg)"
+    ],
+    "rows": [
+     [
+      "0",
+      "3.3"
+     ],
+     [
+      "3",
+      "6.4"
+     ],
+     [
+      "6",
+      "7.9"
+     ],
+     [
+      "9",
+      "8.9"
+     ],
+     [
+      "12",
+      "9.6"
+     ]
+    ]
+   }
+  },
+  "infant-growth-s2": {
+   "kind": "quantitative",
+   "title": "Two paths on the chart",
+   "text": "Two girls are weighed at each checkup. The table shows the percentile for weight.",
+   "invented": true,
+   "table": {
+    "caption": "Weight percentiles at five checkups (invented data for practice)",
+    "cols": [
+     "Age (months)",
+     "Hedda",
+     "Ines"
+    ],
+    "rows": [
+     [
+      "2",
+      "12th",
+      "70th"
+     ],
+     [
+      "4",
+      "10th",
+      "68th"
+     ],
+     [
+      "6",
+      "13th",
+      "41st"
+     ],
+     [
+      "9",
+      "11th",
+      "18th"
+     ],
+     [
+      "12",
+      "12th",
+      "6th"
+     ]
+    ]
+   }
+  },
+  "infant-growth-s3": {
+   "kind": "quantitative",
+   "title": "Growing overnight?",
+   "text": "Parents say that babies grow overnight. A researcher measures the length of one baby girl each evening for ten days, three times each evening, and takes the average.",
+   "invented": true,
+   "table": {
+    "caption": "Length of one girl on ten days (invented data for practice)",
+    "cols": [
+     "Day",
+     "Length (cm)"
+    ],
+    "rows": [
+     [
+      "1 to 4",
+      "61.2 each day"
+     ],
+     [
+      "5",
+      "62.1"
+     ],
+     [
+      "6 to 9",
+      "62.1 each day"
+     ],
+     [
+      "10",
+      "62.8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-infant-growth-1",
+   "unit": "infancy-physical",
+   "topic": "infant-growth",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "About when does a baby born at term weigh three times as much as at birth?",
+   "options": [
+    "At 5 months",
+    "At 8 months",
+    "At about 1 year",
+    "At about 3 years"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Double by about 4 to 6 months, triple by about a year. No later year of life comes close.",
+    "options": [
+     "That is about when the weight has doubled.",
+     "Not yet, for most babies.",
+     "Right: from about 3.3 kg to between 9 and 10 kg.",
+     "By then it is more than four times."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-growth-2",
+   "unit": "infancy-physical",
+   "topic": "infant-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average gain per month in the first three months, in kg?",
+   "stimulus": "infant-growth-s1",
+   "why": {
+    "correct": "$\\frac{6.4 - 3.3}{3} = \\frac{3.1}{3} = 1.03$ kg a month."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        6.4,
+        3.3
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "kg/month",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        6.4,
+        3.3
+       ]
+      },
+      "why": "That is the gain over all three months. Divide by 3."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6.4,
+        3
+       ]
+      },
+      "why": "Take off the weight at birth first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-growth-3",
+   "unit": "infancy-physical",
+   "topic": "infant-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as large is the gain in the first three months as the gain from 9 to 12 months?",
+   "stimulus": "infant-growth-s1",
+   "why": {
+    "correct": "$\\frac{6.4 - 3.3}{9.6 - 8.9} = \\frac{3.1}{0.7} = 4.4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        6.4,
+        3.3
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        9.6,
+        8.9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6.4,
+        9.6
+       ]
+      },
+      "why": "Compare the gains and not the weights."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        3.1,
+        0.7
+       ]
+      },
+      "why": "That is the difference in kg. Divide for \"how many times\"."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-growth-4",
+   "unit": "infancy-physical",
+   "topic": "infant-growth",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A father sees that his son gained 3 kg in the first three months and just 0.7 kg from month 9 to month 12. He fears that something is wrong. What is the best answer?",
+   "stimulus": "infant-growth-s1",
+   "options": [
+    "Growth should stay the same from month to month",
+    "Slowing is the usual pattern in the first year",
+    "The boy has stopped eating well",
+    "The boy was overfed at first"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If growth went on at the pace of the first three months, a child would weigh over 60 kg on the fifth birthday.",
+    "options": [
+     "It slows down in all healthy babies.",
+     "Right: his son follows the middle curve closely.",
+     "The table shows that this gain is typical.",
+     "A gain of about 1 kg a month is typical at first."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-growth-5",
+   "unit": "infancy-physical",
+   "topic": "infant-growth",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which girl should worry the doctor more?",
+   "stimulus": "infant-growth-s2",
+   "options": [
+    "Ines, whose percentile keeps falling",
+    "Hedda, who is far below the middle",
+    "Both, since neither ends near the 50th",
+    "Neither, since both have gained weight"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The path matters more than one point.",
+    "options": [
+     "Right: she has crossed several curves in half a year.",
+     "She follows her own low curve steadily. Someone has to be at the 12th percentile.",
+     "The 50th is the middle and not a goal.",
+     "A fall across the curves means that gain is too slow."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-growth-6",
+   "unit": "infancy-physical",
+   "topic": "infant-growth",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does Hedda's value at 6 months mean?",
+   "stimulus": "infant-growth-s2",
+   "options": [
+    "She has 13% of the weight that she should have",
+    "She is 13% lighter than the average girl",
+    "About 13 of 100 girls of her age weigh less",
+    "She has gained 13% since the last visit"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Read a percentile as a place in a line of 100 children.",
+    "options": [
+     "A percentile is a rank, not a share of a target.",
+     "It says nothing about the size of the gap.",
+     "Right: and about 87 weigh more.",
+     "The gain is not shown."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-growth-7",
+   "unit": "infancy-physical",
+   "topic": "infant-growth",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ines was healthy at birth. Which piece of information would be most useful next?",
+   "stimulus": "infant-growth-s2",
+   "options": [
+    "The height of her cousins",
+    "Whether Hedda's family has the same doctor",
+    "Her Apgar score at one minute",
+    "What changed in food or health at that time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Doctors ask about food, illness, how feeding goes, and what the family can afford.",
+    "options": [
+     "Family size matters for a steady low curve, not for a sudden fall.",
+     "That tells nothing about Ines.",
+     "It describes the first minutes and not month 6.",
+     "Right: the fall starts there. New foods, illness or trouble at home could play a part."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-growth-8",
+   "unit": "infancy-physical",
+   "topic": "infant-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much longer is she on day 10 than on day 1, in cm?",
+   "stimulus": "infant-growth-s3",
+   "why": {
+    "correct": "$62.8 - 61.2 = 1.6$ cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      62.8,
+      61.2
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        62.1,
+        61.2
+       ]
+      },
+      "why": "That is the first jump alone. The second one counts too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-growth-9",
+   "unit": "infancy-physical",
+   "topic": "infant-growth",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How would you describe her growth over the ten days?",
+   "stimulus": "infant-growth-s3",
+   "options": [
+    "Slow and even, a little each day",
+    "In jumps, with still days in between",
+    "Backward on some days",
+    "Faster and faster"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Michelle Lampl and colleagues reported this pattern in 1992 for babies measured daily or weekly.",
+    "options": [
+     "There are days with no change at all.",
+     "Right: two jumps, on days 5 and 10.",
+     "The length never falls.",
+     "The second jump is smaller than the first."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-growth-10",
+   "unit": "infancy-physical",
+   "topic": "infant-growth",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Critics said that jumps like these might come from errors in measuring. What would answer them best?",
+   "stimulus": "infant-growth-s3",
+   "options": [
+    "Two people measure and find the same jumps",
+    "Measuring the baby once a month over a whole year",
+    "Asking the parents if the baby seemed longer",
+    "Measuring a baby who is older"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is hard to measure a wriggling baby to the millimeter, so checks of reliability matter here.",
+    "options": [
+     "Right: errors would not fall on the same day for both.",
+     "That would hide any jumps.",
+     "Parents who expect a jump may see one.",
+     "Another baby does not tell how exact the ruler is."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-growth-11",
+   "unit": "infancy-physical",
+   "topic": "infant-growth",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which examples show the proximodistal pattern? Select all that apply.",
+   "options": [
+    "A baby lifts its head before it can sit",
+    "A baby swings an arm at a toy before it can pick up a raisin",
+    "In the embryo, arms form before fingers",
+    "A baby's head is large next to its legs"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Proximal means near the center, distal means far from it.",
+    "options": [
+     "That runs from head to trunk: the cephalocaudal pattern.",
+     "Proximodistal: from the shoulder to the fingers.",
+     "Proximodistal: from the center outward.",
+     "That is the cephalocaudal pattern."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-growth-12",
+   "unit": "infancy-physical",
+   "topic": "infant-growth",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The WHO charts come from children who were breastfed, had good health care and did not live with smokers, in Brazil, Ghana, India, Norway, Oman and the US. The six groups grew very much alike. What follows? Select all that apply.",
+   "options": [
+    "Genes have no influence on height",
+    "Children are equally tall across the world today",
+    "Formula-fed babies grow badly",
+    "Under good conditions, average growth differs little between these peoples"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "This is why one chart can be used for the whole world.",
+    "options": [
+     "Within each country, children still differed, partly through genes.",
+     "Many children do not grow up under good conditions.",
+     "The charts say nothing of the kind. Those babies grow a little differently.",
+     "Follows: so large gaps between countries point to food, illness and care."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-growth-13",
+   "unit": "infancy-physical",
+   "topic": "infant-growth",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two tall parents have a small baby after a hard pregnancy. During the first 18 months he climbs from the 20th to the 70th percentile for length and stays there. What is the best explanation?",
+   "options": [
+    "He was measured wrongly at birth",
+    "He is ill, since a change of percentile is a bad sign",
+    "He is moving to the curve that fits his genes",
+    "Tall parents feed their children larger meals"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Large newborns of small parents often do the opposite and move down. Both shifts are usually over by about 18 months.",
+    "options": [
+     "One error cannot explain a climb over 18 months.",
+     "A steady climb to a level that fits the family is common.",
+     "Right: size at birth reflects the pregnancy. Later length reflects the genes more.",
+     "Larger meals do not set a child's length when food is sufficient."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-growth-14",
+   "unit": "infancy-physical",
+   "topic": "infant-growth",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why is the head measured at each checkup in infancy?",
+   "options": [
+    "To find the right size for a hat",
+    "To predict how intelligent the child will be",
+    "To see whether the teeth have room",
+    "To follow the growth of the brain"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It grows by about 12 cm in the first year, more than in all the years that follow.",
+    "options": [
+     "That is not a medical reason.",
+     "Within the typical range, head size says little about one child.",
+     "Teeth and jaw are checked in another way.",
+     "Right: the skull grows because the brain inside it does."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-growth-15",
+   "unit": "infancy-physical",
+   "topic": "infant-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A girl is 49 cm long at birth and 74 cm at her first birthday. By what percent has her length grown?",
+   "why": {
+    "correct": "$\\frac{74 - 49}{49} = 51\\%$. Weight triples in the same time, since a body grows in width and depth as well."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      49,
+      74
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        74,
+        49
+       ]
+      },
+      "why": "That is the gain in cm. Divide it by the length at birth."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          74,
+          49
+         ]
+        },
+        74
+       ]
+      },
+      "why": "Divide by the length at birth, 49 cm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-growth-16",
+   "unit": "infancy-physical",
+   "topic": "infant-growth",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about the shape of a baby.",
+   "why": {
+    "correct": "Legs do most of the growing later in childhood."
+   },
+   "specific": {
+    "frame": "At birth the head makes up about ___ of the body's length, and in an adult about one eighth. Growth from the head downward is called the ___ pattern.",
+    "slots": {
+     "a": {
+      "label": "Share of the head",
+      "options": [
+       "one quarter",
+       "one half",
+       "one tenth"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about right for the embryo at two months after conception.",
+       "2": "That is less than in an adult."
+      }
+     },
+     "b": {
+      "label": "Pattern",
+      "options": [
+       "cephalocaudal",
+       "proximodistal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That one runs from the center outward."
+      }
+     }
+    },
+    "model": "At birth the head makes up about one quarter of the length. Growth from the head downward is called the cephalocaudal pattern."
+   }
+  }
+ ]
+}
