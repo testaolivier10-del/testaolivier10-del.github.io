@@ -1,0 +1,589 @@
+{
+ "stimuli": {
+  "defining-death-s1": {
+   "kind": "quantitative",
+   "title": "Three patients who do not answer",
+   "text": "Three people lie in the same intensive care unit after severe brain injuries. All details are invented.",
+   "invented": true,
+   "table": {
+    "caption": "Findings at the bedside (invented data for practice)",
+    "cols": [
+     "",
+     "Patient 1",
+     "Patient 2",
+     "Patient 3"
+    ],
+    "rows": [
+     [
+      "Opens the eyes",
+      "no",
+      "yes, by day",
+      "no"
+     ],
+     [
+      "Breathes without a machine",
+      "yes, weakly",
+      "yes",
+      "no"
+     ],
+     [
+      "Reflexes of the brainstem (pupils, gagging)",
+      "some",
+      "yes",
+      "none"
+     ],
+     [
+      "Signs of awareness",
+      "none",
+      "none",
+      "none"
+     ],
+     [
+      "Cause known, other causes ruled out",
+      "yes",
+      "yes",
+      "yes"
+     ]
+    ]
+   }
+  },
+  "defining-death-s2": {
+   "kind": "quantitative",
+   "title": "Was anybody there?",
+   "text": "Researchers ask 80 patients who do not respond at the bedside to imagine opening and closing a hand, while a device records the activity of the brain. The same is done with 50 healthy volunteers.",
+   "invented": true,
+   "table": {
+    "caption": "Following an instruction in thought (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Brain activity follows the instruction"
+    ],
+    "rows": [
+     [
+      "Do not respond at the bedside",
+      "80",
+      "20"
+     ],
+     [
+      "Healthy volunteers",
+      "50",
+      "40"
+     ]
+    ]
+   }
+  },
+  "defining-death-s3": {
+   "kind": "text",
+   "title": "In the small room",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>Dr. Nadezhda Orlova sits down before she speaks. “Your brother has died,” she says. She waits. “The injury stopped his whole brain. Two of us have examined him with great care. He will not wake up, and he cannot breathe.”</p><p>“But he is warm,” says his sister. “His chest is moving. I can see it.”</p><p>“Yes. The machine is moving the air, and his heart is beating because of the oxygen. It looks as if he were asleep. That is one of the hardest things about this.” The sister nods slowly. “Can I sit with him?” “Of course. As long as you like. Nobody will hurry you.”</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-defining-death-1",
+   "unit": "death-dying",
+   "topic": "defining-death",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which patient may meet the criteria for brain death?",
+   "stimulus": "defining-death-s1",
+   "options": [
+    "Patient 1",
+    "Patient 2",
+    "Patient 3",
+    "Each of the three, since no signs of awareness were seen in them by the staff"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Trained doctors would still have to do the full examination, with a test of breathing done under strict rules.",
+    "options": [
+     "Breathing and some reflexes show that the brainstem still works.",
+     "He or she wakes, sleeps and breathes.",
+     "Right: no awareness, no brainstem reflexes, no breathing of one's own, with a known cause.",
+     "Missing awareness alone is not enough. Two of them have a working brainstem."
+    ]
+   }
+  },
+  {
+   "id": "dvp-defining-death-2",
+   "unit": "death-dying",
+   "topic": "defining-death",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the state of Patient 2 called?",
+   "stimulus": "defining-death-s1",
+   "options": [
+    "Brain death",
+    "A vegetative state, also called unresponsive wakefulness",
+    "A coma",
+    "Locked-in syndrome, in which a person is fully aware but can move nothing except the eyes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The word \"vegetative\" offends some families. Many doctors now prefer \"unresponsive wakefulness.\"",
+    "options": [
+     "The brainstem works.",
+     "Right: awake at times, with no sign of awareness.",
+     "In a coma the eyes stay closed.",
+     "Then there would be signs of awareness, by eye movements."
+    ]
+   }
+  },
+  {
+   "id": "dvp-defining-death-3",
+   "unit": "death-dying",
+   "topic": "defining-death",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the last row of the table matter so much?",
+   "stimulus": "defining-death-s1",
+   "options": [
+    "It decides who pays for the care",
+    "It shows whether the patient will want visitors",
+    "It is needed in order to find out how old the patients are and where they come from",
+    "Cold, drugs or poisons can make a living brain look silent for a time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A false finding of death would be a grave error. Therefore the rules lean to the side of caution.",
+    "options": [
+     "This is not what it is about.",
+     "It does not touch this.",
+     "This is known from other papers.",
+     "Right: such causes can pass, so they have to be ruled out first."
+    ]
+   }
+  },
+  {
+   "id": "dvp-defining-death-4",
+   "unit": "death-dying",
+   "topic": "defining-death",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the patients showed hidden signs of following the instruction?",
+   "stimulus": "defining-death-s2",
+   "why": {
+    "correct": "$\\frac{20}{80} = 25\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      20,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        20,
+        60
+       ]
+      },
+      "why": "Divide by the whole group of patients, not by those who showed nothing."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        40,
+        50
+       ]
+      },
+      "why": "These are the healthy volunteers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-defining-death-5",
+   "unit": "death-dying",
+   "topic": "defining-death",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Only 80% of the healthy volunteers were detected. What follows for the 60 patients who showed nothing?",
+   "stimulus": "defining-death-s2",
+   "options": [
+    "Some may be aware without being detected",
+    "They are brain dead",
+    "They did not want to take part",
+    "Twenty percent of them will wake up within a year, just as in the group of healthy volunteers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A large study of 2024 in several countries found such hidden responses in about one patient in four. It is one reason to speak to unresponsive patients as if they could hear.",
+    "options": [
+     "Right: the test misses some people who certainly are aware.",
+     "The test does not look at this, and they had not been declared dead.",
+     "This cannot be told, and it is not what the 80% shows.",
+     "The number is about detection and not about recovery."
+    ]
+   }
+  },
+  {
+   "id": "dvp-defining-death-6",
+   "unit": "death-dying",
+   "topic": "defining-death",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the best practice at the bedside, given such results?",
+   "stimulus": "defining-death-s2",
+   "options": [
+    "Talk about the patient in Latin",
+    "Say nothing in the room",
+    "Greet the person, explain what one does, and hold serious talks elsewhere",
+    "Shout, as patients who seem unresponsive are usually hard of hearing after their injury"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It also helps relatives when the person is treated as a person.",
+    "options": [
+     "Relatives and patients deserve plain words.",
+     "Silence gives a person who can hear nothing at all.",
+     "Right: it costs nothing, and it may matter a great deal.",
+     "Most are not, and shouting frightens."
+    ]
+   }
+  },
+  {
+   "id": "dvp-defining-death-7",
+   "unit": "death-dying",
+   "topic": "defining-death",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can the heart still beat after brain death?",
+   "stimulus": "defining-death-s3",
+   "options": [
+    "Because the brain has begun to recover",
+    "The heart sets its own beat, as long as it gets oxygen",
+    "Because of the medicine alone",
+    "Because the sister is there, whom he can feel, and whose voice keeps his heart going"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why death in this form is hard to grasp. It does not look like death.",
+    "options": [
+     "It will not. This has been carefully tested.",
+     "Right: the machine brings the oxygen. Without it the heart soon stops.",
+     "Medicine can support it. The beat itself starts in the heart.",
+     "He can no longer feel or hear. The sister's wish to be there is no less important."
+    ]
+   }
+  },
+  {
+   "id": "dvp-defining-death-8",
+   "unit": "death-dying",
+   "topic": "defining-death",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The doctor says \"has died\" and not \"is as good as dead.\" Why?",
+   "stimulus": "defining-death-s3",
+   "options": [
+    "She wants to end the talk soon",
+    "She is not sure yet",
+    "The word \"died\" is gentler, and relatives remember gentle words better than clear ones",
+    "In law and medicine brain death is death, and clear words prevent false hope"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Clear does not mean cold: she sits down, waits, explains what they see and gives them time.",
+    "options": [
+     "She takes her time.",
+     "She has just said that two doctors have examined him.",
+     "It is clear rather than gentle. Unclear words leave false hope.",
+     "Right: phrases such as \"kept alive by machines\" confuse relatives."
+    ]
+   }
+  },
+  {
+   "id": "dvp-defining-death-9",
+   "unit": "death-dying",
+   "topic": "defining-death",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this doctor do that helps the family? Select all that apply.",
+   "stimulus": "defining-death-s3",
+   "options": [
+    "She explains why he looks as if he were asleep",
+    "She tells them that he may recover if they wait",
+    "She asks them to decide whether he is dead",
+    "She gives them time with him"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Families remember such talks for decades.",
+    "options": [
+     "Correct: she names what they see, and what it means.",
+     "She does not, and it would not be true.",
+     "Death is a finding of doctors and not a choice of the family.",
+     "Correct: \"Nobody will hurry you.\""
+    ]
+   }
+  },
+  {
+   "id": "dvp-defining-death-10",
+   "unit": "death-dying",
+   "topic": "defining-death",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What two ways of determining death does the Uniform Determination of Death Act (1981) name?",
+   "options": [
+    "Permanent loss of heartbeat and breathing, or of all brain function",
+    "Old age, or illness",
+    "A doctor's word, or a wish of the family",
+    "Loss of speech for more than a month, or loss of the ability to move the arms and legs"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The act says \"irreversible,\" and it speaks of the entire brain, including the brainstem.",
+    "options": [
+     "Right: either one is enough. All US states follow this act or a similar rule.",
+     "These are not ways to determine death.",
+     "The family is told and heard, but it does not decide on the finding.",
+     "A person can lose both and be fully aware."
+    ]
+   }
+  },
+  {
+   "id": "dvp-defining-death-11",
+   "unit": "death-dying",
+   "topic": "defining-death",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did medicine need a second way of determining death at all?",
+   "options": [
+    "Doctors had forgotten the first",
+    "More people die of brain injuries than of other causes",
+    "Breathing machines can keep heart and lungs going after the brain has died",
+    "Families asked for it, since they did not trust the old way of listening to the heart"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A committee at Harvard proposed criteria in 1968. The need to know when organs may be donated played a part, and it has been discussed critically since.",
+    "options": [
+     "It is still used for most deaths.",
+     "Most deaths follow illness of the heart, cancer and the like.",
+     "Right: before about 1950 the brain, the heart and the breath stopped nearly together.",
+     "The change came from hospitals."
+    ]
+   }
+  },
+  {
+   "id": "dvp-defining-death-12",
+   "unit": "death-dying",
+   "topic": "defining-death",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The dead donor rule says that organs needed for life may be taken only after death. What does it protect?",
+   "options": [
+    "The doctor's time",
+    "Patients, and trust: nobody's death is brought about for the sake of an organ",
+    "The organs",
+    "The hospital, as it can then decide without the family who will receive the heart or the kidneys"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A living person can still give one kidney or a part of the liver.",
+    "options": [
+     "It rather costs time.",
+     "Right: therefore the doctors who determine death are not those who transplant.",
+     "The rule protects people.",
+     "Organs in the US are given out by a national system."
+    ]
+   }
+  },
+  {
+   "id": "dvp-defining-death-13",
+   "unit": "death-dying",
+   "topic": "defining-death",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "People and traditions disagree about brain death. Which are real positions? Select all that apply.",
+   "options": [
+    "Death comes when breath and heartbeat have stopped for good",
+    "A person has died when the capacity for consciousness is gone for good",
+    "Brain death is a deep sleep from which many wake",
+    "It depends on the patient's bank account"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "New Jersey lets a person be exempted on religious grounds. A few other states ask hospitals to take such beliefs into account.",
+    "options": [
+     "Correct: some Orthodox Jewish, Japanese and other voices hold this view.",
+     "Correct: some philosophers argue for this \"higher brain\" view. No US law follows it.",
+     "This is an error of fact. No recovery is known where the full criteria were properly applied.",
+     "Nobody holds this view."
+    ]
+   }
+  },
+  {
+   "id": "dvp-defining-death-14",
+   "unit": "death-dying",
+   "topic": "defining-death",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sentence would a careful doctor say to a family after brain death has been determined? Select all that apply.",
+   "options": [
+    "\"We can keep her alive on the machine as long as you wish.\"",
+    "\"She is brain dead, but we hope for the best.\"",
+    "\"She has died. Her heart is still beating because the machine gives it oxygen.\"",
+    "\"You have to decide now whether she is dead.\""
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Many people have never heard the term before. Saying it once is not enough.",
+    "options": [
+     "She has died. The machine moves air.",
+     "This raises a hope that has no ground.",
+     "Correct: the fact, and the reason for what they see.",
+     "This is not a question for the family."
+    ]
+   }
+  },
+  {
+   "id": "dvp-defining-death-15",
+   "unit": "death-dying",
+   "topic": "defining-death",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the main sign that a person has moved from a vegetative state to a minimally conscious state?",
+   "options": [
+    "The eyes open",
+    "Small but clear signs of awareness, such as following a mirror with the eyes",
+    "The breath becomes steady",
+    "The person sleeps at night and is awake during the day, as other people on the ward are"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The difference matters, since the outlook is better. Studies find that it is often missed when nobody looks with a fixed test.",
+    "options": [
+     "They are open at times in both.",
+     "Right: they may come and go, so one has to look more than once.",
+     "Breathing is steady in both.",
+     "Sleeping and waking occur in both."
+    ]
+   }
+  },
+  {
+   "id": "dvp-defining-death-16",
+   "unit": "death-dying",
+   "topic": "defining-death",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In 1850 a person was dead when the breath stopped for good. In 2023 four US medical societies wrote a joint guideline for adults and children. What has changed most?",
+   "options": [
+    "People die in another way",
+    "Children are no longer included",
+    "Death is now a matter of opinion, on which each hospital and each doctor may decide freely",
+    "Technology has pulled apart things that used to happen together"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Definitions of death rest on facts and on a judgment: which loss is the loss of the person?",
+    "options": [
+     "The end of life itself is the same.",
+     "The new guideline includes them.",
+     "The criteria are strict and written down.",
+     "Right: so one has to say which of them counts, and why."
+    ]
+   }
+  },
+  {
+   "id": "dvp-defining-death-17",
+   "unit": "death-dying",
+   "topic": "defining-death",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A region has 12,000 deaths in a year. In 180 of them death is determined by brain criteria, and in 135 of these 180 the person or family agrees to donation. What percent of all deaths does this second group make up? (invented numbers)",
+   "why": {
+    "correct": "$\\frac{135}{12{,}000} = 0.01125 = 1.1\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      135,
+      12000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        135,
+        180
+       ]
+      },
+      "why": "This is the share among deaths by brain criteria. The question asks for all deaths."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        180,
+        12000
+       ]
+      },
+      "why": "These are all deaths by brain criteria, with and without donation."
+     }
+    ]
+   }
+  }
+ ]
+}
