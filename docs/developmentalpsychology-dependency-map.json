@@ -1642,7 +1642,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5,
+    6
    ],
    "searchPhrase": "eating disorders in adolescence explained"
   },
@@ -1843,7 +1846,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5
    ],
    "searchPhrase": "postformal thinking explained"
   },
@@ -1855,7 +1861,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "college and career explained"
   },
@@ -8989,6 +8999,71 @@
    ]
   },
   {
+   "id": "eating-disorder",
+   "term": "eating disorder",
+   "aliases": [
+    "eating disorders"
+   ],
+   "taughtIn": "teen-eating-disorders",
+   "dependsOn": []
+  },
+  {
+   "id": "anorexia-nervosa",
+   "term": "anorexia nervosa",
+   "aliases": [
+    "anorexia"
+   ],
+   "taughtIn": "teen-eating-disorders",
+   "dependsOn": [
+    "eating-disorder"
+   ]
+  },
+  {
+   "id": "bulimia-nervosa",
+   "term": "bulimia nervosa",
+   "aliases": [
+    "bulimia"
+   ],
+   "taughtIn": "teen-eating-disorders",
+   "dependsOn": [
+    "eating-disorder"
+   ]
+  },
+  {
+   "id": "binge-eating-disorder",
+   "term": "binge-eating disorder",
+   "aliases": [
+    "binge eating disorder"
+   ],
+   "taughtIn": "teen-eating-disorders",
+   "dependsOn": [
+    "eating-disorder"
+   ]
+  },
+  {
+   "id": "body-image",
+   "term": "body image",
+   "aliases": [
+    "body dissatisfaction",
+    "appearance ideal"
+   ],
+   "taughtIn": "teen-eating-disorders",
+   "dependsOn": [
+    "self-concept"
+   ]
+  },
+  {
+   "id": "family-based-treatment",
+   "term": "family-based treatment",
+   "aliases": [
+    "family-based therapy"
+   ],
+   "taughtIn": "teen-eating-disorders",
+   "dependsOn": [
+    "eating-disorder"
+   ]
+  },
+  {
    "id": "identity-exploration-commitment",
    "term": "identity exploration and commitment",
    "aliases": [
@@ -9603,6 +9678,147 @@
    "taughtIn": "young-adult-health",
    "dependsOn": [
     "organ-reserve"
+   ]
+  },
+  {
+   "id": "postformal-thought",
+   "term": "postformal thought",
+   "aliases": [
+    "postformal thinking",
+    "postformal"
+   ],
+   "taughtIn": "postformal-thought",
+   "dependsOn": [
+    "piaget-stages"
+   ]
+  },
+  {
+   "id": "dualistic-thinking",
+   "term": "dualistic thinking",
+   "aliases": [
+    "dualism",
+    "dualistic"
+   ],
+   "taughtIn": "postformal-thought",
+   "dependsOn": [
+    "postformal-thought"
+   ]
+  },
+  {
+   "id": "relativistic-thinking",
+   "term": "relativistic thinking",
+   "aliases": [
+    "relativism",
+    "relativistic"
+   ],
+   "taughtIn": "postformal-thought",
+   "dependsOn": [
+    "dualistic-thinking"
+   ]
+  },
+  {
+   "id": "dialectical-thinking",
+   "term": "dialectical thinking",
+   "aliases": [
+    "dialectical"
+   ],
+   "taughtIn": "postformal-thought",
+   "dependsOn": [
+    "postformal-thought"
+   ]
+  },
+  {
+   "id": "reflective-judgment",
+   "term": "reflective judgment",
+   "aliases": [],
+   "taughtIn": "postformal-thought",
+   "dependsOn": [
+    "relativistic-thinking"
+   ]
+  },
+  {
+   "id": "schaie-adult-thinking",
+   "term": "Schaie's stages of adult thinking",
+   "aliases": [
+    "Schaie's stages",
+    "achieving stage",
+    "responsible stage"
+   ],
+   "taughtIn": "postformal-thought",
+   "dependsOn": [
+    "postformal-thought"
+   ]
+  },
+  {
+   "id": "holland-types",
+   "term": "Holland's six types",
+   "aliases": [
+    "Holland's theory",
+    "RIASEC"
+   ],
+   "taughtIn": "college-work",
+   "dependsOn": []
+  },
+  {
+   "id": "person-job-fit",
+   "term": "fit between person and job",
+   "aliases": [
+    "person-job fit"
+   ],
+   "taughtIn": "college-work",
+   "dependsOn": [
+    "holland-types"
+   ]
+  },
+  {
+   "id": "super-career-stages",
+   "term": "Super's career stages",
+   "aliases": [
+    "establishment stage"
+   ],
+   "taughtIn": "college-work",
+   "dependsOn": [
+    "self-concept"
+   ]
+  },
+  {
+   "id": "job-satisfaction",
+   "term": "job satisfaction",
+   "aliases": [],
+   "taughtIn": "college-work",
+   "dependsOn": []
+  },
+  {
+   "id": "work-family-conflict",
+   "term": "work and family conflict",
+   "aliases": [
+    "work-family conflict"
+   ],
+   "taughtIn": "college-work",
+   "dependsOn": []
+  },
+  {
+   "id": "first-generation-student",
+   "term": "first-generation college student",
+   "aliases": [
+    "first-generation",
+    "first-generation student",
+    "first-generation students"
+   ],
+   "taughtIn": "college-work",
+   "dependsOn": [
+    "socioeconomic-status"
+   ]
+  },
+  {
+   "id": "work-recovery",
+   "term": "recovery from work",
+   "aliases": [
+    "detachment from work"
+   ],
+   "taughtIn": "college-work",
+   "dependsOn": [
+    "job-satisfaction"
    ]
   }
  ],
