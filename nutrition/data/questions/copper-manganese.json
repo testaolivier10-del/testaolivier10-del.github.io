@@ -1,0 +1,665 @@
+{
+ "stimuli": {
+  "copper-manganese-s1": {
+   "kind": "quantitative",
+   "title": "Three children, three blood tests",
+   "text": "All three are invented. The usual range for copper in blood is 64 to 159 mcg per dL, and for ceruloplasmin 18 to 40 mg per dL.",
+   "invented": true,
+   "table": {
+    "caption": "Copper in three children (invented data for practice)",
+    "cols": [
+     "Child",
+     "Copper in blood",
+     "Ceruloplasmin",
+     "Copper in the liver",
+     "What the doctor sees"
+    ],
+    "rows": [
+     [
+      "Ivo, 3 months",
+      "18",
+      "5",
+      "very low",
+      "kinky, pale hair; floppy; seizures"
+     ],
+     [
+      "Jun, 14 years",
+      "42",
+      "7",
+      "very high",
+      "shaking hands, yellow eyes"
+     ],
+     [
+      "Kaja, 9 months",
+      "95",
+      "28",
+      "usual",
+      "a healthy child"
+     ]
+    ]
+   }
+  },
+  "copper-manganese-s2": {
+   "kind": "quantitative",
+   "title": "Copper on the plate",
+   "text": "One serving each. The RDA for adults is 900 mcg.",
+   "source": "NIH Office of Dietary Supplements, copper fact sheet for health professionals (read December 2026)",
+   "table": {
+    "caption": "Copper in seven foods",
+    "cols": [
+     "Food",
+     "Serving",
+     "Copper (mcg)"
+    ],
+    "rows": [
+     [
+      "Beef liver",
+      "3 oz",
+      "12,400"
+     ],
+     [
+      "Sesame seeds",
+      "1/4 cup",
+      "1,500"
+     ],
+     [
+      "Potato, cooked with skin",
+      "1 medium",
+      "700"
+     ],
+     [
+      "Cashews",
+      "1 oz",
+      "600"
+     ],
+     [
+      "Chickpeas",
+      "1/2 cup",
+      "600"
+     ],
+     [
+      "Whole wheat spaghetti",
+      "1 cup",
+      "300"
+     ],
+     [
+      "Milk",
+      "1 cup",
+      "0"
+     ]
+    ]
+   }
+  },
+  "copper-manganese-s3": {
+   "kind": "quantitative",
+   "title": "Manganese: food, water, air",
+   "text": "Three ways in, with typical facts.",
+   "source": "Summary in our own words, after the NIH Office of Dietary Supplements, manganese fact sheet (29 March 2021)",
+   "table": {
+    "caption": "Three ways in for manganese",
+    "cols": [
+     "Way in",
+     "How much gets into the body",
+     "Harm seen?"
+    ],
+    "rows": [
+     [
+      "Food",
+      "1 to 5% is absorbed; the liver removes the extra through bile",
+      "No harm from usual food"
+     ],
+     [
+      "Water with very much manganese",
+      "More reaches the body than from food",
+      "Some studies link it with weaker learning in children"
+     ],
+     [
+      "Dust and fumes at work, such as welding",
+      "Goes from the lungs into the blood and the brain and skips the liver",
+      "Yes: stiffness, tremor, mood changes"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-copper-manganese-1",
+   "unit": "trace-minerals",
+   "topic": "copper-manganese",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ivo and Jun both have little copper in the blood. What tells the two apart?",
+   "stimulus": "copper-manganese-s1",
+   "options": [
+    "The ceruloplasmin",
+    "The copper in blood",
+    "The copper in the liver",
+    "Their age, since a low value is usual at 3 months and dangerous at 14 years"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ceruloplasmin is low in both, since the liver of Jun cannot load copper onto it.",
+    "options": [
+     "It is low in both.",
+     "It is low in both.",
+     "Right: none arrives in Ivo, and none gets out in Jun.",
+     "Both values are far below the usual range."
+    ]
+   }
+  },
+  {
+   "id": "ntr-copper-manganese-2",
+   "unit": "trace-minerals",
+   "topic": "copper-manganese",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which condition does Ivo most likely have?",
+   "stimulus": "copper-manganese-s1",
+   "options": [
+    "Wilson disease",
+    "Menkes disease",
+    "Manganism",
+    "Hemochromatosis"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Kinky, colorless hair is typical. Hair needs copper for its color and its ties.",
+    "options": [
+     "Then the liver would be full of copper.",
+     "Right: copper is stuck in his gut cells.",
+     "That comes from manganese in dust or fumes.",
+     "That is an overload of iron in adults."
+    ]
+   }
+  },
+  {
+   "id": "ntr-copper-manganese-3",
+   "unit": "trace-minerals",
+   "topic": "copper-manganese",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Jun gets a medicine that binds copper and carries it into the urine. He is also told to eat less liver and shellfish. Why?",
+   "stimulus": "copper-manganese-s1",
+   "options": [
+    "He is short of copper and has to save it",
+    "Both lower the copper that collects in him",
+    "Liver and shellfish are poor in copper",
+    "The medicine works better with an empty stomach, and these foods are slow to leave it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Treated early, people with Wilson disease can live a usual life. The treatment is for life.",
+    "options": [
+     "His liver holds far too much.",
+     "Right: one takes it out, the other lets less in.",
+     "They are the richest sources.",
+     "The reason is their copper."
+    ]
+   }
+  },
+  {
+   "id": "ntr-copper-manganese-4",
+   "unit": "trace-minerals",
+   "topic": "copper-manganese",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the RDA is in one potato and half a cup of chickpeas together?",
+   "stimulus": "copper-manganese-s2",
+   "why": {
+    "correct": "$700 + 600 = 1300$ mcg, and $\\frac{1300}{900} \\times 100 = 144\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        700,
+        600
+       ]
+      },
+      900
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        700,
+        900
+       ]
+      },
+      "why": "That is the potato alone."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        900,
+        1300
+       ]
+      },
+      "why": "You divided the RDA by the food. Turn it around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-copper-manganese-5",
+   "unit": "trace-minerals",
+   "topic": "copper-manganese",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The UL for copper is 10 mg a day. How many milligrams above it is one serving of beef liver?",
+   "stimulus": "copper-manganese-s2",
+   "why": {
+    "correct": "$12400$ mcg is 12.4 mg, and $12.4 - 10 = 2.4$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        12400,
+        1000
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        12400,
+        10
+       ]
+      },
+      "why": "Bring both to the same unit first: 12,400 mcg is 12.4 mg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-copper-manganese-6",
+   "unit": "trace-minerals",
+   "topic": "copper-manganese",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Should a healthy person who eats liver twice a month worry about that?",
+   "stimulus": "copper-manganese-s2",
+   "options": [
+    "No, since a UL is about what is usual day after day",
+    "Yes, one meal above the UL poisons the liver",
+    "Yes, since liver copper is absorbed at 100%",
+    "No, because the copper of liver is destroyed by cooking"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For a person with Wilson disease the answer would be different.",
+    "options": [
+     "Right: twice a month averages out.",
+     "A UL is not a line between health and poisoning.",
+     "The share falls when much is eaten.",
+     "An element is not destroyed by heat."
+    ]
+   }
+  },
+  {
+   "id": "ntr-copper-manganese-7",
+   "unit": "trace-minerals",
+   "topic": "copper-manganese",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does manganese from food hardly ever cause harm, while dust can?",
+   "stimulus": "copper-manganese-s3",
+   "options": [
+    "Food holds hardly any",
+    "Dust holds another element",
+    "Food is eaten warm, which makes the manganese lose its charge",
+    "The gut and the liver stand guard over food"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The route decides the dose that arrives in the brain.",
+    "options": [
+     "Whole grains, nuts and tea are rich in it.",
+     "It is the same element.",
+     "Warmth does not do that.",
+     "Right: little is absorbed, and bile takes out the extra."
+    ]
+   }
+  },
+  {
+   "id": "ntr-copper-manganese-8",
+   "unit": "trace-minerals",
+   "topic": "copper-manganese",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A welder of 50 moves stiffly, has a tremor and has become moody. What should the doctor ask about first?",
+   "stimulus": "copper-manganese-s3",
+   "options": [
+    "How many nuts he eats",
+    "His intake of milk",
+    "Fumes at work and how they are vented",
+    "Whether he takes calcium with his meals, since calcium turns manganese loose"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fresh air, vents and masks prevent it. It can look like Parkinson disease.",
+    "options": [
+     "Nuts are not known to cause this.",
+     "Milk has hardly any manganese.",
+     "Right: manganism is a disease of the air at work.",
+     "Calcium does not do this."
+    ]
+   }
+  },
+  {
+   "id": "ntr-copper-manganese-9",
+   "unit": "trace-minerals",
+   "topic": "copper-manganese",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two welders breathe the same air. One of them has too little iron. Who is at greater risk, and why?",
+   "stimulus": "copper-manganese-s3",
+   "options": [
+    "The one with enough iron, since iron turns into manganese",
+    "Both the same, since manganese has its own carrier",
+    "The one short of iron, whose body takes up more manganese",
+    "Neither, since metals do not reach the brain through the lungs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "When iron is short, the shared carriers are built in larger numbers.",
+    "options": [
+     "Elements do not change into each other.",
+     "Iron and manganese share one.",
+     "Right: the two metals share carriers.",
+     "Manganese does."
+    ]
+   }
+  },
+  {
+   "id": "ntr-copper-manganese-10",
+   "unit": "trace-minerals",
+   "topic": "copper-manganese",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which mineral has to be on ceruloplasmin for it to work?",
+   "options": [
+    "Iodine",
+    "Copper",
+    "Calcium",
+    "Zinc"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Copper makes the protein blue.",
+    "options": [
+     "It is part of thyroid hormones.",
+     "Right: it holds nearly all of the copper in blood plasma.",
+     "It has no place in this protein.",
+     "Zinc is in other enzymes."
+    ]
+   }
+  },
+  {
+   "id": "ntr-copper-manganese-11",
+   "unit": "trace-minerals",
+   "topic": "copper-manganese",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lack of copper can cause anemia even when iron stores are full. Why?",
+   "options": [
+    "Iron cannot leave its stores without copper enzymes",
+    "Copper carries oxygen in our blood",
+    "Copper is part of ferritin, so ferritin falls apart without it",
+    "Copper makes hepcidin disappear"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So if iron pills do not help, a doctor may check copper.",
+    "options": [
+     "Right: they change it into the form that transferrin takes.",
+     "In some crabs and snails it does. In us iron does.",
+     "Ferritin holds iron and does not need copper.",
+     "The problem is the step onto transferrin."
+    ]
+   }
+  },
+  {
+   "id": "ntr-copper-manganese-12",
+   "unit": "trace-minerals",
+   "topic": "copper-manganese",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "After an operation that bypasses the stomach and the first part of the gut, a woman develops anemia, few white blood cells and numb feet. Vitamin B12 and iron are fine. What should be tested?",
+   "options": [
+    "Vitamin C",
+    "Fluoride",
+    "Manganese, since a lack of it is common after such operations",
+    "Copper"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The other well known cause is too much zinc.",
+    "options": [
+     "Its lack shows in gums and skin.",
+     "It is not needed for nerves or blood.",
+     "A lack of manganese in people is very rare.",
+     "Right: it is absorbed in the part that was bypassed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-copper-manganese-13",
+   "unit": "trace-minerals",
+   "topic": "copper-manganese",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do copper enzymes do? Select all that apply.",
+   "options": [
+    "Tie collagen and elastin",
+    "Finish the electron transport chain",
+    "Store iodine",
+    "Digest starch"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "They also make the pigment of skin and hair and some messengers of the brain.",
+    "options": [
+     "Right: blood vessels and bones depend on this.",
+     "Right: the last step, where oxygen is used, needs copper.",
+     "Not right: the thyroid gland does this without copper.",
+     "Not right: amylase does not hold copper."
+    ]
+   }
+  },
+  {
+   "id": "ntr-copper-manganese-14",
+   "unit": "trace-minerals",
+   "topic": "copper-manganese",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these foods is a good source of manganese? Select all that apply.",
+   "options": [
+    "Hazelnuts",
+    "Chicken breast",
+    "Milk",
+    "Eggs"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Whole grains, nuts, beans, leafy greens and tea bring it. The AI is 2.3 mg for men and 1.8 mg for women.",
+    "options": [
+     "Right: one ounce has 1.6 mg, more than half of a day.",
+     "Not right: it has hardly any.",
+     "Not right: it has hardly any.",
+     "Not right: they have hardly any."
+    ]
+   }
+  },
+  {
+   "id": "ntr-copper-manganese-15",
+   "unit": "trace-minerals",
+   "topic": "copper-manganese",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented man eats 4.0 mg of manganese a day and absorbs 3%. How many micrograms is that?",
+   "why": {
+    "correct": "$4.0 \\times 0.03 = 0.12$ mg, and that is 120 mcg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "absorbed",
+       "args": [
+        4,
+        3
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "mcg",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "absorbed",
+       "args": [
+        4,
+        3
+       ]
+      },
+      "why": "That is the answer in milligrams. Multiply by 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-copper-manganese-16",
+   "unit": "trace-minerals",
+   "topic": "copper-manganese",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A shop sells copper bracelets: \"The copper your joints are missing goes in through the skin.\" A blinded trial gave people with arthritis copper bracelets and look-alikes. Pain was the same with both. What follows?",
+   "options": [
+    "Copper through the skin works, since people in both groups felt better",
+    "Arthritis is a lack of copper",
+    "The look-alikes probably held copper too",
+    "Hope or time explains the relief people report"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The control group shows what happens without copper.",
+    "options": [
+     "Then the copper group should have done better than the other.",
+     "Nothing in the trial shows that.",
+     "They were made without it for the comparison.",
+     "Right: the look-alike did as well."
+    ]
+   }
+  },
+  {
+   "id": "ntr-copper-manganese-17",
+   "unit": "trace-minerals",
+   "topic": "copper-manganese",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An adult body holds about 16 mg of manganese, and 30% of it is in bone. How many milligrams are outside of bone?",
+   "why": {
+    "correct": "In bone: $16 \\times 0.30 = 4.8$ mg. Outside: $16 - 4.8 = 11.2$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      16,
+      {
+       "fn": "absorbed",
+       "args": [
+        16,
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "absorbed",
+       "args": [
+        16,
+        30
+       ]
+      },
+      "why": "That is the part in bone. Take it away from 16 mg."
+     }
+    ]
+   }
+  }
+ ]
+}
