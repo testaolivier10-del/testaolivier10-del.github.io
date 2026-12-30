@@ -1,0 +1,615 @@
+{
+ "stimuli": {
+  "what-psychology-is-s1": {
+   "kind": "quantitative",
+   "title": "Did you wash your hands?",
+   "text": "A restaurant owner asks 40 cooks how often they wash their hands after touching raw meat. For the next week, a trained observer also counts what they do. Each number is the percent of times that hands were washed.",
+   "invented": true,
+   "table": {
+    "caption": "Handwashing after touching raw meat (invented data for practice)",
+    "cols": [
+     "Kitchen",
+     "What the cooks said",
+     "What the observer counted"
+    ],
+    "rows": [
+     [
+      "North",
+      "95%",
+      "62%"
+     ],
+     [
+      "South",
+      "90%",
+      "71%"
+     ],
+     [
+      "East",
+      "92%",
+      "48%"
+     ]
+    ]
+   }
+  },
+  "what-psychology-is-s2": {
+   "kind": "quantitative",
+   "title": "One question, four goals",
+   "text": "A college library is crowded and noisy in the last week of the term. A student team works on it with a psychologist.",
+   "invented": true,
+   "table": {
+    "caption": "What the team did (invented data for practice)",
+    "cols": [
+     "Step",
+     "What the team does"
+    ],
+    "rows": [
+     [
+      "1",
+      "Counts how many people talk aloud in each room, hour by hour"
+     ],
+     [
+      "2",
+      "Concludes that people talk more where the tables seat eight, because a big table invites groups"
+     ],
+     [
+      "3",
+      "Says that the new wing, which has big tables, will be loud next term"
+     ],
+     [
+      "4",
+      "Swaps half of the big tables for small ones, and the talking drops"
+     ]
+    ]
+   }
+  },
+  "what-psychology-is-s3": {
+   "kind": "quantitative",
+   "title": "Why does Dario stop talking?",
+   "text": "Dario, 24, is chatty at home. In work meetings he hardly says a word. Three coworkers explain it in three ways.",
+   "invented": true,
+   "table": {
+    "caption": "Three explanations of one behavior (invented data for practice)",
+    "cols": [
+     "Coworker",
+     "Explanation"
+    ],
+    "rows": [
+     [
+      "Ana",
+      "His heart races and his body releases stress hormones when the meeting starts"
+     ],
+     [
+      "Ben",
+      "He believes that others will think his ideas are silly"
+     ],
+     [
+      "Chi",
+      "In his family, younger people wait until older people have spoken"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-what-psychology-is-1",
+   "unit": "psychology-science",
+   "topic": "what-psychology-is",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In the East kitchen, how many percentage points higher is what the cooks said than what the observer counted?",
+   "stimulus": "what-psychology-is-s1",
+   "why": {
+    "correct": "92 − 48 = 44 percentage points. People were far from describing their own behavior exactly."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      92,
+      48
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        95,
+        62
+       ]
+      },
+      "why": "That is the gap in the North kitchen. Read the East row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-what-psychology-is-2",
+   "unit": "psychology-science",
+   "topic": "what-psychology-is",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the South kitchen the observer watched 200 occasions. On how many of them were hands washed?",
+   "stimulus": "what-psychology-is-s1",
+   "why": {
+    "correct": "71% of 200 is 0.71 × 200 = 142 occasions."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      0.71
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        200,
+        0.9
+       ]
+      },
+      "why": "You used what the cooks said, 90%. The question is about what was observed."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        200,
+        0.29
+       ]
+      },
+      "why": "That is how often hands were <i>not</i> washed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-what-psychology-is-3",
+   "unit": "psychology-science",
+   "topic": "what-psychology-is",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table show best?",
+   "stimulus": "what-psychology-is-s1",
+   "options": [
+    "The cooks lied on purpose to protect their jobs",
+    "What people report can differ from what they do",
+    "The East kitchen has the least honest cooks",
+    "Asking people questions is useless in science"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Psychologists often collect both. The report tells you about a belief, and the count tells you about an action.",
+    "options": [
+     "The numbers show a gap. They do not show a reason, and honest people also misjudge themselves.",
+     "Right: in each kitchen the reported number is higher than the counted one.",
+     "Its gap is the largest, but the table cannot tell dishonesty from a wrong impression.",
+     "Reports still tell you what people believe about themselves, which is worth knowing."
+    ]
+   }
+  },
+  {
+   "id": "ips-what-psychology-is-4",
+   "unit": "psychology-science",
+   "topic": "what-psychology-is",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which column holds empirical evidence about how often hands were washed?",
+   "stimulus": "what-psychology-is-s1",
+   "options": [
+    "What the cooks said, because they know their own habits",
+    "Neither, because nobody can measure behavior in a busy kitchen",
+    "What the observer counted, because it records the washing",
+    "The owner’s view, because the owner runs the study"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Empirical evidence about a behavior comes from observing that behavior.",
+    "options": [
+     "Knowing your own habits feels easy, but this column records impressions, not washing.",
+     "The observer did measure it: washes were counted.",
+     "Right: the washing itself was observed and counted.",
+     "The owner’s view is not in the table, and running a study does not make a view into evidence."
+    ]
+   }
+  },
+  {
+   "id": "ips-what-psychology-is-5",
+   "unit": "psychology-science",
+   "topic": "what-psychology-is",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which goal of psychology does step 1 serve?",
+   "stimulus": "what-psychology-is-s2",
+   "options": [
+    "To describe",
+    "To explain",
+    "To predict",
+    "To bring about change"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Description comes first. You cannot explain a pattern that nobody has recorded.",
+    "options": [
+     "Right: it records what happens, where and when, with no reason given yet.",
+     "No cause is offered in step 1. That comes in step 2.",
+     "Nothing is said about the future yet.",
+     "Nobody has altered the rooms at this point."
+    ]
+   }
+  },
+  {
+   "id": "ips-what-psychology-is-6",
+   "unit": "psychology-science",
+   "topic": "what-psychology-is",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which step tries to explain?",
+   "stimulus": "what-psychology-is-s2",
+   "options": [
+    "Step 4, because the talking drops",
+    "Step 3, because it is about next term",
+    "Step 2, because it gives a reason",
+    "Step 1, because it uses numbers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look for the word \"because\". An explanation gives a cause or a reason.",
+    "options": [
+     "That is change: the knowledge is put to use.",
+     "A statement about what will happen is a prediction.",
+     "Right: \"a big table invites groups\" says why people talk more there.",
+     "Numbers can describe without explaining anything."
+    ]
+   }
+  },
+  {
+   "id": "ips-what-psychology-is-7",
+   "unit": "psychology-science",
+   "topic": "what-psychology-is",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The new wing opens and turns out to be quiet. What should the team do?",
+   "stimulus": "what-psychology-is-s2",
+   "options": [
+    "Keep the explanation, since it sounded right",
+    "Leave the new wing out of the report",
+    "Decide that noise has no causes",
+    "Rethink the explanation and test it again"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Predictions are how an explanation gets tested.",
+    "options": [
+     "A prediction that fails is a reason to doubt the idea behind it.",
+     "Hiding a result that does not fit is the opposite of science.",
+     "One wrong prediction does not mean that nothing causes noise.",
+     "Right: a failed prediction shows that the explanation is wrong or incomplete."
+    ]
+   }
+  },
+  {
+   "id": "ips-what-psychology-is-8",
+   "unit": "psychology-science",
+   "topic": "what-psychology-is",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sort the three explanations by level of analysis.",
+   "stimulus": "what-psychology-is-s3",
+   "why": {
+    "correct": "Ask where the cause sits: in the body, in the person’s mind, or in the group."
+   },
+   "specific": {
+    "frame": "Ana explains at the ___ level, Ben at the ___ level and Chi at the ___ level.",
+    "slots": {
+     "a": {
+      "label": "Ana",
+      "options": [
+       "biological",
+       "psychological",
+       "social-cultural"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A racing heart and hormones are events in the body.",
+       "2": "Ana says nothing about other people or customs."
+      }
+     },
+     "b": {
+      "label": "Ben",
+      "options": [
+       "psychological",
+       "biological",
+       "social-cultural"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A belief is a thought. Ben does not mention the body.",
+       "2": "Others appear in the belief, but the cause Ben names is Dario’s own thought."
+      }
+     },
+     "c": {
+      "label": "Chi",
+      "options": [
+       "social-cultural",
+       "biological",
+       "psychological"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A family custom is not an event in the body.",
+       "2": "Chi points to a rule shared by a group, not to one mind."
+      }
+     }
+    },
+    "model": "Ana explains at the biological level, Ben at the psychological level and Chi at the social-cultural level."
+   }
+  },
+  {
+   "id": "ips-what-psychology-is-9",
+   "unit": "psychology-science",
+   "topic": "what-psychology-is",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about the three explanations is most reasonable?",
+   "stimulus": "what-psychology-is-s3",
+   "options": [
+    "One is right, so the other two are wrong",
+    "All three can be true at the same time",
+    "Ana’s counts as science and the others do not",
+    "They cancel out, so nothing is explained"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Levels of analysis fit together like a map of a city, a street and a house.",
+    "options": [
+     "They are at different levels, so they do not compete for the same spot.",
+     "Right: a custom can feed a belief, and a belief can start a stress response.",
+     "Beliefs and customs can be studied with evidence too.",
+     "Three partial causes add up. They do not cancel."
+    ]
+   }
+  },
+  {
+   "id": "ips-what-psychology-is-10",
+   "unit": "psychology-science",
+   "topic": "what-psychology-is",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A fourth coworker says, \"People in the front row speak more because the boss looks at them.\" Which level is this?",
+   "stimulus": "what-psychology-is-s3",
+   "options": [
+    "Biological, because looking uses the eyes",
+    "Psychological, because the boss has a mind",
+    "No level, because it is about the room",
+    "Social-cultural, due to other people"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Social explanations point to the presence or actions of other people.",
+    "options": [
+     "Eyes are part of the body, but the cause named here is what another person does.",
+     "The cause given is not a thought in the speaker’s mind.",
+     "The room matters only because it changes what people do to each other.",
+     "Right: the behavior of someone else is the cause named."
+    ]
+   }
+  },
+  {
+   "id": "ips-what-psychology-is-11",
+   "unit": "psychology-science",
+   "topic": "what-psychology-is",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which is the best definition of psychology today?",
+   "options": [
+    "The treatment of people who have mental disorders",
+    "The study of the unconscious mind through dreams",
+    "The scientific study of behavior and mental processes",
+    "The art of reading what other people are thinking"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Three parts matter: scientific, behavior, and mental processes.",
+    "options": [
+     "That is one job that some psychologists do. The field is much wider.",
+     "That was the focus of one early school of thought.",
+     "Right: it names the method (science) and both subjects.",
+     "Nobody can read minds. Psychologists infer thoughts from evidence."
+    ]
+   }
+  },
+  {
+   "id": "ips-what-psychology-is-12",
+   "unit": "psychology-science",
+   "topic": "what-psychology-is",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these are behaviors in the psychologist’s sense? Select all that apply.",
+   "options": [
+    "Laughing at a joke",
+    "Feeling proud of a friend",
+    "Answering a text after 40 seconds",
+    "Remembering a phone number"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Ask whether someone else could record it.",
+    "options": [
+     "Right: others can see and hear it.",
+     "Pride is a feeling inside the person, a mental process.",
+     "Right: the reply and its delay can both be recorded.",
+     "Remembering happens in the mind. <i>Saying</i> the number would be a behavior."
+    ]
+   }
+  },
+  {
+   "id": "ips-what-psychology-is-13",
+   "unit": "psychology-science",
+   "topic": "what-psychology-is",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A researcher wants to study sadness, which cannot be seen. What is the most scientific way to begin?",
+   "options": [
+    "Record what sadness changes, such as sleep and speech",
+    "Rely on the researcher’s own memories of being sad",
+    "Give up the plan, since science deals with things that can be seen",
+    "Ask an expert to settle what sadness is like"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "We never observe a feeling directly in someone else. We observe its traces.",
+    "options": [
+     "Right: mental processes are studied through what can be observed and measured.",
+     "One person’s memories cannot stand for everyone, and nobody else can check them.",
+     "Gravity cannot be seen either. Its effects can.",
+     "Authority is not evidence. The expert would need data too."
+    ]
+   }
+  },
+  {
+   "id": "ips-what-psychology-is-14",
+   "unit": "psychology-science",
+   "topic": "what-psychology-is",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Identical twins, who start life with the same genes, are raised in different homes. One plays the violin well and the other has never tried. What does this suggest about musical skill?",
+   "options": [
+    "Genes play no part in it",
+    "Experience matters for it",
+    "Experience plays no part in it",
+    "It is fixed at birth by nature"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Nature and nurture work together. A large difference between people with matching genes points to their different experiences.",
+    "options": [
+     "One pair cannot show that. Genes may affect how fast each would learn.",
+     "Right: the genes match, so the difference between the two points to experience.",
+     "The twins differ although their genes match, so experience does play a part.",
+     "Then both twins would play equally well."
+    ]
+   }
+  },
+  {
+   "id": "ips-what-psychology-is-15",
+   "unit": "psychology-science",
+   "topic": "what-psychology-is",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement could be settled with empirical evidence? Select all that apply.",
+   "options": [
+    "People ought to be kinder to strangers",
+    "Blue is a more beautiful color than green",
+    "It is wrong to tell a small lie to a friend",
+    "People hold doors open more often on sunny days"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Science answers questions about what is so. Questions about what is good or beautiful need more than data.",
+    "options": [
+     "This is a value. Evidence can inform it but cannot settle what people ought to do.",
+     "This is a matter of taste. (How many people <i>prefer</i> blue could be measured.)",
+     "This is a moral judgment.",
+     "Right: you can count doors held open in sun and in rain."
+    ]
+   }
+  },
+  {
+   "id": "ips-what-psychology-is-16",
+   "unit": "psychology-science",
+   "topic": "what-psychology-is",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A psychologist finds out why some patients stop taking a medicine, then designs a reminder app and more patients keep taking it. Which goal does the app serve?",
+   "options": [
+    "Describing how many patients stop",
+    "Changing what patients do",
+    "Explaining why patients stop",
+    "Predicting which patients will stop"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The last goal puts the other three to work.",
+    "options": [
+     "Counting who stops would describe. The app does something about it.",
+     "Right: the knowledge is used to make a difference.",
+     "The explanation came first. The app puts it to use.",
+     "No forecast is made here. The app acts."
+    ]
+   }
+  },
+  {
+   "id": "ips-what-psychology-is-17",
+   "unit": "psychology-science",
+   "topic": "what-psychology-is",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes psychology a science?",
+   "options": [
+    "Its subject, the human mind, is complicated",
+    "Its findings do not change once published",
+    "Its experts have studied for many years",
+    "Its claims are tested against careful observation"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Any topic can be studied scientifically if claims are checked against evidence.",
+    "options": [
+     "Many complicated subjects, such as poetry, are not sciences.",
+     "Scientific findings are corrected when better evidence comes in.",
+     "Training helps, but experts still need evidence.",
+     "Right: the method makes the science, not the topic."
+    ]
+   }
+  }
+ ]
+}
