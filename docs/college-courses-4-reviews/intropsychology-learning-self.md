@@ -3,19 +3,20 @@
 7 topics, 119 questions (17 each), 8 figures, 2 written problems (10 points each), notes of about 800 to 1,010 words. Every topic passes the content and map checks.
 Every calculated key is a recipe and was compared with its worked line. All figures drawn in code and looked at. Not seen: any built page or browser.
 
-## What the web could confirm
-WebSearch returned titles and links in this session, not page text, so **no figure below was read on a page**. Titles alone confirm that these exist: the APA resolution on physical discipline (2019),
-the AAP policy update on corporal punishment, Bernstein's study of taste aversions in children who had chemotherapy, the 1973 study by Lepper and colleagues.
+## Read on a page (WebFetch summaries, 2026-12-30)
+- Bobo doll 1961 (72 children, about 3 to 6, three groups of 24) and 1965 (scolded model copied less, treat removes the difference), with criticisms: Simply Psychology.
+- Physical punishment: 75 studies, 160,927 children, d = 0.33, mostly not experiments: 2021 review (PMC8194004). AAP position: healthychildren.org, November 2018. APA resolution: apa.org, 2019.
+- Overjustification: three groups, two weeks later about half as much interest as before in the promised group: Bing School, Stanford. The percents of the 1973 paper could not be read, so the
+  numeric item now uses invented numbers and says so.
+- Taste aversion before treatment that causes nausea (ice cream study): ssib.org, design only.
 
-## From memory: please check
-- Classical conditioning: Pavlov's setup (metronome, work around 1900, English edition 1927). Watson and Rayner 1920: Albert's ages (about 9 and 11 months), rabbit, dog, fur coat, blocks.
-- Operant: Thorndike's puzzle boxes (1890s); Skinner's 1948 paper on "superstition" in pigeons and its later criticism.
-- Punishment: Gershoff and Grogan-Kaylor 2016 (about 160,000 children, small links); AAP 2018 and APA 2019 positions.
-- Biology and cognition: Garcia and Koelling 1966 (design; our numbers are invented and say so); Breland and Breland 1961 (raccoon and coins); Rescorla's tone and shock groups; Tolman's maze;
-  Köhler around 1914; Maier and Seligman's 2016 revision of learned helplessness.
-- Lepper, Greene and Nisbett 1973: 8.6%, 16.7% and 18.1% of free time (used in a numeric item, `biology-cognition-learning`).
-- Observational: Bandura 1961 (72 children, three groups of 24) and 1965 (treat removes the difference); APA 2020 on violent video games; mirror neurons (Italy, 1990s); wild vervet monkeys and colored
-  corn (2013); Mineka and Cook around 1990 (snake and flower films).
+## Not confirmed, from memory: please check
+- Pavlov's setup (metronome, around 1900, English edition 1927). Watson and Rayner 1920: ages (about 9 and 11 months), rabbit, dog, fur coat, blocks. The passage carries a source line.
+- Thorndike's puzzle boxes (1890s); Skinner's 1948 paper on "superstition" and its later criticism.
+- Garcia and Koelling 1966 (design; our numbers are invented and say so); Breland and Breland 1961 (raccoon and coins); Rescorla's tone and shock groups; Tolman's maze; Köhler around 1914;
+  Maier and Seligman's 2016 revision of learned helplessness.
+- Violent games: "small link with mild aggression, no good reason to blame mass violence" is worded without a source or date. Mirror neurons (Italy, 1990s). Wild vervet monkeys and colored corn.
+  Mineka and Cook around 1990.
 
 ## Choices for a reader to judge
 - US and UCS are both given. "Escape learning" is an alias of avoidance learning. A fine is described as an unclear case of punishment, since books differ.

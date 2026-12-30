@@ -21,3 +21,5 @@ Doubts for a person, one line each.
 - Developmental Psychology 6.6: sharing a bed with a baby. The page gives the US advice (never) and the UK advice (avoid the dangerous situations). Please read the wording once.
 - Sociology chapters 7 and 8: web search gave titles without text, so the real figures (Asch, Milgram, Granovetter, FBI, BJS, Pew, World Prison Brief) come from general knowledge of the named sources. Check the lists in the two self reports before launch.
 - Sociology 8.8 and 8.9: police reform, bail, and Alexander's argument with Forman's reply are told as positions. Please read the wording once.
+- Introductory Psychology chapters 6 and 7: facts written from memory are listed in `college-courses-4-reviews/intropsychology-learning-self.md` and `intropsychology-memory-self.md`.
+- Introductory Psychology 6.7: the size of the link between violent games and aggression is debated; the page names no source or date. Settle the wording from a current review.
