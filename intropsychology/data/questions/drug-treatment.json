@@ -1,0 +1,611 @@
+{
+ "stimuli": {
+  "drug-treatment-s1": {
+   "kind": "quantitative",
+   "title": "Twenty-one drugs against placebo",
+   "text": "Researchers combined 522 trials with 116,477 adults with depression. The odds ratio compares the odds of a clear improvement on the drug with the odds on placebo. 1 means no difference.",
+   "source": "Cipriani and colleagues, The Lancet, 2018",
+   "table": {
+    "caption": "Antidepressants and placebo",
+    "cols": [
+     "Result",
+     "Odds ratio against placebo"
+    ],
+    "rows": [
+     [
+      "Strongest effect among the 21 drugs",
+      "2.13"
+     ],
+     [
+      "Weakest effect among the 21 drugs",
+      "1.37"
+     ]
+    ]
+   }
+  },
+  "drug-treatment-s2": {
+   "kind": "quantitative",
+   "title": "One pharmacy, four customers",
+   "text": "Each customer has a prescription for one medicine.",
+   "invented": true,
+   "table": {
+    "caption": "Four prescriptions (invented data for practice)",
+    "cols": [
+     "Customer",
+     "What the medicine does",
+     "What the pharmacist adds"
+    ],
+    "rows": [
+     [
+      "Wen",
+      "Slows the reuptake of serotonin",
+      "\"Give it several weeks. Do not stop suddenly\""
+     ],
+     [
+      "Xia",
+      "Strengthens GABA",
+      "\"For a short time. Not with alcohol. Do not drive if you are drowsy\""
+     ],
+     [
+      "Yaw",
+      "Blocks dopamine receptors",
+      "\"Tell us if you gain weight or your mouth moves by itself\""
+     ],
+     [
+      "Zuri",
+      "Levels out highs and lows",
+      "\"You need regular blood tests, and drink enough in the heat\""
+     ]
+    ]
+   }
+  },
+  "drug-treatment-s3": {
+   "kind": "quantitative",
+   "title": "Staying well with lithium",
+   "text": "In an invented trial, 160 adults with bipolar disorder who are well are given lithium or a placebo for two years, by chance and double-blind.",
+   "invented": true,
+   "table": {
+    "caption": "New episodes of mania or depression (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "New episode within two years"
+    ],
+    "rows": [
+     [
+      "Lithium",
+      "80",
+      "28"
+     ],
+     [
+      "Placebo",
+      "80",
+      "52"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-drug-treatment-1",
+   "unit": "treatment",
+   "topic": "drug-treatment",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What can one say about the 21 drugs?",
+   "stimulus": "drug-treatment-s1",
+   "options": [
+    "The strongest works for 2.13 percent of patients",
+    "Each did better than placebo on average",
+    "Half of them did worse than placebo",
+    "Each cured more than half of the patients"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"On average\" is important: some people improve greatly, others not at all.",
+    "options": [
+     "2.13 is a ratio of odds and not a percent.",
+     "Right: even the weakest had an odds ratio above 1.",
+     "Then the weakest value would be below 1.",
+     "An odds ratio does not say how many recovered."
+    ]
+   }
+  },
+  {
+   "id": "ips-drug-treatment-2",
+   "unit": "treatment",
+   "topic": "drug-treatment",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that 40 of 100 people improve clearly on placebo. The odds are then 40 to 60. Which number on a drug with an odds ratio of 2 comes closest?",
+   "stimulus": "drug-treatment-s1",
+   "options": [
+    "80 of 100",
+    "100 of 100",
+    "42 of 100",
+    "57 of 100"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "So a drug with a ratio of 2 would help about 17 more people out of 100 than placebo does.",
+    "options": [
+     "This doubles the share and not the odds.",
+     "No drug comes near this.",
+     "This adds 2 points. The ratio works on the odds.",
+     "Right: odds of $40/60 = 0.67$ double to 1.33, and $1.33/2.33 = 0.57$."
+    ]
+   }
+  },
+  {
+   "id": "ips-drug-treatment-3",
+   "unit": "treatment",
+   "topic": "drug-treatment",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Most of these trials lasted about two months. What remains open?",
+   "stimulus": "drug-treatment-s1",
+   "options": [
+    "If placebo pills contain a drug",
+    "How people do after a year or more",
+    "If the participants had depression",
+    "If the drugs differ from placebo in the first weeks"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many trials were also paid for by the makers. The authors rated most of the evidence as moderate to very low in certainty.",
+    "options": [
+     "They do not.",
+     "Right: many take the medicine far longer than the trials ran. Longer studies are fewer.",
+     "They did. It was the condition for taking part.",
+     "This is what the trials tested."
+    ]
+   }
+  },
+  {
+   "id": "ips-drug-treatment-4",
+   "unit": "treatment",
+   "topic": "drug-treatment",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Name the groups of medicine.",
+   "stimulus": "drug-treatment-s2",
+   "why": {
+    "correct": "Target, use and warning hang together. If you know the target, the rest is easier to keep in mind."
+   },
+   "specific": {
+    "frame": "Wen: {a}. Yaw: {b}. Zuri: {c}.",
+    "slots": {
+     "a": {
+      "label": "Wen",
+      "options": [
+       "an SSRI",
+       "a benzodiazepine",
+       "an antipsychotic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This group works on GABA.",
+       "2": "This group blocks dopamine receptors."
+      }
+     },
+     "b": {
+      "label": "Yaw",
+      "options": [
+       "an antipsychotic",
+       "an SSRI",
+       "lithium"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It acts on serotonin.",
+       "2": "It evens out moods and needs blood tests."
+      }
+     },
+     "c": {
+      "label": "Zuri",
+      "options": [
+       "lithium",
+       "a stimulant",
+       "a benzodiazepine"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is used for ADHD and does not level out moods.",
+       "2": "It calms quickly and does not prevent highs."
+      }
+     }
+    },
+    "model": "Wen: an SSRI. Yaw: an antipsychotic. Zuri: lithium. Xia has a benzodiazepine."
+   }
+  },
+  {
+   "id": "ips-drug-treatment-5",
+   "unit": "treatment",
+   "topic": "drug-treatment",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the pharmacist tell Xia \"for a short time\"?",
+   "stimulus": "drug-treatment-s2",
+   "options": [
+    "It loses its calming effect on the first day",
+    "It becomes more expensive with time",
+    "Tolerance and dependence can develop",
+    "The medicine takes six weeks to work"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Together with alcohol or opioids it can stop the breathing.",
+    "options": [
+     "The first dose works well.",
+     "Cost is not the medical reason.",
+     "Right: after weeks the same amount does less, and stopping suddenly can be dangerous.",
+     "It works within an hour or so. This is its strength and its trap."
+    ]
+   }
+  },
+  {
+   "id": "ips-drug-treatment-6",
+   "unit": "treatment",
+   "topic": "drug-treatment",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After ten days Wen says, \"I feel sick to my stomach and still low. I am stopping.\" What should he know first?",
+   "stimulus": "drug-treatment-s2",
+   "options": [
+    "A medicine that has not worked in ten days will not work later",
+    "Side effects often come before the benefit",
+    "Nausea shows that the drug is healing him",
+    "He should double the amount on his own"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In the first weeks young people under 25 should be watched closely, since restlessness and suicidal thoughts increase in a few. If this happens: call the doctor, or 988 in a crisis.",
+    "options": [
+     "Several weeks are needed to tell.",
+     "Right: nausea often fades in the first weeks, while the mood lifts slowly. He should call his doctor before he changes anything.",
+     "It is a side effect and nothing more.",
+     "He should not change it without his doctor."
+    ]
+   }
+  },
+  {
+   "id": "ips-drug-treatment-7",
+   "unit": "treatment",
+   "topic": "drug-treatment",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points was the share with a new episode lower with lithium?",
+   "stimulus": "drug-treatment-s3",
+   "why": {
+    "correct": "$52/80 = 65\\%$ and $28/80 = 35\\%$. The gap is $65 - 35 = 30$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        52,
+        80
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        28,
+        80
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        52,
+        28
+       ]
+      },
+      "why": "This is the difference in people. Turn both counts into percents."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-drug-treatment-8",
+   "unit": "treatment",
+   "topic": "drug-treatment",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "How many people have to be treated for two years to prevent one new episode? Divide 100 by the gap in percentage points.",
+   "stimulus": "drug-treatment-s3",
+   "why": {
+    "correct": "$100/30 = 3.3$, so about three to four people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        100,
+        30
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "This is the gap itself."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-drug-treatment-9",
+   "unit": "treatment",
+   "topic": "drug-treatment",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A patient says, \"I have been well for a year, so I do not need lithium any longer.\" What do the data suggest?",
+   "stimulus": "drug-treatment-s3",
+   "options": [
+    "Lithium has no effect on people who are well",
+    "Being well may be the work of the medicine",
+    "One should stop from one day to the next",
+    "Being well proves that the illness is gone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is a common trap with each medicine that prevents something: success looks like nothing.",
+    "options": [
+     "All in the trial were well at the start, and it helped to keep them so.",
+     "Right: on placebo two thirds had a new episode. The decision is the patient’s, made with the doctor and slowly.",
+     "A sudden stop raises the risk of a new high.",
+     "Bipolar disorder tends to come back after good years."
+    ]
+   }
+  },
+  {
+   "id": "ips-drug-treatment-10",
+   "unit": "treatment",
+   "topic": "drug-treatment",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "After fifteen years on an older antipsychotic, Hal’s lips and tongue move without his will. What is this?",
+   "options": [
+    "A negative symptom of schizophrenia",
+    "Tardive dyskinesia",
+    "A tic from childhood",
+    "A compulsion"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Early signs should be reported at once. The doctor can then change the medicine.",
+    "options": [
+     "Here something is added by the medicine. Negative symptoms take something away.",
+     "Right: it can appear after long use, and it may stay. New medicines can ease it.",
+     "It began in later life, after years on the drug.",
+     "He does not do it to calm a thought."
+    ]
+   }
+  },
+  {
+   "id": "ips-drug-treatment-11",
+   "unit": "treatment",
+   "topic": "drug-treatment",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a study without a placebo group, 60 percent improved on a new drug. In an earlier trial 45 percent improved on placebo. Why is it not safe to say that the drug adds 15 points?",
+   "options": [
+    "60 is not more than 45",
+    "The people in the two studies may differ",
+    "Placebo has no effect on mood",
+    "Percents may not be subtracted from one another"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You know this from the chapter on methods: the comparison has to be built in from the start.",
+    "options": [
+     "It is. The question is why.",
+     "Right: milder cases, another year or another way of measuring can explain the gap. A placebo group in the same trial, filled by chance, is needed.",
+     "People on placebo do improve, for several reasons.",
+     "They may, if the groups can be compared."
+    ]
+   }
+  },
+  {
+   "id": "ips-drug-treatment-12",
+   "unit": "treatment",
+   "topic": "drug-treatment",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about antidepressants does the evidence support? Select all that apply.",
+   "options": [
+    "They work within an hour",
+    "They change who a person is",
+    "They may be stopped from one day to the next",
+    "They help people with severe depression more clearly than people with mild depression"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "For mild depression, talking treatment, activity and time are often tried first.",
+    "options": [
+     "They need weeks. Benzodiazepines act within an hour.",
+     "People more often say that they feel like themselves again. Some feel flat, and then the plan should be changed.",
+     "Stopping suddenly can bring dizziness, poor sleep and restlessness.",
+     "Right: the gap to placebo grows with severity."
+    ]
+   }
+  },
+  {
+   "id": "ips-drug-treatment-13",
+   "unit": "treatment",
+   "topic": "drug-treatment",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an SSRI do at the synapse?",
+   "options": [
+    "It blocks dopamine receptors",
+    "It slows the reuptake of serotonin",
+    "It strengthens GABA",
+    "It adds serotonin made in a laboratory"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This happens within hours, but the mood changes over weeks. So slower changes in the brain must follow.",
+    "options": [
+     "This is what antipsychotics do.",
+     "Right: S for selective serotonin, RI for reuptake inhibitor.",
+     "This is what benzodiazepines do.",
+     "It adds none. The brain’s own serotonin stays longer."
+    ]
+   }
+  },
+  {
+   "id": "ips-drug-treatment-14",
+   "unit": "treatment",
+   "topic": "drug-treatment",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"SSRIs help with depression, so depression is a lack of serotonin.\" What is wrong with this step?",
+   "options": [
+    "What helps does not show what caused it",
+    "Serotonin is not found in the brain",
+    "SSRIs do not help anybody",
+    "SSRIs do not act on serotonin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Studies have not found that people with depression simply have less serotonin.",
+    "options": [
+     "Right: a painkiller helps with a headache that was not caused by a lack of painkillers.",
+     "It is, and in the gut as well.",
+     "On average they do better than placebo.",
+     "They do."
+    ]
+   }
+  },
+  {
+   "id": "ips-drug-treatment-15",
+   "unit": "treatment",
+   "topic": "drug-treatment",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A teenager with ADHD takes a stimulant and becomes calmer. How can this be?",
+   "options": [
+    "Stimulants are sedatives in teenagers",
+    "It makes the person too tired to move",
+    "It strengthens circuits that steer attention",
+    "It is a placebo effect and nothing else"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In the short run they are among the most effective medicines in psychiatry. Heart, appetite and sleep have to be watched.",
+    "options": [
+     "They are not, and they can disturb sleep.",
+     "He is more awake and more settled.",
+     "Right: more dopamine and norepinephrine there make it easier to hold on to a task and to hold back an impulse.",
+     "In blind trials the drugs do much better than placebo."
+    ]
+   }
+  },
+  {
+   "id": "ips-drug-treatment-16",
+   "unit": "treatment",
+   "topic": "drug-treatment",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What did the newer antipsychotics change compared with the older ones?",
+   "options": [
+    "They have no side effects",
+    "They work on negative symptoms as well as on voices",
+    "Fewer movement problems, more weight gain",
+    "They cured schizophrenia"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Clozapine helps some people whom nothing else has helped. It needs regular blood tests.",
+    "options": [
+     "Each effective medicine has some.",
+     "The gain for negative symptoms is small.",
+     "Right: tardive dyskinesia became rarer. Weight, blood sugar and blood fats need attention now.",
+     "No medicine does this."
+    ]
+   }
+  },
+  {
+   "id": "ips-drug-treatment-17",
+   "unit": "treatment",
+   "topic": "drug-treatment",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are good questions for a doctor who suggests a medicine? Select all that apply.",
+   "options": [
+    "Which one is the most expensive?",
+    "How will we know if it works, and when?",
+    "What happens when I stop?",
+    "Can I share it with my roommate?"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "\"What else could I do instead or as well?\" belongs on the list, too.",
+    "options": [
+     "Price says nothing about effect.",
+     "Right: a date and a measure keep it from going on by habit.",
+     "Right: some medicines have to be lowered slowly.",
+     "A prescription is made for one person."
+    ]
+   }
+  }
+ ]
+}
