@@ -20,7 +20,7 @@
 
 ## Terms claimed here (later chapters use them, not claim them)
 See the map. Carry a bracket, so the bare word is free: legitimacy, authority, state, nation, party, war, civil war, revolving door. Not claimed: social movement, revolution, propaganda, surveillance (20, 22).
-"Turnout" and "terrorist" are taken by 18.3 and 18.5.
+"Voter turnout" and "terrorist" are taken by 18.3 and 18.5.
 
 ## Contested points: positions given, no side taken
 - Democracy and authoritarian rule (each side's case), ratings of freedom, voter ID, plurality or proportional rules, money in politics, who rules, military budgets, the word "terrorism", security or liberty.

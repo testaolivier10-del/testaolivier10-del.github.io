@@ -22,8 +22,8 @@
 - 19.7: 560,000 (1955) and under 80,000 (1990s); the casino study in North Carolina (1996); Pearlin 1981; Scheff 1966; Link. **988: check on the day of launch.**
 
 ## Terms claimed here (later chapters use them, not claim them)
-See the map. Mind these, since chapter 21 needs them: mortality rate (with "death rate" and "mortality"), infant mortality rate, under-five mortality rate, epidemiologic transition. "Stressor", "deductible" and "commodification" are taken.
-Carry a bracket: health, disease, illness, sickness, mental disorder, deinstitutionalization. Not claimed: pandemic, public health, addiction.
+See the map. Mind these, since chapter 21 needs them: mortality rate (with "mortality"; "death rate" is free), infant mortality rate, under-five mortality rate, epidemiologic transition. "Stressor", "deductible" and "commodification" are taken.
+Carry a bracket: health, disease, illness, sickness, mental disorder, deinstitutionalization, national health service. Not claimed: pandemic, public health, addiction.
 
 ## Contested points: positions given, no side taken
 - Lowering a diagnostic line, market or public health care, copayments, personal responsibility or living conditions, vertical programs or primary care, vaccine doses in 2021, closing the mental hospitals and treatment against a person's will.
