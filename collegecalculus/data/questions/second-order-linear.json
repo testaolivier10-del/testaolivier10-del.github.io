@@ -153,7 +153,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Why does the wheel return more slowly with $c = 52$ than with $c = 20$, although the damping is stronger?",
+   "q": "Why does the wheel return more slowly with $c = 52$ than with the critical $c$, although the damping is stronger?",
    "stimulus": "second-order-linear-s1",
    "options": [
     "The spring gets weaker with more damping",
@@ -400,15 +400,15 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "What is the amplitude of $y = 2\\cos 3x - 4\\sin 3x$? Two decimals.",
+   "q": "What is the amplitude of $y = 5\\cos 2x - 3\\sin 2x$? Two decimals.",
    "why": {
-    "correct": "$c_1\\cos\\beta x + c_2\\sin\\beta x$ is one wave with the amplitude $\\sqrt{c_1^2 + c_2^2} = \\sqrt{4 + 16} \\approx 4.47$."
+    "correct": "$c_1\\cos\\beta x + c_2\\sin\\beta x$ is one wave with the amplitude $\\sqrt{c_1^2 + c_2^2} = \\sqrt{25 + 9} \\approx 5.83$."
    },
    "numeric": {
     "from": {
      "fn": "value",
      "args": [
-      "sqrt(20)",
+      "sqrt(34)",
       0
      ]
     },
@@ -416,12 +416,12 @@
     "tol": 0.012,
     "mistakes": [
      {
-      "value": 6,
-      "why": "The two peaks are not at the same place, so you cannot add 2 and 4."
+      "value": 8,
+      "why": "The two peaks are not at the same place, so you cannot add 5 and 3."
      },
      {
-      "value": 4,
-      "why": "The cosine part makes the wave higher."
+      "value": 5,
+      "why": "The sine part makes the wave higher."
      }
     ]
    }
