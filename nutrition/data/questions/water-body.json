@@ -1,0 +1,725 @@
+{
+ "stimuli": {
+  "water-body-s1": {
+   "kind": "quantitative",
+   "title": "A body, tissue by tissue",
+   "text": "A lab in Tartu adds up the water in the main tissues of an invented adult. The table gives the weight of each tissue and the share of it that is water.",
+   "invented": true,
+   "table": {
+    "caption": "Water in four tissues (invented data for practice)",
+    "cols": [
+     "Tissue",
+     "Weight (kg)",
+     "Water (%)"
+    ],
+    "rows": [
+     [
+      "Muscle",
+      "32",
+      "76"
+     ],
+     [
+      "Fat tissue",
+      "16",
+      "15"
+     ],
+     [
+      "Bone",
+      "10",
+      "25"
+     ],
+     [
+      "Skin",
+      "5",
+      "64"
+     ]
+    ]
+   }
+  },
+  "water-body-s2": {
+   "kind": "quantitative",
+   "title": "Measuring water you cannot see",
+   "text": "Two volunteers drink 40 g of a harmless, heavier form of water. It mixes with all of their body water. After four hours the lab measures how much of it is in each liter.",
+   "invented": true,
+   "table": {
+    "caption": "A tracer mixes with body water (invented data for practice)",
+    "cols": [
+     "Volunteer",
+     "Body weight (kg)",
+     "Heavy water after four hours (g per L)"
+    ],
+    "rows": [
+     [
+      "Ines",
+      "64",
+      "1.25"
+     ],
+     [
+      "Tobias",
+      "82",
+      "0.80"
+     ]
+    ]
+   }
+  },
+  "water-body-s3": {
+   "kind": "quantitative",
+   "title": "Water that comes from burning food",
+   "text": "When cells burn a nutrient, its hydrogen ends up as water. An invented adult burns the amounts in the table in one day.",
+   "invented": true,
+   "table": {
+    "caption": "Metabolic water in one day (invented data for practice)",
+    "cols": [
+     "Fuel",
+     "Burned (g)",
+     "Water made for each gram (g)"
+    ],
+    "rows": [
+     [
+      "Carbohydrate",
+      "280",
+      "0.56"
+     ],
+     [
+      "Fat",
+      "75",
+      "1.07"
+     ],
+     [
+      "Protein",
+      "70",
+      "0.41"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-water-body-1",
+   "unit": "water-electrolytes",
+   "topic": "water-body",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where is most of the water in an adult body?",
+   "options": [
+    "In the blood",
+    "Inside cells",
+    "In the stomach and the intestines",
+    "In the spaces between cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Think of the body as trillions of small bags of water.",
+    "options": [
+     "Blood plasma holds only about 3 liters.",
+     "Right: about two thirds of it.",
+     "The gut holds a small and changing amount.",
+     "That fluid is next in size, with about a quarter."
+    ]
+   }
+  },
+  {
+   "id": "ntr-water-body-2",
+   "unit": "water-electrolytes",
+   "topic": "water-body",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many kilograms of water does the muscle hold?",
+   "stimulus": "water-body-s1",
+   "why": {
+    "correct": "$32 \\times 0.76 = 24.3$ kg, which is about 24 L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      32,
+      0.76
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        32,
+        0.76
+       ]
+      },
+      "why": "Take 76% of the weight. That means multiplying by 0.76."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-water-body-3",
+   "unit": "water-electrolytes",
+   "topic": "water-body",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as much water does a kilogram of muscle hold as a kilogram of fat tissue?",
+   "stimulus": "water-body-s1",
+   "why": {
+    "correct": "$\\frac{76}{15} = 5.1$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      76,
+      15
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        76,
+        15
+       ]
+      },
+      "why": "That is a difference. For \"how many times\", divide."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24.32,
+        2.4
+       ]
+      },
+      "why": "That compares all the muscle with all the fat tissue. The question is about one kilogram of each."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-water-body-4",
+   "unit": "water-electrolytes",
+   "topic": "water-body",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two people both weigh 80 kg. One has much more muscle and less fat tissue. What do you expect?",
+   "stimulus": "water-body-s1",
+   "options": [
+    "Both have the same amount of body water, since they weigh the same",
+    "The one with more fat tissue holds more water",
+    "The muscular one holds more water",
+    "The muscular one holds less water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the main reason that body water differs between adults.",
+    "options": [
+     "Weight alone does not set it. The kind of tissue counts.",
+     "Fat tissue is only about 15% water.",
+     "Right: muscle is about three quarters water.",
+     "It is the other way around."
+    ]
+   }
+  },
+  {
+   "id": "ntr-water-body-5",
+   "unit": "water-electrolytes",
+   "topic": "water-body",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does fat tissue hold so little water?",
+   "stimulus": "water-body-s1",
+   "options": [
+    "Its cells are filled with triglyceride",
+    "Its cells have no membranes",
+    "It has no blood vessels to bring water in",
+    "It burns its water for energy"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A store of glycogen, in contrast, holds about 3 g of water for each gram.",
+    "options": [
+     "Right: triglyceride is hydrophobic, so little water sits with it.",
+     "Every cell has a membrane.",
+     "It has blood vessels.",
+     "Water gives no energy."
+    ]
+   }
+  },
+  {
+   "id": "ntr-water-body-6",
+   "unit": "water-electrolytes",
+   "topic": "water-body",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many liters of body water does Ines have?",
+   "stimulus": "water-body-s2",
+   "why": {
+    "correct": "$\\frac{40}{1.25} = 32$ L. The same 40 g is spread over all of it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      40,
+      1.25
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        1.25
+       ]
+      },
+      "why": "Divide. If each liter holds 1.25 g, how many liters does it take to hold 40 g?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-water-body-7",
+   "unit": "water-electrolytes",
+   "topic": "water-body",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of Tobias's weight is water? A liter of water weighs 1 kg.",
+   "stimulus": "water-body-s2",
+   "why": {
+    "correct": "$\\frac{40}{0.80} = 50$ L, and $\\frac{50}{82} \\times 100 = 61\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        40,
+        0.8
+       ]
+      },
+      82
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          40,
+          1.25
+         ]
+        },
+        82
+       ]
+      },
+      "why": "That uses the reading of Ines. Tobias has 0.80 g per L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-water-body-8",
+   "unit": "water-electrolytes",
+   "topic": "water-body",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the lab wait for four hours?",
+   "stimulus": "water-body-s2",
+   "options": [
+    "The volunteers have to lose the tracer first",
+    "The heavy water has to turn into normal water",
+    "The kidneys need time to make more body water",
+    "The tracer has to spread evenly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You used the same idea if you ever judged how much juice is in a pitcher by its color.",
+    "options": [
+     "If it left the body, it could not be used to measure.",
+     "It does not change in that time.",
+     "Kidneys do not make water.",
+     "Right: a reading taken too soon would show only where it is so far."
+    ]
+   }
+  },
+  {
+   "id": "ntr-water-body-9",
+   "unit": "water-electrolytes",
+   "topic": "water-body",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ines loses 2 g of the tracer in urine, and nobody notices. What happens to the result?",
+   "stimulus": "water-body-s2",
+   "options": [
+    "It comes out too low",
+    "It comes out too high",
+    "It stays right, since urine is water too",
+    "It becomes useless"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Real studies collect the urine and correct for this.",
+    "options": [
+     "A smaller reading gives a larger volume, not a smaller one.",
+     "Right: fewer grams per liter look like more water.",
+     "The formula still uses 40 g, and only 38 g were in the body.",
+     "It can still be used. The answer is a little off."
+    ]
+   }
+  },
+  {
+   "id": "ntr-water-body-10",
+   "unit": "water-electrolytes",
+   "topic": "water-body",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many grams of water form in the day? Write the calculation.",
+   "stimulus": "water-body-s3",
+   "why": {
+    "correct": "$156.8 + 80.3 + 28.7 = 266$ g, about a cup."
+   },
+   "setup": {
+    "answer": "280 * 0.56 + 75 * 1.07 + 70 * 0.41",
+    "mistakes": [
+     {
+      "expr": "280 * 0.56 + 75 * 1.07",
+      "why": "That leaves out the protein."
+     },
+     {
+      "expr": "(280 + 75 + 70) * 0.56",
+      "why": "Each fuel has its own factor."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         280,
+         0.56
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           75,
+           1.07
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           70,
+           0.41
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "askUnit": false,
+     "tol": 2
+    }
+   }
+  },
+  {
+   "id": "ntr-water-body-11",
+   "unit": "water-electrolytes",
+   "topic": "water-body",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "This adult takes in about 2,700 mL of water a day from food and drink. What does the table show?",
+   "stimulus": "water-body-s3",
+   "options": [
+    "Metabolic water is a small extra",
+    "Metabolic water could replace drinking",
+    "Fat makes most of the metabolic water here",
+    "Protein does not give any water"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It still counts when somebody adds up a day of water.",
+    "options": [
+     "Right: 266 g next to 2,700 is about a tenth.",
+     "It covers about a tenth, far from enough.",
+     "It makes the most for each gram. Carbohydrate makes more in total.",
+     "It gives 29 g."
+    ]
+   }
+  },
+  {
+   "id": "ntr-water-body-12",
+   "unit": "water-electrolytes",
+   "topic": "water-body",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"A camel stores water in its hump.\" What is in the hump, and is it a good way to get water?",
+   "stimulus": "water-body-s3",
+   "options": [
+    "Water, and it lasts for weeks in the desert",
+    "Fat, and burning it brings more water than the camel needs",
+    "Fat, and burning it costs about as much water as it makes",
+    "Muscle, which is three quarters water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The hump is an energy store. Camels save water in other ways, such as very dry droppings and little sweat.",
+    "options": [
+     "There is no tank in the hump.",
+     "Breathing in the oxygen to burn it costs water too.",
+     "Right: more breathing in dry air loses water from the lungs.",
+     "The hump is fat tissue."
+    ]
+   }
+  },
+  {
+   "id": "ntr-water-body-13",
+   "unit": "water-electrolytes",
+   "topic": "water-body",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a hot day 0.6 L of sweat evaporates from a gardener's skin. Each liter that evaporates takes away about 580 kcal. How many kilocalories of heat leave this way?",
+   "why": {
+    "correct": "$0.6 \\times 580 = 348$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.6,
+      580
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        580,
+        0.6
+       ]
+      },
+      "why": "Each liter takes 580 kcal, so 0.6 L takes less than that."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-water-body-14",
+   "unit": "water-electrolytes",
+   "topic": "water-body",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a very humid day the sweat runs down and drips off. What follows?",
+   "options": [
+    "Cooling works better, since there is more sweat",
+    "The body makes its own cold water",
+    "No water is lost, since nothing evaporates",
+    "Water is lost, and little heat goes with it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is why humid heat is harder to bear than dry heat.",
+    "options": [
+     "Sweat that drips takes almost no heat with it.",
+     "It has no way to do that.",
+     "The water is lost all the same.",
+     "Right: it is the change into vapor that cools."
+    ]
+   }
+  },
+  {
+   "id": "ntr-water-body-15",
+   "unit": "water-electrolytes",
+   "topic": "water-body",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "An adult has 42 L of body water. Fill in the usual split.",
+   "why": {
+    "correct": "Two thirds of 42 is 28. One third, 14 L, is outside of cells."
+   },
+   "specific": {
+    "frame": "About ___ L is inside cells. The rest is ___ fluid. The part of it that flows in the vessels is blood plasma, about ___ L.",
+    "slots": {
+     "a": {
+      "label": "Inside cells",
+      "options": [
+       "28",
+       "14"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is one third. Cells hold about two thirds."
+      }
+     },
+     "b": {
+      "label": "The rest",
+      "options": [
+       "extracellular",
+       "metabolic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Metabolic water is the water made by burning food."
+      }
+     },
+     "c": {
+      "label": "Plasma",
+      "options": [
+       "3",
+       "20"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "All of the fluid outside cells is only about 14 L."
+      }
+     }
+    },
+    "model": "About 28 L is inside cells. The rest is extracellular fluid. The part of it that flows in the vessels is blood plasma, about 3 L."
+   }
+  },
+  {
+   "id": "ntr-water-body-16",
+   "unit": "water-electrolytes",
+   "topic": "water-body",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which jobs does water do in the body? Select all that apply.",
+   "options": [
+    "It dissolves glucose, amino acids and minerals",
+    "It gives energy to cells",
+    "It takes part in reactions such as hydrolysis",
+    "It is stored in fat tissue for dry days"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "No other nutrient does so many different jobs.",
+    "options": [
+     "Right: blood plasma is mostly water.",
+     "Not right: water has 0 kcal.",
+     "Right: digestion uses water to split large molecules.",
+     "Not right: fat tissue holds little water, and the body has no large store."
+    ]
+   }
+  },
+  {
+   "id": "ntr-water-body-17",
+   "unit": "water-electrolytes",
+   "topic": "water-body",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Whose body has the largest share of water? Select all that apply.",
+   "options": [
+    "An adult of 80 with little muscle",
+    "A newborn baby",
+    "An adult with a lot of fat tissue",
+    "A bodybuilder of 30"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A baby also loses water faster for its size, so illness can dry it out quickly.",
+    "options": [
+     "Not right: with less muscle the share falls, often to about half.",
+     "Right: about three quarters of a newborn is water.",
+     "Not right: fat tissue holds little water.",
+     "Not right: the share is high for an adult, about 60 to 65%, and still below that of a newborn."
+    ]
+   }
+  },
+  {
+   "id": "ntr-water-body-18",
+   "unit": "water-electrolytes",
+   "topic": "water-body",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person eats very little carbohydrate for three days and loses 2 kg. Most of it is water. Where did it come from?",
+   "options": [
+    "From glycogen stores, which hold water",
+    "From fat tissue, which is mostly water",
+    "From the bones, which dry out first",
+    "From water that the body burned as fuel"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When carbohydrate comes back, so does the water. The scale mixes both up with fat.",
+    "options": [
+     "Right: each gram of glycogen is stored with about 3 g of water.",
+     "Fat tissue is about 15% water.",
+     "Bones do not dry out in three days.",
+     "Water cannot be burned."
+    ]
+   }
+  }
+ ]
+}
