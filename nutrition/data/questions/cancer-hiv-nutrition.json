@@ -1,0 +1,659 @@
+{
+ "stimuli": {
+  "cancer-hiv-nutrition-s1": {
+   "kind": "quantitative",
+   "title": "Two men who lost weight",
+   "text": "Both invented men weighed 80 kg and now weigh 70 kg. Scans show what was lost. The level of C-reactive protein shows inflammation (usual: under 5).",
+   "invented": true,
+   "table": {
+    "caption": "The same number on the scale, two kinds of loss (invented data for practice)",
+    "cols": [
+     "",
+     "Mr. Weir, narrowed esophagus, could not swallow",
+     "Mr. Zapata, cancer of the pancreas"
+    ],
+    "rows": [
+     [
+      "Fat lost (kg)",
+      "7.5",
+      "4.0"
+     ],
+     [
+      "Fat-free mass lost (kg)",
+      "2.5",
+      "6.0"
+     ],
+     [
+      "C-reactive protein (mg/L)",
+      "2",
+      "46"
+     ],
+     [
+      "After six weeks of enough food",
+      "gained 5 kg",
+      "gained 0.5 kg"
+     ]
+    ]
+   }
+  },
+  "cancer-hiv-nutrition-s2": {
+   "kind": "quantitative",
+   "title": "Raw salad on the ward",
+   "text": "After strong chemotherapy a person may have almost no white blood cells for weeks. For decades such patients got no raw fruit, no salad and no unpasteurized dairy. In a Florida trial, more than 200 people with leukemia were placed by lot. One group kept this diet. The other was offered fresh fruit and vegetables each day.",
+   "source": "Journal of Clinical Oncology, December 2025, as reported by HealthDay; intake from a second report on 191 of the patients (2025)",
+   "table": {
+    "caption": "Two diets while white blood cells are very low",
+    "cols": [
+     "",
+     "Restricted diet",
+     "Freer diet"
+    ],
+    "rows": [
+     [
+      "Had a major infection",
+      "20%",
+      "31%"
+     ],
+     [
+      "Energy eaten a day (transplant patients)",
+      "724 kcal",
+      "678 kcal"
+     ]
+    ]
+   }
+  },
+  "cancer-hiv-nutrition-s3": {
+   "kind": "quantitative",
+   "title": "A year of treatment",
+   "text": "Mr. Vega, 34, learned that he has HIV after months of illness. His usual weight was 68 kg. He starts antiretroviral therapy.",
+   "invented": true,
+   "table": {
+    "caption": "Weight, T cells and virus over two years (invented data for practice)",
+    "cols": [
+     "",
+     "Start",
+     "6 months",
+     "12 months",
+     "24 months"
+    ],
+    "rows": [
+     [
+      "Weight (kg)",
+      "58.0",
+      "63.5",
+      "66.7",
+      "72.5"
+     ],
+     [
+      "T cells of the CD4 type (per mm³; usual 500 to 1,500)",
+      "90",
+      "260",
+      "410",
+      "620"
+     ],
+     [
+      "Virus in blood",
+      "very high",
+      "not detected",
+      "not detected",
+      "not detected"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-cancer-hiv-nutrition-1",
+   "unit": "clinical-nutrition",
+   "topic": "cancer-hiv-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the weight that Mr. Zapata lost was fat-free mass?",
+   "stimulus": "cancer-hiv-nutrition-s1",
+   "why": {
+    "correct": "$\\frac{6.0}{6.0 + 4.0} \\times 100 = 60\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      6,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        6,
+        80
+       ]
+      },
+      "why": "That compares with his whole weight. The question asks for the share of the loss."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-hiv-nutrition-2",
+   "unit": "clinical-nutrition",
+   "topic": "cancer-hiv-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which man shows the pattern of cachexia?",
+   "stimulus": "cancer-hiv-nutrition-s1",
+   "options": [
+    "Mr. Weir",
+    "Both, since both lost 10 kg",
+    "Mr. Zapata",
+    "Neither, since 70 kg is a healthy weight for many men"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The tumor and the immune system send signals that break down muscle and take away appetite.",
+    "options": [
+     "He lost mostly fat and recovers with food.",
+     "The amount is equal, and the kind of loss is not.",
+     "Right: much muscle lost, inflammation, and food helps little.",
+     "The change and its cause count."
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-hiv-nutrition-3",
+   "unit": "clinical-nutrition",
+   "topic": "cancer-hiv-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mr. Zapata's sister says: \"He is not trying. He should just eat.\" What would you tell her?",
+   "stimulus": "cancer-hiv-nutrition-s1",
+   "options": [
+    "He needs a diet with more discipline",
+    "The illness turns off hunger and breaks down muscle",
+    "He should stop eating, because food feeds the tumor and he would just make it grow",
+    "She is right, since food worked for Mr. Weir"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Small, liked foods, company and care for pain and nausea help more than pushing. Families need to hear that it is not their fault.",
+    "options": [
+     "Discipline does not change the signals.",
+     "Right: pressure at the table adds distress and little weight.",
+     "Hunger harms him and does not starve a tumor.",
+     "Mr. Weir had a different problem."
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-hiv-nutrition-4",
+   "unit": "clinical-nutrition",
+   "topic": "cancer-hiv-nutrition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points were major infections more common with the freer diet?",
+   "stimulus": "cancer-hiv-nutrition-s2",
+   "why": {
+    "correct": "$31 - 20 = 11$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      31,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          31,
+          20
+         ]
+        },
+        20
+       ]
+      },
+      "why": "That is the relative increase."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-hiv-nutrition-5",
+   "unit": "clinical-nutrition",
+   "topic": "cancer-hiv-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Supporters of the freer diet had hoped that patients would eat more. What do the data say?",
+   "stimulus": "cancer-hiv-nutrition-s2",
+   "options": [
+    "They did, by a wide margin",
+    "They did not: both groups ate very little",
+    "Energy was not measured",
+    "They ate less because raw food has more energy and fills the stomach for a longer time than cooked food"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The energy eaten was far below what an adult uses at rest.",
+    "options": [
+     "678 is not more than 724.",
+     "Right: nausea and sore mouths, not the menu, held them back.",
+     "It is in the second row.",
+     "Raw produce has little energy."
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-hiv-nutrition-6",
+   "unit": "clinical-nutrition",
+   "topic": "cancer-hiv-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Earlier trials had seen no clear difference between such diets. What is the best conclusion now?",
+   "stimulus": "cancer-hiv-nutrition-s2",
+   "options": [
+    "The question is open again, and the restriction stays for these patients for now",
+    "Earlier trials should be thrown out",
+    "Raw vegetables are dangerous for the general public, who should avoid them as well",
+    "Diet has no link with infection"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Results differ between hospitals. A ward follows its current protocol, and protocols change with evidence.",
+    "options": [
+     "Right: one trial shifts the balance, and more work is needed.",
+     "They count, with their size and patients.",
+     "The patients had almost no white blood cells.",
+     "This trial suggests that it has."
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-hiv-nutrition-7",
+   "unit": "clinical-nutrition",
+   "topic": "cancer-hiv-nutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of his usual weight had Mr. Vega lost when treatment began?",
+   "stimulus": "cancer-hiv-nutrition-s3",
+   "why": {
+    "correct": "$\\frac{68 - 58}{68} \\times 100 = 15\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        68,
+        58
+       ]
+      },
+      68
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          68,
+          58
+         ]
+        },
+        58
+       ]
+      },
+      "why": "Divide by his usual weight."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-hiv-nutrition-8",
+   "unit": "clinical-nutrition",
+   "topic": "cancer-hiv-nutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percent did his weight rise in the first 12 months?",
+   "stimulus": "cancer-hiv-nutrition-s3",
+   "why": {
+    "correct": "$\\frac{66.7 - 58.0}{58.0} \\times 100 = 15\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      58,
+      66.7
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        66.7,
+        58
+       ]
+      },
+      "why": "That is in kilograms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-hiv-nutrition-9",
+   "unit": "clinical-nutrition",
+   "topic": "cancer-hiv-nutrition",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How should his team read the gain in the first year?",
+   "stimulus": "cancer-hiv-nutrition-s3",
+   "options": [
+    "As harm done by the medicine",
+    "As water, since the virus leaves the cells and is replaced by fluid",
+    "As a sign that treatment fails",
+    "Mostly as a return to health"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Diarrhea stops, appetite comes back, and the immune system uses less energy.",
+    "options": [
+     "He was ill and underweight at the start.",
+     "The T cells and time point to real recovery.",
+     "The virus is no longer detected.",
+     "Right: he is still a little below his usual weight."
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-hiv-nutrition-10",
+   "unit": "clinical-nutrition",
+   "topic": "cancer-hiv-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At 24 months he is 4.5 kg above his usual weight and still gaining. What fits current US guidance (2025)?",
+   "stimulus": "cancer-hiv-nutrition-s3",
+   "options": [
+    "Stop the medicine until the weight is back at 68 kg",
+    "Ignore it, since weight has no meaning in HIV",
+    "Look at food, activity and heart risk, and stay on treatment",
+    "Start fasting for longer and longer times to starve the virus"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In pooled trials, about 13% of people gained more than 10% of their weight in the first year.",
+    "options": [
+     "The virus would rise within weeks.",
+     "Diabetes and heart disease are now major risks.",
+     "Right: some newer drugs go with more gain, and stopping would let the virus return.",
+     "Hunger harms the person, not the virus."
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-hiv-nutrition-11",
+   "unit": "clinical-nutrition",
+   "topic": "cancer-hiv-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Radiation to the throat has left Ms. Ahn with a sore mouth. Which lunch is she most likely to manage?",
+   "options": [
+    "Toast with tomato and vinegar",
+    "Hot chili",
+    "Cool yogurt soup with soft avocado",
+    "A bag of salted nuts, which hold much energy for their size"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pain medicine before meals, straws and good mouth care help as well. Her team chooses them.",
+    "options": [
+     "Crusts scratch, and acid burns.",
+     "Heat and spice hurt.",
+     "Right: soft, mild and cool foods hurt less.",
+     "Hard and salty food hurts sore tissue."
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-hiv-nutrition-12",
+   "unit": "clinical-nutrition",
+   "topic": "cancer-hiv-nutrition",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is raw fish a poor choice for a person whose T cells are very low? Select all that apply.",
+   "options": [
+    "Germs and parasites in it can cause a severe infection",
+    "It has too much protein",
+    "Fish blocks the medicines",
+    "It has no vitamins"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "US HIV information (2025) names raw eggs, undercooked meat, poultry and seafood, and unpasteurized milk and juice.",
+    "options": [
+     "Right: the defense against them is weak.",
+     "Not right: protein is needed.",
+     "Not right: fish is not known to do so.",
+     "Not right: it has several."
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-hiv-nutrition-13",
+   "unit": "clinical-nutrition",
+   "topic": "cancer-hiv-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A website says: \"Sugar feeds cancer. Stop eating carbohydrates during chemotherapy.\" What is wrong?",
+   "options": [
+    "Tumor cells use no glucose",
+    "The body keeps glucose in blood without eating it, and weight loss does harm",
+    "Carbohydrate cures cancer",
+    "Sugar has more energy than fat, so that a person on treatment should eat it at each meal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Studies of special diets next to treatment go on. Until they show a gain, keeping weight and strength comes first.",
+    "options": [
+     "Many use a lot of it.",
+     "Right: tumors take glucose, but diets have not been shown to starve them.",
+     "No food does.",
+     "Fat has more than twice as much per gram."
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-hiv-nutrition-14",
+   "unit": "clinical-nutrition",
+   "topic": "cancer-hiv-nutrition",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A patient on chemotherapy wants to take large doses of antioxidant pills. What should the nurse do? Select all that apply.",
+   "options": [
+    "Tell the cancer team before the first pill",
+    "Say that natural pills are safe",
+    "Tell her to double the dose on treatment days",
+    "Say nothing, since pills are private"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Vitamins and minerals in ordinary food are fine.",
+    "options": [
+     "Right: some treatments work by making free radicals, and pills could protect the tumor too.",
+     "Not right: natural says nothing about safety.",
+     "Not right: this could do the most harm.",
+     "Not right: the team needs to know."
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-hiv-nutrition-15",
+   "unit": "clinical-nutrition",
+   "topic": "cancer-hiv-nutrition",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the story of HIV and food.",
+   "why": {
+    "correct": "With treatment, a person can live about as long as others and does not pass the virus on through sex once it stays undetectable."
+   },
+   "specific": {
+    "frame": "HIV enters and destroys [a]. Without treatment, [b] follow, with diarrhea and weight loss. Antiretroviral therapy [c].",
+    "slots": {
+     "a": {
+      "label": "cells",
+      "options": [
+       "T cells",
+       "red blood cells",
+       "fat cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They carry oxygen and have no part in this.",
+       "2": "They are not its main target."
+      }
+     },
+     "b": {
+      "label": "result",
+      "options": [
+       "opportunistic infections",
+       "food allergies",
+       "kidney stones"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They are not caused by a loss of T cells.",
+       "2": "They have other causes."
+      }
+     },
+     "c": {
+      "label": "treatment",
+      "options": [
+       "stops the virus from copying itself",
+       "kills all infected cells",
+       "replaces food"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Some cells keep the virus asleep, so treatment is for life.",
+       "2": "It does not feed anyone."
+      }
+     }
+    },
+    "model": "HIV enters and destroys T cells. Without treatment, opportunistic infections follow, with diarrhea and weight loss. Antiretroviral therapy stops the virus from copying itself."
+   }
+  },
+  {
+   "id": "ntr-cancer-hiv-nutrition-16",
+   "unit": "clinical-nutrition",
+   "topic": "cancer-hiv-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mr. Vega takes a calcium pill together with one of the newer HIV medicines, without food. Why may this be a problem?",
+   "options": [
+    "The mineral can bind the medicine in the gut",
+    "Calcium feeds the virus",
+    "Calcium speeds up the liver, so that the medicine is destroyed before noon",
+    "The medicine dissolves bone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Iron, magnesium and zinc pills can do the same. His pharmacist tells him how to space them.",
+    "options": [
+     "Right: less of the medicine gets into the blood.",
+     "It does not.",
+     "Binding happens in the gut.",
+     "This is not how it acts."
+    ]
+   }
+  },
+  {
+   "id": "ntr-cancer-hiv-nutrition-17",
+   "unit": "clinical-nutrition",
+   "topic": "cancer-hiv-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does neutropenia mean?",
+   "options": [
+    "Too little sodium in the blood",
+    "Too few red blood cells",
+    "A sore mouth after chemotherapy",
+    "Too few of the white blood cells that attack bacteria first"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Chemotherapy hits cells that divide fast, and the marrow divides fast.",
+    "options": [
+     "That is hyponatremia.",
+     "That is anemia.",
+     "That is mucositis.",
+     "Right: fever is then an emergency."
+    ]
+   }
+  }
+ ]
+}
