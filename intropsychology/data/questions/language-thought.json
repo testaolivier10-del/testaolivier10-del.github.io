@@ -1,0 +1,587 @@
+{
+ "stimuli": {
+  "language-thought-s1": {
+   "kind": "quantitative",
+   "title": "Two greens or one",
+   "text": "Language A has separate everyday words for light green and dark green. Language B has one word. Speakers see three squares and press a key to show which lower square matches the upper one. The wrong square is either on the same side of the border between the two words of language A, or on the other side. In a second round they silently repeat a number while they do the task.",
+   "invented": true,
+   "table": {
+    "caption": "Mean time to answer (invented data for practice)",
+    "cols": [
+     "Speakers",
+     "Round",
+     "Same side",
+     "Other side"
+    ],
+    "rows": [
+     [
+      "Language A",
+      "Quiet",
+      "1,020 ms",
+      "900 ms"
+     ],
+     [
+      "Language B",
+      "Quiet",
+      "950 ms",
+      "945 ms"
+     ],
+     [
+      "Language A",
+      "Repeating a number",
+      "1,060 ms",
+      "1,050 ms"
+     ]
+    ]
+   }
+  },
+  "language-thought-s2": {
+   "kind": "quantitative",
+   "title": "Turning shapes in the mind",
+   "text": "People see two drawings and decide whether they show the same shape. One is turned by some angle against the other.",
+   "invented": true,
+   "table": {
+    "caption": "Answer time by angle (invented data for practice)",
+    "cols": [
+     "Angle between the drawings",
+     "Mean time to answer \"same\""
+    ],
+    "rows": [
+     [
+      "0°",
+      "1.0 s"
+     ],
+     [
+      "60°",
+      "2.2 s"
+     ],
+     [
+      "120°",
+      "3.4 s"
+     ],
+     [
+      "180°",
+      "4.6 s"
+     ]
+    ]
+   }
+  },
+  "language-thought-s3": {
+   "kind": "text",
+   "title": "A talk show on language",
+   "text": "",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Rhea:</b> \"There are peoples whose language has no word for tomorrow. They cannot plan ahead, since the idea does not exist for them.\"</p><p><b>Sam:</b> \"I would not go that far. But if your language makes you say each time whether you saw a thing yourself or just heard of it, you will pay more attention to where your knowledge comes from.\"</p><p><b>Tariq:</b> \"Words are labels that we stick on finished thoughts. They change nothing.\"</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-language-thought-1",
+   "unit": "thinking-language",
+   "topic": "language-thought",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which claim is linguistic determinism?",
+   "options": [
+    "Thought shapes language, and language has no effect on thought in return",
+    "Languages differ just in their sounds",
+    "A person cannot think what their language has no word for",
+    "Language influences what people notice and remember"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Determines\" is a strong word. \"Influences\" is a weaker one, and better supported.",
+    "options": [
+     "This is the opposite of determinism.",
+     "They differ in words and rules too, and determinism starts from that.",
+     "Right: this is the strong form, and the evidence is against it.",
+     "This is the milder claim, linguistic relativity."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-thought-2",
+   "unit": "thinking-language",
+   "topic": "language-thought",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In the quiet round, how many milliseconds faster were speakers of language A when the squares lay on different sides of the border?",
+   "stimulus": "language-thought-s1",
+   "why": {
+    "correct": "$1{,}020 - 900 = 120$ ms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1020,
+      900
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the gap for language B. Use the first row of the table."
+     },
+     {
+      "value": 10,
+      "why": "That is the round in which people repeated a number. Use the quiet round."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-language-thought-3",
+   "unit": "thinking-language",
+   "topic": "language-thought",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the speakers of language B's part in this study?",
+   "stimulus": "language-thought-s1",
+   "options": [
+    "They show that language A is a better language for artists",
+    "They show that the greens alone do not explain the gain",
+    "They make the sample larger, so that chance matters less",
+    "They show that people with one word fail to see the second green at such short times"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Without them, the colors could explain the result.",
+    "options": [
+     "Speed at one border does not make a language better.",
+     "Right: for them the border makes almost no difference (5 ms). So the 120 ms go with the words.",
+     "Their results are compared and not added.",
+     "They answered correctly and quickly. They do see the difference."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-thought-4",
+   "unit": "thinking-language",
+   "topic": "language-thought",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Repeating a number keeps the mind's language system busy. What does the third row suggest?",
+   "stimulus": "language-thought-s1",
+   "options": [
+    "The speakers of language A had forgotten their own language",
+    "Numbers are harder to say than colors",
+    "Language has changed their eyes for good",
+    "The advantage came from using the words during the task"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A real study with Russian speakers, who have two words for blue, found this pattern (Winawer and colleagues, 2007).",
+    "options": [
+     "They answer as before in other respects. Their words were just busy.",
+     "The study did not compare the two.",
+     "A lasting change in seeing would not vanish when words are blocked.",
+     "Right: with inner speech blocked, the gain shrinks from 120 to 10 ms."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-thought-5",
+   "unit": "thinking-language",
+   "topic": "language-thought",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many degrees per second do people turn the shape in their minds, judging from the first and the last row?",
+   "stimulus": "language-thought-s2",
+   "why": {
+    "correct": "180° take $4.6 - 1.0 = 3.6$ seconds more than 0°. So $180/3.6 = 50$ degrees per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      180,
+      {
+       "fn": "sub",
+       "args": [
+        4.6,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "degrees per second",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        180,
+        4.6
+       ]
+      },
+      "why": "The 1.0 second at 0° is needed for looking and pressing the key. Subtract it first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-language-thought-6",
+   "unit": "thinking-language",
+   "topic": "language-thought",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do these times suggest that people use a mental image?",
+   "stimulus": "language-thought-s2",
+   "options": [
+    "The answer \"same\" is correct each time that the angle is large",
+    "People are slow at 180° because they have become bored",
+    "People say the names of the shapes to themselves",
+    "Each extra 60° costs the same time, as in a real turn"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Roger Shepard and Jacqueline Metzler published such a study in 1971, with drawings of blocks.",
+    "options": [
+     "Then large angles would be quick, not slow.",
+     "Boredom would not give such a regular line, if the order of angles was mixed.",
+     "Naming a shape would take the same time at each angle.",
+     "Right: 1.2 seconds for each step. The mind seems to pass through the angles between."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-thought-7",
+   "unit": "thinking-language",
+   "topic": "language-thought",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does this study tell us about language and thought?",
+   "stimulus": "language-thought-s2",
+   "options": [
+    "Some thinking runs on images and not on words",
+    "People without words for angles are unable to turn a shape",
+    "Thinking is nothing more than speaking silently",
+    "Images are more accurate than words for each kind of thought"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pilots, dancers and chess players describe thinking of this kind.",
+    "options": [
+     "Right: comparing the shapes seems to need no sentence.",
+     "No such people were tested here, and no word for an angle was needed.",
+     "The steady rise with the angle does not look like speech.",
+     "One task cannot show that. Try to picture \"justice\"."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-thought-8",
+   "unit": "thinking-language",
+   "topic": "language-thought",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Who speaks for linguistic relativity?",
+   "stimulus": "language-thought-s3",
+   "options": [
+    "Both Rhea and Tariq",
+    "Tariq",
+    "Rhea",
+    "Sam"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The middle position is the one with the best support.",
+    "options": [
+     "They hold the two extreme positions.",
+     "Tariq denies any influence.",
+     "Rhea says that the language makes a thought impossible. That is determinism.",
+     "Right: language turns attention to some things without closing the door on others."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-thought-9",
+   "unit": "thinking-language",
+   "topic": "language-thought",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which observation would count most against Rhea?",
+   "stimulus": "language-thought-s3",
+   "options": [
+    "Rhea has not been to their country",
+    "They do not know the English names of the days of the week",
+    "Their language has many words for kinds of snow",
+    "These people store food in summer for the next winter"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Often the claim about the language is wrong as well. A people can express \"tomorrow\" without a single word for it.",
+    "options": [
+     "That is a reason to ask for evidence, but no evidence itself.",
+     "A foreign language is not what matters here.",
+     "That is a different topic. It says nothing about planning.",
+     "Right: they plan ahead whatever words they have."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-thought-10",
+   "unit": "thinking-language",
+   "topic": "language-thought",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which finding is a problem for Tariq?",
+   "stimulus": "language-thought-s3",
+   "options": [
+    "Dogs find their way home over long distances",
+    "Learning color words changes the speed of telling colors apart",
+    "Babies recognize the faces of their parents long before they can speak",
+    "People sometimes have a word on the tip of the tongue"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Words do more than name. They guide attention and help to hold things in mind.",
+    "options": [
+     "This also shows thought without language.",
+     "Right: if words were mere labels, they could not change a task that needs no speaking.",
+     "This fits Tariq: some thought comes without words.",
+     "The thought is there before the word, which fits Tariq too."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-thought-11",
+   "unit": "thinking-language",
+   "topic": "language-thought",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The Pirahã in Brazil have no exact number words. When eight objects lie in view, adults can lay out a matching row. When the objects are covered first, they are often off by one or two. What is the best conclusion?",
+   "options": [
+    "Number words help people to remember exact amounts",
+    "Without number words, people fail to see that eight differs from four",
+    "Number words make no difference to thinking",
+    "The Pirahã are less intelligent than people who count"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Michael Frank and colleagues reported this in 2008. Other people make similar errors when they are kept from counting.",
+    "options": [
+     "Right: the match works while the objects are in view. Words serve as a tool for keeping the number.",
+     "They matched rows that were in view, so they notice amounts.",
+     "Then the covered task would be as easy as the open one.",
+     "The same people solve the visible task. What is missing is a tool."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-thought-12",
+   "unit": "thinking-language",
+   "topic": "language-thought",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Speaking two languages makes you better at ignoring distractions.\" Early studies said yes. In 2018 a review of 152 studies in adults found almost no effect once missing negative results were taken into account. What is the best summary?",
+   "options": [
+    "A general advantage is doubtful, at least in adults",
+    "Two languages harm the mind and should not be taught early",
+    "A review counts for less than one good early study",
+    "The early studies were invented by their authors"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Speaking two languages has clear benefits without this one: two worlds of people to talk to.",
+    "options": [
+     "Right: small studies with positive results had been easier to publish.",
+     "The review did not find harm of that kind.",
+     "A review of many studies is usually the stronger evidence.",
+     "Small samples and publication bias are enough to explain them."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-thought-13",
+   "unit": "thinking-language",
+   "topic": "language-thought",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which observations show thinking without language? Select all that apply.",
+   "options": [
+    "A man with severe aphasia still wins at chess",
+    "A baby of 5 months looks surprised when a toy seems to vanish",
+    "A student repeats a phone number silently until she can write it down",
+    "A translator looks for the best word for \"homesick\""
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Language is a great help to thought, but it is not the same as thought.",
+    "options": [
+     "Right: he plans moves although words fail him.",
+     "Right: the baby expected something, long before it can talk.",
+     "This is inner speech, which uses language.",
+     "The search itself is about language."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-thought-14",
+   "unit": "thinking-language",
+   "topic": "language-thought",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Speakers of language D, who live by the sea, describe tides with nine words. They also predict tides better than speakers of language E, who live in the mountains. Why does this not show that words cause the skill?",
+   "options": [
+    "Life by the sea could cause both the words and the skill",
+    "The mountain people have better words for tides",
+    "Nine words are too few to have an effect on anyone",
+    "Tides are not a part of psychology, so the study is of no use"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many claims about language and thought meet this problem: the speakers differ in more than their language.",
+    "options": [
+     "Right: this is a third variable. Compare fishers who speak different languages on the same coast.",
+     "Nothing suggests this.",
+     "The number of words does not settle the cause.",
+     "Predicting tides is behavior and can be studied."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-thought-15",
+   "unit": "thinking-language",
+   "topic": "language-thought",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A wine taster learned forty words for smells. Now she remembers which of two wines she tried yesterday better than before. Which explanation fits the evidence on language and thought?",
+   "options": [
+    "Before the course her nose missed the difference",
+    "The words fix what she is able to think about wine from now on",
+    "The words help her attend to smells and hold them in memory",
+    "The words gave her nose new receptors"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Words work like hooks on which an experience can be hung.",
+    "options": [
+     "She may have smelled it but had no good way to keep it in mind.",
+     "She can still notice something for which she has no word.",
+     "Right: this is the kind of help that words give in studies of color and number.",
+     "Training with words changes how smells are sorted and stored, not the nose."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-thought-16",
+   "unit": "thinking-language",
+   "topic": "language-thought",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the description.",
+   "why": {
+    "correct": "Most plans use both images and words."
+   },
+   "specific": {
+    "frame": "Before a move, Ida pictures the sofa and turns it in her mind to see whether it fits through the door. That is ___. Then she tells herself silently, \"Legs first, then left.\" That is ___. A friend claims that she could not have planned this without a word for \"sofa\". That is ___.",
+    "slots": {
+     "a": {
+      "label": "Picturing",
+      "options": [
+       "mental rotation",
+       "linguistic relativity"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No influence of a language on thought is described here."
+      }
+     },
+     "b": {
+      "label": "Silent talk",
+      "options": [
+       "inner speech",
+       "a mental image"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She uses words, not a picture."
+      }
+     },
+     "c": {
+      "label": "The claim",
+      "options": [
+       "linguistic determinism",
+       "the bilingual advantage"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No second language is involved."
+      }
+     }
+    },
+    "model": "She turns an image, then uses inner speech. The friend holds that thought is impossible without the word."
+   }
+  },
+  {
+   "id": "ips-language-thought-17",
+   "unit": "thinking-language",
+   "topic": "language-thought",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In some languages people do not say \"the cup to your left\" but \"the cup to the north of you\", even indoors. What would linguistic relativity predict about them?",
+   "options": [
+    "They lose their way more easily than others",
+    "They will do the same as others in each task, since words are labels",
+    "They keep track of compass directions better than most",
+    "They are unable to learn the words left and right"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One example is Guugu Yimithirr in Australia. Living on the land may add to the skill, so language is probably not the sole cause.",
+    "options": [
+     "Constant attention to direction should help.",
+     "This is the view that language has no influence.",
+     "Right: they need the direction all day long. Studies have found just this.",
+     "That would be determinism. People can learn them."
+    ]
+   }
+  }
+ ]
+}
