@@ -1,0 +1,588 @@
+{
+ "stimuli": {
+  "young-adult-health-s1": {
+   "kind": "quantitative",
+   "title": "Climbing the tower",
+   "text": "An invented study measures maximal oxygen uptake (in milliliters per kilogram of body weight per minute). Climbing the stairs of a church tower at a normal pace takes about 25 of these units.",
+   "invented": true,
+   "table": {
+    "caption": "Average maximal oxygen uptake (invented data for practice)",
+    "cols": [
+     "Age",
+     "Active people",
+     "Inactive people"
+    ],
+    "rows": [
+     [
+      "25",
+      "52",
+      "40"
+     ],
+     [
+      "45",
+      "44",
+      "32"
+     ],
+     [
+      "65",
+      "35",
+      "24"
+     ]
+    ]
+   }
+  },
+  "young-adult-health-s2": {
+   "kind": "quantitative",
+   "title": "Mental illness in the past year, by age",
+   "text": "The US National Survey on Drug Use and Health estimates how many adults had any mental illness (such as depression or an anxiety disorder) in the past year. The numbers are yearly averages for 2022 to 2024.",
+   "source": "SAMHSA, National Survey on Drug Use and Health, 2022 to 2024",
+   "table": {
+    "caption": "Any mental illness in the past year, US adults",
+    "cols": [
+     "Age",
+     "Percent with any mental illness"
+    ],
+    "rows": [
+     [
+      "18 to 25",
+      "34.4"
+     ],
+     [
+      "26 to 49",
+      "29.5"
+     ],
+     [
+      "50 and older",
+      "14.4"
+     ]
+    ]
+   }
+  },
+  "young-adult-health-s3": {
+   "kind": "text",
+   "title": "Four students in October",
+   "text": "Read what four first-year students tell a counselor. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Halvard:</b> “I have an exam on Friday. I sleep badly and my stomach hurts.”</p><p><b>Ottilie:</b> “Since spring I worry on nearly every day: money, my health, whether I locked the door, my sister. I cannot switch it off. I have dropped two courses.”</p><p><b>Brennan:</b> “I miss my dog and my old room. When I play in the band it is fine.”</p><p><b>Sefa:</b> “My heart raced and I thought I was dying, twice, out of nowhere. Now I do not take the bus any more.”</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-young-adult-health-1",
+   "unit": "early-adulthood",
+   "topic": "young-adult-health",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is organ reserve?",
+   "options": [
+    "Capacity beyond what daily life needs",
+    "Organs kept for transplants",
+    "Fat that the body stores for hard times",
+    "The second kidney, which starts to work when the first one fails in old age"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Reserve explains why losses in the thirties are hardly noticed. They come out of the surplus.",
+    "options": [
+     "Right: a heart that can pump several times as much as it does at rest.",
+     "This is something else, though the words are close.",
+     "Fat is stored energy, not spare working capacity.",
+     "Both kidneys work from birth. Having two is one example of reserve."
+    ]
+   }
+  },
+  {
+   "id": "dvp-young-adult-health-2",
+   "unit": "early-adulthood",
+   "topic": "young-adult-health",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How large is the reserve of inactive people of 25 above what the tower takes?",
+   "stimulus": "young-adult-health-s1",
+   "why": {
+    "correct": "$40 - 25 = 15$ units above the need."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      40,
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "units",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        52,
+        25
+       ]
+      },
+      "why": "That is the reserve of active people."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        40,
+        24
+       ]
+      },
+      "why": "Subtract what the tower takes, which is 25."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-young-adult-health-3",
+   "unit": "early-adulthood",
+   "topic": "young-adult-health",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which group is below what the tower takes?",
+   "stimulus": "young-adult-health-s1",
+   "options": [
+    "Inactive people of 45",
+    "Active people of 65",
+    "Inactive people of 25, since they do not train and get out of breath",
+    "Inactive people of 65"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "At 25 both groups reach the top. The difference shows forty years later.",
+    "options": [
+     "32 is above 25, though not by much.",
+     "35 leaves a reserve of 10.",
+     "40 is well above 25.",
+     "Right: 24 is just under 25. They would have to stop on the way."
+    ]
+   }
+  },
+  {
+   "id": "dvp-young-adult-health-4",
+   "unit": "early-adulthood",
+   "topic": "young-adult-health",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table suggest about activity and age?",
+   "stimulus": "young-adult-health-s1",
+   "options": [
+    "Activity stops the decline",
+    "Both groups decline; activity shifts the level",
+    "Activity helps just in youth",
+    "Inactive people decline while active people stay at the level that they had at 25"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In real studies fitness falls by very roughly 10% a decade after about 30, and more slowly in people who train.",
+    "options": [
+     "Active people fall from 52 to 35.",
+     "Right: active people of 65 are close to inactive people of 45.",
+     "The gap at 65 is 11 units, about as large as at 25.",
+     "Active people lose 17 units."
+    ]
+   }
+  },
+  {
+   "id": "dvp-young-adult-health-5",
+   "unit": "early-adulthood",
+   "topic": "young-adult-health",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "People chose for themselves whether to be active. Why does this matter?",
+   "stimulus": "young-adult-health-s1",
+   "options": [
+    "Active people may have lied about their age",
+    "Nobody can choose to be active",
+    "Healthier people may choose activity",
+    "It does not matter, since oxygen uptake is measured by a machine and not by a questionnaire"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Training studies with assignment by lot show that exercise itself raises oxygen uptake. So both processes are real.",
+    "options": [
+     "Nothing suggests this.",
+     "The people did.",
+     "Right: part of the gap may come from who becomes active.",
+     "Exact measuring does not solve the problem of who is in which group."
+    ]
+   }
+  },
+  {
+   "id": "dvp-young-adult-health-6",
+   "unit": "early-adulthood",
+   "topic": "young-adult-health",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as common is it at 18 to 25 as at 50 and older?",
+   "stimulus": "young-adult-health-s2",
+   "why": {
+    "correct": "$\\frac{34.4}{14.4} = 2.4$ times as common."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      34.4,
+      14.4
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        34.4,
+        14.4
+       ]
+      },
+      "why": "That is the difference, 20 percentage points. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-young-adult-health-7",
+   "unit": "early-adulthood",
+   "topic": "young-adult-health",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about the pattern is safe?",
+   "stimulus": "young-adult-health-s2",
+   "options": [
+    "People get well as they reach 50",
+    "Young adults are weaker than their grandparents were",
+    "Among adults it is the youngest group that is most often affected",
+    "Life after 50 has no hard times, and this is the reason why so few of the older adults are ill"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cohort, age and openness about mental health may each play a part.",
+    "options": [
+     "The same people were not followed.",
+     "The survey does not compare grandparents at 20.",
+     "Right: about one in three.",
+     "Older adults have losses and illness, too. 14% is not few."
+    ]
+   }
+  },
+  {
+   "id": "dvp-young-adult-health-8",
+   "unit": "early-adulthood",
+   "topic": "young-adult-health",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is early adulthood such an important time for mental health care?",
+   "stimulus": "young-adult-health-s2",
+   "options": [
+    "Most lifelong mental disorders begin by the mid twenties",
+    "Disorders that begin at this age do not last",
+    "Doctors are not able to treat older people",
+    "At 18 health insurance pays for each kind of treatment, whatever it may cost"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Schizophrenia and bipolar disorder often show first between the late teens and about 30.",
+    "options": [
+     "Right: about three in four, by a much cited US study.",
+     "Many come back or stay without care.",
+     "They can, and do.",
+     "Many young adults lose cover or a familiar doctor at this age."
+    ]
+   }
+  },
+  {
+   "id": "dvp-young-adult-health-9",
+   "unit": "early-adulthood",
+   "topic": "young-adult-health",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Whose report fits generalized anxiety disorder best?",
+   "stimulus": "young-adult-health-s3",
+   "options": [
+    "Halvard's",
+    "Ottilie's",
+    "Brennan's",
+    "Sefa's, because fear that comes out of nowhere is the strongest fear of the four"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A diagnosis needs a professional who asks more questions. Here we just sort reports.",
+    "options": [
+     "One exam, one week. This is stress with a clear end.",
+     "Right: many worries, for more than six months, hard to control, and studies suffer.",
+     "This is homesickness, and it lifts when he plays.",
+     "This sounds like panic attacks: sudden, short and strong."
+    ]
+   }
+  },
+  {
+   "id": "dvp-young-adult-health-10",
+   "unit": "early-adulthood",
+   "topic": "young-adult-health",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What marks the line between Halvard's week and an illness?",
+   "stimulus": "young-adult-health-s3",
+   "options": [
+    "How much his stomach hurts",
+    "Whether other students have the same exam",
+    "Whether he tells a counselor about it, since healthy people do not go to one",
+    "How long it lasts and how far it gets in the way of life"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If it were still there in December, with no exam in sight, one would look again.",
+    "options": [
+     "Strong signs can belong to a passing stress.",
+     "This says nothing about him.",
+     "Many healthy people use a counselor.",
+     "Right: time and daily life, as with depression."
+    ]
+   }
+  },
+  {
+   "id": "dvp-young-adult-health-11",
+   "unit": "early-adulthood",
+   "topic": "young-adult-health",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sefa has stopped taking the bus. What is the risk, going by what you know about reinforcement?",
+   "stimulus": "young-adult-health-s3",
+   "options": [
+    "The bus company will lose money",
+    "Heart disease from fear",
+    "Avoiding is reinforced by relief, and the fear spreads",
+    "There is no risk, because staying away from the bus is the best treatment for a fear of buses"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Tested treatment goes the other way: step by step back onto the bus, with support.",
+    "options": [
+     "This is not about Sefa.",
+     "Panic attacks feel like a heart attack, and are not one.",
+     "Right: each trip avoided feels like a rescue. Next it may be the train, then the shop.",
+     "It helps for the moment and feeds the fear."
+    ]
+   }
+  },
+  {
+   "id": "dvp-young-adult-health-12",
+   "unit": "early-adulthood",
+   "topic": "young-adult-health",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is typically at or near its lifetime best between 20 and 35? Select all that apply.",
+   "options": [
+    "Muscle strength",
+    "Vocabulary",
+    "Reaction speed",
+    "Experience at work"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Record holders in sprints are mostly in their twenties. In very long races they are often in their thirties.",
+    "options": [
+     "Correct: highest in the twenties to early thirties.",
+     "It keeps growing for decades.",
+     "Correct: fastest in the early to middle twenties.",
+     "It grows with the years."
+    ]
+   }
+  },
+  {
+   "id": "dvp-young-adult-health-13",
+   "unit": "early-adulthood",
+   "topic": "young-adult-health",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which is a silent risk factor in the twenties? Select all that apply.",
+   "options": [
+    "A broken wrist",
+    "High blood pressure",
+    "A cold",
+    "Sore legs after a hike"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "This is why check-ups make sense even for people who feel fine. The habits of the twenties are the starting point of midlife.",
+    "options": [
+     "It hurts at once.",
+     "Correct: it is not felt and harms vessels over many years.",
+     "One feels it, and it passes.",
+     "This is a normal answer to effort."
+    ]
+   }
+  },
+  {
+   "id": "dvp-young-adult-health-14",
+   "unit": "early-adulthood",
+   "topic": "young-adult-health",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the leading cause of death among people in their early twenties in the United States?",
+   "options": [
+    "Injuries",
+    "Heart disease",
+    "Cancer",
+    "Infections such as flu, since young adults are often not vaccinated against them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Young bodies are robust. What threatens them comes mostly from outside.",
+    "options": [
+     "Right: above all road crashes and drug overdoses. Most of these deaths can be prevented.",
+     "It leads in later life.",
+     "It takes far fewer lives at this age.",
+     "They cause few deaths at this age."
+    ]
+   }
+  },
+  {
+   "id": "dvp-young-adult-health-15",
+   "unit": "early-adulthood",
+   "topic": "young-adult-health",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Use of alcohol and other drugs is highest in the early twenties and then falls for most people. Which change would worry a counselor?",
+   "options": [
+    "A person drinks less after starting a job",
+    "A person says no to a second glass",
+    "A person needs it to get through the day and has tried to stop without success",
+    "A person has stopped going to parties because of a new child at home and a lack of sleep"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In the US the SAMHSA helpline, 1-800-662-4357, gives free information on treatment at any hour.",
+    "options": [
+     "This is the usual course.",
+     "This is no problem.",
+     "Right: loss of control and a hold on daily life point to a disorder that can be treated.",
+     "This is a new role, not an illness."
+    ]
+   }
+  },
+  {
+   "id": "dvp-young-adult-health-16",
+   "unit": "early-adulthood",
+   "topic": "young-adult-health",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gym writes: \"Our members of 60 are as fit as people of 40. Join, and you will be, too!\" What is the main weakness?",
+   "options": [
+    "People of 60 should not use a gym",
+    "Fitness has no measure",
+    "The gym has too many members for a claim of this kind",
+    "Fit people may have joined and stayed, and others left"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Training does help. How much it helps is shown by trials, and not by those who are left.",
+    "options": [
+     "Most people of 60 can train, and gain from it.",
+     "Oxygen uptake is one.",
+     "Many members would make an average more exact.",
+     "Right: selection and dropout can make the group look good."
+    ]
+   }
+  },
+  {
+   "id": "dvp-young-adult-health-17",
+   "unit": "early-adulthood",
+   "topic": "young-adult-health",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences on the body in early adulthood.",
+   "why": {
+    "correct": "Think of a savings account that starts high. Small losses matter late."
+   },
+   "specific": {
+    "frame": "Most people reach their greatest bone mass by about ___. From then on the reserve of heart and lungs ___. At first the loss is ___.",
+    "slots": {
+     "a": {
+      "label": "Bone",
+      "options": [
+       "30",
+       "50"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "By 50 bone is being lost."
+      }
+     },
+     "b": {
+      "label": "Reserve",
+      "options": [
+       "slowly gets smaller",
+       "keeps growing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Growth ends in the twenties."
+      }
+     },
+     "c": {
+      "label": "Felt",
+      "options": [
+       "hardly noticed",
+       "felt in each step"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There is a large surplus at this age."
+      }
+     }
+    },
+    "model": "Most people reach their greatest bone mass by about 30. From then on the reserve of heart and lungs slowly gets smaller. At first the loss is hardly noticed."
+   }
+  }
+ ]
+}
