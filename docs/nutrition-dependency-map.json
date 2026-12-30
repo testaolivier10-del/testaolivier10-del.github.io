@@ -1392,7 +1392,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "water in the body explained"
   },
@@ -7469,6 +7473,66 @@
    "dependsOn": [
     "anthropometric-measurement"
    ]
+  },
+  {
+   "id": "total-body-water",
+   "term": "total body water",
+   "aliases": [
+    "body water"
+   ],
+   "taughtIn": "water-body",
+   "dependsOn": []
+  },
+  {
+   "id": "intracellular-fluid",
+   "term": "intracellular fluid",
+   "aliases": [
+    "fluid inside cells"
+   ],
+   "taughtIn": "water-body",
+   "dependsOn": [
+    "total-body-water",
+    "cell-membrane"
+   ]
+  },
+  {
+   "id": "extracellular-fluid",
+   "term": "extracellular fluid",
+   "aliases": [
+    "fluid outside cells"
+   ],
+   "taughtIn": "water-body",
+   "dependsOn": [
+    "total-body-water",
+    "blood-plasma"
+   ]
+  },
+  {
+   "id": "interstitial-fluid",
+   "term": "interstitial fluid",
+   "aliases": [],
+   "taughtIn": "water-body",
+   "dependsOn": [
+    "extracellular-fluid"
+   ]
+  },
+  {
+   "id": "metabolic-water",
+   "term": "metabolic water",
+   "aliases": [],
+   "taughtIn": "water-body",
+   "dependsOn": [
+    "metabolism"
+   ]
+  },
+  {
+   "id": "evaporative-cooling",
+   "term": "evaporative cooling",
+   "aliases": [
+    "cooling by evaporation"
+   ],
+   "taughtIn": "water-body",
+   "dependsOn": []
   }
  ],
  "circularDependencies": []
