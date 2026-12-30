@@ -1,0 +1,671 @@
+{
+ "stimuli": {
+  "bone-remodeling-s1": {
+   "kind": "quantitative",
+   "title": "Calcium in, calcium out",
+   "text": "Three adults take part in a study with a tracer. It shows how much calcium goes into bone and how much leaves it in a day.",
+   "invented": true,
+   "table": {
+    "caption": "Calcium movement of bone (invented data for practice)",
+    "cols": [
+     "Person",
+     "Into bone (mg a day)",
+     "Out of bone (mg a day)"
+    ],
+    "rows": [
+     [
+      "A girl of 14",
+      "780",
+      "420"
+     ],
+     [
+      "A man of 35",
+      "300",
+      "300"
+     ],
+     [
+      "A woman of 56, five years after menopause",
+      "340",
+      "395"
+     ]
+    ]
+   }
+  },
+  "bone-remodeling-s2": {
+   "kind": "quantitative",
+   "title": "Arms of a tennis player",
+   "text": "A lab measures bone mineral density (BMD) in both upper arms of adults.",
+   "invented": true,
+   "table": {
+    "caption": "BMD in two arms (invented data for practice)",
+    "cols": [
+     "Group",
+     "Playing arm (g per cm²)",
+     "Other arm (g per cm²)"
+    ],
+    "rows": [
+     [
+      "Tennis since age 9",
+      "1.44",
+      "1.15"
+     ],
+     [
+      "Tennis since age 30",
+      "1.22",
+      "1.15"
+     ],
+     [
+      "No racket sport",
+      "1.16",
+      "1.14"
+     ]
+    ]
+   }
+  },
+  "bone-remodeling-s3": {
+   "kind": "quantitative",
+   "title": "Sixty days in bed",
+   "text": "Healthy volunteers stay in bed for 60 days for a study. One group does leg presses in bed every other day. All get the same diet with enough calcium.",
+   "invented": true,
+   "table": {
+    "caption": "Hip bone in a bed rest study (invented data for practice)",
+    "cols": [
+     "Group",
+     "Mineral in the hip on day 0 (g)",
+     "Mineral in the hip on day 60 (g)"
+    ],
+    "rows": [
+     [
+      "Bed rest",
+      "36.0",
+      "34.2"
+     ],
+     [
+      "Bed rest and leg presses",
+      "36.5",
+      "36.1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-bone-remodeling-1",
+   "unit": "bone-nutrients",
+   "topic": "bone-remodeling",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which cells take old bone away?",
+   "options": [
+    "Osteoblasts",
+    "Osteocytes",
+    "Osteoclasts",
+    "Red blood cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Removal is not a disease. It makes room for new bone.",
+    "options": [
+     "They build. Think of b for build.",
+     "They sit inside the bone and sense load.",
+     "Right: they stick to the surface and dissolve it with acid and enzymes.",
+     "They are made in the marrow and carry oxygen."
+    ]
+   }
+  },
+  {
+   "id": "ntr-bone-remodeling-2",
+   "unit": "bone-nutrients",
+   "topic": "bone-remodeling",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much calcium does the skeleton of the girl gain in a day?",
+   "stimulus": "bone-remodeling-s1",
+   "why": {
+    "correct": "$780 - 420 = 360$ mg a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      780,
+      420
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        780,
+        420
+       ]
+      },
+      "why": "You added the two flows. Gain is what goes in minus what comes out."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-bone-remodeling-3",
+   "unit": "bone-nutrients",
+   "topic": "bone-remodeling",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The man gains and loses 300 mg a day. What is going on in his skeleton?",
+   "stimulus": "bone-remodeling-s1",
+   "options": [
+    "Nothing, since the bone of an adult is finished",
+    "Bone is replaced at an even pace",
+    "His bones are getting weaker",
+    "He eats too little calcium"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Like a town in which each year some houses are torn down and as many are built.",
+    "options": [
+     "Three hundred milligrams a day move each way.",
+     "Right: this is remodeling in balance.",
+     "In and out are equal.",
+     "The table shows flows of bone, not his diet."
+    ]
+   }
+  },
+  {
+   "id": "ntr-bone-remodeling-4",
+   "unit": "bone-nutrients",
+   "topic": "bone-remodeling",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many grams of calcium would the woman lose in a year at this rate? Write the calculation.",
+   "stimulus": "bone-remodeling-s1",
+   "why": {
+    "correct": "She loses $395 - 340 = 55$ mg a day. $\\frac{55 \\times 365}{1000} = 20$ g in a year."
+   },
+   "setup": {
+    "answer": "(395 - 340) * 365 / 1000",
+    "mistakes": [
+     {
+      "expr": "395 * 365 / 1000",
+      "why": "That is all that leaves. Much of it is put back. Use the difference."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           395,
+           340
+          ]
+         },
+         365
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "askUnit": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "ntr-bone-remodeling-5",
+   "unit": "bone-nutrients",
+   "topic": "bone-remodeling",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Her bones take in more calcium than those of the man, and still she loses bone. How is that possible?",
+   "stimulus": "bone-remodeling-s1",
+   "options": [
+    "The table holds an error",
+    "Calcium that goes in does not count after age 50",
+    "Her kidneys take calcium straight out of bone",
+    "Removal has speeded up even more than building"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A busy building site can still end with fewer houses.",
+    "options": [
+     "The numbers are possible, and common after menopause.",
+     "It counts at any age.",
+     "Cells of the bone do that, not the kidneys.",
+     "Right: with less estrogen, both rise, and removal is ahead."
+    ]
+   }
+  },
+  {
+   "id": "ntr-bone-remodeling-6",
+   "unit": "bone-nutrients",
+   "topic": "bone-remodeling",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent is the density of the playing arm higher in those who started at 9?",
+   "stimulus": "bone-remodeling-s2",
+   "why": {
+    "correct": "$\\frac{1.44 - 1.15}{1.15} \\times 100 = 25\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      1.15,
+      1.44
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.15,
+        1.44
+       ]
+      },
+      "why": "You divided the other arm by the playing arm. Take the difference and divide it by the other arm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-bone-remodeling-7",
+   "unit": "bone-nutrients",
+   "topic": "bone-remodeling",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the other arm of the same person a good comparison?",
+   "stimulus": "bone-remodeling-s2",
+   "options": [
+    "Diet, genes and hormones are the same",
+    "The other arm has no bone cells that react to sport",
+    "The other arm is measured with a stronger x-ray",
+    "Players eat with the other arm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A person is their own control group here.",
+    "options": [
+     "Right: what differs is the load.",
+     "It has the same kinds of cells.",
+     "Then the values could not be compared.",
+     "This would hardly load the bone."
+    ]
+   }
+  },
+  {
+   "id": "ntr-bone-remodeling-8",
+   "unit": "bone-nutrients",
+   "topic": "bone-remodeling",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the comparison of the two tennis groups suggest?",
+   "stimulus": "bone-remodeling-s2",
+   "options": [
+    "Sport after 30 is useless for bone",
+    "Tennis players are born with denser arms",
+    "Load works best while bones grow",
+    "The racket passes calcium to the arm"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Bone that is built in youth is a good start for later life.",
+    "options": [
+     "That group still has 6% more in the playing arm.",
+     "Then both arms would be denser.",
+     "Right: the early group gained about four times as much.",
+     "Calcium comes from the blood."
+    ]
+   }
+  },
+  {
+   "id": "ntr-bone-remodeling-9",
+   "unit": "bone-nutrients",
+   "topic": "bone-remodeling",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the hip mineral did the group without exercise lose?",
+   "stimulus": "bone-remodeling-s3",
+   "why": {
+    "correct": "$\\frac{36.0 - 34.2}{36.0} \\times 100 = 5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "pctChange",
+       "args": [
+        36.0,
+        34.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        36.0,
+        34.2
+       ]
+      },
+      "why": "That is the loss in grams. Divide it by the starting value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-bone-remodeling-10",
+   "unit": "bone-nutrients",
+   "topic": "bone-remodeling",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Both groups ate enough calcium. What does the first row show?",
+   "stimulus": "bone-remodeling-s3",
+   "options": [
+    "Calcium harms bone in people who rest",
+    "The hip needs no calcium",
+    "Beds take minerals from the body",
+    "Calcium without load does not hold bone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Material and signal are both needed. Bricks do not build a wall by themselves.",
+    "options": [
+     "The second group ate the same and lost little.",
+     "It still needs it. Here it was not enough.",
+     "The bed changes the load, not the chemistry.",
+     "Right: without the signal, removal runs ahead of building."
+    ]
+   }
+  },
+  {
+   "id": "ntr-bone-remodeling-11",
+   "unit": "bone-nutrients",
+   "topic": "bone-remodeling",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What could a hospital learn from the study for older patients after surgery?",
+   "stimulus": "bone-remodeling-s3",
+   "options": [
+    "Give calcium by the spoonful and let them rest",
+    "Get them moving early, as far as it is safe",
+    "Measure bone density each day",
+    "Keep them in bed for at least 60 days"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The volunteers were healthy, so a study in patients would still be needed.",
+    "options": [
+     "The first group shows that calcium alone did not hold bone.",
+     "Right: even simple exercises keep a load on the hip.",
+     "Changes in a day are too small to see.",
+     "That would cost bone and muscle."
+    ]
+   }
+  },
+  {
+   "id": "ntr-bone-remodeling-12",
+   "unit": "bone-nutrients",
+   "topic": "bone-remodeling",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the cycle.",
+   "why": {
+    "correct": "Removal takes two to three weeks. Filling takes three to four months."
+   },
+   "specific": {
+    "frame": "A tiny crack is sensed by ___. Then ___ dissolve the old bone, and ___ fill the gap with collagen, which hardens with mineral.",
+    "slots": {
+     "a": {
+      "label": "Sensed by",
+      "options": [
+       "osteocytes",
+       "red blood cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They pass by in the blood and sense no cracks."
+      }
+     },
+     "b": {
+      "label": "Dissolved by",
+      "options": [
+       "osteoclasts",
+       "osteoblasts"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They build. The names differ by two letters."
+      }
+     },
+     "c": {
+      "label": "Filled by",
+      "options": [
+       "osteoblasts",
+       "osteoclasts"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They have done their part before."
+      }
+     }
+    },
+    "model": "A tiny crack is sensed by osteocytes. Then osteoclasts dissolve the old bone, and osteoblasts fill the gap with collagen, which hardens with mineral."
+   }
+  },
+  {
+   "id": "ntr-bone-remodeling-13",
+   "unit": "bone-nutrients",
+   "topic": "bone-remodeling",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Removal takes about 3 weeks and filling about 3 months. A drug makes twice as many sites start at once. What happens to bone mass in the first weeks?",
+   "options": [
+    "It rises, since twice as much is built at once",
+    "It dips, since more pits are open",
+    "It does not change, since each site is balanced",
+    "It falls to half"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is one reason why fast turnover weakens bone, even if each hole is filled in the end.",
+    "options": [
+     "Building comes later and takes longer.",
+     "Right: the removal is ahead until the filling catches up.",
+     "Each site is balanced only at the end.",
+     "The open sites are a small part of the skeleton."
+    ]
+   }
+  },
+  {
+   "id": "ntr-bone-remodeling-14",
+   "unit": "bone-nutrients",
+   "topic": "bone-remodeling",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "If you soak a chicken bone in vinegar for days, you can bend it. What was removed?",
+   "options": [
+    "The collagen",
+    "The water",
+    "The bone cells",
+    "The mineral"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Bone needs both: mineral against pressure, collagen against bending and pulling.",
+    "options": [
+     "Without collagen, the bone would crumble like chalk.",
+     "A dry bone is stiff.",
+     "They add little to the stiffness.",
+     "Right: acid dissolves it, and the flexible collagen stays."
+    ]
+   }
+  },
+  {
+   "id": "ntr-bone-remodeling-15",
+   "unit": "bone-nutrients",
+   "topic": "bone-remodeling",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which jobs does the skeleton have? Select all that apply.",
+   "options": [
+    "A store of calcium and phosphorus",
+    "A home for the marrow that makes blood cells",
+    "The place where calcium is absorbed from food",
+    "Protection and support",
+    "The source of digestive enzymes",
+    "A store of glycogen"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "It is a living tissue with several jobs, not a dry frame.",
+    "options": [
+     "Right: the blood draws on it when needed.",
+     "Right: the marrow fills the spaces of some bones.",
+     "Not right: that is the small intestine.",
+     "Right: the skull and the ribs are good examples.",
+     "Not right: they come from glands such as the pancreas.",
+     "Not right: glycogen is in liver and muscle."
+    ]
+   }
+  },
+  {
+   "id": "ntr-bone-remodeling-16",
+   "unit": "bone-nutrients",
+   "topic": "bone-remodeling",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these lead to loss of bone? Select all that apply.",
+   "options": [
+    "Climbing stairs each day",
+    "Lifting weights twice a week",
+    "Six months in space without gravity",
+    "Carrying a backpack to school"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Astronauts lose bone in legs and hips even with a good diet, so they train for about two hours a day.",
+    "options": [
+     "Not right: load signals the bone to stay strong.",
+     "Not right: this is a strong signal for building.",
+     "Right: without load, removal runs ahead of building.",
+     "Not right: it is a load on spine and hips."
+    ]
+   }
+  },
+  {
+   "id": "ntr-bone-remodeling-17",
+   "unit": "bone-nutrients",
+   "topic": "bone-remodeling",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A doctor measures the spine and the hip and not the shaft of the thigh bone. Why there?",
+   "options": [
+    "They hold much trabecular bone",
+    "They hold no collagen",
+    "They hold most of the calcium of the body",
+    "They grow until old age"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Spine, hip and wrist are also the places that break most often in later life.",
+    "options": [
+     "Right: it is lost first, since its large surface gives removing cells more places to work.",
+     "All bone has collagen.",
+     "The shafts of the long bones hold much more.",
+     "Growth ends in the late teens or early twenties."
+    ]
+   }
+  },
+  {
+   "id": "ntr-bone-remodeling-18",
+   "unit": "bone-nutrients",
+   "topic": "bone-remodeling",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Milk builds bone, so a person of 60 can get back the bones of a 20-year-old with enough milk.\" What is wrong?",
+   "options": [
+    "Milk contains no calcium",
+    "Bone cells die at 40",
+    "After the peak, diet mostly slows loss",
+    "The gut stops absorbing calcium at about 60"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Enough calcium, load and vitamin D still matter at 60, because loss is what counts then.",
+    "options": [
+     "A cup has about 300 mg.",
+     "They work throughout life.",
+     "Right: growth and hormones of youth are gone.",
+     "Older adults absorb a smaller share, not zero."
+    ]
+   }
+  }
+ ]
+}
