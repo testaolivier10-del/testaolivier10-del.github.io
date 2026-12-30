@@ -131,3 +131,5 @@ Doubts for a person, one line each.
 - Sociology 11.8 (immigration law): written for the end of December 2026. On the day of launch check asylum (border ban before the Supreme Court; whether any pause of decisions remains, not confirmed), DACA, the protected countries list and the refugee limit (17,500 for 2027).
 - Sociology 12.4 (gender and violence): help lines were read on official pages on December 30, 2026. Call or open each on the day of launch, and have an advocate or counselor read the page once.
 - Sociology chapters 11 and 12: race, immigration, gender identity and same-sex marriage are told as positions, no side taken. Please read the wording once. Facts still from memory are listed in the two accuracy reports.
+- Nutrition 4.6 and 4.11 (blood glucose, diabetes): low glucose first aid, ketoacidosis and the diagnosis lines (ADA 2026) should be read once by a clinician. CDC counts were read December 30, 2026.
+- Nutrition chapters 3 and 4: facts still from memory are listed in `college-courses-4-reviews/nutrition-digestion-absorption-accuracy.md` and `nutrition-carbohydrates-accuracy.md`.
