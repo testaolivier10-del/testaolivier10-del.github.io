@@ -1,0 +1,666 @@
+{
+ "stimuli": {
+  "pregnancy-concerns-s1": {
+   "kind": "quantitative",
+   "title": "Who gets gestational diabetes?",
+   "text": "Birth certificates in the US record diabetes that is first found in pregnancy.",
+   "source": "Gregory and Ely, National Vital Statistics Reports 71(3), CDC, July 2022",
+   "table": {
+    "caption": "Gestational diabetes in the US",
+    "cols": [
+     "BMI before pregnancy",
+     "2016 (per 100 births)",
+     "2020 (per 100 births)"
+    ],
+    "rows": [
+     [
+      "Under 18.5",
+      "2.9",
+      "3.7"
+     ],
+     [
+      "18.5 to 24.9",
+      "3.6",
+      "4.6"
+     ],
+     [
+      "25 to 29.9",
+      "6.1",
+      "7.6"
+     ],
+     [
+      "30 or more",
+      "10.4",
+      "12.6"
+     ],
+     [
+      "All",
+      "6.0",
+      "7.8"
+     ]
+    ]
+   }
+  },
+  "pregnancy-concerns-s2": {
+   "kind": "quantitative",
+   "title": "A lunch counter",
+   "text": "Four pregnant coworkers order lunch. A dietitian looks at the orders.",
+   "invented": true,
+   "table": {
+    "caption": "Four orders (invented data for practice)",
+    "cols": [
+     "Person",
+     "Order"
+    ],
+    "rows": [
+     [
+      "Nour",
+      "cold turkey slices from the deli, green salad"
+     ],
+     [
+      "Odile",
+      "grilled salmon, rice, steamed broccoli"
+     ],
+     [
+      "Petra",
+      "tacos with soft fresh cheese made from raw milk"
+     ],
+     [
+      "Quinn",
+      "swordfish steak, boiled potatoes"
+     ]
+    ]
+   }
+  },
+  "pregnancy-concerns-s3": {
+   "kind": "quantitative",
+   "title": "A chart at week 33",
+   "text": "An invented patient, 29, had blood pressures of about 112/70 in the first months.",
+   "invented": true,
+   "table": {
+    "caption": "Two visits (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Finding",
+     "Week 28",
+     "Week 33"
+    ],
+    "rows": [
+     [
+      "Blood pressure (mm Hg)",
+      "124/78",
+      "158/102"
+     ],
+     [
+      "Protein in the urine",
+      "none",
+      "marked"
+     ],
+     [
+      "Weight gain in the week",
+      "1 lb",
+      "6 lb"
+     ],
+     [
+      "Feels",
+      "well",
+      "headache, sees sparks"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-pregnancy-concerns-1",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-concerns",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the rate for all births rise from 2016 to 2020?",
+   "stimulus": "pregnancy-concerns-s1",
+   "why": {
+    "correct": "$\\frac{7.8 - 6.0}{6.0} \\times 100 = 30\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      6.0,
+      7.8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        7.8,
+        6.0
+       ]
+      },
+      "why": "That is the rise in cases per 100 births. Compare it with the 6.0 at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-concerns-2",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-concerns",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2020, how many times as high was the rate at a BMI of 30 or more as at 18.5 to 24.9?",
+   "stimulus": "pregnancy-concerns-s1",
+   "why": {
+    "correct": "$\\frac{12.6}{4.6} = 2.7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12.6,
+      4.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        12.6,
+        4.6
+       ]
+      },
+      "why": "That is the difference per 100 births. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-concerns-3",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-concerns",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A blogger concludes: \"If you are slim, you do not need the test.\" What does the table say to that?",
+   "stimulus": "pregnancy-concerns-s1",
+   "options": [
+    "It agrees, since the rate below 18.5 is zero",
+    "It has no numbers on slim people",
+    "4.6 in 100 with a BMI of 18.5 to 24.9 have it too",
+    "It shows that the test itself causes the disease in people who are slim"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "US guidance advises a test for everyone from week 24 on, whatever their weight.",
+    "options": [
+     "It is 3.7 in 100.",
+     "The first two rows are about them.",
+     "Right: that group is large, so it adds many cases.",
+     "A table of rates cannot show that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-concerns-4",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-concerns",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The rate rose in each BMI group. What follows about the rise as a whole?",
+   "stimulus": "pregnancy-concerns-s1",
+   "options": [
+    "Higher BMI in the population cannot explain all of it",
+    "It is due to BMI alone",
+    "It is an error, since each group changed",
+    "Diet has nothing to do with this disease in any group"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Looking inside the groups is a way to test an explanation.",
+    "options": [
+     "Right: rates also rose among people of the same BMI. Older mothers and more testing are possible reasons.",
+     "Then the rate within each group would have stayed the same.",
+     "A change in all groups can be real.",
+     "The table does not measure diet."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-concerns-5",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-concerns",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "For whose lunch does CDC name heating until it steams as the fix?",
+   "stimulus": "pregnancy-concerns-s2",
+   "options": [
+    "Nour",
+    "Odile",
+    "Quinn",
+    "Petra"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "CDC says that pregnant women are 10 times more likely than others to get this infection (page of January 2025).",
+    "options": [
+     "Right: heat kills Listeria on deli meat.",
+     "Her fish is cooked through and low in mercury.",
+     "Mercury does not leave the fish with heat.",
+     "The advice for her is another cheese, one made from pasteurized milk."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-concerns-6",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-concerns",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is Quinn's order advised against in pregnancy?",
+   "stimulus": "pregnancy-concerns-s2",
+   "options": [
+    "It has too much protein",
+    "It has omega-3 fatty acids, which thin the blood",
+    "It carries Listeria that grows in cold seawater",
+    "Large predators collect mercury"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Mercury climbs up the food chain: each big fish has eaten many small ones.",
+    "options": [
+     "Protein needs are higher in pregnancy.",
+     "Omega-3s from fish are welcome.",
+     "Cooked fish is not the usual source.",
+     "Right: it can harm the growing brain, and cooking does not take it out."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-concerns-7",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-concerns",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Odile hears of this and gives up fish altogether. What would she lose?",
+   "stimulus": "pregnancy-concerns-s2",
+   "options": [
+    "Her source of vitamin C",
+    "DHA, iodine and protein from fish low in mercury",
+    "Protection from high blood glucose, which fish gives for one day",
+    "Nothing, since plants have as much DHA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The advice has two halves: choose fish low in mercury, and do eat it.",
+    "options": [
+     "Fish has hardly any.",
+     "Right: US advice is to eat 8 to 12 oz of such fish a week.",
+     "There is no such effect.",
+     "Plants have a precursor, and little of it becomes DHA."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-concerns-8",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-concerns",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which condition fits week 33?",
+   "stimulus": "pregnancy-concerns-s3",
+   "options": [
+    "Gestational diabetes",
+    "Preeclampsia",
+    "Hemodilution",
+    "Listeriosis"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is an emergency. She needs a hospital the same day.",
+    "options": [
+     "That is about glucose, which is not in the chart.",
+     "Right: new high blood pressure after week 20, protein in the urine, headache and vision changes.",
+     "That lowers hemoglobin and causes no headache.",
+     "It causes fever and aches. No fever is noted."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-concerns-9",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-concerns",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where does the 6 lb in one week come from?",
+   "stimulus": "pregnancy-concerns-s3",
+   "options": [
+    "Fat from overeating",
+    "A sudden growth of the baby",
+    "Fluid that leaks into the tissues",
+    "Extra blood from the iron tablets"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some swelling of the feet is common and harmless. Sudden swelling of the face and hands is not.",
+    "options": [
+     "Six pounds of fat would take about 21,000 extra kcal.",
+     "A baby gains about half a pound a week at this time.",
+     "Right: damaged small vessels let water out, so face and hands swell.",
+     "Tablets do not add pounds of blood in a week."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-concerns-10",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-concerns",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Her aunt says that she should have eaten less salt. What does research say?",
+   "stimulus": "pregnancy-concerns-s3",
+   "options": [
+    "Salt restriction prevents most cases",
+    "Salt causes the disease within a week",
+    "Extra salt prevents it",
+    "Cutting salt has not been shown to prevent it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Nobody brings this on by one food. The cause lies in the vessels of the placenta.",
+    "options": [
+     "Trials have not shown this.",
+     "The disease begins with how the placenta attaches, months before.",
+     "That has not been shown either.",
+     "Right: calcium helps where people eat little of it, and doctors prescribe low-dose aspirin to those at high risk."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-concerns-11",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-concerns",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is hyperemesis gravidarum?",
+   "options": [
+    "Vomiting so severe that weight and fluid are lost",
+    "The usual nausea of the first weeks",
+    "A craving for clay or ice",
+    "Heartburn in the last months, when the baby presses on the stomach"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One danger is a lack of thiamin after weeks of vomiting, which can injure the brain.",
+    "options": [
+     "Right: it needs medical treatment.",
+     "That is morning sickness, and it is far milder.",
+     "That is pica.",
+     "That is reflux. It is common and has another cause."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-concerns-12",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-concerns",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the chain for gestational diabetes.",
+   "why": {
+    "correct": "After the birth the glucose from the mother stops, and the high insulin can bring the baby into hypoglycemia for some hours."
+   },
+   "specific": {
+    "frame": "Hormones from the ___ make cells respond less to insulin. If the pancreas cannot make enough extra, blood glucose rises. Glucose crosses to the baby, which makes more of its own ___ and grows ___.",
+    "slots": {
+     "a": {
+      "label": "Source",
+      "options": [
+       "placenta",
+       "thyroid",
+       "stomach"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its hormones set the pace of metabolism. The insulin resistance comes from the placenta.",
+       "2": "It makes hormones for hunger, not for this."
+      }
+     },
+     "b": {
+      "label": "Hormone",
+      "options": [
+       "insulin",
+       "adrenaline",
+       "leptin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The baby answers glucose as anyone does, with insulin.",
+       "2": "That is a signal of fat stores."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "larger than usual",
+       "smaller than usual",
+       "without fat stores"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Extra glucose and insulin make a baby grow.",
+       "2": "It stores more fat, not less."
+      }
+     }
+    },
+    "model": "Hormones of the placenta cause insulin resistance. Extra glucose reaches the baby, which makes more insulin and grows larger than usual."
+   }
+  },
+  {
+   "id": "ntr-pregnancy-concerns-13",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-concerns",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "ACOG advises less than 200 mg of caffeine a day in pregnancy. A pregnant student has a 12 oz coffee with 140 mg and a black tea with 45 mg. How much is left below 200 mg?",
+   "why": {
+    "correct": "$200 - (140 + 45) = 15$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      200,
+      {
+       "fn": "add",
+       "args": [
+        140,
+        45
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        140,
+        45
+       ]
+      },
+      "why": "That is what she has had. Subtract it from 200."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-concerns-14",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-concerns",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In an invented trial on morning sickness, 48 of 80 people feel better after four days with ginger and 32 of 80 with a placebo. By how many percentage points is ginger ahead? Write the calculation.",
+   "why": {
+    "correct": "$60\\% - 40\\% = 20$ percentage points."
+   },
+   "setup": {
+    "answer": "(48 / 80 - 32 / 80) * 100",
+    "mistakes": [
+     {
+      "expr": "48 / 80 * 100",
+      "why": "That is the share who felt better with ginger. Many felt better with a placebo too."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           48,
+           80
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           32,
+           80
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "ntr-pregnancy-concerns-15",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-concerns",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is known about alcohol in pregnancy? Select all that apply.",
+   "options": [
+    "It crosses the placenta and reaches the baby",
+    "Wine and beer are safer than spirits",
+    "After the first trimester the brain is finished, so it does no harm",
+    "No safe amount has been found"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Fetal alcohol spectrum disorders last for life. They are preventable, and people who find it hard to stop need help, not blame.",
+    "options": [
+     "Right: the level in the baby comes close to that of the mother.",
+     "A standard drink holds the same alcohol in each.",
+     "The brain grows until birth and long after.",
+     "Right: so US guidance advises none."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-concerns-16",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-concerns",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which advice eases constipation late in pregnancy for a physical reason?",
+   "options": [
+    "Less water, so that the stool gets smaller",
+    "More iron tablets",
+    "Fiber with enough fluid, and walking",
+    "Lying down after meals"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Hormones slow the gut, and the growing uterus presses on it.",
+    "options": [
+     "A dry stool is harder to pass.",
+     "Iron often makes it worse.",
+     "Right: fiber holds water, and movement helps the gut along.",
+     "That makes heartburn worse and does not help the gut."
+    ]
+   }
+  },
+  {
+   "id": "ntr-pregnancy-concerns-17",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "pregnancy-concerns",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Lena had gestational diabetes. Six weeks after the birth her blood glucose is back in the usual range. What is the best view of her future?",
+   "options": [
+    "She is cured and needs no more tests",
+    "She now has type 1 diabetes",
+    "Her baby gave her the disease through the placenta",
+    "Type 2 diabetes is more likely later, so she should be tested regularly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Pregnancy works like a stress test for the pancreas.",
+    "options": [
+     "The tendency stays, although the placenta has gone.",
+     "That is an attack of the immune system on beta cells, another disease.",
+     "The hormones came from the placenta, not an illness of the baby.",
+     "Right: movement and weight loss programs have lowered this risk in trials."
+    ]
+   }
+  }
+ ]
+}
