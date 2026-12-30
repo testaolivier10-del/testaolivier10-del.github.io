@@ -1,0 +1,653 @@
+{
+ "stimuli": {
+  "economic-systems-s1": {
+   "kind": "text",
+   "title": "Bread in three countries",
+   "text": "Three invented countries bake bread. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Arden.</b> Anyone may open a bakery. Bakers set their prices. Last year 40 opened and 31 closed. There are eleven kinds of rye bread, and people without money go to a church kitchen.<br><b>Belmar.</b> The Bread Office owns all ovens. In spring it decides how many loaves are baked and what they cost. A loaf costs next to nothing. By four in the afternoon the shelves are often empty.<br><b>Corvane.</b> Bakeries are private and set their prices. The state checks the weight and the flour, taxes profits, and gives each household with a low income a card that pays for groceries."
+  },
+  "economic-systems-s2": {
+   "kind": "quantitative",
+   "title": "The boot plan",
+   "text": "In the invented country of Belmar the plan asked for 12,000 pairs of winter boots, and the factory made 12,000. Small boots need less leather.",
+   "invented": true,
+   "table": {
+    "caption": "Boots needed and boots made (invented data for practice)",
+    "cols": [
+     "Size",
+     "Pairs needed",
+     "Pairs made"
+    ],
+    "rows": [
+     [
+      "Small",
+      "3,000",
+      "6,000"
+     ],
+     [
+      "Medium",
+      "5,000",
+      "5,000"
+     ],
+     [
+      "Large",
+      "4,000",
+      "1,000"
+     ],
+     [
+      "Total",
+      "12,000",
+      "12,000"
+     ]
+    ]
+   }
+  },
+  "economic-systems-s3": {
+   "kind": "quantitative",
+   "title": "Heaters after the storm",
+   "text": "In the invented country of Arden a storm cut the gas for a month. The price of an electric heater rose from \\$100 to \\$180. Within days traders brought 1,500 heaters from other towns.",
+   "invented": true,
+   "table": {
+    "caption": "Heaters needed and bought (invented data for practice)",
+    "cols": [
+     "Households",
+     "Needed a heater",
+     "Bought one"
+    ],
+    "rows": [
+     [
+      "Low income",
+      "800",
+      "240"
+     ],
+     [
+      "Middle income",
+      "700",
+      "690"
+     ],
+     [
+      "High income",
+      "300",
+      "300"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-economic-systems-1",
+   "unit": "economy-work",
+   "topic": "economic-systems",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which three questions does every economic system have to answer?",
+   "options": [
+    "What is made, how, and who gets it",
+    "Who votes, who rules, and for how long",
+    "What is sacred, what is profane, and why",
+    "Who is rich, who is poor, and who is to blame"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A family, a monastery and a country all have to settle them in some way.",
+    "options": [
+     "Right: the answers differ, the questions do not.",
+     "These are questions about government.",
+     "These come from the study of religion.",
+     "Differences in wealth are a result of the answers. Blame is not part of the idea."
+    ]
+   }
+  },
+  {
+   "id": "sgy-economic-systems-2",
+   "unit": "economy-work",
+   "topic": "economic-systems",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Name the economic system of each of the three bread countries.",
+   "stimulus": "economic-systems-s1",
+   "why": {
+    "correct": "\"Comes closest\" is the right phrase. Pure cases exist in books. Even Arden has a church kitchen, where bread is not sold."
+   },
+   "specific": {
+    "frame": "Arden comes closest to a ___ economy, Belmar to a ___ economy, and Corvane to a ___ economy.",
+    "slots": {
+     "a": {
+      "label": "Arden",
+      "options": [
+       "market",
+       "command"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nobody in Arden sets a plan. Bakers decide for themselves."
+      }
+     },
+     "b": {
+      "label": "Belmar",
+      "options": [
+       "command",
+       "mixed",
+       "market"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There are no private ovens and no free prices in Belmar.",
+       "2": "Prices and amounts are set by an office."
+      }
+     },
+     "c": {
+      "label": "Corvane",
+      "options": [
+       "mixed",
+       "subsistence"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Bakers in Corvane sell their bread. They do not bake just for themselves."
+      }
+     }
+    },
+    "model": "Arden comes closest to a market economy, Belmar to a command economy, and Corvane to a mixed economy."
+   }
+  },
+  {
+   "id": "sgy-economic-systems-3",
+   "unit": "economy-work",
+   "topic": "economic-systems",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which pair of sentences is fair to both Arden and Belmar?",
+   "stimulus": "economic-systems-s1",
+   "options": [
+    "Arden is free and Belmar is unfair",
+    "Belmar cares for people and Arden for money",
+    "Arden offers choice but not to all; Belmar offers low prices but too few loaves",
+    "Arden and Belmar get the same results in different ways"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "To compare systems, use one list of questions for all: choice, price, amount, who goes without.",
+    "options": [
+     "This gives one side a strength and the other a fault.",
+     "This does the same, the other way around.",
+     "Right: each has a strength and a cost, and the text shows both.",
+     "One has empty shelves and the other has people without money."
+    ]
+   }
+  },
+  {
+   "id": "sgy-economic-systems-4",
+   "unit": "economy-work",
+   "topic": "economic-systems",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A baker in Arden closes her shop after a chain opens next door. Which question would treat this as a public issue?",
+   "stimulus": "economic-systems-s1",
+   "options": [
+    "Did she get up early enough?",
+    "How many small bakeries closed after chains moved in?",
+    "Was her rye bread as good as people said?",
+    "Will she find another job she likes?"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Thirty-one closings in one year are a pattern in a system where firms are free to open and free to fail.",
+    "options": [
+     "This looks for the cause in her alone.",
+     "Right: it looks for a pattern behind the single case.",
+     "It may matter for her shop. It does not reach beyond it.",
+     "This is a private worry, and a real one."
+    ]
+   }
+  },
+  {
+   "id": "sgy-economic-systems-5",
+   "unit": "economy-work",
+   "topic": "economic-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the people who needed large boots went without?",
+   "stimulus": "economic-systems-s2",
+   "why": {
+    "correct": "$4000 - 1000 = 3000$ people went without. $\\frac{3000}{4000} = 75\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3000,
+      4000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1000,
+        4000
+       ]
+      },
+      "why": "That is the share who got a pair."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3000,
+        12000
+       ]
+      },
+      "why": "You divided by all boots. Use the 4,000 who needed large ones."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-economic-systems-6",
+   "unit": "economy-work",
+   "topic": "economic-systems",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The plan was met in full. What went wrong?",
+   "stimulus": "economic-systems-s2",
+   "options": [
+    "The factory made fewer boots than it was told to",
+    "The workers wanted people to freeze",
+    "People in Belmar have larger feet than the planners knew",
+    "The target counted pairs and not sizes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You met this as goal displacement: a target takes the place of the purpose. Firms and schools in market countries do the same when one number rules.",
+    "options": [
+     "It made 12,000, just as the plan said.",
+     "Nothing suggests this. They followed the target and saved leather.",
+     "The need for each size was known. The plan did not ask for it.",
+     "Right: the factory met the number in the way that was easiest."
+    ]
+   }
+  },
+  {
+   "id": "sgy-economic-systems-7",
+   "unit": "economy-work",
+   "topic": "economic-systems",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How would a supporter of markets say that a market deals with too few large boots?",
+   "stimulus": "economic-systems-s2",
+   "options": [
+    "The state orders the factory to make large boots",
+    "People with large feet learn to do without",
+    "Their price rises, so it pays to make more",
+    "Boot makers feel sorry for the customers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Friedrich Hayek put this forward in 1945: prices bring together what many people know and no office could collect.",
+    "options": [
+     "This is how a plan would deal with it.",
+     "Some might for a while. A supporter would point to the makers.",
+     "Right: the price carries the news of the shortage to every maker.",
+     "The argument does not rest on kindness."
+    ]
+   }
+  },
+  {
+   "id": "sgy-economic-systems-8",
+   "unit": "economy-work",
+   "topic": "economic-systems",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What might a supporter of planning answer?",
+   "stimulus": "economic-systems-s2",
+   "options": [
+    "People do not need boots in a cold country",
+    "A better plan could aim at need, money or not",
+    "Prices should be left to the makers",
+    "A plan has no use for information"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Supporters add that large private firms plan inside their own walls as well. Critics reply that such firms can go bankrupt when the plan is bad, and an office cannot.",
+    "options": [
+     "No supporter would say this. Need is their starting point.",
+     "Right: the fault lay in a crude target.",
+     "This is the other side's view.",
+     "It needs a great deal of it, as both sides agree."
+    ]
+   }
+  },
+  {
+   "id": "sgy-economic-systems-9",
+   "unit": "economy-work",
+   "topic": "economic-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of low-income households that needed a heater did not buy one?",
+   "stimulus": "economic-systems-s3",
+   "why": {
+    "correct": "$800 - 240 = 560$, and $\\frac{560}{800} = 70\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      560,
+      800
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        240,
+        800
+       ]
+      },
+      "why": "That is the share who bought one."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        560,
+        1800
+       ]
+      },
+      "why": "You divided by all households. Use the 800 with a low income."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-economic-systems-10",
+   "unit": "economy-work",
+   "topic": "economic-systems",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What did the market do well here?",
+   "stimulus": "economic-systems-s3",
+   "options": [
+    "It gave heaters to those in greatest need",
+    "It kept the price where it had been",
+    "It let the state plan for the next storm",
+    "It brought goods quickly to where they were wanted"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Without the higher price fewer heaters might have come. With it, some people were left cold. Both belong in the answer.",
+    "options": [
+     "Need and money are different things: most low-income households went without.",
+     "The price rose by 80%.",
+     "No plan and no state office appears in the story.",
+     "Right: the higher price drew traders from other towns."
+    ]
+   }
+  },
+  {
+   "id": "sgy-economic-systems-11",
+   "unit": "economy-work",
+   "topic": "economic-systems",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which step would fit a mixed economy?",
+   "stimulus": "economic-systems-s3",
+   "options": [
+    "The state takes over the traders and their trucks and fixes the price",
+    "The state does nothing, and churches collect blankets",
+    "The state pays part of the price for low-income households",
+    "The state forbids the use of electric heaters"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Such steps have costs too, paid through taxes. How much of this a country wants is a question of values as well as of facts.",
+    "options": [
+     "This moves toward a command economy.",
+     "This leaves the matter to the market and to charity.",
+     "Right: traders keep trading, and public money covers part of the need.",
+     "It would solve neither side of the problem."
+    ]
+   }
+  },
+  {
+   "id": "sgy-economic-systems-12",
+   "unit": "economy-work",
+   "topic": "economic-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In France, general government spending was 57.2% of the country's output (GDP) in 2024 (OECD, Government at a Glance 2025). For each 1,000 euros of output, how many went through public budgets?",
+   "why": {
+    "correct": "$0.572 \\times 1000 = 572$ euros."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      0.572
+     ]
+    },
+    "prob": false,
+    "unit": "euros",
+    "tol": 1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        0.428
+       ]
+      },
+      "why": "That is the part that did not go through public budgets."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-economic-systems-13",
+   "unit": "economy-work",
+   "topic": "economic-systems",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A student says, \"France spends 57% through the state, so 57% of its economy is socialist.\" What is the mistake?",
+   "options": [
+    "Spending is not the same as owning",
+    "The figure is far too low for a country in Europe",
+    "Socialism has to do with who votes and not with who owns",
+    "France has hardly any private firms"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask three questions of a country: who owns the firms, who sets prices, and how much is shared through taxes? The answers need not point the same way.",
+    "options": [
+     "Right: much of the money is pensions, which people then spend in private shops.",
+     "Finland was close at 57.5%, and the average of rich countries was about 43% in 2023.",
+     "It is about ownership and sharing, first of all.",
+     "It has many, large and small."
+    ]
+   }
+  },
+  {
+   "id": "sgy-economic-systems-14",
+   "unit": "economy-work",
+   "topic": "economic-systems",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Lin hires a cousin's friend, buys paint on trust and gives an old customer a discount. Which idea says that this is how markets normally work?",
+   "options": [
+    "Communism",
+    "The command economy",
+    "Alienation",
+    "Embeddedness"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Mark Granovetter made the case in 1985, following Karl Polanyi. Contracts and prices matter, and they rest on ties that no contract lists.",
+    "options": [
+     "Lin runs a private firm.",
+     "No plan tells Lin whom to hire.",
+     "Alienation is about being cut off. Lin is tied in on all sides.",
+     "Right: trade runs along ties of trust, family and custom."
+    ]
+   }
+  },
+  {
+   "id": "sgy-economic-systems-15",
+   "unit": "economy-work",
+   "topic": "economic-systems",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements describe communism as Marx used the word? Select all that apply.",
+   "options": [
+    "There are no classes any more.",
+    "The state goes on setting prices for good.",
+    "What is produced is shared according to need.",
+    "Workers own nothing, not even a coat."
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Countries ruled by communist parties said that they were on the way to this stage. None claimed to have reached it. What they built was a command economy under one party.",
+    "options": [
+     "Right: without private ownership of the means of production, the ground for classes is gone.",
+     "Not right: he expected the state to wither away in the end.",
+     "Right: \"to each according to his needs\" is his phrase for the last stage.",
+     "Not right: he wrote about ownership of factories and land, not of personal things."
+    ]
+   }
+  },
+  {
+   "id": "sgy-economic-systems-16",
+   "unit": "economy-work",
+   "topic": "economic-systems",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 3,
+   "q": "A functionalist and a conflict theorist look at a car factory. Who says what about the division of labor there?",
+   "options": [
+    "The first: it splits those who plan from those who obey; the second: it ties people together",
+    "The first: it ties people together; the second: it splits those who plan from those who obey",
+    "Both: it should be ended",
+    "Both: it has no effect beyond the factory"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Durkheim is behind the first view, Marx behind the second. A survey of trust and of say at work could test a part of each.",
+    "options": [
+     "This turns the two views around.",
+     "Right: both look at the same split of tasks.",
+     "Neither view says this as such.",
+     "Both see effects on the whole society."
+    ]
+   }
+  },
+  {
+   "id": "sgy-economic-systems-17",
+   "unit": "economy-work",
+   "topic": "economic-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented country 1,240 of the 1,600 largest firms are private. After an election the state buys 160 of the private ones. What percent of the 1,600 firms are then owned by the state? (Each firm is either private or owned by the state.)",
+   "why": {
+    "correct": "Before: $1600 - 1240 = 360$. After: $360 + 160 = 520$. $\\frac{520}{1600} = 32.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1600,
+          1240
+         ]
+        },
+        160
+       ]
+      },
+      1600
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        360,
+        1600
+       ]
+      },
+      "why": "That is the share before the election. Add the 160 firms."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        160,
+        1600
+       ]
+      },
+      "why": "That is the share that changed hands."
+     }
+    ]
+   }
+  }
+ ]
+}
