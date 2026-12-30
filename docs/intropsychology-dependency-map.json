@@ -403,7 +403,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "reliability validity and replication explained"
   },
@@ -2908,6 +2911,112 @@
    "taughtIn": "statistical-inference-psych",
    "dependsOn": [
     "false-negative"
+   ]
+  },
+  {
+   "id": "reliability",
+   "term": "reliability",
+   "aliases": [],
+   "taughtIn": "replication-open-science",
+   "dependsOn": [
+    "operational-definition"
+   ]
+  },
+  {
+   "id": "validity",
+   "term": "validity",
+   "aliases": [
+    "valid"
+   ],
+   "taughtIn": "replication-open-science",
+   "dependsOn": [
+    "operational-definition"
+   ]
+  },
+  {
+   "id": "internal-validity",
+   "term": "internal validity",
+   "aliases": [],
+   "taughtIn": "replication-open-science",
+   "dependsOn": [
+    "validity",
+    "confounding-variable"
+   ]
+  },
+  {
+   "id": "external-validity",
+   "term": "external validity",
+   "aliases": [
+    "ecological validity"
+   ],
+   "taughtIn": "replication-open-science",
+   "dependsOn": [
+    "validity",
+    "representative-sample"
+   ]
+  },
+  {
+   "id": "replication",
+   "term": "replication",
+   "aliases": [
+    "replications",
+    "replicate",
+    "replicates",
+    "replicated"
+   ],
+   "taughtIn": "replication-open-science",
+   "dependsOn": [
+    "false-positive"
+   ]
+  },
+  {
+   "id": "publication-bias",
+   "term": "publication bias",
+   "aliases": [
+    "file drawer problem"
+   ],
+   "taughtIn": "replication-open-science",
+   "dependsOn": [
+    "statistical-significance"
+   ]
+  },
+  {
+   "id": "p-hacking",
+   "term": "p-hacking",
+   "aliases": [
+    "p hacking"
+   ],
+   "taughtIn": "replication-open-science",
+   "dependsOn": [
+    "p-value",
+    "false-positive"
+   ]
+  },
+  {
+   "id": "preregistration",
+   "term": "preregistration",
+   "aliases": [
+    "preregister",
+    "preregistered",
+    "registered report",
+    "registered reports"
+   ],
+   "taughtIn": "replication-open-science",
+   "dependsOn": [
+    "p-hacking",
+    "hypothesis"
+   ]
+  },
+  {
+   "id": "meta-analysis",
+   "term": "meta-analysis",
+   "aliases": [
+    "meta-analyses"
+   ],
+   "taughtIn": "replication-open-science",
+   "dependsOn": [
+    "effect-size",
+    "replication"
    ]
   },
   {
