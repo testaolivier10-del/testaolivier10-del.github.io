@@ -21,7 +21,7 @@ Every number in questions, worked problems and both written problems was recompu
   Item 13 asked for "the most urgent" item under "select all": reworded. The same for 17.1 item 15, 17.3 item 15, 17.6 items 12 and 14.
 
 ## Checks
-Content check (6 topics), map check, order scan of questions, lessons, glossary and written problems, `checkFrq` on both: clean. All 12 figures looked at. `college_overlap.py`: the first 15 runs are JSON keys and stock wording; the rest was not read.
+Content check (6 topics), map check, order scan of questions, lessons, glossary and written problems, `checkFrq` on both: clean. All 12 figures looked at. `college_overlap.py`: all 60 runs read, only JSON keys and stock wording.
 
 ## Not confirmed in this reading (from memory, judged plausible)
 - The Journal of Clinical Oncology pages (the trial, two letters of 2026, one practice article of 2026) did not open. No current society guideline on the neutropenic diet was read.
