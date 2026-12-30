@@ -1909,7 +1909,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5
    ],
    "searchPhrase": "radius and interval of convergence explained"
   },
@@ -1921,7 +1923,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4
    ],
    "searchPhrase": "writing functions as power series explained"
   },
@@ -7185,6 +7189,92 @@
     "power-series",
     "absolute-convergence",
     "direct-comparison-test"
+   ]
+  },
+  {
+   "id": "radius-of-convergence",
+   "term": "radius of convergence",
+   "aliases": [
+    "radii of convergence"
+   ],
+   "taughtIn": "radius-interval",
+   "dependsOn": [
+    "power-series",
+    "convergence-at-closer-points"
+   ]
+  },
+  {
+   "id": "interval-of-convergence",
+   "term": "interval of convergence",
+   "aliases": [
+    "intervals of convergence"
+   ],
+   "taughtIn": "radius-interval",
+   "dependsOn": [
+    "radius-of-convergence"
+   ]
+  },
+  {
+   "id": "endpoint-check",
+   "term": "endpoint check",
+   "aliases": [
+    "endpoint checks"
+   ],
+   "taughtIn": "radius-interval",
+   "dependsOn": [
+    "interval-of-convergence",
+    "borderline-case",
+    "alternating-series-test",
+    "p-series"
+   ]
+  },
+  {
+   "id": "power-series-representation",
+   "term": "power series representation",
+   "aliases": [
+    "represented by a power series",
+    "power series representations"
+   ],
+   "taughtIn": "functions-as-power-series",
+   "dependsOn": [
+    "power-series",
+    "geometric-series",
+    "interval-of-convergence"
+   ]
+  },
+  {
+   "id": "matching-the-geometric-form",
+   "term": "matching the geometric form",
+   "aliases": [
+    "geometric form"
+   ],
+   "taughtIn": "functions-as-power-series",
+   "dependsOn": [
+    "power-series-representation"
+   ]
+  },
+  {
+   "id": "substitution-into-a-power-series",
+   "term": "substitution into a power series",
+   "aliases": [
+    "substituting into a power series"
+   ],
+   "taughtIn": "functions-as-power-series",
+   "dependsOn": [
+    "matching-the-geometric-form",
+    "composite-function"
+   ]
+  },
+  {
+   "id": "changing-the-center",
+   "term": "changing the center",
+   "aliases": [
+    "change of center"
+   ],
+   "taughtIn": "functions-as-power-series",
+   "dependsOn": [
+    "matching-the-geometric-form",
+    "center-of-a-power-series"
    ]
   }
  ],

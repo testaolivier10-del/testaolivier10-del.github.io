@@ -1,0 +1,577 @@
+{
+ "stimuli": {
+  "radius-interval-s1": {
+   "kind": "visual",
+   "title": "Read the limit of the ratios",
+   "text": "For $\\sum_{n=0}^\\infty \\frac{(x - 2)^n}{3^n(n + 1)}$ the limit of the ratios is $L = \\frac{|x - 2|}{3}$. The picture shows $L$.",
+   "invented": true,
+   "figure": "radius-interval-ratio"
+  },
+  "radius-interval-s2": {
+   "kind": "quantitative",
+   "title": "Four limits",
+   "text": "For four power series the limit $L$ of the ratios is already worked out.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "Four limits",
+    "cols": [
+     "Series",
+     "$L$ (for $x$ not at the center)"
+    ],
+    "rows": [
+     [
+      "P",
+      "$\\frac{|x + 6|}{4}$"
+     ],
+     [
+      "Q",
+      "0"
+     ],
+     [
+      "R",
+      "$\\infty$"
+     ],
+     [
+      "S",
+      "$9x^2$"
+     ]
+    ]
+   }
+  },
+  "radius-interval-s3": {
+   "kind": "visual",
+   "title": "The same ends or not",
+   "text": "The picture shows four power series with radius 1 and center 0.",
+   "invented": true,
+   "figure": "radius-interval-four"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-radius-interval-1",
+   "unit": "power-taylor-series",
+   "topic": "radius-interval",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the radius of convergence?",
+   "stimulus": "radius-interval-s1",
+   "why": {
+    "correct": "$L \\lt 1$ means $|x - 2| \\lt 3$. So $R = 3$: the distance from the center 2 to 5 or to $-1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the whole length from $-1$ to 5. The radius is half of it."
+     },
+     {
+      "value": 5,
+      "why": "5 is an endpoint. The radius is its distance from the center 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-radius-interval-2",
+   "unit": "power-taylor-series",
+   "topic": "radius-interval",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens at $x = 5$?",
+   "stimulus": "radius-interval-s1",
+   "options": [
+    "It converges, since $L = 1$ there",
+    "It converges by the alternating series test",
+    "It diverges: the series becomes $\\sum \\frac{1}{n + 1}$",
+    "It diverges: the series becomes $\\sum \\frac{3^n}{n + 1}$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Put the endpoint into the series and simplify.",
+    "options": [
+     "At $L = 1$ the ratio test is silent.",
+     "At $x = 5$ all terms are positive.",
+     "Right: $\\frac{3^n}{3^n}$ cancels, and the harmonic series is left.",
+     "The $3^n$ below cancels with $(5 - 2)^n$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-radius-interval-3",
+   "unit": "power-taylor-series",
+   "topic": "radius-interval",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens at $x = -1$?",
+   "stimulus": "radius-interval-s1",
+   "options": [
+    "It converges, but not absolutely",
+    "It converges absolutely, as inside the interval",
+    "It diverges, since it diverges at 5",
+    "It diverges, since the terms do not go to 0"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "$(-1 - 2)^n = (-3)^n = (-1)^n3^n$.",
+    "options": [
+     "Right: the series is $\\sum \\frac{(-1)^n}{n + 1}$. Its sizes fall to 0, and the sizes alone have no finite sum.",
+     "The sizes $\\frac{1}{n + 1}$ form the harmonic series.",
+     "The two endpoints can behave differently.",
+     "The sizes $\\frac{1}{n + 1}$ do go to 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-radius-interval-4",
+   "unit": "power-taylor-series",
+   "topic": "radius-interval",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the interval of convergence?",
+   "stimulus": "radius-interval-s1",
+   "options": [
+    "$(-1, 5)$",
+    "$[-1, 5)$",
+    "$(-1, 5]$",
+    "$[-3, 3)$, with radius 3"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Open interval first, then the two endpoints.",
+    "options": [
+     "The series also converges at $-1$.",
+     "Right: $-1$ belongs to it, 5 does not.",
+     "It is the other way round.",
+     "That has the center 0. Ours is 2."
+    ]
+   }
+  },
+  {
+   "id": "ccl-radius-interval-5",
+   "unit": "power-taylor-series",
+   "topic": "radius-interval",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the left endpoint of the interval for series P?",
+   "stimulus": "radius-interval-s2",
+   "why": {
+    "correct": "$|x + 6| \\lt 4$: center $-6$, radius 4. So $x$ runs from $-10$ to $-2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -6,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": -4,
+      "why": "The center is $-6$, not 0."
+     },
+     {
+      "value": 2,
+      "why": "$x + 6 = x - (-6)$. The center is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-radius-interval-6",
+   "unit": "power-taylor-series",
+   "topic": "radius-interval",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the radius of convergence of series S? Give the exact value.",
+   "stimulus": "radius-interval-s2",
+   "why": {
+    "correct": "$9x^2 \\lt 1$ means $x^2 \\lt \\frac{1}{9}$, so $|x| \\lt \\frac{1}{3}$."
+   },
+   "expr": {
+    "answer": "1/3",
+    "mistakes": [
+     {
+      "expr": "1/9",
+      "why": "That is the bound for $x^2$. Take the root."
+     },
+     {
+      "expr": "3",
+      "why": "Solve $9x^2 \\lt 1$ for $|x|$. The 9 goes below."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-radius-interval-7",
+   "unit": "power-taylor-series",
+   "topic": "radius-interval",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is true of series Q and series R? Select all that apply.",
+   "stimulus": "radius-interval-s2",
+   "options": [
+    "Series Q converges for each real $x$",
+    "Series Q has radius 0",
+    "Series R converges at a single point",
+    "Series R has no center"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "$L$ below 1 for all $x$, or for none except the center.",
+    "options": [
+     "Right: $0 \\lt 1$, whatever $x$ is. We write $R = \\infty$.",
+     "$L = 0$ is the best case, not the worst one.",
+     "Right: at its center. Its radius is 0.",
+     "Each power series has one, and it converges there."
+    ]
+   }
+  },
+  {
+   "id": "ccl-radius-interval-8",
+   "unit": "power-taylor-series",
+   "topic": "radius-interval",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of the four lines fits $\\sum \\frac{x^n}{\\sqrt{n}}$?",
+   "stimulus": "radius-interval-s3",
+   "options": [
+    "The first: both ends open",
+    "The second: closed on the left",
+    "The third: closed on the right",
+    "The fourth: both ends closed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Test $x = 1$ and $x = -1$ separately.",
+    "options": [
+     "At $-1$ the sizes $\\frac{1}{\\sqrt{n}}$ fall to 0, so it converges there.",
+     "Right: at 1 it is a p-series with $p = \\frac{1}{2}$, and at $-1$ it alternates.",
+     "At 1 the series is $\\sum \\frac{1}{\\sqrt{n}}$. It diverges.",
+     "That needs $p \\gt 1$ at $x = 1$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-radius-interval-9",
+   "unit": "power-taylor-series",
+   "topic": "radius-interval",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are both ends open for the first line?",
+   "stimulus": "radius-interval-s3",
+   "options": [
+    "The ratio test shows divergence at the ends",
+    "A geometric series has no radius",
+    "The sums are infinite at both ends of the line",
+    "The terms do not go to 0 there"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The test for divergence decides both ends.",
+    "options": [
+     "There $L = 1$, and the test is silent.",
+     "It has the radius 1.",
+     "At $-1$ the partial sums jump between 1 and 0. They are not infinite.",
+     "Right: at 1 and at $-1$ all terms have the size 1."
+    ]
+   }
+  },
+  {
+   "id": "ccl-radius-interval-10",
+   "unit": "power-taylor-series",
+   "topic": "radius-interval",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For which $p$ does $\\sum \\frac{x^n}{n^p}$ have the interval $[-1, 1]$?",
+   "stimulus": "radius-interval-s3",
+   "options": [
+    "$p \\gt 1$",
+    "$p \\ge 1$",
+    "$p \\gt 0$",
+    "for each $p$, since $L = |x|$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The right end is the hard one.",
+    "options": [
+     "Right: at 1 it is a p-series, and at $-1$ it then converges, too.",
+     "For $p = 1$ the end 1 is open: harmonic series.",
+     "For $0 \\lt p \\le 1$ only the left end belongs to it.",
+     "$L$ gives the radius. The ends depend on $p$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-radius-interval-11",
+   "unit": "power-taylor-series",
+   "topic": "radius-interval",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "The ratio test gives $R = 4$ for a power series with center 0. What is left to do?",
+   "options": [
+    "Nothing: the interval is $(-4, 4)$",
+    "Test the center $x = 0$",
+    "Test $x = 4$ and $x = -4$ one by one",
+    "Test some points between $-4$ and 4"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two series of numbers remain.",
+    "options": [
+     "This may be wrong at the ends.",
+     "At the center each power series converges.",
+     "Right: there the ratio test is silent.",
+     "There the series converges absolutely. That is settled."
+    ]
+   }
+  },
+  {
+   "id": "ccl-radius-interval-12",
+   "unit": "power-taylor-series",
+   "topic": "radius-interval",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the radius of convergence of $\\sum \\frac{(n!)^2}{(2n)!}x^n$.",
+   "why": {
+    "correct": "$\\frac{(n + 1)^2}{(2n + 2)(2n + 1)}|x| \\to \\frac{|x|}{4}$. This is below 1 for $|x| \\lt 4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "The coefficients shrink by $\\frac{1}{4}$ at each step. So $x$ may be as large as 4."
+     },
+     {
+      "value": 2,
+      "why": "$(2n + 2)(2n + 1)$ grows like $4n^2$, not $2n^2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-radius-interval-13",
+   "unit": "power-taylor-series",
+   "topic": "radius-interval",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find the exact radius of convergence of $\\sum \\frac{n^n}{n!}x^n$.",
+   "why": {
+    "correct": "The quotient of neighboring coefficients is $\\frac{(n + 1)^{n+1}}{(n + 1)!} \\cdot \\frac{n!}{n^n} = \\left(1 + \\frac{1}{n}\\right)^n \\to e$. So $L = e|x|$, and $R = \\frac{1}{e}$."
+   },
+   "expr": {
+    "answer": "1/e",
+    "mistakes": [
+     {
+      "expr": "e",
+      "why": "The coefficients grow by the factor $e$. So $|x|$ has to be below $\\frac{1}{e}$."
+     },
+     {
+      "expr": "1",
+      "why": "$\\left(1 + \\frac{1}{n}\\right)^n$ goes to $e$, not to 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-radius-interval-14",
+   "unit": "power-taylor-series",
+   "topic": "radius-interval",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the interval of convergence of $\\sum_{n=1}^\\infty \\frac{(4x + 1)^n}{n^3}$. Give its left endpoint exactly.",
+   "why": {
+    "correct": "$L = |4x + 1| \\lt 1$ means $-2 \\lt 4x \\lt 0$, so $-\\frac{1}{2} \\lt x \\lt 0$. At both ends the sizes are $\\frac{1}{n^3}$, so the interval is $\\left[-\\frac{1}{2}, 0\\right]$."
+   },
+   "expr": {
+    "answer": "-1/2",
+    "mistakes": [
+     {
+      "expr": "-2",
+      "why": "That is the bound for $4x$. Divide by 4."
+     },
+     {
+      "expr": "-5/4",
+      "why": "The factor 4 also shrinks the radius: it is $\\frac{1}{4}$, and the center is $-\\frac{1}{4}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-radius-interval-15",
+   "unit": "power-taylor-series",
+   "topic": "radius-interval",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A power series has the interval of convergence $(-3, 9]$. What is its radius?",
+   "why": {
+    "correct": "The center is the middle, $\\frac{-3 + 9}{2} = 3$. The radius is $9 - 3 = 6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "9 is an endpoint. Measure from the center 3."
+     },
+     {
+      "value": 12,
+      "why": "That is the length of the whole interval."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-radius-interval-16",
+   "unit": "power-taylor-series",
+   "topic": "radius-interval",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$\\sum c_nx^n$ has the radius 9. What is the radius of $\\sum c_nx^{2n}$?",
+   "why": {
+    "correct": "The new series is the old one with $x^2$ in place of $x$. It converges for $x^2 \\lt 9$, so $|x| \\lt 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "The powers are now those of $x^2$, and $x^2$ has to stay below 9."
+     },
+     {
+      "value": 81,
+      "why": "Take the root, not the square: $x^2 \\lt 9$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-radius-interval-17",
+   "unit": "power-taylor-series",
+   "topic": "radius-interval",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the argument for the series with terms (x + 5)ⁿ/(2ⁿ · √n).",
+   "why": {
+    "correct": "The interval is $[-7, -3)$."
+   },
+   "specific": {
+    "frame": "The limit of the ratios is ___. It is less than 1 for −7 < x < −3. At x = −3 the terms are ___, so the series diverges. At x = −7 the signs alternate and the sizes fall to 0, so it ___.",
+    "slots": {
+     "a": {
+      "label": "Limit",
+      "options": [
+       "|x + 5|/2",
+       "2|x + 5|"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The factor 2ⁿ stands below, so it divides."
+      }
+     },
+     "b": {
+      "label": "Terms",
+      "options": [
+       "1/√n",
+       "2ⁿ/√n"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "At x = −3 the power is 2ⁿ. It cancels with the 2ⁿ below."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "converges",
+       "diverges, too"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The alternating series test shows that it converges."
+      }
+     }
+    },
+    "model": "The limit of the ratios is |x + 5|/2. It is less than 1 for −7 < x < −3. At x = −3 the terms are 1/√n, so the series diverges. At x = −7 the signs alternate and the sizes fall to 0, so it converges."
+   }
+  }
+ ]
+}

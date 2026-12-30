@@ -1,0 +1,61 @@
+<p>If a power series converges at one point, it converges at each point closer to the center. If it diverges somewhere, it diverges at each point farther out. So there has to be a border between good and bad distances. Finding this border is one of the most common tasks in Calculus 2, and it always goes the same way.</p>
+
+<h2>Three cases</h2>
+<p>For each power series with center $a$ exactly one of these is true:</p>
+<table class="compare">
+<thead><tr><th>Case</th><th>Converges</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>$R = 0$</th><td>only at $x = a$</td><td>$\sum n!\,x^n$</td></tr>
+<tr><th>$R$ is a positive number</th><td>absolutely for $|x - a| \lt R$, not for $|x - a| \gt R$</td><td>$\sum x^n$ with $R = 1$</td></tr>
+<tr><th>$R = \infty$</th><td>absolutely for all $x$</td><td>$\sum \frac{x^n}{n!}$</td></tr>
+</tbody>
+</table>
+<p>$R$ is the <b>radius of convergence</b>. The set of all $x$ where the series converges is the <b>interval of convergence</b>. In the middle case it runs from $a - R$ to $a + R$. The table says nothing about the two endpoints, and that is on purpose.</p>
+
+<h2>Step 1: the ratio test finds the radius</h2>
+<p>Take the terms <i>with</i> their powers of $x$, and find the limit $L$ of the ratios. Now $L$ contains $x$. Solve $L \lt 1$.</p>
+<figure id="fig-ratio" data-fig="radius-interval-ratio"><figcaption>For the terms (x − 2)ⁿ/(3ⁿ(n + 1)), L = |x − 2|/3. It is below 1 for all x closer to 2 than 3.</figcaption></figure>
+<p>For $\sum \frac{x^n}{(2n)!}$, for example, the ratio is $\frac{|x|}{(2n + 2)(2n + 1)}$. It goes to 0 for each $x$. So $R = \infty$, and you are done: there are no endpoints. For $\sum n^nx^n$ use the root test. The $n$-th root is $n|x|$, and this grows without bound unless $x = 0$. So $R = 0$.</p>
+
+<h2>Step 2: the endpoints need their own tests</h2>
+<p>At $x = a \pm R$ we have $L = 1$. This is the borderline case, so the ratio test is silent. Do an <b>endpoint check</b>: put each endpoint into the series and simplify. You get two ordinary series of numbers. One of them often has positive terms, and the other one alternates.</p>
+<div class="worked">
+<p><b>Worked problem: the full routine.</b> Find the interval of convergence of $\sum_{n=1}^\infty \frac{(x + 5)^n}{2^n\sqrt{n}}$.</p>
+<p><b>1. Ratio:</b> $\frac{|x + 5|^{n+1}}{2^{n+1}\sqrt{n + 1}} \cdot \frac{2^n\sqrt{n}}{|x + 5|^n} = \frac{|x + 5|}{2}\sqrt{\frac{n}{n + 1}} \to \frac{|x + 5|}{2}$.</p>
+<p><b>2. Solve $L \lt 1$:</b> $|x + 5| \lt 2$. So $R = 2$, and $-7 \lt x \lt -3$.</p>
+<p><b>3. Right end, $x = -3$:</b> $\sum \frac{2^n}{2^n\sqrt{n}} = \sum \frac{1}{\sqrt{n}}$. A p-series with $p = \frac{1}{2}$: it diverges.</p>
+<p><b>4. Left end, $x = -7$:</b> $\sum \frac{(-2)^n}{2^n\sqrt{n}} = \sum \frac{(-1)^n}{\sqrt{n}}$. The sizes fall to 0: it converges.</p>
+<p><b>5. Answer:</b> $[-7, -3)$.</p>
+</div>
+<p>All combinations of ends are possible. The picture shows four series with the same radius.</p>
+<figure id="fig-four" data-fig="radius-interval-four"><figcaption>The radius is 1 each time. The factor 1/n or 1/n² does not change it, but it decides about the ends.</figcaption></figure>
+<p>This is a pattern worth knowing. Multiplying or dividing the coefficients by powers of $n$ does not change the radius, because $\frac{n + 1}{n} \to 1$. It can change the endpoints.</p>
+
+<p>One more habit saves points. Before you test an endpoint, simplify until no $a$, no $R$ and no power of $R$ is left. If something like $\frac{3^n}{2^n}$ remains, you have made a mistake: at an endpoint the powers of the radius cancel exactly, because the endpoint is the place where the ratios settle at 1. What is left is usually a p-series, an alternating series, or terms that do not go to 0.</p>
+
+<h2>When there is more than a plain x</h2>
+<p>Sometimes the bracket holds $3x - 2$, or only even powers appear. Do not guess. Take the ratio, and solve the inequality you get.</p>
+<div class="worked">
+<p><b>Worked problem: a factor inside.</b> Find the interval for $\sum_{n=1}^\infty \frac{(3x - 2)^n}{n^2 + 1}$.</p>
+<p><b>1. Limit:</b> $L = |3x - 2|$.</p>
+<p><b>2. Solve:</b> $-1 \lt 3x - 2 \lt 1$, so $\frac{1}{3} \lt x \lt 1$. The center is $\frac{2}{3}$, and $R = \frac{1}{3}$.</p>
+<p><b>3. Ends:</b> at $x = 1$ and at $x = \frac{1}{3}$ the sizes are $\frac{1}{n^2 + 1} \lt \frac{1}{n^2}$. Both series converge absolutely.</p>
+<p><b>4. Answer:</b> $\left[\frac{1}{3}, 1\right]$.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: only even powers.</b> Find the interval for $\sum_{n=1}^\infty \frac{(-1)^nx^{2n}}{n \cdot 4^n}$.</p>
+<p><b>1. Limit:</b> from one term to the next, two factors $x$ are new. $L = \frac{x^2}{4}$.</p>
+<p><b>2. Solve:</b> $x^2 \lt 4$, so $|x| \lt 2$ and $R = 2$, not 4.</p>
+<p><b>3. Ends:</b> $x^{2n} = 4^n$ at $x = 2$ <i>and</i> at $x = -2$. Both times the series is $\sum \frac{(-1)^n}{n}$, and it converges.</p>
+<p><b>4. Answer:</b> $[-2, 2]$.</p>
+</div>
+<p>Some books give a formula: $R = \lim \left|\frac{c_n}{c_{n+1}}\right|$, if this limit exists. Note that it is upside down compared with the ratio test. It is safe only if all powers $(x - a)^n$ appear. In the last problem each second coefficient is 0, and the formula breaks down. The ratio test with full terms always tells you what to do.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Stopping after the radius.</b> "Interval" means that the ends are decided.</li>
+<li><b>Using the ratio test at an endpoint.</b> It gives $L = 1$ there each time.</li>
+<li><b>Losing the $x$ in the ratio.</b> With $x$ in the terms, one factor $x - a$ is left over.</li>
+<li><b>Reading the radius from $|3x - 2| \lt 1$ as 1.</b> Divide by 3 first.</li>
+<li><b>Forgetting the brackets in $(-2)^n$.</b> $\frac{(-2)^n}{2^n} = (-1)^n$, and this is where the alternating signs come from.</li>
+</ul>
