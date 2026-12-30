@@ -1,0 +1,554 @@
+{
+ "stimuli": {
+  "early-aggression-media-s1": {
+   "kind": "quantitative",
+   "title": "From 17 to 42 months",
+   "text": "Richard Tremblay and colleagues followed 504 children in Canada. Mothers said how often the child hit, bit, kicked or fought at 17, 30 and 42 months. Three patterns were found.",
+   "source": "Tremblay and colleagues, Pediatrics, 2004",
+   "table": {
+    "caption": "Patterns of physical aggression",
+    "cols": [
+     "Pattern",
+     "Share of children"
+    ],
+    "rows": [
+     [
+      "Little or no physical aggression",
+      "about 28%"
+     ],
+     [
+      "Some, rising modestly",
+      "about 58%"
+     ],
+     [
+      "High and rising",
+      "about 14%"
+     ]
+    ]
+   }
+  },
+  "early-aggression-media-s2": {
+   "kind": "quantitative",
+   "title": "Bumped in the hallway",
+   "text": "Children of 6 see a film: a child bumps into another and juice spills. It is not clear whether it was an accident. The invented study compares children whom teachers rated high or low in aggression.",
+   "invented": true,
+   "table": {
+    "caption": "How children read an unclear scene (invented data for practice)",
+    "cols": [
+     "Teacher rating",
+     "Children",
+     "\"He did it on purpose\"",
+     "\"I would hit him\""
+    ],
+    "rows": [
+     [
+      "High in aggression",
+      "40",
+      "27",
+      "18"
+     ],
+     [
+      "Low in aggression",
+      "40",
+      "11",
+      "4"
+     ]
+    ]
+   }
+  },
+  "early-aggression-media-s3": {
+   "kind": "text",
+   "title": "Bedtime at the Moores",
+   "text": "A trained observer writes down what happens on three evenings in an invented family. The boy is 4.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Monday.</b> “Bedtime.” “No.” “I said bedtime.” (whines) “Now!” (screams, throws a shoe) “All right, ten more minutes.” He is quiet at once.</p><p><b>Tuesday.</b> “Bedtime.” (screams) “All right, ten minutes.” He is quiet at once.</p><p><b>Friday.</b> “Bedtime.” (screams, throws two shoes) “Bed, or no beach tomorrow, and I mean it!” she shouts. He goes, crying. She sinks into a chair: it is quiet.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-early-aggression-media-1",
+   "unit": "early-childhood-social",
+   "topic": "early-aggression-media",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which act is relational aggression?",
+   "options": [
+    "Biting a boy who has the red bike",
+    "Kicking a door in anger",
+    "Shouting \"Give it back!\" at a girl who has just taken one's hat away",
+    "Saying \"You can't come to my birthday if you play with her\""
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It can be seen from about 3 years on, as soon as children know what friendship is worth.",
+    "options": [
+     "This is physical and aims at a thing.",
+     "Nobody is hurt in this case.",
+     "This is a loud demand.",
+     "Right: a friendship is used as the weapon."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-aggression-media-2",
+   "unit": "early-childhood-social",
+   "topic": "early-aggression-media",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What share of the children showed at least some physical aggression?",
+   "stimulus": "early-aggression-media-s1",
+   "why": {
+    "correct": "$58\\% + 14\\% = 72\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      58,
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 58,
+      "why": "That is the middle group alone. The high group was aggressive as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-aggression-media-3",
+   "unit": "early-childhood-social",
+   "topic": "early-aggression-media",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do such numbers suggest about how aggression begins?",
+   "stimulus": "early-aggression-media-s1",
+   "options": [
+    "Children learn to hit by watching television at preschool age",
+    "Hitting is common early, and children learn <i>not</i> to",
+    "Children are peaceful until school spoils them",
+    "Three in four small children will become violent adults because they hit as toddlers"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Tremblay turned the old question round: not \"How do children learn to be aggressive?\" but \"How do they learn to stop?\"",
+    "options": [
+     "Most of them hit before they were 2.",
+     "Right: the question becomes how they learn other ways.",
+     "The children in the study were far too young for school.",
+     "Most children hit less and less from about 3 or 4 years on."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-aggression-media-4",
+   "unit": "early-childhood-social",
+   "topic": "early-aggression-media",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All the reports came from mothers. Which problem should we keep in mind?",
+   "stimulus": "early-aggression-media-s1",
+   "options": [
+    "Mothers do not see their children often enough",
+    "Reports are hard to turn into numbers",
+    "What counts as \"often\" may differ between mothers",
+    "The children knew that they were being rated and behaved better than they normally do"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Self-reports and reports by parents share this weakness.",
+    "options": [
+     "They see them more than most others do.",
+     "They were: never, sometimes, often.",
+     "Right: ratings by day care staff would be a useful second view.",
+     "Toddlers do not know about questionnaires."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-aggression-media-5",
+   "unit": "early-childhood-social",
+   "topic": "early-aggression-media",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the children rated high in aggression thought that it was on purpose?",
+   "stimulus": "early-aggression-media-s2",
+   "why": {
+    "correct": "$\\frac{27}{40} = 67.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      27,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        11,
+        40
+       ]
+      },
+      "why": "That is the other group."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        18,
+        40
+       ]
+      },
+      "why": "That is the share who would hit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-aggression-media-6",
+   "unit": "early-childhood-social",
+   "topic": "early-aggression-media",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is this way of reading the scene called?",
+   "stimulus": "early-aggression-media-s2",
+   "options": [
+    "Hostile attribution bias",
+    "A display rule",
+    "Relational aggression",
+    "Egocentrism, since the child does not see that the other one has a view of his own"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Kenneth Dodge described it as one step in how children deal with social information: notice, read, choose, act.",
+    "options": [
+     "Right: intent is unclear, and the child fills in the worst.",
+     "This is about which feelings may be shown.",
+     "No friendship is harmed or threatened here.",
+     "The child does think about the other one's mind, and expects bad will."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-aggression-media-7",
+   "unit": "early-childhood-social",
+   "topic": "early-aggression-media",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which training would aim right at this step?",
+   "stimulus": "early-aggression-media-s2",
+   "options": [
+    "Running laps until the anger is gone",
+    "Losing recess after a fight",
+    "Learning to hit less hard, and just on the arms, where it does not hurt so much",
+    "Practice in finding three reasons why someone may bump into you"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Programs of this kind help somewhat, above all when parents are included.",
+    "options": [
+     "This deals with arousal, not with the reading of the scene.",
+     "This comes after the act.",
+     "Hitting would remain the answer.",
+     "Right: accident, hurry, not looking. The reading changes before the act."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-aggression-media-8",
+   "unit": "early-childhood-social",
+   "topic": "early-aggression-media",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which form of aggression goes best with this bias?",
+   "stimulus": "early-aggression-media-s2",
+   "options": [
+    "Proactive aggression",
+    "Reactive aggression",
+    "Instrumental aggression in order to get a toy",
+    "Relational aggression that has been planned for days with the help of several friends"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask: what came just before? A felt insult, or a wish for something?",
+    "options": [
+     "This is planned and cool. It needs no feeling of being attacked.",
+     "Right: whoever feels attacked hits back.",
+     "The aim there is the toy.",
+     "Planning over days does not fit a hot reaction."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-aggression-media-9",
+   "unit": "early-childhood-social",
+   "topic": "early-aggression-media",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What reinforced the boy's screaming on Monday?",
+   "stimulus": "early-aggression-media-s3",
+   "options": [
+    "The word \"now\"",
+    "The shoe",
+    "Ten more minutes",
+    "The quiet in the room after the end of the scene"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Something unpleasant stops, and the act before it grows. This is negative reinforcement.",
+    "options": [
+     "It came before the screaming.",
+     "It is part of the outburst.",
+     "Right: the demand went away, so screaming paid off.",
+     "The quiet is what reinforced his mother's giving in."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-aggression-media-10",
+   "unit": "early-childhood-social",
+   "topic": "early-aggression-media",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What changed from Monday to Friday, as Patterson's coercive cycle predicts?",
+   "stimulus": "early-aggression-media-s3",
+   "options": [
+    "Both sides started at a higher level",
+    "The boy learned to go to bed",
+    "The mother became warmer",
+    "The scenes became calmer from evening to evening, since both had got used to them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each side teaches the other to go one step further.",
+    "options": [
+     "Right: he skips whining, she ends with shouting.",
+     "He went once, after a threat, in tears.",
+     "She gave in, and later shouted.",
+     "Two shoes and shouting are not calmer than one shoe."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-aggression-media-11",
+   "unit": "early-childhood-social",
+   "topic": "early-aggression-media",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Which step would break the loop, according to what you know about reinforcement?",
+   "stimulus": "early-aggression-media-s3",
+   "options": [
+    "Give in sooner, before he screams",
+    "Shout louder from the start",
+    "Give in on some days and stay firm on others, depending on how loud he gets",
+    "A fixed routine, a calm no, and praise when he goes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Expect it to get louder for a few evenings before it gets better. This is typical when a reinforcer stops.",
+    "options": [
+     "This would reinforce whining, and the demand would still vanish.",
+     "This starts the next round at a higher level.",
+     "Occasional success makes screaming very persistent.",
+     "Right: screaming no longer pays, and going to bed does."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-aggression-media-12",
+   "unit": "early-childhood-social",
+   "topic": "early-aggression-media",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Meta-analyses find a small average link between violent media and aggression. Which statements are fair? Select all that apply.",
+   "options": [
+    "Violent games turn children into criminals",
+    "Causes and size of the link are still debated",
+    "Aggressive children may choose more violent media",
+    "The link is as strong as the one between age and height"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Small effects can still matter when millions watch. They do not explain a single act.",
+    "options": [
+     "Nothing in the data supports this.",
+     "Correct: some researchers see a small causal effect, others almost none.",
+     "Correct: this is one reason why the link is hard to read.",
+     "A correlation of about 0.1 to 0.2 is far weaker than that."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-aggression-media-13",
+   "unit": "early-childhood-social",
+   "topic": "early-aggression-media",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which is an example of co-viewing as researchers mean it? Select all that apply.",
+   "options": [
+    "A parent cooks while the child watches in the next room",
+    "Two children of 4 watch side by side",
+    "A parent watches her own show with the child on her lap",
+    "A father pauses a cartoon: \"Why is the fox sad?\""
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Preschoolers learn more from a program when someone talks with them about it.",
+    "options": [
+     "The child watches alone.",
+     "Company of the same age is nice, but nobody adds explanation.",
+     "The child is there, and the talk about the content is missing.",
+     "Correct: he watches along and talks about it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-aggression-media-14",
+   "unit": "early-childhood-social",
+   "topic": "early-aggression-media",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which child should an adult worry about most?",
+   "options": [
+    "A boy of 7 who hits others several times a week, in and out of school",
+    "A girl of 2 who bites when someone takes her cup",
+    "A girl of 4 who shouts \"I hate you!\" in a quarrel",
+    "A boy of 3 who pushed another child on the first day in a new preschool group"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Physical aggression that stays high into the school years is the pattern that goes with later trouble. Early help pays off.",
+    "options": [
+     "Right: often, in several places, at an age when most children hit rarely.",
+     "Common at this age.",
+     "Words have replaced fists, which is a step forward.",
+     "A single act in a new place says little."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-aggression-media-15",
+   "unit": "early-childhood-social",
+   "topic": "early-aggression-media",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the usual course from 2 to 8 years?",
+   "options": [
+    "More and more hitting, fewer and fewer words",
+    "No change, because aggression is a fixed trait",
+    "Less hitting, more verbal and relational aggression",
+    "Less aggression of each kind, until it is gone by the time children start school"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The aim changes, too: from \"I want that thing\" to \"I want to hurt you\" in some conflicts.",
+    "options": [
+     "The other way round.",
+     "Averages change strongly with age.",
+     "Right: the form changes as language and social insight grow.",
+     "Teasing and shutting out become more frequent, not less."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-aggression-media-16",
+   "unit": "early-childhood-social",
+   "topic": "early-aggression-media",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Dev, 5, plans it in the morning: if Bo does not give him the marbles at noon, he will push him off the bench. At noon he does so, calmly. Which pair of words fits?",
+   "options": [
+    "Reactive and hostile",
+    "Proactive and instrumental",
+    "Reactive and instrumental, because Bo refused to give him the marbles",
+    "Relational and proactive"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two questions: hot or cool? For a thing or for the hurt?",
+    "options": [
+     "He is not angry, and no attack came before.",
+     "Right: planned, cool, and aimed at the marbles.",
+     "A refusal came first, but the plan was made hours before it.",
+     "He pushes. He does not harm a friendship in order to win."
+    ]
+   }
+  },
+  {
+   "id": "dvp-early-aggression-media-17",
+   "unit": "early-childhood-social",
+   "topic": "early-aggression-media",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Children are shown either a cartoon with fights or one without, chosen by lot, and then play with others for ten minutes. The first group pushes a little more. What does this study leave open?",
+   "options": [
+    "Whether the groups were comparable at the start",
+    "Whether the cartoon with fights had any effect during these ten minutes",
+    "Whether pushing can be counted",
+    "Whether such cartoons change children over months"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Short experiments show causes. Long studies show lasting change. Neither does both well.",
+    "options": [
+     "A lot takes care of this on average.",
+     "The design speaks to this quite well.",
+     "The observers counted it.",
+     "Right: ten minutes of rougher play may be over by lunch."
+    ]
+   }
+  }
+ ]
+}
