@@ -1,0 +1,661 @@
+{
+ "stimuli": {
+  "dementia-s1": {
+   "kind": "text",
+   "title": "Four phone calls",
+   "text": "A nurse on an advice line takes four calls. Read her notes. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Call 1.</b> Father, 82. Clear until yesterday. Since last night he sees ants on the bed, dozes, then shouts. He has a fever.</p><p><b>Call 2.</b> Wife, 77. For two years she has asked the same thing several times an hour. In May she got lost on the way to the baker, where she has gone for thirty years.</p><p><b>Call 3.</b> Husband, 75. Since his brother died in March he has slept badly, eats little and says, “I can't remember anything, I am no good.” In tests he often says “I don't know.”</p><p><b>Call 4.</b> Mother, 80. Looks for words, forgets where her glasses are. She does her taxes and runs the choir.</p>"
+  },
+  "dementia-s2": {
+   "kind": "quantitative",
+   "title": "How two illnesses went on",
+   "text": "An invented clinic tests two patients each year. The test has 30 points.",
+   "invented": true,
+   "table": {
+    "caption": "Points in a test of thinking (invented data for practice)",
+    "cols": [
+     "Year",
+     "Patient A",
+     "Patient B"
+    ],
+    "rows": [
+     [
+      "0",
+      "26",
+      "26"
+     ],
+     [
+      "1",
+      "24",
+      "25"
+     ],
+     [
+      "2",
+      "21",
+      "19"
+     ],
+     [
+      "3",
+      "19",
+      "19"
+     ],
+     [
+      "4",
+      "16",
+      "18"
+     ],
+     [
+      "5",
+      "14",
+      "12"
+     ]
+    ]
+   }
+  },
+  "dementia-s3": {
+   "kind": "quantitative",
+   "title": "A new medicine",
+   "text": "A trial gave 1,795 people with early Alzheimer's disease either the antibody lecanemab or an empty infusion for 18 months. A scale from 0 to 18 measures how ill a person is. Higher is worse.",
+   "source": "van Dyck and colleagues, New England Journal of Medicine, 2023",
+   "table": {
+    "caption": "A new medicine",
+    "cols": [
+     "Group",
+     "Worsening in 18 months (points)"
+    ],
+    "rows": [
+     [
+      "Lecanemab",
+      "1.21"
+     ],
+     [
+      "Empty infusion",
+      "1.66"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-dementia-1",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "dementia",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What has to be true before one speaks of dementia?",
+   "options": [
+    "The person is over 65",
+    "The person forgets names now and then",
+    "Thinking has declined so far that daily life needs help",
+    "A scan has shown that the brain has become smaller than it was in early adulthood"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Dementia is a name for a state, not for one disease. Several diseases lead to it.",
+    "options": [
+     "A smaller number fall ill earlier.",
+     "This is usual aging.",
+     "Right: this separates it from mild cognitive impairment.",
+     "Brains shrink a little in healthy aging, too."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dementia-2",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "dementia",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which call needs a doctor today?",
+   "stimulus": "dementia-s1",
+   "options": [
+    "Call 1",
+    "Call 2",
+    "Call 3",
+    "Call 4, because at 80 each sign of forgetting has to be checked before the next morning"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Common causes are infections, new medicines, too little water, or an operation. If the cause is treated, most people get clearer, though it may take weeks.",
+    "options": [
+     "Right: sudden, with fever, up and down. This looks like delirium.",
+     "She needs an examination in the next weeks. It has built up over two years.",
+     "He needs help soon, and at once if he speaks of not wanting to live.",
+     "She manages demanding tasks. Nothing is urgent."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dementia-3",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "dementia",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What fits call 2 best?",
+   "stimulus": "dementia-s1",
+   "options": [
+    "Delirium",
+    "Usual aging, since most people of 77 repeat themselves",
+    "Grief",
+    "Early Alzheimer's disease"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The call is not a diagnosis. Doctors talk, test, look at the blood and the brain, and rule out causes that can be treated.",
+    "options": [
+     "It came over years and not overnight.",
+     "Getting lost on a path of thirty years is not usual.",
+     "No loss is mentioned.",
+     "Right: recent events do not stay, and she loses her way."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dementia-4",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "dementia",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What speaks for depression in call 3 and against dementia?",
+   "stimulus": "dementia-s1",
+   "options": [
+    "He is 75",
+    "A clear start, low mood, and complaints about his memory",
+    "He forgets things",
+    "He is a man, and men of his age do not fall ill with dementia as often as women do"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The two can also come together. Depression in later life can be treated well, and then memory often gets better, too. In a crisis 988 answers at any hour in the US.",
+    "options": [
+     "Both are found at this age.",
+     "Right: people with dementia more often play their lapses down.",
+     "This is found in both.",
+     "Many men do. The gap says nothing about him."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dementia-5",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "dementia",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What should the nurse tell the caller about her mother in call 4?",
+   "stimulus": "dementia-s1",
+   "options": [
+    "That she should stop doing her taxes",
+    "That this is mild cognitive impairment",
+    "That this sounds like usual aging, and what to watch for",
+    "That the choir should look for a new leader now, before mistakes begin to show in public"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If the mother wants to be sure, a short test at her next visit does no harm.",
+    "options": [
+     "She does them well.",
+     "For that a test would have to show a decline.",
+     "Right: lost words and glasses are common, and she manages hard tasks.",
+     "Nothing suggests it, and the choir is good for her."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dementia-6",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "dementia",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many points does patient A lose per year on average?",
+   "stimulus": "dementia-s2",
+   "why": {
+    "correct": "$26 - 14 = 12$ points in 5 years: $\\frac{12}{5} = 2.4$ per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        26,
+        14
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "points per year",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        26,
+        14
+       ]
+      },
+      "why": "That is the loss over all five years."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12,
+        6
+       ]
+      },
+      "why": "From year 0 to year 5 there are 5 years, not 6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-dementia-7",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "dementia",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Patient B falls in steps, with quiet times between them. What fits this?",
+   "stimulus": "dementia-s2",
+   "options": [
+    "Alzheimer's disease",
+    "Vascular dementia",
+    "Usual aging",
+    "A test that is not reliable, since the points of one person should change by the same amount each year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Not each vascular dementia goes in steps, and many old brains show both diseases at once.",
+    "options": [
+     "It usually goes down evenly, like patient A.",
+     "Right: each step may be a new stroke, large or small.",
+     "A loss of 14 points is not usual.",
+     "Illnesses do not follow a ruler."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dementia-8",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "dementia",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the step pattern useful for the treatment of patient B?",
+   "stimulus": "dementia-s2",
+   "options": [
+    "It shows that nothing can be done",
+    "It shows that B will be healthy in year 6",
+    "Preventing further strokes can slow the decline",
+    "It proves that B has a better memory than A, and so needs fewer visits to the clinic"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What protects the heart protects the brain as well.",
+    "options": [
+     "The opposite is true.",
+     "The lost points do not come back in most cases.",
+     "Right: blood pressure, sugar, smoking and clots can be treated.",
+     "At the end B has fewer points than A."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dementia-9",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "dementia",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent was the worsening smaller with the medicine?",
+   "stimulus": "dementia-s3",
+   "why": {
+    "correct": "$1.66 - 1.21 = 0.45$ points. $\\frac{0.45}{1.66} = 27\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1.66,
+        1.21
+       ]
+      },
+      1.66
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1.66,
+        1.21
+       ]
+      },
+      "why": "That is the difference in points. Divide by 1.66."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.21,
+        1.66
+       ]
+      },
+      "why": "That is the worsening that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-dementia-10",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "dementia",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A headline says, \"Drug slows Alzheimer's by 27%.\" What is missing?",
+   "stimulus": "dementia-s3",
+   "options": [
+    "The result was due to chance",
+    "The people in the trial got better",
+    "Nothing, since a percent tells a reader what he or she has to know about a medicine",
+    "It is 0.45 points on a scale of 18"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The medicine can cause swelling and small bleeds in the brain, so it needs scans. It is meant for an early stage and does not cure.",
+    "options": [
+     "With this many people the difference was clear.",
+     "They got worse in both groups, just more slowly in one.",
+     "A percent hides the size.",
+     "Right: whether patients and families notice this is debated."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dementia-11",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "dementia",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The antibody removes amyloid. The brain gets clearly cleaner, and people get worse all the same. What does this suggest?",
+   "stimulus": "dementia-s3",
+   "options": [
+    "Amyloid is one part of the disease and not all of it",
+    "Amyloid has nothing to do with it",
+    "The scans were wrong",
+    "The people were not ill with this disease, since otherwise the medicine would have cured them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many older people have plaques and think quite well. You will meet the reason in the next lesson.",
+    "options": [
+     "Right: tau, inflammation and vessels count, or treatment comes late.",
+     "Then removing it would not slow the decline at all.",
+     "They showed the change reliably.",
+     "They had been tested for amyloid before."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dementia-12",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "dementia",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented clinic followed 250 people with mild cognitive impairment for three years. 85 developed dementia, 45 went back to the usual range, and the others stayed about the same. What percent stayed about the same?",
+   "why": {
+    "correct": "$250 - 85 - 45 = 120$ people. $\\frac{120}{250} = 48\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        250,
+        {
+         "fn": "add",
+         "args": [
+          85,
+          45
+         ]
+        }
+       ]
+      },
+      250
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        85,
+        250
+       ]
+      },
+      "why": "That is the share with dementia."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          250,
+          85
+         ]
+        },
+        250
+       ]
+      },
+      "why": "Those who got better did not stay the same. Subtract them, too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-dementia-13",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "dementia",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"My aunt does not have Alzheimer's, she has dementia.\" What is wrong with this sentence?",
+   "options": [
+    "The two words mean the same",
+    "Dementia may well come from Alzheimer's disease",
+    "Dementia is the milder one",
+    "Alzheimer's disease is found just in people under 65, and older people get dementia instead"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The useful question is: which disease is behind the dementia? It decides about treatment and about what to expect.",
+    "options": [
+     "They do not. One names a cause and the other a state.",
+     "Right: it is like saying \"not the flu but a fever\".",
+     "Each cause of dementia can be mild or severe.",
+     "Most people with Alzheimer's disease are over 65."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dementia-14",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "dementia",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which signs point to dementia with Lewy bodies? Select all that apply.",
+   "options": [
+    "Rude behavior at 55 as the first sign",
+    "Seeing children in the room who are not there",
+    "Stiff, slow movement, and good and bad hours",
+    "One stroke followed by weakness of the left arm"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "It matters to know this form, because some calming medicines are dangerous for these people.",
+    "options": [
+     "This fits frontotemporal dementia better.",
+     "Correct: such pictures are typical and often detailed.",
+     "Correct: the changes are close to Parkinson's disease.",
+     "This points to vessels."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dementia-15",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "dementia",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The Lancet Commission of 2024 named 14 risk factors that together go with about 45% of dementia cases. Which conclusion is right? Select all that apply.",
+   "options": [
+    "Many cases might be delayed or avoided in a whole population",
+    "A person who avoids them will not get dementia",
+    "A person with dementia has lived in the wrong way",
+    "45% of older people have dementia"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Several of these risks depend on schools, air and income, and not on personal choice.",
+    "options": [
+     "Correct: hearing loss, high blood pressure, smoking, little schooling, being alone and others are on the list.",
+     "More than half of the risk has other sources, age above all.",
+     "The number is about groups and gives no one the blame.",
+     "It is a share of the cases, not of all people."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dementia-16",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "dementia",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Ivar has dementia. At five in the evening he puts on his coat. \"I have to pick up the children from school.\" The children are 50. What is the best answer?",
+   "options": [
+    "\"The children are 50. You have dementia.\"",
+    "\"Sit down and be quiet.\"",
+    "\"You always looked after them well. Come, tell me about them while I set the table.\"",
+    "Lock the door without a word, since talking makes no sense any more in an illness of this kind"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fixed times, light in the evening and something to do help many people at this hour.",
+    "options": [
+     "He gets a shock, and in ten minutes he may put on the coat again.",
+     "This turns his care for his children into a quarrel.",
+     "Right: it answers the feeling and leads on gently.",
+     "He notices the tone and the closed door. Feelings stay when facts go."
+    ]
+   }
+  },
+  {
+   "id": "dvp-dementia-17",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "dementia",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences on telling them apart.",
+   "why": {
+    "correct": "A person with dementia can get a delirium on top of it. A sudden change is always a reason to look for a cause."
+   },
+   "specific": {
+    "frame": "Confusion that comes overnight and goes up and down points to ___. Decline over years that takes away independence is ___. If tests show a decline but daily life still works, one speaks of ___.",
+    "slots": {
+     "a": {
+      "label": "Overnight",
+      "options": [
+       "delirium",
+       "Alzheimer's disease"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It begins slowly."
+      }
+     },
+     "b": {
+      "label": "Over years",
+      "options": [
+       "dementia",
+       "delirium"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That begins suddenly."
+      }
+     },
+     "c": {
+      "label": "Between",
+      "options": [
+       "mild cognitive impairment",
+       "usual aging"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In usual aging the tests stay within the range for the age."
+      }
+     }
+    },
+    "model": "Confusion that comes overnight and goes up and down points to delirium. Decline over years that takes away independence is dementia. If tests show a decline but daily life still works, one speaks of mild cognitive impairment."
+   }
+  }
+ ]
+}
