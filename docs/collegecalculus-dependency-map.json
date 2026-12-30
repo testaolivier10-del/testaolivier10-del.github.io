@@ -1348,7 +1348,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "moments and center of mass explained"
   },
@@ -5262,6 +5266,75 @@
    "dependsOn": [
     "horizontal-strip",
     "hydrostatic-pressure"
+   ]
+  },
+  {
+   "id": "moment-about-axis",
+   "term": "moment (about a point or an axis)",
+   "aliases": [
+    "moment about the y-axis",
+    "moment about the x-axis"
+   ],
+   "taughtIn": "center-of-mass",
+   "dependsOn": [
+    "linear-density"
+   ]
+  },
+  {
+   "id": "center-of-mass",
+   "term": "center of mass",
+   "aliases": [
+    "centers of mass",
+    "balance point"
+   ],
+   "taughtIn": "center-of-mass",
+   "dependsOn": [
+    "moment-about-axis"
+   ]
+  },
+  {
+   "id": "centroid",
+   "term": "centroid",
+   "aliases": [
+    "centroids"
+   ],
+   "taughtIn": "center-of-mass",
+   "dependsOn": [
+    "center-of-mass",
+    "region-between-curves"
+   ]
+  },
+  {
+   "id": "uniform-plate",
+   "term": "plate of constant density",
+   "aliases": [
+    "lamina",
+    "uniform plate"
+   ],
+   "taughtIn": "center-of-mass",
+   "dependsOn": [
+    "center-of-mass"
+   ]
+  },
+  {
+   "id": "symmetry-principle",
+   "term": "symmetry principle",
+   "aliases": [],
+   "taughtIn": "center-of-mass",
+   "dependsOn": [
+    "centroid"
+   ]
+  },
+  {
+   "id": "theorem-of-pappus",
+   "term": "theorem of Pappus",
+   "aliases": [
+    "Pappus's theorem"
+   ],
+   "taughtIn": "center-of-mass",
+   "dependsOn": [
+    "centroid",
+    "solid-of-revolution"
    ]
   },
   {

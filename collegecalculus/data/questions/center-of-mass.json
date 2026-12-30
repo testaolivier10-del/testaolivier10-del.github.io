@@ -1,0 +1,715 @@
+{
+ "stimuli": {
+  "center-of-mass-s1": {
+   "kind": "visual",
+   "title": "A plate under a cubic curve",
+   "text": "A thin plate covers the region under $y = x^3$ from $x = 0$ to $x = 2$. Each square unit has the same mass, so you may take the density as 1.",
+   "invented": true,
+   "figure": "center-of-mass-plate"
+  },
+  "center-of-mass-s2": {
+   "kind": "quantitative",
+   "title": "Balancing a paddle",
+   "text": "A paddle is 1.8 m long. Its mass per meter was measured in the middle of each of three parts, 0.6 m long. The position is counted from the end of the handle.",
+   "invented": true,
+   "table": {
+    "caption": "Balancing a paddle (invented data for practice)",
+    "cols": [
+     "Position (m)",
+     "0.3",
+     "0.9",
+     "1.5"
+    ],
+    "rows": [
+     [
+      "Mass per meter (kg/m)",
+      "1.2",
+      "0.8",
+      "3.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-center-of-mass-1",
+   "unit": "physical-applications",
+   "topic": "center-of-mass",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the moment about the $y$-axis (the integral of distance times area). Give the exact value.",
+   "stimulus": "center-of-mass-s1",
+   "why": {
+    "correct": "A strip at $x$ has the distance $x$ and the area $x^3\\,dx$. $\\int_0^2 x \\cdot x^3\\,dx = \\frac{32}{5}$."
+   },
+   "expr": {
+    "answer": "32/5",
+    "mistakes": [
+     {
+      "expr": "4",
+      "why": "That is the area of the plate. Multiply each strip by its distance $x$."
+     },
+     {
+      "expr": "64/7",
+      "why": "That is the moment about the $x$-axis, $\\frac{1}{2}\\int x^6\\,dx$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-center-of-mass-2",
+   "unit": "physical-applications",
+   "topic": "center-of-mass",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\bar{x}$, the $x$-coordinate of the centroid. Give the exact value.",
+   "stimulus": "center-of-mass-s1",
+   "why": {
+    "correct": "The area is $\\int_0^2 x^3\\,dx = 4$. So $\\bar{x} = \\frac{32/5}{4} = \\frac{8}{5}$. That lies right of the middle, where the plate is wider."
+   },
+   "expr": {
+    "answer": "8/5",
+    "lhs": "\\bar{x} =",
+    "mistakes": [
+     {
+      "expr": "1",
+      "why": "That is the middle of the interval. The plate has more area on the right."
+     },
+     {
+      "expr": "5/8",
+      "why": "You divided the area by the moment."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-center-of-mass-3",
+   "unit": "physical-applications",
+   "topic": "center-of-mass",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\bar{y}$, the $y$-coordinate of the centroid. Give the exact value.",
+   "stimulus": "center-of-mass-s1",
+   "why": {
+    "correct": "The middle of a strip is at $\\frac{x^3}{2}$. So the moment about the $x$-axis is $\\int_0^2 \\frac{x^3}{2} \\cdot x^3\\,dx = \\frac{1}{2} \\cdot \\frac{128}{7} = \\frac{64}{7}$. Divide by 4: $\\frac{16}{7} \\approx 2.29$."
+   },
+   "expr": {
+    "answer": "16/7",
+    "lhs": "\\bar{y} =",
+    "mistakes": [
+     {
+      "expr": "32/7",
+      "why": "The balance point of a strip is at half of its height. The factor $\\frac{1}{2}$ is missing."
+     },
+     {
+      "expr": "64/7",
+      "why": "Divide the moment by the area."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-center-of-mass-4",
+   "unit": "physical-applications",
+   "topic": "center-of-mass",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The region is turned about the $y$-axis. Use the theorem of Pappus to find the volume. Give the exact value.",
+   "stimulus": "center-of-mass-s1",
+   "why": {
+    "correct": "The centroid travels $2\\pi \\cdot \\frac{8}{5}$, and the area is 4. $V = \\frac{16\\pi}{5} \\cdot 4 = \\frac{64\\pi}{5}$. Shells give the same: $2\\pi\\int_0^2 x^4\\,dx$."
+   },
+   "expr": {
+    "answer": "64pi/5",
+    "mistakes": [
+     {
+      "expr": "128pi/7",
+      "why": "That is the $x$-axis, with the distance $\\frac{16}{7}$."
+     },
+     {
+      "expr": "32pi/5",
+      "why": "The way around is $2\\pi$ times the distance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-center-of-mass-5",
+   "unit": "physical-applications",
+   "topic": "center-of-mass",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Estimate the mass of the paddle, in kilograms.",
+   "stimulus": "center-of-mass-s2",
+   "why": {
+    "correct": "$0.6(1.2 + 0.8 + 3.0) = 3.0$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.6,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          1.2,
+          0.8
+         ]
+        },
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "Each part is 0.6 m long. Multiply by 0.6."
+     },
+     {
+      "value": 1.67,
+      "why": "That is the average mass per meter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-center-of-mass-6",
+   "unit": "physical-applications",
+   "topic": "center-of-mass",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where does the paddle balance, in meters from the end of the handle?",
+   "stimulus": "center-of-mass-s2",
+   "why": {
+    "correct": "The moment is $0.6(0.3 \\cdot 1.2 + 0.9 \\cdot 0.8 + 1.5 \\cdot 3.0) = 3.348$ kg m. Divide by 3.0 kg: about 1.12 m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.6,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              0.3,
+              1.2
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              0.9,
+              0.8
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            1.5,
+            3
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 0.9,
+      "why": "That is the middle of the paddle. The blade is heavier than the handle."
+     },
+     {
+      "value": 3.348,
+      "why": "That is the moment. Divide by the mass."
+     },
+     {
+      "value": 1.86,
+      "why": "The factor 0.6 belongs to the moment and to the mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-center-of-mass-7",
+   "unit": "physical-applications",
+   "topic": "center-of-mass",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You fix a 0.5 kg weight to the end of the handle, at position 0. Where is the balance point now, in meters? Use the moment 3.348 kg m.",
+   "stimulus": "center-of-mass-s2",
+   "why": {
+    "correct": "The weight sits at 0, so it adds nothing to the moment. The mass grows to 3.5 kg: $\\frac{3.348}{3.5} \\approx 0.96$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3.348,
+      3.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1.116,
+      "why": "The mass has changed, so the quotient changes too."
+     },
+     {
+      "value": 1.1,
+      "why": "A mass at position 0 adds 0 to the moment, not 0.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-center-of-mass-8",
+   "unit": "physical-applications",
+   "topic": "center-of-mass",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is true about the part of the paddle left of its balance point, compared with the part to the right?",
+   "stimulus": "center-of-mass-s2",
+   "options": [
+    "It has less mass, but it is spread farther out",
+    "It has the same mass, since otherwise the paddle would tip over to one side",
+    "It has more mass, since it is longer",
+    "It has the same length"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Balance means: mass times distance is the same on both sides.",
+    "options": [
+     "Right: the moments about the balance point are equal, not the masses.",
+     "Equal masses balance if their distances are equal too.",
+     "The shaft is light. The heavy blade is on the right.",
+     "The balance point is at 1.12 m of 1.8 m."
+    ]
+   }
+  },
+  {
+   "id": "ccl-center-of-mass-9",
+   "unit": "physical-applications",
+   "topic": "center-of-mass",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Three boxes stand on a light plank: 20 kg at 0.5 m, 30 kg at 2 m and 10 kg at 4 m from the left end. Where is their center of mass, in meters from the left end?",
+   "why": {
+    "correct": "$\\frac{20 \\cdot 0.5 + 30 \\cdot 2 + 10 \\cdot 4}{20 + 30 + 10} = \\frac{110}{60} \\approx 1.83$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      110,
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2.167,
+      "why": "That is the plain average of the positions. Weight each position by its mass."
+     },
+     {
+      "value": 110,
+      "why": "That is the total moment. Divide by the total mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-center-of-mass-10",
+   "unit": "physical-applications",
+   "topic": "center-of-mass",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An L-shaped plate consists of a rectangle from $(0, 0)$ to $(6, 2)$ and a second one from $(0, 2)$ to $(2, 6)$ on top of it. What is the $x$-coordinate of its centroid?",
+   "why": {
+    "correct": "The rectangles have the areas 12 and 8 and their centers at $x = 3$ and $x = 1$. $\\frac{12 \\cdot 3 + 8 \\cdot 1}{20} = 2.2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          12,
+          3
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          8,
+          1
+         ]
+        }
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the plain average of 3 and 1. The larger rectangle counts more."
+     },
+     {
+      "value": 3,
+      "why": "The upper part pulls the balance point to the left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-center-of-mass-11",
+   "unit": "physical-applications",
+   "topic": "center-of-mass",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\bar{x}$ for the region between $y = \\sqrt{x}$ and $y = x^2$. Give the exact value.",
+   "why": {
+    "correct": "The area is $\\int_0^1 (\\sqrt{x} - x^2)\\,dx = \\frac{2}{3} - \\frac{1}{3} = \\frac{1}{3}$. The moment is $\\int_0^1 (x^{3/2} - x^3)\\,dx = \\frac{2}{5} - \\frac{1}{4} = \\frac{3}{20}$. So $\\bar{x} = \\frac{9}{20}$. By symmetry about $y = x$, $\\bar{y}$ is the same."
+   },
+   "expr": {
+    "answer": "9/20",
+    "lhs": "\\bar{x} =",
+    "mistakes": [
+     {
+      "expr": "3/20",
+      "why": "That is the moment. Divide by the area."
+     },
+     {
+      "expr": "1/2",
+      "why": "The region is not symmetric about the line $x = \\frac{1}{2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-center-of-mass-12",
+   "unit": "physical-applications",
+   "topic": "center-of-mass",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find $\\bar{y}$ for the region between $y = 4x - x^2$ and $y = x$. Its area is 4.5.",
+   "why": {
+    "correct": "The middle of a strip is $\\frac{1}{2}(\\text{top} + \\text{bottom})$. Times its length this is $\\frac{1}{2}(\\text{top}^2 - \\text{bottom}^2)$. $\\frac{1}{2}\\int_0^3 (15x^2 - 8x^3 + x^4)\\,dx = \\frac{1}{2}(135 - 162 + 48.6) = 10.8$. $\\frac{10.8}{4.5} = 2.4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "integral",
+       "args": [
+        "((4x-x^2)^2-x^2)/2",
+        0,
+        3
+       ]
+      },
+      4.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 4.8,
+      "why": "The factor $\\frac{1}{2}$ is missing."
+     },
+     {
+      "value": 0.9,
+      "why": "You squared the length of the strip. Take top squared minus bottom squared."
+     },
+     {
+      "value": 10.8,
+      "why": "That is the moment. Divide by the area."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-center-of-mass-13",
+   "unit": "physical-applications",
+   "topic": "center-of-mass",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A rod reaches from $x = 0$ to $x = 1$ (in meters). Its linear density is $2 + 6x$ kg/m. Where is its center of mass, in meters?",
+   "why": {
+    "correct": "Mass: $\\int_0^1 (2 + 6x)\\,dx = 5$. Moment: $\\int_0^1 (2x + 6x^2)\\,dx = 3$. So the center is at $\\frac{3}{5} = 0.6$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "integral",
+       "args": [
+        "x*(2+6x)",
+        0,
+        1
+       ]
+      },
+      {
+       "fn": "integral",
+       "args": [
+        "2+6x",
+        0,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "The rod is heavier on the right, so the center is not in the middle."
+     },
+     {
+      "value": 1.667,
+      "why": "You divided the mass by the moment."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-center-of-mass-14",
+   "unit": "physical-applications",
+   "topic": "center-of-mass",
+   "type": "expr",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A half disk with the radius $r$ makes a ball if it is turned about its straight edge. Use the theorem of Pappus to find the distance of its centroid from this edge.",
+   "why": {
+    "correct": "$V = 2\\pi\\bar{y} \\cdot A$ means $\\frac{4}{3}\\pi r^3 = 2\\pi\\bar{y} \\cdot \\frac{1}{2}\\pi r^2$. So $\\bar{y} = \\frac{4r}{3\\pi} \\approx 0.42r$."
+   },
+   "expr": {
+    "answer": "4r/(3pi)",
+    "lhs": "\\bar{y} =",
+    "vars": [
+     "r"
+    ],
+    "domain": [
+     1,
+     5
+    ],
+    "mistakes": [
+     {
+      "expr": "2r/(3pi)",
+      "why": "The area of a half disk is $\\frac{1}{2}\\pi r^2$. You used the full disk."
+     },
+     {
+      "expr": "r/2",
+      "why": "The half disk is wider near its straight edge, so the centroid lies below the middle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-center-of-mass-15",
+   "unit": "physical-applications",
+   "topic": "center-of-mass",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A ring-shaped float is made by turning a circle of radius 2 dm about an axis 5 dm from its center. What is its volume, in cubic decimeters? Give the exact value.",
+   "why": {
+    "correct": "The area is $4\\pi$, and the center travels $2\\pi \\cdot 5 = 10\\pi$. $V = 4\\pi \\cdot 10\\pi = 40\\pi^2 \\approx 395$ dm³."
+   },
+   "expr": {
+    "answer": "40pi^2",
+    "mistakes": [
+     {
+      "expr": "20pi^2",
+      "why": "The way around is $2\\pi$ times the distance."
+     },
+     {
+      "expr": "40pi",
+      "why": "Both the area and the way contain a factor $\\pi$."
+     },
+     {
+      "expr": "24pi^2",
+      "why": "You used the distance to the near edge. Take the distance to the center."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-center-of-mass-16",
+   "unit": "physical-applications",
+   "topic": "center-of-mass",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A round plate has the radius 3 and its center at the origin. A round hole of radius 1 is cut out, with its center at $(2, 0)$. What is the $x$-coordinate of the centroid of the rest?",
+   "why": {
+    "correct": "Subtract the hole: its area is $\\pi$ and its moment is $2\\pi$. The full plate has the area $9\\pi$ and the moment 0. $\\bar{x} = \\frac{0 - 2\\pi}{9\\pi - \\pi} = -\\frac{1}{4}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -2,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "The hole is on the right, so the balance point moves to the left."
+     },
+     {
+      "value": -0.2222,
+      "why": "The area of the rest is $9\\pi - \\pi = 8\\pi$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-center-of-mass-17",
+   "unit": "physical-applications",
+   "topic": "center-of-mass",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about the centroid of a flat region are true? Select all that apply.",
+   "options": [
+    "It lies inside the region",
+    "It lies on each line of symmetry",
+    "It stays the same if the plate is replaced by one of a heavier metal",
+    "A line through it cuts the region into two parts of equal area"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Think of a cardboard shape on the tip of a pencil.",
+    "options": [
+     "For a ring or a crescent it can lie in the empty part.",
+     "Right: that is the symmetry principle.",
+     "Right: the density cancels if it is the same everywhere.",
+     "The moments of the two parts are equal. The areas can differ."
+    ]
+   }
+  },
+  {
+   "id": "ccl-center-of-mass-18",
+   "unit": "physical-applications",
+   "topic": "center-of-mass",
+   "type": "specific",
+   "practice": "4",
+   "level": "recall",
+   "diff": 1,
+   "q": "Find the center of mass of a rod.",
+   "why": {
+    "correct": "The center of mass is an average position, weighted by mass."
+   },
+   "specific": {
+    "frame": "Cut the rod into short pieces. The mass of a piece is density times ___. Multiply by its ___ and add to get the moment. At last divide the moment by the ___.",
+    "slots": {
+     "a": {
+      "label": "Mass of a piece",
+      "options": [
+       "length",
+       "distance from the end"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The distance comes in the next step."
+      }
+     },
+     "b": {
+      "label": "Moment",
+      "options": [
+       "position",
+       "density"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The density is already part of the mass."
+      }
+     },
+     "c": {
+      "label": "Divide by",
+      "options": [
+       "total mass",
+       "length of the rod"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That works just for the average density."
+      }
+     }
+    },
+    "model": "Cut the rod into short pieces. The mass of a piece is density times length. Multiply by its position and add to get the moment. At last divide the moment by the total mass."
+   }
+  }
+ ]
+}
