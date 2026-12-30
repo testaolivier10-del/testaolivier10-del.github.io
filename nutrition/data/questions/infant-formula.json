@@ -1,0 +1,638 @@
+{
+ "stimuli": {
+  "infant-formula-s1": {
+   "kind": "quantitative",
+   "title": "Four bottles",
+   "text": "A day care center writes down what happened to four bottles of prepared formula. It follows CDC times: use within 2 hours of mixing, within 1 hour once the baby starts to drink, and within 24 hours if refrigerated right away.",
+   "invented": true,
+   "table": {
+    "caption": "Bottles in a day care center (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Bottle",
+     "Mixed at",
+     "What happened then"
+    ],
+    "rows": [
+     [
+      "Blue",
+      "9:00",
+      "on the counter; baby is hungry at 11:30"
+     ],
+     [
+      "Green",
+      "9:00",
+      "into the refrigerator at once; needed at 8:00 p.m. the same day"
+     ],
+     [
+      "Red",
+      "9:00",
+      "baby drinks half from 9:10; wants the rest at 10:40"
+     ],
+     [
+      "Yellow",
+      "9:00",
+      "into the refrigerator at once; needed at 11:00 the next day"
+     ]
+    ]
+   }
+  },
+  "infant-formula-s2": {
+   "kind": "quantitative",
+   "title": "What the measuring cup does",
+   "text": "A lab mixes the same powder three ways and measures what comes out. It uses more and less water than the label says.",
+   "invented": true,
+   "table": {
+    "caption": "One powder, three mixes (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Mix",
+     "Energy (kcal in 100 mL)",
+     "Sodium (mg in 100 mL)"
+    ],
+    "rows": [
+     [
+      "Water as on the label",
+      "67",
+      "18"
+     ],
+     [
+      "Too much water",
+      "50",
+      "13"
+     ],
+     [
+      "Too little water",
+      "90",
+      "24"
+     ]
+    ]
+   }
+  },
+  "infant-formula-s3": {
+   "kind": "quantitative",
+   "title": "Which kind for whom?",
+   "text": "Three invented babies need formula. A pediatrician looks at each case.",
+   "invented": true,
+   "table": {
+    "caption": "Three babies at a clinic (invented data for practice)",
+    "cols": [
+     "Baby",
+     "What is known"
+    ],
+    "rows": [
+     [
+      "Ravi, 3 months",
+      "healthy, no allergy in the family"
+     ],
+     [
+      "Suki, 2 months",
+      "blood in the stool; tests point to milk protein allergy"
+     ],
+     [
+      "Theo, 1 week",
+      "classic galactosemia found in newborn screening"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-infant-formula-1",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-formula",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which bottle may be given at the time when it is needed?",
+   "stimulus": "infant-formula-s1",
+   "options": [
+    "Blue",
+    "Green",
+    "Red",
+    "Yellow"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When the time is over, the bottle is poured out, even if it looks and smells fine.",
+    "options": [
+     "It stood for two and a half hours.",
+     "Right: it has been cold for 11 hours, less than 24.",
+     "An hour and a half has passed since the first sip.",
+     "It has been cold for 26 hours."
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-formula-2",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-formula",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many hours are left for the green bottle in the refrigerator when it is needed at 8:00 p.m.?",
+   "stimulus": "infant-formula-s1",
+   "why": {
+    "correct": "From 9:00 a.m. to 8:00 p.m. it is 11 hours. $24 - 11 = 13$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      24,
+      11
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "That is the time that has passed. Take it away from 24."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-formula-3",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-formula",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the limit for the red bottle shorter than for the blue one?",
+   "stimulus": "infant-formula-s1",
+   "options": [
+    "Formula loses its vitamins at the first sip",
+    "The bottle is half empty, so it cools down",
+    "Germs from the mouth of the baby have entered the milk",
+    "Air in the half-empty bottle turns the lactose into acid"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For the same reason a leftover does not go into the refrigerator for later.",
+    "options": [
+     "They do not vanish within an hour.",
+     "Warmth is the concern, not cold.",
+     "Right: sucking pushes saliva back into the bottle.",
+     "Air alone does not do that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-formula-4",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-formula",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A baby drinks 700 mL a day. How much less energy does the baby get from the mix with too much water than from the right mix?",
+   "stimulus": "infant-formula-s2",
+   "why": {
+    "correct": "$700$ mL are 7 portions of 100 mL. $7 \\times (67 - 50) = 119$ kcal less a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      7,
+      {
+       "fn": "sub",
+       "args": [
+        67,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        67,
+        50
+       ]
+      },
+      "why": "That is the gap in 100 mL. The baby drinks 700 mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-formula-5",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-formula",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A family adds more water to make the can last until payday. What can happen beyond slow growth?",
+   "stimulus": "infant-formula-s2",
+   "options": [
+    "Blood sodium falls, and the baby can have a seizure",
+    "The kidneys are overloaded with minerals",
+    "The baby gets constipated from too much protein",
+    "Nothing else, since the baby just drinks a bit more of the thin milk"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A health department, WIC or a pediatrician can help a family that runs short. Asking early is safer than stretching.",
+    "options": [
+     "Right: the baby gets much water and little salt, and young kidneys clear water slowly.",
+     "That is the danger of too little water.",
+     "The baby gets less protein.",
+     "A stomach this small cannot make up for it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-formula-6",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-formula",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the mix with too little water harmful?",
+   "stimulus": "infant-formula-s2",
+   "options": [
+    "It has too few minerals",
+    "It makes the baby grow taller than its genes allow",
+    "The powder stays dry and is not absorbed",
+    "It strains the kidneys and can dry out the baby"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "CDC names both mistakes on its page: too much water and too little.",
+    "options": [
+     "It has a third more in each cup.",
+     "Food cannot do that.",
+     "It dissolves. The problem is what is in the solution.",
+     "Right: extra minerals and urea take water along when they leave."
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-formula-7",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-formula",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does CDC say about the order of mixing powder?",
+   "stimulus": "infant-formula-s2",
+   "options": [
+    "Powder first, then water up to the line",
+    "Water first, then the powder",
+    "Half the water, powder, then milk",
+    "The order depends on the age of the baby"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Always follow the container: scoops differ between brands.",
+    "options": [
+     "Then the powder takes up room, and there is too little water.",
+     "Right: so the amount of water is the one on the label.",
+     "Milk has no place in it.",
+     "The label gives one way."
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-formula-8",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-formula",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which formula fits Suki best?",
+   "stimulus": "infant-formula-s3",
+   "options": [
+    "Standard formula from cow's milk",
+    "Lactose-free formula from cow's milk",
+    "Extensively hydrolyzed formula",
+    "Goat milk from a farm"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If even this does not help, there are formulas built from single amino acids.",
+    "options": [
+     "Its whole milk proteins are the cause.",
+     "It still has milk protein. Lactose is not her trouble.",
+     "Right: the pieces of protein are too short for the immune system to react in most babies.",
+     "Its proteins are much like those of a cow, and it lacks folate."
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-formula-9",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-formula",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Theo must avoid galactose. Why does soy-based formula work for him?",
+   "stimulus": "infant-formula-s3",
+   "options": [
+    "It has no lactose, the sugar that brings galactose",
+    "It has galactose in a form that he can use",
+    "Its protein repairs his enzyme",
+    "It is sterile, while milk is not"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Human milk has lactose too, so for him it is no option. This is one of the few clear reasons for soy.",
+    "options": [
+     "Right: its carbohydrate comes from corn syrup or other sources.",
+     "He has to avoid it in any form.",
+     "No food can repair the gene.",
+     "Powder from soy is not sterile either."
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-formula-10",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-formula",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An ad tells the parents of Ravi that a brand with added DHA \"builds a smarter baby\". What does the FDA say?",
+   "stimulus": "infant-formula-s3",
+   "options": [
+    "It is right, and DHA is forbidden in other brands",
+    "It is dangerous, and DHA has been banned",
+    "DHA has the highest minimum on the list of 29 nutrients",
+    "Evidence for a benefit is mixed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Standard formulas sold in the US all have to meet the same rules, so a high price is no sign of better nutrition.",
+    "options": [
+     "Most brands have it.",
+     "It is allowed.",
+     "It is not on that list.",
+     "Right: and long-term data are missing (FDA page of May 2023)."
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-formula-11",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-formula",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "For how many nutrients does the FDA set a minimum in infant formula?",
+   "options": [
+    "3",
+    "9",
+    "29",
+    "120"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "No other food in the US has such a list. For the first months a baby eats nothing else.",
+    "options": [
+     "The three macronutrients alone would not keep a baby healthy.",
+     "That is the number with a maximum as well.",
+     "Right: for 9 of them there is a maximum too.",
+     "The list is shorter."
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-formula-12",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-formula",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the CDC advice for babies who need extra care.",
+   "why": {
+    "correct": "The hot water is for the powder. The baby gets the milk at body temperature, tested on the wrist."
+   },
+   "specific": {
+    "frame": "Extra care is meant for babies under ___ months, babies born before 37 weeks and babies with a weak immune system. The safest choice for them is ___ formula. If powder is used, it is mixed with ___ water and then cooled.",
+    "slots": {
+     "a": {
+      "label": "Age",
+      "options": [
+       "2",
+       "12",
+       "24"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "At a year most babies drink milk from a cup.",
+       "2": "The highest risk is in the first weeks of life."
+      }
+     },
+     "b": {
+      "label": "Kind",
+      "options": [
+       "ready-to-feed",
+       "homemade",
+       "imported powder from an unknown seller"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The FDA advises against it for any baby.",
+       "2": "It may not meet US rules."
+      }
+     },
+     "c": {
+      "label": "Water",
+      "options": [
+       "very hot",
+       "ice cold",
+       "lukewarm"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cold does not kill the bacteria in the powder.",
+       "2": "That is a temperature at which bacteria grow well."
+      }
+     }
+    },
+    "model": "Under 2 months, ready-to-feed if possible, or very hot water (about 158 °F, 70 °C) that is cooled before feeding."
+   }
+  },
+  {
+   "id": "ntr-infant-formula-13",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-formula",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented formula has 100 kcal in 150 mL. A baby drinks 720 mL a day. How much energy is that? Write the calculation.",
+   "why": {
+    "correct": "$\\frac{720}{150} \\times 100 = 480$ kcal."
+   },
+   "setup": {
+    "answer": "720 / 150 * 100",
+    "mistakes": [
+     {
+      "expr": "150 / 720 * 100",
+      "why": "You turned the fraction around. The baby drinks almost five times 150 mL."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         720,
+         150
+        ]
+       },
+       100
+      ]
+     },
+     "prob": false,
+     "unit": "kcal",
+     "askUnit": false,
+     "tol": 2
+    }
+   }
+  },
+  {
+   "id": "ntr-infant-formula-14",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-formula",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which reasons does the FDA give against homemade formula? Select all that apply.",
+   "options": [
+    "Homemade formula has been tested and found to be too sweet",
+    "It may lack nutrients that a baby needs",
+    "It may be contaminated",
+    "It is against the law to cook for a baby"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "A family without formula should call the pediatrician, WIC or a food bank, and not a recipe site.",
+    "options": [
+     "It has not been evaluated at all.",
+     "Right: babies were hospitalized with very low blood calcium.",
+     "Right: a kitchen is not a plant with tests for germs.",
+     "Cooking for older babies is fine. This is about formula."
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-formula-15",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-formula",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A parent says: \"The powder is sealed in a clean factory, so it is sterile.\" What is right about formula?",
+   "options": [
+    "Powder is sterile until the can is a month old",
+    "Liquid ready-to-feed formula is sterile, powder is not",
+    "Both are sterile, and germs come from the bottle",
+    "Neither is safe for a healthy baby"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Bacteria such as Cronobacter survive in dry powder and wake up in warm milk.",
+    "options": [
+     "It is not sterile when it is new.",
+     "Right: the liquid is heated in its closed container.",
+     "Germs can come from the bottle too, but powder can bring its own.",
+     "Prepared as the label says, both are."
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-formula-16",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-formula",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A power cut at noon stops the refrigerator of a family with a baby of four weeks. They have powder, tap water that is safe, and three closed bottles of ready-to-feed liquid. What fits best?",
+   "options": [
+    "Feed the ready-to-feed bottles one by one, each opened when needed",
+    "Mix powder for the whole day now, to be prepared",
+    "Mix one large jug and leave it in the shade",
+    "Give cow's milk until the power is back"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Liquid in closed containers is the standard choice in emergencies for this reason.",
+    "options": [
+     "Right: closed they need no cooling, and they are sterile.",
+     "Without cooling it has to be used within 2 hours.",
+     "Shade is far too warm for this.",
+     "It is unsafe before 12 months."
+    ]
+   }
+  },
+  {
+   "id": "ntr-infant-formula-17",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "infant-formula",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented formula has 1.2 mg of iron in 100 mL. A baby of four months drinks 800 mL a day. How many mg of iron is that?",
+   "why": {
+    "correct": "$8 \\times 1.2 = 9.6$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8,
+      1.2
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        80,
+        1.2
+       ]
+      },
+      "why": "800 mL are 8 portions of 100 mL, not 80."
+     }
+    ]
+   }
+  }
+ ]
+}
