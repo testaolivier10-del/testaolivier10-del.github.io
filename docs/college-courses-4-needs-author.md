@@ -30,7 +30,7 @@ Doubts for a person, one line each.
 - Sociology chapter 9: "most couples in India marry within their caste" and the fall and rise of child poverty by the SPM in 2021 and 2022 were written from general knowledge. The other facts to redo are in `college-courses-4-reviews/sociology-social-class-self.md`.
 - Sociology 9.5 and 9.8: the culture of poverty and false consciousness are told with their critics. Please read the wording once.
 - Developmental Psychology 9.4 (maltreatment, reporting) and 10.6 (autism): a clinician should read both once. 10.6 says that the CDC changed its page on vaccines and autism in November 2025 and that pediatricians disagree: check on the day of launch.
-- Developmental Psychology 9 and 10: main statistics were read in their sources; the remaining facts to check are listed in the two self reports (growth values for boys and the autism counts of 2000 to 2020 first).
+- Developmental Psychology 9.1: compare the middle heights and weights of boys once with the CDC files `statage` and `wtage`; our tools could not read them. 10.6: check the line "No medicine changes the core of autism" before launch. The other facts still from memory are listed in the two accuracy reports of chapters 9 and 10.
 - Developmental Psychology 11.3: gender identity is told in three neutral sentences, without medical questions. Please read the wording once.
 - Developmental Psychology 12.4: one paragraph on average test score differences between ethnic groups in the US and why heritability does not explain them. Please read the wording once.
 - Developmental Psychology 12.7: ADHD, dyslexia and US school law (IDEA, Section 504) are simplified in our own words. A clinician or school psychologist should read them once.
