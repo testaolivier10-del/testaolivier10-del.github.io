@@ -69,6 +69,10 @@
      {
       "expr": "40+h/20",
       "why": "The height enters as a square: $u = \\frac{h^2}{400}$."
+     },
+     {
+      "expr": "40*sqrt(1+h^2/400)",
+      "why": "That is the function itself. Write the polynomial that stands in for it, with the powers the question asks for."
      }
     ]
    }
@@ -294,25 +298,33 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Write the Maclaurin polynomial of degree 3.",
+   "q": "Use the binomial series to write the Maclaurin polynomial of degree 3 for $\\sqrt{1 + 2x}$.",
    "stimulus": "binomial-series-s3",
    "why": {
-    "correct": "Coefficients: $\\frac{1}{2}$, then $\\frac{1}{2} \\cdot \\left(-\\frac{1}{2}\\right) \\cdot \\frac{1}{2} = -\\frac{1}{8}$, then $-\\frac{1}{8} \\cdot \\left(-\\frac{3}{2}\\right) \\cdot \\frac{1}{3} = \\frac{1}{16}$."
+    "correct": "Put $u = 2x$ into $1 + \\frac{u}{2} - \\frac{u^2}{8} + \\frac{u^3}{16}$: $1 + x - \\frac{4x^2}{8} + \\frac{8x^3}{16}$."
    },
    "expr": {
-    "answer": "1+x/2-x^2/8+x^3/16",
+    "answer": "1+x-x^2/2+x^3/2",
     "domain": [
-     -0.9,
-     1
+     -0.45,
+     0.5
     ],
     "mistakes": [
      {
-      "expr": "1+x/2-x^2/4+x^3/8",
-      "why": "The factorials are missing below."
+      "expr": "1+x-x^2/4+x^3/8",
+      "why": "The 2 gets the exponent, too: $u^2 = 4x^2$ and $u^3 = 8x^3$."
      },
      {
-      "expr": "1+x/2-x^2/8-x^3/16",
+      "expr": "1+x/2-x^2/8+x^3/16",
+      "why": "That is $\\sqrt{1 + x}$. Put $2x$ in place of $x$."
+     },
+     {
+      "expr": "1+x-x^2/2-x^3/2",
       "why": "The third coefficient has two negative factors on top, so it is positive."
+     },
+     {
+      "expr": "sqrt(1+2x)",
+      "why": "That is the function itself. Write the polynomial that stands in for it, with the powers the question asks for."
      }
     ]
    }
@@ -465,24 +477,32 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Find the first three terms that are not 0 of the Maclaurin series of $\\frac{1}{\\sqrt{1 - x^2}}$.",
+   "q": "Find the first three terms that are not 0 of the Maclaurin series of $\\frac{1}{\\sqrt[3]{1 - x^2}}$.",
    "why": {
-    "correct": "$k = -\\frac{1}{2}$ and $u = -x^2$: $1 - \\frac{u}{2} + \\frac{3u^2}{8} = 1 + \\frac{x^2}{2} + \\frac{3x^4}{8}$."
+    "correct": "$k = -\\frac{1}{3}$ and $u = -x^2$. The coefficients are $-\\frac{1}{3}$ and $\\frac{1}{2} \\cdot \\left(-\\frac{1}{3}\\right) \\cdot \\left(-\\frac{4}{3}\\right) = \\frac{2}{9}$. So $1 - \\frac{u}{3} + \\frac{2u^2}{9} = 1 + \\frac{x^2}{3} + \\frac{2x^4}{9}$."
    },
    "expr": {
-    "answer": "1+x^2/2+3x^4/8",
+    "answer": "1+x^2/3+2x^4/9",
     "domain": [
      -0.7,
      0.7
     ],
     "mistakes": [
      {
-      "expr": "1-x^2/2+3x^4/8",
-      "why": "Two minus signs: $-\\frac{1}{2} \\cdot (-x^2)$ is positive."
+      "expr": "1-x^2/3+2x^4/9",
+      "why": "Two minus signs: $-\\frac{1}{3} \\cdot (-x^2)$ is positive."
      },
      {
-      "expr": "1-x^2/2-x^4/8",
-      "why": "That is $\\sqrt{1 - x^2}$, with $k = \\frac{1}{2}$."
+      "expr": "1-x^2/3-x^4/9",
+      "why": "That is $\\sqrt[3]{1 - x^2}$, with $k = \\frac{1}{3}$."
+     },
+     {
+      "expr": "1+x^2/3+4x^4/9",
+      "why": "Divide by $2!$ in the third term."
+     },
+     {
+      "expr": "1/cbrt(1-x^2)",
+      "why": "That is the function itself. Write the polynomial that stands in for it, with the powers the question asks for."
      }
     ]
    }
@@ -573,6 +593,10 @@
      {
       "expr": "1-3x+12x^2-60x^3",
       "why": "The factorials $2!$ and $3!$ have to be divided out."
+     },
+     {
+      "expr": "1/(1+x)^3",
+      "why": "That is the function itself. Write the polynomial that stands in for it, with the powers the question asks for."
      }
     ]
    }
@@ -637,7 +661,7 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "For which function is the binomial series infinite, with radius 1? Select all that apply.",
+   "q": "For which functions is the binomial series infinite, with radius 1? Select all that apply.",
    "options": [
     "$(1 + x)^6$",
     "$(1 + x)^{-1}$",

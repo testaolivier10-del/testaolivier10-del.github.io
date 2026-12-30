@@ -21,6 +21,7 @@
 
 <p>There is a quick way to walk from one coefficient to the next. Each new one is the old one times $\frac{k - n}{n + 1}$. For the square root, start with 1. Multiply by $\frac{1/2}{1}$, then by $\frac{-1/2}{2}$, then by $\frac{-3/2}{3}$, then by $\frac{-5/2}{4}$. You get $\frac{1}{2}$, $-\frac{1}{8}$, $\frac{1}{16}$, $-\frac{5}{128}$. So you never have to write out a long product, and the signs take care of themselves.</p>
 <p>Note also what you know already. For $k = -1$ the series is $1 - x + x^2 - x^3 + \dots$, the geometric series with the ratio $-x$. The binomial series contains it as a special case.</p>
+<p>How far off is a partial sum? For the square root and $0 \lt x \lt 1$ the signs alternate from the second term on, and the sizes fall. So the first missing term bounds the error. For $\sqrt{1.2}$ that term is $\frac{5}{128} \cdot 0.2^4 \approx 0.00006$. And how fast do the terms shrink? For small $x$, each one is at most about $x$ times the one before. At $x = 0.2$ a few are plenty, but at $x = 0.9$ you would wait a long time. So make $x$ small before you start.</p>
 
 <h2>When the bracket does not start with 1</h2>
 <div class="worked">
@@ -30,11 +31,12 @@
 <p><b>3. Put in $u = -\frac{x}{4}$:</b> $\frac{1}{2}\left(1 + \frac{x}{8} + \frac{3x^2}{128} + \dots\right) = \frac{1}{2} + \frac{x}{16} + \frac{3x^2}{256} + \dots$</p>
 <p><b>4. Radius:</b> $\left|\frac{x}{4}\right| \lt 1$, so $R = 4$.</p>
 </div>
+<p>The same step helps with plain numbers. $\sqrt{10}$ does not fit the series with $x = 9$. But $10 = 9 \cdot \left(1 + \frac{1}{9}\right)$, so $\sqrt{10} = 3\sqrt{1 + \frac{1}{9}}$, and three terms give $3 + \frac{1}{6} - \frac{1}{216} \approx 3.1620$. The true value is about 3.1623. Look for the nearest number whose root you know, and take it out.</p>
 
 <h2>Small corrections</h2>
 <p>The first two terms, $(1 + u)^k \approx 1 + ku$, are the linear approximation from Chapter 7. The next term tells you how good it is, and in which direction it is wrong.</p>
-<figure id="fig-rope" data-fig="binomial-series-rope"><figcaption>The rope is longer than 40 m by about h²/20. A tiny bit of slack allows a surprising height.</figcaption></figure>
-<p>Pull the rope up by $h = 3$ m. The estimate for its length is $40 + \frac{9}{20} = 40.45$ m. The exact value is $2\sqrt{409} \approx 40.4475$ m. Engineers use such formulas all the time, because a square is easier to handle than a root.</p>
+<figure id="fig-rope" data-fig="binomial-series-rope"><figcaption>Each half of the rope is the long side of a right triangle. A tiny bit of slack allows a surprising height.</figcaption></figure>
+<p>Here is a case of the same kind. A ramp covers 8 m on the ground and rises by $h$ meters. Its length is $\sqrt{64 + h^2} = 8\left(1 + \frac{h^2}{64}\right)^{1/2} \approx 8 + \frac{h^2}{16}$. For $h = 1$ this gives 8.0625 m. The exact value is $\sqrt{65} \approx 8.06226$ m, so the estimate is off by a quarter of a millimeter. Engineers use such formulas all the time, because a square is easier to handle than a root.</p>
 
 <h2>A bonus: the arcsine</h2>
 <p>The derivative of $\arcsin x$ is $(1 - x^2)^{-1/2}$. The binomial series with $u = -x^2$ gives $1 + \frac{x^2}{2} + \frac{3x^4}{8} + \dots$ Integrate term by term, with $\arcsin 0 = 0$:</p>
