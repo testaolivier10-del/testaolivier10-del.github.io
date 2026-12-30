@@ -1,0 +1,597 @@
+{
+ "stimuli": {
+  "judgment-heuristics-s1": {
+   "kind": "quantitative",
+   "title": "The quiet one",
+   "text": "At a festival there are 940 cooks and 60 magicians. Each has filled in a short description of themselves. One card, drawn at random, reads: \"I practice alone for hours, I like secrets, and I own a black cape.\" Suppose that this description fits 50% of the magicians and 10% of the cooks.",
+   "invented": true,
+   "table": {
+    "caption": "Who is at the festival? (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Description fits"
+    ],
+    "rows": [
+     [
+      "Cooks",
+      "940",
+      "10%"
+     ],
+     [
+      "Magicians",
+      "60",
+      "50%"
+     ]
+    ]
+   }
+  },
+  "judgment-heuristics-s2": {
+   "kind": "quantitative",
+   "title": "Same clinic, other words",
+   "text": "A clinic offers 300 volunteers a choice in a made-up case. Half read that a treatment \"helps 80 of 100 patients\". The other half read that it \"fails in 20 of 100 patients\".",
+   "invented": true,
+   "table": {
+    "caption": "Choices after each wording (invented data for practice)",
+    "cols": [
+     "Wording",
+     "Volunteers",
+     "Would choose the treatment"
+    ],
+    "rows": [
+     [
+      "\"Helps 80 of 100\"",
+      "150",
+      "111"
+     ],
+     [
+      "\"Fails in 20 of 100\"",
+      "150",
+      "75"
+     ]
+    ]
+   }
+  },
+  "judgment-heuristics-s3": {
+   "kind": "text",
+   "title": "Four bad evenings",
+   "text": "",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Lea</b> has paid \\$90 for a pottery course. She hates it. \"I have to go to the last six evenings, or the money is wasted.\"</p><p><b>Omar</b> has tossed a coin five times and got heads each time. \"Now tails is due.\"</p><p><b>Priya</b> saw a film about a shark attack last night. She now thinks that shark attacks are among the main dangers of a holiday, and drives to the lake at high speed instead.</p><p><b>Jon</b> wants to sell his old bicycle. A friend jokes, \"Ask for \\$5,000!\" Jon laughs, thinks it over and asks for \\$700. Other bikes like it sell for \\$300.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-judgment-heuristics-1",
+   "unit": "thinking-language",
+   "topic": "judgment-heuristics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the availability heuristic use to judge how common something is?",
+   "options": [
+    "How the question is worded",
+    "How well the case matches a typical example of the group",
+    "How easily examples come to mind",
+    "How much has already been paid"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ease is a clue to frequency, but news and fear affect it as well.",
+    "options": [
+     "That is a framing effect.",
+     "That is the representativeness heuristic.",
+     "Right: vivid, recent and often repeated events come easily, so they seem common.",
+     "That matters in the sunk cost fallacy."
+    ]
+   }
+  },
+  {
+   "id": "ips-judgment-heuristics-2",
+   "unit": "thinking-language",
+   "topic": "judgment-heuristics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many cooks does the description fit?",
+   "stimulus": "judgment-heuristics-s1",
+   "why": {
+    "correct": "$940 \\times 0.10 = 94$ cooks. For magicians it is $60 \\times 0.50 = 30$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      940,
+      "1/10"
+     ]
+    },
+    "prob": false,
+    "unit": "cooks",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        60,
+        "1/2"
+       ]
+      },
+      "why": "That is the number of magicians."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-judgment-heuristics-3",
+   "unit": "thinking-language",
+   "topic": "judgment-heuristics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Of all people whom the description fits, what percent are magicians?",
+   "stimulus": "judgment-heuristics-s1",
+   "why": {
+    "correct": "It fits $30 + 94 = 124$ people, and 30 of them are magicians: $30/124 = 0.24$, about 24%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      30,
+      {
+       "fn": "add",
+       "args": [
+        30,
+        94
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the share of magicians whom it fits. The question starts from the people whom it fits."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        30,
+        94
+       ]
+      },
+      "why": "Divide by everyone whom it fits, magicians included: 124."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-judgment-heuristics-4",
+   "unit": "thinking-language",
+   "topic": "judgment-heuristics",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Most visitors say, \"That has to be a magician.\" Which mistake is this?",
+   "stimulus": "judgment-heuristics-s1",
+   "options": [
+    "They judge by the first number they heard",
+    "They judge by the match and ignore the base rate",
+    "They think that chance corrects itself after a long run of cooks",
+    "They go on because they have already paid for the ticket"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the representativeness heuristic at work.",
+    "options": [
+     "No starting number pulls their estimate.",
+     "Right: the card looks like a magician, but cooks are far more common, so a cook is more likely.",
+     "No run of results is mentioned.",
+     "Money spent plays no part in this judgment."
+    ]
+   }
+  },
+  {
+   "id": "ips-judgment-heuristics-5",
+   "unit": "thinking-language",
+   "topic": "judgment-heuristics",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At which festival would \"magician\" be the better guess for the same card?",
+   "stimulus": "judgment-heuristics-s1",
+   "options": [
+    "One with 940 cooks and 30 magicians, where the magicians are rarer",
+    "One with 500 cooks and 500 magicians",
+    "One with 1,880 cooks and 120 magicians",
+    "One where the cards are printed in larger letters"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The description is the same. The base rate decides.",
+    "options": [
+     "Rarer magicians make \"magician\" an even worse guess.",
+     "Right: it would fit 50 cooks and 250 magicians.",
+     "Both numbers have doubled, so the share stays at 24%.",
+     "Print size changes neither the match nor the base rate."
+    ]
+   }
+  },
+  {
+   "id": "ips-judgment-heuristics-6",
+   "unit": "thinking-language",
+   "topic": "judgment-heuristics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points do the two groups differ?",
+   "stimulus": "judgment-heuristics-s2",
+   "why": {
+    "correct": "\"Helps\": $111/150 = 74\\%$. \"Fails\": $75/150 = 50\\%$. The gap is 24 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        111,
+        150
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        75,
+        150
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 36,
+      "why": "That is the difference in people. Turn both counts into percents."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-judgment-heuristics-7",
+   "unit": "thinking-language",
+   "topic": "judgment-heuristics",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What did the two groups know about the treatment?",
+   "stimulus": "judgment-heuristics-s2",
+   "options": [
+    "The second group knew more, because failures are more important than successes",
+    "The same facts",
+    "The first group knew that the treatment was better",
+    "Neither group had any numbers"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When facts are equal and choices differ, look at the wording. This is a framing effect.",
+    "options": [
+     "Each text gives the full result. One can be worked out from the other.",
+     "Right: 80 helped and 20 not helped are two sides of one result. Just the words differ.",
+     "80 of 100 is the success rate in both texts.",
+     "Both texts contain a number."
+    ]
+   }
+  },
+  {
+   "id": "ips-judgment-heuristics-8",
+   "unit": "thinking-language",
+   "topic": "judgment-heuristics",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The clinic wants patients to judge fairly. What should it do?",
+   "stimulus": "judgment-heuristics-s2",
+   "options": [
+    "Give both numbers together",
+    "Use the wording that more people agree to",
+    "Leave the numbers out and say \"usually helps\"",
+    "Give the failures in the smallest print"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You can do the same for yourself: turn each offer around and read it the other way.",
+    "options": [
+     "Right: \"80 helped, 20 not helped\" shows the whole picture and favors neither side.",
+     "That steers people. It does not inform them.",
+     "Vague words are read differently by different people.",
+     "Hiding a fact is worse than framing it."
+    ]
+   }
+  },
+  {
+   "id": "ips-judgment-heuristics-9",
+   "unit": "thinking-language",
+   "topic": "judgment-heuristics",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which error does Lea make?",
+   "stimulus": "judgment-heuristics-s3",
+   "options": [
+    "The gambler's fallacy",
+    "A framing effect",
+    "The conjunction fallacy",
+    "The sunk cost fallacy"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask: \"If the course were free from now on, would I go?\"",
+    "options": [
+     "No chance events are involved.",
+     "Nobody has described the same facts in two ways.",
+     "She does not compare the chance of one thing with that of two together.",
+     "Right: the \\$90 is gone whether she goes or not. What counts is what the next six evenings are worth to her."
+    ]
+   }
+  },
+  {
+   "id": "ips-judgment-heuristics-10",
+   "unit": "thinking-language",
+   "topic": "judgment-heuristics",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chance that Omar's next toss is tails, if the coin is fair?",
+   "stimulus": "judgment-heuristics-s3",
+   "options": [
+    "More than one half, to make up for the heads",
+    "Almost certain, since six heads in a row are so rare",
+    "Less than one half, since the coin is on a run of heads",
+    "One half, as before"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Long runs even out over many tosses because they are diluted, not because they are repaired.",
+    "options": [
+     "This is the gambler's fallacy.",
+     "Six heads in a row are rare, but five have already happened. One toss is left.",
+     "A fair coin has no runs that carry on by themselves.",
+     "Right: the coin has no memory. The five heads do not change the next toss."
+    ]
+   }
+  },
+  {
+   "id": "ips-judgment-heuristics-11",
+   "unit": "thinking-language",
+   "topic": "judgment-heuristics",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which two errors do Priya and Jon show, in that order?",
+   "stimulus": "judgment-heuristics-s3",
+   "options": [
+    "Representativeness and sunk cost",
+    "Loss aversion and the gambler's fallacy, because both of them are afraid of a bad result",
+    "Availability and anchoring",
+    "Anchoring and availability"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Driving fast to the lake is the larger danger, but it makes no film.",
+    "options": [
+     "Priya does not match a case to a type, and Jon does not mention money he has spent.",
+     "Neither compares a gain with a loss, and neither expects chance to correct itself.",
+     "Right: a vivid film makes attacks come to mind easily, and a silly number pulls the price up.",
+     "These are the right errors in the wrong order."
+    ]
+   }
+  },
+  {
+   "id": "ips-judgment-heuristics-12",
+   "unit": "thinking-language",
+   "topic": "judgment-heuristics",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which is more likely about a stranger, Dee, who is described as sporty and outgoing?",
+   "options": [
+    "Dee works in a bank, surfs and teaches yoga",
+    "Dee works in a bank",
+    "Dee works in a bank and surfs",
+    "Dee works in a bank and has a surfing sister"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A detailed story sounds more convincing and is less likely. This is the conjunction fallacy.",
+    "options": [
+     "Each added detail makes the group smaller.",
+     "Right: everyone who works in a bank and surfs also works in a bank. The larger group is more likely.",
+     "This is a part of the group of all who work in a bank, so it cannot be more likely.",
+     "This too adds a condition."
+    ]
+   }
+  },
+  {
+   "id": "ips-judgment-heuristics-13",
+   "unit": "thinking-language",
+   "topic": "judgment-heuristics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"People are hopelessly irrational. Studies of heuristics prove it.\" Which reply is best supported?",
+   "options": [
+    "It is false, since people hardly make errors",
+    "The studies are worthless because they use students",
+    "Researchers pick cases where shortcuts fail; often they work",
+    "It is true, and people should use an algorithm for each decision"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Gerd Gigerenzer and others have shown that simple rules can do as well as complicated ones when information is scarce.",
+    "options": [
+     "They do, in regular and predictable ways.",
+     "Many findings, such as framing and anchoring, have been repeated with many kinds of people.",
+     "Right: to find out how a shortcut works, researchers look for the places where it breaks.",
+     "There is no time for that. You would still be choosing breakfast."
+    ]
+   }
+  },
+  {
+   "id": "ips-judgment-heuristics-14",
+   "unit": "thinking-language",
+   "topic": "judgment-heuristics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Visitors draw a ball from a box, read the number on it, and then guess how many bridges a city has. Those who drew 15 guess 40 on average, and those who drew 85 guess 90. Why is the draw important for the conclusion?",
+   "options": [
+    "It makes the number meaningless, so it should not affect the guess",
+    "It makes sure that visitors know the city well",
+    "It gives the visitors useful information about the city and its bridges",
+    "It makes the two groups guess the same number"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The draw also works as random assignment: it decides who gets which anchor.",
+    "options": [
+     "Right: nobody can think that a ball drawn by chance is a hint about bridges. The pull is anchoring.",
+     "What they know does not depend on the draw. Chance spreads it over both groups.",
+     "A ball tells nothing about bridges.",
+     "The guesses differ by 50."
+    ]
+   }
+  },
+  {
+   "id": "ips-judgment-heuristics-15",
+   "unit": "thinking-language",
+   "topic": "judgment-heuristics",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A choir has paid \\$800 for a hall, not refundable. Then a better hall is offered free. Moving costs \\$150. The better hall is worth \\$400 more to the choir. What should count in the decision?",
+   "options": [
+    "Just the \\$800, since it is the largest sum",
+    "The \\$800 and the \\$150, which make \\$950 of costs against a gain of \\$400",
+    "The number of rehearsals already held in the first hall",
+    "Just the \\$150 and the \\$400"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare what is still open: the costs and benefits that lie ahead.",
+    "options": [
+     "Its size does not matter, because no choice brings it back.",
+     "The \\$800 is a sunk cost. It is the same whether the choir moves or stays.",
+     "These are in the past as well.",
+     "Right: moving costs 150 and brings 400, so it pays. The \\$800 is gone in either case."
+    ]
+   }
+  },
+  {
+   "id": "ips-judgment-heuristics-16",
+   "unit": "thinking-language",
+   "topic": "judgment-heuristics",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are examples of loss aversion? Select all that apply.",
+   "options": [
+    "Thinking that a plane crash is likely after watching the news",
+    "Buying the first jacket that is good enough",
+    "Believing that a run of losses means that a win is near",
+    "Refusing a coin toss that wins \\$110 or loses \\$100"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "In many studies, a loss feels roughly twice as large as an equal gain. How strong the effect is depends on the amount and the situation.",
+    "options": [
+     "That is availability.",
+     "That is satisficing: stopping at a good enough choice.",
+     "That is the gambler's fallacy.",
+     "Right: the possible loss weighs more, although the bet is good on average."
+    ]
+   }
+  },
+  {
+   "id": "ips-judgment-heuristics-17",
+   "unit": "thinking-language",
+   "topic": "judgment-heuristics",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the description.",
+   "why": {
+    "correct": "Three shortcuts in ten minutes, and the result may still be a good phone."
+   },
+   "specific": {
+    "frame": "Nia needs a phone by tonight. She takes the third one she sees, because it does what she needs. This is ___. The first phone in the window cost \\$1,400, which makes \\$600 look cheap: that is ___. She remembers a friend's phone that caught fire and avoids the brand: that is the ___ heuristic.",
+    "slots": {
+     "a": {
+      "label": "Kind of choice",
+      "options": [
+       "satisficing",
+       "loss aversion"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She does not weigh a loss against a gain."
+      }
+     },
+     "b": {
+      "label": "Effect of \\$1,400",
+      "options": [
+       "anchoring",
+       "the sunk cost fallacy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She has not paid the \\$1,400."
+      }
+     },
+     "c": {
+      "label": "Name",
+      "options": [
+       "availability",
+       "representativeness"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She does not match the phone to a typical case. One vivid story comes to mind."
+      }
+     }
+    },
+    "model": "She takes a good enough choice, compares prices with an anchor, and judges risk by an example that comes to mind."
+   }
+  }
+ ]
+}
