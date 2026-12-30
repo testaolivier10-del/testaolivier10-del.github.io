@@ -1,0 +1,667 @@
+{
+ "stimuli": {
+  "fluid-balance-s1": {
+   "kind": "quantitative",
+   "title": "Water in, water out",
+   "text": "A nurse in a research ward in Lund writes down all the water that an invented adult takes in and loses on one quiet day.",
+   "invented": true,
+   "table": {
+    "caption": "One day of water in a research ward (invented data for practice)",
+    "cols": [
+     "In",
+     "mL",
+     "Out",
+     "mL"
+    ],
+    "rows": [
+     [
+      "Drinks",
+      "1,650",
+      "Urine",
+      "1,500"
+     ],
+     [
+      "Water in food",
+      "700",
+      "Skin (not sweat) and lungs",
+      "850"
+     ],
+     [
+      "Metabolic water",
+      "300",
+      "Sweat",
+      "100"
+     ],
+     [
+      "",
+      "",
+      "Stool",
+      "150"
+     ]
+    ]
+   }
+  },
+  "fluid-balance-s2": {
+   "kind": "quantitative",
+   "title": "Cells in three glasses",
+   "text": "A student puts red blood cells into three salt solutions. The fluid inside the cells is like a solution with 0.9% salt.",
+   "invented": true,
+   "table": {
+    "caption": "Red blood cells in salt water (invented data for practice)",
+    "cols": [
+     "Glass",
+     "Salt in the glass (%)",
+     "What the cells look like after some minutes"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.3",
+      "Swollen, some have burst"
+     ],
+     [
+      "2",
+      "0.9",
+      "Unchanged"
+     ],
+     [
+      "3",
+      "2.5",
+      "Shrunken"
+     ]
+    ]
+   }
+  },
+  "fluid-balance-s3": {
+   "kind": "quantitative",
+   "title": "Two hormones at work",
+   "text": "An invented hiker is tested three times: at rest, after a hot walk with nothing to drink, and an hour after drinking a lot of water.",
+   "invented": true,
+   "table": {
+    "caption": "A hormone and the urine (invented data for practice)",
+    "cols": [
+     "Time",
+     "ADH in blood (pg/mL)",
+     "Urine (mL per hour)",
+     "Color of urine"
+    ],
+    "rows": [
+     [
+      "At rest",
+      "2.5",
+      "60",
+      "Yellow"
+     ],
+     [
+      "After the hot walk",
+      "8.0",
+      "25",
+      "Dark yellow"
+     ],
+     [
+      "After drinking a lot",
+      "0.5",
+      "420",
+      "Nearly clear"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-fluid-balance-1",
+   "unit": "water-electrolytes",
+   "topic": "fluid-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does antidiuretic hormone (ADH) do?",
+   "options": [
+    "It makes a person sweat more",
+    "It makes the kidneys lose more water",
+    "It turns fat into water",
+    "It makes the kidneys keep water"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Diuretic\" means making more urine. This hormone is against it.",
+    "options": [
+     "Sweating is run by nerves.",
+     "That is what happens when ADH is low.",
+     "No hormone does that directly.",
+     "Right: urine becomes less and darker."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluid-balance-2",
+   "unit": "water-electrolytes",
+   "topic": "fluid-balance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much water comes in on this day, in milliliters?",
+   "stimulus": "fluid-balance-s1",
+   "why": {
+    "correct": "$1650 + 700 + 300 = 2650$ mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1650,
+      {
+       "fn": "add",
+       "args": [
+        700,
+        300
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        1650,
+        700
+       ]
+      },
+      "why": "Add the metabolic water as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluid-balance-3",
+   "unit": "water-electrolytes",
+   "topic": "fluid-balance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the balance (in minus out), in milliliters? Use a minus sign for a loss.",
+   "stimulus": "fluid-balance-s1",
+   "why": {
+    "correct": "Out: $1500 + 850 + 100 + 150 = 2600$ mL. Balance: $2650 - 2600 = 50$ mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2650,
+      2600
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": -50,
+      "why": "Take the losses away from the intake, not the other way around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluid-balance-4",
+   "unit": "water-electrolytes",
+   "topic": "fluid-balance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the intake came from food?",
+   "stimulus": "fluid-balance-s1",
+   "why": {
+    "correct": "$\\frac{700}{2650} \\times 100 = 26\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      700,
+      2650
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        700,
+        1650
+       ]
+      },
+      "why": "That compares food with drinks. The question asks about the whole intake."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluid-balance-5",
+   "unit": "water-electrolytes",
+   "topic": "fluid-balance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The next day the adult drinks 1 L more and does the same things. Which line changes most?",
+   "stimulus": "fluid-balance-s1",
+   "options": [
+    "Urine",
+    "Sweat",
+    "Stool",
+    "Skin and lungs"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Urine is the line that the body can adjust. The others mostly just happen.",
+    "options": [
+     "Right: the kidneys get rid of what is extra.",
+     "It depends on heat and movement.",
+     "It hardly changes in a healthy person.",
+     "This loss goes on at about the same rate."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluid-balance-6",
+   "unit": "water-electrolytes",
+   "topic": "fluid-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do the cells in glass 3 shrink?",
+   "stimulus": "fluid-balance-s2",
+   "options": [
+    "Salt goes in and eats the cell from the inside",
+    "Water leaves toward the saltier side",
+    "The cells burn their water",
+    "The salt water is too cold for them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Salted eggplant or cucumber weeps for the same reason.",
+    "options": [
+     "The sodium and chloride stay mostly outside.",
+     "Right: water moves toward the side with more dissolved particles.",
+     "Water is not a fuel.",
+     "Temperature was not changed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluid-balance-7",
+   "unit": "water-electrolytes",
+   "topic": "fluid-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the name for the movement of water in glasses 1 and 3?",
+   "stimulus": "fluid-balance-s2",
+   "options": [
+    "Active transport",
+    "Hydrolysis",
+    "Osmosis",
+    "Insensible water loss"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The membrane lets water through much more easily than sodium or chloride.",
+    "options": [
+     "That uses energy to move a substance. Water moves on its own here.",
+     "That is a reaction in which water splits a molecule.",
+     "Right: water crosses a membrane toward the side with more particles.",
+     "That is water lost through skin and lungs."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluid-balance-8",
+   "unit": "water-electrolytes",
+   "topic": "fluid-balance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person stranded at sea drinks sea water, which has about 3.5% salt. What happens to the cells of the body?",
+   "stimulus": "fluid-balance-s2",
+   "options": [
+    "They swell, because there is more water around them",
+    "They stay the same, because water is water",
+    "They burst like the cells in glass 1",
+    "They lose water, much as in glass 3"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "So drinking sea water makes the lack of water worse.",
+    "options": [
+     "The extra fluid is saltier than the cells, so it draws water out.",
+     "What is dissolved in it decides where water goes.",
+     "That happened in a solution with too little salt.",
+     "Right: and the kidneys need still more water to remove the salt."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluid-balance-9",
+   "unit": "water-electrolytes",
+   "topic": "fluid-balance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does the urine flow rise from the second to the third test?",
+   "stimulus": "fluid-balance-s3",
+   "why": {
+    "correct": "$\\frac{420}{25} = 16.8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      420,
+      25
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        420,
+        25
+       ]
+      },
+      "why": "That is the difference. For a factor, divide."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        420,
+        60
+       ]
+      },
+      "why": "That starts from the test at rest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluid-balance-10",
+   "unit": "water-electrolytes",
+   "topic": "fluid-balance",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What pattern do the three tests show?",
+   "stimulus": "fluid-balance-s3",
+   "options": [
+    "More ADH goes with less urine",
+    "More ADH goes with more urine",
+    "ADH and urine are not related",
+    "ADH rises after a large drink"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The brain releases ADH when the blood gets more concentrated.",
+    "options": [
+     "Right: at 8.0 the flow is lowest, and at 0.5 it is highest.",
+     "The highest ADH goes with only 25 mL per hour.",
+     "They change in opposite directions in all three tests.",
+     "It is lowest after the drink."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluid-balance-11",
+   "unit": "water-electrolytes",
+   "topic": "fluid-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After the walk the blood was a little more concentrated. Which signals follow?",
+   "stimulus": "fluid-balance-s3",
+   "options": [
+    "Less ADH and no thirst",
+    "More ADH and no thirst, since one signal is enough",
+    "More ADH and thirst",
+    "Less aldosterone and more sweat"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One signal limits the loss. Only drinking replaces what is gone.",
+    "options": [
+     "The brain reacts to concentrated blood with more of both.",
+     "Both come from the same part of the brain.",
+     "Right: the kidneys save water, and the person wants to drink.",
+     "Lost sweat means lost sodium. Aldosterone rises then."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluid-balance-12",
+   "unit": "water-electrolytes",
+   "topic": "fluid-balance",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Everyone must drink eight glasses of water a day.\" What does the evidence say?",
+   "options": [
+    "It is a rule that came out of trials",
+    "Needs differ, and food and other drinks count too",
+    "Eight is right, but coffee and tea take water away",
+    "Adults need twice as much as that on most days"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Size, heat, activity and food all change the number.",
+    "options": [
+     "No study set this number for everybody.",
+     "Right: healthy people meet their needs by drinking when thirsty and with meals.",
+     "Coffee and tea add to the intake as well.",
+     "Intakes that high are for hard work in the heat."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluid-balance-13",
+   "unit": "water-electrolytes",
+   "topic": "fluid-balance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The Adequate Intake of total water for adult women is 2.7 L a day. About 80% usually comes from drinks. How many liters is that?",
+   "why": {
+    "correct": "$2.7 \\times 0.8 = 2.2$ L. The rest comes with food."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2.7,
+      0.8
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2.7,
+      "why": "That is all water, food included."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.7,
+        0.2
+       ]
+      },
+      "why": "That is the part from food."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluid-balance-14",
+   "unit": "water-electrolytes",
+   "topic": "fluid-balance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has vomited for a day and lost water and sodium. How do the kidneys help to hold the blood volume?",
+   "options": [
+    "Aldosterone makes them keep sodium, and water follows",
+    "They make new sodium out of urea",
+    "They send more water into the urine",
+    "They stop filtering the blood for good"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "ADH acts on water directly. Aldosterone acts through sodium.",
+    "options": [
+     "Right: where sodium is kept, water stays too.",
+     "No organ can make a mineral.",
+     "That would make things worse.",
+     "They go on working and keep more back."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluid-balance-15",
+   "unit": "water-electrolytes",
+   "topic": "fluid-balance",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Sort the minerals.",
+   "why": {
+    "correct": "The names are about the amount, not the importance. A lack of a trace mineral can be just as serious."
+   },
+   "specific": {
+    "frame": "Adults need more than 100 mg of sodium a day, so it is a ___ mineral. They need about 8 to 18 mg of iron, so it is a ___ mineral. Dissolved sodium carries a charge, which makes it an ___.",
+    "slots": {
+     "a": {
+      "label": "Sodium is",
+      "options": [
+       "major",
+       "trace"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Trace minerals are needed in amounts below 100 mg."
+      }
+     },
+     "b": {
+      "label": "Iron is",
+      "options": [
+       "trace",
+       "major"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The line is at 100 mg a day, and iron lies far below it."
+      }
+     },
+     "c": {
+      "label": "It is also an",
+      "options": [
+       "electrolyte",
+       "enzyme"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Enzymes are proteins."
+      }
+     }
+    },
+    "model": "Adults need more than 100 mg of sodium a day, so it is a major mineral. They need about 8 to 18 mg of iron, so it is a trace mineral. Dissolved sodium carries a charge, which makes it an electrolyte."
+   }
+  },
+  {
+   "id": "ntr-fluid-balance-16",
+   "unit": "water-electrolytes",
+   "topic": "fluid-balance",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these add to a person's insensible water loss? Select all that apply.",
+   "options": [
+    "Passing urine",
+    "Breathing out moist air",
+    "Sweat that runs down the face",
+    "Water that seeps through the skin and evaporates"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Dry air, heat, fever and height above sea level make this loss larger.",
+    "options": [
+     "Not right: you notice it, and it can be measured.",
+     "Right: every breath carries water vapor away.",
+     "Not right: that is sweat you can see and feel.",
+     "Right: it goes on day and night, even in the cold."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluid-balance-17",
+   "unit": "water-electrolytes",
+   "topic": "fluid-balance",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two sides of a membrane have different amounts of dissolved particles, and only water can cross. What happens? Select all that apply.",
+   "options": [
+    "Water moves toward the side with more particles",
+    "Water moves toward the side with fewer particles",
+    "Particles move until both sides are the same",
+    "Nothing moves without ATP"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The body moves sodium with pumps, and then the water follows by itself.",
+    "options": [
+     "Right: that is osmosis.",
+     "Not right: it is the opposite.",
+     "Not right: here only water can cross.",
+     "Not right: osmosis needs no energy from the cell."
+    ]
+   }
+  }
+ ]
+}
