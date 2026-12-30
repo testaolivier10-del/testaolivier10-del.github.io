@@ -1,0 +1,657 @@
+{
+ "stimuli": {
+  "technology-society-s1": {
+   "kind": "quantitative",
+   "title": "The same machine in two libraries",
+   "text": "In 2022 the invented libraries of Ashby and Colne put in the same machines for lending books without staff. Ashby moved its staff to homework help and story hours. Colne cut staff hours.",
+   "invented": true,
+   "table": {
+    "caption": "Two libraries before and after (invented data for practice)",
+    "cols": [
+     "",
+     "Ashby 2021",
+     "Ashby 2024",
+     "Colne 2021",
+     "Colne 2024"
+    ],
+    "rows": [
+     [
+      "Staff hours a week",
+      "300",
+      "300",
+      "300",
+      "210"
+     ],
+     [
+      "Visits a week",
+      "4,000",
+      "5,200",
+      "4,000",
+      "3,400"
+     ]
+    ]
+   }
+  },
+  "technology-society-s2": {
+   "kind": "text",
+   "title": "An earpiece with four meanings",
+   "text": "Read about an invented product. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "In 2016 a firm sold a small earpiece to block noise on trains. Musicians bought it to save their hearing. People who hear badly found that it made voices clearer, and asked for a stronger version. Teachers took it for a way of not listening, and several schools banned it. By 2021 the firm had added a small light that shows others when the wearer can hear them. The bans were lifted. Rival models without a light went off the market. Today people find it hard to believe that the light was ever missing."
+  },
+  "technology-society-s3": {
+   "kind": "quantitative",
+   "title": "Where old devices go",
+   "text": "The table shows devices thrown away in 2022 and the part that was collected and recycled in a documented way.",
+   "source": "International Telecommunication Union and UNITAR, Global E-waste Monitor 2024 (figures for 2022)",
+   "table": {
+    "caption": "E-waste per person",
+    "cols": [
+     "Region",
+     "Thrown away, kg per person",
+     "Documented recycling, kg per person"
+    ],
+    "rows": [
+     [
+      "Europe",
+      "17.6",
+      "7.5"
+     ],
+     [
+      "Oceania",
+      "16.1",
+      "6.7"
+     ],
+     [
+      "Americas",
+      "14.1",
+      "4.2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-technology-society-1",
+   "unit": "media-technology",
+   "topic": "technology-society",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a technological determinist claim?",
+   "options": [
+    "People choose freely which inventions to make, how to use them and when to stop",
+    "Technology has no effect on how people live",
+    "Technology drives social change",
+    "Technology follows the wishes of the poor"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"You can't stop progress\" is this view in four words.",
+    "options": [
+     "This is close to the opposite view.",
+     "A determinist sees very large effects.",
+     "Right: on this view the machine comes first and people adapt.",
+     "The view leaves the wishes of any group out."
+    ]
+   }
+  },
+  {
+   "id": "sgy-technology-society-2",
+   "unit": "media-technology",
+   "topic": "technology-society",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did visits to the Ashby library change?",
+   "stimulus": "technology-society-s1",
+   "why": {
+    "correct": "$\\frac{5200 - 4000}{4000} = 30\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      4000,
+      5200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1200,
+        5200
+       ]
+      },
+      "why": "Divide by the number before the change, 4,000."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        5200,
+        4000
+       ]
+      },
+      "why": "That is the new number as a percent of the old. Subtract 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-technology-society-3",
+   "unit": "media-technology",
+   "topic": "technology-society",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many visits were there for each staff hour in Colne in 2024?",
+   "stimulus": "technology-society-s1",
+   "why": {
+    "correct": "$\\frac{3400}{210} \\approx 16.2$ visits."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3400,
+      210
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4000,
+        300
+       ]
+      },
+      "why": "Those are the figures for 2021."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5200,
+        300
+       ]
+      },
+      "why": "Those are the figures for Ashby."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-technology-society-4",
+   "unit": "media-technology",
+   "topic": "technology-society",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two libraries together speak against?",
+   "stimulus": "technology-society-s1",
+   "options": [
+    "That machines can lend books",
+    "That people had any choice about how to use the hours that the machines set free",
+    "That the number of staff hours changed in Colne",
+    "That the machine itself sets the outcome"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When one cause goes with two results, look for what differed. Here it was a decision about staff.",
+    "options": [
+     "They did so in both towns.",
+     "The towns made different choices. This is what the table speaks for.",
+     "It fell from 300 to 210.",
+     "Right: the same machine went with growth in one place and loss in the other."
+    ]
+   }
+  },
+  {
+   "id": "sgy-technology-society-5",
+   "unit": "media-technology",
+   "topic": "technology-society",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A reader says, \"Cutting staff made visits to Colne fall.\" What would weaken this claim most?",
+   "stimulus": "technology-society-s1",
+   "options": [
+    "Ashby's machines are painted blue",
+    "The machines cost the same in both towns",
+    "Colne's largest school closed in 2023",
+    "Some people in Colne liked the staff and were sorry to see them go"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two towns make a comparison, not an experiment. Something else may have changed in one of them.",
+    "options": [
+     "The color has no known link with visits.",
+     "Equal prices do not explain a difference in visits.",
+     "Right: then fewer pupils, and not fewer staff, may be behind the fall.",
+     "This would fit the claim and not weaken it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-technology-society-6",
+   "unit": "media-technology",
+   "topic": "technology-society",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which idea does the first half of the passage show best?",
+   "stimulus": "technology-society-s2",
+   "options": [
+    "Planned obsolescence",
+    "Interpretive flexibility",
+    "A normal accident",
+    "Cultural leveling, since people in the four groups come to own the same thing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Wiebe Bijker and Trevor Pinch used this idea for the early bicycle. Young men saw a daring sport in the high wheel. Many others saw a danger.",
+    "options": [
+     "Nothing was built to wear out early.",
+     "Right: one device meant quiet, safety, help or rudeness, depending on the group.",
+     "No system failed.",
+     "Leveling means that cultures grow alike. Here the groups read one thing in different ways."
+    ]
+   }
+  },
+  {
+   "id": "sgy-technology-society-7",
+   "unit": "media-technology",
+   "topic": "technology-society",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the light on the earpiece show about design?",
+   "stimulus": "technology-society-s2",
+   "options": [
+    "It settled a conflict between groups",
+    "It was needed for the earpiece to work",
+    "It came from the inner logic of the technology, which people could do no more than accept",
+    "It proves that teachers were right"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look at any device you own and ask who asked for each part, and who was not asked.",
+    "options": [
+     "Right: the light answers the teachers' complaint and lets users keep the device.",
+     "It worked for years without a light.",
+     "People asked, complained and banned. The light was the reply.",
+     "The story shows how a dispute ended, not who was right."
+    ]
+   }
+  },
+  {
+   "id": "sgy-technology-society-8",
+   "unit": "media-technology",
+   "topic": "technology-society",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"People find it hard to believe that the light was ever missing.\" What has happened to the earpiece?",
+   "stimulus": "technology-society-s2",
+   "options": [
+    "Its meaning has become more open than in 2016",
+    "It has turned into folk culture",
+    "It has stopped being shaped by people, since a finished device has its own will",
+    "Its design now seems natural"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is reification, which you met in Chapter 5: what people made looks like a fact of nature.",
+    "options": [
+     "It has become more fixed: other models are gone.",
+     "It is still a product made and sold by firms.",
+     "The design looks settled. New groups may open the question again.",
+     "Right: the argument is over, and the choices that were made have dropped out of sight."
+    ]
+   }
+  },
+  {
+   "id": "sgy-technology-society-9",
+   "unit": "media-technology",
+   "topic": "technology-society",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of e-waste in the Americas was recycled in a documented way?",
+   "stimulus": "technology-society-s3",
+   "why": {
+    "correct": "$\\frac{4.2}{14.1} = 29.8\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      4.2,
+      14.1
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4.2,
+        17.6
+       ]
+      },
+      "why": "You divided by the figure for Europe."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          14.1,
+          4.2
+         ]
+        },
+        14.1
+       ]
+      },
+      "why": "That is the part with no record of recycling."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-technology-society-10",
+   "unit": "media-technology",
+   "topic": "technology-society",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Worldwide 62 million tonnes were thrown away, and 22.3% had documented recycling. How many million tonnes had none?",
+   "stimulus": "technology-society-s3",
+   "why": {
+    "correct": "$62 \\times 0.223 = 13.8$. $62 - 13.8 = 48.2$ million tonnes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      62,
+      {
+       "fn": "mul",
+       "args": [
+        62,
+        0.223
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "million tonnes",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        62,
+        0.223
+       ]
+      },
+      "why": "That is the part that was recycled."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        62,
+        22.3
+       ]
+      },
+      "why": "22.3 is a percent. Find 22.3% of 62 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-technology-society-11",
+   "unit": "media-technology",
+   "topic": "technology-society",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Much e-waste leaves rich countries without papers and is taken apart by hand in poorer ones. Which earlier idea fits the harm to those workers?",
+   "stimulus": "technology-society-s3",
+   "options": [
+    "An externality",
+    "Status inconsistency",
+    "Conspicuous consumption",
+    "Cultural diffusion, since the devices travel from one country to another"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Old devices hold copper and gold as well as lead and mercury. For some it is a living, and for the same people a danger.",
+    "options": [
+     "Right: the cost falls on people who had no part in buying or selling the device.",
+     "That is a person with a high rank on one scale and a low one on another.",
+     "This may explain why some buy new phones. It does not name the harm to others.",
+     "Diffusion is about ideas and practices taken up by another culture."
+    ]
+   }
+  },
+  {
+   "id": "sgy-technology-society-12",
+   "unit": "media-technology",
+   "topic": "technology-society",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lab finds that its new drug does not work. The maker, which paid for the study, asks the lab to keep quiet. Which norms of science are at stake?",
+   "options": [
+    "Judging claims without regard to who made them",
+    "Doubt toward claims, since the lab was too careful with its own drug",
+    "No norm, since science deals in facts",
+    "Sharing results, and truth before gain"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Robert Merton wrote down four norms in 1942. He knew that scientists break them. A norm shows itself in the anger when it is broken.",
+    "options": [
+     "This would be at stake if the finding were ignored because of who found it.",
+     "The lab did test the drug. The trouble comes after the test.",
+     "Science is work done by people, with rules and with pressure to break them.",
+     "Right: hiding the finding serves the maker and leaves others in the dark."
+    ]
+   }
+  },
+  {
+   "id": "sgy-technology-society-13",
+   "unit": "media-technology",
+   "topic": "technology-society",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A chemical plant with hundreds of linked parts leaks. The report blames one tired worker. What would Charles Perrow add?",
+   "options": [
+    "The worker was a deviant",
+    "Accidents have no causes that can be studied",
+    "The system was built so that small faults spread",
+    "Better training for tired workers would end accidents of this kind"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Others studied aircraft carriers and air traffic control and found that some risky systems run for years with few accidents. How much training and culture can do is still debated.",
+    "options": [
+     "This is the kind of answer that he argued against.",
+     "He studied them for years, beginning with a nuclear plant in 1979.",
+     "Right: in a complex and tightly linked plant some such accident has to be expected.",
+     "It might make them rarer. His point is that the design will still produce some."
+    ]
+   }
+  },
+  {
+   "id": "sgy-technology-society-14",
+   "unit": "media-technology",
+   "topic": "technology-society",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are cases of planned obsolescence? Select all that apply.",
+   "options": [
+    "A printer stops at a set number of pages though its parts still work",
+    "A lamp goes out in a storm because the power line is down",
+    "A bicycle tire wears out on gravel",
+    "A fashion house changes its colors each season so that last year's coat looks old"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Makers reply that updates cost money and that many buyers want new things. Several places have passed laws on a right to repair.",
+    "options": [
+     "Right: the end was built in.",
+     "Not right: the lamp still works once the line is mended.",
+     "Not right: this is ordinary wear.",
+     "Right: the coat still keeps you warm. The feeling was made to age."
+    ]
+   }
+  },
+  {
+   "id": "sgy-technology-society-15",
+   "unit": "media-technology",
+   "topic": "technology-society",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"I am bad with technology,\" says Lorna, 71. The ticket machine at her station has gray letters on gray, a time limit and no person nearby. What would a sociologist point out?",
+   "options": [
+    "The design assumed a different user",
+    "Older people do not want to travel by train",
+    "She is right, since skill with machines is a fixed trait",
+    "Her children should buy her tickets"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A curb cut and a screen reader come from the same insight: design decides who counts as able.",
+    "options": [
+     "Right: the trouble sits between her and choices that others made.",
+     "Nothing suggests this, and she is trying to buy a ticket.",
+     "Skill depends on practice and on design.",
+     "This is private advice and leaves the machine as it is."
+    ]
+   }
+  },
+  {
+   "id": "sgy-technology-society-16",
+   "unit": "media-technology",
+   "topic": "technology-society",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on two views of technology.",
+   "why": {
+    "correct": "Most sociologists stand between the first two: people shape tools, and tools then make some actions easier than others."
+   },
+   "specific": {
+    "frame": "The view that technology drives society is called technological ___. The view that groups shape technology is called the social ___ of technology. When one invention means different things to different groups, its meaning is ___.",
+    "slots": {
+     "a": {
+      "label": "Machines lead",
+      "options": [
+       "determinism",
+       "relativism"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Relativism is about judging a culture by its own standards."
+      }
+     },
+     "b": {
+      "label": "People shape",
+      "options": [
+       "construction",
+       "diffusion",
+       "mobility"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Diffusion is the spread of a finished thing to other places.",
+       "2": "Mobility is movement between social positions."
+      }
+     },
+     "c": {
+      "label": "Open meaning",
+      "options": [
+       "flexible",
+       "latent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Latent describes effects that no one intended."
+      }
+     }
+    },
+    "model": "The view that technology drives society is called technological determinism. The view that groups shape technology is called the social construction of technology. When one invention means different things to different groups, its meaning is flexible."
+   }
+  },
+  {
+   "id": "sgy-technology-society-17",
+   "unit": "media-technology",
+   "topic": "technology-society",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which sentence joins both views fairly?",
+   "options": [
+    "Technology is a force of nature with good and bad days",
+    "Whatever people decide today can be undone tomorrow at no cost",
+    "People choose a technology, then live with what it makes easy",
+    "Technology matters in rich countries, and culture matters in poor ones"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The historian Thomas Hughes spoke of momentum: young systems are easy to bend, and old ones are heavy.",
+    "options": [
+     "This leaves people out.",
+     "Rails, laws and habits hold choices in place. This is path dependence.",
+     "Right: roads built for cars were a choice, and now they make it hard to go on foot.",
+     "Both matter in both."
+    ]
+   }
+  }
+ ]
+}
