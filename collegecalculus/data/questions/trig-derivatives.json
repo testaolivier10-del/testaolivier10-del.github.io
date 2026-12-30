@@ -1,0 +1,620 @@
+{
+ "stimuli": {
+  "trig-derivatives-s1": {
+   "kind": "visual",
+   "title": "A wavy climb",
+   "text": "The graph shows $f(x) = x + 2\\cos x$ for $0 \\le x \\le 2\\pi$. The marked points are the two turning points.",
+   "invented": true,
+   "figure": "trig-derivatives-wavy-climb"
+  },
+  "trig-derivatives-s2": {
+   "kind": "quantitative",
+   "title": "A weight on a spring",
+   "text": "A weight hangs on a spring. Its height above the rest position is $s(t) = 3\\cos t + 4\\sin t$ centimeters after $t$ seconds.",
+   "invented": true,
+   "table": {
+    "caption": "A weight on a spring (invented data for practice)",
+    "cols": [
+     "Time $t$ (s)",
+     "0",
+     "$\\frac{\\pi}{2}$",
+     "$\\pi$",
+     "$\\frac{3\\pi}{2}$"
+    ],
+    "rows": [
+     [
+      "Height $s(t)$ (cm)",
+      "3",
+      "4",
+      "−3",
+      "−4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-trig-derivatives-1",
+   "unit": "derivative-rules",
+   "topic": "trig-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $f'(x)$.",
+   "stimulus": "trig-derivatives-s1",
+   "why": {
+    "correct": "$x$ has the slope 1, and $2\\cos x$ has the derivative $-2\\sin x$."
+   },
+   "expr": {
+    "answer": "1-2sin(x)",
+    "lhs": "f'(x) =",
+    "mistakes": [
+     {
+      "expr": "1+2sin(x)",
+      "why": "The derivative of the cosine has a minus sign: $-\\sin x$."
+     },
+     {
+      "expr": "-2sin(x)",
+      "why": "The term $x$ adds 1 to each slope."
+     },
+     {
+      "expr": "1-2cos(x)",
+      "why": "Differentiating changes the cosine into a sine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-derivatives-2",
+   "unit": "derivative-rules",
+   "topic": "trig-derivatives",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What equation gives the two turning points?",
+   "stimulus": "trig-derivatives-s1",
+   "options": [
+    "$\\sin x = \\frac{1}{2}$",
+    "$\\cos x = \\frac{1}{2}$",
+    "$x + 2\\cos x = 0$",
+    "$\\sin x = -\\frac{1}{2}$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Horizontal tangent: derivative equal to 0.",
+    "options": [
+     "Right: $1 - 2\\sin x = 0$. On this interval $x = \\frac{\\pi}{6}$ and $x = \\frac{5\\pi}{6}$.",
+     "Take the zeros of the derivative, which contains a sine.",
+     "That asks where the graph meets the axis. It does not meet it here.",
+     "Then the slope would be $1 + 1 = 2$. Check the sign."
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-derivatives-3",
+   "unit": "derivative-rules",
+   "topic": "trig-derivatives",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the steepest upward slope of the graph on this interval?",
+   "stimulus": "trig-derivatives-s1",
+   "why": {
+    "correct": "$f'(x) = 1 - 2\\sin x$ is largest when $\\sin x = -1$, at $x = \\frac{3\\pi}{2}$. There it is $1 + 2 = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Add the 1 that comes from the term $x$."
+     },
+     {
+      "value": 1,
+      "why": "That is the slope at 0. The curve gets steeper later on."
+     },
+     {
+      "value": -1,
+      "why": "That is the smallest value, at $x = \\frac{\\pi}{2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-derivatives-4",
+   "unit": "derivative-rules",
+   "topic": "trig-derivatives",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the right side of the equation of the tangent line at $x = 0$.",
+   "stimulus": "trig-derivatives-s1",
+   "why": {
+    "correct": "$f(0) = 0 + 2 = 2$ and $f'(0) = 1 - 0 = 1$, so $y = 2 + x$."
+   },
+   "expr": {
+    "answer": "x+2",
+    "lhs": "y =",
+    "mistakes": [
+     {
+      "expr": "x",
+      "why": "The slope is right. The line has to pass through $(0, 2)$."
+     },
+     {
+      "expr": "2",
+      "why": "The slope at 0 is $1 - 2\\sin 0 = 1$, not 0."
+     },
+     {
+      "expr": "-x+2",
+      "why": "$f'(0) = 1 - 2 \\cdot 0 = 1$ is positive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-derivatives-5",
+   "unit": "derivative-rules",
+   "topic": "trig-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the velocity $v(t)$ in centimeters per second.",
+   "stimulus": "trig-derivatives-s2",
+   "why": {
+    "correct": "$v(t) = s'(t) = -3\\sin t + 4\\cos t$."
+   },
+   "expr": {
+    "answer": "4cos(t)-3sin(t)",
+    "lhs": "v(t) =",
+    "vars": [
+     "t"
+    ],
+    "mistakes": [
+     {
+      "expr": "3sin(t)-4cos(t)",
+      "why": "Both signs are turned around. The cosine gives $-\\sin t$ and the sine gives $\\cos t$."
+     },
+     {
+      "expr": "3sin(t)+4cos(t)",
+      "why": "The derivative of $3\\cos t$ is $-3\\sin t$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-derivatives-6",
+   "unit": "derivative-rules",
+   "topic": "trig-derivatives",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the <b>speed</b> at $t = \\frac{\\pi}{2}$, in cm/s?",
+   "stimulus": "trig-derivatives-s2",
+   "why": {
+    "correct": "$v\\left(\\frac{\\pi}{2}\\right) = -3 \\cdot 1 + 4 \\cdot 0 = -3$. The weight moves down, and its speed is 3 cm/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -3,
+      "why": "That is the velocity. The speed is its size."
+     },
+     {
+      "value": 4,
+      "why": "That is the height at this time, from the table."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-derivatives-7",
+   "unit": "derivative-rules",
+   "topic": "trig-derivatives",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "When does the weight first stand still for an instant? Give seconds to two decimals.",
+   "stimulus": "trig-derivatives-s2",
+   "why": {
+    "correct": "$-3\\sin t + 4\\cos t = 0$ means $\\tan t = \\frac{4}{3}$, so $t = \\arctan\\frac{4}{3} \\approx 0.93$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "arctan(x)",
+      {
+       "fn": "div",
+       "args": [
+        4,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.6435,
+      "why": "That is $\\arctan\\frac{3}{4}$. Divide $4\\cos t = 3\\sin t$ by $3\\cos t$."
+     },
+     {
+      "value": 1.3333,
+      "why": "That is $\\tan t$. Undo the tangent."
+     },
+     {
+      "value": 53.13,
+      "why": "That is in degrees. Set the calculator to radians."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-derivatives-8",
+   "unit": "derivative-rules",
+   "topic": "trig-derivatives",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At that instant $s$ is 5 cm. What does the weight do there?",
+   "stimulus": "trig-derivatives-s2",
+   "options": [
+    "It passes the rest position",
+    "It moves fastest",
+    "It stays at 5 cm from then on",
+    "It turns around at its highest point"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$\\sin t = \\frac{4}{5}$ and $\\cos t = \\frac{3}{5}$ give $s = \\frac{9}{5} + \\frac{16}{5} = 5$.",
+    "options": [
+     "The rest position is $s = 0$.",
+     "Its velocity is 0 at that instant.",
+     "A velocity of 0 at one instant does not mean that it stops for good. The table shows lower heights later.",
+     "Right: before this instant $v$ is positive, afterward it is negative."
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-derivatives-9",
+   "unit": "derivative-rules",
+   "topic": "trig-derivatives",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which pair of derivatives is right?",
+   "options": [
+    "$(\\sin x)' = -\\cos x$ and $(\\cos x)' = \\sin x$",
+    "$(\\sin x)' = \\cos x$ and $(\\cos x)' = -\\sin x$",
+    "$(\\sin x)' = \\cos x$ and $(\\cos x)' = \\sin x$",
+    "$(\\sin x)' = -\\cos x$ and $(\\cos x)' = -\\sin x$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Test the signs at 0 whenever you are not sure.",
+    "options": [
+     "At 0 the sine climbs, so its slope there is $+1$.",
+     "Right: the sine climbs at 0, and the cosine falls just after 0.",
+     "Just after 0 the cosine falls while the sine is positive. A minus sign is needed.",
+     "The sine climbs at 0, so its slope there is not $-1$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-derivatives-10",
+   "unit": "derivative-rules",
+   "topic": "trig-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\frac{dy}{dx}$ for $y = x^3\\cos x$.",
+   "why": {
+    "correct": "Product rule: $3x^2 \\cdot \\cos x + x^3 \\cdot (-\\sin x)$."
+   },
+   "expr": {
+    "answer": "3x^2*cos(x)-x^3*sin(x)",
+    "lhs": "\\frac{dy}{dx} =",
+    "mistakes": [
+     {
+      "expr": "-3x^2*sin(x)",
+      "why": "That multiplies the two derivatives. The product rule has two terms."
+     },
+     {
+      "expr": "3x^2*cos(x)+x^3*sin(x)",
+      "why": "The derivative of the cosine is $-\\sin x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-derivatives-11",
+   "unit": "derivative-rules",
+   "topic": "trig-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $f'(x)$ for $f(x) = e^x(\\sin x - \\cos x)$.",
+   "why": {
+    "correct": "$f'(x) = e^x(\\sin x - \\cos x) + e^x(\\cos x + \\sin x) = 2e^x\\sin x$. The cosines cancel."
+   },
+   "expr": {
+    "answer": "2e^x*sin(x)",
+    "lhs": "f'(x) =",
+    "mistakes": [
+     {
+      "expr": "e^x*(cos(x)+sin(x))",
+      "why": "One term is missing: $e^x$ changes too."
+     },
+     {
+      "expr": "-2e^x*cos(x)",
+      "why": "$-\\cos x$ has the derivative $+\\sin x$, so the cosines cancel and the sines add up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-derivatives-12",
+   "unit": "derivative-rules",
+   "topic": "trig-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find $g'(x)$ for $g(x) = \\frac{\\sin x}{1 + \\cos x}$, where $-\\pi \\lt x \\lt \\pi$.",
+   "why": {
+    "correct": "The top is $\\cos x(1 + \\cos x) + \\sin x \\cdot \\sin x = \\cos x + \\cos^2 x + \\sin^2 x = \\cos x + 1$. Over $(1 + \\cos x)^2$ this gives $\\frac{1}{1 + \\cos x}$."
+   },
+   "expr": {
+    "answer": "1/(1+cos(x))",
+    "lhs": "g'(x) =",
+    "domain": [
+     -2,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "cos(x)/(-sin(x))",
+      "why": "That is the quotient of the derivatives. Use the quotient rule."
+     },
+     {
+      "expr": "(cos(x)+cos(2x))/(1+cos(x))^2",
+      "why": "$-fg' = -\\sin x \\cdot (-\\sin x) = +\\sin^2 x$. Two minus signs make a plus."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-derivatives-13",
+   "unit": "derivative-rules",
+   "topic": "trig-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\frac{dy}{dx}$ for $y = 5\\tan x - 2\\sec x$ near $x = 0$.",
+   "why": {
+    "correct": "$(\\tan x)' = \\sec^2 x$ and $(\\sec x)' = \\sec x\\tan x$."
+   },
+   "expr": {
+    "answer": "5sec(x)^2-2sec(x)*tan(x)",
+    "lhs": "\\frac{dy}{dx} =",
+    "domain": [
+     -1.2,
+     1.2
+    ],
+    "mistakes": [
+     {
+      "expr": "5sec(x)^2+2sec(x)*tan(x)",
+      "why": "The minus sign in front of the secant stays."
+     },
+     {
+      "expr": "5sec(x)*tan(x)-2sec(x)^2",
+      "why": "You exchanged the two derivatives. $\\tan x$ gives $\\sec^2 x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-derivatives-14",
+   "unit": "derivative-rules",
+   "topic": "trig-derivatives",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is $\\lim_{h \\to 0} \\frac{\\cos\\left(\\frac{\\pi}{3} + h\\right) - \\frac{1}{2}}{h}$ ?",
+   "options": [
+    "$\\frac{1}{2}$",
+    "$\\frac{\\sqrt{3}}{2}$",
+    "$-\\frac{\\sqrt{3}}{2}$",
+    "$0$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$\\cos\\frac{\\pi}{3} = \\frac{1}{2}$, so the quotient has the form $\\frac{f(a + h) - f(a)}{h}$.",
+    "options": [
+     "That is $\\cos\\frac{\\pi}{3}$. The limit is a slope.",
+     "The size is right. The cosine is falling at this input.",
+     "Right: this is the derivative of the cosine at $\\frac{\\pi}{3}$, so $-\\sin\\frac{\\pi}{3}$.",
+     "The top goes to 0, and the bottom as well."
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-derivatives-15",
+   "unit": "derivative-rules",
+   "topic": "trig-derivatives",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone measures $x$ in degrees and graphs the sine. What is the slope of the graph at 0?",
+   "options": [
+    "$\\frac{\\pi}{180}$, about 0.017",
+    "$1$, as with radians",
+    "$180$, since a half turn has 180 degrees",
+    "$\\frac{180}{\\pi}$, about 57.3"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The simple formulas need radians, because $\\frac{\\sin h}{h} \\to 1$ holds only there.",
+    "options": [
+     "Right: near 0 the sine of $x$ degrees is close to $\\frac{\\pi x}{180}$.",
+     "In degrees the first arch is 180 units long, not 3.14, so it rises much more slowly.",
+     "The curve is stretched sideways, which makes it flatter, not steeper.",
+     "A sideways stretch divides the slopes by this factor."
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-derivatives-16",
+   "unit": "derivative-rules",
+   "topic": "trig-derivatives",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which functions have the derivative $2\\sin x\\cos x$? Select all that apply.",
+   "options": [
+    "$\\sin^2 x$",
+    "$\\cos^2 x$",
+    "$2\\sin x$",
+    "$5 - \\cos^2 x$",
+    "$\\sin x + \\cos x$"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "$\\sin^2 x$ and $-\\cos^2 x$ differ by the constant 1, so they have the same slopes.",
+    "options": [
+     "Right: $\\sin x \\cdot \\sin x$ gives $\\cos x\\sin x + \\sin x\\cos x$.",
+     "The product rule gives $-2\\sin x\\cos x$.",
+     "The derivative is $2\\cos x$.",
+     "Right: the minus sign turns $-2\\sin x\\cos x$ around, and the 5 disappears.",
+     "The derivative is $\\cos x - \\sin x$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-derivatives-17",
+   "unit": "derivative-rules",
+   "topic": "trig-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the slope of $y = \\tan x$ at $x = \\frac{\\pi}{3}$. Give the exact value.",
+   "why": {
+    "correct": "$\\sec^2\\frac{\\pi}{3} = \\frac{1}{\\cos^2(\\pi/3)} = \\frac{1}{1/4} = 4$."
+   },
+   "expr": {
+    "answer": "4",
+    "lhs": "m =",
+    "mistakes": [
+     {
+      "expr": "sqrt(3)",
+      "why": "That is $\\tan\\frac{\\pi}{3}$, the height."
+     },
+     {
+      "expr": "2",
+      "why": "That is $\\sec\\frac{\\pi}{3}$. Square it."
+     },
+     {
+      "expr": "4/3",
+      "why": "$\\cos\\frac{\\pi}{3}$ is $\\frac{1}{2}$. You used the sine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-trig-derivatives-18",
+   "unit": "derivative-rules",
+   "topic": "trig-derivatives",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Complete the proof that the sine has the derivative cosine.",
+   "why": {
+    "correct": "The split uses $\\sin(x + h) = \\sin x\\cos h + \\cos x\\sin h$. The two limits are the special trig limits."
+   },
+   "specific": {
+    "frame": "$\\frac{\\sin(x + h) - \\sin x}{h} = \\sin x \\cdot \\frac{\\cos h - 1}{h} + \\cos x \\cdot \\frac{\\sin h}{h}$. As $h \\to 0$, the first fraction tends to {a} and the second to {b}, so the whole quotient tends to {c}.",
+    "slots": {
+     "a": {
+      "label": "First fraction",
+      "options": [
+       "0",
+       "1",
+       "$-1$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "$\\cos h$ tends to 1, but the top is $\\cos h - 1$.",
+       "2": "Near 0 the cosine is so flat that $\\cos h - 1$ is far smaller than $h$."
+      }
+     },
+     "b": {
+      "label": "Second fraction",
+      "options": [
+       "1",
+       "0",
+       "$\\cos x$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Top and bottom shrink at the same pace, so the fraction does not go to 0.",
+       "2": "This fraction contains no $x$. The $\\cos x$ stands in front of it."
+      }
+     },
+     "c": {
+      "label": "The derivative",
+      "options": [
+       "$\\cos x$",
+       "$\\sin x$",
+       "$\\sin x + \\cos x$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The sine is multiplied by the fraction that goes to 0.",
+       "2": "The sine is multiplied by the fraction that goes to 0."
+      }
+     }
+    },
+    "model": "The first fraction tends to 0 and the second to 1, so the quotient tends to $\\sin x \\cdot 0 + \\cos x \\cdot 1 = \\cos x$."
+   }
+  }
+ ]
+}

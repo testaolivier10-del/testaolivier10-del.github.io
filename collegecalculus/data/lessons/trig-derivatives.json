@@ -1,0 +1,71 @@
+{
+ "topic": "trig-derivatives",
+ "hook": "Sit on a swing and pay attention to your speed. At the highest point you hang still for an instant. At the lowest point you rush by. Speed is largest exactly where height is in the middle, and that quarter-beat delay is what you see when a sine turns into a cosine.",
+ "prereq": [
+  {
+   "q": "What is $\\lim_{h \\to 0} \\frac{\\sin h}{h}$ in radians?",
+   "options": [
+    "1",
+    "0",
+    "It does not exist"
+   ],
+   "correct": 0,
+   "why": "Near 0, the sine of a small angle is almost the angle itself.",
+   "review": "squeeze-trig-limits"
+  },
+  {
+   "q": "What is $\\left(\\frac{f}{g}\\right)'$ ?",
+   "options": [
+    "$\\frac{f'g - fg'}{g^2}$",
+    "$\\frac{f'}{g'}$",
+    "$\\frac{fg' - f'g}{g^2}$"
+   ],
+   "correct": 0,
+   "why": "The term with $f'$ comes first.",
+   "review": "quotient-rule"
+  }
+ ],
+ "figure": {
+  "figure": "trig-derivatives-circle-step",
+  "caption": "A step $h$ along the circle goes up by about $h\\cos x$ and back by about $h\\sin x$."
+ },
+ "chain": [
+  {
+   "cause": "Move the angle by a small $h$",
+   "effect": "the point moves the distance $h$ along the unit circle"
+  },
+  {
+   "cause": "Its height grows by about $h\\cos x$",
+   "effect": "the sine has the derivative $\\cos x$"
+  },
+  {
+   "cause": "It moves back by about $h\\sin x$",
+   "effect": "the cosine has the derivative $-\\sin x$"
+  },
+  {
+   "cause": "Use the quotient rule on $\\tan x$ and the rest",
+   "effect": "you get the other four derivatives"
+  }
+ ],
+ "ideas": [
+  "$(\\sin x)' = \\cos x$ and $(\\cos x)' = -\\sin x$, with $x$ in radians.",
+  "$(\\tan x)' = \\sec^2 x$ and $(\\sec x)' = \\sec x\\tan x$.",
+  "The functions that start with \"co\" have a minus sign in their derivative.",
+  "A swinging weight is fastest in the middle and stands still at the ends."
+ ],
+ "misconception": {
+  "wrong": "The derivative of $\\cos x$ is $\\sin x$.",
+  "right": "Just after 0 the cosine falls, but $\\sin x$ is positive there. The derivative is $-\\sin x$."
+ },
+ "check": [
+  "ccl-trig-derivatives-9",
+  "ccl-trig-derivatives-1",
+  "ccl-trig-derivatives-2",
+  "ccl-trig-derivatives-3",
+  "ccl-trig-derivatives-5",
+  "ccl-trig-derivatives-6",
+  "ccl-trig-derivatives-10",
+  "ccl-trig-derivatives-13"
+ ],
+ "summary": "In radians, the sine has the derivative cosine, and the cosine has the derivative minus sine. The other four follow from the quotient rule, and the ones that start with \"co\" carry the minus. For level points, set the derivative to 0 and collect every solution in the interval."
+}
