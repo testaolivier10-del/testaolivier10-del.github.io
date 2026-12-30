@@ -1,0 +1,701 @@
+{
+ "stimuli": {
+  "environmental-sociology-s1": {
+   "kind": "quantitative",
+   "title": "Three ways to rank a polluter",
+   "text": "Carbon dioxide from three invented countries in one year. The last column adds what was released abroad to make its imports and takes off what went into its exports.",
+   "invented": true,
+   "table": {
+    "caption": "Emissions of three countries (invented data for practice)",
+    "cols": [
+     "Country",
+     "People, millions",
+     "Released at home, million tonnes",
+     "After trade, million tonnes"
+    ],
+    "rows": [
+     [
+      "Arvo",
+      "50",
+      "400",
+      "500"
+     ],
+     [
+      "Belm",
+      "600",
+      "1,500",
+      "1,350"
+     ],
+     [
+      "Ceder",
+      "100",
+      "100",
+      "105"
+     ]
+    ]
+   }
+  },
+  "environmental-sociology-s2": {
+   "kind": "quantitative",
+   "title": "How many boats?",
+   "text": "An invented bay is open to all. The table shows a year's catch with different numbers of boats.",
+   "invented": true,
+   "table": {
+    "caption": "Catch in Larn Bay (invented data for practice)",
+    "cols": [
+     "Boats",
+     "Total catch, tonnes",
+     "Catch for each boat, tonnes"
+    ],
+    "rows": [
+     [
+      "5",
+      "100",
+      "20"
+     ],
+     [
+      "10",
+      "160",
+      "16"
+     ],
+     [
+      "15",
+      "150",
+      "10"
+     ]
+    ]
+   }
+  },
+  "environmental-sociology-s3": {
+   "kind": "text",
+   "title": "The lighter bottle",
+   "text": "Read about an invented firm. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "Clearwell sells water in bottles. Five years ago it launched a bottle with 30% less plastic. The state gave it a green prize. The union was glad of 200 new jobs. Sales have doubled since, for people like the light bottle, and the price is lower. The firm's report says: ‘We have never been greener.’ A woman who cleans the beach says: ‘I have never been so tired.’"
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-environmental-sociology-1",
+   "unit": "population-environment",
+   "topic": "environmental-sociology",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does environmental sociology add to what biology and chemistry say about nature?",
+   "options": [
+    "How gases trap heat in the air",
+    "Which species live in a forest and how many of each there are",
+    "What the weather will be next week",
+    "How societies cause, notice and answer the damage"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Rivers do not dirty themselves. And a dirty river may be there for years before it becomes a public issue.",
+    "options": [
+     "Physics and chemistry explain this.",
+     "This is work for an ecologist.",
+     "This is a forecast.",
+     "Right: it asks who acts, who gains and who decides."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-sociology-2",
+   "unit": "population-environment",
+   "topic": "environmental-sociology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many tonnes for each person did Belm release at home?",
+   "stimulus": "environmental-sociology-s1",
+   "why": {
+    "correct": "$\\frac{1500}{600} = 2.5$ tonnes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1500,
+      600
+     ]
+    },
+    "prob": false,
+    "unit": "tonnes",
+    "tol": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        400,
+        50
+       ]
+      },
+      "why": "That is Arvo, with 8 tonnes. Use the row for Belm."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        600,
+        1500
+       ]
+      },
+      "why": "You divided the wrong way round."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-sociology-3",
+   "unit": "population-environment",
+   "topic": "environmental-sociology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as large as Belm's is Arvo's figure for each person after trade is counted?",
+   "stimulus": "environmental-sociology-s1",
+   "why": {
+    "correct": "Arvo: $\\frac{500}{50} = 10$ tonnes. Belm: $\\frac{1350}{600} = 2.25$. $\\frac{10}{2.25} \\approx 4.4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        500,
+        50
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1350,
+        600
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          400,
+          50
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1500,
+          600
+         ]
+        }
+       ]
+      },
+      "why": "That is the ratio before trade, 3.2."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        500,
+        1350
+       ]
+      },
+      "why": "You compared the totals. Divide by the people first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-sociology-4",
+   "unit": "population-environment",
+   "topic": "environmental-sociology",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A minister from Arvo says, \"Belm is the world's problem.\" Which reply uses the table best?",
+   "stimulus": "environmental-sociology-s1",
+   "options": [
+    "In total, yes; for each person, Arvo is far ahead",
+    "No, since Belm releases less in total than Arvo does",
+    "Yes, since each person in Belm releases more than a person in Arvo",
+    "No, since trade makes the figures for the two countries equal once imports have been counted"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Total, for each person, after trade, or added up over 150 years: talks on climate are to a large part a quarrel about which of these is fair.",
+    "options": [
+     "Right: each ranking is correct and answers another question.",
+     "Belm releases more: 1,500 against 400.",
+     "It is 2.5 against 8.",
+     "After trade the gap for each person is wider."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-sociology-5",
+   "unit": "population-environment",
+   "topic": "environmental-sociology",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "There are 10 boats. A crew without work could join and would land about 13 tonnes. Why will it join, although the bay is getting worse?",
+   "stimulus": "environmental-sociology-s2",
+   "options": [
+    "It does not know that fish can run out",
+    "The total catch will rise for as long as boats are added",
+    "The other crews will pay it to join",
+    "It gains the whole catch and shares the loss"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Garrett Hardin called this the tragedy of the commons in 1968. It is the free rider problem from Chapter 2 with a fishing net.",
+    "options": [
+     "It may know this well. The gain still speaks for going.",
+     "With 15 boats the total is lower than with 10.",
+     "They have no reason to.",
+     "Right: 13 tonnes are its own, and the damage is spread over eleven boats."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-sociology-6",
+   "unit": "population-environment",
+   "topic": "environmental-sociology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Elinor Ostrom studied villages that shared forests, pastures and fishing grounds for centuries without ruin. What had they done?",
+   "stimulus": "environmental-sociology-s2",
+   "options": [
+    "They had left the resource open to anyone",
+    "They had sold the resource to one owner, who then hired the rest of the village",
+    "They made their own rules and watched each other",
+    "They had waited for the government to act"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "She received the Nobel Prize in economics in 2009. Her cases were mostly small groups with something at stake. The air of the whole planet is harder.",
+    "options": [
+     "That is Hardin's case, which ends badly.",
+     "This is a common proposal and not what she described.",
+     "Right: users knew who belonged, what was allowed and what a breach would cost.",
+     "In most of her cases the users acted on their own."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-sociology-7",
+   "unit": "population-environment",
+   "topic": "environmental-sociology",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The crews of Larn Bay agree on 10 boats, and next year the catch is 171 tonnes. What else might explain the rise?",
+   "stimulus": "environmental-sociology-s2",
+   "options": [
+    "The agreement, since it came first",
+    "A good year for fish",
+    "The number of boats, which was the same as in the row for 10",
+    "The size of the tonne"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A similar bay without an agreement would help. So would more years.",
+    "options": [
+     "This is the claim to be tested. Coming first is not enough.",
+     "Right: one year with one bay cannot separate luck from rules.",
+     "This row had 160, so the number alone does not explain 171.",
+     "It has not changed."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-sociology-8",
+   "unit": "population-environment",
+   "topic": "environmental-sociology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much plastic does the firm use now, as a percent of what it used five years ago?",
+   "stimulus": "environmental-sociology-s3",
+   "why": {
+    "correct": "$0.70 \\times 2 = 1.40$, or $140\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      0.7,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        0.7
+       ]
+      },
+      "why": "That is for each bottle. Sales have doubled."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        2
+       ]
+      },
+      "why": "You left out that each bottle is lighter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-sociology-9",
+   "unit": "population-environment",
+   "topic": "environmental-sociology",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which theory would the firm's report please, and which would the woman on the beach?",
+   "stimulus": "environmental-sociology-s3",
+   "options": [
+    "The treadmill of production, then ecological modernization",
+    "The tragedy of the commons, then the Boserup thesis",
+    "Metabolic rift for the firm, and the Protestant ethic for the woman who cleans up",
+    "Ecological modernization, then the treadmill of production"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Allan Schnaiberg noted who runs on the treadmill together: firms want profit, unions want jobs, the state wants taxes. That is why it is hard to step off.",
+    "options": [
+     "These are swapped. The treadmill is a warning about growth.",
+     "No shared pasture and no farming are in the story.",
+     "Neither fits what is said.",
+     "Right: one points to cleaner bottles, the other to more and more of them."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-sociology-10",
+   "unit": "population-environment",
+   "topic": "environmental-sociology",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do we call it when savings on each bottle lead to more bottles?",
+   "stimulus": "environmental-sociology-s3",
+   "options": [
+    "Planned obsolescence",
+    "Population momentum",
+    "The rebound effect",
+    "Goal displacement, because the firm has lost sight of its first aim, which was to sell water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "William Stanley Jevons saw it in 1865: better steam engines went with more use of coal. In most cases today the rebound is smaller than the saving.",
+    "options": [
+     "This is about products made to age early.",
+     "That is about births.",
+     "Right: part of the saving, or here all of it and more, is eaten up.",
+     "It sells a good deal of water."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-sociology-11",
+   "unit": "population-environment",
+   "topic": "environmental-sociology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "In an invented country population grows by 20%, and what each person buys grows by 50%. Technology cuts the emissions of each dollar spent by half. How do total emissions change? Give the new total as a percent of the old.",
+   "why": {
+    "correct": "$1.2 \\times 1.5 \\times 0.5 = 0.90$, so $90\\%$: a fall of 10%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      1.2,
+      1.5,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        1.2,
+        1.5
+       ]
+      },
+      "why": "You left out the technology."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        100,
+        20
+       ]
+      },
+      "why": "Multiply the three factors. Adding 20, 50 and −50 gives 120."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-sociology-12",
+   "unit": "population-environment",
+   "topic": "environmental-sociology",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Jonah sorts his trash, feels guilty about each flight and thinks, \"It all depends on me.\" What would a sociologist add?",
+   "options": [
+    "Much is settled before he chooses",
+    "What he does has no effect, so he can stop",
+    "Guilt is the best way to protect nature",
+    "He should persuade his friends to feel as guilty as he does"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The term carbon footprint was made popular by an oil company's advertising campaign in the early 2000s. It moved attention from the makers of fuel to its buyers.",
+    "options": [
+     "Right: how power is made, where homes stand and what stores sell.",
+     "It has a small effect, and it can influence others.",
+     "There is little evidence for this, and guilt can wear people out.",
+     "This spreads the trouble and leaves the issue."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-sociology-13",
+   "unit": "population-environment",
+   "topic": "environmental-sociology",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lake had been full of algae for years. It became \"a problem\" when a doctor, a fishing club and a newspaper spoke up together. Which approach studies this step?",
+   "options": [
+    "The view that the algae were invented by the press",
+    "Exchange theory",
+    "The study of social mobility",
+    "The construction of social problems"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "John Hannigan described the steps: someone finds it, someone presents it, and many quarrel over it. This is why some harms get laws and others get silence.",
+    "options": [
+     "The algae were there. What was made is the public issue.",
+     "This looks at what people give and get.",
+     "This is about moves up and down.",
+     "Right: harm is real, and someone has to make it count as an issue."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-sociology-14",
+   "unit": "population-environment",
+   "topic": "environmental-sociology",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented region of 2 million people has an ecological footprint of 5 hectares for each person. It has 6 million hectares of its own. How many million hectares of other regions' land and water does it live on?",
+   "why": {
+    "correct": "$2 \\times 5 = 10$ million hectares. $10 - 6 = 4$ million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        5
+       ]
+      },
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "million hectares",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        5
+       ]
+      },
+      "why": "That is the whole footprint. Take off the region's own land."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6,
+        2
+       ]
+      },
+      "why": "That is the region's own land for each person."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-sociology-15",
+   "unit": "population-environment",
+   "topic": "environmental-sociology",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A rich country cut its emissions by 20% while its economy grew. What would a treadmill theorist want to check first?",
+   "options": [
+    "Whether its people are happier than before",
+    "Emissions behind its imports",
+    "Whether its economy has truly grown",
+    "How many of its people work in environmental groups and how often these groups hold meetings"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For several European countries emissions have fallen even when imports are counted, though more slowly than the climate targets ask for.",
+    "options": [
+     "This is worth asking and does not test the claim.",
+     "Right: steel and clothes may now be made, and their smoke released, somewhere else.",
+     "That is one part of the claim. The doubt is about the emissions.",
+     "It may explain the policy, not where the smoke went."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-sociology-16",
+   "unit": "population-environment",
+   "topic": "environmental-sociology",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are cases of a metabolic rift? Select all that apply.",
+   "options": [
+    "Grain is shipped to cities, their sewage goes to the sea, and the fields need bought fertilizer",
+    "A farmer spreads the manure of her cows on the field that feeds them",
+    "Animals are raised far from the fields that grow their feed, and the manure piles up in lakes of waste",
+    "A family composts its kitchen scraps for the garden"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "John Bellamy Foster built the idea on Marx's remarks about soil in the nineteenth century.",
+    "options": [
+     "Right: the nutrients no longer return to the soil.",
+     "Not right: this closes the cycle.",
+     "Right: one place has too much and another too little.",
+     "Not right: this too closes the cycle."
+    ]
+   }
+  },
+  {
+   "id": "sgy-environmental-sociology-17",
+   "unit": "population-environment",
+   "topic": "environmental-sociology",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on society and nature.",
+   "why": {
+    "correct": "The first is about rules, the second about the economy, the third is a measure."
+   },
+   "specific": {
+    "frame": "Ruin of a shared resource by users who each gain from taking more is the tragedy of the ___. Dependence on endless growth is the ___ of production. The land and water needed for a way of life is its ecological ___.",
+    "slots": {
+     "a": {
+      "label": "Shared",
+      "options": [
+       "commons",
+       "crowd"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The word means a shared good, not a mass of people."
+      }
+     },
+     "b": {
+      "label": "Endless growth",
+      "options": [
+       "treadmill",
+       "means"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The means of production are land, tools and factories."
+      }
+     },
+     "c": {
+      "label": "Area needed",
+      "options": [
+       "footprint",
+       "frontier"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A frontier is an edge of settlement."
+      }
+     }
+    },
+    "model": "Ruin of a shared resource by users who each gain from taking more is the tragedy of the commons. Dependence on endless growth is the treadmill of production. The land and water needed for a way of life is its ecological footprint."
+   }
+  }
+ ]
+}
