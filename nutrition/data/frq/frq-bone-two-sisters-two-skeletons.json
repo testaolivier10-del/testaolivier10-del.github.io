@@ -1,0 +1,219 @@
+{
+ "id": "frq-bone-two-sisters-two-skeletons",
+ "type": "problem",
+ "points": 10,
+ "title": "Two sisters, two skeletons",
+ "units": [
+  "bone-nutrients"
+ ],
+ "topics": [
+  "osteoporosis",
+  "calcium",
+  "vitamin-d",
+  "bone-remodeling"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two sisters at a bone clinic",
+  "invented": true,
+  "text": "Ines is 66 and Marta is 68. They have the same parents and grew up at the same table. Ines worked as a mail carrier on foot. Marta drove a night bus and has taken a cortisone-type medicine for her lungs for ten years. For the hip, the clinic uses an average of 0.86 and a standard deviation of 0.12 g per cm² for young adults.",
+  "table": {
+   "caption": "Findings at the clinic (invented data for practice)",
+   "cols": [
+    "",
+    "Ines",
+    "Marta"
+   ],
+   "rows": [
+    [
+     "Hip density (g per cm²)",
+     "0.77",
+     "0.53"
+    ],
+    [
+     "Calcium from food (mg a day)",
+     "1,150",
+     "620"
+    ],
+    [
+     "25-hydroxyvitamin D (nmol/L)",
+     "58",
+     "26"
+    ],
+    [
+     "Blood calcium (usual 8.8 to 10.4 mg/dL)",
+     "9.5",
+     "9.3"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate both T-scores and say which range each one is in. Type the T-score of Marta to check it.",
+   "rubric": [
+    {
+     "point": "Ines: $\\frac{0.77 - 0.86}{0.12} = -0.75$, the usual range.",
+     "accept": [
+      "−0.75, normal"
+     ]
+    },
+    {
+     "point": "Marta: $\\frac{0.53 - 0.86}{0.12} = -2.75$, osteoporosis.",
+     "accept": [
+      "−2.75, osteoporosis"
+     ]
+    }
+   ],
+   "sample": "Ines has $\\frac{0.77 - 0.86}{0.12} = -0.75$, which is in the usual range. Marta has $\\frac{0.53 - 0.86}{0.12} = -2.75$, which is osteoporosis.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "zscore",
+      "args": [
+       0.53,
+       0.86,
+       0.12
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "zscore",
+        "args": [
+         0.86,
+         0.53,
+         0.12
+        ]
+       },
+       "why": "The sign is turned around. Take the measured value minus the average."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Marta says: \"My blood calcium is fine, so my bones have enough.\" Explain her mistake with the hormone that is involved.",
+   "rubric": [
+    {
+     "point": "When intake or absorption is low, parathyroid hormone rises and takes calcium out of bone.",
+     "accept": [
+      "PTH calls calcium from bone"
+     ]
+    },
+    {
+     "point": "So the blood level stays normal while the skeleton loses calcium.",
+     "accept": [
+      "blood is kept steady at the cost of bone"
+     ]
+    }
+   ],
+   "sample": "With little calcium coming in, parathyroid hormone rises. It makes bone give up calcium and the kidneys hold it back. The blood stays normal, and the bone pays for it."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "How much calcium does Marta absorb if the share is 20% because of her low vitamin D, and how much would it be at 30%?",
+   "rubric": [
+    {
+     "point": "$620 \\times 0.20 = 124$ mg.",
+     "accept": [
+      "124 mg"
+     ]
+    },
+    {
+     "point": "$620 \\times 0.30 = 186$ mg, half as much again.",
+     "accept": [
+      "186 mg"
+     ]
+    }
+   ],
+   "sample": "At 20% she absorbs $620 \\times 0.20 = 124$ mg a day. At 30% it would be $620 \\times 0.30 = 186$ mg, so 62 mg more from the same food.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       620,
+       0.3
+      ]
+     },
+     "prob": false,
+     "unit": "mg",
+     "askUnit": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         620,
+         0.2
+        ]
+       },
+       "why": "That is the amount at 20%. Type the amount at 30%."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Name two reasons other than calcium and vitamin D that can explain why the bones of the sisters differ, and say how each one works.",
+   "rubric": [
+    {
+     "point": "Load: walking with mail signals bone to stay strong, and sitting does not.",
+     "accept": [
+      "weight-bearing activity",
+      "carrying mail is a load"
+     ]
+    },
+    {
+     "point": "The cortisone-type medicine lowers building and raises loss of bone.",
+     "accept": [
+      "secondary osteoporosis from the medicine"
+     ]
+    }
+   ],
+   "sample": "Ines carried a load on foot for years, which is a signal to keep bone. Marta sat at work. Marta also takes a cortisone-type medicine, which slows the building of bone and is a common cause of secondary osteoporosis."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Marta wants to treat this with calcium tablets alone. Give two points she should discuss with her doctor.",
+   "rubric": [
+    {
+     "point": "Calcium alone has not been shown to prevent fractures well. A medicine such as a bisphosphonate may be needed.",
+     "accept": [
+      "medicine that slows osteoclasts"
+     ]
+    },
+    {
+     "point": "Her low vitamin D has to be treated, or strength and balance training started to prevent falls, or the cortisone dose reviewed.",
+     "accept": [
+      "treat vitamin D",
+      "fall prevention",
+      "review of the medicine"
+     ]
+    }
+   ],
+   "sample": "Tablets alone do not treat osteoporosis. She should ask about a medicine that slows bone loss. Her low vitamin D needs treatment as well, and exercise for strength and balance can prevent falls."
+  }
+ ]
+}
