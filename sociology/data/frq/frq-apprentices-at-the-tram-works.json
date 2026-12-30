@@ -1,0 +1,236 @@
+{
+ "id": "frq-apprentices-at-the-tram-works",
+ "type": "problem",
+ "points": 10,
+ "title": "Apprentices at the tram works",
+ "units": [
+  "race-ethnicity"
+ ],
+ "topics": [
+  "theories-race",
+  "institutional-racism",
+  "prejudice-discrimination-soc"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Who becomes an apprentice?",
+  "invented": true,
+  "text": "The tram works in the city of Halden takes on apprentices. Applicants must live in one of six districts near the works, a rule from 1952. They then have an interview. The director says, \"I do not see race, and neither does our rule.\" In 1952 the city still barred Black families from renting in five of the six districts.",
+  "table": {
+   "caption": "One year of applications (invented data for practice)",
+   "cols": [
+    "",
+    "White",
+    "Black"
+   ],
+   "rows": [
+    [
+     "Young people in the city who want a place",
+     "500",
+     "400"
+    ],
+    [
+     "Live in one of the six districts",
+     "400",
+     "120"
+    ],
+    [
+     "Taken on after the interview",
+     "100",
+     "18"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What percent of each group passes the district rule? Explain why the rule can be a case of institutional racism although it does not mention race.",
+   "rubric": [
+    {
+     "point": "White: 400 ÷ 500 = 80%. Black: 120 ÷ 400 = 30%.",
+     "accept": [
+      "80% and 30%"
+     ]
+    },
+    {
+     "point": "The rule carries past segregation into the present and has an unequal effect, whatever anyone intends.",
+     "accept": [
+      "neutral on paper, unequal in effect",
+      "disparate impact"
+     ]
+    }
+   ],
+   "sample": "Of the white applicants 400 of 500, or 80%, pass the rule. Of the Black applicants 120 of 400, or 30%, do. The rule names no group. But Black families were shut out of five of the six districts by law, so the rule passes old segregation on into today's hiring.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       120,
+       400
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "value": 24,
+       "why": "You divided 120 by 500, the number of white applicants. Divide by the 400 Black applicants."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What percent of those who reach the interview are taken on in each group? What does this suggest about the interview, and why is it not yet proof of prejudice?",
+   "rubric": [
+    {
+     "point": "White: 100 ÷ 400 = 25%. Black: 18 ÷ 120 = 15%. This may point to unequal treatment in the interview.",
+     "accept": [
+      "25% and 15%, possible discrimination"
+     ]
+    },
+    {
+     "point": "It is not proof, since the applicants may differ in other ways, or the figures show an act and not the attitude behind it.",
+     "accept": [
+      "compare people with equal records",
+      "motive unknown"
+     ]
+    }
+   ],
+   "sample": "At the interview 100 of 400, or 25%, of the white and 18 of 120, or 15%, of the Black applicants are taken on. This may be discrimination. It is not proof of prejudice. The applicants might differ in grades or experience, and even unequal treatment would not show what the interviewer felt.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       18,
+       120
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "value": 4.5,
+       "why": "That is the share of all 400 who wanted a place. Divide by the 120 who reached the interview."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Over both steps, how many times as likely is a white applicant to become an apprentice as a Black applicant? Say which of the two steps adds more to the gap.",
+   "rubric": [
+    {
+     "point": "White: 100 ÷ 500 = 20%. Black: 18 ÷ 400 = 4.5%. 20 ÷ 4.5 = 4.4 times.",
+     "accept": [
+      "4.4",
+      "about 4 and a half times"
+     ]
+    },
+    {
+     "point": "The district rule adds more: 80 ÷ 30 = 2.7 times, against 25 ÷ 15 = 1.7 times at the interview.",
+     "accept": [
+      "the first step"
+     ]
+    }
+   ],
+   "sample": "In all 20% of the white and 4.5% of the Black applicants become apprentices, so the chance is 20 ÷ 4.5 = 4.4 times as high. The district rule makes a ratio of 2.7 and the interview one of 1.7. The rule that sounds neutral does more harm than the interview, and the two multiply.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "pct",
+        "args": [
+         100,
+         500
+        ]
+       },
+       {
+        "fn": "pct",
+        "args": [
+         18,
+         400
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.08,
+     "mistakes": [
+      {
+       "value": 15.5,
+       "why": "That is the gap in percentage points. Divide to get how many times as likely."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Design a check that would show whether the interviewer treats names or faces unequally. Say what must be alike.",
+   "rubric": [
+    {
+     "point": "Send matched applicants, or matched written applications, who differ in race or in names linked to race.",
+     "accept": [
+      "audit study",
+      "correspondence test"
+     ]
+    },
+    {
+     "point": "All else is alike: grades, experience, address, wording, and who goes first is decided by chance.",
+     "accept": [
+      "same qualifications",
+      "random order"
+     ]
+    }
+   ],
+   "sample": "The city could run an audit study. Matched young people with the same grades, experience and training for the interview apply in random order. The pairs differ in race. If one side is taken on more often over many pairs, race makes the difference."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "How would a critical race theorist read the director's sentence? Give one objection that a critic of this theory could raise.",
+   "rubric": [
+    {
+     "point": "Reading: a claim not to see race can protect an advantage that old rules created.",
+     "accept": [
+      "neutral words hide unequal results",
+      "color-blind talk leaves the rule alone"
+     ]
+    },
+    {
+     "point": "Objection: one that a critic would own, such as that judging each person without regard to race is the right aim, or that the theory gives too little weight to progress.",
+     "accept": [
+      "equal treatment without race as the goal",
+      "stories are weak evidence"
+     ]
+    }
+   ],
+   "sample": "A critical race theorist would say that the director's sentence protects the rule. By not looking at race he does not see that the rule repeats the segregation of 1952. A critic could answer that treating each applicant without regard to race is the right goal, and that the fault lies in one outdated rule and not in the goal."
+  }
+ ]
+}
