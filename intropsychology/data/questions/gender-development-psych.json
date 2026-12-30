@@ -1,0 +1,594 @@
+{
+ "stimuli": {
+  "gender-development-psych-s1": {
+   "kind": "quantitative",
+   "title": "Who says they are LGBTQ+?",
+   "text": "Gallup interviewed 13,454 US adults in 2025 and asked whether they identify as lesbian, gay, bisexual, transgender or another identity. Overall, 9.0% said yes. In 2012 it was 3.5%.",
+   "source": "Gallup, 2025",
+   "table": {
+    "caption": "LGBTQ+ identification by age, 2025",
+    "cols": [
+     "Age group",
+     "Said yes"
+    ],
+    "rows": [
+     [
+      "18 to 29",
+      "23.0%"
+     ],
+     [
+      "30 to 49",
+      "10.4%"
+     ],
+     [
+      "50 to 64",
+      "3.1%"
+     ],
+     [
+      "65 and over",
+      "2.3%"
+     ]
+    ]
+   }
+  },
+  "gender-development-psych-s2": {
+   "kind": "quantitative",
+   "title": "How different are women and men?",
+   "text": "A 2015 synthesis gathered more than 100 meta-analyses covering more than 12 million people, on measures from aggression to reading to self-esteem. For more than 75% of the psychological characteristics studied, the two distributions overlapped by nearly 80%.",
+   "source": "Zell, Krizan and Teeter, synthesis, 2015",
+   "table": {
+    "caption": "Pattern across more than 100 meta-analyses",
+    "cols": [
+     "Kind of measure",
+     "Typical result"
+    ],
+    "rows": [
+     [
+      "Most abilities, personality measures, well-being",
+      "Small difference, heavy overlap"
+     ],
+     [
+      "Physical aggression",
+      "Men higher on average"
+     ],
+     [
+      "Interest in things against people",
+      "One of the larger gaps"
+     ],
+     [
+      "Self-reported sensitivity to pain",
+      "Women higher on average"
+     ]
+    ]
+   }
+  },
+  "gender-development-psych-s3": {
+   "kind": "text",
+   "title": "Three conversations",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Reza, 29:</b> \"I was raised as a girl. From about four I kept saying I was a boy. At 22 I began to live as one, and the restlessness I had felt for years stopped.\"</p><p><b>Mira, 34:</b> \"I am a woman and I always have been. I married a woman. My family took that harder than anything else about me.\"</p><p><b>Jon, 41:</b> \"I was born with a difference of sex development. My parents were told to decide early. I wish they had waited and let me take part in it.\"</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-gender-development-psych-1",
+   "unit": "development",
+   "topic": "gender-development-psych",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between gender identity and sexual orientation?",
+   "options": [
+    "Identity is private; orientation is public",
+    "Identity is who you are; orientation is who attracts you",
+    "Identity is chosen; orientation is inborn",
+    "They are two words for the same thing, used in different decades"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A transgender man may be attracted to women, to men, to both or to nobody.",
+    "options": [
+     "Either can be private or public.",
+     "Right: knowing one tells you nothing about the other.",
+     "Neither is chosen in the way a hobby is, and both involve development.",
+     "They describe different things and can combine in any way."
+    ]
+   }
+  },
+  {
+   "id": "ips-gender-development-psych-2",
+   "unit": "development",
+   "topic": "gender-development-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times higher is the share among 18- to 29-year-olds than among those 65 and over?",
+   "stimulus": "gender-development-psych-s1",
+   "why": {
+    "correct": "$23.0/2.3 = 10$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        23,
+        2.3
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 20.7,
+      "why": "That is the difference in percentage points. The question asks how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-gender-development-psych-3",
+   "unit": "development",
+   "topic": "gender-development-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many of the 13,454 people interviewed would be expected to say yes, at the overall rate of 9.0%?",
+   "stimulus": "gender-development-psych-s1",
+   "why": {
+    "correct": "$0.09 \\times 13{,}454 = 1{,}211$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        13454,
+        0.09
+       ]
+      },
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "askUnit": false,
+    "tol": 8,
+    "mistakes": [
+     {
+      "value": 1345,
+      "why": "That would be 10%. The rate given is 9.0%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-gender-development-psych-4",
+   "unit": "development",
+   "topic": "gender-development-psych",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which explanation of the age pattern is best supported?",
+   "stimulus": "gender-development-psych-s1",
+   "options": [
+    "Younger people are freer to say so",
+    "Something in the environment is changing orientation",
+    "The survey reached young people and nobody else",
+    "Older people are not telling the truth to the interviewer"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Of the 9.0%, 5.3 points were people identifying as bisexual, 1.6 gay, 1.4 lesbian and 1.1 transgender.",
+    "options": [
+     "Right: most of the rise is in people calling themselves bisexual, and saying so openly is easier than it was.",
+     "No such cause has been identified, and surveys of behavior have changed far less than surveys of labels.",
+     "The sample covers every adult age group.",
+     "There is no need for that assumption. Many grew up where saying so was dangerous."
+    ]
+   }
+  },
+  {
+   "id": "ips-gender-development-psych-5",
+   "unit": "development",
+   "topic": "gender-development-psych",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would you need in order to show that the share of people with same-sex attraction itself has risen?",
+   "stimulus": "gender-development-psych-s1",
+   "options": [
+    "A larger sample in 2025",
+    "A list of the exact words people used to describe themselves in each year",
+    "Measures of attraction and behavior over time",
+    "The same interviewers in both years"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Surveys that ask about attraction and behavior show smaller changes over time than surveys that ask about labels.",
+    "options": [
+     "Size does not fix a change in what is being measured.",
+     "That still measures labels.",
+     "Right: a question about labels measures labels, and these have moved less.",
+     "Useful, but it does not separate labels from attraction."
+    ]
+   }
+  },
+  {
+   "id": "ips-gender-development-psych-6",
+   "unit": "development",
+   "topic": "gender-development-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the distributions overlap by about 80%, what share do they not share?",
+   "stimulus": "gender-development-psych-s2",
+   "why": {
+    "correct": "$100 - 80 = 20\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "That is the overlap itself. The question asks for the rest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-gender-development-psych-7",
+   "unit": "development",
+   "topic": "gender-development-psych",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the gender similarities hypothesis claim?",
+   "stimulus": "gender-development-psych-s2",
+   "options": [
+    "Men and women should be treated identically in law",
+    "Women and men are alike on most measures",
+    "No differences exist between women and men",
+    "The differences that exist are caused by the body"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A few measures, such as physical aggression and some interests, show larger gaps.",
+    "options": [
+     "It is a claim about data, not a policy.",
+     "Right: Janet Hyde drew this from large reviews of effect sizes.",
+     "Some differences are reliable, and a few are sizeable.",
+     "The hypothesis is about how large differences are, not what causes them."
+    ]
+   }
+  },
+  {
+   "id": "ips-gender-development-psych-8",
+   "unit": "development",
+   "topic": "gender-development-psych",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A manager reads that men score higher on average in physical aggression and decides not to hire women for a job that needs firmness under pressure. What is wrong with this reasoning?",
+   "stimulus": "gender-development-psych-s2",
+   "options": [
+    "The research behind the finding is unreliable",
+    "An average says little about an applicant",
+    "Women score higher on aggression",
+    "Aggression is not something that can be measured"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Using a group average to judge a person is the same error you met with intelligence test scores.",
+    "options": [
+     "The finding is one of the better established ones.",
+     "Right: the overlap is large, and firmness under pressure is not that measure anyway.",
+     "They do not, on physical aggression as measured here.",
+     "It can be, in several ways."
+    ]
+   }
+  },
+  {
+   "id": "ips-gender-development-psych-9",
+   "unit": "development",
+   "topic": "gender-development-psych",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a synthesis of more than 100 meta-analyses add something that one study cannot?",
+   "stimulus": "gender-development-psych-s2",
+   "options": [
+    "It proves that the differences are caused by upbringing",
+    "It makes the differences between individuals disappear",
+    "It shows the typical size of the differences",
+    "It removes the need for any further studies of the question"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Reviewing the size of effects, and not only whether they exist, changes the picture in many fields.",
+    "options": [
+     "A synthesis of sizes cannot settle causes.",
+     "Differences between individuals remain large.",
+     "Right: single studies that find a gap are published more readily than those that do not.",
+     "New questions still need new studies."
+    ]
+   }
+  },
+  {
+   "id": "ips-gender-development-psych-10",
+   "unit": "development",
+   "topic": "gender-development-psych",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Name what each person is describing.",
+   "stimulus": "gender-development-psych-s3",
+   "why": {
+    "correct": "Identity, orientation and bodily sex characteristics are three separate things."
+   },
+   "specific": {
+    "frame": "Reza is describing his ___. Mira is describing her ___. Jon is describing being ___.",
+    "slots": {
+     "a": {
+      "label": "Reza",
+      "options": [
+       "gender identity",
+       "sexual orientation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He says nothing about who attracts him."
+      }
+     },
+     "b": {
+      "label": "Mira",
+      "options": [
+       "sexual orientation",
+       "gender identity"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She states that her identity has not been in question."
+      }
+     },
+     "c": {
+      "label": "Jon",
+      "options": [
+       "intersex",
+       "transgender"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He describes bodily features at birth, not a difference between identity and the sex recorded."
+      }
+     }
+    },
+    "model": "Reza describes his sense of who he is, Mira describes whom she married, and Jon describes being born with features that do not fit the usual definitions."
+   }
+  },
+  {
+   "id": "ips-gender-development-psych-11",
+   "unit": "development",
+   "topic": "gender-development-psych",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mira says her family found her marriage harder to accept than anything else. Which research finding fits that?",
+   "stimulus": "gender-development-psych-s3",
+   "options": [
+    "Family reactions make no difference once a person is an adult",
+    "Family acceptance strongly predicts well-being",
+    "Reactions from strangers are what matter here",
+    "A person’s orientation changes when the family objects to it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is also why the professional bodies oppose attempts to change a person’s orientation, which are linked with harm and are not effective.",
+    "options": [
+     "They are linked with mental health well into adulthood.",
+     "Right: in studies of LGBTQ+ young people, family support goes with far better outcomes.",
+     "Close relationships matter most.",
+     "There is no evidence that disapproval changes orientation."
+    ]
+   }
+  },
+  {
+   "id": "ips-gender-development-psych-12",
+   "unit": "development",
+   "topic": "gender-development-psych",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does current research say about what shapes sexual orientation?",
+   "stimulus": "gender-development-psych-s3",
+   "options": [
+    "It is decided after the first relationship",
+    "It is fixed by one gene",
+    "It is learned from the example of parents and friends",
+    "Prenatal and genetic factors contribute"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Reviews also report that many people describe their attractions as stable, while a minority describe change over time, more often among women.",
+    "options": [
+     "Most people report attraction before any relationship.",
+     "Large genetic studies find many variants, each with a tiny effect.",
+     "Reviews find no support for this.",
+     "Right: a 2016 review concluded this, and found no support for social learning accounts."
+    ]
+   }
+  },
+  {
+   "id": "ips-gender-development-psych-13",
+   "unit": "development",
+   "topic": "gender-development-psych",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Four-year-old Nils says that his neighbor cannot be a firefighter because she is a woman, although he has met her at the station in uniform. Which account explains this best?",
+   "options": [
+    "Gender schema theory",
+    "Observational learning alone",
+    "The gender similarities hypothesis",
+    "Sexual orientation"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The children’s rules are often stricter than their parents’. Many soften them by about age 8.",
+    "options": [
+     "Right: what does not fit the schema is overlooked or changed to fit.",
+     "Observation would have taught him the opposite here.",
+     "That is a claim about the size of adult differences.",
+     "That is about attraction, not about jobs."
+    ]
+   }
+  },
+  {
+   "id": "ips-gender-development-psych-14",
+   "unit": "development",
+   "topic": "gender-development-psych",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A study finds that parents interrupt daughters more than sons during a science task. Which concept does this bear on?",
+   "options": [
+    "Gender identity, the child’s own sense of who she is",
+    "Cognitive reserve",
+    "Intersex differences",
+    "Gender typing through treatment"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Children also seek out what fits their schema, so treatment and choice push in the same direction.",
+    "options": [
+     "The study is about treatment, not about the sense of self.",
+     "That belongs to the lesson on later life.",
+     "That concerns bodily characteristics at birth.",
+     "Right: small differences in how children are treated add up over the years."
+    ]
+   }
+  },
+  {
+   "id": "ips-gender-development-psych-15",
+   "unit": "development",
+   "topic": "gender-development-psych",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparison between biological and social accounts of gender differences is fair?",
+   "options": [
+    "Both have support and are usually combined",
+    "The biological account has been refuted",
+    "Neither account has any evidence behind it at this point",
+    "The social account has been refuted"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Asking \"which one\" is usually the wrong question. Asking \"how much, for which measure\" is better.",
+    "options": [
+     "Right: prenatal hormones, treatment from birth and a child’s own schema all play a part.",
+     "Prenatal hormone effects are well documented in several species and in people.",
+     "Both rest on substantial bodies of work.",
+     "Differences shift as roles change, which supports it."
+    ]
+   }
+  },
+  {
+   "id": "ips-gender-development-psych-16",
+   "unit": "development",
+   "topic": "gender-development-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the 2025 Gallup data, 5.3 of the 9.0 percentage points came from people identifying as bisexual. What share of LGBTQ+ adults is that?",
+   "why": {
+    "correct": "$5.3/9.0 = 0.589$, about 59%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      5.3,
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 5.3,
+      "why": "That is a share of all adults. The question asks for a share of LGBTQ+ adults."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-gender-development-psych-17",
+   "unit": "development",
+   "topic": "gender-development-psych",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements are supported by current evidence? Select all that apply.",
+   "options": [
+    "Children raised by same-sex parents differ markedly from other children in well-being",
+    "A person’s gender identity and their sexual orientation can combine in any way",
+    "Most psychological measures show heavy overlap between women and men",
+    "Efforts to change a person’s sexual orientation are ineffective and linked with harm"
+   ],
+   "correct": [
+    1,
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Where a difference is found in these studies, it usually tracks the family’s stability and resources, as in other families.",
+    "options": [
+     "Studies find no such difference in children’s adjustment.",
+     "Right: they are separate.",
+     "Right: this is the gender similarities hypothesis, from large reviews.",
+     "Right: the major professional bodies oppose them on this basis."
+    ]
+   }
+  }
+ ]
+}
