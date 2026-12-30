@@ -1,0 +1,583 @@
+{
+ "stimuli": {
+  "play-s1": {
+   "kind": "quantitative",
+   "title": "A morning at the block corner",
+   "text": "Observers note every five minutes how each child plays during free play. Two groups from an invented preschool.",
+   "invented": true,
+   "table": {
+    "caption": "Share of observations (invented data for practice)",
+    "cols": [
+     "Kind of play",
+     "3-year-olds",
+     "5-year-olds"
+    ],
+    "rows": [
+     [
+      "Alone",
+      "25%",
+      "20%"
+     ],
+     [
+      "Beside others (parallel)",
+      "38%",
+      "22%"
+     ],
+     [
+      "With others, no common goal (associative)",
+      "24%",
+      "23%"
+     ],
+     [
+      "With others, common goal (cooperative)",
+      "13%",
+      "35%"
+     ]
+    ]
+   }
+  },
+  "play-s2": {
+   "kind": "quantitative",
+   "title": "An invisible dragon",
+   "text": "In 2004 Marjorie Taylor, Stephanie Carlson and colleagues reported on 100 children in the United States. They were seen at 3 or 4 years and again three years later.",
+   "source": "University of Washington report on Taylor, Carlson and colleagues, Developmental Psychology, 2004",
+   "table": {
+    "caption": "Imaginary companions",
+    "cols": [
+     "Question",
+     "Result"
+    ],
+    "rows": [
+     [
+      "Had an imaginary companion at some time by age 7",
+      "65%"
+     ],
+     [
+      "Were playing with one as preschoolers",
+      "28%"
+     ],
+     [
+      "Were playing with one as schoolchildren",
+      "31%"
+     ],
+     [
+      "Had one that the parents did not know of",
+      "27%"
+     ]
+    ]
+   }
+  },
+  "play-s3": {
+   "kind": "text",
+   "title": "The ferry",
+   "text": "Four children, 4 and 5 years old, on a rug. An assistant writes down what they say.",
+   "source": "Invented passage for practice",
+   "passage": "<p>“This is the ferry. I am the captain.” “I want to be captain!” “You can be the one with the tickets. She can say no to people.” “OK. <i>You</i> need a ticket.” “I have no money.” “This leaf is money.” (In her own voice:) “Say you are sick, and then we have to turn around.” (In a deep voice:) “Turn the ship! A sick man!” “Ferries can't turn around.” “Ours can.”</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-play-1",
+   "unit": "early-childhood-social",
+   "topic": "play",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Two children sit side by side, each building a separate sandcastle. They do not talk or share tools. What did Parten call this?",
+   "options": [
+    "Onlooker behavior",
+    "Parallel play",
+    "Associative play",
+    "Cooperative play, since both of them are building with sand"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Parallel\" as with two lines: near, and never meeting.",
+    "options": [
+     "An onlooker watches others and does not join.",
+     "Right: next to each other, with the same kind of thing, not together.",
+     "Then they would talk, swap tools or lend a hand.",
+     "For that they would need one shared goal, such as a common castle."
+    ]
+   }
+  },
+  {
+   "id": "dvp-play-2",
+   "unit": "early-childhood-social",
+   "topic": "play",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What share of the five-year-olds' play was with other children, with or without a common goal?",
+   "stimulus": "play-s1",
+   "why": {
+    "correct": "$23\\% + 35\\% = 58\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      23,
+      35
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        24,
+        13
+       ]
+      },
+      "why": "That is the sum for the three-year-olds."
+     },
+     {
+      "value": 35,
+      "why": "That is cooperative play alone. Associative play is with others too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-play-3",
+   "unit": "early-childhood-social",
+   "topic": "play",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change with age is largest?",
+   "stimulus": "play-s1",
+   "options": [
+    "Playing alone",
+    "Playing beside others",
+    "Playing with others without a common goal",
+    "Playing with others for a common goal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A common goal needs talk, roles and some patience.",
+    "options": [
+     "It falls by 5 points.",
+     "It falls by 16 points.",
+     "It hardly changes, 24% and 23%.",
+     "Right: from 13% to 35%, a rise of 22 points."
+    ]
+   }
+  },
+  {
+   "id": "dvp-play-4",
+   "unit": "early-childhood-social",
+   "topic": "play",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Parten first saw her types as steps that replace each other. What in the table speaks against this?",
+   "stimulus": "play-s1",
+   "options": [
+    "Older children still play alone a good deal",
+    "Three-year-olds show some cooperative play",
+    "Five-year-olds play together more than three-year-olds",
+    "The numbers in each column add up to 100%, as they should in a table of this kind"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Later studies agree. What a child does alone also becomes richer: puzzles, books, long stories with figures.",
+    "options": [
+     "Right: 20% at 5 years. The types are added, not swapped.",
+     "A few early steps would fit a series of stages.",
+     "This fits her idea.",
+     "That is just how shares work."
+    ]
+   }
+  },
+  {
+   "id": "dvp-play-5",
+   "unit": "early-childhood-social",
+   "topic": "play",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A father worries because his son, 4, often builds alone for half an hour. Which question matters most?",
+   "stimulus": "play-s1",
+   "options": [
+    "Whether he builds higher than other children",
+    "Whether he is a boy or a girl",
+    "Whether he can join others and enjoys it at times",
+    "Whether he will one day become an engineer because of his long hours with blocks"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask about the reason and not just about the amount.",
+    "options": [
+     "The height of a tower says nothing about contact with others.",
+     "Playing alone is common in both.",
+     "Right: chosen play alone is fine. Being unable to join, or being shut out, is another matter.",
+     "Nobody can tell from this."
+    ]
+   }
+  },
+  {
+   "id": "dvp-play-6",
+   "unit": "early-childhood-social",
+   "topic": "play",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many of the 100 children had no imaginary companion by age 7?",
+   "stimulus": "play-s2",
+   "why": {
+    "correct": "$100 - 65 = 35$ children."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      65
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 65,
+      "why": "That is the number who had one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-play-7",
+   "unit": "early-childhood-social",
+   "topic": "play",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which common belief do these numbers contradict?",
+   "stimulus": "play-s2",
+   "options": [
+    "Some children talk to toys",
+    "Such friends fade when school starts",
+    "Young children like to pretend",
+    "Children tell their parents about most of the things that they do during the day"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Schoolchildren seem to talk about them less.",
+    "options": [
+     "Many companions in the study were built on toys.",
+     "Right: 31% of the schoolchildren had one at the time, about as many as among preschoolers.",
+     "The numbers fit this well.",
+     "The table is about one topic. 27% had one that parents did not know of."
+    ]
+   }
+  },
+  {
+   "id": "dvp-play-8",
+   "unit": "early-childhood-social",
+   "topic": "play",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A girl of 5 sets a plate for \"Mr. Moss\", who lives behind the couch. Asked by a researcher, she whispers, \"He is just pretend, you know.\" What does this suggest?",
+   "stimulus": "play-s2",
+   "options": [
+    "She is lonely and has no real friends",
+    "She has lost touch with what is real and what is not",
+    "She wants a second meal",
+    "She is playing, and knows that she is"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Marjorie Taylor found that children often reminded the <i>researchers</i> that it was not real.",
+    "options": [
+     "Children with such companions are, on average, about as sociable as others.",
+     "She says herself that he is pretend.",
+     "She sets the plate for him as part of the story.",
+     "Right: this is typical. She can hold two views of one empty chair."
+    ]
+   }
+  },
+  {
+   "id": "dvp-play-9",
+   "unit": "early-childhood-social",
+   "topic": "play",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What kind of play is this?",
+   "stimulus": "play-s3",
+   "options": [
+    "Parallel play",
+    "Functional play",
+    "Sociodramatic play",
+    "A game with rules, since the passengers are told that they need a ticket"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sara Smilansky described this as the most demanding kind of pretend play.",
+    "options": [
+     "They are building one story together.",
+     "That would be repeating a movement for fun.",
+     "Right: roles, a shared story, and talk that keeps it going.",
+     "The rule is made up as part of the story and can change at any time."
+    ]
+   }
+  },
+  {
+   "id": "dvp-play-10",
+   "unit": "early-childhood-social",
+   "topic": "play",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which line shows that a child can step out of the story and direct it?",
+   "stimulus": "play-s3",
+   "options": [
+    "\"Say you are sick, and then we have to turn around\"",
+    "\"Turn the ship! A sick man!\"",
+    "\"I have no money\"",
+    "\"You need a ticket\""
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Switching between \"in the play\" and \"about the play\" takes practice in seeing two views at once.",
+    "options": [
+     "Right: she speaks as a planner and not as a passenger.",
+     "Here she speaks in her role.",
+     "This is said by the passenger, inside the story.",
+     "This is what the ticket person says to a passenger inside the story."
+    ]
+   }
+  },
+  {
+   "id": "dvp-play-11",
+   "unit": "early-childhood-social",
+   "topic": "play",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How would Vygotsky explain why a wild child of 4 can stand still for minutes as a \"guard\" on this ferry?",
+   "stimulus": "play-s3",
+   "options": [
+    "Standing still is a reflex",
+    "The role gives her a rule that she wants to follow",
+    "She is afraid of the captain",
+    "She has reached the concrete operational stage, in which children can obey rules"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "So pretend play can work as a zone of proximal development. This is an idea with some support, not a proven effect.",
+    "options": [
+     "Reflexes are automatic. This is hard work for her.",
+     "Right: in play a child behaves \"a head taller than himself\", as he put it.",
+     "Nothing in the scene points to fear.",
+     "That is Piaget's term, and it is about logic with real things."
+    ]
+   }
+  },
+  {
+   "id": "dvp-play-12",
+   "unit": "early-childhood-social",
+   "topic": "play",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two boys roll on the grass, pull and push. Which sign tells the adult that this is play and not a fight?",
+   "options": [
+    "One of them is larger",
+    "They make a lot of noise",
+    "They have done it before, on the same patch of grass and at the same time of day",
+    "They laugh, take turns on top, and stay together after"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Rough-and-tumble play may help children to read signals and to keep their strength in check. In most cultures boys do it more.",
+    "options": [
+     "A size difference is found in both.",
+     "Both are loud.",
+     "Fights can repeat as well.",
+     "Right: in a fight faces are tense, one side wants out, and they part."
+    ]
+   }
+  },
+  {
+   "id": "dvp-play-13",
+   "unit": "early-childhood-social",
+   "topic": "play",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about what play does for development are supported by research? Select all that apply.",
+   "options": [
+    "Children who pretend more often also tend to have larger vocabularies",
+    "Experiments have proved that pretend play raises intelligence",
+    "Play helps children just when an adult leads it",
+    "Young mammals of many species play"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "\"Goes with\" and \"causes\" are two claims. For pretend play the second is still open.",
+    "options": [
+     "Correct: this link is found again and again, though it is a correlation.",
+     "A review by Angeline Lillard and colleagues in 2013 found no strong proof.",
+     "Children gain from free play and from guided play.",
+     "Correct: this suggests that play has some use, since it costs energy."
+    ]
+   }
+  },
+  {
+   "id": "dvp-play-14",
+   "unit": "early-childhood-social",
+   "topic": "play",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which is an example of constructive play? Select all that apply.",
+   "options": [
+    "Running down a hill again and again",
+    "Gluing bottle caps on a board to make a face",
+    "Being a baby bird in a nest",
+    "Playing tag"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Drawing, building and collage are constructive. They are also where much of early art and invention begins.",
+    "options": [
+     "This is functional play: movement for its own sake.",
+     "Correct: the child makes something.",
+     "This is pretending.",
+     "This is a game with rules."
+    ]
+   }
+  },
+  {
+   "id": "dvp-play-15",
+   "unit": "early-childhood-social",
+   "topic": "play",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the order in which new kinds of play become common.",
+   "why": {
+    "correct": "Older kinds stay. Adults still bounce balls for fun."
+   },
+   "specific": {
+    "frame": "At about 1 year children enjoy ___. From about 2 years they begin to ___. From about 5 to 7 years they like ___.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "repeating a movement",
+       "acting out a wedding"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This needs roles and a story."
+      }
+     },
+     "b": {
+      "label": "Then",
+      "options": [
+       "pretend that one thing is another",
+       "keep score"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Scores belong to games with rules."
+      }
+     },
+     "c": {
+      "label": "Later",
+      "options": [
+       "games with fixed rules",
+       "shaking a rattle"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is much earlier."
+      }
+     }
+    },
+    "model": "At about 1 year children enjoy repeating a movement. From about 2 years they begin to pretend that one thing is another. From about 5 to 7 years they like games with fixed rules."
+   }
+  },
+  {
+   "id": "dvp-play-16",
+   "unit": "early-childhood-social",
+   "topic": "play",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a village in which children of 5 help with goats and younger siblings, observers see less pretend play, and most of it about herding and cooking. What is the best conclusion?",
+   "options": [
+    "Play takes its themes and its time from the life around it",
+    "These children lack imagination",
+    "Pretend play depends on toys bought in shops",
+    "They are behind in development, because pretend play is a stage that children pass through"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In some cultures adults join children's play. In others play is seen as the children's own business.",
+    "options": [
+     "Right: adults' work is what the children act out, and chores leave less time.",
+     "They act out what they know, as city children do with shops and buses.",
+     "They play with what is at hand.",
+     "Children in such communities think and speak as well as others. The amount of pretending varies widely."
+    ]
+   }
+  },
+  {
+   "id": "dvp-play-17",
+   "unit": "early-childhood-social",
+   "topic": "play",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A researcher finds that 5-year-olds who pretend a lot are better at taking another person's view. She concludes that pretending trains this skill. What should she check first?",
+   "options": [
+    "Whether the children enjoyed pretending",
+    "Whether pretend play exists in other countries",
+    "Whether the skill or the pretending came first",
+    "Whether the children had enough blocks, dolls and costumes to play with at home"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An experiment in which some children by lot get extra pretend play would test it. So far such studies give mixed results.",
+    "options": [
+     "They most likely did, and this would not settle the question.",
+     "Useful to know, but it does not bear on what causes what here.",
+     "Right: children who grasp other views may simply like pretending more.",
+     "More toys might raise pretending. The direction would still be open."
+    ]
+   }
+  }
+ ]
+}
