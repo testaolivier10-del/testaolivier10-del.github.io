@@ -1119,7 +1119,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "child maltreatment and protection explained"
   },
@@ -1251,7 +1254,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "play explained"
   },
@@ -6377,6 +6383,69 @@
    ],
    "taughtIn": "preschool-health",
    "dependsOn": []
+  },
+  {
+   "id": "child-maltreatment",
+   "term": "child maltreatment",
+   "aliases": [
+    "maltreatment",
+    "maltreated",
+    "child abuse"
+   ],
+   "taughtIn": "child-maltreatment",
+   "dependsOn": []
+  },
+  {
+   "id": "neglect-of-a-child",
+   "term": "neglect of a child",
+   "aliases": [],
+   "taughtIn": "child-maltreatment",
+   "dependsOn": [
+    "child-maltreatment"
+   ]
+  },
+  {
+   "id": "mandated-reporter",
+   "term": "mandated reporter",
+   "aliases": [
+    "mandated reporters"
+   ],
+   "taughtIn": "child-maltreatment",
+   "dependsOn": [
+    "child-maltreatment"
+   ]
+  },
+  {
+   "id": "child-protective-services",
+   "term": "child protective services",
+   "aliases": [
+    "CPS"
+   ],
+   "taughtIn": "child-maltreatment",
+   "dependsOn": [
+    "mandated-reporter"
+   ]
+  },
+  {
+   "id": "protective-factor",
+   "term": "protective factor",
+   "aliases": [
+    "protective factors"
+   ],
+   "taughtIn": "child-maltreatment",
+   "dependsOn": []
+  },
+  {
+   "id": "home-visiting-program",
+   "term": "home visiting program",
+   "aliases": [
+    "home visiting",
+    "home visiting programs"
+   ],
+   "taughtIn": "child-maltreatment",
+   "dependsOn": [
+    "protective-factor"
+   ]
   },
   {
    "id": "taking-initiative",

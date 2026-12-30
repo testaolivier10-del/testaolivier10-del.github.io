@@ -1,0 +1,598 @@
+{
+ "stimuli": {
+  "child-maltreatment-s1": {
+   "kind": "quantitative",
+   "title": "A national count",
+   "text": "States send their numbers to the federal government each year. The table is for the federal year 2023. A \"victim\" is a child for whom an agency found maltreatment.",
+   "source": "Administration for Children and Families, Child Maltreatment 2023 (published January 2025)",
+   "table": {
+    "caption": "Child maltreatment in the United States, 2023",
+    "cols": [
+     "Measure",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Victims found",
+      "546,159"
+     ],
+     [
+      "Rate, all children",
+      "7.4 per 1,000"
+     ],
+     [
+      "Rate, children under 1 year",
+      "21.0 per 1,000"
+     ],
+     [
+      "Neglect as the one type found",
+      "64.1% of victims"
+     ],
+     [
+      "Reports made by professionals (teachers, police, health workers)",
+      "70.9%"
+     ],
+     [
+      "Responsible persons who were parents",
+      "76.0%"
+     ]
+    ]
+   }
+  },
+  "child-maltreatment-s2": {
+   "kind": "text",
+   "title": "What the teacher sees",
+   "source": "Invented case for practice",
+   "passage": "<p>Anneliese teaches a group of four-year-olds. For some weeks Timo has arrived hungry. He asks if he may take bread home. In January he comes in thin shoes. He is often picked up late, and twice nobody came. His mother has just lost her job. When a friend asked about the weekend, Timo said that he had been by himself \"until it was dark\".</p><p>Anneliese talks to a colleague. The colleague says, \"They are poor, that is all. And you have no proof. Ask Timo a lot of questions first, so that you can be sure.\"</p>"
+  },
+  "child-maltreatment-s3": {
+   "kind": "quantitative",
+   "title": "Nurses at the kitchen table",
+   "text": "In an invented study 600 first-time mothers with low incomes are assigned by lot. Half are visited by a nurse from pregnancy until the child is 2. The other half get the usual care. The children are followed to age 5.",
+   "invented": true,
+   "table": {
+    "caption": "Outcomes in both groups (invented data for practice)",
+    "cols": [
+     "Outcome by age 5",
+     "Nurse visits (300)",
+     "Usual care (300)"
+    ],
+    "rows": [
+     [
+      "Hospital visits for injuries",
+      "66",
+      "105"
+     ],
+     [
+      "Reported to child protective services",
+      "27",
+      "30"
+     ],
+     [
+      "Mother finished school or job training",
+      "168",
+      "129"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-child-maltreatment-1",
+   "unit": "early-childhood-physical",
+   "topic": "child-maltreatment",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as high is the rate for babies under 1 year as the rate for all children?",
+   "stimulus": "child-maltreatment-s1",
+   "why": {
+    "correct": "$\\frac{21.0}{7.4} = 2.8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      21.0,
+      7.4
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        21.0,
+        7.4
+       ]
+      },
+      "why": "That is the difference between the rates. Divide to find how many times as high."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-child-maltreatment-2",
+   "unit": "early-childhood-physical",
+   "topic": "child-maltreatment",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which explanation of the high rate for babies fits what you know?",
+   "stimulus": "child-maltreatment-s1",
+   "options": [
+    "Babies are more difficult by temperament than older children",
+    "Agencies count each baby twice",
+    "Babies depend on adults for everything",
+    "Parents of babies are younger today than they were a generation ago"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Risk is highest where need is greatest and nobody outside can see it.",
+    "options": [
+     "Temperament differs from child to child at each age and causes no harm by itself.",
+     "The rate counts children.",
+     "Right: they cannot get food, leave or tell anyone, and care is most exhausting at this age.",
+     "Parents in the US have become older on average."
+    ]
+   }
+  },
+  {
+   "id": "dvp-child-maltreatment-3",
+   "unit": "early-childhood-physical",
+   "topic": "child-maltreatment",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"In 2023, 7.4 of 1,000 US children were maltreated.\" Why is this wording not quite right?",
+   "stimulus": "child-maltreatment-s1",
+   "options": [
+    "The count holds cases that were reported and confirmed",
+    "It leaves out neglect",
+    "Rates per 1,000 are too small to trust",
+    "The number is for one state, while other states collect data in another way"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each count has a definition behind it. States differ in theirs, which makes comparisons between states and years hard.",
+    "options": [
+     "Right: many cases never reach an agency, so surveys find much higher numbers.",
+     "Neglect is the largest part of the count.",
+     "More than half a million children stand behind this rate.",
+     "States across the country send their data."
+    ]
+   }
+  },
+  {
+   "id": "dvp-child-maltreatment-4",
+   "unit": "early-childhood-physical",
+   "topic": "child-maltreatment",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the 70.9% suggest about a time when schools are closed?",
+   "stimulus": "child-maltreatment-s1",
+   "options": [
+    "Maltreatment stops",
+    "Reports rise, because children are at home with their parents",
+    "Reports become more accurate than before",
+    "Fewer cases may be noticed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A fall in reports is not the same as a fall in harm.",
+    "options": [
+     "What stops is the seeing, not the harm.",
+     "Parents rarely report themselves.",
+     "Fewer trained people see the children.",
+     "Right: in spring 2020 reports in the US fell sharply when schools and offices closed."
+    ]
+   }
+  },
+  {
+   "id": "dvp-child-maltreatment-5",
+   "unit": "early-childhood-physical",
+   "topic": "child-maltreatment",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which detail points beyond poverty to possible neglect?",
+   "stimulus": "child-maltreatment-s2",
+   "options": [
+    "The thin shoes",
+    "Being alone until dark at 4",
+    "The mother has lost her job",
+    "He asks for bread to take home, something that children in wealthy families rarely do"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Most poor families care well for their children. Help with money and supervision for a child are two different needs, and this family may have both.",
+    "options": [
+     "They may show a lack of money.",
+     "Right: a small child without an adult for hours is not safe, whatever the income.",
+     "That is a burden for the family and no neglect.",
+     "Hunger may come from lack of money, and food help may be the answer."
+    ]
+   }
+  },
+  {
+   "id": "dvp-child-maltreatment-6",
+   "unit": "early-childhood-physical",
+   "topic": "child-maltreatment",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In most US states, when must a teacher report?",
+   "stimulus": "child-maltreatment-s2",
+   "options": [
+    "When she has proof",
+    "When a parent agrees to the report",
+    "When she has a reasonable suspicion",
+    "When the school year is over, so that the child does not lose his place in the group"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Reports made in good faith are protected by law, even if the worry turns out to be wrong.",
+    "options": [
+     "Finding out is the task of the agency.",
+     "No consent is needed.",
+     "Right: the report asks trained people to look. It is not an accusation in court.",
+     "A delay leaves the child at risk."
+    ]
+   }
+  },
+  {
+   "id": "dvp-child-maltreatment-7",
+   "unit": "early-childhood-physical",
+   "topic": "child-maltreatment",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is wrong with the advice to ask Timo many questions?",
+   "stimulus": "child-maltreatment-s2",
+   "options": [
+    "Repeated questions can distort what he says",
+    "Four-year-olds have no memory of a weekend",
+    "Children of this age make up such things to get attention",
+    "Teachers are not allowed to speak with children about their families"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Listen calmly, say thank you for telling me, note the words, and do not promise to keep it secret.",
+    "options": [
+     "Right: young children may take over an adult's ideas, and trained interviewers know how to avoid this.",
+     "They remember a good deal of it.",
+     "A remark like this should be taken seriously.",
+     "They may talk and listen. They should not investigate."
+    ]
+   }
+  },
+  {
+   "id": "dvp-child-maltreatment-8",
+   "unit": "early-childhood-physical",
+   "topic": "child-maltreatment",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which form of maltreatment is the most common in the United States?",
+   "options": [
+    "Physical abuse",
+    "Emotional abuse",
+    "Sexual abuse",
+    "Neglect"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Neglect gets less attention in the news, and its effects can be as lasting.",
+    "options": [
+     "It was the one type found in about 11% of victims in 2023.",
+     "It is counted least often alone, and it is hard to prove.",
+     "It was the one type found in about 8% of victims in 2023.",
+     "Right: 64% of the children in the count for 2023 had neglect as the one type found, and others had neglect with another type."
+    ]
+   }
+  },
+  {
+   "id": "dvp-child-maltreatment-9",
+   "unit": "early-childhood-physical",
+   "topic": "child-maltreatment",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are protective factors for a child in a family under strain? Select all that apply.",
+   "options": [
+    "An aunt who takes him every weekend",
+    "Parents who live far from anyone they know",
+    "Affordable child care near the parents' work",
+    "A move to a new town each year"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Protective factors do not make harm impossible. They shift the odds.",
+    "options": [
+     "Correct: a reliable adult and relief for the parents.",
+     "Being cut off from others raises the risk.",
+     "Correct: it gives safe hours and lowers strain.",
+     "Frequent moves break ties that could help."
+    ]
+   }
+  },
+  {
+   "id": "dvp-child-maltreatment-10",
+   "unit": "early-childhood-physical",
+   "topic": "child-maltreatment",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"Children who are maltreated become parents who maltreat.\" What does research say?",
+   "options": [
+    "It is true for most of them",
+    "The risk is higher, and most do not",
+    "There is no link of any kind",
+    "It is true for those who remember it, because memories force people to repeat what was done to them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A safe relationship, in childhood or later, is among the strongest reasons why the cycle ends.",
+    "options": [
+     "Most do not.",
+     "Right: studies that follow children into adulthood find that the cycle is broken more often than it goes on.",
+     "Many studies find some increase in risk, though it differs with the method.",
+     "Memories do not force anyone. Talking about them with a trusted person seems to help."
+    ]
+   }
+  },
+  {
+   "id": "dvp-child-maltreatment-11",
+   "unit": "early-childhood-physical",
+   "topic": "child-maltreatment",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent were hospital visits for injuries lower in the visited group? Give a positive number.",
+   "stimulus": "child-maltreatment-s3",
+   "why": {
+    "correct": "$\\frac{105 - 66}{105} = 37\\%$ lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        105,
+        66
+       ]
+      },
+      105
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        66,
+        105
+       ]
+      },
+      "why": "That is the share that remained. Subtract it from 100%."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          105,
+          66
+         ]
+        },
+        66
+       ]
+      },
+      "why": "You divided by the visited group. Compare with usual care."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-child-maltreatment-12",
+   "unit": "early-childhood-physical",
+   "topic": "child-maltreatment",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Injuries fell clearly, and reports hardly did. What may explain this?",
+   "stimulus": "child-maltreatment-s3",
+   "options": [
+    "The nurses caused harm that the hospital did not see",
+    "The two groups were different from the start in a way that the team forgot to measure",
+    "Nurses see more, so more is reported",
+    "Reports are the better measure, so the visits did not work"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is called surveillance bias: where someone is looking, more is found.",
+    "options": [
+     "Injuries went down, so nothing points to more harm.",
+     "A lot makes large groups alike on average.",
+     "Right: closer contact finds problems that stay hidden in other families.",
+     "A measure that depends on who is looking is weaker here."
+    ]
+   }
+  },
+  {
+   "id": "dvp-child-maltreatment-13",
+   "unit": "early-childhood-physical",
+   "topic": "child-maltreatment",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which level of Bronfenbrenner's model does the nurse work first of all?",
+   "stimulus": "child-maltreatment-s3",
+   "options": [
+    "Microsystem",
+    "Macrosystem",
+    "Exosystem",
+    "Chronosystem, since the visits go on for more than two years"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Prevention can start at each level: a visit, a child care place, a family income.",
+    "options": [
+     "Right: she works with parent and child in the home, where they meet each day.",
+     "That is the level of laws, values and beliefs.",
+     "That would be a parent's workplace or a town's budget.",
+     "The chronosystem is about change over time and not about one service."
+    ]
+   }
+  },
+  {
+   "id": "dvp-child-maltreatment-14",
+   "unit": "early-childhood-physical",
+   "topic": "child-maltreatment",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the summary of effects.",
+   "stimulus": "child-maltreatment-s3",
+   "why": {
+    "correct": "Early safety and one steady relationship do a great deal."
+   },
+   "specific": {
+    "frame": "A child who lives in fear has a stress response that ___. Ties to caregivers are more often ___. Later problems are more likely, and they are ___.",
+    "slots": {
+     "a": {
+      "label": "Stress",
+      "options": [
+       "stays switched on",
+       "stops for good"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is overused, and that wears on body and brain."
+      }
+     },
+     "b": {
+      "label": "Ties",
+      "options": [
+       "disorganized",
+       "secure"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Security grows where comfort can be relied on."
+      }
+     },
+     "c": {
+      "label": "Later",
+      "options": [
+       "not certain",
+       "unavoidable"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Many children do well, above all when they become safe early."
+      }
+     }
+    },
+    "model": "A child who lives in fear has a stress response that stays switched on. Ties to caregivers are more often disorganized. Later problems are more likely, and they are not certain."
+   }
+  },
+  {
+   "id": "dvp-child-maltreatment-15",
+   "unit": "early-childhood-physical",
+   "topic": "child-maltreatment",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In an invented county an agency received 3,200 reports, looked into 1,500 of them and confirmed maltreatment in 255. What percent of the reports that it looked into were confirmed?",
+   "stimulus": "child-maltreatment-s3",
+   "why": {
+    "correct": "$\\frac{255}{1500} = 17\\%$. The rest are not proof that nothing was wrong. Often there was too little to decide."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      255,
+      1500
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        255,
+        3200
+       ]
+      },
+      "why": "You divided by the reports received. Use the reports that the agency looked into."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-child-maltreatment-16",
+   "unit": "early-childhood-physical",
+   "topic": "child-maltreatment",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Milla, 5, tells her swimming teacher in a low voice that she is afraid to go home, and adds, \"Don't tell anybody.\" Which answer is best?",
+   "stimulus": "child-maltreatment-s3",
+   "options": [
+    "\"I promise. This stays between us.\"",
+    "\"Thank you for telling me. I want to help.\"",
+    "\"Are you sure? What exactly did they do, and when, and how often?\"",
+    "\"I will talk to your parents about it when they come.\""
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Listening is her teacher's part. Finding out is the agency's part.",
+    "options": [
+     "A promise of secrecy will have to be broken, and then trust is lost.",
+     "Right: it is calm and honest, and it leaves room for the next step, a report.",
+     "A row of questions puts pressure on her and can distort what she says.",
+     "If the danger is at home, this may raise it."
+    ]
+   }
+  }
+ ]
+}
