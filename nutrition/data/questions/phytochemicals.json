@@ -1,0 +1,678 @@
+{
+ "stimuli": {
+  "phytochemicals-s1": {
+   "kind": "quantitative",
+   "title": "A tomato, three ways",
+   "text": "Ten volunteers eat the same weight of tomato in three forms on three days, each with the same amount of lycopene. A lab measures how much of it reaches the blood, compared with raw tomato (1.0).",
+   "invented": true,
+   "table": {
+    "caption": "Lycopene after three meals (invented data for practice)",
+    "cols": [
+     "Form",
+     "Lycopene in the blood (raw = 1.0)"
+    ],
+    "rows": [
+     [
+      "Raw, chopped",
+      "1.0"
+     ],
+     [
+      "Cooked to a paste",
+      "2.5"
+     ],
+     [
+      "Cooked to a paste, with olive oil",
+      "4.5"
+     ]
+    ]
+   }
+  },
+  "phytochemicals-s2": {
+   "kind": "quantitative",
+   "title": "A large trial of cocoa",
+   "text": "More than 21,000 older adults in the US took capsules of cocoa extract with 500 mg of flavanols a day, or a placebo, for about 3.6 years. The study is called COSMOS (2022).",
+   "source": "Brigham and Women's Hospital news release on COSMOS (EurekAlert, March 2022)",
+   "table": {
+    "caption": "Results of COSMOS",
+    "cols": [
+     "Outcome",
+     "Result with cocoa extract"
+    ],
+    "rows": [
+     [
+      "All cardiovascular events (main outcome)",
+      "10% fewer, not statistically significant"
+     ],
+     [
+      "Deaths from cardiovascular disease (planned second outcome)",
+      "27% fewer, statistically significant"
+     ],
+     [
+      "Invasive cancers",
+      "No significant difference"
+     ]
+    ]
+   }
+  },
+  "phytochemicals-s3": {
+   "kind": "quantitative",
+   "title": "Eyes at risk",
+   "text": "2,000 adults with early macular degeneration take a formula with vitamins C and E, zinc, copper, lutein and zeaxanthin, or a placebo. After five years, doctors count who has the advanced form.",
+   "invented": true,
+   "table": {
+    "caption": "Five years of an eye formula (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Advanced disease"
+    ],
+    "rows": [
+     [
+      "Formula",
+      "1,000",
+      "210"
+     ],
+     [
+      "Placebo",
+      "1,000",
+      "280"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-phytochemicals-1",
+   "unit": "antioxidants-vision",
+   "topic": "phytochemicals",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What separates a phytochemical from a vitamin?",
+   "options": [
+    "It is made in a factory",
+    "It gives energy when it is burned with oxygen",
+    "Leaving it out causes no deficiency disease",
+    "It is found in animal foods, while vitamins come from plants"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "They may be helpful. They are not essential.",
+    "options": [
+     "Phyto means plant. Plants make these substances.",
+     "Most are present in tiny amounts and are no source of energy worth counting.",
+     "Right: so there is no RDA for lycopene or for flavonoids.",
+     "Phytochemicals come from plants. Vitamins come from plants and animals."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phytochemicals-2",
+   "unit": "antioxidants-vision",
+   "topic": "phytochemicals",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent is the value for the paste with oil higher than for the paste alone?",
+   "stimulus": "phytochemicals-s1",
+   "why": {
+    "correct": "$\\frac{4.5 - 2.5}{2.5} \\times 100 = 80\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      2.5,
+      4.5
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          4.5,
+          2.5
+         ]
+        }
+       ]
+      },
+      "why": "That is the difference in raw units times 100. Divide it by the starting value, 2.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-phytochemicals-3",
+   "unit": "antioxidants-vision",
+   "topic": "phytochemicals",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does cooking raise the amount that reaches the blood?",
+   "stimulus": "phytochemicals-s1",
+   "options": [
+    "Heat breaks the plant cells open",
+    "Heat adds lycopene to the tomato",
+    "Heat turns lycopene into vitamin C",
+    "Heat turns the watery juice into fat"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For vitamin C, raw is better. For lycopene, cooked is better. No single rule fits each substance.",
+    "options": [
+     "Right: lycopene comes free and dissolves in the fat of the meal.",
+     "Each form had the same amount.",
+     "It does not. Vitamin C is even lost in cooking.",
+     "Cooking a tomato makes no fat."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phytochemicals-4",
+   "unit": "antioxidants-vision",
+   "topic": "phytochemicals",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which carotenoid would behave in a similar way, and why?",
+   "stimulus": "phytochemicals-s1",
+   "options": [
+    "Vitamin C, since it is in tomatoes too",
+    "The pigment of blueberries, since it is colorful",
+    "Fiber, since it is in the same cells",
+    "Beta-carotene, since it is fat-soluble too"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Solubility tells you more than color.",
+    "options": [
+     "It is no carotenoid, and it dissolves in water.",
+     "It is a flavonoid and dissolves in water.",
+     "It is a carbohydrate and is not absorbed.",
+     "Right: carrots cooked with a little oil give more of it than raw ones."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phytochemicals-5",
+   "unit": "antioxidants-vision",
+   "topic": "phytochemicals",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the fairest summary for the public?",
+   "stimulus": "phytochemicals-s2",
+   "options": [
+    "Cocoa extract prevents heart attacks",
+    "A promising hint that needs another trial",
+    "Cocoa extract is dangerous",
+    "The trial shows that chocolate bars protect the heart as well as capsules do"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A trial is planned around its main outcome. Good news from a second one is a reason to test again.",
+    "options": [
+     "The main outcome did not reach significance.",
+     "Right: the main result was unclear, and a second outcome looked good.",
+     "No safety problems were reported.",
+     "It tested an extract, without the sugar and fat of a bar."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phytochemicals-6",
+   "unit": "antioxidants-vision",
+   "topic": "phytochemicals",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A dark chocolate bar has 200 mg of flavanols in 100 g and 570 kcal in 100 g. How many kilocalories come with 500 mg of flavanols? Write the calculation.",
+   "stimulus": "phytochemicals-s2",
+   "why": {
+    "correct": "It takes $\\frac{500}{200} = 2.5$ portions of 100 g. $2.5 \\times 570 = 1425$ kcal."
+   },
+   "setup": {
+    "answer": "500 / 200 * 570",
+    "mistakes": [
+     {
+      "expr": "200 / 500 * 570",
+      "why": "You turned the fraction around. More than 100 g is needed, not less."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         500,
+         200
+        ]
+       },
+       570
+      ]
+     },
+     "prob": false,
+     "unit": "kcal",
+     "askUnit": false,
+     "tol": 5
+    }
+   }
+  },
+  {
+   "id": "ntr-phytochemicals-7",
+   "unit": "antioxidants-vision",
+   "topic": "phytochemicals",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A chocolate company helped to pay for the study. What does a careful reader do with this fact?",
+   "stimulus": "phytochemicals-s2",
+   "options": [
+    "Throws the study away",
+    "Ignores it, since the trial was randomized",
+    "Checks who planned and analyzed it, and waits for others to repeat it",
+    "Doubles the effect to correct for the bias"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You learned about conflicts of interest in the first chapter. They belong next to the result.",
+    "options": [
+     "Funding is a reason to look closely, not a proof of error.",
+     "Randomization does not remove an interest in the result.",
+     "Right: the report says that the company had no role in design or analysis.",
+     "There is no such correction."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phytochemicals-8",
+   "unit": "antioxidants-vision",
+   "topic": "phytochemicals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent is the risk lower with the formula than with the placebo?",
+   "stimulus": "phytochemicals-s3",
+   "why": {
+    "correct": "The risk ratio is $\\frac{210}{280} = 0.75$. So the risk is 25% lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "riskRatio",
+         "args": [
+          210,
+          1000,
+          280,
+          1000
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          210,
+          280
+         ]
+        }
+       ]
+      },
+      "why": "That is the risk that remains, 75%. The question asks how much lower it is."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        70,
+        1000
+       ]
+      },
+      "why": "That is the difference in percentage points. Compare it with the risk in the placebo group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-phytochemicals-9",
+   "unit": "antioxidants-vision",
+   "topic": "phytochemicals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of 100 people taking the formula are spared the advanced form?",
+   "stimulus": "phytochemicals-s3",
+   "why": {
+    "correct": "$\\frac{280 - 210}{1000} \\times 100 = 7$ of 100."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          280,
+          210
+         ]
+        },
+        1000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          210,
+          1000
+         ]
+        }
+       ]
+      },
+      "why": "That is the number who still get it. Take the difference between the groups."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-phytochemicals-10",
+   "unit": "antioxidants-vision",
+   "topic": "phytochemicals",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A healthy person of 25 wants the formula \"for good eyes\". What does this trial tell them?",
+   "stimulus": "phytochemicals-s3",
+   "options": [
+    "Nothing about people without the disease",
+    "That it will prevent glasses",
+    "That it works better the earlier it is started",
+    "That it is harmful to the young"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A result belongs to the people who were studied.",
+    "options": [
+     "Right: only older adults with early disease were studied.",
+     "The trial did not study that.",
+     "The trial had no young people.",
+     "It did not test this either."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phytochemicals-11",
+   "unit": "antioxidants-vision",
+   "topic": "phytochemicals",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match plant and pigment.",
+   "why": {
+    "correct": "Color hints at the group, though green leaves hide their yellow pigments."
+   },
+   "specific": {
+    "frame": "The red of tomatoes is ___. The blue of blueberries is an ___. The yellow that collects in the retina and is hidden in spinach is ___.",
+    "slots": {
+     "a": {
+      "label": "Tomato",
+      "options": [
+       "lycopene",
+       "chlorophyll"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the green pigment of leaves."
+      }
+     },
+     "b": {
+      "label": "Blueberry",
+      "options": [
+       "anthocyanin",
+       "amylase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is an enzyme that digests starch."
+      }
+     },
+     "c": {
+      "label": "Retina and spinach",
+      "options": [
+       "lutein",
+       "lycopene"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the red of tomatoes. It does not collect in the retina."
+      }
+     }
+    },
+    "model": "The red of tomatoes is lycopene. The blue of blueberries is an anthocyanin. The yellow that collects in the retina and is hidden in spinach is lutein."
+   }
+  },
+  {
+   "id": "ntr-phytochemicals-12",
+   "unit": "antioxidants-vision",
+   "topic": "phytochemicals",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which foods are good sources of flavonoids? Select all that apply.",
+   "options": [
+    "Black or green tea",
+    "Berries",
+    "Chicken breast",
+    "Sunflower oil",
+    "Onions and apples with peel",
+    "White sugar"
+   ],
+   "correct": [
+    0,
+    1,
+    4
+   ],
+   "why": {
+    "correct": "Peel, color and a slightly bitter taste are good hints.",
+    "options": [
+     "Right: tea is the largest source for many people.",
+     "Right: their red and blue pigments are flavonoids.",
+     "Not right: animals do not make flavonoids.",
+     "Not right: refined oils hold little of them.",
+     "Right: much of it sits in the outer layers.",
+     "Not right: refining leaves pure sucrose."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phytochemicals-13",
+   "unit": "antioxidants-vision",
+   "topic": "phytochemicals",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Extracts of a berry kill cancer cells in a dish. Which conclusions are justified? Select all that apply.",
+   "options": [
+    "Eating the berry cures cancer",
+    "The berry prevents cancer in healthy people",
+    "A pill of the extract is safe",
+    "The extract is worth further study"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Bleach kills cancer cells in a dish as well. The dose and the way into the body decide.",
+    "options": [
+     "Not right: a dish is not a body, and a berry is not an extract.",
+     "Not right: no person was studied.",
+     "Not right: safety was not tested.",
+     "Right: that is what a result in a dish can say."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phytochemicals-14",
+   "unit": "antioxidants-vision",
+   "topic": "phytochemicals",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do plants make bitter and brightly colored substances?",
+   "options": [
+    "To feed the people who grow them",
+    "To defend themselves and to attract helpers",
+    "To store kcal for the winter",
+    "To get rid of extra vitamins"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "So a phytochemical is often a mild poison to an insect. In the small amounts of food, it is usually harmless to us.",
+    "options": [
+     "Plants made them long before there were farmers.",
+     "Right: bitter taste keeps insects off, and color draws pollinators and seed carriers.",
+     "Starch and oil do that.",
+     "They are products with a purpose of their own."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phytochemicals-15",
+   "unit": "antioxidants-vision",
+   "topic": "phytochemicals",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "People who drink much tea have fewer strokes in many cohort studies. Which further fact would make cause and effect more likely?",
+   "options": [
+    "Tea is an old drink",
+    "Tea drinkers say that they feel well",
+    "A trial finds that tea lowers blood pressure",
+    "Tea contains hundreds of different substances"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cohorts, trials on risk factors and a plausible way of acting are stronger together.",
+    "options": [
+     "Age is no evidence.",
+     "This does not separate tea from their other habits.",
+     "Right: it gives a tested step between tea and stroke.",
+     "That alone shows no effect."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phytochemicals-16",
+   "unit": "antioxidants-vision",
+   "topic": "phytochemicals",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A plant breeder makes a cabbage without glucosinolates. What is most likely?",
+   "options": [
+    "It has no vitamin C",
+    "It has more kcal than before, since the sharp taste is gone",
+    "It gives more vitamin A",
+    "It tastes mild, and insects eat more of it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Breeding for a mild taste often means more trouble with insects.",
+    "options": [
+     "The two are separate substances.",
+     "These substances are present in tiny amounts and hardly touch the kcal.",
+     "Glucosinolates have no link to vitamin A.",
+     "Right: the sharp products are the defense of the plant."
+    ]
+   }
+  },
+  {
+   "id": "ntr-phytochemicals-17",
+   "unit": "antioxidants-vision",
+   "topic": "phytochemicals",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person who smokes and has macular degeneration looks at two eye formulas. One has beta-carotene, the other has lutein and zeaxanthin. Which fact matters most?",
+   "options": [
+    "Beta-carotene pills raise lung cancer in people who smoke",
+    "Lutein turns into vitamin A in the retina",
+    "Beta-carotene is synthetic and lutein is natural",
+    "Lutein is water-soluble and leaves the body faster"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An eye doctor should make the choice with the person, since the formula helps only at certain stages.",
+    "options": [
+     "Right: this is why the newer formula leaves it out.",
+     "The body cannot convert it.",
+     "Both exist in both forms, and that does not decide safety.",
+     "It is a carotenoid and fat-soluble."
+    ]
+   }
+  }
+ ]
+}

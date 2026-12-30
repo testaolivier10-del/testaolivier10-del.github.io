@@ -1710,7 +1710,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "phytochemicals explained"
   },
@@ -1818,7 +1822,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "trace minerals and bioavailability explained"
   },
@@ -9113,6 +9121,138 @@
    "taughtIn": "vitamin-a",
    "dependsOn": [
     "carotenoid"
+   ]
+  },
+  {
+   "id": "phytochemical",
+   "term": "phytochemical",
+   "aliases": [
+    "phytochemicals",
+    "phytonutrient",
+    "phytonutrients"
+   ],
+   "taughtIn": "phytochemicals",
+   "dependsOn": []
+  },
+  {
+   "id": "polyphenol",
+   "term": "polyphenol",
+   "aliases": [
+    "polyphenols"
+   ],
+   "taughtIn": "phytochemicals",
+   "dependsOn": [
+    "phytochemical"
+   ]
+  },
+  {
+   "id": "flavonoid",
+   "term": "flavonoid",
+   "aliases": [
+    "flavonoids",
+    "flavanol",
+    "flavanols",
+    "anthocyanin",
+    "anthocyanins"
+   ],
+   "taughtIn": "phytochemicals",
+   "dependsOn": [
+    "polyphenol"
+   ]
+  },
+  {
+   "id": "lycopene",
+   "term": "lycopene",
+   "aliases": [],
+   "taughtIn": "phytochemicals",
+   "dependsOn": [
+    "carotenoid"
+   ]
+  },
+  {
+   "id": "lutein-zeaxanthin",
+   "term": "lutein and zeaxanthin",
+   "aliases": [
+    "lutein",
+    "zeaxanthin"
+   ],
+   "taughtIn": "phytochemicals",
+   "dependsOn": [
+    "carotenoid"
+   ]
+  },
+  {
+   "id": "glucosinolate",
+   "term": "glucosinolate",
+   "aliases": [
+    "glucosinolates"
+   ],
+   "taughtIn": "phytochemicals",
+   "dependsOn": [
+    "phytochemical"
+   ]
+  },
+  {
+   "id": "isoflavone",
+   "term": "isoflavone",
+   "aliases": [
+    "isoflavones"
+   ],
+   "taughtIn": "phytochemicals",
+   "dependsOn": [
+    "flavonoid"
+   ]
+  },
+  {
+   "id": "macular-degeneration",
+   "term": "age-related macular degeneration",
+   "aliases": [
+    "macular degeneration"
+   ],
+   "taughtIn": "phytochemicals",
+   "dependsOn": []
+  },
+  {
+   "id": "bioavailability",
+   "term": "bioavailability",
+   "aliases": [
+    "bioavailable"
+   ],
+   "taughtIn": "mineral-bioavailability",
+   "dependsOn": [
+    "nutrient-absorption"
+   ]
+  },
+  {
+   "id": "phytate",
+   "term": "phytate",
+   "aliases": [
+    "phytates",
+    "phytic acid"
+   ],
+   "taughtIn": "mineral-bioavailability",
+   "dependsOn": [
+    "bioavailability"
+   ]
+  },
+  {
+   "id": "mineral-competition",
+   "term": "competition between minerals",
+   "aliases": [
+    "mineral competition"
+   ],
+   "taughtIn": "mineral-bioavailability",
+   "dependsOn": [
+    "bioavailability"
+   ]
+  },
+  {
+   "id": "absorption-by-need",
+   "term": "absorption that follows need",
+   "aliases": [],
+   "taughtIn": "mineral-bioavailability",
+   "dependsOn": [
+    "bioavailability"
    ]
   }
  ],
