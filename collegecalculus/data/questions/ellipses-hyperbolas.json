@@ -1,0 +1,571 @@
+{
+ "stimuli": {
+  "ellipses-hyperbolas-s1": {
+   "kind": "quantitative",
+   "title": "A whispering hall",
+   "text": "The ceiling of a long hall is the upper half of an ellipse. The hall is 26 m long, and in the middle it is 5 m high. The floor runs along the major axis. Someone whispers at one focus, and a friend at the other focus understands each word.",
+   "invented": true,
+   "table": {
+    "caption": "A whispering hall (invented data for practice)",
+    "cols": [
+     "",
+     "Half the length $a$",
+     "Height $b$"
+    ],
+    "rows": [
+     [
+      "Size (m)",
+      "13",
+      "5"
+     ]
+    ]
+   }
+  },
+  "ellipses-hyperbolas-s2": {
+   "kind": "quantitative",
+   "title": "Where is the whale?",
+   "text": "Two underwater microphones lie 10 km apart, at $(-5, 0)$ and $(5, 0)$. A whale calls. The microphone on the right hears it 4 seconds before the one on the left. In water, sound travels 1.5 km per second.",
+   "invented": true,
+   "table": {
+    "caption": "Where is the whale? (invented data for practice)",
+    "cols": [
+     "Microphone",
+     "Position (km)",
+     "Call heard after"
+    ],
+    "rows": [
+     [
+      "Left",
+      "$(-5, 0)$",
+      "$t + 4$ s"
+     ],
+     [
+      "Right",
+      "$(5, 0)$",
+      "$t$ s"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-ellipses-hyperbolas-1",
+   "unit": "conics-vectors",
+   "topic": "ellipses-hyperbolas",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far from the nearer end wall should each of the two stand, in meters?",
+   "stimulus": "ellipses-hyperbolas-s1",
+   "why": {
+    "correct": "$c = \\sqrt{13^2 - 5^2} = 12$. The foci are 12 m from the middle, so 1 m from the end walls."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      13,
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the distance from the middle of the hall."
+     },
+     {
+      "value": 8,
+      "why": "$c$ is not $a - b$. Use $c^2 = a^2 - b^2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-ellipses-hyperbolas-2",
+   "unit": "conics-vectors",
+   "topic": "ellipses-hyperbolas",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the height $y$ of the ceiling as a function of the distance $x$ from the middle.",
+   "stimulus": "ellipses-hyperbolas-s1",
+   "why": {
+    "correct": "$\\frac{x^2}{169} + \\frac{y^2}{25} = 1$, so $y = 5\\sqrt{1 - \\frac{x^2}{169}}$ for the upper half."
+   },
+   "expr": {
+    "answer": "5sqrt(1-x^2/169)",
+    "lhs": "y =",
+    "domain": [
+     -12,
+     12
+    ],
+    "mistakes": [
+     {
+      "expr": "5(1-x/13)",
+      "why": "The root of a difference is not the difference of the roots."
+     },
+     {
+      "expr": "5sqrt(1-x^2/13)",
+      "why": "Divide by $a^2 = 169$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-ellipses-hyperbolas-3",
+   "unit": "conics-vectors",
+   "topic": "ellipses-hyperbolas",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long is the way of the sound from one person to the ceiling and on to the other person, in meters?",
+   "stimulus": "ellipses-hyperbolas-s1",
+   "why": {
+    "correct": "The two distances to the foci always add up to $2a = 26$ m, at whichever place the sound meets the ceiling."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      13
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the straight distance between the two."
+     },
+     {
+      "value": 13,
+      "why": "That is $a$. The sum is $2a$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-ellipses-hyperbolas-4",
+   "unit": "conics-vectors",
+   "topic": "ellipses-hyperbolas",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the friend hear the whisper so clearly?",
+   "stimulus": "ellipses-hyperbolas-s1",
+   "options": [
+    "The ceiling makes the sound louder than it was at the start",
+    "Sound from all directions arrives there, and at the same time",
+    "The straight way is the shortest one, and it carries the most sound",
+    "The sound runs along the ceiling from one end to the other"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Equal angles and equal lengths come together here.",
+    "options": [
+     "A mirror for sound adds no energy. It only collects what would spread out.",
+     "Right: the ellipse reflects each ray from one focus to the other, and all ways are $2a$ long.",
+     "Over 24 m the direct sound is weak. That is why other people in the hall hear nothing.",
+     "Each ray is reflected once and leaves the ceiling again."
+    ]
+   }
+  },
+  {
+   "id": "ccl-ellipses-hyperbolas-5",
+   "unit": "conics-vectors",
+   "topic": "ellipses-hyperbolas",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many kilometers is the whale farther from the left microphone than from the right one?",
+   "stimulus": "ellipses-hyperbolas-s2",
+   "why": {
+    "correct": "$4 \\cdot 1.5 = 6$ km. All places with this difference form a branch of a hyperbola with $2a = 6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      1.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2.67,
+      "why": "Multiply the time by the speed."
+     },
+     {
+      "value": 3,
+      "why": "That is $a$. The difference itself is $2a$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-ellipses-hyperbolas-6",
+   "unit": "conics-vectors",
+   "topic": "ellipses-hyperbolas",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The whale is on a hyperbola $\\frac{x^2}{9} - \\frac{y^2}{b^2} = 1$. Find $b^2$.",
+   "stimulus": "ellipses-hyperbolas-s2",
+   "why": {
+    "correct": "$a = 3$ and $c = 5$. For a hyperbola $c^2 = a^2 + b^2$, so $b^2 = 25 - 9 = 16$."
+   },
+   "expr": {
+    "answer": "16",
+    "lhs": "b^2 =",
+    "mistakes": [
+     {
+      "expr": "34",
+      "why": "For a hyperbola $c$ is the longest of the three: $b^2 = c^2 - a^2$."
+     },
+     {
+      "expr": "4",
+      "why": "That is $b$. The question asks for $b^2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-ellipses-hyperbolas-7",
+   "unit": "conics-vectors",
+   "topic": "ellipses-hyperbolas",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On which part of the hyperbola is the whale?",
+   "stimulus": "ellipses-hyperbolas-s2",
+   "options": [
+    "On the left branch",
+    "On either of them, since the times do not tell",
+    "On the $y$-axis, in the middle",
+    "On the right branch"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The size of the difference gives the hyperbola, its sign gives the branch.",
+    "options": [
+     "There the left microphone would hear it first.",
+     "They do: the right microphone was first.",
+     "There both microphones would hear it at the same moment.",
+     "Right: it is closer to the right microphone, which hears it first."
+    ]
+   }
+  },
+  {
+   "id": "ccl-ellipses-hyperbolas-8",
+   "unit": "conics-vectors",
+   "topic": "ellipses-hyperbolas",
+   "type": "expr",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The whale is far away. In which direction do you look for it? Give the positive slope of the line that the hyperbola approaches.",
+   "stimulus": "ellipses-hyperbolas-s2",
+   "why": {
+    "correct": "The asymptotes are $y = \\pm\\frac{b}{a}x = \\pm\\frac{4}{3}x$. A third microphone would tell which of the two directions is right."
+   },
+   "expr": {
+    "answer": "4/3",
+    "mistakes": [
+     {
+      "expr": "3/4",
+      "why": "The slope is $\\frac{b}{a}$, with the number from below $y^2$ on top."
+     },
+     {
+      "expr": "16/9",
+      "why": "Take the roots: $b = 4$ and $a = 3$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-ellipses-hyperbolas-9",
+   "unit": "conics-vectors",
+   "topic": "ellipses-hyperbolas",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How far are the foci of $9x^2 + 25y^2 = 225$ from the center?",
+   "why": {
+    "correct": "Divide by 225: $\\frac{x^2}{25} + \\frac{y^2}{9} = 1$. So $a = 5$, $b = 3$ and $c = \\sqrt{25 - 9} = 4$."
+   },
+   "expr": {
+    "answer": "4",
+    "lhs": "c =",
+    "mistakes": [
+     {
+      "expr": "sqrt(34)",
+      "why": "For an ellipse $c^2 = a^2 - b^2$. The foci lie inside."
+     },
+     {
+      "expr": "16",
+      "why": "That is $c^2$. Take the square root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-ellipses-hyperbolas-10",
+   "unit": "conics-vectors",
+   "topic": "ellipses-hyperbolas",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find the area inside $4x^2 + 9y^2 = 36$. Give the exact value.",
+   "why": {
+    "correct": "$a = 3$ and $b = 2$. With $x = 3\\cos t$, $y = 2\\sin t$: $\\left|\\int_0^{2\\pi} y\\,x'\\,dt\\right| = 6\\int_0^{2\\pi} \\sin^2 t\\,dt = 6\\pi$. In general the area is $\\pi ab$."
+   },
+   "expr": {
+    "answer": "6pi",
+    "mistakes": [
+     {
+      "expr": "36pi",
+      "why": "First divide by 36 to find $a^2 = 9$ and $b^2 = 4$."
+     },
+     {
+      "expr": "12pi",
+      "why": "$\\int_0^{2\\pi} \\sin^2 t\\,dt = \\pi$, not $2\\pi$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-ellipses-hyperbolas-11",
+   "unit": "conics-vectors",
+   "topic": "ellipses-hyperbolas",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the slope of the tangent to $x^2 + 4y^2 = 20$ at $(2, 2)$.",
+   "why": {
+    "correct": "$2x + 8yy' = 0$, so $y' = -\\frac{x}{4y} = -\\frac{2}{8} = -\\frac{1}{4}$."
+   },
+   "expr": {
+    "answer": "-1/4",
+    "mistakes": [
+     {
+      "expr": "-1",
+      "why": "That is right for a circle. Here $y^2$ has the factor 4."
+     },
+     {
+      "expr": "1/4",
+      "why": "Mind the sign: the term with x goes to the other side."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-ellipses-hyperbolas-12",
+   "unit": "conics-vectors",
+   "topic": "ellipses-hyperbolas",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A comet moves on an ellipse with the sun at one focus. Its smallest distance from the sun is 2 AU, its largest 18 AU. What is the eccentricity?",
+   "why": {
+    "correct": "$2a = 2 + 18 = 20$, so $a = 10$. The sun is $c = 10 - 2 = 8$ from the center. $e = \\frac{8}{10} = 0.8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.111,
+      "why": "That is the smallest distance divided by the largest."
+     },
+     {
+      "value": 0.6,
+      "why": "That is $\\frac{b}{a}$, with $b = 6$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-ellipses-hyperbolas-13",
+   "unit": "conics-vectors",
+   "topic": "ellipses-hyperbolas",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "How long is the major axis of $x^2 + 4y^2 - 6x + 16y + 21 = 0$?",
+   "why": {
+    "correct": "$(x - 3)^2 + 4(y + 2)^2 = -21 + 9 + 16 = 4$, so $\\frac{(x - 3)^2}{4} + (y + 2)^2 = 1$. $a = 2$, and the axis is $2a = 4$ long."
+   },
+   "expr": {
+    "answer": "4",
+    "mistakes": [
+     {
+      "expr": "2",
+      "why": "That is $a$, one half of the axis."
+     },
+     {
+      "expr": "8",
+      "why": "Divide by 4 to get a 1 on the right side. Then $a^2 = 4$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-ellipses-hyperbolas-14",
+   "unit": "conics-vectors",
+   "topic": "ellipses-hyperbolas",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does $\\frac{y^2}{9} - \\frac{x^2}{16} = 1$ look like?",
+   "options": [
+    "A hyperbola that opens up and down, through $(0, 3)$ and $(0, -3)$",
+    "A hyperbola that opens to the left and right, through $(4, 0)$ and $(-4, 0)$",
+    "An ellipse that is wider than it is high",
+    "Two crossing lines"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The term with the plus sign tells you on which axis the curve sits.",
+    "options": [
+     "Right: for $x = 0$, $y = \\pm 3$. For $y = 0$ there is no solution.",
+     "For $y = 0$ you would need $-\\frac{x^2}{16} = 1$, and that is impossible.",
+     "The minus sign makes it a hyperbola.",
+     "That happens with 0 on the right side."
+    ]
+   }
+  },
+  {
+   "id": "ccl-ellipses-hyperbolas-15",
+   "unit": "conics-vectors",
+   "topic": "ellipses-hyperbolas",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ approach the line $y = \\frac{b}{a}x$ as $x \\to \\infty$ (upper right part)?",
+   "options": [
+    "Both go to infinity",
+    "The curve reaches the line at a very large $x$",
+    "The gap between them goes to 0",
+    "Both have the same slope at the vertex"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An asymptote needs a gap that goes to 0. Multiply with the conjugate to see it.",
+    "options": [
+     "$y = x$ and $y = 2x$ both go to infinity too, and their gap grows.",
+     "It never does: $\\frac{x^2}{a^2} - \\frac{y^2}{b^2}$ is 0 on the line and 1 on the curve.",
+     "Right: $\\frac{b}{a}\\left(x - \\sqrt{x^2 - a^2}\\right) = \\frac{b}{a} \\cdot \\frac{a^2}{x + \\sqrt{x^2 - a^2}} \\to 0$.",
+     "At the vertex the tangent of the hyperbola is vertical."
+    ]
+   }
+  },
+  {
+   "id": "ccl-ellipses-hyperbolas-16",
+   "unit": "conics-vectors",
+   "topic": "ellipses-hyperbolas",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An ellipse has the eccentricity $e = \\frac{c}{a}$. Which statements are true? Select all that apply.",
+   "options": [
+    "For $e = 0$ it is a circle",
+    "A large ellipse has a larger eccentricity than a small one of the same shape",
+    "If $e$ is close to 1, the ellipse is long and narrow",
+    "For $e = 0.5$ the ellipse is half as high as it is long"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The eccentricity describes the shape, not the size.",
+    "options": [
+     "Right: then $c = 0$, both foci are at the center and $b = a$.",
+     "Enlarging multiplies $a$ and $c$ by the same factor.",
+     "Right: $\\frac{b}{a} = \\sqrt{1 - e^2}$ is then close to 0.",
+     "$\\frac{b}{a} = \\sqrt{0.75} \\approx 0.87$. It still looks nearly round."
+    ]
+   }
+  },
+  {
+   "id": "ccl-ellipses-hyperbolas-17",
+   "unit": "conics-vectors",
+   "topic": "ellipses-hyperbolas",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Compare the two curves.",
+   "why": {
+    "correct": "Both definitions use two foci. Plus belongs to the sum, minus to the difference."
+   },
+   "specific": {
+    "frame": "For an ellipse, the ___ of the distances to the foci is constant. For a hyperbola, it is the ___. In the equations, you can tell them apart by ___.",
+    "slots": {
+     "a": {
+      "label": "Ellipse",
+      "options": [
+       "sum",
+       "product"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A fixed product gives other curves."
+      }
+     },
+     "b": {
+      "label": "Hyperbola",
+      "options": [
+       "difference",
+       "quotient"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A fixed quotient of the distances to two points gives a circle."
+      }
+     },
+     "c": {
+      "label": "Equation",
+      "options": [
+       "the sign between the squares",
+       "the number on the right side"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You can always bring it to 1."
+      }
+     }
+    },
+    "model": "For an ellipse, the sum of the distances to the foci is constant. For a hyperbola, it is the difference. In the equations, you can tell them apart by the sign between the squares."
+   }
+  }
+ ]
+}

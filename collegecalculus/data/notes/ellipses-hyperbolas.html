@@ -1,0 +1,57 @@
+<p>A parabola has one focus and a line. Ellipses and hyperbolas have two foci, and the rule is about two distances. For the one you add them, for the other you subtract.</p>
+
+<h2>The ellipse: a constant sum</h2>
+<p>Fix two points, the <b>foci</b>, at the distance $2c$ from each other. An <b>ellipse</b> is the set of all points whose distances to the two foci add up to a fixed number $2a$, with $a \gt c$. A string of the length $2a$ with its ends pinned to the foci draws it.</p>
+<figure id="fig-string" data-fig="ellipses-hyperbolas-string"><figcaption>Here a = 5, b = 3 and c = 4.</figcaption></figure>
+<p>Put the center at the origin and the foci at $(\pm c, 0)$. Write down that the two distances add up to $2a$, and square twice to remove the roots. After some algebra you get</p>
+<p>$$\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1 \qquad \text{with } b^2 = a^2 - c^2.$$</p>
+<p>The last formula has a picture. At the top of the ellipse both parts of the string are equally long, so each has the length $a$. Together with $b$ and $c$ it forms a right triangle, and $a$ is its long side.</p>
+<p>The longest diameter is the <b>major axis</b>, $2a$ long, and it holds the foci. The shortest is the <b>minor axis</b>, $2b$ long. If the larger number is below $y^2$, the ellipse stands upright, and the foci are on the $y$-axis.</p>
+<div class="worked">
+<p><b>Worked problem: an ellipse that is moved and upright.</b> Describe $9x^2 + 4y^2 - 18x - 27 = 0$.</p>
+<p><b>1. Complete the square:</b> $9(x - 1)^2 + 4y^2 = 27 + 9 = 36$.</p>
+<p><b>2. Divide by 36:</b> $\frac{(x - 1)^2}{4} + \frac{y^2}{9} = 1$.</p>
+<p><b>3. Read:</b> the center is $(1, 0)$. The larger number, 9, is below $y^2$. So $a = 3$ upward and $b = 2$ sideways.</p>
+<p><b>4. Foci:</b> $c = \sqrt{9 - 4} = \sqrt{5}$, so the foci are $(1, \pm\sqrt{5})$.</p>
+</div>
+<p>As a parametric curve an ellipse is $x = a\cos t$, $y = b\sin t$. With it you find the area at once: $\pi ab$. For the length there is no such formula, as you saw.</p>
+<p>Like the parabola, the ellipse has a special reflection property. A ray that starts at one focus is reflected to the other. Halls with such ceilings are known as whispering galleries.</p>
+
+<h2>The hyperbola: a constant difference</h2>
+<p>Now take all points for which the two distances <i>differ</i> by $2a$, with $a \lt c$. This is a <b>hyperbola</b>. It has two separate branches, one around each focus. The same algebra gives</p>
+<p>$$\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1 \qquad \text{with } b^2 = c^2 - a^2.$$</p>
+<p>For $y = 0$ you get $x = \pm a$, the two vertices. For $x = 0$ there is no solution, so the curve does not meet the $y$-axis. If the plus sign belongs to $y^2$, the branches open up and down.</p>
+<p>Far away from the center the 1 on the right side hardly matters. Then $\frac{x^2}{a^2} \approx \frac{y^2}{b^2}$, so the curve comes closer and closer to the two lines $y = \pm\frac{b}{a}x$. These <b>asymptotes</b> are the best help for a sketch.</p>
+<figure id="fig-box" data-fig="ellipses-hyperbolas-box"><figcaption>Draw the box with the half sides a and b. Its diagonals are the asymptotes. The corner of the box is as far from the center as the foci.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: sketch $4x^2 - 9y^2 = 36$.</b></p>
+<p><b>1. Divide:</b> $\frac{x^2}{9} - \frac{y^2}{4} = 1$, so $a = 3$ and $b = 2$. It opens to the sides.</p>
+<p><b>2. Box and diagonals:</b> from $-3$ to 3 and from $-2$ to 2. The asymptotes are $y = \pm\frac{2}{3}x$.</p>
+<p><b>3. Vertices:</b> $(\pm 3, 0)$. Draw the branches from there toward the lines.</p>
+<p><b>4. Foci:</b> $c = \sqrt{9 + 4} = \sqrt{13} \approx 3.6$.</p>
+</div>
+
+<h2>Eccentricity</h2>
+<p>One number describes the shape of both curves, the <b>eccentricity</b> $e = \frac{c}{a}$. (It has nothing to do with the number $e \approx 2.718$.) For a circle it is 0. The orbit of the earth has about 0.017, so you could not tell it from a circle by eye. For ellipses $e$ lies below 1, for hyperbolas above 1. The parabola fits exactly in between with $e = 1$, as the next topic shows.</p>
+
+<h2>Side by side</h2>
+<table class="compare">
+<thead><tr><th></th><th>Ellipse</th><th>Hyperbola</th></tr></thead>
+<tbody>
+<tr><th>Distances to the foci</th><td>sum $2a$</td><td>difference $2a$</td></tr>
+<tr><th>Equation</th><td>$\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$</td><td>$\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$</td></tr>
+<tr><th>Longest of $a$, $b$, $c$</th><td>$a$</td><td>$c$</td></tr>
+<tr><th>Relation</th><td>$c^2 = a^2 - b^2$</td><td>$c^2 = a^2 + b^2$</td></tr>
+<tr><th>Which axis?</th><td>below which square the larger number stands</td><td>which square has the plus sign</td></tr>
+<tr><th>$e = \frac{c}{a}$</th><td>$0 \le e \lt 1$</td><td>$e \gt 1$</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>One formula for both.</b> Ask which side is the longest: $a$ for the ellipse, $c$ for the hyperbola.</li>
+<li><b>Looking for the larger number in a hyperbola.</b> There only the signs count.</li>
+<li><b>Forgetting to divide.</b> The right side has to be 1 before you read off $a$ and $b$.</li>
+<li><b>Squares and roots.</b> $\frac{x^2}{16}$ means $a = 4$.</li>
+<li><b>The asymptote upside down.</b> The slope is the $y$ number divided by the $x$ number.</li>
+</ul>
