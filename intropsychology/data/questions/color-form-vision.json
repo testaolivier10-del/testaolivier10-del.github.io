@@ -1,0 +1,662 @@
+{
+ "stimuli": {
+  "color-form-vision-s1": {
+   "kind": "quantitative",
+   "title": "Two lamps that make yellow",
+   "text": "A volunteer sees two patches of light side by side. The left patch is one pure yellow light. The right patch is a mix of a red lamp and a green lamp. The table shows how strongly each kind of cone responds to each light on its own. Responses to mixed lights add up.",
+   "invented": true,
+   "table": {
+    "caption": "Cone responses in arbitrary units (invented data for practice)",
+    "cols": [
+     "Light",
+     "L cones",
+     "M cones",
+     "S cones"
+    ],
+    "rows": [
+     [
+      "Pure yellow",
+      "80",
+      "60",
+      "1"
+     ],
+     [
+      "Red lamp",
+      "48",
+      "12",
+      "0"
+     ],
+     [
+      "Green lamp",
+      "32",
+      "48",
+      "1"
+     ]
+    ]
+   }
+  },
+  "color-form-vision-s2": {
+   "kind": "quantitative",
+   "title": "How common is color vision deficiency?",
+   "text": "Red-green color vision deficiency is usually inherited through genes on the X chromosome. Most men have one X chromosome, and most women have two. The figures are for people of Northern European ancestry.",
+   "source": "MedlinePlus Genetics, US National Library of Medicine, read December 2026",
+   "table": {
+    "caption": "Red-green color vision deficiency",
+    "cols": [
+     "Group",
+     "Share with red-green deficiency"
+    ],
+    "rows": [
+     [
+      "Men",
+      "1 in 12"
+     ],
+     [
+      "Women",
+      "1 in 200"
+     ]
+    ]
+   }
+  },
+  "color-form-vision-s3": {
+   "kind": "quantitative",
+   "title": "What makes this neuron fire?",
+   "text": "A thin electrode records from one neuron in the visual cortex of an anesthetized animal while bars of light at different angles appear on a screen.",
+   "invented": true,
+   "table": {
+    "caption": "One neuron's answers (invented data for practice)",
+    "cols": [
+     "Shown on the screen",
+     "Signals per second"
+    ],
+    "rows": [
+     [
+      "Nothing",
+      "3"
+     ],
+     [
+      "Flat bar (0°)",
+      "4"
+     ],
+     [
+      "Slanted bar (45°)",
+      "20"
+     ],
+     [
+      "Upright bar (90°)",
+      "60"
+     ],
+     [
+      "Slanted bar (135°)",
+      "18"
+     ],
+     [
+      "Round spot",
+      "5"
+     ]
+    ]
+   }
+  },
+  "color-form-vision-s4": {
+   "kind": "quantitative",
+   "title": "How rare is face blindness?",
+   "text": "In 2023 Joseph DeGutis and colleagues reported on 3,341 people who had filled in a questionnaire about everyday trouble with faces and taken tests of face recognition.",
+   "source": "DeGutis and others, 2023, Cortex",
+   "table": {
+    "caption": "Results for 3,341 people",
+    "cols": [
+     "Result",
+     "People"
+    ],
+    "rows": [
+     [
+      "Major form of prosopagnosia",
+      "31"
+     ],
+     [
+      "Milder form",
+      "72"
+     ],
+     [
+      "Neither",
+      "3,238"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-color-form-vision-1",
+   "unit": "sensation-perception",
+   "topic": "color-form-vision",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How strongly do the L cones respond to the mix of the red and the green lamp?",
+   "stimulus": "color-form-vision-s1",
+   "why": {
+    "correct": "Responses add up: $48 + 32 = 80$ units."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      48,
+      32
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 48,
+      "why": "That is the red lamp alone. The mix holds both lamps."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-color-form-vision-2",
+   "unit": "sensation-perception",
+   "topic": "color-form-vision",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What will the volunteer say about the two patches?",
+   "stimulus": "color-form-vision-s1",
+   "options": [
+    "The mix looks red, since the red lamp drives the L cones most",
+    "The mix looks like red and green stripes",
+    "They look the same",
+    "The mix looks white, since several lights are combined"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Color is not in the light alone. It comes from the pattern across three kinds of cone.",
+    "options": [
+     "What counts is the pattern across all three kinds of cone.",
+     "The two lights fall on the same place and are blended there.",
+     "Right: the mix gives 80, 60 and 1, just like the pure yellow. With equal cone signals, the brain cannot tell them apart.",
+     "White needs strong signals from the S cones too. Here they give 1."
+    ]
+   }
+  },
+  {
+   "id": "ips-color-form-vision-3",
+   "unit": "sensation-perception",
+   "topic": "color-form-vision",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Phone screens show yellow with red and green points of light. Which theory explains why this works?",
+   "stimulus": "color-form-vision-s1",
+   "options": [
+    "Trichromatic theory",
+    "Opponent-process theory, because yellow is paired with blue",
+    "Signal detection theory, because the points are tiny",
+    "Weber's law, because the points differ in brightness"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Three kinds of light points are enough because we have three kinds of cone.",
+    "options": [
+     "Right: any light that gives the same three cone signals looks the same.",
+     "That theory explains which colors oppose each other. The matching of mixtures comes from the three cones.",
+     "That theory deals with yes or no decisions about faint signals.",
+     "That law deals with changes that are just noticeable."
+    ]
+   }
+  },
+  {
+   "id": "ips-color-form-vision-4",
+   "unit": "sensation-perception",
+   "topic": "color-form-vision",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the men have red-green deficiency?",
+   "stimulus": "color-form-vision-s2",
+   "why": {
+    "correct": "$1/12 = 0.083$, or about 8.3%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "\"1 in 12\" means one out of twelve, not 12%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-color-form-vision-5",
+   "unit": "sensation-perception",
+   "topic": "color-form-vision",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A company of this ancestry has 600 men and 600 women. About how many people in all would you expect to have red-green deficiency?",
+   "stimulus": "color-form-vision-s2",
+   "why": {
+    "correct": "Men: $600/12 = 50$. Women: $600/200 = 3$. Together about 53."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        600,
+        12
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        600,
+        200
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "These are the men. Add the women."
+     },
+     {
+      "value": 100,
+      "why": "You used the figure for men for both groups."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-color-form-vision-6",
+   "unit": "sensation-perception",
+   "topic": "color-form-vision",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the share so much higher in men?",
+   "stimulus": "color-form-vision-s2",
+   "options": [
+    "One changed gene copy is enough for them",
+    "Women with the deficiency are missed by the tests",
+    "Boys play less with colored toys, so their cones develop differently",
+    "Men have fewer cones, so each lost one matters more"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The pattern follows from where the genes lie.",
+    "options": [
+     "Right: with a single X there is no second copy. Most women have a second X whose gene can make up for it.",
+     "The tests work in the same way for both.",
+     "The common forms are inherited, not a matter of play.",
+     "The number of cones is about the same."
+    ]
+   }
+  },
+  {
+   "id": "ips-color-form-vision-7",
+   "unit": "sensation-perception",
+   "topic": "color-form-vision",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A designer marks free seats green and taken seats red on a map. Which change helps the most people with a red-green deficiency?",
+   "stimulus": "color-form-vision-s2",
+   "options": [
+    "Swap the two colors",
+    "Switch the map to shades of gray, since these people see no color",
+    "Make both colors stronger and place them next to each other",
+    "Add a cross to the taken seats"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Do not let color carry a message by itself.",
+    "options": [
+     "The same two hues would still be confused.",
+     "Most of them see many colors. Seeing no color at all is very rare.",
+     "The two hues can still look alike.",
+     "Right: a sign by shape works whatever colors a person can tell apart."
+    ]
+   }
+  },
+  {
+   "id": "ips-color-form-vision-8",
+   "unit": "sensation-perception",
+   "topic": "color-form-vision",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is this neuron's preferred feature?",
+   "stimulus": "color-form-vision-s3",
+   "options": [
+    "A round shape",
+    "Any light that falls on its part of the view",
+    "A bar at 45°",
+    "An upright edge or bar"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A neuron of this kind is a feature detector.",
+    "options": [
+     "The spot gives 5 signals per second, close to rest.",
+     "The spot and the flat bar are light too, and they do hardly anything.",
+     "That gives 20, a third of the best answer.",
+     "Right: it fires most at 90°, and less the more the bar tilts away."
+    ]
+   }
+  },
+  {
+   "id": "ips-color-form-vision-9",
+   "unit": "sensation-perception",
+   "topic": "color-form-vision",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The neuron fires 3 signals per second at rest. How many times as large is the rise above rest for the upright bar as for the 45° bar? Round to one decimal.",
+   "stimulus": "color-form-vision-s3",
+   "why": {
+    "correct": "Upright: $60 - 3 = 57$. Slanted: $20 - 3 = 17$. $57/17 = 3.4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        60,
+        3
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        20,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "You divided 60 by 20. Take away the resting rate first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-color-form-vision-10",
+   "unit": "sensation-perception",
+   "topic": "color-form-vision",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The neuron fires at 20. Can the brain tell from this neuron alone what is on the screen?",
+   "stimulus": "color-form-vision-s3",
+   "options": [
+    "Yes, since each picture has its own neuron",
+    "No, since a single neuron does not carry information",
+    "No, a bright 45° bar and a faint 90° bar could give the same rate",
+    "Yes, since 20 stands for 45° in the table"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is the same logic as in color: the pattern across many cells carries the message.",
+    "options": [
+     "There are far too many possible pictures for that.",
+     "It carries some information. It is just not enough by itself.",
+     "Right: one rate has several possible causes. The brain compares many neurons with different preferences.",
+     "The table holds brightness steady. In real life it changes as well."
+    ]
+   }
+  },
+  {
+   "id": "ips-color-form-vision-11",
+   "unit": "sensation-perception",
+   "topic": "color-form-vision",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "You stare at a bright yellow note for half a minute and then look at a white wall. Which color is the patch you now see?",
+   "options": [
+    "Reddish",
+    "Greenish",
+    "Yellowish",
+    "Bluish"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The afterimage shows the opposing color of the pair.",
+    "options": [
+     "Red is the partner of green.",
+     "Green is the partner of red.",
+     "You would expect the opposing color, not the same one.",
+     "Right: blue is the partner of yellow."
+    ]
+   }
+  },
+  {
+   "id": "ips-color-form-vision-12",
+   "unit": "sensation-perception",
+   "topic": "color-form-vision",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do the two theories of color vision fit together?",
+   "options": [
+    "Opposing pairs in the cones first, then three colors in the cortex",
+    "The opponent-process theory replaced the trichromatic theory",
+    "Each theory holds for a different group of people",
+    "Three cones first, then opposing pairs"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For a century they looked like rivals. They describe two steps of one path.",
+    "options": [
+     "The order is the other way round.",
+     "Both are supported. They describe different stages.",
+     "Both stages are found in people with typical color vision.",
+     "Right: the cones work as the trichromatic theory says, and later neurons combine their signals into pairs."
+    ]
+   }
+  },
+  {
+   "id": "ips-color-form-vision-13",
+   "unit": "sensation-perception",
+   "topic": "color-form-vision",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Omar knows his sister by her voice and her walk. When she sits silent in a photo, he can describe her nose and hair but not say who she is. What fits best?",
+   "options": [
+    "Prosopagnosia",
+    "Damage to the rods",
+    "Loss of memory for his family",
+    "Color vision deficiency"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Seeing a face and knowing whose it is are separate steps.",
+    "options": [
+     "Right: he sees the features but does not recognize the face.",
+     "He describes fine details of the photo, so the image is good.",
+     "He knows who she is as soon as she speaks.",
+     "That affects telling hues apart, not telling people apart."
+    ]
+   }
+  },
+  {
+   "id": "ips-color-form-vision-14",
+   "unit": "sensation-perception",
+   "topic": "color-form-vision",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about how the brain builds what you see are correct? Select all that apply.",
+   "options": [
+    "Different areas work on color, shape and movement at the same time",
+    "Neurons in the first visual areas respond best to whole faces",
+    "Damage to one area can remove one part of vision and spare the rest",
+    "The retina sends a finished picture to a screen in the brain"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Vision is teamwork, from simple features to whole objects.",
+    "options": [
+     "Right: the work is shared out and runs side by side.",
+     "They respond to simple features. Neurons farther along prefer complex shapes.",
+     "Right: that is why someone may see a face without recognizing it.",
+     "There is no screen and nobody watching it. There is activity across many areas."
+    ]
+   }
+  },
+  {
+   "id": "ips-color-form-vision-15",
+   "unit": "sensation-perception",
+   "topic": "color-form-vision",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the people had either form? Round to one decimal.",
+   "stimulus": "color-form-vision-s4",
+   "why": {
+    "correct": "$31 + 72 = 103$, and $103/3341 = 0.031$, or 3.1%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        31,
+        72
+       ]
+      },
+      3341
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        31,
+        3341
+       ]
+      },
+      "why": "That is the major form alone."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        103,
+        3238
+       ]
+      },
+      "why": "You divided by those with neither form. Divide by all 3,341 people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-color-form-vision-16",
+   "unit": "sensation-perception",
+   "topic": "color-form-vision",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Other studies reported about 2%, using stricter cutoffs. What does this tell you?",
+   "stimulus": "color-form-vision-s4",
+   "options": [
+    "One of the studies was probably careless with its numbers",
+    "How common it is depends on where the line is drawn",
+    "Face blindness is spreading from year to year",
+    "The condition is not real"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is the same question as with a threshold: an agreed point on a gradual scale.",
+    "options": [
+     "Careful studies differ when they define a condition differently.",
+     "Right: face recognition runs from very poor to very good, and researchers choose a cutoff.",
+     "The studies used different rules, so they cannot show a trend.",
+     "People at the low end have real trouble in daily life."
+    ]
+   }
+  },
+  {
+   "id": "ips-color-form-vision-17",
+   "unit": "sensation-perception",
+   "topic": "color-form-vision",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "People took part because they were interested and signed up. Why could this matter for the percentage?",
+   "stimulus": "color-form-vision-s4",
+   "options": [
+    "It does not matter, since the sample is larger than 3,000",
+    "Volunteers tend to have better eyesight, which causes the condition",
+    "Volunteers are more honest than other people, so the percentage is exact",
+    "People with face trouble may be keener to join"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask who had a reason to take part.",
+    "options": [
+     "A large sample does not repair a lopsided one.",
+     "Prosopagnosia is not a matter of sharp or poor eyesight.",
+     "Nothing shows this, and honesty is not the issue.",
+     "Right: this would push the percentage up. It is a possible sampling bias."
+    ]
+   }
+  }
+ ]
+}
