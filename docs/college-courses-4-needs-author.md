@@ -65,3 +65,8 @@ Doubts for a person, one line each.
 - Developmental Psychology 15 and 16: helpline numbers were written from memory (listed in the two self reports). Check each on the day of launch.
 - Nutrition 12.6 (fluoride): benefit, harm and values are told without a verdict. Please read the wording once, and check the state laws, the EPA review and Poison Help (1-800-222-1222) on the day of launch.
 - Nutrition 11.7 (cancer and diet) and 12.7 (osteoporosis): a clinician should read both once. Facts written from memory in chapters 11 and 12 are listed in the two self reports.
+- Sociology 16.4: short portraits of eight religious traditions, written to be recognizable to members. Someone who knows each from inside should read them once.
+- Sociology 16.3 and 16.5: "cult", "sect" and "fundamentalism" are explained as contested words, and one line names Iran's clergy. Please read the wording once.
+- Sociology 17.1: capitalism and socialism are told with supporters, critics and record (slavery and child labor; famines). Please read the balance once.
+- Sociology 17.4 and 17.5: employee or contractor, pay at the top (Economic Policy Institute, 2025 is a projection) and antitrust law are told as positions. Please read the wording once.
+- Sociology chapters 16 and 17: facts written from general knowledge are listed in the two self reports; the unemployment figures (November 2026) change every month.
