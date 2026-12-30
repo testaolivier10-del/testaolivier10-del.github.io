@@ -19,3 +19,11 @@ Also list what you considered and dropped, with the reason. Web: 25 searches or 
 - Sociology: invented towns and people, or sourced real figures with dates; no side taken; no group drawn as a stereotype.
 - Calculus: the AP® Calculus tools (`calculus/tools/`, `calculusbc/`) are the nearest. Do not write in those folders and do not repeat a tool that is already as good there; go where college
   students struggle and those tools do not go, or say plainly why a new version is needed.
+
+## Build order and settled points (lead, 2026-12-30)
+One builder per course at a time, two tools each, then an independent reviewer. The plan for each course: `docs/college-courses-4-tools/<key>.md`; its evidence and tool research stand, the
+builder finishes whatever the plan says is still owed (rule 10, sources of numbers). Scratch, previews and shots in `/tmp/prev-<slug>/`, own server port 82xx, one browser at a time, stopped by its
+own process id. The status table of a course is at the top of its plan file: builder and reviewer write one line per tool (Built, PASS, BLOCK).
+- Growth charts live in Developmental Psychology only; Nutrition links to it.
+- A tool on confounding is built once: in Nutrition, unless the lead writes otherwise here.
+- `milestone-window-lab` is dropped if the notes' bar chart does the job.
