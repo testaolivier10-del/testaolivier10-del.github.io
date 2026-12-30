@@ -1,0 +1,211 @@
+{
+ "id": "frq-island-school-magnesium",
+ "type": "problem",
+ "points": 10,
+ "title": "Planning lunches on a small island",
+ "units": [
+  "diet-planning"
+ ],
+ "topics": [
+  "dietary-reference-intakes",
+  "nutrient-density",
+  "food-group-plans",
+  "world-eating-patterns"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Magnesium in 200 students",
+  "invented": true,
+  "text": "A college on a small island cooks for 200 healthy men aged 19 to 30. A dietitian averages several days of food records for each man. For men of this age the EAR for magnesium is 330 mg and the RDA is 400 mg a day. The UL of 350 mg counts supplements only. The kitchen could add one of three local foods to lunch.",
+  "table": {
+   "caption": "Usual intake, and three foods (invented data for practice)",
+   "cols": [
+    "Usual magnesium intake",
+    "Men",
+    "Food",
+    "Helping",
+    "kcal",
+    "Magnesium (mg)"
+   ],
+   "rows": [
+    [
+     "under 330 mg",
+     "90",
+     "Black beans",
+     "1 cup",
+     "230",
+     "120"
+    ],
+    [
+     "330 to 399 mg",
+     "60",
+     "White rice",
+     "1 cup",
+     "205",
+     "20"
+    ],
+    [
+     "400 mg or more",
+     "50",
+     "Roasted peanuts",
+     "30 g",
+     "175",
+     "50"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What percent of the men probably get too little magnesium? Say which standard you used and why.",
+   "rubric": [
+    {
+     "point": "90/200 = 45%.",
+     "accept": [
+      "45 percent"
+     ]
+    },
+    {
+     "point": "The EAR is used for groups, because the RDA is above the need of nearly everyone.",
+     "accept": [
+      "the RDA would overstate the problem"
+     ]
+    }
+   ],
+   "sample": "90/200 = 45% are below the EAR. The EAR is the standard for groups. The RDA covers 97 to 98% of people, so many men below it have enough.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       90,
+       200
+      ]
+     },
+     "prob": false,
+     "askUnit": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 75,
+       "why": "That counts everyone below the RDA. For a group, count those below the EAR."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "One student, Anton, takes in 370 mg a day. Explain what can and cannot be said about him.",
+   "rubric": [
+    {
+     "point": "370 mg is between the EAR and the RDA, so he probably gets enough.",
+     "accept": [
+      "more likely than not to be covered"
+     ]
+    },
+    {
+     "point": "It is not certain, because his own need is unknown; tests or history could tell more.",
+     "accept": [
+      "it does not prove a lack or safety"
+     ]
+    }
+   ],
+   "sample": "His intake is above the average need and below the RDA. He is probably covered, but some men need more than 370 mg, and nobody knows his own need. Intake alone cannot settle it."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find the magnesium density of the black beans and of the peanuts in mg per 100 kcal. Which food gives more for its energy?",
+   "rubric": [
+    {
+     "point": "Beans: 120/230 × 100 = 52. Peanuts: 50/175 × 100 = 29.",
+     "accept": [
+      "about 52 and 29"
+     ]
+    },
+    {
+     "point": "The beans, by a factor of about 1.8.",
+     "accept": [
+      "black beans"
+     ]
+    }
+   ],
+   "sample": "Beans: 120/230 × 100 = 52 mg per 100 kcal. Peanuts: 50/175 × 100 = 29 mg per 100 kcal. The beans give nearly twice as much for the same energy.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "density",
+      "args": [
+       120,
+       230,
+       100
+      ]
+     },
+     "prob": false,
+     "askUnit": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "value": 192,
+       "why": "You divided the energy by the magnesium. The nutrient goes on top."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The cook replaces a cup of white rice at lunch with a cup of black beans. How much more magnesium is that, and which group of men gains most from it?",
+   "rubric": [
+    {
+     "point": "120 − 20 = 100 mg more.",
+     "accept": [
+      "100 mg"
+     ]
+    },
+    {
+     "point": "The men under 330 mg: anyone who had at least 230 mg now reaches the EAR.",
+     "accept": [
+      "the 90 men with the lowest intake"
+     ]
+    }
+   ],
+   "sample": "The swap adds 120 − 20 = 100 mg. It matters most to the 90 men below the EAR. A man at 240 mg, for example, now gets 340 mg."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A student suggests keeping both rice and beans in the meal, as many food cultures do. Another suggests a 500 mg magnesium pill for everyone. Give one point for the first idea and one against the second.",
+   "rubric": [
+    {
+     "point": "For rice and beans: a known and liked pattern that brings fiber, protein and other nutrients too.",
+     "accept": [
+      "grain and beans complete each other",
+      "people will eat what they know"
+     ]
+    },
+    {
+     "point": "Against the pill: 500 mg is above the UL of 350 mg for supplements and can cause diarrhea.",
+     "accept": [
+      "it brings no other nutrients",
+      "many men do not need it"
+     ]
+    }
+   ],
+   "sample": "Rice with beans is a pattern that people know, and it brings fiber, protein and several minerals at once. A 500 mg pill is above the UL of 350 mg for supplements, and more than half of the men probably need no extra magnesium."
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "id": "frq-hostel-breakfast-bar",
+ "type": "problem",
+ "points": 10,
+ "title": "A breakfast bar for a mountain hostel",
+ "units": [
+  "diet-planning"
+ ],
+ "topics": [
+  "nutrition-facts-label",
+  "amdr",
+  "nutrient-density",
+  "label-claims",
+  "dietary-guidelines"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "The label of the bar",
+  "invented": true,
+  "text": "A mountain hostel wants to sell a breakfast bar at its desk. The front of the wrapper says \"Good source of fiber\", \"Reduced sugar\" and \"Keeps you going on the trail\". The maker says that its regular bar has 18 g of sugars in the same serving. Daily Values: fiber 28 g, sodium 2,300 mg, added sugars 50 g, saturated fat 20 g.",
+  "table": {
+   "caption": "Per serving, one bar of 60 g; 2 bars in a wrapper (invented data for practice)",
+   "cols": [
+    "Line",
+    "Amount"
+   ],
+   "rows": [
+    [
+     "Total fat",
+     "9 g"
+    ],
+    [
+     "Saturated fat",
+     "4 g"
+    ],
+    [
+     "Sodium",
+     "150 mg"
+    ],
+    [
+     "Total carbohydrate",
+     "37 g"
+    ],
+    [
+     "Dietary fiber",
+     "4 g"
+    ],
+    [
+     "Total sugars",
+     "13 g"
+    ],
+    [
+     "Includes added sugars",
+     "11 g"
+    ],
+    [
+     "Protein",
+     "6 g"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the energy in one bar with the usual factors, and the percent of that energy that comes from fat.",
+   "rubric": [
+    {
+     "point": "Energy = 37 × 4 + 6 × 4 + 9 × 9 = 253 kcal.",
+     "accept": [
+      "about 250 kcal"
+     ]
+    },
+    {
+     "point": "Fat: 81/253 = 32% of energy.",
+     "accept": [
+      "31 to 33%"
+     ]
+    }
+   ],
+   "sample": "37 × 4 = 148, 6 × 4 = 24 and 9 × 9 = 81, which add up to 253 kcal. Fat brings 81/253 = 32% of the energy. Fiber and sugars are already in the total carbohydrate.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "kcal",
+      "args": [
+       37,
+       6,
+       9
+      ]
+     },
+     "prob": false,
+     "askUnit": false,
+     "tol": 3,
+     "mistakes": [
+      {
+       "value": 369,
+       "why": "You added the fiber, the sugars and the added sugars as well. They are part of the 37 g of carbohydrate."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "A hiker eats the whole wrapper. What percent of the Daily Value for added sugars is that? Is it low, high or in between?",
+   "rubric": [
+    {
+     "point": "Two bars hold 22 g, and 22/50 = 44%.",
+     "accept": [
+      "44% DV"
+     ]
+    },
+    {
+     "point": "High, because it is 20% or more.",
+     "accept": [
+      "above 20%"
+     ]
+    }
+   ],
+   "sample": "The wrapper holds two servings: 2 × 11 = 22 g. 22/50 = 44% of the Daily Value, which is high.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "dailyValue",
+      "args": [
+       22,
+       50
+      ]
+     },
+     "prob": false,
+     "askUnit": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "value": 22,
+       "why": "That is one bar, 11/50. The wrapper holds two."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Decide with a calculation whether \"Good source of fiber\" and \"Reduced sugar\" are allowed.",
+   "rubric": [
+    {
+     "point": "Fiber: 4/28 = 14% of the Daily Value, inside 10 to 19%, so it is allowed.",
+     "accept": [
+      "14% qualifies"
+     ]
+    },
+    {
+     "point": "Sugar: (18 − 13)/18 = 28% less, more than 25%, so it is allowed.",
+     "accept": [
+      "a cut of 28% qualifies"
+     ]
+    }
+   ],
+   "sample": "Fiber: 4/28 = 14% of the Daily Value. \"Good source\" needs 10 to 19%, so the claim is allowed. Sugar: 13 g against 18 g is a cut of 5/18 = 28%. \"Reduced\" needs at least 25%, so this claim is allowed too."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "What kind of claim is \"Keeps you going on the trail\"? What does the FDA check about it before the bar is sold?",
+   "rubric": [
+    {
+     "point": "It is a structure/function type of claim, about how the body works, with no disease named.",
+     "accept": [
+      "a function claim"
+     ]
+    },
+    {
+     "point": "Nothing is reviewed or approved in advance.",
+     "accept": [
+      "the FDA does not approve it"
+     ]
+    }
+   ],
+   "sample": "It speaks about how the body performs and names no disease, so it is a structure/function claim. The FDA does not review or approve such claims in advance."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The Dietary Guidelines for 2025 to 2030 advise no more than 10 g of added sugars in a meal and no more than 10% of energy from saturated fat. Compare one bar with both.",
+   "rubric": [
+    {
+     "point": "Added sugars: 11 g is just over 10 g.",
+     "accept": [
+      "1 g over"
+     ]
+    },
+    {
+     "point": "Saturated fat: 4 × 9 = 36 kcal, and 36/253 = 14% of the bar's energy. That is above 10%, but the 10% applies to the whole diet, so other foods can balance it.",
+     "accept": [
+      "14%, and the limit is for the day"
+     ]
+    }
+   ],
+   "sample": "One bar has 11 g of added sugars, 1 g more than the advice for a meal. Its saturated fat brings 36 of 253 kcal, or 14%. That is above 10%, but this limit is for the whole diet, so foods low in saturated fat can balance it."
+  }
+ ]
+}

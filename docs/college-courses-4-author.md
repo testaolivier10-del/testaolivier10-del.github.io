@@ -106,3 +106,17 @@ From the first author (chapters 1 and 2, 2026-12-30).
 - **Told already, so do not tell again at length:** H.M. (2.2, briefly: chapter 7 owns him), Milgram and the Stanford prison study (2.10, ethics only: chapter 13 owns the findings), facial feedback and ego depletion
   (2.9: replication record with numbers), learning styles (1.5), Rosenthal's rats (2.6).
 - **Fixed in this course's files:** preview boxes were looked for under another course's class name; passages (`kind='text'`) were not read by the order check; the preview script's default chapter was a Genetics one.
+
+## Notes for Nutrition
+From the first author (chapters 1 and 2, 2026-12-30).
+- **Units.** A typed "Calories", "Cal" or "kcal" is one unit; "cal" stays the small calorie. mcg is the same as μg, oz the same as ounces. In a `setup`, units are optional labels
+  ("26 g * 4 kcal/g" works). They never convert: 1 g is not turned into 1,000 mg.
+- **Recipes that work:** `kcal(carb, protein, fat, alcohol)`, `pctKcal(g, kcal per g, total)`, `gramsFor(pct, total, kcal per g)`, `dailyValue`, `density(amount, kcal, 100)`, `riskRatio(a, n1, b, n2)`, `pctChange(from, to)`.
+  A `setup` mistake that is one plain fraction does not evaluate: write `9*1/6`, not `9/6`.
+- **Longest option.** The check counts characters and wants the right option strictly longest in at most 40% of single items. Write the key short from the start.
+- **Rerun your earlier topics at the end.** A term that a later topic claims makes an earlier topic fail. Claim narrow terms: "dietary balance", not "balance".
+- **`everydayWords` in the map** hold what a food label or the news teaches (sodium, fiber, saturated fat, vitamin C, gluten, celiac disease, molecule). Add one only if a reader surely knows it, or define it in place.
+- **Taught in chapters 1 and 2, so use them freely:** nutrient, essential nutrient, macronutrient, vitamin, mineral, kilocalorie, Atwater factors, hunger and appetite, study designs, risk ratio, confounder,
+  registered dietitian, subclinical deficiency, 24-hour recall, EAR, RDA, AI, UL, CDRR, AMDR, added sugars, whole and refined grain, Daily Value, serving size, nutrient density.
+- **Quote guidelines with their years.** Current: Dietary Guidelines for Americans, 2025-2030 (January 2026). Protein 1.2 to 1.6 g per kg is in the guidelines; the RDA is still 0.8. Daily Values: FDA table
+  in `nutrition-facts-label`. A DV is not an RDA. MyPlate was not formally ended, and the new pyramid has replaced it as the lead picture.
