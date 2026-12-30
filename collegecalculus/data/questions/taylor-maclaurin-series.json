@@ -98,6 +98,10 @@
      {
       "expr": "1-x^2/2+x^4/24",
       "why": "That is the cosine. Square $\\frac{x^2}{2}$ and divide by $2!$."
+     },
+     {
+      "expr": "e^(-x^2/2)",
+      "why": "That is the function itself. Write the polynomial that stands in for it, with the powers the question asks for."
      }
     ]
    }
@@ -427,21 +431,21 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "Look at the function $e^{-1/x^2}$ with $f(0) = 0$. All its derivatives at 0 are 0. What is its Maclaurin series?",
+   "q": "The function $h(x) = e^{-1/x^2}$ with $h(0) = 0$ has all derivatives equal to 0 at $x = 0$. What is the Maclaurin series of $g(x) = \\cos x + h(x)$?",
    "options": [
-    "It is 0 for each $x$, though the function is not",
-    "It does not exist, since the coefficients are 0",
-    "It diverges for each $x$ except 0",
-    "It is $1 - \\frac{1}{x^2} + \\dots$"
+    "The series of $\\cos x$",
+    "It has no Maclaurin series, since $h$ is not a power of $x$",
+    "The series of $\\cos x$ with the extra terms $1 - \\frac{1}{x^2} + \\dots$",
+    "The series of $\\cos x$, but it diverges for $x \\ne 0$"
    ],
    "correct": 0,
    "why": {
-    "correct": "The function is too flat at 0 for the series to notice it.",
+    "correct": "The coefficients see only the derivatives at 0.",
     "options": [
-     "Right: the series converges, but only at $x = 0$ does it give the value of the function.",
-     "A series of zeros is a series. Its sum is 0.",
-     "$0 + 0 + 0 + \\dots$ converges.",
-     "Those are not powers $x^n$ with $n \\ge 0$."
+     "Right: $h$ adds 0 to each derivative at 0. So $g$ and $\\cos x$ have the same series, though they differ for each $x \\ne 0$.",
+     "$g$ has all derivatives at 0, so it has a Maclaurin series.",
+     "Those are not powers $x^n$ with $n \\ge 0$.",
+     "It converges for all $x$. Its sum is $\\cos x$, not $g(x)$."
     ]
    }
   },
@@ -471,6 +475,10 @@
      {
       "expr": "x-x^3/6",
       "why": "That is the center 0."
+     },
+     {
+      "expr": "sin(x)",
+      "why": "That is the function itself. Write the polynomial that stands in for it, with the powers the question asks for."
      }
     ]
    }
@@ -528,7 +536,7 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Find the exact sum of $\\sum_{n=0}^\\infty \\frac{(-1)^n}{(2n)!}\\left(\\frac{\\pi}{3}\\right)^{2n}$.",
+   "q": "Find the sum of $\\sum_{n=0}^\\infty \\frac{(-1)^n}{(2n)!}\\left(\\frac{\\pi}{3}\\right)^{2n}$. Give a plain fraction, without a cosine.",
    "why": {
     "correct": "This is the series of the cosine at $\\frac{\\pi}{3}$, and $\\cos\\frac{\\pi}{3} = \\frac{1}{2}$."
    },
@@ -543,6 +551,9 @@
       "expr": "e^(-pi/3)",
       "why": "The series of $e^x$ has all powers, not only the even ones."
      }
+    ],
+    "forbid": [
+     "cos"
     ]
    }
   },
