@@ -1,0 +1,589 @@
+{
+ "stimuli": {
+  "executive-function-s1": {
+   "kind": "quantitative",
+   "title": "Card game with a twist",
+   "text": "Children sort cards that show orange fish and purple mugs. First the rule is color. After six cards the adult says, \"Now we play the shape game,\" and repeats the rule before each card. A child \"switches\" with at least five of six cards right by the new rule.",
+   "invented": true,
+   "table": {
+    "caption": "Sorting before and after the change (invented data for practice)",
+    "cols": [
+     "Age",
+     "Children",
+     "Sorted well by color",
+     "Switched to shape",
+     "Could say the new rule"
+    ],
+    "rows": [
+     [
+      "3 years",
+      "30",
+      "28",
+      "9",
+      "25"
+     ],
+     [
+      "4 years",
+      "30",
+      "30",
+      "19",
+      "29"
+     ],
+     [
+      "5 years",
+      "30",
+      "30",
+      "27",
+      "30"
+     ]
+    ]
+   }
+  },
+  "executive-function-s2": {
+   "kind": "quantitative",
+   "title": "Self-control at 3 to 11, life at 32",
+   "text": "In Dunedin, New Zealand, 1,037 children born in 1972 and 1973 were followed. From age 3 to 11 observers, parents, teachers and the children themselves rated self-control. The table compares the fifth with the least self-control and the fifth with the most.",
+   "source": "Moffitt and colleagues, Proceedings of the National Academy of Sciences, 2011",
+   "table": {
+    "caption": "Outcomes at age 32",
+    "cols": [
+     "At age 32",
+     "Least self-control",
+     "Most self-control"
+    ],
+    "rows": [
+     [
+      "Several health problems",
+      "27%",
+      "11%"
+     ],
+     [
+      "Low income",
+      "32%",
+      "10%"
+     ],
+     [
+      "Convicted of a crime",
+      "43%",
+      "13%"
+     ]
+    ]
+   }
+  },
+  "executive-function-s3": {
+   "kind": "text",
+   "title": "What happened at the library?",
+   "source": "Invented scene for practice",
+   "passage": "<p>A juggler visits the preschool library on Tuesday. He drops a ball twice and laughs. Nothing else goes wrong. On Friday two students talk with the children, one child at a time.</p><p><b>Student 1:</b> \"Tell me about Tuesday. What happened?\" She waits, nods and asks, \"And then?\"</p><p><b>Student 2:</b> \"The juggler broke a lamp, didn't he? Was he angry? Other children told me he was.\" He repeats the question until the child agrees.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-executive-function-1",
+   "unit": "early-childhood-cognitive",
+   "topic": "executive-function",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the 3-year-olds switched to the new rule?",
+   "stimulus": "executive-function-s1",
+   "why": {
+    "correct": "$\\frac{9}{30} = 30\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      9,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        25,
+        30
+       ]
+      },
+      "why": "That is the share who could say the new rule."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        28,
+        30
+       ]
+      },
+      "why": "That is the share who sorted well by the old rule."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-executive-function-2",
+   "unit": "early-childhood-cognitive",
+   "topic": "executive-function",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which two columns together show that forgetting the rule is not the main trouble at 3?",
+   "stimulus": "executive-function-s1",
+   "options": [
+    "Children and sorted well by color",
+    "Switched, and could say the new rule",
+    "Sorted well by color and switched to shape",
+    "Age and children, since each age has the same number of children in the study"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Knowing a rule and acting on it are two achievements. Parents know this well.",
+    "options": [
+     "These say nothing about the new rule.",
+     "Right: 25 of 30 can say it, and 9 do it.",
+     "They show that the change is hard. They do not show why.",
+     "Equal numbers help to compare ages. They do not explain errors."
+    ]
+   }
+  },
+  {
+   "id": "dvp-executive-function-3",
+   "unit": "early-childhood-cognitive",
+   "topic": "executive-function",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part of executive function does the change of rule test most directly?",
+   "stimulus": "executive-function-s1",
+   "options": [
+    "Processing speed",
+    "Long-term memory for the pictures on the cards",
+    "Balance",
+    "Cognitive flexibility"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It also takes holding back the old habit and keeping the new rule in mind. The three parts work as a team.",
+    "options": [
+     "Nobody measures time here.",
+     "The cards stay in view.",
+     "The game is played at a table.",
+     "Right: the same card has to be seen in a new way."
+    ]
+   }
+  },
+  {
+   "id": "dvp-executive-function-4",
+   "unit": "early-childhood-cognitive",
+   "topic": "executive-function",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The adult repeats the rule before each card. Why does this make the test better?",
+   "stimulus": "executive-function-s1",
+   "options": [
+    "Errors are then less likely to come from forgetting",
+    "The children get more practice in listening",
+    "It makes the game harder for the older children",
+    "It teaches the children the names of colors and shapes that they did not know before"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A good test isolates one skill by helping with the others.",
+    "options": [
+     "Right: it takes memory out of the task as far as possible.",
+     "Listening is not what the test is about.",
+     "It makes it easier for each age.",
+     "They sorted well by color from the start."
+    ]
+   }
+  },
+  {
+   "id": "dvp-executive-function-5",
+   "unit": "early-childhood-cognitive",
+   "topic": "executive-function",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as common was a low income in the group with the least self-control?",
+   "stimulus": "executive-function-s2",
+   "why": {
+    "correct": "$\\frac{32}{10} = 3.2$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      32,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        32,
+        10
+       ]
+      },
+      "why": "That is the difference in percentage points. Divide to get \"times\"."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-executive-function-6",
+   "unit": "early-childhood-cognitive",
+   "topic": "executive-function",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The team also compared brothers and sisters who grew up in one home. The one with less self-control tended to do worse. What does this add?",
+   "stimulus": "executive-function-s2",
+   "options": [
+    "It proves that self-control is the one cause of success",
+    "It shows that parents do not matter for self-control",
+    "It makes family income a less likely explanation",
+    "It shows that the result holds for twins in New Zealand and for nobody else"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each design closes one door for other explanations. None closes all of them.",
+    "options": [
+     "The study has no random assignment, and many other things count.",
+     "It compares children within families, so it says little about what parents do.",
+     "Right: siblings share home and income, and the link is still there.",
+     "The twins grew up in England and Wales, which widens the result."
+    ]
+   }
+  },
+  {
+   "id": "dvp-executive-function-7",
+   "unit": "early-childhood-cognitive",
+   "topic": "executive-function",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A father reads the table and says, \"My son is 4 and impulsive. So his future is settled.\" What is the best answer?",
+   "stimulus": "executive-function-s2",
+   "options": [
+    "He is right, since the numbers are large",
+    "These are group differences, and self-control can grow",
+    "The table is about New Zealand, so it has no meaning for any child elsewhere",
+    "Boys become calm by themselves, so self-control in childhood has no link with later life"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A risk is not a forecast for one child.",
+    "options": [
+     "43% convicted means that 57% were not.",
+     "Right: most in the low group had none of these problems, and some children in the study moved up and did better.",
+     "Similar links were found in other countries.",
+     "The table shows a link."
+    ]
+   }
+  },
+  {
+   "id": "dvp-executive-function-8",
+   "unit": "early-childhood-cognitive",
+   "topic": "executive-function",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which report do you trust more, and why?",
+   "stimulus": "executive-function-s3",
+   "options": [
+    "Those to Student 2, because he asks precise questions",
+    "Those to Student 2, because he compares what several children say",
+    "Those to Student 1, because the questions are open",
+    "Neither, because children under 6 remember nothing about an event three days ago"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Preschoolers say little when asked openly, and most of it is right.",
+    "options": [
+     "His questions contain an event that did not happen.",
+     "He uses \"others told me\" as pressure.",
+     "Right: the child has to find the words, so the report comes from memory.",
+     "They remember a good deal. They tell less, and what they tell freely is mostly right."
+    ]
+   }
+  },
+  {
+   "id": "dvp-executive-function-9",
+   "unit": "early-childhood-cognitive",
+   "topic": "executive-function",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Student 2 uses three things that make false reports more likely. Which is NOT one of them?",
+   "stimulus": "executive-function-s3",
+   "options": [
+    "Waiting three days",
+    "Telling what other children said",
+    "Putting an event into the question",
+    "Asking again until the child agrees"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Researchers such as Stephen Ceci and Maggie Bruck showed how these add up. Courts and police have changed their interviews since.",
+    "options": [
+     "Right: a delay weakens memory, but it is the same for both students.",
+     "Children like to agree with the group.",
+     "The child may take it for a fact.",
+     "A repeated question sounds as if the reply had been wrong."
+    ]
+   }
+  },
+  {
+   "id": "dvp-executive-function-10",
+   "unit": "early-childhood-cognitive",
+   "topic": "executive-function",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Asked about snack time, Ansa, 4, says, \"You wash your hands, you sit down, you get juice.\" She does not say what she drank today. What is she using?",
+   "stimulus": "executive-function-s3",
+   "options": [
+    "A false memory",
+    "Infantile amnesia",
+    "Egocentrism, since she expects you to know what she drank",
+    "A script"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Scripts make life predictable. They can also hide what was special about one day.",
+    "options": [
+     "What she tells is what usually happens.",
+     "This is about adults who recall nothing from their first years.",
+     "Her \"you\" is about anyone. She tells the usual course.",
+     "Right: a general picture of how snack time goes."
+    ]
+   }
+  },
+  {
+   "id": "dvp-executive-function-11",
+   "unit": "early-childhood-cognitive",
+   "topic": "executive-function",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which three skills are usually named as the parts of executive function?",
+   "options": [
+    "Seeing, hearing and moving",
+    "Reading, writing and counting",
+    "Holding back, keeping in mind, switching",
+    "Joy, fear and anger, together with the ability to name them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The front part of the brain is much involved, and it matures slowly.",
+    "options": [
+     "These are senses and movement.",
+     "These are school skills that lean on executive function.",
+     "Right: inhibitory control, working memory and cognitive flexibility.",
+     "These are emotions. Handling them draws on executive function."
+    ]
+   }
+  },
+  {
+   "id": "dvp-executive-function-12",
+   "unit": "early-childhood-cognitive",
+   "topic": "executive-function",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which games ask a child for inhibitory control? Select all that apply.",
+   "options": [
+    "Freeze when the music stops",
+    "Rolling down a grassy hill",
+    "Listening to a song",
+    "Say \"night\" when you see a sun and \"day\" when you see a moon"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "If the first impulse is wrong and has to wait, inhibitory control is at work.",
+    "options": [
+     "Correct: the body wants to go on dancing.",
+     "Here one may simply let go.",
+     "Nothing has to be held back.",
+     "Correct: the obvious word has to be held back."
+    ]
+   }
+  },
+  {
+   "id": "dvp-executive-function-13",
+   "unit": "early-childhood-cognitive",
+   "topic": "executive-function",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A company sells a computer game for preschoolers. After six weeks the children are better at the game and at a very similar one. Their behavior in class is unchanged. What did the training produce?",
+   "options": [
+    "Far transfer",
+    "Near transfer",
+    "No learning",
+    "A rise in intelligence that will show when the children are older"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the usual result of such games. Broader programs, with play, movement and daily routines in class, look somewhat better, and results differ from study to study.",
+    "options": [
+     "That would show in quite different situations, such as in class.",
+     "Right: a gain on what was trained and on what looks much like it.",
+     "They got better at the game.",
+     "Nothing measured suggests that."
+    ]
+   }
+  },
+  {
+   "id": "dvp-executive-function-14",
+   "unit": "early-childhood-cognitive",
+   "topic": "executive-function",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison of attention at 3 and at 6.",
+   "why": {
+    "correct": "Attention moves from being caught to being steered."
+   },
+   "specific": {
+    "frame": "A 3-year-old stays with one activity for a few ___. She looks at what is ___. A 6-year-old can more often pick what is ___ and leave the rest out.",
+    "slots": {
+     "a": {
+      "label": "How long",
+      "options": [
+       "minutes",
+       "hours"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Most adults find that hard."
+      }
+     },
+     "b": {
+      "label": "At 3",
+      "options": [
+       "bright and moving",
+       "important for the task"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Picking by purpose is what grows later."
+      }
+     },
+     "c": {
+      "label": "At 6",
+      "options": [
+       "important for the task",
+       "new and loud"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what catches the eye without any choice."
+      }
+     }
+    },
+    "model": "A 3-year-old stays with one activity for a few minutes. She looks at what is bright and moving. A 6-year-old can more often pick what is important for the task and leave the rest out."
+   }
+  },
+  {
+   "id": "dvp-executive-function-15",
+   "unit": "early-childhood-cognitive",
+   "topic": "executive-function",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Aurelio is 3 and his sister is 6. Both are told, \"Put away the blocks, then get your jacket.\" He puts away two blocks and starts to build. What is the most likely reason?",
+   "options": [
+    "He lost the plan while he was busy",
+    "He did not understand the words",
+    "He wants to test his parents, which is what most children of this age do when they are given a task",
+    "He has a disorder of attention"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One step at a time, or a picture of the steps, takes load off a small working memory.",
+    "options": [
+     "Right: holding a two-step plan against something tempting is hard at 3.",
+     "At 3 most children follow a two-step request when nothing distracts them.",
+     "Building is what blocks invite one to do. No test is needed to explain it.",
+     "This is typical at 3. Nothing about one evening points to a disorder."
+    ]
+   }
+  },
+  {
+   "id": "dvp-executive-function-16",
+   "unit": "early-childhood-cognitive",
+   "topic": "executive-function",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the sun and moon game, 60 children of 3 1/2 take 12 cards each. Together they say the right word on 468 cards. What percent is that?",
+   "why": {
+    "correct": "$60 \\times 12 = 720$ cards, and $\\frac{468}{720} = 65\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      468,
+      {
+       "fn": "mul",
+       "args": [
+        60,
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        468,
+        60
+       ]
+      },
+      "why": "That is the number of right cards per child, out of 12. Divide by all the cards."
+     }
+    ]
+   }
+  }
+ ]
+}
