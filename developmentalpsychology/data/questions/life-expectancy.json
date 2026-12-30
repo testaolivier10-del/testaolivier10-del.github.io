@@ -1,0 +1,691 @@
+{
+ "stimuli": {
+  "life-expectancy-s1": {
+   "kind": "quantitative",
+   "title": "At birth and at 65",
+   "text": "The table shows life expectancy in the United States in 2025. The second column gives the years that a person of 65 can still expect.",
+   "source": "National Center for Health Statistics, Data Brief 581 (Mortality in the United States, 2025)",
+   "table": {
+    "caption": "At birth and at 65",
+    "cols": [
+     "Group",
+     "At birth",
+     "Years left at 65"
+    ],
+    "rows": [
+     [
+      "Women",
+      "81.8",
+      "21.0"
+     ],
+     [
+      "Men",
+      "76.8",
+      "18.5"
+     ],
+     [
+      "Everyone",
+      "79.3",
+      "19.8"
+     ]
+    ]
+   }
+  },
+  "life-expectancy-s2": {
+   "kind": "quantitative",
+   "title": "Ten graves",
+   "text": "A village churchyard has ten graves from the year 1890. The stones give the ages at death.",
+   "invented": true,
+   "table": {
+    "caption": "Ages at death, 1890 (invented data for practice)",
+    "cols": [
+     "Row",
+     "Ages on the stones"
+    ],
+    "rows": [
+     [
+      "By the wall",
+      "0, 1, 1, 3, 38"
+     ],
+     [
+      "By the gate",
+      "61, 66, 70, 72, 78"
+     ]
+    ]
+   }
+  },
+  "life-expectancy-s3": {
+   "kind": "quantitative",
+   "title": "More years, but what kind?",
+   "text": "Two invented countries measured how long people live and how many of these years they are in good health.",
+   "invented": true,
+   "table": {
+    "caption": "Years of life and years of health (invented data for practice)",
+    "cols": [
+     "Country and year",
+     "Life expectancy",
+     "Healthy life expectancy"
+    ],
+    "rows": [
+     [
+      "Norland, 1995",
+      "76",
+      "66"
+     ],
+     [
+      "Norland, 2025",
+      "81",
+      "74"
+     ],
+     [
+      "Sudmark, 1995",
+      "76",
+      "66"
+     ],
+     [
+      "Sudmark, 2025",
+      "82",
+      "68"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-life-expectancy-1",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "life-expectancy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Life expectancy at birth in the US was 79.3 years in 2025. What does this number describe?",
+   "options": [
+    "The age at which most Americans die",
+    "The oldest age that people reach",
+    "An average, if today's death rates stayed",
+    "A forecast for each baby born in 2025, based on its genes, its family and the place where it lives"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If medicine improves further, babies of 2025 will live longer on average than 79.3 years.",
+    "options": [
+     "The most frequent age at death is higher, in the late eighties.",
+     "Many live well past it.",
+     "Right: it sums up the death rates of one year.",
+     "It is one number for a whole country."
+    ]
+   }
+  },
+  {
+   "id": "dvp-life-expectancy-2",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "life-expectancy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Up to what age can a woman of 65 expect to live on average?",
+   "stimulus": "life-expectancy-s1",
+   "why": {
+    "correct": "$65 + 21.0 = 86.0$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      65,
+      21.0
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 81.8,
+      "why": "That is the figure at birth. She has already lived 65 years."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        65,
+        19.8
+       ]
+      },
+      "why": "That is the figure for everyone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-life-expectancy-3",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "life-expectancy",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is this age higher than 81.8, the figure at birth?",
+   "stimulus": "life-expectancy-s1",
+   "options": [
+    "Women of 65 have better genes",
+    "Those who died before 65 no longer count",
+    "Death rates fall after 65",
+    "The figure at birth was worked out wrongly, because it does not fit the figure at 65"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The older a person already is, the higher the age he or she can expect to reach.",
+    "options": [
+     "Genes play a small part, but this is not the reason.",
+     "Right: she has already come through all the dangers of 65 years.",
+     "They rise with each year.",
+     "Both are right. They answer different questions."
+    ]
+   }
+  },
+  {
+   "id": "dvp-life-expectancy-4",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "life-expectancy",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The gap between women and men is 5.0 years at birth. What is it at 65, and what does this suggest?",
+   "stimulus": "life-expectancy-s1",
+   "options": [
+    "2.5 years; many early deaths are men's",
+    "2.5 years; women fall ill at 65",
+    "5.0 years; the gap stays the same",
+    "The table does not tell, since the table shows years left and not the age at death"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Body, habits and work all play a part in the gap. In most countries women live longer.",
+    "options": [
+     "Right: crashes, violence, overdoses and early heart disease take more men before 65.",
+     "Nothing of the kind follows.",
+     "$21.0 - 18.5 = 2.5$.",
+     "The difference of the years left is all that is needed."
+    ]
+   }
+  },
+  {
+   "id": "dvp-life-expectancy-5",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "life-expectancy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the average age at death?",
+   "stimulus": "life-expectancy-s2",
+   "why": {
+    "correct": "$\\frac{390}{10} = 39$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "average",
+     "args": [
+      [
+       0,
+       1,
+       1,
+       3,
+       38,
+       61,
+       66,
+       70,
+       72,
+       78
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        390,
+        6
+       ]
+      },
+      "why": "Count the four small children, too."
+     },
+     {
+      "from": {
+       "fn": "median",
+       "args": [
+        [
+         0,
+         1,
+         1,
+         3,
+         38,
+         61,
+         66,
+         70,
+         72,
+         78
+        ]
+       ]
+      },
+      "why": "That is the median, the middle of the list."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-life-expectancy-6",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "life-expectancy",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A visitor says, \"So people were old at 39 then.\" What do the stones show?",
+   "stimulus": "life-expectancy-s2",
+   "options": [
+    "The visitor is right",
+    "People lived as long as they do today",
+    "Ages on old stones are made up, so that no conclusion about life at that time is possible",
+    "Few died near 39; many died as children"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An average can lie where hardly anybody is.",
+    "options": [
+     "One person of ten died anywhere near 39.",
+     "Four of ten died before they were four.",
+     "Such dates are mostly good enough.",
+     "Right: whoever got through childhood had a fair chance of reaching 60 or 70."
+    ]
+   }
+  },
+  {
+   "id": "dvp-life-expectancy-7",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "life-expectancy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average age at death of the six who lived past childhood?",
+   "stimulus": "life-expectancy-s2",
+   "why": {
+    "correct": "$\\frac{38 + 61 + 66 + 70 + 72 + 78}{6} = \\frac{385}{6} = 64.2$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "average",
+     "args": [
+      [
+       38,
+       61,
+       66,
+       70,
+       72,
+       78
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        385,
+        10
+       ]
+      },
+      "why": "Six people are left, so divide by 6."
+     },
+     {
+      "from": {
+       "fn": "average",
+       "args": [
+        [
+         61,
+         66,
+         70,
+         72,
+         78
+        ]
+       ]
+      },
+      "why": "The person of 38 also lived past childhood."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-life-expectancy-8",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "life-expectancy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many years in poor health does a person in Sudmark have on average in 2025?",
+   "stimulus": "life-expectancy-s3",
+   "why": {
+    "correct": "$82 - 68 = 14$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      82,
+      68
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        81,
+        74
+       ]
+      },
+      "why": "That is Norland in 2025. Read the line for Sudmark."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        76,
+        66
+       ]
+      },
+      "why": "That is 1995. The question is about 2025."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-life-expectancy-9",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "life-expectancy",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which country has compression of morbidity taken place?",
+   "stimulus": "life-expectancy-s3",
+   "options": [
+    "Norland: from 10 years of illness to 7",
+    "Sudmark: it gained the most years",
+    "In both, since people live longer in both",
+    "In neither, because in 2025 there are still years of illness at the end of life in both countries"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Real countries differ as well. In many of them years in good health have grown, but more slowly than life itself.",
+    "options": [
+     "Right: life got longer and the time of illness shorter.",
+     "It gained 6 years, and 4 of them are years of illness.",
+     "Longer life alone is not compression.",
+     "Compression means fewer such years, not none."
+    ]
+   }
+  },
+  {
+   "id": "dvp-life-expectancy-10",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "life-expectancy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which measure would help Sudmark most to become like Norland?",
+   "stimulus": "life-expectancy-s3",
+   "options": [
+    "A new unit that keeps the dying alive for some weeks more",
+    "Counting the years more exactly",
+    "Less smoking, more movement and good treatment of high blood pressure in midlife",
+    "Raising the age at which people are called old from 65 to 75, so that fewer count as old"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The health of 80 is made in large part between 40 and 65.",
+    "options": [
+     "It adds time at the end, in illness.",
+     "A measure does not change health.",
+     "Right: this delays illness itself.",
+     "A new label leaves bodies as they are."
+    ]
+   }
+  },
+  {
+   "id": "dvp-life-expectancy-11",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "life-expectancy",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What explains most of the rise of life expectancy in rich countries since 1900? Select all that apply.",
+   "options": [
+    "Fewer deaths of babies and children",
+    "A change in human genes",
+    "Less death from heart disease and stroke",
+    "A higher maximum lifespan"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "In the US a newborn of 1900 could expect about 47 years.",
+    "options": [
+     "Correct: clean water, vaccines and better food made the largest part up to about 1950.",
+     "A century is far too short for this.",
+     "Correct: this has been the main source of gains since about 1970.",
+     "It has hardly moved. More people come closer to it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-life-expectancy-12",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "life-expectancy",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which sentence about people over 65 is safe? Select all that apply.",
+   "options": [
+    "Most live in homes with care around the clock",
+    "They are much alike",
+    "Most of them are ill and need help each day",
+    "A person of 68 and one of 93 may need quite different things"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "This is why researchers speak of the young-old, the old-old and the oldest-old.",
+    "options": [
+     "In the US it is about 2 or 3 in 100 at any one time.",
+     "They differ more from each other than people of 20 do.",
+     "Most manage daily life by themselves, though many have a chronic illness.",
+     "Correct: the group covers more than thirty years."
+    ]
+   }
+  },
+  {
+   "id": "dvp-life-expectancy-13",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "life-expectancy",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A region claims many people over 110. Researchers find that these claims are most frequent where old birth records are poor. What does this suggest?",
+   "options": [
+    "Poor regions are healthier",
+    "Some of the ages may be wrong",
+    "Birth records shorten life",
+    "No person has ever become older than about 100, whatever the records of any country may say"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The longest life with good proof is that of Jeanne Calment of France, who died in 1997 at 122.",
+    "options": [
+     "Then their people of 70 and 80 would do well, too. One has to check.",
+     "Right: missing papers and pensions still paid after a death can create \"very old\" people.",
+     "Paper does not act on health.",
+     "Some cases past 110 are very well documented."
+    ]
+   }
+  },
+  {
+   "id": "dvp-life-expectancy-14",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "life-expectancy",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In many countries the share of older people grows even where life expectancy stands still. Which reason is behind it?",
+   "options": [
+    "Young people move away from each country",
+    "Older people have more children",
+    "People are counted as old at a younger age",
+    "Fewer children are born"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In 2024 about 18% of people in the US were 65 or older. In 1900 it was about 4%.",
+    "options": [
+     "Moves between countries cannot explain it for the world.",
+     "They do not.",
+     "The line of 65 has stayed in use.",
+     "Right: with fewer young people the share of the old goes up."
+    ]
+   }
+  },
+  {
+   "id": "dvp-life-expectancy-15",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "life-expectancy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Thirty years ago Wilhelm had three weeks in the hospital before he died at 81. His friend Otto died at 81 too, after nine years with several illnesses. Whose life shows what Fries hoped for?",
+   "options": [
+    "Wilhelm's: long health, a short illness",
+    "Otto's, since medicine kept him alive for nine years",
+    "Both, because they reached the same age",
+    "Neither, since a person has to reach 100 for this"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For Otto good care, company and less pain in these nine years counted. Compression is a hope for groups and no verdict on a person.",
+    "options": [
+     "Right: this is compression of morbidity in one life.",
+     "Medicine did much for him. The time of illness was long all the same.",
+     "Age at death is alike. The years before it are not.",
+     "The idea is about the length of illness and not about a record age."
+    ]
+   }
+  },
+  {
+   "id": "dvp-life-expectancy-16",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "life-expectancy",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Life expectancy in our town rose by two years last year!\" The town has 900 people. Why be careful?",
+   "options": [
+    "Towns have no life expectancy",
+    "Two years are too little to matter",
+    "In a small town a few deaths move the number",
+    "The number is known just after the last of the people who live in the town now has died"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For small places several years are put together, and even then the figure swings.",
+    "options": [
+     "It can be worked out for any group.",
+     "For a whole country it would be a great deal.",
+     "Right: one bad crash or one mild winter can change it.",
+     "It is based on the death rates of one year."
+    ]
+   }
+  },
+  {
+   "id": "dvp-life-expectancy-17",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "life-expectancy",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences on length of life.",
+   "why": {
+    "correct": "In the last hundred years the first has changed very much and the second hardly at all."
+   },
+   "specific": {
+    "frame": "The average length of life in a country is given by ___. The greatest age ever reached is the ___. Years without serious illness are counted by ___.",
+    "slots": {
+     "a": {
+      "label": "Average",
+      "options": [
+       "life expectancy at birth",
+       "maximum lifespan"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is a record and not an average."
+      }
+     },
+     "b": {
+      "label": "Record",
+      "options": [
+       "maximum lifespan",
+       "median age"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the age that splits a population in half."
+      }
+     },
+     "c": {
+      "label": "Health",
+      "options": [
+       "healthy life expectancy",
+       "compression of morbidity"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This names a change, not a number of years."
+      }
+     }
+    },
+    "model": "The average length of life in a country is given by life expectancy at birth. The greatest age ever reached is the maximum lifespan. Years without serious illness are counted by healthy life expectancy."
+   }
+  }
+ ]
+}

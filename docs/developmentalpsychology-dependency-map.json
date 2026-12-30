@@ -2068,7 +2068,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5
    ],
    "searchPhrase": "life expectancy and aging populations explained"
   },
@@ -2080,7 +2083,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "theories of biological aging explained"
   },
@@ -2280,7 +2286,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "understanding death at each age explained"
   },
@@ -2292,7 +2302,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "facing death explained"
   },
@@ -10951,6 +10964,162 @@
    "dependsOn": []
   },
   {
+   "id": "life-expectancy-at-birth",
+   "term": "life expectancy at birth",
+   "aliases": [
+    "life expectancy at 65",
+    "remaining life expectancy"
+   ],
+   "taughtIn": "life-expectancy",
+   "dependsOn": []
+  },
+  {
+   "id": "maximum-lifespan",
+   "term": "maximum lifespan",
+   "aliases": [
+    "maximum life span"
+   ],
+   "taughtIn": "life-expectancy",
+   "dependsOn": [
+    "life-expectancy-at-birth"
+   ]
+  },
+  {
+   "id": "healthy-life-expectancy",
+   "term": "healthy life expectancy",
+   "aliases": [
+    "healthspan"
+   ],
+   "taughtIn": "life-expectancy",
+   "dependsOn": [
+    "life-expectancy-at-birth"
+   ]
+  },
+  {
+   "id": "compression-of-morbidity",
+   "term": "compression of morbidity",
+   "aliases": [],
+   "taughtIn": "life-expectancy",
+   "dependsOn": [
+    "healthy-life-expectancy"
+   ]
+  },
+  {
+   "id": "young-old-oldest-old",
+   "term": "young-old, old-old and oldest-old",
+   "aliases": [
+    "young-old",
+    "old-old",
+    "oldest-old"
+   ],
+   "taughtIn": "life-expectancy",
+   "dependsOn": []
+  },
+  {
+   "id": "centenarian",
+   "term": "centenarian",
+   "aliases": [
+    "centenarians"
+   ],
+   "taughtIn": "life-expectancy",
+   "dependsOn": []
+  },
+  {
+   "id": "programmed-aging-theories",
+   "term": "programmed theories of aging",
+   "aliases": [
+    "programmed theory",
+    "programmed aging"
+   ],
+   "taughtIn": "theories-biological-aging",
+   "dependsOn": [
+    "primary-aging"
+   ]
+  },
+  {
+   "id": "damage-theories-aging",
+   "term": "damage theories of aging",
+   "aliases": [
+    "damage theory",
+    "damage theories",
+    "wear and tear"
+   ],
+   "taughtIn": "theories-biological-aging",
+   "dependsOn": [
+    "primary-aging"
+   ]
+  },
+  {
+   "id": "free-radicals",
+   "term": "free radicals",
+   "aliases": [
+    "free radical",
+    "oxidative stress",
+    "antioxidant",
+    "antioxidants"
+   ],
+   "taughtIn": "theories-biological-aging",
+   "dependsOn": [
+    "damage-theories-aging"
+   ]
+  },
+  {
+   "id": "hayflick-limit",
+   "term": "Hayflick limit",
+   "aliases": [],
+   "taughtIn": "theories-biological-aging",
+   "dependsOn": [
+    "programmed-aging-theories"
+   ]
+  },
+  {
+   "id": "telomere",
+   "term": "telomere",
+   "aliases": [
+    "telomeres",
+    "telomerase"
+   ],
+   "taughtIn": "theories-biological-aging",
+   "dependsOn": [
+    "hayflick-limit",
+    "chromosome"
+   ]
+  },
+  {
+   "id": "senescent-cell",
+   "term": "senescent cell",
+   "aliases": [
+    "senescent cells",
+    "cellular senescence"
+   ],
+   "taughtIn": "theories-biological-aging",
+   "dependsOn": [
+    "hayflick-limit"
+   ]
+  },
+  {
+   "id": "disposable-soma",
+   "term": "disposable soma theory",
+   "aliases": [
+    "disposable soma"
+   ],
+   "taughtIn": "theories-biological-aging",
+   "dependsOn": [
+    "natural-selection"
+   ]
+  },
+  {
+   "id": "epigenetic-clock",
+   "term": "epigenetic clock",
+   "aliases": [
+    "epigenetic clocks"
+   ],
+   "taughtIn": "theories-biological-aging",
+   "dependsOn": [
+    "dna-methylation"
+   ]
+  },
+  {
    "id": "ego-integrity",
    "term": "ego integrity",
    "aliases": [
@@ -11281,9 +11450,8 @@
   },
   {
    "id": "nursing-home-care",
-   "term": "nursing home",
+   "term": "nursing home care",
    "aliases": [
-    "nursing homes",
     "skilled nursing facility"
    ],
    "taughtIn": "living-arrangements",
