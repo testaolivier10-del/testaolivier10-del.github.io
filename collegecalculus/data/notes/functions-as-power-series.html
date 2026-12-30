@@ -17,18 +17,20 @@
 <p><b>4. Interval:</b> $\left|-\frac{x}{3}\right| \lt 1$, so $-3 \lt x \lt 3$. A geometric series diverges at both ends.</p>
 <p><b>5. Check at $x = 0$:</b> $\frac{6}{3} = 2$, and the series gives 2.</p>
 </div>
+<p>Why divide, and not just subtract? You could also write $3 + x = 1 - (-2 - x)$. The algebra is right, and the bottom is "1 minus something". But then the ratio is $-(x + 2)$, and you get powers of $x + 2$: a series with the center $-2$. That is a different series, and nobody asked for it. Dividing keeps the powers of $x$.</p>
 <p>If there is a power of $x$ on top, leave it outside until the end.</p>
 <div class="worked">
-<p><b>Worked problem: x on top, x² below.</b> Write $\frac{x}{4 + x^2}$ as a power series.</p>
-<p><b>1. Take out $\frac{x}{4}$:</b> $\frac{x}{4} \cdot \frac{1}{1 + x^2/4}$.</p>
-<p><b>2. Ratio $-\frac{x^2}{4}$:</b> $\frac{x}{4}\left(1 - \frac{x^2}{4} + \frac{x^4}{16} - \dots\right) = \frac{x}{4} - \frac{x^3}{16} + \frac{x^5}{64} - \dots$</p>
-<p><b>3. Interval:</b> $x^2 \lt 4$, so $|x| \lt 2$.</p>
+<p><b>Worked problem: x on top, x² below.</b> Write $\frac{x}{9 + x^2}$ as a power series.</p>
+<p><b>1. Take out $\frac{x}{9}$:</b> $\frac{x}{9} \cdot \frac{1}{1 + x^2/9}$.</p>
+<p><b>2. Ratio $-\frac{x^2}{9}$:</b> $\frac{x}{9}\left(1 - \frac{x^2}{9} + \frac{x^4}{81} - \dots\right) = \frac{x}{9} - \frac{x^3}{81} + \frac{x^5}{729} - \dots$</p>
+<p><b>3. Interval:</b> $x^2 \lt 9$, so $|x| \lt 3$.</p>
 </div>
 
 <h2>Function and series are not the same thing</h2>
 <figure id="fig-bell" data-fig="functions-as-power-series-bell"><figcaption>All partial sums follow the curve near 0. Outside of −2 and 2, a higher degree makes things worse.</figcaption></figure>
 <p>The function $\frac{4}{4 + x^2}$ is defined for all $x$. Its power series with center 0 has a sum only for $|x| \lt 2$. So always write the interval next to the series. The formula without the interval is only half of the answer.</p>
 <p>Why does the radius end at 2, when the curve has no trouble there? With real numbers alone you cannot see the reason. The bottom $4 + x^2$ is 0 for the complex numbers $\pm 2i$, and these also have the distance 2 from 0. A later course explains this.</p>
+<p>The picture also shows where the series is quick. Close to the center the ratio is close to 0, and two or three terms do the job. Close to the ends its size is almost 1, and you need a great many.</p>
 
 <h2>Another center</h2>
 <p>For $\frac{1}{5 - x}$ and the center 0 the ratio is $\frac{x}{5}$, and the series works up to a distance of 5. For another center, write the bottom with powers of $x - a$.</p>

@@ -74,6 +74,10 @@
      {
       "expr": "1-x^2+x^4",
       "why": "The ratio is $-\\frac{x^2}{4}$. Divide top and bottom by 4 first."
+     },
+     {
+      "expr": "4/(4+x^2)",
+      "why": "That is the function itself. Write the polynomial that stands in for it, with the powers the question asks for."
      }
     ]
    }
@@ -86,28 +90,33 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Find the radius of convergence.",
+   "q": "Put $3x$ in place of $x$. What is the radius of convergence of the power series of $f(3x)$ with center 0? You may type a fraction.",
    "stimulus": "functions-as-power-series-s1",
    "why": {
-    "correct": "$\\left|-\\frac{x^2}{4}\\right| \\lt 1$ means $x^2 \\lt 4$, so $|x| \\lt 2$."
+    "correct": "The series of $f$ needs $\\frac{x^2}{4} \\lt 1$. With $3x$ this becomes $\\frac{9x^2}{4} \\lt 1$, so $|x| \\lt \\frac{2}{3}$."
    },
    "numeric": {
     "from": {
-     "fn": "sqrt",
+     "fn": "div",
      "args": [
-      4
+      2,
+      3
      ]
     },
     "prob": false,
-    "tol": 0.02,
+    "tol": 0.004,
     "mistakes": [
      {
-      "value": 4,
-      "why": "4 is the bound for $x^2$."
+      "value": 2,
+      "why": "That is the radius for $f(x)$. Now $|3x|$ has to stay below 2."
      },
      {
-      "value": 1,
-      "why": "The ratio is $-\\frac{x^2}{4}$, not $x$."
+      "value": 6,
+      "why": "Solve $|3x| \\lt 2$ for $|x|$: divide by 3."
+     },
+     {
+      "value": 0.4444,
+      "why": "That is the bound for $x^2$. Take the root."
      }
     ]
    }
@@ -263,6 +272,10 @@
      {
       "expr": "x^3+x^6+x^9",
       "why": "Those are the powers of $x^3$. Here $x^3$ is the first term, and the ratio is $x$."
+     },
+     {
+      "expr": "x^3/(1-x)",
+      "why": "That is the function itself. Write the polynomial that stands in for it, with the powers the question asks for."
      }
     ]
    }
@@ -310,16 +323,16 @@
    "practice": "2",
    "level": "apply",
    "diff": 3,
-   "q": "For the center 2, find the partial sum up to $(x - 2)^2$. Type it with powers of $x - 2$.",
+   "q": "For the center $-1$, find the partial sum up to $(x + 1)^2$. Type it with powers of $x + 1$.",
    "stimulus": "functions-as-power-series-s3",
    "why": {
-    "correct": "$5 - x = 3 - (x - 2)$, so $g(x) = \\frac{1/3}{1 - (x - 2)/3} = \\frac{1}{3} + \\frac{x - 2}{9} + \\frac{(x - 2)^2}{27} + \\dots$"
+    "correct": "$5 - x = 6 - (x + 1)$, so $g(x) = \\frac{1/6}{1 - (x + 1)/6} = \\frac{1}{6} + \\frac{x + 1}{36} + \\frac{(x + 1)^2}{216} + \\dots$"
    },
    "expr": {
-    "answer": "1/3+(x-2)/9+(x-2)^2/27",
+    "answer": "1/6+(x+1)/36+(x+1)^2/216",
     "domain": [
-     0,
-     4
+     -4,
+     2
     ],
     "mistakes": [
      {
@@ -327,8 +340,16 @@
       "why": "That is the series with center 0."
      },
      {
-      "expr": "1+(x-2)/3+(x-2)^2/9",
-      "why": "The first term is $\\frac{1}{3}$. Divide top and bottom by 3."
+      "expr": "1+(x+1)/6+(x+1)^2/36",
+      "why": "The first term is $\\frac{1}{6}$. Divide top and bottom by 6."
+     },
+     {
+      "expr": "1/4+(x+1)/16+(x+1)^2/64",
+      "why": "$x + 1 = x - (-1)$, so $5 - x = 6 - (x + 1)$, not $4 - (x + 1)$."
+     },
+     {
+      "expr": "1/(5-x)",
+      "why": "That is the function itself. Write the polynomial that stands in for it, with the powers the question asks for."
      }
     ]
    }
@@ -553,7 +574,7 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Which equation is true for $x = 0.8$? Select all that apply.",
+   "q": "Which equations are true for $x = 0.8$? Select all that apply.",
    "options": [
     "$\\frac{1}{1 - 2x} = 1 + 2x + 4x^2 + \\dots$",
     "$\\frac{x}{1 - x^2} = x + x^3 + x^5 + \\dots$",
