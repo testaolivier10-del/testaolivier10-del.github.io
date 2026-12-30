@@ -373,28 +373,28 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Find $\\int_1^\\infty \\frac{\\ln x}{x^2}\\,dx$.",
+   "q": "Find $\\int_1^\\infty \\frac{\\ln x}{x^3}\\,dx$. Two decimals or a fraction.",
    "why": {
-    "correct": "By parts: $\\Big[-\\frac{\\ln x}{x} - \\frac{1}{x}\\Big]_1^b = -\\frac{\\ln b}{b} - \\frac{1}{b} + 1$. By L'Hôpital's rule $\\frac{\\ln b}{b} \\to 0$. The value is 1."
+    "correct": "By parts with $u = \\ln x$ and $dv = x^{-3}\\,dx$: $\\Big[-\\frac{\\ln x}{2x^2} - \\frac{1}{4x^2}\\Big]_1^b$. By L'Hôpital's rule $\\frac{\\ln b}{b^2} \\to 0$, so the upper limit gives 0. The lower one gives $-\\frac{1}{4}$, and it is subtracted: $\\frac{1}{4}$."
    },
    "numeric": {
     "from": {
-     "fn": "add",
+     "fn": "value",
      "args": [
-      1,
+      "1/4",
       0
      ]
     },
     "prob": false,
-    "tol": 0.01,
+    "tol": 0.004,
     "mistakes": [
      {
-      "value": -1,
+      "value": -0.25,
       "why": "The integrand is positive for $x \\gt 1$. Check the sign at the lower limit."
      },
      {
-      "value": 0,
-      "why": "At the lower limit $-\\frac{1}{x}$ is $-1$, and it is subtracted."
+      "value": 0.5,
+      "why": "$v = -\\frac{1}{2x^2}$, and integrating it once more brings another factor $\\frac{1}{2}$."
      }
     ]
    }
