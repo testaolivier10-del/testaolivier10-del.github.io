@@ -1,0 +1,641 @@
+{
+ "stimuli": {
+  "late-body-senses-s1": {
+   "kind": "quantitative",
+   "title": "How loud must a tone be?",
+   "text": "An invented clinic tested 300 people. The table shows how loud a tone has to be, in decibels, to be just heard. Vowels lie mostly in the low tones. The sounds s, f and th lie high.",
+   "invented": true,
+   "table": {
+    "caption": "Loudness needed to hear a tone (decibels) (invented data for practice)",
+    "cols": [
+     "Tone",
+     "Age 30",
+     "Age 55",
+     "Age 80"
+    ],
+    "rows": [
+     [
+      "Low (500 Hz)",
+      "6",
+      "12",
+      "26"
+     ],
+     [
+      "Middle (2,000 Hz)",
+      "5",
+      "15",
+      "42"
+     ],
+     [
+      "High (6,000 Hz)",
+      "8",
+      "30",
+      "68"
+     ]
+    ]
+   }
+  },
+  "late-body-senses-s2": {
+   "kind": "quantitative",
+   "title": "The green light",
+   "text": "A street is 14 meters wide. The green light for walkers lasts 14 seconds.",
+   "invented": true,
+   "table": {
+    "caption": "Typical walking speeds (invented data for practice)",
+    "cols": [
+     "Walker",
+     "Walking speed (meters per second)"
+    ],
+    "rows": [
+     [
+      "Average adult of 30",
+      "1.4"
+     ],
+     [
+      "Average person of 80",
+      "0.9"
+     ],
+     [
+      "Person of 80 with weak legs",
+      "0.6"
+     ]
+    ]
+   }
+  },
+  "late-body-senses-s3": {
+   "kind": "text",
+   "title": "Three pairs of eyes",
+   "text": "Three neighbors tell how the world looks to them. Read what they say. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Ottoline, 78:</b> “As if I looked through a dirty window. At night each car light has a ring around it.”</p><p><b>Umberto, 81:</b> “I see the clock on the wall but not the hands. I see your ears and not your nose.”</p><p><b>Beryl, 74:</b> “My eyes are fine. But I have bumped into three door frames this month, and I did not see the bicycle from the left.”</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-late-body-senses-1",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-body-senses",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which part of sight does glaucoma take first?",
+   "options": [
+    "Colors",
+    "The center",
+    "The edges",
+    "Near vision, so that people have to hold a book farther and farther away"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Lost sight does not come back in glaucoma, but drops or surgery can stop further loss. This is why tests matter.",
+    "options": [
+     "Color fades a little with a cataract.",
+     "This is macular degeneration.",
+     "Right: the field of view shrinks from outside, so it is noticed late.",
+     "This is presbyopia, which comes in midlife."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-body-senses-2",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-body-senses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many decibels louder must the high tone be at 80 than at 30?",
+   "stimulus": "late-body-senses-s1",
+   "why": {
+    "correct": "$68 - 8 = 60$ decibels."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      68,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "decibels",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        68,
+        30
+       ]
+      },
+      "why": "That is the change since 55."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        26,
+        6
+       ]
+      },
+      "why": "That is the low tone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-body-senses-3",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-body-senses",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A man of 80 hears \"ee\" and asks, \"Tea, sea or fee?\" Why?",
+   "stimulus": "late-body-senses-s1",
+   "options": [
+    "He is not listening",
+    "Vowels reach him, high consonants do not",
+    "His memory loses the first sound",
+    "Low tones are lost first in old age, and so the beginnings of words are lost as well"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "People with this loss often say, \"I can hear you, but I do not understand you.\"",
+    "options": [
+     "He heard the vowel and asks about the rest.",
+     "Right: \"s\", \"f\" and \"t\" are high and soft.",
+     "The sound did not get in.",
+     "Low tones hold best: 26 decibels against 68."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-body-senses-4",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-body-senses",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What helps him most in a talk?",
+   "stimulus": "late-body-senses-s1",
+   "options": [
+    "Facing him, in a quiet room, at a calm pace",
+    "Shouting into his ear",
+    "Speaking in a high voice",
+    "Talking to his daughter and not to him, so that he does not have to make an effort"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Hearing aids help many people. In the US few of those who could use one do so, often because of the price or because they feel ashamed.",
+    "options": [
+     "Right: he can see the lips, and noise does not cover the consonants.",
+     "Shouting makes vowels louder and twists the sounds.",
+     "High tones are the ones he does not hear.",
+     "This shuts him out."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-body-senses-5",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-body-senses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many seconds does the average person of 80 need to cross?",
+   "stimulus": "late-body-senses-s2",
+   "why": {
+    "correct": "$\\frac{14}{0.9} = 15.6$ seconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      14,
+      0.9
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        14,
+        1.4
+       ]
+      },
+      "why": "That is the adult of 30."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        14,
+        0.9
+       ]
+      },
+      "why": "Divide the distance by the speed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-body-senses-6",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-body-senses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the lowest walking speed that is enough for this light?",
+   "stimulus": "late-body-senses-s2",
+   "why": {
+    "correct": "$\\frac{14 \\text{ m}}{14 \\text{ s}} = 1.0$ meter per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      14,
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.9,
+      "why": "At this speed one needs 15.6 seconds, more than the light gives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-body-senses-7",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-body-senses",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The town can lengthen the light or tell older people to walk faster. What does this example show about \"disability\"?",
+   "stimulus": "late-body-senses-s2",
+   "options": [
+    "Old people should not cross streets",
+    "A person who is slow is ill",
+    "Lights should have the same length in each town",
+    "It depends on the body and on the surroundings"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A raised crossing or an island in the middle would help parents with strollers, too.",
+    "options": [
+     "It is their street, too.",
+     "Slower walking comes with age in most people.",
+     "Streets differ in width.",
+     "Right: with 20 seconds of green the same legs are fast enough."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-body-senses-8",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-body-senses",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who most likely has a cataract?",
+   "stimulus": "late-body-senses-s3",
+   "options": [
+    "Umberto",
+    "Ottoline",
+    "Beryl",
+    "Nobody, because a cataract would make a person blind within some days or weeks"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The clouded lens is replaced with a clear one made of plastic. It is one of the most frequent operations of all.",
+    "options": [
+     "He has lost the center of his sight.",
+     "Right: a cloudy lens gives haze and rings around lights.",
+     "She misses what comes from the side.",
+     "It grows slowly over years."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-body-senses-9",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-body-senses",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is probably wrong with Umberto's eyes?",
+   "stimulus": "late-body-senses-s3",
+   "options": [
+    "Macular degeneration",
+    "Presbyopia",
+    "Glaucoma",
+    "Nothing, since at 81 it is normal to see the ears of a person but not the nose"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "He can still walk about safely. Reading and knowing faces are hard. Magnifiers, large print and spoken books help.",
+    "options": [
+     "Right: the center of the picture is gone and the edge is there.",
+     "Then near things would be blurred as a whole.",
+     "This takes the edges first.",
+     "It is a disease. Most people of 81 do not have it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-body-senses-10",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-body-senses",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why should Beryl see an eye doctor soon, although she says that her eyes are fine?",
+   "stimulus": "late-body-senses-s3",
+   "options": [
+    "She may need stronger reading glasses",
+    "Her door frames are too narrow",
+    "She may be losing sight at the edges without noticing",
+    "Each person of 74 bumps into door frames, so the doctor will want to know about it for his files"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Glaucoma is called a silent thief for this reason. Until she has been examined she should not drive.",
+    "options": [
+     "She does not speak of reading.",
+     "Three of them in one month, and a bicycle too?",
+     "Right: the brain fills in the gaps, and lost sight does not return.",
+     "It is not a normal part of aging."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-body-senses-11",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-body-senses",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is typical of sleep in later life? Select all that apply.",
+   "options": [
+    "A need for eleven hours of sleep",
+    "Getting tired and waking earlier",
+    "More deep sleep than at 20",
+    "Waking up more often in the night"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Loud snoring with pauses in breathing, or being tired each day, is no normal aging and can be treated.",
+    "options": [
+     "The need changes little: about 7 to 8 hours.",
+     "Correct: the inner clock moves forward.",
+     "Deep sleep becomes shorter.",
+     "Correct: sleep is lighter, and the bladder has a say as well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-body-senses-12",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-body-senses",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change is a sign of disease and not of ordinary aging? Select all that apply.",
+   "options": [
+    "Gray hair",
+    "A slower reaction at the traffic light",
+    "Sudden loss of sight in one eye",
+    "A need for brighter light to read"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Slow, on both sides and shared by most people of that age: this is how ordinary aging looks.",
+    "options": [
+     "It comes with age in most people.",
+     "General slowing is ordinary.",
+     "Correct: this is an emergency.",
+     "The pupil gets smaller and the lens yellower with age."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-body-senses-13",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-body-senses",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 80 a man can no longer get up from a low chair. His heart is healthy. What is the likely reason?",
+   "options": [
+    "Loss of lung volume",
+    "Sarcopenia",
+    "Glaucoma",
+    "Primary aging of the skin, which becomes thin and loses its collagen in the course of time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "From about 60 muscle strength falls by very roughly 1 to 3% a year. Training against resistance makes people stronger even at 90.",
+    "options": [
+     "He does not run out of breath.",
+     "Right: the large muscles of the legs have become weak.",
+     "Eyes do not lift him.",
+     "Skin has no part in getting up."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-body-senses-14",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-body-senses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented test younger adults need 0.5 seconds for an easy task and 1.2 seconds for a hard one. Older adults need 1.6 times as long in each. How much extra time do the older adults need in the hard task?",
+   "why": {
+    "correct": "$1.6 \\times 1.2 = 1.92$ seconds, and $1.92 - 1.2 = 0.72$ seconds more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.6,
+        1.2
+       ]
+      },
+      1.2
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.6,
+        1.2
+       ]
+      },
+      "why": "That is the whole time. Subtract the time of the younger adults."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.6,
+          0.5
+         ]
+        },
+        0.5
+       ]
+      },
+      "why": "That is the easy task."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-body-senses-15",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-body-senses",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change in a kitchen helps most people of 80?",
+   "options": [
+    "Dark cupboards against a dark wall, since they are calm for the eyes",
+    "Loud music, to train the ears",
+    "A small lamp in the middle of the ceiling",
+    "Bright light without glare and clear contrasts"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A white plate on a white table is hard to see, and a blue rim solves it.",
+    "options": [
+     "Edges that do not stand out are hard to see.",
+     "Noise covers speech and does no good to hair cells.",
+     "It leaves the work top in shadow.",
+     "Right: more light reaches the eye, and edges stand out."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-body-senses-16",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-body-senses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a long study, people with hearing loss more often developed trouble with thinking later. What would test best whether hearing aids prevent it?",
+   "options": [
+    "A trial that gives aids to half of them by lot",
+    "A survey asking users whether they feel sharper",
+    "A larger study of the same kind, without aids",
+    "A comparison of buyers and nonbuyers, since buying shows that a person really wants the aid"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One such trial, published in 2023, found no effect in the whole group and a benefit in people at higher risk. More trials are under way.",
+    "options": [
+     "Right: otherwise richer and healthier people get the aids, and they differ in other ways.",
+     "Hopes would color the answers.",
+     "It would show the link again, and not what aids do.",
+     "Those who buy differ from those who do not."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-body-senses-17",
+   "unit": "late-adulthood-physical-cognitive",
+   "topic": "late-body-senses",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences on the senses in later life.",
+   "why": {
+    "correct": "Taste and smell weaken as well, smell more than taste."
+   },
+   "specific": {
+    "frame": "In age-related hearing loss the ___ go first. A cloudy lens is called a ___. In macular degeneration a person loses the ___ of the picture.",
+    "slots": {
+     "a": {
+      "label": "Tones",
+      "options": [
+       "high tones",
+       "low tones"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They hold best."
+      }
+     },
+     "b": {
+      "label": "Lens",
+      "options": [
+       "cataract",
+       "glaucoma"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is damage to the optic nerve."
+      }
+     },
+     "c": {
+      "label": "Part",
+      "options": [
+       "center",
+       "edge"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That fits glaucoma."
+      }
+     }
+    },
+    "model": "In age-related hearing loss the high tones go first. A cloudy lens is called a cataract. In macular degeneration a person loses the center of the picture."
+   }
+  }
+ ]
+}
