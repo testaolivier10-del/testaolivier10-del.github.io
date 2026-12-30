@@ -1,0 +1,605 @@
+{
+ "stimuli": {
+  "subcultures-countercultures-s1": {
+   "kind": "quantitative",
+   "title": "Growing apart by choice",
+   "text": "The Amish are Christian communities in North America who live by church rules on dress, technology and schooling. Most speak a German dialect at home and English with outsiders. A research center at Elizabethtown College counts them each year. It also reports that families have five or more children on average and that 85% or more of the children join the church as adults.",
+   "source": "Young Center, Elizabethtown College, Amish Population Profile 2025",
+   "table": {
+    "caption": "Amish population of North America",
+    "cols": [
+     "Year",
+     "Amish people, adults and children"
+    ],
+    "rows": [
+     [
+      "2000",
+      "177,910"
+     ],
+     [
+      "2025",
+      "410,955"
+     ]
+    ]
+   }
+  },
+  "subcultures-countercultures-s2": {
+   "kind": "text",
+   "title": "Four groups in one city",
+   "text": "Read these short descriptions.",
+   "source": "Invented passage for practice",
+   "passage": "<b>The night birders</b> meet at two in the morning to record the calls of migrating birds. They have nicknames, a slang of their own and a rule never to use a flashlight. <b>The Commons</b> is forty people who share all income, refuse to vote, teach their children at home and hand out leaflets that call private property theft. <b>The ward crew</b> are nurses who have worked nights together for years, with their own jokes about the day shift. <b>The Sunday league</b> is an association of soccer clubs with 3,000 players."
+  },
+  "subcultures-countercultures-s3": {
+   "kind": "quantitative",
+   "title": "Mending goes to market",
+   "text": "A small circle in one city repairs clothes with bright, visible stitches, as a protest against throwing things away. Researchers follow it for eight years.",
+   "invented": true,
+   "table": {
+    "caption": "A mending circle and the stores (invented data for practice)",
+    "cols": [
+     "Year",
+     "People in the circle",
+     "Of these, \"a protest\" is a main reason",
+     "Chain stores selling jeans with ready-made patches"
+    ],
+    "rows": [
+     [
+      "1",
+      "40",
+      "36",
+      "0"
+     ],
+     [
+      "4",
+      "150",
+      "90",
+      "2"
+     ],
+     [
+      "8",
+      "600",
+      "90",
+      "14"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-subcultures-countercultures-1",
+   "unit": "culture",
+   "topic": "subcultures-countercultures",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What turns a subculture into a counterculture?",
+   "options": [
+    "It has its own words, music and clothes",
+    "It has very few members",
+    "Its members are younger than most other people",
+    "It rejects and opposes central values of the larger society"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sub means \"within\". Counter means \"against\".",
+    "options": [
+     "Many subcultures have these and quarrel with nobody.",
+     "Small groups can be quite at peace with the mainstream.",
+     "Age does not decide it. There are older countercultures too.",
+     "Right: difference alone is not enough. There must be a challenge."
+    ]
+   }
+  },
+  {
+   "id": "sgy-subcultures-countercultures-2",
+   "unit": "culture",
+   "topic": "subcultures-countercultures",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the percent change from 2000 to 2025?",
+   "stimulus": "subcultures-countercultures-s1",
+   "why": {
+    "correct": "$\\frac{410955 - 177910}{177910} = \\frac{233045}{177910} = 131\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      177910,
+      410955
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        410955,
+        177910
+       ]
+      },
+      "why": "That is the later number as a percent of the earlier one. Subtract 100 to get the change."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        233045,
+        410955
+       ]
+      },
+      "why": "You divided by the later number. Compare the change with where it started."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-subcultures-countercultures-3",
+   "unit": "culture",
+   "topic": "subcultures-countercultures",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If a church district has 60 children and 85% of them join as adults, how many join?",
+   "stimulus": "subcultures-countercultures-s1",
+   "why": {
+    "correct": "$60 \\times 0.85 = 51$ children."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      60,
+      0.85
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is the number who do not join."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-subcultures-countercultures-4",
+   "unit": "culture",
+   "topic": "subcultures-countercultures",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains most of the growth?",
+   "stimulus": "subcultures-countercultures-s1",
+   "options": [
+    "Large families whose children mostly stay",
+    "Outsiders who are drawn to a simple life",
+    "Longer lives, since the Amish use modern hospitals",
+    "A change in who counts as Amish between 2000 and 2025"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A group can hold on to different norms if its children find a full life inside it.",
+    "options": [
+     "Right: few outsiders join, so growth comes from within.",
+     "The center reports that converts play a small part.",
+     "That could add a little. It cannot double a population in about 20 years.",
+     "Nothing in the source suggests a new definition."
+    ]
+   }
+  },
+  {
+   "id": "sgy-subcultures-countercultures-5",
+   "unit": "culture",
+   "topic": "subcultures-countercultures",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Should the Amish be called a subculture or a counterculture? Which answer is most careful?",
+   "stimulus": "subcultures-countercultures-s1",
+   "options": [
+    "A counterculture, since they have their own language and dress",
+    "Neither, since they are a religious group and not a style",
+    "A counterculture, since their number has more than doubled since 2000",
+    "A subculture for most writers, though they do refuse some mainstream values"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Some writers do call them a counterculture. The label depends on how much weight you give to refusal and how much to opposition.",
+    "options": [
+     "Language and dress mark a difference, not a challenge.",
+     "Religious groups can be either one.",
+     "Growth has nothing to do with the distinction.",
+     "Right: they turn away from much of modern life and do not try to overturn it for others."
+    ]
+   }
+  },
+  {
+   "id": "sgy-subcultures-countercultures-6",
+   "unit": "culture",
+   "topic": "subcultures-countercultures",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which group is a counterculture?",
+   "stimulus": "subcultures-countercultures-s2",
+   "options": [
+    "The night birders",
+    "The ward crew",
+    "The Commons",
+    "The Sunday league"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look for the clash of values, not for how unusual the hours are.",
+    "options": [
+     "They keep odd hours and disturb no one's values.",
+     "Joking about the day shift does not challenge society.",
+     "Right: it rejects property and voting and urges others to do the same.",
+     "It shares the usual ideas about sport and competition."
+    ]
+   }
+  },
+  {
+   "id": "sgy-subcultures-countercultures-7",
+   "unit": "culture",
+   "topic": "subcultures-countercultures",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes the night birders a subculture and not just people with a hobby?",
+   "stimulus": "subcultures-countercultures-s2",
+   "options": [
+    "They meet at an hour when most people sleep",
+    "They share norms, words and names of their own",
+    "They disagree with the values of the city",
+    "They have been counted by a research center"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The line between a hobby and a subculture is a matter of degree.",
+    "options": [
+     "Odd hours alone do not make shared norms.",
+     "Right: they have a small way of life, not just an interest.",
+     "Nothing in the account says so.",
+     "That is not needed, and it is not mentioned."
+    ]
+   }
+  },
+  {
+   "id": "sgy-subcultures-countercultures-8",
+   "unit": "culture",
+   "topic": "subcultures-countercultures",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The birders say \"nocmig\" and \"the wire\". What does such a vocabulary do for a group?",
+   "stimulus": "subcultures-countercultures-s2",
+   "options": [
+    "It speeds up talk inside and marks who belongs",
+    "It proves that the group rejects the wider society",
+    "It keeps the group from talking with its neighbors",
+    "It shows that the group has its own complete language"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Such a vocabulary is called an argot.",
+    "options": [
+     "Right: an outsider is spotted with the first sentence.",
+     "Doctors, sailors and skaters all have one.",
+     "They can switch to ordinary words at any time.",
+     "It is a set of special words within English."
+    ]
+   }
+  },
+  {
+   "id": "sgy-subcultures-countercultures-9",
+   "unit": "culture",
+   "topic": "subcultures-countercultures",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In year 1, what percent named protest as a main reason?",
+   "stimulus": "subcultures-countercultures-s3",
+   "why": {
+    "correct": "$\\frac{36}{40} = 90\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      36,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 36,
+      "why": "That is the number of people. Divide by 40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-subcultures-countercultures-10",
+   "unit": "culture",
+   "topic": "subcultures-countercultures",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points had that share fallen by year 8?",
+   "stimulus": "subcultures-countercultures-s3",
+   "why": {
+    "correct": "$\\frac{90}{600} = 15\\%$, and $90 - 15 = 75$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        36,
+        40
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        90,
+        600
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 54,
+      "why": "The count went up from 36 to 90. The question is about the share of the circle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-subcultures-countercultures-11",
+   "unit": "culture",
+   "topic": "subcultures-countercultures",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best name for what happened between years 1 and 8?",
+   "stimulus": "subcultures-countercultures-s3",
+   "options": [
+    "Culture shock among people who joined late",
+    "Co-optation: the look was sold and the protest faded",
+    "The growth of a counterculture that wins new followers",
+    "A return to the values of the dominant culture of 1900"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Jeans, punk and organic food have all been described in this way.",
+    "options": [
+     "No one was living among unfamiliar ways.",
+     "Right: stores took the style and left out the reason for it.",
+     "The number grew, but the share who saw it as a protest shrank.",
+     "Nothing in the table looks back that far."
+    ]
+   }
+  },
+  {
+   "id": "sgy-subcultures-countercultures-12",
+   "unit": "culture",
+   "topic": "subcultures-countercultures",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"The protest died out.\" How should you correct this, using the table?",
+   "stimulus": "subcultures-countercultures-s3",
+   "options": [
+    "More people than in year 1 still protest, as a smaller part of the circle",
+    "It is right as it stands, since the share fell to 15%",
+    "Nobody can say, since the stores were not asked",
+    "The protest grew stronger in each year that was studied"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Count and share again. Say which one you mean.",
+    "options": [
+     "Right: 90 against 36 people, but 15% against 90%.",
+     "The number of protesters more than doubled from year 1 to year 4 and then held.",
+     "The table gives the number of protesters directly.",
+     "From year 4 to year 8 the number did not rise."
+    ]
+   }
+  },
+  {
+   "id": "sgy-subcultures-countercultures-13",
+   "unit": "culture",
+   "topic": "subcultures-countercultures",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes a culture \"dominant\"?",
+   "options": [
+    "It is the culture with the best ideas",
+    "It is the culture that each person in the society shares",
+    "It is the culture that has been in the country for the longest time",
+    "Its norms carry the most weight in schools, courts and workplaces"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask whose holidays are days off, and whose accent is called neutral.",
+    "options": [
+     "Dominant says nothing about quality.",
+     "Many people live partly or largely outside it.",
+     "In the United States, Native American cultures are far older.",
+     "Right: it is a matter of power, more than of numbers."
+    ]
+   }
+  },
+  {
+   "id": "sgy-subcultures-countercultures-14",
+   "unit": "culture",
+   "topic": "subcultures-countercultures",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about subcultures are right? Select all that apply.",
+   "options": [
+    "One person can belong to several",
+    "Members share much with the larger society",
+    "They are made up of people who break the law",
+    "They exist in big cities and not in small towns"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "It is a very common way to live, not a sign of trouble.",
+    "options": [
+     "Right: a nurse may be a gamer and a church singer.",
+     "Right: they pay the same taxes, use the same roads and mostly hold similar values.",
+     "Not right: most have nothing to do with crime.",
+     "Not right: cities have more of them, since more people with a rare interest can meet. Small towns have them too."
+    ]
+   }
+  },
+  {
+   "id": "sgy-subcultures-countercultures-15",
+   "unit": "culture",
+   "topic": "subcultures-countercultures",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the 1960s many young Americans turned against the war in Vietnam, strict sexual norms and the chase after money. Some of their ideas are now ordinary. What does this suggest?",
+   "options": [
+    "A counterculture fails whenever its members grow older",
+    "A counterculture can change the dominant culture",
+    "The dominant culture stays the same whatever happens",
+    "The young of the 1960s were not a counterculture"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Influence runs both ways: it can absorb a challenge and be changed by it.",
+    "options": [
+     "Many of its ideas outlived its fashions.",
+     "Right: what was a challenge in 1967 may be a habit today.",
+     "Views on sex, dress and war did shift.",
+     "They are the example for which the term became known."
+    ]
+   }
+  },
+  {
+   "id": "sgy-subcultures-countercultures-16",
+   "unit": "culture",
+   "topic": "subcultures-countercultures",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A school bans a hairstyle worn mostly by one group of students and calls it \"not neutral\". What would a sociologist point out?",
+   "options": [
+    "\"Neutral\" here means the habits of the dominant culture",
+    "The ban shows that hairstyles have no meaning",
+    "Schools should not have rules on how students dress",
+    "The students have formed a counterculture against the school"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The dominant culture is easy to miss because it looks like no culture at all.",
+    "options": [
+     "Right: the style that needs no name is a style as well.",
+     "The dispute shows how much meaning they carry.",
+     "That is a view about policy. The observation is about what \"neutral\" hides.",
+     "Wearing a customary hairstyle is not a challenge to it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-subcultures-countercultures-17",
+   "unit": "culture",
+   "topic": "subcultures-countercultures",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "Different within, or against?"
+   },
+   "specific": {
+    "frame": "People who restore old radios and trade stories about them form a ___. A group that calls for the end of money and lives without it is a ___. Both differ from the ___.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "subculture",
+       "counterculture"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They challenge nothing in the wider society."
+      }
+     },
+     "b": {
+      "label": "Second",
+      "options": [
+       "counterculture",
+       "dominant culture"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It has little weight in schools, courts or workplaces."
+      }
+     },
+     "c": {
+      "label": "Both differ from",
+      "options": [
+       "dominant culture",
+       "real culture"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Real culture is what a group in fact does."
+      }
+     }
+    },
+    "model": "People who restore old radios form a subculture. A group that calls for the end of money and lives without it is a counterculture. Both differ from the dominant culture."
+   }
+  }
+ ]
+}
