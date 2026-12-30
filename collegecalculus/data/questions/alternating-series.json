@@ -1,0 +1,653 @@
+{
+ "stimuli": {
+  "alternating-series-s1": {
+   "kind": "visual",
+   "title": "A robot on a rail",
+   "text": "A small robot moves on a straight rail. It goes 3 m forward, 2 m back, 1.5 m forward, 1.2 m back, and so on. Step number $n$ has the length $a_n = \\frac{6}{n + 1}$ meters. The model has no last step.",
+   "invented": true,
+   "figure": "alternating-series-robot"
+  },
+  "alternating-series-s2": {
+   "kind": "quantitative",
+   "title": "A fast alternating series",
+   "text": "Let $S = \\sum_{n=1}^{\\infty} \\frac{(-1)^{n+1}}{n \\cdot 4^n}$. The table shows the sizes of the first terms.",
+   "source": "Computed from the rule",
+   "table": {
+    "caption": "A fast alternating series",
+    "cols": [
+     "$n$",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "rows": [
+     [
+      "size $a_n$",
+      "0.25",
+      "0.03125",
+      "0.005208",
+      "0.000977",
+      "0.000195"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-alternating-series-1",
+   "unit": "convergence-tests",
+   "topic": "alternating-series",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Where is the robot after 4 steps? Give the distance from the start in meters.",
+   "stimulus": "alternating-series-s1",
+   "why": {
+    "correct": "$3 - 2 + 1.5 - 1.2 = 1.3$ meters."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        3,
+        1.5
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        2,
+        1.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 7.7,
+      "why": "That is the length of the way. Steps back count with a minus sign."
+     },
+     {
+      "value": 2.5,
+      "why": "That is the place after 3 steps."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-alternating-series-2",
+   "unit": "convergence-tests",
+   "topic": "alternating-series",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the robot come closer and closer to one place?",
+   "stimulus": "alternating-series-s1",
+   "options": [
+    "Each step is shorter than the one before, and the lengths go to 0",
+    "The steps forward and back cancel each other",
+    "The lengths of the steps, added up without their signs, have a finite sum",
+    "The steps change direction, and that is enough"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look at the sizes, without the signs.",
+    "options": [
+     "Right: these are the two conditions of the alternating series test.",
+     "Then it would come back to the start. Each pair leaves something.",
+     "They do not: $\\frac{6}{2} + \\frac{6}{3} + \\frac{6}{4} + \\dots$ is 6 times the tail of the harmonic series.",
+     "With steps of 1 m each, the robot would go back and forth forever."
+    ]
+   }
+  },
+  {
+   "id": "ccl-alternating-series-3",
+   "unit": "convergence-tests",
+   "topic": "alternating-series",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "After 4 steps, how far can the robot be from its final place at most? Use the first step that is left out. Answer in meters.",
+   "stimulus": "alternating-series-s1",
+   "why": {
+    "correct": "The next step is $a_5 = \\frac{6}{6} = 1$ meter. It goes past the final place, so the distance is less than 1 m. (It is about 0.54 m.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1.2,
+      "why": "That is step 4, which the robot has already done."
+     },
+     {
+      "value": 1.5,
+      "why": "That is step 3. Take the first step that is still missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-alternating-series-4",
+   "unit": "convergence-tests",
+   "topic": "alternating-series",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many steps guarantee that the robot is less than 0.05 m from its final place?",
+   "stimulus": "alternating-series-s1",
+   "why": {
+    "correct": "You need $a_{n+1} = \\frac{6}{n + 2} \\lt 0.05$, so $n + 2 \\gt 120$. The smallest whole number is $n = 119$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      121,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "The missing step is $a_{n+1}$, not $a_n$. That saves one step."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-alternating-series-5",
+   "unit": "convergence-tests",
+   "topic": "alternating-series",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How far does the robot travel in all, if you count each meter in both directions?",
+   "stimulus": "alternating-series-s1",
+   "options": [
+    "About 1.84 m, its final distance from the start",
+    "Exactly 6 m, twice the first step",
+    "A finite distance, since it comes to rest at one place",
+    "There is no limit to the distance"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Displacement and total distance are two different series.",
+    "options": [
+     "That is where it ends, not how far it went.",
+     "The first three steps are already 6.5 m.",
+     "Coming to one place does not need a finite way.",
+     "Right: $\\sum \\frac{6}{n + 1}$ is a tail of the harmonic series, times 6."
+    ]
+   }
+  },
+  {
+   "id": "ccl-alternating-series-6",
+   "unit": "convergence-tests",
+   "topic": "alternating-series",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $S_3$, the sum of the first three terms. Give four decimals.",
+   "stimulus": "alternating-series-s2",
+   "why": {
+    "correct": "$0.25 - 0.03125 + 0.005208 = 0.223958$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "partialSum",
+     "args": [
+      "(-1)^(n+1)/(n*4^n)",
+      1,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.0002,
+    "mistakes": [
+     {
+      "value": 0.2865,
+      "why": "The second term is subtracted."
+     },
+     {
+      "value": 0.2135,
+      "why": "The third term is added again."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-alternating-series-7",
+   "unit": "convergence-tests",
+   "topic": "alternating-series",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do you know about the error of $S_3$?",
+   "stimulus": "alternating-series-s2",
+   "options": [
+    "$S_3$ is too small, by at most 0.005208",
+    "$S_3$ is too large, by at most 0.000977",
+    "$S_3$ is too large, by exactly 0.000977",
+    "$S_3$ is too small, by at most 0.000977"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The first missing term gives both the sign and a bound.",
+    "options": [
+     "The last term used was positive, so the sum has gone too far. The bound is the next term.",
+     "Right: the next term is subtracted, and what follows gives back only a part of it.",
+     "Later terms still change the result. The bound is not the error itself.",
+     "The size is right, but the next term is subtracted. So the sum lies below $S_3$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-alternating-series-8",
+   "unit": "convergence-tests",
+   "topic": "alternating-series",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many terms do you need so that the first missing term is below 0.00001?",
+   "stimulus": "alternating-series-s2",
+   "why": {
+    "correct": "$a_6 = \\frac{1}{6 \\cdot 4096} \\approx 0.000041$ and $a_7 = \\frac{1}{7 \\cdot 16384} \\approx 0.0000087$. So $a_7$ may be left out, and 6 terms are enough."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      7,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "$a_7$ is the first term that you may leave out. So you add only six."
+     },
+     {
+      "value": 5,
+      "why": "Then the first missing term is $a_6 \\approx 0.000041$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-alternating-series-9",
+   "unit": "convergence-tests",
+   "topic": "alternating-series",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Let $a_n \\gt 0$. When does the alternating series test show that $\\sum (-1)^{n+1}a_n$ converges?",
+   "options": [
+    "When $a_{n+1} \\le a_n$ from some place on",
+    "When the series $\\sum a_n$, without the changing signs, converges as well",
+    "When $a_{n+1} \\le a_n$ from some place on, and $a_n \\to 0$",
+    "When $a_n \\to 0$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Shrinking steps, and steps that go to 0.",
+    "options": [
+     "The sizes could level off at 1. Then the terms do not go to 0.",
+     "Then the series converges too, but that is another theorem.",
+     "Right: both conditions together keep the partial sums between shrinking walls.",
+     "There are series with $a_n \\to 0$ that still diverge, if the sizes go up and down."
+    ]
+   }
+  },
+  {
+   "id": "ccl-alternating-series-10",
+   "unit": "convergence-tests",
+   "topic": "alternating-series",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which series does the alternating series test show convergence? Select all that apply.",
+   "options": [
+    "$\\sum \\frac{(-1)^n}{\\sqrt{n} + 2}$",
+    "$\\sum (-1)^n\\frac{n}{2n + 1}$",
+    "$\\sum \\frac{\\cos(n\\pi)}{n + 5}$",
+    "$\\sum \\frac{\\sin n}{n}$"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Check the signs, then the sizes.",
+    "options": [
+     "Right: the sizes fall and go to 0.",
+     "The sizes go to $\\frac{1}{2}$. The series diverges.",
+     "Right: $\\cos(n\\pi) = (-1)^n$, and the sizes fall to 0.",
+     "The signs do not change at each step: $\\sin 1$, $\\sin 2$ and $\\sin 3$ are all positive."
+    ]
+   }
+  },
+  {
+   "id": "ccl-alternating-series-11",
+   "unit": "convergence-tests",
+   "topic": "alternating-series",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "To check $\\sum (-1)^n\\frac{\\sqrt{n}}{n + 4}$, find the derivative of $f(x) = \\frac{\\sqrt{x}}{x + 4}$.",
+   "why": {
+    "correct": "Quotient rule: $f'(x) = \\frac{\\frac{1}{2\\sqrt{x}}(x + 4) - \\sqrt{x}}{(x + 4)^2} = \\frac{(x + 4) - 2x}{2\\sqrt{x}(x + 4)^2} = \\frac{4 - x}{2\\sqrt{x}(x + 4)^2}$. From $x = 4$ on the sizes fall, and they go to 0. So the series converges."
+   },
+   "expr": {
+    "answer": "(4-x)/(2*sqrt(x)*(x+4)^2)",
+    "lhs": "f'(x) =",
+    "domain": [
+     0.5,
+     12
+    ],
+    "mistakes": [
+     {
+      "expr": "1/(2*sqrt(x))",
+      "why": "You differentiated top and bottom one by one. Use the quotient rule."
+     },
+     {
+      "expr": "(x-4)/(2*sqrt(x)*(x+4)^2)",
+      "why": "The order on top is $u'v - uv'$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-alternating-series-12",
+   "unit": "convergence-tests",
+   "topic": "alternating-series",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What about $\\sum_{n=1}^\\infty (-1)^n\\frac{n + 1}{3n}$?",
+   "options": [
+    "It converges, since the sizes get smaller at each step",
+    "It diverges by the test for divergence",
+    "It diverges by the alternating series test",
+    "It converges to 0, since neighbors nearly cancel"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If the sizes do not go to 0, another test does the work.",
+    "options": [
+     "They do, but they go to $\\frac{1}{3}$ and not to 0.",
+     "Right: the terms jump between values near $\\frac{1}{3}$ and $-\\frac{1}{3}$ and have no limit.",
+     "This test can never show divergence. It is only silent.",
+     "The partial sums keep jumping by about $\\frac{1}{3}$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-alternating-series-13",
+   "unit": "convergence-tests",
+   "topic": "alternating-series",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Look at $1 - 1 + \\frac{1}{2} - \\frac{1}{4} + \\frac{1}{3} - \\frac{1}{9} + \\frac{1}{4} - \\frac{1}{16} + \\dots$ The sizes go to 0. What else is true?",
+   "options": [
+    "The test applies, and the series converges",
+    "The signs do not alternate",
+    "The sizes do not decrease, but it still converges",
+    "The sizes do not decrease, and the series diverges"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why the test asks for sizes that fall.",
+    "options": [
+     "The sizes go up again: after $\\frac{1}{4}$ comes $\\frac{1}{3}$.",
+     "They do: plus, minus, plus, minus.",
+     "The positive terms add up without a ceiling, and the negative ones have a finite sum.",
+     "Right: in pairs it is $\\sum \\left(\\frac{1}{k} - \\frac{1}{k^2}\\right)$, divergent minus convergent."
+    ]
+   }
+  },
+  {
+   "id": "ccl-alternating-series-14",
+   "unit": "convergence-tests",
+   "topic": "alternating-series",
+   "type": "specific",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the partial sums settle? The first term is positive, and the sizes fall to 0.",
+   "why": {
+    "correct": "Two monotone sequences, one above and one below, and a gap that closes."
+   },
+   "specific": {
+    "frame": "After an odd number of steps the partial sums ___. After an even number of steps they ___. The gap between two neighbors is ___, and it goes to 0. So both kinds of partial sums go to the same number.",
+    "slots": {
+     "a": {
+      "label": "Odd",
+      "options": [
+       "fall from step to step",
+       "rise from step to step"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "From one odd partial sum to the next you subtract a term and add a smaller one."
+      }
+     },
+     "b": {
+      "label": "Even",
+      "options": [
+       "rise from step to step",
+       "fall from step to step"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You add a term and then subtract a smaller one."
+      }
+     },
+     "c": {
+      "label": "Gap",
+      "options": [
+       "the size of one term",
+       "the sum of all later terms"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Neighboring partial sums differ by one term only."
+      }
+     }
+    },
+    "model": "After an odd number of steps the partial sums fall from step to step. After an even number of steps they rise. The gap between two neighbors is the size of one term, and it goes to 0. So both kinds go to the same number."
+   }
+  },
+  {
+   "id": "ccl-alternating-series-15",
+   "unit": "convergence-tests",
+   "topic": "alternating-series",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The alternating harmonic series $1 - \\frac{1}{2} + \\frac{1}{3} - \\dots$ has the sum $\\ln 2$. Find the exact sum of $\\sum_{n=1}^\\infty \\frac{(-1)^n \\cdot 5}{n}$.",
+   "why": {
+    "correct": "With $(-1)^n$ the first term is negative, so all signs are turned round: $-5\\left(1 - \\frac{1}{2} + \\frac{1}{3} - \\dots\\right) = -5\\ln 2$."
+   },
+   "expr": {
+    "answer": "-5ln(2)",
+    "mistakes": [
+     {
+      "expr": "5ln(2)",
+      "why": "For $n = 1$ the term is $-5$. All signs are the other way round."
+     },
+     {
+      "expr": "ln(2)/5",
+      "why": "The 5 is on top, so it multiplies the sum of the series."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-alternating-series-16",
+   "unit": "convergence-tests",
+   "topic": "alternating-series",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many terms of $\\sum_{n=1}^\\infty \\frac{(-1)^{n+1}}{n^3}$ guarantee an error below 0.001?",
+   "why": {
+    "correct": "$a_{n+1} = \\frac{1}{(n + 1)^3} \\lt 0.001$ needs $(n + 1)^3 \\gt 1000$, so $n + 1 \\gt 10$ and $n = 10$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      11,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "Then the first missing term is exactly 0.001, not below it."
+     },
+     {
+      "value": 11,
+      "why": "$a_{11}$ is the first missing term. You add the ten before it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-alternating-series-17",
+   "unit": "convergence-tests",
+   "topic": "alternating-series",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An alternating series passes the test. You know $S_7 = 0.4213$ and $a_8 = 0.0128$, and term 8 is negative. Give the middle of the smallest interval that must contain the sum.",
+   "why": {
+    "correct": "The sum lies between $S_8 = 0.4213 - 0.0128 = 0.4085$ and $S_7 = 0.4213$. The middle is 0.4149, and it is off by at most 0.0064."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0.4213,
+      {
+       "fn": "div",
+       "args": [
+        0.0128,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.0004,
+    "mistakes": [
+     {
+      "value": 0.4277,
+      "why": "Term 8 is negative, so the sum lies below $S_7$."
+     },
+     {
+      "value": 0.4085,
+      "why": "That is $S_8$, one end of the interval."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-alternating-series-18",
+   "unit": "convergence-tests",
+   "topic": "alternating-series",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which $p$ does $\\sum_{n=1}^\\infty \\frac{(-1)^n}{n^p}$ converge?",
+   "options": [
+    "$p \\gt 0$",
+    "$p \\gt 1$",
+    "$p \\ge 0$",
+    "For each $p$, because the signs cancel"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With changing signs the terms need less speed.",
+    "options": [
+     "Right: then $\\frac{1}{n^p}$ falls to 0. For $p \\le 0$ the terms do not go to 0.",
+     "That is the rule without the changing signs.",
+     "For $p = 0$ the terms are $-1, 1, -1, 1$.",
+     "For $p = -1$ the terms grow."
+    ]
+   }
+  },
+  {
+   "id": "ccl-alternating-series-19",
+   "unit": "convergence-tests",
+   "topic": "alternating-series",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An alternating series starts with a positive term, and its sizes fall to 0. Let $S$ be its sum. What is true? Select all that apply.",
+   "options": [
+    "$S_1 \\lt S$",
+    "The partial sums rise toward $S$",
+    "$S_{10} \\lt S \\lt S_{11}$",
+    "$S = 0$, since the signs alternate"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Think of the robot.",
+    "options": [
+     "The first step goes too far, so $S \\lt S_1$.",
+     "They jump from side to side.",
+     "Right: after an even number of terms the partial sum is too small, after an odd number too large.",
+     "For the alternating harmonic series $S = \\ln 2$."
+    ]
+   }
+  }
+ ]
+}

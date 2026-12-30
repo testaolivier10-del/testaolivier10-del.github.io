@@ -1634,7 +1634,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "separable equations explained"
   },
@@ -1808,7 +1812,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5,
+    6
    ],
    "searchPhrase": "alternating series and their error explained"
   },
@@ -6238,6 +6245,55 @@
    ]
   },
   {
+   "id": "separable-equation",
+   "term": "separable equation",
+   "aliases": [
+    "separable equations",
+    "separable"
+   ],
+   "taughtIn": "separable-equations",
+   "dependsOn": [
+    "differential-equation"
+   ]
+  },
+  {
+   "id": "separation-of-variables",
+   "term": "separation of variables",
+   "aliases": [
+    "separate the variables",
+    "separating the variables"
+   ],
+   "taughtIn": "separable-equations",
+   "dependsOn": [
+    "separable-equation",
+    "substitution-rule"
+   ]
+  },
+  {
+   "id": "lost-solution",
+   "term": "lost solution",
+   "aliases": [
+    "lost solutions"
+   ],
+   "taughtIn": "separable-equations",
+   "dependsOn": [
+    "separation-of-variables",
+    "equilibrium-solution"
+   ]
+  },
+  {
+   "id": "orthogonal-trajectory",
+   "term": "orthogonal trajectory",
+   "aliases": [
+    "orthogonal trajectories"
+   ],
+   "taughtIn": "separable-equations",
+   "dependsOn": [
+    "separable-equation",
+    "normal-line"
+   ]
+  },
+  {
    "id": "sequence",
    "term": "sequence",
    "aliases": [
@@ -6659,6 +6715,51 @@
    "taughtIn": "comparison-tests",
    "dependsOn": [
     "dominant-term"
+   ]
+  },
+  {
+   "id": "alternating-series",
+   "term": "alternating series",
+   "aliases": [],
+   "taughtIn": "alternating-series",
+   "dependsOn": [
+    "infinite-series"
+   ]
+  },
+  {
+   "id": "alternating-series-test",
+   "term": "alternating series test",
+   "aliases": [
+    "Leibniz test",
+    "Leibniz criterion"
+   ],
+   "taughtIn": "alternating-series",
+   "dependsOn": [
+    "alternating-series",
+    "monotone-convergence-theorem"
+   ]
+  },
+  {
+   "id": "alternating-harmonic-series",
+   "term": "alternating harmonic series",
+   "aliases": [],
+   "taughtIn": "alternating-series",
+   "dependsOn": [
+    "alternating-series",
+    "harmonic-series"
+   ]
+  },
+  {
+   "id": "alternating-series-estimate",
+   "term": "alternating series estimation theorem",
+   "aliases": [
+    "alternating series error bound",
+    "alternating series remainder"
+   ],
+   "taughtIn": "alternating-series",
+   "dependsOn": [
+    "alternating-series-test",
+    "remainder-of-a-series"
    ]
   }
  ],

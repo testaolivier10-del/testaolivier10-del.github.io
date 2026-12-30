@@ -1,0 +1,72 @@
+{
+ "topic": "alternating-series",
+ "hook": "A robot goes 3 meters forward, 2 back, 1.5 forward, 1.2 back. Each step is shorter than the last. You do not have to calculate to see that it closes in on one place. And you can say how far away that place is at most: less than one more step.",
+ "prereq": [
+  {
+   "q": "What does the integral test say about $\\sum \\frac{1}{n}$?",
+   "options": [
+    "It diverges",
+    "It converges",
+    "Nothing"
+   ],
+   "correct": 0,
+   "why": "$\\int_1^\\infty \\frac{1}{x}\\,dx$ is infinite.",
+   "review": "integral-test-p-series"
+  },
+  {
+   "q": "When does a monotone sequence converge?",
+   "options": [
+    "When it is bounded on the side it moves to",
+    "When its steps go to 0",
+    "In each case"
+   ],
+   "correct": 0,
+   "why": "One direction and a wall.",
+   "review": "monotone-bounded"
+  }
+ ],
+ "figure": {
+  "figure": "alternating-series-robot",
+  "caption": "Each arrow is one term. The dashed line is the sum. No arrow ends on it, and each one crosses it."
+ },
+ "chain": [
+  {
+   "cause": "The signs change at each step",
+   "effect": "the partial sums go forward and back"
+  },
+  {
+   "cause": "Each step is shorter than the last",
+   "effect": "they stay between the last two places"
+  },
+  {
+   "cause": "The steps go to 0",
+   "effect": "the gap closes, and the series converges"
+  },
+  {
+   "cause": "Stop after n terms",
+   "effect": "the error is at most the next term"
+  }
+ ],
+ "ideas": [
+  "Test: the sizes fall (from some place on) and go to 0. Then the alternating series converges.",
+  "If the sizes do not go to 0, use the test for divergence.",
+  "The sum lies between any two neighboring partial sums.",
+  "Error: $|S - S_n| \\le a_{n+1}$, the size of the first missing term.",
+  "$\\cos(n\\pi)$ is a hidden $(-1)^n$."
+ ],
+ "misconception": {
+  "wrong": "The error is at most the next term, for any series.",
+  "right": "Only if the signs alternate and the sizes fall to 0. For positive terms the rest can be much larger than the next term."
+ },
+ "check": [
+  "ccl-alternating-series-9",
+  "ccl-alternating-series-1",
+  "ccl-alternating-series-2",
+  "ccl-alternating-series-3",
+  "ccl-alternating-series-4",
+  "ccl-alternating-series-11",
+  "ccl-alternating-series-12",
+  "ccl-alternating-series-16"
+ ],
+ "summary": "An alternating series changes its sign at each step. If the sizes of the terms fall and go to 0, it converges. Its sum lies between any two neighboring partial sums, so the error after n terms is at most the size of the first missing term. The alternating harmonic series converges this way, although the harmonic series diverges."
+}
