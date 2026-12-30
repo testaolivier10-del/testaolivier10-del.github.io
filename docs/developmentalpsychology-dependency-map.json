@@ -440,7 +440,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5
    ],
    "searchPhrase": "vygotsky's sociocultural theory explained"
   },
@@ -452,7 +455,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "information processing explained"
   },
@@ -620,7 +626,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    4,
+    6
    ],
    "searchPhrase": "maternal health age and stress explained"
   },
@@ -2909,6 +2916,149 @@
    ]
   },
   {
+   "id": "sociocultural-theory",
+   "term": "sociocultural theory",
+   "aliases": [
+    "sociocultural"
+   ],
+   "taughtIn": "vygotsky",
+   "dependsOn": []
+  },
+  {
+   "id": "cultural-tool",
+   "term": "cultural tool",
+   "aliases": [
+    "cultural tools"
+   ],
+   "taughtIn": "vygotsky",
+   "dependsOn": [
+    "sociocultural-theory"
+   ]
+  },
+  {
+   "id": "zone-proximal-development",
+   "term": "zone of proximal development",
+   "aliases": [
+    "ZPD"
+   ],
+   "taughtIn": "vygotsky",
+   "dependsOn": [
+    "sociocultural-theory"
+   ]
+  },
+  {
+   "id": "scaffolding",
+   "term": "scaffolding",
+   "aliases": [
+    "scaffold",
+    "scaffolds"
+   ],
+   "taughtIn": "vygotsky",
+   "dependsOn": [
+    "zone-proximal-development"
+   ]
+  },
+  {
+   "id": "private-speech",
+   "term": "private speech",
+   "aliases": [
+    "inner speech"
+   ],
+   "taughtIn": "vygotsky",
+   "dependsOn": [
+    "sociocultural-theory"
+   ]
+  },
+  {
+   "id": "guided-participation",
+   "term": "guided participation",
+   "aliases": [],
+   "taughtIn": "vygotsky",
+   "dependsOn": [
+    "zone-proximal-development"
+   ]
+  },
+  {
+   "id": "information-processing-approach",
+   "term": "information-processing approach",
+   "aliases": [
+    "information processing",
+    "information-processing"
+   ],
+   "taughtIn": "information-processing",
+   "dependsOn": []
+  },
+  {
+   "id": "sensory-memory",
+   "term": "sensory memory",
+   "aliases": [],
+   "taughtIn": "information-processing",
+   "dependsOn": [
+    "information-processing-approach"
+   ]
+  },
+  {
+   "id": "working-memory",
+   "term": "working memory",
+   "aliases": [
+    "short-term memory"
+   ],
+   "taughtIn": "information-processing",
+   "dependsOn": [
+    "information-processing-approach"
+   ]
+  },
+  {
+   "id": "long-term-memory",
+   "term": "long-term memory",
+   "aliases": [],
+   "taughtIn": "information-processing",
+   "dependsOn": [
+    "information-processing-approach"
+   ]
+  },
+  {
+   "id": "encoding",
+   "term": "encoding",
+   "aliases": [
+    "encode",
+    "encoded"
+   ],
+   "taughtIn": "information-processing",
+   "dependsOn": [
+    "long-term-memory"
+   ]
+  },
+  {
+   "id": "processing-speed",
+   "term": "processing speed",
+   "aliases": [],
+   "taughtIn": "information-processing",
+   "dependsOn": [
+    "information-processing-approach"
+   ]
+  },
+  {
+   "id": "automaticity",
+   "term": "automaticity",
+   "aliases": [
+    "automatic processing"
+   ],
+   "taughtIn": "information-processing",
+   "dependsOn": [
+    "working-memory"
+   ]
+  },
+  {
+   "id": "overlapping-waves",
+   "term": "overlapping waves",
+   "aliases": [],
+   "taughtIn": "information-processing",
+   "dependsOn": [
+    "information-processing-approach"
+   ]
+  },
+  {
    "id": "gene",
    "term": "gene",
    "aliases": [
@@ -3714,6 +3864,79 @@
    "dependsOn": [
     "placenta"
    ]
+  },
+  {
+   "id": "maternal-age",
+   "term": "maternal age",
+   "aliases": [],
+   "taughtIn": "maternal-factors",
+   "dependsOn": [
+    "gestational-age"
+   ]
+  },
+  {
+   "id": "folic-acid",
+   "term": "folic acid",
+   "aliases": [
+    "folate"
+   ],
+   "taughtIn": "maternal-factors",
+   "dependsOn": [
+    "neural-tube"
+   ]
+  },
+  {
+   "id": "gestational-diabetes",
+   "term": "gestational diabetes",
+   "aliases": [],
+   "taughtIn": "maternal-factors",
+   "dependsOn": []
+  },
+  {
+   "id": "preeclampsia",
+   "term": "preeclampsia",
+   "aliases": [],
+   "taughtIn": "maternal-factors",
+   "dependsOn": []
+  },
+  {
+   "id": "rh-incompatibility",
+   "term": "Rh incompatibility",
+   "aliases": [
+    "Rh factor"
+   ],
+   "taughtIn": "maternal-factors",
+   "dependsOn": [
+    "placenta"
+   ]
+  },
+  {
+   "id": "pregnancy-loss",
+   "term": "pregnancy loss",
+   "aliases": [
+    "miscarriage",
+    "stillbirth"
+   ],
+   "taughtIn": "maternal-factors",
+   "dependsOn": [
+    "nondisjunction"
+   ]
+  },
+  {
+   "id": "prenatal-stress",
+   "term": "prenatal stress",
+   "aliases": [],
+   "taughtIn": "maternal-factors",
+   "dependsOn": [
+    "teratogen"
+   ]
+  },
+  {
+   "id": "maternal-mortality",
+   "term": "maternal mortality",
+   "aliases": [],
+   "taughtIn": "maternal-factors",
+   "dependsOn": []
   }
  ],
  "circularDependencies": []
