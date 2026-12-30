@@ -1,0 +1,625 @@
+{
+ "stimuli": {
+  "world-systems-s1": {
+   "kind": "quantitative",
+   "title": "Who earns what on a chocolate bar?",
+   "text": "A bar sells for \\$2.50 in a shop in a core country. The table splits the price.",
+   "invented": true,
+   "table": {
+    "caption": "The price of one bar, step by step (invented data for practice)",
+    "cols": [
+     "Step",
+     "Where",
+     "Part of the price"
+    ],
+    "rows": [
+     [
+      "Growing and drying cocoa",
+      "Periphery",
+      "\\$0.15"
+     ],
+     [
+      "Trading and shipping",
+      "Several countries",
+      "\\$0.20"
+     ],
+     [
+      "Grinding",
+      "Semi-periphery",
+      "\\$0.25"
+     ],
+     [
+      "Recipe, making and brand",
+      "Core",
+      "\\$1.05"
+     ],
+     [
+      "Shop and tax",
+      "Core",
+      "\\$0.85"
+     ]
+    ]
+   }
+  },
+  "world-systems-s2": {
+   "kind": "quantitative",
+   "title": "Three places in the system",
+   "text": "The invented countries below trade with each other.",
+   "invented": true,
+   "table": {
+    "caption": "Profiles of three countries (invented data for practice)",
+    "cols": [
+     "",
+     "Lorne",
+     "Quill",
+     "Tasso"
+    ],
+    "rows": [
+     [
+      "Main exports",
+      "Software, engines, drugs",
+      "Steel, car parts, clothes",
+      "Cobalt, cotton"
+     ],
+     [
+      "Hourly factory wage",
+      "\\$28",
+      "\\$7",
+      "\\$1.40"
+     ],
+     [
+      "Head offices of large world firms",
+      "61",
+      "4",
+      "0"
+     ],
+     [
+      "Lends to",
+      "Quill and Tasso",
+      "Tasso",
+      "nobody"
+     ]
+    ]
+   }
+  },
+  "world-systems-s3": {
+   "kind": "text",
+   "title": "My town in four letters",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>1968.</b> We sew shirts for a store across the ocean. The cloth comes from there, the patterns come from there, and the shirts go there.</p><p><b>1984.</b> The sewing hall has closed. It has moved to a country where wages are lower. Now we weld ships, and the state bank lends the yard money each spring.</p><p><b>2003.</b> My son designs screens for telephones. The company is ours. It has opened a plant in the country that once took our sewing.</p><p><b>2021.</b> The young ones do not want to work in the yard. Welders come from abroad. People over there write that we take their best workers and pay too little for their nickel.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-world-systems-1",
+   "unit": "global-inequality",
+   "topic": "world-systems",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the unit that world-systems theory studies?",
+   "options": [
+    "Each country on its own path through the stages",
+    "The world economy as one system",
+    "The single firm and the people who manage it",
+    "The village, with its fields and its families"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Immanuel Wallerstein published the first volume in 1974.",
+    "options": [
+     "That is how modernization theory looks at the world.",
+     "Right: a country's place in the whole explains its fate.",
+     "Firms matter in it, but as parts of the whole.",
+     "Too small: this is a macro theory of the largest kind."
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-systems-2",
+   "unit": "global-inequality",
+   "topic": "world-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the price goes to the growers?",
+   "stimulus": "world-systems-s1",
+   "why": {
+    "correct": "$\\frac{0.15}{2.50} = 6\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      0.15,
+      2.5
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the amount in cents. Divide it by the 250 cents of the price."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-systems-3",
+   "unit": "global-inequality",
+   "topic": "world-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the price stays in the core?",
+   "stimulus": "world-systems-s1",
+   "why": {
+    "correct": "$1.05 + 0.85 = 1.90$, and $\\frac{1.90}{2.50} = 76\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        1.05,
+        0.85
+       ]
+      },
+      2.5
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 42,
+      "why": "That is recipe, making and brand alone. Add shop and tax."
+     },
+     {
+      "value": 1.9,
+      "why": "That is the amount in dollars. Turn it into a percent of \\$2.50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-systems-4",
+   "unit": "global-inequality",
+   "topic": "world-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A campaign doubles the growers' part and leaves the other steps as they are. By what percent does the price of the bar rise?",
+   "stimulus": "world-systems-s1",
+   "why": {
+    "correct": "The bar costs 15 cents more: $\\frac{0.15}{2.50} = 6\\%$, or \\$2.65 in all."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      0.15,
+      2.5
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "The growers' part doubles. It is a small piece of the price."
+     },
+     {
+      "value": 12,
+      "why": "That is the growers' share after doubling, measured against the old price."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-systems-5",
+   "unit": "global-inequality",
+   "topic": "world-systems",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why, in the view of world-systems theory, do growers not simply ask for more?",
+   "stimulus": "world-systems-s1",
+   "options": [
+    "Growers do not know that chocolate is made from their cocoa",
+    "Many growers in several countries sell to a few large buyers",
+    "Growers earn enough from the present price to be content",
+    "The law in the core sets the price that growers may ask"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Power in a chain sits where there are few players and hard steps to copy.",
+    "options": [
+     "Knowing it would not change their bargaining position.",
+     "Right: the buyers can go elsewhere, and the growers cannot.",
+     "Nothing in the table suggests that.",
+     "The price is set in markets, and power in them is uneven."
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-systems-6",
+   "unit": "global-inequality",
+   "topic": "world-systems",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which country belongs to the semi-periphery?",
+   "stimulus": "world-systems-s2",
+   "options": [
+    "Quill",
+    "Lorne",
+    "Tasso",
+    "Lorne and Tasso alike"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for the one that is squeezed from above and gains from below.",
+    "options": [
+     "Right: it makes industrial goods at middling wages, borrows from Lorne and lends to Tasso.",
+     "It has the head offices, the high wages and the hard-to-copy goods.",
+     "It sells raw goods, pays the lowest wage and has no head office.",
+     "They stand at opposite ends."
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-systems-7",
+   "unit": "global-inequality",
+   "topic": "world-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Tasso sells cotton that took 100 hours of work and buys engine parts of the same value from Lorne. If price followed wages alone, how many hours of work in Lorne would that pay for?",
+   "stimulus": "world-systems-s2",
+   "why": {
+    "correct": "$100 \\times 1.40 = \\$140$, and $\\frac{140}{28} = 5$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        1.4
+       ]
+      },
+      28
+     ]
+    },
+    "prob": false,
+    "unit": "hours",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is how many times as high the wage in Lorne is. Now divide the 100 hours by it."
+     },
+     {
+      "value": 2000,
+      "why": "You multiplied by 20. Workers in Lorne earn more, so fewer hours are needed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-systems-8",
+   "unit": "global-inequality",
+   "topic": "world-systems",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A hundred hours of work against five: what do world-systems theorists call this?",
+   "stimulus": "world-systems-s2",
+   "options": [
+    "Social exchange",
+    "Exchange mobility",
+    "Unequal exchange",
+    "Import substitution"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many economists object. They say that trade can still help both sides if each makes what it is relatively good at.",
+    "options": [
+     "That theory looks at give and take between persons.",
+     "That is people trading places in the ranks.",
+     "Right: value moves to the side with dear labor although both sides agreed on the price.",
+     "That is making goods at home in place of buying them."
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-systems-9",
+   "unit": "global-inequality",
+   "topic": "world-systems",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Factory owners in Quill grow rich while its workers fear for their jobs. How does this group of countries steady the system, according to Wallerstein?",
+   "stimulus": "world-systems-s2",
+   "options": [
+    "It has the strongest armies, so it can keep the order",
+    "It has something to lose, so it does not join the periphery",
+    "It gives away its goods, so poor countries stay calm",
+    "It stays out of world trade, so it is not shaken"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the middle class inside a country, which some conflict theorists describe in the same way.",
+    "options": [
+     "The leading military powers are in the core.",
+     "Right: the poor countries then do not face the rich ones as one block.",
+     "It sells them, and gains from the sale.",
+     "It is deeply involved in it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-systems-10",
+   "unit": "global-inequality",
+   "topic": "world-systems",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How has the town's country moved between the first and the last letter?",
+   "stimulus": "world-systems-s3",
+   "options": [
+    "From the periphery toward the core",
+    "From the core toward the periphery",
+    "From the semi-periphery to the periphery",
+    "It has stayed in one place throughout"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Places in the system can change. The system of places remains.",
+    "options": [
+     "Right: it began with low-wage sewing and ends with design, plants abroad and foreign workers.",
+     "That would mean losing design, firms and wages.",
+     "The letters show a rise.",
+     "The work, the owners and the wages have all changed."
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-systems-11",
+   "unit": "global-inequality",
+   "topic": "world-systems",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happened to the sewing work each time a place grew richer?",
+   "stimulus": "world-systems-s3",
+   "options": [
+    "It vanished, since people stopped wearing shirts",
+    "It came back as the town learned to weld",
+    "It became the best paid work in the whole system",
+    "It moved on to a place with lower wages"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is a claim of the theory: some climb, but not all can climb at once.",
+    "options": [
+     "Somebody still sews them, elsewhere.",
+     "The town went on to other work.",
+     "It stayed low paid and left.",
+     "Right: the role of low-wage maker is passed along."
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-systems-12",
+   "unit": "global-inequality",
+   "topic": "world-systems",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which detail in the letters would a critic of the theory stress?",
+   "stimulus": "world-systems-s3",
+   "options": [
+    "The cloth came from across the ocean",
+    "The plant was built where the sewing had gone",
+    "The state bank lent the shipyard money each spring",
+    "People abroad complain about the price of nickel"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Critics say that the theory looks at the system so hard that it overlooks governments.",
+    "options": [
+     "This shows dependence on a richer country and fits the theory.",
+     "This is the chain at work, as the theory describes it.",
+     "Right: a choice made at home helped to push the country up.",
+     "That is the view from the periphery, which the theory expects."
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-systems-13",
+   "unit": "global-inequality",
+   "topic": "world-systems",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which jobs are typical of core countries in this theory? Select all that apply.",
+   "options": [
+    "Planning the advertising for a sports shoe",
+    "Deciding from which mine a battery firm will buy",
+    "Picking coffee by hand on a hillside",
+    "Sorting old phones for scrap metal in a yard"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The theory is about kinds of work. Rich countries have some low-wage jobs too.",
+    "options": [
+     "Right: brand work is highly profitable.",
+     "Right: control of the chain sits in the core.",
+     "Not right: this is low-wage work with a raw good.",
+     "Not right: this is typical work of the periphery."
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-systems-14",
+   "unit": "global-inequality",
+   "topic": "world-systems",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A student writes, \"Country Z is poor because it is in the periphery, and we know that it is in the periphery because it is poor.\" What is wrong?",
+   "options": [
+    "The argument runs in a circle",
+    "The argument mixes up two countries",
+    "The argument uses a sample that is too small",
+    "The argument leaves out the year"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To avoid it, define the place in the system by trade, ownership or debt, and then look at income.",
+    "options": [
+     "Right: poverty is used to prove the cause of poverty.",
+     "It speaks about one country.",
+     "It is not about a sample.",
+     "A year would not repair it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-systems-15",
+   "unit": "global-inequality",
+   "topic": "world-systems",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does world-systems theory add to dependency theory?",
+   "options": [
+    "A set of stages through which each country passes on its own",
+    "The claim that culture decides who will be rich",
+    "The view that trade makes both sides equally rich",
+    "A middle group, and the chance to move between places"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It keeps the central idea that ties between countries produce the gap.",
+    "options": [
+     "That is modernization theory.",
+     "It gives culture a small part.",
+     "It says nearly the opposite.",
+     "Right: dependency theory spoke mostly of two sides, rich and poor."
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-systems-16",
+   "unit": "global-inequality",
+   "topic": "world-systems",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the summary.",
+   "why": {
+    "correct": "Wallerstein took up Marx's question of who gains, and put countries where Marx had put classes."
+   },
+   "specific": {
+    "frame": "In world-systems theory the ___ sells raw goods and cheap labor, the ___ keeps the most profitable steps, and firms link them through a commodity chain. The theory belongs to the ___ tradition in sociology.",
+    "slots": {
+     "a": {
+      "label": "Low end",
+      "options": [
+       "periphery",
+       "core"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The core stands at the other end."
+      }
+     },
+     "b": {
+      "label": "High end",
+      "options": [
+       "core",
+       "semi-periphery"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It holds steps in between."
+      }
+     },
+     "c": {
+      "label": "Tradition",
+      "options": [
+       "conflict",
+       "functionalist"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A functionalist would ask how the parts serve the whole."
+      }
+     }
+    },
+    "model": "The periphery sells raw goods and cheap labor, and the core keeps the most profitable steps. The theory belongs to the conflict tradition."
+   }
+  },
+  {
+   "id": "sgy-world-systems-17",
+   "unit": "global-inequality",
+   "topic": "world-systems",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A team wants to test the claim that a move from raw exports to industry raises a country's income. Which plan is strongest?",
+   "options": [
+    "Ask the leaders of 80 countries if they believe that industry has made their countries richer",
+    "Follow 80 countries for 50 years and compare those that moved with those that did not",
+    "Describe the richest country in detail and look for its largest factories, past and present",
+    "Compare the incomes of 80 countries in one year and rank them from the first to the last"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Studies like this find much support for part of the theory, and also cases that do not fit.",
+    "options": [
+     "This measures belief.",
+     "Right: many cases over time can show which came first.",
+     "One case, chosen for its result, cannot test the claim.",
+     "One moment cannot show what followed what."
+    ]
+   }
+  }
+ ]
+}
