@@ -1,6 +1,6 @@
 # Developmental Psychology chapter 1, studying-development: second reader (2026-12-30)
 
-All 136 questions were solved before looking at the keys, the numbers worked out by hand and most again in plain Python (r = 0.892 included). **No wrong keys.** The written problem (harbor town) was solved again: 8, 1, −4.
+All 136 questions were solved before looking at the keys, and all 30 computed keys were worked out again in plain Python. **No wrong keys.** The written problem (harbor town) was solved again: 8, 1, −4.
 All 11 figures were looked at; none changed. Overlap run (longest runs read): stock phrases and code. Content check, map check, `checkFrq` and the term scan: clean.
 
 ## Changed

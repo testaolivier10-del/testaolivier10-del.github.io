@@ -1,6 +1,6 @@
 # Developmental Psychology chapter 2, development-theories: second reader (2026-12-30)
 
-All 136 questions were solved before looking at the keys, the numbers worked out by hand and most again in plain Python. **No wrong keys.** The written problem (Selma) was solved again: 9 problems, 45%.
+All 136 questions were solved before looking at the keys, and all 28 computed keys were worked out again in plain Python. **No wrong keys.** The written problem (Selma) was solved again: 9 problems, 45%.
 All 15 figures were looked at; two changed. Overlap run (longest runs read): stock phrases and code. Content check, map check, `checkFrq` and the term scan: clean.
 
 ## Changed
