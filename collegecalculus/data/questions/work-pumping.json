@@ -304,10 +304,10 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "The pump delivers 500 joules each second. How many minutes does it need? Use 484 kJ and ignore losses.",
+   "q": "To empty another cistern takes 600 kJ of work. The pump delivers 500 joules each second. How many minutes does it need? Ignore losses.",
    "stimulus": "work-pumping-s2",
    "why": {
-    "correct": "$\\frac{484{,}000}{500} = 968$ s, which is about 16 minutes."
+    "correct": "$\\frac{600{,}000}{500} = 1200$ s, which is 20 minutes."
    },
    "numeric": {
     "from": {
@@ -316,7 +316,7 @@
       {
        "fn": "div",
        "args": [
-        484000,
+        600000,
         500
        ]
       },
@@ -327,12 +327,12 @@
     "tol": 0.3,
     "mistakes": [
      {
-      "value": 968,
+      "value": 1200,
       "why": "That is in seconds. Divide by 60 to get minutes."
      },
      {
-      "value": 0.968,
-      "why": "Turn 484 kJ into joules first."
+      "value": 1.2,
+      "why": "Turn 600 kJ into joules first."
      }
     ]
    }
@@ -636,18 +636,19 @@
    "options": [
     "A tank with upright walls that is twice as deep",
     "A liquid that weighs twice as much per cubic meter",
-    "A round tank with twice the radius",
+    "A tank with upright walls and twice the floor area, just as deep",
     "A pump that works twice as fast"
    ],
    "correct": [
-    1
+    1,
+    2
    ],
    "why": {
     "correct": "Look at which factor of the integral changes: weight density, area or distance.",
     "options": [
      "Twice the water, and on average twice the way: four times the work.",
      "Right: the weight density is a factor in front of the integral.",
-     "The area is four times as large, and so is the work.",
+     "Right: each layer weighs twice as much, and the distances stay the same.",
      "The work is the same. It is just done in half the time."
     ]
    }

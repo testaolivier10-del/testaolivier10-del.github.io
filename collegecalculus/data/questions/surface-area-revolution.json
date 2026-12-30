@@ -24,7 +24,7 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Simplify $1 + (y')^2$ and write it as one formula in $x$.",
+   "q": "Work out $1 + (y')^2$ and write it without roots.",
    "stimulus": "surface-area-revolution-s1",
    "why": {
     "correct": "$y' = \\frac{1}{2\\sqrt{x}}$, and its square is $\\frac{1}{4x}$. So the sum is $1 + \\frac{1}{4x} = \\frac{4x + 1}{4x}$."
@@ -44,6 +44,11 @@
       "expr": "1+1/(2x)",
       "why": "Square the 2 as well."
      }
+    ],
+    "forbid": [
+     "sqrt",
+     "^(1/2)",
+     "^(-1/2)"
     ]
    }
   },
@@ -55,7 +60,7 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Multiply $y = \\sqrt{x}$ by $\\sqrt{1 + (y')^2}$ and simplify.",
+   "q": "Multiply $y = \\sqrt{x}$ by $\\sqrt{1 + (y')^2}$ and write the product as one root.",
    "stimulus": "surface-area-revolution-s1",
    "why": {
     "correct": "$\\sqrt{x} \\cdot \\sqrt{1 + \\frac{1}{4x}} = \\sqrt{x + \\frac{1}{4}}$. Under one root the $x$ in the denominator cancels."
@@ -75,6 +80,10 @@
       "expr": "x+1/4",
       "why": "The root is still there."
      }
+    ],
+    "forbid": [
+     "sqrt(x)",
+     "sqrtx"
     ]
    }
   },

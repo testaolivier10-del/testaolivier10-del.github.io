@@ -165,7 +165,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "The average pressure on this gate is about 18.0 kPa. The pressure at half the depth, 2 m, is 19.6 kPa. Why is the average lower?",
+   "q": "The average pressure on this gate is lower than 19.6 kPa, the pressure at half the depth, 2 m. Why?",
    "stimulus": "hydrostatic-force-s1",
    "options": [
     "Because the air pushes from the other side",
@@ -358,9 +358,9 @@
    "practice": "2",
    "level": "recall",
    "diff": 1,
-   "q": "What pressure does fresh water (9,800 N/m³) add at a depth of 12 m, in kilopascals? (1 kPa is 1000 newtons per square meter.)",
+   "q": "What pressure does fresh water (9,800 N/m³) add at a depth of 15 m, in kilopascals? (1 kPa is 1000 newtons per square meter.)",
    "why": {
-    "correct": "$9800 \\cdot 12 = 117{,}600$ N/m², or 117.6 kPa. That is more than the pressure of the air at sea level, about 101 kPa."
+    "correct": "$9800 \\cdot 15 = 147{,}000$ N/m², or 147 kPa. That is more than the pressure of the air at sea level, about 101 kPa."
    },
    "numeric": {
     "from": {
@@ -370,7 +370,7 @@
        "fn": "mul",
        "args": [
         9800,
-        12
+        15
        ]
       },
       1000
@@ -380,11 +380,11 @@
     "tol": 0.5,
     "mistakes": [
      {
-      "value": 816.7,
+      "value": 653.3,
       "why": "Multiply the weight density by the depth. Do not divide."
      },
      {
-      "value": 12,
+      "value": 15,
       "why": "You left out the weight density."
      }
     ]

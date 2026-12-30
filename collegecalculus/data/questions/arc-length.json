@@ -374,7 +374,7 @@
       "why": "You lost the 1 under the root."
      },
      {
-      "expr": "9.22",
+      "expr": "(11^(3/2)-2^(3/2))/3",
       "why": "Do not use the derivative alone. Square it, add 1 and take the root."
      }
     ]
@@ -558,18 +558,19 @@
    "diff": 2,
    "q": "A smooth curve $y = f(x)$ goes from $x = 0$ to $x = 5$ and has the length $L$. Which statements are true? Select all that apply.",
    "options": [
-    "$f(x) + 3$ has the length $L + 3$",
+    "$f(x) + 3$ has the length $L$ too",
     "$L$ is at least 5",
     "$2f(x)$ has the length $2L$",
     "$L$ equals the area under the curve"
    ],
    "correct": [
+    0,
     1
    ],
    "why": {
     "correct": "Think of $\\sqrt{1 + (f'(x))^2}$ as the stretch factor for each step to the right.",
     "options": [
-     "Moving the curve up does not stretch it.",
+     "Right: moving the curve up does not stretch it.",
      "Right: the integrand $\\sqrt{1 + m^2}$ is at least 1.",
      "Only the heights are doubled, not the way across. The 1 under the root stays.",
      "The two have different units."

@@ -10,22 +10,22 @@
   "center-of-mass-s2": {
    "kind": "quantitative",
    "title": "Balancing a paddle",
-   "text": "A paddle is 1.8 m long. Its mass per meter was measured in the middle of each of three parts, 0.6 m long. The position is counted from the end of the handle.",
+   "text": "A paddle is 1.5 m long. Its mass per meter was measured in the middle of each of three parts, 0.5 m long. The position is counted from the end of the handle.",
    "invented": true,
    "table": {
     "caption": "Balancing a paddle (invented data for practice)",
     "cols": [
      "Position (m)",
-     "0.3",
-     "0.9",
-     "1.5"
+     "0.25",
+     "0.75",
+     "1.25"
     ],
     "rows": [
      [
       "Mass per meter (kg/m)",
-      "1.2",
-      "0.8",
-      "3.0"
+      "1.0",
+      "0.7",
+      "2.7"
      ]
     ]
    }
@@ -153,24 +153,24 @@
    "q": "Estimate the mass of the paddle, in kilograms.",
    "stimulus": "center-of-mass-s2",
    "why": {
-    "correct": "$0.6(1.2 + 0.8 + 3.0) = 3.0$ kg."
+    "correct": "$0.5(1.0 + 0.7 + 2.7) = 2.2$ kg."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      0.6,
+      0.5,
       {
        "fn": "add",
        "args": [
         {
          "fn": "add",
          "args": [
-          1.2,
-          0.8
+          1,
+          0.7
          ]
         },
-        3
+        2.7
        ]
       }
      ]
@@ -179,11 +179,11 @@
     "tol": 0.02,
     "mistakes": [
      {
-      "value": 5,
-      "why": "Each part is 0.6 m long. Multiply by 0.6."
+      "value": 4.4,
+      "why": "Each part is 0.5 m long. Multiply by 0.5."
      },
      {
-      "value": 1.67,
+      "value": 1.467,
       "why": "That is the average mass per meter."
      }
     ]
@@ -200,7 +200,7 @@
    "q": "Where does the paddle balance, in meters from the end of the handle?",
    "stimulus": "center-of-mass-s2",
    "why": {
-    "correct": "The moment is $0.6(0.3 \\cdot 1.2 + 0.9 \\cdot 0.8 + 1.5 \\cdot 3.0) = 3.348$ kg m. Divide by 3.0 kg: about 1.12 m."
+    "correct": "The moment is $0.5(0.25 \\cdot 1.0 + 0.75 \\cdot 0.7 + 1.25 \\cdot 2.7) = 2.075$ kg m. Divide by 2.2 kg: about 0.94 m."
    },
    "numeric": {
     "from": {
@@ -209,7 +209,7 @@
       {
        "fn": "mul",
        "args": [
-        0.6,
+        0.5,
         {
          "fn": "add",
          "args": [
@@ -219,15 +219,15 @@
             {
              "fn": "mul",
              "args": [
-              0.3,
-              1.2
+              0.25,
+              1
              ]
             },
             {
              "fn": "mul",
              "args": [
-              0.9,
-              0.8
+              0.75,
+              0.7
              ]
             }
            ]
@@ -235,31 +235,31 @@
           {
            "fn": "mul",
            "args": [
-            1.5,
-            3
+            1.25,
+            2.7
            ]
           }
          ]
         }
        ]
       },
-      3
+      2.2
      ]
     },
     "prob": false,
     "tol": 0.012,
     "mistakes": [
      {
-      "value": 0.9,
+      "value": 0.75,
       "why": "That is the middle of the paddle. The blade is heavier than the handle."
      },
      {
-      "value": 3.348,
+      "value": 2.075,
       "why": "That is the moment. Divide by the mass."
      },
      {
-      "value": 1.86,
-      "why": "The factor 0.6 belongs to the moment and to the mass."
+      "value": 1.886,
+      "why": "The factor 0.5 belongs to the moment and to the mass."
      }
     ]
    }
@@ -272,28 +272,28 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "You fix a 0.5 kg weight to the end of the handle, at position 0. Where is the balance point now, in meters? Use the moment 3.348 kg m.",
+   "q": "You fix a 0.5 kg weight to the end of the handle, at position 0. Where is the balance point now, in meters? Use your moment and your mass.",
    "stimulus": "center-of-mass-s2",
    "why": {
-    "correct": "The weight sits at 0, so it adds nothing to the moment. The mass grows to 3.5 kg: $\\frac{3.348}{3.5} \\approx 0.96$ m."
+    "correct": "The weight sits at 0, so it adds nothing to the moment. The mass grows to 2.7 kg: $\\frac{2.075}{2.7} \\approx 0.77$ m."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      3.348,
-      3.5
+      2.075,
+      2.7
      ]
     },
     "prob": false,
     "tol": 0.01,
     "mistakes": [
      {
-      "value": 1.116,
+      "value": 0.943,
       "why": "The mass has changed, so the quotient changes too."
      },
      {
-      "value": 1.1,
+      "value": 0.954,
       "why": "A mass at position 0 adds 0 to the moment, not 0.5."
      }
     ]
@@ -322,7 +322,7 @@
      "Right: the moments about the balance point are equal, not the masses.",
      "Equal masses balance if their distances are equal too.",
      "The shaft is light. The heavy blade is on the right.",
-     "The balance point is at 1.12 m of 1.8 m."
+     "The balance point is at 0.94 m of 1.5 m."
     ]
    }
   },

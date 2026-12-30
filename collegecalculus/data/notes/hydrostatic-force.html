@@ -13,11 +13,11 @@
 <p>Here $a$ and $b$ are the depths of the upper and the lower edge of the plate.</p>
 <figure id="fig-gate" data-fig="hydrostatic-force-gate"><figcaption>Seen from the front: the width of the strip follows from the shape of the gate, and the pressure from its depth.</figcaption></figure>
 <div class="worked">
-<p><b>Worked problem: a rectangular gate.</b> A gate is 3 m wide and 2 m tall. Its upper edge lies 1 m below the level of a lake. Find the force on it.</p>
+<p><b>Worked problem: a rectangular gate.</b> A gate is 5 m wide and 2 m tall. Its upper edge lies 1 m below the level of a lake. Find the force on it.</p>
 <p><b>1. Depths:</b> from $z = 1$ to $z = 3$.</p>
-<p><b>2. Strip:</b> the width is 3 for each $z$.</p>
-<p><b>3. Integrate:</b> $F = 9800\int_1^3 3z\,dz = 9800 \cdot \frac{3}{2}(9 - 1) = 117{,}600$ N.</p>
-<p><b>4. Check:</b> the middle of the gate is at 2 m, where the pressure is 19,600 N/m². Times the area 6 m² this is 117,600 N.</p>
+<p><b>2. Strip:</b> the width is 5 for each $z$.</p>
+<p><b>3. Integrate:</b> $F = 9800\int_1^3 5z\,dz = 9800 \cdot \frac{5}{2}(9 - 1) = 196{,}000$ N.</p>
+<p><b>4. Check:</b> the middle of the gate is at 2 m, where the pressure is 19,600 N/m². Times the area 10 m² this is 196,000 N.</p>
 </div>
 <p>The check works for rectangles, circles and other plates that look the same above and below their center. In general the force is the pressure at the balance point of the plate times its area. The next page shows how to find this point.</p>
 <div class="worked">
@@ -31,7 +31,7 @@
 <p>As with the pumping problems you may measure from the top or from the bottom. If you use the height $y$, the depth has to be written as "water level minus $y$".</p>
 
 <h2>Slanted walls</h2>
-<p>On a slanted wall a level strip is still a strip at one depth, so the pressure is still $wz$. But the strip is wider than $dz$, because it is measured along the slope. If the wall goes down 3 m over a length of 5 m, then each meter of depth belongs to $\frac{5}{3}$ m of wall. Multiply by this factor. The water pushes at right angles to the wall, not level.</p>
+<p>On a slanted wall a level strip is still a strip at one depth, so the pressure is still $wz$. But the strip is wider than $dz$, because it is measured along the slope. If the wall goes down 2 m over a length of 3 m, then each meter of depth belongs to $\frac{3}{2}$ m of wall. Multiply by this factor. The water pushes at right angles to the wall, not level.</p>
 <table class="compare">
 <thead><tr><th>Surface</th><th>Force of the water</th></tr></thead>
 <tbody>
@@ -45,6 +45,6 @@
 <ul>
 <li><b>Depth from the wrong place.</b> Measure from the water level. If the plate starts 1 m below it, the integral starts at 1.</li>
 <li><b>Upright strips.</b> Along such a strip the pressure changes. Use level ones.</li>
-<li><b>One pressure for the whole wall.</b> The pressure at the bottom gives a force that is too large. For a rectangle from the water level down it is exactly twice too large.</li>
+<li><b>One pressure for the whole wall.</b> The pressure at the bottom gives a force that is too large. For a rectangle from the water level down it is exactly twice the true force.</li>
 <li><b>Work and force mixed up.</b> Both integrals contain $w$ and a depth. For pumping you use the area of a level <i>layer</i> of water. Here you use the area of a strip of the <i>wall</i>.</li>
 </ul>
