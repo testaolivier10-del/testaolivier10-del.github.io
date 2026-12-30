@@ -1,0 +1,606 @@
+{
+ "stimuli": {
+  "hearing-s1": {
+   "kind": "quantitative",
+   "title": "How long is it safe?",
+   "text": "The US workplace safety institute NIOSH recommends no more than 8 hours a day at 85 decibels (dBA). For each 3 decibels more, the time should be cut in half.",
+   "source": "National Institute for Occupational Safety and Health (CDC), page dated January 2024",
+   "table": {
+    "caption": "Recommended limits for noise at work",
+    "cols": [
+     "Sound level (dBA)",
+     "Longest recommended time in a day"
+    ],
+    "rows": [
+     [
+      "85",
+      "8 hours"
+     ],
+     [
+      "88",
+      "4 hours"
+     ],
+     [
+      "91",
+      "?"
+     ]
+    ]
+   }
+  },
+  "hearing-s2": {
+   "kind": "quantitative",
+   "title": "Four people at the hearing clinic",
+   "text": "A test gives tones in two ways. \"Through air\" uses headphones. \"Through bone\" uses a small vibrator behind the ear that shakes the cochlea directly, without the eardrum. The table gives the faintest level heard, so a lower number is better. Up to about 20 decibels counts as typical.",
+   "invented": true,
+   "table": {
+    "caption": "Faintest tone heard (invented data for practice)",
+    "cols": [
+     "Person",
+     "Through air (dB)",
+     "Through bone (dB)"
+    ],
+    "rows": [
+     [
+      "Hana",
+      "10",
+      "10"
+     ],
+     [
+      "Isak",
+      "45",
+      "10"
+     ],
+     [
+      "June",
+      "55",
+      "55"
+     ],
+     [
+      "Karim",
+      "70",
+      "35"
+     ]
+    ]
+   }
+  },
+  "hearing-s3": {
+   "kind": "quantitative",
+   "title": "Left or right?",
+   "text": "Blindfolded listeners point to where a short sound came from. Some trials use a low hum, others a high hiss. Listeners do the task with both ears open, and again with one ear plugged.",
+   "invented": true,
+   "table": {
+    "caption": "How far off the pointing was (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Mean error, low hum",
+     "Mean error, high hiss"
+    ],
+    "rows": [
+     [
+      "Both ears",
+      "6°",
+      "5°"
+     ],
+     [
+      "One ear plugged",
+      "41°",
+      "28°"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-hearing-1",
+   "unit": "sensation-perception",
+   "topic": "hearing",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many hours are recommended at most at 91 dBA?",
+   "stimulus": "hearing-s1",
+   "why": {
+    "correct": "From 85 to 91 is 6 decibels, or two steps of 3. Halve twice: $8 \\to 4 \\to 2$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "hours",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is one halving, for 88 dBA. 91 is two steps above 85."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-hearing-2",
+   "unit": "sensation-perception",
+   "topic": "hearing",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A stagehand works beside a speaker at 100 dBA. How many minutes a day are recommended at most?",
+   "stimulus": "hearing-s1",
+   "why": {
+    "correct": "From 85 to 100 is 15 decibels, or five halvings. 8 hours are 480 minutes, and $480/2^5 = 480/32 = 15$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      480,
+      32
+     ]
+    },
+    "prob": false,
+    "unit": "minutes",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is four halvings, for 97 dBA. One more is needed."
+     },
+     {
+      "value": 96,
+      "why": "You divided by 5. Halving five times means dividing by 32."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-hearing-3",
+   "unit": "sensation-perception",
+   "topic": "hearing",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The stagehand's ears ring after work, and the ringing is gone the next morning. What is the best reading of this?",
+   "stimulus": "hearing-s1",
+   "options": [
+    "The ears have hardened, so the next show will do less harm",
+    "The ringing shows that new hair cells are growing overnight",
+    "The ringing is caused by wax and has nothing to do with noise",
+    "The ears were overloaded, and repeats can do lasting harm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Damage adds up over years, often before a person notices it.",
+    "options": [
+     "Ears do not become tougher through noise.",
+     "Human hair cells do not grow back.",
+     "It came right after a loud evening.",
+     "Right: ringing or dull hearing after noise is a warning sign, even when it passes."
+    ]
+   }
+  },
+  {
+   "id": "ips-hearing-4",
+   "unit": "sensation-perception",
+   "topic": "hearing",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What kind of hearing loss does Isak have?",
+   "stimulus": "hearing-s2",
+   "options": [
+    "No loss, since one of the two results is typical",
+    "Sensorineural",
+    "Both kinds at once",
+    "Conductive"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Good through bone and poor through air points to the ear canal, the eardrum or the small bones.",
+    "options": [
+     "In daily life sound arrives through air, and there he needs 45 decibels.",
+     "Then the test through bone would be poor as well.",
+     "Through bone his result is typical, so the inner ear is fine.",
+     "Right: through bone he hears well, so the cochlea works. Sound is held up on its way there."
+    ]
+   }
+  },
+  {
+   "id": "ips-hearing-5",
+   "unit": "sensation-perception",
+   "topic": "hearing",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which cause fits June?",
+   "stimulus": "hearing-s2",
+   "options": [
+    "Wax in the ear canal",
+    "A hole in the eardrum",
+    "Years of loud machines",
+    "Fluid behind the eardrum"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Equal loss by both routes points to the inner ear or the nerve.",
+    "options": [
+     "Wax blocks sound through air. Hearing through bone would stay good.",
+     "Bone vibration does not need the eardrum.",
+     "Right: noise damages hair cells, so hearing is poor by both routes.",
+     "That also spares the test through bone."
+    ]
+   }
+  },
+  {
+   "id": "ips-hearing-6",
+   "unit": "sensation-perception",
+   "topic": "hearing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Karim has a mixed loss. How many of the 70 decibels are due to the blocked path in front of the cochlea?",
+   "stimulus": "hearing-s2",
+   "why": {
+    "correct": "Through bone, the path is skipped and 35 decibels of loss remain. The rest, $70 - 35 = 35$, comes from the outer or middle ear."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      70,
+      35
+     ]
+    },
+    "prob": false,
+    "unit": "dB",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 70,
+      "why": "Part of this loss remains when the path is skipped, so it is not due to the path."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-hearing-7",
+   "unit": "sensation-perception",
+   "topic": "hearing",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who is the most likely to be helped by a small operation on the bones of the middle ear?",
+   "stimulus": "hearing-s2",
+   "options": [
+    "June",
+    "Isak",
+    "Hana",
+    "June and Karim equally"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "First find out where the problem lies. Then ask what could reach it.",
+    "options": [
+     "Her trouble lies in the inner ear or nerve, which the operation does not reach.",
+     "Right: his cochlea works and his problem lies in front of it.",
+     "Her hearing is typical.",
+     "Karim could gain a part. June could not."
+    ]
+   }
+  },
+  {
+   "id": "ips-hearing-8",
+   "unit": "sensation-perception",
+   "topic": "hearing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "For the low hum, how many times as large is the error with one ear plugged?",
+   "stimulus": "hearing-s3",
+   "why": {
+    "correct": "$41/6 = 6.8$ times as large."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      41,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 35,
+      "why": "That is the difference in degrees. \"How many times\" asks you to divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-hearing-9",
+   "unit": "sensation-perception",
+   "topic": "hearing",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are two ears so useful here?",
+   "stimulus": "hearing-s3",
+   "options": [
+    "The brain compares when and how loudly a sound reaches each ear",
+    "The second ear switches on when the first one tires",
+    "One ear hears low sounds and the other hears high sounds",
+    "Two ears hear twice as many different pitches"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With one ear there is nothing to compare.",
+    "options": [
+     "Right: a sound from the left reaches the left ear a fraction of a millisecond earlier and a little louder.",
+     "Both work at the same time.",
+     "Both ears handle both.",
+     "Each ear hears the same range."
+    ]
+   }
+  },
+  {
+   "id": "ips-hearing-10",
+   "unit": "sensation-perception",
+   "topic": "hearing",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "A bird sings straight in front of Lea. Her friend swears it is straight behind them. Both have two good ears. Why is this mix-up easy?",
+   "stimulus": "hearing-s3",
+   "options": [
+    "Birdsong is too high in pitch for most ears",
+    "Sounds from behind do not reach the cochlea",
+    "In both cases the sound reaches the two ears at the same time",
+    "The brain uses the eyes and not the ears for sounds in front"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Head and outer ear also change the sound a little, depending on where it comes from. That helps, but less.",
+    "options": [
+     "Then neither would have heard it.",
+     "They do. We hear sounds from behind well.",
+     "Right: with no difference between the ears, the main cue is missing. Turning the head helps.",
+     "It uses both. A singing bird is often hidden."
+    ]
+   }
+  },
+  {
+   "id": "ips-hearing-11",
+   "unit": "sensation-perception",
+   "topic": "hearing",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Follow a sound into the ear. Complete the statement.",
+   "why": {
+    "correct": "Air, skin, bone, fluid, hair cell."
+   },
+   "specific": {
+    "frame": "Air waves move the ___. Three tiny bones pass the movement to the ___. There it bends the ___, which start neural signals.",
+    "slots": {
+     "a": {
+      "label": "First stop",
+      "options": [
+       "eardrum",
+       "retina"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The retina is the light-sensitive layer of the eye."
+      }
+     },
+     "b": {
+      "label": "Coil",
+      "options": [
+       "cochlea",
+       "cornea"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The cornea is the front window of the eye."
+      }
+     },
+     "c": {
+      "label": "Receptors",
+      "options": [
+       "hair cells",
+       "cones"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cones are receptors for light, found in the eye."
+      }
+     }
+    },
+    "model": "Air waves move the eardrum. Three tiny bones pass the movement to the cochlea. There it bends the hair cells, which start neural signals."
+   }
+  },
+  {
+   "id": "ips-hearing-12",
+   "unit": "sensation-perception",
+   "topic": "hearing",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A piccolo and a tuba play equally loud notes. What differs most between the two sounds?",
+   "options": [
+    "Frequency",
+    "The number of decibels",
+    "The speed in air",
+    "The height of the waves"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Waves per second give pitch. Size of the waves gives loudness.",
+    "options": [
+     "Right: the piccolo makes more waves per second, and we hear a higher pitch.",
+     "Decibels measure level, and the notes are equally loud.",
+     "Sounds of all pitches travel at the same speed.",
+     "Wave height goes with loudness, which is equal here."
+    ]
+   }
+  },
+  {
+   "id": "ips-hearing-13",
+   "unit": "sensation-perception",
+   "topic": "hearing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A neuron can fire at most about 1,000 times per second. We hear tones of 10,000 hertz. What follows?",
+   "options": [
+    "High pitch must be coded by place",
+    "Place theory is wrong, and frequency theory is right for each pitch",
+    "High pitch is coded by one signal for each wave",
+    "We do not really hear 10,000 hertz"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Place works best for high tones, and the timing of signals for low ones. In between, both help.",
+    "options": [
+     "Right: no neuron can keep up, but each high pitch moves its own spot along the cochlea most.",
+     "It is the other way round for high tones.",
+     "That would need 10,000 signals per second from a neuron.",
+     "Young ears hear up to about 20,000 hertz."
+    ]
+   }
+  },
+  {
+   "id": "ips-hearing-14",
+   "unit": "sensation-perception",
+   "topic": "hearing",
+   "type": "numeric",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tone has 3,000 hertz. Each neuron can fire at most 1,000 times per second. How many neurons, taking turns, are needed at least to give one signal for each wave?",
+   "why": {
+    "correct": "$3000/1000 = 3$. Each neuron answers to one wave in three. This is the volley principle."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3000,
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "One neuron would have to fire 3,000 times per second, which is too fast."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-hearing-15",
+   "unit": "sensation-perception",
+   "topic": "hearing",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Old rock musicians often lose high tones first. Where along the cochlea is the damage greatest?",
+   "options": [
+    "At the far, inner end of the coil, where high tones are picked up",
+    "Near the entrance, where high tones are picked up",
+    "In the eardrum, which gets stiff for high tones",
+    "Evenly along the whole length of the cochlea"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each place along the cochlea has its own pitch.",
+    "options": [
+     "The far end answers to low tones.",
+     "Right: this end answers to high frequencies, and noise wears it down first.",
+     "That would be a problem in front of the cochlea.",
+     "Then low tones would be lost to the same degree."
+    ]
+   }
+  },
+  {
+   "id": "ips-hearing-16",
+   "unit": "sensation-perception",
+   "topic": "hearing",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about cochlear implants are accurate? Select all that apply.",
+   "options": [
+    "They cure hearing loss by letting hair cells grow back",
+    "They skip damaged hair cells and stimulate the nerve directly",
+    "What a person hears with one differs from typical hearing and takes practice",
+    "Deaf people agree that each deaf child should have one"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "A hearing aid makes sound louder. An implant replaces a step.",
+    "options": [
+     "The hair cells stay damaged.",
+     "Right: that is how they differ from a hearing aid.",
+     "Right: the brain has to learn to use the new signals.",
+     "Many people in Deaf communities see being Deaf as a culture with its own language, not as something to be repaired. Families decide differently."
+    ]
+   }
+  },
+  {
+   "id": "ips-hearing-17",
+   "unit": "sensation-perception",
+   "topic": "hearing",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "One sound is 20 decibels above another. How much more sound energy does it carry?",
+   "options": [
+    "100 times as much",
+    "4 times as much",
+    "20 times as much",
+    "Twice as much"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The scale is made of factors. That is why a few decibels matter for your ears.",
+    "options": [
+     "Right: each 10 decibels means ten times the energy, and $10 \\times 10 = 100$.",
+     "It sounds roughly four times as loud, but the energy grows far more.",
+     "Decibels do not work by simple multiplication.",
+     "That is about 3 decibels."
+    ]
+   }
+  }
+ ]
+}
