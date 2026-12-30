@@ -1,0 +1,61 @@
+<p>The definition gives each derivative as a limit. It always works, and it is slow. After a few examples a pattern shows, and once the pattern is proved you can skip the limit. This page collects the four rules that handle every polynomial and every root.</p>
+
+<h2>A pattern you can see</h2>
+<p>From the definition we know that $x^2$ has the derivative $2x$ and $x^3$ has $3x^2$. Here is a picture of the first one.</p>
+<figure id="fig-square" data-fig="power-sum-rules-growing-square"><figcaption>Two green strips and one orange corner: that is all the area the square gains.</figcaption></figure>
+<p>Let a square with side $x$ grow until its side is $x + h$. The new area consists of two strips, $x \cdot h$ each, and a corner, $h^2$. Divide the gain by $h$:</p>
+<p>$$\frac{2xh + h^2}{h} = 2x + h \to 2x$$</p>
+<p>The strips decide the derivative. The corner is so small that it is gone in the limit. A cube works the same way: it gains three slabs of area $x^2$, plus some thin edges that do not matter in the end. So its derivative is $3x^2$.</p>
+
+<h2>The power rule</h2>
+<p>$$\frac{d}{dx}\left(x^n\right) = n x^{n - 1}$$</p>
+<p>In words: the exponent comes down as a factor, and the new exponent is one less. That is the <b>power rule</b>.</p>
+<p><b>Why it holds for $n = 1, 2, 3, \ldots$</b> Multiply out $(x + h)^n$, a product of $n$ equal brackets. Taking $x$ from each bracket gives $x^n$. Taking $h$ from one bracket and $x$ from the others gives $x^{n - 1}h$, and there are $n$ ways to choose that bracket. Each remaining term contains $h$ at least twice. Subtract $x^n$, divide by $h$, let $h \to 0$, and $n x^{n - 1}$ is all that is left.</p>
+<p>The rule is true for any fixed real exponent, also for negative ones and fractions. The proofs for those come later, with the quotient rule and with logarithms. Until then we use the rule for them. You have checked two cases already: from the definition, $\frac{1}{x}$ has the derivative $-\frac{1}{x^2}$ and $\sqrt{x}$ has $\frac{1}{2\sqrt{x}}$, just as the rule says.</p>
+<table class="compare">
+<thead><tr><th>Function</th><th>Written as a power</th><th>Derivative</th><th>Without negative exponents</th></tr></thead>
+<tbody>
+<tr><th>$x$</th><td>$x^1$</td><td>$1 \cdot x^0$</td><td>1</td></tr>
+<tr><th>$x^7$</th><td>$x^7$</td><td>$7x^6$</td><td>$7x^6$</td></tr>
+<tr><th>$\frac{1}{x^5}$</th><td>$x^{-5}$</td><td>$-5x^{-6}$</td><td>$-\frac{5}{x^6}$</td></tr>
+<tr><th>$\sqrt[4]{x}$</th><td>$x^{1/4}$</td><td>$\frac{1}{4}x^{-3/4}$</td><td>$\frac{1}{4\sqrt[4]{x^3}}$</td></tr>
+</tbody>
+</table>
+<p>Roots and fractions have to be rewritten first. Most mistakes with this rule happen in the rewriting, so give it its own line.</p>
+
+<h2>Three helpers</h2>
+<ul>
+<li><b>Constant rule:</b> $\frac{d}{dx}(c) = 0$. The graph is a horizontal line.</li>
+<li><b>Constant multiple rule:</b> $\frac{d}{dx}\left(c f(x)\right) = c f'(x)$. Stretching a graph by the factor $c$ stretches each slope by $c$.</li>
+<li><b>Sum rule for derivatives:</b> $\left(f(x) + g(x)\right)' = f'(x) + g'(x)$, and the same with a minus sign. If one part climbs 3 per step and the other climbs 2, the sum climbs 5.</li>
+</ul>
+<p>The last two follow from the limit laws, and they need $f$ and $g$ to be differentiable at the input. Together the four rules let you work term by term.</p>
+<div class="worked">
+<p><b>Worked problem: rewrite, then differentiate.</b> Find $f'(x)$ for $f(x) = 2x^5 - \frac{3}{x^2} + 10\sqrt{x} - 8$.</p>
+<p><b>1. Rewrite:</b> $f(x) = 2x^5 - 3x^{-2} + 10x^{1/2} - 8$.</p>
+<p><b>2. Term by term:</b> $2 \cdot 5x^4$, then $-3 \cdot (-2)x^{-3}$, then $10 \cdot \frac{1}{2}x^{-1/2}$, then 0.</p>
+<p><b>3. Tidy up:</b> $f'(x) = 10x^4 + \frac{6}{x^3} + \frac{5}{\sqrt{x}}$ for $x \gt 0$.</p>
+</div>
+<p>There is no rule here for products and quotients. $\left(x \cdot x^2\right)'$ is $3x^2$, while the product of the two derivatives is $1 \cdot 2x$. So multiply out, or divide each term, before you start. When that is not possible you need the rules of the next topics.</p>
+
+<h2>Putting the derivative to work</h2>
+<figure id="fig-cubic" data-fig="power-sum-rules-cubic"><figcaption>The tangent is horizontal at the two marked points, so the derivative is 0 there.</figcaption></figure>
+<p>With the rules, questions about slopes turn into algebra. "Where is the tangent horizontal?" means: solve $f'(x) = 0$. "Where is the slope 5?" means: solve $f'(x) = 5$.</p>
+<div class="worked">
+<p><b>Worked problem: tangents from outside.</b> Which tangent lines of $y = x^2 + 2$ pass through the origin?</p>
+<p><b>1. Name the unknown.</b> The line touches at $x = a$, at the point $(a, a^2 + 2)$, with the slope $2a$.</p>
+<p><b>2. Write the line:</b> $y - (a^2 + 2) = 2a(x - a)$.</p>
+<p><b>3. Put in the origin:</b> $-(a^2 + 2) = -2a^2$, so $a^2 = 2$ and $a = \pm\sqrt{2}$.</p>
+<p><b>4. Answer:</b> two lines, $y = 2\sqrt{2}\,x$ and $y = -2\sqrt{2}\,x$.</p>
+<p><b>5. Check:</b> at $x = \sqrt{2}$ the first line has the height 4, and so does the parabola.</p>
+</div>
+<p>Step 1 matters most. The origin is not on the parabola, so putting $x = 0$ into the derivative tells you nothing about these lines. Whenever a point lies off the curve, give the point of contact a letter.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Going the wrong way with negative exponents.</b> $-2 - 1 = -3$, not $-1$.</li>
+<li><b>Using the power rule on $2^x$.</b> It needs the variable in the base and a fixed number in the exponent.</li>
+<li><b>Treating a constant as a variable.</b> $\pi^2$, $e^3$ and $\sqrt{7}$ are numbers. Their derivative is 0.</li>
+<li><b>Losing a factor in the bottom.</b> $\frac{1}{3x^2}$ is $\frac{1}{3}x^{-2}$, not $3x^{-2}$.</li>
+<li><b>Mixing up $f$ and $f'$.</b> The slope comes from $f'$, the point on the curve from $f$.</li>
+</ul>

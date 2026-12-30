@@ -1,0 +1,71 @@
+{
+ "topic": "power-sum-rules",
+ "hook": "Add one more ring of paving around a square patio and count the new stones. Almost all of them lie along the sides, and just a few sit in the corners. That small observation is the whole reason why $x^2$ has the derivative $2x$, and it leads to a rule that replaces pages of limits with one line.",
+ "prereq": [
+  {
+   "q": "What is $f'(a)$ in the definition of the derivative?",
+   "options": [
+    "The limit of $\\frac{f(a + h) - f(a)}{h}$ as $h \\to 0$",
+    "The quotient $\\frac{f(a)}{a}$",
+    "The limit of $f(a + h)$ as $h \\to 0$"
+   ],
+   "correct": 0,
+   "why": "It is the slope the secant lines settle on.",
+   "review": "derivative-at-point"
+  },
+  {
+   "q": "Write $\\frac{1}{\\sqrt{x}}$ as a power of $x$.",
+   "options": [
+    "$x^{-1/2}$",
+    "$x^{1/2}$",
+    "$x^{-2}$"
+   ],
+   "correct": 0,
+   "why": "The root is the exponent $\\frac{1}{2}$, and the bottom of a fraction makes it negative.",
+   "review": "function-families"
+  }
+ ],
+ "figure": {
+  "figure": "power-sum-rules-growing-square",
+  "caption": "The two strips give the derivative, and the corner vanishes in the limit."
+ },
+ "chain": [
+  {
+   "cause": "Write each term as a constant times a power of $x$",
+   "effect": "the rules can be used"
+  },
+  {
+   "cause": "Bring the exponent down as a factor",
+   "effect": "you have the new coefficient"
+  },
+  {
+   "cause": "Lower the exponent by 1",
+   "effect": "you have the new power"
+  },
+  {
+   "cause": "Add the results",
+   "effect": "you have the derivative of the whole sum"
+  }
+ ],
+ "ideas": [
+  "Power rule: $\\frac{d}{dx}(x^n) = nx^{n - 1}$ for any fixed number $n$.",
+  "Constants: $(c)' = 0$, but a constant factor stays: $(c f)' = c f'$.",
+  "Sums go term by term: $(f + g)' = f' + g'$. Products do not.",
+  "Horizontal tangents: solve $f'(x) = 0$. A slope of 5: solve $f'(x) = 5$."
+ ],
+ "misconception": {
+  "wrong": "The derivative of a product is the product of the derivatives, so $(x \\cdot x^2)' = 1 \\cdot 2x$.",
+  "right": "$x \\cdot x^2 = x^3$ has the derivative $3x^2$. Multiply out first, or wait for the product rule."
+ },
+ "check": [
+  "ccl-power-sum-rules-9",
+  "ccl-power-sum-rules-1",
+  "ccl-power-sum-rules-2",
+  "ccl-power-sum-rules-3",
+  "ccl-power-sum-rules-5",
+  "ccl-power-sum-rules-6",
+  "ccl-power-sum-rules-12",
+  "ccl-power-sum-rules-13"
+ ],
+ "summary": "Write every term as a constant times a power of $x$. Then bring the exponent down, lower it by 1, and add up the terms. Constants alone give 0. With these rules, finding where a curve is level or has a given slope becomes an equation to solve."
+}

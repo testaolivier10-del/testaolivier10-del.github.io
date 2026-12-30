@@ -1,0 +1,668 @@
+{
+ "stimuli": {
+  "power-sum-rules-s1": {
+   "kind": "visual",
+   "title": "A cubic and its slopes",
+   "text": "The graph shows $f(x) = \\frac{x^3}{3} - x^2 - 3x + 2$. Its turning points are at $x = -1$ and $x = 3$.",
+   "invented": true,
+   "figure": "power-sum-rules-cubic"
+  },
+  "power-sum-rules-s2": {
+   "kind": "quantitative",
+   "title": "Stopping a scooter",
+   "text": "A rider sees an obstacle at a speed of $v$ meters per second. The model gives the stopping distance $d(v)$ in meters: the distance covered while reacting plus the distance covered while braking.",
+   "invented": true,
+   "table": {
+    "caption": "Stopping a scooter (invented data for practice)",
+    "cols": [
+     "Surface",
+     "$d(v)$ (m)"
+    ],
+    "rows": [
+     [
+      "Dry asphalt",
+      "$v + 0.07v^2$"
+     ],
+     [
+      "Wet asphalt",
+      "$v + 0.10v^2$"
+     ],
+     [
+      "Loose gravel",
+      "$v + 0.16v^2$"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-power-sum-rules-1",
+   "unit": "derivative-rules",
+   "topic": "power-sum-rules",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $f'(x)$.",
+   "stimulus": "power-sum-rules-s1",
+   "why": {
+    "correct": "Term by term: $\\frac{1}{3} \\cdot 3x^2 = x^2$, then $-2x$, then $-3$. The 2 at the end is a constant and adds nothing."
+   },
+   "expr": {
+    "answer": "x^2-2x-3",
+    "lhs": "f'(x) =",
+    "mistakes": [
+     {
+      "expr": "x^2-2x-1",
+      "why": "The derivative of $-3x$ is $-3$, the slope of that line."
+     },
+     {
+      "expr": "x^2-2x-3+2",
+      "why": "The constant 2 has the derivative 0. It only moves the graph up."
+     },
+     {
+      "expr": "3x^2-2x-3",
+      "why": "Keep the factor $\\frac{1}{3}$: it cancels the 3 that comes down."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-sum-rules-2",
+   "unit": "derivative-rules",
+   "topic": "power-sum-rules",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do the turning points check your formula for $f'$?",
+   "stimulus": "power-sum-rules-s1",
+   "options": [
+    "The formula gives the heights of both points",
+    "The formula is undefined at −1 and at 3",
+    "The formula gives 0 at −1 and at 3",
+    "The formula has its smallest output at −1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A quick look at the graph catches many slips in a derivative.",
+    "options": [
+     "Heights come from $f$, not from its derivative.",
+     "A polynomial is defined for each input.",
+     "Right: $1 + 2 - 3 = 0$ and $9 - 6 - 3 = 0$, and the tangent is horizontal at both.",
+     "Its smallest output is at $x = 1$, halfway between the two points."
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-sum-rules-3",
+   "unit": "derivative-rules",
+   "topic": "power-sum-rules",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which inputs is the slope of $f$ equal to 5? Select all that apply.",
+   "stimulus": "power-sum-rules-s1",
+   "options": [
+    "−4",
+    "−2",
+    "2",
+    "4",
+    "5"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Set $x^2 - 2x - 3 = 5$. Then $x^2 - 2x - 8 = (x - 4)(x + 2) = 0$.",
+    "options": [
+     "The slope there is $16 + 8 - 3 = 21$.",
+     "Right: $4 + 4 - 3 = 5$.",
+     "The slope there is $4 - 4 - 3 = -3$. The curve is falling.",
+     "Right: $16 - 8 - 3 = 5$.",
+     "The slope there is $25 - 10 - 3 = 12$. Here 5 is the slope you want, not the input."
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-sum-rules-4",
+   "unit": "derivative-rules",
+   "topic": "power-sum-rules",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the slope of the graph at its steepest falling point?",
+   "stimulus": "power-sum-rules-s1",
+   "why": {
+    "correct": "$f'(x) = x^2 - 2x - 3 = (x - 1)^2 - 4$. The smallest value is −4, at $x = 1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "derivAt",
+     "args": [
+      "x^3/3-x^2-3x+2",
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "The curve falls there, so the slope is negative."
+     },
+     {
+      "value": 1,
+      "why": "That is the input. The question asks for the slope at it."
+     },
+     {
+      "value": -3,
+      "why": "That is the slope at $x = 0$. Slightly to the right the curve is steeper."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-sum-rules-5",
+   "unit": "derivative-rules",
+   "topic": "power-sum-rules",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "On gravel, find $d'(5)$.",
+   "stimulus": "power-sum-rules-s2",
+   "why": {
+    "correct": "$d'(v) = 1 + 0.32v$, so $d'(5) = 1 + 1.6 = 2.6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "derivAt",
+     "args": [
+      "x+0.16x^2",
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is $d(5)$, the distance. The question asks for the derivative."
+     },
+     {
+      "value": 1.6,
+      "why": "The term $v$ has the slope 1, so add it."
+     },
+     {
+      "value": 1.8,
+      "why": "The exponent 2 comes down: $2 \\cdot 0.16 = 0.32$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-sum-rules-6",
+   "unit": "derivative-rules",
+   "topic": "power-sum-rules",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the value $d'(5) = 2.6$ say about gravel?",
+   "stimulus": "power-sum-rules-s2",
+   "options": [
+    "Near 5 m/s, each extra 1 m/s adds about 2.6 m",
+    "From 5 m/s, the scooter needs 2.6 m to stop",
+    "The scooter loses 2.6 m/s of speed each second",
+    "From rest up to 5 m/s, the distance grows by 2.6 m"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Name the input, then read the unit as output per input.",
+    "options": [
+     "Right: output unit per input unit, here meters for each m/s of speed.",
+     "The stopping distance is $d(5) = 5 + 4 = 9$ m.",
+     "The input is the speed, not the time, so this is not a rate per second.",
+     "It grows by 9 m over that range. The derivative describes speeds near 5."
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-sum-rules-7",
+   "unit": "derivative-rules",
+   "topic": "power-sum-rules",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what speed on wet asphalt does each extra m/s add 4 meters? Use the derivative.",
+   "stimulus": "power-sum-rules-s2",
+   "why": {
+    "correct": "$d'(v) = 1 + 0.2v = 4$ gives $v = \\frac{3}{0.2} = 15$ m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        4,
+        1
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "Subtract the 1 first: $0.2v = 3$."
+     },
+     {
+      "value": 30,
+      "why": "The derivative of $0.10v^2$ is $0.2v$, not $0.1v$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-sum-rules-8",
+   "unit": "derivative-rules",
+   "topic": "power-sum-rules",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All three formulas give $d'(0) = 1$. What does this number describe?",
+   "stimulus": "power-sum-rules-s2",
+   "options": [
+    "The braking distance on each surface",
+    "The speed at which braking begins",
+    "How slippery the three surfaces are",
+    "The reaction time, 1 second"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The term $v$ is distance covered while reacting: speed times 1 second. It is the same on each surface.",
+    "options": [
+     "Braking is in the terms with $v^2$, and their slope at 0 is 0.",
+     "Braking begins at whatever speed the rider has.",
+     "That shows in the numbers 0.07, 0.10 and 0.16.",
+     "Right: in 1 second of reacting the scooter covers $1 \\cdot v$ meters."
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-sum-rules-9",
+   "unit": "derivative-rules",
+   "topic": "power-sum-rules",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "$n$ is a fixed number. What is the derivative of $x^n$?",
+   "options": [
+    "$x^{n - 1}$",
+    "$n x^{n - 1}$",
+    "$n x^{n}$",
+    "$(n - 1) x^{n}$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For $x^2$ this gives $2x$, and for $x^3$ it gives $3x^2$, as the definition does.",
+    "options": [
+     "The old exponent also comes down as a factor.",
+     "Right: bring the exponent down, then lower it by 1.",
+     "The exponent drops by 1.",
+     "The factor in front is the old exponent, and the new exponent is one less."
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-sum-rules-10",
+   "unit": "derivative-rules",
+   "topic": "power-sum-rules",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the growing square, the area gains $2xh + h^2$. Why is there no trace of $h^2$ in the derivative?",
+   "options": [
+    "The corner square has no area",
+    "The corner is counted in both strips",
+    "After division by $h$ it is $h$, which goes to 0",
+    "The two strips cancel it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A piece with $h^2$ is still small after one division by $h$.",
+    "options": [
+     "It has the area $h^2$, small but not 0.",
+     "The strips and the corner do not overlap.",
+     "Right: $\\frac{2xh + h^2}{h} = 2x + h$, and $h \\to 0$.",
+     "All three pieces are added."
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-sum-rules-11",
+   "unit": "derivative-rules",
+   "topic": "power-sum-rules",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\frac{dy}{dx}$ for $y = 8x^{3/4}$.",
+   "why": {
+    "correct": "$8 \\cdot \\frac{3}{4} = 6$, and $\\frac{3}{4} - 1 = -\\frac{1}{4}$. So $\\frac{dy}{dx} = 6x^{-1/4}$."
+   },
+   "expr": {
+    "answer": "6x^(-1/4)",
+    "lhs": "\\frac{dy}{dx} =",
+    "domain": [
+     0.5,
+     5
+    ],
+    "mistakes": [
+     {
+      "expr": "6x^(1/4)",
+      "why": "Subtract 1 from $\\frac{3}{4}$: the result is negative."
+     },
+     {
+      "expr": "8x^(-1/4)",
+      "why": "The exponent $\\frac{3}{4}$ also multiplies: $8 \\cdot \\frac{3}{4} = 6$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-sum-rules-12",
+   "unit": "derivative-rules",
+   "topic": "power-sum-rules",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $f'(x)$ for $f(x) = \\frac{4}{x^3} - 6\\sqrt{x}$.",
+   "why": {
+    "correct": "Rewrite: $f(x) = 4x^{-3} - 6x^{1/2}$. Then $f'(x) = -12x^{-4} - 3x^{-1/2} = -\\frac{12}{x^4} - \\frac{3}{\\sqrt{x}}$."
+   },
+   "expr": {
+    "answer": "-12/x^4-3/sqrt(x)",
+    "lhs": "f'(x) =",
+    "domain": [
+     0.5,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "-12/x^2-3/sqrt(x)",
+      "why": "$-3 - 1 = -4$. Subtracting 1 makes a negative exponent more negative."
+     },
+     {
+      "expr": "4/(3x^2)-3/sqrt(x)",
+      "why": "Move the power to the top first: $4x^{-3}$. Then use the rule."
+     },
+     {
+      "expr": "-12/x^4+3/sqrt(x)",
+      "why": "The minus sign in front of the root stays."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-sum-rules-13",
+   "unit": "derivative-rules",
+   "topic": "power-sum-rules",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\frac{dy}{dx}$ for $y = (2x - 3)(x + 5)$. Multiply out first.",
+   "why": {
+    "correct": "$y = 2x^2 + 7x - 15$, so $\\frac{dy}{dx} = 4x + 7$."
+   },
+   "expr": {
+    "answer": "4x+7",
+    "lhs": "\\frac{dy}{dx} =",
+    "mistakes": [
+     {
+      "expr": "2",
+      "why": "You multiplied the two derivatives, $2 \\cdot 1$. The rules so far cover sums, not products."
+     },
+     {
+      "expr": "4x+13",
+      "why": "Check the middle term: $10x - 3x = 7x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-sum-rules-14",
+   "unit": "derivative-rules",
+   "topic": "power-sum-rules",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find $g'(x)$ for $g(x) = \\frac{x^3 - 4\\sqrt{x}}{x}$. Divide first.",
+   "why": {
+    "correct": "$g(x) = x^2 - 4x^{-1/2}$, so $g'(x) = 2x + 2x^{-3/2}$."
+   },
+   "expr": {
+    "answer": "2x+2x^(-3/2)",
+    "lhs": "g'(x) =",
+    "domain": [
+     0.5,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "3x^2-2/sqrt(x)",
+      "why": "That is the derivative of the top alone. Divide each term by $x$ first."
+     },
+     {
+      "expr": "2x-2x^(-3/2)",
+      "why": "$-4 \\cdot \\left(-\\frac{1}{2}\\right) = +2$."
+     },
+     {
+      "expr": "2x+2x^(1/2)",
+      "why": "$-\\frac{1}{2} - 1 = -\\frac{3}{2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-sum-rules-15",
+   "unit": "derivative-rules",
+   "topic": "power-sum-rules",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is $\\frac{d}{dx}\\left(\\pi^3 + 5x\\right)$?",
+   "options": [
+    "$5$",
+    "$3\\pi^2 + 5$",
+    "$\\pi^3 + 5$",
+    "$3\\pi^2 + 5x$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask what the variable is. Whatever does not contain it is a constant.",
+    "options": [
+     "Right: $\\pi^3$ is a number, about 31, so it adds nothing.",
+     "$\\pi$ is a constant, not the variable. The power rule needs $x$ in the base.",
+     "A constant term disappears.",
+     "Both terms went wrong: $\\pi^3$ is a constant, and $5x$ has the slope 5."
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-sum-rules-16",
+   "unit": "derivative-rules",
+   "topic": "power-sum-rules",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student wants the derivative of $\\frac{5}{2x}$ and writes it as $10x^{-1}$. What should the first line be?",
+   "options": [
+    "$5 \\cdot 2x^{-1}$",
+    "$\\frac{5}{2}x$",
+    "$5x^{-2}$",
+    "$\\frac{5}{2}x^{-1}$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Pull the whole constant out before you touch the exponent.",
+    "options": [
+     "This equals $\\frac{10}{x}$. The 2 is in the bottom.",
+     "$x$ is in the bottom, so its exponent is $-1$.",
+     "The 2 is a factor, not an exponent.",
+     "Right: the 2 stays in the bottom as part of the constant. The derivative is $-\\frac{5}{2x^2}$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-sum-rules-17",
+   "unit": "derivative-rules",
+   "topic": "power-sum-rules",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which functions can you differentiate with the rules of this topic, after some algebra? Select all that apply.",
+   "options": [
+    "$3^x$",
+    "$\\frac{x^2 + 1}{x}$",
+    "$\\frac{1}{x + 1}$",
+    "$\\sqrt{5x}$",
+    "$x^x$"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "You need a sum of terms of the form constant times a fixed power of $x$.",
+    "options": [
+     "Here the variable is in the exponent. The power rule needs it in the base.",
+     "Right: it equals $x + x^{-1}$.",
+     "The bottom is a sum, so this does not split into powers of $x$.",
+     "Right: it equals $\\sqrt{5} \\cdot x^{1/2}$.",
+     "Both the base and the exponent change. That needs another method."
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-sum-rules-18",
+   "unit": "derivative-rules",
+   "topic": "power-sum-rules",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A line through the point $(1, -3)$ touches the parabola $y = x^2$ at a point with $x \\gt 0$. What is the $x$-coordinate of that point?",
+   "why": {
+    "correct": "At $x = a$ the tangent is $y = 2ax - a^2$. It passes through $(1, -3)$ when $-3 = 2a - a^2$, so $a^2 - 2a - 3 = (a - 3)(a + 1) = 0$. The positive solution is $a = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          1,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is the $x$ of the given point, which is not on the parabola."
+     },
+     {
+      "value": 2,
+      "why": "You used the slope at $x = 1$. The point of contact is not known yet: call it $a$."
+     },
+     {
+      "value": -1,
+      "why": "That is the other tangent line. The question asks for the positive one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-power-sum-rules-19",
+   "unit": "derivative-rules",
+   "topic": "power-sum-rules",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "The parabola $y = ax^2 + bx$ passes through $(2, 4)$ and has the slope 6 there. Find $a$.",
+   "why": {
+    "correct": "Point: $4a + 2b = 4$. Slope: $2a \\cdot 2 + b = 4a + b = 6$. Subtract: $b = -2$, and then $a = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        6,
+        {
+         "fn": "sub",
+         "args": [
+          4,
+          6
+         ]
+        }
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": -2,
+      "why": "That is $b$. Put it back to find $a$."
+     },
+     {
+      "value": 1.5,
+      "why": "You left out $b$ in the slope: $\\frac{dy}{dx} = 2ax + b$."
+     }
+    ]
+   }
+  }
+ ]
+}
