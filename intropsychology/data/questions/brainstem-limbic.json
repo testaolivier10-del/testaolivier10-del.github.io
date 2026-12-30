@@ -1,0 +1,609 @@
+{
+ "stimuli": {
+  "brainstem-limbic-s1": {
+   "kind": "quantitative",
+   "title": "Panic without an amygdala",
+   "text": "Justin Feinstein and colleagues studied three women whose amygdalae had been destroyed on both sides by a rare genetic disease. Snakes and scary films hardly frighten the best-known of them. All three, and 12 healthy women, took one breath of air rich in carbon dioxide, which gives a feeling of suffocation.",
+   "source": "Feinstein and others, 2013, Nature Neuroscience",
+   "table": {
+    "caption": "Reactions to the breath",
+    "cols": [
+     "Group",
+     "People",
+     "Had a panic attack"
+    ],
+    "rows": [
+     [
+      "Amygdala damage on both sides",
+      "3",
+      "3"
+     ],
+     [
+      "Comparison group",
+      "12",
+      "3"
+     ]
+    ]
+   }
+  },
+  "brainstem-limbic-s2": {
+   "kind": "quantitative",
+   "title": "Four patients, four places",
+   "text": "Each of these invented patients has damage in one small area.",
+   "invented": true,
+   "table": {
+    "caption": "What changed after the damage (invented data for practice)",
+    "cols": [
+     "Patient",
+     "What changed"
+    ],
+    "rows": [
+     [
+      "Ezra",
+      "Walks as if drunk, misses the cup when reaching for it, though the muscles are strong"
+     ],
+     [
+      "Mina",
+      "Greets the same nurse as a stranger every day, but remembers childhood well"
+     ],
+     [
+      "Sol",
+      "Cannot be woken"
+     ],
+     [
+      "Vera",
+      "Lost touch, sight and hearing for the left side of the world, though skin, eyes and ears work"
+     ]
+    ]
+   }
+  },
+  "brainstem-limbic-s3": {
+   "kind": "quantitative",
+   "title": "Reading faces",
+   "text": "A lab shows photos of faces to a person with damage to both amygdalae and to 20 people without it. Each photo is rated from 0 (no emotion) to 5 (very strong).",
+   "invented": true,
+   "table": {
+    "caption": "Rated strength of the expression (invented data for practice)",
+    "cols": [
+     "Expression",
+     "Person with damage",
+     "Mean of the 20 others"
+    ],
+    "rows": [
+     [
+      "Happiness",
+      "4.4",
+      "4.5"
+     ],
+     [
+      "Anger",
+      "3.1",
+      "3.9"
+     ],
+     [
+      "Fear",
+      "1.4",
+      "4.0"
+     ],
+     [
+      "Sadness",
+      "3.6",
+      "3.8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-brainstem-limbic-1",
+   "unit": "brain-behavior",
+   "topic": "brainstem-limbic",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which structure controls breathing and heart rate?",
+   "options": [
+    "The thalamus",
+    "The hippocampus",
+    "The medulla",
+    "The amygdala"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The functions you cannot do without for a minute sit lowest in the brain.",
+    "options": [
+     "It passes sensory signals on.",
+     "It is needed for new memories.",
+     "Right: it is the lowest part of the brainstem, and damage here can be fatal.",
+     "It helps to detect threats."
+    ]
+   }
+  },
+  {
+   "id": "ips-brainstem-limbic-2",
+   "unit": "brain-behavior",
+   "topic": "brainstem-limbic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the comparison group had a panic attack?",
+   "stimulus": "brainstem-limbic-s1",
+   "why": {
+    "correct": "$3/12 = 0.25$, or 25%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3,
+        9
+       ]
+      },
+      "why": "You divided by those who did not panic. Divide by all 12 people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-brainstem-limbic-3",
+   "unit": "brain-behavior",
+   "topic": "brainstem-limbic",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this result say about the idea that the amygdala is \"the fear center\"?",
+   "stimulus": "brainstem-limbic-s1",
+   "options": [
+    "Fear has nothing to do with it, so the idea is empty",
+    "Fear is impossible without it, so the idea is right",
+    "Fear comes from the lungs, so the idea is out of date",
+    "Fear can arise without it, so other parts must be able to produce it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The amygdala seems to matter for spotting threats in the outside world. A threat from inside the body can take another route.",
+    "options": [
+     "The women hardly fear snakes or films, which suggests that it does matter for some threats.",
+     "The three women did feel intense fear.",
+     "The breath was the trigger. The feeling still arises in the brain.",
+     "Right: all three women panicked although they had no working amygdala."
+    ]
+   }
+  },
+  {
+   "id": "ips-brainstem-limbic-4",
+   "unit": "brain-behavior",
+   "topic": "brainstem-limbic",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the main limit of this study?",
+   "stimulus": "brainstem-limbic-s1",
+   "options": [
+    "Three patients is a very small group",
+    "The comparison group breathed the same air",
+    "The people reported how they felt",
+    "The patients had damage on both sides"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A few rare cases can overturn a rule that says \"impossible\". They cannot tell you what is typical.",
+    "options": [
+     "Right: the disease is rare, so there are few people to test. The result still disproves \"never\".",
+     "It should. That makes the comparison fair.",
+     "Reports are needed here, and the team recorded body reactions as well.",
+     "That is what makes them useful for this question."
+    ]
+   }
+  },
+  {
+   "id": "ips-brainstem-limbic-5",
+   "unit": "brain-behavior",
+   "topic": "brainstem-limbic",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Where is Ezra's damage?",
+   "stimulus": "brainstem-limbic-s2",
+   "options": [
+    "Hippocampus",
+    "Cerebellum",
+    "Amygdala",
+    "Medulla"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Strong but clumsy points to the cerebellum. Alcohol disturbs it as well.",
+    "options": [
+     "That would affect new memories.",
+     "Right: the strength is there, but timing and aim are off.",
+     "That would affect the response to threats.",
+     "That would endanger breathing and heartbeat."
+    ]
+   }
+  },
+  {
+   "id": "ips-brainstem-limbic-6",
+   "unit": "brain-behavior",
+   "topic": "brainstem-limbic",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Where is Mina's damage?",
+   "stimulus": "brainstem-limbic-s2",
+   "options": [
+    "Pons",
+    "Hippocampus",
+    "Hypothalamus",
+    "Cerebellum"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "She has not lost her past. She has lost the ability to add to it.",
+    "options": [
+     "That would affect sleep, breathing and links between brain parts.",
+     "Right: new events are not kept, while old memories survive.",
+     "That would affect hunger, thirst, temperature or hormones.",
+     "That would affect balance and aim."
+    ]
+   }
+  },
+  {
+   "id": "ips-brainstem-limbic-7",
+   "unit": "brain-behavior",
+   "topic": "brainstem-limbic",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sol cannot be woken. Which area is the best guess?",
+   "stimulus": "brainstem-limbic-s2",
+   "options": [
+    "Hippocampus",
+    "Reticular formation",
+    "Cerebellum",
+    "Amygdala"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It works like a dimmer switch for the whole brain.",
+    "options": [
+     "Mina shows what damage there looks like, and she is awake.",
+     "Right: it keeps the rest of the brain awake.",
+     "Damage there disturbs movement, not waking.",
+     "People with amygdala damage are awake and alert."
+    ]
+   }
+  },
+  {
+   "id": "ips-brainstem-limbic-8",
+   "unit": "brain-behavior",
+   "topic": "brainstem-limbic",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Vera's eyes, ears and skin work, yet three senses are lost on one side. Which area do all three pass through?",
+   "stimulus": "brainstem-limbic-s2",
+   "options": [
+    "Basal ganglia",
+    "Thalamus",
+    "Amygdala",
+    "Medulla"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Several senses gone at once suggests one shared station, not several broken sense organs.",
+    "options": [
+     "They help to start and choose movements.",
+     "Right: these signals stop there on the way to the outer layer of the brain.",
+     "It receives some sensory news, but it is not the main relay.",
+     "Damage there would threaten breathing first, and sight does not pass through it."
+    ]
+   }
+  },
+  {
+   "id": "ips-brainstem-limbic-9",
+   "unit": "brain-behavior",
+   "topic": "brainstem-limbic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "For which gap is the difference largest, and how large is it? Give the size of that difference in points.",
+   "stimulus": "brainstem-limbic-s3",
+   "why": {
+    "correct": "The gaps are 0.1, 0.8, 2.6 and 0.2. Fear has the largest: $4.0 - 1.4 = 2.6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4.0,
+      1.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 0.8,
+      "why": "That is the gap for anger. Check fear as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-brainstem-limbic-10",
+   "unit": "brain-behavior",
+   "topic": "brainstem-limbic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For fear, the person's rating is what percent of the mean of the others?",
+   "stimulus": "brainstem-limbic-s3",
+   "why": {
+    "correct": "$1.4 / 4.0 = 0.35$, or 35%. For happiness the same calculation gives about 98%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1.4,
+      4.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.6,
+        4.0
+       ]
+      },
+      "why": "That is how much is missing. The question asks what share is there."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-brainstem-limbic-11",
+   "unit": "brain-behavior",
+   "topic": "brainstem-limbic",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion fits the table?",
+   "stimulus": "brainstem-limbic-s3",
+   "options": [
+    "The damage goes with trouble seeing fear in faces",
+    "The damage makes faces look happier",
+    "The damage makes the person feel no emotion",
+    "The damage goes with trouble seeing faces in general"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare several emotions. A gap in one of them tells you more than a low score alone.",
+    "options": [
+     "Right: fear shows the big gap, and happiness almost none.",
+     "Happiness is rated 4.4, about the same as in the others.",
+     "The table is about reading faces, not about feelings.",
+     "Then happiness would be rated low too."
+    ]
+   }
+  },
+  {
+   "id": "ips-brainstem-limbic-12",
+   "unit": "brain-behavior",
+   "topic": "brainstem-limbic",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a case of this kind, researchers found that the person hardly looked at the eyes. When told to look at the eyes, the score for fear rose. What does this suggest?",
+   "stimulus": "brainstem-limbic-s3",
+   "options": [
+    "The amygdala stores the pictures of frightened faces",
+    "The amygdala may help guide attention to what matters",
+    "The person had been pretending not to see fear",
+    "The eyes hold less information about fear than the mouth"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A finding like \"cannot see fear\" can turn out to mean \"does not look in the right place\".",
+    "options": [
+     "Then an instruction to look at the eyes would not help.",
+     "Right: the person can read fear once the useful part of the face is looked at.",
+     "Nothing in the result points to pretending.",
+     "Looking at the eyes improved the score, so they are informative."
+    ]
+   }
+  },
+  {
+   "id": "ips-brainstem-limbic-13",
+   "unit": "brain-behavior",
+   "topic": "brainstem-limbic",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "You hear a loud crack in the woods. Complete the statement.",
+   "why": {
+    "correct": "Relay, alarm, map."
+   },
+   "specific": {
+    "frame": "The sound is passed on through the ___. A quick check for danger involves the ___. Later, your memory of where it happened depends on the ___.",
+    "slots": {
+     "a": {
+      "label": "Relay",
+      "options": [
+       "thalamus",
+       "cerebellum"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The cerebellum tunes movement. The relay for hearing is the thalamus."
+      }
+     },
+     "b": {
+      "label": "Danger",
+      "options": [
+       "amygdala",
+       "medulla"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The medulla runs breathing and heartbeat."
+      }
+     },
+     "c": {
+      "label": "Place",
+      "options": [
+       "hippocampus",
+       "pons"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The pons is part of the brainstem."
+      }
+     }
+    },
+    "model": "The sound passes through the thalamus, the check for danger involves the amygdala, and the memory of the place depends on the hippocampus."
+   }
+  },
+  {
+   "id": "ips-brainstem-limbic-14",
+   "unit": "brain-behavior",
+   "topic": "brainstem-limbic",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A small stroke damages the thalamus. Which sense is most likely to be spared?",
+   "options": [
+    "Hearing",
+    "Smell",
+    "Touch",
+    "Sight"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Smell has its own entrance, close to the amygdala and hippocampus.",
+    "options": [
+     "Sound signals are relayed there too.",
+     "Right: its signals reach other areas first, without a stop in the thalamus.",
+     "Touch signals pass through the thalamus.",
+     "Signals from the eyes stop there on their way."
+    ]
+   }
+  },
+  {
+   "id": "ips-brainstem-limbic-15",
+   "unit": "brain-behavior",
+   "topic": "brainstem-limbic",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these belong to the brainstem? Select all that apply.",
+   "options": [
+    "The pons",
+    "The hippocampus",
+    "The medulla",
+    "The cerebellum"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The brainstem is the stalk. The other two sit behind it and above it.",
+    "options": [
+     "Right: it is the bulge just above the medulla.",
+     "It lies deep in the side of the brain.",
+     "Right: it is the lowest part.",
+     "It sits behind the brainstem and is not part of it."
+    ]
+   }
+  },
+  {
+   "id": "ips-brainstem-limbic-16",
+   "unit": "brain-behavior",
+   "topic": "brainstem-limbic",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Parkinson's disease reduces the dopamine that reaches the basal ganglia. Which problem follows most directly?",
+   "options": [
+    "Trouble starting a movement",
+    "Trouble recalling a childhood home",
+    "Trouble breathing during sleep",
+    "Trouble hearing high notes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The person knows what to do and has the strength. What is missing is the go-ahead.",
+    "options": [
+     "Right: these structures help to select and launch actions.",
+     "Old memories do not depend mainly on the basal ganglia.",
+     "That is mainly the work of the brainstem.",
+     "Hearing does not depend on this supply."
+    ]
+   }
+  },
+  {
+   "id": "ips-brainstem-limbic-17",
+   "unit": "brain-behavior",
+   "topic": "brainstem-limbic",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A poster shows the brain as three layers: a \"lizard brain\" for survival, a \"mammal brain\" for emotion and a \"human brain\" for reason. What is the main scientific problem with it?",
+   "options": [
+    "Emotion and reason work in separate places, as the poster shows",
+    "Survival functions do not depend on any part of the brain",
+    "Brains did not evolve by stacking new layers on old ones",
+    "Lizards have no brainstem"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The picture is easy to remember and wrong. Emotion and thought share many of the same circuits.",
+    "options": [
+     "They do not. The regions work together.",
+     "They do. The brainstem runs breathing and heartbeat.",
+     "Right: reptiles and mammals share the same basic regions, and each changed over time.",
+     "They have one."
+    ]
+   }
+  }
+ ]
+}
