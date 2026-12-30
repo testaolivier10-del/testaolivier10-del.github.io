@@ -1,0 +1,670 @@
+{
+ "stimuli": {
+  "supplements-s1": {
+   "kind": "quantitative",
+   "title": "Two bottles, two sets of rules",
+   "text": "A student compares a pain drug and a supplement for \"joint comfort\" from the same shelf.",
+   "source": "Summary in our own words, after FDA, Questions and Answers on Dietary Supplements (27 August 2026)",
+   "table": {
+    "caption": "A drug and a supplement in the United States",
+    "cols": [
+     "Question",
+     "Pain drug",
+     "Joint supplement"
+    ],
+    "rows": [
+     [
+      "Did the FDA approve it before it was sold?",
+      "Yes, it follows FDA rules for this drug",
+      "No"
+     ],
+     [
+      "Did the maker have to prove that it works?",
+      "Yes",
+      "Not to the FDA"
+     ],
+     [
+      "Who answers for its safety?",
+      "Maker, checked before sale",
+      "Maker; the FDA can act afterwards"
+     ],
+     [
+      "What may the label say?",
+      "Relieves pain",
+      "Supports joints, with a disclaimer"
+     ]
+    ]
+   }
+  },
+  "supplements-s2": {
+   "kind": "quantitative",
+   "title": "Read the panel",
+   "text": "Supplement Facts of \"Daily Shield\". Serving size: 2 tablets. The bottle has 60 tablets.",
+   "invented": true,
+   "table": {
+    "caption": "Supplement Facts of an invented product (invented data for practice)",
+    "cols": [
+     "Ingredient",
+     "Amount in a serving",
+     "% Daily Value"
+    ],
+    "rows": [
+     [
+      "Vitamin C",
+      "180 mg",
+      "200%"
+     ],
+     [
+      "Zinc",
+      "33 mg",
+      "300%"
+     ],
+     [
+      "Copper",
+      "0.45 mg",
+      "50%"
+     ],
+     [
+      "Shield Blend (elderberry, ginger, echinacea)",
+      "750 mg",
+      "no Daily Value"
+     ]
+    ]
+   }
+  },
+  "supplements-s3": {
+   "kind": "quantitative",
+   "title": "What people take, what they should mention",
+   "text": "A pharmacist writes down three conversations.",
+   "invented": true,
+   "table": {
+    "caption": "Three supplements that meet a medicine (invented data for practice)",
+    "cols": [
+     "Customer",
+     "Medicine",
+     "Supplement",
+     "What is known"
+    ],
+    "rows": [
+     [
+      "Ulla, 34",
+      "Birth control pill",
+      "St. John's wort for low mood",
+      "It speeds up the breakdown of many drugs in the liver"
+     ],
+     [
+      "Vern, 70",
+      "Warfarin",
+      "High-dose vitamin E",
+      "It makes bleeding more likely"
+     ],
+     [
+      "Wes, 58",
+      "Thyroid hormone",
+      "Iron, taken at the same time",
+      "Iron binds the hormone in the gut"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-supplements-1",
+   "unit": "trace-minerals",
+   "topic": "supplements",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Both bottles are sold legally. What does that tell you about the supplement?",
+   "stimulus": "supplements-s1",
+   "options": [
+    "That the FDA found it to work",
+    "That it was tested in hospitals",
+    "That it is as strong as the pain drug, since both stand on one shelf",
+    "That no rule was found to be broken, not that it works"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Legal\" and \"proven\" are two different things.",
+    "options": [
+     "It does not approve supplements before sale.",
+     "No such test is required.",
+     "The shelf is the choice of the store.",
+     "Right: nobody had to prove an effect to the FDA."
+    ]
+   }
+  },
+  {
+   "id": "ntr-supplements-2",
+   "unit": "trace-minerals",
+   "topic": "supplements",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Supports joints\" is allowed, and \"cures arthritis\" is not. Why?",
+   "stimulus": "supplements-s1",
+   "options": [
+    "\"Cures\" is hard to spell for customers",
+    "Arthritis is not a disease",
+    "Curing a disease is a drug claim",
+    "The word \"supports\" shows that the maker has sent its trials to the FDA and got a permit for the claim"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "From the topic on label claims you know the disclaimer that has to stand beside it.",
+    "options": [
+     "The rule is about meaning.",
+     "It is, and that is the point.",
+     "Right: a product sold that way is treated as a drug.",
+     "A structure/function claim needs no permit."
+    ]
+   }
+  },
+  {
+   "id": "ntr-supplements-3",
+   "unit": "trace-minerals",
+   "topic": "supplements",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Ten people get liver trouble after taking the joint supplement. What can the FDA do now?",
+   "stimulus": "supplements-s1",
+   "options": [
+    "Nothing, since supplements are outside its reach",
+    "Warn the public and act against the product",
+    "Take back the approval",
+    "Order the ten people to pay for a trial that shows whether the pills were the cause"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Makers have to pass reports of serious harm on to the FDA. Anyone else can report as well.",
+    "options": [
+     "It can act once a product is unsafe.",
+     "Right: its power comes after the sale.",
+     "There was no approval.",
+     "Patients do not have such a duty."
+    ]
+   }
+  },
+  {
+   "id": "ntr-supplements-4",
+   "unit": "trace-minerals",
+   "topic": "supplements",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many days does a bottle last if a person takes one serving a day?",
+   "stimulus": "supplements-s2",
+   "why": {
+    "correct": "$\\frac{60}{2} = 30$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "One serving is 2 tablets, not 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-supplements-5",
+   "unit": "trace-minerals",
+   "topic": "supplements",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person takes 2 servings a day and eats 11 mg of zinc in food. How many milligrams above the UL of 40 mg is that?",
+   "stimulus": "supplements-s2",
+   "why": {
+    "correct": "$2 \\times 33 + 11 = 77$ mg, and $77 - 40 = 37$ mg above the UL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          33
+         ]
+        },
+        11
+       ]
+      },
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          33
+         ]
+        },
+        40
+       ]
+      },
+      "why": "Add the 11 mg from food as well."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          33,
+          11
+         ]
+        },
+        40
+       ]
+      },
+      "why": "The person takes two servings."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-supplements-6",
+   "unit": "trace-minerals",
+   "topic": "supplements",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the line \"Shield Blend, 750 mg\" hide?",
+   "stimulus": "supplements-s2",
+   "options": [
+    "That it has no vitamin C",
+    "How much of each plant is in it",
+    "The number of tablets in the bottle",
+    "The Daily Value for elderberry, which the maker has to print for each plant in a blend"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A blend can hold almost only the cheapest plant.",
+    "options": [
+     "The panel lists vitamin C on its own line.",
+     "Right: makers may give the total for a blend.",
+     "That stands on the label.",
+     "There is no Daily Value for plants."
+    ]
+   }
+  },
+  {
+   "id": "ntr-supplements-7",
+   "unit": "trace-minerals",
+   "topic": "supplements",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The bottle carries a seal of an independent lab. What does the seal show?",
+   "stimulus": "supplements-s2",
+   "options": [
+    "The tablets hold what the panel says",
+    "The tablets prevent colds",
+    "The FDA has approved them",
+    "People who took them for a year stayed healthier than people who did not"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A seal is still worth something, since some products hold much less or much more than they claim.",
+    "options": [
+     "Right: identity, amount and purity were tested.",
+     "The lab does not test the effect.",
+     "The seal comes from a private group.",
+     "That would need a trial."
+    ]
+   }
+  },
+  {
+   "id": "ntr-supplements-8",
+   "unit": "trace-minerals",
+   "topic": "supplements",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What could happen to Ulla?",
+   "stimulus": "supplements-s3",
+   "options": [
+    "The herb stops working while the pill gets stronger",
+    "She will bleed like a person on warfarin",
+    "Nothing, since a plant can act on mood but not on the way in which the liver handles a drug",
+    "The pill may fail, and she could become pregnant"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same herb weakens medicines for HIV, for transplants and for blood clots.",
+    "options": [
+     "The effect goes the other way.",
+     "That belongs to Vern.",
+     "This plant does exactly that.",
+     "Right: its hormones are broken down too fast."
+    ]
+   }
+  },
+  {
+   "id": "ntr-supplements-9",
+   "unit": "trace-minerals",
+   "topic": "supplements",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change could solve the problem of Wes without stopping either product?",
+   "stimulus": "supplements-s3",
+   "options": [
+    "Taking twice as much iron",
+    "Chewing the pills",
+    "Taking them at least four hours apart",
+    "Taking both with a large glass of water, which thins them out"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "He should talk to his pharmacist or doctor first.",
+    "options": [
+     "More iron would bind more hormone.",
+     "They would still meet.",
+     "Right: then they do not meet in the gut.",
+     "They would still bind."
+    ]
+   }
+  },
+  {
+   "id": "ntr-supplements-10",
+   "unit": "trace-minerals",
+   "topic": "supplements",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "None of the three had told a doctor about the supplement. Which reason is the most dangerous mistake?",
+   "stimulus": "supplements-s3",
+   "options": [
+    "\"Nobody asked me\"",
+    "\"I forgot the name\"",
+    "\"It is natural, so it cannot matter\"",
+    "\"I buy it in another store than my medicine, so the pharmacist could not see it\""
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A list of all pills, drops and powders belongs in each visit.",
+    "options": [
+     "This is common, and it is easy to repair by asking.",
+     "A photo of the bottle solves that.",
+     "Right: many strong drugs and poisons come from plants.",
+     "True, and that is why it has to be said."
+    ]
+   }
+  },
+  {
+   "id": "ntr-supplements-11",
+   "unit": "trace-minerals",
+   "topic": "supplements",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Who has to make sure that a supplement is safe before it is sold in the US?",
+   "options": [
+    "The FDA",
+    "The company that makes or sells it",
+    "The store",
+    "The customer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For a new ingredient the maker has to send its safety data to the FDA 75 days ahead.",
+    "options": [
+     "It does not approve supplements.",
+     "Right: the FDA steps in afterwards.",
+     "It has no such duty.",
+     "People can choose with care, and the duty is not theirs."
+    ]
+   }
+  },
+  {
+   "id": "ntr-supplements-12",
+   "unit": "trace-minerals",
+   "topic": "supplements",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "For whom is a supplement well supported by evidence? Select all that apply.",
+   "options": [
+    "A person who could become pregnant: folic acid",
+    "A vegan: vitamin B12",
+    "A healthy man who eats a varied diet: a multivitamin against heart disease",
+    "A person who smokes: beta-carotene"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Vitamin D for breastfed babies and iron for a proven lack are further examples.",
+    "options": [
+     "Right: it lowers the risk of a neural tube defect.",
+     "Right: plants do not supply it.",
+     "Not right: trials did not find protection.",
+     "Not right: it raised the risk of lung cancer."
+    ]
+   }
+  },
+  {
+   "id": "ntr-supplements-13",
+   "unit": "trace-minerals",
+   "topic": "supplements",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kinds of supplements are most often found to hold hidden drugs? Select all that apply.",
+   "options": [
+    "Products for sex, weight loss and muscle building",
+    "Folic acid tablets",
+    "Calcium tablets",
+    "Vitamin D drops for babies"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "If a product acts fast and strongly, ask what is really in it.",
+    "options": [
+     "Right: the FDA has found drugs in many of them.",
+     "Not right: this is not a usual finding.",
+     "Not right: hidden drugs are not a usual finding here.",
+     "Not right: the known problem there is a wrong dose, not a hidden drug."
+    ]
+   }
+  },
+  {
+   "id": "ntr-supplements-14",
+   "unit": "trace-minerals",
+   "topic": "supplements",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Tested in a lab with good manufacturing practice.\" What is left open?",
+   "options": [
+    "Whether the product does what people hope",
+    "Whether the place is clean",
+    "Whether each batch is the same",
+    "Whether the ingredients were checked before they went into the pill"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Quality of production and proof of effect are two questions.",
+    "options": [
+     "Right: the rules are about how it is made.",
+     "The rules ask for that.",
+     "The rules ask for that.",
+     "The rules ask for that as well."
+    ]
+   }
+  },
+  {
+   "id": "ntr-supplements-15",
+   "unit": "trace-minerals",
+   "topic": "supplements",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lab tests 24 brands of a plant extract. In 15 of them the amount is close to the label. What percent of the brands miss it?",
+   "why": {
+    "correct": "$24 - 15 = 9$ brands miss it, and $\\frac{9}{24} \\times 100 = 37.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        24,
+        15
+       ]
+      },
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        15,
+        24
+       ]
+      },
+      "why": "That is the share that is close to the label. The question asks for the others."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-supplements-16",
+   "unit": "trace-minerals",
+   "topic": "supplements",
+   "type": "specific",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Finish the comparison.",
+   "why": {
+    "correct": "The law of 1994 put the burden of proof on the FDA."
+   },
+   "specific": {
+    "frame": "A drug has to show that it is safe and works [a] it is sold. A supplement may be sold [b], and the FDA can act [c].",
+    "slots": {
+     "a": {
+      "label": "drug",
+      "options": [
+       "before",
+       "after",
+       "unless"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the order for supplements.",
+       "2": "A drug needs proof in each case."
+      }
+     },
+     "b": {
+      "label": "supplement",
+      "options": [
+       "without approval",
+       "after ten years of trials",
+       "by doctors only"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No trials are required.",
+       "2": "Any store may sell it."
+      }
+     },
+     "c": {
+      "label": "FDA",
+      "options": [
+       "if it turns out to be unsafe",
+       "at no time",
+       "if the price is too high"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It can warn, recall and ban.",
+       "2": "Prices are not its task."
+      }
+     }
+    },
+    "model": "A drug has to show that it is safe and works before it is sold. A supplement may be sold without approval, and the FDA can act if it turns out to be unsafe."
+   }
+  },
+  {
+   "id": "ntr-supplements-17",
+   "unit": "trace-minerals",
+   "topic": "supplements",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A country decides that supplements must be approved like drugs. Which effect is most likely?",
+   "options": [
+    "More products at lower prices",
+    "No more need for vitamins from food",
+    "A faster way to the shelf for new plants, since an approval saves the maker from tests of its own",
+    "Fewer products, higher prices, more proof"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "People weigh free choice and protection differently. That is a question of values as well as of science.",
+    "options": [
+     "Trials cost money.",
+     "The rule changes the shops, not the body.",
+     "Approval would ask for those tests.",
+     "Right: trials cost much money and time."
+    ]
+   }
+  }
+ ]
+}
