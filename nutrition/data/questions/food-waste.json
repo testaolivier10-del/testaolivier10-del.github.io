@@ -1,0 +1,678 @@
+{
+ "stimuli": {
+  "food-waste-s1": {
+   "kind": "quantitative",
+   "title": "Where food is thrown away",
+   "text": "The table shows how the food waste of the world was split in 2022. The total was 1.05 billion tonnes, or 132 kg for each person.",
+   "source": "United Nations Environment Programme, Food Waste Index 2024 (news release of March 27, 2024)",
+   "table": {
+    "caption": "Food waste in 2022",
+    "cols": [
+     "Place",
+     "Share of the waste"
+    ],
+    "rows": [
+     [
+      "Homes",
+      "60%"
+     ],
+     [
+      "Restaurants and other food services",
+      "28%"
+     ],
+     [
+      "Shops",
+      "12%"
+     ]
+    ]
+   }
+  },
+  "food-waste-s2": {
+   "kind": "quantitative",
+   "title": "One week in one kitchen",
+   "text": "Priya and Sam write down everything that they throw away in a week.",
+   "invented": true,
+   "table": {
+    "caption": "A waste diary (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Item",
+     "Weight (g)",
+     "Cost (dollars)",
+     "Reason"
+    ],
+    "rows": [
+     [
+      "Salad greens",
+      "280",
+      "3.90",
+      "Went slimy"
+     ],
+     [
+      "Bread",
+      "350",
+      "2.40",
+      "Mold"
+     ],
+     [
+      "Cooked pasta",
+      "420",
+      "1.20",
+      "Too much cooked"
+     ],
+     [
+      "Yogurt",
+      "170",
+      "1.10",
+      "Date had passed by two days"
+     ],
+     [
+      "Banana peels and coffee grounds",
+      "600",
+      "0",
+      "Not edible"
+     ]
+    ]
+   }
+  },
+  "food-waste-s3": {
+   "kind": "quantitative",
+   "title": "What to do with it",
+   "text": "A bakery has 40 kg of bread left each evening. It compares four ways.",
+   "invented": true,
+   "table": {
+    "caption": "Four ways for 40 kg of bread (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Way",
+     "Meals for people",
+     "Greenhouse gases saved (kg a day)"
+    ],
+    "rows": [
+     [
+      "Bake less, after counting sales for a month",
+      "0",
+      "50"
+     ],
+     [
+      "Give it to a shelter",
+      "90",
+      "44"
+     ],
+     [
+      "Feed it to pigs",
+      "0",
+      "14"
+     ],
+     [
+      "Compost it",
+      "0",
+      "3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-food-waste-1",
+   "unit": "food-systems",
+   "topic": "food-waste",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many kilograms for each person were thrown away in homes?",
+   "stimulus": "food-waste-s1",
+   "why": {
+    "correct": "$132 \\times 0.60 = 79$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      132,
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        132,
+        0.28
+       ]
+      },
+      "why": "That is the share of restaurants."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-waste-2",
+   "unit": "food-systems",
+   "topic": "food-waste",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "If homes cut their waste by a quarter, by what percent would the total fall?",
+   "stimulus": "food-waste-s1",
+   "why": {
+    "correct": "$0.25 \\times 60\\% = 15\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.25,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "A quarter of the homes' part is less than a quarter of the total. Homes make up 60%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-waste-3",
+   "unit": "food-systems",
+   "topic": "food-waste",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "These numbers include peels, bones and coffee grounds. What follows?",
+   "stimulus": "food-waste-s1",
+   "options": [
+    "The numbers are wrong and should not be used in a report",
+    "Part of this waste could not have been eaten",
+    "People should eat bones",
+    "Shops waste more than homes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Before you compare two reports, check what each of them counts.",
+    "options": [
+     "They are right for what they count.",
+     "Right: the share that could have been avoided is smaller.",
+     "Some parts are not food.",
+     "The table shows the reverse."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-waste-4",
+   "unit": "food-systems",
+   "topic": "food-waste",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would the edible waste cost them in a year of 52 weeks, if each week were like this?",
+   "stimulus": "food-waste-s2",
+   "why": {
+    "correct": "$3.90 + 2.40 + 1.20 + 1.10 = 8.60$ dollars a week. $52 \\times 8.60 = 447.20$ dollars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      52,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          3.9,
+          2.4
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          1.2,
+          1.1
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 8.6,
+      "why": "That is the cost of one week. Multiply it by the 52 weeks of a year."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-waste-5",
+   "unit": "food-systems",
+   "topic": "food-waste",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The yogurt was closed and cold, and it looked and smelled fine. What was the date most likely about?",
+   "stimulus": "food-waste-s2",
+   "options": [
+    "Safety: from the next day on it is poisonous, even if it was closed and cold",
+    "The law: eating it later is forbidden",
+    "Quality: the maker's guess of when it tastes best",
+    "The day on which it was made in the plant"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Infant formula is the exception. Its use-by date is required by federal rules and should be kept.",
+    "options": [
+     "A date does not work like a switch.",
+     "It is not.",
+     "Right: this holds for most foods in the US.",
+     "Packages rarely show that alone."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-waste-6",
+   "unit": "food-systems",
+   "topic": "food-waste",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which two steps would save the most money in this kitchen?",
+   "stimulus": "food-waste-s2",
+   "options": [
+    "Buy fewer greens and freeze half of the bread",
+    "Compost the peels and cook less pasta",
+    "Keep yogurt longer and drink less coffee",
+    "Weigh each meal and write down what was eaten, for a year"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The best plan starts with the largest number and the real reason.",
+    "options": [
+     "Right: they cost 6.30 of the 8.60 dollars.",
+     "Peels cost nothing, and the pasta 1.20.",
+     "That touches 1.10 dollars.",
+     "Counting alone saves nothing."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-waste-7",
+   "unit": "food-systems",
+   "topic": "food-waste",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does baking less save more than composting?",
+   "stimulus": "food-waste-s3",
+   "options": [
+    "Compost has no use",
+    "Bread does not rot in a compost heap",
+    "Compost needs more trucks than bread does",
+    "Flour, water and energy are not used at all"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The higher a step stands on the scale, the more of what went into the food is saved.",
+    "options": [
+     "It feeds soil.",
+     "It does, and quickly.",
+     "The table does not show this.",
+     "Right: compost gets back a small part of them."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-waste-8",
+   "unit": "food-systems",
+   "topic": "food-waste",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The baker wants to help hungry people and the climate. Which plan fits the table?",
+   "stimulus": "food-waste-s3",
+   "options": [
+    "Bake the same amount and compost it",
+    "Bake less, and give away what is still left",
+    "Bake more, so that more can be given away",
+    "Feed the bread to pigs, since pigs become food for people later in the year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In the US a federal law of 1996 protects people who give food in good faith.",
+    "options": [
+     "It feeds no one and saves the least.",
+     "Right: it joins the two best rows.",
+     "More waste is not a plan against waste.",
+     "It saves less and feeds no one now."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-waste-9",
+   "unit": "food-systems",
+   "topic": "food-waste",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A critic says: \"Food banks cannot end hunger with leftovers.\" Which reply is fair?",
+   "stimulus": "food-waste-s3",
+   "options": [
+    "The critic is wrong, since there are enough leftovers",
+    "The critic is right, so giving is useless",
+    "Giving helps today, and lack of money remains the cause",
+    "The question has nothing to do with bread"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two problems, waste and food insecurity, touch each other without being the same.",
+    "options": [
+     "Tons of bread are not the same as steady access to good food.",
+     "90 meals a day help 90 people.",
+     "Right: one act can be good and not be enough.",
+     "It is about this very plan."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-waste-10",
+   "unit": "food-systems",
+   "topic": "food-waste",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between food loss and food waste?",
+   "options": [
+    "Loss happens before the shop, waste in shops, restaurants and homes",
+    "Loss is an accident and waste is a crime",
+    "Loss is about fruit and waste about meat",
+    "Loss is counted in calories and waste in the money that people spent on the food"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In poor countries much is lost for want of cold storage and good roads.",
+    "options": [
+     "Right: the line is drawn at the shop.",
+     "The words do not judge.",
+     "Both hold for each food.",
+     "Both can be counted in either way."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-waste-11",
+   "unit": "food-systems",
+   "topic": "food-waste",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which foods in the refrigerator are still judged better by a rule than by the nose? Select all that apply.",
+   "options": [
+    "Cooked chicken from five days ago",
+    "Hard cheese with a dry edge",
+    "Sliced deli meat, open for a week",
+    "Mustard one month after its date"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Less waste and safe food go together if you plan, chill and freeze in time.",
+    "options": [
+     "Right: three to four days is the rule, since <i>Listeria</i> does not smell.",
+     "You can cut the edge off.",
+     "Right: it can carry <i>Listeria</i> and should be gone after three to five days.",
+     "It is acid, and the date is about quality."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-waste-12",
+   "unit": "food-systems",
+   "topic": "food-waste",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens when bread lies deep in a landfill without air?",
+   "options": [
+    "Nothing, since bread does not rot without air",
+    "Microbes break it down and make methane",
+    "It turns into soil within a week",
+    "It gives off oxygen, which feeds the fires that burn in landfills"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Some landfills catch part of the gas. In a compost heap with air, much less methane forms.",
+    "options": [
+     "It does, more slowly.",
+     "Right: a strong greenhouse gas.",
+     "That needs air and more time.",
+     "No oxygen is made."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-waste-13",
+   "unit": "food-systems",
+   "topic": "food-waste",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the steps in the order of the EPA scale.",
+   "why": {
+    "correct": "The EPA revised its scale in 2023. The drain in the sink stands near the bottom too."
+   },
+   "specific": {
+    "frame": "First, ___. If food is left, ___. What people cannot eat may become ___. The last choice is ___.",
+    "slots": {
+     "a": {
+      "label": "Step",
+      "options": [
+       "make and buy no more than is eaten",
+       "build more landfills",
+       "compost the rest"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the end of the line.",
+       "2": "It comes later."
+      }
+     },
+     "b": {
+      "label": "Step",
+      "options": [
+       "give it to people",
+       "bury it",
+       "burn it"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That comes last.",
+       "2": "That is near the bottom."
+      }
+     },
+     "c": {
+      "label": "Step",
+      "options": [
+       "feed or compost",
+       "a landfill",
+       "a new package"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It stands lower.",
+       "2": "It does not help."
+      }
+     },
+     "d": {
+      "label": "Step",
+      "options": [
+       "a landfill",
+       "the freezer",
+       "a food bank"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That belongs at the top.",
+       "2": "That stands near the top."
+      }
+     }
+    },
+    "model": "Prevent first, then give to people, then feed animals or compost, and use the landfill last."
+   }
+  },
+  {
+   "id": "ntr-food-waste-14",
+   "unit": "food-systems",
+   "topic": "food-waste",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"I put my scraps on the compost, so I do not waste food.\" What is the best comment?",
+   "options": [
+    "Right, since the scraps turn into soil and the circle is closed for good",
+    "Wrong, compost is as bad as a landfill",
+    "Right, if the compost is large enough",
+    "Compost is good for peels, and eating the food is better"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Peels, stems and coffee grounds are what a compost heap is for.",
+    "options": [
+     "The work, water and land that made the food are lost.",
+     "It makes less methane and feeds soil.",
+     "Size does not change the point.",
+     "Right: prevention saves far more."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-waste-15",
+   "unit": "food-systems",
+   "topic": "food-waste",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A shop wants to sell bananas with brown spots instead of throwing them out. Which idea is an example of upcycling?",
+   "options": [
+    "Sending them to a landfill in a cooled truck",
+    "Hiding them under the yellow ones",
+    "Baking them into banana bread for sale",
+    "Painting a new date on the box"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ripe bananas are sweeter, since starch has turned into sugar.",
+    "options": [
+     "That is waste with extra cost.",
+     "Customers find them.",
+     "Right: food that would be thrown away becomes a new food.",
+     "That misleads the customer."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-waste-16",
+   "unit": "food-systems",
+   "topic": "food-waste",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a country with few cold trucks, a third of the mangoes rot on the way to the city. What is this, and what would help most?",
+   "options": [
+    "Food loss; cooling and better roads",
+    "Food waste; smaller plates",
+    "Food waste; clearer dates on packages",
+    "Food loss; lessons for families in the city on how to store fruit at home"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Drying mangoes near the farm is another way. It binds the water and lowers the weight.",
+    "options": [
+     "Right: it happens before the shop.",
+     "Plates come at the end of the path.",
+     "Mangoes in a truck carry no date.",
+     "The mangoes never reach them."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-waste-17",
+   "unit": "food-systems",
+   "topic": "food-waste",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A school serves 520 lunches. On average 95 g of each are left on the tray. With sliced fruit and longer lunch, 60 g are left. How many kilograms are saved a day? Write the calculation.",
+   "why": {
+    "correct": "$95 - 60 = 35$ g. $\\frac{520 \\times 35}{1{,}000} = 18.2$ kg."
+   },
+   "setup": {
+    "answer": "520 * (95 - 60) / 1000",
+    "mistakes": [
+     {
+      "expr": "520 * 60 / 1000",
+      "why": "That is what is still left. The question asks for the saving."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         520,
+         {
+          "fn": "sub",
+          "args": [
+           95,
+           60
+          ]
+         }
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "unit": "kg",
+     "askUnit": false,
+     "tol": 0.1
+    }
+   }
+  }
+ ]
+}

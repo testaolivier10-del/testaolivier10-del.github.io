@@ -2600,7 +2600,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "food waste explained"
   }
@@ -13322,6 +13325,90 @@
    ],
    "taughtIn": "sustainable-food",
    "dependsOn": [
+    "carbon-footprint-food"
+   ]
+  },
+  {
+   "id": "food-loss",
+   "term": "food loss",
+   "aliases": [
+    "food losses"
+   ],
+   "taughtIn": "food-waste",
+   "dependsOn": []
+  },
+  {
+   "id": "food-waste-term",
+   "term": "food waste (at the shop and at home)",
+   "aliases": [
+    "wasted food"
+   ],
+   "taughtIn": "food-waste",
+   "dependsOn": [
+    "food-loss"
+   ]
+  },
+  {
+   "id": "date-label",
+   "term": "date label",
+   "aliases": [
+    "date labels",
+    "best by",
+    "use by",
+    "sell by"
+   ],
+   "taughtIn": "food-waste",
+   "dependsOn": []
+  },
+  {
+   "id": "wasted-food-scale",
+   "term": "Wasted Food Scale",
+   "aliases": [
+    "food recovery hierarchy"
+   ],
+   "taughtIn": "food-waste",
+   "dependsOn": [
+    "food-waste-term"
+   ]
+  },
+  {
+   "id": "upcycled-food",
+   "term": "upcycled food",
+   "aliases": [
+    "upcycled"
+   ],
+   "taughtIn": "food-waste",
+   "dependsOn": [
+    "wasted-food-scale"
+   ]
+  },
+  {
+   "id": "compost",
+   "term": "composting",
+   "aliases": [],
+   "taughtIn": "food-waste",
+   "dependsOn": [
+    "wasted-food-scale"
+   ]
+  },
+  {
+   "id": "anaerobic-digestion",
+   "term": "anaerobic digestion",
+   "aliases": [
+    "anaerobic digester"
+   ],
+   "taughtIn": "food-waste",
+   "dependsOn": [
+    "wasted-food-scale"
+   ]
+  },
+  {
+   "id": "embedded-resources",
+   "term": "embedded resources",
+   "aliases": [],
+   "taughtIn": "food-waste",
+   "dependsOn": [
+    "food-waste-term",
     "carbon-footprint-food"
    ]
   }
