@@ -1,0 +1,672 @@
+{
+ "stimuli": {
+  "heart-disease-nutrition-s1": {
+   "kind": "quantitative",
+   "title": "What went in when butter came out",
+   "text": "In an invented trial, 16,000 adults are placed at random into four groups. Three groups cut butter and fatty meat by the same amount and are given something else in its place. Energy stays equal. The trial lasts six years.",
+   "invented": true,
+   "table": {
+    "caption": "Results by group (invented data for practice)",
+    "cols": [
+     "Group (4,000 people each)",
+     "LDL cholesterol after 1 year (mg/dL)",
+     "Heart attacks and strokes"
+    ],
+    "rows": [
+     [
+      "No change",
+      "130",
+      "320"
+     ],
+     [
+      "Oils rich in polyunsaturated fat",
+      "117",
+      "260"
+     ],
+     [
+      "Olive oil and nuts",
+      "120",
+      "272"
+     ],
+     [
+      "White bread and sweets",
+      "126",
+      "316"
+     ]
+    ]
+   }
+  },
+  "heart-disease-nutrition-s2": {
+   "kind": "quantitative",
+   "title": "What a swap does to LDL cholesterol",
+   "text": "A review for the World Health Organization pooled 84 feeding trials. The table gives the average change when 1% of energy from saturated fat is replaced, with energy kept equal.",
+   "source": "Mensink, World Health Organization, 2016, converted from mmol/L",
+   "table": {
+    "caption": "Average change for each 1% of energy",
+    "cols": [
+     "What replaces 1% of energy from saturated fat",
+     "LDL cholesterol (mg/dL)"
+    ],
+    "rows": [
+     [
+      "Polyunsaturated fat",
+      "−2.1"
+     ],
+     [
+      "Monounsaturated fat",
+      "−1.6"
+     ],
+     [
+      "Carbohydrate",
+      "−1.3"
+     ]
+    ]
+   }
+  },
+  "heart-disease-nutrition-s3": {
+   "kind": "quantitative",
+   "title": "Three lipid panels",
+   "text": "Blood values of three invented adults after a night without food.",
+   "invented": true,
+   "table": {
+    "caption": "Lipid panels (invented data for practice)",
+    "cols": [
+     "Person",
+     "Total cholesterol (mg/dL)",
+     "HDL cholesterol (mg/dL)",
+     "Triglycerides (mg/dL)"
+    ],
+    "rows": [
+     [
+      "Farah",
+      "212",
+      "70",
+      "90"
+     ],
+     [
+      "Gus",
+      "212",
+      "38",
+      "240"
+     ],
+     [
+      "Hana",
+      "178",
+      "45",
+      "110"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-heart-disease-nutrition-1",
+   "unit": "lipids",
+   "topic": "heart-disease-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What happens in most heart attacks?",
+   "options": [
+    "The heart fills up with fat and stops",
+    "A valve of the heart closes for good",
+    "A clot blocks a coronary artery",
+    "Cholesterol turns solid in cold blood"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The plaque grew for decades. The clot on it forms in minutes.",
+    "options": [
+     "Fat does not fill the chambers of the heart.",
+     "That is a different and much rarer problem.",
+     "Right: the muscle behind the block gets no oxygen and begins to die.",
+     "Blood stays warm, and cholesterol travels in particles."
+    ]
+   }
+  },
+  {
+   "id": "ntr-heart-disease-nutrition-2",
+   "unit": "lipids",
+   "topic": "heart-disease-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the risk ratio for the group with oils rich in polyunsaturated fat, compared with no change?",
+   "stimulus": "heart-disease-nutrition-s1",
+   "why": {
+    "correct": "$\\frac{260/4000}{320/4000} = \\frac{260}{320} = 0.81$, about 19% lower risk."
+   },
+   "numeric": {
+    "from": {
+     "fn": "riskRatio",
+     "args": [
+      260,
+      4000,
+      320,
+      4000
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "riskRatio",
+       "args": [
+        320,
+        4000,
+        260,
+        4000
+       ]
+      },
+      "why": "You put the comparison group on top. The group that changed goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-heart-disease-nutrition-3",
+   "unit": "lipids",
+   "topic": "heart-disease-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many fewer events per 1,000 people did that group have in six years?",
+   "stimulus": "heart-disease-nutrition-s1",
+   "why": {
+    "correct": "$80 - 65 = 15$ per 1,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "ratePer",
+       "args": [
+        320,
+        4000,
+        1000
+       ]
+      },
+      {
+       "fn": "ratePer",
+       "args": [
+        260,
+        4000,
+        1000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the difference per 4,000 people. Divide by 4 to get it per 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-heart-disease-nutrition-4",
+   "unit": "lipids",
+   "topic": "heart-disease-nutrition",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last group show?",
+   "stimulus": "heart-disease-nutrition-s1",
+   "options": [
+    "Cutting saturated fat raises LDL cholesterol",
+    "Refined starch and sugar bring little gain",
+    "Bread causes heart attacks",
+    "The trial was too short to find any difference between groups"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "All three groups cut the same thing. The replacement nutrient made the difference.",
+    "options": [
+     "It fell from 130 to 126.",
+     "Right: LDL fell a little, and events hardly changed.",
+     "It had slightly fewer events than no change.",
+     "Two other groups did show clear differences."
+    ]
+   }
+  },
+  {
+   "id": "ntr-heart-disease-nutrition-5",
+   "unit": "lipids",
+   "topic": "heart-disease-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does random placement matter in this trial?",
+   "stimulus": "heart-disease-nutrition-s1",
+   "options": [
+    "Smoking, age and income are spread evenly",
+    "People do not notice what they are eating",
+    "It makes the four groups lose the same amount of weight",
+    "It guarantees that the groups follow the diet"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In a cohort study, people who choose olive oil may differ in many other ways.",
+    "options": [
+     "Right: other causes of heart disease are then about equal in the four groups.",
+     "They can see bread and oil. Random placement does not hide it.",
+     "Weight is not set by placement.",
+     "People can still drift from their diet."
+    ]
+   }
+  },
+  {
+   "id": "ntr-heart-disease-nutrition-6",
+   "unit": "lipids",
+   "topic": "heart-disease-nutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person replaces 5% of energy from saturated fat with polyunsaturated fat. By how many mg/dL would LDL cholesterol be expected to fall?",
+   "stimulus": "heart-disease-nutrition-s2",
+   "why": {
+    "correct": "$5 \\times 2.1 = 10.5$ mg/dL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      2.1
+     ]
+    },
+    "prob": false,
+    "unit": "mg/dL",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2.1,
+      "why": "That is for 1% of energy. The person swaps 5%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-heart-disease-nutrition-7",
+   "unit": "lipids",
+   "topic": "heart-disease-nutrition",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For 2,000 kcal a day, how many grams of saturated fat must be replaced with monounsaturated fat to lower LDL cholesterol by 8 mg/dL? Write the setup, then give the number.",
+   "stimulus": "heart-disease-nutrition-s2",
+   "why": {
+    "correct": "$\\frac{8}{1.6} = 5\\%$ of energy. That is 100 kcal, or $\\frac{100}{9} = 11$ g."
+   },
+   "setup": {
+    "answer": "8 / 1.6 / 100 * 2000 / 9",
+    "mistakes": [
+     {
+      "expr": "8 / 2.1 / 100 * 2000 / 9",
+      "why": "That uses the row for polyunsaturated fat."
+     },
+     {
+      "expr": "8 / 1.6 / 100 * 2000 / 4",
+      "why": "Fat gives 9 kcal per gram."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "gramsFor",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         8,
+         1.6
+        ]
+       },
+       2000,
+       9
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "ntr-heart-disease-nutrition-8",
+   "unit": "lipids",
+   "topic": "heart-disease-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person makes the swap, and LDL cholesterol does not move at all. What is the best conclusion?",
+   "stimulus": "heart-disease-nutrition-s2",
+   "options": [
+    "The review was wrong",
+    "Diet has no effect on blood cholesterol",
+    "The person lied about the diet",
+    "People differ from the average"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One more test after some weeks would tell more than one number does.",
+    "options": [
+     "One person cannot disprove an average from many.",
+     "The average effect across trials is clear.",
+     "It is possible, but other reasons are just as likely.",
+     "Right: genes, the starting diet and the scatter of single tests all play a part."
+    ]
+   }
+  },
+  {
+   "id": "ntr-heart-disease-nutrition-9",
+   "unit": "lipids",
+   "topic": "heart-disease-nutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the non-HDL cholesterol of Gus in mg/dL?",
+   "stimulus": "heart-disease-nutrition-s3",
+   "why": {
+    "correct": "$212 - 38 = 174$ mg/dL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      212,
+      38
+     ]
+    },
+    "prob": false,
+    "unit": "mg/dL",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          212,
+          38
+         ]
+        },
+        48
+       ]
+      },
+      "why": "You also took away a part for triglycerides. That gives an estimate of LDL cholesterol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-heart-disease-nutrition-10",
+   "unit": "lipids",
+   "topic": "heart-disease-nutrition",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Farah and Gus have the same total cholesterol. Whose values point to more risk, and why?",
+   "stimulus": "heart-disease-nutrition-s3",
+   "options": [
+    "Neither, since the totals are the same",
+    "Farah, since HDL cholesterol is higher",
+    "Gus, with more cholesterol outside HDL",
+    "Farah, since low triglycerides are a danger"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Total cholesterol alone can mislead.",
+    "options": [
+     "The total adds HDL, which does not enter artery walls the way LDL does.",
+     "Higher HDL cholesterol goes along with lower risk.",
+     "Right: 174 against 142 mg/dL, along with high triglycerides.",
+     "Values under 150 mg/dL are considered normal."
+    ]
+   }
+  },
+  {
+   "id": "ntr-heart-disease-nutrition-11",
+   "unit": "lipids",
+   "topic": "heart-disease-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Hana smokes and has high blood pressure. Her lipid panel looks better than that of Farah, who has neither. What follows?",
+   "stimulus": "heart-disease-nutrition-s3",
+   "options": [
+    "Risk depends on more than the lipid panel",
+    "Hana has nothing to worry about",
+    "Farah will have a heart attack first",
+    "Smoking protects by lowering cholesterol"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Doctors put these factors together to estimate the risk over 10 or 30 years.",
+    "options": [
+     "Right: smoking, blood pressure, diabetes, age and family history all count.",
+     "Two strong risk factors are left out of that view.",
+     "No test can say this about one person.",
+     "It lowers HDL cholesterol and harms the artery lining."
+    ]
+   }
+  },
+  {
+   "id": "ntr-heart-disease-nutrition-12",
+   "unit": "lipids",
+   "topic": "heart-disease-nutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In pooled trials, lowering LDL cholesterol by 39 mg/dL came with 22% fewer events. In an invented group, 90 of 1,000 people would have an event in ten years. How many would you expect if LDL cholesterol were 39 mg/dL lower?",
+   "why": {
+    "correct": "78% remain: $90 \\times 0.78 = 70$ of 1,000, which is 20 fewer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      90,
+      0.78
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        90,
+        0.22
+       ]
+      },
+      "why": "That is how many are prevented. Subtract it from 90."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-heart-disease-nutrition-13",
+   "unit": "lipids",
+   "topic": "heart-disease-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some people are born with a gene variant that keeps their LDL cholesterol 15% lower for life. They have far less heart disease than a five-year trial with the same drop would predict. Why?",
+   "options": [
+    "The variant also makes them eat less fat",
+    "Trials measure LDL cholesterol poorly",
+    "Five years of low LDL is harmful to arteries",
+    "Plaque depends on LDL over many years"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Level times years is a useful way to think about LDL.",
+    "options": [
+     "Nothing points to that. The variant acts on LDL.",
+     "The same blood test is used in both.",
+     "The trials show a benefit, though a smaller one.",
+     "Right: a small difference from birth adds up over decades."
+    ]
+   }
+  },
+  {
+   "id": "ntr-heart-disease-nutrition-14",
+   "unit": "lipids",
+   "topic": "heart-disease-nutrition",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "How a plaque begins.",
+   "why": {
+    "correct": "If the cap tears, blood clots on it."
+   },
+   "specific": {
+    "frame": "___ slips into the wall of an artery and is trapped. White blood cells swallow it and fill with ___. Over years a ___ of scar tissue covers the fatty core.",
+    "slots": {
+     "a": {
+      "label": "Particle",
+      "options": [
+       "LDL",
+       "Bile"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Bile stays in the liver and the gut."
+      }
+     },
+     "b": {
+      "label": "Filling",
+      "options": [
+       "cholesterol",
+       "glycogen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a store of glucose in liver and muscle."
+      }
+     },
+     "c": {
+      "label": "Cover",
+      "options": [
+       "cap",
+       "micelle"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A micelle is a tiny ball in the gut."
+      }
+     }
+    },
+    "model": "LDL slips into the wall and is trapped. White blood cells swallow it and fill with cholesterol. Over years a cap of scar tissue covers the fatty core."
+   }
+  },
+  {
+   "id": "ntr-heart-disease-nutrition-15",
+   "unit": "lipids",
+   "topic": "heart-disease-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"My uncle ate bacon daily and lived to 95, so saturated fat is harmless.\" Which answer is best?",
+   "options": [
+    "He was lying about the bacon",
+    "One case cannot show what happens on average",
+    "Bacon has no saturated fat, so the story says nothing",
+    "He would have reached 100 on a better diet"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is an anecdote. Many people have to be followed to see a difference in risk.",
+    "options": [
+     "There is no reason to think so.",
+     "Right: risk is about groups. Some people with high risk stay well.",
+     "It has quite a lot.",
+     "Nobody can know that about one person."
+    ]
+   }
+  },
+  {
+   "id": "ntr-heart-disease-nutrition-16",
+   "unit": "lipids",
+   "topic": "heart-disease-nutrition",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which parts of an eating pattern lower LDL cholesterol in trials? Select all that apply.",
+   "options": [
+    "Oats, barley and beans with viscous fiber",
+    "Fruit juice in place of whole fruit",
+    "Coconut oil in place of soybean oil",
+    "Nuts in place of cheese or meat snacks"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Several small effects together can lower LDL cholesterol by 10 to 20% or more.",
+    "options": [
+     "Right: the fiber holds bile acids, and the liver uses up cholesterol to replace them.",
+     "Not right: juice loses most of the fiber.",
+     "Not right: this raises LDL cholesterol.",
+     "Right: unsaturated fat comes in, along with fiber and plant sterols."
+    ]
+   }
+  },
+  {
+   "id": "ntr-heart-disease-nutrition-17",
+   "unit": "lipids",
+   "topic": "heart-disease-nutrition",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Pooled trials from 2020 found 17% fewer heart attacks, strokes and related events with less saturated fat, and little or no effect on total deaths. Which statements are fair? Select all that apply.",
+   "options": [
+    "Saturated fat was shown to be harmless",
+    "People with a high starting risk have the most to gain",
+    "The trials prove that butter causes most deaths",
+    "The answer is the same whatever replaces the fat"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A review from December 2025 came to a similar view: a gain for people at high risk, and little for others within about five years.",
+    "options": [
+     "Not right: events fell by about a sixth.",
+     "Right: 17% of a large risk is more people than 17% of a small one.",
+     "Not right: deaths hardly changed, and no single food was tested.",
+     "Not right: the benefit was clearer when polyunsaturated fat came in."
+    ]
+   }
+  }
+ ]
+}

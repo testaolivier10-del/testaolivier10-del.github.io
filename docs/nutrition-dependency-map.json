@@ -926,7 +926,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "heart disease and diet explained"
   },
@@ -5626,6 +5630,73 @@
    "taughtIn": "fat-intake",
    "dependsOn": [
     "hidden-fat"
+   ]
+  },
+  {
+   "id": "atherosclerosis",
+   "term": "atherosclerosis",
+   "aliases": [],
+   "taughtIn": "heart-disease-nutrition",
+   "dependsOn": [
+    "low-density-lipoprotein",
+    "arterial-plaque"
+   ]
+  },
+  {
+   "id": "arterial-plaque",
+   "term": "arterial plaque",
+   "aliases": [
+    "plaque in an artery"
+   ],
+   "taughtIn": "heart-disease-nutrition",
+   "dependsOn": [
+    "low-density-lipoprotein"
+   ]
+  },
+  {
+   "id": "coronary-artery",
+   "term": "coronary artery",
+   "aliases": [
+    "coronary arteries"
+   ],
+   "taughtIn": "heart-disease-nutrition",
+   "dependsOn": [
+    "tissue"
+   ]
+  },
+  {
+   "id": "coronary-heart-disease",
+   "term": "coronary heart disease",
+   "aliases": [
+    "coronary artery disease"
+   ],
+   "taughtIn": "heart-disease-nutrition",
+   "dependsOn": [
+    "coronary-artery",
+    "atherosclerosis"
+   ]
+  },
+  {
+   "id": "lipid-panel",
+   "term": "lipid panel",
+   "aliases": [
+    "lipid panels"
+   ],
+   "taughtIn": "heart-disease-nutrition",
+   "dependsOn": [
+    "ldl-hdl-cholesterol",
+    "triglyceride"
+   ]
+  },
+  {
+   "id": "non-hdl-cholesterol",
+   "term": "non-HDL cholesterol",
+   "aliases": [
+    "non-HDL"
+   ],
+   "taughtIn": "heart-disease-nutrition",
+   "dependsOn": [
+    "lipid-panel"
    ]
   }
  ],
