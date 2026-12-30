@@ -17,7 +17,7 @@ for (const w of W) for (const th of themes) {
   p.on('console', m => { if (m.type() === 'error' && !/ERR_|404|Failed to load/.test(m.text())) errs.push(m.text()); }); p.on('pageerror', e => errs.push(e.stack));
   await p.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, r => r.abort());
   await p.route('**/assets/premium.js', async r => { const x = await r.fetch(); r.fulfill({ response: x, body: (await x.text()).replace('function has(course) {', 'function has(course) { return true;') }); });
-  await p.addInitScript(t => { window.LevlToolTest = true; localStorage.setItem('nremt_theme', t); localStorage.setItem('tk2c:ccl-ed-gate', '1'); localStorage.setItem('tk2c:ccl-sw-strip', '1'); }, th);
+  await p.addInitScript(t => { window.LevlToolTest = true; localStorage.setItem('nremt_theme', t); localStorage.setItem('tk2c:ccl-ed-gate', '1'); localStorage.setItem('tk2c:ccl-sw-strip', '1'); localStorage.setItem('tk2c:ccl-mt-start', '1'); localStorage.setItem('tk2c:ccl-sf-slice', '1'); }, th);
   await p.goto(url, { waitUntil: 'load' }); await p.waitForFunction(() => window.CclCheck && window.CclCheck.G()); await p.waitForTimeout(500);
   const probe = () => p.evaluate(() => {
     const X = window.CclCheck, g = X.G(), cv = document.querySelector('.ls-root canvas'), r = cv.getBoundingClientRect(), k = r.width / g.W, o = [], T = X.tags().map((t, i) => ({ n: 'label ' + i, x: t[0], y: t[1], w: t[2], h: t[3] }));

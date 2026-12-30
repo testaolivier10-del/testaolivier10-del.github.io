@@ -8,6 +8,7 @@ Planned 2026-12-30. Eight picks in build order; the first is free, the rest Prem
 | `epsilon-delta-lab` | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-epsilon-delta-lab-brief.md` |
 | `shells-washers-lab` | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-shells-washers-lab-brief.md` |
 | `mixing-tank-lab` | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-mixing-tank-lab-brief.md` |
+| `slice-force-lab` (shown as Slice and Add Lab) | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-slice-force-lab-brief.md` |
 
 ## For the next builder on this course (first builder's notes, 2026-12-30)
 - The forked adapter `CclTools` works as it is: `T.mount`, `T.studioOf`, `T.record`, model `CclMath.<camelSlug>`. `CclCas` (typed answers) and `CclTex` are on every tool page. Fixed: the checks' `runtime(slug)` now
@@ -22,6 +23,8 @@ Planned 2026-12-30. Eight picks in build order; the first is free, the rest Prem
 - The greek table of `CclCas` has no ε: `field()` in the Epsilon-Delta model turns ε, e and epsilon into a variable E first.
 - Give the scene `window.CclCheck` (see the end of `epsilon-delta-lab.js`) and run `node scripts/tools-v2/ccl-tools-sweep.mjs <page url>`: overlaps, overflow and errors at 7 sizes in both themes.
 - With motion off, `.tk2-cue`, `.tk2-tag` and `.tk2-knob` measure one frame late (a kit bug): copy the last rule of `epsilon-delta-lab.css`.
+- Second builder (tools 3 and 4): add your cue key to the `localStorage` line of `ccl-tools-sweep.mjs`, or the cue hides labels. In the test, read every printed integral of Explore back from its TeX: that
+  caught a wrong formula the picture did not show. Long formulas in a problem's title need a smaller `math` size (last rule of `slice-force-lab.css`).
 The AP® Calculus tools already do limits by closing in, slope, rules, Riemann sums, accumulation, discs and washers, optimization, series, Taylor and polar well. These eight go where those stop.
 
 | # | Slug | Topic (also) | The one idea | Evidence |
