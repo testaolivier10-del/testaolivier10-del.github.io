@@ -1,0 +1,652 @@
+{
+ "stimuli": {
+  "fed-fasted-s1": {
+   "kind": "quantitative",
+   "title": "A day in the breathing room",
+   "text": "An invented volunteer spends a day in a small sealed room. The room measures the oxygen used and the carbon dioxide given off. The ratio of the two, the respiratory quotient (RQ), is 1.0 when glucose is burned and about 0.7 when fat is burned.",
+   "invented": true,
+   "table": {
+    "caption": "Oxygen and carbon dioxide at three times (invented data for practice)",
+    "cols": [
+     "Time",
+     "Oxygen used (L per hour)",
+     "Carbon dioxide given off (L per hour)"
+    ],
+    "rows": [
+     [
+      "1 hour after lunch",
+      "20",
+      "19"
+     ],
+     [
+      "Evening, 5 hours after lunch",
+      "18",
+      "15.3"
+     ],
+     [
+      "5 in the morning, asleep",
+      "13",
+      "9.9"
+     ]
+    ]
+   }
+  },
+  "fed-fasted-s2": {
+   "kind": "quantitative",
+   "title": "Before and after breakfast",
+   "text": "Blood is drawn from an invented adult at 7 a.m., 11 hours after dinner, and again one hour after breakfast.",
+   "invented": true,
+   "table": {
+    "caption": "Two blood samples (invented data for practice)",
+    "cols": [
+     "Measure",
+     "7 a.m.",
+     "One hour after breakfast"
+    ],
+    "rows": [
+     [
+      "Glucose (mg/dL)",
+      "86",
+      "128"
+     ],
+     [
+      "Insulin (μU/mL)",
+      "6",
+      "54"
+     ],
+     [
+      "Glucagon (pg/mL)",
+      "80",
+      "52"
+     ],
+     [
+      "Free fatty acids (mmol/L)",
+      "0.60",
+      "0.15"
+     ]
+    ]
+   }
+  },
+  "fed-fasted-s3": {
+   "kind": "quantitative",
+   "title": "Four tissues at two times",
+   "text": "A table in a lab book has gaps. Use what you know about the fed and the fasted state.",
+   "invented": true,
+   "table": {
+    "caption": "What four tissues do (invented data for practice)",
+    "cols": [
+     "Tissue",
+     "After a meal",
+     "Before breakfast"
+    ],
+    "rows": [
+     [
+      "Liver",
+      "Stores glucose as glycogen",
+      "?"
+     ],
+     [
+      "Muscle at rest",
+      "Burns glucose, stores glycogen",
+      "Burns mostly fatty acids"
+     ],
+     [
+      "Fat tissue",
+      "?",
+      "Releases fatty acids and glycerol"
+     ],
+     [
+      "Brain",
+      "Burns glucose",
+      "Burns glucose"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-fed-fasted-1",
+   "unit": "metabolism",
+   "topic": "fed-fasted",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which hormone is high in the fed state?",
+   "options": [
+    "Glucagon",
+    "Epinephrine",
+    "Insulin",
+    "Secretin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Insulin is the signal of plenty.",
+    "options": [
+     "It rises when glucose falls between meals.",
+     "It rises in a scare or in exercise.",
+     "Right: it tells cells to take in glucose and to store.",
+     "It is a gut hormone that answers acid. It does not set the fuel mix."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fed-fasted-2",
+   "unit": "metabolism",
+   "topic": "fed-fasted",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the RQ one hour after lunch?",
+   "stimulus": "fed-fasted-s1",
+   "why": {
+    "correct": "$\\frac{19}{20} = 0.95$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      19,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20,
+        19
+       ]
+      },
+      "why": "RQ is carbon dioxide divided by oxygen. You turned it around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fed-fasted-3",
+   "unit": "metabolism",
+   "topic": "fed-fasted",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the RQ at 5 in the morning?",
+   "stimulus": "fed-fasted-s1",
+   "why": {
+    "correct": "$\\frac{9.9}{13} = 0.76$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      9.9,
+      13
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        13,
+        9.9
+       ]
+      },
+      "why": "RQ is carbon dioxide divided by oxygen. You turned it around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fed-fasted-4",
+   "unit": "metabolism",
+   "topic": "fed-fasted",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the three values say about the fuel?",
+   "stimulus": "fed-fasted-s1",
+   "options": [
+    "Mostly glucose after lunch, mostly fat before dawn",
+    "Mostly fat after lunch and mostly glucose before dawn",
+    "The same mix at each time of the day",
+    "Mostly protein through the whole day and night"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The body changes its fuel without your noticing.",
+    "options": [
+     "Right: the RQ falls from 0.95 through 0.85 to 0.76.",
+     "An RQ near 1.0 means glucose, and one near 0.7 means fat.",
+     "Then the RQ would stay the same.",
+     "Protein lies near 0.8 and gives a small part of the energy."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fed-fasted-5",
+   "unit": "metabolism",
+   "topic": "fed-fasted",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose the volunteer eats a second dinner at 11 p.m. What do you expect of the RQ at 5 a.m.?",
+   "stimulus": "fed-fasted-s1",
+   "options": [
+    "It is lower, since sleep makes the body burn fat",
+    "It is higher, since the fasted state begins later",
+    "It is the same, since the time of day decides",
+    "It is above 2, since two dinners were eaten"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Clock time plays a small part. The last meal plays a large one.",
+    "options": [
+     "The meal is still being used. That works against fat burning.",
+     "Right: at 5 a.m. just 6 hours have passed since food.",
+     "What counts most is the time since the last meal.",
+     "The RQ does not add up in this way. Glucose alone gives 1.0."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fed-fasted-6",
+   "unit": "metabolism",
+   "topic": "fed-fasted",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as high is insulin after breakfast as before?",
+   "stimulus": "fed-fasted-s2",
+   "why": {
+    "correct": "$\\frac{54}{6} = 9$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      54,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        54,
+        6
+       ]
+      },
+      "why": "You subtracted. \"How many times\" asks for a division."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fed-fasted-7",
+   "unit": "metabolism",
+   "topic": "fed-fasted",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent do the free fatty acids fall?",
+   "stimulus": "fed-fasted-s2",
+   "why": {
+    "correct": "$\\frac{0.60 - 0.15}{0.60} \\times 100 = 75\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "pctChange",
+       "args": [
+        0.6,
+        0.15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.15,
+        0.6
+       ]
+      },
+      "why": "That is the share that is left. The fall is the rest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fed-fasted-8",
+   "unit": "metabolism",
+   "topic": "fed-fasted",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the free fatty acids fall?",
+   "stimulus": "fed-fasted-s2",
+   "options": [
+    "The breakfast had no fat in it",
+    "The brain has burned them",
+    "Glucagon holds them in the liver",
+    "Insulin slows lipolysis"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With less fat offered in the blood, muscle turns to glucose.",
+    "options": [
+     "Fat from food travels in chylomicrons. Free fatty acids come from fat cells.",
+     "The brain does not use long fatty acids.",
+     "Glucagon fell. It would favor their release.",
+     "Right: fat cells keep their triglyceride and take in more."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fed-fasted-9",
+   "unit": "metabolism",
+   "topic": "fed-fasted",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug blocks the insulin receptors on fat cells and on nothing else. How would the second blood sample change?",
+   "stimulus": "fed-fasted-s2",
+   "options": [
+    "Free fatty acids would stay high",
+    "Glucose would fall to zero",
+    "Insulin would vanish from the blood",
+    "Glucagon would rise to ten times its level"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One hormone gives several orders. A block at one tissue removes one of them.",
+    "options": [
+     "Right: fat cells would not get the message to stop releasing them.",
+     "The drug does not touch the liver or muscle.",
+     "The pancreas would still release it.",
+     "Nothing in this change leads there."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fed-fasted-10",
+   "unit": "metabolism",
+   "topic": "fed-fasted",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What belongs in the gap for the liver?",
+   "stimulus": "fed-fasted-s3",
+   "options": [
+    "Stores fat from chylomicrons",
+    "Burns muscle protein for heat",
+    "Sends glucose into the blood",
+    "Rests until the next meal"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "By morning, roughly half of the glucose sent out is newly made.",
+    "options": [
+     "That belongs to the hours after a meal, and mainly to fat tissue.",
+     "The liver does not do that.",
+     "Right: from glycogen, and more and more from new glucose.",
+     "The liver is busiest when no food comes in."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fed-fasted-11",
+   "unit": "metabolism",
+   "topic": "fed-fasted",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What belongs in the gap for fat tissue?",
+   "stimulus": "fed-fasted-s3",
+   "options": [
+    "Releases ketones",
+    "Takes in and stores fat",
+    "Turns into muscle tissue",
+    "Makes glucose for the brain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Insulin drives this step.",
+    "options": [
+     "The liver makes ketones.",
+     "Right: lipoprotein lipase on its capillaries is active after a meal.",
+     "One tissue does not turn into the other.",
+     "That is the work of the liver."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fed-fasted-12",
+   "unit": "metabolism",
+   "topic": "fed-fasted",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The entry for the brain is the same in both columns. Why is that important for the rest of the table?",
+   "stimulus": "fed-fasted-s3",
+   "options": [
+    "It shows that the brain needs no energy at night",
+    "It shows that the brain stores glucose for the night",
+    "It means that the brain lives on fatty acids",
+    "The other tissues must save glucose for it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Much of the fasted state makes sense once you ask: who needs the glucose?",
+    "options": [
+     "It uses about as much at night as by day.",
+     "It has almost no store.",
+     "Long fatty acids do not feed it.",
+     "Right: muscle turns to fat, and the liver sends out glucose."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fed-fasted-13",
+   "unit": "metabolism",
+   "topic": "fed-fasted",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Describe the night.",
+   "why": {
+    "correct": "You sleep through this change each night."
+   },
+   "specific": {
+    "frame": "A few hours after dinner insulin ___. The liver breaks down its ___ to hold blood glucose steady. Muscles switch over to ___.",
+    "slots": {
+     "a": {
+      "label": "Insulin",
+      "options": [
+       "falls",
+       "rises"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Insulin rises after a meal, when glucose comes in."
+      }
+     },
+     "b": {
+      "label": "Store in the liver",
+      "options": [
+       "glycogen",
+       "starch"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Starch is a store in plants. The liver has glycogen."
+      }
+     },
+     "c": {
+      "label": "Fuel of muscle",
+      "options": [
+       "fatty acids",
+       "glucose"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would leave less glucose for the brain. Muscles do the opposite."
+      }
+     }
+    },
+    "model": "A few hours after dinner insulin falls. The liver breaks down its glycogen to hold blood glucose steady. Muscles switch over to fatty acids."
+   }
+  },
+  {
+   "id": "ntr-fed-fasted-14",
+   "unit": "metabolism",
+   "topic": "fed-fasted",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person is trapped without food for several days and has water. Which changes help to save body protein? Select all that apply.",
+   "options": [
+    "More insulin",
+    "The brain uses ketones for part of its energy",
+    "The body uses less energy per hour",
+    "The liver stores more glycogen"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "These changes slow the loss. They do not stop it, and going without food for long is dangerous.",
+    "options": [
+     "Not right: insulin is low when no food comes in.",
+     "Right: then less glucose has to be made from amino acids.",
+     "Right: the resting rate falls somewhat.",
+     "Not right: its glycogen is nearly gone after about a day."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fed-fasted-15",
+   "unit": "metabolism",
+   "topic": "fed-fasted",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these belong to the fasted state? Select all that apply.",
+   "options": [
+    "Chylomicrons enter the blood",
+    "Muscle fills its glycogen",
+    "Insulin is at its highest",
+    "Gluconeogenesis speeds up"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Ask in which direction nutrients move: into the stores or out of them.",
+    "options": [
+     "Not right: they come from the gut after a meal with fat.",
+     "Not right: this happens after a meal.",
+     "Not right: that is the fed state.",
+     "Right: the liver makes new glucose."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fed-fasted-16",
+   "unit": "metabolism",
+   "topic": "fed-fasted",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An invented adult uses 15 L of oxygen in an hour at an RQ of 0.80. How many liters of carbon dioxide leave with the breath in that hour?",
+   "why": {
+    "correct": "RQ is carbon dioxide divided by oxygen, so $0.80 \\times 15 = 12$ L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      15,
+      0.8
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        15,
+        0.8
+       ]
+      },
+      "why": "Less carbon dioxide leaves than oxygen comes in when the RQ is below 1. Multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fed-fasted-17",
+   "unit": "metabolism",
+   "topic": "fed-fasted",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A nurse tells a patient to eat nothing for 8 hours before a blood test for triglyceride. What is the reason?",
+   "options": [
+    "Fat from the last meal should be cleared",
+    "The liver should be out of glycogen",
+    "The stomach should make more acid",
+    "Ketones should be high"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The patient should ask about medicines, above all if they have diabetes.",
+    "options": [
+     "Right: chylomicrons raise the value for some hours after a meal.",
+     "That is not the aim, and it takes about a day.",
+     "Acid has no part in this test.",
+     "The test does not measure them."
+    ]
+   }
+  }
+ ]
+}
