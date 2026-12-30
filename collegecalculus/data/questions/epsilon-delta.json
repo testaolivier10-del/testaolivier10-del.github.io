@@ -3,7 +3,7 @@
   "epsilon-delta-s1": {
    "kind": "visual",
    "title": "A strip around a root",
-   "text": "For $f(x) = \\sqrt{x}$, $a = 4$ and $L = 2$, take $\\varepsilon = 0.5$. The outputs have to stay between 1.5 and 2.5.",
+   "text": "The figure shows $f(x) = \\sqrt{x}$ with $a = 4$, $L = 2$ and $\\varepsilon = 0.5$. Now someone asks for more: $\\varepsilon = 0.3$. The outputs have to stay between 1.7 and 2.3.",
    "invented": true,
    "figure": "epsilon-delta-window"
   },
@@ -70,16 +70,16 @@
    "practice": "3",
    "level": "apply",
    "diff": 1,
-   "q": "At which $x$ does the curve leave the green strip on the right?",
+   "q": "For $\\varepsilon = 0.3$, at which $x$ does the curve leave the strip on the right?",
    "stimulus": "epsilon-delta-s1",
    "why": {
-    "correct": "$\\sqrt{x} = 2.5$ gives $x = 6.25$."
+    "correct": "$\\sqrt{x} = 2.3$ gives $x = 5.29$."
    },
    "numeric": {
     "from": {
      "fn": "pow",
      "args": [
-      2.5,
+      2.3,
       2
      ]
     },
@@ -87,8 +87,12 @@
     "tol": 0.01,
     "mistakes": [
      {
-      "value": 4.5,
-      "why": "The output is allowed to be 0.5 away, not the input. Solve $\\sqrt{x} = 2.5$."
+      "value": 4.3,
+      "why": "The output is allowed to be 0.3 away, not the input. Solve $\\sqrt{x} = 2.3$."
+     },
+     {
+      "value": 6.25,
+      "why": "That belongs to the strip in the figure, with $\\varepsilon = 0.5$."
      }
     ]
    }
@@ -101,10 +105,10 @@
    "practice": "2",
    "level": "analyze",
    "diff": 2,
-   "q": "What is the largest $\\delta$ that works?",
+   "q": "What is the largest $\\delta$ that works for $\\varepsilon = 0.3$ ?",
    "stimulus": "epsilon-delta-s1",
    "why": {
-    "correct": "The strip allows $2.25 < x < 6.25$. From 4 that is 1.75 to the left and 2.25 to the right. $\\delta$ has to work on both sides, so take the smaller one, 1.75."
+    "correct": "The strip allows $2.89 < x < 5.29$. From 4 that is 1.11 to the left and 1.29 to the right. $\\delta$ has to work on both sides, so take the smaller one, 1.11."
    },
    "numeric": {
     "from": {
@@ -114,7 +118,7 @@
       {
        "fn": "pow",
        "args": [
-        1.5,
+        1.7,
         2
        ]
       }
@@ -124,12 +128,16 @@
     "tol": 0.005,
     "mistakes": [
      {
-      "value": 2.25,
-      "why": "That is too far on the left: $\\sqrt{4 - 2.25} \\approx 1.32$, which is below 1.5."
+      "value": 1.29,
+      "why": "That is too far on the left: $\\sqrt{4 - 1.29} \\approx 1.65$, which is below 1.7."
      },
      {
-      "value": 4,
+      "value": 2.4,
       "why": "That is the length of the whole interval. $\\delta$ is a distance from 4."
+     },
+     {
+      "value": 1.75,
+      "why": "That is the answer for $\\varepsilon = 0.5$. A smaller $\\varepsilon$ needs a smaller $\\delta$ here."
      }
     ]
    }
@@ -142,7 +150,7 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Would $\\delta = 1$ work as well?",
+   "q": "Would $\\delta = 1$ work as well for $\\varepsilon = 0.3$ ?",
    "stimulus": "epsilon-delta-s1",
    "options": [
     "Yes, any smaller positive number works",
@@ -154,7 +162,7 @@
    "why": {
     "correct": "In a proof you may choose a $\\delta$ that is easy to work with, even if it is smaller than needed.",
     "options": [
-     "Right: if all $x$ within 1.75 of 4 are fine, so are all $x$ within 1 of 4.",
+     "Right: if all $x$ within 1.11 of 4 are fine, so are all $x$ within 1 of 4.",
      "The definition asks for some $\\delta$, not for the best one.",
      "The two are different kinds of distance, one for inputs and one for outputs.",
      "The same $\\varepsilon$ is fine."

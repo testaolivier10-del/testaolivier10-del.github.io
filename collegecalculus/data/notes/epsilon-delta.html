@@ -1,9 +1,9 @@
-<p>"As close as you like" has served you well, but it is a phrase and not a definition. How close is close? For two hundred years people used limits without a clear answer. In the 1800s mathematicians, above all Karl Weierstrass, found one. It looks forbidding at first, so start with a pump.</p>
+<p>"As close as you like" has served you well, but it is a phrase and not a definition. How close is close? For two hundred years people used limits without a clear answer. In the 1800s mathematicians found one, and Karl Weierstrass gave it the form used today. It looks forbidding at first, so start with a pump.</p>
 
 <h2>A promise with numbers</h2>
-<p>A lab pump gives the flow $F(r) = 4r + 1$ mL per hour when the dial is at $r$. You need 21, so you set the dial to 5. No dial is perfect. If the flow may be off by 0.2, how far off may the dial be?</p>
-<p>$$|F(r) - 21| = |4r + 1 - 21| = |4r - 20| = 4\,|r - 5|$$</p>
-<p>The error in the flow is 4 times the error of the dial. So the dial has to be within 0.05 of 5. If the allowed error is 0.02, the answer is 0.005. For any allowed error, divide by 4. Since you can meet <i>every</i> demand, the limit of $F(r)$ as $r \to 5$ is 21.</p>
+<p>A lab pump gives the flow $F(r) = 5r - 4$ mL per hour when the dial is at $r$. You need 21, so you set the dial to 5. No dial is perfect. If the flow may be off by 0.2, how far off may the dial be?</p>
+<p>$$|F(r) - 21| = |5r - 4 - 21| = |5r - 25| = 5\,|r - 5|$$</p>
+<p>The error in the flow is 5 times the error of the dial. So the dial has to be within 0.04 of 5. If the allowed error is 0.02, the answer is 0.004. For any allowed error, divide by 5. Since you can meet <i>every</i> demand, the limit of $F(r)$ as $r \to 5$ is 21.</p>
 
 <h2>The definition</h2>
 <p>Two Greek letters are used by tradition: $\varepsilon$ (<b>epsilon</b>) for the allowed error in the output, and $\delta$ (<b>delta</b>) for the allowed distance of the input. The <b>epsilon-delta definition</b> says that $\lim_{x \to a} f(x) = L$ means:</p>
