@@ -1,0 +1,715 @@
+{
+ "stimuli": {
+  "integration-error-s1": {
+   "kind": "quantitative",
+   "title": "One integral, many runs",
+   "text": "A program estimates $\\int_0^4 e^{x/2}\\,dx$ and compares with the exact value $2e^2 - 2 \\approx 12.7781$. The table shows estimate minus exact value.",
+   "source": "Computed for practice",
+   "table": {
+    "caption": "One integral, many runs",
+    "cols": [
+     "Strips",
+     "Trapezoidal",
+     "Midpoint",
+     "Simpson's"
+    ],
+    "rows": [
+     [
+      "4",
+      "0.26511",
+      "−0.13214",
+      "0.0043082"
+     ],
+     [
+      "8",
+      "0.06648",
+      "−0.03322",
+      "0.0002753"
+     ],
+     [
+      "16",
+      "0.01663",
+      "−0.00832",
+      "0.0000173"
+     ]
+    ]
+   }
+  },
+  "integration-error-s2": {
+   "kind": "visual",
+   "title": "How many strips are enough?",
+   "text": "You want $\\int_1^5 x\\ln x\\,dx$ with an error of at most 0.001. The picture shows the second derivative of $f(x) = x\\ln x$.",
+   "invented": true,
+   "figure": "integration-error-choose-k"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-integration-error-1",
+   "unit": "numerical-improper",
+   "topic": "integration-error",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What happens to the trapezoidal error each time the number of strips is doubled?",
+   "stimulus": "integration-error-s1",
+   "options": [
+    "It is about half as large",
+    "It is about a quarter as large",
+    "It gets smaller by about 0.2 each time",
+    "It is about a sixteenth as large"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Divide each entry by the one below it.",
+    "options": [
+     "That would be a rule of order 1, such as the left sum.",
+     "Right: $\\frac{0.26511}{0.06648} \\approx 4$. The error follows $\\frac{1}{n^2}$.",
+     "The second step is only about 0.05. Look at the ratio, not at the difference.",
+     "That is the last column."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-error-2",
+   "unit": "numerical-improper",
+   "topic": "integration-error",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Predict the error of Simpson's rule with 32 strips. Give your answer in millionths (so 0.000005 is 5). One decimal.",
+   "stimulus": "integration-error-s1",
+   "why": {
+    "correct": "Each doubling divides the error by about 16: $\\frac{0.0000173}{16} \\approx 0.0000011$, or 1.1 millionths."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "simpson",
+         "args": [
+          "e^(x/2)",
+          0,
+          4,
+          32
+         ]
+        },
+        {
+         "fn": "value",
+         "args": [
+          "2*e^2-2",
+          0
+         ]
+        }
+       ]
+      },
+      1000000
+     ]
+    },
+    "prob": false,
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "value": 4.3,
+      "why": "This rule has order 4, so doubling divides by $2^4 = 16$, not by 4."
+     },
+     {
+      "value": 8.65,
+      "why": "Doubling the strips does more than halve the error here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-error-3",
+   "unit": "numerical-improper",
+   "topic": "integration-error",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the trapezoidal column have plus signs and the midpoint column minus signs?",
+   "stimulus": "integration-error-s1",
+   "options": [
+    "The function rises, so chords are too high",
+    "The program rounds up in one column and down in the other",
+    "It bends upward, so chords lie above it",
+    "The two rules use different strip widths"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Think of one strip with a chord and a tangent line.",
+    "options": [
+     "A rising graph that bends downward would have the signs the other way round.",
+     "The errors are far larger than any rounding.",
+     "Right: $f''(x) = \\frac{1}{4}e^{x/2} \\gt 0$.",
+     "In each row the width is the same."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-error-4",
+   "unit": "numerical-improper",
+   "topic": "integration-error",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With 4 strips the trapezoidal rule gives 13.0432, with 8 strips 12.8446. Combine them as $T_8 + \\frac{T_8 - T_4}{3}$. What do you get? Four decimals.",
+   "stimulus": "integration-error-s1",
+   "why": {
+    "correct": "$12.8446 + \\frac{12.8446 - 13.0432}{3} = 12.8446 - 0.0662 = 12.7784$. The error of $T_8$ is about a third of the step from $T_4$ to $T_8$, so this removes most of it. It is the same as $S_8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "simpson",
+     "args": [
+      "e^(x/2)",
+      0,
+      4,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.0004,
+    "mistakes": [
+     {
+      "value": 12.9108,
+      "why": "The step $T_8 - T_4$ is negative, so the value goes down."
+     },
+     {
+      "value": 12.646,
+      "why": "Add a third of the step, not the whole step."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-error-5",
+   "unit": "numerical-improper",
+   "topic": "integration-error",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Check the picture: find $f''(x)$ for $f(x) = x\\ln x$.",
+   "stimulus": "integration-error-s2",
+   "why": {
+    "correct": "$f'(x) = \\ln x + 1$, so $f''(x) = \\frac{1}{x}$."
+   },
+   "expr": {
+    "answer": "1/x",
+    "lhs": "f''(x) =",
+    "domain": [
+     1,
+     5
+    ],
+    "mistakes": [
+     {
+      "expr": "ln(x)+1",
+      "why": "That is $f'(x)$. Differentiate once more."
+     },
+     {
+      "expr": "-1/x^2",
+      "why": "That is the third derivative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-error-6",
+   "unit": "numerical-improper",
+   "topic": "integration-error",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "With $K = 1$, how many strips does the trapezoidal bound ask for? Give the smallest whole number.",
+   "stimulus": "integration-error-s2",
+   "why": {
+    "correct": "$\\frac{1 \\cdot 4^3}{12n^2} \\le 0.001$ means $n^2 \\ge \\frac{64}{0.012} \\approx 5333.3$, so $n \\ge 73.03$. The next whole number is 74."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "round",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            64,
+            0.012
+           ]
+          }
+         ]
+        },
+        0
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 73,
+      "why": "With 73 the bound is still a little over 0.001. Round up."
+     },
+     {
+      "value": 5334,
+      "why": "That is $n^2$. Take the square root."
+     },
+     {
+      "value": 37,
+      "why": "The interval is 4 long, and $4^3 = 64$, not 16."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-error-7",
+   "unit": "numerical-improper",
+   "topic": "integration-error",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many strips does the midpoint bound ask for, again with $K = 1$?",
+   "stimulus": "integration-error-s2",
+   "why": {
+    "correct": "$\\frac{64}{24n^2} \\le 0.001$ gives $n^2 \\ge 2666.7$, so $n \\ge 51.6$. You need 52."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          64,
+          0.024
+         ]
+        }
+       ]
+      },
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 74,
+      "why": "That is for the trapezoidal rule. The midpoint bound has 24 below the line."
+     },
+     {
+      "value": 51,
+      "why": "Then the bound is still over 0.001. Round up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-error-8",
+   "unit": "numerical-improper",
+   "topic": "integration-error",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Simpson's rule: the fourth derivative of $x\\ln x$ is $\\frac{2}{x^3}$. How many strips does the bound ask for?",
+   "stimulus": "integration-error-s2",
+   "why": {
+    "correct": "On $[1, 5]$ the largest value of $\\frac{2}{x^3}$ is 2, so $K = 2$. $\\frac{2 \\cdot 4^5}{180n^4} \\le 0.001$ gives $n^4 \\ge 11378$, so $n \\ge 10.33$. The number has to be even: 12."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "round",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            2048,
+            0.18
+           ]
+          },
+          0.25
+         ]
+        },
+        0
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "Simpson's rule needs an even number of strips."
+     },
+     {
+      "value": 10,
+      "why": "With 10 the bound is still over 0.001."
+     },
+     {
+      "value": 107,
+      "why": "That is the square root of 11378. You need the fourth root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-error-9",
+   "unit": "numerical-improper",
+   "topic": "integration-error",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the letter $K$ stand for in $\\frac{K(b - a)^3}{12n^2}$?",
+   "options": [
+    "a number that $|f''(x)|$ does not pass on $[a, b]$",
+    "the value of $f''(x)$ at the middle of the interval",
+    "the largest value of the function itself on the interval from $a$ to $b$",
+    "the number of strips you need"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What makes a chord miss the graph?",
+    "options": [
+     "Right: you find it from the graph or by looking for the largest value.",
+     "The bend may be stronger somewhere else.",
+     "A high but straight graph gives no trapezoidal error.",
+     "That is $n$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-error-10",
+   "unit": "numerical-improper",
+   "topic": "integration-error",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the bound for the error of $T_{10}$ for $\\int_0^{2} \\cos(3x)\\,dx$. Use the best value $K = 9$. Two decimals.",
+   "why": {
+    "correct": "$f''(x) = -9\\cos(3x)$, and its size is at most 9. So the bound is $\\frac{9 \\cdot 2^3}{12 \\cdot 10^2} = \\frac{72}{1200} = 0.06$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        9,
+        8
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        12,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.0067,
+      "why": "The chain rule brings down a 3 twice, so $K = 9$, not 1."
+     },
+     {
+      "value": 0.03,
+      "why": "That is the bound for the midpoint rule."
+     },
+     {
+      "value": 0.6,
+      "why": "The number of strips is squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-error-11",
+   "unit": "numerical-improper",
+   "topic": "integration-error",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The bound for the error of an estimate is 0.06. What do you know?",
+   "options": [
+    "The error is 0.06",
+    "The estimate is 0.06 too large",
+    "You need more strips, since the error is at least 0.06",
+    "The exact value is within 0.06 of the estimate"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A bound is a promise about the worst case.",
+    "options": [
+     "The bound is a worst case. The real error may be much smaller.",
+     "The bound says nothing about the direction.",
+     "It is a ceiling and not a floor.",
+     "Right: on one side or the other."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-error-12",
+   "unit": "numerical-improper",
+   "topic": "integration-error",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The error of a trapezoidal estimate is 0.08 with 6 strips. About how large is it with 30 strips? Three or more decimals.",
+   "why": {
+    "correct": "Five times as many strips divide the error by about $5^2 = 25$: $\\frac{0.08}{25} = 0.0032$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.08,
+      25
+     ]
+    },
+    "prob": false,
+    "tol": 0.0003,
+    "mistakes": [
+     {
+      "value": 0.016,
+      "why": "The error falls with the square of the number of strips."
+     },
+     {
+      "value": 0.000128,
+      "why": "$5^4 = 625$ would be right for Simpson's rule."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-error-13",
+   "unit": "numerical-improper",
+   "topic": "integration-error",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which integrals does Simpson's rule give the exact value with each even number of strips? Select all that apply.",
+   "options": [
+    "$\\int_0^5 (7x^3 - 2x)\\,dx$",
+    "$\\int_0^5 x^4\\,dx$",
+    "$\\int_0^5 \\sqrt{x + 1}\\,dx$",
+    "$\\int_{-1}^{8} (4 - x^2)\\,dx$"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Look at the fourth derivative.",
+    "options": [
+     "Right: the fourth derivative is 0, so $K = 0$.",
+     "The fourth derivative is 24, so an error remains.",
+     "The derivatives never become 0.",
+     "Right: a parabola fits a parabola."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-error-14",
+   "unit": "numerical-improper",
+   "topic": "integration-error",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why can you not use the bound for $\\int_0^1 \\sqrt{x}\\,dx$?",
+   "options": [
+    "The graph is increasing",
+    "$f''(x)$ has no bound near 0, so there is no $K$",
+    "The interval is too short for the trapezoidal rule and its bound",
+    "The integral does not exist"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Differentiate twice and go toward 0.",
+    "options": [
+     "The bound has nothing against rising graphs.",
+     "Right: $f''(x) = -\\frac{1}{4}x^{-3/2}$ grows without limit in size. The estimates still get better, but more slowly than $\\frac{1}{n^2}$.",
+     "Short intervals make the bound smaller, not useless.",
+     "The function is continuous on $[0, 1]$. The value is $\\frac{2}{3}$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-error-15",
+   "unit": "numerical-improper",
+   "topic": "integration-error",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "The trapezoidal bound is $\\frac{KL^3}{12n^2}$ with $L = b - a$. Solve $\\frac{KL^3}{12n^2} = E$ for the number of strips $n \\gt 0$.",
+   "why": {
+    "correct": "$n^2 = \\frac{KL^3}{12E}$, so $n = \\sqrt{\\frac{KL^3}{12E}}$. In practice round up."
+   },
+   "expr": {
+    "answer": "sqrt(K*L^3/(12E))",
+    "lhs": "n =",
+    "vars": [
+     "K",
+     "L",
+     "E"
+    ],
+    "domain": [
+     0.5,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "K*L^3/(12E)",
+      "why": "That is $n^2$. Take the square root."
+     },
+     {
+      "expr": "sqrt(12E/(K*L^3))",
+      "why": "The fraction is upside down. A smaller error needs more strips."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-integration-error-16",
+   "unit": "numerical-improper",
+   "topic": "integration-error",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fill in the steps for a safe bound. The rule is the midpoint rule with 20 strips for the integral of e^(−x) from 0 to 3.",
+   "why": {
+    "correct": "The bound is 27/9600, about 0.0028."
+   },
+   "specific": {
+    "frame": "The second derivative is ___. On the interval its largest size is ___, at x = 0. The bound is K·27 divided by ___. So the error is at most about ___.",
+    "slots": {
+     "a": {
+      "label": "Second derivative",
+      "options": [
+       "e^(−x)",
+       "−e^(−x)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the first derivative. The two minus signs cancel in the second."
+      }
+     },
+     "b": {
+      "label": "Largest size",
+      "options": [
+       "1",
+       "e^(−3)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the smallest value on the interval. A bound needs the largest."
+      }
+     },
+     "c": {
+      "label": "Divisor",
+      "options": [
+       "24 · 20²",
+       "12 · 20²"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The 12 belongs to the trapezoidal rule."
+      }
+     },
+     "d": {
+      "label": "Bound",
+      "options": [
+       "0.0028",
+       "0.056"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The number of strips has to be squared."
+      }
+     }
+    },
+    "model": "The second derivative is e^(−x). On the interval its largest size is 1, at x = 0. The bound is K·27 divided by 24 · 20². So the error is at most about 0.0028."
+   }
+  },
+  {
+   "id": "ccl-integration-error-17",
+   "unit": "numerical-improper",
+   "topic": "integration-error",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You have $T_{10} = 4.318$ and $T_{20} = 4.309$ for a smooth function. About how large is the error of $T_{20}$? Give its size to three decimals.",
+   "why": {
+    "correct": "The error of $T_{10}$ is about four times the error of $T_{20}$. So the step between them, 0.009, is about three of the smaller errors: $\\frac{0.009}{3} = 0.003$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        4.318,
+        4.309
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.0002,
+    "mistakes": [
+     {
+      "value": 0.009,
+      "why": "That is the step. About a third of it is left as error."
+     },
+     {
+      "value": 0.00225,
+      "why": "The step is the difference of two errors, 4 parts minus 1 part. Divide by 3."
+     }
+    ]
+   }
+  }
+ ]
+}

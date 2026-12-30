@@ -1512,7 +1512,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5,
+    6
    ],
    "searchPhrase": "error in numerical integration explained"
   },
@@ -5782,6 +5785,56 @@
    "dependsOn": [
     "simpsons-rule",
     "volume-by-slicing"
+   ]
+  },
+  {
+   "id": "trapezoidal-error-bound",
+   "term": "trapezoidal error bound",
+   "aliases": [
+    "midpoint error bound",
+    "error bound for the trapezoidal rule",
+    "error bound for the midpoint rule"
+   ],
+   "taughtIn": "integration-error",
+   "dependsOn": [
+    "trapezoidal-rule",
+    "midpoint-rule",
+    "second-derivative"
+   ]
+  },
+  {
+   "id": "simpson-error-bound",
+   "term": "Simpson error bound",
+   "aliases": [
+    "error bound for Simpson's rule"
+   ],
+   "taughtIn": "integration-error",
+   "dependsOn": [
+    "simpsons-rule",
+    "higher-derivative"
+   ]
+  },
+  {
+   "id": "order-of-a-rule",
+   "term": "order of a numerical rule",
+   "aliases": [
+    "second-order rule",
+    "fourth-order rule"
+   ],
+   "taughtIn": "integration-error",
+   "dependsOn": [
+    "trapezoidal-error-bound"
+   ]
+  },
+  {
+   "id": "rounding-error",
+   "term": "rounding error",
+   "aliases": [
+    "rounding errors"
+   ],
+   "taughtIn": "integration-error",
+   "dependsOn": [
+    "numerical-integration"
    ]
   },
   {

@@ -1,0 +1,61 @@
+<p>You have an estimate of 4.857 for an integral that has no formula. How many of these digits can you trust? You cannot compare with the exact value, because you do not have it. But you know the function, and the function tells you how strongly its graph bends. That is enough for a ceiling.</p>
+
+<h2>What makes the error large or small</h2>
+<p>By the error we mean the estimate minus the exact value. For chords, three things matter:</p>
+<ul>
+<li><b>The bend.</b> For a straight graph the trapezoidal rule is exact. The more the graph bends, the more the chord misses. The bend is measured by $f''$.</li>
+<li><b>The length of the interval.</b> A longer interval leaves more room for misses.</li>
+<li><b>The number of strips.</b> More strips, smaller misses.</li>
+</ul>
+<p>The exact statement is this. Suppose $f''$ is continuous on $[a, b]$ and $|f''(x)| \le K$ there. Then</p>
+<p>$$|T_n - I| \le \frac{K(b - a)^3}{12n^2} \qquad |M_n - I| \le \frac{K(b - a)^3}{24n^2}$$</p>
+<p>where $I$ is the integral. The first one is the <b>trapezoidal error bound</b>, the second one the bound for the midpoint rule. For Simpson's rule, bends do no harm any more. What counts is the fourth derivative. If $f^{(4)}$ is continuous and $|f^{(4)}(x)| \le K$ on $[a, b]$, then the <b>Simpson error bound</b> says</p>
+<p>$$|S_n - I| \le \frac{K(b - a)^5}{180n^4}$$</p>
+<p>The proofs use integration by parts and the mean value theorem. Most first courses leave them out, and so do we.</p>
+
+<h2>Choosing K</h2>
+<p>$K$ is a number that the derivative does not pass in size. The largest value on the interval is the best choice. If it is hard to find, take something larger that is easy: the bound gets worse, but it stays true.</p>
+<figure id="fig-k" data-fig="integration-error-choose-k"><figcaption>For f(x) = x ln x the second derivative is 1/x. On [1, 5] it is largest at the left end.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a ceiling.</b> How good is $T_{20}$ for $\int_0^3 e^{-x}\sin x\,dx$?</p>
+<p><b>1. Second derivative:</b> $f'(x) = e^{-x}(\cos x - \sin x)$ and $f''(x) = -2e^{-x}\cos x$.</p>
+<p><b>2. Size:</b> $e^{-x} \le 1$ for $x \ge 0$, and $|\cos x| \le 1$. So $K = 2$ will do.</p>
+<p><b>3. Bound:</b> $\frac{2 \cdot 3^3}{12 \cdot 20^2} = \frac{54}{4800} \approx 0.011$.</p>
+<p>So the estimate is off by at most 0.011. (The real error is about 0.002. Step 2 was generous.)</p>
+</div>
+
+<h2>How many strips do I need?</h2>
+<p>Often you are given the error you can live with, and you look for $n$. Set the bound smaller than or equal to it and solve.</p>
+<div class="worked">
+<p><b>Worked problem: strips on order.</b> How many strips guarantee an error of at most 0.0001 for $\int_0^1 \cos(2x)\,dx$?</p>
+<p><b>1. Chords:</b> $f''(x) = -4\cos(2x)$, so $K = 4$. $\frac{4}{12n^2} \le 0.0001$ gives $n^2 \ge 3333.3$ and $n \ge 57.7$. Take 58.</p>
+<p><b>2. Parabolas:</b> $f^{(4)}(x) = 16\cos(2x)$, so $K = 16$. $\frac{16}{180n^4} \le 0.0001$ gives $n^4 \ge 888.9$ and $n \ge 5.46$. The next even number is 6.</p>
+</div>
+<p>Always round up. For Simpson's rule, go up to the next even number.</p>
+
+<h2>What doubling does</h2>
+<p>Look at the bounds as functions of $n$. In the first two there is $n^2$ below the line. If you double $n$, the bound falls to a quarter. The real errors follow closely:</p>
+<figure id="fig-quarters" data-fig="integration-error-quarters"><figcaption>The trapezoidal error for the integral of e^(x/2) from 0 to 4. Each bar is about a quarter of the one before.</figcaption></figure>
+<p>We say that the trapezoidal and the midpoint rule have order 2. The <b>order of a numerical rule</b> is the power of the strip width that the error follows. Simpson's rule has order 4: twice the strips, a sixteenth of the error.</p>
+<table class="compare">
+<thead><tr><th>Rule</th><th>Order</th><th>2 times the strips</th><th>10 times the strips</th></tr></thead>
+<tbody>
+<tr><th>left or right sum</th><td>1</td><td>half the error</td><td>one more decimal</td></tr>
+<tr><th>midpoint, trapezoidal</th><td>2</td><td>a quarter</td><td>two more decimals</td></tr>
+<tr><th>Simpson's</th><td>4</td><td>a sixteenth</td><td>four more decimals</td></tr>
+</tbody>
+</table>
+<p>This gives you a check that needs no derivatives at all. Compute $T_n$ and $T_{2n}$. If the error falls to a quarter, then the step from $T_n$ to $T_{2n}$ is about three times the error that is left. So the error of $T_{2n}$ is about a third of that step. Computer programs work this way: they halve the strips until the step is small enough.</p>
+
+<h2>When the bounds fail</h2>
+<p>For $\sqrt{x}$ on $[0, 1]$ the second derivative grows without limit near 0, so there is no $K$. The rules still work, but the error shrinks more slowly than the table says. The same happens at a corner of a graph. The cure is to cut the interval at the bad point, or to substitute first.</p>
+<p>And there is an end to getting better. A computer keeps about 16 digits, so each height carries a tiny <b>rounding error</b>. With billions of strips these errors add up, and the estimate gets worse again. With a good rule you stop long before that.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Taking $f$ or $f'$ for $K$.</b> Chords need the second derivative, Simpson's rule the fourth.</li>
+<li><b>Using the value at an end without looking.</b> The largest size can be inside the interval, or where the derivative is negative.</li>
+<li><b>Forgetting the power of $b - a$.</b> It is 3 for the first two rules and 5 for Simpson's rule.</li>
+<li><b>Rounding down.</b> With 57.7 strips on order, 57 are not enough.</li>
+<li><b>Reading the bound as the error.</b> It is a ceiling.</li>
+</ul>

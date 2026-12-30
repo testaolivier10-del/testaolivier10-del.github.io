@@ -1,0 +1,71 @@
+{
+ "topic": "integration-error",
+ "hook": "An estimate without a word about its error is only half an answer. Is 4.82 good to two decimals, or could the truth be 5? You cannot look it up, since you made the estimate because there was no exact value. But you can find a ceiling for the error in advance, and even choose the number of strips so that the ceiling is as low as you like.",
+ "prereq": [
+  {
+   "q": "Find $f''(x)$ for $f(x) = e^{-2x}$.",
+   "options": [
+    "$4e^{-2x}$",
+    "$-2e^{-2x}$",
+    "$2e^{-2x}$"
+   ],
+   "correct": 0,
+   "why": "Each derivative brings down a factor $-2$.",
+   "review": "higher-derivatives"
+  },
+  {
+   "q": "A graph is concave down on the whole interval. Which rule is too small?",
+   "options": [
+    "the trapezoidal rule",
+    "the midpoint rule",
+    "both rules"
+   ],
+   "correct": 0,
+   "why": "Chords run below such a graph.",
+   "review": "trapezoid-midpoint"
+  }
+ ],
+ "figure": {
+  "figure": "integration-error-quarters",
+  "caption": "The same integral with 2, 4, 8 and 16 strips. You can predict the next bar."
+ },
+ "chain": [
+  {
+   "cause": "Halve the width of the strips",
+   "effect": "there are twice as many strips"
+  },
+  {
+   "cause": "In each strip the chord misses an eighth of what it did",
+   "effect": "because the miss follows the cube of the width"
+  },
+  {
+   "cause": "Twice as many misses, each an eighth",
+   "effect": "the total error is a quarter"
+  },
+  {
+   "cause": "With parabolas the miss follows the fifth power",
+   "effect": "the total error is a sixteenth"
+  }
+ ],
+ "ideas": [
+  "Trapezoidal: $|\\text{error}| \\le \\frac{K(b - a)^3}{12n^2}$, midpoint: $\\frac{K(b - a)^3}{24n^2}$, with $|f''| \\le K$.",
+  "Simpson's: $\\frac{K(b - a)^5}{180n^4}$, with $|f^{(4)}| \\le K$.",
+  "Twice the strips: a quarter of the error, or a sixteenth with parabolas.",
+  "A bound is a worst case. The real error is usually smaller."
+ ],
+ "misconception": {
+  "wrong": "If the error bound is 0.06, the error is 0.06.",
+  "right": "The bound is a ceiling. The error can be far below it, but not above it. It says nothing about the side either."
+ },
+ "check": [
+  "ccl-integration-error-9",
+  "ccl-integration-error-1",
+  "ccl-integration-error-2",
+  "ccl-integration-error-3",
+  "ccl-integration-error-4",
+  "ccl-integration-error-11",
+  "ccl-integration-error-12",
+  "ccl-integration-error-10"
+ ],
+ "summary": "The error of a numerical rule depends on the length of the interval, on the bend of the graph and on the number of strips. The formulas give a ceiling for it. Solve them for the number of strips and round up. Doubling the strips leaves about a quarter of the error with chords, and about a sixteenth with Simpson's rule."
+}
