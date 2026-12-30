@@ -1,0 +1,623 @@
+{
+ "stimuli": {
+  "delinquency-s1": {
+   "kind": "quantitative",
+   "title": "How old are they?",
+   "text": "An invented state counts how many people of each age were arrested in one year, per 1,000 people of that age.",
+   "invented": true,
+   "table": {
+    "caption": "Arrests by age (invented data for practice)",
+    "cols": [
+     "Age",
+     "Arrests per 1,000"
+    ],
+    "rows": [
+     [
+      "12",
+      "6"
+     ],
+     [
+      "15",
+      "31"
+     ],
+     [
+      "18",
+      "48"
+     ],
+     [
+      "21",
+      "36"
+     ],
+     [
+      "30",
+      "20"
+     ],
+     [
+      "45",
+      "8"
+     ]
+    ]
+   }
+  },
+  "delinquency-s2": {
+   "kind": "text",
+   "title": "Two files in one office",
+   "text": "Read the notes of a youth worker. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Corvin, 16.</b> Hit and bit in preschool, trouble with reading, few friends in grade school. Mother alone with three jobs, moved seven times. Suspended at 9, 11 and 13. First arrest at 12. Now a break-in with two older boys.</p><p><b>Teo, 16.</b> No trouble before 14. Average grades. In ninth grade a new group: fences painted at night, beer, one stolen bike. Says, “Everybody treats me like a kid.” Good contact with an uncle who runs a garage.</p>"
+  },
+  "delinquency-s3": {
+   "kind": "quantitative",
+   "title": "Three programs, tested by lot",
+   "text": "An invented county assigns 300 arrested teenagers by lot to three programs and counts who is arrested again within two years.",
+   "invented": true,
+   "table": {
+    "caption": "New arrests within two years (invented data for practice)",
+    "cols": [
+     "Program",
+     "Teenagers",
+     "Arrested again"
+    ],
+    "rows": [
+     [
+      "Usual probation",
+      "100",
+      "52"
+     ],
+     [
+      "A day in prison to scare them, then probation",
+      "100",
+      "58"
+     ],
+     [
+      "Work with family, school and friends, in the home",
+      "100",
+      "34"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-delinquency-1",
+   "unit": "adolescence-social",
+   "topic": "delinquency",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which act is a status offense?",
+   "options": [
+    "Taking a phone from a store",
+    "Hitting a classmate",
+    "Skipping school at 15",
+    "Driving a car at 30 miles per hour over the speed limit at the age of 42"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many experts want such acts handled by schools and families, since a court record can do more harm than the act.",
+    "options": [
+     "This is theft at any age.",
+     "This is assault at any age.",
+     "Right: an adult may stay away from school. A minor may not.",
+     "An adult can be fined for this, and age plays no part."
+    ]
+   }
+  },
+  {
+   "id": "dvp-delinquency-2",
+   "unit": "adolescence-social",
+   "topic": "delinquency",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 1,
+   "q": "What is this pattern called?",
+   "stimulus": "delinquency-s1",
+   "options": [
+    "The age-crime curve",
+    "The maturity gap",
+    "A status offense",
+    "A cohort effect, because people of 45 were born in other times than those of 15"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is one of the most stable findings about crime.",
+    "options": [
+     "Right: a steep rise, a peak in the late teens, a long fall.",
+     "This is one explanation for the pattern.",
+     "This is a kind of act.",
+     "Cohorts may differ, too. The curve is found in many countries and decades."
+    ]
+   }
+  },
+  {
+   "id": "dvp-delinquency-3",
+   "unit": "adolescence-social",
+   "topic": "delinquency",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as high is the rate at 18 as at 45?",
+   "stimulus": "delinquency-s1",
+   "why": {
+    "correct": "$\\frac{48}{8} = 6$ times as high."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      48,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        48,
+        8
+       ]
+      },
+      "why": "That is a difference. \"How many times\" asks for a ratio."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        48,
+        6
+       ]
+      },
+      "why": "You have divided by the rate at 12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-delinquency-4",
+   "unit": "adolescence-social",
+   "topic": "delinquency",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the fall after 18 tell us?",
+   "stimulus": "delinquency-s1",
+   "options": [
+    "Police stop looking at adults",
+    "Most young people who break the law stop",
+    "Prisons hold the others",
+    "People of 45 have learned to break the law without being caught, thanks to their experience"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is a strong argument for responses that keep the way to school and work open.",
+    "options": [
+     "Self-reports, which need no police, show the fall as well.",
+     "Right: growing self-control, jobs and partners go with it.",
+     "Far too few people are in prison to explain a fall of this size.",
+     "Self-reports do not fit this."
+    ]
+   }
+  },
+  {
+   "id": "dvp-delinquency-5",
+   "unit": "adolescence-social",
+   "topic": "delinquency",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "These are arrests. What do they leave out?",
+   "stimulus": "delinquency-s1",
+   "options": [
+    "The age of the people",
+    "The number of people of each age",
+    "Whether the numbers belong to one year",
+    "Acts that nobody found out, and uneven policing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In US self-reports Black and white teenagers report similar levels for many acts, while Black teenagers are arrested more often.",
+    "options": [
+     "It is the first column.",
+     "The rates are per 1,000 of that age.",
+     "The text says so.",
+     "Right: who gets arrested depends on where the police look and whom they stop."
+    ]
+   }
+  },
+  {
+   "id": "dvp-delinquency-6",
+   "unit": "adolescence-social",
+   "topic": "delinquency",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which path in Terrie Moffitt's account fits Corvin?",
+   "stimulus": "delinquency-s2",
+   "options": [
+    "Adolescence-limited",
+    "Life-course-persistent",
+    "Neither, since he is just 16 and has a mother who works hard for her children",
+    "Positive youth development"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In Moffitt's study in Dunedin, New Zealand, this was a small group: well under one in ten males, and far fewer females.",
+    "options": [
+     "This group has no trouble before the teens.",
+     "Right: early start, several places, many burdens at once.",
+     "The account looks at the course so far. It does not blame the mother.",
+     "This is an approach, not a path of trouble."
+    ]
+   }
+  },
+  {
+   "id": "dvp-delinquency-7",
+   "unit": "adolescence-social",
+   "topic": "delinquency",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does Teo's remark point to?",
+   "stimulus": "delinquency-s2",
+   "options": [
+    "Deviancy training",
+    "Learned helplessness",
+    "The maturity gap",
+    "Hostile attribution bias, because he believes that others mean him harm on purpose"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In this view friends with trouble look older and freer, and are copied for a while.",
+    "options": [
+     "This is about laughter that rewards rule breaking.",
+     "He has not given up.",
+     "Right: grown in body, treated as a child. Breaking rules looks like a way to be adult.",
+     "He complains about being treated as young, not about being attacked."
+    ]
+   }
+  },
+  {
+   "id": "dvp-delinquency-8",
+   "unit": "adolescence-social",
+   "topic": "delinquency",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which entry in the notes gives most hope for Teo?",
+   "stimulus": "delinquency-s2",
+   "options": [
+    "The uncle with the garage",
+    "The beer",
+    "The new group",
+    "The fact that he paints fences at night, since this shows that he has talent for art"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Protective factors for each teenager: a steady adult, success somewhere, friends who keep out of trouble.",
+    "options": [
+     "Right: an adult who cares, and a way into work.",
+     "It adds risk.",
+     "It is part of the problem at the moment.",
+     "A guess. One might build on it, but the notes show no talent."
+    ]
+   }
+  },
+  {
+   "id": "dvp-delinquency-9",
+   "unit": "adolescence-social",
+   "topic": "delinquency",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"Corvin is life-course-persistent, so help is wasted on him.\" What is wrong with this?",
+   "stimulus": "delinquency-s2",
+   "options": [
+    "He is too young to have a file",
+    "Moffitt's theory is about adults",
+    "Help is wasted on Teo instead, who will stop by himself in any case",
+    "The label sums up a past; it does not fix a future"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Newer work finds more than two paths, and many who move between them.",
+    "options": [
+     "Youth services keep files.",
+     "It starts in early childhood.",
+     "Help can keep Teo from a record that would hold him back.",
+     "Right: many children with an early start do not go on, and help changes the odds."
+    ]
+   }
+  },
+  {
+   "id": "dvp-delinquency-10",
+   "unit": "adolescence-social",
+   "topic": "delinquency",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent is the number of new arrests lower in the third program than under usual probation?",
+   "stimulus": "delinquency-s3",
+   "why": {
+    "correct": "$\\frac{52 - 34}{52} = 35\\%$ lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        52,
+        34
+       ]
+      },
+      52
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        52,
+        34
+       ]
+      },
+      "why": "That is the difference in percentage points. Divide it by 52."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          58,
+          34
+         ]
+        },
+        58
+       ]
+      },
+      "why": "Compare with usual probation, not with the prison visit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-delinquency-11",
+   "unit": "adolescence-social",
+   "topic": "delinquency",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the second row warn us about?",
+   "stimulus": "delinquency-s3",
+   "options": [
+    "A program that sounds tough can make things worse",
+    "Prison visits work if they last longer than a day",
+    "Probation is useless",
+    "Teenagers are not able to feel fear, and this is why a visit has no effect on them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Good intentions are not evidence. This is why programs should be tested before they are spread.",
+    "options": [
+     "Right: 58 against 52. Real trials of \"Scared Straight\" programs found the same direction.",
+     "The table does not test this.",
+     "The table has no group without any response.",
+     "They feel it. Fear does not teach what to do instead."
+    ]
+   }
+  },
+  {
+   "id": "dvp-delinquency-12",
+   "unit": "adolescence-social",
+   "topic": "delinquency",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The third program resembles multisystemic therapy. Which theory does it put to work most directly?",
+   "stimulus": "delinquency-s3",
+   "options": [
+    "Freud's stages",
+    "Piaget's stages",
+    "Bronfenbrenner's systems",
+    "The theory of evolution, because it deals with families and with the survival of the young"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A therapist may help a mother to set limits, talk with a teacher, and find a sports club, all in one week.",
+    "options": [
+     "It does not look for early conflicts.",
+     "It does not test thinking.",
+     "Right: family, school, friends and neighborhood, and the links between them.",
+     "It is not about natural selection."
+    ]
+   }
+  },
+  {
+   "id": "dvp-delinquency-13",
+   "unit": "adolescence-social",
+   "topic": "delinquency",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which belong to positive youth development? Select all that apply.",
+   "options": [
+    "Searching lockers each Monday",
+    "Letting teenagers plan and run a repair shop for the town",
+    "Printing the names of students who skip school",
+    "A mentor who meets a teenager each week for a year"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Richard Lerner sums up the aims in five words with C: competence, confidence, connection, character, caring.",
+    "options": [
+     "This looks for problems.",
+     "Correct: skills, trust and giving to others.",
+     "Shame builds no skill.",
+     "Correct: a lasting bond with an adult who cares."
+    ]
+   }
+  },
+  {
+   "id": "dvp-delinquency-14",
+   "unit": "adolescence-social",
+   "topic": "delinquency",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Grouping many teenagers with trouble in one program, with little supervision, sometimes made them worse. What explains this best? Select all that apply.",
+   "options": [
+    "Deviancy training in the group",
+    "The groups were too small to have an effect",
+    "Teenagers with trouble do not have feelings",
+    "The leaders were paid"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Mixed groups, firm structure and trained leaders lower this danger.",
+    "options": [
+     "Correct: they earn laughter and respect for stories of rule breaking.",
+     "They had one, in the wrong direction.",
+     "They have them, and this is not an explanation.",
+     "Pay does not explain a rise in trouble."
+    ]
+   }
+  },
+  {
+   "id": "dvp-delinquency-15",
+   "unit": "adolescence-social",
+   "topic": "delinquency",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By 24 Teo's old friend Marlow has a job, a flat and a baby daughter, and has not broken the law for five years. Which explanation fits the idea of the maturity gap?",
+   "options": [
+    "The police know him and leave him alone",
+    "His brain stopped developing at 18",
+    "He was on the life-course-persistent path from the start, and it ends at about 24",
+    "He has adult roles now, so rule breaking has nothing left to prove"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Others who want the same may be held back by a record that scares off employers.",
+    "options": [
+     "The question is about what he does, not about arrests.",
+     "It goes on into the twenties, which would also help him.",
+     "This path is defined by trouble that goes on.",
+     "Right: the gap has closed."
+    ]
+   }
+  },
+  {
+   "id": "dvp-delinquency-16",
+   "unit": "adolescence-social",
+   "topic": "delinquency",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "Breaking some rule in the teens is so common that never doing it is the less usual path."
+   },
+   "specific": {
+    "frame": "Trouble that starts in childhood and goes on is called ___. Trouble that starts and ends in the teens is called ___. The second group is ___.",
+    "slots": {
+     "a": {
+      "label": "Early and lasting",
+      "options": [
+       "life-course-persistent",
+       "adolescence-limited"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is the name of the other path."
+      }
+     },
+     "b": {
+      "label": "Teens",
+      "options": [
+       "adolescence-limited",
+       "life-course-persistent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is the path with an early start."
+      }
+     },
+     "c": {
+      "label": "Size",
+      "options": [
+       "much larger",
+       "much smaller"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A small group starts early. Many young people break some rule in the teens."
+      }
+     }
+    },
+    "model": "Trouble that starts in childhood and goes on is called life-course-persistent. Trouble that starts and ends in the teens is called adolescence-limited. The second group is much larger."
+   }
+  },
+  {
+   "id": "dvp-delinquency-17",
+   "unit": "adolescence-social",
+   "topic": "delinquency",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "US arrests of young people fell by 84% from 1996 to 2020. Which conclusion is safe?",
+   "options": [
+    "Teenagers have become better people",
+    "Arrests of young people became much rarer",
+    "Prisons made the streets safe",
+    "Nothing changed, since the police simply stopped counting the arrests of people under 18"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Surveys of victims also show large falls in youth violence since the 1990s. The year 2020, with closed schools, was unusual. Causes are still debated.",
+    "options": [
+     "Arrests do not measure character.",
+     "Right: this is what was counted.",
+     "No cause can be read from the number. Fewer young people were locked up in these years, too.",
+     "Arrests were counted in these years as well."
+    ]
+   }
+  }
+ ]
+}
