@@ -1249,7 +1249,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "global poverty explained"
   },
@@ -1417,7 +1421,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "sex gender and gender identity explained"
   },
@@ -6591,6 +6599,156 @@
    "dependsOn": [
     "gni-per-capita",
     "life-expectancy"
+   ]
+  },
+  {
+   "id": "extreme-poverty",
+   "term": "extreme poverty",
+   "aliases": [
+    "international poverty line"
+   ],
+   "taughtIn": "global-poverty",
+   "dependsOn": [
+    "absolute-poverty",
+    "purchasing-power-parity"
+   ]
+  },
+  {
+   "id": "multidimensional-poverty",
+   "term": "multidimensional poverty",
+   "aliases": [
+    "multidimensional poverty index"
+   ],
+   "taughtIn": "global-poverty",
+   "dependsOn": [
+    "extreme-poverty"
+   ]
+  },
+  {
+   "id": "modern-slavery",
+   "term": "modern slavery",
+   "aliases": [
+    "human trafficking"
+   ],
+   "taughtIn": "global-poverty",
+   "dependsOn": [
+    "chattel-slavery"
+   ]
+  },
+  {
+   "id": "debt-bondage",
+   "term": "debt bondage",
+   "aliases": [
+    "bonded labor"
+   ],
+   "taughtIn": "global-poverty",
+   "dependsOn": [
+    "modern-slavery"
+   ]
+  },
+  {
+   "id": "microcredit",
+   "term": "microcredit",
+   "aliases": [
+    "microloan",
+    "microloans"
+   ],
+   "taughtIn": "global-poverty",
+   "dependsOn": []
+  },
+  {
+   "id": "cash-transfer",
+   "term": "cash transfer",
+   "aliases": [
+    "cash transfers"
+   ],
+   "taughtIn": "global-poverty",
+   "dependsOn": []
+  },
+  {
+   "id": "sex-category",
+   "term": "sex (category)",
+   "aliases": [],
+   "taughtIn": "sex-gender",
+   "dependsOn": [
+    "social-category"
+   ]
+  },
+  {
+   "id": "gender-soc",
+   "term": "gender (sociology)",
+   "aliases": [],
+   "taughtIn": "sex-gender",
+   "dependsOn": [
+    "sex-category",
+    "norm"
+   ]
+  },
+  {
+   "id": "intersex",
+   "term": "intersex",
+   "aliases": [
+    "intersex person"
+   ],
+   "taughtIn": "sex-gender",
+   "dependsOn": [
+    "sex-category"
+   ]
+  },
+  {
+   "id": "gender-identity",
+   "term": "gender identity",
+   "aliases": [
+    "gender identities"
+   ],
+   "taughtIn": "sex-gender",
+   "dependsOn": [
+    "gender-soc"
+   ]
+  },
+  {
+   "id": "gender-expression",
+   "term": "gender expression",
+   "aliases": [],
+   "taughtIn": "sex-gender",
+   "dependsOn": [
+    "gender-soc"
+   ]
+  },
+  {
+   "id": "transgender",
+   "term": "transgender",
+   "aliases": [
+    "cisgender",
+    "nonbinary"
+   ],
+   "taughtIn": "sex-gender",
+   "dependsOn": [
+    "gender-identity"
+   ]
+  },
+  {
+   "id": "gender-binary",
+   "term": "gender binary",
+   "aliases": [
+    "third gender"
+   ],
+   "taughtIn": "sex-gender",
+   "dependsOn": [
+    "gender-soc"
+   ]
+  },
+  {
+   "id": "doing-gender",
+   "term": "doing gender",
+   "aliases": [
+    "do gender",
+    "does gender"
+   ],
+   "taughtIn": "sex-gender",
+   "dependsOn": [
+    "gender-soc",
+    "impression-management"
    ]
   }
  ],

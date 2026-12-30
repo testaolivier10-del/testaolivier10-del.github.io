@@ -1,0 +1,604 @@
+{
+ "stimuli": {
+  "sex-gender-s1": {
+   "kind": "quantitative",
+   "title": "Four lines on a form",
+   "text": "A walk-in clinic changed its intake form. The table shows four of the new questions and what one adult patient, Robin, wrote.",
+   "invented": true,
+   "table": {
+    "caption": "Part of an intake form (invented data for practice)",
+    "cols": [
+     "Line",
+     "Question",
+     "Robin's answer"
+    ],
+    "rows": [
+     [
+      "1",
+      "Sex recorded on your first birth certificate",
+      "Female"
+     ],
+     [
+      "2",
+      "How do you describe yourself?",
+      "Nonbinary"
+     ],
+     [
+      "3",
+      "What name should we call out in the waiting room?",
+      "Robin"
+     ],
+     [
+      "4",
+      "Has a doctor told you that you were born with a variation in sex traits?",
+      "No"
+     ]
+    ]
+   }
+  },
+  "sex-gender-s2": {
+   "kind": "quantitative",
+   "title": "A small share, year by year",
+   "text": "Since 2020 Gallup has asked adults in the United States by telephone whether they are transgender. The 2025 figure rests on more than 13,000 interviews. For a sample of that size, the margin of error for the whole country is about 1 percentage point.",
+   "source": "Gallup, LGBTQ+ Identification Holds at 9% in U.S., February 2026",
+   "table": {
+    "caption": "Adults who identify as transgender, United States",
+    "cols": [
+     "Year",
+     "Adults who say they are transgender"
+    ],
+    "rows": [
+     [
+      "2020",
+      "0.6%"
+     ],
+     [
+      "2021",
+      "0.7%"
+     ],
+     [
+      "2022",
+      "0.6%"
+     ],
+     [
+      "2023",
+      "0.9%"
+     ],
+     [
+      "2024",
+      "1.3%"
+     ],
+     [
+      "2025",
+      "1.1%"
+     ]
+    ]
+   }
+  },
+  "sex-gender-s3": {
+   "kind": "text",
+   "title": "First week at the ferry dock",
+   "text": "Dana, 34, is a woman who starts work as a deckhand. She keeps a diary.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Monday.</b> I lifted the first rope the way I do at home, with my knees. Two men came over to take it from me. When Luis lifted his, nobody moved.<br><b>Wednesday.</b> I noticed that I have started to stand with my feet apart and to talk lower. On the bus home I sat with my legs crossed again.<br><b>Friday.</b> Luis brought cookies that he had baked. ‘Your wife is a good cook,’ said the captain. Luis said, ‘She is.’ Later he told me that he lives alone."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-sex-gender-1",
+   "unit": "gender-sexuality",
+   "topic": "sex-gender",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which statement is about gender in the sociological sense?",
+   "options": [
+    "On average men have more testosterone than women have",
+    "Most people are born with 46 chromosomes in each of their cells",
+    "Men in this town are expected to pay for dinner",
+    "Pregnancy lasts about nine months"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A quick test: could the statement change if the customs changed? Then it is about gender.",
+    "options": [
+     "This describes bodies, so it is about sex.",
+     "This is biology, and it holds for women and men.",
+     "Right: an expectation attached to being a man is a norm made by people.",
+     "This is a fact about bodies. What people expect of a pregnant woman would be about gender."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sex-gender-2",
+   "unit": "gender-sexuality",
+   "topic": "sex-gender",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which line asks about gender identity?",
+   "stimulus": "sex-gender-s1",
+   "options": [
+    "Line 1",
+    "Line 2",
+    "Line 3, since a name is the most personal thing that somebody has",
+    "Line 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The old form had one box, \"M or F\". It asked several questions at once without saying so.",
+    "options": [
+     "This asks what was written down at birth, which rests on the baby's body.",
+     "Right: it asks for Robin's own sense of self.",
+     "A name can express gender. The question here is practical: what to call out.",
+     "This asks about bodily traits."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sex-gender-3",
+   "unit": "gender-sexuality",
+   "topic": "sex-gender",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What can the clinic conclude from the four answers together?",
+   "stimulus": "sex-gender-s1",
+   "options": [
+    "Robin is nonbinary and not known to be intersex",
+    "Robin is intersex, since Robin chose neither woman nor man",
+    "Robin is a lesbian or bisexual",
+    "Robin made a mistake in line 1 or in line 2, since the answers differ"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Keep three questions apart: the body, the sense of self, and whom a person loves. The last has its own topic later in this chapter.",
+    "options": [
+     "Right: line 2 gives the identity and line 4 is about the body.",
+     "Intersex describes a body. Nonbinary describes an identity. Line 4 says no.",
+     "No line asks whom Robin is attracted to.",
+     "The lines ask two different things, so both answers can be right."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sex-gender-4",
+   "unit": "gender-sexuality",
+   "topic": "sex-gender",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A nurse says, \"One box was simpler.\" For what purpose would two lines give the clinic better information than one?",
+   "stimulus": "sex-gender-s1",
+   "options": [
+    "To count how many patients came in on a given day",
+    "To find out which patients have changed their minds about themselves",
+    "To learn why some people are transgender and others are not",
+    "To plan care and address people correctly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "How to ask depends on why you ask. A theater selling tickets may not need to ask either.",
+    "options": [
+     "One line per visit is enough for that.",
+     "Different answers on lines 1 and 2 do not show a change of mind.",
+     "A form records answers. It does not explain them.",
+     "Right: some care depends on the body, and respectful contact depends on identity."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sex-gender-5",
+   "unit": "gender-sexuality",
+   "topic": "sex-gender",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A city has 400,000 adults. If the 2025 national share held there, how many adults would say that they are transgender?",
+   "stimulus": "sex-gender-s2",
+   "why": {
+    "correct": "$400{,}000 \\times 0.011 = 4{,}400$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      400000,
+      0.011
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "tol": 5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 440000,
+      "why": "That is more than the whole city. Turn 1.1% into 0.011 before you multiply."
+     },
+     {
+      "value": 44000,
+      "why": "That is 11%. Move the decimal point: 1.1% is 0.011."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-sex-gender-6",
+   "unit": "gender-sexuality",
+   "topic": "sex-gender",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "From 2024 to 2025 the figure went from 1.3% to 1.1%. What is the safest reading?",
+   "stimulus": "sex-gender-s2",
+   "options": [
+    "Fewer people became transgender in 2025 than in the year before it",
+    "The change is too small to tell from chance",
+    "People have grown more afraid to answer since 2024",
+    "The share fell by 0.2%"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The longer rise since 2020 is a little firmer, since later years stay above earlier ones. Even that rests on small numbers.",
+    "options": [
+     "The survey shows who says so at one time. It does not count new cases.",
+     "Right: it is 0.2 points, well within the margin of error.",
+     "That may be. The table cannot show it, and the change may be chance.",
+     "That mixes up points and percent, and it treats a chance difference as a real one."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sex-gender-7",
+   "unit": "gender-sexuality",
+   "topic": "sex-gender",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why might the true share of adults differ from Gallup's figure even with a very large sample?",
+   "stimulus": "sex-gender-s2",
+   "options": [
+    "Some people may not say it to an interviewer",
+    "Large samples produce larger errors than small samples do",
+    "The figure leaves out people who live in cities",
+    "A random sample is made up of people who volunteered to take part"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is social desirability bias, from Surveys and sampling. A larger sample does not repair it.",
+    "options": [
+     "Right: people who fear a bad reaction can give another answer.",
+     "The reverse holds for chance error.",
+     "The poll covers the whole country.",
+     "Volunteers would be a convenience sample."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sex-gender-8",
+   "unit": "gender-sexuality",
+   "topic": "sex-gender",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Dana changes how she stands and speaks at work and changes back on the bus. Which idea describes this best?",
+   "stimulus": "sex-gender-s3",
+   "options": [
+    "Gender identity, since she feels like a man at work and like a woman on the bus",
+    "Being intersex",
+    "The gender binary, which people leave when they start a new job",
+    "Doing gender"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "West and Zimmerman described gender as something we act out for others who will judge it. It is close to Goffman's impression management.",
+    "options": [
+     "She does not say that her sense of self changes. Her manner does.",
+     "That is about bodily traits, and the diary says nothing of them.",
+     "The binary is a way in which a society sorts people. It does not end at the dock.",
+     "Right: she fits her manner to what each audience expects of a woman or a deckhand."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sex-gender-9",
+   "unit": "gender-sexuality",
+   "topic": "sex-gender",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the captain's remark on Friday show?",
+   "stimulus": "sex-gender-s3",
+   "options": [
+    "Luis has broken a law of the harbor",
+    "The captain knows Luis's family well",
+    "People repair what does not fit their expectations",
+    "Baking is something that men are less able to do because of their bodies"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Luis let it pass. Correcting the captain would have cost him something: this is how expectations hold without any force.",
+    "options": [
+     "No rule was named. An expectation was not met.",
+     "Luis lives alone, so the captain guessed.",
+     "Right: he turned a man who bakes into a man whose wife bakes.",
+     "Luis baked them. The remark is about what people expect."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sex-gender-10",
+   "unit": "gender-sexuality",
+   "topic": "sex-gender",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Dana's diary covers one week, one dock and one writer. What would most strengthen the claim that coworkers treat women's lifting differently?",
+   "stimulus": "sex-gender-s3",
+   "options": [
+    "Asking Dana to write a longer entry about Monday",
+    "Counting offers of help to women and men at several docks",
+    "Asking the two men if they are good people",
+    "Weighing the ropes that Dana and Luis each lifted on that Monday"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A diary is good for finding an idea. Testing it takes a comparison.",
+    "options": [
+     "More detail on one event is still one event.",
+     "Right: a count across people and places shows whether it is a pattern.",
+     "That is a question about character. The claim is about behavior.",
+     "It could rule out one cause for one day. It would not show a pattern."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sex-gender-11",
+   "unit": "gender-sexuality",
+   "topic": "sex-gender",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In many societies nursing was once a man's job, in others a woman's. In the United States most clerks were men in 1870 and most were women by 1930. What do such changes suggest?",
+   "options": [
+    "Which work counts as fitting for women varies",
+    "Women's and men's bodies changed a great deal between 1870 and 1930",
+    "Clerks in 1870 were paid less than clerks in 1930",
+    "There are no average differences between female and male bodies"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the main reason for keeping two words, sex and gender. One can change while the other stays.",
+    "options": [
+     "Right: bodies did not change in sixty years, but the meaning of the job did.",
+     "Sixty years is far too short for that.",
+     "Nothing is said about pay, and pay would not show whom the job was thought to fit.",
+     "There are some, for example in height. They do not explain this change."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sex-gender-12",
+   "unit": "gender-sexuality",
+   "topic": "sex-gender",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some scholars, such as Judith Butler and Anne Fausto-Sterling, argue that sex too is partly a social category. Which statement is their claim?",
+   "options": [
+    "Bodies are imaginary, and there are no chromosomes or hormones",
+    "Babies are born with a full set of gender norms",
+    "People can change their chromosomes by an act of will",
+    "People decide which bodily traits count and where to draw lines"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Critics answer that two reproductive types are found across our species and that rare variations do not undo the categories. Both sides know the same facts about bodies and argue over how to describe them.",
+    "options": [
+     "They do not deny bodies. They study how bodies are sorted.",
+     "This is close to the opposite of what they say.",
+     "No scholar in this debate claims that.",
+     "Right: bodies are real, and the sorting of bodies into two boxes involves choices."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sex-gender-13",
+   "unit": "gender-sexuality",
+   "topic": "sex-gender",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are examples of gender expression? Select all that apply.",
+   "options": [
+    "Wearing a tie to a wedding",
+    "Having two X chromosomes",
+    "Choosing a deeper voice for the answering machine",
+    "Knowing inwardly that one is a man"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Identity is what a person knows. Expression is what others can see or hear. The two need not match, for example when showing it would be risky.",
+    "options": [
+     "Right: clothes show gender to others.",
+     "Not right: chromosomes are part of sex.",
+     "Right: voice is a way to show gender.",
+     "Not right: that is gender identity. It becomes expression when it is shown."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sex-gender-14",
+   "unit": "gender-sexuality",
+   "topic": "sex-gender",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimates of how many people are intersex differ with the definition. A broad one gives 1.7%, a narrow one about 0.02%. In a group of 50,000 births, how many more would the broad definition count than the narrow one?",
+   "why": {
+    "correct": "Broad: $50{,}000 \\times 0.017 = 850$. Narrow: $50{,}000 \\times 0.0002 = 10$. The difference is 840."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        50000,
+        0.017
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        50000,
+        0.0002
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "births",
+    "tol": 2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 850,
+      "why": "That is the count under the broad definition. Take away the narrow count."
+     },
+     {
+      "value": 750,
+      "why": "You used 0.2% for the narrow definition. 0.02% is 0.0002."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-sex-gender-15",
+   "unit": "gender-sexuality",
+   "topic": "sex-gender",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two writers quote these two estimates, 1.7% and about 0.02%, and each calls the other a liar. What should a careful reader ask first?",
+   "options": [
+    "What each writer counts as intersex",
+    "Which of the two writers has the larger audience",
+    "Whether the two figures could be averaged to settle the matter",
+    "Which figure is the more surprising one"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An operational definition comes before a count. The broad figure is from a review by Fausto-Sterling and coworkers, and Leonard Sax argued for the narrow one in 2002.",
+    "options": [
+     "Right: the broad figure takes in many mild hormonal and chromosomal variations.",
+     "Reach does not make a number right.",
+     "An average of two definitions measures neither.",
+     "Surprise is no test of a number."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sex-gender-16",
+   "unit": "gender-sexuality",
+   "topic": "sex-gender",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In South Asia hijras have long held a recognized place as neither men nor women. What does this show about the gender binary?",
+   "options": [
+    "It is found in each society that has ever been studied",
+    "It came into being when birth certificates were first printed and filed",
+    "It is a kind of body that some babies are born with",
+    "It is one way to sort people, not the one way"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such roles have their own history and meaning. It is safer to describe each in its own terms than to translate it.",
+    "options": [
+     "The hijras are a counterexample: a recognized third category.",
+     "Sorting people into women and men is far older than such papers.",
+     "The binary is an arrangement of a society. A body is not one.",
+     "Right: other societies have recognized more than two categories."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sex-gender-17",
+   "unit": "gender-sexuality",
+   "topic": "sex-gender",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the summary.",
+   "why": {
+    "correct": "These words describe. None of them is a judgment."
+   },
+   "specific": {
+    "frame": "Bodily traits are used to record a person's ___ at birth. A person's own sense of being a woman, a man or neither is ___. If the two match, the person is called ___.",
+    "slots": {
+     "a": {
+      "label": "Recorded at birth",
+      "options": [
+       "sex",
+       "gender expression"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what a person shows through clothes, hair and manner."
+      }
+     },
+     "b": {
+      "label": "Own sense",
+      "options": [
+       "gender identity",
+       "the gender binary",
+       "doing gender"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a society's two-box arrangement.",
+       "2": "That is the acting out of gender for others."
+      }
+     },
+     "c": {
+      "label": "When they match",
+      "options": [
+       "cisgender",
+       "transgender",
+       "nonbinary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "For a transgender person the two differ.",
+       "2": "A nonbinary person is not only a woman or only a man."
+      }
+     }
+    },
+    "model": "Bodily traits are used to record a person's sex at birth. A person's own sense of being a woman, a man or neither is gender identity. If the two match, the person is called cisgender."
+   }
+  }
+ ]
+}
