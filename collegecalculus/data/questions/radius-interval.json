@@ -3,7 +3,7 @@
   "radius-interval-s1": {
    "kind": "visual",
    "title": "Read the limit of the ratios",
-   "text": "For $\\sum_{n=0}^\\infty \\frac{(x - 2)^n}{3^n(n + 1)}$ the limit of the ratios is $L = \\frac{|x - 2|}{3}$. The picture shows $L$.",
+   "text": "For $\\sum_{n=0}^\\infty \\frac{(x - 2)^n}{3^n(n + 1)}$ the limit of the ratios is $L = \\frac{|x - 2|}{3}$. The picture shows $L$. An open dot marks a place where $L$ is exactly 1.",
    "invented": true,
    "figure": "radius-interval-ratio"
   },
@@ -529,33 +529,33 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "Complete the argument for the series with terms (x + 5)ⁿ/(2ⁿ · √n).",
+   "q": "Complete the argument for the series with terms (x + 1)ⁿ/(4ⁿ · ∛n), from n = 1 on.",
    "why": {
-    "correct": "The interval is $[-7, -3)$."
+    "correct": "The interval is $[-5, 3)$."
    },
    "specific": {
-    "frame": "The limit of the ratios is ___. It is less than 1 for −7 < x < −3. At x = −3 the terms are ___, so the series diverges. At x = −7 the signs alternate and the sizes fall to 0, so it ___.",
+    "frame": "The limit of the ratios is ___. It is less than 1 for −5 < x < 3. At x = 3 the terms are ___, so the series diverges. At x = −5 the signs alternate and the sizes fall to 0, so it ___.",
     "slots": {
      "a": {
       "label": "Limit",
       "options": [
-       "|x + 5|/2",
-       "2|x + 5|"
+       "|x + 1|/4",
+       "4|x + 1|"
       ],
       "correct": 0,
       "why": {
-       "1": "The factor 2ⁿ stands below, so it divides."
+       "1": "The factor 4ⁿ stands below, so it divides."
       }
      },
      "b": {
       "label": "Terms",
       "options": [
-       "1/√n",
-       "2ⁿ/√n"
+       "1/∛n",
+       "4ⁿ/∛n"
       ],
       "correct": 0,
       "why": {
-       "1": "At x = −3 the power is 2ⁿ. It cancels with the 2ⁿ below."
+       "1": "At x = 3 the power is 4ⁿ. It cancels with the 4ⁿ below."
       }
      },
      "c": {
@@ -570,7 +570,7 @@
       }
      }
     },
-    "model": "The limit of the ratios is |x + 5|/2. It is less than 1 for −7 < x < −3. At x = −3 the terms are 1/√n, so the series diverges. At x = −7 the signs alternate and the sizes fall to 0, so it converges."
+    "model": "The limit of the ratios is |x + 1|/4. It is less than 1 for −5 < x < 3. At x = 3 the terms are 1/∛n, so the series diverges. At x = −5 the signs alternate and the sizes fall to 0, so it converges."
    }
   }
  ]
