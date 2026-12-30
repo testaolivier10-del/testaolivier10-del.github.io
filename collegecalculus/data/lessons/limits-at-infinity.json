@@ -1,0 +1,71 @@
+{
+ "topic": "limits-at-infinity",
+ "hook": "A cup of tea cools toward room temperature. The first minutes matter, but after an hour you hardly need a thermometer. \"In the long run\" is a limit too, one where $x$ itself runs off to infinity.",
+ "prereq": [
+  {
+   "q": "Which term of $7x^2 - 3x^5 + 4$ decides the ends of the graph?",
+   "options": [
+    "$-3x^5$",
+    "$7x^2$",
+    "4"
+   ],
+   "correct": 0,
+   "why": "The highest power outgrows the others.",
+   "review": "function-families"
+  },
+  {
+   "q": "Multiply $\\sqrt{x + 1} - 2$ by its conjugate. What do you get?",
+   "options": [
+    "$x - 3$",
+    "$x + 3$",
+    "$x - 1$"
+   ],
+   "correct": 0,
+   "why": "$(x + 1) - 4 = x - 3$.",
+   "review": "algebraic-limits"
+  }
+ ],
+ "figure": {
+  "figure": "limits-at-infinity-crossing",
+  "caption": "A limit at infinity asks where the outputs settle in the end. Crossing the line on the way is fine."
+ },
+ "chain": [
+  {
+   "cause": "$x$ grows without end",
+   "effect": "$\\frac{1}{x}$, $\\frac{1}{x^2}$ and $e^{-x}$ shrink to 0"
+  },
+  {
+   "cause": "You divide top and bottom by the highest power in the bottom",
+   "effect": "all small terms go to 0"
+  },
+  {
+   "cause": "The outputs settle on $L$ at one end",
+   "effect": "$y = L$ is a horizontal asymptote"
+  },
+  {
+   "cause": "A root contains $x^2$ and $x$ is negative",
+   "effect": "$\\sqrt{x^2} = -x$, so a minus sign appears"
+  }
+ ],
+ "ideas": [
+  "Rational functions: compare degrees. Bottom higher: 0. Equal: quotient of the leading coefficients. Top higher: $\\infty$ or $-\\infty$.",
+  "$\\sqrt{x^2} = |x|$, which is $-x$ on the way to $-\\infty$.",
+  "$\\infty - \\infty$: use the conjugate or one common fraction.",
+  "To remember: $e^{-x} \\to 0$ and $\\arctan x \\to \\frac{\\pi}{2}$ as $x \\to \\infty$."
+ ],
+ "misconception": {
+  "wrong": "A horizontal asymptote is a line the graph may not cross.",
+  "right": "It describes the far end only. $\\frac{\\sin x}{x}$ crosses $y = 0$ infinitely many times, and $y = 0$ is its horizontal asymptote."
+ },
+ "check": [
+  "ccl-limits-at-infinity-2",
+  "ccl-limits-at-infinity-3",
+  "ccl-limits-at-infinity-4",
+  "ccl-limits-at-infinity-5",
+  "ccl-limits-at-infinity-10",
+  "ccl-limits-at-infinity-11",
+  "ccl-limits-at-infinity-13",
+  "ccl-limits-at-infinity-16"
+ ],
+ "summary": "A limit at infinity tells you where the outputs settle far out. For a quotient, divide by the highest power in the bottom and let the small terms vanish. If the outputs settle on L, the line y = L is a horizontal asymptote. Each end is a separate question, and at the left end a root of x² brings in a minus sign."
+}

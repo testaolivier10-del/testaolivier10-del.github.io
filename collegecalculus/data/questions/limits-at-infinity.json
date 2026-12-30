@@ -1,0 +1,572 @@
+{
+ "stimuli": {
+  "limits-at-infinity-s1": {
+   "kind": "visual",
+   "title": "Two levels",
+   "text": "The graph shows $f(x) = \\frac{2x}{\\sqrt{x^2 + 1}}$.",
+   "invented": true,
+   "figure": "limits-at-infinity-two-levels"
+  },
+  "limits-at-infinity-s2": {
+   "kind": "quantitative",
+   "title": "Learning to type",
+   "text": "A person who learns to type reaches $W(t) = \\frac{60t + 80}{t + 4}$ words per minute after $t$ weeks of practice.",
+   "invented": true,
+   "table": {
+    "caption": "Typing speed (a model) (invented data for practice)",
+    "cols": [
+     "$t$ (weeks)",
+     "0",
+     "4",
+     "16",
+     "96"
+    ],
+    "rows": [
+     [
+      "$W$ (words per minute)",
+      "20",
+      "40",
+      "52",
+      "58.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-limits-at-infinity-1",
+   "unit": "limits",
+   "topic": "limits-at-infinity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a horizontal asymptote of a graph?",
+   "options": [
+    "A horizontal line that the graph does not touch",
+    "The highest line that the graph reaches",
+    "A horizontal line through a hole in the graph",
+    "A line $y = L$, where $L$ is the limit as $x \\to \\infty$ or $x \\to -\\infty$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Vertical asymptotes come from infinite outputs, horizontal ones from infinite inputs.",
+    "options": [
+     "Graphs may touch or cross it. What counts is what happens far out.",
+     "It has nothing to do with a highest value.",
+     "A hole is about one point. This is about the far ends.",
+     "Right: one end is enough."
+    ]
+   }
+  },
+  {
+   "id": "ccl-limits-at-infinity-2",
+   "unit": "limits",
+   "topic": "limits-at-infinity",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is $\\lim_{x \\to \\infty} f(x)$ ?",
+   "stimulus": "limits-at-infinity-s1",
+   "why": {
+    "correct": "Far to the right the graph runs along $y = 2$. For large $x$ the root is almost $x$, so the quotient is almost 2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The bottom grows, but so does the top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limits-at-infinity-3",
+   "unit": "limits",
+   "topic": "limits-at-infinity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is $\\lim_{x \\to -\\infty} f(x)$ ?",
+   "stimulus": "limits-at-infinity-s1",
+   "why": {
+    "correct": "For negative $x$ the top is negative and the root is positive. The quotient goes to −2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "The root is positive also for negative $x$, but the top is not."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limits-at-infinity-4",
+   "unit": "limits",
+   "topic": "limits-at-infinity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A student divides top and bottom by $x$ and writes $\\frac{2}{\\sqrt{1 + 1/x^2}}$ for each $x \\ne 0$. Where is this wrong?",
+   "stimulus": "limits-at-infinity-s1",
+   "options": [
+    "For large positive $x$",
+    "For negative $x$, because then $\\sqrt{x^2} = -x$",
+    "For $x$ close to 0, because $\\frac{1}{x^2}$ is large there",
+    "Nowhere: it is right"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "$\\sqrt{x^2} = |x|$. This one fact causes most wrong signs at $-\\infty$.",
+    "options": [
+     "There $x = \\sqrt{x^2}$, and the step is fine.",
+     "Right: moving $x$ under the root gives a minus sign, so the result is $\\frac{-2}{\\sqrt{1 + 1/x^2}}$.",
+     "The formula is right there for positive $x$, however large the term.",
+     "Test $x = -1$: $f(-1) = -\\sqrt{2}$, and the new formula gives $+\\sqrt{2}$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-limits-at-infinity-5",
+   "unit": "limits",
+   "topic": "limits-at-infinity",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many horizontal asymptotes can the graph of a function have at most?",
+   "stimulus": "limits-at-infinity-s1",
+   "why": {
+    "correct": "One for each end: $y = 2$ and $y = -2$ here. There is no third end."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "This graph already has two, one at each end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limits-at-infinity-6",
+   "unit": "limits",
+   "topic": "limits-at-infinity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is $\\lim_{t \\to \\infty} W(t)$, in words per minute?",
+   "stimulus": "limits-at-infinity-s2",
+   "why": {
+    "correct": "Divide top and bottom by $t$: $\\frac{60 + 80/t}{1 + 4/t} \\to \\frac{60}{1}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "words per minute",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is $\\frac{80}{4}$, the speed at the start. Far out the terms with $t$ decide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limits-at-infinity-7",
+   "unit": "limits",
+   "topic": "limits-at-infinity",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the gap $60 - W(t)$ as a single fraction, simplified.",
+   "stimulus": "limits-at-infinity-s2",
+   "why": {
+    "correct": "$\\frac{60(t + 4) - (60t + 80)}{t + 4} = \\frac{240 - 80}{t + 4} = \\frac{160}{t + 4}$."
+   },
+   "expr": {
+    "answer": "160/(t+4)",
+    "lhs": "60 - W(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0,
+     50
+    ],
+    "forbid": [
+     "-"
+    ],
+    "mistakes": [
+     {
+      "expr": "320/(t+4)",
+      "why": "$240 - 80 = 160$: the minus sign reaches both terms of the top."
+     },
+     {
+      "expr": "(160-120t)/(t+4)",
+      "why": "$60t - 60t = 0$. The terms with $t$ cancel."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limits-at-infinity-8",
+   "unit": "limits",
+   "topic": "limits-at-infinity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The speed reaches 55 at some time $t$. Find $t$ in weeks.",
+   "stimulus": "limits-at-infinity-s2",
+   "why": {
+    "correct": "$60t + 80 = 55(t + 4) = 55t + 220$ gives $5t = 140$ and $t = 28$. Or use the gap: $\\frac{160}{t + 4} = 5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      140,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "weeks",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "That is $t + 4$. Subtract 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limits-at-infinity-9",
+   "unit": "limits",
+   "topic": "limits-at-infinity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the limit mean for this person?",
+   "stimulus": "limits-at-infinity-s2",
+   "options": [
+    "The speed is 60 after about 60 weeks",
+    "The speed reaches 60 and then falls",
+    "The speed comes as close to 60 as you like, but stays below",
+    "The speed goes up by 60 words each week"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A horizontal asymptote is a long run level. Its unit is the unit of the output.",
+    "options": [
+     "After 60 weeks the model gives 57.5.",
+     "The gap $\\frac{160}{t + 4}$ is positive and keeps shrinking.",
+     "Right: the gap goes to 0 without being 0.",
+     "60 is a level, not a rate."
+    ]
+   }
+  },
+  {
+   "id": "ccl-limits-at-infinity-10",
+   "unit": "limits",
+   "topic": "limits-at-infinity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\lim_{x \\to \\infty} \\frac{5x^2 - 3x}{2x^2 + 7}$.",
+   "why": {
+    "correct": "Same degree: divide by $x^2$. $\\frac{5 - 3/x}{2 + 7/x^2} \\to \\frac{5}{2}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "The $x^2$ cancel, but the numbers in front stay."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        -3,
+        7
+       ]
+      },
+      "why": "Far out the terms with $x^2$ dominate, not the others."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limits-at-infinity-11",
+   "unit": "limits",
+   "topic": "limits-at-infinity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\lim_{x \\to -\\infty} \\frac{4x + 1}{x^2 - 9}$.",
+   "why": {
+    "correct": "The bottom has the higher degree and wins: $\\frac{4/x + 1/x^2}{1 - 9/x^2} \\to \\frac{0}{1} = 0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "The degrees differ. The bottom grows much faster than the top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limits-at-infinity-12",
+   "unit": "limits",
+   "topic": "limits-at-infinity",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is $\\lim_{x \\to -\\infty} \\frac{x^3 + 1}{2x^2 - x}$ ?",
+   "options": [
+    "$-\\infty$",
+    "$\\infty$",
+    "$\\frac{1}{2}$",
+    "0"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Keep the dominant term of the top and of the bottom, simplify, and look at the sign.",
+    "options": [
+     "Right: far out it behaves like $\\frac{x^3}{2x^2} = \\frac{x}{2}$, which goes to $-\\infty$ on the left.",
+     "That is the other end. Here $x$ is negative.",
+     "That would need equal degrees.",
+     "That would need the higher degree in the bottom."
+    ]
+   }
+  },
+  {
+   "id": "ccl-limits-at-infinity-13",
+   "unit": "limits",
+   "topic": "limits-at-infinity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $\\lim_{x \\to \\infty} \\left(\\sqrt{x^2 + 6x} - x\\right)$.",
+   "why": {
+    "correct": "Multiply by the conjugate: $\\frac{6x}{\\sqrt{x^2 + 6x} + x} = \\frac{6}{\\sqrt{1 + 6/x} + 1} \\to \\frac{6}{2} = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "$\\infty - \\infty$ is not 0. Use the conjugate."
+     },
+     {
+      "value": 6,
+      "why": "The bottom goes to $1 + 1 = 2$ after dividing by $x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limits-at-infinity-14",
+   "unit": "limits",
+   "topic": "limits-at-infinity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "$y = \\frac{8e^x}{e^x + 3}$ has two horizontal asymptotes, $y = 0$ and $y = L$. Find $L$.",
+   "why": {
+    "correct": "As $x \\to \\infty$, divide by $e^x$: $\\frac{8}{1 + 3e^{-x}} \\to 8$. As $x \\to -\\infty$, $e^x \\to 0$ and the quotient goes to 0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the value at $x = 0$: $\\frac{8}{4}$."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8,
+        3
+       ]
+      },
+      "why": "At the right end $e^x$ is huge and the 3 does not matter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limits-at-infinity-15",
+   "unit": "limits",
+   "topic": "limits-at-infinity",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For $a > 0$, find $\\lim_{x \\to \\infty} \\frac{\\sqrt{a^2x^2 + 1}}{x + 5}$ in terms of $a$.",
+   "why": {
+    "correct": "For large $x$ the root is almost $\\sqrt{a^2x^2} = ax$. Dividing by $x$: $\\frac{\\sqrt{a^2 + 1/x^2}}{1 + 5/x} \\to \\sqrt{a^2} = a$."
+   },
+   "expr": {
+    "answer": "a",
+    "vars": [
+     "a"
+    ],
+    "domain": [
+     0.5,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "a^2",
+      "why": "Take the root of $a^2$."
+     },
+     {
+      "expr": "a/5",
+      "why": "The 5 is next to nothing beside a large $x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-limits-at-infinity-16",
+   "unit": "limits",
+   "topic": "limits-at-infinity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is $\\lim_{x \\to \\infty} \\cos x$ ?",
+   "options": [
+    "0, the middle of the wave",
+    "It does not exist",
+    "1, the highest value",
+    "$\\infty$, since $x$ goes to $\\infty$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "But $\\frac{\\cos x}{x} \\to 0$, by the squeeze theorem: the swings get smaller.",
+    "options": [
+     "The outputs keep coming back to 1 and −1.",
+     "Right: the outputs swing between −1 and 1 forever, however far you go.",
+     "They also reach −1, again and again.",
+     "The outputs stay between −1 and 1."
+    ]
+   }
+  },
+  {
+   "id": "ccl-limits-at-infinity-17",
+   "unit": "limits",
+   "topic": "limits-at-infinity",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement is right? Select all that apply.",
+   "options": [
+    "A graph stays on one side of its horizontal asymptote",
+    "Each rational function has a horizontal asymptote",
+    "$\\arctan x$ goes to $\\frac{\\pi}{2}$ at both ends",
+    "$e^{-x}$ has the horizontal asymptote $y = 0$"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Check the two ends one at a time.",
+    "options": [
+     "Not right: $\\frac{x}{x^2 + 1}$ crosses $y = 0$ at the origin.",
+     "Not right: $\\frac{x^2}{x + 1}$ has none, since the top has the higher degree.",
+     "Not right: at the left end it goes to $-\\frac{\\pi}{2}$.",
+     "Right: $e^{-x} \\to 0$ as $x \\to \\infty$. At the other end it grows without end."
+    ]
+   }
+  }
+ ]
+}
