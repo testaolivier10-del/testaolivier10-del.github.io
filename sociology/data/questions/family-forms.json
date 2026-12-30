@@ -1,0 +1,612 @@
+{
+ "stimuli": {
+  "family-forms-s1": {
+   "kind": "quantitative",
+   "title": "Who lives with relatives beyond parents and children?",
+   "text": "Researchers sorted people in 130 countries by the kind of household they live in. Worldwide, 38% of people live with extended family.",
+   "source": "Pew Research Center, Religion and Living Arrangements Around the World, December 12, 2019 (censuses and surveys in 130 countries since 2010)",
+   "table": {
+    "caption": "Extended families by region",
+    "cols": [
+     "Region",
+     "Live with extended family",
+     "People in the average person's home"
+    ],
+    "rows": [
+     [
+      "Asia-Pacific",
+      "45%",
+      "5.0"
+     ],
+     [
+      "Sub-Saharan Africa",
+      "35%",
+      "6.9"
+     ],
+     [
+      "Latin America and Caribbean",
+      "32%",
+      "4.6"
+     ],
+     [
+      "North America",
+      "11%",
+      "3.3"
+     ]
+    ]
+   }
+  },
+  "family-forms-s2": {
+   "kind": "text",
+   "title": "Three weddings",
+   "text": "Notes from a student project on where couples live and whose family the children join.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Case 1.</b> After the wedding Tuyet moves into her husband's parents' house. Their children carry his family name and are written into his family's book.<br><b>Case 2.</b> Biram moves to his wife's village. Their children belong to her clan, and the land goes from her to their daughters. In quarrels, the children turn to her brother.<br><b>Case 3.</b> Lars and Odile rent an apartment in a town where neither has relatives. The baby has two last names and four grandparents who send gifts."
+  },
+  "family-forms-s3": {
+   "kind": "quantitative",
+   "title": "Who is family?",
+   "text": "A survey in an invented city asked 500 adults whether each group below is a family.",
+   "invented": true,
+   "table": {
+    "caption": "What counts as a family (invented data for practice)",
+    "cols": [
+     "Group",
+     "Say yes"
+    ],
+    "rows": [
+     [
+      "Married couple with two children",
+      "495"
+     ],
+     [
+      "Grandmother raising a grandson",
+      "470"
+     ],
+     [
+      "Unmarried couple without children",
+      "290"
+     ],
+     [
+      "Three old friends who share a home and care for one another",
+      "205"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-family-forms-1",
+   "unit": "family",
+   "topic": "family-forms",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which household is a nuclear family?",
+   "options": [
+    "A father and his two daughters",
+    "A couple, their son and the husband's mother in one house",
+    "Four students who share the rent of an apartment",
+    "Two brothers, their wives and five cousins on one farm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Some books use the term for two parents with children and speak of a one-parent family beside it. This page counts both.",
+    "options": [
+     "Right: a parent and children form a unit of their own, and one parent is enough.",
+     "The grandmother makes it an extended family.",
+     "They share a home and no tie of kinship.",
+     "Several couples and their children together form an extended family."
+    ]
+   }
+  },
+  {
+   "id": "sgy-family-forms-2",
+   "unit": "family",
+   "topic": "family-forms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as high is the share in Asia-Pacific as in North America?",
+   "stimulus": "family-forms-s1",
+   "why": {
+    "correct": "$\\frac{45}{11} \\approx 4.1$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      45,
+      11
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        45,
+        11
+       ]
+      },
+      "why": "That is the gap in percentage points. The question asks how many times as high."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        11,
+        45
+       ]
+      },
+      "why": "You turned the fraction around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-family-forms-3",
+   "unit": "family",
+   "topic": "family-forms",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Homes are largest in sub-Saharan Africa, yet the share in extended families is higher in Asia-Pacific. How can both be true?",
+   "stimulus": "family-forms-s1",
+   "options": [
+    "The two regions were counted in different years, so the numbers do not fit together",
+    "Large homes are extended families by definition",
+    "Homes also grow through more children",
+    "People in Asia-Pacific tend to live alone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Size and form are two questions. Ask who is in the home before you name it.",
+    "options": [
+     "Both columns come from the same project. The years differ a little by country, which would not explain this.",
+     "The type depends on who lives there, not on how many.",
+     "Right: a couple with six children is a large nuclear family.",
+     "A region with 45% in extended families and homes of five shows the reverse."
+    ]
+   }
+  },
+  {
+   "id": "sgy-family-forms-4",
+   "unit": "family",
+   "topic": "family-forms",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A reader concludes: \"Nine in ten North Americans do not care about their grandparents.\" What is wrong with this?",
+   "stimulus": "family-forms-s1",
+   "options": [
+    "The share in North America is really 45%",
+    "Living apart does not mean having no contact",
+    "Grandparents are not part of an extended family",
+    "The table shows how people feel, and feelings change from year to year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Relatives who live apart and still help one another are sometimes called a modified extended family.",
+    "options": [
+     "That is the figure for Asia-Pacific.",
+     "Right: the table counts homes, not visits, money or phone calls.",
+     "They are, whether or not they share the home.",
+     "The table says nothing about feelings."
+    ]
+   }
+  },
+  {
+   "id": "sgy-family-forms-5",
+   "unit": "family",
+   "topic": "family-forms",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which words fit case 2?",
+   "stimulus": "family-forms-s2",
+   "options": [
+    "Matrilineal and matrilocal",
+    "Patrilineal and matrilocal",
+    "Bilateral and neolocal, since both of them belong to a village",
+    "Matrilineal and patrilocal"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Descent asks whose line the children join. Residence asks where the couple lives. They are two separate rules.",
+    "options": [
+     "Right: the children join the mother's line, and the couple lives with her people.",
+     "The couple does live with her people, but the line is hers too.",
+     "That fits case 3, where both sides count and the home is new.",
+     "The line is hers, but the couple did not move to his people."
+    ]
+   }
+  },
+  {
+   "id": "sgy-family-forms-6",
+   "unit": "family",
+   "topic": "family-forms",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In case 2 the children turn to their mother's brother. What does this show about matrilineal descent?",
+   "stimulus": "family-forms-s2",
+   "options": [
+    "The father has no contact with his children",
+    "Women decide on each matter in such a society, from land to war",
+    "The case has been misread, since uncles belong to patrilineal societies",
+    "It is not the same as rule by women"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Rule by women is called matriarchy. Researchers have found many matrilineal societies and no clear case of a society ruled by women as men have ruled others.",
+    "options": [
+     "The notes do not say so. Fathers are often close to them.",
+     "A line through women is one thing. Who holds power is another.",
+     "The mother's brother is a central figure in many matrilineal ones.",
+     "Right: men of the mother's line often hold authority."
+    ]
+   }
+  },
+  {
+   "id": "sgy-family-forms-7",
+   "unit": "family",
+   "topic": "family-forms",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the notes alone fail to tell us?",
+   "stimulus": "family-forms-s2",
+   "options": [
+    "Where each couple lives",
+    "Which side the children are counted with",
+    "How common each form is",
+    "Whether the rules of descent and residence differ from one case to the next"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cases show the range of forms. A count needs a survey or a census.",
+    "options": [
+     "Each case states it.",
+     "Each case tells this, by name, clan or gifts.",
+     "Right: three cases show what exists and not how often.",
+     "They do, and the notes show it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-family-forms-8",
+   "unit": "family",
+   "topic": "family-forms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the adults say that the three old friends are a family?",
+   "stimulus": "family-forms-s3",
+   "why": {
+    "correct": "$\\frac{205}{500} = 41\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      205,
+      500
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        290,
+        500
+       ]
+      },
+      "why": "That is the share for the unmarried couple."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        295,
+        500
+       ]
+      },
+      "why": "That is the share who do not say yes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-family-forms-9",
+   "unit": "family",
+   "topic": "family-forms",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the drop from 495 to 205 show about the word \"family\"?",
+   "stimulus": "family-forms-s3",
+   "options": [
+    "Its edges are drawn by custom",
+    "The word means whatever a speaker wants it to mean",
+    "People who say no are cold to their friends",
+    "A legal definition decides what people answer"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The edge matters: it can decide who may visit in a hospital, inherit a lease or take leave from work.",
+    "options": [
+     "Right: nearly all agree on the center and quarrel over the rim.",
+     "Answers would then look random. Here they follow a clear order.",
+     "Refusing a word says little about how they treat people.",
+     "Nobody asked about the law, and many answers differ from it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-family-forms-10",
+   "unit": "family",
+   "topic": "family-forms",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "One of the three friends is taken to the hospital. The desk asks, \"Are you family?\" Which idea links this private moment to social structure?",
+   "stimulus": "family-forms-s3",
+   "options": [
+    "The friends have not tried hard enough to be close",
+    "Hospitals dislike older people",
+    "Friendship is a weaker feeling than love for a brother or sister",
+    "Institutions decide which ties count"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Some places let patients name anyone they choose as next of kin. The tie stays the same, and the door opens.",
+    "options": [
+     "They share a home and care. The rule looks at something else.",
+     "Nothing in the case points to that.",
+     "The desk does not measure feelings. It checks a category.",
+     "Right: the rule of a hospital turns a definition into an open or a closed door."
+    ]
+   }
+  },
+  {
+   "id": "sgy-family-forms-11",
+   "unit": "family",
+   "topic": "family-forms",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sociologist says that the family is a social institution. What does the word add to \"people who love one another\"?",
+   "options": [
+    "A public building with an office and paid staff, such as a city hall",
+    "A contract signed before a judge",
+    "A lasting pattern of roles and rules",
+    "A proof that love plays no part"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You met social institutions in chapter 5. The family is the one that most people enter first.",
+    "options": [
+     "In sociology an institution is a pattern, not a building.",
+     "Marriage may involve one. Many families have none.",
+     "Right: it meets needs such as raising children, whoever fills the roles.",
+     "Love may be there. The word points to the pattern around it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-family-forms-12",
+   "unit": "family",
+   "topic": "family-forms",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In much of history a farm family worked its land together. In an industrial city each adult earns a wage. Why did many scholars expect the nuclear family to become more common?",
+   "options": [
+    "City people stop feeling anything for their relatives",
+    "Small units can move to where the jobs are",
+    "Factories forbade grandparents by law",
+    "Extended families did not exist before factories, so there was nothing else to change"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "William Goode made this argument in 1963. Later work showed that nuclear homes were already usual in northwestern Europe before factories.",
+    "options": [
+     "Studies of cities found busy ties among relatives.",
+     "Right: a wage goes with a person, and land does not.",
+     "No such law explains the change.",
+     "They did exist, though shorter lives made three generations in one home less common than people think."
+    ]
+   }
+  },
+  {
+   "id": "sgy-family-forms-13",
+   "unit": "family",
+   "topic": "family-forms",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are examples of polygamy? Select all that apply.",
+   "options": [
+    "A man is married to two women at the same time",
+    "A woman marries, divorces and marries again",
+    "Two brothers are married to one woman",
+    "A man has a wife and a secret girlfriend"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "About 2% of people in the world live in polygamous households, mostly in West and Central Africa (Pew, 2019).",
+    "options": [
+     "Right: this is polygyny, the more common kind.",
+     "Not right: she has one husband at a time.",
+     "Right: this is polyandry, known from parts of the Himalayas.",
+     "Not right: this breaks a rule of monogamy. It is not a second marriage."
+    ]
+   }
+  },
+  {
+   "id": "sgy-family-forms-14",
+   "unit": "family",
+   "topic": "family-forms",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the 20th century a comparison of several hundred small societies found that most of them allowed a man more than one wife. A blogger writes, \"So most marriages in history had several wives.\" Where is the slip?",
+   "options": [
+    "The comparison left out societies that had marriage rules",
+    "A society that allows several wives forbids having just one",
+    "The number of societies was too small to say anything about rules",
+    "Allowed is not the same as common"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A second slip: a small society and a giant one each count once in such a list, so it says little about the share of people.",
+    "options": [
+     "It was about marriage rules.",
+     "It permits both, and one was usual.",
+     "Several hundred is a broad base for the rule. The trouble is with the step from rule to practice.",
+     "Right: in such societies most men had one wife, since wives and wealth were limited."
+    ]
+   }
+  },
+  {
+   "id": "sgy-family-forms-15",
+   "unit": "family",
+   "topic": "family-forms",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "After moving to a new city, Dario calls his neighbor \"Auntie\". She has his key, feeds his son and sits at the front at the boy's school play. What is she to them?",
+   "options": [
+    "A secondary group member",
+    "A member of the nuclear family",
+    "Fictive kin",
+    "A relative by bilateral descent"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Carol Stack described such webs in a poor Black neighborhood in <i>All Our Kin</i> (1974). They moved food, money and child care to where they were needed.",
+    "options": [
+     "Secondary ties are cool and serve a purpose. This one is warm.",
+     "That is Dario and his son.",
+     "Right: she is treated as a relative without blood or law.",
+     "Descent links parents and children on both sides, and she is neither."
+    ]
+   }
+  },
+  {
+   "id": "sgy-family-forms-16",
+   "unit": "family",
+   "topic": "family-forms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A street has 5 homes with 2 people each and 1 home with 8 people. In what size of home does the average person on the street live?",
+   "why": {
+    "correct": "There are $5 \\times 2 + 8 = 18$ people. Ten of them live with 2 in the home, and eight live with 8: $\\frac{10 \\times 2 + 8 \\times 8}{18} = \\frac{84}{18} \\approx 4.7$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      84,
+      18
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the size of the average home: 18 people in 6 homes. The question asks about the average person."
+     },
+     {
+      "value": 5,
+      "why": "That is halfway between 2 and 8. Weigh each size by the people who live in it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-family-forms-17",
+   "unit": "family",
+   "topic": "family-forms",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on households, lines and homes of couples.",
+   "why": {
+    "correct": "Three questions: who lives here, whose line, and where do couples go?"
+   },
+   "specific": {
+    "frame": "A home with parents, children and a grandmother is an ___ family. Children who join the mother's line have ___ descent. A couple in a new home of its own is ___.",
+    "slots": {
+     "a": {
+      "label": "Household",
+      "options": [
+       "extended",
+       "nuclear"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A nuclear family is parents, or one parent, and children."
+      }
+     },
+     "b": {
+      "label": "Line",
+      "options": [
+       "matrilineal",
+       "patrilineal",
+       "bilateral"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That line runs through the father.",
+       "2": "That counts both sides."
+      }
+     },
+     "c": {
+      "label": "Home",
+      "options": [
+       "neolocal",
+       "patrilocal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then they would live with or near his family."
+      }
+     }
+    },
+    "model": "A home with parents, children and a grandmother is an extended family. Children who join the mother's line have matrilineal descent. A couple in a new home of its own is neolocal."
+   }
+  }
+ ]
+}
