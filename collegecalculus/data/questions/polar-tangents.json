@@ -1,11 +1,29 @@
 {
  "stimuli": {
   "polar-tangents-s1": {
-   "kind": "visual",
+   "kind": "quantitative",
    "title": "The curve $r = 2 + \\cos\\theta$",
-   "text": "The picture shows the curve with four of its tangents.",
+   "text": "The curve goes once around the pole. The table shows four of its points.",
    "source": "Computed for practice",
-   "figure": "polar-tangents-oval"
+   "table": {
+    "caption": "The curve $r = 2 + \\cos\\theta$",
+    "cols": [
+     "$\\theta$",
+     "0",
+     "$\\frac{\\pi}{2}$",
+     "$\\pi$",
+     "$\\frac{3\\pi}{2}$"
+    ],
+    "rows": [
+     [
+      "$r$",
+      "3",
+      "2",
+      "1",
+      "2"
+     ]
+    ]
+   }
   },
   "polar-tangents-s2": {
    "kind": "quantitative",
@@ -42,21 +60,25 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Find $\\frac{dy}{dx}$ at $\\theta = \\frac{\\pi}{2}$.",
+   "q": "Find $\\frac{dy}{dx}$ at $\\theta = \\frac{\\pi}{3}$. Give the exact value.",
    "stimulus": "polar-tangents-s1",
    "why": {
-    "correct": "$r = 2$ and $\\frac{dr}{d\\theta} = -\\sin\\theta = -1$. So $\\frac{dy}{d\\theta} = -1 \\cdot 1 + 2 \\cdot 0 = -1$ and $\\frac{dx}{d\\theta} = -1 \\cdot 0 - 2 \\cdot 1 = -2$. The slope is $\\frac{-1}{-2} = \\frac{1}{2}$."
+    "correct": "$r = \\frac{5}{2}$ and $\\frac{dr}{d\\theta} = -\\sin\\theta = -\\frac{\\sqrt{3}}{2}$. So $\\frac{dy}{d\\theta} = -\\frac{\\sqrt{3}}{2} \\cdot \\frac{\\sqrt{3}}{2} + \\frac{5}{2} \\cdot \\frac{1}{2} = \\frac{1}{2}$ and $\\frac{dx}{d\\theta} = -\\frac{\\sqrt{3}}{2} \\cdot \\frac{1}{2} - \\frac{5}{2} \\cdot \\frac{\\sqrt{3}}{2} = -\\frac{3\\sqrt{3}}{2}$. The slope is $-\\frac{1}{3\\sqrt{3}} = -\\frac{\\sqrt{3}}{9} \\approx -0.19$."
    },
    "expr": {
-    "answer": "1/2",
+    "answer": "-sqrt(3)/9",
     "mistakes": [
      {
-      "expr": "-1",
+      "expr": "-sqrt(3)/2",
       "why": "That is $\\frac{dr}{d\\theta}$. It says how the distance changes, not how steep the curve is."
      },
      {
-      "expr": "2",
+      "expr": "-3sqrt(3)",
       "why": "The quotient is upside down."
+     },
+     {
+      "expr": "sqrt(3)",
+      "why": "That is the slope of the ray $\\theta = \\frac{\\pi}{3}$, not of the curve."
      }
     ]
    }
@@ -69,21 +91,21 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "At $\\theta = 0$, $\\frac{dr}{d\\theta} = 0$. What is the tangent there?",
+   "q": "At $\\theta = \\pi$, $\\frac{dr}{d\\theta} = 0$. What is the tangent there?",
    "stimulus": "polar-tangents-s1",
    "options": [
     "Horizontal, since the derivative is 0",
-    "It has the slope 3",
+    "It has the slope $-1$",
     "Vertical",
     "There is no tangent at this point"
    ],
    "correct": 2,
    "why": {
-    "correct": "If $r$ is largest or smallest, the tangent is perpendicular to the ray. At $\\theta = 0$ the ray is horizontal.",
+    "correct": "If $r$ is largest or smallest (and not 0), the tangent is perpendicular to the ray. At $\\theta = \\pi$ the ray is horizontal.",
     "options": [
      "$\\frac{dr}{d\\theta} = 0$ only says that the distance from the pole does not change for a moment.",
-     "3 is $\\frac{dy}{d\\theta}$. The bottom of the quotient is 0.",
-     "Right: $\\frac{dx}{d\\theta} = 0$ and $\\frac{dy}{d\\theta} = r = 3 \\ne 0$.",
+     "$-1$ is $\\frac{dy}{d\\theta}$. The bottom of the quotient is 0.",
+     "Right: $\\frac{dx}{d\\theta} = 0$ and $\\frac{dy}{d\\theta} = r\\cos\\pi = -1 \\ne 0$.",
      "The curve is smooth there. The slope is not a number, but the tangent exists."
     ]
    }

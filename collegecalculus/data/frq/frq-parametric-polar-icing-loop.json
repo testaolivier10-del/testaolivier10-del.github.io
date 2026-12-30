@@ -2,7 +2,7 @@
  "id": "frq-parametric-polar-icing-loop",
  "type": "problem",
  "points": 10,
- "title": "A loop of icing",
+ "title": "A balloon made of icing",
  "units": [
   "parametric-polar"
  ],
@@ -17,7 +17,7 @@
   "4",
   "6"
  ],
- "stimulus": "<p>A machine decorates cakes. Its nozzle moves with $x = \\frac{t^3}{3} - 4t$ and $y = 2t^2$ for $-4 \\le t \\le 4$, in centimeters, with $t$ in seconds. It leaves an even line of icing. The line crosses itself once and makes a loop. (All numbers are invented for practice.)</p>",
+ "stimulus": "<p>A machine decorates cakes. In $2\\pi$ seconds its nozzle moves once along the closed line $x = 4\\sin t + \\frac{5}{2}\\sin 2t$, $y = 12\\cos t + \\frac{3}{2}\\cos 2t$, $0 \\le t \\le 2\\pi$, in centimeters, and leaves a line of icing. The line crosses itself once. It looks like a balloon: a large loop at the top, and a small loop below it, the knot. (All numbers are invented for practice.)</p>",
  "parts": [
   {
    "label": "a",
@@ -25,19 +25,50 @@
    "prompt": "Find the point where the line crosses itself, and the two values of $t$ that belong to it.",
    "rubric": [
     {
-     "point": "$x$ changes its sign and $y$ does not when $t$ becomes $-t$, so a crossing needs $x = 0$: $t\\left(\\frac{t^2}{3} - 4\\right) = 0$.",
+     "point": "$t$ and $2\\pi - t$ give the same $y$ and opposite $x$, so a crossing needs $x = 0$: $\\sin t\\,(4 + 5\\cos t) = 0$, so $\\cos t = -\\frac{4}{5}$.",
      "accept": [
-      "solves $x(t) = x(-t)$ in another way"
+      "uses $t$ and $-t$ in place of $t$ and $2\\pi - t$"
      ]
     },
     {
-     "point": "$t = \\pm 2\\sqrt{3}$, at the point $(0, 24)$.",
+     "point": "$t \\approx 2.50$ and $t \\approx 3.79$, at the point $(0, -9.18)$.",
      "accept": [
-      "$t \\approx \\pm 3.46$"
+      "$t = \\arccos\\left(-\\frac{4}{5}\\right)$ and $2\\pi - \\arccos\\left(-\\frac{4}{5}\\right)$",
+      "$t \\approx 3.78$ for the second value"
      ]
     }
    ],
-   "sample": "For $t$ and $-t$ the height $y$ is the same, and $x$ has opposite signs. So the two points agree only if $x = 0$. $\\frac{t^3}{3} = 4t$ gives $t = 0$ or $t^2 = 12$. The values $t = \\pm 2\\sqrt{3}$ lead to $y = 24$. The crossing is at $(0, 24)$."
+   "sample": "If $t$ is replaced by $2\\pi - t$, the cosines stay the same and the sines change their sign. So the height is the same, and $x$ has the opposite sign. The two points agree only if $x = 0$. With $\\sin 2t = 2\\sin t\\cos t$ we get $x = \\sin t\\,(4 + 5\\cos t)$. $\\sin t = 0$ gives the top and the bottom of the line, and the nozzle passes each of them once. $\\cos t = -\\frac{4}{5}$ gives $t \\approx 2.50$ and $t \\approx 6.28 - 2.50 \\approx 3.79$. There $\\cos 2t = 2 \\cdot \\frac{16}{25} - 1 = 0.28$, so $y = -9.6 + 0.42 = -9.18$. The crossing is at $(0, -9.18)$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "value",
+      "args": [
+       "12*cos(x)+1.5*cos(2x)",
+       {
+        "fn": "value",
+        "args": [
+         "arccos(x)",
+         -0.8
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.03,
+     "mistakes": [
+      {
+       "value": -10.5,
+       "why": "That is the lowest point, at $t = \\pi$. The nozzle passes it only once."
+      },
+      {
+       "value": -9.6,
+       "why": "You left out the part with $\\cos 2t$."
+      }
+     ]
+    }
+   }
   },
   {
    "label": "b",
@@ -45,40 +76,40 @@
    "prompt": "Find the slopes of the two tangents at the crossing.",
    "rubric": [
     {
-     "point": "$\\frac{dy}{dx} = \\frac{4t}{t^2 - 4}$.",
+     "point": "$\\frac{dy}{dx} = \\frac{-12\\sin t - 3\\sin 2t}{4\\cos t + 5\\cos 2t}$.",
      "accept": [
-      "the quotient of the two derivatives"
+      "the quotient of the two derivatives in another form"
      ]
     },
     {
-     "point": "$\\frac{8\\sqrt{3}}{8} = \\sqrt{3}$ and $-\\sqrt{3}$.",
+     "point": "$\\frac{-4.32}{-1.8} = 2.4$ and $-2.4$.",
      "accept": [
-      "angles of $60^\\circ$ and $120^\\circ$"
+      "$\\frac{12}{5}$ and $-\\frac{12}{5}$"
      ]
     }
    ],
-   "sample": "$\\frac{dx}{dt} = t^2 - 4$ and $\\frac{dy}{dt} = 4t$. At $t = 2\\sqrt{3}$ the slope is $\\frac{8\\sqrt{3}}{12 - 4} = \\sqrt{3}$, and at $t = -2\\sqrt{3}$ it is $-\\sqrt{3}$.",
+   "sample": "$\\frac{dx}{dt} = 4\\cos t + 5\\cos 2t$ and $\\frac{dy}{dt} = -12\\sin t - 3\\sin 2t$. At the first passage $\\cos t = -0.8$ and $\\sin t = 0.6$, so $\\cos 2t = 0.28$ and $\\sin 2t = -0.96$. Then $\\frac{dx}{dt} = -3.2 + 1.4 = -1.8$ and $\\frac{dy}{dt} = -7.2 + 2.88 = -4.32$. The slope is $\\frac{-4.32}{-1.8} = 2.4$. At the second passage the sines change their sign, so the slope is $-2.4$.",
    "check": {
     "type": "numeric",
     "numeric": {
      "from": {
       "fn": "value",
       "args": [
-       "4*x/(x^2-4)",
+       "(12*sin(x)+3*sin(2x))/(-4*cos(x)-5*cos(2x))",
        {
         "fn": "value",
         "args": [
-         "2*sqrt(3)",
-         0
+         "arccos(x)",
+         -0.8
         ]
        }
       ]
      },
      "prob": false,
-     "tol": 0.01,
+     "tol": 0.02,
      "mistakes": [
       {
-       "value": 0.577,
+       "value": 0.4167,
        "why": "The quotient is upside down. The rate of $y$ belongs on top."
       }
      ]
@@ -88,47 +119,40 @@
   {
    "label": "c",
    "points": 3,
-   "prompt": "Show that the speed of the nozzle is $t^2 + 4$ centimeters per second, and find the length of the icing in the loop.",
+   "prompt": "The speed of the nozzle is $9 + 4\\cos t - 4\\cos 2t$, in centimeters per second. Confirm this at $t = \\frac{\\pi}{2}$ from the two derivatives. Then find the length of the whole line of icing.",
    "rubric": [
     {
-     "point": "$(t^2 - 4)^2 + 16t^2 = t^4 + 8t^2 + 16 = (t^2 + 4)^2$.",
+     "point": "At $\\frac{\\pi}{2}$: $\\frac{dx}{dt} = -5$ and $\\frac{dy}{dt} = -12$, so the speed is $\\sqrt{25 + 144} = 13$. The formula gives $9 + 0 + 4 = 13$ too.",
      "accept": [
-      "shows the perfect square"
+      "shows that $\\left(\\frac{dx}{dt}\\right)^2 + \\left(\\frac{dy}{dt}\\right)^2$ is the square of the formula for each $t$"
      ]
     },
     {
-     "point": "Length $\\int_{-2\\sqrt{3}}^{2\\sqrt{3}} (t^2 + 4)\\,dt$.",
+     "point": "Length $\\int_0^{2\\pi} (9 + 4\\cos t - 4\\cos 2t)\\,dt$.",
      "accept": [
-      "twice the integral from 0"
+      "twice the integral from 0 to $\\pi$"
      ]
     },
     {
-     "point": "$32\\sqrt{3} \\approx 55.4$ cm.",
+     "point": "$18\\pi \\approx 56.5$ cm.",
      "accept": [
-      "55.4"
+      "56.5"
      ]
     }
    ],
-   "sample": "The speed is $\\sqrt{(t^2 - 4)^2 + (4t)^2} = \\sqrt{(t^2 + 4)^2} = t^2 + 4$, which is positive. The loop belongs to $-2\\sqrt{3} \\le t \\le 2\\sqrt{3}$. Its length is $2\\left[\\frac{t^3}{3} + 4t\\right]_0^{2\\sqrt{3}} = 2(8\\sqrt{3} + 8\\sqrt{3}) = 32\\sqrt{3} \\approx 55.4$ cm.",
+   "sample": "At $t = \\frac{\\pi}{2}$, $\\frac{dx}{dt} = 4 \\cdot 0 + 5 \\cdot (-1) = -5$ and $\\frac{dy}{dt} = -12 \\cdot 1 - 3 \\cdot 0 = -12$. The speed is $\\sqrt{25 + 144} = 13$ cm/s, and the formula gives $9 + 0 - 4 \\cdot (-1) = 13$ as well. The length is $\\int_0^{2\\pi} (9 + 4\\cos t - 4\\cos 2t)\\,dt = \\left[9t + 4\\sin t - 2\\sin 2t\\right]_0^{2\\pi} = 18\\pi \\approx 56.5$ cm.",
    "check": {
     "type": "numeric",
     "numeric": {
      "from": {
-      "fn": "mul",
+      "fn": "value",
       "args": [
-       2,
+       "18*x",
        {
-        "fn": "integral",
+        "fn": "value",
         "args": [
-         "x^2+4",
-         0,
-         {
-          "fn": "value",
-          "args": [
-           "2*sqrt(3)",
-           0
-          ]
-         }
+         "pi",
+         0
         ]
        }
       ]
@@ -137,12 +161,12 @@
      "tol": 0.1,
      "mistakes": [
       {
-       "value": 27.7,
-       "why": "That is half of the loop."
+       "value": 28.3,
+       "why": "That is one half of the line, from $t = 0$ to $\\pi$."
       },
       {
-       "value": 74.7,
-       "why": "You used the whole time from $-4$ to 4. The ends do not belong to the loop."
+       "value": 13,
+       "why": "That is the speed at one moment. Integrate the speed over the whole time."
       }
      ]
     }
@@ -151,34 +175,33 @@
   {
    "label": "d",
    "points": 2,
-   "prompt": "The loop is to be filled with jam. Find its area.",
+   "prompt": "Someone wants the area of the whole figure and works out $\\left|\\int_0^{2\\pi} x\\,\\frac{dy}{dt}\\,dt\\right|$. Find this number. Is it the area of the large loop and the knot together? Give a reason.",
    "rubric": [
     {
-     "point": "Area $\\left|\\int y\\,\\frac{dx}{dt}\\,dt\\right| = \\left|\\int_{-2\\sqrt{3}}^{2\\sqrt{3}} 2t^2(t^2 - 4)\\,dt\\right|$.",
+     "point": "$\\frac{111\\pi}{2} \\approx 174$ cm².",
      "accept": [
-      "$\\int x\\,\\frac{dy}{dt}\\,dt$ with the same limits"
+      "174"
      ]
     },
     {
-     "point": "$\\frac{512\\sqrt{3}}{5} \\approx 177$ cm².",
+     "point": "No. The nozzle runs around the two loops in opposite directions, so the integral gives the large loop minus the knot.",
      "accept": [
-      "177"
+      "the knot is counted with the other sign"
      ]
     }
    ],
-   "sample": "$2\\int_0^{2\\sqrt{3}} (2t^4 - 8t^2)\\,dt = 2\\left[\\frac{2t^5}{5} - \\frac{8t^3}{3}\\right]_0^{2\\sqrt{3}}$. With $t^3 = 24\\sqrt{3}$ and $t^5 = 288\\sqrt{3}$ this is $2(115.2\\sqrt{3} - 64\\sqrt{3}) = 102.4\\sqrt{3} \\approx 177$ cm².",
+   "sample": "Multiply out: $x\\,\\frac{dy}{dt} = -48\\sin^2 t - 42\\sin t\\sin 2t - \\frac{15}{2}\\sin^2 2t$. Over a full turn, $\\sin^2 t$ and $\\sin^2 2t$ give $\\pi$ each. $\\sin t\\sin 2t = 2\\sin^2 t\\cos t$ gives 0. So the integral is $-48\\pi - \\frac{15\\pi}{2} = -\\frac{111\\pi}{2}$, and its size is about 174 cm². It is not the whole area. At the crossing the line changes its sense of turning: the nozzle runs clockwise around the large loop and counterclockwise around the knot. So the knot is subtracted. For the whole area, work out each loop on its own and add the two sizes.",
    "check": {
     "type": "numeric",
     "numeric": {
      "from": {
-      "fn": "integral",
+      "fn": "value",
       "args": [
-       "4*x^2*(x^2-4)",
-       0,
+       "55.5*x",
        {
         "fn": "value",
         "args": [
-         "2*sqrt(3)",
+         "pi",
          0
         ]
        }
@@ -188,8 +211,8 @@
      "tol": 0.8,
      "mistakes": [
       {
-       "value": 88.7,
-       "why": "That is one half of the loop."
+       "value": 150.8,
+       "why": "You left out the part with $\\sin^2 2t$. It adds $\\frac{15\\pi}{2}$."
       }
      ]
     }
@@ -201,13 +224,13 @@
    "prompt": "Where is the nozzle slowest, and what happens to the line of icing there, if the icing flows evenly?",
    "rubric": [
     {
-     "point": "The speed $t^2 + 4$ is smallest at $t = 0$, at the point $(0, 0)$, with 4 cm/s. There the line is thickest, because the same amount of icing falls on a shorter piece.",
+     "point": "At $t = \\pi$, at the lowest point $(0, -10.5)$ of the knot, with 1 cm/s. There the line is thickest, because the same amount of icing falls on a shorter piece.",
      "accept": [
       "slow means more icing per centimeter"
      ]
     }
    ],
-   "sample": "$t^2 + 4$ is smallest at $t = 0$: 4 cm/s at the lowest point $(0, 0)$. In each second the same amount of icing comes out, but there it is spread over the shortest way. So the line is thickest at the bottom of the loop."
+   "sample": "With $c = \\cos t$ the speed is $13 + 4c - 8c^2$. This opens downward in $c$, so on $-1 \\le c \\le 1$ it is smallest at one of the ends: 9 for $c = 1$ and 1 for $c = -1$. So the nozzle is slowest at $t = \\pi$, at the point $(0, -10.5)$, with 1 cm/s. In each second the same amount of icing comes out, but there it is spread over the shortest way. So the line is thickest at the bottom of the knot."
   }
  ]
 }

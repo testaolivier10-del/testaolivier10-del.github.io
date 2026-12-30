@@ -1,11 +1,45 @@
 {
  "stimuli": {
   "parametric-calculus-s1": {
-   "kind": "visual",
-   "title": "A curve with a loop",
-   "text": "The curve $x = t^2 - 2$, $y = t^3 - 4t$ crosses itself. The picture shows it with some of its tangents.",
+   "kind": "quantitative",
+   "title": "A curve that crosses itself",
+   "text": "The curve $x = t^2 + 1$, $y = 9t - t^3$ makes a loop. The table shows some of its points.",
    "source": "Computed for practice",
-   "figure": "parametric-calculus-loop"
+   "table": {
+    "caption": "A curve that crosses itself",
+    "cols": [
+     "$t$",
+     "−3",
+     "−2",
+     "−1",
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "rows": [
+     [
+      "$x$",
+      "10",
+      "5",
+      "2",
+      "1",
+      "2",
+      "5",
+      "10"
+     ],
+     [
+      "$y$",
+      "0",
+      "−10",
+      "−8",
+      "0",
+      "8",
+      "10",
+      "0"
+     ]
+    ]
+   }
   },
   "parametric-calculus-s2": {
    "kind": "visual",
@@ -27,10 +61,10 @@
    "q": "Find the slope $\\frac{dy}{dx}$ as a function of $t$.",
    "stimulus": "parametric-calculus-s1",
    "why": {
-    "correct": "$\\frac{dy}{dt} = 3t^2 - 4$ and $\\frac{dx}{dt} = 2t$. The slope is their quotient, for $t \\ne 0$."
+    "correct": "$\\frac{dy}{dt} = 9 - 3t^2$ and $\\frac{dx}{dt} = 2t$. The slope is their quotient, for $t \\ne 0$."
    },
    "expr": {
-    "answer": "(3t^2-4)/(2t)",
+    "answer": "(9-3t^2)/(2t)",
     "lhs": "\\frac{dy}{dx} =",
     "vars": [
      "t"
@@ -41,12 +75,16 @@
     ],
     "mistakes": [
      {
-      "expr": "2t/(3t^2-4)",
+      "expr": "2t/(9-3t^2)",
       "why": "That is $\\frac{dx}{dy}$. The $y$ part belongs on top."
      },
      {
-      "expr": "3t^2-4",
+      "expr": "9-3t^2",
       "why": "That is $\\frac{dy}{dt}$. Divide it by $\\frac{dx}{dt}$."
+     },
+     {
+      "expr": "(9-3t^2)/2*t",
+      "why": "Typed as (9-3t^2)/2t, this is read as half of the top, times $t$. Put brackets around the bottom: (9-3t^2)/(2t)."
      }
     ]
    }
@@ -59,20 +97,20 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "Which tangents does the curve have at the point $(2, 0)$?",
+   "q": "Which tangents does the curve have at the point $(10, 0)$?",
    "stimulus": "parametric-calculus-s1",
    "options": [
-    "One, with the slope 2, because a curve has one tangent at each point",
-    "Two, with the slopes 2 and $-2$",
+    "One, with the slope $-3$, because a curve has one tangent at each point",
+    "Two, with the slopes 3 and $-3$",
     "One, with the slope 0, since $y = 0$ there",
     "No tangent, because the curve crosses itself"
    ],
    "correct": 1,
    "why": {
-    "correct": "At a crossing, first find all $t$ that lead there: $t^2 - 2 = 2$ gives $t = \\pm 2$.",
+    "correct": "At a crossing, first find all $t$ that lead there: $t^2 + 1 = 10$ gives $t = \\pm 3$.",
     "options": [
      "That holds for a smooth graph $y = f(x)$. This curve passes the point twice.",
-     "Right: the curve comes through at $t = 2$ and at $t = -2$. Put both into the slope formula.",
+     "Right: the curve comes through at $t = 3$ and at $t = -3$. The slope formula gives $\\frac{-18}{6} = -3$ and $\\frac{-18}{-6} = 3$.",
      "The height is 0, not the slope.",
      "Each of the two branches is smooth and has its own tangent."
     ]
@@ -89,17 +127,17 @@
    "q": "Where are the tangents horizontal? Both points have the same $x$. Type this $x$.",
    "stimulus": "parametric-calculus-s1",
    "why": {
-    "correct": "$3t^2 - 4 = 0$ gives $t^2 = \\frac{4}{3}$, and there $\\frac{dx}{dt} \\ne 0$. So $x = \\frac{4}{3} - 2 = -\\frac{2}{3}$."
+    "correct": "$9 - 3t^2 = 0$ gives $t^2 = 3$, and there $\\frac{dx}{dt} \\ne 0$. So $x = 3 + 1 = 4$."
    },
    "expr": {
-    "answer": "-2/3",
+    "answer": "4",
     "mistakes": [
      {
-      "expr": "4/3",
-      "why": "That is $t^2$. Now subtract 2."
+      "expr": "3",
+      "why": "That is $t^2$. Now add 1."
      },
      {
-      "expr": "-2",
+      "expr": "1",
       "why": "That is where the tangent is vertical, at $t = 0$."
      }
     ]
@@ -116,21 +154,21 @@
    "q": "Find the area inside the loop. Give the exact value.",
    "stimulus": "parametric-calculus-s1",
    "why": {
-    "correct": "$\\int_{-2}^{2} y\\,\\frac{dx}{dt}\\,dt = \\int_{-2}^{2} (t^3 - 4t) \\cdot 2t\\,dt = 2\\left[\\frac{t^5}{5} - \\frac{4t^3}{3}\\right]_{-2}^{2} = -\\frac{256}{15}$. The area is $\\frac{256}{15} \\approx 17.1$. The minus sign only shows the direction in which the loop is run."
+    "correct": "$\\int_{-3}^{3} y\\,\\frac{dx}{dt}\\,dt = \\int_{-3}^{3} (9t - t^3) \\cdot 2t\\,dt = 2\\left[3t^3 - \\frac{t^5}{5}\\right]_{-3}^{3} = 4\\left(81 - \\frac{243}{5}\\right) = \\frac{648}{5} = 129.6$. If the loop is run the other way, the integral has a minus sign. The area is its size."
    },
    "expr": {
-    "answer": "256/15",
+    "answer": "648/5",
     "mistakes": [
      {
       "expr": "0",
       "why": "You integrated $y\\,dt$. The area needs $y\\,dx = y\\,\\frac{dx}{dt}\\,dt$."
      },
      {
-      "expr": "128/15",
+      "expr": "324/5",
       "why": "That is only the upper or the lower half."
      },
      {
-      "expr": "-256/15",
+      "expr": "-648/5",
       "why": "An area is positive. Take the absolute value."
      }
     ]

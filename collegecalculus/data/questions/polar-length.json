@@ -203,7 +203,7 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Find $\\sqrt{r^2 + \\left(\\frac{dr}{d\\theta}\\right)^2}$ as a function of $\\theta$, with one root of a number.",
+   "q": "Find $\\sqrt{r^2 + \\left(\\frac{dr}{d\\theta}\\right)^2}$ as a function of $\\theta$. Keep the root of a number exact, do not round it.",
    "stimulus": "polar-length-s2",
    "why": {
     "correct": "$r' = 0.6e^{0.2\\theta}$. So $r^2 + (r')^2 = (9 + 0.36)e^{0.4\\theta}$, and the root is $3\\sqrt{1.04}\\,e^{0.2\\theta}$."
@@ -225,6 +225,14 @@
      {
       "expr": "3sqrt(2)*e^(0.2theta)",
       "why": "The derivative brings a factor 0.2: $r' = 0.2r$, not $r$."
+     },
+     {
+      "expr": "3.06e^(0.2theta)",
+      "why": "That is a rounded decimal. Leave the root in your answer."
+     },
+     {
+      "expr": "3.059e^(0.2theta)",
+      "why": "That is a rounded decimal. Leave the root in your answer."
      }
     ]
    }

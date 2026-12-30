@@ -37,11 +37,27 @@
    }
   },
   "polar-graphs-s2": {
-   "kind": "visual",
-   "title": "The curve $r = 1 + 2\\cos\\theta$",
-   "text": "The left picture shows $r$ against $\\theta$. The right one shows the polar curve.",
+   "kind": "quantitative",
+   "title": "The curve $r = 3 + 6\\sin\\theta$",
+   "text": "The table shows $r$ for three angles.",
    "source": "Computed for practice",
-   "figure": "polar-graphs-two-views"
+   "table": {
+    "caption": "The curve $r = 3 + 6\\sin\\theta$",
+    "cols": [
+     "$\\theta$",
+     "$\\frac{\\pi}{6}$",
+     "$\\frac{\\pi}{2}$",
+     "$\\frac{5\\pi}{6}$"
+    ],
+    "rows": [
+     [
+      "$r$",
+      "6",
+      "9",
+      "6"
+     ]
+    ]
+   }
   }
  },
  "items": [
@@ -192,18 +208,22 @@
    "q": "Find the smallest $\\theta \\gt 0$ at which the curve passes through the pole.",
    "stimulus": "polar-graphs-s2",
    "why": {
-    "correct": "$1 + 2\\cos\\theta = 0$ gives $\\cos\\theta = -\\frac{1}{2}$, so $\\theta = \\frac{2\\pi}{3}$."
+    "correct": "$3 + 6\\sin\\theta = 0$ gives $\\sin\\theta = -\\frac{1}{2}$. For the first time after 0 this happens at $\\theta = \\pi + \\frac{\\pi}{6} = \\frac{7\\pi}{6}$."
    },
    "expr": {
-    "answer": "2pi/3",
+    "answer": "7pi/6",
     "mistakes": [
      {
-      "expr": "pi/3",
-      "why": "There the cosine is $+\\frac{1}{2}$ and $r = 2$."
+      "expr": "pi/6",
+      "why": "There the sine is $+\\frac{1}{2}$ and $r = 6$."
      },
      {
-      "expr": "pi/2",
-      "why": "There the cosine is 0 and $r = 1$."
+      "expr": "11pi/6",
+      "why": "That is the second zero in the turn. The question asks for the first."
+     },
+     {
+      "expr": "-pi/6",
+      "why": "This angle fits, but the question asks for $\\theta \\gt 0$."
      }
     ]
    }
@@ -216,21 +236,21 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "Where does the point for $\\theta = \\pi$ lie?",
+   "q": "Where does the point for $\\theta = \\frac{3\\pi}{2}$ lie?",
    "stimulus": "polar-graphs-s2",
    "options": [
-    "At $(-1, 0)$",
-    "At $(3, 0)$",
-    "At $(1, 0)$",
+    "At $(0, -3)$",
+    "At $(0, 9)$",
+    "At $(0, 3)$",
     "At $(0, 0)$"
    ],
    "correct": 2,
    "why": {
     "correct": "It is the far end of the small loop.",
     "options": [
-     "That would be $r = +1$ at $\\theta = \\pi$.",
-     "That is the point for $\\theta = 0$.",
-     "Right: $r = 1 - 2 = -1$. Turn to the left and go 1 backward.",
+     "That would be $r = +3$ at $\\theta = \\frac{3\\pi}{2}$.",
+     "That is the point for $\\theta = \\frac{\\pi}{2}$.",
+     "Right: $r = 3 - 6 = -3$. Turn until you face straight down, and go 3 backward.",
      "The curve passes the pole a little earlier and a little later."
     ]
    }
@@ -243,22 +263,22 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "What do you need the interval from $\\pi$ to $2\\pi$ for, if you use the symmetry?",
+   "q": "You have drawn the curve from $-\\frac{\\pi}{2}$ to $\\frac{\\pi}{2}$. What do you need the interval from $\\frac{\\pi}{2}$ to $\\frac{3\\pi}{2}$ for, if you use the symmetry?",
    "stimulus": "polar-graphs-s2",
    "options": [
     "For the small loop",
     "For the points with a negative $r$, as these come later",
     "For nothing new: it is the mirror image",
-    "For the part to the left of the $y$-axis"
+    "For the part above the $x$-axis"
    ],
    "correct": 2,
    "why": {
     "correct": "A cosine rule gives symmetry about the $x$-axis, a sine rule about the $y$-axis.",
     "options": [
-     "Half of the small loop is already drawn between $\\frac{2\\pi}{3}$ and $\\pi$.",
-     "$r$ gets negative at $\\frac{2\\pi}{3}$.",
-     "Right: $\\cos(-\\theta) = \\cos\\theta$, so the curve is symmetric about the $x$-axis. Draw 0 to $\\pi$ and reflect.",
-     "This part is reached for angles just above $\\frac{\\pi}{2}$ too."
+     "Half of the small loop is already drawn between $-\\frac{\\pi}{2}$ and $-\\frac{\\pi}{6}$.",
+     "$r$ is negative just after $-\\frac{\\pi}{2}$ too.",
+     "Right: $\\sin(\\pi - \\theta) = \\sin\\theta$, so the curve is symmetric about the $y$-axis. Draw one half and reflect.",
+     "Half of this part is reached between 0 and $\\frac{\\pi}{2}$."
     ]
    }
   },
@@ -270,35 +290,29 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "How high above the $x$-axis is the curve at $\\theta = \\frac{\\pi}{2}$?",
+   "q": "How far to the right of the pole does the curve cross the $x$-axis, at $\\theta = 0$?",
    "stimulus": "polar-graphs-s2",
    "why": {
-    "correct": "$r = 1$, straight up. So the point is $(0, 1)$, and the height is 1."
+    "correct": "$r = 3 + 0 = 3$, and $\\theta = 0$ points to the right. So the point is $(3, 0)$, 3 to the right of the pole."
    },
    "numeric": {
     "from": {
      "fn": "value",
      "args": [
-      "1+2*cos(x)",
-      {
-       "fn": "value",
-       "args": [
-        "pi/2",
-        0
-       ]
-      }
+      "3+6*sin(x)",
+      0
      ]
     },
     "prob": false,
     "tol": 0.01,
     "mistakes": [
      {
-      "value": 3,
-      "why": "That is the value of $r$ at $\\theta = 0$."
+      "value": 9,
+      "why": "That is the value of $r$ at $\\theta = \\frac{\\pi}{2}$."
      },
      {
-      "value": 2,
-      "why": "$\\cos\\frac{\\pi}{2} = 0$, so only the 1 is left."
+      "value": 6,
+      "why": "$\\sin 0 = 0$, so only the 3 is left."
      }
     ]
    }
@@ -427,20 +441,20 @@
    "practice": "3",
    "level": "analyze",
    "diff": 3,
-   "q": "For which $\\theta$ is the curve $r = \\cos\\frac{\\theta}{2}$ drawn completely, once?",
+   "q": "For which $\\theta$ is the curve $r = \\cos\\frac{\\theta}{3}$ drawn completely, once?",
    "options": [
-    "$0 \\le \\theta \\le 4\\pi$",
+    "$0 \\le \\theta \\le 3\\pi$",
     "$0 \\le \\theta \\le 2\\pi$",
     "$0 \\le \\theta \\le \\pi$",
-    "$0 \\le \\theta \\le 8\\pi$"
+    "$0 \\le \\theta \\le 6\\pi$"
    ],
    "correct": 0,
    "why": {
     "correct": "Do not stop at $2\\pi$ out of habit. Ask when the pairs $(r, \\theta)$ begin to repeat as points.",
     "options": [
-     "Right: the rule repeats after $4\\pi$. For $\\theta$ between $2\\pi$ and $4\\pi$ the values of $r$ have the other sign, so new points appear.",
-     "After one turn $r = \\cos\\pi = -1$, not 1. The curve is not closed yet.",
-     "That gives only a part of the upper half.",
+     "Right: at $\\theta + 3\\pi$ the value of $r$ has the other sign, and the direction is the opposite one. The two changes cancel, so the same points come again.",
+     "After one turn $r = \\cos\\frac{2\\pi}{3} = -\\frac{1}{2}$, not 1. The curve is not closed yet.",
+     "That gives only the part in the upper half of the plane from $r = 1$ to $r = \\frac{1}{2}$.",
      "This draws the curve twice."
     ]
    }
