@@ -1,0 +1,620 @@
+{
+ "stimuli": {
+  "anxiety-disorders-s1": {
+   "kind": "quantitative",
+   "title": "Four people at a health center",
+   "text": "Each has felt this way for more than a year. None of them has a bodily illness that explains it.",
+   "invented": true,
+   "table": {
+    "caption": "What each person reports (invented data for practice)",
+    "cols": [
+     "Person",
+     "What happens",
+     "What the person avoids"
+    ],
+    "rows": [
+     [
+      "Ines",
+      "Worries each day about money, her children, the car and the roof. Tense shoulders, wakes at four",
+      "Nothing in particular"
+     ],
+     [
+      "Kofi",
+      "Sudden terror five times this year, twice while washing dishes. Now he waits for the next one",
+      "Coffee, running, being alone"
+     ],
+     [
+      "Lars",
+      "Blushes and shakes when he has to speak or eat in front of others. \"They will see that I am a fool\"",
+      "Meetings, the lunch room"
+     ],
+     [
+      "Mei",
+      "Freezes when a dog comes near. Fine otherwise",
+      "Parks and two friends who own dogs"
+     ]
+    ]
+   }
+  },
+  "anxiety-disorders-s2": {
+   "kind": "text",
+   "title": "Three minutes in a supermarket",
+   "text": "",
+   "source": "Invented passage for practice",
+   "passage": "<p>Rosa, 31, stands in line at the checkout. It is hot, and she has skipped lunch. Her heart beats faster. She notices it and thinks, \"Something is wrong with my heart.\" It beats harder. She breathes quickly, her fingers tingle, and the lights look strange. \"I am dying.\" After about eight minutes it is over. At the hospital the tests are normal.</p><p>Since that day she shops with her husband, holds on to the cart, and carries water and a pill that she has never taken. When she goes in without them, she leaves her things and walks out. Outside she feels better at once.</p>"
+  },
+  "anxiety-disorders-s3": {
+   "kind": "quantitative",
+   "title": "Who is affected?",
+   "text": "A large US survey asked adults face to face about the past year.",
+   "source": "National Comorbidity Survey Replication, 2001 to 2003, as reported by the National Institute of Mental Health",
+   "table": {
+    "caption": "Adults in the United States",
+    "cols": [
+     "Group",
+     "Any anxiety disorder in the past year"
+    ],
+    "rows": [
+     [
+      "Women",
+      "23.4%"
+     ],
+     [
+      "Men",
+      "14.3%"
+     ],
+     [
+      "Age 18 to 29",
+      "22.3%"
+     ],
+     [
+      "Age 30 to 44",
+      "22.7%"
+     ],
+     [
+      "Age 45 to 59",
+      "20.6%"
+     ],
+     [
+      "Age 60 and older",
+      "9.0%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-anxiety-disorders-1",
+   "unit": "psychological-disorders",
+   "topic": "anxiety-disorders",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match the descriptions with the disorders.",
+   "stimulus": "anxiety-disorders-s1",
+   "why": {
+    "correct": "Ask what the fear is about: many things, the attack itself, being judged, or one thing."
+   },
+   "specific": {
+    "frame": "Ines fits {a}, Kofi fits {b}, and Mei fits {c}.",
+    "slots": {
+     "a": {
+      "label": "Ines",
+      "options": [
+       "generalized anxiety disorder",
+       "a specific phobia",
+       "panic disorder"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Her worry moves from one thing to the next.",
+       "2": "She has steady worry and no sudden attacks."
+      }
+     },
+     "b": {
+      "label": "Kofi",
+      "options": [
+       "panic disorder",
+       "social anxiety disorder",
+       "a specific phobia of dishes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The attacks come at the sink, with nobody watching.",
+       "2": "Dishes are just where he happened to be."
+      }
+     },
+     "c": {
+      "label": "Mei",
+      "options": [
+       "a specific phobia",
+       "agoraphobia",
+       "generalized anxiety disorder"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She fears dogs, not being unable to get away.",
+       "2": "She is fine when no dog is near."
+      }
+     }
+    },
+    "model": "Ines fits generalized anxiety disorder, Kofi fits panic disorder, and Mei fits a specific phobia."
+   }
+  },
+  {
+   "id": "ips-anxiety-disorders-2",
+   "unit": "psychological-disorders",
+   "topic": "anxiety-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Lars is called shy by his boss. What speaks for social anxiety disorder?",
+   "stimulus": "anxiety-disorders-s1",
+   "options": [
+    "He blushes",
+    "Shy people become ill sooner or later",
+    "He would like to be liked by his colleagues",
+    "Fear and avoiding cut into his work and life"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Shyness is a trait. A disorder shows in suffering and in what a person gives up.",
+    "options": [
+     "Many people blush. By itself it means little.",
+     "Most shy people never have a disorder.",
+     "Nearly everybody would.",
+     "Right: he skips meetings and lunch, and this has gone on for more than a year."
+    ]
+   }
+  },
+  {
+   "id": "ips-anxiety-disorders-3",
+   "unit": "psychological-disorders",
+   "topic": "anxiety-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Kofi has stopped running because it makes his heart beat fast. Why does he avoid this feeling?",
+   "stimulus": "anxiety-disorders-s1",
+   "options": [
+    "His heart is damaged",
+    "A racing heart has come to signal an attack",
+    "Running causes panic disorder",
+    "He is afraid of being seen by other runners on the path"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fear of one’s own bodily signals is typical of panic disorder. It can be unlearned.",
+    "options": [
+     "The text says that no bodily illness explains it.",
+     "Right: the feeling was there when the terror came. Now it sets off fear by itself.",
+     "Exercise is safe for most people and often lowers anxiety.",
+     "That would fit Lars better. Kofi fears the attack."
+    ]
+   }
+  },
+  {
+   "id": "ips-anxiety-disorders-4",
+   "unit": "psychological-disorders",
+   "topic": "anxiety-disorders",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What turned a fast heartbeat into terror?",
+   "stimulus": "anxiety-disorders-s2",
+   "options": [
+    "The pill that she carries",
+    "Damage to her heart that the tests had missed",
+    "The meaning that she gave to it",
+    "The number of people in the store"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The circle runs from body to thought and back to the body, and it can turn within seconds.",
+    "options": [
+     "She got it afterward and has never taken it.",
+     "The tests were normal, and an attack fades by itself.",
+     "Right: \"Something is wrong\" set off more alarm, and more alarm made the heart beat harder.",
+     "They were there before, and nothing happened."
+    ]
+   }
+  },
+  {
+   "id": "ips-anxiety-disorders-5",
+   "unit": "psychological-disorders",
+   "topic": "anxiety-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Walking out makes Rosa feel better at once. What does this do to her fear in the long run?",
+   "stimulus": "anxiety-disorders-s2",
+   "options": [
+    "It changes nothing, since feelings come and go",
+    "It keeps it alive through negative reinforcement",
+    "It turns the fear into an ordinary dislike of shopping",
+    "It wears it out a little more each time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why helpful treatment goes the other way: in, and stay.",
+    "options": [
+     "The relief teaches her something: leave.",
+     "Right: relief rewards leaving. And she does not find out that the attack would have passed anyway.",
+     "Her fear is spreading, not fading.",
+     "For that she would have to stay."
+    ]
+   }
+  },
+  {
+   "id": "ips-anxiety-disorders-6",
+   "unit": "psychological-disorders",
+   "topic": "anxiety-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "One day Rosa gets through the line while gripping the cart. She thinks, \"It went well because I held on.\" What is the trouble?",
+   "stimulus": "anxiety-disorders-s2",
+   "options": [
+    "She has become dependent on her husband",
+    "The cart gets the credit",
+    "She should have told the cashier about her fear",
+    "Holding on is bad for her heart"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The pill in her pocket works the same way. Giving up such props one by one is part of getting better.",
+    "options": [
+     "He is not there on this day.",
+     "Right: it is a safety behavior. She learns that the store is dangerous unless she holds on.",
+     "It might help or not, but it is not what keeps the fear going.",
+     "It does her heart no harm."
+    ]
+   }
+  },
+  {
+   "id": "ips-anxiety-disorders-7",
+   "unit": "psychological-disorders",
+   "topic": "anxiety-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent is the figure for women higher than the figure for men?",
+   "stimulus": "anxiety-disorders-s3",
+   "why": {
+    "correct": "$(23.4 - 14.3)/14.3 = 0.64$, about 64% higher."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      14.3,
+      23.4
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        23.4,
+        14.3
+       ]
+      },
+      "why": "That is the difference in percentage points. Divide it by the figure for men."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          23.4,
+          14.3
+         ]
+        },
+        23.4
+       ]
+      },
+      "why": "Divide by the group you compare with, the men."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-anxiety-disorders-8",
+   "unit": "psychological-disorders",
+   "topic": "anxiety-disorders",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which reading of the low figure at 60 and older is too quick?",
+   "stimulus": "anxiety-disorders-s3",
+   "options": [
+    "\"Fewer people over 60 reported such a year\"",
+    "\"Following the same people would tell us more\"",
+    "\"A cohort effect may play a part\"",
+    "\"Anxiety disorders fade away with age\""
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You know this trap from the chapter on development.",
+    "options": [
+     "This is just what the table says.",
+     "A longitudinal study would indeed help.",
+     "It may: the groups were born decades apart.",
+     "Right: these are different people at one time. Older people may also report less, or have grown up in another time."
+    ]
+   }
+  },
+  {
+   "id": "ips-anxiety-disorders-9",
+   "unit": "psychological-disorders",
+   "topic": "anxiety-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The survey is more than twenty years old. How should a writer use it?",
+   "stimulus": "anxiety-disorders-s3",
+   "options": [
+    "Add a few points to each number to bring it up to date",
+    "Name the years and look for newer data",
+    "Use it as it is, since minds do not change",
+    "Leave out the table, since old surveys are wrong"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is still quoted often because face to face surveys of this kind are rare and costly.",
+    "options": [
+     "This would be inventing data.",
+     "Right: a dated number is honest. A number without its year misleads.",
+     "Surveys show that anxiety in young adults has risen since then.",
+     "It was a careful survey, and it tells us about its time."
+    ]
+   }
+  },
+  {
+   "id": "ips-anxiety-disorders-10",
+   "unit": "psychological-disorders",
+   "topic": "anxiety-disorders",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do the anxiety disorders have in common?",
+   "options": [
+    "Fear or worry far beyond the danger, which lasts",
+    "A sudden attack of terror",
+    "A belief that others are plotting against them",
+    "A terrible event in childhood"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Fear itself is useful. It is the alarm that does not switch off that causes trouble.",
+    "options": [
+     "Right: it also gets in the way of life.",
+     "This is the mark of a panic attack, not of all of them.",
+     "This is a sign of a different kind of disorder.",
+     "Some people had one. Many did not."
+    ]
+   }
+  },
+  {
+   "id": "ips-anxiety-disorders-11",
+   "unit": "psychological-disorders",
+   "topic": "anxiety-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Pilar was bitten by a goose at four and has feared birds since. Her brother saw it and fears them as well. Which pair of ideas explains the two?",
+   "options": [
+    "Latent learning for both of them",
+    "Observational learning for her, shaping for him",
+    "Classical conditioning for her, observational learning for him",
+    "Preparedness for her, extinction for him"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many people with a phobia recall no such event. Learning is one road, not the only one.",
+    "options": [
+     "Latent learning stays hidden until there is a reason to show it.",
+     "She did not learn by watching, and nobody shaped his fear step by step.",
+     "Right: she was hurt herself. He learned by watching.",
+     "Extinction would make a fear fade."
+    ]
+   }
+  },
+  {
+   "id": "ips-anxiety-disorders-12",
+   "unit": "psychological-disorders",
+   "topic": "anxiety-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Many people fear snakes. Few fear electrical outlets, though outlets hurt more people in cities. Which idea explains this?",
+   "options": [
+    "Biological preparedness",
+    "The base rate of snakes in cities",
+    "Higher-order conditioning",
+    "Spontaneous recovery"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Such fears can also be weakened by the same learning that built them.",
+    "options": [
+     "Right: we learn to fear old dangers more easily than new ones.",
+     "It is very low. By that logic the fear would be low, too.",
+     "It explains how a second signal takes over a fear, not why snakes come first.",
+     "This is the return of a response after a pause."
+    ]
+   }
+  },
+  {
+   "id": "ips-anxiety-disorders-13",
+   "unit": "psychological-disorders",
+   "topic": "anxiety-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why should a person with a first attack like Rosa’s see a doctor?",
+   "options": [
+    "Some bodily illnesses feel just like a panic attack",
+    "Panic attacks destroy the heart muscle",
+    "People need a letter from a doctor to be allowed to feel anxious",
+    "A doctor can prove panic disorder with a blood test"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Once the tests are clear, repeating them again and again can become a safety behavior of its own.",
+    "options": [
+     "Right: heart, lungs, thyroid and drugs have to be checked first.",
+     "A panic attack feels terrible, and it is not deadly.",
+     "Nobody needs permission. It is about safety.",
+     "There is no such test. The tests rule out other causes."
+    ]
+   }
+  },
+  {
+   "id": "ips-anxiety-disorders-14",
+   "unit": "psychological-disorders",
+   "topic": "anxiety-disorders",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these fit agoraphobia? Select all that apply.",
+   "options": [
+    "Uma avoids spiders and nothing else",
+    "Tia will not give a speech because people might laugh",
+    "Sven hates the open sea because he once got sunburned",
+    "Ruth avoids bridges, buses and long lines because she could not get out",
+    "Omar leaves home only when his wife is with him"
+   ],
+   "correct": [
+    3,
+    4
+   ],
+   "why": {
+    "correct": "It often follows panic attacks, but it can come without them.",
+    "options": [
+     "This is one kind of thing: a specific phobia.",
+     "Her fear is about being judged.",
+     "A dislike with a plain reason is no disorder.",
+     "Right: what these places share is that escape would be hard.",
+     "Right: he fears being alone where help may be far away."
+    ]
+   }
+  },
+  {
+   "id": "ips-anxiety-disorders-15",
+   "unit": "psychological-disorders",
+   "topic": "anxiety-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Vik rides an elevator daily and rates his fear from 0 to 100. Day 1: 90, 85, 70, 50 at minutes 1 to 4. What is the average?",
+   "why": {
+    "correct": "$(90 + 85 + 70 + 50)/4 = 295/4 = 73.75$. More telling than the average is the direction: his fear falls while he stays."
+   },
+   "numeric": {
+    "from": {
+     "fn": "average",
+     "args": [
+      [
+       90,
+       85,
+       70,
+       50
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        90,
+        85,
+        70,
+        50
+       ]
+      },
+      "why": "This is the sum. Divide it by the 4 ratings."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-anxiety-disorders-16",
+   "unit": "psychological-disorders",
+   "topic": "anxiety-disorders",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A magazine finds that anxious people drink more coffee and concludes, \"Coffee causes anxiety disorders.\" What else could be true?",
+   "options": [
+    "Coffee has no effect on the body",
+    "The magazine should have asked people without anxiety about tea",
+    "Anxious people sleep badly and drink coffee to get through the day",
+    "Coffee drinkers are a biased sample"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An experiment gives a clue: a lot of caffeine can set off an attack in some people with panic disorder. That still does not make it the cause of the disorder.",
+    "options": [
+     "It is a stimulant, and it can bring on shaking and a fast heart.",
+     "Tea would not tell us which came first.",
+     "Right: the arrow could point the other way.",
+     "The trouble is direction and third variables, not who drinks it."
+    ]
+   }
+  },
+  {
+   "id": "ips-anxiety-disorders-17",
+   "unit": "psychological-disorders",
+   "topic": "anxiety-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two students fear exams. Ada fears the moment when all eyes turn to her as she walks in. Ben fears a sudden attack of terror in a hall that he may not leave. What differs?",
+   "options": [
+    "How strong the fear is",
+    "Which part of the nervous system answers",
+    "Whether the fear is learned",
+    "What the fear is about"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same situation can belong to different disorders. So a clinician asks, \"What is the worst that could happen?\"",
+    "options": [
+     "Both may be terrified. Nothing is said about strength.",
+     "The same alarm goes off in both.",
+     "Either fear can be learned.",
+     "Right: Ada fears being judged, and Ben fears an attack where he is trapped."
+    ]
+   }
+  }
+ ]
+}
