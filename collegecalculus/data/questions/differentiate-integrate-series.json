@@ -70,6 +70,10 @@
      {
       "expr": "1-x+x^2-x^3",
       "why": "That is the series of the derivative $\\frac{1}{1 + x}$."
+     },
+     {
+      "expr": "ln(1+x)",
+      "why": "That is the function itself. Write the polynomial that stands in for it, with the powers the question asks for."
      }
     ]
    }
@@ -186,25 +190,29 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "Start from $\\sum_{n=0}^\\infty x^n = \\frac{1}{1 - x}$. Differentiate both sides to find $\\sum_{n=1}^\\infty nx^{n-1}$ as a formula.",
+   "q": "Start from $\\sum_{n=0}^\\infty x^n = \\frac{1}{1 - x}$ and differentiate. Then find $\\sum_{n=1}^\\infty nx^{n+1}$ as a formula, for $|x| \\lt 1$.",
    "stimulus": "differentiate-integrate-series-s2",
    "why": {
-    "correct": "$\\frac{d}{dx}(1 - x)^{-1} = (1 - x)^{-2}$, by the chain rule with the inner derivative $-1$."
+    "correct": "Differentiating gives $\\sum nx^{n-1} = \\frac{1}{(1 - x)^2}$. The powers should be $x^{n+1}$, so multiply both sides by $x^2$."
    },
    "expr": {
-    "answer": "1/(1-x)^2",
+    "answer": "x^2/(1-x)^2",
     "domain": [
      -0.9,
      0.9
     ],
     "mistakes": [
      {
-      "expr": "-1/(1-x)^2",
-      "why": "The minus from the power rule and the inner derivative $-1$ cancel."
+      "expr": "1/(1-x)^2",
+      "why": "That is $\\sum nx^{n-1}$. The power is still too low by 2."
      },
      {
-      "expr": "1/(1-x)",
-      "why": "The right side has to be differentiated, too."
+      "expr": "x/(1-x)^2",
+      "why": "That is $\\sum nx^n$. One more factor $x$ is needed."
+     },
+     {
+      "expr": "-x^2/(1-x)^2",
+      "why": "The minus from the power rule and the inner derivative $-1$ cancel."
      }
     ]
    }
@@ -276,10 +284,10 @@
    "practice": "2",
    "level": "apply",
    "diff": 3,
-   "q": "Differentiate once more: find $\\sum_{n=2}^\\infty n(n - 1)x^{n-2}$ as a formula.",
+   "q": "Differentiate $\\sum_{n=0}^\\infty x^n = \\frac{1}{1 - x}$ twice. What is $\\sum_{n=2}^\\infty n(n - 1)x^{n-2}$ as a formula?",
    "stimulus": "differentiate-integrate-series-s2",
    "why": {
-    "correct": "$\\frac{d}{dx}(1 - x)^{-2} = 2(1 - x)^{-3}$."
+    "correct": "The first derivative is $(1 - x)^{-2}$. The second is $2(1 - x)^{-3}$, since the inner derivative $-1$ cancels the minus sign each time."
    },
    "expr": {
     "answer": "2/(1-x)^3",
