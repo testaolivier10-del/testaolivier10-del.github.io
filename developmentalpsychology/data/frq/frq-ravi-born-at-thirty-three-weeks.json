@@ -1,0 +1,238 @@
+{
+ "id": "frq-ravi-born-at-thirty-three-weeks",
+ "type": "problem",
+ "points": 10,
+ "title": "Ravi, born at thirty-three weeks",
+ "units": [
+  "birth-newborn"
+ ],
+ "topics": [
+  "newborn-assessment",
+  "birth-complications",
+  "newborn-reflexes",
+  "postpartum"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Notes on Ravi and his mother",
+  "invented": true,
+  "text": "Ravi is born at 33 weeks of pregnancy and weighs 1,950 g. In this hospital, a baby born at 33 weeks counts as small for gestational age if it weighs less than 1,500 g. The table shows a nurse's notes in the first minutes. Ravi goes home after four weeks. At a checkup 19 weeks after the birth, he does not yet hold his head steady for long. Many babies do so at about 3 to 4 months (13 to 17 weeks). His mother, Anjali, says that she has slept badly and enjoyed nothing since he came home, 15 weeks ago.",
+  "table": {
+   "caption": "Ravi in the first minutes (invented data for practice)",
+   "cols": [
+    "Sign",
+    "1 minute",
+    "5 minutes"
+   ],
+   "rows": [
+    [
+     "Heart rate (beats a minute)",
+     "88",
+     "136"
+    ],
+    [
+     "Breathing",
+     "slow, weak",
+     "slow, weak"
+    ],
+    [
+     "Muscle tone",
+     "limp",
+     "arms and legs a little bent"
+    ],
+    [
+     "Response to a tube in the nose",
+     "grimaces",
+     "cries"
+    ],
+    [
+     "Color",
+     "body pink, hands and feet bluish",
+     "body pink, hands and feet bluish"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Give the Apgar score at 1 minute and at 5 minutes, and say what the change shows.",
+   "rubric": [
+    {
+     "point": "The score at 1 minute is 4: heart rate 1, breathing 1, tone 0, response 1, color 1.",
+     "accept": [
+      "4 at one minute"
+     ]
+    },
+    {
+     "point": "The score at 5 minutes is 7: heart rate 2, breathing 1, tone 1, response 2, color 1.",
+     "accept": [
+      "7 at five minutes"
+     ]
+    },
+    {
+     "point": "He needed help at first and is doing better with it.",
+     "accept": [
+      "the second score shows recovery",
+      "help is working"
+     ]
+    }
+   ],
+   "sample": "At 1 minute: heart rate under 100 gives 1, weak breathing 1, limp muscles 0, a grimace 1, and bluish hands and feet 1, which makes 4. At 5 minutes: 2 + 1 + 1 + 2 + 1 = 7. He needed help at first, and the higher second score shows that he is responding well.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "add",
+            "args": [
+             2,
+             1
+            ]
+           },
+           1
+          ]
+         },
+         2
+        ]
+       },
+       1
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "unit": "points",
+     "askUnit": false,
+     "mistakes": [
+      {
+       "value": 4,
+       "why": "That is the score at 1 minute. This check asks for the score at 5 minutes."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Is Ravi preterm, small for gestational age, both or neither? Give the evidence for each part of your answer.",
+   "rubric": [
+    {
+     "point": "He is preterm, since 33 weeks is before 37 weeks.",
+     "accept": [
+      "33 is less than 37 weeks"
+     ]
+    },
+    {
+     "point": "He is not small for gestational age, since 1,950 g is above the 1,500 g limit for his week.",
+     "accept": [
+      "his weight fits his week"
+     ]
+    }
+   ],
+   "sample": "Ravi is preterm, because he was born at 33 weeks and the line is 37. He is not small for gestational age, because 1,950 g is above the limit of 1,500 g for 33 weeks. His weight is low because he came early, not because he grew slowly."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Work out Ravi's corrected age at the checkup. Use it to judge whether the way he holds his head is a warning sign.",
+   "rubric": [
+    {
+     "point": "Corrected age is 19 - (40 - 33) = 12 weeks.",
+     "accept": [
+      "12 weeks"
+     ]
+    },
+    {
+     "point": "At 12 weeks he is just below the usual range, so this is not a warning sign by itself, and it should be checked again.",
+     "accept": [
+      "typical for his corrected age",
+      "keep watching"
+     ]
+    }
+   ],
+   "sample": "He came 40 - 33 = 7 weeks early, so his corrected age is 19 - 7 = 12 weeks. Many babies hold the head steady at 13 to 17 weeks. For a baby of 12 weeks it is no warning sign that he does not. The doctor should look again at the next visit.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       19,
+       {
+        "fn": "sub",
+        "args": [
+         40,
+         33
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "unit": "weeks",
+     "askUnit": false,
+     "mistakes": [
+      {
+       "value": 26,
+       "why": "Corrected age is lower than age since birth. Subtract the 7 weeks instead of adding them."
+      },
+      {
+       "value": 19,
+       "why": "That is his age since birth. Take off the weeks he came early."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "At the same checkup, Ravi still grasps any finger that touches his palm. A student calls this a late reflex. Correct the student.",
+   "rubric": [
+    {
+     "point": "The grasp reflex usually fades by about 5 to 6 months, so it is expected at 19 weeks after birth and even more so at a corrected age of 12 weeks.",
+     "accept": [
+      "typical at this age"
+     ]
+    }
+   ],
+   "sample": "The grasp reflex is typical until about 5 to 6 months. Ravi is 19 weeks old, or 12 weeks by corrected age, so the reflex should still be there. It would be a concern if it were missing now or still strong late in the first year."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Ravi's father says that Anjali has the baby blues. Explain why this is unlikely, and say what the clinic should do.",
+   "rubric": [
+    {
+     "point": "The blues pass within about two weeks, and her low mood has lasted for months, which fits postpartum depression.",
+     "accept": [
+      "too long for the blues"
+     ]
+    },
+    {
+     "point": "Screen her, for example with the Edinburgh scale, and follow up with a talk with a professional and treatment if needed.",
+     "accept": [
+      "screening and a conversation, since a screen is not a diagnosis"
+     ]
+    }
+   ],
+   "sample": "The baby blues are gone within about two weeks. Anjali has had no joy and poor sleep for 15 weeks, which fits postpartum depression. An early birth and weeks in intensive care raise the risk. The clinic should screen her with a short list of questions, talk with her the same day, and arrange treatment if the talk confirms it."
+  }
+ ]
+}
