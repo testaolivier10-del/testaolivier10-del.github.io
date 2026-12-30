@@ -1,0 +1,49 @@
+<p>A table tells you the charge of a battery after any number of minutes. On a trip you usually ask the opposite: how many minutes until 80 percent? You do not need new measurements. You read the same table from right to left. A function read backward is called its <b>inverse function</b>.</p>
+
+<h2>Undoing</h2>
+<p>If $f(a) = b$, then the inverse takes $b$ back to $a$:</p>
+<p>$$f(a) = b \quad \text{means the same as} \quad f^{-1}(b) = a$$</p>
+<p>So $f^{-1}$ undoes $f$. Doing both returns you to the start: $f^{-1}(f(x)) = x$ and $f(f^{-1}(x)) = x$, as long as the first step is allowed.</p>
+<p>The notation is unlucky. For a number, $5^{-1}$ is $\frac{1}{5}$. For a function, the −1 means "undo". If you want one over the output, write $\frac{1}{f(x)}$ or $[f(x)]^{-1}$.</p>
+
+<h2>When is there a way back?</h2>
+<p>Squaring sends both 3 and −3 to 9. If someone tells you only the 9, you cannot say which it was. So squaring, on all real numbers, has no inverse.</p>
+<p>A function has an inverse when different inputs always give different outputs. Such a function is <b>one-to-one</b>. On a graph, look at heights: no horizontal line may meet the graph more than once. This is the <b>horizontal line test</b>.</p>
+<figure id="fig-test" data-fig="inverse-functions-horizontal-line"><figcaption>On the left, each height leads back to one input. On the right, a height can come from two.</figcaption></figure>
+<p>A graph that climbs all the way passes the test, and so does one that falls all the way.</p>
+
+<h2>Finding a formula</h2>
+<p>Write $y = f(x)$ and solve for $x$. That is the whole idea. At the end rename the letters, because we like the input to be called $x$.</p>
+<div class="worked">
+<p><b>Worked problem: when $x$ appears twice.</b> Find the inverse of $f(x) = \frac{2x + 5}{x - 1}$.</p>
+<p><b>1. Clear the fraction:</b> $y(x - 1) = 2x + 5$, so $yx - y = 2x + 5$.</p>
+<p><b>2. Collect the $x$ terms on one side:</b> $yx - 2x = y + 5$.</p>
+<p><b>3. Factor and divide:</b> $x(y - 2) = y + 5$, so $x = \frac{y + 5}{y - 2}$.</p>
+<p><b>4. Rename:</b> $f^{-1}(x) = \frac{x + 5}{x - 2}$.</p>
+<p><b>5. Check one pair:</b> $f(2) = \frac{9}{1} = 9$, and $f^{-1}(9) = \frac{14}{7} = 2$. Good.</p>
+</div>
+<p>In an applied problem, do not rename. If $B = 16 + 1.6t$ gives a charge in percent after $t$ minutes, then $t = \frac{B - 16}{1.6}$ gives minutes from percent. The letters carry their units, and swapping them would only confuse you.</p>
+
+<h2>The mirror image</h2>
+<p>Every point $(a, b)$ on the graph of $f$ gives a point $(b, a)$ on the graph of $f^{-1}$. Swapping coordinates reflects a point in the line $y = x$. So the graphs of $f$ and $f^{-1}$ are mirror images in that line.</p>
+<figure id="fig-mirror" data-fig="inverse-functions-mirror"><figcaption>$f(x) = \sqrt{x + 1}$ in green and its inverse in orange.</figcaption></figure>
+<p>Two facts follow at once. The domain of $f^{-1}$ is the range of $f$, and its range is the domain of $f$. And a steep part of one graph is a flat part of the other: a line of slope 4 has an inverse of slope $\frac{1}{4}$. Remember this second fact. It will become a rule later on.</p>
+
+<h2>Restricting the domain</h2>
+<p>If a function is not one-to-one, you can keep only a part of its domain where it is. This is a <b>restricted domain</b>. For $x^2$ we usually keep $x \ge 0$, and the inverse is $\sqrt{x}$.</p>
+<div class="worked">
+<p><b>Worked problem: which root?</b> Let $f(x) = x^2 + 4x$ with the domain $x \le -2$. Find $f^{-1}$.</p>
+<p><b>1. Complete the square:</b> $y = (x + 2)^2 - 4$.</p>
+<p><b>2. Solve:</b> $(x + 2)^2 = y + 4$, so $x = -2 \pm \sqrt{y + 4}$.</p>
+<p><b>3. Choose the sign:</b> the domain says $x \le -2$, so we need the minus sign.</p>
+<p><b>4. Answer:</b> $f^{-1}(x) = -2 - \sqrt{x + 4}$ for $x \ge -4$.</p>
+<p><b>5. Check:</b> $f(-5) = 25 - 20 = 5$ and $f^{-1}(5) = -2 - 3 = -5$. Good.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Taking one over $f$.</b> Undo, do not flip.</li>
+<li><b>Undoing in the wrong order.</b> You put on socks, then shoes. You take off the shoes first. For $\sqrt{x + 1}$: undo the root first, then the $+1$.</li>
+<li><b>Forgetting the domain of the inverse.</b> $x^2 - 1$ is the inverse of $\sqrt{x + 1}$ only for $x \ge 0$.</li>
+<li><b>Keeping the ± sign.</b> A function has one output. The restricted domain tells you which sign to keep.</li>
+</ul>

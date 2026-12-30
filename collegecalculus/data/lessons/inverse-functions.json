@@ -1,0 +1,71 @@
+{
+ "topic": "inverse-functions",
+ "hook": "You charge a headlamp and can say how full it is after 20 minutes. But on a trip you ask the other question: how long until it is 80 percent full? Same facts, read backward. That is an inverse function.",
+ "prereq": [
+  {
+   "q": "Which inputs does $\\sqrt{x + 1}$ accept?",
+   "options": [
+    "$x \\ge -1$",
+    "$x \\ge 0$",
+    "$x \\ge 1$"
+   ],
+   "correct": 0,
+   "why": "The inside has to be 0 or more.",
+   "review": "function-basics"
+  },
+  {
+   "q": "$f(x) = 2x$ and $g(x) = x + 3$. What is $f(g(1))$ ?",
+   "options": [
+    "8",
+    "5",
+    "4"
+   ],
+   "correct": 0,
+   "why": "$g(1) = 4$ and $f(4) = 8$: the inner function acts first.",
+   "review": "transform-combine"
+  }
+ ],
+ "figure": {
+  "figure": "inverse-functions-mirror",
+  "caption": "Each point $(a, b)$ of $f$ becomes $(b, a)$ on the inverse. Swapping coordinates is a mirror image in the line $y = x$."
+ },
+ "chain": [
+  {
+   "cause": "$f$ sends each input to its own output",
+   "effect": "no two inputs share an output: $f$ is one-to-one"
+  },
+  {
+   "cause": "You read the pairs the other way round",
+   "effect": "the inverse sends each output back to its input"
+  },
+  {
+   "cause": "Inputs and outputs trade places",
+   "effect": "the domain and range trade places too"
+  },
+  {
+   "cause": "Two inputs share an output",
+   "effect": "the way back is unclear, so you restrict the domain first"
+  }
+ ],
+ "ideas": [
+  "$f^{-1}(b) = a$ means $f(a) = b$.",
+  "$f^{-1}(x)$ is not $\\frac{1}{f(x)}$.",
+  "To find a formula: write $y = f(x)$, solve for $x$, then rename.",
+  "Check with composition: $f(f^{-1}(x)) = x$ on the range of $f$."
+ ],
+ "misconception": {
+  "wrong": "$f^{-1}(x) = \\frac{1}{f(x)}$, because $a^{-1} = \\frac{1}{a}$.",
+  "right": "For functions the −1 means \"undo\". If $f(x) = x + 5$, then $f^{-1}(x) = x - 5$, while $\\frac{1}{f(x)} = \\frac{1}{x + 5}$."
+ },
+ "check": [
+  "ccl-inverse-functions-1",
+  "ccl-inverse-functions-6",
+  "ccl-inverse-functions-7",
+  "ccl-inverse-functions-8",
+  "ccl-inverse-functions-9",
+  "ccl-inverse-functions-13",
+  "ccl-inverse-functions-14",
+  "ccl-inverse-functions-15"
+ ],
+ "summary": "An inverse function runs a function backward: it turns outputs into inputs. It exists when the function is one-to-one, which you can see with a horizontal line. Its graph is the mirror image in the line y = x, and its domain is the old range. When a function repeats outputs, restrict its domain to a part where it does not."
+}
