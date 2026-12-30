@@ -19,7 +19,7 @@ Written problems: `frq-parametric-polar-icing-loop` (10 points), `frq-parametric
 - Order kept: "vector" is not used. "Ellipse" is used in plain sense from 19.1 (a stretched circle); chapter 20 owns it as a conic.
 - Conventions: a negative r means going backward; one turn draws most curves once, and each page says when it does not; the pole may be a common point that the equation does not show.
 - Facts: the microphone patterns (cardioid 0.5 + 0.5 cos, hypercardioid 0.25 + 0.75 cos, figure eight cos) were read in a handout of Montana State University (EE 417). From general knowledge: the name equiangular spiral.
-- Originality: overlaps with AP® Calculus BC found by `college_overlap.py` (two warm-up questions, one misconception, one item on two circles) were rewritten. The icing loop uses a scaled and shifted member of a well known family,
+- Originality: overlaps with AP® Calculus BC found by `college_overlap.py` (two warm-up questions, one misconception, one item on two circles) were rewritten. The icing loop uses a scaled member of a well known family,
   x = t³ − 3t and y = 3t² (Pearson has "length of the loop" for 6t − 2t³, 6t², page opened); four of its five parts are different. A reader may prefer another loop. The rolling wheel and the cardioid are standard and worked in the notes only.
 - The cleaning robot, water wheel, earring, skater, rail, radar, sprinkler, pond, tape, shell, icing and window numbers are invented.
 - No page was opened in a browser, as the brief says.
