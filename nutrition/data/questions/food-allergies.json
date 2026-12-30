@@ -81,7 +81,7 @@
   "food-allergies-s3": {
    "kind": "quantitative",
    "title": "A medicine that catches IgE",
-   "text": "In a trial, 165 people with allergies to peanut and other foods got omalizumab, an antibody that binds IgE, or a placebo. Afterward they ate rising amounts. The table shows who could eat a set amount without a moderate or severe reaction.",
+   "text": "In a trial, 168 people with allergies to peanut and other foods got omalizumab, an antibody that binds IgE, or a placebo. Afterward they ate rising amounts. The table shows who could eat a set amount without a moderate or severe reaction.",
    "source": "FDA press release, February 16, 2024",
    "table": {
     "caption": "Share who tolerated the test amount",
@@ -336,7 +336,7 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "Of the 110 people who got the medicine, how many tolerated the amount of peanut?",
+   "q": "In the peanut test, 110 people had the medicine. How many of them tolerated the set amount?",
    "stimulus": "food-allergies-s3",
    "why": {
     "correct": "$0.68 \\times 110 = 75$."
@@ -357,10 +357,10 @@
        "fn": "mul",
        "args": [
         0.68,
-        165
+        168
        ]
       },
-      "why": "165 is everyone in the trial. The medicine went to 110 of them."
+      "why": "168 is everyone in the trial. In the peanut test, 110 people had the medicine."
      }
     ]
    }
