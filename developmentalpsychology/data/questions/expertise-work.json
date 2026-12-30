@@ -1,0 +1,603 @@
+{
+ "stimuli": {
+  "expertise-work-s1": {
+   "kind": "quantitative",
+   "title": "Five seconds of knitting",
+   "text": "An invented study shows knitting charts for five seconds. Then people draw what they remember. Some charts show a real pattern. In others the same stitches are put in random order. The table shows the number of stitches drawn in the right place.",
+   "invented": true,
+   "table": {
+    "caption": "Stitches remembered (invented data for practice)",
+    "cols": [
+     "Group",
+     "Real pattern",
+     "Random stitches"
+    ],
+    "rows": [
+     [
+      "Master knitters",
+      "24",
+      "7"
+     ],
+     [
+      "Beginners",
+      "8",
+      "6"
+     ]
+    ]
+   }
+  },
+  "expertise-work-s2": {
+   "kind": "text",
+   "title": "The dispatch room",
+   "text": "Three people in their forties and fifties answer emergency calls in the same room. Read what they say. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Cormac:</b> “I wake up tired, and it has been like that since last winter. The callers are just numbers to me now. And whatever I do, nothing gets better by it.”</p><p><b>Abena:</b> “That was a terrible Friday. On Sunday I slept until noon, and today I am glad to be back.”</p><p><b>Zoran:</b> “I have been shift leader for eleven years. There is no job above mine here. Some days I wonder what is next.”</p>"
+  },
+  "expertise-work-s3": {
+   "kind": "quantitative",
+   "title": "When the plant closes",
+   "text": "An invented study follows full-time workers who lost their jobs when a plant closed. Pay before the closing is set to 100. The figures include people with no job, who earn 0.",
+   "invented": true,
+   "table": {
+    "caption": "Average pay (invented data for practice)",
+    "cols": [
+     "Time",
+     "Workers aged 30 at closing",
+     "Workers aged 52 at closing"
+    ],
+    "rows": [
+     [
+      "Before",
+      "100",
+      "100"
+     ],
+     [
+      "1 year after",
+      "64",
+      "52"
+     ],
+     [
+      "5 years after",
+      "92",
+      "70"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-expertise-work-1",
+   "unit": "middle-adulthood",
+   "topic": "expertise-work",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What sets deliberate practice apart from just doing something often?",
+   "options": [
+    "It takes place in groups",
+    "It works on weak points, with feedback",
+    "It is more fun than other practice",
+    "It begins before the age of six, because later the brain is no longer able to change for a skill"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many people drive for thirty years and drive no better than after three.",
+    "options": [
+     "Much of it is done alone.",
+     "Right: a violinist repeats the two bars that fail, not the whole piece.",
+     "It is tiring, and most people can keep it up for just a few hours a day.",
+     "Adults build new skills, too."
+    ]
+   }
+  },
+  {
+   "id": "dvp-expertise-work-2",
+   "unit": "middle-adulthood",
+   "topic": "expertise-work",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many more stitches do the masters remember than the beginners when the pattern is real?",
+   "stimulus": "expertise-work-s1",
+   "why": {
+    "correct": "$24 - 8 = 16$ stitches."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      24,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "stitches",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        7,
+        6
+       ]
+      },
+      "why": "That is the lead with random stitches."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        24,
+        7
+       ]
+      },
+      "why": "That compares the masters with themselves."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-expertise-work-3",
+   "unit": "middle-adulthood",
+   "topic": "expertise-work",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the random charts show?",
+   "stimulus": "expertise-work-s1",
+   "options": [
+    "Masters have better eyes",
+    "Beginners did not try",
+    "The masters' memory is not better in general",
+    "The random charts were too easy, since both groups got nearly the same score on them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same result was found with chess masters and chess positions in the 1960s and 1970s.",
+    "options": [
+     "Then they would lead there as well.",
+     "They reach 6, close to the 7 of the masters.",
+     "Right: without a pattern their lead is gone.",
+     "The scores are low, so the charts were hard for both."
+    ]
+   }
+  },
+  {
+   "id": "dvp-expertise-work-4",
+   "unit": "middle-adulthood",
+   "topic": "expertise-work",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How do masters hold 24 stitches in working memory?",
+   "stimulus": "expertise-work-s1",
+   "options": [
+    "They see a few large units",
+    "They can hold 24 single things",
+    "They look faster and count",
+    "They have trained working memory for years, and it has grown to several times its former size"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Expertise changes what counts as one thing.",
+    "options": [
+     "Right: \"a cable, turned left\" is one chunk, not twelve stitches.",
+     "Working memory holds about four units in anyone.",
+     "Counting would work with random stitches, too.",
+     "The random charts speak against this."
+    ]
+   }
+  },
+  {
+   "id": "dvp-expertise-work-5",
+   "unit": "middle-adulthood",
+   "topic": "expertise-work",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Whose words fit burnout?",
+   "stimulus": "expertise-work-s2",
+   "options": [
+    "Abena's",
+    "Zoran's",
+    "Nobody's, since these people chose a job that is known to be hard",
+    "Cormac's"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "All three parts are there, and they have lasted for months.",
+    "options": [
+     "A hard day and a good rest. She has recovered.",
+     "He is not exhausted. He has reached a plateau.",
+     "Choosing a hard job does not protect from burnout.",
+     "Right: he is worn out, distant from the callers, and feels useless."
+    ]
+   }
+  },
+  {
+   "id": "dvp-expertise-work-6",
+   "unit": "middle-adulthood",
+   "topic": "expertise-work",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which detail in Cormac's words is the distance (or cynicism) part?",
+   "stimulus": "expertise-work-s2",
+   "options": [
+    "\"I wake up tired\"",
+    "\"The callers are just numbers\"",
+    "\"since last winter\"",
+    "\"nothing gets better by it\", which shows that he expects too much of himself at work"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Distance is often noticed by others first. A person who was warm turns curt.",
+    "options": [
+     "This is the exhaustion.",
+     "Right: he keeps people away from himself to save strength.",
+     "This tells how long it has lasted.",
+     "This is the third part, the feeling of getting nothing done."
+    ]
+   }
+  },
+  {
+   "id": "dvp-expertise-work-7",
+   "unit": "middle-adulthood",
+   "topic": "expertise-work",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The center wants to prevent burnout. Which measure goes to the source?",
+   "stimulus": "expertise-work-s2",
+   "options": [
+    "A poster on breathing exercises",
+    "A prize for the best dispatcher of the month",
+    "More staff at peak hours and a say over shifts",
+    "Hiring people who have a thicker skin, so that hard calls no longer trouble them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Trials find that courses for single workers help a little. Changes in the work itself tend to last longer.",
+    "options": [
+     "It asks tired people to repair themselves.",
+     "It adds pressure and rewards few.",
+     "Right: load and lack of control are among the strongest causes.",
+     "Distance is a part of burnout, not a cure for it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-expertise-work-8",
+   "unit": "middle-adulthood",
+   "topic": "expertise-work",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What might help Zoran, who has no job above his?",
+   "stimulus": "expertise-work-s2",
+   "options": [
+    "Teaching new dispatchers",
+    "Waiting until he is 65",
+    "A test of his fluid intelligence",
+    "Working longer hours, since more effort is what leads to promotion in most companies"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Passing on skills suits many people in midlife, as you will see in the next lesson.",
+    "options": [
+     "Right: a plateau in rank can still leave room for growth and meaning.",
+     "Eleven good years could be ahead of him, or more.",
+     "Nothing suggests that ability is the problem.",
+     "There is no post to be promoted to."
+    ]
+   }
+  },
+  {
+   "id": "dvp-expertise-work-9",
+   "unit": "middle-adulthood",
+   "topic": "expertise-work",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of the first year's loss have the workers of 52 made up after five years?",
+   "stimulus": "expertise-work-s3",
+   "why": {
+    "correct": "Loss after one year: $100 - 52 = 48$. Made up: $70 - 52 = 18$. $\\frac{18}{48} = 37.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        70,
+        52
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        52
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        70,
+        52
+       ]
+      },
+      "why": "That is the gain in points. Divide by the loss of the first year."
+     },
+     {
+      "value": 70,
+      "why": "That is their pay after five years."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-expertise-work-10",
+   "unit": "middle-adulthood",
+   "topic": "expertise-work",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the comparison of the two ages show?",
+   "stimulus": "expertise-work-s3",
+   "options": [
+    "Older workers do not want to work",
+    "The younger lost nothing",
+    "Older workers were paid too much before the plant closed, and now their pay is fair",
+    "A late job loss leaves the deeper mark"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Part of the reason is that skills fit one plant, and part is that many employers prefer younger applicants. In the US the law forbids this from the age of 40 on.",
+    "options": [
+     "The table shows pay, not wishes.",
+     "They fell to 64 and are still at 92.",
+     "Nothing in the table speaks about what is fair.",
+     "Right: 30 points are missing after five years, against 8."
+    ]
+   }
+  },
+  {
+   "id": "dvp-expertise-work-11",
+   "unit": "middle-adulthood",
+   "topic": "expertise-work",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Pay fell after the closing. What comparison would show best how much of the fall came from the closing itself?",
+   "stimulus": "expertise-work-s3",
+   "options": [
+    "Similar workers whose plant stayed open",
+    "The same workers at the age of 20",
+    "Workers who were fired for poor work",
+    "The owners of the plant, because they went through the same closing in the same year"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Studies of this kind find losses that last for ten years and more in workers who had been in their job for long.",
+    "options": [
+     "Right: their pay shows what would have happened anyway.",
+     "Too much else has changed since.",
+     "They differ in ways that also lower later pay.",
+     "Their income has other sources."
+    ]
+   }
+  },
+  {
+   "id": "dvp-expertise-work-12",
+   "unit": "middle-adulthood",
+   "topic": "expertise-work",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are examples of tacit knowledge? Select all that apply.",
+   "options": [
+    "A baker feels when the dough is ready",
+    "A nurse senses that a patient \"does not look right\"",
+    "A clerk reads the opening hours from a sign",
+    "A student recites the definition of burnout"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Because it is not written down, it leaves with the person. Working side by side is the way to pass it on.",
+    "options": [
+     "Correct: he could hardly write a rule for it.",
+     "Correct: she reads many small signs at once.",
+     "This is written down.",
+     "This is knowledge in words."
+    ]
+   }
+  },
+  {
+   "id": "dvp-expertise-work-13",
+   "unit": "middle-adulthood",
+   "topic": "expertise-work",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does research say about the \"10,000 hours\" that make a master? Select all that apply.",
+   "options": [
+    "Anyone reaches the top after 10,000 hours",
+    "Practice makes no difference",
+    "It was an average, and people varied widely",
+    "The number holds for office jobs as well as for music"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "In a review of 88 studies, practice explained about a fifth to a quarter of the differences in games and music, and very little in professions.",
+    "options": [
+     "Some reach it much sooner, and others not at all.",
+     "It makes a large one.",
+     "Correct: the number came from a study of violinists at one school.",
+     "In jobs the link between hours and success is weak."
+    ]
+   }
+  },
+  {
+   "id": "dvp-expertise-work-14",
+   "unit": "middle-adulthood",
+   "topic": "expertise-work",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Across many studies, age and performance at work are hardly related. Which is the best explanation?",
+   "options": [
+    "Older workers are given no hard tasks",
+    "Experience makes up for lost speed",
+    "Supervisors do not see how weak the older workers are",
+    "Mental abilities do not change before 65, so there is nothing that could show up at work"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "There is one more point: people who no longer fit a job tend to leave it. This makes the older group look a little better.",
+    "options": [
+     "Many have the hardest ones.",
+     "Right: gains and losses roughly balance in most jobs.",
+     "The finding also holds where output is counted.",
+     "Speed changes from the twenties on."
+    ]
+   }
+  },
+  {
+   "id": "dvp-expertise-work-15",
+   "unit": "middle-adulthood",
+   "topic": "expertise-work",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two people lose their jobs at 50. Which one is at greater risk of low mood a year later, other things being equal?",
+   "options": [
+    "The one with savings and a working partner",
+    "The one who finds a similar job after three months",
+    "The one who is still searching and has no one to talk to",
+    "Both to the same degree, since losing a job is the same event for each person who goes through it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Work gives more than pay: a day with a shape, contact, a feeling of being needed.",
+    "options": [
+     "Money and support protect.",
+     "Mood mostly returns with work.",
+     "Right: long unemployment and being alone add up.",
+     "The event may be alike. What surrounds it is not."
+    ]
+   }
+  },
+  {
+   "id": "dvp-expertise-work-16",
+   "unit": "middle-adulthood",
+   "topic": "expertise-work",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rukmini, 44, wants to improve her Spanish. Which plan is closest to deliberate practice?",
+   "options": [
+    "Watching her favorite series in Spanish each evening",
+    "Reading the same easy book again",
+    "Speaking for two hours a week with friends who are too polite to mention her mistakes",
+    "Drilling past tenses with a tutor who corrects her"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The other plans are good for keeping a skill. This one moves the limit.",
+    "options": [
+     "Pleasant and useful, but it has no aim and no feedback.",
+     "It repeats what she can already do.",
+     "She uses the language and does not learn where she goes wrong.",
+     "Right: one weak point, full attention, feedback at once."
+    ]
+   }
+  },
+  {
+   "id": "dvp-expertise-work-17",
+   "unit": "middle-adulthood",
+   "topic": "expertise-work",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences on experts.",
+   "why": {
+    "correct": "A master knitter is an ordinary guest at the chessboard."
+   },
+   "specific": {
+    "frame": "An expert remembers more of a real pattern because of ___. This works ___. It takes ___ to get there.",
+    "slots": {
+     "a": {
+      "label": "Reason",
+      "options": [
+       "chunking",
+       "a larger working memory"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The size stays about the same."
+      }
+     },
+     "b": {
+      "label": "Range",
+      "options": [
+       "in his or her own field",
+       "with any material"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "With random material the lead disappears."
+      }
+     },
+     "c": {
+      "label": "Time",
+      "options": [
+       "years of focused practice",
+       "a good night of sleep"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sleep helps learning, but it does not make experts."
+      }
+     }
+    },
+    "model": "An expert remembers more of a real pattern because of chunking. This works in his or her own field. It takes years of focused practice to get there."
+   }
+  }
+ ]
+}
