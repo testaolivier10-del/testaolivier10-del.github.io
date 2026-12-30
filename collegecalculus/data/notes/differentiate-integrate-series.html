@@ -1,0 +1,57 @@
+<p>The geometric series gives you fractions. Logarithms and the arctangent are not fractions. But their <i>derivatives</i> are. So here is a plan: write the derivative as a power series, then integrate. Is this allowed with infinitely many terms?</p>
+
+<h2>Treat it like a polynomial</h2>
+<p>Yes, and that is the best property of power series. Let $f(x) = \sum_{n=0}^\infty c_n(x - a)^n$ have the radius $R \gt 0$. Then for $|x - a| \lt R$ the function $f$ is differentiable, and</p>
+<p>$$f'(x) = \sum_{n=1}^\infty nc_n(x - a)^{n-1}, \qquad \int f(x)\,dx = C + \sum_{n=0}^\infty c_n\frac{(x - a)^{n+1}}{n + 1}$$</p>
+<p>So you may work <b>term by term</b>. Both new series have the same radius $R$. We use this theorem without its proof. The part about the radius is easy to believe: the new factors $n$ and $\frac{1}{n + 1}$ are powers of $n$, and those never change the limit of the ratios.</p>
+<p>The endpoints are a different story. $\sum \frac{x^n}{n}$ converges at $x = -1$. Its derivative $1 + x + x^2 + \dots$ does not. Differentiating can lose endpoints, integrating can win them.</p>
+
+<h2>Integrate to get new functions</h2>
+<div class="worked">
+<p><b>Worked problem: the logarithm.</b> Find a power series for $\ln(1 + x)$ with center 0.</p>
+<p><b>1. Derivative as a series:</b> $\frac{1}{1 + x} = 1 - x + x^2 - x^3 + \dots$ for $|x| \lt 1$.</p>
+<p><b>2. Integrate each term:</b> $\ln(1 + x) = C + x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + \dots$</p>
+<p><b>3. Find C:</b> put in $x = 0$. Then $\ln 1 = C$, so $C = 0$.</p>
+<p><b>4. Answer:</b> $\sum_{n=1}^\infty (-1)^{n+1}\frac{x^n}{n}$ for $|x| \lt 1$.</p>
+</div>
+<figure id="fig-log" data-fig="differentiate-integrate-series-log"><figcaption>To the left of −1 there is no logarithm. To the right of 1 there is one, but the series cannot follow.</figcaption></figure>
+<p>At $x = 1$ the new series converges by the alternating series test, and its sum is indeed $\ln 2$. (A theorem by Abel covers this: if the series still converges at an endpoint, and the function is continuous there, they agree.) That is the missing reason for the sum of the alternating harmonic series.</p>
+<p>The same steps with $\frac{1}{1 + x^2} = 1 - x^2 + x^4 - \dots$ give</p>
+<p>$$\arctan x = x - \frac{x^3}{3} + \frac{x^5}{5} - \frac{x^7}{7} + \dots \quad \text{for } |x| \le 1$$</p>
+<p>At $x = 1$ this is the <b>Leibniz series</b>: $\frac{\pi}{4} = 1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \dots$ It is beautiful and almost useless. After 500 terms you have only two correct decimals of $\pi$. Closer to the center it goes much better.</p>
+<figure id="fig-pi" data-fig="differentiate-integrate-series-pi"><figcaption>Both rows of dots come from the same series. The green ones use x = 1/√3, and each step brings an extra factor of about 1/3.</figcaption></figure>
+
+<h2>Differentiate to find sums</h2>
+<p>Differentiation puts a factor $n$ into the terms. That helps with sums that are "almost geometric".</p>
+<div class="worked">
+<p><b>Worked problem: a factor n.</b> Find $\sum_{n=1}^\infty \frac{n}{3^n}$.</p>
+<p><b>1. Known:</b> $\sum_{n=0}^\infty x^n = \frac{1}{1 - x}$.</p>
+<p><b>2. Differentiate:</b> $\sum_{n=1}^\infty nx^{n-1} = \frac{1}{(1 - x)^2}$. The term for $n = 0$ was a constant, so it is gone.</p>
+<p><b>3. Repair the power:</b> multiply by $x$: $\sum_{n=1}^\infty nx^n = \frac{x}{(1 - x)^2}$.</p>
+<p><b>4. Put in $x = \frac{1}{3}$:</b> $\frac{1/3}{4/9} = \frac{3}{4}$.</p>
+</div>
+<p>Such sums come up in the theory of chance, whenever you ask how long you have to wait on average.</p>
+
+<h2>Integrals without an antiderivative</h2>
+<div class="worked">
+<p><b>Worked problem: a number with an error bound.</b> Find $\int_0^{0.4} \frac{1}{1 + x^5}\,dx$ with an error below $10^{-6}$.</p>
+<p><b>1. Series:</b> $\frac{1}{1 + x^5} = 1 - x^5 + x^{10} - \dots$ The radius is 1, and 0.4 is inside.</p>
+<p><b>2. Integrate:</b> $\Big[x - \frac{x^6}{6} + \frac{x^{11}}{11} - \dots\Big]_0^{0.4}$.</p>
+<p><b>3. Sizes at 0.4:</b> $0.4$, $0.000683$, $0.0000038$, and the next one is $\frac{0.4^{16}}{16} \approx 0.00000003$.</p>
+<p><b>4. Three terms are enough:</b> $0.4 - 0.0006827 + 0.0000038 = 0.399321$. The signs alternate, so the error is at most the first missing term.</p>
+</div>
+<p>Partial fractions would work here too, but with much more effort. And there are integrals for which no formula exists at all. For them a series is the natural way.</p>
+
+<h2>Which direction do you need?</h2>
+<p>Compare your function with $\frac{1}{1 - u}$. If your function is an <i>antiderivative</i> of a fraction, as $\ln$ and $\arctan$ are, write the series of the fraction and integrate. If your function is a <i>derivative</i> of a simpler fraction, as $\frac{1}{(1 + x)^2}$ is, write the series of the simpler one and differentiate. For example, $\frac{d}{dx}\left(-\frac{1}{1 + x}\right) = \frac{1}{(1 + x)^2}$, so</p>
+<p>$$\frac{1}{(1 + x)^2} = -\frac{d}{dx}\left(1 - x + x^2 - x^3 + \dots\right) = 1 - 2x + 3x^2 - \dots$$</p>
+<p>Then check with a small number. At $x = 0.1$ the left side is $0.8264$. The first three terms give $1 - 0.2 + 0.03 = 0.83$. That fits.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting C.</b> $\ln(4 - x)$ is $\ln 4$ at the center, so its series starts with $\ln 4$.</li>
+<li><b>Differentiating with respect to n.</b> The variable is $x$. The number $n$ is a constant in each term.</li>
+<li><b>Factorials in the wrong place.</b> The series of $\ln(1 + x)$ has $n$ below, not $n!$.</li>
+<li><b>Leaving the interval.</b> You cannot find $\ln 3$ with $x = 2$. But $\ln 3 = -\ln\frac{1}{3}$, and $x = -\frac{2}{3}$ works.</li>
+<li><b>Taking endpoints for granted.</b> Check them again after each step.</li>
+</ul>

@@ -1,0 +1,687 @@
+{
+ "stimuli": {
+  "differentiate-integrate-series-s1": {
+   "kind": "visual",
+   "title": "A logarithm as a series",
+   "text": "For $|x| \\lt 1$, $\\ln(1 + x) = \\sum_{n=1}^\\infty (-1)^{n+1}\\frac{x^n}{n}$. The picture shows the curve and some partial sums.",
+   "invented": true,
+   "figure": "differentiate-integrate-series-log"
+  },
+  "differentiate-integrate-series-s2": {
+   "kind": "quantitative",
+   "title": "A game with an open end",
+   "text": "A game ends after each round with the chance $\\frac{1}{5}$. So it ends in round $n$ with the chance $\\frac{1}{5}\\left(\\frac{4}{5}\\right)^{n-1}$. The average number of rounds is $\\sum_{n=1}^\\infty n \\cdot \\frac{1}{5}\\left(\\frac{4}{5}\\right)^{n-1}$.",
+   "invented": true,
+   "table": {
+    "caption": "A game with an open end (invented data for practice)",
+    "cols": [
+     "Round $n$",
+     "Chance to end there"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.2"
+     ],
+     [
+      "2",
+      "0.16"
+     ],
+     [
+      "3",
+      "0.128"
+     ]
+    ]
+   }
+  },
+  "differentiate-integrate-series-s3": {
+   "kind": "visual",
+   "title": "Calculating π",
+   "text": "The orange dots are partial sums of $4\\left(1 - \\frac{1}{3} + \\frac{1}{5} - \\frac{1}{7} + \\dots\\right)$. The green dots are partial sums of $6\\arctan\\frac{1}{\\sqrt{3}} = 2\\sqrt{3}\\left(1 - \\frac{1}{3 \\cdot 3} + \\frac{1}{5 \\cdot 3^2} - \\dots\\right)$.",
+   "invented": true,
+   "figure": "differentiate-integrate-series-pi"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-differentiate-integrate-series-1",
+   "unit": "power-taylor-series",
+   "topic": "differentiate-integrate-series",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Write the partial sum of degree 4.",
+   "stimulus": "differentiate-integrate-series-s1",
+   "why": {
+    "correct": "Signs alternate, starting with plus. The bottom is $n$, not $n!$."
+   },
+   "expr": {
+    "answer": "x-x^2/2+x^3/3-x^4/4",
+    "domain": [
+     -0.9,
+     1
+    ],
+    "mistakes": [
+     {
+      "expr": "x-x^2/2+x^3/6-x^4/24",
+      "why": "There are no factorials here. Integrating $x^{n-1}$ gives $\\frac{x^n}{n}$."
+     },
+     {
+      "expr": "1-x+x^2-x^3",
+      "why": "That is the series of the derivative $\\frac{1}{1 + x}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiate-integrate-series-2",
+   "unit": "power-taylor-series",
+   "topic": "differentiate-integrate-series",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate $\\ln 1.3$ with the partial sum of degree 3.",
+   "stimulus": "differentiate-integrate-series-s1",
+   "why": {
+    "correct": "$x = 0.3$: $0.3 - 0.045 + 0.009 = 0.264$. The true value is about 0.2624."
+   },
+   "numeric": {
+    "from": {
+     "fn": "partialSum",
+     "args": [
+      "(-1)^(n+1)*0.3^n/n",
+      1,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.0004,
+    "mistakes": [
+     {
+      "value": 0.255,
+      "why": "That is the partial sum of degree 2."
+     },
+     {
+      "value": 0.963,
+      "why": "Put $x = 0.3$ in, not 1.3. The function is $\\ln(1 + x)$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiate-integrate-series-3",
+   "unit": "power-taylor-series",
+   "topic": "differentiate-integrate-series",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use the alternating series estimation theorem to bound the error of this estimate. Round to four decimals.",
+   "stimulus": "differentiate-integrate-series-s1",
+   "why": {
+    "correct": "The sizes fall to 0, so the error is at most the first missing term: $\\frac{0.3^4}{4} \\approx 0.0020$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        0.3,
+        4
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 6e-05,
+    "mistakes": [
+     {
+      "value": 0.009,
+      "why": "That is the last term used. Take the next one."
+     },
+     {
+      "value": 0.0081,
+      "why": "Divide $0.3^4$ by 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiate-integrate-series-4",
+   "unit": "power-taylor-series",
+   "topic": "differentiate-integrate-series",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the partial sums do at $x = 2$?",
+   "stimulus": "differentiate-integrate-series-s1",
+   "options": [
+    "They come close to $\\ln 3$, but slowly",
+    "They settle at another number",
+    "They swing up and down more and more",
+    "They stay at 0"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The radius is 1, as for the series of $\\frac{1}{1 + x}$.",
+    "options": [
+     "At 2 the terms $\\frac{2^n}{n}$ grow.",
+     "Terms that grow in size do not allow a sum.",
+     "Right: 2 is outside the interval, though $\\ln 3$ exists.",
+     "The terms are far from 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiate-integrate-series-5",
+   "unit": "power-taylor-series",
+   "topic": "differentiate-integrate-series",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Start from $\\sum_{n=0}^\\infty x^n = \\frac{1}{1 - x}$. Differentiate both sides to find $\\sum_{n=1}^\\infty nx^{n-1}$ as a formula.",
+   "stimulus": "differentiate-integrate-series-s2",
+   "why": {
+    "correct": "$\\frac{d}{dx}(1 - x)^{-1} = (1 - x)^{-2}$, by the chain rule with the inner derivative $-1$."
+   },
+   "expr": {
+    "answer": "1/(1-x)^2",
+    "domain": [
+     -0.9,
+     0.9
+    ],
+    "mistakes": [
+     {
+      "expr": "-1/(1-x)^2",
+      "why": "The minus from the power rule and the inner derivative $-1$ cancel."
+     },
+     {
+      "expr": "1/(1-x)",
+      "why": "The right side has to be differentiated, too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiate-integrate-series-6",
+   "unit": "power-taylor-series",
+   "topic": "differentiate-integrate-series",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average number of rounds?",
+   "stimulus": "differentiate-integrate-series-s2",
+   "why": {
+    "correct": "$\\frac{1}{5} \\cdot \\frac{1}{(1 - 4/5)^2} = \\frac{1}{5} \\cdot 25 = 5$. With a chance of 1 in 5 you wait 5 rounds on average."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        5
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            4,
+            5
+           ]
+          }
+         ]
+        },
+        -2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "Multiply by the factor $\\frac{1}{5}$ in front."
+     },
+     {
+      "value": 1,
+      "why": "That is the sum of the chances. Here each chance is multiplied by $n$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiate-integrate-series-7",
+   "unit": "power-taylor-series",
+   "topic": "differentiate-integrate-series",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Differentiate once more: find $\\sum_{n=2}^\\infty n(n - 1)x^{n-2}$ as a formula.",
+   "stimulus": "differentiate-integrate-series-s2",
+   "why": {
+    "correct": "$\\frac{d}{dx}(1 - x)^{-2} = 2(1 - x)^{-3}$."
+   },
+   "expr": {
+    "answer": "2/(1-x)^3",
+    "domain": [
+     -0.9,
+     0.9
+    ],
+    "mistakes": [
+     {
+      "expr": "1/(1-x)^3",
+      "why": "The exponent $-2$ comes down as a factor."
+     },
+     {
+      "expr": "-2/(1-x)^3",
+      "why": "The inner derivative $-1$ turns the sign round."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiate-integrate-series-8",
+   "unit": "power-taylor-series",
+   "topic": "differentiate-integrate-series",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the orange value with four terms. Round to three decimals.",
+   "stimulus": "differentiate-integrate-series-s3",
+   "why": {
+    "correct": "$4\\left(1 - \\frac{1}{3} + \\frac{1}{5} - \\frac{1}{7}\\right) \\approx 4 \\cdot 0.72381 = 2.895$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      {
+       "fn": "partialSum",
+       "args": [
+        "(-1)^n/(2*n+1)",
+        0,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 3.467,
+      "why": "That uses three terms."
+     },
+     {
+      "value": 0.7238,
+      "why": "Multiply by 4. The series alone gives $\\frac{\\pi}{4}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiate-integrate-series-9",
+   "unit": "power-taylor-series",
+   "topic": "differentiate-integrate-series",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the green value with three terms. Round to three decimals.",
+   "stimulus": "differentiate-integrate-series-s3",
+   "why": {
+    "correct": "$2\\sqrt{3}\\left(1 - \\frac{1}{9} + \\frac{1}{45}\\right) \\approx 3.4641 \\cdot 0.91111 = 3.156$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "sqrt",
+         "args": [
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "partialSum",
+       "args": [
+        "(-1)^n/(3^n*(2*n+1))",
+        0,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 3.079,
+      "why": "That uses two terms."
+     },
+     {
+      "value": 3.4641,
+      "why": "That is the first term."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiate-integrate-series-10",
+   "unit": "power-taylor-series",
+   "topic": "differentiate-integrate-series",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the green dots settle so much faster?",
+   "stimulus": "differentiate-integrate-series-s3",
+   "options": [
+    "$\\frac{1}{\\sqrt{3}}$ lies well inside the interval, 1 is an endpoint",
+    "The green series has the large factor $2\\sqrt{3}$ in front of the bracket",
+    "The green series belongs to another function",
+    "The orange series does not converge"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The closer to the center, the faster.",
+    "options": [
+     "Right: the powers of $\\frac{1}{3}$ shrink the green terms. At the endpoint nothing helps.",
+     "A fixed factor does not change the speed.",
+     "Both come from the series of $\\arctan x$.",
+     "It does, by the alternating series test. It is just slow."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiate-integrate-series-11",
+   "unit": "power-taylor-series",
+   "topic": "differentiate-integrate-series",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A power series is differentiated term by term. What stays the same? Select all that apply.",
+   "options": [
+    "the center",
+    "the radius of convergence",
+    "the endpoints that belong to the interval",
+    "the coefficients"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Radius yes, endpoints perhaps.",
+    "options": [
+     "Right: the powers of $x - a$ stay powers of $x - a$.",
+     "Right: the new factor $n$ does not change the limit of the ratios.",
+     "$\\sum \\frac{x^n}{n}$ converges at $-1$, its derivative $\\sum x^{n-1}$ does not.",
+     "Each one is multiplied by its exponent."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiate-integrate-series-12",
+   "unit": "power-taylor-series",
+   "topic": "differentiate-integrate-series",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the first three terms that are not 0 of the power series for $\\int_0^x \\frac{1}{1 + t^3}\\,dt$.",
+   "why": {
+    "correct": "$\\frac{1}{1 + t^3} = 1 - t^3 + t^6 - \\dots$ Integrate each term from 0 to $x$."
+   },
+   "expr": {
+    "answer": "x-x^4/4+x^7/7",
+    "domain": [
+     -0.9,
+     0.9
+    ],
+    "mistakes": [
+     {
+      "expr": "1-x^3+x^6",
+      "why": "That is the integrand. Now integrate."
+     },
+     {
+      "expr": "x-x^3/3+x^5/5",
+      "why": "That belongs to $\\frac{1}{1 + t^2}$, so to the arctangent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiate-integrate-series-13",
+   "unit": "power-taylor-series",
+   "topic": "differentiate-integrate-series",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the sum of $\\sum_{n=1}^\\infty \\frac{x^n}{n \\cdot 2^n}$ as a formula, for $|x| \\lt 2$.",
+   "why": {
+    "correct": "$-\\ln(1 - u) = \\sum \\frac{u^n}{n}$. With $u = \\frac{x}{2}$: $-\\ln\\left(1 - \\frac{x}{2}\\right)$."
+   },
+   "expr": {
+    "answer": "-ln(1-x/2)",
+    "domain": [
+     -1.8,
+     1.8
+    ],
+    "mistakes": [
+     {
+      "expr": "ln(1-x/2)",
+      "why": "For $x \\gt 0$ all terms are positive, but this logarithm is negative."
+     },
+     {
+      "expr": "2/(2-x)",
+      "why": "That is $\\sum \\frac{x^n}{2^n}$, without the $n$ below."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiate-integrate-series-14",
+   "unit": "power-taylor-series",
+   "topic": "differentiate-integrate-series",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Write $\\ln(5 - x)$ as a power series with center 0. What is the coefficient of $x^2$? You may type a fraction.",
+   "why": {
+    "correct": "$\\ln(5 - x) = \\ln 5 + \\ln\\left(1 - \\frac{x}{5}\\right) = \\ln 5 - \\frac{x}{5} - \\frac{x^2}{2 \\cdot 25} - \\dots$"
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -1,
+      50
+     ]
+    },
+    "prob": false,
+    "tol": 0.0003,
+    "mistakes": [
+     {
+      "value": 0.02,
+      "why": "All coefficients from $n = 1$ on are negative: $\\ln(5 - x)$ falls."
+     },
+     {
+      "value": -0.04,
+      "why": "Integration brings a factor $\\frac{1}{2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiate-integrate-series-15",
+   "unit": "power-taylor-series",
+   "topic": "differentiate-integrate-series",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student integrates $\\frac{1}{4 - x} = \\sum \\frac{x^n}{4^{n+1}}$ and writes $-\\ln(4 - x) = \\sum \\frac{x^{n+1}}{(n + 1)4^{n+1}}$. What is wrong?",
+   "options": [
+    "The radius has changed to 1",
+    "The antiderivative should be $\\ln(4 - x)$",
+    "The bottom should be $n$ and not $n + 1$",
+    "The constant is missing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Put in the center to find the constant.",
+    "options": [
+     "It stays 4.",
+     "The inner derivative is $-1$, so the minus sign is right.",
+     "Integrating $x^n$ gives $\\frac{x^{n+1}}{n + 1}$. That part is fine.",
+     "Right: at $x = 0$ the left side is $-\\ln 4$ and the right side is 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiate-integrate-series-16",
+   "unit": "power-taylor-series",
+   "topic": "differentiate-integrate-series",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate $\\int_0^{0.5} \\frac{1}{1 + x^4}\\,dx$ with the first two terms of a series. Round to four decimals.",
+   "why": {
+    "correct": "$\\int_0^{0.5} (1 - x^4)\\,dx = 0.5 - \\frac{0.5^5}{5} = 0.49375$. The next term, $\\frac{0.5^9}{9} \\approx 0.0002$, bounds the error."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "1-x^4",
+      0,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.0002,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is the first term only."
+     },
+     {
+      "value": 0.46875,
+      "why": "The integral of $x^4$ is $\\frac{x^5}{5}$. The 5 below is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiate-integrate-series-17",
+   "unit": "power-taylor-series",
+   "topic": "differentiate-integrate-series",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "$f(x) = \\sum_{n=1}^\\infty \\frac{x^n}{n^2}$ converges for $-1 \\le x \\le 1$. Where does the series of $f'(x)$ converge?",
+   "options": [
+    "For $-1 \\le x \\le 1$, as before",
+    "For $-1 \\le x \\lt 1$",
+    "For $-1 \\lt x \\lt 1$, since both endpoints are lost",
+    "For $-2 \\le x \\le 2$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Differentiate, then test both ends once more.",
+    "options": [
+     "The radius stays 1, but the endpoints have to be checked again.",
+     "Right: $f'(x) = \\sum \\frac{x^{n-1}}{n}$. At 1 it is the harmonic series, at $-1$ it alternates.",
+     "At $-1$ the series $\\sum \\frac{(-1)^{n-1}}{n}$ converges.",
+     "The factor $n$ from the power rule does not change the radius."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiate-integrate-series-18",
+   "unit": "power-taylor-series",
+   "topic": "differentiate-integrate-series",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which function is f(x) = 1 + x + x²/2! + x³/3! + …?",
+   "why": {
+    "correct": "The initial value problem $y' = y$, $y(0) = 1$ has one solution."
+   },
+   "specific": {
+    "frame": "Differentiate term by term: each term turns into the one before it, so f′(x) = ___. Also f(0) = ___. The only function with both properties is ___.",
+    "slots": {
+     "a": {
+      "label": "Derivative",
+      "options": [
+       "f(x)",
+       "x · f(x)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The derivative of xⁿ/n! is xⁿ⁻¹/(n − 1)!, with no extra factor x."
+      }
+     },
+     "b": {
+      "label": "Start",
+      "options": [
+       "1",
+       "0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "At 0 the first term, 1, is left."
+      }
+     },
+     "c": {
+      "label": "Function",
+      "options": [
+       "eˣ",
+       "1/(1 − x)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That one has the series without factorials."
+      }
+     }
+    },
+    "model": "Differentiate term by term: each term turns into the one before it, so f′(x) = f(x). Also f(0) = 1. The only function with both properties is eˣ."
+   }
+  }
+ ]
+}

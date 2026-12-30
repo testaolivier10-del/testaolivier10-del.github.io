@@ -1937,7 +1937,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4,
+    5
    ],
    "searchPhrase": "differentiating and integrating series explained"
   },
@@ -1949,7 +1951,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4
    ],
    "searchPhrase": "taylor polynomials explained"
   },
@@ -7275,6 +7279,104 @@
    "dependsOn": [
     "matching-the-geometric-form",
     "center-of-a-power-series"
+   ]
+  },
+  {
+   "id": "term-by-term-differentiation",
+   "term": "term-by-term differentiation",
+   "aliases": [
+    "differentiate term by term",
+    "differentiating term by term",
+    "differentiated term by term"
+   ],
+   "taughtIn": "differentiate-integrate-series",
+   "dependsOn": [
+    "power-series-representation",
+    "power-rule"
+   ]
+  },
+  {
+   "id": "term-by-term-integration",
+   "term": "term-by-term integration",
+   "aliases": [
+    "integrate term by term",
+    "integrating term by term",
+    "integrated term by term"
+   ],
+   "taughtIn": "differentiate-integrate-series",
+   "dependsOn": [
+    "power-series-representation",
+    "reverse-power-rule"
+   ]
+  },
+  {
+   "id": "same-radius-theorem",
+   "term": "same radius theorem",
+   "aliases": [],
+   "taughtIn": "differentiate-integrate-series",
+   "dependsOn": [
+    "radius-of-convergence",
+    "term-by-term-differentiation",
+    "term-by-term-integration"
+   ]
+  },
+  {
+   "id": "leibniz-series",
+   "term": "Leibniz series for π",
+   "aliases": [
+    "Leibniz series"
+   ],
+   "taughtIn": "differentiate-integrate-series",
+   "dependsOn": [
+    "term-by-term-integration",
+    "arctangent"
+   ]
+  },
+  {
+   "id": "taylor-polynomial",
+   "term": "Taylor polynomial",
+   "aliases": [
+    "Taylor polynomials"
+   ],
+   "taughtIn": "taylor-polynomials",
+   "dependsOn": [
+    "linear-approximation",
+    "higher-derivative",
+    "factorial"
+   ]
+  },
+  {
+   "id": "maclaurin-polynomial",
+   "term": "Maclaurin polynomial",
+   "aliases": [
+    "Maclaurin polynomials"
+   ],
+   "taughtIn": "taylor-polynomials",
+   "dependsOn": [
+    "taylor-polynomial"
+   ]
+  },
+  {
+   "id": "taylor-coefficient",
+   "term": "Taylor coefficient",
+   "aliases": [
+    "Taylor coefficients"
+   ],
+   "taughtIn": "taylor-polynomials",
+   "dependsOn": [
+    "taylor-polynomial",
+    "factorial"
+   ]
+  },
+  {
+   "id": "matching-derivatives",
+   "term": "matching derivatives",
+   "aliases": [
+    "derivatives match"
+   ],
+   "taughtIn": "taylor-polynomials",
+   "dependsOn": [
+    "taylor-polynomial"
    ]
   }
  ],
