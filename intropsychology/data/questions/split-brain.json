@@ -1,0 +1,575 @@
+{
+ "stimuli": {
+  "split-brain-s1": {
+   "kind": "quantitative",
+   "title": "A whistle and a leaf",
+   "text": "Nadia, an invented patient, had her corpus callosum cut to stop severe seizures. Speech is controlled by her left hemisphere. She looks at a dot while two pictures flash for a tenth of a second: a whistle to the left of the dot and a leaf to the right.",
+   "invented": true,
+   "table": {
+    "caption": "Nadia's test (invented data for practice)",
+    "cols": [
+     "Question",
+     "Nadia's response"
+    ],
+    "rows": [
+     [
+      "\"What did you see?\"",
+      "?"
+     ],
+     [
+      "\"With your left hand, feel behind the screen and pick what you saw\"",
+      "?"
+     ],
+     [
+      "\"With your right hand, do the same\"",
+      "A leaf"
+     ]
+    ]
+   }
+  },
+  "split-brain-s2": {
+   "kind": "quantitative",
+   "title": "Hand and language",
+   "text": "A team led by Stefan Knecht measured blood flow in healthy people as they thought of words. The table gives the share who used mainly the right hemisphere.",
+   "source": "Knecht and others, 2000, Brain",
+   "table": {
+    "caption": "Language on the right side",
+    "cols": [
+     "Group",
+     "Mainly right hemisphere (%)"
+    ],
+    "rows": [
+     [
+      "Strongly right-handed",
+      "4"
+     ],
+     [
+      "Strongly left-handed",
+      "27"
+     ]
+    ]
+   }
+  },
+  "split-brain-s3": {
+   "kind": "text",
+   "title": "How split is a split brain?",
+   "text": "",
+   "source": "Our summary of Pinto and others, 2017, Brain",
+   "passage": "<p>Textbooks say that a person with a split brain can name what appears on the right and can respond to what appears on the left just with the left hand. In 2017 Yair Pinto and colleagues tested two such patients with many tasks. The patients could not compare two pictures shown on opposite sides, as the textbooks predict. But they could say whether something had appeared, and roughly where, anywhere in view. It made no difference whether they answered with the left hand, the right hand or by speaking.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-split-brain-1",
+   "unit": "brain-behavior",
+   "topic": "split-brain",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the corpus callosum?",
+   "options": [
+    "A strip of cortex that sends commands to muscles",
+    "A groove that divides the frontal and parietal lobes",
+    "A thick band of axons between the hemispheres",
+    "A relay station for signals from the senses"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In a brain with this band intact, each side knows within a few thousandths of a second what the other has seen.",
+    "options": [
+     "That is the motor cortex.",
+     "A groove is a gap in the surface. This is a bundle of connections.",
+     "Right: about 200 million axons carry messages from one side to the other.",
+     "That is the thalamus."
+    ]
+   }
+  },
+  {
+   "id": "ips-split-brain-2",
+   "unit": "brain-behavior",
+   "topic": "split-brain",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does Nadia most likely say that she saw?",
+   "stimulus": "split-brain-s1",
+   "options": [
+    "A whistle and a leaf",
+    "A leaf",
+    "Nothing",
+    "A whistle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Right side of view, left hemisphere, speech.",
+    "options": [
+     "The talking side did not get news of the whistle.",
+     "Right: the leaf went to her left hemisphere, which does the talking.",
+     "The left hemisphere saw the leaf clearly.",
+     "The whistle went to the right hemisphere, which cannot name it aloud."
+    ]
+   }
+  },
+  {
+   "id": "ips-split-brain-3",
+   "unit": "brain-behavior",
+   "topic": "split-brain",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does her left hand most likely pick?",
+   "stimulus": "split-brain-s1",
+   "options": [
+    "A spoon, since she cannot name what she saw",
+    "A whistle",
+    "An object chosen at random",
+    "A leaf"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "She can show what she cannot say.",
+    "options": [
+     "Naming and picking use different routes.",
+     "Right: the right hemisphere saw the whistle and guides the left hand.",
+     "The right hemisphere saw its picture and can act on it.",
+     "The leaf was seen by the left hemisphere, which mainly guides the right hand."
+    ]
+   }
+  },
+  {
+   "id": "ips-split-brain-4",
+   "unit": "brain-behavior",
+   "topic": "split-brain",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why were the pictures flashed for just a tenth of a second?",
+   "stimulus": "split-brain-s1",
+   "options": [
+    "So that the seizures would not start",
+    "So that her left hand could not react",
+    "So that her eyes had no time to move",
+    "So that the pictures would be hard to see"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In daily life people with a split brain look around, so both sides get the news.",
+    "options": [
+     "The timing has nothing to do with her seizures.",
+     "The hand responds later, behind the screen.",
+     "Right: with a glance to the side, both halves of the brain would see both pictures.",
+     "A tenth of a second is enough to recognize a simple picture."
+    ]
+   }
+  },
+  {
+   "id": "ips-split-brain-5",
+   "unit": "brain-behavior",
+   "topic": "split-brain",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose Nadia's left hand picks the whistle and she is asked why. She says, \"I must have been thinking of a referee.\" What does this answer show?",
+   "stimulus": "split-brain-s1",
+   "options": [
+    "Her speaking side is guessing at a reason",
+    "Her right hemisphere has learned to talk",
+    "She is lying to the researcher",
+    "Her corpus callosum has grown back"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Michael Gazzaniga, who studied such answers, called this the work of an \"interpreter\". People without surgery make up reasons too.",
+    "options": [
+     "Right: it saw the hand's choice but not the picture that caused it, and it made up a likely story.",
+     "The answer does not mention seeing a whistle. It is an explanation after the fact.",
+     "She believes what she says.",
+     "Then she could simply report the whistle."
+    ]
+   }
+  },
+  {
+   "id": "ips-split-brain-6",
+   "unit": "brain-behavior",
+   "topic": "split-brain",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the strongly left-handed people did not use mainly the right hemisphere for this task?",
+   "stimulus": "split-brain-s2",
+   "why": {
+    "correct": "$100 - 27 = 73$, so for most left-handers language leans to the left, as in right-handers."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      27
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 27,
+      "why": "That is the share that did use the right side."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-split-brain-7",
+   "unit": "brain-behavior",
+   "topic": "split-brain",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a town with 5,000 strongly right-handed and 500 strongly left-handed people, how many would you expect to use mainly the right hemisphere for language?",
+   "stimulus": "split-brain-s2",
+   "why": {
+    "correct": "Right-handed: $0.04 \\times 5000 = 200$. Left-handed: $0.27 \\times 500 = 135$. Together 335."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.04,
+        5000
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.27,
+        500
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.31,
+        5500
+       ]
+      },
+      "why": "The two percentages belong to groups of different size. Work out each group and then add."
+     },
+     {
+      "value": 200,
+      "why": "That is the right-handed group. Add the left-handed one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-split-brain-8",
+   "unit": "brain-behavior",
+   "topic": "split-brain",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Use the numbers for that town. Who makes up the larger share of the people with language on the right?",
+   "stimulus": "split-brain-s2",
+   "options": [
+    "Right-handed people, because there are far more of them",
+    "Left-handed people, because 27% is more than 4%",
+    "Neither, because the two shares are equal",
+    "It is impossible to say from these data"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A rate and a count answer different questions.",
+    "options": [
+     "Right: 200 of the 335. A small share of a big group can beat a large share of a small one.",
+     "The rate is higher, but the group is a tenth of the size: 135 people against 200.",
+     "It is 200 against 135.",
+     "The sizes of the groups and the rates are both given."
+    ]
+   }
+  },
+  {
+   "id": "ips-split-brain-9",
+   "unit": "brain-behavior",
+   "topic": "split-brain",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which result agrees with the older textbook account?",
+   "stimulus": "split-brain-s3",
+   "options": [
+    "They could not compare pictures on opposite sides",
+    "They did equally well with either hand",
+    "They could report by voice what was on the left",
+    "They could point with the right hand to spots on the left"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "New results rarely wipe out old ones. Sort what stands from what falls.",
+    "options": [
+     "Right: perception was split, as earlier studies had found.",
+     "The older account predicts large differences.",
+     "By the older account, speech should have had no news of the left side.",
+     "By the older account, the left hand should have been needed."
+    ]
+   }
+  },
+  {
+   "id": "ips-split-brain-10",
+   "unit": "brain-behavior",
+   "topic": "split-brain",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The authors concluded that seeing is divided but that there is still one person who is aware. What is the best reason for caution?",
+   "stimulus": "split-brain-s3",
+   "options": [
+    "The study was done after the older ones",
+    "Two patients were tested, years after surgery",
+    "The patients answered in several different ways",
+    "The patients had had surgery for seizures"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Researchers still argue about this. A few connections deeper in the brain are left intact by the surgery.",
+    "options": [
+     "Being later does not make a study weaker.",
+     "Right: the brain may have found other routes, and two people cannot stand for all.",
+     "That is a strength. It lets the ways be compared.",
+     "That is true of nearly all people with a split brain."
+    ]
+   }
+  },
+  {
+   "id": "ips-split-brain-11",
+   "unit": "brain-behavior",
+   "topic": "split-brain",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A video claims, \"Cut the band and you get two people in one head.\" How should you rate this claim?",
+   "stimulus": "split-brain-s3",
+   "options": [
+    "As a matter of taste",
+    "As proven by the older studies",
+    "As going beyond the evidence",
+    "As disproven, since surgery has no effect"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Two people\" is a big conclusion. Ask what was measured.",
+    "options": [
+     "Predictions can be tested, and some have been.",
+     "They showed split perception in special tests. That is a smaller claim.",
+     "Right: some tasks show two separate streams, but daily life and newer tests show a good deal of unity.",
+     "The surgery has clear effects in tests of the two sides."
+    ]
+   }
+  },
+  {
+   "id": "ips-split-brain-12",
+   "unit": "brain-behavior",
+   "topic": "split-brain",
+   "type": "order",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "For a person with an intact brain, put the steps in order. A whistle flashes on the left, and the person says \"whistle\".",
+   "options": [
+    "Both eyes send the left half of the view to the right hemisphere",
+    "The right hemisphere recognizes the shape",
+    "The news crosses the corpus callosum to the left hemisphere",
+    "The left hemisphere finds the word and says it"
+   ],
+   "why": {
+    "correct": "See on the right side of the brain, cross the bridge, speak from the left. In a split brain the third step is missing."
+   }
+  },
+  {
+   "id": "ips-split-brain-13",
+   "unit": "brain-behavior",
+   "topic": "split-brain",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Before removing a growth near the temporal lobe, a team tests which hemisphere handles this patient's language. The patient is left-handed. Why test instead of assuming?",
+   "options": [
+    "Left-handers have no language areas in the temporal lobe",
+    "Left-handers have language on the right side as a rule",
+    "Left-handers use the right side for language more often",
+    "Left-handers recover speech faster after an operation"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What is true of most people is a poor basis for operating on one of them.",
+    "options": [
+     "They have them, on one side or on both.",
+     "Most of them have it on the left.",
+     "Right: about a quarter of strong left-handers do, so a guess could cost this person their speech.",
+     "That is not a reason to skip or to do the test."
+    ]
+   }
+  },
+  {
+   "id": "ips-split-brain-14",
+   "unit": "brain-behavior",
+   "topic": "split-brain",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison of two language areas, in most people on the left.",
+   "why": {
+    "correct": "Broca: getting words out. Wernicke: making sense of them. Real patients are often a mix."
+   },
+   "specific": {
+    "frame": "After damage to ___, speech is slow and broken, but the person understands a good deal. After damage to ___, speech flows but makes little sense, and understanding is ___.",
+    "slots": {
+     "a": {
+      "label": "Slow speech",
+      "options": [
+       "Broca's area",
+       "Wernicke's area"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Damage there leaves speech flowing."
+      }
+     },
+     "b": {
+      "label": "Flowing speech",
+      "options": [
+       "Wernicke's area",
+       "Broca's area"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Damage there makes speech slow and broken."
+      }
+     },
+     "c": {
+      "label": "Understanding",
+      "options": [
+       "poor",
+       "unharmed"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Loss of understanding is the main sign."
+      }
+     }
+    },
+    "model": "After damage to Broca's area, speech is slow and broken. After damage to Wernicke's area, speech flows but makes little sense, and understanding is poor."
+   }
+  },
+  {
+   "id": "ips-split-brain-15",
+   "unit": "brain-behavior",
+   "topic": "split-brain",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person with an intact brain presses a button when a light appears. With the light on the right, the right hand takes 262 ms and the left hand 265 ms. What does the crossing between hemispheres seem to cost, in milliseconds?",
+   "why": {
+    "correct": "The light on the right goes to the left hemisphere. It can command the right hand directly, but the command for the left hand must cross: $265 - 262 = 3$ ms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      265,
+      262
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 265,
+      "why": "That is the whole reaction time. Subtract the time of the hand that needs no crossing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-split-brain-16",
+   "unit": "brain-behavior",
+   "topic": "split-brain",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A quiz tells you that you are \"right-brained\", so you are creative and bad with numbers. What does research say?",
+   "options": [
+    "Artists use the right half and engineers the left",
+    "The two halves do exactly the same work",
+    "People do not have one stronger half",
+    "The left half does nothing for music"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Tasks can lean to one side. People do not.",
+    "options": [
+     "Both kinds of work use both halves.",
+     "Some tasks do lean to one side, such as speech. The person as a whole does not.",
+     "Right: scans of 1,011 people found no group whose whole brain leaned left or right.",
+     "Music draws on both hemispheres."
+    ]
+   }
+  },
+  {
+   "id": "ips-split-brain-17",
+   "unit": "brain-behavior",
+   "topic": "split-brain",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In most right-handed people, which of these lean toward the right hemisphere? Select all that apply.",
+   "options": [
+    "Recognizing faces",
+    "Producing speech",
+    "Judging where things are in space",
+    "Moving the right hand"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "\"Leans toward\" is the right phrase. In an intact brain, both sides take part.",
+    "options": [
+     "Right: both sides help, with more on the right.",
+     "This leans strongly to the left.",
+     "Right: damage on the right side often disturbs this.",
+     "This is run mainly by the left motor cortex."
+    ]
+   }
+  }
+ ]
+}

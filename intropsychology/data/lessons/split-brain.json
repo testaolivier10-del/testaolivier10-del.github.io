@@ -1,0 +1,71 @@
+{
+ "topic": "split-brain",
+ "hook": "A picture of a whistle flashes on a screen. \"What did you see?\" asks the researcher. \"Nothing,\" says the patient. Meanwhile, behind a cloth, the patient's left hand calmly picks a whistle out of a pile of objects.",
+ "prereq": [
+  {
+   "q": "Which hemisphere moves the left hand?",
+   "options": [
+    "The right hemisphere",
+    "The left hemisphere",
+    "Neither: it is a reflex"
+   ],
+   "correct": 0,
+   "why": "Most pathways cross to the opposite side.",
+   "review": "cerebral-cortex"
+  },
+  {
+   "q": "Which lobe handles vision first?",
+   "options": [
+    "The occipital lobe",
+    "The frontal lobe",
+    "The temporal lobe"
+   ],
+   "correct": 0,
+   "why": "It lies at the back of the head.",
+   "review": "cerebral-cortex"
+  }
+ ],
+ "figure": {
+  "figure": "split-brain-visual-fields",
+  "caption": "Both eyes send each half of the view to the opposite half of the brain."
+ },
+ "chain": [
+  {
+   "cause": "A picture flashes left of the dot",
+   "effect": "it goes to the right hemisphere"
+  },
+  {
+   "cause": "The corpus callosum has been cut",
+   "effect": "the left hemisphere is not told"
+  },
+  {
+   "cause": "The left hemisphere does the talking",
+   "effect": "the person says that nothing was there"
+  },
+  {
+   "cause": "The right hemisphere guides the left hand",
+   "effect": "the hand picks the right object"
+  }
+ ],
+ "ideas": [
+  "The left half of what you see goes to the right hemisphere, and the right half to the left hemisphere. It is halves of the view, not eyes.",
+  "In most people, speech leans to the left hemisphere, whichever hand they write with.",
+  "Broca's area helps produce speech. Wernicke's area helps understand it.",
+  "Tasks can lean to one side. Nobody is \"left-brained\" or \"right-brained\"."
+ ],
+ "misconception": {
+  "wrong": "The left eye sends everything it sees to the right hemisphere.",
+  "right": "Each eye sends signals to both hemispheres. What is sorted is the left and right half of the view."
+ },
+ "check": [
+  "ips-split-brain-1",
+  "ips-split-brain-2",
+  "ips-split-brain-3",
+  "ips-split-brain-4",
+  "ips-split-brain-6",
+  "ips-split-brain-7",
+  "ips-split-brain-12",
+  "ips-split-brain-16"
+ ],
+ "summary": "The hemispheres are joined by the corpus callosum. When it is cut, tests that show a picture to one side reveal what each half can do alone: the left half usually speaks, and the right half can guide the left hand to what it saw. Some tasks lean to one side, but newer studies find more unity in split-brain patients than the older account suggests, and healthy people use both halves together."
+}
