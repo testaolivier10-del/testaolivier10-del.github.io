@@ -1,0 +1,651 @@
+{
+ "stimuli": {
+  "vitamin-b12-s1": {
+   "kind": "quantitative",
+   "title": "Where does the absorption fail?",
+   "text": "Three invented patients have little vitamin B12 in the blood. In a study each takes a small dose of B12 alone, and a week later the same dose together with intrinsic factor.",
+   "invented": true,
+   "table": {
+    "caption": "A test in two steps (invented data for practice)",
+    "cols": [
+     "Patient",
+     "B12 alone: absorbed (%)",
+     "With intrinsic factor: absorbed (%)",
+     "Known history"
+    ],
+    "rows": [
+     [
+      "Ulla",
+      "3",
+      "54",
+      "None"
+     ],
+     [
+      "Vikram",
+      "2",
+      "3",
+      "The ileum was removed"
+     ],
+     [
+      "Wen",
+      "56",
+      "55",
+      "Vegan for nine years, no B12 source"
+     ]
+    ]
+   }
+  },
+  "vitamin-b12-s2": {
+   "kind": "quantitative",
+   "title": "A bigger pill, a smaller share",
+   "text": "The NIH gives rough figures for how much of one dose is absorbed.",
+   "source": "NIH Office of Dietary Supplements, vitamin B12 fact sheet, 2025",
+   "table": {
+    "caption": "Absorption of vitamin B12 from one dose",
+    "cols": [
+     "Dose (mcg)",
+     "Absorbed (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "50"
+     ],
+     [
+      "500",
+      "2"
+     ],
+     [
+      "1,000",
+      "1.3"
+     ]
+    ]
+   }
+  },
+  "vitamin-b12-s3": {
+   "kind": "quantitative",
+   "title": "Better blood, worse nerves",
+   "text": "An invented patient with an unknown lack of B12 takes 5 mg of folic acid a day for \"tired blood\".",
+   "invented": true,
+   "table": {
+    "caption": "Six months on folic acid (invented data for practice)",
+    "cols": [
+     "Month",
+     "Hemoglobin (g/dL)",
+     "Feeling in the feet",
+     "MMA in blood (normal: below 0.27 μmol/L)"
+    ],
+    "rows": [
+     [
+      "0",
+      "9.2",
+      "Tingling",
+      "1.4"
+     ],
+     [
+      "3",
+      "12.8",
+      "Numb",
+      "1.6"
+     ],
+     [
+      "6",
+      "13.1",
+      "Numb, unsteady walk",
+      "1.9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-vitamin-b12-1",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-b12",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes vitamin B12 in nature?",
+   "options": [
+    "Bacteria",
+    "Leafy plants",
+    "The human liver",
+    "Sunlight on the skin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The B12 in pills and fortified foods is grown with bacteria too.",
+    "options": [
+     "Right: animals get it from them, and we get it from animal foods.",
+     "Plants neither need it nor make it.",
+     "The liver stores it.",
+     "That is how vitamin D begins."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-b12-2",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-b12",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is wrong in Ulla?",
+   "stimulus": "vitamin-b12-s1",
+   "options": [
+    "She eats too little vitamin B12",
+    "Her ileum does not work",
+    "Her stomach makes no intrinsic factor",
+    "Her liver does not store it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This pattern is typical of pernicious anemia.",
+    "options": [
+     "Then her absorption would be normal, as in Wen.",
+     "With intrinsic factor it takes up 54%.",
+     "Right: as soon as she gets it, absorption is normal.",
+     "The test shows absorption, not storage."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-b12-3",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-b12",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does intrinsic factor not help Vikram?",
+   "stimulus": "vitamin-b12-s1",
+   "options": [
+    "He has too much stomach acid",
+    "The place that takes up the pair is missing",
+    "He is allergic to it",
+    "He needs the vitamin in smaller doses"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "He needs injections or very high doses for life.",
+    "options": [
+     "Acid is not his problem.",
+     "Right: it is absorbed in the ileum, and his was removed.",
+     "Nothing in the table says so.",
+     "The dose is the same for all three."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-b12-4",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-b12",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does Wen need?",
+   "stimulus": "vitamin-b12-s1",
+   "options": [
+    "Intrinsic factor in a pill",
+    "An operation on the stomach",
+    "A medicine that lowers acid",
+    "A reliable source of B12"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "After nine years the stores are used up. The first years give no warning.",
+    "options": [
+     "Wen makes enough of it.",
+     "The stomach works.",
+     "That would make it worse.",
+     "Right: fortified foods or a supplement."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-b12-5",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-b12",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many micrograms are absorbed from the 500 mcg pill?",
+   "stimulus": "vitamin-b12-s2",
+   "why": {
+    "correct": "$500 \\times 0.02 = 10$ mcg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "absorbed",
+     "args": [
+      500,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mcg",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "absorbed",
+       "args": [
+        500,
+        50
+       ]
+      },
+      "why": "That is the share for a dose of 1 mcg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-b12-6",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-b12",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The dose doubles from 500 to 1,000 mcg. By what percent does the absorbed amount rise?",
+   "stimulus": "vitamin-b12-s2",
+   "why": {
+    "correct": "$1000 \\times 0.013 = 13$ mcg, up from 10. That is $\\frac{13 - 10}{10} \\times 100 = 30\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      10,
+      13
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "The dose doubles, and the share that gets in falls."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-b12-7",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-b12",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Large pills work even in people without intrinsic factor. How is that possible?",
+   "stimulus": "vitamin-b12-s2",
+   "options": [
+    "About 1% drifts in without any helper",
+    "The pill contains stomach cells",
+    "The vitamin turns into folate",
+    "The liver starts to make intrinsic factor"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So injections are not the one way to treat it. A doctor decides.",
+    "options": [
+     "Right: 1% of 1,000 mcg is 10 mcg, several times the daily need.",
+     "It contains the vitamin.",
+     "One does not become the other.",
+     "It is made in the stomach."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-b12-8",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-b12",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does the hemoglobin rise from month 0 to month 6?",
+   "stimulus": "vitamin-b12-s3",
+   "why": {
+    "correct": "$\\frac{13.1 - 9.2}{9.2} \\times 100 = 42\\%$. The blood looks healthy again."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      9.2,
+      13.1
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          13.1,
+          9.2
+         ]
+        },
+        13.1
+       ]
+      },
+      "why": "Compare with the start. Divide by 9.2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-b12-9",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-b12",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the table show?",
+   "stimulus": "vitamin-b12-s3",
+   "options": [
+    "The folic acid cured the lack of B12",
+    "The nerves improved as the anemia went away",
+    "The anemia got better, and the lack went on",
+    "Hemoglobin and nerves depend on the same vitamin in the same way"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With normal blood counts, nobody looks further. That is the danger.",
+    "options": [
+     "MMA kept rising.",
+     "The feeling got worse.",
+     "Right: this is the masking of a B12 lack.",
+     "Folic acid helped one and not the other."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-b12-10",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-b12",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is MMA a useful test here?",
+   "stimulus": "vitamin-b12-s3",
+   "options": [
+    "It shows how much folate was eaten",
+    "It rises when B12 is short, not when folate is",
+    "It measures the damage to the nerves in the feet",
+    "It falls when B12 is short"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It builds up before a reaction that needs B12.",
+    "options": [
+     "It does not react to folate.",
+     "Right: so it tells the two apart.",
+     "It measures a substance in the blood.",
+     "It rises, as in the table."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-b12-11",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-b12",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times the UL for folic acid (1,000 mcg) is the dose of 5 mg?",
+   "stimulus": "vitamin-b12-s3",
+   "why": {
+    "correct": "5 mg is 5,000 mcg, and $\\frac{5000}{1000} = 5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5000,
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5,
+        1000
+       ]
+      },
+      "why": "Change 5 mg to micrograms first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-b12-12",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-b12",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Follow vitamin B12 from a piece of fish.",
+   "why": {
+    "correct": "No other vitamin takes such a complicated way."
+   },
+   "specific": {
+    "frame": "In the stomach, ___ and pepsin free it from the protein. In the small intestine it binds to ___. The pair is taken up in the ___.",
+    "slots": {
+     "a": {
+      "label": "Frees it",
+      "options": [
+       "acid",
+       "bile"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Bile acts on fat, in the small intestine."
+      }
+     },
+     "b": {
+      "label": "Its partner",
+      "options": [
+       "intrinsic factor",
+       "insulin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Insulin is a hormone of the pancreas."
+      }
+     },
+     "c": {
+      "label": "Taken up in",
+      "options": [
+       "ileum",
+       "colon"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That comes after the last place that takes it up."
+      }
+     }
+    },
+    "model": "In the stomach, acid and pepsin free it from the protein. In the small intestine it binds to intrinsic factor. The pair is taken up in the ileum."
+   }
+  },
+  {
+   "id": "ntr-vitamin-b12-13",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-b12",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person of 78 eats fish and milk daily and is low in B12. A pill with a small dose of B12 fixes it. What is the likely cause?",
+   "options": [
+    "A diet without B12",
+    "A missing ileum",
+    "No intrinsic factor",
+    "Too little stomach acid"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is why US guidance tells people over 50 to get most of it from fortified foods or supplements.",
+    "options": [
+     "Fish and milk both bring it.",
+     "Then a small dose would not get in.",
+     "Then a small dose would hardly be absorbed.",
+     "Right: B12 in food stays bound to protein. In a pill it is free."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-b12-14",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-b12",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A woman eats 3 ounces of canned light tuna (2.5 mcg of B12) and a cup of milk (1.3 mcg). What percent of the RDA of 2.4 mcg is that?",
+   "why": {
+    "correct": "$\\frac{2.5 + 1.3}{2.4} \\times 100 = 158\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3.8,
+      2.4
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.4,
+        3.8
+       ]
+      },
+      "why": "Turned around. The amount eaten goes on top."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.5,
+        2.4
+       ]
+      },
+      "why": "That is the tuna alone. Add the 1.3 mcg from the milk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-b12-15",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-b12",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A spa sells B12 shots \"for energy\" to healthy people. What does the evidence say?",
+   "options": [
+    "No benefit for people who have enough",
+    "The energy comes from the calories in B12",
+    "Shots are the best way for most healthy people",
+    "B12 shots are dangerous in most cases"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "No UL has been set for B12, since no harm from high intakes is known.",
+    "options": [
+     "Right: it helps when there is a lack.",
+     "A shot has practically none.",
+     "Healthy people absorb it from food.",
+     "Harm is rare. The money is what is lost."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-b12-16",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-b12",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who has a higher risk of a B12 lack? Select all that apply.",
+   "options": [
+    "A child who drinks milk and eats eggs",
+    "A person who has taken metformin for ten years",
+    "A breastfed baby of a vegan mother without a B12 source",
+    "An adult who eats meat twice a week"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Long use of strong acid-lowering medicines and stomach or bowel surgery count too.",
+    "options": [
+     "Not right: both bring B12.",
+     "Right: this diabetes medicine lowers absorption a little, and it adds up.",
+     "Right: the milk then has little, and the baby has small stores.",
+     "Not right: that covers the need."
+    ]
+   }
+  },
+  {
+   "id": "ntr-vitamin-b12-17",
+   "unit": "vitamins-overview",
+   "topic": "vitamin-b12",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which food brings vitamin B12 without any being added? Select all that apply.",
+   "options": [
+    "Spinach",
+    "Lentils",
+    "Clams",
+    "Whole wheat bread"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Seaweed and fermented foods are often praised for it. They are not reliable sources.",
+    "options": [
+     "Not right: plants have none.",
+     "Not right: they are rich in folate, and have no B12.",
+     "Right: 3 ounces have about 17 mcg, seven times the RDA.",
+     "Not right: it has none."
+    ]
+   }
+  }
+ ]
+}

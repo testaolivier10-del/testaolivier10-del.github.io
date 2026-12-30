@@ -1,0 +1,71 @@
+{
+ "topic": "vitamin-b12",
+ "hook": "A few millionths of a gram a day keep your nerves insulated and your blood red. Eat none, and nothing happens for years. Then feet go numb, and by that time some of the damage may be lasting.",
+ "prereq": [
+  {
+   "q": "What does megaloblastic anemia look like?",
+   "options": [
+    "Few red cells, and they are too large",
+    "Many red cells, and they are too small",
+    "Red cells that are normal in number and size"
+   ],
+   "correct": 0,
+   "why": "Both folate and B12 can be the cause.",
+   "review": "folate"
+  },
+  {
+   "q": "What is absorbed in the ileum and nowhere else as well?",
+   "options": [
+    "Vitamin B12 and bile acids",
+    "Glucose and amino acids",
+    "Water and sodium"
+   ],
+   "correct": 0,
+   "why": "So its loss has special effects.",
+   "review": "absorption"
+  }
+ ],
+ "figure": {
+  "figure": "vitamin-b12-way",
+  "caption": "Count the steps. How many things could go wrong here?"
+ },
+ "chain": [
+  {
+   "cause": "Stomach acid frees B12 from protein",
+   "effect": "with too little acid, B12 stays bound"
+  },
+  {
+   "cause": "Intrinsic factor binds it",
+   "effect": "without it, little is absorbed"
+  },
+  {
+   "cause": "The ileum takes up the pair",
+   "effect": "B12 reaches the blood and the liver"
+  },
+  {
+   "cause": "B12 is short for years",
+   "effect": "blood cells get large and nerves lose their cover"
+  }
+ ],
+ "ideas": [
+  "Made by <b>bacteria</b>. In animal foods, fortified foods and supplements. RDA <b>2.4 mcg</b>.",
+  "It needs <b>acid</b>, <b>intrinsic factor</b> and the <b>ileum</b>.",
+  "The lack is more often a problem of absorption than of eating.",
+  "Folic acid can hide it in the blood. <b>MMA</b> shows it."
+ ],
+ "misconception": {
+  "wrong": "If blood counts are normal, there is no lack of vitamin B12.",
+  "right": "Nerve damage can come without anemia, above all when a person takes much folic acid. A blood test for B12, and MMA if in doubt, gives the answer."
+ },
+ "check": [
+  "ntr-vitamin-b12-1",
+  "ntr-vitamin-b12-2",
+  "ntr-vitamin-b12-3",
+  "ntr-vitamin-b12-5",
+  "ntr-vitamin-b12-9",
+  "ntr-vitamin-b12-12",
+  "ntr-vitamin-b12-13",
+  "ntr-vitamin-b12-16"
+ ],
+ "summary": "Vitamin B12 is made by bacteria and reaches us in animal foods, fortified foods and supplements. Its absorption needs stomach acid, intrinsic factor and the ileum, so a lack often comes from the gut. Stores last for years. A lack gives large red cells and harms nerves. Folic acid can repair the blood and hide the harm to nerves."
+}
