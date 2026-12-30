@@ -1,0 +1,160 @@
+{
+ "id": "frq-drying-towel-model",
+ "type": "problem",
+ "points": 10,
+ "title": "A towel on the line",
+ "units": [
+  "derivative-idea"
+ ],
+ "topics": [
+  "derivative-function",
+  "differentiability",
+  "rates-of-change"
+ ],
+ "practices": [
+  "2",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Mass of a drying towel",
+  "invented": true,
+  "text": "A wet towel hangs outside. The model gives its mass $M(t)$ in grams, $t$ minutes after it was hung up.",
+  "table": {
+   "caption": "The model (invented for practice)",
+   "cols": [
+    "Time",
+    "Mass $M(t)$ (g)"
+   ],
+   "rows": [
+    [
+     "$0 \\le t \\le 60$",
+     "$900 - 12t + 0.1t^2$"
+    ],
+    [
+     "$t \\gt 60$",
+     "540"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Use the definition of the derivative to find $M'(t)$ for $0 \\lt t \\lt 60$.",
+   "rubric": [
+    {
+     "point": "Sets up the difference quotient $\\frac{M(t + h) - M(t)}{h}$ with the limit $h \\to 0$.",
+     "accept": [
+      "the definition written for this function"
+     ]
+    },
+    {
+     "point": "Expands and simplifies to $-12 + 0.2t + 0.1h$.",
+     "accept": [
+      "correct algebra up to canceling h"
+     ]
+    },
+    {
+     "point": "$M'(t) = -12 + 0.2t$.",
+     "accept": [
+      "0.2t − 12"
+     ]
+    }
+   ],
+   "sample": "$M(t + h) - M(t) = -12h + 0.1(2th + h^2)$. Dividing by $h$ gives $-12 + 0.2t + 0.1h$, and letting $h \\to 0$ gives $M'(t) = -12 + 0.2t$."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find $M'(20)$ and say in a sentence what it means.",
+   "rubric": [
+    {
+     "point": "$M'(20) = -8$ grams per minute.",
+     "accept": [
+      "−8 with the unit"
+     ]
+    },
+    {
+     "point": "After 20 minutes the towel is losing about 8 grams of water per minute.",
+     "accept": [
+      "time, falling mass and rate all named"
+     ]
+    }
+   ],
+   "sample": "$M'(20) = -12 + 4 = -8$. Twenty minutes after it was hung up, the towel is losing mass at 8 grams per minute.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "derivAt",
+      "args": [
+       "900-12x+0.1x^2",
+       20
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": 700,
+       "why": "That is the mass after 20 minutes. The question asks for the rate."
+      },
+      {
+       "value": 8,
+       "why": "The mass is falling, so the derivative is negative."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Is $M$ differentiable at $t = 60$? Justify your answer.",
+   "rubric": [
+    {
+     "point": "$M$ is continuous at 60: both sides give 540.",
+     "accept": [
+      "900 − 720 + 360 = 540 matches the second rule"
+     ]
+    },
+    {
+     "point": "The left-hand derivative at 60 is $-12 + 12 = 0$ and the right-hand derivative is 0.",
+     "accept": [
+      "both one-sided slopes are 0"
+     ]
+    },
+    {
+     "point": "They agree, so $M$ is differentiable at 60 with $M'(60) = 0$.",
+     "accept": [
+      "yes, with a reason that uses both sides"
+     ]
+    }
+   ],
+   "sample": "The first rule gives $900 - 720 + 360 = 540$ at $t = 60$, which matches the second rule, so $M$ is continuous there. The slope from the left is $-12 + 0.2(60) = 0$, and a constant has slope 0 on the right. Both one-sided derivatives are 0, so $M$ is differentiable at 60 and $M'(60) = 0$."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Find the average rate of change of $M$ from $t = 0$ to $t = 60$, and the time at which the instantaneous rate equals it.",
+   "rubric": [
+    {
+     "point": "$\\frac{540 - 900}{60} = -6$ grams per minute.",
+     "accept": [
+      "−6"
+     ]
+    },
+    {
+     "point": "$-12 + 0.2t = -6$ gives $t = 30$ minutes.",
+     "accept": [
+      "30"
+     ]
+    }
+   ],
+   "sample": "The average rate is $\\frac{540 - 900}{60 - 0} = -6$ grams per minute. Setting $-12 + 0.2t = -6$ gives $t = 30$. The towel dries at its average rate half an hour in."
+  }
+ ]
+}

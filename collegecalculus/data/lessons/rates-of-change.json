@@ -1,0 +1,71 @@
+{
+ "topic": "rates-of-change",
+ "hook": "A nurse counts drops, a pilot reads feet per minute, a shop owner asks what one more loaf costs, and a chemist watches a color fade. They use different words, and each of them is reading a derivative.",
+ "prereq": [
+  {
+   "q": "$f(x) = x^2 + 3x$ has $f'(x) = 2x + 3$. What is the slope at $x = 4$?",
+   "options": [
+    "11",
+    "28",
+    "8"
+   ],
+   "correct": 0,
+   "why": "Put 4 into $f'$, not into $f$.",
+   "review": "derivative-function"
+  },
+  {
+   "q": "What does $f'(a)$ measure?",
+   "options": [
+    "How fast the output changes at $a$",
+    "How large the output is at $a$",
+    "How far $a$ is from 0"
+   ],
+   "correct": 0,
+   "why": "It is the rate of change at that input.",
+   "review": "derivative-at-point"
+  }
+ ],
+ "figure": {
+  "figure": "rates-of-change-cart-track",
+  "caption": "Going down the graph is moving one way on the track, and going up is moving back."
+ },
+ "chain": [
+  {
+   "cause": "Name the output and the input",
+   "effect": "the unit of the derivative is output unit per input unit"
+  },
+  {
+   "cause": "Look at the sign",
+   "effect": "positive: the output grows with the input. Negative: it falls"
+  },
+  {
+   "cause": "Look at the size",
+   "effect": "that is how much the output changes per unit of input, nearby"
+  },
+  {
+   "cause": "Put it in a sentence",
+   "effect": "when, what, how fast, in which direction"
+  }
+ ],
+ "ideas": [
+  "Velocity is $s'(t)$. Speed is its size, $|s'(t)|$.",
+  "Marginal cost is $C'(q)$, close to the cost of the next item.",
+  "Linear density, rate of reaction, growth rate and flow rate are derivatives too.",
+  "A rate belongs to an instant. A total change belongs to an interval."
+ ],
+ "misconception": {
+  "wrong": "$P'(6) = -0.4$ thousand means that 400 people have left in 6 years.",
+  "right": "It means that around year 6 the town loses about 400 people <i>per year</i>. How many left before that is a different question."
+ },
+ "check": [
+  "ccl-rates-of-change-1",
+  "ccl-rates-of-change-2",
+  "ccl-rates-of-change-3",
+  "ccl-rates-of-change-4",
+  "ccl-rates-of-change-5",
+  "ccl-rates-of-change-10",
+  "ccl-rates-of-change-11",
+  "ccl-rates-of-change-15"
+ ],
+ "summary": "A derivative in a story is a rate with a unit: output unit per input unit. Its sign tells the direction and its size tells how fast. Velocity, marginal cost, linear density and rate of reaction are the same idea in different clothes. To explain one, say when, what, how fast and which way."
+}
