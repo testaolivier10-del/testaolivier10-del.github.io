@@ -1,0 +1,209 @@
+{
+ "id": "frq-motivation-emotion-river-watch",
+ "type": "problem",
+ "points": 10,
+ "title": "Why do the river watchers leave?",
+ "units": [
+  "motivation-emotion"
+ ],
+ "topics": [
+  "motivation-theories",
+  "belonging-achievement"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A year with 120 volunteers",
+  "invented": true,
+  "text": "A town has 120 volunteers who take water samples from its river every week. Three neighborhoods run things differently. In Millside, volunteers choose their own stretch of river, and new people walk with an experienced partner for a month. In Harbor, a coordinator decides who goes where, and each sample earns a five dollar voucher. In Oakfield, volunteers choose their stretch, but they work alone and never hear what the samples showed. The table counts who is still active.",
+  "table": {
+   "caption": "Active volunteers (invented data for practice)",
+   "cols": [
+    "Neighborhood",
+    "Start",
+    "After 6 months",
+    "After 12 months"
+   ],
+   "rows": [
+    [
+     "Millside",
+     "40",
+     "37",
+     "34"
+    ],
+    [
+     "Harbor (vouchers end after 6 months)",
+     "40",
+     "36",
+     "17"
+    ],
+    [
+     "Oakfield",
+     "40",
+     "25",
+     "18"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What percent of the volunteers who were active in Harbor after 6 months had left by month 12? Compare this with Millside.",
+   "rubric": [
+    {
+     "point": "Harbor: 36 − 17 = 19 left, 19/36 = 53%.",
+     "accept": [
+      "about 53 percent",
+      "a bit more than half"
+     ]
+    },
+    {
+     "point": "Millside: 37 − 34 = 3 left, 3/37 = 8%, so Harbor lost far more once the vouchers ended.",
+     "accept": [
+      "about 8 percent",
+      "only 3 of 37"
+     ]
+    }
+   ],
+   "sample": "In Harbor 19 of 36 left: $19/36 = 0.53$, or 53%. In Millside 3 of 37 left, about 8%. Harbor lost most of its people after the vouchers had ended.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         36,
+         17
+        ]
+       },
+       36
+      ]
+     },
+     "prob": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           36,
+           17
+          ]
+         },
+         40
+        ]
+       },
+       "why": "You divided by the number at the start of the year. The question starts from the 36 who were active after 6 months."
+      },
+      {
+       "value": 19,
+       "why": "That is the number of people who left. Divide it by 36."
+      }
+     ],
+     "unit": "%",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Name the kind of motivation that Harbor relied on, and explain the drop after month 6.",
+   "rubric": [
+    {
+     "point": "Extrinsic motivation, by an incentive (the voucher).",
+     "accept": [
+      "an external reward",
+      "reward from outside"
+     ]
+    },
+    {
+     "point": "When the reward stopped, the reason to come stopped, since choice and other sources of motivation had not been built up.",
+     "accept": [
+      "no intrinsic motivation was left",
+      "overjustification: the voucher had become the reason"
+     ]
+    }
+   ],
+   "sample": "Harbor relied on extrinsic motivation: the voucher was an incentive. While it was paid, people came. When it ended, many had no other reason, since they had no say in where they went."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Self-determination theory names three needs. Show how Millside supports each one.",
+   "rubric": [
+    {
+     "point": "Autonomy: volunteers choose their own stretch.",
+     "accept": [
+      "they have a choice"
+     ]
+    },
+    {
+     "point": "Competence: a month with an experienced partner teaches them to do it well.",
+     "accept": [
+      "they learn the skill"
+     ]
+    },
+    {
+     "point": "Relatedness: they walk with a partner and get to know someone.",
+     "accept": [
+      "they are not alone",
+      "belonging"
+     ]
+    }
+   ],
+   "sample": "Volunteers choose their stretch, which supports autonomy. During the first month a partner shows them how, which builds competence. Walking with that partner supports relatedness."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Oakfield gave its volunteers a choice as well, and yet it lost many. Name one need that was not met, and suggest a change that costs little.",
+   "rubric": [
+    {
+     "point": "Relatedness (they work alone) or competence (they never hear results).",
+     "accept": [
+      "no feedback",
+      "no contact with others"
+     ]
+    },
+    {
+     "point": "A change that fits the need: pairs or a monthly breakfast for relatedness; a short report on what the samples showed for competence.",
+     "accept": [
+      "send results by email",
+      "let people walk in pairs"
+     ]
+    }
+   ],
+   "sample": "They never heard what their samples showed, so they could not feel that they were doing something well. A short message each month with the results would cost almost nothing."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "The town wants to conclude that partners keep volunteers active. Give one reason why these data are not enough.",
+   "rubric": [
+    {
+     "point": "Neighborhoods differ in more than the partners (choice, vouchers, kind of people), and nobody was assigned at random.",
+     "accept": [
+      "confounded",
+      "no random assignment",
+      "Millside may have more retired people"
+     ]
+    }
+   ],
+   "sample": "Millside had partners, but it also let people choose, and its residents may have more free time. Without random assignment, the partners cannot be singled out as the cause."
+  }
+ ]
+}
