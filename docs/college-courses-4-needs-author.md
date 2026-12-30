@@ -89,3 +89,6 @@ Doubts for a person, one line each.
 - Developmental Psychology 20.6 and 20.7 (grief, mourning in Jewish, Muslim, Hindu, Mexican, Japanese and other communities): someone who works with grieving people, and someone from each community, should read the wording once.
 - Developmental Psychology 19.7: check Eldercare Locator 1-800-677-1116 and the National Elder Fraud Hotline 1-833-372-8311 on the day of launch. 19.6: open Langer and Rodin 1976 for the 93% and 21%.
 - Developmental Psychology chapters 19 and 20: facts written from memory are listed in the two self reports.
+- Developmental Psychology 17.2 (menopause): hormone therapy after the FDA label changes of February 2026, both sides, no advice. A clinician should read it once.
+- Developmental Psychology 18.6 (dementia): signs that separate dementia, delirium and depression, the lecanemab numbers (from memory) and 1-800-272-3900. A clinician should read it, and the number should be checked on the day of launch.
+- Developmental Psychology chapters 17 and 18: facts written from memory are listed in the two self reports.
