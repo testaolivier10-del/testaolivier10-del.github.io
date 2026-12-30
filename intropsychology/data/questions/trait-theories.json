@@ -1,0 +1,606 @@
+{
+ "stimuli": {
+  "trait-theories-s1": {
+   "kind": "quantitative",
+   "title": "Three applicants for a research boat",
+   "text": "A boat with a crew of eight will spend four months at sea. Three applicants have filled in a Big Five questionnaire. Scores are percentiles among adults.",
+   "invented": true,
+   "table": {
+    "caption": "Percentiles of three applicants (invented data for practice)",
+    "cols": [
+     "Trait",
+     "Amira",
+     "Boyd",
+     "Chen"
+    ],
+    "rows": [
+     [
+      "Openness",
+      "88",
+      "35",
+      "60"
+     ],
+     [
+      "Conscientiousness",
+      "30",
+      "91",
+      "62"
+     ],
+     [
+      "Extraversion",
+      "72",
+      "20",
+      "55"
+     ],
+     [
+      "Agreeableness",
+      "55",
+      "48",
+      "90"
+     ],
+     [
+      "Neuroticism",
+      "65",
+      "25",
+      "12"
+     ]
+    ]
+   }
+  },
+  "trait-theories-s2": {
+   "kind": "quantitative",
+   "title": "How consistent are we?",
+   "text": "For a month, 70 adults wear a small recorder. Researchers count how many words each person speaks in a day. They ask how well one measure predicts another.",
+   "invented": true,
+   "table": {
+    "caption": "Talking, day by day and on average (invented data for practice)",
+    "cols": [
+     "What is compared",
+     "Correlation"
+    ],
+    "rows": [
+     [
+      "Talking on one Monday and on one Thursday",
+      "0.31"
+     ],
+     [
+      "Average of 14 days and average of the other 14 days",
+      "0.84"
+     ],
+     [
+      "Extraversion score and talking on one day",
+      "0.17"
+     ],
+     [
+      "Extraversion score and average of the month",
+      "0.42"
+     ]
+    ]
+   }
+  },
+  "trait-theories-s3": {
+   "kind": "quantitative",
+   "title": "Where do the differences come from?",
+   "text": "A review combined studies of twins, families and adoptions with more than 100,000 people. It asked how much of the differences in personality goes with genetic differences.",
+   "source": "Vukasović and Bratko (2015), abstract, Psychological Bulletin 141",
+   "table": {
+    "caption": "Average heritability of personality",
+    "cols": [
+     "Kind of study",
+     "Heritability"
+    ],
+    "rows": [
+     [
+      "All studies together",
+      "0.40"
+     ],
+     [
+      "Twin studies",
+      "0.47"
+     ],
+     [
+      "Family and adoption studies",
+      "0.22"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-trait-theories-1",
+   "unit": "personality",
+   "topic": "trait-theories",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Who is most likely to keep the equipment log complete every day?",
+   "stimulus": "trait-theories-s1",
+   "options": [
+    "Amira",
+    "Chen",
+    "Boyd",
+    "Amira or Boyd, with the same likelihood"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Conscientiousness covers order, care and reliability.",
+    "options": [
+     "She is at the 30th percentile for this trait. New ideas are her strength.",
+     "Chen’s highest score is on agreeableness.",
+     "Right: he scores highest on conscientiousness, at the 91st percentile.",
+     "Their scores on the trait that counts are 30 and 91."
+    ]
+   }
+  },
+  {
+   "id": "ips-trait-theories-2",
+   "unit": "personality",
+   "topic": "trait-theories",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does Boyd’s score of 20 on extraversion mean?",
+   "stimulus": "trait-theories-s1",
+   "options": [
+    "About 80 percent of adults score higher",
+    "He is shy and unhappy in company",
+    "He is outgoing 20 percent of the time in most situations",
+    "He answered 20 percent of the items correctly"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Introverted people often enjoy company in small doses.",
+    "options": [
+     "Right: a percentile gives the share who score below.",
+     "Low extraversion means that he seeks less excitement. Fear of people is another matter.",
+     "A percentile compares people. It does not measure time.",
+     "A personality questionnaire has no correct answers."
+    ]
+   }
+  },
+  {
+   "id": "ips-trait-theories-3",
+   "unit": "personality",
+   "topic": "trait-theories",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A storm breaks an antenna and the mood on board turns sour. For whom do the scores predict the least worry?",
+   "stimulus": "trait-theories-s1",
+   "options": [
+    "Amira",
+    "Boyd",
+    "Chen",
+    "The scores say nothing about worry"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The prediction is about a tendency. On a given night anyone may be afraid.",
+    "options": [
+     "At 65 she is above the average adult.",
+     "He is calm too, at 25, but not lowest.",
+     "Right: at the 12th percentile, Chen is lowest on neuroticism.",
+     "Neuroticism is about this very tendency."
+    ]
+   }
+  },
+  {
+   "id": "ips-trait-theories-4",
+   "unit": "personality",
+   "topic": "trait-theories",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The captain says, \"Amira is an 88 on openness, so she will like our food.\" Why should the captain be careful?",
+   "stimulus": "trait-theories-s1",
+   "options": [
+    "A broad trait predicts single acts weakly",
+    "Percentiles above 80 are less exact than others",
+    "Openness has to do with honesty and not with interests",
+    "Traits change from week to week"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One meal depends on hunger, on the cook, and on many other things.",
+    "options": [
+     "Right: it predicts the average over many acts much better.",
+     "High percentiles are as sound as others.",
+     "Openness is about curiosity and imagination.",
+     "Traits are fairly stable over years."
+    ]
+   }
+  },
+  {
+   "id": "ips-trait-theories-5",
+   "unit": "personality",
+   "topic": "trait-theories",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the correlation rise from 0.31 to 0.84?",
+   "stimulus": "trait-theories-s2",
+   "options": [
+    "Averages smooth out the ups and downs of single days",
+    "People talk more in the second half of the month",
+    "Averages turn a correlation into a cause",
+    "The recorder works better over a longer period of time"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same holds for a test: 40 items measure better than one.",
+    "options": [
+     "Right: a party on one Monday no longer decides the score.",
+     "A general rise would not make people keep their rank.",
+     "No method of averaging does that.",
+     "The recorder is the same. More days give a more reliable measure."
+    ]
+   }
+  },
+  {
+   "id": "ips-trait-theories-6",
+   "unit": "personality",
+   "topic": "trait-theories",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the person-situation debate, which side can use this table?",
+   "stimulus": "trait-theories-s2",
+   "options": [
+    "The side of traits, since the correlations are positive",
+    "Neither side, since talking is not a trait",
+    "The side of the situation, since one correlation is 0.31",
+    "Both sides, for different rows"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In 1968 Walter Mischel pointed to weak links between traits and single acts. The answer to him was to average.",
+    "options": [
+     "A value of 0.17 leaves a great deal to the situation.",
+     "Talking is a behavior through which a trait can show.",
+     "That is one row. The row for averages speaks for lasting traits.",
+     "Right: single days vary with the situation, and averages show stable persons."
+    ]
+   }
+  },
+  {
+   "id": "ips-trait-theories-7",
+   "unit": "personality",
+   "topic": "trait-theories",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Extraversion explains part of the differences in monthly talking. Which share is it, if you square the correlation?",
+   "stimulus": "trait-theories-s2",
+   "options": [
+    "About 3 percent",
+    "About 18 percent",
+    "About 84 percent",
+    "About 42 percent"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "More than four fifths of the differences have other sources: job, friends, language, mood.",
+    "options": [
+     "That is the square of 0.17, the value for one day.",
+     "Right: $0.42 \\times 0.42 = 0.18$.",
+     "Doubling is not squaring.",
+     "This is the correlation before you square it."
+    ]
+   }
+  },
+  {
+   "id": "ips-trait-theories-8",
+   "unit": "personality",
+   "topic": "trait-theories",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the first value say?",
+   "stimulus": "trait-theories-s3",
+   "options": [
+    "About 40 percent of your personality comes from your genes",
+    "Four of ten traits are genetic and six are learned",
+    "In these groups, about 40 percent of the differences go with genes",
+    "About 40 percent of people have inherited their personality from one parent"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You met this point in the topic on genes and behavior. It is easy to forget.",
+    "options": [
+     "Heritability says nothing about one person.",
+     "The value is an average over traits. Each trait has both sources.",
+     "Right: heritability describes differences in a group.",
+     "Each person has genes and an environment."
+    ]
+   }
+  },
+  {
+   "id": "ips-trait-theories-9",
+   "unit": "personality",
+   "topic": "trait-theories",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how much is the estimate from twin studies higher than the one from family and adoption studies?",
+   "stimulus": "trait-theories-s3",
+   "why": {
+    "correct": "$0.47 - 0.22 = 0.25$. Twin studies give about twice the value."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0.47,
+      0.22
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.07,
+      "why": "That is the gap between twin studies and the average, $0.47 - 0.40$."
+     },
+     {
+      "value": 0.18,
+      "why": "That is the gap between the average and the family studies, $0.40 - 0.22$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-trait-theories-10",
+   "unit": "personality",
+   "topic": "trait-theories",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which is a possible reason for the gap between the two kinds of study?",
+   "stimulus": "trait-theories-s3",
+   "options": [
+    "Twins have a stronger personality than other people",
+    "Family and adoption studies mostly use pairs of people without shared genes",
+    "Identical twins may share effects of gene combinations that other relatives do not",
+    "Family studies measure intelligence and twin studies personality"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Another reason is that the usual twin method assumes that identical and fraternal pairs have equally similar surroundings.",
+    "options": [
+     "Nothing suggests that. The studies compare likeness within pairs.",
+     "Relatives share genes. Only the adoptive pairs do not.",
+     "Right: twins share whole combinations, so twin studies can give higher values.",
+     "Both rows are about personality."
+    ]
+   }
+  },
+  {
+   "id": "ips-trait-theories-11",
+   "unit": "personality",
+   "topic": "trait-theories",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which trait of the Big Five covers imagination and curiosity?",
+   "options": [
+    "Conscientiousness",
+    "Agreeableness",
+    "Extraversion",
+    "Openness to experience"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The first letters of the five spell OCEAN or CANOE.",
+    "options": [
+     "That is about order and self-discipline.",
+     "That is about kindness and trust.",
+     "That is about energy, company and assertiveness.",
+     "Right: new ideas, art and unusual thoughts appeal to people who score high."
+    ]
+   }
+  },
+  {
+   "id": "ips-trait-theories-12",
+   "unit": "personality",
+   "topic": "trait-theories",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Researchers started with thousands of words for people, such as \"moody\" and \"talkative\". How did they arrive at five traits?",
+   "options": [
+    "They asked experts to vote for the five best words from a list",
+    "They derived them from Freud’s five stages",
+    "They found five areas of the brain",
+    "They looked for groups of words that rise and fall together"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The idea behind it: differences that matter to people will end up as words in their language.",
+    "options": [
+     "The groups came from ratings of people and not from a vote.",
+     "The number is the same by chance.",
+     "The five came from language. Links with the brain were studied later.",
+     "Right: this is the job of factor analysis."
+    ]
+   }
+  },
+  {
+   "id": "ips-trait-theories-13",
+   "unit": "personality",
+   "topic": "trait-theories",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "\"Lena is warm and trusting. She rarely starts a conversation and likes quiet evenings.\" Which profile fits?",
+   "options": [
+    "Low agreeableness, low extraversion",
+    "High extraversion, low neuroticism",
+    "High openness, high conscientiousness",
+    "High agreeableness, low extraversion"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Friendly and outgoing are two things. They are separate traits.",
+    "options": [
+     "A person low on agreeableness would be critical and distrustful.",
+     "Nothing is said about worry, and she is quiet.",
+     "Neither curiosity nor order is mentioned.",
+     "Right: warmth and trust belong to the first, quietness to the second."
+    ]
+   }
+  },
+  {
+   "id": "ips-trait-theories-14",
+   "unit": "personality",
+   "topic": "trait-theories",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about the stability of traits are supported? Select all that apply.",
+   "options": [
+    "People tend to keep their rank among others of their age",
+    "Average conscientiousness rises from the teens into middle age",
+    "Traits change at random from year to year",
+    "Personality is fixed at birth"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Rank and average are two questions. A whole group can change while the order in it stays.",
+    "options": [
+     "Right: someone more sociable than most at 30 is likely to be so at 50.",
+     "Right: researchers call the general pattern maturing.",
+     "Their rank order is among the most stable things in psychology.",
+     "Genes matter, and so do years of experience."
+    ]
+   }
+  },
+  {
+   "id": "ips-trait-theories-15",
+   "unit": "personality",
+   "topic": "trait-theories",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A team finds the five factors among students in 20 countries. What should be checked before one says that they are universal?",
+   "options": [
+    "Whether the students like the five factors and agree with them",
+    "Whether the five factors explain intelligence",
+    "Whether there are countries with more students",
+    "Whether they also appear among people with little schooling"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A study of forager-farmers in Bolivia, published in 2013, did not find the five clearly. The samples decide what \"people\" means.",
+    "options": [
+     "Approval does not make a structure true.",
+     "That is another question.",
+     "More of the same kind of person would not help.",
+     "Right: students are a narrow slice of each country."
+    ]
+   }
+  },
+  {
+   "id": "ips-trait-theories-16",
+   "unit": "personality",
+   "topic": "trait-theories",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences about what five numbers can and cannot tell.",
+   "why": {
+    "correct": "Most of the evidence comes from countries with schools and written tests."
+   },
+   "specific": {
+    "frame": "A trait is a {a}. It predicts {b} better than one act. Whether five broad traits describe people in every culture is {c}.",
+    "slots": {
+     "a": {
+      "label": "What a trait is",
+      "options": [
+       "lasting tendency",
+       "passing mood",
+       "type of person"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A mood lasts for hours or days. A trait lasts for years.",
+       "2": "Traits are matters of degree. Most people are in the middle."
+      }
+     },
+     "b": {
+      "label": "What it predicts",
+      "options": [
+       "the average of many acts",
+       "what will happen tomorrow at noon",
+       "how clever a person is"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The situation has a large say in a single moment.",
+       "2": "That is intelligence, which is measured in another way."
+      }
+     },
+     "c": {
+      "label": "Around the world",
+      "options": [
+       "still debated",
+       "proven beyond doubt",
+       "shown to be false"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Studies in some small farming societies did not find the five clearly.",
+       "2": "The five were found again in dozens of countries."
+      }
+     }
+    },
+    "model": "A trait is a lasting tendency. It predicts the average of many acts better than one act. Whether the five fit every culture is still debated."
+   }
+  },
+  {
+   "id": "ips-trait-theories-17",
+   "unit": "personality",
+   "topic": "trait-theories",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do critics from other schools say is missing from the trait approach?",
+   "options": [
+    "It describes personality more than it explains it",
+    "It holds that people hardly differ",
+    "It has no numbers and no tests",
+    "It pays too much attention to childhood conflicts and hidden wishes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Trait researchers answer that good description comes first, and that work on genes and life events adds the explanation.",
+    "options": [
+     "Right: \"He is late because he is low in conscientiousness\" can run in a circle.",
+     "It is about differences between people.",
+     "It is the most measured approach of all.",
+     "That is a criticism of Freud."
+    ]
+   }
+  }
+ ]
+}
