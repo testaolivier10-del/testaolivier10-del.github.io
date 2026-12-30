@@ -27,7 +27,7 @@ Doubts for a person, one line each.
 - Nutrition chapter 6: facts written from memory are listed in `college-courses-4-reviews/nutrition-protein-accuracy.md`.
 - Sociology chapters 5 and 6: theorists' dates and findings written from general knowledge are listed in the two self reports; the agriculture shares (5.1) and the distances (5.6) come from secondary pages.
 - Sociology 6.1: decide whether the short, plain paragraph on Isabelle and Anna stays.
-- Sociology chapter 9: "most couples in India marry within their caste" and the fall and rise of child poverty by the SPM in 2021 and 2022 were written from general knowledge. The other facts to redo are in `college-courses-4-reviews/sociology-social-class-self.md`.
+- Sociology chapter 9: "most couples in India marry within their caste" was written from general knowledge. The main US figures were read by the second reader; what is left is in `college-courses-4-reviews/sociology-social-class-accuracy.md`.
 - Sociology 9.5 and 9.8: the culture of poverty and false consciousness are told with their critics. Please read the wording once.
 - Developmental Psychology 9.4 (maltreatment, reporting) and 10.6 (autism): a clinician should read both once. 10.6 says that the CDC changed its page on vaccines and autism in November 2025 and that pediatricians disagree: check on the day of launch.
 - Developmental Psychology 9.1: compare the middle heights and weights of boys once with the CDC files `statage` and `wtage`; our tools could not read them. 10.6: check the line "No medicine changes the core of autism" before launch. The other facts still from memory are listed in the two accuracy reports of chapters 9 and 10.
@@ -57,7 +57,8 @@ Doubts for a person, one line each.
 - Sociology 11.8: immigration law is described as it stood at the end of December 2026 (birthright citizenship, asylum, DACA, TPS, refugee limit). A person should read the page and check it on the day of launch.
 - Sociology 11.4, 11.5 and 11.9: white privilege, color-blind racism, critical race theory, affirmative action and housing remedies are told as positions with their critics. Please read the wording once.
 - Sociology 11.2 and 11.3: two real tables (two or more races in 2010 and 2020; LaPiere 1934) were written from general knowledge. Confirm the figures before launch.
-- Sociology chapters 10 and 11: other facts written from general knowledge are listed in the two self reports; the World Bank income limits (10.1) come from a secondary copy.
+- Sociology chapters 10 and 11: other facts written from general knowledge are listed in `sociology-global-inequality-accuracy.md` and the self report of chapter 11. The World Bank income limits (10.1) were confirmed at the World Bank.
+- Sociology 10.5: one line says that parts of the 2025 US tariffs "were then fought over in court". Check where this stands on the day of launch.
 - Developmental Psychology 13.6, 14.5 and 14.6 (trauma, childhood depression, eating disorders, substance use): a clinician should read each once. Check the helpline numbers (988, ANAD, SAMHSA) on the day of launch.
 - Developmental Psychology 14.2: the note on Black girls being judged as older than they are. Please read the wording once.
 - Developmental Psychology chapters 13 and 14: which figures were read in a source and which come from memory is listed in the two self reports.
