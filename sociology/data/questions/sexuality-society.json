@@ -1,0 +1,628 @@
+{
+ "stimuli": {
+  "sexuality-society-s1": {
+   "kind": "quantitative",
+   "title": "One question, four age groups",
+   "text": "Gallup asked 13,454 adults in the United States in 2025 how they identify. In 2012, when it first asked, 3.5% of all adults said LGBTQ+.",
+   "source": "Gallup, LGBTQ+ Identification Holds at 9% in U.S., February 2026",
+   "table": {
+    "caption": "LGBTQ+ identification by age, 2025",
+    "cols": [
+     "Age",
+     "Said that they are LGBTQ+, 2025"
+    ],
+    "rows": [
+     [
+      "18 to 29",
+      "23%"
+     ],
+     [
+      "30 to 49",
+      "10.4%"
+     ],
+     [
+      "50 to 64",
+      "3.1%"
+     ],
+     [
+      "65 and over",
+      "2.3%"
+     ],
+     [
+      "All adults",
+      "9.0%"
+     ]
+    ]
+   }
+  },
+  "sexuality-society-s2": {
+   "kind": "quantitative",
+   "title": "Support for same-sex marriage",
+   "text": "Each May, Gallup asks about 1,000 adults in the United States whether marriages between same-sex couples should be recognized by law. In 1996 27% said yes.",
+   "source": "Gallup, Values and Beliefs survey, reported June 3, 2026",
+   "table": {
+    "caption": "Support for legal same-sex marriage, by party",
+    "cols": [
+     "Group",
+     "Yes, 2022",
+     "Yes, 2026"
+    ],
+    "rows": [
+     [
+      "Democrats",
+      "87%",
+      "87%"
+     ],
+     [
+      "Independents",
+      "73%",
+      "67%"
+     ],
+     [
+      "Republicans",
+      "55%",
+      "37%"
+     ],
+     [
+      "All adults",
+      "71%",
+      "65%"
+     ]
+    ]
+   }
+  },
+  "sexuality-society-s3": {
+   "kind": "text",
+   "title": "First month at the plant nursery",
+   "text": "Marcus, 41, has a new job. He lives with his husband, Paul. These lines are from his notes.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Day 1.</b> ‘What does your wife do?’ asks the foreman, being friendly. I say, ‘Teaches music.’ It is true, except for the wife.<br><b>Day 6.</b> The form for health insurance has a line for ‘husband’ and a line for ‘wife’. I write to the office. They answer within an hour: ‘Sorry. We'll fix that.’<br><b>Day 12.</b> I tell Lena while we are potting ferns. She says, ‘Oh, nice. Is he the one with the green car?’<br><b>Day 19.</b> A new man starts. ‘So, Marcus, married?’ Here we go again."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-sexuality-society-1",
+   "unit": "gender-sexuality",
+   "topic": "sexuality-society",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does sexual orientation refer to?",
+   "options": [
+    "Whether a person feels like a woman or a man",
+    "Whom a person is attracted to",
+    "How a person dresses and moves",
+    "What a person has done in the past year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Researchers ask about attraction, behavior and identity separately, since the three do not always agree.",
+    "options": [
+     "That is gender identity.",
+     "Right: it is a lasting pattern of attraction.",
+     "That is gender expression, which does not tell you about attraction.",
+     "That is behavior. It may or may not match attraction."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sexuality-society-2",
+   "unit": "gender-sexuality",
+   "topic": "sexuality-society",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as common is this answer among people aged 18 to 29 as among those aged 65 and over?",
+   "stimulus": "sexuality-society-s1",
+   "why": {
+    "correct": "$\\frac{23}{2.3} = 10$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      23,
+      2.3
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 20.7,
+      "why": "That is the difference in percentage points. Divide to get how many times."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        23,
+        9
+       ]
+      },
+      "why": "That compares the young with all adults."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-sexuality-society-3",
+   "unit": "gender-sexuality",
+   "topic": "sexuality-society",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A writer says, \"So most LGBTQ+ people change their minds as they get older.\" Why does the table not show this?",
+   "stimulus": "sexuality-society-s1",
+   "options": [
+    "It leaves out people older than 65",
+    "It shows that fewer young people than old people gave this answer",
+    "Percents say nothing about groups that differ in size",
+    "It compares different people at one time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the trap of a cross-sectional study: age and cohort are tangled. You would need to follow the same people for years.",
+    "options": [
+     "The last age group has no upper limit.",
+     "It shows the reverse.",
+     "They allow just this kind of comparison.",
+     "Right: the older adults were born in another age and may answer differently for that reason."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sexuality-society-4",
+   "unit": "gender-sexuality",
+   "topic": "sexuality-society",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Since 2012 the share for all adults has gone from 3.5% to 9.0%. Which explanation fits a sociological view?",
+   "stimulus": "sexuality-society-s1",
+   "options": [
+    "Human biology changed within thirteen years",
+    "Gallup now talks with the whole population and no longer with a sample",
+    "More openness makes people readier to know and say it",
+    "Each generation reports the same share, and the total rises by chance"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some researchers add that the meaning of the words has widened. Most of the growth is among people who say that they are bisexual.",
+    "options": [
+     "That is far too fast for biology.",
+     "It still uses a random sample.",
+     "Right: laws, families and words changed, and the young grew up with them.",
+     "The shares by age differ greatly, and the rise is far beyond the margin of error."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sexuality-society-5",
+   "unit": "gender-sexuality",
+   "topic": "sexuality-society",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points did the gap between Democrats and Republicans grow from 2022 to 2026?",
+   "stimulus": "sexuality-society-s2",
+   "why": {
+    "correct": "2022: $87 - 55 = 32$ points. 2026: $87 - 37 = 50$ points. The gap grew by 18."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        87,
+        37
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        87,
+        55
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the gap in 2026. Take away the gap in 2022."
+     },
+     {
+      "value": 6,
+      "why": "That is the change among all adults."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-sexuality-society-6",
+   "unit": "gender-sexuality",
+   "topic": "sexuality-society",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What accounts for most of the drop from 71% to 65%?",
+   "stimulus": "sexuality-society-s2",
+   "options": [
+    "Fewer Republicans say yes, and some independents changed",
+    "The three groups each fell by about the same number of points",
+    "A fall among Democrats",
+    "The youngest adults have turned against it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An average can hide who moved. Look at the parts.",
+    "options": [
+     "Right: Democrats did not move, so the change came from the other two groups.",
+     "The changes are 0, 6 and 18 points.",
+     "Their share is 87% in both years.",
+     "The table has no row for age."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sexuality-society-7",
+   "unit": "gender-sexuality",
+   "topic": "sexuality-society",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What can the table not tell us?",
+   "stimulus": "sexuality-society-s2",
+   "options": [
+    "Which party had the largest change",
+    "Whether a majority said yes in 2026",
+    "How independents compare with the two parties",
+    "Why people changed their answer"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Both sides give reasons in public debate. Supporters speak of equal rights and of families. Opponents speak of faith and of what marriage has long meant. To learn which reasons moved people, you would have to ask them.",
+    "options": [
+     "It does: Republicans, by 18 points.",
+     "It does: 65% is a majority.",
+     "It does: they are in between in both years.",
+     "Right: it records positions and gives no reasons."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sexuality-society-8",
+   "unit": "gender-sexuality",
+   "topic": "sexuality-society",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which idea do the foreman's question and the form have in common?",
+   "stimulus": "sexuality-society-s3",
+   "options": [
+    "Homophobia",
+    "The sexual double standard",
+    "Heteronormativity",
+    "Coercive control, since Marcus has to give an answer"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The assumption does its work without any bad will. That is why it is worth having a word for it.",
+    "options": [
+     "Neither shows dislike. The foreman is friendly, and the office is quick to repair the form.",
+     "That is about judging women and men differently for the same behavior.",
+     "Right: both take for granted that a married man has a wife.",
+     "That is a pattern between partners and has no place here."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sexuality-society-9",
+   "unit": "gender-sexuality",
+   "topic": "sexuality-society",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does day 19 show about coming out?",
+   "stimulus": "sexuality-society-s3",
+   "options": [
+    "It is over once one coworker has been told",
+    "It starts again with each new person",
+    "It is easy for people who have done it before",
+    "It is a duty that Marcus owes to his employer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Goffman would say that Marcus is discreditable: the trait is not visible, and he has to decide whom to tell. Straight coworkers mention a wife or husband and do not notice that they have told anything.",
+    "options": [
+     "Lena knows, and the new man does not.",
+     "Right: as long as people assume, there is something to correct.",
+     "\"Here we go again\" sounds more tired than easy.",
+     "No rule asks for it. Telling is his choice."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sexuality-society-10",
+   "unit": "gender-sexuality",
+   "topic": "sexuality-society",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A conflict theorist and an interactionist read the notes. Which remark is the conflict theorist's?",
+   "stimulus": "sexuality-society-s3",
+   "options": [
+    "Rules on insurance and marriage decide who gets what",
+    "Lena's small reply made the news ordinary",
+    "Each question about a wife asks Marcus to define the situation",
+    "Friendly talk helps the crew hold together and get used to new members"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Before 2015 a couple like Marcus and Paul could be married in one state and strangers in the next. The law was not only a symbol.",
+    "options": [
+     "Right: the question of who is covered is about resources and power.",
+     "This looks at how meaning is made face to face.",
+     "This too is about meaning in contact.",
+     "That would be a functionalist's remark."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sexuality-society-11",
+   "unit": "gender-sexuality",
+   "topic": "sexuality-society",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented survey of 2,000 adults, 220 report some attraction to the same gender, 160 have had a same-gender partner, and 110 call themselves gay, lesbian or bisexual. What percent of those who report attraction use one of these words for themselves, if all 110 are among the 220?",
+   "why": {
+    "correct": "$\\frac{110}{220} = 50\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      110,
+      220
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        110,
+        2000
+       ]
+      },
+      "why": "That is the share of all adults. The question starts from the 220 who report attraction."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        160,
+        220
+       ]
+      },
+      "why": "That uses the number who had a same-gender partner."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-sexuality-society-12",
+   "unit": "gender-sexuality",
+   "topic": "sexuality-society",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One study says 11% of adults are \"non-straight\", another says 5.5%. Both used good samples of the same country in the same year. What is the most likely reason?",
+   "options": [
+    "One of the two teams made up its data",
+    "People moved in or out of the country between the two",
+    "One asked about attraction, the other about identity",
+    "Random samples give results that differ by a factor of two"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Edward Laumann and coworkers showed this for the United States in 1994: attraction, behavior and identity give three different counts.",
+    "options": [
+     "Different questions give different answers. Fraud is not needed to explain this.",
+     "Not in such numbers within a year.",
+     "Right: the measures differ, so the numbers do.",
+     "With large samples chance differences are far smaller."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sexuality-society-13",
+   "unit": "gender-sexuality",
+   "topic": "sexuality-society",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a comedy a man has had many partners and is called a legend. A woman with the same past is called names. What is this?",
+   "options": [
+    "A sexual script that both follow",
+    "The sexual double standard",
+    "Occupational segregation",
+    "Homophobia"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In surveys many young adults say that they judge women and men alike. Studies that ask about specific cases find mixed results, so the standard seems weaker than it was and not gone.",
+    "options": [
+     "A script tells people what to do. Here the point is unequal judgment.",
+     "Right: the same conduct is praised in one gender and condemned in the other.",
+     "That is about jobs.",
+     "Neither person's orientation is the issue."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sexuality-society-14",
+   "unit": "gender-sexuality",
+   "topic": "sexuality-society",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Michel Foucault said that in the 1800s a set of acts became a type of person. Which change illustrates his claim?",
+   "options": [
+    "A word appears for \"the homosexual\" in medical books",
+    "More people begin to live in cities and rent rooms of their own",
+    "A law against theft is made stricter",
+    "People fall in love with others of the same sex for the first time"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is discourse at work: experts' talk makes a category, and people then live in it, suffer from it or organize around it.",
+    "options": [
+     "Right: from then on there was a kind of person to describe, treat or defend.",
+     "This may have helped people to meet. The claim is about categories.",
+     "It has no link with the naming of a type of person.",
+     "Such love is recorded long before. What was new was the category."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sexuality-society-15",
+   "unit": "gender-sexuality",
+   "topic": "sexuality-society",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a first date in one country both people reach for the bill and laugh. In another the host is offended if a guest reaches at all. What does this show?",
+   "options": [
+    "Dates follow the same outline in each country",
+    "People in the second country are less attracted to each other",
+    "Orientation depends on the country a person was born in",
+    "Sexual scripts are learned and local"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When two people bring different scripts, each may think that the other is rude or not interested.",
+    "options": [
+     "The two scenes differ in a central point.",
+     "Paying a bill tells you nothing about attraction.",
+     "The scenes are about manners and not about whom people love.",
+     "Right: each pair follows an outline that others around them know."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sexuality-society-16",
+   "unit": "gender-sexuality",
+   "topic": "sexuality-society",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which show that sexuality is shaped by society? Select all that apply.",
+   "options": [
+    "Kissing on the mouth as a sign of romance is found in some cultures and absent in others",
+    "The body releases hormones during puberty",
+    "In 1973 American psychiatrists stopped listing homosexuality as an illness",
+    "People differ in height"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "To say \"shaped by society\" is not to say \"chosen\". What feels right to a person can run deep.",
+    "options": [
+     "Right: one survey of 168 cultures found it in fewer than half.",
+     "Not right: this is biology, found in all societies.",
+     "Right: the label changed, and with it how people were treated.",
+     "Not right: this has no link with sexuality."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sexuality-society-17",
+   "unit": "gender-sexuality",
+   "topic": "sexuality-society",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences.",
+   "why": {
+    "correct": "Many bisexual people report that others keep guessing their orientation from the partner they have now."
+   },
+   "specific": {
+    "frame": "The assumption that everyone is straight is ___. A learned outline of what happens on a date is a sexual ___. A person who is attracted to more than one gender may use the word ___.",
+    "slots": {
+     "a": {
+      "label": "Assumption",
+      "options": [
+       "heteronormativity",
+       "a gender identity",
+       "medicalization"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is one person's sense of self.",
+       "2": "That is treating something as an illness."
+      }
+     },
+     "b": {
+      "label": "Outline",
+      "options": [
+       "script",
+       "minority"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a group."
+      }
+     },
+     "c": {
+      "label": "Word",
+      "options": [
+       "bisexual",
+       "intersex",
+       "cisgender"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That describes bodily traits.",
+       "2": "That is about gender identity and recorded sex."
+      }
+     }
+    },
+    "model": "The assumption that everyone is straight is heteronormativity. A learned outline of what happens on a date is a sexual script. A person who is attracted to more than one gender may use the word bisexual."
+   }
+  }
+ ]
+}
