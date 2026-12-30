@@ -1,0 +1,169 @@
+{
+ "id": "frq-graph-behavior-log-squared",
+ "type": "problem",
+ "points": 10,
+ "title": "Three solutions, two or one",
+ "units": [
+  "graph-behavior"
+ ],
+ "topics": [
+  "first-derivative-test",
+  "lhospital-rule",
+  "curve-sketching"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A squared logarithm over x",
+  "invented": true,
+  "text": "Let $f(x) = \\frac{(\\ln x)^2}{x}$ for $x \\gt 0$.",
+  "table": {
+   "caption": "Some outputs, rounded (computed from the formula)",
+   "cols": [
+    "$x$",
+    "0.5",
+    "1",
+    "2",
+    "8",
+    "30"
+   ],
+   "rows": [
+    [
+     "$f(x)$",
+     "0.961",
+     "0",
+     "0.240",
+     "0.541",
+     "0.386"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Show that $f'(x) = \\frac{\\ln x\\,(2 - \\ln x)}{x^2}$ and find the critical numbers.",
+   "rubric": [
+    {
+     "point": "Uses the quotient rule and the chain rule: $\\frac{2\\ln x - (\\ln x)^2}{x^2}$, then factors.",
+     "accept": [
+      "product rule with 1/x"
+     ]
+    },
+    {
+     "point": "$x = 1$ and $x = e^2$.",
+     "accept": [
+      "1 and about 7.39"
+     ]
+    }
+   ],
+   "sample": "The derivative of $(\\ln x)^2$ is $\\frac{2\\ln x}{x}$. So $f'(x) = \\frac{\\frac{2\\ln x}{x} \\cdot x - (\\ln x)^2}{x^2} = \\frac{\\ln x\\,(2 - \\ln x)}{x^2}$. It is 0 when $\\ln x = 0$ or $\\ln x = 2$, so at $x = 1$ and $x = e^2$."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the local extreme values of $f$ and say which kind each one is. Give a reason.",
+   "rubric": [
+    {
+     "point": "Signs of $f'$: negative on $(0, 1)$, positive on $(1, e^2)$, negative on $(e^2, \\infty)$.",
+     "accept": [
+      "a sign chart"
+     ]
+    },
+    {
+     "point": "Local minimum $f(1) = 0$, since the sign goes from negative to positive.",
+     "accept": [
+      "minimum value 0 at 1, with the reason"
+     ]
+    },
+    {
+     "point": "Local maximum $f(e^2) = \\frac{4}{e^2} \\approx 0.541$, since the sign goes from positive to negative.",
+     "accept": [
+      "4/e^2 at e^2, with the reason"
+     ]
+    }
+   ],
+   "sample": "For $0 \\lt x \\lt 1$, $\\ln x$ is negative and $2 - \\ln x$ is positive, so $f' \\lt 0$. Between 1 and $e^2$ both are positive. After $e^2$ the second factor is negative. So $f$ has a local minimum $f(1) = 0$ and a local maximum $f(e^2) = \\frac{4}{e^2} \\approx 0.541$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       4,
+       {
+        "fn": "exp",
+        "args": [
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.004,
+     "mistakes": [
+      {
+       "value": 7.389,
+       "why": "That is the input $e^2$. Put it into $f$."
+      },
+      {
+       "value": 0,
+       "why": "That is the local minimum value."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Find $\\lim_{x \\to 0^+} f(x)$ and $\\lim_{x \\to \\infty} f(x)$. Name the form each time.",
+   "rubric": [
+    {
+     "point": "As $x \\to 0^+$ the top goes to $\\infty$ and the bottom to 0 from above, so the limit is $\\infty$, and the form is not indeterminate.",
+     "accept": [
+      "infinity, no rule needed"
+     ]
+    },
+    {
+     "point": "As $x \\to \\infty$ the form is $\\frac{\\infty}{\\infty}$, and L'Hôpital's rule gives $\\frac{2\\ln x}{x}$.",
+     "accept": [
+      "first step of the rule with the form checked"
+     ]
+    },
+    {
+     "point": "A second step gives $\\frac{2}{x} \\to 0$, so the limit is 0.",
+     "accept": [
+      "limit 0 with a reason"
+     ]
+    }
+   ],
+   "sample": "Near 0, $(\\ln x)^2$ grows without end and is divided by a tiny positive number. So the limit is $\\infty$, and nothing is indeterminate. For $x \\to \\infty$ the form is $\\frac{\\infty}{\\infty}$. The rule gives $\\frac{2\\ln x \\cdot \\frac{1}{x}}{1} = \\frac{2\\ln x}{x}$, again $\\frac{\\infty}{\\infty}$, and then $\\frac{2}{x}$, which goes to 0."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "How many solutions does $(\\ln x)^2 = 0.3x$ have? Explain with your results.",
+   "rubric": [
+    {
+     "point": "Rewrites the equation as $f(x) = 0.3$ and compares 0.3 with 0 and with $\\frac{4}{e^2}$.",
+     "accept": [
+      "height 0.3 lies between the two extreme values"
+     ]
+    },
+    {
+     "point": "One solution on each of the three pieces, so three.",
+     "accept": [
+      "3, one on (0, 1), one on (1, e^2), one after e^2"
+     ]
+    }
+   ],
+   "sample": "The equation is $f(x) = 0.3$. On $(0, 1)$, $f$ falls from $\\infty$ to 0. On $(1, e^2)$ it rises from 0 to about 0.541. After $e^2$ it falls toward 0. $f$ is continuous, so it passes the height 0.3 once on each piece. There are three solutions."
+  }
+ ]
+}
