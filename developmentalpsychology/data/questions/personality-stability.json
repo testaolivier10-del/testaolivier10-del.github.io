@@ -1,0 +1,657 @@
+{
+ "stimuli": {
+  "personality-stability-s1": {
+   "kind": "quantitative",
+   "title": "Three groups, five traits",
+   "text": "An invented study gives a personality test to three groups. The scale is set so that 50 is the average of all adults.",
+   "invented": true,
+   "table": {
+    "caption": "Average trait scores (invented data for practice)",
+    "cols": [
+     "Trait",
+     "Age 20",
+     "Age 40",
+     "Age 60"
+    ],
+    "rows": [
+     [
+      "Conscientiousness",
+      "45",
+      "51",
+      "53"
+     ],
+     [
+      "Agreeableness",
+      "47",
+      "50",
+      "53"
+     ],
+     [
+      "Neuroticism",
+      "54",
+      "50",
+      "47"
+     ],
+     [
+      "Openness",
+      "51",
+      "51",
+      "47"
+     ],
+     [
+      "Extraversion",
+      "51",
+      "50",
+      "49"
+     ]
+    ]
+   }
+  },
+  "personality-stability-s2": {
+   "kind": "quantitative",
+   "title": "Five friends, twenty years",
+   "text": "Five friends took a test of conscientiousness at 30 and at 50.",
+   "invented": true,
+   "table": {
+    "caption": "Conscientiousness of five friends (invented data for practice)",
+    "cols": [
+     "Person",
+     "Score at 30",
+     "Score at 50"
+    ],
+    "rows": [
+     [
+      "Maren",
+      "38",
+      "45"
+     ],
+     [
+      "Jarrah",
+      "44",
+      "49"
+     ],
+     [
+      "Ursel",
+      "50",
+      "57"
+     ],
+     [
+      "Kwabena",
+      "55",
+      "58"
+     ],
+     [
+      "Lorcan",
+      "63",
+      "66"
+     ]
+    ]
+   }
+  },
+  "personality-stability-s3": {
+   "kind": "text",
+   "title": "A letter to myself",
+   "text": "A course for people around 50 asks for a letter to oneself at 65. Read three parts. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Marguerite, 51:</b> “You play in the street band by now. I have signed up for the saxophone course, and on Mondays I practice in the garage.”</p><p><b>Phelan, 49:</b> “I hope you are not like Dad, alone with the television. I have started to call my brother on Sundays.”</p><p><b>Esra, 53:</b> “You are world famous and live on an island. I have no idea how you got there.”</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-personality-stability-1",
+   "unit": "middle-adulthood",
+   "topic": "personality-stability",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which trait of the Big Five is about being orderly, reliable and hard-working?",
+   "options": [
+    "Openness to new experience",
+    "Extraversion",
+    "Neuroticism",
+    "Conscientiousness"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The first letters can be put into the word OCEAN.",
+    "options": [
+     "This is about curiosity and new ideas.",
+     "This is about energy among people.",
+     "This is about worry and strong bad feelings.",
+     "Right: lists, deadlines, tidy drawers."
+    ]
+   }
+  },
+  {
+   "id": "dvp-personality-stability-2",
+   "unit": "middle-adulthood",
+   "topic": "personality-stability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many points does conscientiousness rise from 20 to 60?",
+   "stimulus": "personality-stability-s1",
+   "why": {
+    "correct": "$53 - 45 = 8$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      53,
+      45
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        51,
+        45
+       ]
+      },
+      "why": "That is the rise up to 40."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        53,
+        47
+       ]
+      },
+      "why": "That is agreeableness."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-personality-stability-3",
+   "unit": "middle-adulthood",
+   "topic": "personality-stability",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pattern in the table is the maturity principle?",
+   "stimulus": "personality-stability-s1",
+   "options": [
+    "More conscientious, more agreeable, calmer",
+    "Less open and less outgoing",
+    "Extraversion stays about level",
+    "Each trait moves toward 50, because people become more alike as they get older"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Maturity\" here means getting along with others and with one's duties. It is not a verdict on young people.",
+    "options": [
+     "Right: the first three table rows together.",
+     "These two changes are there. They are not what the name refers to.",
+     "It is true and another matter.",
+     "At 60 four traits are farther from 50 than extraversion ever was."
+    ]
+   }
+  },
+  {
+   "id": "dvp-personality-stability-4",
+   "unit": "middle-adulthood",
+   "topic": "personality-stability",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The three groups were tested in the same year. What else could explain part of the differences?",
+   "stimulus": "personality-stability-s1",
+   "options": [
+    "The test has five parts",
+    "The groups grew up in different times",
+    "People of 60 do not know themselves",
+    "Fifty is the average of all adults, and so each group has to lie close to it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Studies that follow the same people find the same direction, so most of the pattern is real change.",
+    "options": [
+     "Each group took the same five.",
+     "Right: rules at home and at school changed between these cohorts.",
+     "Nothing suggests that this grows with age.",
+     "This is how the scale is built. It explains no difference between ages."
+    ]
+   }
+  },
+  {
+   "id": "dvp-personality-stability-5",
+   "unit": "middle-adulthood",
+   "topic": "personality-stability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average change from 30 to 50?",
+   "stimulus": "personality-stability-s2",
+   "why": {
+    "correct": "The changes are 7, 5, 7, 3 and 3. $\\frac{7 + 5 + 7 + 3 + 3}{5} = 5$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "average",
+       "args": [
+        [
+         45,
+         49,
+         57,
+         58,
+         66
+        ]
+       ]
+      },
+      {
+       "fn": "average",
+       "args": [
+        [
+         38,
+         44,
+         50,
+         55,
+         63
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        7,
+        5,
+        7,
+        3,
+        3
+       ]
+      },
+      "why": "That is the sum. Divide by five people."
+     },
+     {
+      "from": {
+       "fn": "average",
+       "args": [
+        [
+         45,
+         49,
+         57,
+         58,
+         66
+        ]
+       ]
+      },
+      "why": "That is the average at 50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-personality-stability-6",
+   "unit": "middle-adulthood",
+   "topic": "personality-stability",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happened to the order of the friends?",
+   "stimulus": "personality-stability-s2",
+   "options": [
+    "It was turned around",
+    "Two of them changed places",
+    "It stayed the same",
+    "The table does not tell, since five people are too few to put in order"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is rank-order stability. In real groups it is high and not perfect.",
+    "options": [
+     "Maren is still the lowest and Lorcan the highest.",
+     "No pair did.",
+     "Right: from Maren to Lorcan, at both ages.",
+     "Five people can be put in order. They are too few to say something about everybody."
+    ]
+   }
+  },
+  {
+   "id": "dvp-personality-stability-7",
+   "unit": "middle-adulthood",
+   "topic": "personality-stability",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Personality is stable\" and \"personality changes.\" How can both be true of these five?",
+   "stimulus": "personality-stability-s2",
+   "options": [
+    "One of the two tests was wrong",
+    "Some of them changed and some did not",
+    "The two sentences exclude each other",
+    "The level rose and the order stayed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You met the two terms in Nature, nurture, stages and stability. Here is where they matter most.",
+    "options": [
+     "Nothing points to an error.",
+     "Each of the five went up.",
+     "They speak of two different things.",
+     "Right: stable in rank, changed in level."
+    ]
+   }
+  },
+  {
+   "id": "dvp-personality-stability-8",
+   "unit": "middle-adulthood",
+   "topic": "personality-stability",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Whose letter contains a feared possible self?",
+   "stimulus": "personality-stability-s3",
+   "options": [
+    "Marguerite's",
+    "Phelan's",
+    "Esra's",
+    "Nobody's, since the letters are about the future, and one can fear just what has happened"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Hazel Markus and Paula Nurius introduced possible selves in 1986.",
+    "options": [
+     "She writes about a hoped-for self.",
+     "Right: he sees a picture of what he does not want to become.",
+     "A dream, not a fear.",
+     "Fear is mostly about what may come."
+    ]
+   }
+  },
+  {
+   "id": "dvp-personality-stability-9",
+   "unit": "middle-adulthood",
+   "topic": "personality-stability",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which letters are most likely to change what the person does?",
+   "stimulus": "personality-stability-s3",
+   "options": [
+    "Those of Marguerite and Phelan",
+    "That of Esra",
+    "Those with the happiest picture",
+    "No letter can, because personality is fixed at 50 and actions follow from it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A hope works best together with a fear on the same subject and a plan.",
+    "options": [
+     "Right: each names a first step that has already begun.",
+     "It has no path from here to there.",
+     "Esra's is the brightest, and nothing follows from it.",
+     "Traits are fairly stable. What people do with their Mondays is open."
+    ]
+   }
+  },
+  {
+   "id": "dvp-personality-stability-10",
+   "unit": "middle-adulthood",
+   "topic": "personality-stability",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do possible selves tend to change from 20 to 60?",
+   "stimulus": "personality-stability-s3",
+   "options": [
+    "They become more numerous and more grand",
+    "They disappear",
+    "They become fewer and closer to daily life",
+    "They turn into fears, since after 50 there is little left to hope for"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Bringing goals into reach protects satisfaction. It is a skill, not a defeat.",
+    "options": [
+     "This fits 20 better.",
+     "People of 80 still have them.",
+     "Right: \"be healthy, see the grandchildren\" and not \"be a star\".",
+     "Hopes stay, and health becomes a more frequent fear."
+    ]
+   }
+  },
+  {
+   "id": "dvp-personality-stability-11",
+   "unit": "middle-adulthood",
+   "topic": "personality-stability",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are examples of social investment at work on a trait? Select all that apply.",
+   "options": [
+    "A careless man of 24 becomes a team leader and learns to plan",
+    "A woman scores higher because she knows the test",
+    "Two brothers look alike",
+    "After the birth of a child a father becomes more reliable"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The size of such changes is modest. And people also choose roles that suit them.",
+    "options": [
+     "Correct: the role asks for it every day.",
+     "This is practice with the test.",
+     "Looks are not a trait of personality.",
+     "Correct: the role pulls him along."
+    ]
+   }
+  },
+  {
+   "id": "dvp-personality-stability-12",
+   "unit": "middle-adulthood",
+   "topic": "personality-stability",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The link between scores now and scores some years later is about .3 in early childhood, .5 in the college years, .6 at 30 and .7 at 50 and older. What follows? Select all that apply.",
+   "options": [
+    "Personality is set like plaster at 30",
+    "People keep their place in the group more and more",
+    "People of 50 do not change",
+    "Toddlers have no personality"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "These figures come from a review of 152 long studies (Roberts and DelVecchio, 2000). A newer review finds that most of the rise comes before about 25 to 30.",
+    "options": [
+     "It goes on getting more stable after 30, so it was not finished.",
+     "Correct: the numbers rise with age.",
+     ".7 leaves room for change.",
+     ".3 is low, but it is not zero."
+    ]
+   }
+  },
+  {
+   "id": "dvp-personality-stability-13",
+   "unit": "middle-adulthood",
+   "topic": "personality-stability",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does personality become more stable with age?",
+   "options": [
+    "The brain stops changing at 25",
+    "People settle into places that fit them",
+    "Older people give the same answer out of habit",
+    "Genes switch on at 40 and from then on decide alone what a person is like"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You know this process as active correlation of genes and environment: people pick their niche.",
+    "options": [
+     "It keeps changing through life.",
+     "Right: job, partner and friends are chosen to suit the person and then keep him or her that way.",
+     "This does not explain what friends report about them, too.",
+     "Genes act from the start and never alone."
+    ]
+   }
+  },
+  {
+   "id": "dvp-personality-stability-14",
+   "unit": "middle-adulthood",
+   "topic": "personality-stability",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a trial, people who want to be more outgoing get weekly small tasks for four months (\"talk to the cashier\"). Their extraversion score rises more than in a group on a waiting list. What is the best next question?",
+   "options": [
+    "Do cashiers like the study?",
+    "Were the people older than 100?",
+    "Can the trial be ended, since it has proved that people can become whatever they wish to be?",
+    "Is the change still there a year later, and do friends see it?"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such trials exist. They find small to medium changes, and those who do the tasks change more than those who just plan to.",
+    "options": [
+     "It would not help to judge the result.",
+     "This is no serious question for the study.",
+     "A rise in one trait over four months does not prove this.",
+     "Right: people who wish to change may also see change in themselves."
+    ]
+   }
+  },
+  {
+   "id": "dvp-personality-stability-15",
+   "unit": "middle-adulthood",
+   "topic": "personality-stability",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Wendell, 54, was calm and careful all his life. Within a few months he has become rude, spends money wildly, and does not seem to notice. What should his family think of?",
+   "options": [
+    "A normal change with age",
+    "A new possible self",
+    "An illness, and a visit to a doctor",
+    "The maturity principle, since it says that people change a great deal in midlife"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Traits drift. If a person seems to be someone else within months, something is wrong.",
+    "options": [
+     "Change with age is slow, and it goes toward calm.",
+     "He has not told of any plan.",
+     "Right: a sudden change of character can come from the brain, a medicine or a mood disorder.",
+     "It describes slow change in the other direction."
+    ]
+   }
+  },
+  {
+   "id": "dvp-personality-stability-16",
+   "unit": "middle-adulthood",
+   "topic": "personality-stability",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Hollis has been quiet since childhood. At 45 he leads tours through a cave three times a day, and visitors find him lively. What fits best?",
+   "options": [
+    "His extraversion must have been measured wrongly before",
+    "He acts outside his trait for work that he loves",
+    "He has turned into an extravert, since what a person does for a living shows what the person is",
+    "He is lying to the visitors"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A trait describes how someone usually is. It does not fix each hour of the day.",
+    "options": [
+     "A role does not show that a test was wrong.",
+     "Right: people can do this, and many need quiet time after it.",
+     "His evenings may tell another story.",
+     "Playing a role well is not lying."
+    ]
+   }
+  },
+  {
+   "id": "dvp-personality-stability-17",
+   "unit": "middle-adulthood",
+   "topic": "personality-stability",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences on personality in adulthood.",
+   "why": {
+    "correct": "In very late life some of these trends turn, for instance when illness sets in."
+   },
+   "specific": {
+    "frame": "On average, conscientiousness ___ through adult life. Neuroticism ___. The order of people within a group ___.",
+    "slots": {
+     "a": {
+      "label": "Conscientiousness",
+      "options": [
+       "rises",
+       "falls"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Older adults are more orderly and reliable on average."
+      }
+     },
+     "b": {
+      "label": "Neuroticism",
+      "options": [
+       "falls",
+       "rises"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Most people become calmer."
+      }
+     },
+     "c": {
+      "label": "Order",
+      "options": [
+       "becomes more stable",
+       "is mixed up again at 40"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The place in the group is kept more and more."
+      }
+     }
+    },
+    "model": "On average, conscientiousness rises through adult life. Neuroticism falls. The order of people within a group becomes more stable."
+   }
+  }
+ ]
+}
