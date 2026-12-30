@@ -1,0 +1,762 @@
+{
+ "stimuli": {
+  "differentials-error-s1": {
+   "kind": "visual",
+   "title": "Two ways up",
+   "text": "The graph shows $y = \\frac{x^2}{4}$ and its tangent line at $x = 2$. The step is $dx = 2$, from $x = 2$ to $x = 4$.",
+   "invented": true,
+   "figure": "differentials-error-dy"
+  },
+  "differentials-error-s2": {
+   "kind": "quantitative",
+   "title": "Gravity with a stopwatch",
+   "text": "For small swings of a pendulum, $g = \\frac{4\\pi^2L}{T^2}$, where $L$ is its length and $T$ the time of one full swing. Here $L = 1.000$ m, and its error is so small that you can ignore it.",
+   "invented": true,
+   "table": {
+    "caption": "Gravity with a stopwatch (invented data for practice)",
+    "cols": [
+     "Method",
+     "What is timed",
+     "Reading (s)",
+     "Error of the reading (s)"
+    ],
+    "rows": [
+     [
+      "One",
+      "1 full swing",
+      "2.00",
+      "±0.02"
+     ],
+     [
+      "Ten",
+      "10 full swings",
+      "20.00",
+      "±0.02"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-differentials-error-1",
+   "unit": "derivative-applications",
+   "topic": "differentials-error",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $dy$ for this step.",
+   "stimulus": "differentials-error-s1",
+   "why": {
+    "correct": "$dy = \\frac{x}{2}\\,dx = 1 \\cdot 2 = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "derivAt",
+       "args": [
+        "x^2/4",
+        2
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is $\\Delta y$, the step along the curve."
+     },
+     {
+      "value": 1,
+      "why": "That is the slope. Multiply it by $dx$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentials-error-2",
+   "unit": "derivative-applications",
+   "topic": "differentials-error",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\Delta y$ for the same step.",
+   "stimulus": "differentials-error-s1",
+   "why": {
+    "correct": "$\\Delta y = f(4) - f(2) = 4 - 1 = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "value",
+       "args": [
+        "x^2/4",
+        4
+       ]
+      },
+      {
+       "fn": "value",
+       "args": [
+        "x^2/4",
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is $dy$, the step along the tangent line."
+     },
+     {
+      "value": 4,
+      "why": "That is the height at 4. Subtract the height at 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentials-error-3",
+   "unit": "derivative-applications",
+   "topic": "differentials-error",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would happen to $dy$ and $\\Delta y$ if $dx$ were 0.02 instead of 2?",
+   "stimulus": "differentials-error-s1",
+   "options": [
+    "$dy$ would stay 2 and $\\Delta y$ would shrink",
+    "Both would become 0",
+    "$\\Delta y$ would still be half as large again as $dy$",
+    "They would be almost equal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The gap is $\\frac{(dx)^2}{4}$ here, which is tiny for a small step.",
+    "options": [
+     "$dy = f'(x)\\,dx$ depends on $dx$.",
+     "$dy = 0.02$. A small step is not 0.",
+     "That factor holds for $dx = 2$. The gap closes for small steps.",
+     "Right: $dy = 0.02$ and $\\Delta y = 0.0201$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentials-error-4",
+   "unit": "derivative-applications",
+   "topic": "differentials-error",
+   "type": "expr",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Write the gap $\\Delta y - dy$ for a step $d$ (that is, $dx = d$) that starts at $x = 2$.",
+   "stimulus": "differentials-error-s1",
+   "why": {
+    "correct": "$\\Delta y = \\frac{(2 + d)^2}{4} - 1 = d + \\frac{d^2}{4}$, and $dy = 1 \\cdot d$. The gap is $\\frac{d^2}{4}$."
+   },
+   "expr": {
+    "answer": "d^2/4",
+    "lhs": "\\Delta y - dy =",
+    "vars": [
+     "d"
+    ],
+    "domain": [
+     -2,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "d+d^2/4",
+      "why": "That is $\\Delta y$. Subtract $dy = d$."
+     },
+     {
+      "expr": "d",
+      "why": "That is $dy$. The gap is what $\\Delta y$ has in addition."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentials-error-5",
+   "unit": "derivative-applications",
+   "topic": "differentials-error",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Treat $L$ as a constant. Find $\\frac{dg}{dT}$.",
+   "stimulus": "differentials-error-s2",
+   "why": {
+    "correct": "$g = 4\\pi^2LT^{-2}$, so $\\frac{dg}{dT} = -2 \\cdot 4\\pi^2LT^{-3} = -\\frac{8\\pi^2L}{T^3}$."
+   },
+   "expr": {
+    "answer": "-8*pi^2*L/T^3",
+    "lhs": "\\frac{dg}{dT} =",
+    "vars": [
+     "L",
+     "T"
+    ],
+    "domain": {
+     "L": [
+      0.5,
+      2
+     ],
+     "T": [
+      1,
+      3
+     ]
+    },
+    "mistakes": [
+     {
+      "expr": "-4*pi^2*L/T^3",
+      "why": "The exponent $-2$ comes down as a factor."
+     },
+     {
+      "expr": "8*pi^2*L/T^3",
+      "why": "As $T$ grows, $g$ gets smaller, so the sign is negative."
+     },
+     {
+      "expr": "2*pi^2*L/T",
+      "why": "$T^2$ is in the bottom. Write it as $T^{-2}$ before you use the power rule."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentials-error-6",
+   "unit": "derivative-applications",
+   "topic": "differentials-error",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Method One: about how large can the error in $g$ be, in m/s²? Give a positive number with two decimals.",
+   "stimulus": "differentials-error-s2",
+   "why": {
+    "correct": "$|dg| = \\frac{8\\pi^2 \\cdot 1}{2^3} \\cdot 0.02 = \\pi^2 \\cdot 0.02 \\approx 0.20$ m/s²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          {
+           "fn": "pow",
+           "args": [
+            3.141592653589793,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        0.02,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 9.87,
+      "why": "That is $g$ itself. Multiply the derivative by the error of $T$."
+     },
+     {
+      "value": 0.099,
+      "why": "The factor 2 from the power rule is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentials-error-7",
+   "unit": "derivative-applications",
+   "topic": "differentials-error",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the percentage error of $g$ with Method One? Type a number of percent.",
+   "stimulus": "differentials-error-s2",
+   "why": {
+    "correct": "$\\left|\\frac{dg}{g}\\right| = 2\\left|\\frac{dT}{T}\\right| = 2 \\cdot \\frac{0.02}{2.00} = 2\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          0.02,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is the percentage error of $T$. The square doubles it."
+     },
+     {
+      "value": 0.02,
+      "why": "That is the relative error as a fraction. Write it in percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentials-error-8",
+   "unit": "derivative-applications",
+   "topic": "differentials-error",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does Method Ten give a much better value, although the stopwatch is no better?",
+   "stimulus": "differentials-error-s2",
+   "options": [
+    "The same error is shared by ten swings",
+    "Ten readings are averaged, so errors cancel",
+    "The pendulum swings more evenly after a while",
+    "A longer time makes the value of $g$ larger"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Dividing the reading by 10 divides its error by 10 as well.",
+    "options": [
+     "Right: $T = 2.00 \\pm 0.002$ s, so the error of $g$ drops to 0.2%.",
+     "There is one reading. It covers ten swings.",
+     "That is not the reason in the table. The error of the reading is the same.",
+     "The time of one swing is the same in both methods."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentials-error-9",
+   "unit": "derivative-applications",
+   "topic": "differentials-error",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "$y = f(x)$. What is the differential $dy$?",
+   "options": [
+    "$f(x + dx) - f(x)$",
+    "$\\frac{f'(x)}{dx}$",
+    "$f'(x)\\,dx$",
+    "$f'(x) + dx$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Think of $\\frac{dy}{dx} = f'(x)$ and multiply by $dx$.",
+    "options": [
+     "This is $\\Delta y$, the true change.",
+     "The slope is multiplied by the step, not divided by it.",
+     "Right: slope times step.",
+     "Slope and step are multiplied, not added."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentials-error-10",
+   "unit": "derivative-applications",
+   "topic": "differentials-error",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $dy$ for $y = \\sin(3x)$. Type $d$ for $dx$.",
+   "why": {
+    "correct": "$dy = 3\\cos(3x)\\,dx$."
+   },
+   "expr": {
+    "answer": "3cos(3x)*d",
+    "lhs": "dy =",
+    "vars": [
+     "x",
+     "d"
+    ],
+    "domain": {
+     "x": [
+      -1,
+      1
+     ],
+     "d": [
+      0.1,
+      1
+     ]
+    },
+    "mistakes": [
+     {
+      "expr": "cos(3x)*d",
+      "why": "The chain rule factor 3 is missing."
+     },
+     {
+      "expr": "3cos(3x)",
+      "why": "That is $\\frac{dy}{dx}$. The differential also has the factor $dx$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentials-error-11",
+   "unit": "derivative-applications",
+   "topic": "differentials-error",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A ball with a radius of 10 cm gets a coat of paint 0.05 cm thick. Use a differential to estimate the volume of the paint in cm³. Round to a whole number.",
+   "why": {
+    "correct": "$V = \\frac{4}{3}\\pi r^3$ gives $dV = 4\\pi r^2\\,dr = 4\\pi \\cdot 100 \\cdot 0.05 = 20\\pi \\approx 63$ cm³."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        3.141592653589793
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        0.05
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          4,
+          3
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          3.141592653589793,
+          {
+           "fn": "mul",
+           "args": [
+            1000,
+            0.05
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Differentiate the volume first. The surface is $4\\pi r^2$."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.141592653589793,
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          0.05
+         ]
+        }
+       ]
+      },
+      "why": "The surface of a sphere is $4\\pi r^2$. A factor 4 is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentials-error-12",
+   "unit": "derivative-applications",
+   "topic": "differentials-error",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You stand 30 m from a tower and see its top at 60° above eye level, give or take 1°. The height above your eyes is $h = 30\\tan\\theta$. About how large can the error of $h$ be, in meters? Give one decimal.",
+   "why": {
+    "correct": "$dh = 30\\sec^2\\theta\\,d\\theta$ with $\\sec 60° = 2$ and $d\\theta = \\frac{\\pi}{180}$. So $dh = 30 \\cdot 4 \\cdot \\frac{\\pi}{180} \\approx 2.1$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        30,
+        4
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        3.141592653589793,
+        180
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "Convert 1 degree to radians. The derivative rules for trig functions need them."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        60,
+        {
+         "fn": "div",
+         "args": [
+          3.141592653589793,
+          180
+         ]
+        }
+       ]
+      },
+      "why": "$\\sec\\theta$ is squared: $2^2 = 4$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentials-error-13",
+   "unit": "derivative-applications",
+   "topic": "differentials-error",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The area of a round table top has to be known to within 0.5%. How accurately, in percent, do you have to measure the radius?",
+   "why": {
+    "correct": "$\\frac{dA}{A} = \\frac{2\\pi r\\,dr}{\\pi r^2} = 2\\frac{dr}{r}$. So $\\frac{dr}{r}$ may be at most $0.25\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.5,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "The square doubles the percentage error on the way from $r$ to $A$. Going back, you halve it."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        0.5
+       ]
+      },
+      "why": "Percentage errors are not squared. A power multiplies them by the exponent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentials-error-14",
+   "unit": "derivative-applications",
+   "topic": "differentials-error",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A map error of 5 m in a distance of 2 km, or a ruler error of 1 mm in a length of 2 cm: which measurement is better, and why?",
+   "options": [
+    "The ruler, since 1 mm is less than 5 m",
+    "The map, since its relative error is smaller",
+    "Both are equal, since both are off by 5 units",
+    "The ruler, since its relative error is smaller"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The relative error has no unit, so you can compare very different measurements.",
+    "options": [
+     "That compares the errors alone. What counts is how large they are for the thing measured.",
+     "Right: $\\frac{5}{2000} = 0.25\\%$ against $\\frac{1}{20} = 5\\%$.",
+     "The units differ, and so do the sizes of what is measured.",
+     "Its relative error is $\\frac{1}{20}$, which is 20 times that of the map."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentials-error-15",
+   "unit": "derivative-applications",
+   "topic": "differentials-error",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$u$ and $v$ are functions of $x$, and $c$ is a constant. Which rules for differentials are right? Select all that apply.",
+   "options": [
+    "$d(cu) = c\\,du$",
+    "$d(uv) = du\\,dv$",
+    "$d(u^3) = 3u^2$",
+    "$d(u + v) = du + dv$",
+    "$d(\\ln u) = \\frac{1}{du}$"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Each rule is a derivative rule, multiplied by $dx$. Every term on the right side needs exactly one differential.",
+    "options": [
+     "Right: a constant factor stays.",
+     "The product rule has two terms: $u\\,dv + v\\,du$.",
+     "The factor $du$ is missing.",
+     "Right: sums go term by term.",
+     "It is $\\frac{du}{u}$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentials-error-16",
+   "unit": "derivative-applications",
+   "topic": "differentials-error",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Show what a power does to percentage errors.",
+   "why": {
+    "correct": "A constant factor in front changes the error, but not the percentage error."
+   },
+   "specific": {
+    "frame": "Let $y = cx^n$ with constants $c$ and $n$. Then $dy$ = {a}. Divide by $y$: $\\frac{dy}{y}$ = {b}. So for $y = 5x^4$, an error of 2% in $x$ gives about {c} in $y$.",
+    "slots": {
+     "a": {
+      "label": "The differential",
+      "options": [
+       "$cnx^{n - 1}\\,dx$",
+       "$cnx^{n - 1}$",
+       "$cn(dx)^{n - 1}$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A differential needs the factor $dx$.",
+       "2": "The power stays on $x$. The step $dx$ appears once, as a factor."
+      }
+     },
+     "b": {
+      "label": "The relative error",
+      "options": [
+       "$n\\frac{dx}{x}$",
+       "$cn\\frac{dx}{x}$",
+       "$\\left(\\frac{dx}{x}\\right)^n$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "$c$ stands in the top and in the bottom, so it cancels.",
+       "2": "The exponent comes down as a factor. It does not stay an exponent."
+      }
+     },
+     "c": {
+      "label": "The percent",
+      "options": [
+       "8%",
+       "40%",
+       "16%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The factor 5 cancels. The exponent 4 is what counts.",
+       "2": "The exponent multiplies the percent. It is not a power of 2 here."
+      }
+     }
+    },
+    "model": "$\\frac{dy}{y} = \\frac{cnx^{n - 1}\\,dx}{cx^n} = n\\frac{dx}{x}$. With $n = 4$ and 2% this is 8%."
+   }
+  },
+  {
+   "id": "ccl-differentials-error-17",
+   "unit": "derivative-applications",
+   "topic": "differentials-error",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The side of a square plot is measured and its area is computed. A tape that is 1% too long is used, so each length is read 1% too short. What happens to the area?",
+   "options": [
+    "It comes out about 1% too small",
+    "It comes out about 2% too large",
+    "It is about right, since errors cancel",
+    "It comes out about 2% too small"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Here the sign of the error is known, so you can keep it.",
+    "options": [
+     "That is the error of the side. The area holds the side squared.",
+     "The size is right, but lengths that are too short give an area that is too small.",
+     "Both sides are off in the same direction, so nothing cancels.",
+     "Right: $\\frac{dA}{A} = 2\\frac{ds}{s} = 2 \\cdot (-1\\%)$."
+    ]
+   }
+  }
+ ]
+}

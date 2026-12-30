@@ -1,0 +1,56 @@
+<p>No measurement is exact. If you measure the radius of a table top as 40 cm, give or take 2 mm, how far off can the area be? You could compute the area twice, with 39.8 and 40.2. Differentials give you the answer in one step, and they show where it comes from.</p>
+
+<h2>Giving dx and dy a meaning</h2>
+<p>So far $\frac{dy}{dx}$ was one symbol for a derivative. Now we let its two parts stand alone. Choose a step in $x$ and call it $dx$. Then define</p>
+<p>$$dy = f'(x)\,dx$$</p>
+<p>Both $dx$ and $dy$ are called <b>differentials</b>. $dy$ is the change in height along the tangent line. The true change along the curve is $\Delta y = f(x + dx) - f(x)$.</p>
+<figure id="fig-dy" data-fig="differentials-error-dy"><figcaption>Here $dx = 2$, $dy = 2$ and $\Delta y = 3$. For a small step the two would hardly differ.</figcaption></figure>
+<p>So $\Delta y \approx dy$ is the linear approximation in other words. What is new is the point of view. You ask for the change, not for the value.</p>
+<p>All derivative rules turn into rules for differentials. Just multiply by $dx$. The product rule, for example, becomes $d(uv) = u\,dv + v\,du$. You will see $dx$ and $du$ again and again when you learn to integrate.</p>
+
+<h2>Errors that travel</h2>
+<p>Let $x$ be a measured value and $dx$ its possible error. If you put $x$ into a formula, the result inherits an error. This <b>propagated error</b> is about $dy = f'(x)\,dx$. The slope tells you how strongly the formula reacts.</p>
+<div class="worked">
+<p><b>Worked problem: the table top.</b> The radius is $40 \pm 0.2$ cm. Find the area and its possible error.</p>
+<p><b>1. Area:</b> $A = \pi \cdot 40^2 = 1600\pi \approx 5027$ cm².</p>
+<p><b>2. Differential:</b> $dA = 2\pi r\,dr$.</p>
+<p><b>3. Numbers:</b> $dA = 2\pi \cdot 40 \cdot (\pm 0.2) \approx \pm 50$ cm².</p>
+<p><b>4. Compare:</b> the true change for $r = 40.2$ is $\pi(40.2^2 - 40^2) \approx 50.4$ cm². The differential gives 50.3.</p>
+</div>
+<figure id="fig-ring" data-fig="differentials-error-ring"><figcaption>The formula $dA = 2\pi r\,dr$ as a picture: circumference times thickness.</figcaption></figure>
+<p>An error can go either way, so we give it with $\pm$. When you ask how large it can be, use its size without a sign.</p>
+
+<h2>Is that a lot?</h2>
+<p>An error of 50 cm² sounds large. Compared with 5,027 cm² it is small. To judge an error, divide it by the value. The <b>relative error</b> is $\frac{dy}{y}$. Written in percent, it is the <b>percentage error</b>. For the table top</p>
+<p>$$\frac{dA}{A} = \frac{2\pi r\,dr}{\pi r^2} = 2 \cdot \frac{dr}{r} = 2 \cdot \frac{0.2}{40} = 0.01 = 1\%$$</p>
+<p>Look at the middle of that line. The percentage error of the area is twice that of the radius, for a circle of any size. The 2 is the exponent. This holds for every power:</p>
+<p>$$y = cx^n \quad \Rightarrow \quad \frac{dy}{y} = n\frac{dx}{x}$$</p>
+<table class="compare">
+<thead><tr><th>Quantity</th><th>Formula</th><th>1% error in the input gives about</th></tr></thead>
+<tbody>
+<tr><th>Side of a square from its area</th><td>$s = A^{1/2}$</td><td>0.5%</td></tr>
+<tr><th>Circumference</th><td>$C = 2\pi r$</td><td>1%</td></tr>
+<tr><th>Area of a disk</th><td>$A = \pi r^2$</td><td>2%</td></tr>
+<tr><th>Volume of a sphere</th><td>$V = \frac{4}{3}\pi r^3$</td><td>3%</td></tr>
+</tbody>
+</table>
+<p>If this reminds you of relative rates of change, you are right. It is the same quotient, and $\frac{dy}{y} = d(\ln y)$.</p>
+
+<h2>Working backward</h2>
+<div class="worked">
+<p><b>Worked problem: how good must the ruler be?</b> A cube-shaped tank should hold 27 liters to within 1%. How exactly do you have to measure its edge?</p>
+<p><b>1. Edge:</b> 27 liters are 27 dm³, so $s = 3$ dm, or 30 cm.</p>
+<p><b>2. Relative errors:</b> $V = s^3$ gives $\frac{dV}{V} = 3\frac{ds}{s}$.</p>
+<p><b>3. Solve:</b> $3\frac{ds}{s} \le 1\%$, so $\frac{ds}{s} \le \frac{1}{3}\%$.</p>
+<p><b>4. In length:</b> $\frac{1}{3}\%$ of 30 cm is 0.1 cm. An ordinary ruler is just good enough.</p>
+</div>
+<p>One warning. These formulas describe small errors. If the input is off by 30%, the tangent line is no longer a good stand-in for the curve, and you should compute the two extreme values instead.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dropping $dx$.</b> $dy = 2x$ is not a differential. It has to be $dy = 2x\,dx$.</li>
+<li><b>Mixing up $dy$ and $\Delta y$.</b> Line and curve.</li>
+<li><b>Using degrees.</b> An error of 1° is $\frac{\pi}{180} \approx 0.0175$ in the derivative of a trig function.</li>
+<li><b>Using the diameter for the radius.</b> If the diameter is off by 1 mm, the radius is off by half a millimeter. The percentage error is the same for both.</li>
+<li><b>Raising a percent to a power.</b> A cube makes 1% into 3%, not into $1\%$ cubed.</li>
+</ul>

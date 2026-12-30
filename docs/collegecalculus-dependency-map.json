@@ -835,7 +835,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "differentials and error explained"
   },
@@ -903,7 +907,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5,
+    6
    ],
    "searchPhrase": "concavity and the second derivative test explained"
   },
@@ -3627,6 +3634,52 @@
    ]
   },
   {
+   "id": "differential",
+   "term": "differential",
+   "aliases": [
+    "differentials"
+   ],
+   "taughtIn": "differentials-error",
+   "dependsOn": [
+    "linear-approximation",
+    "leibniz-notation"
+   ]
+  },
+  {
+   "id": "propagated-error",
+   "term": "propagated error",
+   "aliases": [
+    "error propagation"
+   ],
+   "taughtIn": "differentials-error",
+   "dependsOn": [
+    "differential"
+   ]
+  },
+  {
+   "id": "relative-error",
+   "term": "relative error",
+   "aliases": [
+    "relative errors"
+   ],
+   "taughtIn": "differentials-error",
+   "dependsOn": [
+    "propagated-error",
+    "relative-rate-of-change"
+   ]
+  },
+  {
+   "id": "percentage-error",
+   "term": "percentage error",
+   "aliases": [
+    "percent error"
+   ],
+   "taughtIn": "differentials-error",
+   "dependsOn": [
+    "relative-error"
+   ]
+  },
+  {
    "id": "absolute-maximum",
    "term": "absolute maximum",
    "aliases": [
@@ -3780,6 +3833,51 @@
    "taughtIn": "first-derivative-test",
    "dependsOn": [
     "sign-chart",
+    "local-maximum"
+   ]
+  },
+  {
+   "id": "concavity",
+   "term": "concavity",
+   "aliases": [
+    "concave up",
+    "concave down"
+   ],
+   "taughtIn": "concavity-second-test",
+   "dependsOn": [
+    "increasing-on-interval",
+    "second-derivative"
+   ]
+  },
+  {
+   "id": "concavity-test",
+   "term": "concavity test",
+   "aliases": [],
+   "taughtIn": "concavity-second-test",
+   "dependsOn": [
+    "concavity"
+   ]
+  },
+  {
+   "id": "inflection-point",
+   "term": "inflection point",
+   "aliases": [
+    "inflection points",
+    "point of inflection",
+    "points of inflection"
+   ],
+   "taughtIn": "concavity-second-test",
+   "dependsOn": [
+    "concavity-test"
+   ]
+  },
+  {
+   "id": "second-derivative-test",
+   "term": "second derivative test",
+   "aliases": [],
+   "taughtIn": "concavity-second-test",
+   "dependsOn": [
+    "concavity-test",
     "local-maximum"
    ]
   }
