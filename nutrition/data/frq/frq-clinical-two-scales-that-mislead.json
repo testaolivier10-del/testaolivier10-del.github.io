@@ -1,0 +1,231 @@
+{
+ "id": "frq-clinical-two-scales-that-mislead",
+ "type": "problem",
+ "points": 8,
+ "title": "Two scales that mislead",
+ "units": [
+  "clinical-nutrition"
+ ],
+ "topics": [
+  "liver-pancreas-nutrition",
+  "kidney-disease-nutrition",
+  "therapeutic-diets"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two people and their fluid",
+  "invented": true,
+  "text": "Ms. Tran has cirrhosis with ascites. Mr. Berg is on hemodialysis on Monday, Wednesday and Friday. Both step on a scale at the clinic. One liter of fluid weighs about 1 kg.",
+  "table": {
+   "caption": "Measurements at the clinic (invented data for practice)",
+   "cols": [
+    "",
+    "Ms. Tran",
+    "Mr. Berg"
+   ],
+   "rows": [
+    [
+     "Weight six months ago (kg)",
+     "62.0",
+     "81.0 (after dialysis)"
+    ],
+    [
+     "Weight today (kg)",
+     "63.5",
+     "81.2 (Monday, before dialysis)"
+    ],
+    [
+     "Extra fluid today (L)",
+     "8.0",
+     "3.6"
+    ],
+    [
+     "Protein eaten a day (g)",
+     "38",
+     "60"
+    ],
+    [
+     "Potassium in blood (mmol/L)",
+     "4.1",
+     "4.6"
+    ],
+    [
+     "Grip strength in six months",
+     "fell by a third",
+     "fell by a tenth"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Work out the weight of Ms. Tran without the extra fluid, and her true loss in percent.",
+   "rubric": [
+    {
+     "point": "$63.5 - 8.0 = 55.5$ kg.",
+     "accept": [
+      "55.5 kg"
+     ]
+    },
+    {
+     "point": "$\\frac{62.0 - 55.5}{62.0} \\times 100 = 10\\%$.",
+     "accept": [
+      "about 10%"
+     ]
+    }
+   ],
+   "sample": "Without the fluid she weighs $63.5 - 8.0 = 55.5$ kg. She has lost $\\frac{62.0 - 55.5}{62.0} \\times 100 = 10\\%$, though the scale shows 1.5 kg more.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         62,
+         {
+          "fn": "sub",
+          "args": [
+           63.5,
+           8
+          ]
+         }
+        ]
+       },
+       62
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         8,
+         62
+        ]
+       },
+       "why": "That is the fluid as a share of her weight. First take the fluid off, then compare with 62.0 kg."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 1,
+   "prompt": "Do the same for Mr. Berg. How many kilograms of body has he lost?",
+   "rubric": [
+    {
+     "point": "$81.2 - 3.6 = 77.6$ kg, so he has lost $81.0 - 77.6 = 3.4$ kg.",
+     "accept": [
+      "3.4 kg"
+     ]
+    }
+   ],
+   "sample": "Without the fluid he weighs $81.2 - 3.6 = 77.6$ kg. Six months ago it was 81.0 kg after dialysis, so he has lost 3.4 kg.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       81,
+       {
+        "fn": "sub",
+        "args": [
+         81.2,
+         3.6
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "kg",
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         81.2,
+         81
+        ]
+       },
+       "why": "This compares a day with extra fluid with a day without it."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Her family has cut her protein \"to protect the liver\". Explain why this can harm her. Use what a trial has shown.",
+   "rubric": [
+    {
+     "point": "She loses muscle, and muscle helps to clear ammonia (or: her body uses muscle at night, since the liver stores little glycogen).",
+     "accept": [
+      "loss of muscle",
+      "muscle clears ammonia"
+     ]
+    },
+    {
+     "point": "In a trial, patients with a normal amount of protein recovered from confusion as well as those who got little.",
+     "accept": [
+      "the trial found no gain from low protein"
+     ]
+    }
+   ],
+   "sample": "Her liver stores little glycogen, so she burns muscle each night. With little protein she cannot rebuild it, and muscle also helps to clear ammonia. In a randomized trial in Barcelona, confusion went the same way with a normal and with a low amount of protein, and the low group broke down more protein."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Mr. Berg still follows the low protein plan that he got before dialysis began. Explain why it no longer fits.",
+   "rubric": [
+    {
+     "point": "Dialysis removes urea, so the old reason for the limit is gone.",
+     "accept": [
+      "urea is cleared by dialysis"
+     ]
+    },
+    {
+     "point": "Dialysis also removes amino acids, so he needs more protein than before.",
+     "accept": [
+      "amino acids are lost"
+     ]
+    }
+   ],
+   "sample": "Before dialysis, less protein meant less urea for weak kidneys. Now the machine removes the urea. It also takes amino acids with it, so his need is higher than before."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "He avoids each fruit and vegetable because of potassium. Which value makes you question this, and what should happen next?",
+   "rubric": [
+    {
+     "point": "His potassium is 4.6 before dialysis, which is in the usual range. A kidney dietitian should review the rule with him.",
+     "accept": [
+      "potassium is in range",
+      "review with the dietitian"
+     ]
+    }
+   ],
+   "sample": "His potassium is 4.6 mmol/L at the end of the longest gap, which is in the usual range. A ban on all fruit and vegetables looks too strict. The kidney dietitian should go through it with him, and the blood tests should be watched."
+  }
+ ]
+}

@@ -92,3 +92,5 @@ Doubts for a person, one line each.
 - Developmental Psychology 17.2 (menopause): hormone therapy after the FDA label changes of February 2026, both sides, no advice. A clinician should read it once.
 - Developmental Psychology 18.6 (dementia): signs that separate dementia, delirium and depression, the lecanemab numbers (from memory) and 1-800-272-3900. A clinician should read it, and the number should be checked on the day of launch.
 - Developmental Psychology chapters 17 and 18: facts written from memory are listed in the two self reports.
+- Nutrition chapter 17 (illness): a dietitian or nurse should read all six topics before launch. Facts written from memory are listed in `college-courses-4-reviews/nutrition-clinical-nutrition-self.md`.
+- Nutrition 17.6: trials on the neutropenic diet disagree (a trial of December 2025 favors the restriction). The page takes no side. Check for newer guidance before launch.
