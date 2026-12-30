@@ -1,0 +1,59 @@
+<p>Direct substitution handles the easy limits. The limits that calculus was made for all give $\frac{0}{0}$ when you substitute. Velocity at a moment does, and so does the slope of a tangent line. This page gives you three algebra moves that get past it.</p>
+
+<h2>What 0 over 0 is telling you</h2>
+<p>Compare three limits as $x \to 0$: $\frac{5x}{x}$, $\frac{x^2}{x}$ and $\frac{x}{x^3}$. All three give $\frac{0}{0}$. But the first has the limit 5, the second has the limit 0, and the third grows without end. So $\frac{0}{0}$ does not decide anything. We call it an <b>indeterminate form</b>.</p>
+<p>It does give you a hint. If a polynomial is 0 at $a$, then $(x - a)$ is a factor of it. If the top and the bottom are both 0 at $a$, they share that factor. Find it and cancel it.</p>
+<p>Why is canceling allowed? In a limit $x$ comes close to $a$ but is not equal to $a$, so $x - a$ is not 0. The new function has the same outputs as the old one, except at $a$, where the limit does not look.</p>
+<figure id="fig-cancel" data-fig="algebraic-limits-canceling"><figcaption>The two graphs differ in one point. Their limits at 3 are the same.</figcaption></figure>
+
+<h2>Move 1: factor</h2>
+<div class="worked">
+<p><b>Worked problem.</b> Find $\lim_{x \to -2} \frac{x^2 + 7x + 10}{x^2 - 4}$.</p>
+<p><b>1. Substitute:</b> $\frac{4 - 14 + 10}{0} = \frac{0}{0}$. There is work to do.</p>
+<p><b>2. Factor:</b> $\frac{(x + 2)(x + 5)}{(x + 2)(x - 2)}$.</p>
+<p><b>3. Cancel:</b> $\frac{x + 5}{x - 2}$ for $x \ne -2$.</p>
+<p><b>4. Substitute again:</b> $\frac{3}{-4} = -\frac{3}{4}$.</p>
+</div>
+<p>Useful patterns are $x^2 - a^2 = (x - a)(x + a)$ and $x^3 - a^3 = (x - a)(x^2 + ax + a^2)$.</p>
+
+<h2>Move 2: the conjugate</h2>
+<p>With a square root in a difference, nothing factors at first sight. Multiply top and bottom by the <b>conjugate</b>, which is the same two terms with the opposite sign between them. The root disappears because $(\sqrt{A} - B)(\sqrt{A} + B) = A - B^2$.</p>
+<div class="worked">
+<p><b>Worked problem.</b> Find $\lim_{x \to 7} \frac{\sqrt{x + 2} - 3}{x^2 - 49}$.</p>
+<p><b>1. Substitute:</b> $\frac{3 - 3}{0}$, so $\frac{0}{0}$.</p>
+<p><b>2. Multiply by the conjugate:</b> $\frac{(x + 2) - 9}{(x^2 - 49)(\sqrt{x + 2} + 3)} = \frac{x - 7}{(x - 7)(x + 7)(\sqrt{x + 2} + 3)}$.</p>
+<p><b>3. Cancel:</b> $\frac{1}{(x + 7)(\sqrt{x + 2} + 3)}$.</p>
+<p><b>4. Substitute:</b> $\frac{1}{14 \cdot 6} = \frac{1}{84}$.</p>
+</div>
+<p>In step 2 only the side with the root is multiplied out. Leave the other side in factors, or the canceling gets hard to see.</p>
+
+<h2>Move 3: join the small fractions</h2>
+<div class="worked">
+<p><b>Worked problem.</b> Find $\lim_{h \to 0} \frac{\frac{1}{3 + h} - \frac{1}{3}}{h}$.</p>
+<p><b>1. Common denominator on top:</b> $\frac{3 - (3 + h)}{3(3 + h)} = \frac{-h}{3(3 + h)}$.</p>
+<p><b>2. Divide by $h$:</b> $\frac{-1}{3(3 + h)}$.</p>
+<p><b>3. Let $h \to 0$:</b> $-\frac{1}{9}$.</p>
+</div>
+<p>This is the slope of the tangent line of $y = \frac{1}{x}$ at $x = 3$. Limits of this shape fill the next chapters.</p>
+
+<h2>Which move?</h2>
+<table class="compare">
+<thead><tr><th>What you see</th><th>Try</th></tr></thead>
+<tbody>
+<tr><th>polynomials</th><td>factor, or expand if a power such as $(5 + h)^2$ is in the way</td></tr>
+<tr><th>a difference with a root</th><td>the conjugate</td></tr>
+<tr><th>fractions inside a fraction</th><td>a common denominator</td></tr>
+<tr><th>an absolute value</th><td>one side at a time</td></tr>
+</tbody>
+</table>
+<p>After canceling, substitute again and look at the bottom once more. If it is still 0 and the top is not, the limit is not a number. The function $\frac{x + 3}{(x + 3)^2}$ at −3 is an example.</p>
+
+<p>Sometimes you need two moves in a row, or one move twice. A quotient with a root on top and a quadratic below needs the conjugate for the top and factoring for the bottom, as in the second worked problem. Do one thing at a time, and after each step ask: has the factor that makes the 0 come into view? If it has, cancel it and stop multiplying things out. If it has not, look at the other half of the quotient.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Canceling terms.</b> In $\frac{x^2 - 9}{x^2 - 3x}$ the $x^2$ may not be crossed out. Factor first.</li>
+<li><b>Dropping the word "lim" too early.</b> Write it in front of each step until you substitute.</li>
+<li><b>Losing the sign in $4 - x = -(x - 4)$.</b></li>
+<li><b>Doing algebra without need.</b> $\lim_{x \to 1} \frac{x^2 - 4}{x - 2}$ is just $\frac{-3}{-1} = 3$.</li>
+</ul>

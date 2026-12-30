@@ -1,0 +1,71 @@
+{
+ "topic": "algebraic-limits",
+ "hook": "A detective arrives where both witnesses say \"nothing\". 0 on top, 0 at the bottom. The case is not closed. It just needs a different question. Algebra asks it.",
+ "prereq": [
+  {
+   "q": "Factor $x^2 - x - 12$.",
+   "options": [
+    "$(x - 4)(x + 3)$",
+    "$(x + 4)(x - 3)$",
+    "$(x - 6)(x + 2)$"
+   ],
+   "correct": 0,
+   "why": "The numbers −4 and 3 multiply to −12 and add to −1.",
+   "review": "function-families"
+  },
+  {
+   "q": "When may you use direct substitution in a quotient?",
+   "options": [
+    "When the bottom does not go to 0",
+    "When the top does not go to 0",
+    "In every case"
+   ],
+   "correct": 0,
+   "why": "The quotient law needs a bottom with a limit other than 0.",
+   "review": "limit-laws"
+  }
+ ],
+ "figure": {
+  "figure": "algebraic-limits-canceling",
+  "caption": "Canceling changes the function at one point only, and the limit does not look at that point."
+ },
+ "chain": [
+  {
+   "cause": "Substitution gives $\\frac{0}{0}$",
+   "effect": "top and bottom share a hidden factor $(x - a)$"
+  },
+  {
+   "cause": "You bring the factor into view",
+   "effect": "by factoring, by a conjugate, or by joining fractions"
+  },
+  {
+   "cause": "The factor cancels, since $x \\ne a$",
+   "effect": "a simpler function is left, with the same limit"
+  },
+  {
+   "cause": "You substitute again",
+   "effect": "a number is the limit, and a bottom of 0 means you look at the size of the outputs"
+  }
+ ],
+ "ideas": [
+  "First substitute. Work only if you get $\\frac{0}{0}$.",
+  "Polynomials: factor. $x - a$ is a factor of any polynomial that is 0 at $a$.",
+  "Roots: multiply top and bottom by the conjugate, and multiply out just the side with the root.",
+  "Fractions in a fraction: common denominator, then cancel. Watch $a - x = -(x - a)$."
+ ],
+ "misconception": {
+  "wrong": "$\\frac{x^2 - 9}{x^2 - 3x}$: cancel the $x^2$ and get $\\frac{-9}{-3x}$.",
+  "right": "You may cancel factors, not terms. $\\frac{(x - 3)(x + 3)}{x(x - 3)} = \\frac{x + 3}{x}$, and at 3 the limit is 2."
+ },
+ "check": [
+  "ccl-algebraic-limits-2",
+  "ccl-algebraic-limits-3",
+  "ccl-algebraic-limits-4",
+  "ccl-algebraic-limits-5",
+  "ccl-algebraic-limits-10",
+  "ccl-algebraic-limits-13",
+  "ccl-algebraic-limits-15",
+  "ccl-algebraic-limits-16"
+ ],
+ "summary": "When substitution gives 0/0, a factor x − a is hiding in both parts. Factoring, a conjugate or a common denominator brings it out. You may cancel it, because x is not equal to a in a limit. Then substitute again. The same steps turn an average velocity into the velocity at one moment."
+}

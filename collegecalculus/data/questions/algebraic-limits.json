@@ -1,0 +1,617 @@
+{
+ "stimuli": {
+  "algebraic-limits-s1": {
+   "kind": "quantitative",
+   "title": "Four limits at 4",
+   "text": "Each quotient has the bottom $x - 4$, and you want its limit as $x \\to 4$.",
+   "invented": true,
+   "table": {
+    "caption": "The tops of four quotients (invented data for practice)",
+    "cols": [
+     "Name",
+     "Top"
+    ],
+    "rows": [
+     [
+      "$P$",
+      "$x^2 - x - 12$"
+     ],
+     [
+      "$Q$",
+      "$\\sqrt{x + 5} - 3$"
+     ],
+     [
+      "$R$",
+      "$\\frac{1}{x} - \\frac{1}{4}$"
+     ],
+     [
+      "$S$",
+      "$x + 4$"
+     ]
+    ]
+   }
+  },
+  "algebraic-limits-s2": {
+   "kind": "visual",
+   "title": "A drone climbs",
+   "text": "A drone starts at the ground. After $t$ seconds its height is $z(t) = 12\\sqrt{t}$ meters.",
+   "invented": true,
+   "figure": "algebraic-limits-drone"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-algebraic-limits-1",
+   "unit": "limits",
+   "topic": "algebraic-limits",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Substitution gives $\\frac{0}{0}$. What do you know about the limit?",
+   "options": [
+    "It is 0, because the top is 0",
+    "It is 1, because top and bottom are equal",
+    "It may still be any number, or not exist",
+    "It does not exist, because dividing by 0 is not allowed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$\\frac{0}{0}$ is a request for more work, not an answer.",
+    "options": [
+     "$\\frac{0}{5}$ would be 0. Here the bottom is 0 as well.",
+     "$\\frac{x^2}{x}$ also gives $\\frac{0}{0}$ at 0, and its limit is 0.",
+     "Right: that is why $\\frac{0}{0}$ is called indeterminate.",
+     "The function has no value there. The limit may well exist."
+    ]
+   }
+  },
+  {
+   "id": "ccl-algebraic-limits-2",
+   "unit": "limits",
+   "topic": "algebraic-limits",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the limit of $P$.",
+   "stimulus": "algebraic-limits-s1",
+   "why": {
+    "correct": "$\\frac{(x - 4)(x + 3)}{x - 4} = x + 3$, which goes to 7."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Check the factors: $(x - 4)(x + 3)$ gives $x^2 - x - 12$."
+     },
+     {
+      "value": 0,
+      "why": "The bottom goes to 0 too. Factor the top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-algebraic-limits-3",
+   "unit": "limits",
+   "topic": "algebraic-limits",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the limit of $Q$. Type a fraction or three decimals.",
+   "stimulus": "algebraic-limits-s1",
+   "why": {
+    "correct": "Multiply top and bottom by $\\sqrt{x + 5} + 3$. The top becomes $x + 5 - 9 = x - 4$, which cancels. What is left is $\\frac{1}{\\sqrt{x + 5} + 3} \\to \\frac{1}{6}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "The conjugate ends up in the bottom."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        3
+       ]
+      },
+      "why": "$\\sqrt{9} + 3$ is 6. The two terms add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-algebraic-limits-4",
+   "unit": "limits",
+   "topic": "algebraic-limits",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find the limit of $R$. Type a fraction or four decimals.",
+   "stimulus": "algebraic-limits-s1",
+   "why": {
+    "correct": "$\\frac{1}{x} - \\frac{1}{4} = \\frac{4 - x}{4x}$. Divide by $x - 4$: since $4 - x = -(x - 4)$, you get $-\\frac{1}{4x} \\to -\\frac{1}{16}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -1,
+      16
+     ]
+    },
+    "prob": false,
+    "tol": 0.0005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        16
+       ]
+      },
+      "why": "$4 - x$ is the opposite of $x - 4$, so a minus sign is left."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        -1,
+        4
+       ]
+      },
+      "why": "After canceling, $\\frac{-1}{4x}$ still has an $x$ in the bottom. Put 4 there."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-algebraic-limits-5",
+   "unit": "limits",
+   "topic": "algebraic-limits",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What about the limit of $S$ ?",
+   "stimulus": "algebraic-limits-s1",
+   "options": [
+    "It is 1, after canceling $x$ and 4",
+    "It does not exist: the top goes to 8 and the bottom to 0",
+    "It is indeterminate, so more algebra is needed",
+    "It is 8, the limit of the top"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Substitute first. $\\frac{8}{0}$ and $\\frac{0}{0}$ are different cases.",
+    "options": [
+     "You may cancel factors, not terms. $x + 4$ and $x - 4$ share no factor.",
+     "Right: this is not $\\frac{0}{0}$. The outputs grow without end in size.",
+     "Indeterminate means $\\frac{0}{0}$. Here the top does not go to 0.",
+     "That would need a bottom that goes to 1."
+    ]
+   }
+  },
+  {
+   "id": "ccl-algebraic-limits-6",
+   "unit": "limits",
+   "topic": "algebraic-limits",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the average velocity from $t = 4$ to $t = 9$, in m/s?",
+   "stimulus": "algebraic-limits-s2",
+   "why": {
+    "correct": "$\\frac{36 - 24}{9 - 4} = \\frac{12}{5} = 2.4$ m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        36,
+        24
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is $\\frac{36}{9}$, the average since the start."
+     },
+     {
+      "value": 12,
+      "why": "Divide the 12 m by the 5 seconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-algebraic-limits-7",
+   "unit": "limits",
+   "topic": "algebraic-limits",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the average velocity from 4 to $t$ in a form with no 0 at the bottom when $t = 4$.",
+   "stimulus": "algebraic-limits-s2",
+   "why": {
+    "correct": "$\\frac{12\\sqrt{t} - 24}{t - 4} = \\frac{12(\\sqrt{t} - 2)}{(\\sqrt{t} - 2)(\\sqrt{t} + 2)} = \\frac{12}{\\sqrt{t} + 2}$."
+   },
+   "expr": {
+    "answer": "12/(sqrt(t)+2)",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     4.5,
+     16
+    ],
+    "forbid": [
+     "t-4"
+    ],
+    "mistakes": [
+     {
+      "expr": "12/(sqrt(t)-2)",
+      "why": "$t - 4 = (\\sqrt{t} - 2)(\\sqrt{t} + 2)$. The minus factor cancels and the plus factor stays."
+     },
+     {
+      "expr": "1/(sqrt(t)+2)",
+      "why": "The factor 12 from the height formula has to stay on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-algebraic-limits-8",
+   "unit": "limits",
+   "topic": "algebraic-limits",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the velocity at $t = 4$, in m/s?",
+   "stimulus": "algebraic-limits-s2",
+   "why": {
+    "correct": "Let $t \\to 4$ in $\\frac{12}{\\sqrt{t} + 2}$: $\\frac{12}{4} = 3$ m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is $\\frac{24}{4}$, the average since the start."
+     },
+     {
+      "value": 2,
+      "why": "$\\sqrt{4} + 2 = 4$, not $4 + 2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-algebraic-limits-9",
+   "unit": "limits",
+   "topic": "algebraic-limits",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the drone do as time goes on?",
+   "stimulus": "algebraic-limits-s2",
+   "options": [
+    "It climbs at a steady velocity",
+    "It climbs faster and faster",
+    "It reaches a greatest height and stays there",
+    "It climbs more and more slowly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the slope of the tangent line with the slope of a later secant.",
+    "options": [
+     "A steady climb has a straight graph.",
+     "The average after $t = 4$ is 2.4, below the velocity 3 at $t = 4$.",
+     "$12\\sqrt{t}$ keeps growing, though slowly.",
+     "Right: the graph gets flatter. The velocity at 4 s is 3 m/s, and the average over the next 5 s is only 2.4."
+    ]
+   }
+  },
+  {
+   "id": "ccl-algebraic-limits-10",
+   "unit": "limits",
+   "topic": "algebraic-limits",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\lim_{x \\to 2} \\frac{x^2 - 5x + 6}{x^2 - 4}$.",
+   "why": {
+    "correct": "$\\frac{(x - 2)(x - 3)}{(x - 2)(x + 2)} = \\frac{x - 3}{x + 2} \\to -\\frac{1}{4}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -1,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        -6,
+        4
+       ]
+      },
+      "why": "Factor and cancel. The constants alone give the value at 0."
+     },
+     {
+      "value": 0.25,
+      "why": "$2 - 3 = -1$, so the limit is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-algebraic-limits-11",
+   "unit": "limits",
+   "topic": "algebraic-limits",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $\\lim_{x \\to a} \\frac{x^3 - a^3}{x - a}$ in terms of $a$.",
+   "why": {
+    "correct": "$x^3 - a^3 = (x - a)(x^2 + ax + a^2)$. After canceling, $x \\to a$ gives $a^2 + a^2 + a^2 = 3a^2$."
+   },
+   "expr": {
+    "answer": "3a^2",
+    "vars": [
+     "a"
+    ],
+    "domain": [
+     0.3,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "a^2",
+      "why": "Substitute into all three terms of $x^2 + ax + a^2$."
+     },
+     {
+      "expr": "2a",
+      "why": "That is the result for $x^2 - a^2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-algebraic-limits-12",
+   "unit": "limits",
+   "topic": "algebraic-limits",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $\\lim_{x \\to 0} \\frac{\\sqrt{1 + x} - \\sqrt{1 - x}}{x}$.",
+   "why": {
+    "correct": "Multiply by $\\sqrt{1 + x} + \\sqrt{1 - x}$. The top becomes $(1 + x) - (1 - x) = 2x$. After canceling $x$ you have $\\frac{2}{\\sqrt{1+x} + \\sqrt{1-x}} \\to \\frac{2}{2} = 1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The top goes to 0, but so does the bottom."
+     },
+     {
+      "value": 0.5,
+      "why": "The top is $2x$, not $x$: the minus sign in front of $1 - x$ reaches both terms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-algebraic-limits-13",
+   "unit": "limits",
+   "topic": "algebraic-limits",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For one number $k$, $\\lim_{x \\to 2} \\frac{x^2 + kx - 10}{x - 2}$ exists. What is that limit?",
+   "why": {
+    "correct": "The bottom goes to 0, so the top has to go to 0: $4 + 2k - 10 = 0$ gives $k = 3$. Then $\\frac{(x - 2)(x + 5)}{x - 2} \\to 7$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is $k$. Put it in and find the limit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-algebraic-limits-14",
+   "unit": "limits",
+   "topic": "algebraic-limits",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For $h \\ne 0$, simplify $\\frac{(5 + h)^2 - 25}{h}$. Then take the limit in your head.",
+   "why": {
+    "correct": "$\\frac{25 + 10h + h^2 - 25}{h} = 10 + h$. As $h \\to 0$ this goes to 10."
+   },
+   "expr": {
+    "answer": "10 + h",
+    "vars": [
+     "h"
+    ],
+    "domain": [
+     0.1,
+     3
+    ],
+    "forbid": [
+     "("
+    ],
+    "mistakes": [
+     {
+      "expr": "h",
+      "why": "You wrote $(5+h)^2$ as $25 + h^2$. The middle term is $10h$."
+     },
+     {
+      "expr": "10",
+      "why": "That is the limit. The simplified fraction still has an $h$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-algebraic-limits-15",
+   "unit": "limits",
+   "topic": "algebraic-limits",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is $\\lim_{x \\to -3} \\frac{x + 3}{x^2 + 6x + 9}$ ?",
+   "options": [
+    "It does not exist",
+    "0",
+    "1",
+    "$\\frac{1}{6}$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Starting from $\\frac{0}{0}$ does not promise a limit. After canceling, look at the bottom again.",
+    "options": [
+     "Right: $x^2 + 6x + 9 = (x + 3)^2$, so $\\frac{1}{x + 3}$ is left, and its bottom still goes to 0.",
+     "That would be the limit of $\\frac{(x + 3)^2}{x + 3}$, turned over.",
+     "One factor cancels, but one factor $x + 3$ is left below.",
+     "Canceling $x$ or 3 as terms is not allowed."
+    ]
+   }
+  },
+  {
+   "id": "ccl-algebraic-limits-16",
+   "unit": "limits",
+   "topic": "algebraic-limits",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A student writes $\\frac{x^2 - 9}{x - 3} = x + 3$. Why is that all right inside a limit as $x \\to 3$ ?",
+   "options": [
+    "Because $\\frac{0}{0}$ equals 1 after canceling",
+    "Because the two functions have equal values at the point $x = 3$ itself",
+    "Because a limit allows small mistakes",
+    "Because $x \\ne 3$ in a limit, and there they agree"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two functions that agree near $a$, apart from $a$ itself, have the same limit at $a$.",
+    "options": [
+     "$\\frac{0}{0}$ has no value, before or after.",
+     "At 3 the first has no value and the second is 6.",
+     "Limits are exact. No mistake is made here.",
+     "Right: the limit looks at the neighbors of 3, where both functions have the same outputs."
+    ]
+   }
+  },
+  {
+   "id": "ccl-algebraic-limits-17",
+   "unit": "limits",
+   "topic": "algebraic-limits",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which limits give the form $\\frac{0}{0}$ when you substitute? Select all that apply.",
+   "options": [
+    "$\\lim_{x \\to 2} \\frac{x^2 + 4}{x - 2}$",
+    "$\\lim_{x \\to 1} \\frac{x^3 - 1}{x^2 - 1}$",
+    "$\\lim_{x \\to 0} \\frac{x}{\\cos x}$",
+    "$\\lim_{x \\to 3} \\frac{x - 3}{x + 3}$"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Always substitute first. It tells you whether there is any work to do.",
+    "options": [
+     "The top goes to 8.",
+     "Yes: both go to 0. The limit turns out to be $\\frac{3}{2}$.",
+     "The bottom goes to 1, so the limit is 0.",
+     "The bottom goes to 6, so the limit is 0."
+    ]
+   }
+  }
+ ]
+}
