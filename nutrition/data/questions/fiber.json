@@ -1,0 +1,694 @@
+{
+ "stimuli": {
+  "fiber-s1": {
+   "kind": "quantitative",
+   "title": "Fiber in six foods",
+   "text": "Rounded values from food tables, for an amount people often eat.",
+   "source": "Rounded from USDA FoodData Central",
+   "table": {
+    "caption": "Fiber in common foods",
+    "cols": [
+     "Food",
+     "Amount",
+     "Energy (kcal)",
+     "Fiber (g)"
+    ],
+    "rows": [
+     [
+      "Black beans, cooked",
+      "1/2 cup",
+      "115",
+      "7.5"
+     ],
+     [
+      "Pear with skin",
+      "1 medium",
+      "100",
+      "5.5"
+     ],
+     [
+      "Almonds",
+      "1 oz",
+      "165",
+      "3.5"
+     ],
+     [
+      "Brown rice, cooked",
+      "1/2 cup",
+      "110",
+      "1.6"
+     ],
+     [
+      "White rice, cooked",
+      "1/2 cup",
+      "100",
+      "0.3"
+     ],
+     [
+      "Chicken breast",
+      "3 oz",
+      "140",
+      "0"
+     ]
+    ]
+   }
+  },
+  "fiber-s2": {
+   "kind": "quantitative",
+   "title": "Three fibers for three weeks",
+   "text": "Thirty adults eat the same menu for three weeks with 15 g a day of one of three added fibers.",
+   "invented": true,
+   "table": {
+    "caption": "Averages, with the menu alone set at 100% for glucose (invented data for practice)",
+    "cols": [
+     "Fiber",
+     "Stool (g per day)",
+     "Rise in blood glucose after a meal",
+     "Fermented (%)"
+    ],
+    "rows": [
+     [
+      "None added",
+      "110",
+      "100%",
+      "no added fiber"
+     ],
+     [
+      "Wheat bran",
+      "182",
+      "97%",
+      "35"
+     ],
+     [
+      "Oat gel fiber",
+      "131",
+      "74%",
+      "95"
+     ],
+     [
+      "Psyllium",
+      "188",
+      "79%",
+      "5"
+     ]
+    ]
+   }
+  },
+  "fiber-s3": {
+   "kind": "quantitative",
+   "title": "Two bars on a shelf",
+   "text": "Both bars weigh 40 g.",
+   "invented": true,
+   "table": {
+    "caption": "From the labels (invented data for practice)",
+    "cols": [
+     "",
+     "Date and nut bar",
+     "\"Fiber boost\" bar"
+    ],
+    "rows": [
+     [
+      "Calories",
+      "170",
+      "150"
+     ],
+     [
+      "Dietary fiber",
+      "4 g",
+      "12 g"
+     ],
+     [
+      "Added sugars",
+      "0 g",
+      "9 g"
+     ],
+     [
+      "First ingredients",
+      "dates, almonds, oats",
+      "chicory root fiber, syrup, soy protein"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-fiber-1",
+   "unit": "carbohydrates",
+   "topic": "fiber",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why can people digest starch but not cellulose?",
+   "options": [
+    "Cellulose is built from fructose and not from glucose",
+    "The glucose units are linked in another way",
+    "Cellulose chains are too short for an enzyme to hold",
+    "Stomach acid turns cellulose into a mineral"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An enzyme fits a shape. Turn every second unit over and the shape is different.",
+    "options": [
+     "Both are built from glucose.",
+     "Right: human enzymes fit the links of starch. They do not fit those of cellulose.",
+     "The chains are thousands of units long.",
+     "Acid cannot do that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fiber-2",
+   "unit": "carbohydrates",
+   "topic": "fiber",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many grams of fiber do black beans give per 100 kcal?",
+   "stimulus": "fiber-s1",
+   "why": {
+    "correct": "$\\frac{7.5}{115} \\times 100 = 6.5$ g per 100 kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "density",
+     "args": [
+      7.5,
+      115,
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 7.5,
+      "why": "That is for 115 kcal. Scale it to 100."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        115,
+        7.5
+       ]
+      },
+      "why": "Upside down: divide the fiber by the energy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fiber-3",
+   "unit": "carbohydrates",
+   "topic": "fiber",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which swap adds the most fiber?",
+   "stimulus": "fiber-s1",
+   "options": [
+    "White rice to the same amount of brown rice",
+    "Chicken to an ounce of almonds",
+    "Almonds to a pear",
+    "White rice to black beans"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Beans lead most fiber tables. Whole grains help, and less than many people expect.",
+    "options": [
+     "That adds 1.3 g.",
+     "That adds 3.5 g.",
+     "That adds 2.0 g.",
+     "Right: that adds 7.2 g."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fiber-4",
+   "unit": "carbohydrates",
+   "topic": "fiber",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the row for chicken stand for?",
+   "stimulus": "fiber-s1",
+   "options": [
+    "Fiber comes from plants, so meat has none",
+    "The fiber was lost when the chicken was cooked",
+    "Chicken has fiber that the lab could not dissolve",
+    "The amount is too small to hold any"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The word \"fiber\" for a strand of muscle is a different use of the word.",
+    "options": [
+     "Right: animals have no cell walls and no fiber.",
+     "Raw chicken has none either.",
+     "Muscle fibers are protein and are not dietary fiber.",
+     "A larger portion would have none as well."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fiber-5",
+   "unit": "carbohydrates",
+   "topic": "fiber",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many grams did stool weight rise for each gram of added wheat bran fiber?",
+   "stimulus": "fiber-s2",
+   "why": {
+    "correct": "$\\frac{182 - 110}{15} = 4.8$ g of stool for each gram of fiber."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        182,
+        110
+       ]
+      },
+      15
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        182,
+        15
+       ]
+      },
+      "why": "Subtract the 110 g that the menu gives without added fiber."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fiber-6",
+   "unit": "carbohydrates",
+   "topic": "fiber",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which property goes with a smaller rise in blood glucose here?",
+   "stimulus": "fiber-s2",
+   "options": [
+    "Being fermented by bacteria",
+    "Making a large amount of stool",
+    "Forming a gel in water",
+    "Coming from a cereal grain"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A gel slows mixing in the small intestine, so glucose reaches the lining more slowly.",
+    "options": [
+     "Psyllium lowers the rise and is hardly fermented.",
+     "Wheat bran does that with almost no effect on glucose.",
+     "Right: the oat fiber and psyllium form gels, and wheat bran does not.",
+     "Wheat bran is from a grain and changes little."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fiber-7",
+   "unit": "carbohydrates",
+   "topic": "fiber",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The oat fiber is almost fully fermented. Why does stool still get a little heavier?",
+   "stimulus": "fiber-s2",
+   "options": [
+    "The oat fiber leaves the body unchanged",
+    "Bacteria grow on it, and they are part of stool",
+    "The gel pulls fat out of the blood into the colon",
+    "Fermentation turns gas into solid matter"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fiber adds bulk in two ways: by staying whole and holding water, or by feeding bacteria.",
+    "options": [
+     "95% of it is broken down.",
+     "Right: more food for bacteria means more bacteria.",
+     "Fiber stays in the gut and does not draw fat from blood.",
+     "Gas leaves as gas or is absorbed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fiber-8",
+   "unit": "carbohydrates",
+   "topic": "fiber",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which question can this study answer?",
+   "stimulus": "fiber-s2",
+   "options": [
+    "Do these fibers act differently over three weeks?",
+    "Does wheat bran prevent disease of the colon?",
+    "Do people like the taste of psyllium?",
+    "Is 15 g the best amount to add?"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Match the claim to what was changed, measured and for how long.",
+    "options": [
+     "Right: that is what was compared, on one menu.",
+     "That needs many people over many years.",
+     "Taste was not measured.",
+     "One amount was tested, so there is nothing to compare it with."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fiber-9",
+   "unit": "carbohydrates",
+   "topic": "fiber",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "The Daily Value for fiber is 28 g. What percent of it does the \"fiber boost\" bar give?",
+   "stimulus": "fiber-s3",
+   "why": {
+    "correct": "$\\frac{12}{28} \\times 100 = 43\\%$ of the Daily Value."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dailyValue",
+     "args": [
+      12,
+      28
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "dailyValue",
+       "args": [
+        4,
+        28
+       ]
+      },
+      "why": "That is the date and nut bar."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fiber-10",
+   "unit": "carbohydrates",
+   "topic": "fiber",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where does most of the fiber in the \"fiber boost\" bar come from?",
+   "stimulus": "fiber-s3",
+   "options": [
+    "From whole oats in the recipe",
+    "From the soy protein",
+    "From the syrup",
+    "From an isolated fiber"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The front of the package says how much. The ingredient list says where it comes from.",
+    "options": [
+     "Oats are not among its first ingredients.",
+     "That is a protein.",
+     "Syrup is sugar and water.",
+     "Right: chicory root fiber is taken out of the root and added."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fiber-11",
+   "unit": "carbohydrates",
+   "topic": "fiber",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can you conclude about the two bars?",
+   "stimulus": "fiber-s3",
+   "options": [
+    "The one with more fiber is the better food",
+    "Isolated fiber does nothing in the body",
+    "They differ in more than their fiber",
+    "The two are the same once fiber is counted"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Most long studies of fiber are about foods that contain it, such as beans and whole grains. A result for foods may not hold for a powder.",
+    "options": [
+     "More fiber is one fact. It says nothing about the rest.",
+     "Some isolated fibers have shown effects, such as softer stool.",
+     "Right: whole foods bring other nutrients along, and the second bar has added sugars.",
+     "The ingredients and the added sugars differ."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fiber-12",
+   "unit": "carbohydrates",
+   "topic": "fiber",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The Adequate Intake for fiber was set at 14 g for each 1,000 kcal. How many grams is that for an energy intake of 2,300 kcal?",
+   "why": {
+    "correct": "$14 \\times 2.3 = 32$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      14,
+      2.3
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2300,
+        14
+       ]
+      },
+      "why": "Multiply 14 g by the number of thousands of kcal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fiber-13",
+   "unit": "carbohydrates",
+   "topic": "fiber",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A medium apple has 4.4 g of fiber with its skin and 2.1 g when peeled. What percent of the fiber goes away with the skin?",
+   "why": {
+    "correct": "The skin holds $4.4 - 2.1 = 2.3$ g, and $\\frac{2.3}{4.4} \\times 100 = 52\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        4.4,
+        2.1
+       ]
+      },
+      4.4
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.1,
+        4.4
+       ]
+      },
+      "why": "That is the share that stays in the peeled apple."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fiber-14",
+   "unit": "carbohydrates",
+   "topic": "fiber",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Tell the kinds apart.",
+   "why": {
+    "correct": "Ask two questions: does it dissolve, and does it thicken?"
+   },
+   "specific": {
+    "frame": "The fiber of oats dissolves and forms a gel, so it is ___. Most of the fiber in wheat bran does not dissolve, so it is ___. Its main effect is ___.",
+    "slots": {
+     "a": {
+      "label": "Oats",
+      "options": [
+       "viscous",
+       "insoluble"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Insoluble fiber does not dissolve or form a gel."
+      }
+     },
+     "b": {
+      "label": "Bran",
+      "options": [
+       "insoluble",
+       "viscous"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A viscous fiber thickens water. Bran does not."
+      }
+     },
+     "c": {
+      "label": "Effect",
+      "options": [
+       "more bulk in stool",
+       "less sugar in the blood"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Slower glucose uptake goes with gels, not with bran."
+      }
+     }
+    },
+    "model": "The fiber of oats dissolves and forms a gel, so it is viscous. Most of the fiber in wheat bran does not dissolve, so it is insoluble. Its main effect is more bulk in stool."
+   }
+  },
+  {
+   "id": "ntr-fiber-15",
+   "unit": "carbohydrates",
+   "topic": "fiber",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which effects have been shown in trials for viscous fiber? Select all that apply.",
+   "options": [
+    "A slower rise in blood glucose after a meal",
+    "Better absorption of iron",
+    "Lower blood cholesterol",
+    "Faster digestion of protein"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A gel in the small intestine explains both effects.",
+    "options": [
+     "Right: the gel slows absorption.",
+     "Not right: some high fiber foods lower the uptake of iron.",
+     "Right: oat fiber and psyllium have shown it.",
+     "Not right: a gel slows things down."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fiber-16",
+   "unit": "carbohydrates",
+   "topic": "fiber",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone goes from 12 g to 40 g of fiber in one day and drinks little. What is likely? Select all that apply.",
+   "options": [
+    "A lasting change in the kinds of gut bacteria by evening",
+    "Gas and a bloated feeling",
+    "A loss of most of the minerals eaten that day",
+    "Sugar in the urine"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Raising fiber over weeks, with enough to drink, is easier on the gut.",
+    "options": [
+     "Not right: bacteria need days or longer to adjust.",
+     "Right: bacteria meet a sudden large supply.",
+     "Not right: some fiber foods bind a part of some minerals, not most of it.",
+     "Not right: fiber does not raise blood glucose."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fiber-17",
+   "unit": "carbohydrates",
+   "topic": "fiber",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Bile acids stick to viscous fiber and leave in the stool. What does the liver do then?",
+   "options": [
+    "It takes cholesterol from the blood to make new bile",
+    "It makes bile from fiber that has been absorbed",
+    "It stops making bile until the fiber is gone",
+    "It sends glucose to the gut to replace the bile"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Normally about 95% of bile acids are taken back in the last part of the small intestine.",
+    "options": [
+     "Right: this is one way that oats and psyllium lower blood cholesterol.",
+     "Fiber is not absorbed.",
+     "The liver replaces what was lost.",
+     "Bile is made from cholesterol."
+    ]
+   }
+  }
+ ]
+}
