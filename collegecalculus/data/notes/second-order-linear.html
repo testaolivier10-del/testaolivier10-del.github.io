@@ -1,0 +1,60 @@
+<p>Pull a weight on a spring down and let go. The spring pulls it back with a force proportional to the distance, and force is mass times acceleration. Friction works against the velocity. Put together:</p>
+<p>$$mx'' + cx' + kx = 0$$</p>
+<p>The position, the velocity and the acceleration all appear in one equation. It is a <b>second-order linear equation</b>. In general we look at $ay'' + by' + cy = 0$ with constant numbers and the right side 0.</p>
+
+<h2>Sums of solutions</h2>
+<p>Suppose $y_1$ and $y_2$ are solutions. Then $c_1y_1 + c_2y_2$ is a solution too, because derivatives of sums are sums of derivatives, and $0 + 0 = 0$. This is the <b>superposition of solutions</b>. If neither of the two is a multiple of the other, you get all solutions in this way. (The proof belongs to a course on differential equations.) So the task is to find two.</p>
+<figure id="fig-sum" data-fig="second-order-linear-sum"><figcaption>cos 2x and 1.5 sin 2x both solve y″ + 4y = 0. So does their sum, the thick curve.</figcaption></figure>
+
+<h2>Try an exponential</h2>
+<p>We need a function that looks like its own derivatives. Try $y = e^{rx}$. Then $y' = re^{rx}$ and $y'' = r^2e^{rx}$, and the equation becomes $(ar^2 + br + c)e^{rx} = 0$. The exponential is never 0, so</p>
+<p>$$ar^2 + br + c = 0$$</p>
+<p>This is the <b>characteristic equation</b>. A problem about functions has turned into a quadratic equation. You can write it down at once: $y''$ becomes $r^2$, $y'$ becomes $r$, and $y$ becomes 1. Then there are three cases.</p>
+
+<table class="compare">
+<thead><tr><th>$b^2 - 4ac$</th><th>Roots</th><th>General solution</th></tr></thead>
+<tbody>
+<tr><th>positive</th><td>two real roots $r_1$, $r_2$</td><td>$c_1e^{r_1x} + c_2e^{r_2x}$</td></tr>
+<tr><th>zero</th><td>one double root $r$</td><td>$(c_1 + c_2x)e^{rx}$</td></tr>
+<tr><th>negative</th><td>no real root</td><td>$e^{\alpha x}(c_1\cos\beta x + c_2\sin\beta x)$</td></tr>
+</tbody>
+</table>
+<p>In the last row $\alpha = -\frac{b}{2a}$ and $\beta = \frac{\sqrt{4ac - b^2}}{2a}$. They are the two parts of the quadratic formula, with the sign under the root turned around.</p>
+<div class="worked">
+<p><b>Worked problem: two real roots.</b> Solve $y'' + 3y' - 10y = 0$ with $y(0) = 1$ and $y'(0) = 9$.</p>
+<p><b>1. Characteristic equation:</b> $r^2 + 3r - 10 = (r - 2)(r + 5) = 0$. Roots 2 and $-5$.</p>
+<p><b>2. General solution:</b> $y = c_1e^{2x} + c_2e^{-5x}$.</p>
+<p><b>3. Conditions:</b> $c_1 + c_2 = 1$ and $2c_1 - 5c_2 = 9$. So $c_1 = 2$ and $c_2 = -1$.</p>
+<p><b>4. Answer:</b> $y = 2e^{2x} - e^{-5x}$.</p>
+</div>
+
+<h2>Why the other two cases work</h2>
+<p><b>Double root.</b> Take $y'' - 2ry' + r^2y = 0$ and test $y = xe^{rx}$. Here $y' = (1 + rx)e^{rx}$ and $y'' = (2r + r^2x)e^{rx}$. The left side is $(2r + r^2x - 2r - 2r^2x + r^2x)e^{rx} = 0$. It fits.</p>
+<p><b>No real root.</b> Test the simplest case, $y'' + \beta^2y = 0$: both $\cos\beta x$ and $\sin\beta x$ return after two derivatives with the factor $-\beta^2$. For the general case, put $y = e^{\alpha x}u$ into $ay'' + by' + cy = 0$ with $\alpha = -\frac{b}{2a}$. The terms with $u'$ cancel, and $u'' + \beta^2u = 0$ is left. So $u$ is a mix of $\cos\beta x$ and $\sin\beta x$.</p>
+<div class="worked">
+<p><b>Worked problem: a swing that fades.</b> Solve $y'' + 2y' + 10y = 0$ with $y(0) = 3$ and $y'(0) = 0$.</p>
+<p><b>1. Discriminant:</b> $4 - 40 = -36$. So $\alpha = -1$ and $\beta = \frac{6}{2} = 3$.</p>
+<p><b>2. General solution:</b> $y = e^{-x}(c_1\cos 3x + c_2\sin 3x)$.</p>
+<p><b>3. First condition:</b> $c_1 = 3$.</p>
+<p><b>4. Second condition:</b> by the product rule $y'(0) = -c_1 + 3c_2 = 0$, so $c_2 = 1$.</p>
+<p><b>5. Answer:</b> $y = e^{-x}(3\cos 3x + \sin 3x)$.</p>
+</div>
+
+<h2>Springs and shock absorbers</h2>
+<p>For $mx'' + cx' + kx = 0$ the discriminant is $c^2 - 4mk$. Without damping ($c = 0$) you get simple harmonic motion: a mix of $\cos\beta t$ and $\sin\beta t$ with $\beta = \sqrt{\frac{k}{m}}$. One swing takes $\frac{2\pi}{\beta}$. With damping there are three kinds of motion:</p>
+<figure id="fig-dampers" data-fig="second-order-linear-three-dampers"><figcaption>2x″ + cx′ + 50x = 0. The border between swinging and creeping is c = 20.</figcaption></figure>
+<ul>
+<li><b>Little damping</b>, $c^2 \lt 4mk$: a <b>damped oscillation</b>. The wheel swings, and the swings shrink like $e^{-ct/(2m)}$. (Books say underdamped.)</li>
+<li><b>Critical damping</b>, $c^2 = 4mk$: the double root. The wheel returns quickly and does not swing.</li>
+<li><b>Strong damping</b>, $c^2 \gt 4mk$: two negative roots. The one closer to 0 rules, and the wheel creeps back. (Books say overdamped.)</li>
+</ul>
+<p>A door closer or a kitchen scale is set near critical damping. An electric circuit with a coil, a resistor and a capacitor obeys the same equation with other letters.</p>
+<p>If the right side is not 0, for example because somebody keeps pushing the swing, you need one more idea. A course on differential equations starts there.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Writing $r$ for $y$.</b> $y'' + 9y = 0$ becomes $r^2 + 9 = 0$, not $r^2 + 9r = 0$.</li>
+<li><b>One constant only.</b> Order 2 needs two.</li>
+<li><b>Forgetting the product rule</b> when you use $y'(0)$ with $e^{\alpha x}$ in front.</li>
+<li><b>Taking $\beta$ without the half.</b> $\beta$ is $\sqrt{4ac - b^2}$ divided by $2a$.</li>
+</ul>

@@ -1,0 +1,615 @@
+{
+ "stimuli": {
+  "second-order-linear-s1": {
+   "kind": "visual",
+   "title": "One spring, three dampers",
+   "text": "A 2 kilogram wheel hangs on a spring with $k = 50$ newtons per meter and a shock absorber with the damping $c$ (in newton seconds per meter). Its position $x$ in centimeters satisfies $2x'' + cx' + 50x = 0$. It starts at $x = 4$ from rest. The picture shows three settings of $c$.",
+   "invented": true,
+   "figure": "second-order-linear-three-dampers"
+  },
+  "second-order-linear-s2": {
+   "kind": "quantitative",
+   "title": "Four equations",
+   "text": "Write $y = e^{rx}$ and look at the characteristic equation.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "Four equations",
+    "cols": [
+     "Name",
+     "Equation"
+    ],
+    "rows": [
+     [
+      "F",
+      "$y'' - y' - 12y = 0$"
+     ],
+     [
+      "G",
+      "$y'' + 8y' + 16y = 0$"
+     ],
+     [
+      "H",
+      "$y'' + 4y' + 13y = 0$"
+     ],
+     [
+      "J",
+      "$y'' + 25y = 0$"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-second-order-linear-1",
+   "unit": "differential-equations",
+   "topic": "second-order-linear",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which $c$ is the damping critical, so that the wheel just does not swing any more?",
+   "stimulus": "second-order-linear-s1",
+   "why": {
+    "correct": "The characteristic equation $2r^2 + cr + 50 = 0$ has a double root if $c^2 - 4 \\cdot 2 \\cdot 50 = 0$. So $c^2 = 400$ and $c = 20$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "sqrt(4*2*50)",
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 400,
+      "why": "That is $c^2$. Take the square root."
+     },
+     {
+      "value": 10,
+      "why": "The discriminant is $c^2 - 4mk$, with the factor 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-second-order-linear-2",
+   "unit": "differential-equations",
+   "topic": "second-order-linear",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Now $c = 12$. Find $x(t)$ with $x(0) = 4$ and $x'(0) = 0$.",
+   "stimulus": "second-order-linear-s1",
+   "why": {
+    "correct": "Divide by 2: $r^2 + 6r + 25 = 0$. The discriminant is $36 - 100 = -64$, so $\\alpha = -3$ and $\\beta = \\frac{\\sqrt{64}}{2} = 4$. $x = e^{-3t}(c_1\\cos 4t + c_2\\sin 4t)$ with $c_1 = 4$. $x'(0) = -3c_1 + 4c_2 = 0$ gives $c_2 = 3$."
+   },
+   "expr": {
+    "answer": "e^(-3t)*(4cos(4t)+3sin(4t))",
+    "lhs": "x(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0,
+     1.2
+    ],
+    "mistakes": [
+     {
+      "expr": "4e^(-3t)*cos(4t)",
+      "why": "Then $x'(0) = -12$. The start from rest needs a part with the sine."
+     },
+     {
+      "expr": "e^(-3t)*(4cos(8t)+1.5sin(8t))",
+      "why": "$\\beta$ is half of the root of 64."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-second-order-linear-3",
+   "unit": "differential-equations",
+   "topic": "second-order-linear",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "With $c = 52$ the characteristic equation is $r^2 + 26r + 25 = 0$. Find $x(t)$ for the same start.",
+   "stimulus": "second-order-linear-s1",
+   "why": {
+    "correct": "$(r + 1)(r + 25) = 0$, so $x = c_1e^{-t} + c_2e^{-25t}$. $c_1 + c_2 = 4$ and $-c_1 - 25c_2 = 0$ give $c_2 = -\\frac{1}{6}$ and $c_1 = \\frac{25}{6}$."
+   },
+   "expr": {
+    "answer": "(25e^(-t)-e^(-25t))/6",
+    "lhs": "x(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "2e^(-t)+2e^(-25t)",
+      "why": "Then $x'(0) = -52$. The wheel starts from rest."
+     },
+     {
+      "expr": "4e^(-t)",
+      "why": "This starts at 4 with the speed $-4$, not from rest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-second-order-linear-4",
+   "unit": "differential-equations",
+   "topic": "second-order-linear",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the wheel return more slowly with $c = 52$ than with $c = 20$, although the damping is stronger?",
+   "stimulus": "second-order-linear-s1",
+   "options": [
+    "The spring gets weaker with more damping",
+    "The damper also slows the way back",
+    "The wheel swings through 0 many times",
+    "It starts from a point farther out"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the decay of $e^{-t}$ and $e^{-5t}$.",
+    "options": [
+     "The spring constant stays 50.",
+     "Right: the root $-1$ belongs to a slow decay, $e^{-t}$. For $c = 20$ both roots are $-5$.",
+     "With real roots there is no swinging.",
+     "The start is the same."
+    ]
+   }
+  },
+  {
+   "id": "ccl-second-order-linear-5",
+   "unit": "differential-equations",
+   "topic": "second-order-linear",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Solve equation F with $y(0) = 7$ and $y'(0) = 0$.",
+   "stimulus": "second-order-linear-s2",
+   "why": {
+    "correct": "$r^2 - r - 12 = (r - 4)(r + 3)$. So $y = c_1e^{4x} + c_2e^{-3x}$ with $c_1 + c_2 = 7$ and $4c_1 - 3c_2 = 0$: $c_1 = 3$, $c_2 = 4$."
+   },
+   "expr": {
+    "answer": "3e^(4x)+4e^(-3x)",
+    "lhs": "y =",
+    "domain": [
+     -0.8,
+     0.8
+    ],
+    "mistakes": [
+     {
+      "expr": "4e^(4x)+3e^(-3x)",
+      "why": "Check $y'(0)$: $16 - 9$ is not 0. The constants are swapped."
+     },
+     {
+      "expr": "3e^(-4x)+4e^(3x)",
+      "why": "The roots are 4 and $-3$. Check the signs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-second-order-linear-6",
+   "unit": "differential-equations",
+   "topic": "second-order-linear",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Solve equation G with $y(0) = 1$ and $y'(0) = 1$.",
+   "stimulus": "second-order-linear-s2",
+   "why": {
+    "correct": "$r^2 + 8r + 16 = (r + 4)^2$, a double root. So $y = (c_1 + c_2x)e^{-4x}$ with $c_1 = 1$. $y'(0) = c_2 - 4c_1 = 1$ gives $c_2 = 5$."
+   },
+   "expr": {
+    "answer": "(1+5x)*e^(-4x)",
+    "lhs": "y =",
+    "domain": [
+     -0.5,
+     1.5
+    ],
+    "mistakes": [
+     {
+      "expr": "(1+x)*e^(-4x)",
+      "why": "By the product rule $y'(0) = c_2 - 4c_1$. The factor $e^{-4x}$ has a slope as well."
+     },
+     {
+      "expr": "e^(-4x)",
+      "why": "With a double root you need the second solution $xe^{-4x}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-second-order-linear-7",
+   "unit": "differential-equations",
+   "topic": "second-order-linear",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The solutions of equation H swing. What is the distance between two neighboring peaks, along the $x$-axis? Two decimals.",
+   "stimulus": "second-order-linear-s2",
+   "why": {
+    "correct": "$r^2 + 4r + 13 = 0$ has the discriminant $16 - 52 = -36$, so $\\beta = \\frac{6}{2} = 3$. The sine and the cosine of $3x$ repeat after $\\frac{2\\pi}{3} \\approx 2.09$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "2*pi/3",
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 1.047,
+      "why": "$\\beta$ is half of the root of 36."
+     },
+     {
+      "value": 3.14,
+      "why": "That would be for $\\beta = 2$. Here the number 2 belongs to the decay."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-second-order-linear-8",
+   "unit": "differential-equations",
+   "topic": "second-order-linear",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which equations do all solutions go to 0 as $x \\to \\infty$? Select all that apply.",
+   "stimulus": "second-order-linear-s2",
+   "options": [
+    "F",
+    "G",
+    "H",
+    "J"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Look at the sign in each exponent.",
+    "options": [
+     "The part $e^{4x}$ grows without bound.",
+     "Right: $xe^{-4x}$ goes to 0 as well, since the exponential is stronger.",
+     "Right: the factor $e^{-2x}$ makes the swings smaller and smaller.",
+     "The mix of $\\cos 5x$ and $\\sin 5x$ swings on with the same amplitude."
+    ]
+   }
+  },
+  {
+   "id": "ccl-second-order-linear-9",
+   "unit": "differential-equations",
+   "topic": "second-order-linear",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do you get when you put $y = e^{rx}$ into $ay'' + by' + cy = 0$?",
+   "options": [
+    "$(ar^2 + br + c)e^{rx} = 0$",
+    "$(a + b + c)e^{rx} = 0$",
+    "$ar^2 + br + c = e^{rx}$",
+    "$(2ar + b)e^{rx} = 0$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "$y' = re^{rx}$ and $y'' = r^2e^{rx}$.",
+    "options": [
+     "Right: and since $e^{rx}$ is not 0, the bracket has to be 0.",
+     "Each derivative brings down a factor $r$.",
+     "The exponential is a common factor of the left side.",
+     "That would come from differentiating the quadratic. Each derivative of $y$ brings a factor $r$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-second-order-linear-10",
+   "unit": "differential-equations",
+   "topic": "second-order-linear",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The functions $e^{2x}$ and $e^{5x}$ both solve $y'' + by' + cy = 0$. Write the left side of the characteristic equation, with $r^2$ in front.",
+   "why": {
+    "correct": "The roots are 2 and 5: $(r - 2)(r - 5) = r^2 - 7r + 10$. So the equation is $y'' - 7y' + 10y = 0$."
+   },
+   "expr": {
+    "answer": "r^2-7r+10",
+    "lhs": "",
+    "vars": [
+     "r"
+    ],
+    "domain": [
+     -3,
+     8
+    ],
+    "mistakes": [
+     {
+      "expr": "r^2+7r+10",
+      "why": "That has the roots $-2$ and $-5$."
+     },
+     {
+      "expr": "r^2-7r+7",
+      "why": "The last number is the product of the roots, not the sum."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-second-order-linear-11",
+   "unit": "differential-equations",
+   "topic": "second-order-linear",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Solve $y'' + 9y = 0$ with $y(0) = 2$ and $y'(0) = -12$.",
+   "why": {
+    "correct": "$y = c_1\\cos 3x + c_2\\sin 3x$. $y(0) = c_1 = 2$ and $y'(0) = 3c_2 = -12$, so $c_2 = -4$."
+   },
+   "expr": {
+    "answer": "2cos(3x)-4sin(3x)",
+    "lhs": "y =",
+    "domain": [
+     0,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "2cos(3x)-12sin(3x)",
+      "why": "$y'(0) = 3c_2$. Divide by 3."
+     },
+     {
+      "expr": "2cos(9x)-4sin(9x)",
+      "why": "Two derivatives of $\\cos 3x$ bring $-9$. So the inner factor is 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-second-order-linear-12",
+   "unit": "differential-equations",
+   "topic": "second-order-linear",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the amplitude of $y = 2\\cos 3x - 4\\sin 3x$? Two decimals.",
+   "why": {
+    "correct": "$c_1\\cos\\beta x + c_2\\sin\\beta x$ is one wave with the amplitude $\\sqrt{c_1^2 + c_2^2} = \\sqrt{4 + 16} \\approx 4.47$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "sqrt(20)",
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "The two peaks are not at the same place, so you cannot add 2 and 4."
+     },
+     {
+      "value": 4,
+      "why": "The cosine part makes the wave higher."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-second-order-linear-13",
+   "unit": "differential-equations",
+   "topic": "second-order-linear",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The pan of a kitchen scale, 0.5 kilograms with its load, rests on a spring with $k = 32$ newtons per meter: $0.5x'' + 32x = 0$. How many seconds does one full swing take? Two decimals.",
+   "why": {
+    "correct": "$r^2 + 64 = 0$, so $x$ is a mix of $\\cos 8t$ and $\\sin 8t$. One full swing takes $\\frac{2\\pi}{8} \\approx 0.79$ seconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "2*pi/8",
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "unit": "s",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is $\\beta$. The time for a swing is $\\frac{2\\pi}{\\beta}$."
+     },
+     {
+      "value": 0.098,
+      "why": "Take the square root: $\\beta = \\sqrt{\\frac{k}{m}} = 8$, not 64."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-second-order-linear-14",
+   "unit": "differential-equations",
+   "topic": "second-order-linear",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$y_1$ and $y_2$ both solve $y'' + y = 6$. Is $y_1 + y_2$ a solution?",
+   "options": [
+    "Yes, since the equation is linear",
+    "Yes, but the constants have to add up to 1",
+    "No, since $y_1 + y_2$ has no second derivative",
+    "No, since its left side is 12"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Put $y_1 + y_2$ into the left side.",
+    "options": [
+     "That works if the right side is 0.",
+     "For the plain sum they are 1 and 1.",
+     "It has one: the sum of the two.",
+     "Right: $6 + 6 = 12$. Sums stay solutions only for the right side 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-second-order-linear-15",
+   "unit": "differential-equations",
+   "topic": "second-order-linear",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The solutions of $y'' + by' + 4y = 0$ swing with growing amplitude. Which value fits $b$?",
+   "options": [
+    "$b = 1$",
+    "$b = 0$",
+    "$b = -1$",
+    "$b = -5$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You need $\\alpha = -\\frac{b}{2} \\gt 0$ and a negative discriminant.",
+    "options": [
+     "Then the factor is $e^{-x/2}$, and the swings shrink.",
+     "Then the amplitude stays the same.",
+     "Right: $\\alpha = \\frac{1}{2}$, and $1 - 16 \\lt 0$, so it swings.",
+     "The discriminant is $25 - 16 \\gt 0$. The solutions grow without swinging."
+    ]
+   }
+  },
+  {
+   "id": "ccl-second-order-linear-16",
+   "unit": "differential-equations",
+   "topic": "second-order-linear",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fill in the solution of 4y″ − 4y′ + 5y = 0.",
+   "why": {
+    "correct": "β = √64/(2 · 4) = 1."
+   },
+   "specific": {
+    "frame": "The characteristic equation is ___. Its discriminant is ___. So α = ___ and β = 1. The general solution is ___.",
+    "slots": {
+     "a": {
+      "label": "Equation",
+      "options": [
+       "4r² − 4r + 5 = 0",
+       "4r² − 4r = −5r"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Each y without a prime gives a number without r."
+      }
+     },
+     "b": {
+      "label": "Discriminant",
+      "options": [
+       "−64",
+       "96"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "b² − 4ac = 16 − 80."
+      }
+     },
+     "c": {
+      "label": "α",
+      "options": [
+       "1/2",
+       "−1/2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "α = −b/(2a) = 4/8."
+      }
+     },
+     "d": {
+      "label": "Solution",
+      "options": [
+       "e^(x/2)(c₁ cos x + c₂ sin x)",
+       "c₁e^(x/2) + c₂e^x"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There are no real roots, so sine and cosine appear."
+      }
+     }
+    },
+    "model": "The characteristic equation is 4r² − 4r + 5 = 0. Its discriminant is −64. So α = 1/2 and β = 1. The general solution is e^(x/2)(c₁ cos x + c₂ sin x)."
+   }
+  },
+  {
+   "id": "ccl-second-order-linear-17",
+   "unit": "differential-equations",
+   "topic": "second-order-linear",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which $k$ does $y'' + 6y' + ky = 0$ have the solution $xe^{rx}$, with an extra factor $x$?",
+   "why": {
+    "correct": "That needs a double root: $36 - 4k = 0$, so $k = 9$. Then $r = -3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      36,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 36,
+      "why": "The discriminant is $36 - 4k$. Divide by 4."
+     },
+     {
+      "value": -3,
+      "why": "That is the double root $r$, not $k$."
+     }
+    ]
+   }
+  }
+ ]
+}
