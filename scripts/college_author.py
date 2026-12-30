@@ -12,10 +12,11 @@ class Topic:
     def put(s, rel, o):
         p = f'{s.c}/data/{rel}'; os.makedirs(os.path.dirname(p), exist_ok=True)
         open(p, 'w').write(rep(o) if isinstance(o, str) else json.dumps(rep(o), ensure_ascii=False, indent=1) + '\n')
-    def set(s, title, text, cols=None, rows=None, caption=None, source=None, kind='quantitative', figure=None):
+    def set(s, title, text, cols=None, rows=None, caption=None, source=None, kind='quantitative', figure=None, passage=None):
         k = f'{s.t}-s{len(s.stims) + 1}'; d = dict(kind=kind, title=title, text=text); d.update(source=source) if source else d.update(invented=True)
         if cols: d['table'] = dict(caption=(caption or title) + ('' if source else ' (invented data for practice)'), cols=cols, rows=rows)
         if figure: d['figure'] = figure
+        if passage: d['passage'] = passage   # kind='text': our own words, source='Invented passage for practice' or the document it summarizes
         s.stims[k] = d; s.cur = k
     def alone(s): s.cur = None
     def _add(s, type, p, level, diff, q, **k):
