@@ -1562,7 +1562,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "stress and resilience explained"
   },
@@ -1729,7 +1733,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "peers cliques and crowds explained"
   },
@@ -1741,7 +1749,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "romance and sexual health explained"
   },
@@ -8366,11 +8378,9 @@
    ]
   },
   {
-   "id": "friendship-quality",
-   "term": "friendship quality",
-   "aliases": [
-    "quality of friendship"
-   ],
+   "id": "friendship-quality-children",
+   "term": "quality of a child's friendship",
+   "aliases": [],
    "taughtIn": "peer-status-friendship",
    "dependsOn": [
     "friendship-stages"
@@ -8563,6 +8573,102 @@
    "dependsOn": [
     "third-variable"
    ]
+  },
+  {
+   "id": "resilience",
+   "term": "resilience",
+   "aliases": [
+    "resilient"
+   ],
+   "taughtIn": "resilience",
+   "dependsOn": [
+    "protective-factor"
+   ]
+  },
+  {
+   "id": "stressor",
+   "term": "stressor",
+   "aliases": [
+    "stressors"
+   ],
+   "taughtIn": "resilience",
+   "dependsOn": []
+  },
+  {
+   "id": "levels-of-stress-response",
+   "term": "positive, tolerable and toxic stress",
+   "aliases": [
+    "toxic stress",
+    "tolerable stress",
+    "cortisol"
+   ],
+   "taughtIn": "resilience",
+   "dependsOn": [
+    "stressor"
+   ]
+  },
+  {
+   "id": "adverse-childhood-experiences",
+   "term": "adverse childhood experiences",
+   "aliases": [
+    "adverse childhood experience",
+    "ACE",
+    "ACEs"
+   ],
+   "taughtIn": "resilience",
+   "dependsOn": [
+    "stressor"
+   ]
+  },
+  {
+   "id": "cumulative-risk",
+   "term": "cumulative risk",
+   "aliases": [
+    "cumulative risks"
+   ],
+   "taughtIn": "resilience",
+   "dependsOn": [
+    "adverse-childhood-experiences"
+   ]
+  },
+  {
+   "id": "coping",
+   "term": "coping",
+   "aliases": [
+    "coping strategy",
+    "coping strategies",
+    "problem-focused coping",
+    "emotion-focused coping"
+   ],
+   "taughtIn": "resilience",
+   "dependsOn": [
+    "stressor"
+   ]
+  },
+  {
+   "id": "childhood-trauma",
+   "term": "trauma in childhood",
+   "aliases": [
+    "childhood trauma",
+    "traumatic",
+    "trauma-informed"
+   ],
+   "taughtIn": "resilience",
+   "dependsOn": [
+    "stressor"
+   ]
+  },
+  {
+   "id": "childhood-anxiety-depression",
+   "term": "anxiety and depression in childhood",
+   "aliases": [
+    "childhood anxiety",
+    "childhood depression",
+    "anxiety disorder",
+    "anxiety disorders"
+   ],
+   "taughtIn": "resilience",
+   "dependsOn": []
   },
   {
    "id": "identity-exploration-commitment",
@@ -8791,6 +8897,127 @@
    "dependsOn": [
     "adolescent-autonomy"
    ]
+  },
+  {
+   "id": "clique",
+   "term": "clique",
+   "aliases": [
+    "cliques"
+   ],
+   "taughtIn": "teen-peers",
+   "dependsOn": [
+    "peer-relations"
+   ]
+  },
+  {
+   "id": "peer-crowd",
+   "term": "crowd (peer group)",
+   "aliases": [
+    "peer crowd",
+    "peer crowds"
+   ],
+   "taughtIn": "teen-peers",
+   "dependsOn": [
+    "clique"
+   ]
+  },
+  {
+   "id": "peer-selection-influence",
+   "term": "selection and influence among friends",
+   "aliases": [
+    "friend selection",
+    "selection of friends"
+   ],
+   "taughtIn": "teen-peers",
+   "dependsOn": [
+    "clique"
+   ]
+  },
+  {
+   "id": "resistance-peer-influence",
+   "term": "resistance to peer influence",
+   "aliases": [],
+   "taughtIn": "teen-peers",
+   "dependsOn": [
+    "adolescent-autonomy"
+   ]
+  },
+  {
+   "id": "deviancy-training",
+   "term": "deviancy training",
+   "aliases": [],
+   "taughtIn": "teen-peers",
+   "dependsOn": [
+    "peer-selection-influence"
+   ]
+  },
+  {
+   "id": "co-rumination",
+   "term": "co-rumination",
+   "aliases": [],
+   "taughtIn": "teen-peers",
+   "dependsOn": [
+    "clique"
+   ]
+  },
+  {
+   "id": "teen-romantic-relationship",
+   "term": "romantic relationship in adolescence",
+   "aliases": [
+    "teen romance"
+   ],
+   "taughtIn": "teen-romance-sexuality",
+   "dependsOn": [
+    "peer-crowd"
+   ]
+  },
+  {
+   "id": "sexual-consent",
+   "term": "consent to touch and sex",
+   "aliases": [
+    "sexual consent",
+    "affirmative consent"
+   ],
+   "taughtIn": "teen-romance-sexuality",
+   "dependsOn": []
+  },
+  {
+   "id": "teen-dating-violence",
+   "term": "teen dating violence",
+   "aliases": [
+    "dating violence"
+   ],
+   "taughtIn": "teen-romance-sexuality",
+   "dependsOn": [
+    "teen-romantic-relationship"
+   ]
+  },
+  {
+   "id": "comprehensive-sex-education",
+   "term": "comprehensive sex education",
+   "aliases": [
+    "abstinence-only",
+    "abstinence-only program",
+    "abstinence-only programs"
+   ],
+   "taughtIn": "teen-romance-sexuality",
+   "dependsOn": []
+  },
+  {
+   "id": "dual-protection",
+   "term": "dual protection",
+   "aliases": [],
+   "taughtIn": "teen-romance-sexuality",
+   "dependsOn": []
+  },
+  {
+   "id": "teen-birth-rate",
+   "term": "teen birth rate",
+   "aliases": [
+    "teen birth rates"
+   ],
+   "taughtIn": "teen-romance-sexuality",
+   "dependsOn": []
   }
  ],
  "circularDependencies": []
