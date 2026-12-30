@@ -1,0 +1,50 @@
+<p>Roots are everywhere: in distances, in the swing of a pendulum, in interest rates. All of them are powers with a fraction as exponent. One single series takes care of the whole family $(1 + x)^k$, whatever real number $k$ is.</p>
+
+<h2>Whole numbers first</h2>
+<p>Multiply out: $(1 + x)^4 = 1 + 4x + 6x^2 + 4x^3 + x^4$. Where does the 6 come from? You choose the $x$ from two of the four brackets, and there are $\frac{4 \cdot 3}{2 \cdot 1} = 6$ ways. In general the coefficient of $x^n$ is the <b>binomial coefficient</b></p>
+<p>$$\binom{k}{n} = \frac{k(k - 1)(k - 2) \cdots (k - n + 1)}{n!}$$</p>
+<p>There are $n$ factors on top and $n$ factors below, and $\binom{k}{0} = 1$. For a whole number $k$ the sum $(1 + x)^k = \sum \binom{k}{n}x^n$ ends with $x^k$. This is the <b>binomial theorem</b>.</p>
+
+<h2>Any power</h2>
+<p>Now let $k$ be any real number and calculate the Maclaurin series of $f(x) = (1 + x)^k$. The derivatives are $k(1 + x)^{k-1}$, then $k(k - 1)(1 + x)^{k-2}$, and so on. At $x = 0$ all brackets are 1. So $f^{(n)}(0) = k(k - 1) \cdots (k - n + 1)$, and after dividing by $n!$ you have the same formula as before:</p>
+<p>$$(1 + x)^k = 1 + kx + \frac{k(k - 1)}{2!}x^2 + \frac{k(k - 1)(k - 2)}{3!}x^3 + \dots$$</p>
+<p>This is the <b>binomial series</b>. If $k$ is not one of the numbers 0, 1, 2, …, no factor is ever 0, and the series goes on forever.</p>
+<p>The radius: neighboring coefficients have the quotient $\frac{k - n}{n + 1}$. Its size goes to 1, so $R = 1$. For $|x| \lt 1$ the sum is really $(1 + x)^k$. (We take this from the textbooks. The Taylor inequality alone is not enough for the proof.) What happens at 1 and $-1$ depends on $k$, and you will rarely need it.</p>
+<div class="worked">
+<p><b>Worked problem: the square root.</b> Find $\sqrt{1 + x}$ up to $x^3$ and estimate $\sqrt{1.2}$.</p>
+<p><b>1.</b> $k = \frac{1}{2}$. The factors on top are $\frac{1}{2}$, $-\frac{1}{2}$, $-\frac{3}{2}$.</p>
+<p><b>2. Coefficients:</b> $\frac{1}{2}$; $\frac{\frac{1}{2} \cdot \left(-\frac{1}{2}\right)}{2} = -\frac{1}{8}$; $\frac{\frac{1}{2} \cdot \left(-\frac{1}{2}\right) \cdot \left(-\frac{3}{2}\right)}{6} = \frac{1}{16}$.</p>
+<p><b>3. Series:</b> $\sqrt{1 + x} = 1 + \frac{x}{2} - \frac{x^2}{8} + \frac{x^3}{16} - \dots$</p>
+<p><b>4. At 0.2:</b> $1 + 0.1 - 0.005 + 0.0005 = 1.0955$. The true value is $1.09545$.</p>
+</div>
+<figure id="fig-root" data-fig="binomial-series-root"><figcaption>To the left of −1 there is no root. By symmetry of the interval, the series cannot go beyond 1 on the right either.</figcaption></figure>
+
+<p>There is a quick way to walk from one coefficient to the next. Each new one is the old one times $\frac{k - n}{n + 1}$. For the square root, start with 1. Multiply by $\frac{1/2}{1}$, then by $\frac{-1/2}{2}$, then by $\frac{-3/2}{3}$, then by $\frac{-5/2}{4}$. You get $\frac{1}{2}$, $-\frac{1}{8}$, $\frac{1}{16}$, $-\frac{5}{128}$. So you never have to write out a long product, and the signs take care of themselves.</p>
+<p>Note also what you know already. For $k = -1$ the series is $1 - x + x^2 - x^3 + \dots$, the geometric series with the ratio $-x$. The binomial series contains it as a special case.</p>
+
+<h2>When the bracket does not start with 1</h2>
+<div class="worked">
+<p><b>Worked problem: take out a factor.</b> Find the first three terms for $\frac{1}{\sqrt{4 - x}}$ and the radius.</p>
+<p><b>1. Make a 1:</b> $4 - x = 4\left(1 - \frac{x}{4}\right)$, so $\frac{1}{\sqrt{4 - x}} = \frac{1}{2}\left(1 - \frac{x}{4}\right)^{-1/2}$.</p>
+<p><b>2. Series for $k = -\frac{1}{2}$:</b> $1 - \frac{u}{2} + \frac{3u^2}{8} - \dots$</p>
+<p><b>3. Put in $u = -\frac{x}{4}$:</b> $\frac{1}{2}\left(1 + \frac{x}{8} + \frac{3x^2}{128} + \dots\right) = \frac{1}{2} + \frac{x}{16} + \frac{3x^2}{256} + \dots$</p>
+<p><b>4. Radius:</b> $\left|\frac{x}{4}\right| \lt 1$, so $R = 4$.</p>
+</div>
+
+<h2>Small corrections</h2>
+<p>The first two terms, $(1 + u)^k \approx 1 + ku$, are the linear approximation from Chapter 7. The next term tells you how good it is, and in which direction it is wrong.</p>
+<figure id="fig-rope" data-fig="binomial-series-rope"><figcaption>The rope is longer than 40 m by about h²/20. A tiny bit of slack allows a surprising height.</figcaption></figure>
+<p>Pull the rope up by $h = 3$ m. The estimate for its length is $40 + \frac{9}{20} = 40.45$ m. The exact value is $2\sqrt{409} \approx 40.4475$ m. Engineers use such formulas all the time, because a square is easier to handle than a root.</p>
+
+<h2>A bonus: the arcsine</h2>
+<p>The derivative of $\arcsin x$ is $(1 - x^2)^{-1/2}$. The binomial series with $u = -x^2$ gives $1 + \frac{x^2}{2} + \frac{3x^4}{8} + \dots$ Integrate term by term, with $\arcsin 0 = 0$:</p>
+<p>$$\arcsin x = x + \frac{x^3}{6} + \frac{3x^5}{40} + \dots \quad \text{for } |x| \lt 1$$</p>
+<p>Try to find the fifth derivative of the arcsine by hand, and you will see what the series saves you.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Counting factors wrong.</b> For $x^3$ there are three factors on top: $k$, $k - 1$, $k - 2$.</li>
+<li><b>Losing signs.</b> For $k = -\frac{1}{2}$ the next factors are $-\frac{3}{2}$ and $-\frac{5}{2}$, going down.</li>
+<li><b>Using the series for $(4 + x)^k$ directly.</b> Take out $4^k$ first.</li>
+<li><b>Forgetting to raise the inner factor.</b> $\left(\frac{x}{4}\right)^2 = \frac{x^2}{16}$.</li>
+</ul>
