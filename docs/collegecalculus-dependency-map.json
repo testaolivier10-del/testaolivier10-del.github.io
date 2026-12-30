@@ -1650,7 +1650,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "mixing and cooling problems explained"
   },
@@ -1827,7 +1830,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5
    ],
    "searchPhrase": "absolute and conditional convergence explained"
   },
@@ -6294,6 +6299,52 @@
    ]
   },
   {
+   "id": "newtons-law-of-cooling",
+   "term": "Newton's law of cooling",
+   "aliases": [
+    "law of cooling"
+   ],
+   "taughtIn": "mixing-cooling",
+   "dependsOn": [
+    "separable-equation",
+    "exponential-growth-decay"
+   ]
+  },
+  {
+   "id": "mixing-problem",
+   "term": "mixing problem",
+   "aliases": [
+    "mixing problems",
+    "rate in minus rate out"
+   ],
+   "taughtIn": "mixing-cooling",
+   "dependsOn": [
+    "separable-equation"
+   ]
+  },
+  {
+   "id": "steady-value",
+   "term": "steady value",
+   "aliases": [
+    "steady values",
+    "steady state"
+   ],
+   "taughtIn": "mixing-cooling",
+   "dependsOn": [
+    "equilibrium-solution"
+   ]
+  },
+  {
+   "id": "gap-equation",
+   "term": "gap equation",
+   "aliases": [],
+   "taughtIn": "mixing-cooling",
+   "dependsOn": [
+    "steady-value",
+    "exponential-growth-decay"
+   ]
+  },
+  {
    "id": "sequence",
    "term": "sequence",
    "aliases": [
@@ -6760,6 +6811,57 @@
    "dependsOn": [
     "alternating-series-test",
     "remainder-of-a-series"
+   ]
+  },
+  {
+   "id": "absolute-convergence",
+   "term": "absolute convergence",
+   "aliases": [
+    "absolutely convergent",
+    "converges absolutely",
+    "converge absolutely"
+   ],
+   "taughtIn": "absolute-conditional",
+   "dependsOn": [
+    "convergent-series"
+   ]
+  },
+  {
+   "id": "conditional-convergence",
+   "term": "conditional convergence",
+   "aliases": [
+    "conditionally convergent",
+    "converges conditionally",
+    "converge conditionally"
+   ],
+   "taughtIn": "absolute-conditional",
+   "dependsOn": [
+    "absolute-convergence",
+    "alternating-series-test"
+   ]
+  },
+  {
+   "id": "absolute-convergence-theorem",
+   "term": "absolute convergence theorem",
+   "aliases": [
+    "absolute convergence test"
+   ],
+   "taughtIn": "absolute-conditional",
+   "dependsOn": [
+    "absolute-convergence",
+    "direct-comparison-test"
+   ]
+  },
+  {
+   "id": "rearrangement-of-a-series",
+   "term": "rearrangement of a series",
+   "aliases": [
+    "rearrangement",
+    "rearranged series"
+   ],
+   "taughtIn": "absolute-conditional",
+   "dependsOn": [
+    "conditional-convergence"
    ]
   }
  ],

@@ -1,0 +1,71 @@
+{
+ "topic": "mixing-cooling",
+ "hook": "A cabin with a cold stove, a classroom that gets stuffy, a lake after a spill. Three stories, and the same equation behind all of them. In each one something moves toward a final value, fast at first and then more slowly. If you learn to find that value and to follow the gap, you need no new method for the next story.",
+ "prereq": [
+  {
+   "q": "Solve $y' = -0.2y$ with $y(0) = 7$.",
+   "options": [
+    "$y = 7e^{-0.2t}$",
+    "$y = 7 - 0.2t$",
+    "$y = e^{-0.2t} + 7$"
+   ],
+   "correct": 0,
+   "why": "A rate proportional to the amount gives an exponential function.",
+   "review": "growth-decay"
+  },
+  {
+   "q": "Which constant solves $y' = 6 - 2y$?",
+   "options": [
+    "3",
+    "6",
+    "−3"
+   ],
+   "correct": 0,
+   "why": "$6 - 2y = 0$ gives $y = 3$.",
+   "review": "slope-fields"
+  }
+ ],
+ "figure": {
+  "figure": "mixing-cooling-cabin",
+  "caption": "What decays is the gap to the dashed line. In equal times it shrinks by equal factors."
+ },
+ "chain": [
+  {
+   "cause": "Gain and loss act at the same time",
+   "effect": "the rate is gain minus loss"
+  },
+  {
+   "cause": "The loss grows with the amount",
+   "effect": "at one value gain and loss balance"
+  },
+  {
+   "cause": "Away from this value there is a gap",
+   "effect": "the gap shrinks at a rate proportional to itself"
+  },
+  {
+   "cause": "So the gap decays exponentially",
+   "effect": "the quantity comes close to the steady value"
+  }
+ ],
+ "ideas": [
+  "Newton's law of cooling: $T' = -k(T - T_a)$, where $T_a$ is the temperature around the object.",
+  "Mixing: rate in minus rate out. Rate out = flow $\\times \\frac{\\text{amount}}{\\text{volume}}$.",
+  "Steady value: set the rate to 0.",
+  "Solution: steady value + (start − steady value) $\\cdot\\, e^{-kt}$."
+ ],
+ "misconception": {
+  "wrong": "The temperature of a cooling object decays exponentially toward 0.",
+  "right": "The gap decays, not the temperature. A cup of tea ends at room temperature. So measure everything from the temperature around it."
+ },
+ "check": [
+  "ccl-mixing-cooling-9",
+  "ccl-mixing-cooling-1",
+  "ccl-mixing-cooling-2",
+  "ccl-mixing-cooling-3",
+  "ccl-mixing-cooling-5",
+  "ccl-mixing-cooling-6",
+  "ccl-mixing-cooling-7",
+  "ccl-mixing-cooling-12"
+ ],
+ "summary": "Cooling and mixing lead to the same equation: the rate is a constant times the gap to a steady value. Find this value by setting the rate to 0. The gap then decays exponentially. For tanks, write the rate in minus the rate out, and remember that the outflow carries the concentration that is in the tank at that moment."
+}

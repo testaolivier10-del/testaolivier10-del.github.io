@@ -1,0 +1,705 @@
+{
+ "stimuli": {
+  "mixing-cooling-s1": {
+   "kind": "visual",
+   "title": "A night without a stove",
+   "text": "At 22:00 the stove in a cabin goes out. It is 20 °C inside and $-6$ °C outside, and the temperature outside does not change. At midnight it is still 16 °C inside. The cabin follows Newton's law of cooling, $T' = -k(T + 6)$, with $t$ in hours after 22:00.",
+   "invented": true,
+   "figure": "mixing-cooling-cabin"
+  },
+  "mixing-cooling-s2": {
+   "kind": "quantitative",
+   "title": "Air in a classroom",
+   "text": "People breathe out carbon dioxide (CO₂). A fan brings in fresh air and pushes out the same amount of room air. The room air is well mixed. Let $A(t)$ be the cubic meters of CO₂ in the room after $t$ hours.",
+   "invented": true,
+   "table": {
+    "caption": "Air in a classroom (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Room volume",
+      "180 m³"
+     ],
+     [
+      "Air in, air out",
+      "900 m³ per hour"
+     ],
+     [
+      "CO₂ in fresh air",
+      "0.04%, that is 0.36 m³ per hour"
+     ],
+     [
+      "CO₂ breathed out by the class",
+      "0.36 m³ per hour"
+     ],
+     [
+      "$A(0)$",
+      "0.072 m³"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-mixing-cooling-1",
+   "unit": "differential-equations",
+   "topic": "mixing-cooling",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $k$ in this equation. Four decimals.",
+   "stimulus": "mixing-cooling-s1",
+   "why": {
+    "correct": "The gap to the outside is 26 degrees at first and 22 degrees after 2 hours: $22 = 26e^{-2k}$. So $k = \\frac{1}{2}\\ln\\frac{26}{22} \\approx 0.0835$ per hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          26,
+          22
+         ]
+        }
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.0004,
+    "mistakes": [
+     {
+      "value": 0.1116,
+      "why": "You used the temperatures 20 and 16. The gap to the outside decays, not the temperature itself."
+     },
+     {
+      "value": 0.1671,
+      "why": "Two hours have passed. Divide the logarithm by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-mixing-cooling-2",
+   "unit": "differential-equations",
+   "topic": "mixing-cooling",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the temperature inside at 6:00, in °C? One decimal.",
+   "stimulus": "mixing-cooling-s1",
+   "why": {
+    "correct": "That is after 8 hours, or four times 2 hours. The gap is $26 \\cdot \\left(\\frac{22}{26}\\right)^4 \\approx 13.3$ degrees, so $T \\approx 13.3 - 6 = 7.3$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "26*(22/26)^4-6",
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "unit": "°C",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 13.3,
+      "why": "That is the gap to the outside. Subtract 6."
+     },
+     {
+      "value": 4,
+      "why": "The temperature does not fall evenly by 2 degrees an hour. The loss gets slower."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-mixing-cooling-3",
+   "unit": "differential-equations",
+   "topic": "mixing-cooling",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many hours after 22:00 is it 10 °C inside? One decimal.",
+   "stimulus": "mixing-cooling-s1",
+   "why": {
+    "correct": "The gap is then 16: $16 = 26e^{-kt}$ gives $t = \\frac{1}{k}\\ln\\frac{26}{16} \\approx \\frac{0.4855}{0.0835} \\approx 5.8$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "ln",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            26,
+            16
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "ln",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          26,
+          22
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.08,
+    "unit": "h",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "The first 4 degrees took 2 hours. The next ones take longer."
+     },
+     {
+      "value": 11.44,
+      "why": "At 10 °C the gap is $10 - (-6) = 16$, not 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-mixing-cooling-4",
+   "unit": "differential-equations",
+   "topic": "mixing-cooling",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Better walls would make $k$ half as large. What changes?",
+   "stimulus": "mixing-cooling-s1",
+   "options": [
+    "The cabin would end up warmer in the long run",
+    "After each night the gap would be twice as large",
+    "Each drop in temperature would take twice as long",
+    "The temperature would fall evenly"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Where does $k$ appear in the solution?",
+    "options": [
+     "Without a stove it still goes toward $-6$ °C.",
+     "Half of $k$ halves the exponent. That is not a factor 2 for the gap.",
+     "Right: the equation contains $kt$, so half of $k$ needs twice the time.",
+     "The shape of the curve stays exponential."
+    ]
+   }
+  },
+  {
+   "id": "ccl-mixing-cooling-5",
+   "unit": "differential-equations",
+   "topic": "mixing-cooling",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the equation: what is $A'$ in terms of $A$?",
+   "stimulus": "mixing-cooling-s2",
+   "why": {
+    "correct": "Rate in: $0.36 + 0.36 = 0.72$. Each cubic meter of room air holds $\\frac{A}{180}$ of CO₂, so the rate out is $900 \\cdot \\frac{A}{180} = 5A$. Therefore $A' = 0.72 - 5A$."
+   },
+   "expr": {
+    "answer": "0.72-5A",
+    "lhs": "A' =",
+    "vars": [
+     "A"
+    ],
+    "domain": [
+     0.01,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "0.36-5A",
+      "why": "Two sources bring in CO₂: the fresh air and the people."
+     },
+     {
+      "expr": "0.72-900A",
+      "why": "The air that leaves holds the share $\\frac{A}{180}$ of CO₂."
+     },
+     {
+      "expr": "0.72+5A",
+      "why": "The CO₂ in the air that leaves is a loss."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-mixing-cooling-6",
+   "unit": "differential-equations",
+   "topic": "mixing-cooling",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which percent of CO₂ does the room air reach in the long run? Two decimals.",
+   "stimulus": "mixing-cooling-s2",
+   "why": {
+    "correct": "$A' = 0$ gives $A = \\frac{0.72}{5} = 0.144$ m³. The share is $\\frac{0.144}{180} = 0.0008 = 0.08\\%$, twice the share outside."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.72,
+          5
+         ]
+        },
+        180
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "unit": "%",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 0.144,
+      "why": "That is the amount in cubic meters. Divide by 180 and multiply by 100."
+     },
+     {
+      "value": 0.04,
+      "why": "That is the air outside. The people add CO₂."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-mixing-cooling-7",
+   "unit": "differential-equations",
+   "topic": "mixing-cooling",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Solve for $A(t)$ with $A(0) = 0.072$.",
+   "stimulus": "mixing-cooling-s2",
+   "why": {
+    "correct": "$A' = -5(A - 0.144)$. The gap to 0.144 starts at $-0.072$ and shrinks by the factor $e^{-5t}$."
+   },
+   "expr": {
+    "answer": "0.144-0.072e^(-5t)",
+    "lhs": "A(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0,
+     1
+    ],
+    "mistakes": [
+     {
+      "expr": "0.144+0.072e^(-5t)",
+      "why": "At $t = 0$ this gives 0.216. The room starts below the steady value."
+     },
+     {
+      "expr": "0.072e^(-5t)",
+      "why": "The amount does not go to 0. It goes to 0.144."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-mixing-cooling-8",
+   "unit": "differential-equations",
+   "topic": "mixing-cooling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The fan is turned up, so that twice as much air flows. What happens to the long run share of CO₂ in percent?",
+   "stimulus": "mixing-cooling-s2",
+   "options": [
+    "It stays at 0.08%, since twice as much air comes in and goes out",
+    "It falls to 0.06%",
+    "It falls to 0.04%",
+    "It rises to 0.16%"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In the long run the share is (CO₂ in per hour) divided by (air per hour).",
+    "options": [
+     "More fresh air thins out what the people breathe out.",
+     "Right: $\\frac{0.72 + 0.36}{1800} = 0.0006$. The part from the people is halved, the part from outside stays.",
+     "That would need endless fresh air or an empty room.",
+     "More fresh air cannot raise the share."
+    ]
+   }
+  },
+  {
+   "id": "ccl-mixing-cooling-9",
+   "unit": "differential-equations",
+   "topic": "mixing-cooling",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does Newton's law of cooling say?",
+   "options": [
+    "The temperature falls by the same number of degrees in each hour",
+    "The rate of cooling is proportional to the time",
+    "The temperature is proportional to the temperature around it",
+    "The rate of cooling is proportional to the gap to the surroundings"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Hot tea in a cold garden and in a warm kitchen: where does it cool faster?",
+    "options": [
+     "Then the graph would be a line.",
+     "The time does not appear in the law.",
+     "The law is about a rate.",
+     "Right: a large gap means fast cooling."
+    ]
+   }
+  },
+  {
+   "id": "ccl-mixing-cooling-10",
+   "unit": "differential-equations",
+   "topic": "mixing-cooling",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A carton of milk at 4 °C stands in a room at 22 °C. After 10 minutes it is at 10 °C. What is its temperature after 30 minutes? One decimal.",
+   "why": {
+    "correct": "The gap is 18 at first and 12 after 10 minutes, so each 10 minutes leave $\\frac{2}{3}$ of it. After 30 minutes the gap is $18 \\cdot \\frac{8}{27} \\approx 5.33$, and $T \\approx 16.7$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "22-18*(12/18)^3",
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "unit": "°C",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 22,
+      "why": "It gets close to 22 °C but is not there. The warming slows down."
+     },
+     {
+      "value": 5.33,
+      "why": "That is the gap. Subtract it from 22."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-mixing-cooling-11",
+   "unit": "differential-equations",
+   "topic": "mixing-cooling",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tank holds 500 liters of pure water. Salt water with 0.03 kilograms per liter flows in at 10 liters per minute, and the mixture flows out at the same rate. Find the salt $S(t)$ in kilograms.",
+   "why": {
+    "correct": "$S' = 0.3 - \\frac{10}{500}S = -0.02(S - 15)$ with $S(0) = 0$. So $S = 15 - 15e^{-0.02t}$."
+   },
+   "expr": {
+    "answer": "15(1-e^(-t/50))",
+    "lhs": "S(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0,
+     120
+    ],
+    "mistakes": [
+     {
+      "expr": "15e^(-t/50)",
+      "why": "At $t = 0$ there is no salt in the tank."
+     },
+     {
+      "expr": "0.3t",
+      "why": "That leaves out the salt that flows out."
+     },
+     {
+      "expr": "0.3(1-e^(-t/50))",
+      "why": "The steady value is $\\frac{0.3}{0.02} = 15$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-mixing-cooling-12",
+   "unit": "differential-equations",
+   "topic": "mixing-cooling",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lake holds 5 cubic kilometers of water. Clean rivers bring in 0.2 cubic kilometers a year, and as much flows out. After a spill has mixed with the lake, how many years pass until 10% of it is left?",
+   "why": {
+    "correct": "$A' = -\\frac{0.2}{5}A = -0.04A$, so $A = A_0e^{-0.04t}$. $e^{-0.04t} = 0.1$ gives $t = 25\\ln 10 \\approx 57.6$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      25,
+      {
+       "fn": "ln",
+       "args": [
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "unit": "years",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "After 25 years the inflow equals the volume of the lake, but it has mixed all the time. 37% is left."
+     },
+     {
+      "value": 22.5,
+      "why": "The outflow carries away less and less, so 90% does not leave in 90% of 25 years."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-mixing-cooling-13",
+   "unit": "differential-equations",
+   "topic": "mixing-cooling",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which equation has the solutions that come closer to 80 from both sides?",
+   "options": [
+    "$y' = -0.3(y - 80)$",
+    "$y' = 0.3(y - 80)$",
+    "$y' = -80y$",
+    "$y' = 80 - 0.3y$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Set $y' = 0$ and check the sign on both sides.",
+    "options": [
+     "Right: above 80 the slope is negative, below it is positive.",
+     "Here the solutions move away from 80.",
+     "These solutions go to 0.",
+     "Its steady value is $\\frac{80}{0.3} \\approx 267$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-mixing-cooling-14",
+   "unit": "differential-equations",
+   "topic": "mixing-cooling",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A metal rod needs 12 minutes until the gap to the room temperature is halved. How many minutes does it take until one eighth of the gap at the start is left?",
+   "why": {
+    "correct": "$\\frac{1}{8} = \\left(\\frac{1}{2}\\right)^3$, so three times 12 minutes: 36."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "unit": "min",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 96,
+      "why": "Each 12 minutes halve what is left. Eight times is too many."
+     },
+     {
+      "value": 21,
+      "why": "The loss slows down, so do not count in equal steps."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-mixing-cooling-15",
+   "unit": "differential-equations",
+   "topic": "mixing-cooling",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes make the steady amount of salt in a tank larger? (Rate in: $rc$ kilograms per minute, tank volume $V$ liters, rate out: $\\frac{r}{V}S$.) Select all that apply.",
+   "options": [
+    "a higher concentration $c$ of the inflow",
+    "a higher flow rate $r$, in and out",
+    "more salt in the tank at the start",
+    "a larger tank with the same flow"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Set $rc - \\frac{r}{V}S = 0$ and solve for $S$.",
+    "options": [
+     "Right: the steady amount is $cV$.",
+     "The flow cancels. It only makes the approach faster.",
+     "The start fades away in the long run.",
+     "Right: $cV$ grows with $V$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-mixing-cooling-16",
+   "unit": "differential-equations",
+   "topic": "mixing-cooling",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Solve $y' = -k(y - L)$ with $y(0) = y_0$. Write $b$ for $y_0$.",
+   "why": {
+    "correct": "Let $u = y - L$. Then $u' = -ku$, so $u = (b - L)e^{-kt}$ and $y = L + (b - L)e^{-kt}$."
+   },
+   "expr": {
+    "answer": "L+(b-L)e^(-k*t)",
+    "lhs": "y =",
+    "vars": [
+     "t",
+     "L",
+     "b",
+     "k"
+    ],
+    "domain": [
+     0.2,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "b*e^(-k*t)",
+      "why": "That goes to 0. It has to go to $L$."
+     },
+     {
+      "expr": "L+b*e^(-k*t)",
+      "why": "At $t = 0$ this is $L + b$. The gap at the start is $b - L$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-mixing-cooling-17",
+   "unit": "differential-equations",
+   "topic": "mixing-cooling",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 60 liter barrel holds juice with 3 kg of sugar. Pure water runs in at 2 liters per minute, and the mixture runs out at the same rate. Fill in the model for the sugar S.",
+   "why": {
+    "correct": "Rate out = liters per minute times kilograms per liter: 2 · S/60."
+   },
+   "specific": {
+    "frame": "The rate in is ___ kg per minute. The rate out is ___ kg per minute. So S = ___. In the long run S goes to ___.",
+    "slots": {
+     "a": {
+      "label": "Rate in",
+      "options": [
+       "0",
+       "2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Two liters of water come in, but without sugar."
+      }
+     },
+     "b": {
+      "label": "Rate out",
+      "options": [
+       "S/30",
+       "2S"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Each liter holds S/60 kilograms, and two liters leave."
+      }
+     },
+     "c": {
+      "label": "Solution",
+      "options": [
+       "3e^(−t/30)",
+       "3 − t/30"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The loss is a share of what is there, so it slows down."
+      }
+     },
+     "d": {
+      "label": "Long run",
+      "options": [
+       "0",
+       "3"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The water washes the sugar out."
+      }
+     }
+    },
+    "model": "The rate in is 0 kg per minute. The rate out is S/30 kg per minute. So S = 3e^(−t/30). In the long run S goes to 0."
+   }
+  }
+ ]
+}

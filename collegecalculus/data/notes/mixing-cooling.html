@@ -1,0 +1,53 @@
+<p>Exponential decay goes to 0. But a cup of tea does not cool down to 0 degrees, and the air in a full classroom does not lose all its carbon dioxide. Such quantities move toward some other value. A small change in the equation takes care of that.</p>
+
+<h2>Newton's law of cooling</h2>
+<p>An object that is warmer than the air around it loses heat. The larger the gap, the faster it goes. If $T$ is the temperature of the object and $T_a$ the constant temperature around it, <b>Newton's law of cooling</b> says</p>
+<p>$$\frac{dT}{dt} = -k(T - T_a), \quad k \gt 0$$</p>
+<p>If the object is colder than the air, the bracket is negative and $T$ rises. So the same law covers warming. It is a model: it works well if the gap is not too large and the object has about the same temperature throughout.</p>
+<p>To solve it, separate the variables, or use a shortcut. Call the gap $u = T - T_a$. Since $T_a$ is constant, $u' = T' = -ku$. So the gap decays exponentially, $u = u_0e^{-kt}$, and</p>
+<p>$$T = T_a + (T_0 - T_a)e^{-kt}$$</p>
+<figure id="fig-cabin" data-fig="mixing-cooling-cabin"><figcaption>Two readings, 20 °C and 16 °C, fix the whole curve. It comes close to the temperature outside and does not cross it.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a bronze bell.</b> After casting, a small bell has cooled to 310 °C. The workshop is at 25 °C. An hour later the bell is at 196 °C. When can it be touched, say at 45 °C?</p>
+<p><b>1. Gaps:</b> 285 degrees at first, 171 after one hour, and 20 at the end.</p>
+<p><b>2. Factor per hour:</b> $\frac{171}{285} = 0.6$, so the gap is $285 \cdot 0.6^t$.</p>
+<p><b>3. Solve</b> $285 \cdot 0.6^t = 20$: $t = \frac{\ln(20/285)}{\ln 0.6} \approx \frac{-2.657}{-0.511} \approx 5.2$ hours.</p>
+</div>
+<p>You did not even need $k$. (It is $-\ln 0.6 \approx 0.51$ per hour.) Working with the factor for one time step often saves writing.</p>
+
+<h2>Mixing problems</h2>
+<p>A tank holds a liquid with something dissolved in it. More flows in, and the mixture flows out. In a <b>mixing problem</b> you follow the amount $A$ of the dissolved substance:</p>
+<p>$$\frac{dA}{dt} = \text{rate in} - \text{rate out}$$</p>
+<p>Each rate is a flow times a concentration. For the inflow both are given. For the outflow the concentration is the one in the tank at that moment, $\frac{A}{V}$. That assumes that the tank is well stirred.</p>
+<figure id="fig-tank" data-fig="mixing-cooling-tank"><figcaption>In: 20 · 0.05 = 1 kg per minute. Out: 20 · A/1000 = 0.02A kg per minute.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: the tank in the picture.</b> At first it holds 1,000 liters with 10 kg of salt. Find $A(t)$.</p>
+<p><b>1. Equation:</b> $A' = 1 - 0.02A$.</p>
+<p><b>2. Balance:</b> $A' = 0$ at $A = 50$.</p>
+<p><b>3. Write it with the gap:</b> $A' = -0.02(A - 50)$.</p>
+<p><b>4. Solution:</b> the gap starts at $10 - 50 = -40$. So $A = 50 - 40e^{-0.02t}$.</p>
+<p><b>5. Sense check:</b> in the long run the tank holds the same mixture as the inflow: $0.05 \cdot 1000 = 50$ kg.</p>
+</div>
+<p>Here inflow and outflow are equal, so the volume stays the same. If they differ, $V$ changes with time, and you need the method of the topic on linear equations.</p>
+
+<h2>One equation, many stories</h2>
+<p>Both problems have the form $y' = -k(y - L)$. We call it the <b>gap equation</b>. The number $L$ is the <b>steady value</b>, where gain and loss balance. All solutions are</p>
+<p>$$y = L + (y_0 - L)e^{-kt}$$</p>
+<table class="compare">
+<thead><tr><th>Story</th><th>$k$</th><th>$L$</th></tr></thead>
+<tbody>
+<tr><th>cooling</th><td>depends on size, surface and material</td><td>temperature around the object</td></tr>
+<tr><th>tank with equal flows $r$</th><td>$\frac{r}{V}$</td><td>concentration of the inflow $\times V$</td></tr>
+<tr><th>savings with interest and a fixed withdrawal</th><td>minus the interest rate</td><td>unstable: above it you gain, below it you run out</td></tr>
+</tbody>
+</table>
+<p>If an equation comes as $y' = a - by$, factor out $-b$: $y' = -b\left(y - \frac{a}{b}\right)$. So $k = b$ and $L = \frac{a}{b}$. The time $\frac{1}{k}$ is a useful measure: after that time about 37% of the gap is left, after three times as long about 5%.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Letting $T$ decay instead of the gap.</b> Subtract the temperature around it first.</li>
+<li><b>Mixing up amount and concentration.</b> $A$ is in kilograms, $\frac{A}{V}$ in kilograms per liter.</li>
+<li><b>Using the inflow concentration for the outflow.</b> What leaves is what is in the tank now.</li>
+<li><b>Wrong sign of the gap.</b> If you start below $L$, then $y_0 - L$ is negative, and that is fine.</li>
+<li><b>Mixing time units.</b> If the flow is per minute, $t$ is in minutes.</li>
+</ul>
