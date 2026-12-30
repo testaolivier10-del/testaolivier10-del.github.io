@@ -1,0 +1,618 @@
+{
+ "stimuli": {
+  "problem-solving-s1": {
+   "kind": "quantitative",
+   "title": "The missing passport",
+   "text": "Office staff look for a passport in one of 480 boxes. It takes 15 seconds to check a box. Fifty earlier searches for lost items were recorded.",
+   "invented": true,
+   "table": {
+    "caption": "Two search plans (invented data for practice)",
+    "cols": [
+     "Plan",
+     "Boxes to check",
+     "Found the item in earlier searches"
+    ],
+    "rows": [
+     [
+      "A: each box in order until it turns up",
+      "up to 480",
+      "50 of 50"
+     ],
+     [
+      "B: the boxes near the desk of the last user, then stop",
+      "40",
+      "39 of 50"
+     ]
+    ]
+   }
+  },
+  "problem-solving-s2": {
+   "kind": "quantitative",
+   "title": "Stuck in a habit",
+   "text": "Volunteers solve word puzzles. In group 1, the first six puzzles can be solved only with a slow method of five steps. Group 2 starts with six mixed puzzles. Then both get the same new puzzle. It can be solved with the slow method or with a method of one step.",
+   "invented": true,
+   "table": {
+    "caption": "Method used on the new puzzle (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Used the slow method on the new puzzle"
+    ],
+    "rows": [
+     [
+      "1 (six slow puzzles first)",
+      "75",
+      "57"
+     ],
+     [
+      "2 (mixed puzzles first)",
+      "75",
+      "18"
+     ]
+    ]
+   }
+  },
+  "problem-solving-s3": {
+   "kind": "quantitative",
+   "title": "Flour on the canal",
+   "text": "The task: a 600 kg pipe organ has to cross a footbridge that can carry 150 kg. Some people first read a story about a miller who split a load of flour among several small boats, because one full boat would have run aground in the shallow canal.",
+   "invented": true,
+   "table": {
+    "caption": "How many thought of taking the organ across in parts (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Solved the organ problem"
+    ],
+    "rows": [
+     [
+      "No story",
+      "60",
+      "12"
+     ],
+     [
+      "Story, no hint",
+      "60",
+      "21"
+     ],
+     [
+      "Story, and told that it may help",
+      "60",
+      "45"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-problem-solving-1",
+   "unit": "thinking-language",
+   "topic": "problem-solving",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What sets an algorithm apart from a heuristic?",
+   "options": [
+    "It is a quick shortcut that saves effort but may fail",
+    "It is sure to reach the answer if followed correctly",
+    "It deals with numbers and not with things",
+    "It is used by computers and not by people"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An algorithm trades time for certainty.",
+    "options": [
+     "That describes a heuristic.",
+     "Right: the price is that it can take a long time.",
+     "A recipe, or a search through each drawer, is an algorithm too.",
+     "People use algorithms, for example in long division."
+    ]
+   }
+  },
+  {
+   "id": "ips-problem-solving-2",
+   "unit": "thinking-language",
+   "topic": "problem-solving",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many minutes does plan A take if the passport is in the last box?",
+   "stimulus": "problem-solving-s1",
+   "why": {
+    "correct": "$480 \\times 15 = 7{,}200$ seconds, and $7{,}200/60 = 120$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        480,
+        15
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "minutes",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 7200,
+      "why": "That is in seconds. Divide by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-problem-solving-3",
+   "unit": "thinking-language",
+   "topic": "problem-solving",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In what percent of the earlier searches did plan B find the item?",
+   "stimulus": "problem-solving-s1",
+   "why": {
+    "correct": "$39/50 = 0.78$, or 78%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      39,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 39,
+      "why": "That is the number of successes. Divide it by 50 searches."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-problem-solving-4",
+   "unit": "thinking-language",
+   "topic": "problem-solving",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which plan is a heuristic, and why?",
+   "stimulus": "problem-solving-s1",
+   "options": [
+    "Both, since both are searches",
+    "Plan A, since it checks the boxes one by one in a fixed order",
+    "Plan B, since it is quick but may miss the passport",
+    "Neither, since no numbers are used in the search itself"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Plan B rests on experience: things tend to be where they were last used.",
+    "options": [
+     "What matters is whether success is certain.",
+     "A fixed order that covers each box is an algorithm.",
+     "Right: it takes 10 minutes at most and fails about one time in five.",
+     "Heuristics have nothing to do with numbers."
+    ]
+   }
+  },
+  {
+   "id": "ips-problem-solving-5",
+   "unit": "thinking-language",
+   "topic": "problem-solving",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The owner needs the passport for a flight in three hours. What is the most sensible approach?",
+   "stimulus": "problem-solving-s1",
+   "options": [
+    "Use plan A alone, because heuristics are errors",
+    "Use plan B alone and give up if it fails",
+    "Pick boxes at random until the taxi comes",
+    "Try plan B first, then plan A if it fails"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Good problem solvers combine the two.",
+    "options": [
+     "Heuristics are useful shortcuts. Most of the time this one works.",
+     "One time in five the passport would stay lost, though there is time for the other plan.",
+     "That has neither the speed of one plan nor the certainty of the other.",
+     "Right: 10 minutes for a 78% chance, and there is still time for the full search."
+    ]
+   }
+  },
+  {
+   "id": "ips-problem-solving-6",
+   "unit": "thinking-language",
+   "topic": "problem-solving",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points do the groups differ in using the slow method?",
+   "stimulus": "problem-solving-s2",
+   "why": {
+    "correct": "Group 1: $57/75 = 76\\%$. Group 2: $18/75 = 24\\%$. The difference is 52 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        57,
+        75
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        18,
+        75
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 39,
+      "why": "That is the difference in people. Turn both counts into percents first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-problem-solving-7",
+   "unit": "thinking-language",
+   "topic": "problem-solving",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does group 1 show?",
+   "stimulus": "problem-solving-s2",
+   "options": [
+    "Working backward",
+    "Functional fixedness",
+    "A mental set",
+    "Analogical transfer"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Practice makes us fast. It can also make us blind to other ways.",
+    "options": [
+     "Nobody is reported to have started from the goal.",
+     "That is about the use of an object. No object is involved here.",
+     "Right: the method that had worked was used again, though a shorter one was in plain view.",
+     "Transfer would help on a new problem with the same structure. Here the old method hides a better one."
+    ]
+   }
+  },
+  {
+   "id": "ips-problem-solving-8",
+   "unit": "thinking-language",
+   "topic": "problem-solving",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does group 2 add to the study?",
+   "stimulus": "problem-solving-s2",
+   "options": [
+    "It proves that the slow method is wrong",
+    "It doubles the number of puzzles that each person solves",
+    "It shows how people do without the six slow puzzles",
+    "It makes sure that the people in group 1 are good at puzzles"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Without a comparison, 76% might have been simply how people like to solve this puzzle.",
+    "options": [
+     "The slow method gives a right answer. It only takes longer.",
+     "Each person solved seven puzzles.",
+     "Right: 24% used the slow method anyway. The effect of practice is what lies above that.",
+     "A comparison group does not change who is in group 1."
+    ]
+   }
+  },
+  {
+   "id": "ips-problem-solving-9",
+   "unit": "thinking-language",
+   "topic": "problem-solving",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent solved the problem in the group that got the story and the hint?",
+   "stimulus": "problem-solving-s3",
+   "why": {
+    "correct": "$45/60 = 0.75$, or 75%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      45,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        21,
+        60
+       ]
+      },
+      "why": "That is the group without the hint."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-problem-solving-10",
+   "unit": "thinking-language",
+   "topic": "problem-solving",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the main lesson of the table?",
+   "stimulus": "problem-solving-s3",
+   "options": [
+    "Most people can solve this problem without any help",
+    "Stories about boats do not help with problems about bridges",
+    "The hint gave away the answer, so the group did not need the story",
+    "People often fail to notice that an old solution fits"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A famous study by Mary Gick and Keith Holyoak (1980) found the same pattern with other problems.",
+    "options": [
+     "Only 12 of 60 did.",
+     "With the hint, three in four used the story.",
+     "The hint said only that the story may help. The idea of splitting came from the story.",
+     "Right: the story helped a little by itself (35%) and a great deal once people were told to use it (75%)."
+    ]
+   }
+  },
+  {
+   "id": "ips-problem-solving-11",
+   "unit": "thinking-language",
+   "topic": "problem-solving",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Organs and flour have little in common. What makes the story useful?",
+   "stimulus": "problem-solving-s3",
+   "options": [
+    "Both are about work that is done by strong people",
+    "The structure is the same: a load too heavy in one piece",
+    "Both take place near water, which makes the story easy to remember",
+    "Both contain a number of kilograms"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Experts look for structure. Beginners are drawn to the surface.",
+    "options": [
+     "Strength is not the solution in either case.",
+     "Right: splitting the load solves both. Surface details do not matter.",
+     "That is a surface likeness. It may help people think of the story, but it solves nothing.",
+     "The story gives no such number."
+    ]
+   }
+  },
+  {
+   "id": "ips-problem-solving-12",
+   "unit": "thinking-language",
+   "topic": "problem-solving",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Mara wants to be at a wedding in Lisbon at 2 pm. She asks when the last train to the church leaves, then which flight reaches that train, then when to leave home. Which strategy is this?",
+   "options": [
+    "An ill-defined problem",
+    "Working backward",
+    "A mental set, since she has planned trips before",
+    "Trial and error"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It works well when the goal is clear and many paths lead away from the start.",
+    "options": [
+     "That is a kind of problem and not a strategy.",
+     "Right: she starts at the goal and moves toward the present.",
+     "Nothing suggests that she clings to an old method that fits badly.",
+     "She does not try things out to see what happens."
+    ]
+   }
+  },
+  {
+   "id": "ips-problem-solving-13",
+   "unit": "thinking-language",
+   "topic": "problem-solving",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A screw on Teo's glasses is loose. He looks for a screwdriver for half an hour, with a small knife and a coin in his pocket. What holds him up?",
+   "options": [
+    "Working backward",
+    "Functional fixedness",
+    "Loss of the skill to use tools",
+    "An algorithm"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It helps to describe an object by its shape and material: \"a thin metal disk\".",
+    "options": [
+     "He does not start from the goal.",
+     "Right: he sees the coin as money and not as a thin piece of metal that could turn a screw.",
+     "He knows how to use tools. He does not see that he already has one.",
+     "A step by step search is not the reason that he overlooks the coin."
+    ]
+   }
+  },
+  {
+   "id": "ips-problem-solving-14",
+   "unit": "thinking-language",
+   "topic": "problem-solving",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are ill-defined problems? Select all that apply.",
+   "options": [
+    "Find the shortest road between two towns on a map",
+    "Make your family get along better",
+    "Design a pleasant waiting room",
+    "Solve $3x + 4 = 19$"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "In an ill-defined problem, the first step is to decide what would count as a solution.",
+    "options": [
+     "The start, the goal and the rules are clear.",
+     "Right: neither the steps nor the goal can be stated exactly.",
+     "Right: people can disagree about when the goal has been reached.",
+     "There is one right answer and a known way to it."
+    ]
+   }
+  },
+  {
+   "id": "ips-problem-solving-15",
+   "unit": "thinking-language",
+   "topic": "problem-solving",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Four problems are about a ramp with a crate, a ramp with a spring, a falling crate and a falling spring. A physics student puts the two ramps together. How would an expert probably sort them?",
+   "options": [
+    "By the object, with the two crates in one group and the two springs in the other group",
+    "In the same way, but faster",
+    "By how long the text of each problem is",
+    "By the law that solves each one"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Seeing the structure is a large part of what expertise is.",
+    "options": [
+     "This still sorts by what can be seen.",
+     "In the study by Chi and her colleagues the groups themselves were different.",
+     "Length says nothing about how to solve it.",
+     "Right: experts look past the picture to the principle."
+    ]
+   }
+  },
+  {
+   "id": "ips-problem-solving-16",
+   "unit": "thinking-language",
+   "topic": "problem-solving",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"A break of ten minutes solves any mental set.\" Which reply is fairest?",
+   "options": [
+    "A break may help, but it does not work for each person or problem",
+    "Breaks are useless, since thinking stops",
+    "A mental set calls for an algorithm, so a break is a waste of time",
+    "The claim is right, because mental sets last less than ten minutes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The word \"any\" makes the claim much stronger than the evidence.",
+    "options": [
+     "Right: letting go of a wrong idea helps some of the time.",
+     "Many people return with a new approach.",
+     "A new view is needed, and there are several ways to get one.",
+     "No study has shown such a time limit."
+    ]
+   }
+  },
+  {
+   "id": "ips-problem-solving-17",
+   "unit": "thinking-language",
+   "topic": "problem-solving",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the description of a repair.",
+   "why": {
+    "correct": "The risk is that a step which seems to lead away from the goal is not tried, although it may be needed."
+   },
+   "specific": {
+    "frame": "Ines wants her bicycle to roll again. She compares the bike as it is with a bike that rolls, and sets a first ___: get the flat tire off. This strategy is called ___. It is a ___, since it does not promise success.",
+    "slots": {
+     "a": {
+      "label": "Step on the way",
+      "options": [
+       "smaller goal",
+       "mental set"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A mental set is a habit that gets in the way."
+      }
+     },
+     "b": {
+      "label": "Strategy",
+      "options": [
+       "means-end analysis",
+       "functional fixedness"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is an obstacle and not a strategy."
+      }
+     },
+     "c": {
+      "label": "Kind of method",
+      "options": [
+       "heuristic",
+       "algorithm"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An algorithm is sure to reach an answer."
+      }
+     }
+    },
+    "model": "Means-end analysis closes the gap between the present and the goal through smaller goals. It is a heuristic."
+   }
+  }
+ ]
+}
