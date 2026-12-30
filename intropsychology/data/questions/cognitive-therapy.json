@@ -1,0 +1,640 @@
+{
+ "stimuli": {
+  "cognitive-therapy-s1": {
+   "kind": "quantitative",
+   "title": "A page from Selim’s thought record",
+   "text": "Selim, 27, sees a therapist for low mood. Between sessions he fills in this page.",
+   "invented": true,
+   "table": {
+    "caption": "Thought record (invented data for practice)",
+    "cols": [
+     "Column",
+     "What Selim writes"
+    ],
+    "rows": [
+     [
+      "What happened",
+      "My friend did not answer my message for two days"
+     ],
+     [
+      "Thought",
+      "\"She hates me. I ruin each friendship\""
+     ],
+     [
+      "Feeling (0 to 100)",
+      "Sad 85"
+     ],
+     [
+      "Evidence for it",
+      "She did not answer"
+     ],
+     [
+      "Evidence against it",
+      "She invited me last week. She works nights this week. I have had two friends since school"
+     ],
+     [
+      "New thought",
+      "\"She is probably busy. I can ask her on Sunday\""
+     ],
+     [
+      "Feeling now",
+      "Sad 40"
+     ]
+    ]
+   }
+  },
+  "cognitive-therapy-s2": {
+   "kind": "quantitative",
+   "title": "Between two sessions",
+   "text": "Three clients got homework. Read what they tried.",
+   "invented": true,
+   "table": {
+    "caption": "Homework (invented data for practice)",
+    "cols": [
+     "Client",
+     "Belief",
+     "What the client did",
+     "What happened"
+    ],
+    "rows": [
+     [
+      "Tove",
+      "\"If I say no, people will drop me\"",
+      "Said no to three small requests",
+      "Two said \"sure\", one was short with her and called the next day"
+     ],
+     [
+      "Umar",
+      "\"If my heart races, I will collapse\"",
+      "Ran up the stairs with his therapist twice",
+      "His heart raced for four minutes, and he did not collapse"
+     ],
+     [
+      "Vita",
+      "\"If I make a mistake in a talk, all will laugh\"",
+      "Did nothing, \"no time\"",
+      "Nothing"
+     ]
+    ]
+   }
+  },
+  "cognitive-therapy-s3": {
+   "kind": "quantitative",
+   "title": "Who stays well?",
+   "text": "Adults with depression recovered with cognitive behavioral therapy (CBT) or with an antidepressant. Then both treatments were stopped. The researchers counted who became depressed again within a year.",
+   "invented": true,
+   "table": {
+    "caption": "After the end of treatment (invented data for practice)",
+    "cols": [
+     "Recovered with",
+     "People",
+     "Depressed again within a year"
+    ],
+    "rows": [
+     [
+      "CBT",
+      "60",
+      "18"
+     ],
+     [
+      "Antidepressant, then stopped",
+      "60",
+      "36"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-cognitive-therapy-1",
+   "unit": "treatment",
+   "topic": "cognitive-therapy",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Name the steps on the page.",
+   "stimulus": "cognitive-therapy-s1",
+   "why": {
+    "correct": "The page slows down what usually takes half a second."
+   },
+   "specific": {
+    "frame": "\"She hates me\" is {a}. Concluding from one unanswered message that he ruins each friendship is {b}. Weighing the evidence and writing a new thought is {c}.",
+    "slots": {
+     "a": {
+      "label": "The first thought",
+      "options": [
+       "an automatic thought",
+       "a delusion",
+       "a behavior"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He doubts it as soon as he looks at the evidence.",
+       "2": "It is a thought and not an act."
+      }
+     },
+     "b": {
+      "label": "The leap",
+      "options": [
+       "overgeneralizing",
+       "active listening",
+       "transference"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nobody is listening to him here.",
+       "2": "This would carry feelings from an old relationship over to a therapist."
+      }
+     },
+     "c": {
+      "label": "The work",
+      "options": [
+       "cognitive restructuring",
+       "exposure",
+       "free association"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He does not meet a feared situation.",
+       "2": "He follows clear columns and does not say whatever comes to mind."
+      }
+     }
+    },
+    "model": "It is an automatic thought. The leap is overgeneralizing. The work is cognitive restructuring."
+   }
+  },
+  {
+   "id": "ips-cognitive-therapy-2",
+   "unit": "treatment",
+   "topic": "cognitive-therapy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many points did his sadness fall?",
+   "stimulus": "cognitive-therapy-s1",
+   "why": {
+    "correct": "$85 - 40 = 45$ points. It did not fall to zero, and it does not have to."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      85,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "This is where it ended."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-cognitive-therapy-3",
+   "unit": "treatment",
+   "topic": "cognitive-therapy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is \"She is probably busy\" better than \"Everybody loves me\"?",
+   "stimulus": "cognitive-therapy-s1",
+   "options": [
+    "It is shorter and easier to learn by heart",
+    "It fits the evidence",
+    "It makes him feel nothing",
+    "It proves that she is not angry"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A thought that he does not believe himself will not help him in the next bad hour.",
+    "options": [
+     "Length does not matter.",
+     "Right: the aim is accurate thinking and not rosy thinking.",
+     "He still feels a little sad, and this is fine.",
+     "It says \"probably\". He can ask her."
+    ]
+   }
+  },
+  {
+   "id": "ips-cognitive-therapy-4",
+   "unit": "treatment",
+   "topic": "cognitive-therapy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What did Tove and Umar do, in the language of science?",
+   "stimulus": "cognitive-therapy-s2",
+   "options": [
+    "They proved that their beliefs are true",
+    "They repeated a study by someone else",
+    "They took a sample at random",
+    "They tested a prediction"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In cognitive behavioral therapy this is called a behavioral experiment. It joins the C and the B.",
+    "options": [
+     "The results speak against the beliefs.",
+     "They ran small tests of their own.",
+     "No sample was drawn.",
+     "Right: the belief says what should happen. Then they looked."
+    ]
+   }
+  },
+  {
+   "id": "ips-cognitive-therapy-5",
+   "unit": "treatment",
+   "topic": "cognitive-therapy",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One of Tove’s three people was short with her. How should the therapist use this?",
+   "stimulus": "cognitive-therapy-s2",
+   "options": [
+    "By leaving it out, so that she keeps her courage",
+    "As useful data: a cross word is no lost friend",
+    "By telling her to end this friendship",
+    "As proof that she should not say no"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Experiments are meant to be honest. They are planned so that something is learned either way.",
+    "options": [
+     "She was there. Leaving it out would cost trust.",
+     "Right: her belief said that people would drop her. This did not happen, even in the worst of the three cases.",
+     "That goes far beyond the evidence.",
+     "Then one cross minute would decide over her life."
+    ]
+   }
+  },
+  {
+   "id": "ips-cognitive-therapy-6",
+   "unit": "treatment",
+   "topic": "cognitive-therapy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Vita did not do her homework. What is the best next step?",
+   "stimulus": "cognitive-therapy-s2",
+   "options": [
+    "Ask what got in the way, and make it smaller",
+    "Scold her",
+    "Drop homework for good",
+    "End the therapy, since she is not motivated"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Doing nothing is information, too.",
+    "options": [
+     "Right: the avoiding may be the problem itself. One question in a small meeting may be a better start.",
+     "This would confirm that mistakes lead to scorn.",
+     "Clients who practice between sessions do better on average.",
+     "One missed task says little."
+    ]
+   }
+  },
+  {
+   "id": "ips-cognitive-therapy-7",
+   "unit": "treatment",
+   "topic": "cognitive-therapy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the CBT group became depressed again?",
+   "stimulus": "cognitive-therapy-s3",
+   "why": {
+    "correct": "$18/60 = 0.30$, or 30%. In the other group it was $36/60 = 60\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      18,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        36,
+        60
+       ]
+      },
+      "why": "This is the other group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-cognitive-therapy-8",
+   "unit": "treatment",
+   "topic": "cognitive-therapy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What may explain the difference?",
+   "stimulus": "cognitive-therapy-s3",
+   "options": [
+    "CBT takes longer to leave the blood",
+    "People in CBT had been less ill",
+    "The drug had damaged their brains",
+    "Skills stay when the sessions end"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Real trials show the same pattern, although the size of the gap varies.",
+    "options": [
+     "It was never in the blood.",
+     "If they were assigned by chance, the groups were alike at the start.",
+     "Nothing points to this.",
+     "Right: a person who has learned to catch and test thoughts can go on doing it."
+    ]
+   }
+  },
+  {
+   "id": "ips-cognitive-therapy-9",
+   "unit": "treatment",
+   "topic": "cognitive-therapy",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Before believing the result, what would you most like to know?",
+   "stimulus": "cognitive-therapy-s3",
+   "options": [
+    "How many people in each group had recovered at all",
+    "How old the therapists were",
+    "If the participants liked the building",
+    "Which town it was"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Random assignment protects a comparison at the start. Picking out the recovered ones can break it again.",
+    "options": [
+     "Right: here just those who recovered are compared. If one treatment brings fewer or other people to recovery, the two groups are no longer alike.",
+     "This is of minor interest.",
+     "It hardly matters.",
+     "It says something about who took part, but the first point is more serious."
+    ]
+   }
+  },
+  {
+   "id": "ips-cognitive-therapy-10",
+   "unit": "treatment",
+   "topic": "cognitive-therapy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A coworker walks past Dario without a word. \"He is angry with me,\" Dario thinks at once. Which distortion is this, and what is a good question?",
+   "options": [
+    "Overgeneralizing: \"Why does each person hate me?\"",
+    "No distortion: \"How can I get back at him?\"",
+    "Black and white thinking: \"Who is to blame?\"",
+    "Mind reading: \"How do I know?\""
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Three other explanations, written down, are often enough to loosen the first.",
+    "options": [
+     "He speaks of one man, and the question would make it worse.",
+     "He took a guess for a fact.",
+     "There are no two extremes here, and blame does not help.",
+     "Right: the coworker may have been deep in thought or without his glasses."
+    ]
+   }
+  },
+  {
+   "id": "ips-cognitive-therapy-11",
+   "unit": "treatment",
+   "topic": "cognitive-therapy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two therapists treat a fear of dogs. One asks, \"What do you think will happen?\" and plans a test. The other says, \"Come, we will visit a dog, and stay.\" How do their explanations of success differ?",
+   "options": [
+    "A changed belief, or an extinguished response",
+    "There is no difference, since both use dogs",
+    "More reward, or less punishment",
+    "A healed childhood, or a new medicine"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Researchers still argue about it. For the client the good news is that it works.",
+    "options": [
+     "Right: the first says that a prediction was proved wrong, the second that a signal lost its force.",
+     "What they do looks alike. Why it works is explained in two ways.",
+     "Neither uses rewards or punishment.",
+     "Neither therapist speaks of these."
+    ]
+   }
+  },
+  {
+   "id": "ips-cognitive-therapy-12",
+   "unit": "treatment",
+   "topic": "cognitive-therapy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a course of CBT for insomnia, Olga falls asleep after 75 minutes in week 1 and after 24 minutes in week 6. By what percent did the time fall?",
+   "why": {
+    "correct": "$(75 - 24)/75 = 0.68$, or 68%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        75,
+        24
+       ]
+      },
+      75
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        24,
+        75
+       ]
+      },
+      "why": "This is the share of the time that is left."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        75,
+        24
+       ]
+      },
+      "why": "This is the drop in minutes. Divide it by 75."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-cognitive-therapy-13",
+   "unit": "treatment",
+   "topic": "cognitive-therapy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main idea of cognitive therapy?",
+   "options": [
+    "Feelings should be hidden from other people",
+    "Events cause feelings directly",
+    "Thoughts are signs of childhood conflicts",
+    "How we see an event shapes how we feel"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The idea is old. A Greek philosopher, Epictetus, said something similar nearly 2,000 years ago.",
+    "options": [
+     "No therapy teaches this as a goal.",
+     "Then two people would feel the same after the same event.",
+     "This is closer to the psychodynamic view.",
+     "Right: between event and feeling stands a thought."
+    ]
+   }
+  },
+  {
+   "id": "ips-cognitive-therapy-14",
+   "unit": "treatment",
+   "topic": "cognitive-therapy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Either I get an A or I am a complete failure.\" Which distortion is this?",
+   "options": [
+    "Mind reading",
+    "Expecting the worst from the future",
+    "Black and white thinking",
+    "Blaming others"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A good question: \"What would you say to a friend with a B?\"",
+    "options": [
+     "This would be guessing what others think.",
+     "He judges the present by an extreme rule.",
+     "Right: there is nothing between the best and the worst.",
+     "He blames himself."
+    ]
+   }
+  },
+  {
+   "id": "ips-cognitive-therapy-15",
+   "unit": "treatment",
+   "topic": "cognitive-therapy",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How did Ellis’s style differ from Beck’s?",
+   "options": [
+    "Ellis treated groups, Beck treated families",
+    "Ellis used drugs, Beck did not",
+    "Ellis worked with dreams, Beck with tokens",
+    "Ellis argued, Beck asked"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Both men had been trained in psychoanalysis and left it.",
+    "options": [
+     "This is not what sets them apart.",
+     "Neither built his method on drugs.",
+     "Neither statement is true.",
+     "Right: Ellis attacked \"musts\" head on. Beck looked at the evidence together with the client, like two scientists."
+    ]
+   }
+  },
+  {
+   "id": "ips-cognitive-therapy-16",
+   "unit": "treatment",
+   "topic": "cognitive-therapy",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Jorge, who has borderline personality disorder, learns to get through a wave of anger without texting thirty times, and to accept that the wave is there. Which therapy is this?",
+   "options": [
+    "Classical psychoanalysis",
+    "Dialectical behavior therapy",
+    "Systematic desensitization of anger",
+    "Aversion therapy"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Linehan later said in public that she had once been a patient in a hospital with severe troubles of her own.",
+    "options": [
+     "It teaches no such skills.",
+     "Right: accept and change at the same time. Marsha Linehan developed it, and it lowers the number of crises.",
+     "There is no relaxing along a list of steps.",
+     "Nothing unpleasant is linked with his anger."
+    ]
+   }
+  },
+  {
+   "id": "ips-cognitive-therapy-17",
+   "unit": "treatment",
+   "topic": "cognitive-therapy",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which criticisms of cognitive behavioral therapy are fair? Select all that apply.",
+   "options": [
+    "It does not help everybody",
+    "It says that thinking happily solves problems",
+    "It can overlook real hardship",
+    "It has hardly been studied"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Good therapists ask first: is the thought wrong, or is the situation wrong?",
+    "options": [
+     "Right: many people get better, and a good part do not, or not enough.",
+     "It aims at accurate thoughts and at action.",
+     "Right: if the rent cannot be paid, \"test your thought\" is not enough.",
+     "It is the most studied talking treatment."
+    ]
+   }
+  }
+ ]
+}
