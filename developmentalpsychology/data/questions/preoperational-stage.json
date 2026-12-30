@@ -1,0 +1,563 @@
+{
+ "stimuli": {
+  "preoperational-stage-s1": {
+   "kind": "quantitative",
+   "title": "A teddy bear causes trouble",
+   "text": "In 1974 James McGarrigle and Margaret Donaldson showed 80 children aged about 4 to 6 two equal rows or strings. In one condition the experimenter changed one of them on purpose. In the other a teddy bear \"escaped\" from a box and messed it up. Each time the child was asked again if both were the same. A child passed with four right answers out of four.",
+   "source": "McGarrigle and Donaldson, Cognition, 1974, numbers as reported by Simply Psychology",
+   "table": {
+    "caption": "Children who passed all four questions",
+    "cols": [
+     "Who made the change",
+     "Children who passed"
+    ],
+    "rows": [
+     [
+      "The experimenter, on purpose",
+      "13 of 80"
+     ],
+     [
+      "The teddy, by \"accident\"",
+      "50 of 80"
+     ]
+    ]
+   }
+  },
+  "preoperational-stage-s2": {
+   "kind": "quantitative",
+   "title": "Shoelaces, clay and coins",
+   "text": "A team in an invented study gives three tasks to 40 children of each age. Two equal amounts are shown, one is changed in front of the child, and the child is asked whether they are still equal and why.",
+   "invented": true,
+   "table": {
+    "caption": "Children (of 40) who said \"still the same\" and gave a reason (invented data for practice)",
+    "cols": [
+     "Age",
+     "Coins, spread out",
+     "Shoelaces, one moved ahead",
+     "Clay, rolled out thin"
+    ],
+    "rows": [
+     [
+      "4 years",
+      "9",
+      "6",
+      "3"
+     ],
+     [
+      "6 years",
+      "31",
+      "24",
+      "14"
+     ],
+     [
+      "8 years",
+      "39",
+      "37",
+      "33"
+     ]
+    ]
+   }
+  },
+  "preoperational-stage-s3": {
+   "kind": "text",
+   "title": "A walk to the harbor",
+   "source": "Invented case for practice",
+   "passage": "<p>Efua is 4. On the way to the harbor she holds a banana to her ear and says, \"Hello, Grandpa? We are nearly there.\" It gets windy. \"The wind is angry with us,\" she says.</p><p>At the water her aunt calls on a real phone. \"What did you find?\" she asks. Efua holds up a shell in front of the phone, though it is not a video call, and says, \"This one!\"</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-preoperational-stage-1",
+   "unit": "early-childhood-cognitive",
+   "topic": "preoperational-stage",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the children passed when the teddy made the change?",
+   "stimulus": "preoperational-stage-s1",
+   "why": {
+    "correct": "$\\frac{50}{80} = 62.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      50,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        13,
+        80
+       ]
+      },
+      "why": "That is the result when the experimenter made the change."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-preoperational-stage-2",
+   "unit": "early-childhood-cognitive",
+   "topic": "preoperational-stage",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why may the experimenter's change on purpose mislead a child?",
+   "stimulus": "preoperational-stage-s1",
+   "options": [
+    "The rows really become longer or shorter in number",
+    "Children of this age are afraid of adults whom they do not know",
+    "It seems to say that something important has changed",
+    "The experimenter hides one of the rows for a moment, so that it has to be remembered"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Children read the situation as well as the question. That is clever, and it hides what they know.",
+    "options": [
+     "No counter was added or removed.",
+     "The same adult ran both conditions.",
+     "Right: an adult acts, then asks the same question again. A polite child looks for a new answer.",
+     "Both rows stay in view."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preoperational-stage-3",
+   "unit": "early-childhood-cognitive",
+   "topic": "preoperational-stage",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the study change in Piaget's picture?",
+   "stimulus": "preoperational-stage-s1",
+   "options": [
+    "Some children understand more than his task shows",
+    "Conservation is present from birth",
+    "Children of 5 think like adults",
+    "Piaget made up his results, since children pass when they are tested by others"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You met the pair competence and performance with object permanence.",
+    "options": [
+     "Right: competence was there, and the classic task did not bring it out.",
+     "30 of 80 children did not pass, even with the teddy.",
+     "The study tested two simple cases.",
+     "His results have been repeated many times. The debate is about what they mean."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preoperational-stage-4",
+   "unit": "early-childhood-cognitive",
+   "topic": "preoperational-stage",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A critic says, \"Perhaps the children were watching the teddy and did not notice the change.\" How could one test this?",
+   "stimulus": "preoperational-stage-s1",
+   "options": [
+    "Use a larger bear",
+    "Test older children",
+    "Ask the children if they like teddy bears before the test",
+    "Let the teddy take one counter away"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Later studies did this kind of thing. Some children did miss the change, so the critic had a point. The truth lies between the two camps.",
+    "options": [
+     "The children would still be watching a bear.",
+     "They pass either way.",
+     "Liking a bear says nothing about noticing the change.",
+     "Right: if they notice the change, they should now say that the rows are not the same."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preoperational-stage-5",
+   "unit": "early-childhood-cognitive",
+   "topic": "preoperational-stage",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points does success with clay rise between 6 and 8 years?",
+   "stimulus": "preoperational-stage-s2",
+   "why": {
+    "correct": "$\\frac{33}{40} = 82.5\\%$ and $\\frac{14}{40} = 35\\%$. The rise is 47.5 points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        33,
+        40
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        14,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        33,
+        14
+       ]
+      },
+      "why": "That is the number of children. Turn both into percents of 40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-preoperational-stage-6",
+   "unit": "early-childhood-cognitive",
+   "topic": "preoperational-stage",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which pattern does the table show at 4 and at 6?",
+   "stimulus": "preoperational-stage-s2",
+   "options": [
+    "Clay comes first, coins last",
+    "Coins come first, clay last",
+    "Children pass either no task or each of them",
+    "The order of the tasks turns around as soon as children can count"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If the stage were one switch, all tasks would turn on together. They do not.",
+    "options": [
+     "Clay is the hardest at each age.",
+     "Right: the same idea is grasped for one material before another.",
+     "Then the three columns would be equal.",
+     "The order is the same at 4, 6 and 8."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preoperational-stage-7",
+   "unit": "early-childhood-cognitive",
+   "topic": "preoperational-stage",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Asked about the clay, Nour, 4, says, \"Now it's more, because it's so long.\" What is this an example of?",
+   "stimulus": "preoperational-stage-s2",
+   "options": [
+    "Animism",
+    "Deferred imitation",
+    "Dual representation",
+    "Centration"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Listen to the reason. It shows which feature has caught the child's eye.",
+    "options": [
+     "She does not treat the clay as alive.",
+     "She does not copy an action seen earlier.",
+     "The clay stands for nothing else here.",
+     "Right: she attends to the length and leaves out that it got thinner."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preoperational-stage-8",
+   "unit": "early-childhood-cognitive",
+   "topic": "preoperational-stage",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which moment shows symbolic function?",
+   "stimulus": "preoperational-stage-s3",
+   "options": [
+    "The banana as a phone",
+    "The windy weather",
+    "The walk itself",
+    "The aunt's call on the phone, because a phone is a tool that people invented"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pretending needs a mind that holds two things apart: what this is, and what it is for now.",
+    "options": [
+     "Right: one thing stands for another.",
+     "Weather is no thought of hers.",
+     "A walk stands for nothing else.",
+     "This is a real phone used as a phone."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preoperational-stage-9",
+   "unit": "early-childhood-cognitive",
+   "topic": "preoperational-stage",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "\"The wind is angry with us.\" What would Piaget call this?",
+   "stimulus": "preoperational-stage-s3",
+   "options": [
+    "Conservation",
+    "Centration on one feature",
+    "Animism",
+    "A lie, since she knows that wind has no feelings and wants to worry her family"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Culture plays a part: adults say such things too. When asked directly, most 4-year-olds know that a rock does not breathe or eat.",
+    "options": [
+     "Nothing keeps its amount here.",
+     "She does not compare amounts.",
+     "Right: she gives a feeling to something that is not alive.",
+     "Nothing suggests that she wants to deceive."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preoperational-stage-10",
+   "unit": "early-childhood-cognitive",
+   "topic": "preoperational-stage",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Efua holds the shell in front of the phone. Which reading fits best?",
+   "stimulus": "preoperational-stage-s3",
+   "options": [
+    "She is selfish",
+    "She does not consider that her aunt cannot see it",
+    "She has not learned the word \"shell\"",
+    "She lacks object permanence"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Egocentric does not mean egoistic. It is a mistake about what others see.",
+    "options": [
+     "She wants to share her find.",
+     "Right: this is egocentrism in Piaget's sense.",
+     "She may know it. The point is that she shows it instead of describing it.",
+     "She knows well that her aunt exists far away."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preoperational-stage-11",
+   "unit": "early-childhood-cognitive",
+   "topic": "preoperational-stage",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In Piaget's mountain task most children under 7 choose the wrong picture. In a study by Martin Hughes about nine in ten children aged 3 1/2 to 5 could hide a boy doll from two police dolls behind crossing walls. What is the best conclusion?",
+   "options": [
+    "Children of 4 have left egocentrism behind",
+    "Piaget tested children who were less able",
+    "Taking a view is easier when the task makes sense to a child",
+    "Dolls are better than mountains at making a child think about landscapes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Difficulty lies partly in the child and partly in the task.",
+    "options": [
+     "They still make such mistakes in daily life.",
+     "Nothing suggests that.",
+     "Right: hiding from someone is familiar, and choosing among pictures of mountains is not.",
+     "The second task was not about landscapes."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preoperational-stage-12",
+   "unit": "early-childhood-cognitive",
+   "topic": "preoperational-stage",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Judy DeLoache hid a tiny toy in a model of a room while children watched. Then they looked for the large toy in the real room. Most children of 3 went to the right place, and most of 2 1/2 did not, though they remembered where the tiny toy was. What were the younger ones missing?",
+   "options": [
+    "The link between model and room",
+    "Object permanence",
+    "The strength to open the cupboard in the real room",
+    "Interest in toys"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A practical result: dolls are poor tools for asking very young children what happened to them.",
+    "options": [
+     "Right: they saw a nice little toy room and not also a sign for the big one. This is dual representation.",
+     "They searched for a hidden toy, so they knew that it existed.",
+     "The places were easy to reach.",
+     "They searched eagerly in the wrong places."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preoperational-stage-13",
+   "unit": "early-childhood-cognitive",
+   "topic": "preoperational-stage",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a child understand who has conservation?",
+   "options": [
+    "Things go on existing when they are hidden",
+    "An amount stays the same when its look changes",
+    "Toys should be handled with care so that they last",
+    "One thing can stand for another"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Same amount, new look.",
+    "options": [
+     "That is object permanence, a gain of the first two years.",
+     "Right, as long as nothing is added or taken away.",
+     "This is the everyday sense of the word, not Piaget's.",
+     "That is symbolic function."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preoperational-stage-14",
+   "unit": "early-childhood-cognitive",
+   "topic": "preoperational-stage",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A child says that spread-out coins are \"more\". Which ideas of Piaget explain this? Select all that apply.",
+   "options": [
+    "Centration",
+    "Object permanence",
+    "Irreversibility",
+    "Animism"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Looks win over logic. In the next stage it is the other way around.",
+    "options": [
+     "Correct: the length of the row stands out, and the gaps are left out.",
+     "The coins are in view the whole time.",
+     "Correct: the child does not push the coins back together in thought.",
+     "The coins are not treated as living."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preoperational-stage-15",
+   "unit": "early-childhood-cognitive",
+   "topic": "preoperational-stage",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which is a test of conservation? Select all that apply.",
+   "options": [
+    "A child sorts buttons by color",
+    "A child finds a toy that was hidden under a cloth",
+    "A child says which of two unequal cookies is larger",
+    "A child says if two equal cookies still have the same amount after one is broken in pieces"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Three marks: equal, changed in looks, nothing added or taken away.",
+    "options": [
+     "That is sorting, and no amount is compared after a change.",
+     "That tests object permanence.",
+     "Here the amounts differ from the start.",
+     "Correct: equal at first, one is changed, nothing is added or removed."
+    ]
+   }
+  },
+  {
+   "id": "dvp-preoperational-stage-16",
+   "unit": "early-childhood-cognitive",
+   "topic": "preoperational-stage",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete Piaget's two halves of the stage.",
+   "why": {
+    "correct": "They are often right and cannot say how they know. Hence Piaget's name for this half: intuitive thought."
+   },
+   "specific": {
+    "frame": "From about 2 to 4 the great gain is the ___. From about 4 to 7 children ask \"why\" all day and reach answers by ___. They still judge an amount by how it ___.",
+    "slots": {
+     "a": {
+      "label": "Gain",
+      "options": [
+       "use of symbols",
+       "undoing of steps in thought"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This comes with the next stage, at about 7."
+      }
+     },
+     "b": {
+      "label": "How",
+      "options": [
+       "intuition",
+       "formal logic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That comes in adolescence, if at all."
+      }
+     },
+     "c": {
+      "label": "Judged by",
+      "options": [
+       "looks",
+       "was measured"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Measuring would lead to the right answer."
+      }
+     }
+    },
+    "model": "From about 2 to 4 the great gain is the use of symbols. From about 4 to 7 children ask \"why\" all day and reach answers by intuition. They still judge an amount by how it looks."
+   }
+  }
+ ]
+}
