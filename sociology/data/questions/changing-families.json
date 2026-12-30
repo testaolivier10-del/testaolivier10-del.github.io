@@ -1,0 +1,654 @@
+{
+ "stimuli": {
+  "changing-families-s1": {
+   "kind": "quantitative",
+   "title": "Who is behind the door?",
+   "text": "The Census Bureau counts what kinds of households there are in the United States.",
+   "source": "U.S. Census Bureau, America's Families and Living Arrangements: 2025, news release of December 2, 2025. \"Other\" is what remains to 100%",
+   "table": {
+    "caption": "Households in the United States",
+    "cols": [
+     "Kind of household",
+     "1975",
+     "2025"
+    ],
+    "rows": [
+     [
+      "Married couple",
+      "66%",
+      "47%"
+     ],
+     [
+      "One person living alone",
+      "20%",
+      "29%"
+     ],
+     [
+      "Other (for example one parent, unmarried couple, roommates)",
+      "14%",
+      "24%"
+     ]
+    ]
+   }
+  },
+  "changing-families-s2": {
+   "kind": "quantitative",
+   "title": "Who brings in the money?",
+   "text": "Pew sorted married couples in the United States by who earned what. In an equal marriage each partner brought in 40 to 60% of the couple's pay.",
+   "source": "Pew Research Center, In a Growing Share of U.S. Marriages, Husbands and Wives Earn About the Same, April 13, 2023 (opposite-sex marriages). The 36% is worked out from the page's 85% for both husband rows",
+   "table": {
+    "caption": "Marriages by who earns, in percent",
+    "cols": [
+     "Who earns",
+     "1972",
+     "2022"
+    ],
+    "rows": [
+     [
+      "Husband alone",
+      "49%",
+      "23%"
+     ],
+     [
+      "Husband more",
+      "36%",
+      "31%"
+     ],
+     [
+      "About equal",
+      "11%",
+      "29%"
+     ],
+     [
+      "Wife more",
+      "3%",
+      "10%"
+     ],
+     [
+      "Wife alone",
+      "2%",
+      "6%"
+     ]
+    ]
+   }
+  },
+  "changing-families-s3": {
+   "kind": "text",
+   "title": "The day of the fever",
+   "text": "At 6:40 a boy of four has a temperature of 102. The day care will not take him. His parents talk in the kitchen.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Rosa.</b> I have the inspection at nine. If I miss it, they give the job to someone who doesn't.<br><b>Tobias.</b> I get no sick days until June. A day out is a day without pay.<br><b>Rosa.</b> My mother?<br><b>Tobias.</b> She works too, remember?<br><b>Rosa.</b> In my cousin's country you call in, the state pays, and nobody looks at you. Here I feel like a bad mother and a bad worker before breakfast."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-changing-families-1",
+   "unit": "family",
+   "topic": "changing-families",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which statement does the table support?",
+   "stimulus": "changing-families-s1",
+   "options": [
+    "Fewer people are married today than in 1975, counted in millions",
+    "Married couples are no longer a majority of households",
+    "Most Americans live alone",
+    "One-parent families make up 24% of households"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A share can fall while the number holds or grows, if the total grows faster.",
+    "options": [
+     "The table gives shares. The number of households has grown a great deal.",
+     "Right: their share fell from 66% to 47%.",
+     "It is 29% of households, and a home of one holds one person.",
+     "They are one part of the 24%, beside others."
+    ]
+   }
+  },
+  {
+   "id": "sgy-changing-families-2",
+   "unit": "family",
+   "topic": "changing-families",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2025 the 29% stood for 39.7 million households. How many households, in millions, were there in all?",
+   "stimulus": "changing-families-s1",
+   "why": {
+    "correct": "$\\frac{39.7}{0.29} \\approx 136.9$ million. The rounded percent makes this approximate."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      39.7,
+      0.29
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "tol": 1.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        39.7,
+        0.29
+       ]
+      },
+      "why": "You multiplied. The part is 29% of the whole, so divide the part by 0.29."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        39.7,
+        0.71
+       ]
+      },
+      "why": "0.71 is the share who do not live alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-changing-families-3",
+   "unit": "family",
+   "topic": "changing-families",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A guest on a talk show says, \"29% of Americans live by themselves.\" What has gone wrong?",
+   "stimulus": "changing-families-s1",
+   "options": [
+    "The figure is from 1975",
+    "The show rounded the number to a whole percent, which changes its meaning",
+    "People who live alone are not counted by the census",
+    "Households were mistaken for people"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Counted by people, it is about 12%: 39.7 million of some 340 million.",
+    "options": [
+     "In 1975 it was 20%.",
+     "Rounding does no harm here.",
+     "They are counted, as households of one.",
+     "Right: a home of four holds four times as many people as a home of one."
+    ]
+   }
+  },
+  {
+   "id": "sgy-changing-families-4",
+   "unit": "family",
+   "topic": "changing-families",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did the share of marriages with the wife as the main or sole earner grow?",
+   "stimulus": "changing-families-s2",
+   "why": {
+    "correct": "2022: $10 + 6 = 16\\%$. 1972: $3 + 2 = 5\\%$. $16 - 5 = 11$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        10,
+        6
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        3,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "You used one row. Add \"wife more\" and \"wife alone\" for each year."
+     },
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        5,
+        16
+       ]
+      },
+      "why": "That is the percent change. The question asks for points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-changing-families-5",
+   "unit": "family",
+   "topic": "changing-families",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2022, in what percent of the marriages did the husband still bring in more than his wife, alone or as the larger earner?",
+   "stimulus": "changing-families-s2",
+   "why": {
+    "correct": "$23 + 31 = 54\\%$. In 1972 it was 85%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      23,
+      31
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 23,
+      "why": "That is the row for the husband alone. Add the row in which he earns more."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        49,
+        36
+       ]
+      },
+      "why": "That is the figure for 1972."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-changing-families-6",
+   "unit": "family",
+   "topic": "changing-families",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change outside the home does most to explain the shrinking of the first row?",
+   "stimulus": "changing-families-s2",
+   "options": [
+    "More married women took paid jobs",
+    "Husbands lost interest in work",
+    "A law banned families with one earner",
+    "Couples stopped having children, so there was no work left at home"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A wife's job was a public issue long before it was a private choice: laws, clinics, day care and pay all had to change.",
+    "options": [
+     "Right: service work grew, schooling rose and one wage bought less.",
+     "Most still have jobs. The change is mainly on the wives' side.",
+     "There is no such law, and 23% of couples still live this way.",
+     "Most couples still have children, and the work at home goes on."
+    ]
+   }
+  },
+  {
+   "id": "sgy-changing-families-7",
+   "unit": "family",
+   "topic": "changing-families",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In marriages with about equal pay, wives spent 6.9 hours a week on caregiving and 4.6 on housework. Husbands spent about 5 and 2. What does this add to the table?",
+   "stimulus": "changing-families-s2",
+   "options": [
+    "Husbands in these marriages do no work at home",
+    "Wives in these marriages work fewer total hours than their husbands",
+    "The table on pay is wrong",
+    "Equal pay has not brought equal work at home"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The hours come from the same Pew report. This is the second shift of chapter 12, in milder form.",
+    "options": [
+     "They do about 7 hours a week.",
+     "Their paid hours are close, 41 and 44. Add the home hours and they are not behind.",
+     "Pay and housework are two measures. Both can be right.",
+     "Right: the wives do about four and a half hours a week more."
+    ]
+   }
+  },
+  {
+   "id": "sgy-changing-families-8",
+   "unit": "family",
+   "topic": "changing-families",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does Rosa mean by \"a bad mother and a bad worker before breakfast\"?",
+   "stimulus": "changing-families-s3",
+   "options": [
+    "Resocialization",
+    "A lack of love for her son",
+    "Work-family conflict",
+    "Role exit from being a mother, which she would like to leave behind"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is a kind of role conflict. The hours are fixed on both sides.",
+    "options": [
+     "She is not learning a new set of ways. She is torn between two that she knows.",
+     "The scene shows worry, not a lack of love.",
+     "Right: two roles claim the same hours, and she feels she fails in both.",
+     "She wants to meet both demands, not to give one up."
+    ]
+   }
+  },
+  {
+   "id": "sgy-changing-families-9",
+   "unit": "family",
+   "topic": "changing-families",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"She works too, remember?\" What wider change does this line point to?",
+   "stimulus": "changing-families-s3",
+   "options": [
+    "Grandmothers have become colder",
+    "The unpaid helpers of the past now have jobs",
+    "People retire earlier and earlier",
+    "Families no longer live in the same town as their relatives"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Work schedules were often built for a worker with someone at home. That someone is now at work.",
+    "options": [
+     "She has a job. Nothing is said about her heart.",
+     "Right: grandmothers and neighbors at home in the daytime have become fewer.",
+     "She has not retired.",
+     "The mother seems close enough to ask."
+    ]
+   }
+  },
+  {
+   "id": "sgy-changing-families-10",
+   "unit": "family",
+   "topic": "changing-families",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two readers comment on the scene. One says that the parents should plan better. The other says that sick days and child care should be public matters. How do the two differ?",
+   "stimulus": "changing-families-s3",
+   "options": [
+    "One sees a trouble, one an issue",
+    "The first is right, since the second relies on feelings",
+    "The second blames Rosa's employer for the fever",
+    "The first uses evidence, and the second does not"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "How much the state should do is a political question on which people disagree. The sociological step is to see that a rule is at work.",
+    "options": [
+     "Right: the first looks at the couple, the second at rules that touch millions.",
+     "Both make claims that can be argued. Neither rests on feelings alone.",
+     "Nobody can be blamed for a fever. The question is what follows from it.",
+     "Neither reader offers data here."
+    ]
+   }
+  },
+  {
+   "id": "sgy-changing-families-11",
+   "unit": "family",
+   "topic": "changing-families",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these is a multigenerational home?",
+   "options": [
+    "A couple and their newborn twins",
+    "Six college friends in a rented house",
+    "A woman who calls her grandmother each evening",
+    "A retired man, his daughter and her teenage sons"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such homes have grown in number in the United States since about 1980, helped by high rents, immigration and long lives.",
+    "options": [
+     "That is one generation of adults.",
+     "They are of one generation and not related.",
+     "They are close, and they do not share a home.",
+     "Right: two generations of adults and a third share the home."
+    ]
+   }
+  },
+  {
+   "id": "sgy-changing-families-12",
+   "unit": "family",
+   "topic": "changing-families",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Children raised by one parent do less well in school on average than children raised by two. A report concludes that a second adult is what helps. What should a careful reader ask first?",
+   "options": [
+    "Are there one-parent families in which the child does well?",
+    "Is the word \"average\" spelled out as a mean or a median?",
+    "Are the families alike in income?",
+    "Did the report ask the children which parent they prefer?"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "When researchers compare families of like income, the gap shrinks, and in most studies some of it remains. Income, time, conflict and moving house all play a part.",
+    "options": [
+     "There are many. An average is not refuted by examples.",
+     "It would change the numbers a little and not the problem.",
+     "Right: one-parent families are poorer on average, and income goes with grades.",
+     "That would not help to separate income from the number of adults."
+    ]
+   }
+  },
+  {
+   "id": "sgy-changing-families-13",
+   "unit": "family",
+   "topic": "changing-families",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2025, 58% of Americans aged 18 to 24 lived in their parents' home. Which reading fits best with a sociological view?",
+   "options": [
+    "Young people today are lazier than others before them",
+    "Rents, study and later marriage keep many at home",
+    "Parents forbid their children to leave",
+    "The figure includes college dorms, so it means nothing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Around 1940 many young adults lived at home as well. The years around 1960, when people left and married early, were the unusual ones.",
+    "options": [
+     "This turns a pattern of millions into a flaw of character.",
+     "Right: a pattern this wide points to shared conditions.",
+     "For most there is no sign of that.",
+     "The census does count students in dorms as living at home. That lifts the figure and does not empty it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-changing-families-14",
+   "unit": "family",
+   "topic": "changing-families",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One scholar sees the changes as family decline. Another sees them as family diversity. What do they mostly disagree about?",
+   "options": [
+    "What the changes mean",
+    "Whether the share of married couples has fallen",
+    "Whether children need care",
+    "Whether there were any one-parent families before 1970, which records leave open"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "David Popenoe spoke for the first view and Judith Stacey for the second in a debate of the 1990s. You will meet it again in 14.7.",
+    "options": [
+     "Right: both accept the figures and judge them differently.",
+     "Both take this from the census.",
+     "Both agree that they do.",
+     "There were many, mostly because parents died. Neither side denies it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-changing-families-15",
+   "unit": "family",
+   "topic": "changing-families",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In an invented town, day care for one child costs \\$1,300 a month. A parent brings home \\$3,250 a month from a full-time job. What percent of this pay goes to day care?",
+   "why": {
+    "correct": "$\\frac{1300}{3250} = 40\\%$. With a second small child, work would hardly pay in the short run."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1300,
+      3250
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1950,
+        3250
+       ]
+      },
+      "why": "That is the share that is left after day care."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1300,
+        1950
+       ]
+      },
+      "why": "You divided by what is left. Divide by the whole pay."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-changing-families-16",
+   "unit": "family",
+   "topic": "changing-families",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes would be expected to lower work-family conflict? Select all that apply.",
+   "options": [
+    "A shift plan that comes out on the evening before",
+    "Paid leave for a parent with a sick child",
+    "Night messages from the boss that need an answer at once",
+    "A day care that opens an hour before the first shift"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Studies of firms that gave workers more say over their schedules found less strain, and work that did not suffer.",
+    "options": [
+     "Not right: parents have no time to arrange care.",
+     "Right: the hours no longer collide.",
+     "Not right: work moves into family time.",
+     "Right: the two schedules meet."
+    ]
+   }
+  },
+  {
+   "id": "sgy-changing-families-17",
+   "unit": "family",
+   "topic": "changing-families",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on earners, parents and generations.",
+   "why": {
+    "correct": "Three questions: who earns, who raises, who lives here."
+   },
+   "specific": {
+    "frame": "A couple who both work for pay is a ___ couple. A mother who raises her son alone heads a ___ family. A home with grandparents, parents and children is ___.",
+    "slots": {
+     "a": {
+      "label": "Both work",
+      "options": [
+       "dual-earner",
+       "breadwinner"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In a breadwinner family one partner earns and the other runs the home."
+      }
+     },
+     "b": {
+      "label": "One adult",
+      "options": [
+       "one-parent",
+       "neolocal",
+       "chosen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That says where a couple lives after the wedding.",
+       "2": "A chosen family is made of friends who act as relatives."
+      }
+     },
+     "c": {
+      "label": "Three generations",
+      "options": [
+       "multigenerational",
+       "nuclear"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A nuclear family is parents, or one parent, and children."
+      }
+     }
+    },
+    "model": "A couple who both work for pay is a dual-earner couple. A mother who raises her son alone heads a one-parent family. A home with grandparents, parents and children is multigenerational."
+   }
+  }
+ ]
+}
