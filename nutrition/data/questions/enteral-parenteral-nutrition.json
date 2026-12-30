@@ -1,0 +1,697 @@
+{
+ "stimuli": {
+  "enteral-parenteral-nutrition-s1": {
+   "kind": "quantitative",
+   "title": "Which road?",
+   "text": "Four invented adults cannot eat enough. The table says why, and whether the gut below the problem works.",
+   "invented": true,
+   "table": {
+    "caption": "Four people, four roads (invented data for practice)",
+    "cols": [
+     "Patient",
+     "What is wrong",
+     "Does the gut work?",
+     "Expected time"
+    ],
+    "rows": [
+     [
+      "Ada",
+      "Unconscious after a crash",
+      "yes",
+      "one to two weeks"
+     ],
+     [
+      "Bilal",
+      "Lasting trouble with swallowing after a stroke",
+      "yes",
+      "many months"
+     ],
+     [
+      "Cora",
+      "Most of the small intestine was removed last week",
+      "no",
+      "weeks to years"
+     ],
+     [
+      "Dov",
+      "Eats half of his meals after hip surgery",
+      "yes",
+      "some days"
+     ]
+    ]
+   }
+  },
+  "enteral-parenteral-nutrition-s2": {
+   "kind": "quantitative",
+   "title": "What the pump really gave",
+   "text": "Ms. Hou is fed by tube in intensive care. Her dietitian set a goal of 1,800 kcal a day. Her formula has 1.5 kcal in each milliliter. The pump was stopped for tests and for washing.",
+   "invented": true,
+   "table": {
+    "caption": "Formula that reached Ms. Hou (invented data for practice)",
+    "cols": [
+     "Day",
+     "Formula given (mL)"
+    ],
+    "rows": [
+     [
+      "Monday",
+      "1,150"
+     ],
+     [
+      "Tuesday",
+      "720"
+     ],
+     [
+      "Wednesday",
+      "980"
+     ]
+    ]
+   }
+  },
+  "enteral-parenteral-nutrition-s3": {
+   "kind": "quantitative",
+   "title": "Three days of blood tests",
+   "text": "Mr. Ilves, an invented patient, was ill at home, alone, and ate very little for weeks. In the hospital he is fed. The team measures salts in his blood each morning.",
+   "invented": true,
+   "table": {
+    "caption": "Blood salts after the start of feeding (invented data for practice)",
+    "cols": [
+     "",
+     "Before feeding",
+     "Day 2",
+     "Day 3"
+    ],
+    "rows": [
+     [
+      "Phosphate (mg/dL)",
+      "3.0",
+      "2.4",
+      "1.8"
+     ],
+     [
+      "Potassium (mmol/L)",
+      "3.9",
+      "3.5",
+      "3.2"
+     ],
+     [
+      "Magnesium (mg/dL)",
+      "1.9",
+      "1.7",
+      "1.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-enteral-parenteral-nutrition-1",
+   "unit": "clinical-nutrition",
+   "topic": "enteral-parenteral-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "For whom does feeding by vein fit best?",
+   "stimulus": "enteral-parenteral-nutrition-s1",
+   "options": [
+    "Ada",
+    "Cora",
+    "Bilal",
+    "Dov"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The rule of thumb: if the gut works, use it.",
+    "options": [
+     "Her gut works, so a tube can bring formula to it.",
+     "Right: too little intestine is left to absorb enough.",
+     "His gut works, and the need is long.",
+     "He eats, and food or drinks can fill the gap."
+    ]
+   }
+  },
+  {
+   "id": "ntr-enteral-parenteral-nutrition-2",
+   "unit": "clinical-nutrition",
+   "topic": "enteral-parenteral-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which road fits Bilal, if he wants to be fed?",
+   "stimulus": "enteral-parenteral-nutrition-s1",
+   "options": [
+    "A tube through the skin into the stomach",
+    "A tube through the nose for the rest of the year",
+    "Feeding by vein, since swallowing is his main problem and the gut can rest",
+    "Clear liquids by mouth"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Whether he wants it is a real question. He, or the person who speaks for him, decides with the team.",
+    "options": [
+     "Right: it can stay for months and leaves the nose free.",
+     "It irritates the nose and throat and slips out easily.",
+     "His gut works and should be used.",
+     "They hold little, and thin drinks are the hardest to swallow."
+    ]
+   }
+  },
+  {
+   "id": "ntr-enteral-parenteral-nutrition-3",
+   "unit": "clinical-nutrition",
+   "topic": "enteral-parenteral-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What would a careful team try first for Dov?",
+   "stimulus": "enteral-parenteral-nutrition-s1",
+   "options": [
+    "A tube through the nose",
+    "A central line",
+    "Nothing by mouth for two days, to make him hungry",
+    "Richer food, snacks and a supplement drink"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The order is: food, then richer food and drinks, then a tube, then a vein.",
+    "options": [
+     "This is a larger step than he needs now.",
+     "It has risks, and his gut works.",
+     "He would lose more.",
+     "Right: he can eat, so the smallest step comes first."
+    ]
+   }
+  },
+  {
+   "id": "ntr-enteral-parenteral-nutrition-4",
+   "unit": "clinical-nutrition",
+   "topic": "enteral-parenteral-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ada's doctor could feed her by vein as well. What does she gain from the gut road?",
+   "stimulus": "enteral-parenteral-nutrition-s1",
+   "options": [
+    "A faster return of consciousness, because formula in the gut wakes the brain",
+    "More energy from each gram",
+    "Fewer blood infections and a gut lining that stays fed",
+    "Freedom from the risks of feeding"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The gut road is also cheaper and simpler.",
+    "options": [
+     "Feeding does not wake a person.",
+     "A gram gives about the same either way.",
+     "Right: the cells of the lining live partly on what flows past.",
+     "Tubes can slip, and formula can come up."
+    ]
+   }
+  },
+  {
+   "id": "ntr-enteral-parenteral-nutrition-5",
+   "unit": "clinical-nutrition",
+   "topic": "enteral-parenteral-nutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many kcal did she get on Monday?",
+   "stimulus": "enteral-parenteral-nutrition-s2",
+   "why": {
+    "correct": "$1150 \\times 1.5 = 1725$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1150,
+      1.5
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1150,
+        1.5
+       ]
+      },
+      "why": "Each milliliter holds 1.5 kcal, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-enteral-parenteral-nutrition-6",
+   "unit": "clinical-nutrition",
+   "topic": "enteral-parenteral-nutrition",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of her goal did she get on Tuesday?",
+   "stimulus": "enteral-parenteral-nutrition-s2",
+   "why": {
+    "correct": "$720 \\times 1.5 = 1080$ kcal, and $\\frac{1080}{1800} \\times 100 = 60\\%$."
+   },
+   "setup": {
+    "answer": "720*1.5/1800*100",
+    "mistakes": [
+     {
+      "expr": "720/1800*100",
+      "why": "720 is in milliliters and 1,800 in kcal. Turn milliliters into kcal first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         720,
+         1.5
+        ]
+       },
+       1800
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "ntr-enteral-parenteral-nutrition-7",
+   "unit": "clinical-nutrition",
+   "topic": "enteral-parenteral-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Over the three days together, how many kcal is she short of her goal?",
+   "stimulus": "enteral-parenteral-nutrition-s2",
+   "why": {
+    "correct": "Goal: $3 \\times 1800 = 5400$. Given: $2850 \\times 1.5 = 4275$. Short: $5400 - 4275 = 1125$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        1800
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        1.5,
+        {
+         "fn": "add",
+         "args": [
+          1150,
+          720,
+          980
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          1800
+         ]
+        },
+        2850
+       ]
+      },
+      "why": "2,850 is the volume in milliliters. Multiply it by 1.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-enteral-parenteral-nutrition-8",
+   "unit": "clinical-nutrition",
+   "topic": "enteral-parenteral-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The chart says \"goal 1,800 kcal, tolerates formula well\". What should the nurse add on Tuesday evening?",
+   "stimulus": "enteral-parenteral-nutrition-s2",
+   "options": [
+    "That the goal should be lowered to 1,080 kcal, so that it matches what was given today",
+    "That the formula is too rich",
+    "What was really given, and why the pump stood still",
+    "Nothing, since one day does not count"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pauses for tests are a main reason why people in intensive care get less than planned.",
+    "options": [
+     "The need has not changed.",
+     "Nothing in the case points to that.",
+     "Right: the goal is not the dose that arrived.",
+     "Gaps add up over days."
+    ]
+   }
+  },
+  {
+   "id": "ntr-enteral-parenteral-nutrition-9",
+   "unit": "clinical-nutrition",
+   "topic": "enteral-parenteral-nutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percent did phosphate fall from the first value to day 3?",
+   "stimulus": "enteral-parenteral-nutrition-s3",
+   "why": {
+    "correct": "$\\frac{3.0 - 1.8}{3.0} \\times 100 = 40\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        3,
+        1.8
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.8,
+        3
+       ]
+      },
+      "why": "That is the share that is left."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          3,
+          1.8
+         ]
+        },
+        1.8
+       ]
+      },
+      "why": "Divide by the first value, not by the last."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-enteral-parenteral-nutrition-10",
+   "unit": "clinical-nutrition",
+   "topic": "enteral-parenteral-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "He is getting <i>more</i> phosphate than in the weeks before. Why does the level in his blood fall?",
+   "stimulus": "enteral-parenteral-nutrition-s3",
+   "options": [
+    "The kidneys lose the ability to keep any salt when food arrives",
+    "Insulin sends phosphate into cells that make ATP again",
+    "The formula binds phosphate in the gut, so that it leaves with the stool",
+    "His bones break down"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "His cells were poor in phosphate all along. The blood hid it until feeding began.",
+    "options": [
+     "They keep phosphate when it is short.",
+     "Right: it leaves the blood faster than it comes in.",
+     "Formula contains phosphate and it is absorbed.",
+     "That would bring phosphate into the blood."
+    ]
+   }
+  },
+  {
+   "id": "ntr-enteral-parenteral-nutrition-11",
+   "unit": "clinical-nutrition",
+   "topic": "enteral-parenteral-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "US experts call a fall of more than 30% within five days severe. What does the team most likely do on day 3?",
+   "stimulus": "enteral-parenteral-nutrition-s3",
+   "options": [
+    "Slow the feeding and replace the salts under close watch",
+    "Double the feeding, because low salts show that he needs more food",
+    "Stop measuring, since the values are now known",
+    "Wait for the values to return without help"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The definition comes from the American Society for Parenteral and Enteral Nutrition (2020). Thiamin is usually given too, since burning glucose uses it up.",
+    "options": [
+     "Right: the food is the trigger, and the heart is at risk.",
+     "More sugar drives more phosphate into cells.",
+     "They can go on falling.",
+     "Heart and breathing muscles can fail in the meantime."
+    ]
+   }
+  },
+  {
+   "id": "ntr-enteral-parenteral-nutrition-12",
+   "unit": "clinical-nutrition",
+   "topic": "enteral-parenteral-nutrition",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who is at high risk when feeding starts again? Select all that apply.",
+   "options": [
+    "A man who has eaten almost nothing for ten days",
+    "A woman with cancer who has lost a large part of her weight",
+    "A runner after an overnight fast",
+    "A woman who skipped lunch"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Heavy drinking, low salts before feeding and long illness are other warning signs.",
+    "options": [
+     "Right: his cells are poor in salts.",
+     "Right: long loss empties the stores.",
+     "Not right: one night changes little.",
+     "Not right: a few hours do not empty the stores."
+    ]
+   }
+  },
+  {
+   "id": "ntr-enteral-parenteral-nutrition-13",
+   "unit": "clinical-nutrition",
+   "topic": "enteral-parenteral-nutrition",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is found in a bag for feeding by vein? Select all that apply.",
+   "options": [
+    "Amino acids",
+    "Fiber",
+    "Starch",
+    "Whole milk protein"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Glucose, fat drops of the size of chylomicrons, salts, vitamins and trace minerals are in the bag too.",
+    "options": [
+     "Right: whole proteins would set off an immune reaction, so their building blocks are used.",
+     "Not right: it works in the gut and has no place in blood.",
+     "Not right: nothing in blood digests it. Glucose is used.",
+     "Not right: in a vein it would act as a foreign substance."
+    ]
+   }
+  },
+  {
+   "id": "ntr-enteral-parenteral-nutrition-14",
+   "unit": "clinical-nutrition",
+   "topic": "enteral-parenteral-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a strong solution go into a large vein near the heart?",
+   "options": [
+    "The heart digests the fat first",
+    "This is the vein that leads to the liver",
+    "A large vein is free of germs, so that no care of the skin is needed",
+    "Fast blood dilutes it at once"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A central line needs strict hygiene, because its tip lies in the bloodstream.",
+    "options": [
+     "The heart does not digest.",
+     "Blood from all veins reaches the liver in time.",
+     "Germs on such a line are a main danger.",
+     "Right: in a small arm vein it would burn the wall."
+    ]
+   }
+  },
+  {
+   "id": "ntr-enteral-parenteral-nutrition-15",
+   "unit": "clinical-nutrition",
+   "topic": "enteral-parenteral-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tube through the nose has just been placed. What has to happen before formula goes in?",
+   "options": [
+    "The patient drinks a glass of water",
+    "The formula is warmed to body temperature, or it could not be absorbed",
+    "A sample of blood is sent away",
+    "Its position is confirmed, usually with an X-ray"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Listening for air with a stethoscope is not reliable enough.",
+    "options": [
+     "A person who needs a tube may not swallow safely.",
+     "Room temperature is fine.",
+     "Blood does not show where the tube lies.",
+     "Right: a tube in the lung would flood it with formula."
+    ]
+   }
+  },
+  {
+   "id": "ntr-enteral-parenteral-nutrition-16",
+   "unit": "clinical-nutrition",
+   "topic": "enteral-parenteral-nutrition",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the chain for a starved person who is fed too fast.",
+   "why": {
+    "correct": "Food is the cure and the trigger at once. That is why the first days are slow and watched."
+   },
+   "specific": {
+    "frame": "Carbohydrate arrives, and [a] rises. Phosphate, potassium and magnesium move [b]. In the blood they [c], and the heartbeat can fail.",
+    "slots": {
+     "a": {
+      "label": "hormone",
+      "options": [
+       "insulin",
+       "glucagon",
+       "leptin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glucagon is high during hunger and falls with food.",
+       "2": "Leptin reports on fat stores over a longer time."
+      }
+     },
+     "b": {
+      "label": "direction",
+      "options": [
+       "into the cells",
+       "into the bones",
+       "into the lungs"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The fast shift is into cells all over the body.",
+       "2": "The lungs take no part in it."
+      }
+     },
+     "c": {
+      "label": "blood level",
+      "options": [
+       "fall",
+       "rise",
+       "stay the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They leave the blood, so their level drops.",
+       "2": "The body cannot replace them fast enough."
+      }
+     }
+    },
+    "model": "Carbohydrate arrives, and insulin rises. Phosphate, potassium and magnesium move into the cells. In the blood they fall, and the heartbeat can fail."
+   }
+  },
+  {
+   "id": "ntr-enteral-parenteral-nutrition-17",
+   "unit": "clinical-nutrition",
+   "topic": "enteral-parenteral-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A family says: \"Dad has severe dementia and eats little. A feeding tube will help him live longer.\" What does the evidence say?",
+   "options": [
+    "Trials show two more years with a tube on average",
+    "The tube heals the disease, because the brain gets more glucose",
+    "Studies have not found longer life with a tube",
+    "People with dementia fail to digest formula"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "These are observational studies, since nobody would place people by lot here. Hand feeding also gives touch and company.",
+    "options": [
+     "No such result exists.",
+     "Dementia is not caused by lack of glucose in food.",
+     "Right: experts advise careful feeding by hand.",
+     "They can digest it."
+    ]
+   }
+  }
+ ]
+}
