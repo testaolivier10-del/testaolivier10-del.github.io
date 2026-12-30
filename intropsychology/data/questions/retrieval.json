@@ -1,0 +1,614 @@
+{
+ "stimuli": {
+  "retrieval-s1": {
+   "kind": "quantitative",
+   "title": "The old choir",
+   "text": "Fifty people sang in the same choir of 30 members ten years ago. A researcher tests in three ways how many of the 30 they still know.",
+   "invented": true,
+   "table": {
+    "caption": "The old choir (invented data for practice)",
+    "cols": [
+     "Test",
+     "Average (of 30)"
+    ],
+    "rows": [
+     [
+      "\"Write down all the names you remember\"",
+      "9"
+     ],
+     [
+      "\"Here are the first letters of the names\"",
+      "15"
+     ],
+     [
+      "\"Which of these 60 names were in the choir?\" (correct ones picked)",
+      "24"
+     ]
+    ]
+   }
+  },
+  "retrieval-s2": {
+   "kind": "quantitative",
+   "title": "Divers and words",
+   "text": "In a famous study of 1975, Duncan Godden and Alan Baddeley had divers learn lists of 36 words on the shore or under water. Then the divers wrote down what they remembered, in the same place or in the other one. The numbers here are invented, but they show the pattern that was reported.",
+   "invented": true,
+   "table": {
+    "caption": "Average number of words recalled, of 36 (invented data for practice)",
+    "cols": [
+     "Learned",
+     "Tested on the shore",
+     "Tested under water"
+    ],
+    "rows": [
+     [
+      "On the shore",
+      "13",
+      "9"
+     ],
+     [
+      "Under water",
+      "8",
+      "12"
+     ]
+    ]
+   }
+  },
+  "retrieval-s3": {
+   "kind": "quantitative",
+   "title": "Twelve statues",
+   "text": "A guide names twelve statues in a park, one after the other. Three groups of visitors try to recall them.",
+   "invented": true,
+   "table": {
+    "caption": "Percent of statues recalled (invented data for practice)",
+    "cols": [
+     "Group",
+     "Statues 1 to 3",
+     "Statues 4 to 9",
+     "Statues 10 to 12"
+    ],
+    "rows": [
+     [
+      "A: asked at once",
+      "70%",
+      "40%",
+      "85%"
+     ],
+     [
+      "B: more time at each statue, asked at once",
+      "84%",
+      "56%",
+      "86%"
+     ],
+     [
+      "C: like A, but asked after a two-minute chat",
+      "68%",
+      "38%",
+      "36%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-retrieval-1",
+   "unit": "memory",
+   "topic": "retrieval",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the choir did people find in the list of 60 names?",
+   "stimulus": "retrieval-s1",
+   "why": {
+    "correct": "$24/30 = 0.80$, or 80%. Without help it was 30%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      24,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the number of names. Divide it by the 30 members."
+     },
+     {
+      "value": 40,
+      "why": "You divided by 60. Only 30 of the names on the list were right."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-retrieval-2",
+   "unit": "memory",
+   "topic": "retrieval",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the third test measure?",
+   "stimulus": "retrieval-s1",
+   "options": [
+    "Prospective memory",
+    "Recall",
+    "Relearning",
+    "Recognition"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A multiple-choice exam works the same way. An essay question asks for recall.",
+    "options": [
+     "That is remembering to do something later.",
+     "That is the first test, with an empty page.",
+     "For that they would have to learn the names again.",
+     "Right: the names are there, and people say which ones they have met."
+    ]
+   }
+  },
+  {
+   "id": "ips-retrieval-3",
+   "unit": "memory",
+   "topic": "retrieval",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the difference between the tests say about the names that nobody wrote down on the empty page?",
+   "stimulus": "retrieval-s1",
+   "options": [
+    "They had been lost from storage ten years earlier",
+    "They were in short-term memory at the time of the test",
+    "Many of them were stored but out of reach",
+    "They had not been encoded in the first place"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A blank page tests what you can find, not all that you have.",
+    "options": [
+     "Then no hint would bring them back.",
+     "After ten years, they were in long-term memory or nowhere.",
+     "Right: with better hints they came back.",
+     "People could not recognize a name that they had never taken in."
+    ]
+   }
+  },
+  {
+   "id": "ips-retrieval-4",
+   "unit": "memory",
+   "topic": "retrieval",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For words learned on the shore, how many more words were recalled on the shore than under water?",
+   "stimulus": "retrieval-s2",
+   "why": {
+    "correct": "$13 - 9 = 4$ words more, in the place where they had been learned."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      13,
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        13,
+        8
+       ]
+      },
+      "why": "You compared two lists that were learned in different places. Stay in the row \"on the shore\"."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        13,
+        12
+       ]
+      },
+      "why": "You compared the two same-place results. Stay in one row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-retrieval-5",
+   "unit": "memory",
+   "topic": "retrieval",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pattern shows context-dependent memory?",
+   "stimulus": "retrieval-s2",
+   "options": [
+    "Recall is best when learning and test share a place",
+    "Learning is easier under water than it is on the shore",
+    "Words that are learned under water are lost for good",
+    "Recall is better on the shore than it is under water"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is the crossing that counts. A plain effect of water would lower both numbers in that column.",
+    "options": [
+     "Right: both same-place numbers, 13 and 12, are higher than the other two.",
+     "The best result was for the shore.",
+     "They were recalled quite well under water.",
+     "This holds for one row and not for the other."
+    ]
+   }
+  },
+  {
+   "id": "ips-retrieval-6",
+   "unit": "memory",
+   "topic": "retrieval",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In 2021 the study was repeated with 16 divers, and the effect was not found. What is the most sensible conclusion?",
+   "stimulus": "retrieval-s2",
+   "options": [
+    "The second study is wrong, since the first is more famous",
+    "Place may matter, but less surely than books suggest",
+    "Place has now been shown to have no effect on memory",
+    "The first study was a fraud, since it did not replicate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The author of the repeat noted that context effects are found in many studies, that they are often weak, and that more repeats are needed.",
+    "options": [
+     "Fame is no evidence.",
+     "Right: many studies find a small effect of context. This famous one had few people and did not hold up when it was repeated.",
+     "One small study cannot show that.",
+     "A failed replication has many possible causes. Chance in small samples is one."
+    ]
+   }
+  },
+  {
+   "id": "ips-retrieval-7",
+   "unit": "memory",
+   "topic": "retrieval",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the high number for statues 10 to 12 in group A called?",
+   "stimulus": "retrieval-s3",
+   "options": [
+    "The recency effect",
+    "Mood-congruent memory",
+    "The primacy effect",
+    "The tip-of-the-tongue state"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Together, the high start and the high end make up the serial position effect.",
+    "options": [
+     "Right: the last items were still in short-term memory.",
+     "Nothing is said about how the visitors felt.",
+     "That is the advantage of the first items.",
+     "That is about a word that will not come."
+    ]
+   }
+  },
+  {
+   "id": "ips-retrieval-8",
+   "unit": "memory",
+   "topic": "retrieval",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The chat lowers the last three statues by 49 points and hardly touches the first three. Why?",
+   "stimulus": "retrieval-s3",
+   "options": [
+    "The last ones were in short-term memory, the first in long-term",
+    "The last statues were a good deal less interesting than the first ones",
+    "Visitors stop listening toward the end of a tour",
+    "A chat of two minutes wipes out long-term memory"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One change hits one end of the curve, which speaks for two stores.",
+    "options": [
+     "Right: talking empties the small store. The early statues had already been stored.",
+     "In group A they were remembered best.",
+     "Then the last three would be poor in group A as well.",
+     "The first three were not affected."
+    ]
+   }
+  },
+  {
+   "id": "ips-retrieval-9",
+   "unit": "memory",
+   "topic": "retrieval",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What did more time at each statue do, and what does that suggest about the primacy effect?",
+   "stimulus": "retrieval-s3",
+   "options": [
+    "It raised the early ones, so primacy comes from rehearsal",
+    "It raised the last three most, so primacy comes from short-term memory",
+    "It lowered the early ones, so primacy comes from surprise",
+    "It changed nothing, so primacy is a matter of chance"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The first items get the most attention and repeating, because they have the least competition.",
+    "options": [
+     "Right: with more time, more statues can be repeated and stored.",
+     "The last three went from 85% to 86%.",
+     "They rose from 70% to 84%.",
+     "Two of the three numbers rose clearly."
+    ]
+   }
+  },
+  {
+   "id": "ips-retrieval-10",
+   "unit": "memory",
+   "topic": "retrieval",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "\"His name starts with a K. It is short. I can nearly hear it.\" What is this person going through?",
+   "options": [
+    "A tip-of-the-tongue state",
+    "A primacy effect",
+    "Recognition of a word",
+    "Encoding failure"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It shows that retrieval is not all or nothing. The sound and the meaning of a word can come apart.",
+    "options": [
+     "Right: parts of the word come and the whole does not.",
+     "That is about the first items of a list.",
+     "The person has nothing to pick from.",
+     "The first letter would not be known then."
+    ]
+   }
+  },
+  {
+   "id": "ips-retrieval-11",
+   "unit": "memory",
+   "topic": "retrieval",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "People study pairs such as \"head, light\". Later a hint helps them to recall \"light\". Which hint does best, by the encoding specificity principle?",
+   "options": [
+    "\"l\", because it is the first letter",
+    "\"lamp\", because it means nearly the same",
+    "\"dark\", because it is the opposite and closely related",
+    "\"head\", the word that stood next to it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Endel Tulving and Donald Thomson worked this out. The best cue is not the strongest one in general but the one that was there.",
+    "options": [
+     "It narrows the search less than the word that was learned with it.",
+     "It is related, but it was not there either.",
+     "It is a strong link in general, but it was not part of the learning.",
+     "Right: it was there when the memory was formed."
+    ]
+   }
+  },
+  {
+   "id": "ips-retrieval-12",
+   "unit": "memory",
+   "topic": "retrieval",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are examples of using retrieval cues well? Select all that apply.",
+   "options": [
+    "Writing test notes in your own words and with your own examples",
+    "Walking back through your day to find where you left your keys",
+    "Reading the answer and nodding",
+    "Trying the same dead end again and again"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "When you are stuck, change the cue: another place, another word, the time of day.",
+    "options": [
+     "Right: cues that you have made yourself fit your memory best.",
+     "Right: each place reminds you of the next.",
+     "No retrieval takes place. The answer is given to you.",
+     "A new starting point helps more."
+    ]
+   }
+  },
+  {
+   "id": "ips-retrieval-13",
+   "unit": "memory",
+   "topic": "retrieval",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Leyla and an old man both have memories come back. Which effect does each show?",
+   "why": {
+    "correct": "Alcohol harms encoding far more than it helps retrieval. Being sober both times is best by a wide margin."
+   },
+   "specific": {
+    "frame": "After a sad film, Leyla mostly thinks of sad moments from her own past: ___. A man who hid his savings while drunk finds the place again the next time he is drunk: ___.",
+    "slots": {
+     "a": {
+      "label": "Leyla",
+      "options": [
+       "mood-congruent memory",
+       "state-dependent memory"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That compares the state at learning with the state at recall. Here the content of the memories fits her mood."
+      }
+     },
+     "b": {
+      "label": "The man",
+      "options": [
+       "state-dependent memory",
+       "context-dependent memory"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is the state of his body that is the same, not the place."
+      }
+     }
+    },
+    "model": "Leyla shows mood-congruent memory. The man shows state-dependent memory."
+   }
+  },
+  {
+   "id": "ips-retrieval-14",
+   "unit": "memory",
+   "topic": "retrieval",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rosalind once learned a poem in 40 minutes. Years later she cannot say a line of it, but she learns it again in 26 minutes. What percent of the time did she save?",
+   "why": {
+    "correct": "$(40 - 26)/40 = 0.35$, a saving of 35%. Something was still there, although she could not recall a line."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        40,
+        26
+       ]
+      },
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "That is the number of minutes saved. Divide it by the first 40 minutes."
+     },
+     {
+      "value": 65,
+      "why": "That is the share of the time that she still needed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-retrieval-15",
+   "unit": "memory",
+   "topic": "retrieval",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A teacher finds that students score higher on a multiple-choice test than on a test with open questions about the same chapter. Which explanations are reasonable? Select all that apply.",
+   "options": [
+    "Multiple-choice tests measure intelligence and open questions measure memory",
+    "Students know less after they have written open answers",
+    "Some points on the multiple-choice test can be won by guessing",
+    "Recognition gives stronger cues than recall"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Recognition is not always easy, though. Wrong options that are close to the right one can make it very hard.",
+    "options": [
+     "Both ask what students know and can find.",
+     "Nothing suggests that writing removes knowledge.",
+     "Right: with four options, one guess in four is right.",
+     "Right: the right answer is on the page."
+    ]
+   }
+  },
+  {
+   "id": "ips-retrieval-16",
+   "unit": "memory",
+   "topic": "retrieval",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Bohdan has not thought of his grandfather’s workshop for thirty years. He opens an old tin of floor wax and is back there at once, with details that he could not have told you a minute earlier. What did the smell do?",
+   "options": [
+    "It showed a recency effect",
+    "It served as a retrieval cue",
+    "It moved the workshop from short-term to long-term memory",
+    "It created the memories, which had not been stored before"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A smell that you have met in one place alone is a strong cue, since it leads to nothing else.",
+    "options": [
+     "That concerns the last items of a list.",
+     "Right: the wax was part of the workshop, so it leads back there.",
+     "After thirty years, it was in long-term memory already.",
+     "The details fit a real place that he knew. Still, some may be filled in, as the next topics show."
+    ]
+   }
+  },
+  {
+   "id": "ips-retrieval-17",
+   "unit": "memory",
+   "topic": "retrieval",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 2,
+   "q": "Which sentence about recall, recognition and relearning is true? Select all that apply.",
+   "options": [
+    "Relearning can show a memory that recall and recognition miss",
+    "Recognition needs more cues from your own head than recall does",
+    "Recall is what you use on a list of names to tick",
+    "A person who fails at recall will fail at recognition too"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Before you say \"it is gone\", try the more sensitive test.",
+    "options": [
+     "Right: the time saved is the most sensitive sign.",
+     "It is the other way round. In recall you have to supply the cues.",
+     "Ticking known names is recognition.",
+     "People often recognize what they could not produce."
+    ]
+   }
+  }
+ ]
+}
