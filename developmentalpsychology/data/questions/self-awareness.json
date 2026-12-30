@@ -1,0 +1,577 @@
+{
+ "stimuli": {
+  "self-awareness-s1": {
+   "kind": "quantitative",
+   "title": "A blue dot",
+   "text": "In an invented study children get a dot of blue paint on the nose during a game. A minute later they see a mirror. The team also asks whether the child has begun to use \"me\" or \"mine\".",
+   "invented": true,
+   "table": {
+    "caption": "Mirror test and first words for the self (invented data for practice)",
+    "cols": [
+     "Age",
+     "Children",
+     "Touch own nose",
+     "Use \"me\" or \"mine\""
+    ],
+    "rows": [
+     [
+      "12 months",
+      "30",
+      "1",
+      "0"
+     ],
+     [
+      "18 months",
+      "30",
+      "14",
+      "9"
+     ],
+     [
+      "24 months",
+      "30",
+      "23",
+      "22"
+     ]
+    ]
+   }
+  },
+  "self-awareness-s2": {
+   "kind": "quantitative",
+   "title": "Mirrors and villages",
+   "text": "In 2011 Tanya Broesch and colleagues reported on the mark test with children aged about 1 1/2 to 6 in several countries. This table gives their pattern in round words, not exact numbers.",
+   "source": "Broesch, Callaghan, Henrich, Murphy and Rochat, Journal of Cross-Cultural Psychology, 2011",
+   "table": {
+    "caption": "Results in words",
+    "cols": [
+     "Place",
+     "Children who touched the mark"
+    ],
+    "rows": [
+     [
+      "United States, Canada",
+      "most"
+     ],
+     [
+      "Small communities in the Caribbean and Peru",
+      "about half"
+     ],
+     [
+      "Rural Kenya, Fiji",
+      "hardly any, even at 4 to 6 years"
+     ]
+    ]
+   }
+  },
+  "self-awareness-s3": {
+   "kind": "quantitative",
+   "title": "Two ways of saying it",
+   "text": "Parents in an invented study keep count of tantrums over one week. One group had been asked to offer two choices whenever possible (\"the red cup or the blue one?\"). Groups were formed by lot. The children were 2 years old.",
+   "invented": true,
+   "table": {
+    "caption": "Tantrums in one week (invented data for practice)",
+    "cols": [
+     "Group",
+     "Children",
+     "Tantrums in the week, total"
+    ],
+    "rows": [
+     [
+      "Two choices",
+      "40",
+      "180"
+     ],
+     [
+      "As usual",
+      "40",
+      "260"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-self-awareness-1",
+   "unit": "infancy-social",
+   "topic": "self-awareness",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a child do who passes the mirror test?",
+   "options": [
+    "She smiles at the child in the mirror and offers it a toy",
+    "She touches the spot on her own face",
+    "She looks behind the mirror",
+    "She says \"mirror\" when an adult points at it and asks her"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The spot is put on without her noticing. So the mirror is her one clue.",
+    "options": [
+     "She treats the reflection as another child.",
+     "Right: she knows that the face in the mirror is hers.",
+     "She is searching for someone else there.",
+     "Knowing the word for the thing does not show that she knows herself."
+    ]
+   }
+  },
+  {
+   "id": "dvp-self-awareness-2",
+   "unit": "infancy-social",
+   "topic": "self-awareness",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the 18-month-olds touched their own nose?",
+   "stimulus": "self-awareness-s1",
+   "why": {
+    "correct": "$\\frac{14}{30} = 47\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      14,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        9,
+        30
+       ]
+      },
+      "why": "That is the use of \"me\" or \"mine\"."
+     },
+     {
+      "value": 14,
+      "why": "That is the number of children. Divide it by 30."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-self-awareness-3",
+   "unit": "infancy-social",
+   "topic": "self-awareness",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two right columns have in common?",
+   "stimulus": "self-awareness-s1",
+   "options": [
+    "Both are complete at 18 months",
+    "Both fall after the first birthday, as children lose interest in themselves",
+    "Both rise strongly in the second year",
+    "Both show that children learn \"me\" by looking in the mirror"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "When several signs appear at the same time, a common root becomes likely.",
+    "options": [
+     "14 and 9 of 30 are far from complete.",
+     "Both rise.",
+     "Right: that fits one idea behind both, an idea of oneself.",
+     "That would be one explanation of several, and the table cannot test it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-self-awareness-4",
+   "unit": "infancy-social",
+   "topic": "self-awareness",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 12-month-old does not touch her nose. Which conclusion goes too far?",
+   "stimulus": "self-awareness-s1",
+   "options": [
+    "She has no sense of her own body",
+    "She did not show that she knows her reflection",
+    "She may not mind a dot on her nose",
+    "She will probably pass in the coming year, like most of the children in this table"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The test asks for one kind of self-knowledge: how I look.",
+    "options": [
+     "Right, this goes too far: much younger babies tell their own touch from another person's.",
+     "This is just what was seen.",
+     "That is a possible reason, so a control test is useful.",
+     "23 of 30 pass at 24 months."
+    ]
+   }
+  },
+  {
+   "id": "dvp-self-awareness-5",
+   "unit": "infancy-social",
+   "topic": "self-awareness",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which extra step would show that children touch their nose because of the dot?",
+   "stimulus": "self-awareness-s1",
+   "options": [
+    "Use a larger mirror",
+    "Tell them that there is a dot",
+    "Repeat it with blue dots of different sizes on the noses of the same children",
+    "Count nose touches before the dot is there"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A base rate is part of each good test.",
+    "options": [
+     "A larger mirror shows the same thing.",
+     "Then they would not need the mirror.",
+     "Each time there would still be a dot.",
+     "Right: some children often touch their nose. The number has to rise."
+    ]
+   }
+  },
+  {
+   "id": "dvp-self-awareness-6",
+   "unit": "infancy-social",
+   "topic": "self-awareness",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which explanation do the authors find more likely for the Kenyan children?",
+   "stimulus": "self-awareness-s2",
+   "options": [
+    "They had no idea of themselves at age 6",
+    "They knew it was them and did not act on the mark",
+    "They could not see the mark",
+    "They thought that there was another child behind the glass, just as 9-month-olds do"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Touching one's face in front of a foreign adult is itself a habit that children learn.",
+    "options": [
+     "They were able children who spoke of themselves.",
+     "Right: many stood still and stared, unsure what was expected or allowed.",
+     "They looked at the mirror for a long time.",
+     "They did not greet the reflection or search for a playmate."
+    ]
+   }
+  },
+  {
+   "id": "dvp-self-awareness-7",
+   "unit": "infancy-social",
+   "topic": "self-awareness",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this mean for the use of the test?",
+   "stimulus": "self-awareness-s2",
+   "options": [
+    "The test is useless everywhere",
+    "The test should be used with adults",
+    "Failing it does not prove a missing self",
+    "It should be used in rich countries, since the children there develop faster in general"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You know this from object permanence: performance can hide competence.",
+    "options": [
+     "It works well where children touch the mark freely.",
+     "Adults would not be a better check of what children know.",
+     "Right: a pass tells us more than a fail.",
+     "The results do not show slower development. They show another reaction to the test."
+    ]
+   }
+  },
+  {
+   "id": "dvp-self-awareness-8",
+   "unit": "infancy-social",
+   "topic": "self-awareness",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Heidi Keller and others found that toddlers in some German cities pass the mirror test earlier than toddlers in Cameroonian farming villages, who in turn follow simple requests earlier. Which reading fits?",
+   "stimulus": "self-awareness-s2",
+   "options": [
+    "Families stress different skills first",
+    "One group of children is ahead of the other",
+    "Requests are easier than mirrors in each culture",
+    "Mirrors delay obedience"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What a culture values, children tend to show sooner.",
+    "options": [
+     "Right: seeing oneself as separate in one place, being part of the group in the other.",
+     "Each group is earlier in one skill.",
+     "Then both groups would show the same order.",
+     "The study compared ways of raising children. It did not test an effect of mirrors."
+    ]
+   }
+  },
+  {
+   "id": "dvp-self-awareness-9",
+   "unit": "infancy-social",
+   "topic": "self-awareness",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which situation shows a self-conscious emotion?",
+   "options": [
+    "Tavi, 5 months, laughs when his feet are tickled",
+    "Tavi, 9 months, cries when a stranger lifts him up from the floor",
+    "Tavi, 6 months, screams when his spoon is taken away",
+    "Tavi, 26 months, beams, \"I did it!\""
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask: does the feeling need the thought \"me\"?",
+    "options": [
+     "Joy needs no idea of oneself.",
+     "Fear is a primary emotion.",
+     "Anger comes in the first year and needs no idea of oneself.",
+     "Right: pride needs a self that has done something and a standard."
+    ]
+   }
+  },
+  {
+   "id": "dvp-self-awareness-10",
+   "unit": "infancy-social",
+   "topic": "self-awareness",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Lumi, 22 months, wants to put on her coat alone. Her mother is in a hurry and does it for her. Lumi throws herself on the floor. Which of Erikson's crises is this about?",
+   "options": [
+    "Trust versus mistrust",
+    "Autonomy versus shame and doubt",
+    "Initiative versus guilt",
+    "Industry versus inferiority, since putting on a coat is a skill that has to be learned"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Time to try, within safe limits, helps a child through this stage.",
+    "options": [
+     "That is the task of the first year.",
+     "Right: \"I do it myself\" is its motto.",
+     "That follows in the preschool years, with plans and pretend roles.",
+     "That belongs to the school years."
+    ]
+   }
+  },
+  {
+   "id": "dvp-self-awareness-11",
+   "unit": "infancy-social",
+   "topic": "self-awareness",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are tantrums so common at about 1 1/2 to 3 years? Select all that apply.",
+   "options": [
+    "Strong wishes meet little power to hold back",
+    "Children cannot yet say well what they want",
+    "Toddlers plan them in order to hurt their parents",
+    "Something is wrong with the child"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Tiredness and hunger make them more likely.",
+    "options": [
+     "Correct: effortful control is just starting to grow.",
+     "Correct: as language grows, tantrums tend to become rarer.",
+     "They are overwhelmed rather than cunning.",
+     "Most children of this age have them at times. Very long, very frequent or violent ones are worth raising with a doctor."
+    ]
+   }
+  },
+  {
+   "id": "dvp-self-awareness-12",
+   "unit": "infancy-social",
+   "topic": "self-awareness",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which case shows committed compliance? Select all that apply.",
+   "options": [
+    "Mateo stops touching the plant while his father watches",
+    "Mateo says \"No!\" and runs off",
+    "Mateo puts his blocks away after being reminded four times",
+    "Mateo puts his blocks in the box and sings, though nobody is looking"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Grazyna Kochanska found more of it where parent and child have a warm, responsive relationship.",
+    "options": [
+     "He complies as long as he is watched.",
+     "That is refusal.",
+     "He depends on reminders, so this is situational.",
+     "Correct: he does it willingly, as if it were his own wish."
+    ]
+   }
+  },
+  {
+   "id": "dvp-self-awareness-13",
+   "unit": "infancy-social",
+   "topic": "self-awareness",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the order of steps in the first two and a half years.",
+   "why": {
+    "correct": "From \"I can act\" to \"this is me\" to \"I am one of these\"."
+   },
+   "specific": {
+    "frame": "In the first months a baby learns that wanting to kick moves ___. At about 18 to 24 months most children in Western studies know their face in a ___. Soon after they sort themselves into groups such as ___.",
+    "slots": {
+     "a": {
+      "label": "First months",
+      "options": [
+       "her own legs",
+       "the whole house"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A baby learns what she can move and what she cannot."
+      }
+     },
+     "b": {
+      "label": "Then",
+      "options": [
+       "mirror",
+       "crowd of strangers"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The test uses a reflection."
+      }
+     },
+     "c": {
+      "label": "Groups",
+      "options": [
+       "big girl or little boy",
+       "nurse or pilot"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Jobs come up much later in how people see themselves."
+      }
+     }
+    },
+    "model": "In the first months a baby learns that wanting to kick moves her own legs. At about 18 to 24 months most children in Western studies know their face in a mirror. Soon after they sort themselves into groups such as big girl or little boy."
+   }
+  },
+  {
+   "id": "dvp-self-awareness-14",
+   "unit": "infancy-social",
+   "topic": "self-awareness",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many tantrums per child were counted in the group with two choices?",
+   "stimulus": "self-awareness-s3",
+   "why": {
+    "correct": "$\\frac{180}{40} = 4.5$ in the week."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      180,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        260,
+        40
+       ]
+      },
+      "why": "That is the other group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-self-awareness-15",
+   "unit": "infancy-social",
+   "topic": "self-awareness",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why might two choices help at this age?",
+   "stimulus": "self-awareness-s3",
+   "options": [
+    "The child gets whatever he wants",
+    "Children like the color red",
+    "The child decides something, within limits",
+    "The child forgets what he wanted, because two-year-olds have no memory for wishes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Erikson's idea in daily life: a say in small things.",
+    "options": [
+     "He gets one of two things that the parent has picked.",
+     "The colors are just an example.",
+     "Right: this feeds the wish for autonomy without giving up the frame.",
+     "Two-year-olds remember their wishes very well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-self-awareness-16",
+   "unit": "infancy-social",
+   "topic": "self-awareness",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Parents did the counting and knew their group. What is the main doubt?",
+   "stimulus": "self-awareness-s3",
+   "options": [
+    "The groups were formed by lot, so they may differ",
+    "Parents who offered choices may have counted fewer",
+    "Two-year-olds were too young for the study",
+    "A week has seven days, and the number of tantrums is hard to divide evenly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The design is good and the measure is weak. Both decide how far we can trust a result.",
+    "options": [
+     "A lot makes groups alike on average.",
+     "Right: hope can color what one calls a tantrum. Raters who do not know the group would help.",
+     "The question is about this very age.",
+     "An average does not need to come out even."
+    ]
+   }
+  }
+ ]
+}
