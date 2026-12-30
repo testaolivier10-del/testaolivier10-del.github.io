@@ -1,0 +1,71 @@
+{
+ "topic": "alcohol-metabolism",
+ "hook": "Protein, fat and sugar can wait their turn. Alcohol cannot. The body has no place to store it, so the liver drops much of its other work and clears it first, at a pace that nothing you do can change.",
+ "prereq": [
+  {
+   "q": "How many kilocalories does a gram of alcohol give?",
+   "options": [
+    "7",
+    "4",
+    "9"
+   ],
+   "correct": 0,
+   "why": "It lies between carbohydrate and fat.",
+   "review": "calories-food"
+  },
+  {
+   "q": "What happens to the molecule before a slow step in a pathway?",
+   "options": [
+    "It builds up",
+    "It disappears",
+    "It turns into an enzyme"
+   ],
+   "correct": 0,
+   "why": "You saw it with phenylalanine.",
+   "review": "protein-metabolism"
+  }
+ ],
+ "figure": {
+  "figure": "alcohol-metabolism-steps",
+  "caption": "Two steps, two enzymes. What happens if the second one is weak?"
+ },
+ "chain": [
+  {
+   "cause": "Ethanol is absorbed from the stomach and small intestine",
+   "effect": "the BAC rises within minutes"
+  },
+  {
+   "cause": "Alcohol dehydrogenase works on it",
+   "effect": "toxic acetaldehyde is made"
+  },
+  {
+   "cause": "ALDH2 clears the acetaldehyde",
+   "effect": "acetate goes to other tissues and is burned"
+  },
+  {
+   "cause": "The liver puts this work first",
+   "effect": "fat burning and the making of glucose slow down"
+  }
+ ],
+ "ideas": [
+  "A US <b>standard drink</b> holds 14 g of ethanol. Grams = mL × strength × 0.789.",
+  "The BAC falls by about 0.015 an hour, whatever you eat, drink or do.",
+  "<b>Acetaldehyde</b> is the toxic step in between. Weak <b>ALDH2</b> means flushing and a higher risk of cancer.",
+  "A person who cannot be woken needs 911, not sleep."
+ ],
+ "misconception": {
+  "wrong": "Coffee, food or a cold shower sober you up.",
+  "right": "They may make a person feel more awake. The liver clears alcohol at its own pace, and only time brings the BAC down."
+ },
+ "check": [
+  "ntr-alcohol-metabolism-1",
+  "ntr-alcohol-metabolism-2",
+  "ntr-alcohol-metabolism-3",
+  "ntr-alcohol-metabolism-6",
+  "ntr-alcohol-metabolism-7",
+  "ntr-alcohol-metabolism-9",
+  "ntr-alcohol-metabolism-10",
+  "ntr-alcohol-metabolism-16"
+ ],
+ "summary": "Ethanol gives 7 kcal per gram and cannot be stored. The liver turns it into toxic acetaldehyde and then into acetate, at a nearly fixed pace of about one standard drink an hour. While it does so, it burns less fat and makes less glucose. People with a weak ALDH2 enzyme flush and face a higher risk of cancer."
+}

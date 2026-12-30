@@ -1,0 +1,703 @@
+{
+ "stimuli": {
+  "alcohol-metabolism-s1": {
+   "kind": "quantitative",
+   "title": "What is in the glass?",
+   "text": "A bar in Porto writes the size and strength of its drinks on a board. A milliliter of ethanol weighs 0.789 g.",
+   "invented": true,
+   "table": {
+    "caption": "Four drinks on a board (invented data for practice)",
+    "cols": [
+     "Drink",
+     "Volume (mL)",
+     "Strength (% alcohol by volume)"
+    ],
+    "rows": [
+     [
+      "Small beer",
+      "355",
+      "5"
+     ],
+     [
+      "Large strong beer",
+      "500",
+      "8"
+     ],
+     [
+      "Glass of red wine",
+      "150",
+      "12"
+     ],
+     [
+      "Port wine",
+      "75",
+      "20"
+     ]
+    ]
+   }
+  },
+  "alcohol-metabolism-s2": {
+   "kind": "quantitative",
+   "title": "A straight line down",
+   "text": "An invented adult took part in a supervised lab study. The blood alcohol concentration (BAC) was measured each hour after the last drink had been absorbed.",
+   "invented": true,
+   "table": {
+    "caption": "BAC over four hours (invented data for practice)",
+    "cols": [
+     "Hours",
+     "BAC (g per 100 mL)"
+    ],
+    "rows": [
+     [
+      "0",
+      "0.090"
+     ],
+     [
+      "1",
+      "0.075"
+     ],
+     [
+      "2",
+      "0.060"
+     ],
+     [
+      "3",
+      "0.045"
+     ],
+     [
+      "4",
+      "0.030"
+     ]
+    ]
+   }
+  },
+  "alcohol-metabolism-s3": {
+   "kind": "quantitative",
+   "title": "A flushed face",
+   "text": "Ethanol is broken down in two steps: ethanol to acetaldehyde, and acetaldehyde to acetate. Three invented adults drink the same small amount in a study.",
+   "invented": true,
+   "table": {
+    "caption": "Two enzymes and acetaldehyde (invented data for practice)",
+    "cols": [
+     "Person",
+     "First enzyme",
+     "Second enzyme (ALDH2)",
+     "Acetaldehyde in blood (μmol/L)"
+    ],
+    "rows": [
+     [
+      "Mei",
+      "Usual",
+      "Weak",
+      "42"
+     ],
+     [
+      "Goran",
+      "Usual",
+      "Usual",
+      "2"
+     ],
+     [
+      "Sade",
+      "Fast",
+      "Usual",
+      "4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-alcohol-metabolism-1",
+   "unit": "metabolism",
+   "topic": "alcohol-metabolism",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which organ breaks down most of the alcohol that a person drinks?",
+   "options": [
+    "Stomach",
+    "Liver",
+    "Kidneys",
+    "Brain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The liver can do this at a nearly fixed pace.",
+    "options": [
+     "It breaks down a small part before absorption.",
+     "Right: about nine tenths are handled there.",
+     "A few percent leave in urine, breath and sweat.",
+     "It feels the effect and clears almost none of it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-metabolism-2",
+   "unit": "metabolism",
+   "topic": "alcohol-metabolism",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many grams of ethanol are in the large strong beer? Write the calculation.",
+   "stimulus": "alcohol-metabolism-s1",
+   "why": {
+    "correct": "$500 \\times 0.08 = 40$ mL of ethanol, and $40 \\times 0.789 = 31.6$ g."
+   },
+   "setup": {
+    "answer": "500 * 0.08 * 0.789",
+    "mistakes": [
+     {
+      "expr": "500 * 0.08",
+      "why": "That gives milliliters of ethanol. Multiply by 0.789 to get grams."
+     },
+     {
+      "expr": "500 * 0.789",
+      "why": "That treats the whole glass as ethanol. Take 8% of it first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       500,
+       {
+        "fn": "mul",
+        "args": [
+         0.08,
+         0.789
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "askUnit": false,
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "ntr-alcohol-metabolism-3",
+   "unit": "metabolism",
+   "topic": "alcohol-metabolism",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many US standard drinks of 14 g is the large strong beer?",
+   "stimulus": "alcohol-metabolism-s1",
+   "why": {
+    "correct": "$\\frac{31.6}{14} = 2.3$ standard drinks."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        500,
+        {
+         "fn": "mul",
+         "args": [
+          0.08,
+          0.789
+         ]
+        }
+       ]
+      },
+      14
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "One glass is not one standard drink. Divide its grams of ethanol by 14."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-metabolism-4",
+   "unit": "metabolism",
+   "topic": "alcohol-metabolism",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which drink holds the least ethanol?",
+   "stimulus": "alcohol-metabolism-s1",
+   "options": [
+    "Small beer",
+    "Large strong beer",
+    "Glass of red wine",
+    "Port wine"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Volume and strength both count. Multiply them.",
+    "options": [
+     "355 × 0.05 = 17.8 mL of ethanol.",
+     "500 × 0.08 = 40 mL, the most of all.",
+     "150 × 0.12 = 18 mL.",
+     "Right: 75 × 0.20 = 15 mL. The strongest drink comes in the smallest glass."
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-metabolism-5",
+   "unit": "metabolism",
+   "topic": "alcohol-metabolism",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many kilocalories come from the ethanol in a glass with 14 g of it?",
+   "stimulus": "alcohol-metabolism-s1",
+   "why": {
+    "correct": "$14 \\times 7 = 98$ kcal. Sugar or cream in a drink comes on top."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      14,
+      7
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        14,
+        4
+       ]
+      },
+      "why": "The factor for alcohol is 7. The factor 4 is for carbohydrate and protein."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        14,
+        9
+       ]
+      },
+      "why": "The factor for alcohol is 7. The factor 9 is for fat."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-metabolism-6",
+   "unit": "metabolism",
+   "topic": "alcohol-metabolism",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how much does the BAC fall in each hour?",
+   "stimulus": "alcohol-metabolism-s2",
+   "why": {
+    "correct": "$0.090 - 0.075 = 0.015$ each hour, and the same in every later hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0.09,
+      0.075
+     ]
+    },
+    "prob": false,
+    "tol": 0.0005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.09,
+        0.03
+       ]
+      },
+      "why": "That is the fall over 4 hours. Divide it by 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-metabolism-7",
+   "unit": "metabolism",
+   "topic": "alcohol-metabolism",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many hours after the first sample will the BAC reach zero, if the line goes on?",
+   "stimulus": "alcohol-metabolism-s2",
+   "why": {
+    "correct": "$\\frac{0.090}{0.015} = 6$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.09,
+      0.015
+     ]
+    },
+    "prob": false,
+    "unit": "hours",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "After 4 hours it is still 0.030. At this pace that takes 2 hours more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-metabolism-8",
+   "unit": "metabolism",
+   "topic": "alcohol-metabolism",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Many drugs fall by half in each fixed span of time. Ethanol falls by the same amount each hour. Why?",
+   "stimulus": "alcohol-metabolism-s2",
+   "options": [
+    "Ethanol is not absorbed into the blood until hours later",
+    "Ethanol leaves mainly through the skin",
+    "The enzymes are already busy at low levels",
+    "The liver stops working after one hour"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Time is what clears alcohol.",
+    "options": [
+     "It had been absorbed before the first sample.",
+     "Little of it leaves that way.",
+     "Right: they work at full speed, so more ethanol does not make them faster.",
+     "It works at the same pace the whole time."
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-metabolism-9",
+   "unit": "metabolism",
+   "topic": "alcohol-metabolism",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The person drinks strong coffee and takes a cold shower at hour 1. What is the BAC at hour 2?",
+   "stimulus": "alcohol-metabolism-s2",
+   "options": [
+    "About 0.060, the same as before",
+    "About 0.030, since coffee doubles the pace",
+    "About 0.000, since the shower washes it out",
+    "About 0.075, since coffee stops the liver"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A person can feel more awake and be just as impaired.",
+    "options": [
+     "Right: neither one changes the pace of the liver.",
+     "Caffeine does not speed up the enzymes.",
+     "Ethanol is in the blood and body water, not on the skin.",
+     "Coffee does not stop it either."
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-metabolism-10",
+   "unit": "metabolism",
+   "topic": "alcohol-metabolism",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does acetaldehyde build up in Mei?",
+   "stimulus": "alcohol-metabolism-s3",
+   "options": [
+    "She absorbs more ethanol than the others",
+    "It is made at the usual pace and cleared slowly",
+    "Her first enzyme does not work",
+    "She turns acetate back into ethanol"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The molecule before a slow step piles up. You saw the same with PKU.",
+    "options": [
+     "All drank the same, and nothing here points to absorption.",
+     "Right: the second step is the narrow one.",
+     "Then there would be no acetaldehyde.",
+     "The body has no such step."
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-metabolism-11",
+   "unit": "metabolism",
+   "topic": "alcohol-metabolism",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does Mei most likely feel?",
+   "stimulus": "alcohol-metabolism-s3",
+   "options": [
+    "More awake than usual",
+    "A dry mouth and a cold face",
+    "Strong hunger",
+    "A hot, red face, nausea and a fast heartbeat"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "About 1 in 3 people of East Asian origin has such a variant.",
+    "options": [
+     "That is not the effect of acetaldehyde.",
+     "At this level there are clear signs.",
+     "That is not typical.",
+     "Right: these are signs of acetaldehyde."
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-metabolism-12",
+   "unit": "metabolism",
+   "topic": "alcohol-metabolism",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some people take allergy pills to hide the flush and then drink more. What is the problem?",
+   "stimulus": "alcohol-metabolism-s3",
+   "options": [
+    "The red color goes, and the toxic acetaldehyde stays",
+    "The pills turn ethanol into sugar in the liver and the blood",
+    "The pills make the second enzyme stronger",
+    "The red face goes, and the red face was the harm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The flush is useful information about a person's genes.",
+    "options": [
+     "Right: it damages DNA. People with weak ALDH2 who drink have a much higher risk of cancer of the esophagus.",
+     "They do nothing of that kind.",
+     "No allergy pill does that.",
+     "The flush is a warning sign. The harm is in the molecule."
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-metabolism-13",
+   "unit": "metabolism",
+   "topic": "alcohol-metabolism",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Follow ethanol through the liver cell.",
+   "why": {
+    "correct": "Fat that is not burned stays in the liver. That is how a fatty liver begins."
+   },
+   "specific": {
+    "frame": "Alcohol dehydrogenase turns ethanol into ___. A second enzyme turns this into ___. Both steps load electron carriers, and the cell therefore burns less ___.",
+    "slots": {
+     "a": {
+      "label": "First product",
+      "options": [
+       "acetaldehyde",
+       "glucose"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Ethanol cannot become glucose. Its carbon ends as acetyl-CoA."
+      }
+     },
+     "b": {
+      "label": "Second product",
+      "options": [
+       "acetate",
+       "ammonia"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Ammonia holds nitrogen, and ethanol has none."
+      }
+     },
+     "c": {
+      "label": "Burned less",
+      "options": [
+       "fat",
+       "fiber"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Human cells do not burn fiber."
+      }
+     }
+    },
+    "model": "Alcohol dehydrogenase turns ethanol into acetaldehyde. A second enzyme turns this into acetate. Both steps load electron carriers, and the cell therefore burns less fat."
+   }
+  },
+  {
+   "id": "ntr-alcohol-metabolism-14",
+   "unit": "metabolism",
+   "topic": "alcohol-metabolism",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bottle holds 750 mL of wine with 13% alcohol. Shared equally by three people, how many US standard drinks of 14 g does each one get? A milliliter of ethanol weighs 0.789 g.",
+   "why": {
+    "correct": "$750 \\times 0.13 \\times 0.789 = 76.9$ g. Shared by three it is 25.6 g each, and $\\frac{25.6}{14} = 1.8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        750,
+        {
+         "fn": "mul",
+         "args": [
+          0.13,
+          0.789
+         ]
+        }
+       ]
+      },
+      42
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          750,
+          {
+           "fn": "mul",
+           "args": [
+            0.13,
+            0.789
+           ]
+          }
+         ]
+        },
+        14
+       ]
+      },
+      "why": "That is the whole bottle. Divide by 3 as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-metabolism-15",
+   "unit": "metabolism",
+   "topic": "alcohol-metabolism",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person drinks a lot in the evening and eats nothing. In the morning their blood glucose is very low. What is the best explanation?",
+   "options": [
+    "Ethanol is turned into insulin",
+    "Ethanol blocks the uptake of glucose from the gut",
+    "Glycogen ran low, and ethanol held back new glucose",
+    "The kidneys sent the glucose out into the urine"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "People who use insulin are at special risk.",
+    "options": [
+     "Insulin is a protein made in the pancreas.",
+     "No food was eaten, so there was nothing to take up.",
+     "Right: the liver was busy with ethanol, and gluconeogenesis slowed.",
+     "That happens at very high blood glucose."
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-metabolism-16",
+   "unit": "metabolism",
+   "topic": "alcohol-metabolism",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person at a party cannot be woken up and breathes slowly. Which actions are right? Select all that apply.",
+   "options": [
+    "Call 911",
+    "Let the person sleep it off alone",
+    "Turn the person on one side and stay",
+    "Give strong coffee"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Other signs are vomiting while not awake, cold or bluish skin and long pauses between breaths.",
+    "options": [
+     "Right: this may be an alcohol overdose, and minutes count.",
+     "Not right: BAC can go on rising after the last drink, and people have died this way.",
+     "Right: this helps to keep vomit out of the airway.",
+     "Not right: it does not lower the BAC, and the person can choke."
+    ]
+   }
+  },
+  {
+   "id": "ntr-alcohol-metabolism-17",
+   "unit": "metabolism",
+   "topic": "alcohol-metabolism",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes the BAC rise more slowly after a drink? Select all that apply.",
+   "options": [
+    "Drinking it on an empty stomach",
+    "Food in the stomach",
+    "A small body",
+    "Mixing it with an energy drink"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Food slows the rise. It does not cancel the drink.",
+    "options": [
+     "Not right: then it reaches the small intestine fast, and the BAC rises quickly.",
+     "Right: the stomach empties more slowly.",
+     "Not right: with less body water, the same drink gives a higher BAC.",
+     "Not right: it hides sleepiness and does not lower the BAC."
+    ]
+   }
+  }
+ ]
+}
