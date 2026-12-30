@@ -1,0 +1,678 @@
+{
+ "stimuli": {
+  "school-age-growth-s1": {
+   "kind": "quantitative",
+   "title": "Two children at the door frame",
+   "text": "A family marks heights on a door frame on each birthday.",
+   "invented": true,
+   "table": {
+    "caption": "Heights on each birthday (invented data for practice)",
+    "cols": [
+     "Birthday",
+     "Anneli (cm)",
+     "Yusuf (cm)"
+    ],
+    "rows": [
+     [
+      "6",
+      "112",
+      "121"
+     ],
+     [
+      "7",
+      "118",
+      "127"
+     ],
+     [
+      "8",
+      "124",
+      "133"
+     ],
+     [
+      "9",
+      "129",
+      "134"
+     ],
+     [
+      "10",
+      "135",
+      "135"
+     ]
+    ]
+   }
+  },
+  "school-age-growth-s2": {
+   "kind": "quantitative",
+   "title": "How common is obesity?",
+   "text": "The US Centers for Disease Control and Prevention (CDC) measured children in a national sample.",
+   "source": "CDC, Childhood Obesity Facts, page of 2026",
+   "table": {
+    "caption": "Obesity in US children, 2017 to March 2020",
+    "cols": [
+     "Group",
+     "Share with obesity"
+    ],
+    "rows": [
+     [
+      "2 to 5 years",
+      "12.7%"
+     ],
+     [
+      "6 to 11 years",
+      "20.7%"
+     ],
+     [
+      "12 to 19 years",
+      "22.2%"
+     ],
+     [
+      "Families with the lowest incomes",
+      "25.8%"
+     ],
+     [
+      "Families with the highest incomes",
+      "11.5%"
+     ]
+    ]
+   }
+  },
+  "school-age-growth-s3": {
+   "kind": "quantitative",
+   "title": "One sport or many?",
+   "text": "For an invented study, 200 children of 10 to 12 years who train at least three days a week are asked about injuries that came slowly, from repeated strain.",
+   "invented": true,
+   "table": {
+    "caption": "Training pattern and overuse injuries (invented data for practice)",
+    "cols": [
+     "Pattern",
+     "Children",
+     "With such an injury in the last year"
+    ],
+    "rows": [
+     [
+      "One sport nearly all year",
+      "80",
+      "28"
+     ],
+     [
+      "Two or more sports",
+      "120",
+      "21"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-school-age-growth-1",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-growth",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does growth in height between about 6 and 10 years compare with growth in infancy?",
+   "options": [
+    "It is faster",
+    "It is slower and steady",
+    "It stops until the teenage years",
+    "It comes in one large jump at about 8, after which there is hardly any growth"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the calmest stretch of growth in childhood.",
+    "options": [
+     "Babies grow about 25 cm in their first year.",
+     "Right: about 5 to 7 cm a year.",
+     "Children this age still outgrow their shoes each year.",
+     "No such jump is typical."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-growth-2",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many centimeters a year did Anneli grow on average from 6 to 10?",
+   "stimulus": "school-age-growth-s1",
+   "why": {
+    "correct": "$\\frac{135 - 112}{4} = 5.75$ cm a year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        135,
+        112
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "cm/year",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        135,
+        112
+       ]
+      },
+      "why": "That is the growth over all four years. Divide it by 4."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          135,
+          112
+         ]
+        },
+        5
+       ]
+      },
+      "why": "There are 5 marks but 4 years between the first and the last."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-growth-3",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-growth",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which child should see a doctor about growth, and why?",
+   "stimulus": "school-age-growth-s1",
+   "options": [
+    "Anneli, because she was the smaller one at 6",
+    "Neither, because both are 135 cm tall at 10",
+    "Yusuf, because his growth nearly stopped",
+    "Both, because children of this age should not differ by more than a few centimeters"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "As in infancy, the course matters more than one mark.",
+    "options": [
+     "Small and steady is usually fine.",
+     "The same height can hide two different paths.",
+     "Right: 6 cm a year, then 1 cm and 1 cm.",
+     "A gap of 9 cm at 6 is well within the usual range."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-growth-4",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-growth",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What could make a single mark on the door frame misleading?",
+   "stimulus": "school-age-growth-s1",
+   "options": [
+    "Shoes, posture and time of day",
+    "The child's intelligence",
+    "The color of the door frame",
+    "The fact that children grow while they sleep and not while they stand at a door"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Yusuf's two short steps in a row are harder to explain by such errors.",
+    "options": [
+     "Right: they easily shift a mark by a centimeter or two.",
+     "It has no bearing on a pencil mark.",
+     "It does not change the height.",
+     "The mark shows the height at that moment."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-growth-5",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a town with 1,500 children of 6 to 11 years, about how many would have obesity if the town were like the national sample?",
+   "stimulus": "school-age-growth-s2",
+   "why": {
+    "correct": "$1500 \\times 0.207 = 310.5$, so about 310 children."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1500,
+      0.207
+     ]
+    },
+    "prob": false,
+    "tol": 11,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1500,
+        0.127
+       ]
+      },
+      "why": "You used the share for ages 2 to 5."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1500,
+        0.222
+       ]
+      },
+      "why": "You used the share for ages 12 to 19."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-growth-6",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-growth",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the last two rows show?",
+   "stimulus": "school-age-growth-s2",
+   "options": [
+    "Money makes children thin",
+    "Parents with low incomes care less",
+    "Obesity is found just in poor families",
+    "Risk goes with the conditions families live in"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The exosystem and the macrosystem reach down to the dinner table.",
+    "options": [
+     "They show a link. Money itself has no such power.",
+     "Nothing about care was measured.",
+     "11.5% in the highest group is one child in nine.",
+     "Right: prices, safe places to play, time and stress differ with income."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-growth-7",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-growth",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For children the CDC compares with a reference group measured mostly before 1980. Why can 20% now lie above its 95th percentile?",
+   "stimulus": "school-age-growth-s2",
+   "options": [
+    "The percentile was calculated wrongly",
+    "Children today are compared with an earlier group",
+    "Percentiles can add up to more than 100 when many children are measured",
+    "One in five children grows faster than the others, in each period and each country"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why the share can rise. Within the present group, just 5% are above the present 95th percentile.",
+    "options": [
+     "It fits the group it was made from.",
+     "Right: 5% of <i>those</i> children were above the line.",
+     "They cannot.",
+     "The share above the line has changed with time."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-growth-8",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-growth",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as high is the risk of such an injury with one sport as with two or more?",
+   "stimulus": "school-age-growth-s3",
+   "why": {
+    "correct": "$\\frac{28/80}{21/120} = \\frac{35\\%}{17.5\\%} = 2$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "riskRatio",
+     "args": [
+      28,
+      80,
+      21,
+      120
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        28,
+        21
+       ]
+      },
+      "why": "These are numbers of children. The groups differ in size, so turn them into shares first."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "pct",
+         "args": [
+          28,
+          80
+         ]
+        },
+        {
+         "fn": "pct",
+         "args": [
+          21,
+          120
+         ]
+        }
+       ]
+      },
+      "why": "That is the difference in percentage points. The question asks how many <i>times</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-growth-9",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-growth",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What should be checked before one says that specializing <i>causes</i> these injuries?",
+   "stimulus": "school-age-growth-s3",
+   "options": [
+    "Whether these children also train more hours",
+    "Whether they like their sport",
+    "Whether their parents did sports",
+    "Whether the injuries were painful, since an injury without pain is not an injury"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Studies that hold hours constant still find some extra risk, but a smaller one.",
+    "options": [
+     "Right: hours may be a third variable.",
+     "This matters for fun and not for the strain on a tendon.",
+     "It could matter a little and is no obvious cause.",
+     "Pain does not decide what caused it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-growth-10",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-growth",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is a growing child's body especially open to overuse?",
+   "stimulus": "school-age-growth-s3",
+   "options": [
+    "Children feel no pain",
+    "Children have more bones than they need",
+    "Children are less brave than adults and move in a stiffer way",
+    "The growth zones near the ends of bones are softer"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Varied movement spreads the load, and it builds more skills.",
+    "options": [
+     "They do, and pain is a signal to rest.",
+     "Some bones fuse later. This is not the reason here.",
+     "This has no support.",
+     "Right: repeated pulling can irritate them."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-growth-11",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-growth",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Priya, 8, coughs at night and gets short of breath in gym class. She has started to say that she hates sports. What is the most useful next step?",
+   "options": [
+    "Accept that sports are not for her",
+    "Ask her to try harder in class",
+    "Have a doctor look for asthma",
+    "Wait a year, because coughing at night is a normal part of growing at the age of 8"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Asthma is among the most common long-term conditions of childhood and a common reason to miss school.",
+    "options": [
+     "That might leave a treatable condition undiscovered.",
+     "Effort does not open narrow airways.",
+     "Right: cough at night and trouble with exercise are typical signs, and treatment lets most children play.",
+     "Repeated coughing at night is worth a visit."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-growth-12",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-growth",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about body mass index in children are right? Select all that apply.",
+   "options": [
+    "It is read against children of the same age and sex",
+    "It measures body fat directly",
+    "It is a first check and not a diagnosis",
+    "A child above the 95th percentile is ill"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "It is a cheap and quick number, and that is both its strength and its weakness.",
+    "options": [
+     "Correct: the same number means different things at 5 and at 15.",
+     "It uses height and weight. Muscle counts as well.",
+     "Correct: a doctor looks at growth, family, health and daily life.",
+     "The risk of some illnesses is higher. This child may be healthy now."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-growth-13",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-growth",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which skill is new in middle childhood for most children? Select all that apply.",
+   "options": [
+    "Walking up stairs",
+    "Hitting a moving ball with a bat",
+    "Sitting without support",
+    "Drawing a person with a head and legs"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Faster reactions, better balance and practice come together.",
+    "options": [
+     "This comes in the toddler years.",
+     "Correct: judging speed and timing the swing takes until about 8 to 10.",
+     "This is a skill of the first year.",
+     "This starts at about 3 to 4."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-growth-14",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-growth",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A class weighs all children in the gym and reads the numbers aloud. Rosa, 9, is teased for weeks. What does research say about such teasing?",
+   "options": [
+    "It motivates children to live more healthily",
+    "It harms well-being and tends to make health habits worse",
+    "It has no effect at this age",
+    "It is helpful when the teacher explains the numbers to the class in a friendly way"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Health checks belong in a private room. Schools can work on food, movement and kindness for everyone.",
+    "options": [
+     "Studies find the opposite.",
+     "Right: teased children move less and feel worse.",
+     "Nine-year-olds care a great deal about what classmates say.",
+     "A friendly tone does not make a private number public property."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-growth-15",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-growth",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the description of the teeth.",
+   "why": {
+    "correct": "The gap-toothed smile is a good sign of the first school years."
+   },
+   "specific": {
+    "frame": "The first permanent teeth come in at about ___ years. They are mostly ___. By about ___ years most children have all their permanent teeth except the wisdom teeth.",
+    "slots": {
+     "a": {
+      "label": "Start",
+      "options": [
+       "6",
+       "2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "At 2 the last baby teeth are coming in."
+      }
+     },
+     "b": {
+      "label": "Which",
+      "options": [
+       "lower front teeth and the first back molars",
+       "wisdom teeth"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "These come last, mostly after 17."
+      }
+     },
+     "c": {
+      "label": "Complete",
+      "options": [
+       "12 to 13",
+       "8"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "At 8 the mouth holds a mixture of both sets."
+      }
+     }
+    },
+    "model": "The first permanent teeth come in at about 6 years. They are mostly lower front teeth and the first back molars. By about 12 to 13 years most children have all their permanent teeth except the wisdom teeth."
+   }
+  },
+  {
+   "id": "dvp-school-age-growth-16",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-growth",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A city adds a daily 30-minute recess to 10 schools, picked by lot from 20 volunteers. After a year the children in these schools run farther in five minutes. Which conclusion fits?",
+   "options": [
+    "More recess improved fitness in these schools",
+    "Recess makes children taller",
+    "The children in the other schools are lazy",
+    "Nothing can be said, because the schools had volunteered"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Volunteer schools may be keener than others. A test in ordinary schools would be the next step.",
+    "options": [
+     "Right: the lot makes other causes unlikely.",
+     "Height was not measured.",
+     "They had less time to move at school.",
+     "Both groups had volunteered. This limits to whom the result applies, not whether recess worked."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-growth-17",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-growth",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two 10-year-olds stand back to back. Girl A is 144 cm, boy B is 137 cm. The coach says that B \"has fallen behind\". What is a better reading?",
+   "options": [
+    "B needs a special diet",
+    "A has a growth disorder",
+    "Many girls start their fast growth earlier",
+    "Boys end up shorter than girls in most countries, so nothing is wrong with him"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "At 10 or 11 many classes have more tall girls than tall boys. A few years later this turns around.",
+    "options": [
+     "His height is within the ordinary range.",
+     "144 cm is well within the ordinary range at 10.",
+     "Right: boys on average start about two years later.",
+     "As adults men are taller than women on average."
+    ]
+   }
+  }
+ ]
+}
