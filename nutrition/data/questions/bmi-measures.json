@@ -1,0 +1,693 @@
+{
+ "stimuli": {
+  "bmi-measures-s1": {
+   "kind": "quantitative",
+   "title": "Four adults at a health fair",
+   "text": "All four are invented. A nurse writes down height, weight and waist.",
+   "invented": true,
+   "table": {
+    "caption": "Four adults (invented data for practice)",
+    "cols": [
+     "Person",
+     "Height (m)",
+     "Weight (kg)",
+     "Waist (cm)"
+    ],
+    "rows": [
+     [
+      "Jonah, plays rugby",
+      "1.85",
+      "104",
+      "91"
+     ],
+     [
+      "Ruth, retired",
+      "1.60",
+      "60",
+      "92"
+     ],
+     [
+      "Emre, baker",
+      "1.75",
+      "95",
+      "110"
+     ],
+     [
+      "Lucia, dancer",
+      "1.70",
+      "66",
+      "74"
+     ]
+    ]
+   }
+  },
+  "bmi-measures-s2": {
+   "kind": "quantitative",
+   "title": "BMI and fat in one thousand adults",
+   "text": "An invented study compares a BMI of 30 or more with a DXA scan. The scan is taken as the truth about excess body fat.",
+   "invented": true,
+   "table": {
+    "caption": "Two tests in the same people (invented data for practice)",
+    "cols": [
+     "Group",
+     "BMI under 30",
+     "BMI 30 or more",
+     "All"
+    ],
+    "rows": [
+     [
+      "Excess body fat on the scan",
+      "190",
+      "210",
+      "400"
+     ],
+     [
+      "No excess body fat",
+      "585",
+      "15",
+      "600"
+     ]
+    ]
+   }
+  },
+  "bmi-measures-s3": {
+   "kind": "quantitative",
+   "title": "Obesity in the United States",
+   "text": "The figures come from measured heights and weights of adults from 20 years on, August 2021 to August 2023. Obesity means a BMI of 30 or more.",
+   "source": "CDC, National Center for Health Statistics, Data Brief 508 (2024)",
+   "table": {
+    "caption": "Share of adults with obesity",
+    "cols": [
+     "Group",
+     "Adults with obesity (%)"
+    ],
+    "rows": [
+     [
+      "All adults",
+      "40.3"
+     ],
+     [
+      "20 to 39 years",
+      "35.5"
+     ],
+     [
+      "40 to 59 years",
+      "46.4"
+     ],
+     [
+      "60 years and over",
+      "38.9"
+     ],
+     [
+      "Bachelor's degree or more",
+      "31.6"
+     ],
+     [
+      "High school diploma or less",
+      "44.6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-bmi-measures-1",
+   "unit": "energy-weight",
+   "topic": "bmi-measures",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does BMI compare?",
+   "options": [
+    "Weight with height",
+    "Fat with muscle",
+    "Waist with hips",
+    "Weight with age"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It was made to describe populations, and later it was taken up in clinics.",
+    "options": [
+     "Right: weight in kilograms divided by height in meters squared.",
+     "BMI uses neither. It cannot tell them apart.",
+     "That is another measure.",
+     "Age is not part of the formula for adults."
+    ]
+   }
+  },
+  {
+   "id": "ntr-bmi-measures-2",
+   "unit": "energy-weight",
+   "topic": "bmi-measures",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the calculation for the BMI of Jonah.",
+   "stimulus": "bmi-measures-s1",
+   "why": {
+    "correct": "$\\frac{104}{1.85^2} = \\frac{104}{3.42} = 30.4$ kg/m²."
+   },
+   "setup": {
+    "answer": "104 / 1.85^2",
+    "mistakes": [
+     {
+      "expr": "104*1 / 1.85",
+      "why": "Square the height first. BMI divides by height times height."
+     },
+     {
+      "expr": "1.85^2 / 104",
+      "why": "Weight goes on top and the square of the height below."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "bmi",
+      "args": [
+       104,
+       1.85
+      ]
+     },
+     "prob": false,
+     "tol": 0.15
+    }
+   }
+  },
+  {
+   "id": "ntr-bmi-measures-3",
+   "unit": "energy-weight",
+   "topic": "bmi-measures",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the BMI of Ruth?",
+   "stimulus": "bmi-measures-s1",
+   "why": {
+    "correct": "$\\frac{60}{1.60^2} = \\frac{60}{2.56} = 23.4$ kg/m²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "bmi",
+     "args": [
+      60,
+      1.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        1.6
+       ]
+      },
+      "why": "Square the height first: 1.60 × 1.60 = 2.56."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-bmi-measures-4",
+   "unit": "energy-weight",
+   "topic": "bmi-measures",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By BMI, Jonah has obesity and Ruth does not. Why is this misleading?",
+   "stimulus": "bmi-measures-s1",
+   "options": [
+    "His height was measured wrongly",
+    "BMI is not valid for women",
+    "He has much muscle, and her waist is large",
+    "He is younger, and BMI falls with age"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "BMI cannot see what the weight is made of or where the fat lies.",
+    "options": [
+     "Nothing suggests that.",
+     "It is used for both sexes, with the same limits.",
+     "Right: his waist is 49% of his height, and hers is 58%.",
+     "The formula does not use age."
+    ]
+   }
+  },
+  {
+   "id": "ntr-bmi-measures-5",
+   "unit": "energy-weight",
+   "topic": "bmi-measures",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the waist-to-height ratio of Emre? Use the same unit for both.",
+   "stimulus": "bmi-measures-s1",
+   "why": {
+    "correct": "$\\frac{110}{175} = 0.63$, above 0.5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      110,
+      175
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        110,
+        1.75
+       ]
+      },
+      "why": "Waist is in centimeters and height in meters. Turn 1.75 m into 175 cm."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        175,
+        110
+       ]
+      },
+      "why": "Waist goes on top. You turned it around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-bmi-measures-6",
+   "unit": "energy-weight",
+   "topic": "bmi-measures",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the people with excess body fat have a BMI of 30 or more?",
+   "stimulus": "bmi-measures-s2",
+   "why": {
+    "correct": "$\\frac{210}{400} \\times 100 = 52.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      210,
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        210,
+        225
+       ]
+      },
+      "why": "That is the share with excess fat among those with a high BMI. The question starts from the 400."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        210,
+        1000
+       ]
+      },
+      "why": "Divide by the 400 people with excess fat, not by all 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-bmi-measures-7",
+   "unit": "energy-weight",
+   "topic": "bmi-measures",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Of the people with a BMI of 30 or more, what percent have excess body fat on the scan?",
+   "stimulus": "bmi-measures-s2",
+   "why": {
+    "correct": "$210 + 15 = 225$ people, and $\\frac{210}{225} \\times 100 = 93\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      210,
+      225
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        210,
+        400
+       ]
+      },
+      "why": "That starts from the people with excess fat. Here you start from those with a high BMI."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-bmi-measures-8",
+   "unit": "energy-weight",
+   "topic": "bmi-measures",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the two results say about BMI?",
+   "stimulus": "bmi-measures-s2",
+   "options": [
+    "A high BMI is most often a false alarm",
+    "A high BMI is mostly right; many are missed",
+    "BMI finds each person with excess fat",
+    "BMI is as good as a scan"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "That is why a waist measure is often added.",
+    "options": [
+     "Just 15 of 225 are false alarms.",
+     "Right: 190 of the 400 people with excess fat have a BMI under 30.",
+     "It misses 190 of 400.",
+     "Then the two tests would agree."
+    ]
+   }
+  },
+  {
+   "id": "ntr-bmi-measures-9",
+   "unit": "energy-weight",
+   "topic": "bmi-measures",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which age group has the highest share?",
+   "stimulus": "bmi-measures-s3",
+   "options": [
+    "20 to 39 years",
+    "60 years and over",
+    "The shares are equal",
+    "40 to 59 years"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Weight tends to rise through midlife.",
+    "options": [
+     "It is the lowest of the three, 35.5%.",
+     "The value is 38.9%, below that of midlife.",
+     "They differ by more than 10 points.",
+     "Right: 46.4%."
+    ]
+   }
+  },
+  {
+   "id": "ntr-bmi-measures-10",
+   "unit": "energy-weight",
+   "topic": "bmi-measures",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many percentage points higher is the share among adults with a high school diploma or less than among those with a bachelor's degree or more?",
+   "stimulus": "bmi-measures-s3",
+   "why": {
+    "correct": "$44.6 - 31.6 = 13.0$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      44.6,
+      31.6
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        31.6,
+        44.6
+       ]
+      },
+      "why": "That is the relative difference in percent. Points are a plain difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-bmi-measures-11",
+   "unit": "energy-weight",
+   "topic": "bmi-measures",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What can you conclude from the numbers on education?",
+   "stimulus": "bmi-measures-s3",
+   "options": [
+    "The two are linked, whatever the cause",
+    "A degree lowers body weight",
+    "People without a degree know less about food",
+    "The heights were measured wrongly"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Groups differ in many ways at once.",
+    "options": [
+     "Right: a survey like this shows a link. Income, work or place may be behind it.",
+     "The survey cannot show that.",
+     "Knowledge was not measured. Money, time and neighborhood also differ.",
+     "Nothing suggests that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-bmi-measures-12",
+   "unit": "energy-weight",
+   "topic": "bmi-measures",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentence about the use of BMI.",
+   "why": {
+    "correct": "The American Medical Association advised in 2023 not to use BMI alone."
+   },
+   "specific": {
+    "frame": "BMI is a ___ measure. A high or low value is a reason to ___. To judge where fat lies, a clinic adds the ___.",
+    "slots": {
+     "a": {
+      "label": "Kind",
+      "options": [
+       "screening",
+       "final"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "BMI cannot make a diagnosis by itself."
+      }
+     },
+     "b": {
+      "label": "What next",
+      "options": [
+       "look closer",
+       "start treatment at once"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Treatment needs a full picture of health first."
+      }
+     },
+     "c": {
+      "label": "Added measure",
+      "options": [
+       "waist",
+       "shoe size"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Shoe size says nothing about fat."
+      }
+     }
+    },
+    "model": "BMI is a screening measure. A high or low value is a reason to look closer. To judge where fat lies, a clinic adds the waist."
+   }
+  },
+  {
+   "id": "ntr-bmi-measures-13",
+   "unit": "energy-weight",
+   "topic": "bmi-measures",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented adult weighs 76 kg and is 1.74 m tall. What is the BMI?",
+   "why": {
+    "correct": "$\\frac{76}{1.74^2} = \\frac{76}{3.03} = 25.1$ kg/m²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "bmi",
+     "args": [
+      76,
+      1.74
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        76,
+        1.74
+       ]
+      },
+      "why": "Square the height first: 1.74 × 1.74 = 3.03."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-bmi-measures-14",
+   "unit": "energy-weight",
+   "topic": "bmi-measures",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person with a BMI of 25.1 reads: \"You are overweight.\" Last month the value was 24.9. What is the most sensible view?",
+   "options": [
+    "Health has changed in one month",
+    "The formula has a mistake",
+    "The person should have had a scan at 24.9",
+    "Risk does not jump at a line"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Categories have sharp edges. Bodies do not.",
+    "options": [
+     "A change of 0.2 is within a glass or two of water.",
+     "It gives what it is meant to give.",
+     "Nothing points to that.",
+     "Right: limits are drawn for convenience, and risk changes slowly on both sides."
+    ]
+   }
+  },
+  {
+   "id": "ntr-bmi-measures-15",
+   "unit": "energy-weight",
+   "topic": "bmi-measures",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "For many Asian populations, health bodies use lower BMI limits, for example 23 in place of 25. What is the reason?",
+   "options": [
+    "Asian adults are measured with other scales",
+    "Risk rises at a lower BMI on average",
+    "Asian adults have denser bones",
+    "The formula for BMI is different in Asia"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Limits are drawn by people from data of certain populations.",
+    "options": [
+     "A kilogram is the same everywhere.",
+     "Right: type 2 diabetes is more common at the same BMI, partly because more fat lies in the belly.",
+     "That would point the other way.",
+     "The formula is the same. The limits differ."
+    ]
+   }
+  },
+  {
+   "id": "ntr-bmi-measures-16",
+   "unit": "energy-weight",
+   "topic": "bmi-measures",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For whom is the BMI of adults a poor guide? Select all that apply.",
+   "options": [
+    "A pregnant person",
+    "A child of 9 years",
+    "An office worker of 40 years",
+    "A person who measures in pounds"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Very muscular people, people with swelling and many older adults belong here too.",
+    "options": [
+     "Right: the weight includes the baby, fluid and new tissue.",
+     "Right: children are compared with others of the same age and sex.",
+     "Not right: it is a rough guide here, best with the waist.",
+     "Not right: pounds and inches can be converted."
+    ]
+   }
+  },
+  {
+   "id": "ntr-bmi-measures-17",
+   "unit": "energy-weight",
+   "topic": "bmi-measures",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about BMI are right? Select all that apply.",
+   "options": [
+    "It measures body fat",
+    "It shows where fat lies",
+    "It is cheap, quick and useful for large groups",
+    "It tells whether a person is healthy"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A tool for groups gets into trouble when it is used as a verdict on one person.",
+    "options": [
+     "Not right: it uses weight and height, and fat is not measured.",
+     "Not right: a waist measure hints at that.",
+     "Right: that is why nearly all surveys use it.",
+     "Not right: people can be ill or well at any BMI."
+    ]
+   }
+  }
+ ]
+}
