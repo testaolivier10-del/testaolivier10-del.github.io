@@ -1,0 +1,578 @@
+{
+ "stimuli": {
+  "squeeze-trig-limits-s1": {
+   "kind": "quantitative",
+   "title": "Between a line and a parabola",
+   "text": "A function $f$ satisfies $4x - 1 \\le f(x) \\le x^2 + 3$ for each $x$.",
+   "invented": true,
+   "table": {
+    "caption": "The two bounds (invented data for practice)",
+    "cols": [
+     "$x$",
+     "1",
+     "2",
+     "3"
+    ],
+    "rows": [
+     [
+      "Lower bound $4x - 1$",
+      "3",
+      "7",
+      "11"
+     ],
+     [
+      "Upper bound $x^2 + 3$",
+      "4",
+      "7",
+      "12"
+     ]
+    ]
+   }
+  },
+  "squeeze-trig-limits-s2": {
+   "kind": "visual",
+   "title": "Three areas",
+   "text": "The angle $\\theta$ is in radians, between 0 and $\\frac{\\pi}{2}$, and the circle has radius 1.",
+   "invented": true,
+   "figure": "squeeze-trig-limits-areas"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-squeeze-trig-limits-1",
+   "unit": "limits",
+   "topic": "squeeze-trig-limits",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the squeeze theorem need?",
+   "options": [
+    "Two bounds with the same limit at $a$",
+    "Two bounds that have limits at $a$",
+    "A lower bound whose limit is 0",
+    "A function that has a value at $a$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Same limit above and below: that is the whole condition, together with the inequality near $a$.",
+    "options": [
+     "Right: if both bounds head for $L$, whatever lies between them has nowhere else to go.",
+     "The two limits have to be equal. Bounds heading for 3 and 4 leave room.",
+     "The limit may be any number. One bound alone is not enough.",
+     "The value at $a$ plays no part."
+    ]
+   }
+  },
+  {
+   "id": "ccl-squeeze-trig-limits-2",
+   "unit": "limits",
+   "topic": "squeeze-trig-limits",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\lim_{x \\to 2} f(x)$.",
+   "stimulus": "squeeze-trig-limits-s1",
+   "why": {
+    "correct": "Both bounds go to 7 at $x = 2$, so $f$ does as well."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "4x-1",
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "2 is the input. Put it into the bounds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-squeeze-trig-limits-3",
+   "unit": "limits",
+   "topic": "squeeze-trig-limits",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the inequality say about $\\lim_{x \\to 1} f(x)$ ?",
+   "stimulus": "squeeze-trig-limits-s1",
+   "options": [
+    "It is 3.5, halfway between the bounds",
+    "It does not exist",
+    "If it exists, it lies from 3 to 4",
+    "It is 3, the lower bound"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Bounds with different limits give a range for the limit, not a value.",
+    "options": [
+     "A bound does not tell you where in between the outputs lie.",
+     "It may exist. The inequality just does not settle it.",
+     "Right: the bounds head for 3 and 4, so there is room left.",
+     "Nothing pushes $f$ down to the lower bound."
+    ]
+   }
+  },
+  {
+   "id": "ccl-squeeze-trig-limits-4",
+   "unit": "limits",
+   "topic": "squeeze-trig-limits",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is $f(2)$ ?",
+   "stimulus": "squeeze-trig-limits-s1",
+   "why": {
+    "correct": "The inequality holds at $x = 2$ too: $7 \\le f(2) \\le 7$. So $f(2) = 7$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "x^2+3",
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The inequality is given for each $x$, and 2 is included."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-squeeze-trig-limits-5",
+   "unit": "limits",
+   "topic": "squeeze-trig-limits",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Another function satisfies $2 \\le f(x) \\le 2 + 5|x|$ for $x \\ne 0$. At which point can you use the squeeze theorem?",
+   "stimulus": "squeeze-trig-limits-s1",
+   "options": [
+    "At $x = 2$",
+    "At $x = 0$",
+    "At each $x$",
+    "At $x = 5$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for the point where the two bounds meet.",
+    "options": [
+     "There the upper bound heads for 12 and the lower one for 2.",
+     "Right: $5|x| \\to 0$, so both bounds head for 2.",
+     "The bounds come together at one place only.",
+     "The upper bound heads for 27 there."
+    ]
+   }
+  },
+  {
+   "id": "ccl-squeeze-trig-limits-6",
+   "unit": "limits",
+   "topic": "squeeze-trig-limits",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the area of the green triangle in terms of $\\theta$.",
+   "stimulus": "squeeze-trig-limits-s2",
+   "why": {
+    "correct": "The base is 1 and the height is $\\sin\\theta$: area $\\frac{1}{2}\\sin\\theta$."
+   },
+   "expr": {
+    "answer": "sin(theta)/2",
+    "vars": [
+     "theta"
+    ],
+    "domain": [
+     0.1,
+     1.4
+    ],
+    "mistakes": [
+     {
+      "expr": "sin(theta)",
+      "why": "A triangle takes half of base times height."
+     },
+     {
+      "expr": "sin(theta)cos(theta)/2",
+      "why": "That is the triangle left of the dashed line. The base of the green one is the whole radius."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-squeeze-trig-limits-7",
+   "unit": "limits",
+   "topic": "squeeze-trig-limits",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the area of the slice of the circle with angle $\\theta$.",
+   "stimulus": "squeeze-trig-limits-s2",
+   "why": {
+    "correct": "The full circle has area $\\pi$ and angle $2\\pi$. The slice has the share $\\frac{\\theta}{2\\pi}$, so its area is $\\frac{\\theta}{2}$."
+   },
+   "expr": {
+    "answer": "theta/2",
+    "vars": [
+     "theta"
+    ],
+    "domain": [
+     0.1,
+     1.4
+    ],
+    "mistakes": [
+     {
+      "expr": "theta",
+      "why": "That is the length of the arc."
+     },
+     {
+      "expr": "pi*theta/360",
+      "why": "That formula is for degrees. Here $\\theta$ is in radians."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-squeeze-trig-limits-8",
+   "unit": "limits",
+   "topic": "squeeze-trig-limits",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Divide $\\frac{\\sin\\theta}{2} \\le \\frac{\\theta}{2} \\le \\frac{\\tan\\theta}{2}$ by $\\frac{\\sin\\theta}{2}$ and turn each part over. What do you get?",
+   "stimulus": "squeeze-trig-limits-s2",
+   "options": [
+    "$1 \\le \\frac{\\sin\\theta}{\\theta} \\le \\cos\\theta$",
+    "$\\cos\\theta \\le \\frac{\\theta}{\\sin\\theta} \\le 1$",
+    "$\\sin\\theta \\le \\frac{\\sin\\theta}{\\theta} \\le 1$",
+    "$\\cos\\theta \\le \\frac{\\sin\\theta}{\\theta} \\le 1$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Both ends go to 1 as $\\theta \\to 0$. By the squeeze theorem, so does the middle.",
+    "options": [
+     "Turning positive fractions over reverses the inequality.",
+     "The middle was turned over the wrong number of times.",
+     "$\\frac{\\tan\\theta}{\\sin\\theta} = \\frac{1}{\\cos\\theta}$, which turns into $\\cos\\theta$.",
+     "Right: first $1 \\le \\frac{\\theta}{\\sin\\theta} \\le \\frac{1}{\\cos\\theta}$, and then everything is turned over."
+    ]
+   }
+  },
+  {
+   "id": "ccl-squeeze-trig-limits-9",
+   "unit": "limits",
+   "topic": "squeeze-trig-limits",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\lim_{x \\to 0} \\frac{\\sin 5x}{3x}$. Type a fraction or three decimals.",
+   "why": {
+    "correct": "$\\frac{\\sin 5x}{3x} = \\frac{5}{3} \\cdot \\frac{\\sin 5x}{5x} \\to \\frac{5}{3} \\cdot 1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "The input of the sine is $5x$, but the bottom is $3x$. Make them match."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        5
+       ]
+      },
+      "why": "The number inside the sine goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-squeeze-trig-limits-10",
+   "unit": "limits",
+   "topic": "squeeze-trig-limits",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $\\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2}$.",
+   "why": {
+    "correct": "Multiply by $1 + \\cos x$: $\\frac{\\sin^2 x}{x^2 (1 + \\cos x)} = \\left(\\frac{\\sin x}{x}\\right)^2 \\cdot \\frac{1}{1 + \\cos x} \\to 1 \\cdot \\frac{1}{2}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "That is the limit with $x$ below. Here the bottom is $x^2$."
+     },
+     {
+      "value": 1,
+      "why": "The factor $\\frac{1}{1 + \\cos x}$ goes to $\\frac{1}{2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-squeeze-trig-limits-11",
+   "unit": "limits",
+   "topic": "squeeze-trig-limits",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\lim_{x \\to 0} \\frac{\\tan 4x}{\\sin 7x}$. Type a fraction or three decimals.",
+   "why": {
+    "correct": "$\\frac{\\sin 4x}{\\sin 7x} \\cdot \\frac{1}{\\cos 4x}$. Now $\\sin 4x$ behaves like $4x$ and $\\sin 7x$ like $7x$ near 0, so the limit is $\\frac{4}{7} \\cdot 1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      7
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Both go to 0, but not at the same pace: compare $4x$ with $7x$."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7,
+        4
+       ]
+      },
+      "why": "The 7 belongs to the bottom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-squeeze-trig-limits-12",
+   "unit": "limits",
+   "topic": "squeeze-trig-limits",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write $\\lim_{x \\to 0} \\frac{\\sin ax}{\\sin bx}$ in terms of $a$ and $b$, both not 0.",
+   "why": {
+    "correct": "$\\frac{\\sin ax}{ax} \\cdot \\frac{bx}{\\sin bx} \\cdot \\frac{ax}{bx} \\to 1 \\cdot 1 \\cdot \\frac{a}{b}$."
+   },
+   "expr": {
+    "answer": "a/b",
+    "vars": [
+     "a",
+     "b"
+    ],
+    "domain": [
+     0.5,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "b/a",
+      "why": "The number from the top stays on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-squeeze-trig-limits-13",
+   "unit": "limits",
+   "topic": "squeeze-trig-limits",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A calculator is in degree mode, so its key SIN gives $\\sin\\frac{\\pi x}{180}$. What would it show for the limit of SIN$(x)$ over $x$ as $x \\to 0$ ? Give the exact value.",
+   "why": {
+    "correct": "$\\frac{\\sin\\frac{\\pi x}{180}}{x} = \\frac{\\pi}{180} \\cdot \\frac{\\sin\\frac{\\pi x}{180}}{\\frac{\\pi x}{180}} \\to \\frac{\\pi}{180} \\approx 0.0175$."
+   },
+   "expr": {
+    "answer": "pi/180",
+    "mistakes": [
+     {
+      "expr": "1",
+      "why": "That is the limit in radians. In degrees an extra factor appears."
+     },
+     {
+      "expr": "180/pi",
+      "why": "The factor sits inside the sine, so it goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-squeeze-trig-limits-14",
+   "unit": "limits",
+   "topic": "squeeze-trig-limits",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $\\lim_{x \\to 1} \\frac{\\sin(x - 1)}{x^2 - 1}$.",
+   "why": {
+    "correct": "$\\frac{\\sin(x - 1)}{(x - 1)(x + 1)} = \\frac{\\sin(x - 1)}{x - 1} \\cdot \\frac{1}{x + 1} \\to 1 \\cdot \\frac{1}{2}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "After the special limit a factor $\\frac{1}{x + 1}$ is left."
+     },
+     {
+      "value": 0,
+      "why": "Both parts go to 0. Factor the bottom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-squeeze-trig-limits-15",
+   "unit": "limits",
+   "topic": "squeeze-trig-limits",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which argument proves that $\\lim_{x \\to 0} x^2\\cos\\frac{9}{x} = 0$ ?",
+   "options": [
+    "$\\cos\\frac{9}{x}$ goes to 1, and $0 \\cdot 1 = 0$",
+    "Substituting 0 gives $0 \\cdot \\cos\\frac{9}{0} = 0$",
+    "$-x^2 \\le x^2\\cos\\frac{9}{x} \\le x^2$, and both ends go to 0",
+    "$-1 \\le \\cos\\frac{9}{x} \\le 1$, and the average of −1 and 1 is 0"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Inequality, limits of both bounds, name of the theorem: these three make a full proof.",
+    "options": [
+     "$\\frac{9}{x}$ does not go to 0. The cosine keeps swinging.",
+     "$\\frac{9}{0}$ is not a number.",
+     "Right: cosine lies between −1 and 1, and multiplying by $x^2 \\ge 0$ keeps the order.",
+     "An average proves nothing. You need the factor $x^2$ in the bounds."
+    ]
+   }
+  },
+  {
+   "id": "ccl-squeeze-trig-limits-16",
+   "unit": "limits",
+   "topic": "squeeze-trig-limits",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which limits are equal to 1? Select all that apply.",
+   "options": [
+    "$\\lim_{x \\to \\pi} \\frac{\\sin x}{x}$",
+    "$\\lim_{x \\to 0} \\frac{x}{\\sin x}$",
+    "$\\lim_{x \\to 0} \\frac{\\cos x}{x}$",
+    "$\\lim_{x \\to 0} \\frac{\\sin(x^2)}{x^2}$"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "The special limit needs an input that goes to 0 and a bottom that matches it.",
+    "options": [
+     "This one is $\\frac{0}{\\pi} = 0$. Substitution works, since the bottom is not 0.",
+     "Yes: one over a quotient that goes to 1.",
+     "The top goes to 1 and the bottom to 0, so it does not exist.",
+     "Yes: $x^2$ goes to 0, and the input of the sine matches the bottom."
+    ]
+   }
+  },
+  {
+   "id": "ccl-squeeze-trig-limits-17",
+   "unit": "limits",
+   "topic": "squeeze-trig-limits",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\lim_{x \\to 0} x^2 \\csc^2(3x)$. Type a fraction or three decimals.",
+   "why": {
+    "correct": "$x^2\\csc^2(3x) = \\left(\\frac{x}{\\sin 3x}\\right)^2 = \\left(\\frac{1}{3} \\cdot \\frac{3x}{\\sin 3x}\\right)^2 \\to \\frac{1}{9}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "The sine is in the bottom, so the 3 ends up there too."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        3
+       ]
+      },
+      "why": "The whole quotient is squared, the $\\frac{1}{3}$ as well."
+     }
+    ]
+   }
+  }
+ ]
+}

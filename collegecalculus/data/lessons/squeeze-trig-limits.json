@@ -1,0 +1,71 @@
+{
+ "topic": "squeeze-trig-limits",
+ "hook": "Two police officers walk a third person to the station, one on each side. It does not matter how much the person in the middle weaves about. If both officers go into the station, so does the person between them.",
+ "prereq": [
+  {
+   "q": "What are the lowest and highest values of $\\cos\\theta$ ?",
+   "options": [
+    "−1 and 1",
+    "0 and 1",
+    "−$\\pi$ and $\\pi$"
+   ],
+   "correct": 0,
+   "why": "The cosine is a coordinate on a circle of radius 1.",
+   "review": "trig-review"
+  },
+  {
+   "q": "What does $\\frac{0}{0}$ tell you about a limit?",
+   "options": [
+    "More work is needed",
+    "It is 0",
+    "It does not exist"
+   ],
+   "correct": 0,
+   "why": "The form is indeterminate.",
+   "review": "algebraic-limits"
+  }
+ ],
+ "figure": {
+  "figure": "squeeze-trig-limits-squeeze",
+  "caption": "The curve swings without end, but its room shrinks to nothing at 0."
+ },
+ "chain": [
+  {
+   "cause": "A function is caught between two others near $a$",
+   "effect": "it cannot leave the gap"
+  },
+  {
+   "cause": "The two bounds head for the same number $L$",
+   "effect": "the gap closes at $a$"
+  },
+  {
+   "cause": "The gap closes",
+   "effect": "the function in the middle heads for $L$ too"
+  },
+  {
+   "cause": "The bounds $\\cos x$ and 1 catch $\\frac{\\sin x}{x}$",
+   "effect": "its limit at 0 is 1"
+  }
+ ],
+ "ideas": [
+  "Swinging factor times a factor that goes to 0: start from $-1 \\le \\sin(\\ldots) \\le 1$.",
+  "Multiply an inequality by something that is not negative, such as $x^2$ or $|x|$.",
+  "In radians, $\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$ and $\\lim_{x \\to 0} \\frac{1 - \\cos x}{x} = 0$.",
+  "Make the bottom match the input of the sine: $\\frac{\\sin 5x}{x} = 5 \\cdot \\frac{\\sin 5x}{5x}$."
+ ],
+ "misconception": {
+  "wrong": "$\\frac{\\sin 5x}{x} \\to 1$, because \"sine over $x$ goes to 1\".",
+  "right": "The bottom has to be the same as the input. $\\frac{\\sin 5x}{x} = 5 \\cdot \\frac{\\sin 5x}{5x} \\to 5$."
+ },
+ "check": [
+  "ccl-squeeze-trig-limits-1",
+  "ccl-squeeze-trig-limits-6",
+  "ccl-squeeze-trig-limits-7",
+  "ccl-squeeze-trig-limits-8",
+  "ccl-squeeze-trig-limits-9",
+  "ccl-squeeze-trig-limits-10",
+  "ccl-squeeze-trig-limits-13",
+  "ccl-squeeze-trig-limits-15"
+ ],
+ "summary": "The squeeze theorem finds a limit by trapping a function between two others with the same limit. It is the tool for swinging functions, and it proves that (sin x)/x goes to 1 at 0 when x is in radians. From that one limit you get many others by matching the bottom to the input of the sine. The bounds must meet, or the theorem says nothing."
+}

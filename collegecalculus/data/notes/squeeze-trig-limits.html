@@ -1,0 +1,47 @@
+<p>Some limits resist algebra. In $x^2 \cos\frac{9}{x}$ the cosine swings faster and faster near 0, and no factor cancels. In $\frac{\sin x}{x}$ there is nothing to factor either. Both give way to one idea: trap the function between two simple ones.</p>
+
+<h2>The squeeze theorem</h2>
+<p>However wild it gets, a cosine lies between −1 and 1. So for every $x \ne 0$</p>
+<p>$$-x^2 \le x^2\cos\frac{9}{x} \le x^2$$</p>
+<p>Both outer functions go to 0 as $x \to 0$. The one in the middle has no other place to go.</p>
+<figure id="fig-squeeze" data-fig="squeeze-trig-limits-squeeze"><figcaption>The room between the two parabolas closes at 0.</figcaption></figure>
+<p>In general, the <b>squeeze theorem</b> says: suppose $g(x) \le f(x) \le h(x)$ for all $x$ near $a$, except perhaps at $a$. If $g$ and $h$ both have the limit $L$ at $a$, then $f$ has the limit $L$ too. Some books call it the sandwich theorem.</p>
+<p>Two conditions, then: the inequality near $a$, and the <i>same</i> limit on both sides. If the bounds head for 3 and 4, the theorem gives no limit. A clean proof has three lines, one for the inequality, one for the two outer limits, and one for the conclusion with the name of the theorem.</p>
+<div class="worked">
+<p><b>Worked problem: take care with the sign.</b> Show that $\lim_{x \to 0} x\,e^{\sin(1/x)} = 0$.</p>
+<p><b>1. Bound the swinging part:</b> $-1 \le \sin\frac{1}{x} \le 1$, and $e^x$ climbs, so $e^{-1} \le e^{\sin(1/x)} \le e$.</p>
+<p><b>2. Multiply by the size of $x$:</b> $0 \le |x|\,e^{\sin(1/x)} \le e|x|$. We use $|x|$ because multiplying by a negative $x$ would turn the inequality around.</p>
+<p><b>3. Squeeze:</b> 0 and $e|x|$ both go to 0, so $|x|\,e^{\sin(1/x)} \to 0$. If the size of a function goes to 0, so does the function.</p>
+</div>
+
+<h2>The limit that trig calculus is built on</h2>
+<p>Substitute $x = 0$ into $\frac{\sin x}{x}$ and you get $\frac{0}{0}$. A table suggests 1: at $x = 0.1$ the quotient is 0.99833, at $x = 0.01$ it is 0.99998. Here is the proof, from a picture.</p>
+<figure id="fig-areas" data-fig="squeeze-trig-limits-areas"><figcaption>The green triangle fits into the blue slice, and the slice fits into the orange triangle.</figcaption></figure>
+<p>The circle has radius 1. The green triangle has area $\frac{1}{2}\sin\theta$. The slice of the circle has area $\frac{1}{2}\theta$, and this is where radians matter. The orange triangle has area $\frac{1}{2}\tan\theta$. Each is inside the next:</p>
+<p>$$\sin\theta \le \theta \le \frac{\sin\theta}{\cos\theta}$$</p>
+<p>Divide by $\sin\theta$, which is positive here, and turn the fractions over. The order reverses:</p>
+<p>$$\cos\theta \le \frac{\sin\theta}{\theta} \le 1$$</p>
+<p>As $\theta \to 0$ the left side goes to 1. So the middle goes to 1. For negative angles nothing changes, because $\frac{\sin\theta}{\theta}$ is even.</p>
+<p>There is a partner, which follows by multiplying with $1 + \cos x$. Together they are the <b>special trig limits</b>:</p>
+<p>$$\lim_{x \to 0} \frac{\sin x}{x} = 1 \qquad \lim_{x \to 0} \frac{1 - \cos x}{x} = 0$$</p>
+
+<h2>Using the special limits</h2>
+<p>The rule is: the input of the sine and the bottom have to be the same thing, and that thing has to go to 0. If they do not match, multiply and divide until they do.</p>
+<div class="worked">
+<p><b>Worked problem: match the pieces.</b> Find $\lim_{x \to 0} \frac{\sin 6x}{x\cos x + 2x}$.</p>
+<p><b>1. Factor the bottom:</b> $x(\cos x + 2)$.</p>
+<p><b>2. Match:</b> $\frac{\sin 6x}{x} = 6 \cdot \frac{\sin 6x}{6x}$.</p>
+<p><b>3. Put together:</b> $6 \cdot \frac{\sin 6x}{6x} \cdot \frac{1}{\cos x + 2} \to 6 \cdot 1 \cdot \frac{1}{3} = 2$.</p>
+</div>
+<p>In plain words: near 0, $\sin x$ is almost the same as $x$. So $\sin 6x$ is almost $6x$, and $\tan 4x$ is almost $4x$. That gives you a quick guess. Then show the steps.</p>
+
+<p>The quick guess fails in one kind of problem: when the main parts cancel each other. In $\frac{1 - \cos x}{x^2}$ the guess "$\cos x$ is almost 1" leaves $\frac{0}{x^2}$, and yet the limit is $\frac{1}{2}$. If a guess makes the whole top vanish, go back and use the conjugate $1 + \cos x$.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Pulling a number out of the sine.</b> $\sin 5x$ is not $5\sin x$.</li>
+<li><b>Using the limit away from 0.</b> $\frac{\sin x}{x}$ at $\pi$ is $\frac{0}{\pi} = 0$.</li>
+<li><b>Working in degrees.</b> The limit would be $\frac{\pi}{180}$ instead of 1.</li>
+<li><b>Bounds that do not meet.</b> $-1 \le \cos\frac{9}{x} \le 1$ alone proves nothing.</li>
+<li><b>Multiplying an inequality by $x$</b> without thinking about negative $x$. Use $|x|$.</li>
+</ul>
