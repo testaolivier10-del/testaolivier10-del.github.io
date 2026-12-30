@@ -1,0 +1,599 @@
+{
+ "stimuli": {
+  "prenatal-care-s1": {
+   "kind": "quantitative",
+   "title": "When care begins, US births",
+   "text": "The CDC compared the timing of the first prenatal visit in 2021 and 2024.",
+   "source": "CDC, National Center for Health Statistics, 2026",
+   "table": {
+    "caption": "Timing of the first prenatal visit",
+    "cols": [
+     "Group",
+     "First trimester, 2021",
+     "First trimester, 2024",
+     "Late or no care, 2024"
+    ],
+    "rows": [
+     [
+      "All births",
+      "76.9%",
+      "75.5%",
+      "7.2%"
+     ],
+     [
+      "Mothers under 20",
+      "61.6%",
+      "56.7%",
+      "14.8%"
+     ],
+     [
+      "Mothers 30 to 39",
+      "82.0%",
+      "79.3%",
+      "5.9%"
+     ]
+    ]
+   }
+  },
+  "prenatal-care-s2": {
+   "kind": "quantitative",
+   "title": "What stands in the way",
+   "text": "A county health department asks 300 women who began care after 20 weeks why they waited. More than one answer was allowed.",
+   "invented": true,
+   "table": {
+    "caption": "Reasons for starting care late (invented data for practice)",
+    "cols": [
+     "Reason",
+     "Women who named it"
+    ],
+    "rows": [
+     [
+      "No insurance or could not pay",
+      "141"
+     ],
+     [
+      "Did not know she was pregnant",
+      "78"
+     ],
+     [
+      "Could not get an appointment",
+      "66"
+     ],
+     [
+      "No transport",
+      "54"
+     ],
+     [
+      "Could not take time off work",
+      "48"
+     ],
+     [
+      "Child care for other children",
+      "39"
+     ]
+    ]
+   }
+  },
+  "prenatal-care-s3": {
+   "kind": "quantitative",
+   "title": "Does a group model help?",
+   "text": "A clinic offers women a choice: usual one-to-one visits, or group visits with 8 to 12 women at the same stage. Later it compares the two groups.",
+   "invented": true,
+   "table": {
+    "caption": "Two models of prenatal care (invented data for practice)",
+    "cols": [
+     "Model",
+     "Women",
+     "Born before 37 weeks",
+     "Attended 8 or more visits"
+    ],
+    "rows": [
+     [
+      "Usual visits",
+      "420",
+      "11.4%",
+      "72%"
+     ],
+     [
+      "Group visits",
+      "180",
+      "8.3%",
+      "88%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-prenatal-care-1",
+   "unit": "prenatal",
+   "topic": "prenatal-care",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is a routine part of a prenatal visit?",
+   "options": [
+    "A test of the baby's hearing",
+    "Blood pressure and a urine test",
+    "An X-ray of the fetus each month",
+    "A blood transfusion from a matched donor"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Most of a visit is looking for problems that are still silent.",
+    "options": [
+     "That is done after birth.",
+     "Right: both can show preeclampsia before she feels it.",
+     "X-rays are avoided. Ultrasound uses sound waves.",
+     "That is a treatment for serious blood loss, not a routine check."
+    ]
+   }
+  },
+  {
+   "id": "dvp-prenatal-care-2",
+   "unit": "prenatal",
+   "topic": "prenatal-care",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why do health agencies talk about care before pregnancy as well?",
+   "options": [
+    "Because tests are cheaper before a pregnancy",
+    "Because a pregnancy should not begin without a check-up",
+    "Because care in pregnancy itself has little effect",
+    "Because the first weeks matter and often pass unnoticed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "About 40% of US pregnancies are unplanned, which is one reason folic acid is advised to all women who could become pregnant.",
+    "options": [
+     "Cost is not the reason given.",
+     "Many are unplanned, and that is part of the reason for the advice.",
+     "It has clear effects.",
+     "Right: the neural tube closes, organs form, and medicines and illnesses are already acting."
+    ]
+   }
+  },
+  {
+   "id": "dvp-prenatal-care-3",
+   "unit": "prenatal",
+   "topic": "prenatal-care",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did first trimester care fall among mothers under 20 from 2021 to 2024?",
+   "stimulus": "prenatal-care-s1",
+   "why": {
+    "correct": "$61.6 - 56.7 = 4.9$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      61.6,
+      56.7
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        82.0,
+        79.3
+       ]
+      },
+      "why": "That is the fall among mothers 30 to 39."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-prenatal-care-4",
+   "unit": "prenatal",
+   "topic": "prenatal-care",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times more common is late or no care among mothers under 20 than among mothers 30 to 39?",
+   "stimulus": "prenatal-care-s1",
+   "why": {
+    "correct": "$\\frac{14.8}{5.9} = 2.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      14.8,
+      5.9
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        14.8,
+        5.9
+       ]
+      },
+      "why": "That is the difference in points. Divide to compare."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-prenatal-care-5",
+   "unit": "prenatal",
+   "topic": "prenatal-care",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which reading of the table is best supported?",
+   "stimulus": "prenatal-care-s1",
+   "options": [
+    "Care got better in both age groups between 2021 and 2024",
+    "Young mothers care less about their pregnancies than others",
+    "Early care became less common, and young mothers lag",
+    "Mothers under 20 go without care as a rule"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A pattern by group is a question to investigate, not a verdict on the people in it.",
+    "options": [
+     "Both had less first trimester care in 2024.",
+     "The data say nothing about attitudes, and getting care takes money and transport.",
+     "Right: both columns fell, and the age gap is wide.",
+     "14.8% had late or no care, so most had care earlier."
+    ]
+   }
+  },
+  {
+   "id": "dvp-prenatal-care-6",
+   "unit": "prenatal",
+   "topic": "prenatal-care",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the 300 women named cost or insurance?",
+   "stimulus": "prenatal-care-s2",
+   "why": {
+    "correct": "$\\frac{141}{300} = 47\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      141,
+      300
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 141,
+      "why": "That is the number of women. Divide by 300."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        141,
+        426
+       ]
+      },
+      "why": "Divide by the number of women, not by the total of all answers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-prenatal-care-7",
+   "unit": "prenatal",
+   "topic": "prenatal-care",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The six numbers add up to more than 300. How many answers were given in total, and what does that mean?",
+   "stimulus": "prenatal-care-s2",
+   "why": {
+    "correct": "They add up to 426. Since women could name more than one reason, the average woman named about 1.4 of them."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      141,
+      78,
+      66,
+      54,
+      48,
+      39
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 300,
+      "why": "That is the number of women, not the number of answers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-prenatal-care-8",
+   "unit": "prenatal",
+   "topic": "prenatal-care",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why can these answers not tell us how often each reason keeps women from care in the county as a whole?",
+   "stimulus": "prenatal-care-s2",
+   "options": [
+    "The women may not remember their reasons",
+    "Only the women who came late were asked",
+    "A list of six reasons is too short for a survey",
+    "Percentages are unusable when answers overlap"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Who was asked decides what a survey can show.",
+    "options": [
+     "Recent reasons are usually remembered well enough.",
+     "Right: those who came on time or not at all were left out.",
+     "The list covers the common ones, and could allow another answer.",
+     "They can be used, as long as you say what the denominator is."
+    ]
+   }
+  },
+  {
+   "id": "dvp-prenatal-care-9",
+   "unit": "prenatal",
+   "topic": "prenatal-care",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change would address the largest group of reasons in the table?",
+   "stimulus": "prenatal-care-s2",
+   "options": [
+    "Coverage of pregnancy care whatever a woman can pay",
+    "A new campaign telling women that care matters",
+    "More parking spaces outside the clinic",
+    "Longer appointments"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Several of the other reasons, such as work hours and child care, also come back to money.",
+    "options": [
+     "Right: cost was named by nearly half of the women.",
+     "Few named not knowing that care matters.",
+     "Transport was named by 54 women, and parking is one part of that.",
+     "Length was not named at all."
+    ]
+   }
+  },
+  {
+   "id": "dvp-prenatal-care-10",
+   "unit": "prenatal",
+   "topic": "prenatal-care",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many of the women in group visits gave birth before 37 weeks?",
+   "stimulus": "prenatal-care-s3",
+   "why": {
+    "correct": "$0.083 \\times 180 = 15$ women."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      180,
+      0.083
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        420,
+        0.114
+       ]
+      },
+      "why": "That is the usual-visit group, about 48 women."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-prenatal-care-11",
+   "unit": "prenatal",
+   "topic": "prenatal-care",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why can this comparison not show that the group model prevents early birth?",
+   "stimulus": "prenatal-care-s3",
+   "options": [
+    "The two groups are of different sizes",
+    "Early birth is hard to measure reliably",
+    "The women chose which model to join",
+    "A clinic is unable to run two models at once"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Trials that assign women at random have been done, and their results are mixed, with the clearest gains in attendance and satisfaction.",
+    "options": [
+     "Rates can be compared across unequal groups.",
+     "The date of birth and the due date are both recorded.",
+     "Right: those who chose group visits may differ in health, free time and support.",
+     "Many clinics do."
+    ]
+   }
+  },
+  {
+   "id": "dvp-prenatal-care-12",
+   "unit": "prenatal",
+   "topic": "prenatal-care",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is a fair summary of the attendance figures?",
+   "stimulus": "prenatal-care-s3",
+   "options": [
+    "Group visits make women attend more often",
+    "Women in group visits attended more often than women in usual visits",
+    "Usual visits discourage attendance",
+    "Attendance is the same in the two models"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Report what was observed, then say what would be needed to show a cause.",
+    "options": [
+     "Attendance is higher, and the women chose their model.",
+     "Right: it reports the difference without claiming a cause.",
+     "Nothing here shows discouragement.",
+     "72% and 88% are not the same."
+    ]
+   }
+  },
+  {
+   "id": "dvp-prenatal-care-13",
+   "unit": "prenatal",
+   "topic": "prenatal-care",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are part of recommended care before a pregnancy? Select all that apply.",
+   "options": [
+    "Reviewing medicines a woman takes for a long-term illness",
+    "Giving up physical activity",
+    "Checking that vaccinations such as rubella are up to date",
+    "Taking a double dose of each vitamin"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Preconception care is ordinary health care with a pregnancy in mind.",
+    "options": [
+     "Yes: some need changing, and stopping without advice can be dangerous.",
+     "Activity is encouraged for most pregnant women.",
+     "Yes: a rubella vaccine is given before pregnancy, not during it.",
+     "More is not better, and too much vitamin A can harm development."
+    ]
+   }
+  },
+  {
+   "id": "dvp-prenatal-care-14",
+   "unit": "prenatal",
+   "topic": "prenatal-care",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A review finds that women in one group get fewer tests and less pain relief than other women with the same conditions. Which responses follow from the evidence in this chapter? Select all that apply.",
+   "options": [
+    "Differences in treatment are part of why outcomes differ between groups",
+    "The differences come from biology",
+    "Training, review of cases and listening to patients are reasonable responses",
+    "Nothing can be done, since the women have different incomes"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Maternal death rates differ by a factor of three between groups in the US, and reviews find that most such deaths are preventable.",
+    "options": [
+     "Follows: reviews of maternal deaths point to delays and to care received.",
+     "Does not follow: group differences of this kind are not explained by biology.",
+     "Follows: these are the measures such reviews recommend.",
+     "Income is one cause among several, and it can be addressed as well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-prenatal-care-15",
+   "unit": "prenatal",
+   "topic": "prenatal-care",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about the first visit.",
+   "why": {
+    "correct": "First trimester runs to about week 13."
+   },
+   "specific": {
+    "frame": "Care that begins in the first ___ weeks of pregnancy counts as first trimester care. Care that begins in the ___ trimester, or not at all, is called late or no care. In 2024, ___ of US births had first trimester care.",
+    "slots": {
+     "a": {
+      "label": "Weeks",
+      "options": [
+       "13",
+       "20"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is halfway through the pregnancy."
+      }
+     },
+     "b": {
+      "label": "Trimester",
+      "options": [
+       "third",
+       "second"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Care that starts then is in between."
+      }
+     },
+     "c": {
+      "label": "Share",
+      "options": [
+       "75.5%",
+       "56.7%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the figure for mothers under 20."
+      }
+     }
+    },
+    "model": "Care that begins in the first 13 weeks counts as first trimester care. Care that begins in the third trimester, or not at all, is late or no care. In 2024, 75.5% of US births had first trimester care."
+   }
+  }
+ ]
+}
