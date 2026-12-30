@@ -809,7 +809,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5
    ],
    "searchPhrase": "peers media and work explained"
   },
@@ -821,7 +824,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "socialization across life explained"
   },
@@ -833,7 +839,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "resocialization and total institutions explained"
   },
@@ -4589,6 +4598,179 @@
    "taughtIn": "agents-family-school",
    "dependsOn": [
     "agent-of-socialization"
+   ]
+  },
+  {
+   "id": "peer-group",
+   "term": "peer group",
+   "aliases": [
+    "peer groups",
+    "peers"
+   ],
+   "taughtIn": "agents-peers-media",
+   "dependsOn": [
+    "agent-of-socialization"
+   ]
+  },
+  {
+   "id": "peer-pressure",
+   "term": "peer pressure",
+   "aliases": [],
+   "taughtIn": "agents-peers-media",
+   "dependsOn": [
+    "peer-group"
+   ]
+  },
+  {
+   "id": "peer-selection",
+   "term": "peer selection",
+   "aliases": [
+    "selection effect"
+   ],
+   "taughtIn": "agents-peers-media",
+   "dependsOn": [
+    "peer-group",
+    "correlation"
+   ]
+  },
+  {
+   "id": "mass-media",
+   "term": "mass media",
+   "aliases": [],
+   "taughtIn": "agents-peers-media",
+   "dependsOn": [
+    "agent-of-socialization"
+   ]
+  },
+  {
+   "id": "occupational-socialization",
+   "term": "occupational socialization",
+   "aliases": [
+    "workplace socialization"
+   ],
+   "taughtIn": "agents-peers-media",
+   "dependsOn": [
+    "secondary-socialization"
+   ]
+  },
+  {
+   "id": "life-course",
+   "term": "life course",
+   "aliases": [],
+   "taughtIn": "socialization-life-course",
+   "dependsOn": [
+    "socialization-term"
+   ]
+  },
+  {
+   "id": "cohort",
+   "term": "cohort",
+   "aliases": [
+    "cohorts",
+    "birth cohort"
+   ],
+   "taughtIn": "socialization-life-course",
+   "dependsOn": [
+    "life-course"
+   ]
+  },
+  {
+   "id": "age-norm",
+   "term": "age norm",
+   "aliases": [
+    "age norms",
+    "social clock"
+   ],
+   "taughtIn": "socialization-life-course",
+   "dependsOn": [
+    "norm",
+    "life-course"
+   ]
+  },
+  {
+   "id": "rite-of-passage",
+   "term": "rite of passage",
+   "aliases": [
+    "rites of passage"
+   ],
+   "taughtIn": "socialization-life-course",
+   "dependsOn": [
+    "status-position"
+   ]
+  },
+  {
+   "id": "anticipatory-socialization",
+   "term": "anticipatory socialization",
+   "aliases": [],
+   "taughtIn": "socialization-life-course",
+   "dependsOn": [
+    "socialization-term",
+    "role-social"
+   ]
+  },
+  {
+   "id": "emerging-adulthood",
+   "term": "emerging adulthood",
+   "aliases": [],
+   "taughtIn": "socialization-life-course",
+   "dependsOn": [
+    "life-course"
+   ]
+  },
+  {
+   "id": "resocialization-term",
+   "term": "resocialization",
+   "aliases": [
+    "resocialize",
+    "resocialized"
+   ],
+   "taughtIn": "resocialization",
+   "dependsOn": [
+    "socialization-term"
+   ]
+  },
+  {
+   "id": "total-institution",
+   "term": "total institution",
+   "aliases": [
+    "total institutions"
+   ],
+   "taughtIn": "resocialization",
+   "dependsOn": [
+    "resocialization-term"
+   ]
+  },
+  {
+   "id": "mortification-self",
+   "term": "mortification of the self",
+   "aliases": [],
+   "taughtIn": "resocialization",
+   "dependsOn": [
+    "total-institution",
+    "self-soc"
+   ]
+  },
+  {
+   "id": "degradation-ceremony",
+   "term": "degradation ceremony",
+   "aliases": [
+    "degradation ceremonies"
+   ],
+   "taughtIn": "resocialization",
+   "dependsOn": [
+    "rite-of-passage",
+    "status-position"
+   ]
+  },
+  {
+   "id": "secondary-adjustment",
+   "term": "secondary adjustment",
+   "aliases": [
+    "secondary adjustments"
+   ],
+   "taughtIn": "resocialization",
+   "dependsOn": [
+    "total-institution"
    ]
   },
   {
