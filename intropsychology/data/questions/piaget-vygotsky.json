@@ -1,0 +1,594 @@
+{
+ "stimuli": {
+  "piaget-vygotsky-s1": {
+   "kind": "quantitative",
+   "title": "The tin of marbles",
+   "text": "Children are shown a closed tea tin with a picture of tea leaves on it. \"What do you think is inside?\" Every child says tea. Then the tin is opened: it holds marbles. The tin is closed again, and the children are asked two questions. Each age group has 50 children.",
+   "invented": true,
+   "table": {
+    "caption": "Children who gave the answer shown (invented data for practice)",
+    "cols": [
+     "Age",
+     "Said they had thought \"tea\"",
+     "Said a new child would think \"tea\""
+    ],
+    "rows": [
+     [
+      "3 years",
+      "9",
+      "11"
+     ],
+     [
+      "4 years",
+      "27",
+      "30"
+     ],
+     [
+      "5 years",
+      "44",
+      "46"
+     ]
+    ]
+   }
+  },
+  "piaget-vygotsky-s2": {
+   "kind": "quantitative",
+   "title": "Coins in a row",
+   "text": "Each child sees two rows of eight coins, lined up side by side, and agrees that the rows have the same number. Then, as the child watches, one row is spread out so that it is longer. \"Now, does one row have more, or are they the same?\" In a second version a toy dog \"accidentally\" pushes the coins apart while the researcher is not looking.",
+   "invented": true,
+   "table": {
+    "caption": "Of 50 children in each age group (invented data for practice)",
+    "cols": [
+     "Age",
+     "Said \"the same\" (spread by the adult)",
+     "Said \"the same\" (pushed by the toy dog)"
+    ],
+    "rows": [
+     [
+      "4 years",
+      "5",
+      "18"
+     ],
+     [
+      "5 years",
+      "14",
+      "30"
+     ],
+     [
+      "6 years",
+      "31",
+      "40"
+     ],
+     [
+      "7 years",
+      "46",
+      "48"
+     ]
+    ]
+   }
+  },
+  "piaget-vygotsky-s3": {
+   "kind": "text",
+   "title": "A grandmother teaches",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>Nadia is 7 and wants to make the thin flatbread her grandmother makes. Alone, her dough tears every time.</p><p><b>First afternoon.</b> Her grandmother holds the rolling pin with her and says each step aloud: \"Turn it a quarter. Press from the middle out.\"</p><p><b>Second afternoon.</b> The grandmother only says, \"And now?\" Nadia turns the dough herself.</p><p><b>Third afternoon.</b> Nadia works alone. Her grandmother hears her mutter, \"Quarter turn. Middle out.\" Four of her six breads are whole.</p><p><b>A month later.</b> Nadia rolls the dough without a word and talks about school while she does it.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-piaget-vygotsky-1",
+   "unit": "development",
+   "topic": "piaget-vygotsky",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In Piaget’s theory, what happens when a child meets something that does not fit a schema?",
+   "options": [
+    "The child waits for the next stage",
+    "The experience is forgotten within a few minutes",
+    "The schema is changed or a new one is made",
+    "The schema takes it in unchanged"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Assimilation and accommodation work together, like taking in food and changing the gut to digest it.",
+    "options": [
+     "Stages are not the only way that change happens.",
+     "Children do not forget everything that surprises them.",
+     "Right: that is accommodation.",
+     "That is assimilation, which works only while the fit is good enough."
+    ]
+   }
+  },
+  {
+   "id": "ips-piaget-vygotsky-2",
+   "unit": "development",
+   "topic": "piaget-vygotsky",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the 3-year-olds said that a new child would think \"tea\"?",
+   "stimulus": "piaget-vygotsky-s1",
+   "why": {
+    "correct": "$11/50 = 0.22$, or 22%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      11,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "That is the number of children. Divide it by the 50 in the group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-piaget-vygotsky-3",
+   "unit": "development",
+   "topic": "piaget-vygotsky",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points did the share who remembered their own first answer rise from age 3 to age 5?",
+   "stimulus": "piaget-vygotsky-s1",
+   "why": {
+    "correct": "$44/50 = 88\\%$ and $9/50 = 18\\%$, so a rise of 70 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        44,
+        50
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        9,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 35,
+      "why": "That is the rise in the number of children. The question asks for percentage points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-piaget-vygotsky-4",
+   "unit": "development",
+   "topic": "piaget-vygotsky",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do most 3-year-olds say when asked what they themselves had thought?",
+   "stimulus": "piaget-vygotsky-s1",
+   "options": [
+    "\"Marbles\", because they were told to say so by the researcher at the start of the session",
+    "\"Tea\", because they remember the picture on the tin",
+    "Nothing, because the question is too long for them",
+    "\"Marbles\", because they answer from what they know now"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This points to a change in understanding minds, not to a weak memory.",
+    "options": [
+     "No such instruction is given.",
+     "Only 9 of 50 gave that answer.",
+     "They answer readily. The answer is simply the wrong one.",
+     "Right: their own earlier belief is as hard for them as somebody else’s."
+    ]
+   }
+  },
+  {
+   "id": "ips-piaget-vygotsky-5",
+   "unit": "development",
+   "topic": "piaget-vygotsky",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A teacher wants to help a 4-year-old understand that a friend who was out of the room does not know where the ball was hidden. Which step fits the data best?",
+   "stimulus": "piaget-vygotsky-s1",
+   "options": [
+    "Tell the child that the friend is not paying attention",
+    "Wait until the child is 7, because nothing can be done",
+    "Let the child leave the room too, then talk about it",
+    "Explain in careful words that a belief about the world can be false even when it is firmly held"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pretend play, talk about wanting and knowing, and having brothers and sisters all go along with earlier success.",
+    "options": [
+     "That is about attention and not about what the friend knows.",
+     "Half the 4-year-olds pass the test already. The ability is on its way.",
+     "Right: acting it out gives the child something concrete, and the ability is growing at this age.",
+     "A general rule in words is hard to use at this age."
+    ]
+   }
+  },
+  {
+   "id": "ips-piaget-vygotsky-6",
+   "unit": "development",
+   "topic": "piaget-vygotsky",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many more 5-year-olds answered \"the same\" in the toy dog version than in the adult version?",
+   "stimulus": "piaget-vygotsky-s2",
+   "why": {
+    "correct": "$30 - 14 = 16$ children."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      30,
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "children",
+    "askUnit": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 26,
+      "why": "That is the difference for the 4-year-olds. Use the row for 5 years."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-piaget-vygotsky-7",
+   "unit": "development",
+   "topic": "piaget-vygotsky",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the best reading of the gap between the two versions?",
+   "stimulus": "piaget-vygotsky-s2",
+   "options": [
+    "Later teams failed to find this age pattern again",
+    "Children understand number better whenever a toy of some kind is there on the table with them",
+    "The children in the dog version were older",
+    "Part of the failure comes from the question"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Tasks that are made to fit how children see a conversation often shift success a year or more earlier.",
+    "options": [
+     "It has been found again many times. The age at which children pass shifts with the way of asking.",
+     "The toy adds nothing. What changes is who moved the coins and why.",
+     "The table compares the same age groups.",
+     "Right: when an adult moves the coins and asks again, children may read the repeated question as a correction."
+    ]
+   }
+  },
+  {
+   "id": "ips-piaget-vygotsky-8",
+   "unit": "development",
+   "topic": "piaget-vygotsky",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Taking both columns together, what is the fairest summary of Piaget’s claim here?",
+   "stimulus": "piaget-vygotsky-s2",
+   "options": [
+    "The order is wrong, since 4-year-olds beat 7-year-olds",
+    "Conservation is learned by being told, so no stage is needed",
+    "The order is right, and his ages are somewhat too late",
+    "The ages are right, and the task does not matter"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Most researchers today keep his order of thinking and treat his ages as rough.",
+    "options": [
+     "In both versions the share rises with age.",
+     "No child was told the answer in either version.",
+     "Right: younger children do better under friendlier conditions, and older children still do better than younger ones.",
+     "The task changed the result by more than 20 children in two age groups."
+    ]
+   }
+  },
+  {
+   "id": "ips-piaget-vygotsky-9",
+   "unit": "development",
+   "topic": "piaget-vygotsky",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Vikram, 5, thinks a tall thin glass holds more juice than a wide low glass, although he watched the juice being poured over. What is Vikram missing?",
+   "stimulus": "piaget-vygotsky-s2",
+   "options": [
+    "That the amount stays the same when the shape does",
+    "The ability to count to ten",
+    "That the glasses belong to someone else and he has to share with his brother",
+    "That juice is a liquid and takes the shape of whatever it is poured into"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Attending to one feature at a time is typical in this stage.",
+    "options": [
+     "Right: he judges by the height alone and cannot yet undo the pouring in his mind.",
+     "Counting does not settle the amount of a liquid.",
+     "Nothing in the task is about sharing.",
+     "He knows what juice is."
+    ]
+   }
+  },
+  {
+   "id": "ips-piaget-vygotsky-10",
+   "unit": "development",
+   "topic": "piaget-vygotsky",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is Nadia’s zone of proximal development on the first afternoon?",
+   "stimulus": "piaget-vygotsky-s3",
+   "options": [
+    "Rolling thin bread with help",
+    "The steps of the task that she has already mastered by herself",
+    "Everything that her grandmother can do",
+    "Nothing, because she tore the dough on her own"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Teaching that lands in this gap does the most good.",
+    "options": [
+     "Right: the zone is the gap between what she does alone and what she does with help.",
+     "That lies below the zone.",
+     "Much of that is far out of reach for now.",
+     "Her first tries show where the help has to start."
+    ]
+   }
+  },
+  {
+   "id": "ips-piaget-vygotsky-11",
+   "unit": "development",
+   "topic": "piaget-vygotsky",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens between the first and the third afternoon?",
+   "stimulus": "piaget-vygotsky-s3",
+   "options": [
+    "The task is made easier each time",
+    "Nadia learns because each whole bread is a reward that follows the rolling",
+    "The help is cut back as Nadia takes over",
+    "Her grandmother stops teaching after the first day"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Scaffolding is help that is built to be taken away.",
+    "options": [
+     "The bread is the same each time.",
+     "She gets no reward for a step, and most of her first breads tore.",
+     "Right: full guidance, then a hint, then nothing. This is scaffolding.",
+     "She still asks \"And now?\" on the second day."
+    ]
+   }
+  },
+  {
+   "id": "ips-piaget-vygotsky-12",
+   "unit": "development",
+   "topic": "piaget-vygotsky",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Nadia mutters the steps to herself on the third afternoon and says nothing a month later. How would Vygotsky explain this?",
+   "stimulus": "piaget-vygotsky-s3",
+   "options": [
+    "Speech from outside becomes speech to oneself and then silent thought",
+    "Thinking has nothing to do with language in his theory",
+    "She was copying her grandmother without understanding",
+    "Talking aloud shows that she has not learned anything yet"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Children talk to themselves most while a task is hard, and least when it is easy.",
+    "options": [
+     "Right: the grandmother’s words become Nadia’s own tool for guiding her hands.",
+     "Language is the central tool for thinking in his account.",
+     "She used the words at the right moments, which shows understanding.",
+     "Four of six breads were whole, so she had learned a great deal."
+    ]
+   }
+  },
+  {
+   "id": "ips-piaget-vygotsky-13",
+   "unit": "development",
+   "topic": "piaget-vygotsky",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where do Piaget and Vygotsky differ most in this story?",
+   "stimulus": "piaget-vygotsky-s3",
+   "options": [
+    "In whether experience in the kitchen matters for thinking",
+    "In whether 7-year-olds can roll dough",
+    "In what drives it: acting on the world, or a skilled partner",
+    "In whether a child of this age changes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "They are better read as two halves of one picture than as rivals.",
+    "options": [
+     "Both give experience a part.",
+     "Neither theory makes claims about dough.",
+     "Right: Piaget stresses the child’s own discovery, Vygotsky the help of others.",
+     "Both describe change at this age."
+    ]
+   }
+  },
+  {
+   "id": "ips-piaget-vygotsky-14",
+   "unit": "development",
+   "topic": "piaget-vygotsky",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Name the stage from what the child does.",
+   "why": {
+    "correct": "The ages overlap, and a child can be further along in one area than in another."
+   },
+   "specific": {
+    "frame": "Lia, 10 months, loses interest in the rattle as soon as a cloth covers it: the ___ stage. Timo, 4, says the moon follows his car: the ___ stage. Ines, 9, sorts her cards by two features at once but says a question about a world with no money is \"silly\": the ___ stage.",
+    "slots": {
+     "a": {
+      "label": "Lia",
+      "options": [
+       "sensorimotor",
+       "preoperational"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That stage starts at about 2 years, with words and pretending."
+      }
+     },
+     "b": {
+      "label": "Timo",
+      "options": [
+       "preoperational",
+       "concrete operational"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A concrete operational child would not take the moon to follow him."
+      }
+     },
+     "c": {
+      "label": "Ines",
+      "options": [
+       "concrete operational",
+       "formal operational"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Formal thinking is at ease with a world that does not exist."
+      }
+     }
+    },
+    "model": "A baby who stops searching is sensorimotor, a child who sees the world only from where he stands is preoperational, and a child who reasons well about real things but not about ideas is concrete operational."
+   }
+  },
+  {
+   "id": "ips-piaget-vygotsky-15",
+   "unit": "development",
+   "topic": "piaget-vygotsky",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rosa, 14, argues that a school with no grades would be fairer and lists what might go wrong with it. Which ability does this show?",
+   "options": [
+    "Conservation of number, which keeps an amount the same when it is rearranged",
+    "A theory of mind",
+    "Reasoning about what does not exist",
+    "Object permanence"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many adults use such reasoning only in fields they know well, so Piaget’s last stage is not reached in everything.",
+    "options": [
+     "That is about amounts and not about ideas.",
+     "That is understanding what others think, which she had long before 14.",
+     "Right: this is formal operational thinking.",
+     "That is settled before the second birthday."
+    ]
+   }
+  },
+  {
+   "id": "ips-piaget-vygotsky-16",
+   "unit": "development",
+   "topic": "piaget-vygotsky",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Babies of 5 months look longer when a screen falls flat through a box that was hidden behind it. Which conclusion is best supported?",
+   "options": [
+    "Piaget was right about the age of object permanence",
+    "They expect the hidden box to be still there",
+    "They are afraid of the falling screen",
+    "They can reach for hidden things"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Methods that use looking shift many of Piaget’s ages earlier. What they measure is still debated.",
+    "options": [
+     "The result suggests that his reaching test showed the ability too late.",
+     "Right: looking longer at the impossible event points to some knowledge of hidden things.",
+     "Both events have a falling screen. Only one is impossible.",
+     "Looking does not show reaching, and reaching comes later."
+    ]
+   }
+  },
+  {
+   "id": "ips-piaget-vygotsky-17",
+   "unit": "development",
+   "topic": "piaget-vygotsky",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which criticisms of Piaget are supported by later research? Select all that apply.",
+   "options": [
+    "He paid little attention to culture and teaching",
+    "The order of his stages has been overturned",
+    "He often underestimated what young children can do",
+    "Development is less tidy than four clean stages"
+   ],
+   "correct": [
+    0,
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Keep the order and the idea of qualitative change. Treat the ages as rough.",
+    "options": [
+     "Right: Vygotsky and later work filled this in.",
+     "The order has held up well.",
+     "Right: friendlier tasks show abilities earlier.",
+     "Right: a child can conserve number and not volume in the same month."
+    ]
+   }
+  }
+ ]
+}
