@@ -1,0 +1,49 @@
+<p>Street maps in many cities are made of squares: so many blocks east, so many blocks north. That is how $(x, y)$ works. But for a radar, a lawn sprinkler or the path of a planet, a center is the natural starting point. There it is easier to say how far away something is and in which direction.</p>
+
+<h2>Distance and direction</h2>
+<p>Fix a point, called the <b>pole</b>, and a ray from it, the <b>polar axis</b>. Usually the pole is the origin, and the polar axis is the positive $x$-axis. A point then gets the <b>polar coordinates</b> $(r, \theta)$: turn from the polar axis through the angle $\theta$ (counterclockwise if $\theta$ is positive), then go the distance $r$. As always in calculus, angles are in radians.</p>
+<figure id="fig-grid" data-fig="polar-coordinates-grid"><figcaption>The circles show r, the rays show θ. The orange point has a negative r.</figcaption></figure>
+<p>What does a negative $r$ mean? Turn to $\theta$ as before, but walk backward. So $\left(-2, \frac{\pi}{6}\right)$ is the same point as $\left(2, \frac{7\pi}{6}\right)$. This looks odd now. It will be useful when you draw curves, because $r$ can then pass through 0 without a break.</p>
+<p>Here is a real difference to $(x, y)$: a point has <b>many</b> pairs of polar coordinates. You can add $2\pi$ to the angle as often as you like. You can also change the sign of $r$ and add $\pi$. For the pole itself, $r = 0$, and any angle will do. When a question wants one answer, it says so, for example "with $r \gt 0$ and $0 \le \theta \lt 2\pi$".</p>
+
+<h2>From one system to the other</h2>
+<figure id="fig-tri" data-fig="polar-coordinates-triangle"><figcaption>The usual coordinates are the two short sides of a right triangle.</figcaption></figure>
+<p>You can read the formulas from the triangle:</p>
+<p>$$x = r\cos\theta, \qquad y = r\sin\theta, \qquad r^2 = x^2 + y^2, \qquad \tan\theta = \frac{y}{x}$$</p>
+<p>The first two always give the right point, for each $r$ and each $\theta$, even for negative $r$. The way back needs care. The tangent has the same value for opposite directions, so $\tan\theta = \frac{y}{x}$ alone leaves two possible angles. The signs of $x$ and $y$ decide.</p>
+<div class="worked">
+<p><b>Worked problem: to polar coordinates.</b> Find $r \gt 0$ and $\theta$ in $[0, 2\pi)$ for $(-2\sqrt{3}, 2)$.</p>
+<p><b>1. Distance:</b> $r = \sqrt{12 + 4} = 4$.</p>
+<p><b>2. Quadrant:</b> $x \lt 0$ and $y \gt 0$, so the point is in the second quadrant.</p>
+<p><b>3. Angle:</b> $\tan\theta = -\frac{1}{\sqrt{3}}$. A calculator gives $-\frac{\pi}{6}$, which is in the fourth quadrant. Add $\pi$: $\theta = \frac{5\pi}{6}$.</p>
+<p><b>4. Check:</b> $4\cos\frac{5\pi}{6} = -2\sqrt{3}$ and $4\sin\frac{5\pi}{6} = 2$.</p>
+</div>
+
+<h2>Equations in r and θ</h2>
+<p>A <b>polar equation</b> connects $r$ and $\theta$. The simplest ones fix just one of them. $r = 3$ is a circle around the pole. $\theta = \frac{\pi}{3}$ is a line through the pole (a line and not a ray, since $r$ may be negative). To find out what other equations mean, change them to $x$ and $y$. Look for the building blocks $r\cos\theta$, $r\sin\theta$ and $r^2$. If they are not there yet, make them.</p>
+<div class="worked">
+<p><b>Worked problem: a hidden circle.</b> What is $r = 2\cos\theta - 4\sin\theta$?</p>
+<p><b>1. Multiply by $r$:</b> $r^2 = 2r\cos\theta - 4r\sin\theta$.</p>
+<p><b>2. Replace:</b> $x^2 + y^2 = 2x - 4y$.</p>
+<p><b>3. Complete the squares:</b> $(x - 1)^2 + (y + 2)^2 = 5$.</p>
+<p>It is a circle through the origin with the center $(1, -2)$ and the radius $\sqrt{5}$. Multiplying by $r$ could add only the pole as a new point. But the pole is already on the curve: $r = 0$ when $\tan\theta = \frac{1}{2}$.</p>
+</div>
+<p>The other direction is easier. Put $r\cos\theta$ for $x$ and $r\sin\theta$ for $y$, then solve for $r$. The line $x + y = 5$ becomes $r = \frac{5}{\cos\theta + \sin\theta}$. As you see, polar coordinates do not make everything simpler. Circles around the pole and spirals win. Most lines lose.</p>
+<table class="compare">
+<thead><tr><th>Curve</th><th>In $x$ and $y$</th><th>In $r$ and $\theta$</th></tr></thead>
+<tbody>
+<tr><td>Circle around the pole</td><td>$x^2 + y^2 = a^2$</td><td>$r = a$</td></tr>
+<tr><td>Circle through the pole, center $(a, 0)$</td><td>$x^2 + y^2 = 2ax$</td><td>$r = 2a\cos\theta$</td></tr>
+<tr><td>Circle through the pole, center $(0, a)$</td><td>$x^2 + y^2 = 2ay$</td><td>$r = 2a\sin\theta$</td></tr>
+<tr><td>Vertical line</td><td>$x = a$</td><td>$r = \frac{a}{\cos\theta}$</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Trusting the arctangent.</b> It only knows the right half of the plane. If $x \lt 0$, add $\pi$.</li>
+<li><b>Dividing by $r$ without a look.</b> You may lose the pole. Check whether it is still on the curve.</li>
+<li><b>Treating $(-r, \theta)$ as a mirror image.</b> A negative $r$ gives the opposite point, not the reflection in an axis.</li>
+<li><b>Reading $r = 6\sin\theta$ as a wave.</b> $r$ is a distance from the pole, not a height.</li>
+<li><b>Degrees in the calculator.</b> Set it to radians.</li>
+</ul>

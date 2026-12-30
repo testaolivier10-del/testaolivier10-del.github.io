@@ -1,0 +1,72 @@
+{
+ "topic": "polar-coordinates",
+ "hook": "\"Where is the lighthouse?\" Nobody answers: \"Go 2.6 miles to the east, then 1.5 miles to the north.\" You point in a direction and say: \"That way, 3 miles.\" A direction and a distance are enough. That is the idea of polar coordinates.",
+ "prereq": [
+  {
+   "q": "What are $\\cos\\frac{\\pi}{3}$ and $\\sin\\frac{\\pi}{3}$?",
+   "options": [
+    "$\\frac{1}{2}$ and $\\frac{\\sqrt{3}}{2}$",
+    "$\\frac{\\sqrt{3}}{2}$ and $\\frac{1}{2}$",
+    "$\\frac{\\sqrt{2}}{2}$ and $\\frac{\\sqrt{2}}{2}$"
+   ],
+   "correct": 0,
+   "why": "60 degrees: the point on the unit circle is higher than it is wide.",
+   "review": "trig-review"
+  },
+  {
+   "q": "Which angles can $\\arctan x$ give?",
+   "options": [
+    "Those between $-\\frac{\\pi}{2}$ and $\\frac{\\pi}{2}$",
+    "Those between 0 and $\\pi$",
+    "Any angle"
+   ],
+   "correct": 0,
+   "why": "So it only gives directions to the right side.",
+   "review": "inverse-trig-functions"
+  }
+ ],
+ "figure": {
+  "figure": "polar-coordinates-grid",
+  "caption": "Turn to the angle first. Then go forward, or backward if r is negative."
+ },
+ "chain": [
+  {
+   "cause": "Give a direction θ and a distance r",
+   "effect": "the point is fixed"
+  },
+  {
+   "cause": "Draw the right triangle",
+   "effect": "x = r cos θ and y = r sin θ"
+  },
+  {
+   "cause": "Square and add",
+   "effect": "r² = x² + y²"
+  },
+  {
+   "cause": "Replace r cos θ by x and r sin θ by y",
+   "effect": "a polar equation becomes a known curve"
+  }
+ ],
+ "ideas": [
+  "$x = r\\cos\\theta$, $y = r\\sin\\theta$, $r^2 = x^2 + y^2$, $\\tan\\theta = \\frac{y}{x}$.",
+  "For the angle, look at the quadrant first. If $x \\lt 0$, add $\\pi$ to the arctangent.",
+  "$(r, \\theta)$, $(r, \\theta + 2\\pi)$ and $(-r, \\theta + \\pi)$ are the same point.",
+  "$r = a$ is a circle, $\\theta = \\alpha$ a line through the pole. $r = 2a\\cos\\theta$ and $r = 2a\\sin\\theta$ are circles through the pole.",
+  "To convert an equation, make terms such as $r\\cos\\theta$ and $r^2$. Multiplying by $r$ often helps."
+ ],
+ "misconception": {
+  "wrong": "The angle is $\\arctan\\frac{y}{x}$, so for $(-1, -1)$ it is $\\frac{\\pi}{4}$.",
+  "right": "The arctangent does not see that both signs are negative. The point lies in the third quadrant, so the angle is $\\frac{5\\pi}{4}$."
+ },
+ "check": [
+  "ccl-polar-coordinates-14",
+  "ccl-polar-coordinates-1",
+  "ccl-polar-coordinates-2",
+  "ccl-polar-coordinates-3",
+  "ccl-polar-coordinates-10",
+  "ccl-polar-coordinates-12",
+  "ccl-polar-coordinates-13",
+  "ccl-polar-coordinates-15"
+ ],
+ "summary": "Polar coordinates give a distance r from the pole and an angle θ from the polar axis. A point has many such pairs, and r may be negative. With x = r cos θ and y = r sin θ you change points and equations from one system to the other. For the angle, always look at the quadrant."
+}

@@ -1,0 +1,591 @@
+{
+ "stimuli": {
+  "polar-coordinates-s1": {
+   "kind": "quantitative",
+   "title": "Ships on a radar screen",
+   "text": "A radar station sits at the pole. The polar axis points to the east. The screen shows the distance $r$ in kilometers and the angle $\\theta$, measured counterclockwise.",
+   "invented": true,
+   "table": {
+    "caption": "Ships on a radar screen (invented data for practice)",
+    "cols": [
+     "Ship",
+     "$r$ (km)",
+     "$\\theta$"
+    ],
+    "rows": [
+     [
+      "Alba",
+      "6",
+      "$\\frac{\\pi}{6}$"
+     ],
+     [
+      "Brisa",
+      "4",
+      "$\\frac{5\\pi}{6}$"
+     ],
+     [
+      "Cora",
+      "6",
+      "$\\frac{7\\pi}{6}$"
+     ]
+    ]
+   }
+  },
+  "polar-coordinates-s2": {
+   "kind": "quantitative",
+   "title": "Four polar equations",
+   "text": "Each equation describes a curve.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "Four polar equations",
+    "cols": [
+     "Name",
+     "Equation"
+    ],
+    "rows": [
+     [
+      "K",
+      "$r = 6\\sin\\theta$"
+     ],
+     [
+      "L",
+      "$r = \\frac{4}{\\cos\\theta}$"
+     ],
+     [
+      "M",
+      "$\\theta = \\frac{\\pi}{3}$"
+     ],
+     [
+      "N",
+      "$r^2\\sin 2\\theta = 6$"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-polar-coordinates-1",
+   "unit": "parametric-polar",
+   "topic": "polar-coordinates",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How far to the east of the station is the Alba, in kilometers? Give the exact value.",
+   "stimulus": "polar-coordinates-s1",
+   "why": {
+    "correct": "$x = r\\cos\\theta = 6 \\cdot \\frac{\\sqrt{3}}{2} = 3\\sqrt{3} \\approx 5.2$ km."
+   },
+   "expr": {
+    "answer": "3sqrt(3)",
+    "mistakes": [
+     {
+      "expr": "3",
+      "why": "That is $r\\sin\\theta$, the distance to the north."
+     },
+     {
+      "expr": "6",
+      "why": "That is the straight distance from the station."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-coordinates-2",
+   "unit": "parametric-polar",
+   "topic": "polar-coordinates",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pair describes the Cora too?",
+   "stimulus": "polar-coordinates-s1",
+   "options": [
+    "$\\left(-6, \\frac{7\\pi}{6}\\right)$",
+    "$\\left(6, -\\frac{7\\pi}{6}\\right)$",
+    "$\\left(6, \\frac{\\pi}{6} + 2\\pi\\right)$",
+    "$\\left(-6, \\frac{\\pi}{6}\\right)$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The sign of $r$ changes the direction by $\\pi$.",
+    "options": [
+     "This is the point on the opposite side, where the Alba is.",
+     "$-\\frac{7\\pi}{6}$ is the same direction as $\\frac{5\\pi}{6}$, not $\\frac{7\\pi}{6}$.",
+     "A full turn changes nothing. This is the Alba.",
+     "Right: turn to $\\frac{\\pi}{6}$ and go 6 km backward. That is the direction $\\frac{7\\pi}{6}$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-coordinates-3",
+   "unit": "parametric-polar",
+   "topic": "polar-coordinates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How far apart are the Alba and the Brisa, in kilometers? Round to two decimals.",
+   "stimulus": "polar-coordinates-s1",
+   "why": {
+    "correct": "In rectangular coordinates: Alba $(3\\sqrt{3}, 3)$, Brisa $(-2\\sqrt{3}, 2)$. The distance is $\\sqrt{(5\\sqrt{3})^2 + 1^2} = \\sqrt{76} \\approx 8.72$ km."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "sqrt(76)",
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "You subtracted the values of $r$. That works only for the same angle."
+     },
+     {
+      "value": 10,
+      "why": "You added the values of $r$. That works only for opposite directions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-coordinates-4",
+   "unit": "parametric-polar",
+   "topic": "polar-coordinates",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A fourth ship is 3 km to the west and 3 km to the north of the station. What is its angle $\\theta$, with $0 \\le \\theta \\lt 2\\pi$?",
+   "stimulus": "polar-coordinates-s1",
+   "why": {
+    "correct": "The ship is at $(-3, 3)$, in the second quadrant. $\\tan\\theta = -1$ there gives $\\theta = \\pi - \\frac{\\pi}{4} = \\frac{3\\pi}{4}$."
+   },
+   "expr": {
+    "answer": "3pi/4",
+    "mistakes": [
+     {
+      "expr": "-pi/4",
+      "why": "A calculator gives this value of the arctangent. It points to the southeast."
+     },
+     {
+      "expr": "7pi/4",
+      "why": "This has the right tangent, but it lies in the fourth quadrant."
+     },
+     {
+      "expr": "pi/4",
+      "why": "That is the northeast."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-coordinates-5",
+   "unit": "parametric-polar",
+   "topic": "polar-coordinates",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is curve K?",
+   "stimulus": "polar-coordinates-s2",
+   "options": [
+    "A circle with the center $(0, 0)$ and the radius 6",
+    "A circle with the center $(0, 3)$ and the radius 3",
+    "A circle with the center $(3, 0)$ and the radius 3",
+    "A sine wave with the height 6 above the axis"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Multiplying by $r$ gives $r^2$ and $r\\sin\\theta$, and both can be replaced.",
+    "options": [
+     "That is $r = 6$. Here $r$ changes with the angle.",
+     "Right: multiply by $r$: $r^2 = 6r\\sin\\theta$, so $x^2 + y^2 = 6y$ and $x^2 + (y - 3)^2 = 9$.",
+     "That is $r = 6\\cos\\theta$.",
+     "You would get a wave if $r$ and $\\theta$ were drawn on two straight axes."
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-coordinates-6",
+   "unit": "parametric-polar",
+   "topic": "polar-coordinates",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Curve L is a vertical line. Type its $x$.",
+   "stimulus": "polar-coordinates-s2",
+   "why": {
+    "correct": "$r\\cos\\theta = 4$ says $x = 4$."
+   },
+   "expr": {
+    "answer": "4",
+    "lhs": "x =",
+    "mistakes": [
+     {
+      "expr": "1/4",
+      "why": "Multiply both sides by $\\cos\\theta$: you get $r\\cos\\theta = 4$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-coordinates-7",
+   "unit": "parametric-polar",
+   "topic": "polar-coordinates",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Curve M is a line through the origin. Find its slope. Give the exact value.",
+   "stimulus": "polar-coordinates-s2",
+   "why": {
+    "correct": "$\\frac{y}{x} = \\tan\\frac{\\pi}{3} = \\sqrt{3}$. Since $r$ may be negative, you get the whole line and not only a ray."
+   },
+   "expr": {
+    "answer": "sqrt(3)",
+    "mistakes": [
+     {
+      "expr": "pi/3",
+      "why": "That is the angle. The slope is its tangent."
+     },
+     {
+      "expr": "1/sqrt(3)",
+      "why": "That is $\\tan\\frac{\\pi}{6}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-coordinates-8",
+   "unit": "parametric-polar",
+   "topic": "polar-coordinates",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write curve N as $y$ in terms of $x$.",
+   "stimulus": "polar-coordinates-s2",
+   "why": {
+    "correct": "$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$, so $2(r\\cos\\theta)(r\\sin\\theta) = 6$. That is $2xy = 6$, or $y = \\frac{3}{x}$."
+   },
+   "expr": {
+    "answer": "3/x",
+    "lhs": "y =",
+    "domain": [
+     0.5,
+     5
+    ],
+    "mistakes": [
+     {
+      "expr": "6/x",
+      "why": "The double-angle identity has a factor 2: $2xy = 6$."
+     },
+     {
+      "expr": "3-x",
+      "why": "$r^2\\sin\\theta\\cos\\theta$ is the product $xy$, not a sum."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-coordinates-9",
+   "unit": "parametric-polar",
+   "topic": "polar-coordinates",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $r \\gt 0$ for the point $(-1, -\\sqrt{3})$.",
+   "why": {
+    "correct": "$r = \\sqrt{1 + 3} = 2$."
+   },
+   "expr": {
+    "answer": "2",
+    "lhs": "r =",
+    "mistakes": [
+     {
+      "expr": "4",
+      "why": "That is $r^2$. Take the square root."
+     },
+     {
+      "expr": "sqrt(2)",
+      "why": "$(\\sqrt{3})^2 = 3$, so $r^2 = 1 + 3$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-coordinates-10",
+   "unit": "parametric-polar",
+   "topic": "polar-coordinates",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the angle of the point $(-1, -\\sqrt{3})$ with $0 \\le \\theta \\lt 2\\pi$.",
+   "why": {
+    "correct": "Both coordinates are negative, so the point is in the third quadrant. $\\tan\\theta = \\sqrt{3}$, so $\\theta = \\pi + \\frac{\\pi}{3} = \\frac{4\\pi}{3}$."
+   },
+   "expr": {
+    "answer": "4pi/3",
+    "lhs": "\\theta =",
+    "mistakes": [
+     {
+      "expr": "pi/3",
+      "why": "The arctangent gives this angle, but it lies in the first quadrant. Add $\\pi$."
+     },
+     {
+      "expr": "2pi/3",
+      "why": "There the $y$-coordinate is positive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-coordinates-11",
+   "unit": "parametric-polar",
+   "topic": "polar-coordinates",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A robot arm has to reach the point $(-5, 2)$. Through which angle (in radians, between 0 and $\\pi$) does it turn from the positive $x$-axis? Round to two decimals.",
+   "why": {
+    "correct": "$\\arctan\\frac{2}{-5} \\approx -0.381$ lies in the fourth quadrant. The point is in the second, so add $\\pi$: $2.76$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "pi-arctan(x)",
+      0.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -0.381,
+      "why": "The arctangent never gives an angle in the second quadrant. Add $\\pi$."
+     },
+     {
+      "value": 0.381,
+      "why": "That is the angle to the negative $x$-axis."
+     },
+     {
+      "value": 1.951,
+      "why": "You swapped $x$ and $y$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-coordinates-12",
+   "unit": "parametric-polar",
+   "topic": "polar-coordinates",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the circle $x^2 + y^2 = 8x$ as a polar equation, with $r$ as a function of $\\theta$.",
+   "why": {
+    "correct": "$r^2 = 8r\\cos\\theta$. Divide by $r$: $r = 8\\cos\\theta$. The origin is not lost, since $r = 0$ for $\\theta = \\frac{\\pi}{2}$."
+   },
+   "expr": {
+    "answer": "8cos(theta)",
+    "lhs": "r =",
+    "vars": [
+     "theta"
+    ],
+    "domain": [
+     -1.5,
+     1.5
+    ],
+    "mistakes": [
+     {
+      "expr": "8sin(theta)",
+      "why": "$x$ is $r\\cos\\theta$."
+     },
+     {
+      "expr": "sqrt(8cos(theta))",
+      "why": "The right side is $8r\\cos\\theta$. It has a factor $r$ too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-coordinates-13",
+   "unit": "parametric-polar",
+   "topic": "polar-coordinates",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Write the line $y = 2x + 1$ as a polar equation, with $r$ as a function of $\\theta$.",
+   "why": {
+    "correct": "$r\\sin\\theta = 2r\\cos\\theta + 1$. Collect $r$: $r(\\sin\\theta - 2\\cos\\theta) = 1$."
+   },
+   "expr": {
+    "answer": "1/(sin(theta)-2cos(theta))",
+    "lhs": "r =",
+    "vars": [
+     "theta"
+    ],
+    "domain": [
+     1.3,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "2cos(theta)+1",
+      "why": "Replace $y$ as well: $y = r\\sin\\theta$."
+     },
+     {
+      "expr": "1/(2cos(theta)-sin(theta))",
+      "why": "Check the sign when you bring $2r\\cos\\theta$ to the left side."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-coordinates-14",
+   "unit": "parametric-polar",
+   "topic": "polar-coordinates",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which region is given by $1 \\le r \\le 3$, $0 \\le \\theta \\le \\frac{\\pi}{2}$?",
+   "options": [
+    "A square with the side 2",
+    "A quarter of a ring",
+    "A quarter of a disk with the radius 3",
+    "A ring with the inner radius 1 and the outer radius 3"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fixed limits for $r$ give circles, fixed limits for $\\theta$ give rays.",
+    "options": [
+     "It would be a square if $r$ and $\\theta$ were straight axes.",
+     "Right: the points have a distance between 1 and 3 from the origin and lie in the first quadrant.",
+     "The points closer than 1 are left out.",
+     "The angle covers one quarter of a turn."
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-coordinates-15",
+   "unit": "parametric-polar",
+   "topic": "polar-coordinates",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two students give the polar coordinates of one point: $\\left(4, \\frac{2\\pi}{3}\\right)$ and $\\left(-4, -\\frac{\\pi}{3}\\right)$. Who is right?",
+   "options": [
+    "The first one, because $r$ is a distance and so at least 0",
+    "The second one, because angles above $\\frac{\\pi}{2}$ are not allowed",
+    "Neither can be checked without the point",
+    "Both are right"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "To compare two pairs, turn both into $x$ and $y$.",
+    "options": [
+     "By the usual rule a negative $r$ means: go backward.",
+     "Any angle is allowed.",
+     "You can check whether the two pairs agree: work out $x$ and $y$ for both.",
+     "Right: both pairs lead to $(-2, 2\\sqrt{3})$. The sign of $r$ is changed, and the angles differ by $\\pi$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-coordinates-16",
+   "unit": "parametric-polar",
+   "topic": "polar-coordinates",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pairs describe the same point as $\\left(3, \\frac{\\pi}{4}\\right)$? Select all that apply.",
+   "options": [
+    "$\\left(-3, \\frac{\\pi}{4}\\right)$",
+    "$\\left(3, \\frac{9\\pi}{4}\\right)$",
+    "$\\left(3, -\\frac{\\pi}{4}\\right)$",
+    "$\\left(-3, \\frac{5\\pi}{4}\\right)$"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Add a multiple of $2\\pi$, or change the sign of $r$ and add $\\pi$.",
+    "options": [
+     "This is the opposite point.",
+     "Right: $\\frac{9\\pi}{4} = \\frac{\\pi}{4} + 2\\pi$.",
+     "This is the mirror image below the polar axis.",
+     "Right: the direction is turned by $\\pi$, and the minus sign turns it back."
+    ]
+   }
+  },
+  {
+   "id": "ccl-polar-coordinates-17",
+   "unit": "parametric-polar",
+   "topic": "polar-coordinates",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Compare the two kinds of coordinates.",
+   "why": {
+    "correct": "Turning by a full circle leads to the same direction."
+   },
+   "specific": {
+    "frame": "Rectangular coordinates say how far to go sideways and up. Polar coordinates give ___ and ___. A point has one pair (x, y), but it has ___ pairs (r, θ).",
+    "slots": {
+     "a": {
+      "label": "First number",
+      "options": [
+       "the distance from the origin",
+       "the distance from the x-axis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That distance is |y|."
+      }
+     },
+     "b": {
+      "label": "Second number",
+      "options": [
+       "an angle",
+       "a slope"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The slope is tan θ, and it does not tell opposite directions apart."
+      }
+     },
+     "c": {
+      "label": "How many",
+      "options": [
+       "infinitely many",
+       "two"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You can add 2π again and again."
+      }
+     }
+    },
+    "model": "Rectangular coordinates say how far to go sideways and up. Polar coordinates give the distance from the origin and an angle. A point has one pair (x, y), but it has infinitely many pairs (r, θ)."
+   }
+  }
+ ]
+}
