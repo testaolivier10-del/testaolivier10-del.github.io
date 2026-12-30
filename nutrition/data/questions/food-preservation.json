@@ -1,0 +1,656 @@
+{
+ "stimuli": {
+  "food-preservation-s1": {
+   "kind": "quantitative",
+   "title": "Free water",
+   "text": "A food laboratory measures the water activity of five foods. Most bacteria need more than 0.91, and most molds more than 0.80.",
+   "invented": true,
+   "table": {
+    "caption": "Water activity on a store shelf (typical values, rounded, for practice) (invented data for practice)",
+    "cols": [
+     "Food",
+     "Water activity"
+    ],
+    "rows": [
+     [
+      "Raw chicken",
+      "0.99"
+     ],
+     [
+      "Soft bread",
+      "0.95"
+     ],
+     [
+      "Berry jam",
+      "0.82"
+     ],
+     [
+      "Dried apricots",
+      "0.65"
+     ],
+     [
+      "Crackers",
+      "0.30"
+     ]
+    ]
+   }
+  },
+  "food-preservation-s2": {
+   "kind": "quantitative",
+   "title": "Heating milk",
+   "text": "A dairy heats milk with 1,000,000 harmful bacteria in a liter to 161 °F. Every 3 seconds, 90% of those that are left die.",
+   "invented": true,
+   "table": {
+    "caption": "A simplified heating test (invented data for practice)",
+    "cols": [
+     "Time at 161 °F",
+     "Bacteria left in a liter"
+    ],
+    "rows": [
+     [
+      "0 s",
+      "1,000,000"
+     ],
+     [
+      "3 s",
+      "100,000"
+     ],
+     [
+      "6 s",
+      "10,000"
+     ],
+     [
+      "15 s",
+      "?"
+     ]
+    ]
+   }
+  },
+  "food-preservation-s3": {
+   "kind": "quantitative",
+   "title": "Two menus, one ward",
+   "text": "In an invented trial, 24 adults live in a research unit. For two weeks they get meals of ultra-processed foods, and for two weeks meals of foods with little processing, in random order. The meals offer the same calories, sugar, fat, fiber and salt. People eat as much as they like.",
+   "invented": true,
+   "table": {
+    "caption": "Averages (invented data for practice) (invented data for practice)",
+    "cols": [
+     "",
+     "Ultra-processed",
+     "Little processing"
+    ],
+    "rows": [
+     [
+      "Energy eaten (kcal a day)",
+      "2,890",
+      "2,450"
+     ],
+     [
+      "Speed of eating (kcal a minute)",
+      "48",
+      "32"
+     ],
+     [
+      "Weight after two weeks",
+      "+0.8 kg",
+      "-0.7 kg"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-food-preservation-1",
+   "unit": "food-safety",
+   "topic": "food-preservation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "On which food can molds grow, but most bacteria cannot?",
+   "stimulus": "food-preservation-s1",
+   "options": [
+    "Raw chicken",
+    "Crackers",
+    "Berry jam",
+    "Dried apricots"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That is why old jam gets a furry layer and hardly ever makes anyone ill with bacteria.",
+    "options": [
+     "0.99 suits both.",
+     "At 0.30 neither grows.",
+     "Right: 0.82 lies between the two limits.",
+     "0.65 is too low for most molds as well."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-preservation-2",
+   "unit": "food-safety",
+   "topic": "food-preservation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Jam holds more water than bread that has dried out, yet bacteria do not grow in it. Why?",
+   "stimulus": "food-preservation-s1",
+   "options": [
+    "Its sugar holds on to the water",
+    "Berries kill bacteria on contact",
+    "Jam is kept in glass, and glass is clean",
+    "Jam has no nutrients for bacteria"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Salt works in the same way in ham and salted fish.",
+    "options": [
+     "Right: water that is bound is not free for germs.",
+     "Fresh berries carry bacteria and mold easily.",
+     "A clean jar does not keep germs out for long after it is opened.",
+     "It is full of sugar, which many can use."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-preservation-3",
+   "unit": "food-safety",
+   "topic": "food-preservation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A maker cuts the sugar of the jam by half. What is likely?",
+   "stimulus": "food-preservation-s1",
+   "options": [
+    "It keeps longer outside the refrigerator, since sugar feeds germs",
+    "Nothing changes, since the berries are the same",
+    "The water activity falls",
+    "It spoils faster and needs the refrigerator after opening"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Low-sugar jams say so on the label, or they contain a preservative.",
+    "options": [
+     "In this amount, sugar protects.",
+     "The free water changes.",
+     "With less sugar to bind the water it rises.",
+     "Right: more water is free for germs."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-preservation-4",
+   "unit": "food-safety",
+   "topic": "food-preservation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many are left after 15 seconds?",
+   "stimulus": "food-preservation-s2",
+   "why": {
+    "correct": "$\\frac{15}{3} = 5$ steps, each leaving one tenth. $\\frac{1{,}000{,}000}{10^5} = 10$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000000,
+      {
+       "fn": "pow",
+       "args": [
+        10,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "bacteria",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Each step leaves one tenth. The number gets tiny, but five steps do not bring it to zero."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1000000,
+        15
+       ]
+      },
+      "why": "Do not divide by the seconds. Divide by 10 five times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-preservation-5",
+   "unit": "food-safety",
+   "topic": "food-preservation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Milk from a dirty barn starts with 50,000,000 a liter. How many are left after the same 15 seconds?",
+   "stimulus": "food-preservation-s2",
+   "why": {
+    "correct": "$\\frac{50{,}000{,}000}{10^5} = 500$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      50000000,
+      {
+       "fn": "pow",
+       "args": [
+        10,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "bacteria",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the result for the cleaner milk. Heat kills a share, not a fixed number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-preservation-6",
+   "unit": "food-safety",
+   "topic": "food-preservation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What follows from these two results?",
+   "stimulus": "food-preservation-s2",
+   "options": [
+    "Pasteurization makes hygiene at the farm needless",
+    "Heat kills a fixed share, so clean milk still matters",
+    "Heating for 3 seconds would be enough",
+    "The heat adds bacteria to milk that was dirty before"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same logic holds in a kitchen: clean first, then cook.",
+    "options": [
+     "The dirty milk ends with fifty times as many.",
+     "Right: what you start with decides what is left.",
+     "That leaves 10%.",
+     "It removes 99.999% in both cases."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-preservation-7",
+   "unit": "food-safety",
+   "topic": "food-preservation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent was the energy intake higher with the ultra-processed menu?",
+   "stimulus": "food-preservation-s3",
+   "why": {
+    "correct": "$\\frac{2890 - 2450}{2450} \\times 100 = 18\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      2450,
+      2890
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          2890,
+          2450
+         ]
+        },
+        2890
+       ]
+      },
+      "why": "Divide by the menu you compare with: 2,450."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-preservation-8",
+   "unit": "food-safety",
+   "topic": "food-preservation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is this design stronger than a survey that links such foods with weight?",
+   "stimulus": "food-preservation-s3",
+   "options": [
+    "It has more people than most surveys, so chance plays a smaller part",
+    "It lasted long enough to show diseases",
+    "Each person ate both menus, in random order",
+    "People knew exactly what they ate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A survey shows what goes together. Here the menu was changed on purpose.",
+    "options": [
+     "Surveys have thousands.",
+     "Four weeks are far too short for that.",
+     "Right: income, smoking and habits are the same on both sides.",
+     "That is a weakness, if anything."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-preservation-9",
+   "unit": "food-safety",
+   "topic": "food-preservation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conclusion goes too far?",
+   "stimulus": "food-preservation-s3",
+   "options": [
+    "People ate more from the one menu in these two weeks",
+    "Speed of eating is one possible reason",
+    "Longer trials in daily life are needed",
+    "Each ultra-processed food makes people gain weight"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Whole grain bread from a factory and soda can fall into the same NOVA group.",
+    "options": [
+     "That is what the table shows.",
+     "It differed, so it is possible.",
+     "Two weeks in a unit are not daily life.",
+     "Right: the trial tested a whole menu, not each food in it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-preservation-10",
+   "unit": "food-safety",
+   "topic": "food-preservation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does pasteurization do?",
+   "options": [
+    "It removes water until most germs stop growing, so the food keeps for a year",
+    "It kills the germs that cause disease with brief heat",
+    "It kills each germ and each spore for good",
+    "It adds acid so that the milk turns thick"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Milk, juice, beer and liquid egg are treated in this way.",
+    "options": [
+     "That is drying.",
+     "Right: some harmless germs survive, so milk still spoils.",
+     "That needs far more heat, as in canning.",
+     "That is how yogurt forms, through fermentation."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-preservation-11",
+   "unit": "food-safety",
+   "topic": "food-preservation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A family wants to can green beans at home. Beans have little acid. Why is a pot of boiling water not enough?",
+   "options": [
+    "Boiling at 212 °F does not kill the spores of <i>Clostridium botulinum</i>",
+    "Boiling water makes the jars leak",
+    "Beans need to be frozen first",
+    "Boiling destroys the vitamins in the beans, and that makes them unsafe"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In food with much acid, such as most fruit, these spores do not grow. So the method depends on the food.",
+    "options": [
+     "Right: only a pressure canner gets hot enough, about 240 °F.",
+     "Leaks have other causes.",
+     "Freezing is another method.",
+     "Lost vitamins are not a danger."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-preservation-12",
+   "unit": "food-safety",
+   "topic": "food-preservation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about food irradiation are true? Select all that apply.",
+   "options": [
+    "It kills insects and most bacteria in spices, meat and produce",
+    "It makes the food slightly radioactive",
+    "It is banned in the United States",
+    "Irradiated whole foods must carry a symbol and a statement"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Losses of vitamins are small and similar to those of other methods. Clean handling still matters afterwards.",
+    "options": [
+     "Right: the rays damage their DNA.",
+     "The food does not keep the rays, as a suitcase does not after an airport scan.",
+     "The FDA has approved it for a list of foods.",
+     "Right: the green Radura sign."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-preservation-13",
+   "unit": "food-safety",
+   "topic": "food-preservation",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match method and mechanism.",
+   "why": {
+    "correct": "One trap: the germ of botulism likes a place without oxygen. Vacuum packs of fish have to stay cold."
+   },
+   "specific": {
+    "frame": "A freezer turns water into ice, so germs ___. Yogurt keeps longer than milk since bacteria made ___. Vacuum packs slow spoilage since they take away ___.",
+    "slots": {
+     "a": {
+      "label": "Effect",
+      "options": [
+       "stop growing",
+       "die within a day",
+       "grow faster"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Most survive in the cold.",
+       "2": "They need liquid water."
+      }
+     },
+     "b": {
+      "label": "Product",
+      "options": [
+       "acid",
+       "alcohol",
+       "salt"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is made in wine and beer.",
+       "2": "Bacteria do not make salt."
+      }
+     },
+     "c": {
+      "label": "What is missing",
+      "options": [
+       "oxygen",
+       "light",
+       "sugar"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A clear pack lets light in.",
+       "2": "The food keeps its sugar."
+      }
+     }
+    },
+    "model": "Ice takes away liquid water, fermentation adds acid, and a vacuum takes away oxygen."
+   }
+  },
+  {
+   "id": "ntr-food-preservation-14",
+   "unit": "food-safety",
+   "topic": "food-preservation",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"I avoid processed food. I only buy frozen peas, plain yogurt and canned tomatoes.\" What is true?",
+   "options": [
+    "These foods have not been processed",
+    "These are ultra-processed, since a factory made them",
+    "They are processed, and still close to the whole food",
+    "Food that is processed has no nutrients left"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Almost all food is processed in some way. The useful question is how, and what for.",
+    "options": [
+     "Freezing, fermenting and canning are processing.",
+     "A factory alone does not decide it.",
+     "Right: the degree and the purpose matter.",
+     "Frozen peas keep most of theirs."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-preservation-15",
+   "unit": "food-safety",
+   "topic": "food-preservation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sealed can of beans bulges at both ends. What has probably happened?",
+   "options": [
+    "The beans took up water and swelled",
+    "The can was stored in a cold place",
+    "The metal has turned sour",
+    "Spores survived, and germs are making gas"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A bulging can may hold the toxin of botulism. The CDC advises to throw it away unopened.",
+    "options": [
+     "They were already full of water.",
+     "Cold makes contents shrink.",
+     "Metal does not do that.",
+     "Right: do not open or taste it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-preservation-16",
+   "unit": "food-safety",
+   "topic": "food-preservation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A label says: water, sugar, palm oil, modified starch, whey protein isolate, emulsifier, flavor, color. Which NOVA group fits?",
+   "options": [
+    "Group 4",
+    "Group 1",
+    "Group 2",
+    "Group 3"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "NOVA looks at the kind of processing. It does not count nutrients.",
+    "options": [
+     "Right: extracted ingredients and additives, and no whole food in the list.",
+     "That would be a food such as plain milk.",
+     "Those are ingredients for cooking, such as oil.",
+     "That is a whole food with salt, sugar or oil added, such as canned beans or cheese."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-preservation-17",
+   "unit": "food-safety",
+   "topic": "food-preservation",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a snack bar of 210 kcal, 60 kcal come from oats and nuts and the rest from syrup, oils and protein isolate. What percent of the energy comes from these extracted ingredients? Write the calculation.",
+   "why": {
+    "correct": "$\\frac{210 - 60}{210} \\times 100 = 71\\%$."
+   },
+   "setup": {
+    "answer": "(210 - 60) / 210 * 100",
+    "mistakes": [
+     {
+      "expr": "60 / 210 * 100",
+      "why": "That is the share from oats and nuts."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         210,
+         60
+        ]
+       },
+       210
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.6
+    }
+   }
+  }
+ ]
+}

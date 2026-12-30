@@ -2427,7 +2427,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "preservation and processing explained"
   },
@@ -12410,6 +12414,84 @@
    ],
    "taughtIn": "food-handling",
    "dependsOn": []
+  },
+  {
+   "id": "spoilage",
+   "term": "spoilage (of food)",
+   "aliases": [
+    "food spoilage"
+   ],
+   "taughtIn": "food-preservation",
+   "dependsOn": []
+  },
+  {
+   "id": "water-activity",
+   "term": "water activity",
+   "aliases": [],
+   "taughtIn": "food-preservation",
+   "dependsOn": [
+    "spoilage"
+   ]
+  },
+  {
+   "id": "pasteurization",
+   "term": "pasteurization",
+   "aliases": [],
+   "taughtIn": "food-preservation",
+   "dependsOn": [
+    "spoilage"
+   ]
+  },
+  {
+   "id": "canning",
+   "term": "canning (heat in a sealed container)",
+   "aliases": [
+    "pressure canning"
+   ],
+   "taughtIn": "food-preservation",
+   "dependsOn": [
+    "bacterial-spore"
+   ]
+  },
+  {
+   "id": "decimal-reduction",
+   "term": "decimal reduction (of germs)",
+   "aliases": [
+    "decimal reduction",
+    "decimal reductions"
+   ],
+   "taughtIn": "food-preservation",
+   "dependsOn": [
+    "pasteurization"
+   ]
+  },
+  {
+   "id": "food-irradiation",
+   "term": "food irradiation",
+   "aliases": [
+    "irradiation",
+    "irradiated"
+   ],
+   "taughtIn": "food-preservation",
+   "dependsOn": []
+  },
+  {
+   "id": "nova-classification",
+   "term": "NOVA classification",
+   "aliases": [
+    "NOVA"
+   ],
+   "taughtIn": "food-preservation",
+   "dependsOn": []
+  },
+  {
+   "id": "ultra-processed-food",
+   "term": "ultra-processed food (NOVA group 4)",
+   "aliases": [],
+   "taughtIn": "food-preservation",
+   "dependsOn": [
+    "nova-classification"
+   ]
   }
  ],
  "circularDependencies": []
