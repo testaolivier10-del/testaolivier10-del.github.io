@@ -1,0 +1,52 @@
+<p>In daily life work means effort. In physics it has an exact meaning: a force moves something over a distance. Lift a bag of 50 newtons by 2 meters, and you do $50 \cdot 2 = 100$ joules of work. This is simple as long as the force stays the same. Calculus comes in when it does not.</p>
+
+<h2>Force times distance, step by step</h2>
+<p>Suppose something moves along the $x$-axis from $a$ to $b$, and at the place $x$ the force along the motion is $F(x)$. Such a <b>variable force</b> has no single value to multiply with. So cut the way into short steps. On a step of length $\Delta x$ the force hardly changes, and the work is about $F(x)\,\Delta x$. Add the steps and let them get shorter:</p>
+<p>$$W = \int_a^b F(x)\,dx$$</p>
+<p>On a graph of force against distance, work is the area under the curve.</p>
+<table class="compare">
+<thead><tr><th></th><th>Metric</th><th>US units</th></tr></thead>
+<tbody>
+<tr><th>Force</th><td>newton (N)</td><td>pound (lb)</td></tr>
+<tr><th>Distance</th><td>meter (m)</td><td>foot (ft)</td></tr>
+<tr><th>Work</th><td>joule (J), 1 J = 1 N · 1 m</td><td><b>foot-pound</b> (ft-lb), about 1.356 J</td></tr>
+</tbody>
+</table>
+<p>Watch out for one trap. A kilogram is a mass, not a force. The weight of a mass $m$ is $mg$, with $g \approx 9.8$ m/s². So 10 kg weigh about 98 N. A pound is already a force, so you do not multiply by $g$.</p>
+
+<h2>Springs</h2>
+<p>A spring at rest has its <b>natural length</b>. Stretch it by $x$, and it pulls back with a force that grows in step with $x$. This is <b>Hooke's law</b>:</p>
+<p>$$F(x) = kx$$</p>
+<p>The number $k$ is the <b>spring constant</b>. A stiff spring has a large $k$. The law holds for real springs if the stretch is not too large. It also holds if you press the spring together. Always count $x$ from the natural length, and use meters.</p>
+<figure id="fig-spring" data-fig="work-springs-ropes-spring"><figcaption>The force grows along a line. The work is the area below it, so the second 8 cm cost three times as much as the first.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: opening a spring.</b> A spring is 0.30 m long at rest. A force of 20 N holds it at 0.35 m. How much work does it take to stretch it from 0.35 m to 0.40 m?</p>
+<p><b>1. Constant:</b> 20 N belong to the stretch 0.05 m, so $k = \frac{20}{0.05} = 400$ N/m.</p>
+<p><b>2. Limits:</b> the stretch goes from 0.05 to 0.10 m. (Not from 0.35 to 0.40.)</p>
+<p><b>3. Integrate:</b> $W = \int_{0.05}^{0.10} 400x\,dx = 200(0.01 - 0.0025) = 1.5$ J.</p>
+<p><b>4. Check:</b> the force goes from 20 N to 40 N, on average 30 N, over 0.05 m. That is 1.5 J as well.</p>
+</div>
+
+<h2>Ropes and chains</h2>
+<p>A rope that hangs down is heavy at first. While you pull it up, less and less of it hangs, and the force falls. There are two ways to set this up.</p>
+<ol>
+<li><b>Follow the force.</b> After $y$ meters are pulled in, write the weight of what still hangs. Integrate this force over $y$.</li>
+<li><b>Follow the pieces.</b> A short piece $\Delta z$ at the depth $z$ has a small weight, and it travels the distance $z$. Multiply and add over all pieces.</li>
+</ol>
+<figure id="fig-rope" data-fig="work-springs-ropes-rope"><figcaption>The second way: a piece near the top travels a short distance, a piece near the pack nearly the whole one.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a chain, both ways.</b> A chain is 15 m long, weighs 20 N per meter and hangs from a balcony. How much work does it take to pull it all up?</p>
+<p><b>1. By force:</b> with $y$ meters pulled in, $15 - y$ meters still hang. $W = \int_0^{15} 20(15 - y)\,dy = 20\left(225 - \frac{225}{2}\right) = 2250$ J.</p>
+<p><b>2. By pieces:</b> the piece at the depth $z$ weighs $20\,\Delta z$ and travels $z$. $W = \int_0^{15} 20z\,dz = 10 \cdot 225 = 2250$ J.</p>
+<p><b>3. Compare:</b> the whole chain weighs 300 N. If all of it traveled 15 m, that would be 4500 J. On average a piece travels half the way.</p>
+</div>
+<p>If a bucket hangs at the end, add its weight to the force. If the bucket leaks, its weight is a function of the distance too. The integral takes care of everything, as long as you can write the force at each place.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>The length instead of the stretch.</b> In Hooke's law $x$ is the difference to the natural length.</li>
+<li><b>Centimeters.</b> With $k$ in N/m the limits have to be in meters.</li>
+<li><b>Subtracting before squaring.</b> From 0.05 to 0.10 the work is $\frac{k}{2}(0.10^2 - 0.05^2)$, not $\frac{k}{2} \cdot 0.05^2$.</li>
+<li><b>Mass as a force.</b> Multiply kilograms by 9.8 m/s² first.</li>
+<li><b>Only a part is pulled up.</b> Then the rest still hangs there and moves up as well. The force does not go down to 0.</li>
+</ul>

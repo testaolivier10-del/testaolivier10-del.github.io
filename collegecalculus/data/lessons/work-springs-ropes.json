@@ -1,0 +1,67 @@
+{
+ "topic": "work-springs-ropes",
+ "hook": "Pull on a spring. The first centimeter is easy. The next one is harder, and the tenth needs real strength. How do you compute the effort if the force is different at each moment? You add up small steps.",
+ "prereq": [
+  {
+   "q": "What does $\\int_a^b r(t)\\,dt$ give if $r(t)$ is a rate?",
+   "options": [
+    "the total change from $a$ to $b$",
+    "the rate at $b$",
+    "the average rate"
+   ],
+   "correct": 0,
+   "why": "Rate times time, added up.",
+   "review": "net-change"
+  },
+  {
+   "q": "Find $\\int_1^3 4x\\,dx$.",
+   "options": [
+    "16",
+    "8",
+    "18"
+   ],
+   "correct": 0,
+   "why": "$\\left[2x^2\\right]_1^3 = 18 - 2 = 16$.",
+   "review": "ftc-part-two"
+  }
+ ],
+ "figure": {
+  "figure": "work-springs-ropes-spring",
+  "caption": "Area A is a triangle. Area B is as wide, but three times as large, because the force starts at 12 N."
+ },
+ "chain": [
+  {
+   "cause": "The force changes along the way",
+   "effect": "you cannot use force times distance at once"
+  },
+  {
+   "cause": "Cut the way into short steps",
+   "effect": "on each step the force is almost constant"
+  },
+  {
+   "cause": "Add force times step",
+   "effect": "the work is the integral of F(x)"
+  }
+ ],
+ "ideas": [
+  "W = ∫ F(x) dx. Newtons times meters are joules, pounds times feet are foot-pounds.",
+  "Spring: F(x) = kx, with x counted from the natural length in meters.",
+  "Rope: either the force on what still hangs, or each small piece times its own way. Both give the same integral.",
+  "Work is the area under the graph of the force against the distance."
+ ],
+ "misconception": {
+  "wrong": "To find the work, multiply the largest force by the distance.",
+  "right": "The largest force acts just at one end. For a spring that starts at its natural length, the true work is half of that product."
+ },
+ "check": [
+  "ccl-work-springs-ropes-14",
+  "ccl-work-springs-ropes-1",
+  "ccl-work-springs-ropes-2",
+  "ccl-work-springs-ropes-3",
+  "ccl-work-springs-ropes-9",
+  "ccl-work-springs-ropes-10",
+  "ccl-work-springs-ropes-13",
+  "ccl-work-springs-ropes-17"
+ ],
+ "summary": "If a force is constant, work is force times distance. If it changes, integrate the force over the distance. For a spring use Hooke’s law and count the stretch from the natural length. For a rope write the weight of the part that still hangs, or follow one small piece on its way."
+}

@@ -1,0 +1,624 @@
+{
+ "stimuli": {
+  "work-springs-ropes-s1": {
+   "kind": "visual",
+   "title": "A spring on a hook",
+   "text": "A spring is 40 cm long if nobody pulls. A force of 12 N holds it at 48 cm. The picture shows the force for each stretch.",
+   "invented": true,
+   "figure": "work-springs-ropes-spring"
+  },
+  "work-springs-ropes-s2": {
+   "kind": "visual",
+   "title": "A pack on a climbing rope",
+   "text": "Climbers haul up a pack of 80 N on a rope that weighs 0.6 N per meter. At the start 40 m of rope hang down the cliff. The picture shows one piece of the rope.",
+   "invented": true,
+   "figure": "work-springs-ropes-rope"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-work-springs-ropes-1",
+   "unit": "physical-applications",
+   "topic": "work-springs-ropes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the spring constant, in N/m?",
+   "stimulus": "work-springs-ropes-s1",
+   "why": {
+    "correct": "The stretch is $48 - 40 = 8$ cm, or 0.08 m. $k = \\frac{12}{0.08} = 150$ N/m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      0.08
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "You divided by the whole length. Count from the natural length, 40 cm."
+     },
+     {
+      "value": 1.5,
+      "why": "That is N per cm. Write the stretch in meters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-springs-ropes-2",
+   "unit": "physical-applications",
+   "topic": "work-springs-ropes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much work does it take to stretch the spring from 40 cm to 48 cm, in joules?",
+   "stimulus": "work-springs-ropes-s1",
+   "why": {
+    "correct": "This is the triangle on the left: $\\int_0^{0.08} 150x\\,dx = 75 \\cdot 0.08^2 = 0.48$ J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "150x",
+      0,
+      0.08
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.96,
+      "why": "That is 12 N times 0.08 m. The force starts at 0 and only ends at 12 N."
+     },
+     {
+      "value": 4800,
+      "why": "Put the stretch into meters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-springs-ropes-3",
+   "unit": "physical-applications",
+   "topic": "work-springs-ropes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "And from 48 cm to 56 cm, in joules?",
+   "stimulus": "work-springs-ropes-s1",
+   "why": {
+    "correct": "$\\int_{0.08}^{0.16} 150x\\,dx = 75(0.0256 - 0.0064) = 1.44$ J. That is area B, three times as large as area A."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "150x",
+      0.08,
+      0.16
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.48,
+      "why": "The second 8 cm cost more, since the spring already pulls with 12 N."
+     },
+     {
+      "value": 1.92,
+      "why": "That is the work from 40 cm to 56 cm. Take away the first part."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-springs-ropes-4",
+   "unit": "physical-applications",
+   "topic": "work-springs-ropes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You have 3 J to spend, starting at 40 cm. By how many centimeters can you stretch the spring?",
+   "stimulus": "work-springs-ropes-s1",
+   "why": {
+    "correct": "$75x^2 = 3$ gives $x^2 = 0.04$, so $x = 0.2$ m or 20 cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          6,
+          150
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "$x^2 = 0.04$ still needs a root. And give the answer in cm."
+     },
+     {
+      "value": 14.14,
+      "why": "The work is $\\frac{1}{2}kx^2$, not $kx^2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-springs-ropes-5",
+   "unit": "physical-applications",
+   "topic": "work-springs-ropes",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "After $y$ meters of rope are pulled in, what force (in newtons) do the climbers need?",
+   "stimulus": "work-springs-ropes-s2",
+   "why": {
+    "correct": "$40 - y$ meters of rope still hang down. They weigh $0.6(40 - y)$ N, and the pack adds 80 N. So $F(y) = 80 + 0.6(40 - y) = 104 - 0.6y$."
+   },
+   "expr": {
+    "answer": "80+0.6(40-y)",
+    "lhs": "F(y) =",
+    "vars": [
+     "y"
+    ],
+    "domain": [
+     0,
+     40
+    ],
+    "mistakes": [
+     {
+      "expr": "80+0.6y",
+      "why": "The hanging part gets shorter while $y$ grows."
+     },
+     {
+      "expr": "80+0.6*40",
+      "why": "That holds just at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-springs-ropes-6",
+   "unit": "physical-applications",
+   "topic": "work-springs-ropes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much work does it take to bring the pack to the top, in joules?",
+   "stimulus": "work-springs-ropes-s2",
+   "why": {
+    "correct": "$\\int_0^{40} (104 - 0.6y)\\,dy = 4160 - 0.3 \\cdot 1600 = 3680$ J: 3200 J for the pack and 480 J for the rope."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "104-0.6x",
+      0,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 4160,
+      "why": "The rope does not hang with its full weight all the way up."
+     },
+     {
+      "value": 3200,
+      "why": "That is the pack alone. The rope has a weight too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-springs-ropes-7",
+   "unit": "physical-applications",
+   "topic": "work-springs-ropes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much of this work is done over the first 20 m, in joules?",
+   "stimulus": "work-springs-ropes-s2",
+   "why": {
+    "correct": "$\\int_0^{20} (104 - 0.6y)\\,dy = 2080 - 120 = 1960$ J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "104-0.6x",
+      0,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 1840,
+      "why": "That is one half of the total. The first half costs more, since more rope hangs down."
+     },
+     {
+      "value": 1720,
+      "why": "That is the second half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-springs-ropes-8",
+   "unit": "physical-applications",
+   "topic": "work-springs-ropes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The whole rope weighs 24 N. The work for the rope alone is the same as for which other job?",
+   "stimulus": "work-springs-ropes-s2",
+   "options": [
+    "lifting 24 N by 20 m",
+    "lifting 24 N by 40 m, since the rope is pulled up by 40 m in total",
+    "lifting 12 N by 20 m",
+    "lifting 0.6 N by 40 m"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each piece travels its own distance, from 0 for the top to 40 m for the lower end.",
+    "options": [
+     "Right: $24 \\cdot 20 = 480$ J. On average a piece of the rope travels half the way.",
+     "The pieces near the top hardly move up.",
+     "That is half of 480 J.",
+     "That is the work for the lowest meter of the rope."
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-springs-ropes-9",
+   "unit": "physical-applications",
+   "topic": "work-springs-ropes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "It takes 6 J to stretch a spring by 0.2 m from its natural length. How much more work does it take to go on to 0.5 m, in joules?",
+   "why": {
+    "correct": "$\\frac{1}{2}k \\cdot 0.2^2 = 6$ gives $k = 300$ N/m. $\\int_{0.2}^{0.5} 300x\\,dx = 150(0.25 - 0.04) = 31.5$ J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "300x",
+      0.2,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 37.5,
+      "why": "That is the work from 0 to 0.5 m. Take away the first 6 J."
+     },
+     {
+      "value": 9,
+      "why": "Work does not grow in step with the stretch. It grows with its square."
+     },
+     {
+      "value": 13.5,
+      "why": "You took $150(0.5 - 0.2)^2$. Subtract the squares."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-springs-ropes-10",
+   "unit": "physical-applications",
+   "topic": "work-springs-ropes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sack of sand weighs 200 N at the ground. It leaks evenly and loses 2.5 N for each meter it goes up. How much work does it take to lift it by 24 m, in joules?",
+   "why": {
+    "correct": "$F(y) = 200 - 2.5y$. $\\int_0^{24} (200 - 2.5y)\\,dy = 4800 - 1.25 \\cdot 576 = 4080$ J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "200-2.5x",
+      0,
+      24
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 4800,
+      "why": "The sack gets lighter on the way up."
+     },
+     {
+      "value": 3360,
+      "why": "You used the weight at the top, 140 N, for the whole way."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-springs-ropes-11",
+   "unit": "physical-applications",
+   "topic": "work-springs-ropes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cable of 50 ft weighs 3 lb per foot and hangs from a roof. A winch pulls up just the first 20 ft of it. How many foot-pounds of work is that?",
+   "why": {
+    "correct": "At the start 150 lb hang down, and each foot takes away 3 lb. $\\int_0^{20} (150 - 3y)\\,dy = 3000 - 600 = 2400$ ft-lb. Check: the upper 20 ft cost 600 ft-lb, and the other 90 lb move up by 20 ft, which is 1800 ft-lb."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "150-3x",
+      0,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 600,
+      "why": "That is the part that ends on the roof. The 30 ft below it move up too."
+     },
+     {
+      "value": 3750,
+      "why": "That would be the work for the whole cable."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-springs-ropes-12",
+   "unit": "physical-applications",
+   "topic": "work-springs-ropes",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An elastic band pulls back with $F(x) = 40x + 300x^2$ newtons at the stretch $x$ in meters. Find the work for a stretch from 0 to $b$ meters.",
+   "why": {
+    "correct": "$\\int_0^b (40x + 300x^2)\\,dx = 20b^2 + 100b^3$ joules. Such a band gets stiffer. It does not follow Hooke’s law."
+   },
+   "expr": {
+    "answer": "20b^2+100b^3",
+    "lhs": "W =",
+    "vars": [
+     "b"
+    ],
+    "domain": [
+     0,
+     1
+    ],
+    "mistakes": [
+     {
+      "expr": "40b^2+300b^3",
+      "why": "You multiplied the last force by the distance. The force grows on the way, so integrate."
+     },
+     {
+      "expr": "40+600b",
+      "why": "That is a derivative. Work is an integral."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-springs-ropes-13",
+   "unit": "physical-applications",
+   "topic": "work-springs-ropes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Far from a planet the pull gets weaker. A probe weighs 900 N at the surface and $\\frac{900}{x^2}$ newtons at the distance of $x$ planet radii from the center. One radius is 3000 km. How much work does it take to lift the probe from $x = 1$ to $x = 3$, in millions of joules?",
+   "why": {
+    "correct": "$\\int_1^3 \\frac{900}{x^2}\\,dx = 900\\left(1 - \\frac{1}{3}\\right) = 600$, in newtons times radii. One radius is 3 million meters, so the work is 1800 million joules."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "integral",
+       "args": [
+        "900/x^2",
+        1,
+        3
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 600,
+      "why": "The distance is in planet radii. Multiply by 3 million meters."
+     },
+     {
+      "value": 5400,
+      "why": "That is the weight at the surface times the whole way. The pull gets weaker."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-springs-ropes-14",
+   "unit": "physical-applications",
+   "topic": "work-springs-ropes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "You hold a heavy box still in front of you for one minute. How much work do you do on the box, in the sense of physics?",
+   "options": [
+    "A lot, since your arms get tired",
+    "Its weight times 60 seconds",
+    "None",
+    "Its weight times its height above the floor"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Work is force times distance along the force.",
+    "options": [
+     "Your muscles use energy, but none of it goes into the box.",
+     "That product is not work. Work needs a distance.",
+     "Right: the box does not move, so the distance is 0.",
+     "That is the work it took to lift it there."
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-springs-ropes-15",
+   "unit": "physical-applications",
+   "topic": "work-springs-ropes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the work not $F(b) \\cdot b$ if a force $F(x)$ changes from 0 to $b$?",
+   "options": [
+    "Because the unit would be wrong",
+    "Because $F(b)$ acts just at the end",
+    "Because $F$ is not differentiable",
+    "Because forces in the direction of the motion do no work, as in the case of a circle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "On a short step $\\Delta x$ the force is almost constant: $F(x)\\,\\Delta x$. Add these.",
+    "options": [
+     "Newtons times meters are joules, so the unit is fine.",
+     "Right: on the way the force had other values, and each small step has its own.",
+     "The integral needs no derivative of $F$.",
+     "A force along the motion does work."
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-springs-ropes-16",
+   "unit": "physical-applications",
+   "topic": "work-springs-ropes",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two springs follow Hooke's law. Spring 2 has twice the spring constant of spring 1. Which statements are true? Select all that apply.",
+   "options": [
+    "For the same stretch, spring 2 takes twice the work",
+    "For the same stretch, spring 2 takes four times the work",
+    "With the same force, spring 2 stretches twice as far",
+    "With the same force, spring 2 stores half the work"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Use $F = kx$ and $W = \\frac{1}{2}kx^2 = \\frac{1}{2}Fx$.",
+    "options": [
+     "Right: $\\frac{1}{2}kx^2$ grows in step with $k$.",
+     "The stretch is squared, not $k$.",
+     "It stretches half as far, $x = \\frac{F}{k}$.",
+     "Right: $\\frac{1}{2}Fx$, and $x$ is half as large."
+    ]
+   }
+  },
+  {
+   "id": "ccl-work-springs-ropes-17",
+   "unit": "physical-applications",
+   "topic": "work-springs-ropes",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Set up the work for a rope that is pulled up.",
+   "why": {
+    "correct": "Force as a function of the distance: that is what the integral needs."
+   },
+   "specific": {
+    "frame": "Put y for the length that is already pulled up. The hanging part is then L − y long, and its weight is the ___ times L − y. The work for a short step is this ___ times Δy. The integral runs over the ___.",
+    "slots": {
+     "a": {
+      "label": "First factor",
+      "options": [
+       "weight per meter",
+       "weight of the whole rope"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then you would count the length twice."
+      }
+     },
+     "b": {
+      "label": "Second factor",
+      "options": [
+       "force",
+       "length"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Length times length is no work."
+      }
+     },
+     "c": {
+      "label": "Limits",
+      "options": [
+       "distance pulled",
+       "time it takes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Time does not appear. Work is about force and distance."
+      }
+     }
+    },
+    "model": "Put y for the length that is already pulled up. The hanging part is then L − y long, and its weight is the weight per meter times L − y. The work for a short step is this force times Δy. The integral runs over the distance pulled."
+   }
+  }
+ ]
+}
