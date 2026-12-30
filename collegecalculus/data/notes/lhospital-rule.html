@@ -1,0 +1,57 @@
+<p>Some limits resist algebra. In $\frac{\ln x}{x - 1}$ both parts go to 0 at $x = 1$, and there is nothing to factor or cancel. Derivatives settle it in one line.</p>
+
+<h2>Compare slopes, not heights</h2>
+<p>Suppose $f$ and $g$ are both 0 at $a$. Close to $a$ each graph is almost its tangent line, so $f(x) \approx f'(a)(x - a)$ and $g(x) \approx g'(a)(x - a)$. In the quotient the factor $x - a$ cancels. What is left is $\frac{f'(a)}{g'(a)}$.</p>
+<figure id="fig-zoom" data-fig="lhospital-rule-zoom"><figcaption>Both curves are 0 at 1. Close up, only their slopes matter.</figcaption></figure>
+<p>That is the idea behind <b>L'Hôpital's rule</b>, also spelled L'Hospital:</p>
+<p><b>Conditions:</b> $f$ and $g$ are differentiable near $a$, with $g'(x) \ne 0$ there except perhaps at $a$. Both functions go to 0 as $x \to a$, or both go to $\pm\infty$. And the limit of $\frac{f'(x)}{g'(x)}$ exists, or is $\infty$ or $-\infty$.</p>
+<p><b>Conclusion:</b></p>
+<p>$$\lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{x \to a} \frac{f'(x)}{g'(x)}$$</p>
+<p>The rule also holds for one-sided limits and for $x \to \pm\infty$. The full proof uses a stronger form of the mean value theorem, and we leave it to a course on analysis.</p>
+<p>The rule carries the name of the French nobleman who printed it in the first calculus textbook, in 1696. He had learned it from his teacher, Johann Bernoulli.</p>
+
+<h2>The form 0/0</h2>
+<div class="worked">
+<p><b>Worked problem: one step.</b> Find $\lim_{x \to 1} \frac{\ln x}{x - 1}$.</p>
+<p><b>1. Form:</b> $\ln 1 = 0$ and $1 - 1 = 0$, so $\frac{0}{0}$.</p>
+<p><b>2. Derivatives:</b> $\frac{1/x}{1}$.</p>
+<p><b>3. Limit:</b> at 1 this is 1. So the limit is 1.</p>
+</div>
+<p>Sometimes the new quotient is indeterminate as well. Then use the rule again, but check the form each time.</p>
+<div class="worked">
+<p><b>Worked problem: two steps.</b> Find $\lim_{x \to 0} \frac{\cos 4x - \cos 2x}{x^2}$.</p>
+<p><b>1. Form:</b> $1 - 1 = 0$ on top and 0 on the bottom.</p>
+<p><b>2. First step:</b> $\frac{-4\sin 4x + 2\sin 2x}{2x}$. At 0 this is $\frac{0}{0}$ again.</p>
+<p><b>3. Second step:</b> $\frac{-16\cos 4x + 4\cos 2x}{2}$. At 0 this is $\frac{-16 + 4}{2} = -6$.</p>
+<p><b>4. Check:</b> at $x = 0.01$ the original quotient is about −5.999. Good.</p>
+</div>
+
+<h2>The form ∞/∞ and the growth ranking</h2>
+<p>Far out, most functions grow without end, but not equally fast. Take $\frac{\ln x}{x^p}$ with $p \gt 0$. The rule gives $\frac{1/x}{px^{p - 1}} = \frac{1}{px^p}$, which goes to 0. So the logarithm loses against every positive power, even $x^{0.001}$.</p>
+<p>Now take $\frac{x^3}{e^x}$. Three steps give $\frac{3x^2}{e^x}$, $\frac{6x}{e^x}$ and $\frac{6}{e^x}$, which goes to 0. A higher power needs more steps and ends in the same way. This is the <b>growth ranking</b>:</p>
+<table class="compare">
+<thead><tr><th>As $x \to \infty$</th><th>Limit</th></tr></thead>
+<tbody>
+<tr><th>$\frac{\text{logarithm}}{\text{power}}$</th><td>0</td></tr>
+<tr><th>$\frac{\text{power}}{\text{exponential}}$, base above 1</th><td>0</td></tr>
+<tr><th>$\frac{\text{lower power}}{\text{higher power}}$</th><td>0</td></tr>
+</tbody>
+</table>
+<p>The ranking is about the long run. For small inputs a slow function may be far ahead. $\ln x$ is larger than $x^{0.1}$ from about 3 on, and it stays ahead for a very long time, until $x$ has 16 digits. Still it loses in the end. A limit at infinity does not care how long that takes.</p>
+<p>A constant factor changes nothing either. $\frac{1000\ln x}{0.001x}$ is a million times $\frac{\ln x}{x}$, and a million times something that goes to 0 still goes to 0.</p>
+<p>In the topic on limits at infinity we used the second row as a fact. Now you have the reason.</p>
+
+<h2>When the rule does not help</h2>
+<p><b>Wrong form.</b> $\lim_{x \to 0} \frac{x^2 + 3}{x + 1}$ is $\frac{3}{1} = 3$ by substitution. The rule would give $\frac{2x}{1} \to 0$, which is wrong. This is the most common mistake with the rule.</p>
+<p><b>No new limit.</b> For $\frac{x + \sin x}{x}$ as $x \to \infty$ the rule leads to $1 + \cos x$, which has no limit. That says nothing about the original. Divide by $x$ and you see that the limit is 1.</p>
+<p><b>A circle.</b> For $\frac{\sqrt{x^2 + 1}}{x}$ the rule gives $\frac{x}{\sqrt{x^2 + 1}}$, and once more gives the first quotient back. Algebra is quicker: divide top and bottom by $x$. The limit is 1.</p>
+<p>Before you reach for the rule, look for a quicker way. A common factor may cancel, or the leading terms may decide at once. The rule is one tool among several, and it is at its best when logarithms, exponentials or trig functions meet powers.</p>
+<p><b>A hidden circle.</b> The rule gives $\lim_{x \to 0} \frac{\sin x}{x} = 1$ at once. As a check that is fine. As a proof it fails, because we needed this very limit to find the derivative of the sine.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the quotient rule.</b> Differentiate the top, differentiate the bottom, and keep them apart.</li>
+<li><b>Not checking the form.</b> Write it down, for example "form 0/0", before each step.</li>
+<li><b>One step too many.</b> After the first step the form may be $\frac{3}{2}$. Then stop and read off the limit.</li>
+<li><b>Not simplifying.</b> $\frac{1/x}{1/(2\sqrt{x})}$ looks hard. As $\frac{2}{\sqrt{x}}$ it is easy.</li>
+</ul>

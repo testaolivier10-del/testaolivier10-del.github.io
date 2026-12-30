@@ -1,0 +1,71 @@
+{
+ "topic": "lhospital-rule",
+ "hook": "Two leaking buckets are almost empty. How does the water left in one compare with the water left in the other? Both amounts are close to 0, so looking at the amounts tells you little. The rates at which they shrink tell you the answer.",
+ "prereq": [
+  {
+   "q": "What does the form $\\frac{0}{0}$ tell you about a limit?",
+   "options": [
+    "nothing yet: more work is needed",
+    "the limit is 0",
+    "the limit does not exist"
+   ],
+   "correct": 0,
+   "why": "Different quotients with this form have different limits. That is why it is called indeterminate.",
+   "review": "algebraic-limits"
+  },
+  {
+   "q": "What is the derivative of $e^{3x}$?",
+   "options": [
+    "$3e^{3x}$",
+    "$e^{3x}$",
+    "$3xe^{3x - 1}$"
+   ],
+   "correct": 0,
+   "why": "The chain rule brings down the inner derivative 3.",
+   "review": "chain-rule"
+  }
+ ],
+ "figure": {
+  "figure": "lhospital-rule-zoom",
+  "caption": "On the right both curves look like straight lines. The ratio of their heights has become the ratio of their slopes."
+ },
+ "chain": [
+  {
+   "cause": "Top and bottom both go to 0 at $a$",
+   "effect": "near $a$ both are close to their tangent lines"
+  },
+  {
+   "cause": "Heights on the tangent lines",
+   "effect": "are slope times distance from $a$"
+  },
+  {
+   "cause": "The distance cancels in the quotient",
+   "effect": "the ratio of the slopes is left"
+  },
+  {
+   "cause": "So $\\frac{f}{g}$ and $\\frac{f'}{g'}$",
+   "effect": "have the same limit"
+  }
+ ],
+ "ideas": [
+  "Check the form first: $\\frac{0}{0}$ or $\\frac{\\infty}{\\infty}$.",
+  "Differentiate top and bottom separately. The quotient rule has no place here.",
+  "Simplify, check the form again, and repeat if you have to.",
+  "Far out: logarithms lose to powers, and powers lose to exponentials."
+ ],
+ "misconception": {
+  "wrong": "$\\lim \\frac{x^2 + 3}{x + 1}$ at 1 is $\\frac{2x}{1} = 2$ by the rule.",
+  "right": "The form is $\\frac{4}{2}$, not $\\frac{0}{0}$. Substitution gives 2 here by luck. At $x = 0$ the same mistake gives 0 instead of 3."
+ },
+ "check": [
+  "ccl-lhospital-rule-9",
+  "ccl-lhospital-rule-1",
+  "ccl-lhospital-rule-2",
+  "ccl-lhospital-rule-3",
+  "ccl-lhospital-rule-5",
+  "ccl-lhospital-rule-6",
+  "ccl-lhospital-rule-10",
+  "ccl-lhospital-rule-16"
+ ],
+ "summary": "When a quotient has the form 0/0 or ∞/∞, differentiate top and bottom separately and take the limit again. Check the form before each step, and simplify between steps. If the new limit does not exist, the rule has said nothing, and you need another way."
+}

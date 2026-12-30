@@ -1,0 +1,630 @@
+{
+ "stimuli": {
+  "lhospital-rule-s1": {
+   "kind": "visual",
+   "title": "A common root",
+   "text": "The graph shows $f$ and $g$. Both have the root 2. The dashed tangent lines there have the slopes $f'(2) = \\frac{3}{2}$ and $g'(2) = -\\frac{1}{2}$, and both derivatives are continuous.",
+   "invented": true,
+   "figure": "lhospital-rule-crossing"
+  },
+  "lhospital-rule-s2": {
+   "kind": "quantitative",
+   "title": "A race to infinity",
+   "text": "Four functions are compared for larger and larger inputs.",
+   "source": "Computed from the four formulas and rounded",
+   "table": {
+    "caption": "A race to infinity",
+    "cols": [
+     "$x$",
+     "10",
+     "100",
+     "10,000",
+     "1,000,000"
+    ],
+    "rows": [
+     [
+      "$\\ln x$",
+      "2.3",
+      "4.6",
+      "9.2",
+      "13.8"
+     ],
+     [
+      "$\\sqrt{x}$",
+      "3.2",
+      "10",
+      "100",
+      "1,000"
+     ],
+     [
+      "$\\frac{x}{50}$",
+      "0.2",
+      "2",
+      "200",
+      "20,000"
+     ],
+     [
+      "$(\\ln x)^2$",
+      "5.3",
+      "21.2",
+      "84.8",
+      "190.9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-lhospital-rule-1",
+   "unit": "graph-behavior",
+   "topic": "lhospital-rule",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\lim_{x \\to 2} \\frac{f(x)}{g(x)}$.",
+   "stimulus": "lhospital-rule-s1",
+   "why": {
+    "correct": "The form is $\\frac{0}{0}$. By the rule the limit is $\\frac{f'(2)}{g'(2)} = \\frac{3/2}{-1/2} = -3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.5,
+      -0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "The slope of $g$ is negative, so the quotient is negative."
+     },
+     {
+      "value": -0.75,
+      "why": "Divide the slopes. Do not multiply them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-lhospital-rule-2",
+   "unit": "graph-behavior",
+   "topic": "lhospital-rule",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\lim_{x \\to 0} \\frac{f(x)}{g(x)}$.",
+   "stimulus": "lhospital-rule-s1",
+   "why": {
+    "correct": "At 0 nothing is indeterminate: $f(0) = -2$ and $g(0) = 2$. Direct substitution gives −1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -2,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -3,
+      "why": "That is the limit at 2. At 0 read the two heights."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-lhospital-rule-3",
+   "unit": "graph-behavior",
+   "topic": "lhospital-rule",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\lim_{x \\to 2} \\frac{f(x)}{x^2 - 4}$.",
+   "stimulus": "lhospital-rule-s1",
+   "why": {
+    "correct": "Both parts go to 0. The derivative of the bottom is $2x$, which is 4 at 2. So the limit is $\\frac{3/2}{4} = \\frac{3}{8}$."
+   },
+   "expr": {
+    "answer": "3/8",
+    "lhs": "L =",
+    "mistakes": [
+     {
+      "expr": "3/2",
+      "why": "The bottom has the slope 4 at 2, not 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-lhospital-rule-4",
+   "unit": "graph-behavior",
+   "topic": "lhospital-rule",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $\\lim_{x \\to 2} \\frac{e^{g(x)} - 1}{f(x)}$.",
+   "stimulus": "lhospital-rule-s1",
+   "why": {
+    "correct": "$e^0 - 1 = 0$, so the form is $\\frac{0}{0}$. The derivative of the top is $e^{g(x)}g'(x)$, which is $-\\frac{1}{2}$ at 2. So the limit is $\\frac{-1/2}{3/2} = -\\frac{1}{3}$."
+   },
+   "expr": {
+    "answer": "-1/3",
+    "lhs": "L =",
+    "mistakes": [
+     {
+      "expr": "2/3",
+      "why": "Use the chain rule on top: the factor $g'(2) = -\\frac{1}{2}$ is missing."
+     },
+     {
+      "expr": "-3",
+      "why": "Top and bottom are the wrong way round."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-lhospital-rule-5",
+   "unit": "graph-behavior",
+   "topic": "lhospital-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\lim_{x \\to \\infty} \\frac{\\ln x}{\\sqrt{x}}$.",
+   "stimulus": "lhospital-rule-s2",
+   "why": {
+    "correct": "The form is $\\frac{\\infty}{\\infty}$. Derivatives give $\\frac{1/x}{1/(2\\sqrt{x})} = \\frac{2}{\\sqrt{x}}$, which goes to 0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Two functions that both grow without end need not grow equally fast."
+     },
+     {
+      "value": 2,
+      "why": "Simplify $\\frac{1/x}{1/(2\\sqrt{x})}$: a factor $\\sqrt{x}$ stays on the bottom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-lhospital-rule-6",
+   "unit": "graph-behavior",
+   "topic": "lhospital-rule",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "At $x = 10$, $\\frac{x}{50}$ is the smallest of the four. What happens later?",
+   "stimulus": "lhospital-rule-s2",
+   "options": [
+    "It stays the smallest, since it is divided by 50",
+    "It catches up with $\\ln x$ and with nothing else",
+    "It ends in a tie with $\\sqrt{x}$",
+    "It overtakes the other three"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For limits far out, the kind of function matters and the constant in front does not.",
+    "options": [
+     "At a million it is already the largest.",
+     "Look at the last column: it is ahead of all three others.",
+     "Their quotient is $\\frac{\\sqrt{x}}{50}$, which grows without end.",
+     "Right: a constant factor delays the race and does not change the winner."
+    ]
+   }
+  },
+  {
+   "id": "ccl-lhospital-rule-7",
+   "unit": "graph-behavior",
+   "topic": "lhospital-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $\\lim_{x \\to \\infty} \\frac{(\\ln x)^2}{\\sqrt{x}}$.",
+   "stimulus": "lhospital-rule-s2",
+   "why": {
+    "correct": "One step gives $\\frac{2\\ln x / x}{1/(2\\sqrt{x})} = \\frac{4\\ln x}{\\sqrt{x}}$. That is again $\\frac{\\infty}{\\infty}$, and one more step gives $\\frac{8}{\\sqrt{x}}$, which goes to 0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "$\\frac{4\\ln x}{\\sqrt{x}}$ is not finished. Use the rule once more."
+     },
+     {
+      "value": 8,
+      "why": "The second step gives $\\frac{8}{\\sqrt{x}}$. The root is still on the bottom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-lhospital-rule-8",
+   "unit": "graph-behavior",
+   "topic": "lhospital-rule",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which order is right for all large $x$, from smallest to largest?",
+   "stimulus": "lhospital-rule-s2",
+   "options": [
+    "$\\sqrt{x}$, $\\ln x$, $x^{100}$, $1.01^x$",
+    "$\\ln x$, $1.01^x$, $\\sqrt{x}$, $x^{100}$",
+    "$\\ln x$, $\\sqrt{x}$, $x^{100}$, $1.01^x$",
+    "$\\ln x$, $\\sqrt{x}$, $1.01^x$, $x^{100}$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The words \"for all large $x$\" matter. At $x = 10$ the order is quite different.",
+    "options": [
+     "The logarithm loses against each positive power.",
+     "An exponential with a base above 1 beats each power in the end.",
+     "Right: logarithm, small power, large power, exponential.",
+     "After 100 steps of the rule the power is a constant and the exponential is still growing."
+    ]
+   }
+  },
+  {
+   "id": "ccl-lhospital-rule-9",
+   "unit": "graph-behavior",
+   "topic": "lhospital-rule",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "When may you use L'Hôpital's rule on a quotient?",
+   "options": [
+    "When top and bottom both go to 0, or both to $\\pm\\infty$",
+    "When direct substitution gives any answer that looks odd",
+    "When the top goes to 0",
+    "When both parts are differentiable"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two conditions: a form that is indeterminate, and derivatives near the point.",
+    "options": [
+     "Right: check the form first, each time.",
+     "$\\frac{3}{0}$ looks odd too, and the rule does not apply to it.",
+     "The bottom has to go to 0 as well. If it goes to 5, the limit is 0.",
+     "That is needed, but the form has to be right too."
+    ]
+   }
+  },
+  {
+   "id": "ccl-lhospital-rule-10",
+   "unit": "graph-behavior",
+   "topic": "lhospital-rule",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which step uses the rule correctly for $\\lim_{x \\to 1} \\frac{\\ln x}{x^3 - 1}$?",
+   "options": [
+    "$\\lim_{x \\to 1} \\frac{(x^3 - 1)/x - 3x^2\\ln x}{(x^3 - 1)^2}$",
+    "$\\lim_{x \\to 1} \\frac{1/x}{3x^2}$",
+    "$\\lim_{x \\to 1} \\frac{1/x}{x^3 - 1}$",
+    "$\\lim_{x \\to 1} \\frac{\\ln 1}{3x^2}$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The rule is about the quotient of the derivatives, not the derivative of the quotient.",
+    "options": [
+     "That is the quotient rule. It gives the slope of the quotient, not its limit.",
+     "Right: top and bottom are differentiated separately. The limit is $\\frac{1}{3}$.",
+     "The bottom has to be differentiated as well.",
+     "Differentiate the top. Do not put 1 into it."
+    ]
+   }
+  },
+  {
+   "id": "ccl-lhospital-rule-11",
+   "unit": "graph-behavior",
+   "topic": "lhospital-rule",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\lim_{x \\to 0} \\frac{e^{3x} - 1 - 3x}{x^2}$.",
+   "why": {
+    "correct": "First step: $\\frac{3e^{3x} - 3}{2x}$, still $\\frac{0}{0}$. Second step: $\\frac{9e^{3x}}{2}$, which goes to $\\frac{9}{2}$."
+   },
+   "expr": {
+    "answer": "9/2",
+    "lhs": "L =",
+    "mistakes": [
+     {
+      "expr": "1/2",
+      "why": "Each derivative of $e^{3x}$ brings a factor 3."
+     },
+     {
+      "expr": "3/2",
+      "why": "You need the factor 3 twice, once in each step."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-lhospital-rule-12",
+   "unit": "graph-behavior",
+   "topic": "lhospital-rule",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find $\\lim_{x \\to 0} \\frac{\\sin x - x\\cos x}{x^3}$.",
+   "why": {
+    "correct": "The derivative of the top is $\\cos x - \\cos x + x\\sin x = x\\sin x$. So the next quotient is $\\frac{x\\sin x}{3x^2} = \\frac{\\sin x}{3x}$, with the limit $\\frac{1}{3}$."
+   },
+   "expr": {
+    "answer": "1/3",
+    "lhs": "L =",
+    "mistakes": [
+     {
+      "expr": "0",
+      "why": "Simplify $\\frac{x\\sin x}{3x^2}$ before you put in 0. It is still indeterminate."
+     },
+     {
+      "expr": "-1/3",
+      "why": "The derivative of $-x\\cos x$ is $-\\cos x + x\\sin x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-lhospital-rule-13",
+   "unit": "graph-behavior",
+   "topic": "lhospital-rule",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $a$ and $b$ be positive constants. Find $\\lim_{x \\to 1} \\frac{x^a - 1}{x^b - 1}$.",
+   "why": {
+    "correct": "The derivatives are $ax^{a - 1}$ and $bx^{b - 1}$. At 1 they are $a$ and $b$."
+   },
+   "expr": {
+    "answer": "a/b",
+    "lhs": "L =",
+    "vars": [
+     "a",
+     "b"
+    ],
+    "domain": {
+     "a": [
+      1,
+      5
+     ],
+     "b": [
+      1,
+      5
+     ]
+    },
+    "mistakes": [
+     {
+      "expr": "1",
+      "why": "Both parts go to 0, but with different slopes at 1."
+     },
+     {
+      "expr": "b/a",
+      "why": "The slope of the top goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-lhospital-rule-14",
+   "unit": "graph-behavior",
+   "topic": "lhospital-rule",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\lim_{x \\to 0} \\frac{2^x - 1}{5^x - 1}$. Give the exact value.",
+   "why": {
+    "correct": "The derivatives are $2^x\\ln 2$ and $5^x\\ln 5$. At 0 the powers are 1, so the limit is $\\frac{\\ln 2}{\\ln 5} \\approx 0.431$."
+   },
+   "expr": {
+    "answer": "ln(2)/ln(5)",
+    "lhs": "L =",
+    "mistakes": [
+     {
+      "expr": "2/5",
+      "why": "The derivative of $2^x$ is $2^x\\ln 2$, so logarithms appear."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-lhospital-rule-15",
+   "unit": "graph-behavior",
+   "topic": "lhospital-rule",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which positive $k$ is $\\lim_{x \\to 0} \\frac{1 - \\cos kx}{x^2} = 8$?",
+   "why": {
+    "correct": "Two steps give $\\frac{k\\sin kx}{2x}$ and then $\\frac{k^2\\cos kx}{2}$, so the limit is $\\frac{k^2}{2}$. From $\\frac{k^2}{2} = 8$ you get $k = 4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is $k^2$. Take the square root."
+     },
+     {
+      "value": 8,
+      "why": "The limit is $\\frac{k^2}{2}$, not $k$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-lhospital-rule-16",
+   "unit": "graph-behavior",
+   "topic": "lhospital-rule",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these limits have a form that allows the rule? Select all that apply.",
+   "options": [
+    "$\\lim_{x \\to 0} \\frac{\\cos x}{x}$",
+    "$\\lim_{x \\to \\pi} \\frac{\\sin x}{x - \\pi}$",
+    "$\\lim_{x \\to -\\infty} \\frac{e^x}{x}$",
+    "$\\lim_{x \\to \\infty} \\frac{x}{\\ln x}$",
+    "$\\lim_{x \\to 3} \\frac{x^2 + 1}{x - 3}$"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Put the target into top and bottom separately before you differentiate anything.",
+    "options": [
+     "The form is $\\frac{1}{0}$. The outputs grow without end in size.",
+     "Right: $\\frac{0}{0}$, and the limit is −1.",
+     "The top goes to 0 and the bottom to $-\\infty$. The limit is 0 without any rule.",
+     "Right: $\\frac{\\infty}{\\infty}$, and the limit is $\\infty$.",
+     "The form is $\\frac{10}{0}$, so there is a vertical asymptote."
+    ]
+   }
+  },
+  {
+   "id": "ccl-lhospital-rule-17",
+   "unit": "graph-behavior",
+   "topic": "lhospital-rule",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For $\\lim_{x \\to \\infty} \\frac{x + \\sin x}{x}$ the rule leads to $\\lim_{x \\to \\infty} (1 + \\cos x)$, which does not exist. What follows?",
+   "options": [
+    "The original limit does not exist either",
+    "The original limit is 2, the largest value of $1 + \\cos x$",
+    "Nothing. Another way shows that the limit is 1",
+    "The form was not indeterminate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The rule needs the second limit to exist or to be infinite. Otherwise go back and try algebra.",
+    "options": [
+     "The rule works in one direction. It says nothing when the new limit fails to exist.",
+     "The new expression swings between 0 and 2 and settles nowhere.",
+     "Right: divide by $x$. Then $1 + \\frac{\\sin x}{x}$ goes to 1.",
+     "It was $\\frac{\\infty}{\\infty}$, so trying the rule was fine."
+    ]
+   }
+  },
+  {
+   "id": "ccl-lhospital-rule-18",
+   "unit": "graph-behavior",
+   "topic": "lhospital-rule",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Explain the rule for $\\frac{0}{0}$ in the simple case where $f'$ and $g'$ are continuous at $a$ and $g'(a) \\ne 0$.",
+   "why": {
+    "correct": "Near a common root both functions behave like their tangent lines, and the ratio of the heights is the ratio of the slopes."
+   },
+   "specific": {
+    "frame": "Since f(a) and g(a) are ___, f(x)/g(x) equals (f(x) − f(a))/(g(x) − g(a)). Divide top and bottom by ___. As x → a the two parts go to ___, so the quotient goes to ___.",
+    "slots": {
+     "a": {
+      "label": "Values at a",
+      "options": [
+       "0",
+       "equal to 1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The form 0/0 means that both functions are 0 at a."
+      }
+     },
+     "b": {
+      "label": "Divide by",
+      "options": [
+       "x − a",
+       "g(a)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is 0, so you may not divide by it."
+      }
+     },
+     "c": {
+      "label": "The two parts",
+      "options": [
+       "f ′(a) and g ′(a)",
+       "f(a) and g(a)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "After the division you have difference quotients, and their limits are slopes."
+      }
+     },
+     "d": {
+      "label": "Result",
+      "options": [
+       "f ′(a)/g ′(a)",
+       "(f/g) ′(a)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The slope of the quotient is something else. Here you divide two slopes."
+      }
+     }
+    },
+    "model": "Since f(a) and g(a) are 0, f(x)/g(x) equals (f(x) − f(a))/(g(x) − g(a)). Divide top and bottom by x − a. As x → a the two parts go to f ′(a) and g ′(a), so the quotient goes to f ′(a)/g ′(a)."
+   }
+  }
+ ]
+}
