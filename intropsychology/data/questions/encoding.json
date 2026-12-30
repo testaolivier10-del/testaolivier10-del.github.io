@@ -1,0 +1,584 @@
+{
+ "stimuli": {
+  "encoding-s1": {
+   "kind": "quantitative",
+   "title": "Sixty words, three questions",
+   "text": "A class of 60 students sees 60 words. For some words the question on the screen is \"Is it in capital letters?\" For others it is \"Does it rhyme with ...?\", and for the rest \"Would it fit this sentence?\" Each student gets all three kinds, 20 of each, in mixed order. Nobody is told that a memory test will follow.",
+   "invented": true,
+   "table": {
+    "caption": "Sixty words, three questions (invented data for practice)",
+    "cols": [
+     "Question",
+     "What it makes people think about",
+     "Words recognized later (of 20)"
+    ],
+    "rows": [
+     [
+      "Capital letters?",
+      "Looks",
+      "4"
+     ],
+     [
+      "Rhyme?",
+      "Sound",
+      "9"
+     ],
+     [
+      "Fits the sentence?",
+      "Meaning",
+      "16"
+     ]
+    ]
+   }
+  },
+  "encoding-s2": {
+   "kind": "quantitative",
+   "title": "Two ways to learn eight names",
+   "text": "Ravi and Noor join a rowing team with 24 other members. Both have a list and ten minutes. A week later, each is asked to name everyone.",
+   "invented": true,
+   "table": {
+    "caption": "Two ways to learn eight names (invented data for practice)",
+    "cols": [
+     "Person",
+     "What the person does",
+     "Names known after a week (of 24)"
+    ],
+    "rows": [
+     [
+      "Ravi",
+      "Reads the list aloud, over and over",
+      "6"
+     ],
+     [
+      "Noor",
+      "Asks for each name: Whom do I know with this name? What could it have to do with the way this person looks or rows?",
+      "18"
+     ]
+    ]
+   }
+  },
+  "encoding-s3": {
+   "kind": "quantitative",
+   "title": "What was on the coin?",
+   "text": "A psychologist asks 80 adults to draw the front of a coin that they have used for years. Then 80 others look at eight drawings and pick the right one. Most drawings lack several details. In the second group, 28 of 80 pick the right one.",
+   "invented": true,
+   "table": {
+    "caption": "What was on the coin? (invented data for practice)",
+    "cols": [
+     "Detail of the coin",
+     "Drawn correctly (of 80 people)"
+    ],
+    "rows": [
+     [
+      "A head is shown",
+      "76"
+     ],
+     [
+      "The head faces the right way",
+      "42"
+     ],
+     [
+      "The year is shown",
+      "24"
+     ],
+     [
+      "The word on the left side",
+      "11"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-encoding-1",
+   "unit": "memory",
+   "topic": "encoding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the \"sentence\" words were recognized later?",
+   "stimulus": "encoding-s1",
+   "why": {
+    "correct": "$16/20 = 0.80$, or 80%. For the \"capital letter\" words it is 20%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      16,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is the number of words. Divide it by 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-encoding-2",
+   "unit": "memory",
+   "topic": "encoding",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which idea do the results support?",
+   "stimulus": "encoding-s1",
+   "options": [
+    "Automatic processing of words",
+    "Levels of processing",
+    "The partial reinforcement effect",
+    "The self-reference effect"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fergus Craik and Robert Lockhart proposed the idea in 1972. Craik and Endel Tulving tested it with questions like these.",
+    "options": [
+     "All the words were read. What differed was the thinking about them.",
+     "Right: the deeper the thinking, the better the memory.",
+     "No answer was rewarded, some of the time or otherwise.",
+     "No question asked students about themselves."
+    ]
+   }
+  },
+  {
+   "id": "ips-encoding-3",
+   "unit": "memory",
+   "topic": "encoding",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why were the students not told about the test?",
+   "stimulus": "encoding-s1",
+   "options": [
+    "So that the study would not need informed consent",
+    "So that they would be less worried about their grades",
+    "So that they would not use tricks of their own on each word",
+    "So that they would forget as many words as possible"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The result has a comforting side: intention matters less than what you do with the material.",
+    "options": [
+     "People still have to agree to take part, and they are told about the test afterward.",
+     "Worry is not what the design is after.",
+     "Right: a student who expects a test may think about the meaning of every word.",
+     "The researchers want a fair picture, not a low score."
+    ]
+   }
+  },
+  {
+   "id": "ips-encoding-4",
+   "unit": "memory",
+   "topic": "encoding",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Answering the sentence question took students a little longer. Why is this a problem, and what would solve it?",
+   "stimulus": "encoding-s1",
+   "options": [
+    "Time might explain the result; add a slow task that is shallow",
+    "Thinking is too fast to be timed; ask the students in a survey",
+    "Slow answers are wrong answers; leave them out",
+    "Students got tired; show the sentence questions first"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Researchers did this. A slow, shallow task, such as checking the pattern of vowels, still led to poor memory.",
+    "options": [
+     "Right: if a long but shallow task still gives poor memory, time alone is not the cause.",
+     "It can be timed. The time is the very problem raised here.",
+     "Being slower is not the same as being wrong.",
+     "They were mixed, so tiredness hit all kinds alike."
+    ]
+   }
+  },
+  {
+   "id": "ips-encoding-5",
+   "unit": "memory",
+   "topic": "encoding",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is Ravi doing?",
+   "stimulus": "encoding-s2",
+   "options": [
+    "Dual coding",
+    "Automatic processing",
+    "Elaborative rehearsal",
+    "Maintenance rehearsal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It keeps the names in mind for ten minutes and leaves little behind.",
+    "options": [
+     "He uses words and no pictures.",
+     "He is working hard. Automatic processing takes no effort.",
+     "That would mean linking each name with something.",
+     "Right: he repeats the names in the same form."
+    ]
+   }
+  },
+  {
+   "id": "ips-encoding-6",
+   "unit": "memory",
+   "topic": "encoding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as many names does Noor know after a week?",
+   "stimulus": "encoding-s2",
+   "why": {
+    "correct": "$18/6 = 3$ times as many, for the same ten minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      18,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "You subtracted. \"How many times as many\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-encoding-7",
+   "unit": "memory",
+   "topic": "encoding",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Another member of the team makes up a rhyme for each name (\"Rose with the nose\"). Where would you expect this member’s result to lie?",
+   "stimulus": "encoding-s2",
+   "options": [
+    "Between Ravi and Noor",
+    "Below Ravi, since rhymes take time to make",
+    "Far above Noor, since rhymes are fun",
+    "At zero, since rhymes say nothing about the person"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If the rhyme also paints a picture of the person, it may do even better than that.",
+    "options": [
+     "Right: a rhyme is about sound, which is deeper than bare repeating and shallower than meaning.",
+     "The time goes into thinking about the name, and that helps.",
+     "Fun may help attention, but links with meaning usually win.",
+     "Even a silly link gives you something to find the name by."
+    ]
+   }
+  },
+  {
+   "id": "ips-encoding-8",
+   "unit": "memory",
+   "topic": "encoding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the second group picked the right drawing?",
+   "stimulus": "encoding-s3",
+   "why": {
+    "correct": "$28/80 = 0.35$, or 35%. By guessing among eight drawings, 12.5% would be right."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      28,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "That is the number of people. Divide it by 80."
+     },
+     {
+      "value": 12.5,
+      "why": "That is what guessing would give. The question asks for the result."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-encoding-9",
+   "unit": "memory",
+   "topic": "encoding",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do people know so little about something that they have seen thousands of times?",
+   "stimulus": "encoding-s3",
+   "options": [
+    "They never took the details in",
+    "The details have faded, since coins are rarely used",
+    "The details are in memory, but a drawing is too hard to make",
+    "They saw the coin too often, which wears a memory out"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Seeing is not the same as noticing.",
+    "options": [
+     "Right: they never needed them, since size and color are enough to pay with. This is encoding failure.",
+     "To fade, they would have to be stored first.",
+     "The second group did not have to draw and did poorly, too.",
+     "Seeing something often does not harm memory. It just does not guarantee it."
+    ]
+   }
+  },
+  {
+   "id": "ips-encoding-10",
+   "unit": "memory",
+   "topic": "encoding",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the best way to get someone to remember the word on the left side?",
+   "stimulus": "encoding-s3",
+   "options": [
+    "Ask what the word means and why it is on a coin",
+    "Have the person say the word 50 times",
+    "Tell the person that the word matters a great deal",
+    "Show the coin for ten more minutes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What you do with the material counts more than how long you look at it.",
+    "options": [
+     "Right: this makes the person think about meaning and link it with something known.",
+     "This is maintenance rehearsal, a weak way to store something.",
+     "Wanting to remember helps little if the thinking stays shallow.",
+     "Years of seeing it have not helped."
+    ]
+   }
+  },
+  {
+   "id": "ips-encoding-11",
+   "unit": "memory",
+   "topic": "encoding",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is usually encoded with automatic processing? Select all that apply.",
+   "options": [
+    "The rules of a new card game",
+    "Roughly how often you have been to the gym this month",
+    "The names of the twelve nerves of the head",
+    "Where on the page you saw a picture"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Place, time and frequency come for free. This is why \"it was at the top of a left page\" is so common in exams, and so useless.",
+    "options": [
+     "These need attention.",
+     "Right: so is how often something happened.",
+     "This takes work for nearly everyone.",
+     "Right: place is often noted without trying."
+    ]
+   }
+  },
+  {
+   "id": "ips-encoding-12",
+   "unit": "memory",
+   "topic": "encoding",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Reading was effortful for you at six. Now you cannot look at the word \"STOP\" without reading it. What happened?",
+   "options": [
+    "The word was encoded once and has been in sensory memory since",
+    "You have habituated to the word and stopped responding to it",
+    "Practice made the processing automatic",
+    "Automatic processing was replaced by effortful processing"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It frees attention for something else: you can now think about what you read.",
+    "options": [
+     "Sensory memory lasts for moments.",
+     "You respond to it so strongly that you cannot help reading it.",
+     "Right: the same happens with driving and typing.",
+     "It went the other way."
+    ]
+   }
+  },
+  {
+   "id": "ips-encoding-13",
+   "unit": "memory",
+   "topic": "encoding",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of 30 adjectives on a list, you remember best those for which you were asked, \"Does this describe you?\" What is this called?",
+   "options": [
+    "Dual coding",
+    "Echoic memory",
+    "Encoding failure",
+    "The self-reference effect"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You can use it: ask where in your own life a new idea turns up.",
+    "options": [
+     "That needs a picture as well as a word.",
+     "That holds sounds for a few seconds.",
+     "These words were encoded very well.",
+     "Right: you know more about yourself than about anything else, so there is a lot to link with."
+    ]
+   }
+  },
+  {
+   "id": "ips-encoding-14",
+   "unit": "memory",
+   "topic": "encoding",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which note on \"habituation\" uses dual coding?",
+   "options": [
+    "The definition, written in blue and underlined twice",
+    "The definition with a sketch of a bored snail",
+    "The definition in English and in Spanish",
+    "A photo of a beach, to make the page look nice"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pictures alone are remembered better than words alone, and the two together are better still.",
+    "options": [
+     "Color and lines draw the eye and add no second form.",
+     "Right: one idea, once in words and once as a picture.",
+     "These are two sets of words.",
+     "A picture that has nothing to do with the idea does not help. It can distract."
+    ]
+   }
+  },
+  {
+   "id": "ips-encoding-15",
+   "unit": "memory",
+   "topic": "encoding",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A blog says, \"Studies show that typing notes ruins your memory.\" In a well-known 2014 study, students who wrote by hand did better on questions about ideas. Later studies that repeated it found smaller effects or none. What is the fairest summary?",
+   "options": [
+    "Handwriting is useless, since later studies found less",
+    "Rephrasing helps; the tool may not matter",
+    "Typing ruins memory, since the first study was published first",
+    "Notes do not matter, since the studies disagree"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Think in levels: copying word for word is shallow with either tool.",
+    "options": [
+     "A smaller or unclear effect does not make handwriting harmful or useless.",
+     "Right: the likely reason for any gain is that slow writers must put things in their own words.",
+     "Being first does not make a result right.",
+     "They disagree about the tool. Taking notes and working with them does help."
+    ]
+   }
+  },
+  {
+   "id": "ips-encoding-16",
+   "unit": "memory",
+   "topic": "encoding",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Tomorrow you have to name as many words as you can that rhyme with a word from today’s list. Which way of studying the list fits this test best?",
+   "options": [
+    "Looking at the list without any plan",
+    "Thinking about what each word means to you",
+    "Counting the letters of each word on the list",
+    "Thinking about the sound of each word"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Good preparation uses the same kind of thinking as the test. Most exams ask for meaning.",
+    "options": [
+     "What you do with the words matters, and this leaves it to chance.",
+     "This is best for most tests, but it does little for rhymes.",
+     "Neither the count nor the look of the word will be asked for.",
+     "Right: here the \"shallow\" way is the right one, since the test asks for sounds."
+    ]
+   }
+  },
+  {
+   "id": "ips-encoding-17",
+   "unit": "memory",
+   "topic": "encoding",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare two ways of rehearsing.",
+   "why": {
+    "correct": "The first keeps a word in mind. The second gives it a place to stay."
+   },
+   "specific": {
+    "frame": "Saying \"hypothalamus\" ten times is ___. Thinking \"it keeps body temperature steady, like the thermostat at home\" is ___.",
+    "slots": {
+     "a": {
+      "label": "Ten times",
+      "options": [
+       "maintenance rehearsal",
+       "elaborative rehearsal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nothing is linked with the word here. It is only repeated."
+      }
+     },
+     "b": {
+      "label": "Like a thermostat",
+      "options": [
+       "elaborative rehearsal",
+       "maintenance rehearsal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The word is not simply repeated. It is tied to something known."
+      }
+     }
+    },
+    "model": "Saying the word ten times is maintenance rehearsal. Comparing it with a thermostat is elaborative rehearsal."
+   }
+  }
+ ]
+}
