@@ -1,0 +1,606 @@
+{
+ "stimuli": {
+  "successful-aging-s1": {
+   "kind": "quantitative",
+   "title": "When the theater closed",
+   "text": "An amateur theater in a small town closes after forty years. Four of its members, all about 74, tell what they do now.",
+   "invented": true,
+   "table": {
+    "caption": "Four answers after the last curtain (invented data for practice)",
+    "cols": [
+     "Member",
+     "What he or she does now"
+    ],
+    "rows": [
+     [
+      "Gudrun",
+      "\"I stay home more. I am tired of crowds, and the young ones run things well without me.\""
+     ],
+     [
+      "Olufemi",
+      "\"I joined a walking group, a chess club and the parish council. I need to be needed.\""
+     ],
+     [
+      "Lidia",
+      "\"I sewed the costumes. Now I sew for the school play. The needle is the same.\""
+     ],
+     [
+      "Pavel",
+      "\"I would like to act, but the nearest group is thirty miles off, and I no longer drive.\""
+     ]
+    ]
+   }
+  },
+  "successful-aging-s2": {
+   "kind": "quantitative",
+   "title": "Half an hour with whom?",
+   "text": "People are asked with whom they would like to spend a free half hour: a close friend, the author of a book they have just read, or somebody new who might become a friend. Some of the young people are first asked to imagine that they will soon move across the country, alone.",
+   "invented": true,
+   "table": {
+    "caption": "Choice of the close friend (invented data for practice)",
+    "cols": [
+     "Group",
+     "People asked",
+     "Chose the close friend"
+    ],
+    "rows": [
+     [
+      "Aged 20 to 30",
+      "80",
+      "32"
+     ],
+     [
+      "Aged 20 to 30, about to move away",
+      "80",
+      "60"
+     ],
+     [
+      "Aged 70 to 80",
+      "80",
+      "64"
+     ]
+    ]
+   }
+  },
+  "successful-aging-s3": {
+   "kind": "text",
+   "title": "Forty years of noodles",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>Sumiko is 76 and still runs a noodle shop with nine seats. The menu used to have twenty-two dishes. Now it has five, “the five I would like to eat myself.” For these five she still practices: each Monday, when the shop is closed, she makes the broth twice and compares.</p><p>Her hands have lost strength, so a machine rolls the dough. She sits on a high stool where she used to stand. The orders used to be in her head. Now her niece writes them on a board. “People say that the noodles are better than ever,” she says. “They do not see the stool.”</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-successful-aging-1",
+   "unit": "late-adulthood-social",
+   "topic": "successful-aging",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Whose answer fits continuity theory best?",
+   "stimulus": "successful-aging-s1",
+   "options": [
+    "Gudrun's",
+    "Olufemi's",
+    "Lidia's",
+    "Pavel's, because he goes on wishing for the very thing that he did before the theater was closed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Robert Atchley's point: people adapt by keeping the thread of who they are.",
+    "options": [
+     "She lets go of it, by choice.",
+     "He fills the gap with new things.",
+     "Right: an old skill and role, carried on in a new place.",
+     "The wish continues. The activity does not."
+    ]
+   }
+  },
+  {
+   "id": "dvp-successful-aging-2",
+   "unit": "late-adulthood-social",
+   "topic": "successful-aging",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which theory would read Gudrun's answer as the normal course of aging?",
+   "stimulus": "successful-aging-s1",
+   "options": [
+    "Disengagement theory",
+    "Activity theory",
+    "Continuity theory",
+    "A theory of depression, as staying at home is the first and surest sign of the illness"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It fits Gudrun. The trouble begins when it is made a law for each older person.",
+    "options": [
+     "Right: Cumming and Henry (1961) thought that the person and society let go of each other, to the good of both.",
+     "It would worry about her.",
+     "It would ask what she has always been like.",
+     "She describes a wish, and nothing points to low mood."
+    ]
+   }
+  },
+  {
+   "id": "dvp-successful-aging-3",
+   "unit": "late-adulthood-social",
+   "topic": "successful-aging",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does Pavel's answer show that the first three theories tend to leave out?",
+   "stimulus": "successful-aging-s1",
+   "options": [
+    "That old people do not learn",
+    "That acting is a job for the young",
+    "That people of 74 differ so little that one theory would be enough for the whole group",
+    "That what people do depends on what is within reach"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Before a withdrawal is called natural, one should ask whether there was a choice.",
+    "options": [
+     "He says nothing about learning.",
+     "He would like to go on.",
+     "The four differ a great deal.",
+     "Right: he has not let go. A bus would change his old age."
+    ]
+   }
+  },
+  {
+   "id": "dvp-successful-aging-4",
+   "unit": "late-adulthood-social",
+   "topic": "successful-aging",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points does the choice of the close friend rise when young people imagine that they will move?",
+   "stimulus": "successful-aging-s2",
+   "why": {
+    "correct": "$\\frac{60}{80} = 75\\%$ and $\\frac{32}{80} = 40\\%$, so $75 - 40 = 35$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        60,
+        80
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        32,
+        80
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        60,
+        32
+       ]
+      },
+      "why": "That is a number of people. Turn both into percents first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-successful-aging-5",
+   "unit": "late-adulthood-social",
+   "topic": "successful-aging",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the middle row add that a comparison of young and old could not show?",
+   "stimulus": "successful-aging-s2",
+   "options": [
+    "That moving is bad for young people",
+    "That the sense of time left matters, not age itself",
+    "That old people are shy",
+    "That the choice of a close friend is caused by the wisdom that people gain over the years"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Laura Carstensen has used questions like these. It works the other way round, too: asked to imagine twenty more healthy years, older people choose more like the young.",
+    "options": [
+     "Nothing was asked about how they feel.",
+     "Right: young people with a short horizon choose nearly as old people do.",
+     "They were not tested for shyness.",
+     "The young had no more years than before. The horizon alone was changed."
+    ]
+   }
+  },
+  {
+   "id": "dvp-successful-aging-6",
+   "unit": "late-adulthood-social",
+   "topic": "successful-aging",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does socioemotional selectivity theory explain a smaller circle of friends at 78?",
+   "stimulus": "successful-aging-s2",
+   "options": [
+    "As a choice: with less time ahead, people keep the ties that mean most",
+    "As a loss of social skills",
+    "As the result of quarrels, of which there are more and more as people get older",
+    "As a first step out of society, to make room for the young"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both theories expect fewer contacts. This one expects that the closeness stays or grows.",
+    "options": [
+     "Right: the outer ones go first, and the closest stay.",
+     "Skills hold up well.",
+     "Older people report fewer quarrels, not more.",
+     "This is the older idea of disengagement."
+    ]
+   }
+  },
+  {
+   "id": "dvp-successful-aging-7",
+   "unit": "late-adulthood-social",
+   "topic": "successful-aging",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which part of the passage is selection in Baltes's sense?",
+   "stimulus": "successful-aging-s3",
+   "options": [
+    "The stool",
+    "The broth made twice on Mondays",
+    "Five dishes in place of twenty-two",
+    "The niece at the board, since Sumiko has selected her from among the members of the family"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Selection comes first. It sets free the strength for the rest.",
+    "options": [
+     "This makes up for tired legs: compensation.",
+     "This is practice: optimization.",
+     "Right: fewer goals, chosen for what matters.",
+     "The word means choosing goals, not people. The board stands in for memory."
+    ]
+   }
+  },
+  {
+   "id": "dvp-successful-aging-8",
+   "unit": "late-adulthood-social",
+   "topic": "successful-aging",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are compensation? Select all that apply.",
+   "stimulus": "successful-aging-s3",
+   "options": [
+    "The machine that rolls the dough",
+    "Making the broth twice",
+    "The board for the orders",
+    "Dropping seventeen dishes"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Compensation means reaching a goal by other means when the old way no longer works.",
+    "options": [
+     "Correct: another way to reach the same end.",
+     "This is getting better at it: optimization.",
+     "Correct: an outside help for memory.",
+     "This is selection."
+    ]
+   }
+  },
+  {
+   "id": "dvp-successful-aging-9",
+   "unit": "late-adulthood-social",
+   "topic": "successful-aging",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"So success in old age means doing everything as before.\" How would Paul and Margret Baltes answer?",
+   "stimulus": "successful-aging-s3",
+   "options": [
+    "They would agree",
+    "Success is reaching the goals you choose, with what you have",
+    "Success means having no illness and no loss of any kind, up to a very great age",
+    "There is no such thing as success after 75"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The idea holds at each age. A student with a job and a small child does the same.",
+    "options": [
+     "Sumiko does much less than before.",
+     "Right: gains and losses are weighed at each age.",
+     "This comes closer to another model, and few people could meet it.",
+     "Her guests would disagree."
+    ]
+   }
+  },
+  {
+   "id": "dvp-successful-aging-10",
+   "unit": "late-adulthood-social",
+   "topic": "successful-aging",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "John Rowe and Robert Kahn (1987, 1997) described successful aging. Which parts belong to their model? Select all that apply.",
+   "options": [
+    "Low risk of disease and disability",
+    "A high income",
+    "Belief in a life after death",
+    "An active engagement with life"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The model moved attention from what aging takes to what people can keep.",
+    "options": [
+     "Correct: it is the first of their three parts.",
+     "Money was not a part, and critics say it should at least be asked about.",
+     "Later authors wanted spirituality added. It is not in the model.",
+     "Correct: ties to people, and doing something useful. The third part is keeping mental and physical abilities."
+    ]
+   }
+  },
+  {
+   "id": "dvp-successful-aging-11",
+   "unit": "late-adulthood-social",
+   "topic": "successful-aging",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the main criticism of that model?",
+   "options": [
+    "It says too little about the body",
+    "It was tested on children",
+    "It is too kind, since it calls nearly each older person who can still walk to the shops a success",
+    "It makes illness look like a personal failure"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask people with a chronic illness, and many rate their old age as good.",
+    "options": [
+     "Two of its three parts are about health and ability.",
+     "It was not.",
+     "By its strict terms only a minority succeed.",
+     "Right: many people with an illness say that they are aging well, and luck and money play a large part."
+    ]
+   }
+  },
+  {
+   "id": "dvp-successful-aging-12",
+   "unit": "late-adulthood-social",
+   "topic": "successful-aging",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a memory test with cheerful, neutral and sad pictures, older adults recall 18 pictures, 9 of them cheerful. Younger adults recall 30, 11 of them cheerful. How much higher is the cheerful share among the older group, in percentage points? (invented numbers)",
+   "why": {
+    "correct": "$\\frac{9}{18} = 50\\%$ and $\\frac{11}{30} = 36.7\\%$, so the gap is $13.3$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        9,
+        18
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        11,
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        11,
+        9
+       ]
+      },
+      "why": "The counts go the other way, since the young recall more of everything. Compare shares."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-successful-aging-13",
+   "unit": "late-adulthood-social",
+   "topic": "successful-aging",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone objects: \"Perhaps the older adults did not understand the sad pictures as sad.\" Which check would answer this best?",
+   "options": [
+    "Ask more people of the same age",
+    "Show the pictures for a shorter time",
+    "Let both groups first rate how sad each picture is",
+    "Use cheerful pictures in place of the sad ones, so that nobody has to feel bad during the test"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A good objection names something that can be tested.",
+    "options": [
+     "More of the same does not touch the question.",
+     "This makes the task harder and no clearer.",
+     "Right: if the ratings agree, understanding is not the reason.",
+     "Then nothing could be compared."
+    ]
+   }
+  },
+  {
+   "id": "dvp-successful-aging-14",
+   "unit": "late-adulthood-social",
+   "topic": "successful-aging",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Older adults recalled relatively more cheerful pictures. What is this pattern called, and what does it mean?",
+   "options": [
+    "The positivity effect: older adults attend to and recall relatively more of what is good",
+    "Denial",
+    "A practice effect from having seen many more pictures in a long life",
+    "Loss of long-term memory"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When a task asks people to look at everything carefully, the effect shrinks. This speaks for a habit of attention that can be set aside.",
+    "options": [
+     "Right: it is a shift of the share, not a better memory.",
+     "They saw the sad pictures and could say so.",
+     "Practice would not favor cheerful ones.",
+     "Fewer pictures in all may be a loss. The tilt to the good is another matter."
+    ]
+   }
+  },
+  {
+   "id": "dvp-successful-aging-15",
+   "unit": "late-adulthood-social",
+   "topic": "successful-aging",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Many people expect mood to sink after 65. What do large surveys in the United States and Europe find, on average?",
+   "options": [
+    "It sinks from 40 on, without a stop",
+    "It stays the same from 15 to 95",
+    "Fewer bad feelings, with a decline near the end of life",
+    "It rises up to the last day, since worries about school, work and children are gone by then"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In some countries, among them poor ones or ones in crisis, the later rise is small or missing. So it is no law of nature.",
+    "options": [
+     "Many surveys find a low point at midlife and a rise after it.",
+     "There are changes, though they are small.",
+     "Right: this is sometimes called the paradox of aging.",
+     "In the last few years, when health fails, mood tends to fall as well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-successful-aging-16",
+   "unit": "late-adulthood-social",
+   "topic": "successful-aging",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Vasilis, 81, was the loudest man at each wedding. Since spring he has turned down all visits, says that nothing matters, and leaves his mail unopened. His son says, \"That is disengagement. It is natural at his age.\" What is the better reading?",
+   "options": [
+    "The son is right, and Vasilis should be left in peace",
+    "A sharp break with his own past is a warning sign",
+    "He needs three new clubs at once, as activity theory teaches",
+    "It is the positivity effect, which makes older people keep away from whatever they do not enjoy any more"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Continuity is a useful measure: compare a person with who he or she has been. Depression, illness or grief can all look like this, and they call for help.",
+    "options": [
+     "A sudden change is no slow, chosen letting go.",
+     "Right: against what he was like before, it stands out. He should be seen by a doctor.",
+     "First one has to know what is wrong.",
+     "He does not seem to enjoy anything."
+    ]
+   }
+  },
+  {
+   "id": "dvp-successful-aging-17",
+   "unit": "late-adulthood-social",
+   "topic": "successful-aging",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the three classic theories.",
+   "why": {
+    "correct": "Each describes some people well. None describes all of them."
+   },
+   "specific": {
+    "frame": "Disengagement theory expects older people to ___. Activity theory expects them to do best if they ___. Continuity theory says that they adapt by ___.",
+    "slots": {
+     "a": {
+      "label": "Disengagement",
+      "options": [
+       "step back, with society stepping back as well",
+       "take on more roles than before"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is close to activity theory."
+      }
+     },
+     "b": {
+      "label": "Activity",
+      "options": [
+       "replace roles that they lose",
+       "rest as much as they can"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is the reverse of the idea."
+      }
+     },
+     "c": {
+      "label": "Continuity",
+      "options": [
+       "carrying on what they have always been",
+       "becoming a new person"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A break is what the theory warns of."
+      }
+     }
+    },
+    "model": "Disengagement theory expects older people to step back, with society stepping back as well. Activity theory expects them to do best if they replace roles that they lose. Continuity theory says that they adapt by carrying on what they have always been."
+   }
+  }
+ ]
+}
