@@ -1,0 +1,559 @@
+{
+ "stimuli": {
+  "parabolas-s1": {
+   "kind": "quantitative",
+   "title": "A solar cooker",
+   "text": "A cooker is a bowl that is lined with mirror foil. Its cross section is a parabola $y = ax^2$. The opening is 120 cm wide, and the bowl is 30 cm deep.",
+   "invented": true,
+   "table": {
+    "caption": "A solar cooker (invented data for practice)",
+    "cols": [
+     "$x$ (cm)",
+     "0",
+     "30",
+     "60"
+    ],
+    "rows": [
+     [
+      "$y$ (cm)",
+      "0",
+      "7.5",
+      "30"
+     ]
+    ]
+   }
+  },
+  "parabolas-s2": {
+   "kind": "visual",
+   "title": "The parabola $(y - 1)^2 = 8(x + 1)$",
+   "text": "The picture shows the parabola, its focus and its directrix.",
+   "source": "Computed for practice",
+   "figure": "parabolas-focus"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-parabolas-1",
+   "unit": "conics-vectors",
+   "topic": "parabolas",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $a$, in 1/cm. You may type a fraction.",
+   "stimulus": "parabolas-s1",
+   "why": {
+    "correct": "The rim is at $(60, 30)$: $30 = a \\cdot 60^2$, so $a = \\frac{1}{120}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      30,
+      3600
+     ]
+    },
+    "prob": false,
+    "tol": 5e-05,
+    "mistakes": [
+     {
+      "value": 0.002083,
+      "why": "The opening is 120 cm wide, so the rim is at $x = 60$."
+     },
+     {
+      "value": 0.5,
+      "why": "Square the 60 before you divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parabolas-2",
+   "unit": "conics-vectors",
+   "topic": "parabolas",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How high above the lowest point should the pot hang, so that the light meets there? Give centimeters.",
+   "stimulus": "parabolas-s1",
+   "why": {
+    "correct": "$y = \\frac{x^2}{4p}$, so $4p = 120$ and $p = 30$ cm. The focus is at the height of the rim."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      120,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "That is $4p$. Divide by 4."
+     },
+     {
+      "value": 7.5,
+      "why": "That is the height of the bowl at $x = 30$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parabolas-3",
+   "unit": "conics-vectors",
+   "topic": "parabolas",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second cooker has the same opening but is only 20 cm deep. Where is its focus?",
+   "stimulus": "parabolas-s1",
+   "options": [
+    "Lower, 20 cm above the lowest point, at the height of the rim",
+    "At the same place, since the opening is the same",
+    "It has no focus, because it is too flat",
+    "Higher, 45 cm above the lowest point"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The flatter the parabola, the larger $p$.",
+    "options": [
+     "The focus is at the rim only for a special depth: a quarter of the width.",
+     "Width and depth together fix the parabola.",
+     "Each parabola has a focus.",
+     "Right: $20 = \\frac{3600}{4p}$ gives $p = 45$. A flatter bowl has a longer focal length."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parabolas-4",
+   "unit": "conics-vectors",
+   "topic": "parabolas",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much space does the first bowl enclose, up to the rim? Give the exact value in cubic centimeters.",
+   "stimulus": "parabolas-s1",
+   "why": {
+    "correct": "Disks with $x^2 = 120y$: $\\pi\\int_0^{30} 120y\\,dy = 60\\pi \\cdot 900 = 54{,}000\\pi \\approx 170{,}000$ cm³, or 170 liters."
+   },
+   "expr": {
+    "answer": "54000pi",
+    "mistakes": [
+     {
+      "expr": "108000pi",
+      "why": "That is the cylinder around the bowl. The bowl takes half of it."
+     },
+     {
+      "expr": "36000pi",
+      "why": "That is a cone. A parabolic bowl holds more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parabolas-5",
+   "unit": "conics-vectors",
+   "topic": "parabolas",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is $p$, the distance from the vertex to the focus?",
+   "stimulus": "parabolas-s2",
+   "why": {
+    "correct": "Compare with $(y - k)^2 = 4p(x - h)$: $4p = 8$, so $p = 2$."
+   },
+   "expr": {
+    "answer": "2",
+    "lhs": "p =",
+    "mistakes": [
+     {
+      "expr": "8",
+      "why": "That is $4p$. Divide it by 4."
+     },
+     {
+      "expr": "4",
+      "why": "That is the distance from the focus to the directrix, $2p$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parabolas-6",
+   "unit": "conics-vectors",
+   "topic": "parabolas",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A point of the parabola has $x = 17$. How far is it from the focus?",
+   "stimulus": "parabolas-s2",
+   "why": {
+    "correct": "It is as far from the focus as from the directrix $x = -3$. That is $17 + 3 = 20$. You do not need $y$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      17,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is only the horizontal part of the way to the focus."
+     },
+     {
+      "value": 18,
+      "why": "Measure to the directrix at $x = -3$, not to the vertex."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parabolas-7",
+   "unit": "conics-vectors",
+   "topic": "parabolas",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the slope of the tangent at $(7, 9)$.",
+   "stimulus": "parabolas-s2",
+   "why": {
+    "correct": "Differentiate: $2(y - 1)y' = 8$, so $y' = \\frac{4}{y - 1} = \\frac{4}{8} = \\frac{1}{2}$."
+   },
+   "expr": {
+    "answer": "1/2",
+    "mistakes": [
+     {
+      "expr": "4/3",
+      "why": "That is the slope of the line to the focus."
+     },
+     {
+      "expr": "2",
+      "why": "Solve $2 \\cdot 8 \\cdot y' = 8$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parabolas-8",
+   "unit": "conics-vectors",
+   "topic": "parabolas",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A lamp at the focus sends a ray to $(7, 9)$. In which direction does the parabola reflect it?",
+   "stimulus": "parabolas-s2",
+   "options": [
+    "Back to the focus",
+    "Straight to the right, parallel to the axis",
+    "Along the tangent, with the slope $\\frac{1}{2}$",
+    "To the left, to the directrix"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The horizontal line and the line to the focus make equal angles with the tangent.",
+    "options": [
+     "That would need a tangent perpendicular to the ray.",
+     "Right: that is the reflection property. It holds for each point of the parabola.",
+     "A mirror does not send light along its own surface.",
+     "The ray arrives from the lower left, and the mirror sends it to the inside of the parabola."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parabolas-9",
+   "unit": "conics-vectors",
+   "topic": "parabolas",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The parabola $y = x^2 - 6x + 11$ has its focus at $(3, k)$. Find $k$.",
+   "why": {
+    "correct": "$y = (x - 3)^2 + 2$, so $(x - 3)^2 = 1 \\cdot (y - 2)$. The vertex is $(3, 2)$, and $4p = 1$. So $k = 2 + \\frac{1}{4} = \\frac{9}{4}$."
+   },
+   "expr": {
+    "answer": "9/4",
+    "lhs": "k =",
+    "mistakes": [
+     {
+      "expr": "2",
+      "why": "That is the vertex. The focus lies $p$ above it."
+     },
+     {
+      "expr": "3",
+      "why": "$4p = 1$, so $p$ is $\\frac{1}{4}$, not 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parabolas-10",
+   "unit": "conics-vectors",
+   "topic": "parabolas",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the equation of the parabola with the focus $(0, -3)$ and the directrix $y = 3$. Type the right side of $y = \\dots$",
+   "why": {
+    "correct": "The vertex is the origin, and $p = 3$. The parabola opens downward, away from the directrix: $x^2 = -12y$."
+   },
+   "expr": {
+    "answer": "-x^2/12",
+    "lhs": "y =",
+    "mistakes": [
+     {
+      "expr": "x^2/12",
+      "why": "The focus is below the vertex, so the parabola opens downward."
+     },
+     {
+      "expr": "-x^2/3",
+      "why": "The number is $4p = 12$, not $p$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parabolas-11",
+   "unit": "conics-vectors",
+   "topic": "parabolas",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which way does $x = -2y^2$ open?",
+   "options": [
+    "Downward",
+    "To the left",
+    "To the right",
+    "Upward"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The variable without the square shows the axis.",
+    "options": [
+     "That is $y = -2x^2$. Here $y$ is squared.",
+     "Right: $x$ is never above 0, and it gets more negative as $y$ moves away from 0.",
+     "The minus sign turns it around.",
+     "The axis is the $x$-axis, since $y$ is squared."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parabolas-12",
+   "unit": "conics-vectors",
+   "topic": "parabolas",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The cable of a footbridge hangs in the shape of a parabola. Its posts are 80 m apart, and at the posts the cable is 12 m higher than at its lowest point. How high above the lowest point is it 10 m from the middle? Give meters.",
+   "why": {
+    "correct": "$y = ax^2$ with $12 = a \\cdot 40^2$. So $y(10) = 12\\left(\\frac{10}{40}\\right)^2 = 0.75$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        16
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "The height does not grow in proportion to the distance. Square the ratio."
+     },
+     {
+      "value": 0.1875,
+      "why": "The posts are 40 m from the middle, not 80 m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parabolas-13",
+   "unit": "conics-vectors",
+   "topic": "parabolas",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The tangent to $y^2 = 12x$ at $(3, 6)$ meets the $x$-axis. At which $x$?",
+   "why": {
+    "correct": "$2yy' = 12$, so $y' = \\frac{6}{6} = 1$. The line $y = 6 + (x - 3)$ is 0 at $x = -3$. In general the tangent at $(x_0, y_0)$ meets the axis at $-x_0$."
+   },
+   "expr": {
+    "answer": "-3",
+    "lhs": "x =",
+    "mistakes": [
+     {
+      "expr": "3",
+      "why": "That is the point straight below the point of contact."
+     },
+     {
+      "expr": "9",
+      "why": "Follow the slope 1 downward to the left: 6 down and 6 to the left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-parabolas-14",
+   "unit": "conics-vectors",
+   "topic": "parabolas",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How must a plane cut a cone to give a parabola?",
+   "options": [
+    "Level, perpendicular to the axis",
+    "So steep that it cuts both halves",
+    "Through the tip",
+    "Parallel to a line on the side of the cone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A flatter plane gives an ellipse, a steeper one a hyperbola.",
+    "options": [
+     "That gives a circle.",
+     "That gives a hyperbola.",
+     "Then you get a point or straight lines.",
+     "Right: it is the border between a closed cut and a cut through both halves."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parabolas-15",
+   "unit": "conics-vectors",
+   "topic": "parabolas",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which equations describe a parabola? Select all that apply.",
+   "options": [
+    "$x^2 + 4x - y = 0$",
+    "$x^2 + y^2 = 4x$",
+    "$y^2 = 6 - 2x$",
+    "$x^2 - y^2 = 4$"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "In a parabola with its axis along or up, just one of the variables is squared.",
+    "options": [
+     "Right: only $x$ is squared. $y = x^2 + 4x$.",
+     "Both are squared with the same factor. It is a circle.",
+     "Right: only $y$ is squared. It opens to the left.",
+     "Both are squared, with opposite signs. It is a different curve."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parabolas-16",
+   "unit": "conics-vectors",
+   "topic": "parabolas",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The parabola $x^2 = 4py$ with $p \\gt 0$ is changed by making $p$ larger. What happens? Select all that apply.",
+   "options": [
+    "The vertex moves up",
+    "The parabola gets narrower",
+    "The focus moves closer to the vertex",
+    "The directrix moves down"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "All parabolas have the same shape. A larger $p$ just enlarges the picture.",
+    "options": [
+     "It stays at the origin.",
+     "$y = \\frac{x^2}{4p}$ has a smaller factor, so the curve gets wider.",
+     "The distance between them is $p$.",
+     "Right: it is the line $y = -p$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-parabolas-17",
+   "unit": "conics-vectors",
+   "topic": "parabolas",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Define a parabola.",
+   "why": {
+    "correct": "The point is the focus, the line the directrix."
+   },
+   "specific": {
+    "frame": "A parabola is the set of all points in the plane that have the same distance from a fixed ___ and from a fixed ___. The point halfway between them is the ___.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "point",
+       "circle"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The focus is a single point."
+      }
+     },
+     "b": {
+      "label": "Second",
+      "options": [
+       "line",
+       "second point"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Equal distance from two points gives a straight line."
+      }
+     },
+     "c": {
+      "label": "Halfway",
+      "options": [
+       "vertex",
+       "focus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The focus is the fixed point itself."
+      }
+     }
+    },
+    "model": "A parabola is the set of all points in the plane that have the same distance from a fixed point and from a fixed line. The point halfway between them is the vertex."
+   }
+  }
+ ]
+}

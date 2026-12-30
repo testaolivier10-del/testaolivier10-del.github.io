@@ -1,0 +1,52 @@
+<p>You have known parabolas as graphs of $y = ax^2$ for years. Here is a different way to look at them. It starts not with a formula but with a distance, and it explains why antennas and headlights have this shape.</p>
+
+<h2>Four curves from one cone</h2>
+<p>Take a double cone, like two ice cream cones that touch at their tips, and cut it with a plane. Depending on the tilt you get a circle, an ellipse, a parabola or a hyperbola. That is why these curves are called <b>conic sections</b>, or conics. The Greeks studied them for their beauty. Much later it turned out that planets, comets and thrown balls follow them.</p>
+<figure id="fig-cone" data-fig="parabolas-cone"><figcaption>The parabola is the border case: the plane is just as steep as the side of the cone.</figcaption></figure>
+<p>In $x$ and $y$ each conic has an equation of degree 2. (Special cuts through the tip give a point, a line or two lines.) This page is about the parabola, the next one about ellipses and hyperbolas.</p>
+
+<h2>A point and a line</h2>
+<p>Choose a point, the <b>focus</b>, and a line that does not go through it, the <b>directrix</b>. A <b>parabola</b> is the set of all points that are just as far from the focus as from the directrix. The distance to the line is measured straight, at a right angle.</p>
+<figure id="fig-focus" data-fig="parabolas-focus"><figcaption>10 = 10 and 4 = 4. The same holds for each point of the curve.</figcaption></figure>
+<p>The line through the focus and perpendicular to the directrix is the <b>axis</b>. The parabola is symmetric about it. On the axis, halfway between focus and directrix, lies the <b>vertex</b>.</p>
+<p>Now find the equation. Put the vertex at the origin, the focus at $(0, p)$ and the directrix at $y = -p$, with $p \gt 0$. For a point $(x, y)$ the two distances are $\sqrt{x^2 + (y - p)^2}$ and $y + p$. Set them equal and square:</p>
+<p>$$x^2 + y^2 - 2py + p^2 = y^2 + 2py + p^2, \qquad \text{so} \qquad x^2 = 4py.$$</p>
+<p>So the old $y = ax^2$ is the same curve with $a = \frac{1}{4p}$. The number $p$ is called the <b>focal length</b>.</p>
+<table class="compare">
+<thead><tr><th>Equation</th><th>Focus</th><th>Directrix</th><th>Opens</th></tr></thead>
+<tbody>
+<tr><td>$x^2 = 4py$, $p \gt 0$</td><td>$(0, p)$</td><td>$y = -p$</td><td>up</td></tr>
+<tr><td>$x^2 = 4py$, $p \lt 0$</td><td>$(0, p)$</td><td>$y = -p$</td><td>down</td></tr>
+<tr><td>$y^2 = 4px$, $p \gt 0$</td><td>$(p, 0)$</td><td>$x = -p$</td><td>to the right</td></tr>
+<tr><td>$y^2 = 4px$, $p \lt 0$</td><td>$(p, 0)$</td><td>$x = -p$</td><td>to the left</td></tr>
+</tbody>
+</table>
+<p>If the vertex is at $(h, k)$, write $x - h$ for $x$ and $y - k$ for $y$.</p>
+<div class="worked">
+<p><b>Worked problem: read a general equation.</b> Find the vertex, focus and directrix of $y^2 + 6y + 4x + 1 = 0$.</p>
+<p><b>1. Which way?</b> $y$ is squared, so the axis is horizontal.</p>
+<p><b>2. Complete the square:</b> $(y + 3)^2 = -4x - 1 + 9 = -4(x - 2)$.</p>
+<p><b>3. Compare</b> with $(y - k)^2 = 4p(x - h)$: the vertex is $(2, -3)$, and $4p = -4$, so $p = -1$.</p>
+<p><b>4. Result:</b> it opens to the left. The focus is $(1, -3)$, one step to the left of the vertex. The directrix is $x = 3$, one step to the right.</p>
+</div>
+
+<h2>Why mirrors are parabolas</h2>
+<p>Light is reflected so that it leaves a mirror at the same angle at which it arrives. For a curved mirror, measure the angles at the tangent. With this rule a parabola does something special: rays parallel to the axis are all sent through the focus.</p>
+<figure id="fig-mirror" data-fig="parabolas-mirror"><figcaption>Sunlight in a solar cooker. The pot hangs in the focus.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: check the reflection.</b> Take $x^2 = 4py$ and a ray that comes down on the line $x = x_0$, with $x_0 \ne 0$. It hits the parabola at $P = (x_0, y_0)$.</p>
+<p><b>1. Tangent at $P$:</b> the slope is $\frac{x_0}{2p}$. The tangent meets the $y$-axis at $y_0 - \frac{x_0^2}{2p} = y_0 - 2y_0 = -y_0$. Call this point $Q = (0, -y_0)$.</p>
+<p><b>2. Two equal sides:</b> with the focus $F = (0, p)$, the distance $FQ$ is $p + y_0$. The distance $FP$ is $y_0 + p$ too, by the definition of the parabola.</p>
+<p><b>3. Equal angles:</b> so the triangle $FQP$ has two equal sides, and the angles at $Q$ and $P$ are equal.</p>
+<p><b>4. Conclusion:</b> the $y$-axis and the incoming ray are parallel, so the ray makes the same angle with the tangent as the axis does at $Q$. This is also the angle between the tangent and $FP$. So the ray leaves along $PF$.</p>
+</div>
+<p>Run the light backward, and you have a headlight. A lamp in the focus makes a parallel beam.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>$4p$ and $p$.</b> In $x^2 = 20y$ the focal length is 5, not 20.</li>
+<li><b>The wrong axis.</b> The variable that is <i>not</i> squared gives the direction of the axis.</li>
+<li><b>Directrix on the wrong side.</b> The parabola always bends away from its directrix and around its focus.</li>
+<li><b>Half the width.</b> A dish that is 60 cm wide has its rim at $x = 30$.</li>
+<li><b>Signs of the vertex.</b> $(y + 3)^2$ means $k = -3$.</li>
+</ul>
