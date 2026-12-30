@@ -1,0 +1,71 @@
+{
+ "topic": "protein-metabolism",
+ "hook": "Eat a very large steak and drink a protein shake with it. Your body will not turn all of it into muscle. It will turn part of it into fuel, and it has to solve one problem first: what to do with the nitrogen.",
+ "prereq": [
+  {
+   "q": "What do amino acids have that glucose and fatty acids lack?",
+   "options": [
+    "Nitrogen",
+    "Carbon",
+    "Hydrogen"
+   ],
+   "correct": 0,
+   "why": "It sits in the amino group.",
+   "review": "amino-acids-nutrition"
+  },
+  {
+   "q": "Can fatty acids give a net gain of glucose?",
+   "options": [
+    "No",
+    "Yes, all of them",
+    "Only in the muscle"
+   ],
+   "correct": 0,
+   "why": "Acetyl-CoA cannot go back to pyruvate.",
+   "review": "fat-metabolism"
+  }
+ ],
+ "figure": {
+  "figure": "protein-metabolism-routes",
+  "caption": "The amino acid splits in two. Follow the blue part, then the yellow part."
+ },
+ "chain": [
+  {
+   "cause": "An amino acid is not needed for building",
+   "effect": "its amino group is taken off"
+  },
+  {
+   "cause": "The nitrogen becomes ammonia, which is toxic",
+   "effect": "the liver turns it into urea"
+  },
+  {
+   "cause": "Urea travels in blood to the kidneys",
+   "effect": "it leaves in the urine, along with water"
+  },
+  {
+   "cause": "The carbon that is left enters the usual pathways",
+   "effect": "it gives energy, glucose or fat"
+  }
+ ],
+ "ideas": [
+  "<b>Deamination</b> comes first. Then the carbon can be used like that of other fuels.",
+  "<b>Gluconeogenesis</b> makes glucose from glucogenic amino acids, glycerol and lactate.",
+  "The liver makes <b>urea</b>. The kidneys remove it. Keep the two jobs apart.",
+  "<b>PKU</b> shows what one missing enzyme does, and how a diet can prevent the harm."
+ ],
+ "misconception": {
+  "wrong": "Extra protein is stored as muscle.",
+  "right": "The body has no store for amino acids. Without growth or training, extra amino acids are burned or turned into glucose or fat, and their nitrogen leaves as urea."
+ },
+ "check": [
+  "ntr-protein-metabolism-1",
+  "ntr-protein-metabolism-2",
+  "ntr-protein-metabolism-4",
+  "ntr-protein-metabolism-6",
+  "ntr-protein-metabolism-7",
+  "ntr-protein-metabolism-10",
+  "ntr-protein-metabolism-11",
+  "ntr-protein-metabolism-14"
+ ],
+ "summary": "To use an amino acid for energy, the body takes off its amino group. The nitrogen becomes ammonia and then urea in the liver, and the kidneys send it out. The carbon is burned or becomes glucose or fat. In PKU, one enzyme is missing, and phenylalanine builds up unless the diet is adapted from birth."
+}

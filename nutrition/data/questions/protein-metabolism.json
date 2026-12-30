@@ -1,0 +1,667 @@
+{
+ "stimuli": {
+  "protein-metabolism-s1": {
+   "kind": "quantitative",
+   "title": "More protein, more urea",
+   "text": "For two weeks each, an adult eats three diets with the same energy. A lab measures nitrogen that leaves in urea. The adult neither gains nor loses body protein.",
+   "invented": true,
+   "table": {
+    "caption": "Three levels of protein (invented data for practice)",
+    "cols": [
+     "Protein eaten (g a day)",
+     "Nitrogen eaten (g a day)",
+     "Nitrogen in urea (g a day)",
+     "Water in urine (liters a day)"
+    ],
+    "rows": [
+     [
+      "50",
+      "8",
+      "6",
+      "1.2"
+     ],
+     [
+      "100",
+      "16",
+      "14",
+      "1.6"
+     ],
+     [
+      "150",
+      "24",
+      "22",
+      "2.0"
+     ]
+    ]
+   }
+  },
+  "protein-metabolism-s2": {
+   "kind": "quantitative",
+   "title": "What can become glucose?",
+   "text": "A liver cell in a dish gets one molecule at a time. A lab checks whether new glucose appears.",
+   "invented": true,
+   "table": {
+    "caption": "Test for new glucose (invented data for practice)",
+    "cols": [
+     "Molecule given",
+     "Comes from",
+     "New glucose?"
+    ],
+    "rows": [
+     [
+      "Alanine",
+      "Protein",
+      "Yes"
+     ],
+     [
+      "Leucine",
+      "Protein",
+      "No, but ketones appear"
+     ],
+     [
+      "Glycerol",
+      "Triglyceride",
+      "Yes"
+     ],
+     [
+      "Palmitic acid",
+      "Triglyceride",
+      "No, but ketones appear"
+     ],
+     [
+      "Lactate",
+      "Glucose in muscle",
+      "Yes"
+     ]
+    ]
+   }
+  },
+  "protein-metabolism-s3": {
+   "kind": "quantitative",
+   "title": "A drop of blood from the heel",
+   "text": "In many countries a drop of blood is taken from each newborn. One test measures phenylalanine. The values belong to three invented babies.",
+   "invented": true,
+   "table": {
+    "caption": "Phenylalanine in three babies (invented data for practice)",
+    "cols": [
+     "Baby",
+     "Phenylalanine on day 8 (μmol/L)",
+     "At 6 months (μmol/L)",
+     "Diet since day 9"
+    ],
+    "rows": [
+     [
+      "Typical value",
+      "40 to 100",
+      "40 to 100",
+      "Usual"
+     ],
+     [
+      "Noor",
+      "62",
+      "not measured",
+      "Usual"
+     ],
+     [
+      "Tomas",
+      "1,450",
+      "260",
+      "Special formula and little natural protein"
+     ],
+     [
+      "Lena",
+      "1,390",
+      "1,520",
+      "Family stopped the special diet"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-protein-metabolism-1",
+   "unit": "metabolism",
+   "topic": "protein-metabolism",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What happens first when an amino acid is used for energy?",
+   "options": [
+    "Its amino group is taken off",
+    "It is joined to glycerol",
+    "It is turned into glycogen in the muscle",
+    "It is sent out in the urine whole"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Nitrogen is what sets protein apart from the other fuels.",
+    "options": [
+     "Right: this is deamination. The rest of the molecule can then be burned.",
+     "That is how triglyceride is built from fatty acids.",
+     "The nitrogen has to come off before any of this can happen.",
+     "Healthy kidneys take amino acids back."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-metabolism-2",
+   "unit": "metabolism",
+   "topic": "protein-metabolism",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the nitrogen eaten leaves in urea on the diet with 100 g of protein?",
+   "stimulus": "protein-metabolism-s1",
+   "why": {
+    "correct": "$\\frac{14}{16} \\times 100 = 87.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      14,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        14,
+        100
+       ]
+      },
+      "why": "You compared nitrogen with protein. Compare it with the 16 g of nitrogen eaten."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-metabolism-3",
+   "unit": "metabolism",
+   "topic": "protein-metabolism",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "From the diet with 50 g to the one with 150 g, how much more nitrogen leaves in urea for each extra 10 g of protein?",
+   "stimulus": "protein-metabolism-s1",
+   "why": {
+    "correct": "$22 - 6 = 16$ g more for 100 g of protein. That is $\\frac{16}{10} = 1.6$ g for each 10 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        22,
+        6
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        22,
+        6
+       ]
+      },
+      "why": "That is for all 100 extra grams. Divide by 10 to get it for 10 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-metabolism-4",
+   "unit": "metabolism",
+   "topic": "protein-metabolism",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What happened to the extra protein in this adult?",
+   "stimulus": "protein-metabolism-s1",
+   "options": [
+    "It became extra muscle",
+    "It passed through the gut without being digested or taken up",
+    "Its amino acids were burned or turned into other fuel",
+    "It was stored as amino acids in the blood"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Protein above the need is not wasted energy. It is fuel, 4 kcal per gram.",
+    "options": [
+     "Then nitrogen would stay in the body. Here all of the extra nitrogen leaves.",
+     "Then the nitrogen would leave in the stool, and urea would not rise.",
+     "Right: the nitrogen left as urea, and the carbon was used for energy.",
+     "The pool of free amino acids is small and has no room to store."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-metabolism-5",
+   "unit": "metabolism",
+   "topic": "protein-metabolism",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the adult pass more urine on the diet with much protein?",
+   "stimulus": "protein-metabolism-s1",
+   "options": [
+    "Protein is mostly water",
+    "Urea needs water to leave the body",
+    "The kidneys turn protein into water",
+    "Ammonia makes the bladder smaller"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Thirst rises too, so in healthy people the balance is kept.",
+    "options": [
+     "Dry protein holds none.",
+     "Right: the kidneys send it out dissolved in water.",
+     "They filter blood. They do not do that.",
+     "Very little ammonia reaches the bladder."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-metabolism-6",
+   "unit": "metabolism",
+   "topic": "protein-metabolism",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which name fits leucine?",
+   "stimulus": "protein-metabolism-s2",
+   "options": [
+    "A glucogenic amino acid",
+    "A conditionally essential amino acid",
+    "A fatty acid",
+    "A ketogenic amino acid"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Leucine and lysine are purely ketogenic. Most others are glucogenic, and a few are both.",
+    "options": [
+     "Then new glucose would appear.",
+     "That is about whether the body can make it. Leucine is an essential one.",
+     "It has an amino group and comes from protein.",
+     "Right: its carbon ends as acetyl-CoA, which can become ketones."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-metabolism-7",
+   "unit": "metabolism",
+   "topic": "protein-metabolism",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do palmitic acid and leucine have in common?",
+   "stimulus": "protein-metabolism-s2",
+   "options": [
+    "Both become acetyl-CoA",
+    "Both hold nitrogen",
+    "Both come from protein",
+    "Both can become pyruvate"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The one-way step after pyruvate decides who can become glucose.",
+    "options": [
+     "Right: from there no path leads back to glucose.",
+     "Palmitic acid is a fatty acid and has none.",
+     "Palmitic acid comes from fat.",
+     "Then new glucose would appear."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-metabolism-8",
+   "unit": "metabolism",
+   "topic": "protein-metabolism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Muscle takes the amino group off its own amino acids and sends alanine to the liver. What does the body gain?",
+   "stimulus": "protein-metabolism-s2",
+   "options": [
+    "Fat for the muscle",
+    "Glucose, and safe transport of nitrogen",
+    "A longer life for red blood cells",
+    "More protein in the muscle than it had before"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This traffic is heavy between meals and heavier in illness.",
+    "options": [
+     "Alanine does not lead to fat in the muscle.",
+     "Right: the liver makes glucose from the carbon and urea from the nitrogen.",
+     "They use glucose. Their life span does not depend on alanine.",
+     "The muscle gives protein away here."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-metabolism-9",
+   "unit": "metabolism",
+   "topic": "protein-metabolism",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the phenylalanine of Tomas fall?",
+   "stimulus": "protein-metabolism-s3",
+   "why": {
+    "correct": "$\\frac{1450 - 260}{1450} \\times 100 = 82\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "pctChange",
+       "args": [
+        1450,
+        260
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        260,
+        1450
+       ]
+      },
+      "why": "That is the share that is left. Subtract it from 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-metabolism-10",
+   "unit": "metabolism",
+   "topic": "protein-metabolism",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the reason for the high values on day 8?",
+   "stimulus": "protein-metabolism-s3",
+   "options": [
+    "The mothers ate too much protein",
+    "The babies are allergic to the protein in milk",
+    "An enzyme for this step is missing",
+    "The babies got formula with aspartame"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each parent carries one changed copy of the gene, most often without knowing it.",
+    "options": [
+     "What a mother eats does not cause this condition.",
+     "The immune system plays no part.  The problem lies in a liver enzyme.",
+     "Right: this is PKU. What comes before the missing step builds up.",
+     "Infant formula has none, and the values come from an inherited condition."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-metabolism-11",
+   "unit": "metabolism",
+   "topic": "protein-metabolism",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Lena is at risk of harm. Which harm, and what helps?",
+   "stimulus": "protein-metabolism-s3",
+   "options": [
+    "Damage to the brain; going back to the diet",
+    "Damage to the bones; more milk each day",
+    "Low blood glucose; more sugar",
+    "Little risk, since she feels well and eats well"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why newborns are tested before there is any sign.",
+    "options": [
+     "Right: the growing brain is most at risk, and lower values protect it.",
+     "Milk protein is rich in phenylalanine and would raise the value.",
+     "PKU does not cause low blood glucose.",
+     "Harm builds up slowly and may not show at first."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-metabolism-12",
+   "unit": "metabolism",
+   "topic": "protein-metabolism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In PKU the body cannot make tyrosine from phenylalanine. What follows for tyrosine?",
+   "stimulus": "protein-metabolism-s3",
+   "options": [
+    "It is no longer needed",
+    "It becomes toxic",
+    "It is made from leucine in the liver of these children instead",
+    "It becomes essential in the diet"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An amino acid that is essential for some people only is called conditionally essential.",
+    "options": [
+     "It is needed for proteins and hormones.",
+     "It is not the one that builds up.",
+     "There is no such path.",
+     "Right: the special formula contains it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-metabolism-13",
+   "unit": "metabolism",
+   "topic": "protein-metabolism",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An adult burns 70 g of amino acids in a day and uses 2,000 kcal in all. What percent of the energy came from amino acids?",
+   "why": {
+    "correct": "$70 \\times 4 = 280$ kcal, and $\\frac{280}{2000} \\times 100 = 14\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctKcal",
+     "args": [
+      70,
+      4,
+      2000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pctKcal",
+       "args": [
+        70,
+        9,
+        2000
+       ]
+      },
+      "why": "Protein gives 4 kcal per gram. The factor 9 is for fat."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-metabolism-14",
+   "unit": "metabolism",
+   "topic": "protein-metabolism",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Follow the nitrogen.",
+   "why": {
+    "correct": "Damage to the liver raises ammonia. Damage to the kidneys raises urea."
+   },
+   "specific": {
+    "frame": "Amino groups leave the amino acids as ___, which is toxic. The ___ turns it into urea. The ___ send the urea out in the urine.",
+    "slots": {
+     "a": {
+      "label": "First form",
+      "options": [
+       "ammonia",
+       "albumin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Albumin is a protein in blood plasma. It is not a waste product."
+      }
+     },
+     "b": {
+      "label": "Organ that makes urea",
+      "options": [
+       "liver",
+       "stomach"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The stomach begins to digest protein and makes no urea."
+      }
+     },
+     "c": {
+      "label": "Organ that removes it",
+      "options": [
+       "kidneys",
+       "lungs"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The lungs remove carbon dioxide."
+      }
+     }
+    },
+    "model": "Amino groups leave the amino acids as ammonia, which is toxic. The liver turns it into urea. The kidneys send the urea out in the urine."
+   }
+  },
+  {
+   "id": "ntr-protein-metabolism-15",
+   "unit": "metabolism",
+   "topic": "protein-metabolism",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person with severe liver disease becomes confused. Ammonia in the blood is high, and urea is low. What explains both?",
+   "options": [
+    "The kidneys do not send out enough urea",
+    "The liver makes too little urea",
+    "The muscles have stopped using protein",
+    "The person eats far too little protein"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ammonia harms the brain. This is an emergency that is treated in hospital.",
+    "options": [
+     "Then urea would be high.",
+     "Right: ammonia piles up before the slow step, and urea runs short after it.",
+     "Then ammonia would not rise.",
+     "That would lower ammonia."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-metabolism-16",
+   "unit": "metabolism",
+   "topic": "protein-metabolism",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "When does the body burn more amino acids than usual? Select all that apply.",
+   "options": [
+    "In the days after a severe burn",
+    "After a meal rich in rice",
+    "When glycogen is used up and no carbohydrate comes in",
+    "When a child grows quickly"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Enough energy and carbohydrate spare protein.",
+    "options": [
+     "Right: stress hormones drive protein breakdown.",
+     "Not right: insulin holds protein breakdown down.",
+     "Right: the liver makes glucose from amino acids.",
+     "Not right: more of them are built into protein."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-metabolism-17",
+   "unit": "metabolism",
+   "topic": "protein-metabolism",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Extra amino acids that are not needed for building can become which of these? Select all that apply.",
+   "options": [
+    "A store of amino acids in the liver",
+    "Glucose",
+    "Vitamin C",
+    "Fat"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "What becomes of the carbon depends on what the body needs. The nitrogen becomes urea in each case.",
+    "options": [
+     "Not right: there is no store for them.",
+     "Right: this works for the glucogenic ones.",
+     "Not right: the human body does not make it.",
+     "Right: through acetyl-CoA, if energy is more than enough."
+    ]
+   }
+  }
+ ]
+}

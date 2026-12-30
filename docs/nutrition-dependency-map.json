@@ -1085,7 +1085,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "protein-energy malnutrition explained"
   },
@@ -1157,7 +1161,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5,
+    6
    ],
    "searchPhrase": "using amino acids for energy explained"
   },
@@ -6449,6 +6456,82 @@
    ]
   },
   {
+   "id": "protein-energy-malnutrition",
+   "term": "protein-energy malnutrition",
+   "aliases": [
+    "protein-energy undernutrition",
+    "PEM"
+   ],
+   "taughtIn": "protein-energy-malnutrition",
+   "dependsOn": [
+    "undernutrition",
+    "negative-nitrogen-balance"
+   ]
+  },
+  {
+   "id": "wasting-malnutrition",
+   "term": "wasting (malnutrition)",
+   "aliases": [
+    "acute malnutrition"
+   ],
+   "taughtIn": "protein-energy-malnutrition",
+   "dependsOn": [
+    "protein-energy-malnutrition"
+   ]
+  },
+  {
+   "id": "stunting-malnutrition",
+   "term": "stunting (malnutrition)",
+   "aliases": [
+    "chronic undernutrition"
+   ],
+   "taughtIn": "protein-energy-malnutrition",
+   "dependsOn": [
+    "protein-energy-malnutrition"
+   ]
+  },
+  {
+   "id": "marasmus",
+   "term": "marasmus",
+   "aliases": [],
+   "taughtIn": "protein-energy-malnutrition",
+   "dependsOn": [
+    "wasting-malnutrition"
+   ]
+  },
+  {
+   "id": "kwashiorkor",
+   "term": "kwashiorkor",
+   "aliases": [],
+   "taughtIn": "protein-energy-malnutrition",
+   "dependsOn": [
+    "protein-energy-malnutrition",
+    "edema"
+   ]
+  },
+  {
+   "id": "mid-upper-arm-circumference",
+   "term": "mid-upper arm circumference",
+   "aliases": [
+    "MUAC"
+   ],
+   "taughtIn": "protein-energy-malnutrition",
+   "dependsOn": [
+    "anthropometric-measurement"
+   ]
+  },
+  {
+   "id": "ready-to-use-therapeutic-food",
+   "term": "ready-to-use therapeutic food",
+   "aliases": [
+    "RUTF"
+   ],
+   "taughtIn": "protein-energy-malnutrition",
+   "dependsOn": [
+    "wasting-malnutrition"
+   ]
+  },
+  {
    "id": "metabolism",
    "term": "metabolism (all reactions in the body)",
    "aliases": [],
@@ -6634,6 +6717,73 @@
    "taughtIn": "fat-metabolism",
    "dependsOn": [
     "acetyl-coa"
+   ]
+  },
+  {
+   "id": "deamination",
+   "term": "deamination",
+   "aliases": [],
+   "taughtIn": "protein-metabolism",
+   "dependsOn": [
+    "amino-group",
+    "amino-acid"
+   ]
+  },
+  {
+   "id": "ammonia",
+   "term": "ammonia",
+   "aliases": [],
+   "taughtIn": "protein-metabolism",
+   "dependsOn": [
+    "deamination"
+   ]
+  },
+  {
+   "id": "gluconeogenesis",
+   "term": "gluconeogenesis",
+   "aliases": [],
+   "taughtIn": "protein-metabolism",
+   "dependsOn": [
+    "glucose",
+    "amino-acid"
+   ]
+  },
+  {
+   "id": "glucogenic-amino-acid",
+   "term": "glucogenic amino acid",
+   "aliases": [
+    "glucogenic amino acids",
+    "glucogenic",
+    "ketogenic amino acid",
+    "ketogenic amino acids",
+    "ketogenic"
+   ],
+   "taughtIn": "protein-metabolism",
+   "dependsOn": [
+    "gluconeogenesis",
+    "ketone-body"
+   ]
+  },
+  {
+   "id": "inborn-error-of-metabolism",
+   "term": "inborn error of metabolism",
+   "aliases": [
+    "inborn errors of metabolism"
+   ],
+   "taughtIn": "protein-metabolism",
+   "dependsOn": [
+    "metabolic-pathway"
+   ]
+  },
+  {
+   "id": "phenylketonuria",
+   "term": "phenylketonuria",
+   "aliases": [
+    "PKU"
+   ],
+   "taughtIn": "protein-metabolism",
+   "dependsOn": [
+    "inborn-error-of-metabolism"
    ]
   }
  ],
