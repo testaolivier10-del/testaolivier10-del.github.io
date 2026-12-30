@@ -1,0 +1,603 @@
+{
+ "stimuli": {
+  "attachment-parenting-s1": {
+   "kind": "quantitative",
+   "title": "The first 20,000 reunions",
+   "text": "Researchers led by Sheri Madigan pooled more than 285 published studies that used the Strange Situation, with 20,720 child and parent pairs. The table gives the share of children in each pattern.",
+   "source": "Madigan and colleagues, meta-analytic review, 2023",
+   "table": {
+    "caption": "Patterns in the Strange Situation, 285 studies",
+    "cols": [
+     "Pattern",
+     "Share of children"
+    ],
+    "rows": [
+     [
+      "Secure",
+      "51.6%"
+     ],
+     [
+      "Avoidant",
+      "14.7%"
+     ],
+     [
+      "Resistant",
+      "10.2%"
+     ],
+     [
+      "Disorganized",
+      "23.5%"
+     ]
+    ]
+   }
+  },
+  "attachment-parenting-s2": {
+   "kind": "quantitative",
+   "title": "Three babies in their first year",
+   "text": "A nurse visits three families every month and rates each baby on the same three scales from 1 (low) to 10 (high).",
+   "invented": true,
+   "table": {
+    "caption": "Ratings at 9 months (invented data for practice)",
+    "cols": [
+     "Baby",
+     "Strength of reactions",
+     "Settles after being upset",
+     "New foods and people"
+    ],
+    "rows": [
+     [
+      "Ivo",
+      "3",
+      "9",
+      "Takes them calmly"
+     ],
+     [
+      "Nura",
+      "9",
+      "3",
+      "Cries, needs long to warm up"
+     ],
+     [
+      "Pelle",
+      "5",
+      "6",
+      "Slow at first, then joins in"
+     ]
+    ]
+   }
+  },
+  "attachment-parenting-s3": {
+   "kind": "text",
+   "title": "Four answers at the kitchen table",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>Four 15-year-olds each ask to go to a concert in another town that ends at midnight.</p><p><b>Parent A:</b> \"No. Because I say so, and I do not want to hear another word.\"</p><p><b>Parent B:</b> \"Sure, go. You do not have to tell me when you are back.\"</p><p><b>Parent C:</b> \"I am worried about the trip home. Tell me how you plan to get back, and then we will decide together.\"</p><p><b>Parent D:</b> (not looking up) \"Whatever. Ask your brother for money.\"</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-attachment-parenting-1",
+   "unit": "development",
+   "topic": "attachment-parenting",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What did Harry Harlow’s monkey studies in the 1950s show about what makes a young animal cling to a caregiver?",
+   "options": [
+    "Young monkeys avoid soft things",
+    "Food mattered more than anything else",
+    "Soft contact mattered more than food",
+    "Monkeys raised alone grew up like other monkeys"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Contact comfort was a surprise at the time. Many psychologists had assumed that babies love whoever feeds them.",
+    "options": [
+     "They clung to the cloth figure, above all when frightened.",
+     "The babies fed at the wire figure and still spent their time on the cloth one.",
+     "Right: the babies clung to a cloth figure and went to the wire one only to feed.",
+     "They were badly affected, which is one reason such work would not be approved today."
+    ]
+   }
+  },
+  {
+   "id": "ips-attachment-parenting-2",
+   "unit": "development",
+   "topic": "attachment-parenting",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What share of the children showed one of the three patterns that are not secure?",
+   "stimulus": "attachment-parenting-s1",
+   "why": {
+    "correct": "$100 - 51.6 = 48.4\\%$. You can also add $14.7 + 10.2 + 23.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      51.6
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 23.5,
+      "why": "That is the disorganized group alone. Three patterns are not secure."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-attachment-parenting-3",
+   "unit": "development",
+   "topic": "attachment-parenting",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many of the 20,720 pairs were classified as avoidant?",
+   "stimulus": "attachment-parenting-s1",
+   "why": {
+    "correct": "$0.147 \\times 20{,}720 = 3{,}046$ pairs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        20720,
+        0.147
+       ]
+      },
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "pairs",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 147,
+      "why": "That is the percent written as a whole number. Multiply the share by 20,720."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-attachment-parenting-4",
+   "unit": "development",
+   "topic": "attachment-parenting",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same review found no difference between mothers and fathers in how the patterns were spread. What does this suggest?",
+   "stimulus": "attachment-parenting-s1",
+   "options": [
+    "The pattern describes a relationship",
+    "It is a procedure for mothers and their children",
+    "Attachment is set by the child’s genes",
+    "Fathers spend as much time with their children as mothers do these days"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why researchers now write \"secure with this caregiver\" rather than \"a secure child\".",
+    "options": [
+     "Right: a child can be secure with one parent and not with another, and fathers are not a weaker version of mothers.",
+     "It was used with both, and both gave the same spread of patterns.",
+     "Equal distributions across two kinds of caregiver do not point to genes.",
+     "The review measured patterns, not hours."
+    ]
+   }
+  },
+  {
+   "id": "ips-attachment-parenting-5",
+   "unit": "development",
+   "topic": "attachment-parenting",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The review also found that the disorganized pattern was more common among children who had been maltreated or whose parents had a mental illness. What follows?",
+   "stimulus": "attachment-parenting-s1",
+   "options": [
+    "A disorganized classification shows that a child has been maltreated",
+    "The pattern says nothing about a family",
+    "The pattern is a signal worth attention, not a diagnosis",
+    "Mental illness in a parent makes a secure bond impossible"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A group difference never settles a single case.",
+    "options": [
+     "Most children in that group have not been.",
+     "It is linked to known risks, so it does carry information.",
+     "Right: it is more common in these groups, and most children with it have none of those histories.",
+     "Many such children are secure."
+    ]
+   }
+  },
+  {
+   "id": "ips-attachment-parenting-6",
+   "unit": "development",
+   "topic": "attachment-parenting",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which baby fits what researchers often call a \"difficult\" or highly reactive style?",
+   "stimulus": "attachment-parenting-s2",
+   "options": [
+    "Ivo",
+    "Nura",
+    "Pelle",
+    "No baby here, since differences of this kind appear after the second birthday"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The labels are rough. Many babies fit none of them neatly.",
+    "options": [
+     "He reacts mildly and settles quickly.",
+     "Right: strong reactions, slow to settle, upset by what is new.",
+     "He is in the middle and warms up after a while.",
+     "Differences of this kind are visible in the first months."
+    ]
+   }
+  },
+  {
+   "id": "ips-attachment-parenting-7",
+   "unit": "development",
+   "topic": "attachment-parenting",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Nura’s parents keep visits short, warn her before anything new, and stay close while she watches. The term for a good match between a child’s style and the surroundings is \"goodness of fit\". Why does this help?",
+   "stimulus": "attachment-parenting-s2",
+   "options": [
+    "It teaches her that new things are dangerous",
+    "It changes her temperament into Ivo’s",
+    "Her reactions are met with a pace she can manage",
+    "It makes her attachment insecure, since she is shielded from everything that might frighten or upset her"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fit is about two sides: the child and what the surroundings ask.",
+    "options": [
+     "They bring her to new things, slowly rather than not at all.",
+     "Temperament is fairly stable. What changes is how well it fits.",
+     "Right: the same child does better or worse depending on what is asked of her.",
+     "Sensitive, steady care goes along with secure patterns."
+    ]
+   }
+  },
+  {
+   "id": "ips-attachment-parenting-8",
+   "unit": "development",
+   "topic": "attachment-parenting",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ratings of all three babies come from one nurse who knows the families. What is the clearest fix?",
+   "stimulus": "attachment-parenting-s2",
+   "options": [
+    "More scales, so that the picture of each baby is fuller",
+    "Asking the parents instead",
+    "A second rater who does not know them",
+    "Rating the babies twice in one month"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Expectations shape what an observer notices, as you saw in the chapter on research methods.",
+    "options": [
+     "More scales from the same observer carry the same risk.",
+     "Parents know their children best and also have expectations, so this does not solve it.",
+     "Right: then agreement between raters can be measured.",
+     "Repeating one observer’s view does not make it independent."
+    ]
+   }
+  },
+  {
+   "id": "ips-attachment-parenting-9",
+   "unit": "development",
+   "topic": "attachment-parenting",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Name each style.",
+   "stimulus": "attachment-parenting-s3",
+   "why": {
+    "correct": "The four styles come from crossing warmth with demands. Real parents move around between them."
+   },
+   "specific": {
+    "frame": "Parent A is ___. Parent B is ___. Parent C is ___. Parent D is ___.",
+    "slots": {
+     "a": {
+      "label": "Parent A",
+      "options": [
+       "authoritarian",
+       "authoritative"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Authoritative parents explain their rules and listen."
+      }
+     },
+     "b": {
+      "label": "Parent B",
+      "options": [
+       "permissive",
+       "uninvolved"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Parent B is warm and present but asks for little."
+      }
+     },
+     "c": {
+      "label": "Parent C",
+      "options": [
+       "authoritative",
+       "permissive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Parent C sets a condition before agreeing."
+      }
+     },
+     "d": {
+      "label": "Parent D",
+      "options": [
+       "uninvolved",
+       "authoritarian"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Authoritarian parents demand a great deal. Parent D demands nothing."
+      }
+     }
+    },
+    "model": "High demands with low warmth is authoritarian, high warmth with low demands is permissive, high in both is authoritative, and low in both is uninvolved."
+   }
+  },
+  {
+   "id": "ips-attachment-parenting-10",
+   "unit": "development",
+   "topic": "attachment-parenting",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which parent’s answer is most likely to teach the teenager how to weigh a risk?",
+   "stimulus": "attachment-parenting-s3",
+   "options": [
+    "Parent B",
+    "Parent A",
+    "Parent C",
+    "Parent D"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Explaining the reason is what separates firm from harsh.",
+    "options": [
+     "No risk is discussed at all.",
+     "A rule with no reason gives nothing to think with.",
+     "Right: the reason is named and the teenager has to make a plan.",
+     "There is neither a rule nor a conversation here."
+    ]
+   }
+  },
+  {
+   "id": "ips-attachment-parenting-11",
+   "unit": "development",
+   "topic": "attachment-parenting",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Studies in the United States link the authoritative style with better grades and fewer behavior problems. Why is \"authoritative parenting causes these outcomes\" more than the data show?",
+   "stimulus": "attachment-parenting-s3",
+   "options": [
+    "The four styles are not real",
+    "Grades are a poor measure of how a child is doing",
+    "The studies are too old to say anything",
+    "Nobody assigned a style, and children shape parents too"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Studies that follow families over years, and trials of parent programs, make a causal part more plausible.",
+    "options": [
+     "They describe real differences, even if the boundaries are rough.",
+     "Grades are rough, and the link also appears with other measures.",
+     "Newer studies find much the same links.",
+     "Right: an easy child invites calm explaining, and a hard one wears parents down."
+    ]
+   }
+  },
+  {
+   "id": "ips-attachment-parenting-12",
+   "unit": "development",
+   "topic": "attachment-parenting",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In several studies, firm and strict parenting goes along with good outcomes for children in some communities more than in others. What is the best reading?",
+   "stimulus": "attachment-parenting-s3",
+   "options": [
+    "Parenting styles do not matter anywhere",
+    "Children in those communities take no notice of how their parents treat them",
+    "The studies in those communities were badly done",
+    "What a rule means to a child depends on its setting"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is a reminder that samples from one country do not settle a question for everyone.",
+    "options": [
+     "They matter. The size and shape of the link vary.",
+     "They notice, and they read it in the light of what is usual around them.",
+     "Careful studies find the difference.",
+     "Right: where firmness is read as care and protection, it works out differently."
+    ]
+   }
+  },
+  {
+   "id": "ips-attachment-parenting-13",
+   "unit": "development",
+   "topic": "attachment-parenting",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sixteen-month-old Dario plays happily while his father reads nearby. When his father leaves the room, Dario cries. When he comes back, Dario runs to him, is picked up, settles within a minute and goes back to his blocks. Which pattern does this fit?",
+   "options": [
+    "Resistant",
+    "Disorganized",
+    "Secure",
+    "Avoidant"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The reunion tells observers more than the separation does.",
+    "options": [
+     "A resistant child seeks the parent and cannot be settled.",
+     "That pattern shows confused behavior, such as approaching with the head turned away.",
+     "Right: distress at leaving, comfort on return, and back to exploring.",
+     "An avoidant child shows little reaction at the return."
+    ]
+   }
+  },
+  {
+   "id": "ips-attachment-parenting-14",
+   "unit": "development",
+   "topic": "attachment-parenting",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented clinic, 24 of 75 children classified as insecure at 1 year were classified secure at 6 years. What percent changed to secure?",
+   "why": {
+    "correct": "$24/75 = 0.32$, or 32%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      24,
+      75
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the number of children. Divide it by the 75 who were insecure."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-attachment-parenting-15",
+   "unit": "development",
+   "topic": "attachment-parenting",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A magazine says that the first year decides whether a person can ever love. What does the evidence say?",
+   "options": [
+    "Patterns are fixed by genes, so no experience in the first year of life could change anything",
+    "An insecure pattern changes with therapy and in no other way",
+    "Early patterns predict later ones weakly, and they can change",
+    "The first year has no bearing on later relationships"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The strongest evidence comes from children adopted out of severe deprivation: many recover a great deal, and the earlier the move, the more.",
+    "options": [
+     "Twin studies give genes a modest part at most in these patterns.",
+     "Changes in daily life can change the pattern.",
+     "Right: a move to a stable, caring home, or a parent whose life gets easier, shifts them.",
+     "Early relationships do predict later ones, though weakly."
+    ]
+   }
+  },
+  {
+   "id": "ips-attachment-parenting-16",
+   "unit": "development",
+   "topic": "attachment-parenting",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the 2023 review, how many more pairs were classified disorganized than resistant? Give the answer in percentage points.",
+   "why": {
+    "correct": "$23.5 - 10.2 = 13.3$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      23.5,
+      10.2
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 33.7,
+      "why": "That is the sum of the two shares. The question asks for the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-attachment-parenting-17",
+   "unit": "development",
+   "topic": "attachment-parenting",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about stranger anxiety are supported? Select all that apply.",
+   "options": [
+    "It goes along with knowing familiar faces well",
+    "It is a sign that the baby has been frightened by strangers before",
+    "It appears in many different cultures",
+    "It usually begins at about 8 months"
+   ],
+   "correct": [
+    0,
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Parents are often relieved to hear that this phase is expected.",
+    "options": [
+     "Right: a baby has to know what is familiar in order to find a face strange.",
+     "Babies who have had only kind visitors show it too.",
+     "Right: the timing is similar in the groups studied, which points to maturation.",
+     "Right: it rises through the first year and falls in the second."
+    ]
+   }
+  }
+ ]
+}

@@ -1211,7 +1211,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    4,
+    6
    ],
    "searchPhrase": "attachment and parenting explained"
   },
@@ -1282,8 +1283,9 @@
    "chapter": "motivation-emotion",
    "kind": "concept",
    "practices": [
-    1,
-    2
+    2,
+    4,
+    5
    ],
    "searchPhrase": "theories of motivation explained"
   },
@@ -1873,21 +1875,32 @@
    "color-blind",
    "conscious",
    "consciousness",
+   "cope",
+   "coping",
    "creativity",
    "dementia",
+   "emotion",
+   "emotional",
+   "emotions",
    "gene",
    "genes",
    "grief",
+   "habit",
+   "habits",
    "hormone",
    "hormones",
    "hypnosis",
    "hypnotized",
    "identical twins",
+   "immune",
+   "immune system",
    "insomnia",
    "learning",
+   "loneliness",
    "meditation",
    "memories",
    "memory",
+   "motivation",
    "naloxone",
    "perception",
    "perceptions",
@@ -1895,7 +1908,10 @@
    "pupils",
    "sensation",
    "sensations",
-   "sleepwalking"
+   "sleepwalking",
+   "stress",
+   "stressed",
+   "stressful"
   ]
  },
  "concepts": [
@@ -8881,6 +8897,1188 @@
     "asexual"
    ],
    "taughtIn": "gender-development-psych",
+   "dependsOn": []
+  },
+  {
+   "id": "motivation",
+   "term": "motivation",
+   "aliases": [
+    "motivations"
+   ],
+   "taughtIn": "motivation-theories",
+   "dependsOn": []
+  },
+  {
+   "id": "instinct",
+   "term": "instinct",
+   "aliases": [
+    "instincts"
+   ],
+   "taughtIn": "motivation-theories",
+   "dependsOn": [
+    "natural-selection"
+   ]
+  },
+  {
+   "id": "homeostasis",
+   "term": "homeostasis",
+   "aliases": [
+    "homeostatic"
+   ],
+   "taughtIn": "motivation-theories",
+   "dependsOn": [
+    "hypothalamus"
+   ]
+  },
+  {
+   "id": "drive-reduction-theory",
+   "term": "drive-reduction theory",
+   "aliases": [
+    "drive reduction",
+    "drive-reduction"
+   ],
+   "taughtIn": "motivation-theories",
+   "dependsOn": [
+    "homeostasis"
+   ]
+  },
+  {
+   "id": "incentive",
+   "term": "incentive",
+   "aliases": [
+    "incentives"
+   ],
+   "taughtIn": "motivation-theories",
+   "dependsOn": [
+    "reinforcement"
+   ]
+  },
+  {
+   "id": "arousal-theory",
+   "term": "arousal theory",
+   "aliases": [
+    "optimal arousal"
+   ],
+   "taughtIn": "motivation-theories",
+   "dependsOn": [
+    "sympathetic-nervous-system"
+   ]
+  },
+  {
+   "id": "yerkes-dodson-law",
+   "term": "Yerkes-Dodson law",
+   "aliases": [
+    "Yerkes-Dodson"
+   ],
+   "taughtIn": "motivation-theories",
+   "dependsOn": [
+    "arousal-theory"
+   ]
+  },
+  {
+   "id": "hierarchy-of-needs",
+   "term": "hierarchy of needs",
+   "aliases": [
+    "Maslow's hierarchy",
+    "Maslow’s hierarchy"
+   ],
+   "taughtIn": "motivation-theories",
+   "dependsOn": [
+    "humanistic-psychology"
+   ]
+  },
+  {
+   "id": "self-actualization",
+   "term": "self-actualization",
+   "aliases": [
+    "self-actualizing"
+   ],
+   "taughtIn": "motivation-theories",
+   "dependsOn": [
+    "hierarchy-of-needs"
+   ]
+  },
+  {
+   "id": "self-determination-theory",
+   "term": "self-determination theory",
+   "aliases": [
+    "self-determination"
+   ],
+   "taughtIn": "motivation-theories",
+   "dependsOn": [
+    "intrinsic-motivation",
+    "extrinsic-motivation"
+   ]
+  },
+  {
+   "id": "satiety",
+   "term": "satiety",
+   "aliases": [
+    "satiation"
+   ],
+   "taughtIn": "hunger-eating",
+   "dependsOn": [
+    "homeostasis"
+   ]
+  },
+  {
+   "id": "ghrelin",
+   "term": "ghrelin",
+   "aliases": [],
+   "taughtIn": "hunger-eating",
+   "dependsOn": [
+    "hormone"
+   ]
+  },
+  {
+   "id": "leptin",
+   "term": "leptin",
+   "aliases": [],
+   "taughtIn": "hunger-eating",
+   "dependsOn": [
+    "hormone"
+   ]
+  },
+  {
+   "id": "set-point",
+   "term": "set point (weight)",
+   "aliases": [
+    "set point"
+   ],
+   "taughtIn": "hunger-eating",
+   "dependsOn": [
+    "homeostasis"
+   ]
+  },
+  {
+   "id": "sensory-specific-satiety",
+   "term": "sensory-specific satiety",
+   "aliases": [],
+   "taughtIn": "hunger-eating",
+   "dependsOn": [
+    "satiety"
+   ]
+  },
+  {
+   "id": "food-neophobia",
+   "term": "food neophobia",
+   "aliases": [
+    "neophobia"
+   ],
+   "taughtIn": "hunger-eating",
+   "dependsOn": [
+    "taste-aversion"
+   ]
+  },
+  {
+   "id": "external-food-cue",
+   "term": "external food cue",
+   "aliases": [
+    "external food cues"
+   ],
+   "taughtIn": "hunger-eating",
+   "dependsOn": [
+    "classical-conditioning"
+   ]
+  },
+  {
+   "id": "sexual-response-cycle",
+   "term": "sexual response cycle",
+   "aliases": [],
+   "taughtIn": "sexual-motivation",
+   "dependsOn": [
+    "autonomic-nervous-system"
+   ]
+  },
+  {
+   "id": "responsive-desire",
+   "term": "responsive desire",
+   "aliases": [
+    "spontaneous desire"
+   ],
+   "taughtIn": "sexual-motivation",
+   "dependsOn": [
+    "motivation"
+   ]
+  },
+  {
+   "id": "dual-control-model",
+   "term": "dual control model",
+   "aliases": [],
+   "taughtIn": "sexual-motivation",
+   "dependsOn": [
+    "motivation"
+   ]
+  },
+  {
+   "id": "sexual-script",
+   "term": "sexual script",
+   "aliases": [
+    "sexual scripts"
+   ],
+   "taughtIn": "sexual-motivation",
+   "dependsOn": [
+    "schema"
+   ]
+  },
+  {
+   "id": "sexual-dysfunction",
+   "term": "sexual dysfunction",
+   "aliases": [
+    "sexual dysfunctions"
+   ],
+   "taughtIn": "sexual-motivation",
+   "dependsOn": [
+    "sexual-response-cycle"
+   ]
+  },
+  {
+   "id": "sexually-transmitted-infection",
+   "term": "sexually transmitted infection",
+   "aliases": [
+    "sexually transmitted infections",
+    "STI",
+    "STIs"
+   ],
+   "taughtIn": "sexual-motivation",
+   "dependsOn": []
+  },
+  {
+   "id": "sexual-consent",
+   "term": "sexual consent",
+   "aliases": [],
+   "taughtIn": "sexual-motivation",
+   "dependsOn": []
+  },
+  {
+   "id": "need-to-belong",
+   "term": "need to belong",
+   "aliases": [],
+   "taughtIn": "belonging-achievement",
+   "dependsOn": [
+    "motivation"
+   ]
+  },
+  {
+   "id": "loneliness",
+   "term": "loneliness",
+   "aliases": [],
+   "taughtIn": "belonging-achievement",
+   "dependsOn": [
+    "need-to-belong"
+   ]
+  },
+  {
+   "id": "ostracism",
+   "term": "ostracism",
+   "aliases": [
+    "ostracized"
+   ],
+   "taughtIn": "belonging-achievement",
+   "dependsOn": [
+    "need-to-belong"
+   ]
+  },
+  {
+   "id": "achievement-motivation",
+   "term": "achievement motivation",
+   "aliases": [
+    "need for achievement"
+   ],
+   "taughtIn": "belonging-achievement",
+   "dependsOn": [
+    "motivation"
+   ]
+  },
+  {
+   "id": "mastery-goal",
+   "term": "mastery goal",
+   "aliases": [
+    "mastery goals",
+    "performance goal",
+    "performance goals"
+   ],
+   "taughtIn": "belonging-achievement",
+   "dependsOn": [
+    "achievement-motivation"
+   ]
+  },
+  {
+   "id": "growth-mindset",
+   "term": "growth mindset",
+   "aliases": [
+    "fixed mindset",
+    "mindset",
+    "mindsets"
+   ],
+   "taughtIn": "belonging-achievement",
+   "dependsOn": [
+    "achievement-motivation"
+   ]
+  },
+  {
+   "id": "grit",
+   "term": "grit",
+   "aliases": [],
+   "taughtIn": "belonging-achievement",
+   "dependsOn": [
+    "achievement-motivation"
+   ]
+  },
+  {
+   "id": "delay-of-gratification",
+   "term": "delay of gratification",
+   "aliases": [
+    "delayed gratification"
+   ],
+   "taughtIn": "belonging-achievement",
+   "dependsOn": []
+  },
+  {
+   "id": "emotion",
+   "term": "emotion",
+   "aliases": [
+    "emotions",
+    "emotional"
+   ],
+   "taughtIn": "emotion-theories",
+   "dependsOn": []
+  },
+  {
+   "id": "james-lange-theory",
+   "term": "James-Lange theory",
+   "aliases": [
+    "James-Lange"
+   ],
+   "taughtIn": "emotion-theories",
+   "dependsOn": [
+    "emotion",
+    "autonomic-nervous-system"
+   ]
+  },
+  {
+   "id": "cannon-bard-theory",
+   "term": "Cannon-Bard theory",
+   "aliases": [
+    "Cannon-Bard"
+   ],
+   "taughtIn": "emotion-theories",
+   "dependsOn": [
+    "emotion",
+    "thalamus"
+   ]
+  },
+  {
+   "id": "two-factor-theory",
+   "term": "two-factor theory",
+   "aliases": [
+    "Schachter-Singer theory",
+    "Schachter-Singer"
+   ],
+   "taughtIn": "emotion-theories",
+   "dependsOn": [
+    "emotion"
+   ]
+  },
+  {
+   "id": "misattribution-of-arousal",
+   "term": "misattribution of arousal",
+   "aliases": [
+    "misattribute",
+    "misattributed"
+   ],
+   "taughtIn": "emotion-theories",
+   "dependsOn": [
+    "two-factor-theory"
+   ]
+  },
+  {
+   "id": "cognitive-appraisal",
+   "term": "cognitive appraisal",
+   "aliases": [
+    "cognitive appraisals",
+    "appraisal theory"
+   ],
+   "taughtIn": "emotion-theories",
+   "dependsOn": [
+    "emotion"
+   ]
+  },
+  {
+   "id": "fast-fear-pathway",
+   "term": "fast pathway for fear",
+   "aliases": [
+    "low road",
+    "high road"
+   ],
+   "taughtIn": "emotion-theories",
+   "dependsOn": [
+    "amygdala",
+    "thalamus"
+   ]
+  },
+  {
+   "id": "nonverbal-communication",
+   "term": "nonverbal communication",
+   "aliases": [
+    "nonverbal cue",
+    "nonverbal cues",
+    "body language"
+   ],
+   "taughtIn": "emotion-expression",
+   "dependsOn": []
+  },
+  {
+   "id": "basic-emotions",
+   "term": "basic emotions",
+   "aliases": [
+    "basic emotion"
+   ],
+   "taughtIn": "emotion-expression",
+   "dependsOn": [
+    "emotion"
+   ]
+  },
+  {
+   "id": "display-rule",
+   "term": "display rule",
+   "aliases": [
+    "display rules"
+   ],
+   "taughtIn": "emotion-expression",
+   "dependsOn": [
+    "basic-emotions"
+   ]
+  },
+  {
+   "id": "duchenne-smile",
+   "term": "Duchenne smile",
+   "aliases": [
+    "Duchenne smiles"
+   ],
+   "taughtIn": "emotion-expression",
+   "dependsOn": [
+    "nonverbal-communication"
+   ]
+  },
+  {
+   "id": "facial-feedback-hypothesis",
+   "term": "facial feedback hypothesis",
+   "aliases": [],
+   "taughtIn": "emotion-expression",
+   "dependsOn": [
+    "james-lange-theory"
+   ]
+  },
+  {
+   "id": "microexpression",
+   "term": "microexpression",
+   "aliases": [
+    "microexpressions"
+   ],
+   "taughtIn": "emotion-expression",
+   "dependsOn": [
+    "nonverbal-communication"
+   ]
+  },
+  {
+   "id": "polygraph",
+   "term": "polygraph",
+   "aliases": [
+    "polygraphs",
+    "lie detector"
+   ],
+   "taughtIn": "emotion-expression",
+   "dependsOn": [
+    "sympathetic-nervous-system"
+   ]
+  },
+  {
+   "id": "emotion-regulation",
+   "term": "emotion regulation",
+   "aliases": [],
+   "taughtIn": "emotion-regulation",
+   "dependsOn": [
+    "emotion"
+   ]
+  },
+  {
+   "id": "process-model-emotion",
+   "term": "process model of emotion regulation",
+   "aliases": [
+    "process model"
+   ],
+   "taughtIn": "emotion-regulation",
+   "dependsOn": [
+    "emotion-regulation"
+   ]
+  },
+  {
+   "id": "cognitive-reappraisal",
+   "term": "cognitive reappraisal",
+   "aliases": [
+    "reappraisal",
+    "reappraise",
+    "reappraised",
+    "reappraises"
+   ],
+   "taughtIn": "emotion-regulation",
+   "dependsOn": [
+    "cognitive-appraisal"
+   ]
+  },
+  {
+   "id": "expressive-suppression",
+   "term": "expressive suppression",
+   "aliases": [],
+   "taughtIn": "emotion-regulation",
+   "dependsOn": [
+    "emotion-regulation"
+   ]
+  },
+  {
+   "id": "rumination",
+   "term": "rumination",
+   "aliases": [
+    "ruminate",
+    "ruminates",
+    "ruminating"
+   ],
+   "taughtIn": "emotion-regulation",
+   "dependsOn": [
+    "emotion-regulation"
+   ]
+  },
+  {
+   "id": "catharsis",
+   "term": "catharsis",
+   "aliases": [
+    "cathartic"
+   ],
+   "taughtIn": "emotion-regulation",
+   "dependsOn": [
+    "emotion-regulation"
+   ]
+  },
+  {
+   "id": "affect-labeling",
+   "term": "affect labeling",
+   "aliases": [],
+   "taughtIn": "emotion-regulation",
+   "dependsOn": [
+    "emotion-regulation"
+   ]
+  },
+  {
+   "id": "stress",
+   "term": "stress",
+   "aliases": [
+    "stressful",
+    "stressed"
+   ],
+   "taughtIn": "stress-response",
+   "dependsOn": []
+  },
+  {
+   "id": "stressor",
+   "term": "stressor",
+   "aliases": [
+    "stressors"
+   ],
+   "taughtIn": "stress-response",
+   "dependsOn": [
+    "stress"
+   ]
+  },
+  {
+   "id": "primary-appraisal",
+   "term": "primary appraisal",
+   "aliases": [
+    "secondary appraisal"
+   ],
+   "taughtIn": "stress-response",
+   "dependsOn": [
+    "cognitive-appraisal",
+    "stressor"
+   ]
+  },
+  {
+   "id": "daily-hassles",
+   "term": "daily hassles",
+   "aliases": [
+    "daily hassle"
+   ],
+   "taughtIn": "stress-response",
+   "dependsOn": [
+    "stressor"
+   ]
+  },
+  {
+   "id": "hpa-axis",
+   "term": "HPA axis",
+   "aliases": [
+    "hypothalamic-pituitary-adrenal axis"
+   ],
+   "taughtIn": "stress-response",
+   "dependsOn": [
+    "cortisol",
+    "pituitary-gland"
+   ]
+  },
+  {
+   "id": "general-adaptation-syndrome",
+   "term": "general adaptation syndrome",
+   "aliases": [],
+   "taughtIn": "stress-response",
+   "dependsOn": [
+    "stressor"
+   ]
+  },
+  {
+   "id": "chronic-stress",
+   "term": "chronic stress",
+   "aliases": [
+    "acute stress"
+   ],
+   "taughtIn": "stress-response",
+   "dependsOn": [
+    "stressor"
+   ]
+  },
+  {
+   "id": "tend-and-befriend",
+   "term": "tend-and-befriend response",
+   "aliases": [
+    "tend-and-befriend",
+    "tend and befriend"
+   ],
+   "taughtIn": "stress-response",
+   "dependsOn": [
+    "fight-or-flight",
+    "oxytocin"
+   ]
+  },
+  {
+   "id": "immune-system",
+   "term": "immune system",
+   "aliases": [
+    "immune"
+   ],
+   "taughtIn": "stress-illness",
+   "dependsOn": []
+  },
+  {
+   "id": "psychoneuroimmunology",
+   "term": "psychoneuroimmunology",
+   "aliases": [],
+   "taughtIn": "stress-illness",
+   "dependsOn": [
+    "immune-system",
+    "stress"
+   ]
+  },
+  {
+   "id": "coronary-heart-disease",
+   "term": "coronary heart disease",
+   "aliases": [],
+   "taughtIn": "stress-illness",
+   "dependsOn": [
+    "chronic-stress"
+   ]
+  },
+  {
+   "id": "type-a-behavior",
+   "term": "Type A behavior",
+   "aliases": [
+    "Type A",
+    "Type B"
+   ],
+   "taughtIn": "stress-illness",
+   "dependsOn": [
+    "coronary-heart-disease"
+   ]
+  },
+  {
+   "id": "allostatic-load",
+   "term": "allostatic load",
+   "aliases": [
+    "allostasis"
+   ],
+   "taughtIn": "stress-illness",
+   "dependsOn": [
+    "chronic-stress",
+    "homeostasis"
+   ]
+  },
+  {
+   "id": "minority-stress",
+   "term": "minority stress",
+   "aliases": [],
+   "taughtIn": "stress-illness",
+   "dependsOn": [
+    "chronic-stress"
+   ]
+  },
+  {
+   "id": "psychophysiological-illness",
+   "term": "psychophysiological illness",
+   "aliases": [
+    "psychophysiological illnesses"
+   ],
+   "taughtIn": "stress-illness",
+   "dependsOn": [
+    "chronic-stress"
+   ]
+  },
+  {
+   "id": "coping",
+   "term": "coping",
+   "aliases": [
+    "cope",
+    "copes"
+   ],
+   "taughtIn": "coping-support",
+   "dependsOn": [
+    "stressor"
+   ]
+  },
+  {
+   "id": "problem-focused-coping",
+   "term": "problem-focused coping",
+   "aliases": [
+    "problem-focused"
+   ],
+   "taughtIn": "coping-support",
+   "dependsOn": [
+    "coping"
+   ]
+  },
+  {
+   "id": "emotion-focused-coping",
+   "term": "emotion-focused coping",
+   "aliases": [
+    "emotion-focused"
+   ],
+   "taughtIn": "coping-support",
+   "dependsOn": [
+    "coping",
+    "emotion-regulation"
+   ]
+  },
+  {
+   "id": "avoidant-coping",
+   "term": "avoidant coping",
+   "aliases": [],
+   "taughtIn": "coping-support",
+   "dependsOn": [
+    "coping"
+   ]
+  },
+  {
+   "id": "perceived-control",
+   "term": "perceived control",
+   "aliases": [],
+   "taughtIn": "coping-support",
+   "dependsOn": [
+    "learned-helplessness"
+   ]
+  },
+  {
+   "id": "social-support",
+   "term": "social support",
+   "aliases": [],
+   "taughtIn": "coping-support",
+   "dependsOn": [
+    "coping"
+   ]
+  },
+  {
+   "id": "buffering-hypothesis",
+   "term": "buffering hypothesis",
+   "aliases": [
+    "stress buffering"
+   ],
+   "taughtIn": "coping-support",
+   "dependsOn": [
+    "social-support"
+   ]
+  },
+  {
+   "id": "explanatory-style",
+   "term": "explanatory style",
+   "aliases": [
+    "explanatory styles"
+   ],
+   "taughtIn": "coping-support",
+   "dependsOn": [
+    "learned-helplessness"
+   ]
+  },
+  {
+   "id": "relaxation-training",
+   "term": "relaxation training",
+   "aliases": [
+    "progressive muscle relaxation"
+   ],
+   "taughtIn": "coping-support",
+   "dependsOn": [
+    "parasympathetic-nervous-system"
+   ]
+  },
+  {
+   "id": "biofeedback",
+   "term": "biofeedback",
+   "aliases": [],
+   "taughtIn": "coping-support",
+   "dependsOn": [
+    "autonomic-nervous-system"
+   ]
+  },
+  {
+   "id": "health-behavior",
+   "term": "health behavior",
+   "aliases": [
+    "health behaviors"
+   ],
+   "taughtIn": "health-behavior",
+   "dependsOn": []
+  },
+  {
+   "id": "health-belief-model",
+   "term": "health belief model",
+   "aliases": [],
+   "taughtIn": "health-behavior",
+   "dependsOn": [
+    "health-behavior"
+   ]
+  },
+  {
+   "id": "stages-of-change",
+   "term": "stages of change model",
+   "aliases": [
+    "stages of change",
+    "transtheoretical model"
+   ],
+   "taughtIn": "health-behavior",
+   "dependsOn": [
+    "health-behavior"
+   ]
+  },
+  {
+   "id": "intention-behavior-gap",
+   "term": "intention-behavior gap",
+   "aliases": [],
+   "taughtIn": "health-behavior",
+   "dependsOn": [
+    "health-behavior"
+   ]
+  },
+  {
+   "id": "implementation-intention",
+   "term": "implementation intention",
+   "aliases": [
+    "implementation intentions",
+    "if-then plan",
+    "if-then plans"
+   ],
+   "taughtIn": "health-behavior",
+   "dependsOn": [
+    "intention-behavior-gap"
+   ]
+  },
+  {
+   "id": "habit",
+   "term": "habit",
+   "aliases": [
+    "habits"
+   ],
+   "taughtIn": "health-behavior",
+   "dependsOn": [
+    "discriminative-stimulus"
+   ]
+  },
+  {
+   "id": "treatment-adherence",
+   "term": "treatment adherence",
+   "aliases": [
+    "adherence"
+   ],
+   "taughtIn": "health-behavior",
+   "dependsOn": [
+    "health-behavior"
+   ]
+  },
+  {
+   "id": "motivational-interviewing",
+   "term": "motivational interviewing",
+   "aliases": [],
+   "taughtIn": "health-behavior",
+   "dependsOn": [
+    "stages-of-change"
+   ]
+  },
+  {
+   "id": "positive-psychology",
+   "term": "positive psychology",
+   "aliases": [
+    "positive psychologist",
+    "positive psychologists"
+   ],
+   "taughtIn": "positive-psychology",
+   "dependsOn": [
+    "humanistic-psychology"
+   ]
+  },
+  {
+   "id": "subjective-well-being",
+   "term": "subjective well-being",
+   "aliases": [],
+   "taughtIn": "positive-psychology",
+   "dependsOn": [
+    "positive-psychology"
+   ]
+  },
+  {
+   "id": "hedonic-adaptation",
+   "term": "hedonic adaptation",
+   "aliases": [
+    "hedonic treadmill"
+   ],
+   "taughtIn": "positive-psychology",
+   "dependsOn": [
+    "subjective-well-being"
+   ]
+  },
+  {
+   "id": "relative-deprivation",
+   "term": "relative deprivation",
+   "aliases": [],
+   "taughtIn": "positive-psychology",
+   "dependsOn": [
+    "subjective-well-being"
+   ]
+  },
+  {
+   "id": "flow-state",
+   "term": "flow (experience)",
+   "aliases": [
+    "flow state"
+   ],
+   "taughtIn": "positive-psychology",
+   "dependsOn": [
+    "intrinsic-motivation"
+   ]
+  },
+  {
+   "id": "broaden-and-build",
+   "term": "broaden-and-build theory",
+   "aliases": [
+    "broaden-and-build"
+   ],
+   "taughtIn": "positive-psychology",
+   "dependsOn": [
+    "emotion"
+   ]
+  },
+  {
+   "id": "perma",
+   "term": "PERMA",
+   "aliases": [],
+   "taughtIn": "positive-psychology",
+   "dependsOn": [
+    "positive-psychology"
+   ]
+  },
+  {
+   "id": "resilience",
+   "term": "resilience",
+   "aliases": [
+    "resilient"
+   ],
+   "taughtIn": "positive-psychology",
+   "dependsOn": [
+    "coping"
+   ]
+  },
+  {
+   "id": "posttraumatic-growth",
+   "term": "posttraumatic growth",
+   "aliases": [
+    "post-traumatic growth"
+   ],
+   "taughtIn": "positive-psychology",
+   "dependsOn": [
+    "resilience"
+   ]
+  },
+  {
+   "id": "job-analysis",
+   "term": "job analysis",
+   "aliases": [
+    "job analyses"
+   ],
+   "taughtIn": "work-psychology",
+   "dependsOn": [
+    "io-psychologist"
+   ]
+  },
+  {
+   "id": "structured-interview",
+   "term": "structured interview",
+   "aliases": [
+    "structured interviews",
+    "unstructured interview",
+    "unstructured interviews"
+   ],
+   "taughtIn": "work-psychology",
+   "dependsOn": [
+    "job-analysis"
+   ]
+  },
+  {
+   "id": "work-sample-test",
+   "term": "work sample test",
+   "aliases": [
+    "work sample",
+    "work samples",
+    "work sample tests"
+   ],
+   "taughtIn": "work-psychology",
+   "dependsOn": [
+    "predictive-validity"
+   ]
+  },
+  {
+   "id": "adverse-impact",
+   "term": "adverse impact",
+   "aliases": [],
+   "taughtIn": "work-psychology",
+   "dependsOn": [
+    "structured-interview"
+   ]
+  },
+  {
+   "id": "performance-appraisal",
+   "term": "performance appraisal",
+   "aliases": [
+    "performance appraisals"
+   ],
+   "taughtIn": "work-psychology",
+   "dependsOn": [
+    "job-analysis"
+   ]
+  },
+  {
+   "id": "halo-effect",
+   "term": "halo effect",
+   "aliases": [],
+   "taughtIn": "work-psychology",
+   "dependsOn": [
+    "performance-appraisal"
+   ]
+  },
+  {
+   "id": "multisource-feedback",
+   "term": "360-degree feedback",
+   "aliases": [
+    "multisource feedback"
+   ],
+   "taughtIn": "work-psychology",
+   "dependsOn": [
+    "performance-appraisal"
+   ]
+  },
+  {
+   "id": "human-factors",
+   "term": "human factors psychology",
+   "aliases": [
+    "human factors",
+    "ergonomics"
+   ],
+   "taughtIn": "work-psychology",
+   "dependsOn": [
+    "selective-attention"
+   ]
+  },
+  {
+   "id": "job-satisfaction",
+   "term": "job satisfaction",
+   "aliases": [],
+   "taughtIn": "work-motivation-leadership",
+   "dependsOn": []
+  },
+  {
+   "id": "job-demands-resources",
+   "term": "job demands-resources model",
+   "aliases": [
+    "demands-resources model"
+   ],
+   "taughtIn": "work-motivation-leadership",
+   "dependsOn": [
+    "job-satisfaction"
+   ]
+  },
+  {
+   "id": "burnout",
+   "term": "burnout",
+   "aliases": [
+    "burned out"
+   ],
+   "taughtIn": "work-motivation-leadership",
+   "dependsOn": [
+    "chronic-stress"
+   ]
+  },
+  {
+   "id": "goal-setting-theory",
+   "term": "goal-setting theory",
+   "aliases": [
+    "goal setting",
+    "goal-setting"
+   ],
+   "taughtIn": "work-motivation-leadership",
+   "dependsOn": [
+    "motivation"
+   ]
+  },
+  {
+   "id": "organizational-commitment",
+   "term": "organizational commitment",
+   "aliases": [],
+   "taughtIn": "work-motivation-leadership",
+   "dependsOn": [
+    "job-satisfaction"
+   ]
+  },
+  {
+   "id": "transformational-leadership",
+   "term": "transformational leadership",
+   "aliases": [
+    "transformational leader",
+    "transformational leaders"
+   ],
+   "taughtIn": "work-motivation-leadership",
+   "dependsOn": [
+    "motivation"
+   ]
+  },
+  {
+   "id": "transactional-leadership",
+   "term": "transactional leadership",
+   "aliases": [
+    "transactional leader",
+    "transactional leaders"
+   ],
+   "taughtIn": "work-motivation-leadership",
+   "dependsOn": [
+    "incentive"
+   ]
+  },
+  {
+   "id": "organizational-culture",
+   "term": "organizational culture",
+   "aliases": [],
+   "taughtIn": "work-motivation-leadership",
    "dependsOn": []
   }
  ],
