@@ -1,0 +1,645 @@
+{
+ "stimuli": {
+  "birth-complications-s1": {
+   "kind": "quantitative",
+   "title": "Early, small, or both?",
+   "text": "Four babies are born on the same day. In this hospital, a baby counts as small for gestational age if it weighs less than the limit for its week.",
+   "invented": true,
+   "table": {
+    "caption": "Four newborns (invented data for practice)",
+    "cols": [
+     "Baby",
+     "Weeks of pregnancy",
+     "Weight (g)",
+     "Limit for that week (g)"
+    ],
+    "rows": [
+     [
+      "Bao",
+      "33",
+      "2,050",
+      "1,550"
+     ],
+     [
+      "Cleo",
+      "39",
+      "2,350",
+      "2,800"
+     ],
+     [
+      "Dov",
+      "31",
+      "1,010",
+      "1,200"
+     ],
+     [
+      "Eshe",
+      "40",
+      "3,420",
+      "2,900"
+     ]
+    ]
+   }
+  },
+  "birth-complications-s2": {
+   "kind": "quantitative",
+   "title": "Held at once, or first the incubator?",
+   "text": "In five hospitals in Ghana, India, Malawi, Nigeria and Tanzania, 3,211 babies weighing 1.0 to 1.799 kg were assigned at random. One group was held skin to skin from shortly after birth for as many hours as possible. The other was treated in an incubator or warmer first and held once stable, the usual rule at that time.",
+   "source": "WHO Immediate KMC Study Group, New England Journal of Medicine, 2021",
+   "table": {
+    "caption": "Deaths in the first 28 days",
+    "cols": [
+     "Group",
+     "Died within 28 days"
+    ],
+    "rows": [
+     [
+      "Held from the start",
+      "12.0%"
+     ],
+     [
+      "Held once stable",
+      "15.7%"
+     ]
+    ]
+   }
+  },
+  "birth-complications-s3": {
+   "kind": "quantitative",
+   "title": "Two ages for one baby",
+   "text": "A clinic follows three babies who were born early. Milestones are judged by corrected age until the second birthday.",
+   "invented": true,
+   "table": {
+    "caption": "Three babies at a checkup (invented data for practice)",
+    "cols": [
+     "Baby",
+     "Weeks of pregnancy at birth",
+     "Weeks since birth"
+    ],
+    "rows": [
+     [
+      "Hana",
+      "28",
+      "36"
+     ],
+     [
+      "Oskar",
+      "34",
+      "20"
+     ],
+     [
+      "Zelda",
+      "31",
+      "15"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-birth-complications-1",
+   "unit": "birth-newborn",
+   "topic": "birth-complications",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Before which week of pregnancy is a birth called preterm?",
+   "options": [
+    "Week 28",
+    "Week 34",
+    "Week 37",
+    "Week 40"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The weeks count from the last period.",
+    "options": [
+     "Births before 28 weeks are a small group within the preterm ones: extremely preterm.",
+     "A baby of 35 or 36 weeks counts as preterm too.",
+     "Right: 37 full weeks is the line.",
+     "That is the due date. Weeks 37 to 40 are an ordinary time to be born."
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-complications-2",
+   "unit": "birth-newborn",
+   "topic": "birth-complications",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which baby was born at full term and is small for gestational age?",
+   "stimulus": "birth-complications-s1",
+   "options": [
+    "Bao",
+    "Cleo",
+    "Dov",
+    "Eshe"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask two questions: when was the baby born, and how heavy is it for that week?",
+    "options": [
+     "He came at 33 weeks, and his weight fits that week.",
+     "Right: 39 weeks is full term, and 2,350 g is under the limit of 2,800 g.",
+     "Small for his week, but also eight weeks early or more.",
+     "Full term, with a typical weight."
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-complications-3",
+   "unit": "birth-newborn",
+   "topic": "birth-complications",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Bao and Cleo both weigh less than 2,500 g. Why might the staff look for different causes?",
+   "stimulus": "birth-complications-s1",
+   "options": [
+    "Boys and girls react to low weight in different ways",
+    "Bao is heavier for his age, so nothing needs to be checked",
+    "Low birth weight has a single cause, which acts at different times",
+    "Bao had too little time, and Cleo grew too slowly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Low birth weight is one number with two roads to it: born early, or grown slowly.",
+    "options": [
+     "Sex plays a small part. It does not explain the difference here.",
+     "He is seven weeks from his due date and may need help with breathing and feeding.",
+     "It has many causes.",
+     "Right: growth that slows points to the placenta, an infection, smoking or illness."
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-complications-4",
+   "unit": "birth-newborn",
+   "topic": "birth-complications",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many grams is Dov below the line for very low birth weight (1,500 g)?",
+   "stimulus": "birth-complications-s1",
+   "why": {
+    "correct": "$1500 - 1010 = 490$ g below the line."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1500,
+      1010
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1200,
+        1010
+       ]
+      },
+      "why": "That compares him with the limit for his week. Use the 1,500 g line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-complications-5",
+   "unit": "birth-newborn",
+   "topic": "birth-complications",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many deaths were avoided per 1,000 babies held from the start?",
+   "stimulus": "birth-complications-s2",
+   "why": {
+    "correct": "15.7% is 157 per 1,000, and 12.0% is 120 per 1,000: $157 - 120 = 37$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      157,
+      120
+     ]
+    },
+    "prob": false,
+    "unit": "per 1,000",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        15.7,
+        12.0
+       ]
+      },
+      "why": "That is per 100 babies. Multiply by 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-complications-6",
+   "unit": "birth-newborn",
+   "topic": "birth-complications",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many babies have to be held from the start for one more to survive?",
+   "stimulus": "birth-complications-s2",
+   "why": {
+    "correct": "$\\frac{1}{0.157 - 0.120} = \\frac{1}{0.037} = 27$ babies."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        0.157,
+        0.12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "babies",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        0.12
+       ]
+      },
+      "why": "That uses one group's death rate. Use the difference between the groups."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-complications-7",
+   "unit": "birth-newborn",
+   "topic": "birth-complications",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The trial was stopped early, because the benefit was already clear. What was the ethical reason?",
+   "stimulus": "birth-complications-s2",
+   "options": [
+    "Half of the babies were being kept from a better treatment",
+    "Random assignment is not allowed with newborns",
+    "Parents had complained that the method was old-fashioned",
+    "The researchers had run out of babies to study"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A board that is independent of the researchers looks at the results along the way and can stop a trial.",
+    "options": [
+     "Right: once the answer is known, going on would harm one group.",
+     "It is allowed with permission from parents and a review board.",
+     "Nothing of the kind is reported, and the method is simple rather than outdated.",
+     "Many more were being born. The reason was the result."
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-complications-8",
+   "unit": "birth-newborn",
+   "topic": "birth-complications",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A hospital in a rich country, with a machine for each baby, asks if it will see the same drop in deaths. What is the best answer?",
+   "stimulus": "birth-complications-s2",
+   "options": [
+    "Yes, since babies are the same everywhere",
+    "No, since holding works by faith and not through the body",
+    "The drop will probably be smaller, since fewer such babies die there",
+    "The question makes no sense, as the method is banned in rich countries"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Before you carry a result to a new place, compare the starting risk and the usual care.",
+    "options": [
+     "Babies are alike, but the care around them differs, and so does the starting risk.",
+     "It keeps the baby warm, helps feeding and lowers infection.",
+     "Right: with a low starting rate, there is less to gain in deaths. Other benefits may still count.",
+     "It is widely used there too."
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-complications-9",
+   "unit": "birth-newborn",
+   "topic": "birth-complications",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Hana's corrected age, in weeks?",
+   "stimulus": "birth-complications-s3",
+   "why": {
+    "correct": "She came $40 - 28 = 12$ weeks early. $36 - 12 = 24$ weeks."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      36,
+      {
+       "fn": "sub",
+       "args": [
+        40,
+        28
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "weeks",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        36,
+        12
+       ]
+      },
+      "why": "She is younger than her age since birth by this count, so subtract the 12 weeks."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        36,
+        28
+       ]
+      },
+      "why": "Subtract the weeks she came early, 12, and not the week of birth."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-complications-10",
+   "unit": "birth-newborn",
+   "topic": "birth-complications",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is Zelda's corrected age, in weeks?",
+   "stimulus": "birth-complications-s3",
+   "why": {
+    "correct": "She came 9 weeks early: $15 - 9 = 6$ weeks."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      15,
+      {
+       "fn": "sub",
+       "args": [
+        40,
+        31
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "weeks",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is her age since birth. Take off the weeks she came early."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-complications-11",
+   "unit": "birth-newborn",
+   "topic": "birth-complications",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Hana does not sit without support at 36 weeks after birth. Many babies do by about that age. What is the best first step?",
+   "stimulus": "birth-complications-s3",
+   "options": [
+    "Tell the parents that she has cerebral palsy",
+    "Judge her as a baby of 24 weeks, and keep watching",
+    "Ignore her development until she is two years old",
+    "Compare her with Oskar, who is the same size"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Corrected age prevents false alarms. It does not replace checking.",
+    "options": [
+     "One missing skill is no diagnosis.",
+     "Right: at 24 weeks most babies do not sit alone yet.",
+     "Preterm babies have higher risks, so regular checks matter.",
+     "Size does not tell what to expect at this age."
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-complications-12",
+   "unit": "birth-newborn",
+   "topic": "birth-complications",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mother is likely to give birth at 30 weeks. Doctors give her a steroid injection a day before. What is it for?",
+   "options": [
+    "It stops labor for good",
+    "It eases the pain of the contractions",
+    "It makes the baby gain weight fast",
+    "It speeds up the ripening of the baby's lungs"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Together with surfactant given after birth, this changed the outlook for babies born early.",
+    "options": [
+     "Other drugs can delay labor for a day or two. This one has another job.",
+     "It is not a pain medicine.",
+     "A day is too short for that, and it is not the effect.",
+     "Right: the lungs make surfactant sooner, and more babies survive."
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-complications-13",
+   "unit": "birth-newborn",
+   "topic": "birth-complications",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A full-term baby has had too little oxygen for a long time during birth. In many hospitals its body is cooled to about 33.5 °C for three days. Why?",
+   "options": [
+    "Cooling slows the damage that follows in the brain",
+    "Cold makes the baby cry, which fills the lungs",
+    "It saves energy in the hospital",
+    "It keeps the baby asleep, so that it forgets the pain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In a 2005 US trial, death or disability followed in 44% of cooled babies and in 62% of the others.",
+    "options": [
+     "Right: injury goes on for hours after oxygen returns, and cold slows it.",
+     "Breathing is supported first. Cooling has another purpose.",
+     "It takes more equipment, not less.",
+     "Pain is treated with medicine. Cooling protects the brain."
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-complications-14",
+   "unit": "birth-newborn",
+   "topic": "birth-complications",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which raise the chance of a preterm birth? Select all that apply.",
+   "options": [
+    "Carrying twins",
+    "Climbing stairs in the seventh month",
+    "Smoking during pregnancy",
+    "A preterm birth before",
+    "Eating spicy food"
+   ],
+   "correct": [
+    0,
+    2,
+    3
+   ],
+   "why": {
+    "correct": "In about half of early births, no cause is found.",
+    "options": [
+     "Raises it: more than half of twins come before 37 weeks.",
+     "Ordinary activity does not raise the risk.",
+     "Raises it, and slows growth as well.",
+     "Raises it: this is one of the strongest signs of risk.",
+     "There is no evidence that it does."
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-complications-15",
+   "unit": "birth-newborn",
+   "topic": "birth-complications",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On average, children born before 32 weeks score about 11 to 13 points lower on intelligence tests than children born at term. Which conclusion is sound? Select all that apply.",
+   "options": [
+    "Each child born before 32 weeks will score below 100",
+    "The two groups overlap a great deal",
+    "The gap is the same whatever the family and the care are like",
+    "Early birth itself explains the whole gap"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A raised risk is a reason to watch and support, not a forecast for one child.",
+    "options": [
+     "Averages do not describe each child. Many score above 100.",
+     "Sound: a gap of less than one standard deviation leaves wide overlap.",
+     "Family income, early programs and medical problems all make a difference.",
+     "Illness, treatment and family conditions differ as well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-complications-16",
+   "unit": "birth-newborn",
+   "topic": "birth-complications",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about breathing.",
+   "why": {
+    "correct": "Surfactant can be given straight into the lungs through a tube."
+   },
+   "specific": {
+    "frame": "A baby born at 29 weeks grunts and pulls in its chest with each breath. The likely cause is ___, because there is too little ___ in the lungs. The baby is treated in ___.",
+    "slots": {
+     "a": {
+      "label": "Condition",
+      "options": [
+       "respiratory distress syndrome",
+       "cerebral palsy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That concerns movement and shows later."
+      }
+     },
+     "b": {
+      "label": "Missing",
+      "options": [
+       "surfactant",
+       "amniotic fluid",
+       "oxytocin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The fluid has to leave the lungs. It is not what is missing.",
+       "2": "That hormone acts on the uterus."
+      }
+     },
+     "c": {
+      "label": "Where",
+      "options": [
+       "a neonatal intensive care unit",
+       "a birth center"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Birth centers are for low-risk births at term."
+      }
+     }
+    },
+    "model": "The likely cause is respiratory distress syndrome, because there is too little surfactant in the lungs. The baby is treated in a neonatal intensive care unit."
+   }
+  }
+ ]
+}
