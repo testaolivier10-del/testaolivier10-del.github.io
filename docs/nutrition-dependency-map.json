@@ -1006,7 +1006,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "what proteins do explained"
   },
@@ -5866,6 +5870,15 @@
    ]
   },
   {
+   "id": "collagen",
+   "term": "collagen",
+   "aliases": [],
+   "taughtIn": "protein-structure-nutrition",
+   "dependsOn": [
+    "protein-folding"
+   ]
+  },
+  {
    "id": "protein-coagulation",
    "term": "protein coagulation",
    "aliases": [
@@ -6031,6 +6044,16 @@
    ]
   },
   {
+   "id": "albumin",
+   "term": "albumin",
+   "aliases": [],
+   "taughtIn": "protein-synthesis-turnover",
+   "dependsOn": [
+    "protein-synthesis",
+    "blood-plasma"
+   ]
+  },
+  {
    "id": "amino-acid-pool",
    "term": "amino acid pool",
    "aliases": [
@@ -6039,6 +6062,70 @@
    "taughtIn": "protein-synthesis-turnover",
    "dependsOn": [
     "protein-turnover"
+   ]
+  },
+  {
+   "id": "structural-protein",
+   "term": "structural protein",
+   "aliases": [
+    "structural proteins"
+   ],
+   "taughtIn": "protein-functions",
+   "dependsOn": [
+    "protein-folding"
+   ]
+  },
+  {
+   "id": "contractile-protein",
+   "term": "contractile protein",
+   "aliases": [
+    "contractile proteins"
+   ],
+   "taughtIn": "protein-functions",
+   "dependsOn": [
+    "protein-folding"
+   ]
+  },
+  {
+   "id": "transport-protein",
+   "term": "transport protein",
+   "aliases": [
+    "transport proteins"
+   ],
+   "taughtIn": "protein-functions",
+   "dependsOn": [
+    "protein-folding"
+   ]
+  },
+  {
+   "id": "antibody",
+   "term": "antibody (immune protein)",
+   "aliases": [],
+   "taughtIn": "protein-functions",
+   "dependsOn": [
+    "protein-folding"
+   ]
+  },
+  {
+   "id": "edema",
+   "term": "edema",
+   "aliases": [],
+   "taughtIn": "protein-functions",
+   "dependsOn": [
+    "albumin",
+    "capillary"
+   ]
+  },
+  {
+   "id": "protein-buffer",
+   "term": "buffer",
+   "aliases": [
+    "buffers"
+   ],
+   "taughtIn": "protein-functions",
+   "dependsOn": [
+    "ph",
+    "side-chain"
    ]
   }
  ],

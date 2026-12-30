@@ -1,0 +1,674 @@
+{
+ "stimuli": {
+  "protein-functions-s1": {
+   "kind": "quantitative",
+   "title": "Where the protein of a body is",
+   "text": "Typical shares for an adult.",
+   "source": "Physiology reference values, rounded",
+   "table": {
+    "caption": "Protein by place",
+    "cols": [
+     "Place",
+     "Share of body protein (%)"
+    ],
+    "rows": [
+     [
+      "Muscle",
+      "43"
+     ],
+     [
+      "Blood",
+      "16"
+     ],
+     [
+      "Skin",
+      "15"
+     ],
+     [
+      "Other organs and bone",
+      "26"
+     ]
+    ]
+   }
+  },
+  "protein-functions-s2": {
+   "kind": "quantitative",
+   "title": "Four people with test results",
+   "text": "Albumin in the blood of healthy adults is about 3.5 to 5.0 g per dL.",
+   "invented": true,
+   "table": {
+    "caption": "Albumin and swelling (invented data for practice)",
+    "cols": [
+     "Person",
+     "Albumin (g/dL)",
+     "Swollen ankles",
+     "Known disease"
+    ],
+    "rows": [
+     [
+      "Rosa",
+      "4.3",
+      "no",
+      "none"
+     ],
+     [
+      "Emil",
+      "2.1",
+      "yes",
+      "liver"
+     ],
+     [
+      "Tuan",
+      "2.3",
+      "yes",
+      "kidneys leak protein into the urine"
+     ],
+     [
+      "Greta",
+      "4.1",
+      "yes",
+      "weak heart"
+     ]
+    ]
+   }
+  },
+  "protein-functions-s3": {
+   "kind": "quantitative",
+   "title": "Adding acid",
+   "text": "The same small amounts of acid are added to pure water and to water with blood proteins.",
+   "invented": true,
+   "table": {
+    "caption": "pH after adding acid (invented data for practice)",
+    "cols": [
+     "Acid added",
+     "pH of the water",
+     "pH with proteins"
+    ],
+    "rows": [
+     [
+      "none",
+      "7.0",
+      "7.4"
+     ],
+     [
+      "1 drop",
+      "4.0",
+      "7.3"
+     ],
+     [
+      "10 drops",
+      "3.0",
+      "7.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-protein-functions-1",
+   "unit": "protein",
+   "topic": "protein-functions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which protein gives skin and tendons their strength?",
+   "options": [
+    "Albumin",
+    "Collagen",
+    "Hemoglobin",
+    "Pepsin, which is made by the lining of the stomach"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is about a quarter of all the protein in the body.",
+    "options": [
+     "It is dissolved in the blood.",
+     "Right: three chains are wound into a rope that hardly stretches.",
+     "It carries oxygen inside red blood cells.",
+     "It is an enzyme that cuts proteins."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-functions-2",
+   "unit": "protein",
+   "topic": "protein-functions",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "An adult has 10.5 kg of body protein. How many kilograms are in muscle?",
+   "stimulus": "protein-functions-s1",
+   "why": {
+    "correct": "$0.43 \\times 10.5 = 4.5$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.43,
+      10.5
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.57,
+        10.5
+       ]
+      },
+      "why": "That is the protein outside muscle."
+     },
+     {
+      "value": 43,
+      "why": "That is the percent. Take 43% of 10.5 kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-functions-3",
+   "unit": "protein",
+   "topic": "protein-functions",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "During a long illness, this person loses a fifth of the protein in muscle. By what percent does the body's protein fall, if the rest stays the same?",
+   "stimulus": "protein-functions-s1",
+   "why": {
+    "correct": "A fifth of 43% is $0.2 \\times 43 = 8.6\\%$ of all body protein."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.2,
+      43
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the loss from muscle alone. Muscle is 43% of the whole."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        43,
+        20
+       ]
+      },
+      "why": "Take a fifth of 43 and do not subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-functions-4",
+   "unit": "protein",
+   "topic": "protein-functions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is losing muscle protein in illness more than a loss of strength?",
+   "stimulus": "protein-functions-s1",
+   "options": [
+    "Muscle is where antibodies are made",
+    "Muscle stores the spare amino acids of the body in a free form",
+    "Muscle protein holds more kcal per gram than fat does",
+    "The muscles for breathing and the heart are affected too"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "There is no muscle in the body that is just a reserve.",
+    "options": [
+     "White blood cells make them.",
+     "The free pool is small. What muscle gives up is working tissue.",
+     "It holds about 4 kcal per gram, and fat 9.",
+     "Right: weak breathing muscles make lung infections more likely."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-functions-5",
+   "unit": "protein",
+   "topic": "protein-functions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Emil has 3.0 L of blood plasma, which is 30 dL. How many grams of albumin are in it?",
+   "stimulus": "protein-functions-s2",
+   "why": {
+    "correct": "$2.1 \\times 30 = 63$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2.1,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.1,
+        3
+       ]
+      },
+      "why": "The value is per dL. Three liters are 30 dL."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4.3,
+        30
+       ]
+      },
+      "why": "That uses the value of Rosa."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-functions-6",
+   "unit": "protein",
+   "topic": "protein-functions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does low albumin lead to swelling?",
+   "stimulus": "protein-functions-s2",
+   "options": [
+    "Albumin blocks the capillaries when it is low",
+    "The body makes more water when albumin is low",
+    "Less water is held in the vessels, so more stays in the tissue",
+    "Water is drawn out of the cells and is lost through the skin as sweat"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The fluid collects where gravity pulls it: in feet and ankles.",
+    "options": [
+     "It is dissolved and blocks nothing.",
+     "The amount of water made in the body is small and does not depend on albumin.",
+     "Right: albumin draws water back into the capillaries.",
+     "Sweat would make a person drier, not swollen."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-functions-7",
+   "unit": "protein",
+   "topic": "protein-functions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does Greta's row teach?",
+   "stimulus": "protein-functions-s2",
+   "options": [
+    "Swelling can have other causes than low albumin",
+    "Her albumin test is wrong, since swelling means low albumin",
+    "She eats too little protein",
+    "Albumin has nothing to do with swelling"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One sign can have several causes.",
+    "options": [
+     "Right: a weak heart lets pressure build up in the veins, which pushes fluid out.",
+     "Her value is normal, and the heart explains the swelling.",
+     "Nothing in the table says so.",
+     "Emil and Tuan show that it can."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-functions-8",
+   "unit": "protein",
+   "topic": "protein-functions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Emil and Tuan both have low albumin. Could a higher protein intake alone be expected to put it right?",
+   "stimulus": "protein-functions-s2",
+   "options": [
+    "Yes, since albumin is a protein from food",
+    "No, since the cause is a sick liver and leaking kidneys",
+    "Yes, but in Emil and not in Tuan",
+    "No, since albumin is made of fatty acids"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Low albumin is more often a sign of disease than of diet.",
+    "options": [
+     "Food protein is cut into amino acids. The liver has to build albumin.",
+     "Right: one builds too little, the other loses it. Both need treatment of the disease.",
+     "Emil's liver has trouble building it, however many amino acids arrive.",
+     "It carries fatty acids. It is a protein."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-functions-9",
+   "unit": "protein",
+   "topic": "protein-functions",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how much does the pH of the protein solution fall after 10 drops?",
+   "stimulus": "protein-functions-s3",
+   "why": {
+    "correct": "$7.4 - 7.0 = 0.4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      7.4,
+      7.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        7,
+        3
+       ]
+      },
+      "why": "That is the column for pure water."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-functions-10",
+   "unit": "protein",
+   "topic": "protein-functions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What did the proteins do?",
+   "stimulus": "protein-functions-s3",
+   "options": [
+    "They turned the acid into glucose",
+    "They held back the drops of acid at the surface",
+    "Some side chains took up acid",
+    "They were digested, and the amino acids that came free made the water neutral"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is what a buffer does.",
+    "options": [
+     "No reaction in this glass makes glucose.",
+     "The acid mixes with the whole solution.",
+     "Right: they bind the acid particles, so fewer float free.",
+     "There is no protease in the glass."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-functions-11",
+   "unit": "protein",
+   "topic": "protein-functions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "More and more acid is added to the protein solution. What happens in the end?",
+   "stimulus": "protein-functions-s3",
+   "options": [
+    "The pH stays at 7.0 however much is added",
+    "The pH rises above 7.4",
+    "The proteins turn into fat",
+    "The places are full, and the pH drops fast"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In the body, the lungs and the kidneys get rid of acid, so the buffers do not fill up.",
+    "options": [
+     "The proteins have a limited number of places for acid.",
+     "Acid lowers the pH.",
+     "Acid does not do that.",
+     "Right: a buffer slows the change until it is used up."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-functions-12",
+   "unit": "protein",
+   "topic": "protein-functions",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Name the job",
+   "why": {
+    "correct": "Each job depends on a protein whose shape fits something else."
+   },
+   "specific": {
+    "frame": "An enzyme makes a ___ faster. An antibody binds an ___. When fluid collects in the tissues, the swelling is called ___.",
+    "slots": {
+     "a": {
+      "label": "Enzyme",
+      "options": [
+       "chemical reaction",
+       "red blood cell"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Red blood cells are carried by the blood stream."
+      }
+     },
+     "b": {
+      "label": "Antibody",
+      "options": [
+       "invader",
+       "oxygen molecule"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what hemoglobin binds."
+      }
+     },
+     "c": {
+      "label": "Swelling",
+      "options": [
+       "edema",
+       "albumin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the protein that helps to prevent it."
+      }
+     }
+    },
+    "model": "An enzyme makes a chemical reaction faster. An antibody binds an invader. When fluid collects in the tissues, the swelling is called edema."
+   }
+  },
+  {
+   "id": "ntr-protein-functions-13",
+   "unit": "protein",
+   "topic": "protein-functions",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "An invented adult has 5.2 L of blood with 145 g of hemoglobin in each liter. One gram of hemoglobin can carry 1.34 mL of oxygen. Write the setup for the oxygen that all the hemoglobin can carry, in mL. Then give the number.",
+   "why": {
+    "correct": "$5.2 \\times 145 = 754$ g, and $754 \\times 1.34 = 1010$ mL, about one liter."
+   },
+   "setup": {
+    "answer": "5.2 * 145 * 1.34",
+    "mistakes": [
+     {
+      "expr": "145 * 1.34",
+      "why": "That is for one liter of blood. There are 5.2 liters."
+     },
+     {
+      "expr": "5.2 * 145 / 1.34",
+      "why": "Each gram carries 1.34 mL, so multiply."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         5.2,
+         145
+        ]
+       },
+       1.34
+      ]
+     },
+     "prob": false,
+     "unit": "mL",
+     "tol": 8
+    }
+   }
+  },
+  {
+   "id": "ntr-protein-functions-14",
+   "unit": "protein",
+   "topic": "protein-functions",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has eaten far too little protein and energy for months. Which changes would you expect? Select all that apply.",
+   "options": [
+    "Wounds heal slowly",
+    "Infections are more common",
+    "Muscles grow, since the body saves protein there",
+    "The blood carries more oxygen"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "One cause and many signs, because proteins do so many jobs.",
+    "options": [
+     "Right: new collagen has to be built.",
+     "Right: the body makes fewer defense cells and antibodies.",
+     "Not right: muscle is broken down to supply other organs.",
+     "Not right: hemoglobin is a protein as well, and it tends to fall."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-functions-15",
+   "unit": "protein",
+   "topic": "protein-functions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A virus changes the shape of the protein on its surface. Why can people who had the illness before fall ill again?",
+   "options": [
+    "Their antibodies were used up by the first illness",
+    "Antibodies last for one day",
+    "Their antibodies fit the old shape and grip the new one badly",
+    "The virus now eats antibodies instead of sugar, which it did before"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The flu does this often, and that is why its vaccine is renewed each year.",
+    "options": [
+     "Cells that remember the invader can make more of them.",
+     "Many last for weeks or months, and the cells that make them can last for years.",
+     "Right: an antibody works by fit, like an enzyme.",
+     "A virus does not eat."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-functions-16",
+   "unit": "protein",
+   "topic": "protein-functions",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these jobs is done by a protein? Select all that apply.",
+   "options": [
+    "Storing glucose in the liver",
+    "Moving oxygen from the lungs to the tissues",
+    "Forming the double layer of a cell membrane",
+    "Insulating the body against cold"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Carbohydrates and lipids have work of their own.",
+    "options": [
+     "Not right: glycogen, a carbohydrate, does that.",
+     "Right: hemoglobin does it.",
+     "Not right: phospholipids do. Proteins sit in the layer.",
+     "Not right: fat under the skin does."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-functions-17",
+   "unit": "protein",
+   "topic": "protein-functions",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drink claims: \"With protein for energy that lasts.\" What is the fair comment?",
+   "options": [
+    "Protein gives energy, but its main work is elsewhere",
+    "Protein gives no energy",
+    "Protein gives more energy per gram than fat",
+    "Protein is burned before carbohydrate and fat in a person who eats enough"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Burning protein works. It just uses up the material that nothing else can supply.",
+    "options": [
+     "Right: it gives 4 kcal per gram, as carbohydrate does. No other nutrient can replace it in building.",
+     "It does, 4 kcal per gram.",
+     "Fat gives 9 kcal per gram.",
+     "It covers only a small part of the energy, often about 10 to 15%."
+    ]
+   }
+  }
+ ]
+}
