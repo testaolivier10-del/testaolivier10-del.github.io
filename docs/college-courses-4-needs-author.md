@@ -25,3 +25,5 @@ Doubts for a person, one line each.
 - Introductory Psychology 6.7: the size of the link between violent games and aggression is debated; the page names no source or date. Settle the wording from a current review.
 - Nutrition 6.8: the protein RDA (0.80 g per kg) and the 2025-2030 guidelines (1.2 to 1.6 g per kg) are both given, without a verdict. Please read the wording once.
 - Nutrition chapter 6: facts written from memory are listed in `college-courses-4-reviews/nutrition-protein-self.md`.
+- Sociology chapters 5 and 6: theorists' dates and findings written from general knowledge are listed in the two self reports; the agriculture shares (5.1) and the distances (5.6) come from secondary pages.
+- Sociology 6.1: decide whether the short, plain paragraph on Isabelle and Anna stays.
