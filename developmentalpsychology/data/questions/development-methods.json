@@ -1,0 +1,624 @@
+{
+ "stimuli": {
+  "development-methods-s1": {
+   "kind": "quantitative",
+   "title": "Two people code the same video",
+   "text": "Two observers watch 50 short clips of toddlers at a water table. For each clip they note, on their own, whether a toddler offers something to another child.",
+   "invented": true,
+   "table": {
+    "caption": "Number of clips (invented data for practice)",
+    "cols": [
+     "",
+     "Observer 2: offer",
+     "Observer 2: no offer"
+    ],
+    "rows": [
+     [
+      "Observer 1: offer",
+      "17",
+      "4"
+     ],
+     [
+      "Observer 1: no offer",
+      "6",
+      "23"
+     ]
+    ]
+   }
+  },
+  "development-methods-s2": {
+   "kind": "quantitative",
+   "title": "Who gives up the swing?",
+   "text": "One team watched 160 children of 5 at playgrounds. Another team brought 80 children of 5, one at a time, to a room with one swing and a waiting child.",
+   "invented": true,
+   "table": {
+    "caption": "Turn taking in two settings (invented data for practice)",
+    "cols": [
+     "Setting",
+     "Children watched",
+     "Chances to give up the swing",
+     "Gave it up"
+    ],
+    "rows": [
+     [
+      "Playground",
+      "160",
+      "25",
+      "10"
+     ],
+     [
+      "Room",
+      "80",
+      "80",
+      "44"
+     ]
+    ]
+   }
+  },
+  "development-methods-s3": {
+   "kind": "text",
+   "title": "Where does the shadow go?",
+   "source": "Invented case for practice",
+   "passage": "A researcher talks with Rafiq, 5. \"Where is your shadow now?\" \"Behind me.\" \"Where is it at night?\" \"It sleeps.\" \"What do you mean, it sleeps?\" \"It goes in the floor, because it is dark and it is tired.\" \"Could a chair have a shadow?\" \"Yes, but chairs don't get tired.\" The next child, Signe, is asked other questions, because she starts to talk about the moon."
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-development-methods-1",
+   "unit": "studying-development",
+   "topic": "development-methods",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A bathroom scale shows 2 kilograms too much each morning. How should it be described?",
+   "options": [
+    "Valid but not reliable",
+    "Neither valid nor reliable",
+    "Reliable but not valid",
+    "Both valid and reliable"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Reliable means consistent. Valid means on target.",
+    "options": [
+     "The reading is wrong, so it does not capture the true weight.",
+     "It gives the same error each day, so it is consistent.",
+     "Right: the same result each time, and the wrong one.",
+     "A constant error of 2 kilograms makes it inaccurate."
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-methods-2",
+   "unit": "studying-development",
+   "topic": "development-methods",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "On what percent of the clips do the two observers agree?",
+   "stimulus": "development-methods-s1",
+   "why": {
+    "correct": "They agree on 17 clips with an offer and 23 without: $\\frac{17 + 23}{50} = 80\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        17,
+        23
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        17,
+        50
+       ]
+      },
+      "why": "You counted only the clips with an offer. Agreeing on \"no offer\" counts too."
+     },
+     {
+      "value": 20,
+      "why": "That is the share on which they disagree."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-methods-3",
+   "unit": "studying-development",
+   "topic": "development-methods",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does 80% agreement tell the researchers?",
+   "stimulus": "development-methods-s1",
+   "options": [
+    "That the toddlers are helpful by nature",
+    "That the coding is fairly reliable, though not perfect",
+    "That the coding is valid",
+    "That a third observer would agree with them on 80% of the clips"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Agreement between observers is one form of reliability.",
+    "options": [
+     "Agreement is about the observers and not about the reasons of the children.",
+     "Right: two people mostly record the same thing.",
+     "Both could agree and still be recording the wrong thing.",
+     "It may be so, but this number does not tell."
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-methods-4",
+   "unit": "studying-development",
+   "topic": "development-methods",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Most disagreements are clips in which a toddler drops a cup near another child. What should the team do first?",
+   "stimulus": "development-methods-s1",
+   "options": [
+    "Leave out the observer who wrote down more offers than the other",
+    "Average the two counts and go on",
+    "Collect clips of older children",
+    "Write a clearer rule for what counts as an offer"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Disagreement usually points to a vague definition. Define the behavior so that anyone could record it.",
+    "options": [
+     "Neither observer is shown to be wrong.",
+     "The average would hide a rule that is not clear.",
+     "The rule would still be unclear.",
+     "Right: both can then code the same act the same way."
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-methods-5",
+   "unit": "studying-development",
+   "topic": "development-methods",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the playground, what percent of the children who had a chance to give up the swing did so?",
+   "stimulus": "development-methods-s2",
+   "why": {
+    "correct": "Only 25 of the 160 had the chance: $\\frac{10}{25} = 40\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      10,
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        10,
+        160
+       ]
+      },
+      "why": "You divided by all children watched. Most of them never sat on a swing with someone waiting."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-methods-6",
+   "unit": "studying-development",
+   "topic": "development-methods",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What did the room offer that the playground did not?",
+   "stimulus": "development-methods-s2",
+   "options": [
+    "The same chance to show the behavior for each child",
+    "More children for each hour of work",
+    "Behavior just as it occurs in daily life",
+    "Proof that children of 5 are generous when they get a chance"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Structured observation buys control. The price is a situation that is less like life.",
+    "options": [
+     "Right: all 80 children met the situation, against 25 of 160 outside.",
+     "The room had fewer children, seen one at a time.",
+     "That is the strength of the playground.",
+     "A room with an adult nearby may bring out better manners."
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-methods-7",
+   "unit": "studying-development",
+   "topic": "development-methods",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The rate was 40% outside and 55% in the room. Which reason would worry you about the validity of the room result?",
+   "stimulus": "development-methods-s2",
+   "options": [
+    "The room had one swing, while most playgrounds have several of them",
+    "The children in the room were the same age",
+    "Children may act more politely when they know an adult is watching",
+    "The room study had fewer children"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "People who know that they are watched may change what they do. Hidden cameras or a warm-up time reduce this.",
+    "options": [
+     "That makes the test clearer. It does not make the behavior false.",
+     "Same age makes the comparison fairer.",
+     "Right: then the number shows manners before adults, not everyday turn taking.",
+     "Fewer children makes a result less certain. It does not change what is measured."
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-methods-8",
+   "unit": "studying-development",
+   "topic": "development-methods",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which method is this?",
+   "stimulus": "development-methods-s3",
+   "options": [
+    "A questionnaire",
+    "A clinical interview",
+    "Naturalistic observation",
+    "A structured observation"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Following the answer is the mark of a clinical interview. Jean Piaget made this method famous with children.",
+    "options": [
+     "There the questions are fixed in advance.",
+     "Right: each question follows what the child just said.",
+     "The researcher asks, so this is not just watching.",
+     "There every child would meet the same situation."
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-methods-9",
+   "unit": "studying-development",
+   "topic": "development-methods",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the main weakness of this method, shown in the last sentence?",
+   "stimulus": "development-methods-s3",
+   "options": [
+    "Children of 5 are too young to say anything useful about shadows",
+    "It takes no account of what children think",
+    "The researcher recorded the wrong answers",
+    "Children get different questions, so answers are hard to compare"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Depth for one child is paid for with less comparison between children.",
+    "options": [
+     "Rafiq did so quite well.",
+     "It shows thinking better than most methods.",
+     "Nothing suggests that.",
+     "Right: a difference between Rafiq and Signe may come from the questions."
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-methods-10",
+   "unit": "studying-development",
+   "topic": "development-methods",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which question could plant an answer in Rafiq's head?",
+   "stimulus": "development-methods-s3",
+   "options": [
+    "\"Your shadow sleeps in a bed, doesn't it?\"",
+    "\"What happens to your shadow at night?\"",
+    "\"Tell me more about that.\"",
+    "\"How do you know?\""
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Young children often agree with adults. Open questions are safer than questions that ask for a yes.",
+    "options": [
+     "Right: it offers the answer and invites a yes.",
+     "This leaves the answer open.",
+     "This invites the child to go on in his own words.",
+     "This asks for reasons and suggests none."
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-methods-11",
+   "unit": "studying-development",
+   "topic": "development-methods",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Parents report that their children look at screens for 2.1 hours a day. Counters in the devices show 3.5 hours. By what percent do the reports fall short of the counters?",
+   "why": {
+    "correct": "The reports are $3.5 - 2.1 = 1.4$ hours short, and $\\frac{1.4}{3.5} = 40\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        3.5,
+        2.1
+       ]
+      },
+      3.5
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.4,
+        2.1
+       ]
+      },
+      "why": "You divided by the reports. Compare with the counters, 3.5."
+     },
+     {
+      "value": 1.4,
+      "why": "That is the shortfall in hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-methods-12",
+   "unit": "studying-development",
+   "topic": "development-methods",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Parents' reports of screen time are lower than the device counters. Which are good explanations? Select all that apply.",
+   "options": [
+    "Parents may want to look like careful parents",
+    "The counters prove that parents tell lies",
+    "Children of these parents use screens less than others",
+    "Parents do not see what children do in other rooms"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "A self-report can be off because of image, memory or lack of knowledge.",
+    "options": [
+     "Right: that is social desirability.",
+     "Not a good one: people misremember without lying.",
+     "Not a good one: both numbers are about the same children.",
+     "Right: people can report only what they know."
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-methods-13",
+   "unit": "studying-development",
+   "topic": "development-methods",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A 14-month-old cannot answer questions. Which measure could show that she tells two faces apart?",
+   "options": [
+    "A questionnaire about faces that she fills in",
+    "A clinical interview with open questions",
+    "How long she looks at a new face and at a familiar one",
+    "Her parents' report of how many people she seems to like"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With babies, researchers use looking, sucking, heart rate and brain signals instead of words.",
+    "options": [
+     "She cannot read or write.",
+     "She has very few words.",
+     "Right: looking longer at one of them shows that she notices a difference.",
+     "That is about liking, and it is second-hand."
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-methods-14",
+   "unit": "studying-development",
+   "topic": "development-methods",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A psychologist spends six years with one girl who grew up without hearing any language. Which statement about this case study is right? Select all that apply.",
+   "options": [
+    "Its results hold for children in general",
+    "It can raise ideas that later studies test",
+    "It is free of the researcher's own views",
+    "It is worthless because it is about one person"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Rich detail, weak ground for general claims.",
+    "options": [
+     "Not right: one unusual child may differ in many ways.",
+     "Right: that is what case studies do best.",
+     "Not right: one researcher chooses what to record.",
+     "Not right: some situations are so rare that a case is the only evidence."
+    ]
+   }
+  },
+  {
+   "id": "dvp-development-methods-15",
+   "unit": "studying-development",
+   "topic": "development-methods",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences.",
+   "why": {
+    "correct": "Same again? Reliability. Right thing? Validity."
+   },
+   "specific": {
+    "frame": "If two observers record the same acts, the measure has good ___. If a \"kindness test\" really measures wish to please adults, it lacks ___. Watching children in their own kitchen without stepping in is ___ observation.",
+    "slots": {
+     "a": {
+      "label": "Same record",
+      "options": [
+       "reliability",
+       "validity",
+       "social desirability"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Validity asks whether the right thing is measured.",
+       "2": "That is a wish to look good."
+      }
+     },
+     "b": {
+      "label": "Wrong target",
+      "options": [
+       "validity",
+       "reliability",
+       "self-report"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The test may be quite consistent and still miss its target.",
+       "2": "That is a method and not a quality of a measure."
+      }
+     },
+     "c": {
+      "label": "At home",
+      "options": [
+       "naturalistic",
+       "structured",
+       "clinical"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A structured situation is set up by the researcher.",
+       "2": "A clinical interview is a flexible talk."
+      }
+     }
+    },
+    "model": "If two observers record the same acts, the measure has good reliability. If a \"kindness test\" really measures wish to please adults, it lacks validity. Watching children in their own kitchen without stepping in is naturalistic observation."
+   }
+  },
+  {
+   "id": "dvp-development-methods-16",
+   "unit": "studying-development",
+   "topic": "development-methods",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two observers code 80 clips. Both write \"helps\" for 12 clips, both write \"does not help\" for 56, and they differ on the rest. Write the setup for their percent agreement, then the number.",
+   "why": {
+    "correct": "$\\frac{12 + 56}{80} \\times 100 = \\frac{68}{80} \\times 100 = 85\\%$."
+   },
+   "setup": {
+    "answer": "(12 + 56) / 80 * 100",
+    "mistakes": [
+     {
+      "expr": "12 / 80 * 100",
+      "why": "You left out the 56 clips on which both saw no help. That is agreement too."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         12,
+         56
+        ]
+       },
+       80
+      ]
+     },
+     "prob": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "dvp-development-methods-17",
+   "unit": "studying-development",
+   "topic": "development-methods",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A team wants to know what children of 3 do when they are angry at home. Which plan fits best?",
+   "options": [
+    "Parents carry a small recorder and write down each outburst the same day",
+    "Parents are asked in June how often their child was angry last year",
+    "Children come to a room where a toy is taken away",
+    "The children fill in a scale from 1 to 7"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Start from the question. Where does the behavior happen, how often, and who can report it?",
+    "options": [
+     "Right: it takes place at home, and notes made at once are less open to memory errors.",
+     "Memory for a whole year is poor.",
+     "This shows anger in a room with strangers, not at home.",
+     "Children of 3 cannot use such a scale well."
+    ]
+   }
+  }
+ ]
+}
