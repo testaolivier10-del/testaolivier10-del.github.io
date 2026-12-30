@@ -1,0 +1,660 @@
+{
+ "stimuli": {
+  "food-allergies-s1": {
+   "kind": "quantitative",
+   "title": "Food allergy by age",
+   "text": "In a survey of 2024, adults and parents in the United States were asked about food allergy that a health professional had diagnosed.",
+   "source": "CDC, National Center for Health Statistics, Data Briefs 545 and 546",
+   "table": {
+    "caption": "Diagnosed food allergy, United States, 2024",
+    "cols": [
+     "Age",
+     "With a food allergy (%)"
+    ],
+    "rows": [
+     [
+      "0 to 5",
+      "3.9"
+     ],
+     [
+      "6 to 11",
+      "5.0"
+     ],
+     [
+      "12 to 17",
+      "6.9"
+     ],
+     [
+      "18 to 44",
+      "7.4"
+     ],
+     [
+      "45 to 64",
+      "6.8"
+     ],
+     [
+      "65 to 74",
+      "5.6"
+     ],
+     [
+      "75 and older",
+      "4.7"
+     ]
+    ]
+   }
+  },
+  "food-allergies-s2": {
+   "kind": "quantitative",
+   "title": "Three people, three stories",
+   "text": "Each of them feels ill after certain foods.",
+   "invented": true,
+   "table": {
+    "caption": "Food, signs and test (invented data for practice)",
+    "cols": [
+     "Person",
+     "Food and amount",
+     "Signs and time",
+     "IgE to the food"
+    ],
+    "rows": [
+     [
+      "Hugo",
+      "two glasses of milk; a splash in tea is fine",
+      "gas and cramps after 2 hours",
+      "not found"
+     ],
+     [
+      "Mina",
+      "one bite of shrimp",
+      "hives and swollen lips after 10 minutes",
+      "found"
+     ],
+     [
+      "Sol",
+      "peanut butter every week",
+      "none",
+      "found"
+     ]
+    ]
+   }
+  },
+  "food-allergies-s3": {
+   "kind": "quantitative",
+   "title": "A medicine that catches IgE",
+   "text": "In a trial, 165 people with allergies to peanut and other foods got omalizumab, an antibody that binds IgE, or a placebo. Afterward they ate rising amounts. The table shows who could eat a set amount without a moderate or severe reaction.",
+   "source": "FDA press release, February 16, 2024",
+   "table": {
+    "caption": "Share who tolerated the test amount",
+    "cols": [
+     "Food",
+     "Omalizumab (%)",
+     "Placebo (%)"
+    ],
+    "rows": [
+     [
+      "Peanut",
+      "68",
+      "6"
+     ],
+     [
+      "Egg",
+      "67",
+      "0"
+     ],
+     [
+      "Milk",
+      "66",
+      "11"
+     ],
+     [
+      "Cashew",
+      "42",
+      "3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-food-allergies-1",
+   "unit": "protein",
+   "topic": "food-allergies",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which part of a food do nearly all food allergies respond to?",
+   "options": [
+    "Its sugar",
+    "A protein",
+    "Its water",
+    "Its fat, since oils stay in the gut for a long time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A protein has the size and shape that an antibody can grip.",
+    "options": [
+     "Trouble with lactose is a matter of digestion and not of the immune system.",
+     "Right: IgE antibodies fit parts of certain proteins.",
+     "Water has nothing that an antibody could fit.",
+     "Highly refined oils hold almost no protein and seldom cause reactions."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-allergies-2",
+   "unit": "protein",
+   "topic": "food-allergies",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Among all US adults the share was 6.7%. One in how many adults is that?",
+   "stimulus": "food-allergies-s1",
+   "why": {
+    "correct": "$\\frac{100}{6.7} = 15$, so about one in 15."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      6.7
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 6.7,
+      "why": "That is the number in every 100. Divide 100 by it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-allergies-3",
+   "unit": "protein",
+   "topic": "food-allergies",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A town has 3,200 people from 12 to 17 years old. How many would you expect to have a diagnosed food allergy?",
+   "stimulus": "food-allergies-s1",
+   "why": {
+    "correct": "$0.069 \\times 3200 = 221$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.069,
+      3200
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.69,
+        3200
+       ]
+      },
+      "why": "6.9% is 0.069, not 0.69."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.074,
+        3200
+       ]
+      },
+      "why": "That is the group from 18 to 44."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-allergies-4",
+   "unit": "protein",
+   "topic": "food-allergies",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What limits what this table can show?",
+   "stimulus": "food-allergies-s1",
+   "options": [
+    "It leaves out adults",
+    "The groups are of different sizes, so percents are hard to compare",
+    "People reported it themselves",
+    "It mixes several countries, with foods that differ a lot from place to place"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "When people are tested with food under medical watch, fewer turn out to be allergic than say so.",
+    "options": [
+     "Four of the rows are for adults.",
+     "Percents make groups of different size comparable.",
+     "Right: no one was tested, so some answers may be mistaken in either direction.",
+     "It is about the United States."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-allergies-5",
+   "unit": "protein",
+   "topic": "food-allergies",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which story fits lactose intolerance best?",
+   "stimulus": "food-allergies-s2",
+   "options": [
+    "Hugo",
+    "Mina",
+    "Sol",
+    "Hugo and Mina alike"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The immune system has no part in it.",
+    "options": [
+     "Right: it depends on the amount, takes hours, affects the gut, and there is no IgE.",
+     "Hives within minutes and IgE point to an allergy.",
+     "Sol has no signs at all.",
+     "Their stories differ in time, amount, signs and test."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-allergies-6",
+   "unit": "protein",
+   "topic": "food-allergies",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does Sol's row show?",
+   "stimulus": "food-allergies-s2",
+   "options": [
+    "Sol has a severe peanut allergy",
+    "The test has to be repeated until it is negative",
+    "Peanut has no protein",
+    "IgE alone does not prove an allergy"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A test is read together with what happens when the food is eaten.",
+    "options": [
+     "Sol eats peanut every week without signs.",
+     "The result may well be right.",
+     "It has plenty.",
+     "Right: Sol is sensitized and tolerates the food."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-allergies-7",
+   "unit": "protein",
+   "topic": "food-allergies",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mina asks whether a bite as small as this can be used at home to test if the allergy has gone. What is the sound answer?",
+   "stimulus": "food-allergies-s2",
+   "options": [
+    "Yes, since the first reaction was mild",
+    "No, such a test belongs in a clinic",
+    "Yes, as long as the shrimp is cooked",
+    "No, since an allergy to shrimp fades within a year in most people who have it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Rising amounts, trained staff and medicine at hand: that is what makes the test safe.",
+    "options": [
+     "A later reaction can be much stronger than the first.",
+     "Right: an oral food challenge is done where a severe reaction can be treated at once.",
+     "Heat does not remove the proteins that matter in shrimp.",
+     "Shellfish allergy mostly lasts for life."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-allergies-8",
+   "unit": "protein",
+   "topic": "food-allergies",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of the 110 people who got the medicine, how many tolerated the amount of peanut?",
+   "stimulus": "food-allergies-s3",
+   "why": {
+    "correct": "$0.68 \\times 110 = 75$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.68,
+      110
+     ]
+    },
+    "prob": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.68,
+        165
+       ]
+      },
+      "why": "165 is everyone in the trial. The medicine went to 110 of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-allergies-9",
+   "unit": "protein",
+   "topic": "food-allergies",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion fits the table?",
+   "stimulus": "food-allergies-s3",
+   "options": [
+    "The medicine cures food allergy",
+    "The placebo worked as well for milk",
+    "It protects many people, but not all, from a small slip",
+    "People who take it can eat peanuts freely, since two thirds passed the test"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The FDA says so too: it is for accidents, not for eating the food.",
+    "options": [
+     "It has to be taken again and again, and people still avoid the food.",
+     "11% against 66% is a large gap.",
+     "Right: about a third still reacted to peanut.",
+     "The test amount was small, about two and a half peanuts."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-allergies-10",
+   "unit": "protein",
+   "topic": "food-allergies",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does an antibody that binds IgE prevent reactions?",
+   "stimulus": "food-allergies-s3",
+   "options": [
+    "The IgE no longer reaches the mast cells",
+    "It destroys the food protein in the stomach",
+    "It speeds up the heart",
+    "It makes the gut lining so thick that no protein can pass"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It breaks the chain at an early link.",
+    "options": [
+     "Right: without IgE on their surface, they do not notice the food protein.",
+     "It is injected and acts in the blood and tissues.",
+     "That is an effect of epinephrine.",
+     "It does not act on the lining."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-allergies-11",
+   "unit": "protein",
+   "topic": "food-allergies",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "The chain of a reaction",
+   "why": {
+    "correct": "That is why the first meal passes quietly and a later one does not."
+   },
+   "specific": {
+    "frame": "On first contact the body builds ___ antibodies against a food protein. They sit on ___ cells. On the next contact these cells release ___.",
+    "slots": {
+     "a": {
+      "label": "Antibody",
+      "options": [
+       "IgE",
+       "insulin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Insulin is a hormone."
+      }
+     },
+     "b": {
+      "label": "Cell",
+      "options": [
+       "mast",
+       "red blood"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Red blood cells carry oxygen."
+      }
+     },
+     "c": {
+      "label": "Released",
+      "options": [
+       "histamine",
+       "bile"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Bile comes from the liver and works on fat."
+      }
+     }
+    },
+    "model": "On first contact the body builds IgE antibodies against a food protein. They sit on mast cells. On the next contact these cells release histamine."
+   }
+  },
+  {
+   "id": "ntr-food-allergies-12",
+   "unit": "protein",
+   "topic": "food-allergies",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person with a known nut allergy has hives, a hoarse voice and trouble breathing a few minutes after dessert. What comes first?",
+   "options": [
+    "Waiting to see whether it passes",
+    "A glass of water and some fresh air",
+    "An antihistamine tablet, and epinephrine if there is no change after an hour",
+    "Epinephrine at once, then an emergency call"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is anaphylaxis: skin and breathing together, soon after the food.",
+    "options": [
+     "Minutes count.",
+     "Neither stops the reaction.",
+     "Tablets act too slowly and do not open the airways.",
+     "Right: it opens the airways and raises blood pressure. A second wave can follow, so medical care is needed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-allergies-13",
+   "unit": "protein",
+   "topic": "food-allergies",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are examples of cross-contact? Select all that apply.",
+   "options": [
+    "Peanut butter on a knife that then goes into the jam",
+    "Milk listed as an ingredient of a cookie",
+    "Shrimp and fries cooked in the same oil",
+    "Bacteria from raw chicken on a salad"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Cooking does not make an allergen safe, so washing with soap is what helps.",
+    "options": [
+     "Right: a trace of peanut protein moves into the jam.",
+     "Not right: that is an ingredient, not an accident.",
+     "Right: shrimp protein stays in the oil.",
+     "Not right: that is a matter of germs, and cooking would kill them."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-allergies-14",
+   "unit": "protein",
+   "topic": "food-allergies",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented clinic tests 60 children who have IgE to peanut with an oral food challenge, and 27 react. What percent were sensitized without being allergic?",
+   "why": {
+    "correct": "$60 - 27 = 33$ children tolerated peanut, and $\\frac{33}{60} \\times 100 = 55\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      33,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        27,
+        60
+       ]
+      },
+      "why": "Those are the children who are allergic. The question asks about the others."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-allergies-15",
+   "unit": "protein",
+   "topic": "food-allergies",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The label of a cereal lists oats, sugar and salt. There is no \"may contain\" line. A person with a severe almond allergy wants to be sure. What is the best step?",
+   "options": [
+    "Ask the maker how the line is cleaned",
+    "Trust the label, since the line is required by law",
+    "Heat the cereal in the oven first",
+    "Eat a little and wait for an hour or two to see whether signs come up"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The ingredient list covers what was put in on purpose.",
+    "options": [
+     "Right: such lines are voluntary in the US, so a missing one tells nothing.",
+     "Major allergens have to be named as ingredients. Warnings about traces are voluntary.",
+     "Almond proteins survive baking.",
+     "That risks a severe reaction."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-allergies-16",
+   "unit": "protein",
+   "topic": "food-allergies",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An online shop sells a home kit that measures IgG antibodies against 200 foods \"to find your intolerances\". What is true? Select all that apply.",
+   "options": [
+    "A high value proves an allergy",
+    "IgG to foods is a normal result of eating them",
+    "The kit can replace an oral food challenge",
+    "Dropping the foods on the list is free of risk"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A test that everyone fails tells you nothing.",
+    "options": [
+     "Not right: allergies of the quick kind work through IgE.",
+     "Right: allergy societies advise against such tests.",
+     "Not right: the challenge is the most reliable test.",
+     "Not right: a long list of banned foods can lead to a poor diet."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-allergies-17",
+   "unit": "protein",
+   "topic": "food-allergies",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a trial published in 2015, early peanut foods lowered the risk of peanut allergy by 81% in infants at high risk. Suppose that 160 of 1,000 such infants would get the allergy without early peanut. Write the setup for the number expected with it. Then give the number.",
+   "why": {
+    "correct": "$1 - 0.81 = 0.19$, and $160 \\times 0.19 = 30$ of 1,000 infants."
+   },
+   "setup": {
+    "answer": "160 * (1 - 0.81)",
+    "mistakes": [
+     {
+      "expr": "160 * 0.81",
+      "why": "That is the number of cases avoided."
+     },
+     {
+      "expr": "1000 * 0.19",
+      "why": "The 81% is taken from the 160 who would get the allergy, not from all."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       160,
+       0.19
+      ]
+     },
+     "prob": false,
+     "unit": "infants",
+     "tol": 0.7
+    }
+   }
+  }
+ ]
+}

@@ -1196,7 +1196,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "alcohol explained"
   },
@@ -6913,6 +6917,76 @@
    "dependsOn": [
     "fed-state",
     "fasted-state"
+   ]
+  },
+  {
+   "id": "ethanol",
+   "term": "ethanol",
+   "aliases": [],
+   "taughtIn": "alcohol-metabolism",
+   "dependsOn": []
+  },
+  {
+   "id": "standard-drink",
+   "term": "standard drink",
+   "aliases": [
+    "standard drinks"
+   ],
+   "taughtIn": "alcohol-metabolism",
+   "dependsOn": [
+    "ethanol"
+   ]
+  },
+  {
+   "id": "blood-alcohol-concentration",
+   "term": "blood alcohol concentration",
+   "aliases": [
+    "BAC"
+   ],
+   "taughtIn": "alcohol-metabolism",
+   "dependsOn": [
+    "ethanol"
+   ]
+  },
+  {
+   "id": "alcohol-dehydrogenase",
+   "term": "alcohol dehydrogenase",
+   "aliases": [],
+   "taughtIn": "alcohol-metabolism",
+   "dependsOn": [
+    "enzyme",
+    "ethanol"
+   ]
+  },
+  {
+   "id": "acetaldehyde",
+   "term": "acetaldehyde",
+   "aliases": [],
+   "taughtIn": "alcohol-metabolism",
+   "dependsOn": [
+    "alcohol-dehydrogenase"
+   ]
+  },
+  {
+   "id": "aldehyde-dehydrogenase",
+   "term": "aldehyde dehydrogenase",
+   "aliases": [
+    "ALDH2"
+   ],
+   "taughtIn": "alcohol-metabolism",
+   "dependsOn": [
+    "acetaldehyde"
+   ]
+  },
+  {
+   "id": "alcohol-overdose",
+   "term": "alcohol overdose",
+   "aliases": [
+    "alcohol poisoning"
+   ],
+   "taughtIn": "alcohol-metabolism",
+   "dependsOn": [
+    "blood-alcohol-concentration"
    ]
   }
  ],
