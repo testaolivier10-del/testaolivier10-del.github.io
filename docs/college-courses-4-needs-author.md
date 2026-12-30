@@ -63,3 +63,5 @@ Doubts for a person, one line each.
 - Developmental Psychology chapters 13 and 14: which figures were read in a source and which come from memory is listed in the two self reports.
 - Developmental Psychology 15.2 (ethnic, gender and sexual identity), 15.5 (romance, consent) and 15.6 (depression and suicide prevention): a clinician or counselor should read all three once. 15.2 names the debate on medical care for transgender minors in one sentence.
 - Developmental Psychology 15 and 16: helpline numbers were written from memory (listed in the two self reports). Check each on the day of launch.
+- Nutrition 12.6 (fluoride): benefit, harm and values are told without a verdict. Please read the wording once, and check the state laws, the EPA review and Poison Help (1-800-222-1222) on the day of launch.
+- Nutrition 11.7 (cancer and diet) and 12.7 (osteoporosis): a clinician should read both once. Facts written from memory in chapters 11 and 12 are listed in the two self reports.
