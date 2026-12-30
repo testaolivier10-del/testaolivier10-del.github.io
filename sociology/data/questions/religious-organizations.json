@@ -1,0 +1,664 @@
+{
+ "stimuli": {
+  "religious-organizations-s1": {
+   "kind": "text",
+   "title": "Four groups in Vell",
+   "text": "Read this guide to an invented country. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<b>The Church of Vell.</b> The queen is its head, taxes pay its clergy, and every child born in Vell is entered in its book unless the parents object. About one member in fifteen comes on a normal Sunday.<br><b>The Harbor Union.</b> It has 300 chapels, a college for ministers and a pension fund. It works with other groups on housing. Members come and go as they move house.<br><b>The Plain Table.</b> It left the Harbor Union in 1998 because ‘they have grown comfortable’. Its 900 members do not watch television, marry within the group and give a tenth of their income.<br><b>The Meridian Circle.</b> It was founded in 2019 by a teacher, Ila Marsh, who says that she was shown a new teaching in a dream. Its 60 members live in three houses and meet at noon."
+  },
+  "religious-organizations-s2": {
+   "kind": "quantitative",
+   "title": "Sixty years of the Lantern Fellowship",
+   "text": "An invented group began in 1950 in a rented barn, after a quarrel in an older church.",
+   "invented": true,
+   "table": {
+    "caption": "The Lantern Fellowship (invented data for practice)",
+    "cols": [
+     "",
+     "1950",
+     "1980",
+     "2010"
+    ],
+    "rows": [
+     [
+      "Members",
+      "240",
+      "1,900",
+      "12,000"
+     ],
+     [
+      "Raised in the group",
+      "10%",
+      "45%",
+      "80%"
+     ],
+     [
+      "Paid ministers",
+      "0",
+      "5",
+      "40"
+     ],
+     [
+      "Rule on plain dress",
+      "strict",
+      "for services",
+      "dropped"
+     ]
+    ]
+   }
+  },
+  "religious-organizations-s3": {
+   "kind": "quantitative",
+   "title": "Where people worship in Coldwell",
+   "text": "The table counts all 40 congregations of an invented town.",
+   "invented": true,
+   "table": {
+    "caption": "Congregations and worshipers by size (invented data for practice)",
+    "cols": [
+     "Size",
+     "Congregations",
+     "People on a normal weekend"
+    ],
+    "rows": [
+     [
+      "Under 100",
+      "28",
+      "1,400"
+     ],
+     [
+      "100 to 499",
+      "10",
+      "2,200"
+     ],
+     [
+      "500 and over",
+      "2",
+      "4,400"
+     ],
+     [
+      "Total",
+      "40",
+      "8,000"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-religious-organizations-1",
+   "unit": "religion",
+   "topic": "religious-organizations",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which feature tells a sect from a denomination most clearly?",
+   "options": [
+    "The number of gods in its teaching",
+    "The age of its holy book",
+    "The truth of what it teaches",
+    "Its tension with the wider society"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Size and age go along with it: sects tend to be small and young. The tension is the core of the idea.",
+    "options": [
+     "The types describe organizations and not beliefs about gods.",
+     "Both may read the same old book.",
+     "Sociology leaves that open, and the word is no verdict.",
+     "Right: a sect stands apart and asks its members to do so too."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religious-organizations-2",
+   "unit": "religion",
+   "topic": "religious-organizations",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Name the type of three groups in Vell.",
+   "stimulus": "religious-organizations-s1",
+   "why": {
+    "correct": "Look at the tie to the state first, then at how far the group stands apart from its surroundings."
+   },
+   "specific": {
+    "frame": "The Church of Vell is an ___. The Harbor Union is a ___. The Plain Table is a ___.",
+    "slots": {
+     "a": {
+      "label": "The Church of Vell",
+      "options": [
+       "ecclesia",
+       "aggregate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An aggregate is a crowd of people who happen to be in one place."
+      }
+     },
+     "b": {
+      "label": "The Harbor Union",
+      "options": [
+       "denomination",
+       "sect",
+       "new religious movement"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It accepts the wider society and works with other groups.",
+       "2": "It has 300 chapels, a college and a pension fund, all signs of age."
+      }
+     },
+     "c": {
+      "label": "The Plain Table",
+      "options": [
+       "sect",
+       "denomination",
+       "state church"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It broke away and keeps apart, with strict rules for its members.",
+       "2": "The state has no part in it, and people join by choice."
+      }
+     }
+    },
+    "model": "The Church of Vell is an ecclesia. The Harbor Union is a denomination. The Plain Table is a sect."
+   }
+  },
+  {
+   "id": "sgy-religious-organizations-3",
+   "unit": "religion",
+   "topic": "religious-organizations",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the Meridian Circle called a new religious movement and not a sect?",
+   "stimulus": "religious-organizations-s1",
+   "options": [
+    "It has far fewer members than the Plain Table",
+    "Its teaching is new and did not split off from an older group",
+    "It is dangerous, and the Plain Table is harmless",
+    "It is led by a woman"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Christianity and Islam were once new religious movements too, small groups around a founder.",
+    "options": [
+     "Size alone does not decide. Some movements have grown to millions.",
+     "Right: a sect usually claims to go back to the true, old ways.",
+     "Nothing in the text points to danger. The type says nothing on it.",
+     "Any of the four types may be led by women or by men."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religious-organizations-4",
+   "unit": "religion",
+   "topic": "religious-organizations",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Nearly everyone in Vell belongs to its church, and one in fifteen comes on a Sunday. What does this show?",
+   "stimulus": "religious-organizations-s1",
+   "options": [
+    "Membership by birth says little about practice",
+    "The members do not believe in God",
+    "The church has lost its tie to the state",
+    "The count of attendance is likely to be wrong"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In several countries of northern Europe a large share belong to such a church and a small share attend. Many still marry and bury there.",
+    "options": [
+     "Right: people are counted without having chosen anything.",
+     "The text has no word on belief. They may pray at home.",
+     "The queen is still its head, and taxes still pay for it.",
+     "A gap like this is common where a church belongs to the state."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religious-organizations-5",
+   "unit": "religion",
+   "topic": "religious-organizations",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Rowan, 20, left the Plain Table and lost touch with parents, friends and job at once. Which feature of the group explains why leaving cost so much?",
+   "stimulus": "religious-organizations-s1",
+   "options": [
+    "Rowan had a weak character",
+    "The group has a pension fund and a college",
+    "The state punishes people who leave a religious group",
+    "Nearly all of Rowan's ties were inside the group"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same closeness is what members value while they stay: help is near, and nobody is alone.",
+    "options": [
+     "This blames the person. Anyone with all ties in one place would lose them together.",
+     "That is the Harbor Union.",
+     "The guide says nothing of the kind.",
+     "Right: marriage, work and friendship did not reach beyond it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religious-organizations-6",
+   "unit": "religion",
+   "topic": "religious-organizations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many members were there for each paid minister in 2010?",
+   "stimulus": "religious-organizations-s2",
+   "why": {
+    "correct": "$\\frac{12000}{40} = 300$ members for each minister."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12000,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1900,
+        5
+       ]
+      },
+      "why": "That is the figure for 1980."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40,
+        12000
+       ]
+      },
+      "why": "You divided the wrong way around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-religious-organizations-7",
+   "unit": "religion",
+   "topic": "religious-organizations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of the members in 2010 had joined from outside?",
+   "stimulus": "religious-organizations-s2",
+   "why": {
+    "correct": "$100\\% - 80\\% = 20\\%$, and $0.20 \\times 12000 = 2400$ members."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12000,
+      0.2
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        12000,
+        0.8
+       ]
+      },
+      "why": "That is the number raised in the group."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1900,
+        0.55
+       ]
+      },
+      "why": "That is the number for 1980."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-religious-organizations-8",
+   "unit": "religion",
+   "topic": "religious-organizations",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the four rows show together?",
+   "stimulus": "religious-organizations-s2",
+   "options": [
+    "A sect on its way to becoming a denomination",
+    "A denomination on its way to becoming a sect",
+    "A new religious movement on its way to becoming a state church",
+    "A group that is losing its members"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "H. Richard Niebuhr described this path in 1929. Children born into a group have not made their parents' choice, and they often want fewer fences.",
+    "options": [
+     "Right: it has grown, settled down and eased its rules.",
+     "Then rules would tighten and the group would pull away.",
+     "No row mentions the state.",
+     "It grew fifty times over."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religious-organizations-9",
+   "unit": "religion",
+   "topic": "religious-organizations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In 2012 three hundred members leave to meet in a barn \"as our grandparents did\". How would church and sect theory read this?",
+   "stimulus": "religious-organizations-s2",
+   "options": [
+    "As proof that religion is about to disappear",
+    "As a sign that the first members had been wrong",
+    "As a step toward an ecclesia",
+    "As the cycle starting again"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many of today's large Protestant churches, Methodists and Baptists among them, began as small groups at the edge.",
+    "options": [
+     "A new group is forming. That is not an end.",
+     "The theory makes no judgment on who is right.",
+     "They move away from the wider society and not into the state.",
+     "Right: a group that has settled leaves room for a new sect."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religious-organizations-10",
+   "unit": "religion",
+   "topic": "religious-organizations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of all worshipers are in the two largest congregations?",
+   "stimulus": "religious-organizations-s3",
+   "why": {
+    "correct": "$\\frac{4400}{8000} = 55\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      4400,
+      8000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2,
+        40
+       ]
+      },
+      "why": "That is their share of the congregations. The question asks about people."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2200,
+        8000
+       ]
+      },
+      "why": "That is the middle group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-religious-organizations-11",
+   "unit": "religion",
+   "topic": "religious-organizations",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One visitor says, \"Most congregations here are small.\" Another says, \"Most people here go to a large one.\" Who is right?",
+   "stimulus": "religious-organizations-s3",
+   "options": [
+    "The first alone, since 28 is more than 2",
+    "Both, since they count different things",
+    "The second alone, since people matter more",
+    "Neither, since the town has middle-sized ones too"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same pattern shows up in national studies of congregations in the United States. It holds for firms, cities and schools as well.",
+    "options": [
+     "That holds for buildings. It leaves out how many people are in each.",
+     "Right: 70% of congregations are small, and 55% of people are in the two large ones.",
+     "The first sentence is also true as it stands.",
+     "These do not change either statement."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religious-organizations-12",
+   "unit": "religion",
+   "topic": "religious-organizations",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A researcher draws 10 of the 40 congregations at random and describes \"the typical worshiper\" from them. What is the problem?",
+   "stimulus": "religious-organizations-s3",
+   "options": [
+    "Few of the 10 will be large, yet most people are there",
+    "Ten is too few for any study",
+    "A random sample is biased by nature",
+    "Worshipers are too different to be described"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The fix is to give larger congregations a larger chance, or to count each one by its size afterward.",
+    "options": [
+     "Right: congregations were sampled, and the claim is about people.",
+     "It may be too few for some claims. The deeper problem would stay with 20.",
+     "It is the standard way to avoid bias in who is picked.",
+     "They can be, if each person has a fair chance to be in the sample."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religious-organizations-13",
+   "unit": "religion",
+   "topic": "religious-organizations",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 3,
+   "q": "Some strict groups grow faster than relaxed ones, although they ask for more time and money. What would rational choice theory say?",
+   "options": [
+    "Strict groups offer lower costs",
+    "People do not think about what they get from a group",
+    "Members of strict groups have no other choice",
+    "High demands keep free riders out"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Laurence Iannaccone made this argument in the 1990s. Critics point to strict groups that shrink, and to birth rates as another reason for growth.",
+    "options": [
+     "Their costs are high. That is what has to be explained.",
+     "This goes against the starting point of the theory.",
+     "Most could leave, and some do.",
+     "Right: each member then finds a full room and real help."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religious-organizations-14",
+   "unit": "religion",
+   "topic": "religious-organizations",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the 1980s Eileen Barker followed people who came to workshops of a new religious movement in Britain. Most did not join, and most who joined left within a few years. Which popular claim does this weaken?",
+   "options": [
+    "Such groups have a living founder",
+    "Young adults are curious about new teachings",
+    "Such groups can \"brainwash\" whoever comes",
+    "Leaving a group can be painful"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some groups have done grave harm, and laws on force and fraud apply to them as to all. Judge a group by what it does. The label settles nothing.",
+    "options": [
+     "The finding says nothing about founders.",
+     "They did come to the workshops, so this fits.",
+     "Right: people weighed, declined and walked away.",
+     "It can be. The study does not deny it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religious-organizations-15",
+   "unit": "religion",
+   "topic": "religious-organizations",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A student writes, \"My neighbor belongs to a cult.\" Which advice would most sociologists give?",
+   "options": [
+    "Write \"sect\", since it means just the same",
+    "Name the group and say what it does",
+    "Keep the word if the group has fewer than 1,000 members",
+    "Write that the neighbor's faith is false"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Members of nearly every religion have been called something of the kind at some time.",
+    "options": [
+     "It has another meaning, and in daily speech it can hurt as well.",
+     "Right: the word carries a verdict and tells the reader little.",
+     "Size does not make a word fair.",
+     "No study can show that."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religious-organizations-16",
+   "unit": "religion",
+   "topic": "religious-organizations",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would raise a group's tension with the wider society? Select all that apply.",
+   "options": [
+    "Members refuse to serve in the army during a war.",
+    "The group opens a parking lot for its visitors.",
+    "Children are taught at home, away from other families.",
+    "The group's leader is invited to speak at the opening of parliament."
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Tension lies between a group and its surroundings. A dress that is normal in one country can set people apart in the next.",
+    "options": [
+     "Right: they break with something the state asks of others.",
+     "Not right: this fits in with ordinary life.",
+     "Right: it draws a line between the group and its neighbors.",
+     "Not right: this is a mark of acceptance."
+    ]
+   }
+  },
+  {
+   "id": "sgy-religious-organizations-17",
+   "unit": "religion",
+   "topic": "religious-organizations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A group splits off from a church with 6,400 members and takes 15% of them along. By the next year the new group has grown by a quarter. How many members does it have then?",
+   "why": {
+    "correct": "$0.15 \\times 6400 = 960$, and $960 \\times 1.25 = 1200$ members."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        6400,
+        0.15
+       ]
+      },
+      1.25
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6400,
+        0.15
+       ]
+      },
+      "why": "That is the size on the first day. Add the growth of a quarter."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6400,
+        0.4
+       ]
+      },
+      "why": "You added 15% and 25%. The quarter is taken from the new group and not from the old church."
+     }
+    ]
+   }
+  }
+ ]
+}

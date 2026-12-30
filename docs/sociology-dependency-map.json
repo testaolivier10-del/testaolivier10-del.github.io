@@ -1646,7 +1646,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "marriage and partnership explained"
   },
@@ -1658,7 +1662,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "how families are changing explained"
   },
@@ -1822,7 +1830,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "types of religious organizations explained"
   },
@@ -8681,6 +8693,174 @@
    ]
   },
   {
+   "id": "endogamy",
+   "term": "endogamy",
+   "aliases": [
+    "endogamous"
+   ],
+   "taughtIn": "marriage-partnership",
+   "dependsOn": [
+    "kinship"
+   ]
+  },
+  {
+   "id": "exogamy",
+   "term": "exogamy",
+   "aliases": [
+    "exogamous"
+   ],
+   "taughtIn": "marriage-partnership",
+   "dependsOn": [
+    "kinship"
+   ]
+  },
+  {
+   "id": "homogamy",
+   "term": "homogamy",
+   "aliases": [
+    "homogamous",
+    "assortative mating"
+   ],
+   "taughtIn": "marriage-partnership",
+   "dependsOn": [
+    "endogamy",
+    "homophily"
+   ]
+  },
+  {
+   "id": "marriage-market",
+   "term": "marriage market",
+   "aliases": [],
+   "taughtIn": "marriage-partnership",
+   "dependsOn": [
+    "homogamy"
+   ]
+  },
+  {
+   "id": "arranged-marriage",
+   "term": "arranged marriage",
+   "aliases": [
+    "arranged marriages"
+   ],
+   "taughtIn": "marriage-partnership",
+   "dependsOn": [
+    "kinship"
+   ]
+  },
+  {
+   "id": "companionate-marriage",
+   "term": "companionate marriage",
+   "aliases": [
+    "companionate"
+   ],
+   "taughtIn": "marriage-partnership",
+   "dependsOn": [
+    "arranged-marriage"
+   ]
+  },
+  {
+   "id": "individualized-marriage",
+   "term": "individualized marriage",
+   "aliases": [
+    "deinstitutionalization of marriage"
+   ],
+   "taughtIn": "marriage-partnership",
+   "dependsOn": [
+    "companionate-marriage"
+   ]
+  },
+  {
+   "id": "cohabitation",
+   "term": "cohabitation",
+   "aliases": [
+    "cohabit",
+    "cohabiting",
+    "cohabited"
+   ],
+   "taughtIn": "marriage-partnership",
+   "dependsOn": [
+    "family-soc"
+   ]
+  },
+  {
+   "id": "one-parent-family",
+   "term": "one-parent family",
+   "aliases": [
+    "one-parent families",
+    "single-parent family",
+    "single-parent families"
+   ],
+   "taughtIn": "changing-families",
+   "dependsOn": [
+    "nuclear-family"
+   ]
+  },
+  {
+   "id": "breadwinner-family",
+   "term": "breadwinner family",
+   "aliases": [
+    "breadwinner",
+    "breadwinners"
+   ],
+   "taughtIn": "changing-families",
+   "dependsOn": [
+    "gender-role"
+   ]
+  },
+  {
+   "id": "dual-earner",
+   "term": "dual-earner family",
+   "aliases": [
+    "dual-earner",
+    "dual-earner couple",
+    "dual-earner couples"
+   ],
+   "taughtIn": "changing-families",
+   "dependsOn": [
+    "breadwinner-family"
+   ]
+  },
+  {
+   "id": "work-family-conflict",
+   "term": "work-family conflict",
+   "aliases": [],
+   "taughtIn": "changing-families",
+   "dependsOn": [
+    "role-conflict",
+    "dual-earner"
+   ]
+  },
+  {
+   "id": "parental-leave",
+   "term": "parental leave",
+   "aliases": [],
+   "taughtIn": "changing-families",
+   "dependsOn": [
+    "work-family-conflict"
+   ]
+  },
+  {
+   "id": "multigenerational-home",
+   "term": "multigenerational home",
+   "aliases": [
+    "multigenerational homes",
+    "multigenerational household"
+   ],
+   "taughtIn": "changing-families",
+   "dependsOn": [
+    "extended-family"
+   ]
+  },
+  {
+   "id": "family-diversity",
+   "term": "family diversity",
+   "aliases": [],
+   "taughtIn": "changing-families",
+   "dependsOn": [
+    "one-parent-family"
+   ]
+  },
+  {
    "id": "religion-soc",
    "term": "religion (sociology)",
    "aliases": [],
@@ -8813,6 +8993,85 @@
    "taughtIn": "classical-religion",
    "dependsOn": [
     "religion-soc"
+   ]
+  },
+  {
+   "id": "ecclesia",
+   "term": "ecclesia",
+   "aliases": [
+    "state religion",
+    "established church",
+    "state church"
+   ],
+   "taughtIn": "religious-organizations",
+   "dependsOn": [
+    "religion-soc"
+   ]
+  },
+  {
+   "id": "denomination",
+   "term": "denomination",
+   "aliases": [
+    "denominations"
+   ],
+   "taughtIn": "religious-organizations",
+   "dependsOn": [
+    "ecclesia"
+   ]
+  },
+  {
+   "id": "sect",
+   "term": "sect",
+   "aliases": [
+    "sects"
+   ],
+   "taughtIn": "religious-organizations",
+   "dependsOn": [
+    "denomination"
+   ]
+  },
+  {
+   "id": "new-religious-movement",
+   "term": "new religious movement",
+   "aliases": [
+    "new religious movements",
+    "cult",
+    "cults"
+   ],
+   "taughtIn": "religious-organizations",
+   "dependsOn": [
+    "sect"
+   ]
+  },
+  {
+   "id": "religious-tension",
+   "term": "tension with society",
+   "aliases": [
+    "tension with the wider society"
+   ],
+   "taughtIn": "religious-organizations",
+   "dependsOn": [
+    "sect"
+   ]
+  },
+  {
+   "id": "congregation-religion",
+   "term": "congregation (religion)",
+   "aliases": [],
+   "taughtIn": "religious-organizations",
+   "dependsOn": [
+    "religion-soc"
+   ]
+  },
+  {
+   "id": "megachurch",
+   "term": "megachurch",
+   "aliases": [
+    "megachurches"
+   ],
+   "taughtIn": "religious-organizations",
+   "dependsOn": [
+    "congregation-religion"
    ]
   }
  ],
