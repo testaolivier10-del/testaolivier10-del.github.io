@@ -1,0 +1,598 @@
+{
+ "stimuli": {
+  "inverse-trig-derivatives-s1": {
+   "kind": "visual",
+   "title": "Raising a drawbridge",
+   "text": "One leaf of a drawbridge is 20 m long. When its tip is $h$ meters above the road, its angle with the road is $\\theta = \\arcsin\\frac{h}{20}$, in radians.",
+   "invented": true,
+   "figure": "inverse-trig-derivatives-bridge"
+  },
+  "inverse-trig-derivatives-s2": {
+   "kind": "visual",
+   "title": "Down, up, down",
+   "text": "The graph shows $f(x) = 2\\arctan x - x$.",
+   "invented": true,
+   "figure": "inverse-trig-derivatives-bump"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-inverse-trig-derivatives-1",
+   "unit": "more-derivatives",
+   "topic": "inverse-trig-derivatives",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\frac{d\\theta}{dh}$ for $0 \\le h \\lt 20$.",
+   "stimulus": "inverse-trig-derivatives-s1",
+   "why": {
+    "correct": "$\\frac{1}{\\sqrt{1 - \\frac{h^2}{400}}} \\cdot \\frac{1}{20} = \\frac{1}{\\sqrt{400 - h^2}}$. The 20 goes under the root as 400."
+   },
+   "expr": {
+    "answer": "1/sqrt(400-h^2)",
+    "lhs": "\\frac{d\\theta}{dh} =",
+    "vars": [
+     "h"
+    ],
+    "domain": [
+     0,
+     19
+    ],
+    "mistakes": [
+     {
+      "expr": "1/sqrt(1-h^2/400)",
+      "why": "The chain rule factor $\\frac{1}{20}$ is missing."
+     },
+     {
+      "expr": "1/(20*sqrt(1-h^2))",
+      "why": "The inside, $\\frac{h}{20}$, has to be squared as a whole."
+     },
+     {
+      "expr": "1/(400+h^2)",
+      "why": "That has the shape of the arctangent rule. The arcsine has a root and a minus sign."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-derivatives-2",
+   "unit": "more-derivatives",
+   "topic": "inverse-trig-derivatives",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many degrees does the angle grow for each extra meter when the tip is 12 m up? Give one decimal.",
+   "stimulus": "inverse-trig-derivatives-s1",
+   "why": {
+    "correct": "$\\frac{1}{\\sqrt{400 - 144}} = \\frac{1}{16}$ radian per meter. Times $\\frac{180}{\\pi}$ this is about 3.6 degrees per meter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      180,
+      {
+       "fn": "mul",
+       "args": [
+        16,
+        3.141592653589793
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0.0625,
+      "why": "That is in radians per meter. Multiply by 180 over pi for degrees."
+     },
+     {
+      "value": 36.87,
+      "why": "That is the angle itself in degrees, not its rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-derivatives-3",
+   "unit": "more-derivatives",
+   "topic": "inverse-trig-derivatives",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Close to the upright position, the rate $\\frac{d\\theta}{dh}$ grows without bound. What does this mean for the bridge?",
+   "stimulus": "inverse-trig-derivatives-s1",
+   "options": [
+    "The leaf turns infinitely fast there",
+    "The angle still changes while the tip hardly gains height",
+    "The tip gains many meters for a small turn",
+    "The formula fails for each angle above 45 degrees"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The tip moves on a circle. At the top of the circle it moves sideways.",
+    "options": [
+     "The rate is per meter of height, not per second. The motor decides about the seconds.",
+     "Right: near the top of a circle the path is almost level.",
+     "That would make $\\frac{d\\theta}{dh}$ small.",
+     "It holds up to, but not at, 90 degrees."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-derivatives-4",
+   "unit": "more-derivatives",
+   "topic": "inverse-trig-derivatives",
+   "type": "expr",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The motor lifts the tip so that $\\frac{dh}{dt} = 0.4$ m per second. At which height does the leaf turn at exactly $\\frac{1}{40}$ radian per second?",
+   "stimulus": "inverse-trig-derivatives-s1",
+   "why": {
+    "correct": "$\\frac{d\\theta}{dt} = \\frac{0.4}{\\sqrt{400 - h^2}} = \\frac{1}{40}$ gives $\\sqrt{400 - h^2} = 16$. So $h^2 = 144$ and $h = 12$."
+   },
+   "expr": {
+    "answer": "12",
+    "lhs": "h =",
+    "mistakes": [
+     {
+      "expr": "16",
+      "why": "That is the root. Square it and solve for $h$."
+     },
+     {
+      "expr": "144",
+      "why": "Take the square root at the end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-derivatives-5",
+   "unit": "more-derivatives",
+   "topic": "inverse-trig-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $f'(x)$.",
+   "stimulus": "inverse-trig-derivatives-s2",
+   "why": {
+    "correct": "$f'(x) = \\frac{2}{1 + x^2} - 1 = \\frac{1 - x^2}{1 + x^2}$."
+   },
+   "expr": {
+    "answer": "(1-x^2)/(1+x^2)",
+    "lhs": "f'(x) =",
+    "mistakes": [
+     {
+      "expr": "2/(1+x^2)",
+      "why": "The term $-x$ also has a derivative, $-1$."
+     },
+     {
+      "expr": "2/sqrt(1-x^2)-1",
+      "why": "That is the rule for the arcsine. The arctangent has no root."
+     },
+     {
+      "expr": "2*sec(x)^2-1",
+      "why": "That is the derivative of the tangent, not of its inverse."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-derivatives-6",
+   "unit": "more-derivatives",
+   "topic": "inverse-trig-derivatives",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How high is the highest point of the middle part? Give the exact value.",
+   "stimulus": "inverse-trig-derivatives-s2",
+   "why": {
+    "correct": "$f'(x) = 0$ at $x = 1$ and $x = -1$. The height at 1 is $2 \\cdot \\frac{\\pi}{4} - 1 = \\frac{\\pi}{2} - 1 \\approx 0.57$."
+   },
+   "expr": {
+    "answer": "pi/2-1",
+    "lhs": "f(1) =",
+    "mistakes": [
+     {
+      "expr": "1",
+      "why": "That is the $x$-coordinate. Put it into $f$."
+     },
+     {
+      "expr": "89",
+      "why": "Your calculator is in degrees. In calculus angles are in radians."
+     },
+     {
+      "expr": "1-pi/2",
+      "why": "That is the height of the low point at $x = -1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-derivatives-7",
+   "unit": "more-derivatives",
+   "topic": "inverse-trig-derivatives",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where is the graph steepest while it climbs?",
+   "stimulus": "inverse-trig-derivatives-s2",
+   "options": [
+    "At $x = 0$, with slope 1",
+    "At $x = 1$, with slope 0",
+    "At $x = -1$, with slope 1",
+    "At $x = 0$, with slope 2"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The bottom $1 + x^2$ is smallest at 0, so the fraction is largest there.",
+    "options": [
+     "Right: $\\frac{2}{1 + x^2}$ is largest at 0.",
+     "There the tangent line is horizontal.",
+     "At $-1$ the slope is 0, too.",
+     "The term $-x$ takes away 1."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-derivatives-8",
+   "unit": "more-derivatives",
+   "topic": "inverse-trig-derivatives",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Far to the right the graph looks almost like a line. Which slope does it have?",
+   "stimulus": "inverse-trig-derivatives-s2",
+   "options": [
+    "0",
+    "$\\frac{\\pi}{2}$",
+    "−1",
+    "1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The slope of the arctangent goes to 0, and the slope of $-x$ is left.",
+    "options": [
+     "The arctangent levels off, but $-x$ keeps falling.",
+     "This number is a height that the arctangent comes close to, not a slope.",
+     "Right: $\\frac{2}{1 + x^2} - 1$ goes to $-1$.",
+     "The fraction goes to 0 and the $-1$ remains."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-derivatives-9",
+   "unit": "more-derivatives",
+   "topic": "inverse-trig-derivatives",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the derivative of $\\arcsin x$ for $-1 \\lt x \\lt 1$?",
+   "options": [
+    "$\\frac{1}{1 + x^2}$",
+    "$\\frac{1}{\\sqrt{1 - x^2}}$",
+    "$\\frac{1}{\\cos x}$",
+    "$-\\frac{1}{\\sqrt{1 - x^2}}$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With $y = \\arcsin x$ the slope is $\\frac{1}{\\cos y}$, and $\\cos y = \\sqrt{1 - x^2}$.",
+    "options": [
+     "This belongs to the arctangent.",
+     "Right: at 0 it is 1, and it grows toward the ends.",
+     "The cosine is taken at the angle $\\arcsin x$, not at $x$.",
+     "This belongs to the arccosine, which falls."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-derivatives-10",
+   "unit": "more-derivatives",
+   "topic": "inverse-trig-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\frac{dy}{dx}$ for $y = \\arcsin(3x)$.",
+   "why": {
+    "correct": "$\\frac{1}{\\sqrt{1 - (3x)^2}} \\cdot 3 = \\frac{3}{\\sqrt{1 - 9x^2}}$."
+   },
+   "expr": {
+    "answer": "3/sqrt(1-9x^2)",
+    "lhs": "\\frac{dy}{dx} =",
+    "domain": [
+     -0.32,
+     0.32
+    ],
+    "mistakes": [
+     {
+      "expr": "1/sqrt(1-9x^2)",
+      "why": "Multiply by the derivative of the inside, 3."
+     },
+     {
+      "expr": "3/sqrt(1-3x^2)",
+      "why": "Square the whole inside: $(3x)^2 = 9x^2$."
+     },
+     {
+      "expr": "3/sqrt(1-x^2)",
+      "why": "The inside $3x$ takes the place of $x$ in the rule, under the root as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-derivatives-11",
+   "unit": "more-derivatives",
+   "topic": "inverse-trig-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $f'(x)$ for $f(x) = x\\arctan x$.",
+   "why": {
+    "correct": "Product rule: $1 \\cdot \\arctan x + x \\cdot \\frac{1}{1 + x^2}$."
+   },
+   "expr": {
+    "answer": "arctan(x)+x/(1+x^2)",
+    "lhs": "f'(x) =",
+    "mistakes": [
+     {
+      "expr": "1/(1+x^2)",
+      "why": "A product gives two terms. Use the product rule."
+     },
+     {
+      "expr": "x/(1+x^2)",
+      "why": "The other term, $1 \\cdot \\arctan x$, is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-derivatives-12",
+   "unit": "more-derivatives",
+   "topic": "inverse-trig-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $g'(x)$ for $g(x) = \\arctan(e^x)$.",
+   "why": {
+    "correct": "$g'(x) = \\frac{1}{1 + (e^x)^2} \\cdot e^x = \\frac{e^x}{1 + e^{2x}}$."
+   },
+   "expr": {
+    "answer": "e^x/(1+e^(2x))",
+    "lhs": "g'(x) =",
+    "domain": [
+     -2,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "1/(1+e^(2x))",
+      "why": "The derivative of the inside, $e^x$, is missing on top."
+     },
+     {
+      "expr": "e^x/(1+x^2)",
+      "why": "The inside is $e^x$, so its square belongs in the bottom."
+     },
+     {
+      "expr": "e^x/(1+e^x)",
+      "why": "Square the inside: $(e^x)^2 = e^{2x}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-derivatives-13",
+   "unit": "more-derivatives",
+   "topic": "inverse-trig-derivatives",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find $\\frac{dy}{dx}$ for $y = \\sqrt{1 - x^2} + x\\arcsin x$. Simplify as far as you can.",
+   "why": {
+    "correct": "$\\frac{-x}{\\sqrt{1 - x^2}} + \\arcsin x + \\frac{x}{\\sqrt{1 - x^2}}$. The two fractions cancel."
+   },
+   "expr": {
+    "answer": "arcsin(x)",
+    "lhs": "\\frac{dy}{dx} =",
+    "domain": [
+     -0.95,
+     0.95
+    ],
+    "mistakes": [
+     {
+      "expr": "arcsin(x)+2x/sqrt(1-x^2)",
+      "why": "The derivative of $\\sqrt{1 - x^2}$ is $\\frac{-x}{\\sqrt{1 - x^2}}$, with a minus sign."
+     },
+     {
+      "expr": "arcsin(x)-x/sqrt(1-x^2)",
+      "why": "The product rule gives a second term, $\\frac{x}{\\sqrt{1 - x^2}}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-derivatives-14",
+   "unit": "more-derivatives",
+   "topic": "inverse-trig-derivatives",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Let $f(x) = \\arctan x + \\arctan\\frac{1}{x}$ for $x \\gt 0$. Its derivative is 0 for each $x \\gt 0$. What is $f(x)$?",
+   "options": [
+    "$0$ for each $x \\gt 0$",
+    "$\\pi$ for each $x \\gt 0$",
+    "It grows slowly with $x$",
+    "$\\frac{\\pi}{2}$ for each $x \\gt 0$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$\\frac{1}{1 + x^2} + \\frac{1}{1 + \\frac{1}{x^2}} \\cdot \\left(-\\frac{1}{x^2}\\right) = 0$. A graph that is level everywhere on an interval is a horizontal line, so one value tells you all of them.",
+    "options": [
+     "The derivative is 0, not the function. $f(1) = \\frac{\\pi}{4} + \\frac{\\pi}{4}$.",
+     "Test it with $x = 1$: $\\arctan 1$ is $\\frac{\\pi}{4}$, not $\\frac{\\pi}{2}$.",
+     "A function that grows has a positive derivative.",
+     "Right: it is constant, and $f(1) = \\frac{\\pi}{4} + \\frac{\\pi}{4}$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-derivatives-15",
+   "unit": "more-derivatives",
+   "topic": "inverse-trig-derivatives",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements are true? Select all that apply.",
+   "options": [
+    "$\\arctan x$ has a derivative at each real $x$",
+    "$\\arcsin x$ has a derivative at $x = 1$",
+    "$\\arccos x$ and $\\arcsin x$ have equal derivatives",
+    "$\\arcsin x + \\arccos x$ has the derivative 0",
+    "The derivative of $\\arcsin x$ is $\\cos^{-1} x$"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The slopes are $\\frac{1}{\\sqrt{1 - x^2}}$, $-\\frac{1}{\\sqrt{1 - x^2}}$ and $\\frac{1}{1 + x^2}$.",
+    "options": [
+     "Right: $1 + x^2$ is never 0.",
+     "At the end of its domain the graph is vertical. There is no derivative.",
+     "They have opposite signs: one falls where the other climbs.",
+     "Right: the sum is $\\frac{\\pi}{2}$ for each $x$ from −1 to 1.",
+     "$\\cos^{-1} x$ means the arccosine, not one over the cosine."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-derivatives-16",
+   "unit": "more-derivatives",
+   "topic": "inverse-trig-derivatives",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $y = \\operatorname{arcsec} x$ for $x \\gt 1$, so that $\\sec y = x$. Find the slope at $x = \\sqrt{2}$. Give three decimals.",
+   "why": {
+    "correct": "$\\sec y\\tan y\\frac{dy}{dx} = 1$ and $\\tan y = \\sqrt{x^2 - 1}$, so $\\frac{dy}{dx} = \\frac{1}{x\\sqrt{x^2 - 1}} = \\frac{1}{\\sqrt{2}} \\approx 0.707$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          2
+         ]
+        },
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            2,
+            1
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "The factor $\\sec y = x$ in the bottom is missing."
+     },
+     {
+      "value": 0.785,
+      "why": "That is the angle $\\frac{\\pi}{4}$ itself, not its rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-trig-derivatives-17",
+   "unit": "more-derivatives",
+   "topic": "inverse-trig-derivatives",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Derive the derivative of $\\arctan x$.",
+   "why": {
+    "correct": "Implicit differentiation plus one identity. The arcsine works the same way, with a root."
+   },
+   "specific": {
+    "frame": "Let $y = \\arctan x$, so {a}. Differentiate both sides: {b}. The identity $\\sec^2 y$ = {c} finishes it: $\\frac{dy}{dx} = \\frac{1}{1 + x^2}$.",
+    "slots": {
+     "a": {
+      "label": "The equation",
+      "options": [
+       "$\\tan y = x$",
+       "$\\tan x = y$",
+       "$\\frac{1}{\\tan x} = y$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "$y$ is the angle, so the tangent acts on $y$.",
+       "2": "The arctangent is the inverse function, not one over the tangent."
+      }
+     },
+     "b": {
+      "label": "The derivatives",
+      "options": [
+       "$\\sec^2 y\\frac{dy}{dx} = 1$",
+       "$\\sec^2 y = 1$",
+       "$\\sec^2 x\\frac{dy}{dx} = 1$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "$y$ depends on $x$, so the factor $\\frac{dy}{dx}$ is needed.",
+       "2": "The tangent acts on $y$, so its derivative is taken at $y$."
+      }
+     },
+     "c": {
+      "label": "The identity",
+      "options": [
+       "$1 + \\tan^2 y = 1 + x^2$",
+       "$1 - \\tan^2 y = 1 - x^2$",
+       "$1 + \\tan y = 1 + x$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Divide $\\sin^2 y + \\cos^2 y = 1$ by $\\cos^2 y$. You get a plus sign.",
+       "2": "The identity holds for the squares."
+      }
+     }
+    },
+    "model": "$\\tan y = x$ gives $\\sec^2 y\\frac{dy}{dx} = 1$, and $\\sec^2 y = 1 + \\tan^2 y = 1 + x^2$."
+   }
+  }
+ ]
+}

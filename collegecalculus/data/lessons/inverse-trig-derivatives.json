@@ -1,0 +1,71 @@
+{
+ "topic": "inverse-trig-derivatives",
+ "hook": "The motor of a drawbridge lifts the tip of the road at a steady speed, yet the leaf does not turn at a steady speed. The angle is an arcsine of the height, and its slope tells the control system how fast the leaf is turning at each moment.",
+ "prereq": [
+  {
+   "q": "What does $y = \\arcsin x$ mean?",
+   "options": [
+    "$\\sin y = x$, with $y$ from $-\\frac{\\pi}{2}$ to $\\frac{\\pi}{2}$",
+    "$y = \\frac{1}{\\sin x}$",
+    "$\\sin x = y$, for any $x$"
+   ],
+   "correct": 0,
+   "why": "The arcsine returns the angle whose sine is $x$.",
+   "review": "inverse-trig-functions"
+  },
+  {
+   "q": "$f(a) = b$ and $f'(a) = 4$. What is $(f^{-1})'(b)$?",
+   "options": [
+    "$\\frac{1}{4}$",
+    "$-\\frac{1}{4}$",
+    "$4$"
+   ],
+   "correct": 0,
+   "why": "Mirrored points have reciprocal slopes.",
+   "review": "inverse-function-derivatives"
+  }
+ ],
+ "figure": {
+  "figure": "inverse-trig-derivatives-arctan",
+  "caption": "The slope of the arctangent is 1 at the center and fades away on both sides."
+ },
+ "chain": [
+  {
+   "cause": "Write $y = \\arctan x$ as $\\tan y = x$",
+   "effect": "the inverse is gone"
+  },
+  {
+   "cause": "Differentiate both sides",
+   "effect": "$\\sec^2 y\\frac{dy}{dx} = 1$"
+  },
+  {
+   "cause": "Use $\\sec^2 y = 1 + \\tan^2 y$",
+   "effect": "the angle $y$ disappears from the answer"
+  },
+  {
+   "cause": "Divide by $1 + x^2$",
+   "effect": "the slope is $\\frac{1}{1 + x^2}$"
+  }
+ ],
+ "ideas": [
+  "$\\frac{d}{dx}(\\arcsin x) = \\frac{1}{\\sqrt{1 - x^2}}$ and $\\frac{d}{dx}(\\arccos x) = -\\frac{1}{\\sqrt{1 - x^2}}$, for $-1 \\lt x \\lt 1$.",
+  "$\\frac{d}{dx}(\\arctan x) = \\frac{1}{1 + x^2}$ for every real $x$.",
+  "With an inside function: square all of the inside, and multiply by its derivative.",
+  "The rules are for radians."
+ ],
+ "misconception": {
+  "wrong": "$\\frac{d}{dx}(\\tan^{-1} x) = -\\tan^{-2} x \\cdot \\sec^2 x$",
+  "right": "That treats the −1 as a power. $\\tan^{-1} x$ is the arctangent, and its derivative is $\\frac{1}{1 + x^2}$."
+ },
+ "check": [
+  "ccl-inverse-trig-derivatives-9",
+  "ccl-inverse-trig-derivatives-10",
+  "ccl-inverse-trig-derivatives-11",
+  "ccl-inverse-trig-derivatives-12",
+  "ccl-inverse-trig-derivatives-1",
+  "ccl-inverse-trig-derivatives-2",
+  "ccl-inverse-trig-derivatives-3",
+  "ccl-inverse-trig-derivatives-14"
+ ],
+ "summary": "The inverse trig functions have derivatives without any trigonometry in them. Arcsine and arccosine have a root with a minus inside and opposite signs. The arctangent has $1 + x^2$ in the bottom and works everywhere. Put the whole inside function in place of $x$ and multiply by its derivative."
+}

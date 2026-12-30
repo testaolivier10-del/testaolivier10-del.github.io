@@ -1,0 +1,54 @@
+<p>The arcsine, the arccosine and the arctangent turn a number into an angle. You might expect their slopes to be full of sines and cosines. They are not. All that is left are squares and square roots, and this makes these three functions far more useful than they look.</p>
+
+<h2>The arcsine</h2>
+<p>Let $y = \arcsin x$. By its definition $\sin y = x$, with $y$ between $-\frac{\pi}{2}$ and $\frac{\pi}{2}$. Differentiate both sides with respect to $x$:</p>
+<p>$$\cos y \cdot \frac{dy}{dx} = 1, \quad \text{so} \quad \frac{dy}{dx} = \frac{1}{\cos y}$$</p>
+<p>We want $x$ in the answer. The Pythagorean identity gives $\cos y = \pm\sqrt{1 - \sin^2 y} = \pm\sqrt{1 - x^2}$. For angles from $-\frac{\pi}{2}$ to $\frac{\pi}{2}$ the cosine is not negative, so we take the plus sign:</p>
+<p>$$\frac{d}{dx}(\arcsin x) = \frac{1}{\sqrt{1 - x^2}}, \quad -1 \lt x \lt 1$$</p>
+<p>At $x = 0$ the slope is 1. Toward $\pm 1$ the bottom goes to 0 and the graph becomes vertical. This is why the endpoints are left out of the rule although they are in the domain of the function.</p>
+
+<h2>The arccosine</h2>
+<p>For an acute angle, the sine of the angle is the cosine of what is missing to 90 degrees. In formulas, $\arcsin x + \arccos x = \frac{\pi}{2}$. The sum is constant, so the two derivatives add up to 0:</p>
+<p>$$\frac{d}{dx}(\arccos x) = -\frac{1}{\sqrt{1 - x^2}}$$</p>
+<p>The minus sign fits the graph, which falls all the way from $(-1, \pi)$ to $(1, 0)$.</p>
+
+<h2>The arctangent</h2>
+<p>With $y = \arctan x$ we have $\tan y = x$ and $\sec^2 y \cdot \frac{dy}{dx} = 1$. Now $\sec^2 y = 1 + \tan^2 y = 1 + x^2$. So</p>
+<p>$$\frac{d}{dx}(\arctan x) = \frac{1}{1 + x^2}$$</p>
+<figure id="fig-arctan" data-fig="inverse-trig-derivatives-arctan"><figcaption>The arctangent climbs everywhere. It is steepest at 0 and flattens out as it gets close to its two horizontal asymptotes.</figcaption></figure>
+<p>This one holds for every real $x$, without any root and without any exception. You will meet the fraction $\frac{1}{1 + x^2}$ again and again when you learn to run derivatives backward.</p>
+<table class="compare">
+<thead><tr><th>Function</th><th>Derivative</th><th>Where</th><th>Slope at 0</th></tr></thead>
+<tbody>
+<tr><th>$\arcsin x$</th><td>$\frac{1}{\sqrt{1 - x^2}}$</td><td>$-1 \lt x \lt 1$</td><td>$1$</td></tr>
+<tr><th>$\arccos x$</th><td>$-\frac{1}{\sqrt{1 - x^2}}$</td><td>$-1 \lt x \lt 1$</td><td>$-1$</td></tr>
+<tr><th>$\arctan x$</th><td>$\frac{1}{1 + x^2}$</td><td>every real $x$</td><td>$1$</td></tr>
+</tbody>
+</table>
+<p>Some classes also use the <b>arcsecant</b>. For $x \gt 1$ its derivative is $\frac{1}{x\sqrt{x^2 - 1}}$. For negative $x$ books disagree, because they choose different angles for the inverse. Many write $\frac{1}{|x|\sqrt{x^2 - 1}}$, others leave out the bars. Follow the definition that your class uses.</p>
+
+<h2>With the chain rule</h2>
+<p>For an inside function $u$, put $u$ in the place of $x$ and multiply by $u'$. The derivative of $\arctan u$ is $\frac{u'}{1 + u^2}$, and that of $\arcsin u$ is $\frac{u'}{\sqrt{1 - u^2}}$. Remember that all of $u$ gets squared.</p>
+<div class="worked">
+<p><b>Worked problem: a useful pattern.</b> Differentiate $y = \frac{1}{5}\arctan\frac{x}{5}$.</p>
+<p><b>1. Inside:</b> $u = \frac{x}{5}$ and $u' = \frac{1}{5}$.</p>
+<p><b>2. Rule:</b> $\frac{dy}{dx} = \frac{1}{5} \cdot \frac{1}{1 + \frac{x^2}{25}} \cdot \frac{1}{5}$.</p>
+<p><b>3. Tidy up:</b> the two fifths make $\frac{1}{25}$, and $25\left(1 + \frac{x^2}{25}\right) = 25 + x^2$. So $\frac{dy}{dx} = \frac{1}{25 + x^2}$.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: watching a kite.</b> A kite flies level at a height of 30 m. You see it at the angle $\theta = \arctan\frac{30}{x}$ above the horizontal, where $x$ is its horizontal distance in meters. How does the angle respond to the distance at $x = 40$?</p>
+<p><b>1. Inside:</b> $u = \frac{30}{x}$ and $u' = -\frac{30}{x^2}$.</p>
+<p><b>2. Rule:</b> $\frac{d\theta}{dx} = \frac{1}{1 + \frac{900}{x^2}} \cdot \left(-\frac{30}{x^2}\right) = -\frac{30}{x^2 + 900}$.</p>
+<p><b>3. At 40 m:</b> $-\frac{30}{2500} = -0.012$ radian per meter.</p>
+<p><b>4. In degrees:</b> $-0.012 \cdot \frac{180}{\pi} \approx -0.69$. The kite sinks by about 0.7 degree for each meter that it drifts away.</p>
+</div>
+<p>Notice step 4. The three rules hold for angles in <b>radians</b>. If you want degrees, multiply by $\frac{180}{\pi}$ at the end.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Squaring half of the inside.</b> For $\arcsin(3x)$ the root holds $1 - 9x^2$.</li>
+<li><b>Reading $\sin^{-1} x$ as $\frac{1}{\sin x}$.</b> It is another name for the arcsine.</li>
+<li><b>Mixing up the two shapes.</b> Arcsine: root and minus. Arctangent: no root and plus.</li>
+<li><b>Losing the inner derivative.</b> $\arctan(5x)$ has a 5 on top.</li>
+<li><b>Using degrees.</b> $\arctan 1$ is $\frac{\pi}{4}$ here, not 45.</li>
+</ul>
