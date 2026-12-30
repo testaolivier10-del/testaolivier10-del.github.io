@@ -1,0 +1,609 @@
+{
+ "stimuli": {
+  "derivative-at-point-s1": {
+   "kind": "visual",
+   "title": "A curve and its tangent line",
+   "text": "The curve is $f(x) = \\frac{6}{x}$ for $x \\gt 0$. The straight line is tangent to it at $x = 2$.",
+   "invented": true,
+   "figure": "derivative-at-point-read-the-slope"
+  },
+  "derivative-at-point-s2": {
+   "kind": "quantitative",
+   "title": "Quotients closing in",
+   "text": "For $g(x) = 3x^2 - 4x$ the difference quotient $\\frac{g(2 + h) - g(2)}{h}$ was worked out for four steps $h$.",
+   "invented": true,
+   "table": {
+    "caption": "Difference quotients at 2 (invented data for practice)",
+    "cols": [
+     "Step $h$",
+     "0.1",
+     "0.01",
+     "−0.01",
+     "−0.1"
+    ],
+    "rows": [
+     [
+      "Quotient",
+      "8.3",
+      "8.03",
+      "7.97",
+      "7.7"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-derivative-at-point-1",
+   "unit": "derivative-idea",
+   "topic": "derivative-at-point",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does $f'(a)$ stand for?",
+   "options": [
+    "The height of the graph at $x = a$",
+    "The slope of the graph at $x = a$",
+    "The change in $f$ from 0 to $a$",
+    "The input where $f$ is steepest"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two readings of the same number: slope of the tangent line, and rate of change at that instant.",
+    "options": [
+     "That is $f(a)$. The mark in $f'(a)$ asks for steepness instead.",
+     "Right: it is the slope of the tangent line there, found as a limit.",
+     "That covers a whole interval. A derivative belongs to one input.",
+     "$a$ is an input you choose. The derivative is the slope found there."
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-at-point-2",
+   "unit": "derivative-idea",
+   "topic": "derivative-at-point",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Use the line to read $f'(2)$.",
+   "stimulus": "derivative-at-point-s1",
+   "why": {
+    "correct": "The line passes through $(0, 6)$ and $(4, 0)$. Its slope is $\\frac{0 - 6}{4 - 0} = -1.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0,
+        6
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "The line goes down from left to right, so its slope is negative."
+     },
+     {
+      "value": 3,
+      "why": "That is the height $f(2)$. $f'(2)$ is a slope."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-at-point-3",
+   "unit": "derivative-idea",
+   "topic": "derivative-at-point",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which limit equals $f'(2)$?",
+   "stimulus": "derivative-at-point-s1",
+   "options": [
+    "$\\lim_{h \\to 0} \\frac{\\frac{6}{h} - 3}{h}$",
+    "$\\lim_{h \\to 2} \\frac{\\frac{6}{2 + h} - 3}{h}$",
+    "$\\lim_{x \\to 2} \\frac{\\frac{6}{x} - 2}{x - 3}$",
+    "$\\lim_{h \\to 0} \\frac{\\frac{6}{2 + h} - 3}{h}$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Build it in order: new output, minus old output, over the step.",
+    "options": [
+     "The top needs the output at $2 + h$, not at $h$.",
+     "The step $h$ has to shrink to 0.",
+     "Input and output are swapped: subtract $f(2) = 3$ on top and 2 below.",
+     "Right: this is $\\frac{f(2 + h) - f(2)}{h}$ with $f(2) = 3$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-at-point-4",
+   "unit": "derivative-idea",
+   "topic": "derivative-at-point",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write an equation of the line perpendicular to the tangent line at $(2, 3)$ (the normal line).",
+   "stimulus": "derivative-at-point-s1",
+   "why": {
+    "correct": "The tangent slope is $-\\frac{3}{2}$. The perpendicular slope is $\\frac{2}{3}$. Through $(2, 3)$: $y = 3 + \\frac{2}{3}(x - 2)$."
+   },
+   "expr": {
+    "answer": "3 + (2/3)(x-2)",
+    "lhs": "y =",
+    "mistakes": [
+     {
+      "expr": "3 - (3/2)(x-2)",
+      "why": "That is the tangent line itself. For a perpendicular line, flip the slope and change its sign."
+     },
+     {
+      "expr": "3 - (2/3)(x-2)",
+      "why": "Flip and change the sign: $-\\frac{3}{2}$ turns into $+\\frac{2}{3}$."
+     },
+     {
+      "expr": "3 + (3/2)(x-2)",
+      "why": "You changed the sign. Flip the fraction as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-at-point-5",
+   "unit": "derivative-idea",
+   "topic": "derivative-at-point",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Compare $f'(1)$, $f'(2)$ and $f'(4)$. Which is the smallest number?",
+   "stimulus": "derivative-at-point-s1",
+   "options": [
+    "$f'(1)$",
+    "$f'(2)$",
+    "$f'(4)$",
+    "They are equal"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The values are −6, −1.5 and −0.375. \"Smallest\" means farthest to the left on the number line.",
+    "options": [
+     "Right: the curve falls fastest there. A steep fall is a large negative number.",
+     "It is −1.5. At $x = 1$ the curve falls faster still.",
+     "The curve is nearly flat there, so the slope is close to 0, the largest of the three.",
+     "They would be equal on a straight line. This curve changes its steepness."
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-at-point-6",
+   "unit": "derivative-idea",
+   "topic": "derivative-at-point",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is $g'(2)$?",
+   "stimulus": "derivative-at-point-s2",
+   "why": {
+    "correct": "From both sides the quotients close in on 8."
+   },
+   "numeric": {
+    "from": {
+     "fn": "derivAt",
+     "args": [
+      "3x^2-4x",
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is $g(2) = 12 - 8$, the height. The quotients show the slope."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-at-point-7",
+   "unit": "derivative-idea",
+   "topic": "derivative-at-point",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Simplify the difference quotient $\\frac{g(2 + h) - g(2)}{h}$ for $h \\ne 0$.",
+   "stimulus": "derivative-at-point-s2",
+   "why": {
+    "correct": "$g(2 + h) = 3(4 + 4h + h^2) - 8 - 4h = 4 + 8h + 3h^2$. Subtract $g(2) = 4$ and divide by $h$: $8 + 3h$."
+   },
+   "expr": {
+    "answer": "8 + 3h",
+    "vars": [
+     "h"
+    ],
+    "domain": [
+     0.1,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "8h + 3h^2",
+      "why": "Divide by $h$ as the last step."
+     },
+     {
+      "expr": "-4 + 3h",
+      "why": "You wrote $(2 + h)^2$ as $4 + h^2$. The middle term $4h$ is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-at-point-8",
+   "unit": "derivative-idea",
+   "topic": "derivative-at-point",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the number 8.3 in the table tell you?",
+   "stimulus": "derivative-at-point-s2",
+   "options": [
+    "The slope of the tangent line at $x = 2$",
+    "The slope of the tangent line at $x = 2.1$",
+    "The slope of the line through the points at 2 and 2.1",
+    "The height of the graph at $x = 2.1$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each quotient belongs to a pair of points. The derivative is what the quotients approach.",
+    "options": [
+     "That is the limit, 8.",
+     "A tangent slope needs a limit of its own at 2.1.",
+     "Right: change in output over change in input for two points of the graph.",
+     "$g(2.1) = 4.83$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-at-point-9",
+   "unit": "derivative-idea",
+   "topic": "derivative-at-point",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write an equation of the tangent line to $y = g(x)$ at $x = 2$.",
+   "stimulus": "derivative-at-point-s2",
+   "why": {
+    "correct": "The point is $(2, 4)$ and the slope is 8: $y = 4 + 8(x - 2) = 8x - 12$."
+   },
+   "expr": {
+    "answer": "8x - 12",
+    "lhs": "y =",
+    "mistakes": [
+     {
+      "expr": "8x + 4",
+      "why": "4 is the height at $x = 2$, not at 0. Use $y = 4 + 8(x - 2)$."
+     },
+     {
+      "expr": "4x - 4",
+      "why": "The slope is $g'(2) = 8$, and the height is $g(2) = 4$. You swapped them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-at-point-10",
+   "unit": "derivative-idea",
+   "topic": "derivative-at-point",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use the definition to find $f'(4)$ for $f(x) = \\sqrt{2x + 1}$. A fraction is fine.",
+   "why": {
+    "correct": "$\\frac{\\sqrt{9 + 2h} - 3}{h}$ times $\\frac{\\sqrt{9 + 2h} + 3}{\\sqrt{9 + 2h} + 3}$ gives $\\frac{2h}{h(\\sqrt{9 + 2h} + 3)} = \\frac{2}{\\sqrt{9 + 2h} + 3}$. The limit is $\\frac{2}{6} = \\frac{1}{3}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "derivAt",
+     "args": [
+      "sqrt(2x+1)",
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        6
+       ]
+      },
+      "why": "The top becomes $2h$, not $h$: $(9 + 2h) - 9 = 2h$."
+     },
+     {
+      "value": 3,
+      "why": "That is $f(4)$, the height."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-at-point-11",
+   "unit": "derivative-idea",
+   "topic": "derivative-at-point",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use the definition to find $f'(1)$ for $f(x) = \\frac{1}{x + 2}$. A fraction is fine.",
+   "why": {
+    "correct": "$\\frac{1}{3 + h} - \\frac{1}{3} = \\frac{3 - (3 + h)}{3(3 + h)} = \\frac{-h}{3(3 + h)}$. Divide by $h$: $\\frac{-1}{3(3 + h)}$, which approaches $-\\frac{1}{9}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "derivAt",
+     "args": [
+      "1/(x+2)",
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        9
+       ]
+      },
+      "why": "Keep the minus sign: $3 - (3 + h) = -h$."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        -1,
+        3
+       ]
+      },
+      "why": "The common denominator is $3(3 + h)$, which approaches 9."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-at-point-12",
+   "unit": "derivative-idea",
+   "topic": "derivative-at-point",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "$\\lim_{h \\to 0} \\frac{\\cos\\left(\\frac{\\pi}{3} + h\\right) - \\frac{1}{2}}{h}$ is a derivative $f'(a)$. Which one?",
+   "options": [
+    "$f(x) = \\cos x$ at $a = \\frac{\\pi}{3}$",
+    "$f(x) = \\cos x$ at $a = \\frac{1}{2}$",
+    "$f(x) = \\cos x - \\frac{1}{2}$ at $a = 0$",
+    "$f(x) = \\frac{\\pi}{3} + x$ at $a = 0$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Match the pattern $\\frac{f(a + h) - f(a)}{h}$ piece by piece.",
+    "options": [
+     "Right: $f(a) = \\cos\\frac{\\pi}{3} = \\frac{1}{2}$ is the number being subtracted.",
+     "$\\frac{1}{2}$ is the output. The input is $\\frac{\\pi}{3}$.",
+     "At 0 the quotient would contain $\\cos h$, not $\\cos\\left(\\frac{\\pi}{3} + h\\right)$.",
+     "The cosine is part of the function."
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-at-point-13",
+   "unit": "derivative-idea",
+   "topic": "derivative-at-point",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "$\\lim_{x \\to 2} \\frac{x^5 - 32}{x - 2}$ is the slope of which graph, and where?",
+   "options": [
+    "$y = x^5 - 32$ at $x = 32$",
+    "$y = \\frac{x^5}{x}$ at $x = 2$",
+    "$y = x^5$ at $x = 2$",
+    "$y = 5x$ at $x = 2$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The second form of the definition is $f'(a) = \\lim_{x \\to a} \\frac{f(x) - f(a)}{x - a}$.",
+    "options": [
+     "The bottom shows the input: $x$ approaches 2.",
+     "The bottom is the step between inputs, not part of the function.",
+     "Right: this is $\\frac{f(x) - f(2)}{x - 2}$ with $f(2) = 32$.",
+     "The top shows the function: $x^5$, with $2^5 = 32$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-at-point-14",
+   "unit": "derivative-idea",
+   "topic": "derivative-at-point",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The tangent line to $y = f(x)$ at $x = 4$ passes through $(4, 9)$ and $(1, 3)$. What is $f'(4)$?",
+   "why": {
+    "correct": "$f'(4)$ is the slope of that line: $\\frac{9 - 3}{4 - 1} = 2$. The point $(1, 3)$ is on the line and need not be on the curve."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        9,
+        3
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        4,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is $f(4)$, because the line touches the curve at $(4, 9)$."
+     },
+     {
+      "value": 0.5,
+      "why": "That is run over rise. Put the change in height on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-at-point-15",
+   "unit": "derivative-idea",
+   "topic": "derivative-at-point",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $f(x) = x^2 - 6x$. Use the definition to find $f'(a)$ for any number $a$.",
+   "why": {
+    "correct": "$f(a + h) - f(a) = 2ah + h^2 - 6h$. Divide by $h$ to get $2a + h - 6$, and let $h \\to 0$: $2a - 6$."
+   },
+   "expr": {
+    "answer": "2a - 6",
+    "lhs": "f'(a) =",
+    "vars": [
+     "a"
+    ],
+    "mistakes": [
+     {
+      "expr": "2a + 6",
+      "why": "The term $-6x$ falls as $x$ grows, so it adds $-6$ to the slope."
+     },
+     {
+      "expr": "2a",
+      "why": "The term $-6x$ changes too. It adds $-6$ to the slope."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-at-point-16",
+   "unit": "derivative-idea",
+   "topic": "derivative-at-point",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For the same function, $f'(a) = 2a - 6$. At which input is the tangent line horizontal?",
+   "why": {
+    "correct": "A horizontal line has slope 0. $2a - 6 = 0$ gives $a = 3$, the lowest point of the parabola."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -9,
+      "why": "That is the height of the curve there. The question asks for the input."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-at-point-17",
+   "unit": "derivative-idea",
+   "topic": "derivative-at-point",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student finds the slope of $f(x) = x^2$ at 5 as $\\lim_{h \\to 0} \\frac{25 + h - 25}{h} = 1$. What went wrong?",
+   "options": [
+    "The limit of $\\frac{h}{h}$ is 0, not 1",
+    "$f(5 + h)$ was written as $f(5) + h$",
+    "$f(5)$ is 10, not 25",
+    "The bottom should be $5 + h$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Put the whole input, in brackets, wherever $x$ stood.",
+    "options": [
+     "$\\frac{h}{h} = 1$ for $h \\ne 0$, so that step is right.",
+     "Right: $f(5 + h) = (5 + h)^2 = 25 + 10h + h^2$, and the slope is 10.",
+     "$5^2 = 25$ is right.",
+     "The bottom is the change in input, which is $h$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-derivative-at-point-18",
+   "unit": "derivative-idea",
+   "topic": "derivative-at-point",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You know that $f(3) = 2$ and $f'(3) = 0$. Which statements must be true? Select all that apply.",
+   "options": [
+    "The graph crosses the $x$-axis at 3",
+    "The graph is highest or lowest at 3",
+    "The tangent line at 3 is $y = 2$",
+    "$f(x) = 2$ for each $x$ near 3"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A derivative of 0 says one thing: the tangent line is horizontal.",
+    "options": [
+     "The height there is 2, not 0.",
+     "A curve can flatten and then go on rising, as $x^3$ does at 0.",
+     "Right: it is horizontal and passes through $(3, 2)$.",
+     "Slope 0 at one input does not make the function constant."
+    ]
+   }
+  }
+ ]
+}
