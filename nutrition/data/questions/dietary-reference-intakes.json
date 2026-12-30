@@ -1,0 +1,678 @@
+{
+ "stimuli": {
+  "dietary-reference-intakes-s1": {
+   "kind": "quantitative",
+   "title": "What four hundred women need",
+   "text": "In an invented study, scientists measure how much of nutrient N each of 400 healthy women needs. The needs form a bell-shaped curve with a mean of 50 mg a day and a standard deviation (a measure of spread) of 5 mg.",
+   "invented": true,
+   "table": {
+    "caption": "How much of nutrient N each woman needs (invented data for practice)",
+    "cols": [
+     "Need (mg a day)",
+     "Women"
+    ],
+    "rows": [
+     [
+      "Under 45",
+      "64"
+     ],
+     [
+      "45 to 50",
+      "136"
+     ],
+     [
+      "50 to 55",
+      "136"
+     ],
+     [
+      "55 to 60",
+      "54"
+     ],
+     [
+      "Over 60",
+      "10"
+     ]
+    ]
+   }
+  },
+  "dietary-reference-intakes-s2": {
+   "kind": "quantitative",
+   "title": "Real values for four nutrients",
+   "text": "The table shows the standards for adults aged 19 to 30.",
+   "source": "National Academies, Dietary Reference Intakes summary tables, as printed in the 2019 sodium and potassium report",
+   "table": {
+    "caption": "Daily standards, ages 19 to 30",
+    "cols": [
+     "Nutrient",
+     "EAR, men / women",
+     "RDA, men / women",
+     "UL"
+    ],
+    "rows": [
+     [
+      "Vitamin C (mg)",
+      "75 / 60",
+      "90 / 75",
+      "2,000"
+     ],
+     [
+      "Iron (mg)",
+      "6 / 8.1",
+      "8 / 18",
+      "45"
+     ],
+     [
+      "Folate (mcg)",
+      "320 / 320",
+      "400 / 400",
+      "1,000 (added forms only)"
+     ],
+     [
+      "Magnesium (mg)",
+      "330 / 265",
+      "400 / 310",
+      "350 (supplements only)"
+     ]
+    ]
+   }
+  },
+  "dietary-reference-intakes-s3": {
+   "kind": "quantitative",
+   "title": "Three jars of vitamin A",
+   "text": "An invented shop sells vitamin A in the ready-made form, which has a UL of 3,000 mcg a day for adults. The RDA is 900 mcg for men and 700 mcg for women.",
+   "invented": true,
+   "table": {
+    "caption": "Vitamin A in three products (invented data for practice)",
+    "cols": [
+     "Jar",
+     "Per capsule (mcg)",
+     "Suggested by the label"
+    ],
+    "rows": [
+     [
+      "Daily Basic",
+      "450",
+      "1 a day"
+     ],
+     [
+      "Vision Plus",
+      "1,800",
+      "1 a day"
+     ],
+     [
+      "Skin Glow",
+      "1,200",
+      "3 a day"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-dietary-reference-intakes-1",
+   "unit": "diet-planning",
+   "topic": "dietary-reference-intakes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an intake equal to the RDA do?",
+   "options": [
+    "It meets the needs of half of the healthy people in the group",
+    "It meets the needs of people who are ill or recovering",
+    "It marks the highest daily amount that is likely to be safe",
+    "It meets the needs of nearly all healthy people in the group"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The RDA is set high on purpose, so that a person who does not know their own need is almost surely covered.",
+    "options": [
+     "That describes the EAR.",
+     "The standards are for healthy people. Illness can change needs.",
+     "That describes the UL.",
+     "Right: 97 to 98% of them."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-reference-intakes-2",
+   "unit": "diet-planning",
+   "topic": "dietary-reference-intakes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "The RDA is set at the mean plus 2 standard deviations. What is it for nutrient N, in mg?",
+   "stimulus": "dietary-reference-intakes-s1",
+   "why": {
+    "correct": "$50 + 2 \\times 5 = 60$ mg a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      50,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 55,
+      "why": "You added one standard deviation. Add two."
+     },
+     {
+      "value": 50,
+      "why": "That is the mean, which is the EAR."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-reference-intakes-3",
+   "unit": "diet-planning",
+   "topic": "dietary-reference-intakes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the 400 women need less than 60 mg?",
+   "stimulus": "dietary-reference-intakes-s1",
+   "why": {
+    "correct": "$\\frac{400 - 10}{400} \\times 100 = 97.5\\%$. That is what \"nearly all\" means."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        400,
+        10
+       ]
+      },
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 2.5,
+      "why": "That is the share who need more than 60 mg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-reference-intakes-4",
+   "unit": "diet-planning",
+   "topic": "dietary-reference-intakes",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One of the women, Ada, takes in 54 mg a day. What can we say?",
+   "stimulus": "dietary-reference-intakes-s1",
+   "options": [
+    "She lacks nutrient N, because 54 is less than the RDA",
+    "She is probably covered, but we cannot be certain",
+    "She has enough, because 54 is more than the EAR",
+    "She is taking too much, since the average need is 50"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "We know her intake. We do not know her need. The closer the intake is to the RDA, the smaller the chance that it falls short.",
+    "options": [
+     "The RDA is above the need of most people. Below it is not the same as too little.",
+     "Right: 54 is above the need of most of the women, but 55 to 60 mg is the need of some.",
+     "Half of the women need more than the EAR of 50, so passing it is no guarantee.",
+     "Too much is judged by the UL, not by the average need."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-reference-intakes-5",
+   "unit": "diet-planning",
+   "topic": "dietary-reference-intakes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cook plans meals that bring each woman exactly 50 mg. What happens?",
+   "stimulus": "dietary-reference-intakes-s1",
+   "options": [
+    "Nearly everybody is covered, since 50 is the average need",
+    "Nobody in the group is covered, since the RDA is 60",
+    "About half of them get too little",
+    "About one in forty gets too little"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Feeding everyone the average need leaves half the group short. This is why the goal for a person is not the EAR.",
+    "options": [
+     "The average covers those at or below it.",
+     "Women who need less than 50 are covered.",
+     "Right: 200 of the 400 need more than 50 mg.",
+     "That would be so at 60 mg, the RDA."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-reference-intakes-6",
+   "unit": "diet-planning",
+   "topic": "dietary-reference-intakes",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match each standard to its use.",
+   "why": {
+    "correct": "EAR for groups, RDA or AI for a person, UL for the ceiling."
+   },
+   "specific": {
+    "frame": "To judge whether a whole group is getting enough, compare with the ___. As a daily goal for one person, use the ___ or, if there is none, the ___. To check whether a supplement might be too much, use the ___.",
+    "slots": {
+     "a": {
+      "label": "Group",
+      "options": [
+       "EAR",
+       "RDA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nearly all of a group can be fine below the RDA. It would make the problem look too big."
+      }
+     },
+     "b": {
+      "label": "Person",
+      "options": [
+       "RDA",
+       "UL"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the ceiling. Aiming for it makes no sense."
+      }
+     },
+     "c": {
+      "label": "If there is none",
+      "options": [
+       "AI",
+       "CDRR"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about lowering the risk of a chronic disease."
+      }
+     },
+     "d": {
+      "label": "Too much",
+      "options": [
+       "UL",
+       "EAR"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the average need, far below a risky amount."
+      }
+     }
+    },
+    "model": "To judge whether a whole group is getting enough, compare with the EAR. As a daily goal for one person, use the RDA or, if there is none, the AI. To check whether a supplement might be too much, use the UL."
+   }
+  },
+  {
+   "id": "ntr-dietary-reference-intakes-7",
+   "unit": "diet-planning",
+   "topic": "dietary-reference-intakes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as high is the RDA for iron in women as in men?",
+   "stimulus": "dietary-reference-intakes-s2",
+   "why": {
+    "correct": "$\\frac{18}{8} = 2.25$ times. Iron is lost with menstrual blood."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      18,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the difference in milligrams. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-reference-intakes-8",
+   "unit": "diet-planning",
+   "topic": "dietary-reference-intakes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent is the RDA of vitamin C for men higher than the EAR for men?",
+   "stimulus": "dietary-reference-intakes-s2",
+   "why": {
+    "correct": "$\\frac{90 - 75}{75} \\times 100 = 20\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      75,
+      90
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        15,
+        90
+       ]
+      },
+      "why": "You divided by the RDA. \"Higher than the EAR\" means that the EAR goes below the line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-reference-intakes-9",
+   "unit": "diet-planning",
+   "topic": "dietary-reference-intakes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The UL for magnesium (350 mg) is lower than the RDA for men (400 mg). How can that be?",
+   "stimulus": "dietary-reference-intakes-s2",
+   "options": [
+    "The UL counts magnesium from supplements only",
+    "The UL is a printing error in the original table",
+    "Men need an amount that is unsafe for them",
+    "The RDA is for men and the UL is for women"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Always read what a UL covers. Large doses from supplements can cause diarrhea. A bowl of beans does not.",
+    "options": [
+     "Right: it leaves out food, in which magnesium causes no known harm.",
+     "It is printed as intended. Read the note beside it.",
+     "No standard would tell people to eat a harmful amount.",
+     "The UL of 350 mg holds for all adults."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-reference-intakes-10",
+   "unit": "diet-planning",
+   "topic": "dietary-reference-intakes",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A woman takes in 12 mg of iron a day from food. Which statement is right?",
+   "stimulus": "dietary-reference-intakes-s2",
+   "options": [
+    "She is low in iron, since she is below the RDA of 18 mg",
+    "She has plenty of iron, since she is above the RDA for men",
+    "She is at risk of harm, since she is above the EAR",
+    "She may or may not be covered; a blood test could tell"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Between the EAR and the RDA an intake is a question mark. That is where the other three kinds of information (body, blood, exam) help.",
+    "options": [
+     "Being below the RDA raises the chance of a lack. It does not prove one.",
+     "The men's value does not fit her, because losses differ.",
+     "The EAR is an average need, not a limit.",
+     "Right: 12 mg lies between the EAR and the RDA."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-reference-intakes-11",
+   "unit": "diet-planning",
+   "topic": "dietary-reference-intakes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Potassium has an AI but no EAR or RDA. What does this tell you?",
+   "options": [
+    "Potassium is not an essential nutrient",
+    "There was too little evidence to find the average need",
+    "Potassium is harmful in amounts above the AI",
+    "People differ too little for an RDA to be useful"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An AI is a careful best estimate, often the intake of healthy people. Being below it does not prove a lack.",
+    "options": [
+     "It is essential. The problem is with the evidence.",
+     "Right: without an EAR, no RDA can be worked out.",
+     "That would be the business of a UL.",
+     "They do differ. The size of the differences is not known."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-reference-intakes-12",
+   "unit": "diet-planning",
+   "topic": "dietary-reference-intakes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the UL does Skin Glow bring if a person follows its label?",
+   "stimulus": "dietary-reference-intakes-s3",
+   "why": {
+    "correct": "$1{,}200 \\times 3 = 3{,}600$ mcg, and $\\frac{3600}{3000} \\times 100 = 120\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1200,
+        3
+       ]
+      },
+      3000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That is one capsule. The label says three."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-reference-intakes-13",
+   "unit": "diet-planning",
+   "topic": "dietary-reference-intakes",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Someone takes Daily Basic and Vision Plus. Food brings another 600 mcg of the ready-made form. Where does the total stand?",
+   "stimulus": "dietary-reference-intakes-s3",
+   "options": [
+    "Under the RDA, so there is room for more",
+    "Between the RDA and the UL, and far from the UL",
+    "Between the RDA and the UL, and close to the UL",
+    "Over the UL, so harm is certain"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Products add up, and so does food. People often pass a UL with two or three jars that each look modest.",
+    "options": [
+     "The total is 2,850 mcg, more than three times the RDA.",
+     "It is above the RDA, but just 150 mcg below the UL.",
+     "Right: $450 + 1{,}800 + 600 = 2{,}850$ mcg.",
+     "It is below 3,000. And even above a UL, harm becomes more likely, not certain."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-reference-intakes-14",
+   "unit": "diet-planning",
+   "topic": "dietary-reference-intakes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A friend says: \"If 900 is good, 3,000 must be better, and the UL says that it is safe.\" What is the best reply?",
+   "stimulus": "dietary-reference-intakes-s3",
+   "options": [
+    "Above the need there is no known gain, and less margin",
+    "The UL is the amount that experts want people to reach",
+    "The UL is meant for a single day, not for each day",
+    "The RDA is the largest amount that the body can absorb"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Below the need a little more helps. Above the need the curve is flat, and then it turns to harm.",
+    "options": [
+     "Right: the UL is a ceiling. More than enough is still just enough.",
+     "It is the opposite: a line not to cross day after day.",
+     "It is about usual intake over time.",
+     "It is based on need, not on a limit of absorption."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-reference-intakes-15",
+   "unit": "diet-planning",
+   "topic": "dietary-reference-intakes",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which people can use the RDA as it stands? Select all that apply.",
+   "options": [
+    "A healthy woman of 25 who wants a daily goal for vitamin C",
+    "A man with kidney failure who wants a goal for potassium",
+    "A planner who wants the share of a city that lacks folate",
+    "A patient with bad burns who wants a goal for protein"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The words to remember are \"healthy\" and \"one person\".",
+    "options": [
+     "Right: healthy, and the table has a row for her sex and age.",
+     "The standards are for healthy people. He needs advice from his care team.",
+     "For a group, compare with the EAR.",
+     "Severe injury raises needs far above the standard."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dietary-reference-intakes-16",
+   "unit": "diet-planning",
+   "topic": "dietary-reference-intakes",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For another nutrient the EAR is 8.0 mg and the standard deviation is 15% of the EAR. Write the setup for the RDA. Then give the number.",
+   "why": {
+    "correct": "One standard deviation is $0.15 \\times 8.0 = 1.2$ mg. The RDA is $8.0 + 2 \\times 1.2 = 10.4$ mg."
+   },
+   "setup": {
+    "answer": "8.0+2*0.15*8.0",
+    "mistakes": [
+     {
+      "expr": "8.0+0.15*8.0",
+      "why": "You added one standard deviation. The RDA adds two."
+     },
+     {
+      "expr": "8.0+2*0.15",
+      "why": "You added 15% as if it were milligrams. Take 15% of 8.0 first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       8,
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         0.15,
+         8
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mg",
+     "askUnit": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "ntr-dietary-reference-intakes-17",
+   "unit": "diet-planning",
+   "topic": "dietary-reference-intakes",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An adult eats 3,400 mg of sodium a day. The AI is 1,500 mg and the CDRR is 2,300 mg. What do the standards say?",
+   "options": [
+    "The intake is adequate, so there is no reason to change it",
+    "The person needs at least 3,400 mg, since adults differ",
+    "Less sodium would be expected to lower disease risk",
+    "The person is sure to get heart disease at this intake"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The AI answers \"is it enough?\" The CDRR answers \"would less be better?\"",
+    "options": [
+     "It is more than enough. The CDRR speaks to the other end.",
+     "Needs are far lower: the AI is already seen as enough.",
+     "Right: the intake is above the CDRR.",
+     "The CDRR is about risk in groups, not about certainty for one person."
+    ]
+   }
+  }
+ ]
+}

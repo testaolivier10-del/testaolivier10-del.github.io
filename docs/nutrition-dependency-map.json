@@ -524,7 +524,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5,
+    6
    ],
    "searchPhrase": "hormones and nerves of digestion explained"
   },
@@ -2784,6 +2787,92 @@
    ]
   },
   {
+   "id": "dietary-reference-intakes",
+   "term": "Dietary Reference Intakes",
+   "aliases": [
+    "Dietary Reference Intake",
+    "DRI",
+    "DRIs"
+   ],
+   "taughtIn": "dietary-reference-intakes",
+   "dependsOn": [
+    "nutrient"
+   ]
+  },
+  {
+   "id": "nutrient-requirement",
+   "term": "nutrient requirement",
+   "aliases": [
+    "nutrient requirements"
+   ],
+   "taughtIn": "dietary-reference-intakes",
+   "dependsOn": [
+    "essential-nutrient"
+   ]
+  },
+  {
+   "id": "estimated-average-requirement",
+   "term": "Estimated Average Requirement",
+   "aliases": [
+    "EAR",
+    "EARs"
+   ],
+   "taughtIn": "dietary-reference-intakes",
+   "dependsOn": [
+    "dietary-reference-intakes",
+    "nutrient-requirement"
+   ]
+  },
+  {
+   "id": "recommended-dietary-allowance",
+   "term": "Recommended Dietary Allowance",
+   "aliases": [
+    "Recommended Dietary Allowances",
+    "RDA",
+    "RDAs"
+   ],
+   "taughtIn": "dietary-reference-intakes",
+   "dependsOn": [
+    "estimated-average-requirement"
+   ]
+  },
+  {
+   "id": "adequate-intake",
+   "term": "Adequate Intake",
+   "aliases": [
+    "Adequate Intakes"
+   ],
+   "taughtIn": "dietary-reference-intakes",
+   "dependsOn": [
+    "dietary-reference-intakes"
+   ]
+  },
+  {
+   "id": "tolerable-upper-intake-level",
+   "term": "Tolerable Upper Intake Level",
+   "aliases": [
+    "Tolerable Upper Intake Levels",
+    "UL",
+    "ULs"
+   ],
+   "taughtIn": "dietary-reference-intakes",
+   "dependsOn": [
+    "dietary-reference-intakes"
+   ]
+  },
+  {
+   "id": "chronic-disease-risk-reduction-intake",
+   "term": "Chronic Disease Risk Reduction Intake",
+   "aliases": [
+    "CDRR"
+   ],
+   "taughtIn": "dietary-reference-intakes",
+   "dependsOn": [
+    "dietary-reference-intakes",
+    "chronic-disease"
+   ]
+  },
+  {
    "id": "atom",
    "term": "atom",
    "aliases": [
@@ -3250,6 +3339,76 @@
    "dependsOn": [
     "bile",
     "portal-vein"
+   ]
+  },
+  {
+   "id": "enteric-nervous-system",
+   "term": "enteric nervous system",
+   "aliases": [],
+   "taughtIn": "digestive-control",
+   "dependsOn": [
+    "digestive-tract"
+   ]
+  },
+  {
+   "id": "vagus-nerve",
+   "term": "vagus nerve",
+   "aliases": [],
+   "taughtIn": "digestive-control",
+   "dependsOn": [
+    "enteric-nervous-system"
+   ]
+  },
+  {
+   "id": "cephalic-phase",
+   "term": "cephalic phase",
+   "aliases": [],
+   "taughtIn": "digestive-control",
+   "dependsOn": [
+    "vagus-nerve"
+   ]
+  },
+  {
+   "id": "gastrin",
+   "term": "gastrin",
+   "aliases": [],
+   "taughtIn": "digestive-control",
+   "dependsOn": [
+    "hormone",
+    "pepsin"
+   ]
+  },
+  {
+   "id": "secretin",
+   "term": "secretin",
+   "aliases": [],
+   "taughtIn": "digestive-control",
+   "dependsOn": [
+    "hormone",
+    "duodenum",
+    "ph"
+   ]
+  },
+  {
+   "id": "cholecystokinin",
+   "term": "cholecystokinin",
+   "aliases": [
+    "CCK"
+   ],
+   "taughtIn": "digestive-control",
+   "dependsOn": [
+    "hormone",
+    "duodenum",
+    "bile"
+   ]
+  },
+  {
+   "id": "negative-feedback",
+   "term": "negative feedback",
+   "aliases": [],
+   "taughtIn": "digestive-control",
+   "dependsOn": [
+    "hormone"
    ]
   }
  ],
