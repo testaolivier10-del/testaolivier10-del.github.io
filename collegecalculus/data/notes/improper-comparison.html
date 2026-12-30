@@ -25,7 +25,7 @@
 
 <h2>First guess, then prove</h2>
 <p>For large $x$ only the largest terms count. In $\frac{1}{x^2 + \sqrt{x}}$ the square rules, so the function behaves like $\frac{1}{x^2}$, and you expect that the integral converges. Then look for the inequality. A larger denominator makes a smaller fraction, so dropping $\sqrt{x}$ gives a ceiling.</p>
-<p>Sometimes the easy inequality points the wrong way. $\frac{x}{x^3 - 1}$ behaves like $\frac{1}{x^2}$, but it is a bit larger. Then take a quotient.</p>
+<p>Sometimes the easy inequality points the wrong way. $\frac{x^2}{x^4 - 3}$ behaves like $\frac{1}{x^2}$, but it is a bit larger. Then take a quotient.</p>
 
 <h2>Comparing by a quotient</h2>
 <p>Let $f$ and $g$ be positive and continuous for $x \ge a$. If</p>
@@ -42,11 +42,11 @@
 <h2>How much do I lose if I stop?</h2>
 <p>A computer cannot integrate to infinity. It stops at some $b$, and what lies beyond is the <b>tail of an integral</b>. A ceiling gives you a bound for the tail. For $e^{-x^2}$ and $x \ge b$ we have $x^2 \ge bx$, so</p>
 <p>$$\int_b^\infty e^{-x^2}\,dx \le \int_b^\infty e^{-bx}\,dx = \frac{e^{-b^2}}{b}$$</p>
-<p>For $b = 2$ that is about 0.009, for $b = 3$ only 0.00004. So the piece from 0 to 3 and a good rule such as Simpson's give you the whole integral to three or four decimals. Tables of the bell curve in statistics can be made this way.</p>
+<p>For $b = 2$ that is about 0.009, for $b = 4$ only 0.00000003. So a piece up to a modest $b$ and a good rule such as Simpson's give you the whole integral to several decimals. Tables of the bell curve in statistics can be made this way.</p>
 
 <h2>Spikes and signs</h2>
 <p>Everything works in the same way near a vertical asymptote. Compare with $\frac{1}{x^p}$ near 0, and remember that there the integral converges for $p \lt 1$.</p>
-<p>If $f$ takes both signs, look at $|f(x)|$. If $\int_a^\infty |f(x)|\,dx$ converges, then $\int_a^\infty f(x)\,dx$ converges too. For $\frac{\sin x}{x^2}$ the ceiling $\frac{1}{x^2}$ settles it.</p>
+<p>If $f$ takes both signs, look at $|f(x)|$. If $\int_a^\infty |f(x)|\,dx$ converges, then $\int_a^\infty f(x)\,dx$ converges too. For $\frac{\cos x}{x^3}$ the ceiling $\frac{1}{x^3}$ settles it.</p>
 
 <h2>Slips to watch for</h2>
 <ul>
