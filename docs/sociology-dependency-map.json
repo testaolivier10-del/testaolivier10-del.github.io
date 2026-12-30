@@ -1359,7 +1359,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "prejudice and discrimination explained"
   },
@@ -1538,7 +1542,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "an aging population explained"
   },
@@ -7172,6 +7180,90 @@
    ]
   },
   {
+   "id": "prejudice-soc",
+   "term": "prejudice (sociology)",
+   "aliases": [],
+   "taughtIn": "prejudice-discrimination-soc",
+   "dependsOn": [
+    "minority-group"
+   ]
+  },
+  {
+   "id": "discrimination-soc",
+   "term": "discrimination (sociology)",
+   "aliases": [
+    "individual discrimination"
+   ],
+   "taughtIn": "prejudice-discrimination-soc",
+   "dependsOn": [
+    "prejudice-soc"
+   ]
+  },
+  {
+   "id": "stereotype-soc",
+   "term": "stereotype (sociology)",
+   "aliases": [],
+   "taughtIn": "prejudice-discrimination-soc",
+   "dependsOn": [
+    "prejudice-soc"
+   ]
+  },
+  {
+   "id": "implicit-bias",
+   "term": "implicit bias",
+   "aliases": [
+    "implicit biases",
+    "unconscious bias"
+   ],
+   "taughtIn": "prejudice-discrimination-soc",
+   "dependsOn": [
+    "stereotype-soc"
+   ]
+  },
+  {
+   "id": "scapegoat",
+   "term": "scapegoat",
+   "aliases": [
+    "scapegoating",
+    "scapegoat theory"
+   ],
+   "taughtIn": "prejudice-discrimination-soc",
+   "dependsOn": [
+    "prejudice-soc"
+   ]
+  },
+  {
+   "id": "statistical-discrimination",
+   "term": "statistical discrimination",
+   "aliases": [],
+   "taughtIn": "prejudice-discrimination-soc",
+   "dependsOn": [
+    "discrimination-soc"
+   ]
+  },
+  {
+   "id": "contact-hypothesis",
+   "term": "contact hypothesis",
+   "aliases": [
+    "contact theory"
+   ],
+   "taughtIn": "prejudice-discrimination-soc",
+   "dependsOn": [
+    "prejudice-soc"
+   ]
+  },
+  {
+   "id": "microaggression",
+   "term": "microaggression",
+   "aliases": [
+    "microaggressions"
+   ],
+   "taughtIn": "prejudice-discrimination-soc",
+   "dependsOn": [
+    "discrimination-soc"
+   ]
+  },
+  {
    "id": "sex-category",
    "term": "sex (category)",
    "aliases": [],
@@ -7644,6 +7736,73 @@
    "dependsOn": [
     "heteronormativity",
     "discourse"
+   ]
+  },
+  {
+   "id": "population-aging",
+   "term": "population aging",
+   "aliases": [
+    "aging population",
+    "aging society"
+   ],
+   "taughtIn": "aging-population",
+   "dependsOn": [
+    "cohort"
+   ]
+  },
+  {
+   "id": "gerontology",
+   "term": "gerontology",
+   "aliases": [
+    "gerontologist",
+    "gerontologists"
+   ],
+   "taughtIn": "aging-population",
+   "dependsOn": []
+  },
+  {
+   "id": "old-age-dependency-ratio",
+   "term": "old-age dependency ratio",
+   "aliases": [
+    "old-age dependency"
+   ],
+   "taughtIn": "aging-population",
+   "dependsOn": [
+    "population-aging"
+   ]
+  },
+  {
+   "id": "baby-boom",
+   "term": "baby boom",
+   "aliases": [
+    "baby boomers",
+    "baby boomer"
+   ],
+   "taughtIn": "aging-population",
+   "dependsOn": [
+    "cohort"
+   ]
+  },
+  {
+   "id": "oldest-old",
+   "term": "oldest old",
+   "aliases": [
+    "young old"
+   ],
+   "taughtIn": "aging-population",
+   "dependsOn": [
+    "population-aging"
+   ]
+  },
+  {
+   "id": "pay-as-you-go",
+   "term": "pay-as-you-go pension",
+   "aliases": [
+    "pay-as-you-go"
+   ],
+   "taughtIn": "aging-population",
+   "dependsOn": [
+    "old-age-dependency-ratio"
    ]
   }
  ],

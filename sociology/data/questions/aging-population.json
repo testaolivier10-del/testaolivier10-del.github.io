@@ -1,0 +1,667 @@
+{
+ "stimuli": {
+  "aging-population-s1": {
+   "kind": "quantitative",
+   "title": "Getting older, at different speeds",
+   "text": "The table shows the share of people aged 65 and over, with a projection for 2060. A projection says what will happen if births, deaths and moves go on as assumed.",
+   "source": "U.S. Census Bureau, An Aging World, September 2026",
+   "table": {
+    "caption": "Share of the population aged 65 and over",
+    "cols": [
+     "Place",
+     "2025",
+     "2060 (projected)"
+    ],
+    "rows": [
+     [
+      "World",
+      "10.5%",
+      "19.6%"
+     ],
+     [
+      "Europe",
+      "21.0%",
+      "30.8%"
+     ],
+     [
+      "United States",
+      "18.9%",
+      "23.4%"
+     ]
+    ]
+   }
+  },
+  "aging-population-s2": {
+   "kind": "quantitative",
+   "title": "Workers and pensions",
+   "text": "Social Security in the United States is mostly pay-as-you-go. The table shows how many workers paid in for each person who drew a benefit.",
+   "source": "Social Security Administration, 2026 Trustees Report, table IV.B4",
+   "table": {
+    "caption": "Covered workers for each Social Security beneficiary",
+    "cols": [
+     "Year",
+     "Workers for each beneficiary"
+    ],
+    "rows": [
+     [
+      "1950",
+      "16.5"
+     ],
+     [
+      "1960",
+      "5.1"
+     ],
+     [
+      "1980",
+      "3.2"
+     ],
+     [
+      "2010",
+      "2.9"
+     ],
+     [
+      "2025",
+      "2.6"
+     ],
+     [
+      "2035 (projected)",
+      "2.3"
+     ]
+    ]
+   }
+  },
+  "aging-population-s3": {
+   "kind": "quantitative",
+   "title": "Two towns",
+   "text": "The table gives the age groups in two invented towns.",
+   "invented": true,
+   "table": {
+    "caption": "People by age (invented data for practice)",
+    "cols": [
+     "Age group",
+     "Saltmarsh",
+     "Fernhill"
+    ],
+    "rows": [
+     [
+      "0 to 17",
+      "900",
+      "2,400"
+     ],
+     [
+      "18 to 64",
+      "3,000",
+      "6,000"
+     ],
+     [
+      "65 and over",
+      "1,500",
+      "1,200"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-aging-population-1",
+   "unit": "aging-disability",
+   "topic": "aging-population",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a population age?",
+   "options": [
+    "Fewer births and longer lives",
+    "Each person in it gets one year older each year",
+    "More children are born than before",
+    "Older people move away and leave their children behind"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Of the two, fewer births usually matters more at first. With fewer children, older people are a larger part of the whole.",
+    "options": [
+     "Right: the share of older people then rises.",
+     "That happens in all populations, also in those that grow younger.",
+     "More births make a population younger.",
+     "That would lower the share of older people in the place they leave."
+    ]
+   }
+  },
+  {
+   "id": "sgy-aging-population-2",
+   "unit": "aging-disability",
+   "topic": "aging-population",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent is the world's share projected to rise from 2025 to 2060?",
+   "stimulus": "aging-population-s1",
+   "why": {
+    "correct": "$\\frac{19.6 - 10.5}{10.5} = 87\\%$. The share almost doubles."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      10.5,
+      19.6
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        19.6,
+        10.5
+       ]
+      },
+      "why": "That is the change in percentage points. Divide it by the start, 10.5."
+     },
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        21.0,
+        30.8
+       ]
+      },
+      "why": "That is the row for Europe."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-aging-population-3",
+   "unit": "aging-disability",
+   "topic": "aging-population",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement follows from the table?",
+   "stimulus": "aging-population-s1",
+   "options": [
+    "The United States will be older than Europe by 2060",
+    "The United States is aging the fastest of the three",
+    "Europe is oldest, and the world ages faster in relative terms",
+    "By 2060 most people in Europe will be over 65"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In 2025 the United States ranked 48th oldest of 227 countries and areas. By 2060 it is projected to be 110th, since others will pass it.",
+    "options": [
+     "23.4% is below 30.8%.",
+     "Its share rises by 4.5 points, the smallest change in the table.",
+     "Right: the world's share grows by 87%, Europe's by 47%.",
+     "30.8% is less than a third."
+    ]
+   }
+  },
+  {
+   "id": "sgy-aging-population-4",
+   "unit": "aging-disability",
+   "topic": "aging-population",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which of these would make the projection for 2060 turn out too high?",
+   "stimulus": "aging-population-s1",
+   "options": [
+    "A new treatment that lets people live longer",
+    "A lasting rise in the number of births",
+    "A fall in births to an even lower level",
+    "A larger margin of error in the count of 2025"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "People who will be 65 in 2060 are already alive, so their number is fairly sure. The number of children yet to be born is not.",
+    "options": [
+     "That would make the true share higher than projected.",
+     "Right: more young people would lower the share of the old.",
+     "That too would push the share up.",
+     "An error could go either way. It does not make the figure too high as such."
+    ]
+   }
+  },
+  {
+   "id": "sgy-aging-population-5",
+   "unit": "aging-disability",
+   "topic": "aging-population",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that each beneficiary gets \\$24,000 a year, paid by the workers of the same year. How many dollars would each worker have paid on average with the ratio of 2010?",
+   "stimulus": "aging-population-s2",
+   "why": {
+    "correct": "$\\frac{24{,}000}{2.9} \\approx \\$8{,}276$. With the ratio of 2025 it would be about \\$9,231."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      24000,
+      2.9
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "tol": 15,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        24000,
+        2.9
+       ]
+      },
+      "why": "You multiplied. The benefit is shared among 2.9 workers, so divide."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24000,
+        2.6
+       ]
+      },
+      "why": "That uses the ratio of 2025."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-aging-population-6",
+   "unit": "aging-disability",
+   "topic": "aging-population",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The ratio fell from 16.5 to 5.1 in ten years. Why was the fall so steep between 1950 and 1960?",
+   "stimulus": "aging-population-s2",
+   "options": [
+    "Most workers lost their jobs in the 1950s",
+    "Births stopped in the 1950s",
+    "People began to live three times as long within a decade",
+    "The system was young, and few had yet earned a pension"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A trend can have more than one cause. The later, slower fall has more to do with fewer births and longer lives.",
+    "options": [
+     "There was no such loss. Work grew in those years.",
+     "It was the time of the baby boom, with many births.",
+     "Life expectancy rises by a few years in a decade at most.",
+     "Right: as the first cohorts of payers retired, the number of beneficiaries shot up."
+    ]
+   }
+  },
+  {
+   "id": "sgy-aging-population-7",
+   "unit": "aging-disability",
+   "topic": "aging-population",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which set of measures would each ease the strain on such a system?",
+   "stimulus": "aging-population-s2",
+   "options": [
+    "Earlier retirement, lower contributions and higher benefits",
+    "More births this year, which brings in new payers next year",
+    "Later retirement, higher contributions, lower benefits, more workers",
+    "A change in the name of the program, along with a new office"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Which mix to choose is a political question. Each one puts the load on somebody else: older workers, the young, the retired or employers. Sociology can show on whom.",
+    "options": [
+     "Each of these adds to the strain.",
+     "Children need about twenty years to become payers.",
+     "Right: each one raises what comes in or lowers what goes out.",
+     "Neither moves any money."
+    ]
+   }
+  },
+  {
+   "id": "sgy-aging-population-8",
+   "unit": "aging-disability",
+   "topic": "aging-population",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the old-age dependency ratio of Saltmarsh, in older people for each 100 people aged 18 to 64?",
+   "stimulus": "aging-population-s3",
+   "why": {
+    "correct": "$\\frac{1{,}500}{3{,}000} \\times 100 = 50$. In Fernhill it is 20."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1500,
+      3000
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1500,
+        5400
+       ]
+      },
+      "why": "You divided by the whole town. The ratio uses people of working age."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2400,
+        3000
+       ]
+      },
+      "why": "You added the children. That would be the ratio for young and old together."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-aging-population-9",
+   "unit": "aging-disability",
+   "topic": "aging-population",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of Saltmarsh's people are 65 and over, in percent?",
+   "stimulus": "aging-population-s3",
+   "why": {
+    "correct": "The town has $900 + 3{,}000 + 1{,}500 = 5{,}400$ people. $\\frac{1{,}500}{5{,}400} = 27.8\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1500,
+      5400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1500,
+        3000
+       ]
+      },
+      "why": "That is the ratio to people of working age. A share uses the whole town."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-aging-population-10",
+   "unit": "aging-disability",
+   "topic": "aging-population",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A council member says, \"In Saltmarsh each two workers have to carry one old person.\" What is wrong with that?",
+   "stimulus": "aging-population-s3",
+   "options": [
+    "The ratio is really one to four",
+    "Older people pay no taxes, so the load is larger than that",
+    "Fernhill has the same ratio, so the towns are equal",
+    "The ratio counts ages, not who works or who needs help"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Dependency\" is a hard word. Older people also give: they look after grandchildren, volunteer and pass money on.",
+    "options": [
+     "It is 1,500 to 3,000, so one to two by age.",
+     "They do pay taxes, for example on what they buy and own.",
+     "Fernhill's ratio is 20 and not 50.",
+     "Right: many people over 65 have jobs or savings, and many of 18 to 64 have no paid work."
+    ]
+   }
+  },
+  {
+   "id": "sgy-aging-population-11",
+   "unit": "aging-disability",
+   "topic": "aging-population",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Young people keep leaving Saltmarsh for college and jobs. What does this show about aging towns?",
+   "stimulus": "aging-population-s3",
+   "options": [
+    "Older people there live longer than anywhere else",
+    "The town has too many children",
+    "A place can age because the young move away",
+    "Fernhill will have the same age groups in a few years"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Rural areas in many countries age this way. For a whole country, moves in and out usually matter less.",
+    "options": [
+     "The table does not show how long people live.",
+     "Children are 17% of its people, against 25% in Fernhill.",
+     "Right: births and length of life are not the whole story for a small place.",
+     "Nothing in the table points to that."
+    ]
+   }
+  },
+  {
+   "id": "sgy-aging-population-12",
+   "unit": "aging-disability",
+   "topic": "aging-population",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Women in the United States live longer than men on average. What follows for the people of 85 and over?",
+   "options": [
+    "Most are men, since men marry later in life",
+    "Most are women, and many live alone",
+    "Women and men are equally many, as at birth",
+    "Most are women, and they are better off than men of that age"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In 2025 there were about 81 men for each 100 women among people of 65 and over in the world. At higher ages the gap is wider.",
+    "options": [
+     "Marrying late does not lengthen life.",
+     "Right: many have outlived a husband.",
+     "The gap grows with each decade of age.",
+     "Older women are more often poor, after lower pay and shorter careers."
+    ]
+   }
+  },
+  {
+   "id": "sgy-aging-population-13",
+   "unit": "aging-disability",
+   "topic": "aging-population",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In 1900 few American jobs came with an age for retirement. Social Security, passed in 1935, set 65 for a full pension. What does this say about being \"retired\"?",
+   "options": [
+    "It is a status that law and employers created",
+    "It is a stage that nature sets at 65",
+    "It is a custom that came to an end in 1935",
+    "It exists in societies that have no paid jobs, too"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the life course at work. Rules turn a birthday into a border.",
+    "options": [
+     "Right: the body at 65 did not change in 1935, but the meaning of 65 did.",
+     "Other ages were discussed, and today the full age is 67 for those born in 1960 or later.",
+     "It spread after 1935.",
+     "Without jobs and pensions there is nothing to retire from."
+    ]
+   }
+  },
+  {
+   "id": "sgy-aging-population-14",
+   "unit": "aging-disability",
+   "topic": "aging-population",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A firm finds that a quarter of its machinists will retire within five years. It asks them to stay on for two days a week and train new people. Which view of an aging society does this fit?",
+   "options": [
+    "Older people as a cost that the young have to carry",
+    "Retirement as a border that nature draws",
+    "The oldest old as the main group in the workforce",
+    "Older people as a source of skill"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many countries now blur the line between work and retirement. Some of the reasons are gains and some are worries about money.",
+    "options": [
+     "The firm is asking for their help and not paying for their care.",
+     "The plan shows that the border can be moved.",
+     "Machinists near retirement are in their sixties, not over 85.",
+     "Right: their knowledge is lost if they leave from one day to the next."
+    ]
+   }
+  },
+  {
+   "id": "sgy-aging-population-15",
+   "unit": "aging-disability",
+   "topic": "aging-population",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A functionalist and a conflict theorist read a plan to raise the age for a full pension from 67 to 69. Which remark comes from the conflict theorist?",
+   "options": [
+    "The change will keep the pension system in balance",
+    "Older workers will help to pass on skills",
+    "Roofers will pay for this more than lawyers will",
+    "People will come to see 67 as young"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each remark can be true at the same time. The perspectives differ in what they look for.",
+    "options": [
+     "This looks at the stability of the system.",
+     "This names a function for society.",
+     "Right: it asks which group bears the cost.",
+     "This is about shared meaning, closer to an interactionist."
+    ]
+   }
+  },
+  {
+   "id": "sgy-aging-population-16",
+   "unit": "aging-disability",
+   "topic": "aging-population",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which belong to the work of a gerontologist? Select all that apply.",
+   "options": [
+    "Comparing how retirement affects health in three countries",
+    "Finding the age of a rock by its layers",
+    "Predicting the birth weight of babies",
+    "Teaching children to read music"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Social gerontology asks how societies treat age. Geriatrics, a neighbor, is the medical care of older people.",
+    "options": [
+     "Right: it is a study of aging and its social setting.",
+     "Not right: that is geology.",
+     "Not right: this concerns the start of life.",
+     "Not right: that is teaching. Nothing in it studies aging."
+    ]
+   }
+  },
+  {
+   "id": "sgy-aging-population-17",
+   "unit": "aging-disability",
+   "topic": "aging-population",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences.",
+   "why": {
+    "correct": "The youngest of the baby boomers turn 65 in 2029."
+   },
+   "specific": {
+    "frame": "People born from 1946 to 1964 belong to the baby ___. When today's workers pay today's pensions, the system is called pay-as-you-___. People of 85 and over are called the ___.",
+    "slots": {
+     "a": {
+      "label": "Cohort",
+      "options": [
+       "boom",
+       "shift"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The second shift is unpaid work at home."
+      }
+     },
+     "b": {
+      "label": "System",
+      "options": [
+       "go",
+       "save",
+       "earn"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In a savings system each person's own money is put aside. This one works in another way.",
+       "2": "The phrase has another last word."
+      }
+     },
+     "c": {
+      "label": "Age group",
+      "options": [
+       "oldest old",
+       "young old",
+       "emerging adults"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That name is for people from 65 to 74.",
+       "2": "They are around 18 to 25."
+      }
+     }
+    },
+    "model": "People born from 1946 to 1964 belong to the baby boom. When today's workers pay today's pensions, the system is called pay-as-you-go. People of 85 and over are called the oldest old."
+   }
+  }
+ ]
+}
