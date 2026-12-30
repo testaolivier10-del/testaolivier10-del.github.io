@@ -1,0 +1,584 @@
+{
+ "stimuli": {
+  "emerging-adulthood-s1": {
+   "kind": "quantitative",
+   "title": "Marrying and moving out",
+   "text": "The US Census Bureau compared 1975 with 2025. The median is the age by which half of the people marrying for the first time had married.",
+   "source": "US Census Bureau, press release on families and living arrangements, December 2025",
+   "table": {
+    "caption": "First marriage and living at home, United States",
+    "cols": [
+     "Measure",
+     "1975",
+     "2025"
+    ],
+    "rows": [
+     [
+      "Median age at first marriage, men",
+      "23.5",
+      "30.8"
+     ],
+     [
+      "Median age at first marriage, women",
+      "21.1",
+      "28.4"
+     ],
+     [
+      "Aged 18 to 24 living in a parent's home",
+      "not given",
+      "58%"
+     ],
+     [
+      "Aged 25 to 34 living in a parent's home",
+      "not given",
+      "16%"
+     ]
+    ]
+   }
+  },
+  "emerging-adulthood-s2": {
+   "kind": "quantitative",
+   "title": "Do you feel that you have reached adulthood?",
+   "text": "An invented survey asks 100 people in each age group.",
+   "invented": true,
+   "table": {
+    "caption": "Answers per 100 people (invented data for practice)",
+    "cols": [
+     "Age",
+     "Yes",
+     "In some ways yes, in some ways no",
+     "No"
+    ],
+    "rows": [
+     [
+      "18 to 21",
+      "30",
+      "55",
+      "15"
+     ],
+     [
+      "22 to 25",
+      "44",
+      "50",
+      "6"
+     ],
+     [
+      "26 to 30",
+      "68",
+      "30",
+      "2"
+     ],
+     [
+      "31 to 35",
+      "88",
+      "12",
+      "0"
+     ]
+    ]
+   }
+  },
+  "emerging-adulthood-s3": {
+   "kind": "text",
+   "title": "Two people of 21",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Sunniva, 21,</b> studies geology, shares a flat with four others, and has moved three times in three years. Last summer she worked on a boat in Iceland. “I may go into teaching. Or volcanoes.” Her parents pay the rent.</p><p><b>Dashiell, 21,</b> has worked in a warehouse since he was 18. He and his girlfriend have a boy of 2. On Saturdays he looks after his grandmother. “When was I in-between? I missed it.”</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-emerging-adulthood-1",
+   "unit": "early-adulthood",
+   "topic": "emerging-adulthood",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Who proposed emerging adulthood as a period of its own, in the year 2000?",
+   "options": [
+    "Erik Erikson",
+    "James Marcia",
+    "G. Stanley Hall, who also wrote the first big book on adolescence",
+    "Jeffrey Arnett"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "His point: these years are neither a long adolescence nor a first piece of settled adult life.",
+    "options": [
+     "He died in 1994. His stage of intimacy covers these years.",
+     "He described the identity statuses in the 1960s.",
+     "Hall wrote about adolescence in 1904.",
+     "Right: he meant the years from about 18 to 25."
+    ]
+   }
+  },
+  {
+   "id": "dvp-emerging-adulthood-2",
+   "unit": "early-adulthood",
+   "topic": "emerging-adulthood",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many years did the median age at first marriage rise for women?",
+   "stimulus": "emerging-adulthood-s1",
+   "why": {
+    "correct": "$28.4 - 21.1 = 7.3$ years. For men it is $30.8 - 23.5 = 7.3$ years as well."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      28.4,
+      21.1
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        30.8,
+        28.4
+       ]
+      },
+      "why": "That is the gap between men and women in 2025."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-emerging-adulthood-3",
+   "unit": "early-adulthood",
+   "topic": "emerging-adulthood",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which claim follows from the row on ages 25 to 34?",
+   "stimulus": "emerging-adulthood-s1",
+   "options": [
+    "Most people of this age live with their parents",
+    "Most people of this age live somewhere else",
+    "Living at home became more common since 1975",
+    "One in six of them has failed to grow up and depends on the parents"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read what a number counts before you say what it means.",
+    "options": [
+     "16% is about one in six.",
+     "Right: 100% - 16% = 84%.",
+     "The table gives no number for 1975.",
+     "The number says where they live. Some care for a parent, some save for a home."
+    ]
+   }
+  },
+  {
+   "id": "dvp-emerging-adulthood-4",
+   "unit": "early-adulthood",
+   "topic": "emerging-adulthood",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best single reason why these changes made room for a new period of life?",
+   "stimulus": "emerging-adulthood-s1",
+   "options": [
+    "Adult roles come later, so there are years between school and settling down",
+    "Young people today mature later in body",
+    "People no longer want to marry",
+    "The law on marriage was changed so that people have to wait until they are 28"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Longer schooling, jobs that need training, birth control, and new views on women's work all play a part.",
+    "options": [
+     "Right: about seven more years before marriage.",
+     "Puberty comes earlier than it did, not later.",
+     "Most still do, but later.",
+     "No such law exists."
+    ]
+   }
+  },
+  {
+   "id": "dvp-emerging-adulthood-5",
+   "unit": "early-adulthood",
+   "topic": "emerging-adulthood",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of Arnett's features does the middle column measure?",
+   "stimulus": "emerging-adulthood-s2",
+   "options": [
+    "Instability",
+    "Self-focus",
+    "Feeling in-between",
+    "The belief that many good paths are still open, which he calls the age of possibilities"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Arnett asked a question of this kind, and \"yes and no\" was the most common answer from 18 to 25.",
+    "options": [
+     "This is about changing homes, jobs and partners.",
+     "This is about having few duties to others.",
+     "Right: yes in some ways, no in others.",
+     "The question is about feeling adult, not about hopes."
+    ]
+   }
+  },
+  {
+   "id": "dvp-emerging-adulthood-6",
+   "unit": "early-adulthood",
+   "topic": "emerging-adulthood",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Up to which age group is \"yes and no\" more common than a clear \"yes\"?",
+   "stimulus": "emerging-adulthood-s2",
+   "options": [
+    "18 to 21, and in the later groups \"yes\" leads",
+    "26 to 30",
+    "31 to 35",
+    "22 to 25"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The change is gradual. No birthday switches it on.",
+    "options": [
+     "At 22 to 25 it is still 50 against 44.",
+     "Here \"yes\" leads by 68 to 30.",
+     "Here \"yes\" leads by 88 to 12.",
+     "Right: 50 against 44, and the order turns in the next group."
+    ]
+   }
+  },
+  {
+   "id": "dvp-emerging-adulthood-7",
+   "unit": "early-adulthood",
+   "topic": "emerging-adulthood",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Different people were asked in each age group, all in one year. What does this design leave open?",
+   "stimulus": "emerging-adulthood-s2",
+   "options": [
+    "Whether people of 18 to 21 differ from people of 31 to 35",
+    "Whether today's 20-year-olds will feel this way at 33",
+    "Whether the numbers add up to 100",
+    "Whether people can say how adult they feel, since there is no such thing as a feeling of being adult"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is a cross-sectional study. A longitudinal one would follow the same people.",
+    "options": [
+     "The table shows that they do.",
+     "Right: the groups also belong to different cohorts.",
+     "They do, in each row.",
+     "The question can be asked, and people answer it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-emerging-adulthood-8",
+   "unit": "early-adulthood",
+   "topic": "emerging-adulthood",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of Arnett's five features are plain in what we read about Sunniva?",
+   "stimulus": "emerging-adulthood-s3",
+   "options": [
+    "Instability, exploring identity, and possibilities",
+    "A life that has settled early",
+    "Generativity",
+    "Markers of adulthood such as earning her own living and caring for a child of her own"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The other two features are self-focus and feeling in-between.",
+    "options": [
+     "Right: three moves, two ideas of a job, an open future.",
+     "Nothing in it has settled.",
+     "This is about caring for the next generation.",
+     "Her parents pay the rent, and no child is mentioned."
+    ]
+   }
+  },
+  {
+   "id": "dvp-emerging-adulthood-9",
+   "unit": "early-adulthood",
+   "topic": "emerging-adulthood",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What objection to Arnett does Dashiell's life support?",
+   "stimulus": "emerging-adulthood-s3",
+   "options": [
+    "That people of 21 are still teenagers",
+    "That the years from 18 to 25 differ from adolescence",
+    "That the period depends on money and class",
+    "That the brain is fully grown at 18, so that no new period is needed after school"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Critics speak of the forgotten half: young adults who do not go to college. Arnett answers that many of them feel in-between, too.",
+    "options": [
+     "He carries adult duties.",
+     "This is what Arnett says himself.",
+     "Right: long trying-out needs someone who pays for it.",
+     "The passage says nothing about the brain."
+    ]
+   }
+  },
+  {
+   "id": "dvp-emerging-adulthood-10",
+   "unit": "early-adulthood",
+   "topic": "emerging-adulthood",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An aunt says that Dashiell is ahead and Sunniva is behind. Which idea is the aunt using?",
+   "stimulus": "emerging-adulthood-s3",
+   "options": [
+    "A critical period",
+    "Identity foreclosure",
+    "The zone of proximal development",
+    "A social clock"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Bernice Neugarten coined the term. The clock runs differently in each place and time: in 1975 Sunniva would have been the exception.",
+    "options": [
+     "Nothing here has to happen in a fixed window.",
+     "This is about commitment without exploring.",
+     "This is about learning with help.",
+     "Right: a shared sense of the right age for work and children."
+    ]
+   }
+  },
+  {
+   "id": "dvp-emerging-adulthood-11",
+   "unit": "early-adulthood",
+   "topic": "emerging-adulthood",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In surveys in the United States, which markers of adulthood do young people put at the top? Select all that apply.",
+   "options": [
+    "Taking responsibility for one's own acts",
+    "Making decisions for oneself",
+    "Getting married",
+    "Finishing college"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "They are inner and gradual. Events such as a wedding matter less in the US than in many other places.",
+    "options": [
+     "Correct: nearly always at the top.",
+     "Correct: together with earning one's own living.",
+     "It ranks near the bottom today.",
+     "Few name it as a must."
+    ]
+   }
+  },
+  {
+   "id": "dvp-emerging-adulthood-12",
+   "unit": "early-adulthood",
+   "topic": "emerging-adulthood",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What sets emerging adulthood apart from adolescence? Select all that apply.",
+   "options": [
+    "The body has just started to change",
+    "Parents set the hour for coming home",
+    "Most have left secondary school and have more freedom from parents",
+    "Friends no longer matter"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A person of 15 lives at home, goes to school and has the law of a minor. A person of 22 may live anywhere.",
+    "options": [
+     "Puberty is over.",
+     "Most people of this age decide this themselves.",
+     "Correct: more room, and less structure.",
+     "They matter a great deal."
+    ]
+   }
+  },
+  {
+   "id": "dvp-emerging-adulthood-13",
+   "unit": "early-adulthood",
+   "topic": "emerging-adulthood",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a farming village in many low-income countries people marry at about 19 and work from their early teens. What does this say about emerging adulthood?",
+   "options": [
+    "The people there do not become adults",
+    "It is a product of certain societies and not a stage that everyone passes through",
+    "It will be found there as well if we look closely enough, because it is set by the genes",
+    "The village is behind in development"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In cities of the same countries, students live much like students elsewhere.",
+    "options": [
+     "They take on adult tasks early.",
+     "Right: it needs long schooling and late marriage.",
+     "Nothing points to genes. The period was rare in the US before about 1960.",
+     "This judges one way of life by the clock of another."
+    ]
+   }
+  },
+  {
+   "id": "dvp-emerging-adulthood-14",
+   "unit": "early-adulthood",
+   "topic": "emerging-adulthood",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Well-being rises on average from 18 to 25, and mental illness is also common at this age. How can both be true?",
+   "options": [
+    "One of the two findings is wrong",
+    "People do not know how they feel",
+    "Averages can rise while a sizeable group struggles",
+    "Well-being rises just because those who feel bad no longer take part in surveys at this age"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "More paths, more differences between people: this is typical for these years.",
+    "options": [
+     "Both have been found many times.",
+     "Self-reports of well-being are fairly reliable.",
+     "Right: freedom helps many, and others lose the structure and support they need.",
+     "Dropouts exist, but do not explain the whole rise."
+    ]
+   }
+  },
+  {
+   "id": "dvp-emerging-adulthood-15",
+   "unit": "early-adulthood",
+   "topic": "emerging-adulthood",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mariska, 45, and her daughter, 22, both change jobs and move to a new city this spring. Why does the daughter's move fit emerging adulthood and Mariska's less so?",
+   "options": [
+    "For the daughter such change is typical of her age and part of trying out",
+    "Mariska is not able to explore any more",
+    "Moving is a marker of adulthood",
+    "The daughter has less experience, and people with less experience change their jobs by accident"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same act can mean different things at different ages.",
+    "options": [
+     "Right: at 45 it is a nonnormative event for most people.",
+     "People explore at each age.",
+     "It is not among the main ones.",
+     "Nothing suggests an accident."
+    ]
+   }
+  },
+  {
+   "id": "dvp-emerging-adulthood-16",
+   "unit": "early-adulthood",
+   "topic": "emerging-adulthood",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Arnett talked with about 300 young Americans in several cities, many of them students. Which next step would test best whether his five features are special to this age?",
+   "options": [
+    "Ask 300 more students of the same age",
+    "Ask the 300 whether they liked the theory",
+    "Ask people aged 16, 22, 30 and 45, students and workers, the same questions",
+    "Write a second book in which each of the five features is described in more detail"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Studies of this kind find that the features are most common in the early twenties and are felt by many at other ages, too.",
+    "options": [
+     "This repeats the same group.",
+     "Liking is not a test.",
+     "Right: features that are as common at 45 are not special to 22.",
+     "More description is not a comparison."
+    ]
+   }
+  },
+  {
+   "id": "dvp-emerging-adulthood-17",
+   "unit": "early-adulthood",
+   "topic": "emerging-adulthood",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the summary.",
+   "why": {
+    "correct": "A period of life can be made by history. Adolescence itself was hardly spoken of before about 1900."
+   },
+   "specific": {
+    "frame": "Arnett describes the years from about 18 to ___. The most common answer to \"Are you an adult?\" at this age is ___. The period is most common in societies with ___.",
+    "slots": {
+     "a": {
+      "label": "Until",
+      "options": [
+       "25, sometimes up to 29",
+       "40"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "By then most people have settled."
+      }
+     },
+     "b": {
+      "label": "Answer",
+      "options": [
+       "yes and no",
+       "a clear no"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Few people of this age say this."
+      }
+     },
+     "c": {
+      "label": "Societies",
+      "options": [
+       "long schooling and late marriage",
+       "early marriage and work from the early teens"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There adult roles start at once."
+      }
+     }
+    },
+    "model": "Arnett describes the years from about 18 to 25, sometimes up to 29. The most common answer to \"Are you an adult?\" at this age is yes and no. The period is most common in societies with long schooling and late marriage."
+   }
+  }
+ ]
+}
