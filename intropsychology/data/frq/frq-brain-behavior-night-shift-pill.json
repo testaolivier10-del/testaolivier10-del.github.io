@@ -1,0 +1,179 @@
+{
+ "id": "frq-brain-behavior-night-shift-pill",
+ "type": "problem",
+ "points": 8,
+ "title": "A new pill for alertness",
+ "units": [
+  "brain-behavior"
+ ],
+ "topics": [
+  "neurotransmitters-psych",
+  "nervous-system-divisions",
+  "endocrine-behavior",
+  "genes-behavior"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Testing a pill",
+  "invented": true,
+  "text": "A company tests a pill that blocks the reuptake of norepinephrine. Sixty nurses who work nights are assigned at random to the pill or to a sugar pill that looks the same. Two hours later they do a test in which they press a key when a light appears.",
+  "table": {
+   "caption": "Results two hours after the pill (invented data for practice)",
+   "cols": [
+    "Group",
+    "Reaction time (ms)",
+    "Heart rate (beats per minute)"
+   ],
+   "rows": [
+    [
+     "New pill",
+     "270",
+     "84"
+    ],
+    [
+     "Sugar pill",
+     "300",
+     "70"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Describe what happens at a synapse when reuptake is blocked, and say whether this pill is an agonist or an antagonist in the wide sense.",
+   "rubric": [
+    {
+     "point": "More of the neurotransmitter stays in the gap for longer, so the next cell gets a stronger or longer message.",
+     "accept": [
+      "norepinephrine is not cleared as quickly"
+     ]
+    },
+    {
+     "point": "It increases the effect of norepinephrine, so it is an agonist in the wide sense.",
+     "accept": [
+      "agonist"
+     ]
+    }
+   ],
+   "sample": "Reuptake normally takes norepinephrine back into the neuron that released it. With reuptake blocked, it stays in the gap longer and keeps acting on the receptor sites. The effect of the neurotransmitter goes up, so in the wide sense the pill is an agonist."
+  },
+  {
+   "label": "b",
+   "points": 1,
+   "prompt": "By what percent was the reaction time shorter with the new pill than with the sugar pill?",
+   "rubric": [
+    {
+     "point": "(300 − 270)/300 = 10%.",
+     "accept": [
+      "10 percent"
+     ]
+    }
+   ],
+   "sample": "The difference is $300 - 270 = 30$ ms, and $30/300 = 0.10$, or 10%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         300,
+         270
+        ]
+       },
+       300
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "value": 30,
+       "why": "That is the difference in milliseconds. Divide it by the time with the sugar pill."
+      },
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         30,
+         270
+        ]
+       },
+       "why": "You divided by the time with the new pill. The comparison is with the sugar pill, 300 ms."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Which division of the autonomic nervous system does the change in heart rate resemble? Name one other body change that you would expect from the same division.",
+   "rubric": [
+    {
+     "point": "The sympathetic division.",
+     "accept": [
+      "sympathetic nervous system"
+     ]
+    },
+    {
+     "point": "One fitting change: wider pupils, slower digestion, a dry mouth, more sweat or wider airways.",
+     "accept": [
+      "any sympathetic effect"
+     ]
+    }
+   ],
+   "sample": "A faster heart is a sign of the sympathetic division. I would also expect wider pupils and a dry mouth."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "An advertisement says, \"Proven to give nurses safe, natural energy for life.\" Name two ways in which the claim goes beyond the data.",
+   "rubric": [
+    {
+     "point": "The test lasted two hours, so it says nothing about long-term use or safety.",
+     "accept": [
+      "one dose, one short test",
+      "the heart rate went up, which might matter for safety"
+     ]
+    },
+    {
+     "point": "The test measured the speed of a key press, not energy or how well nurses work.",
+     "accept": [
+      "reaction time is not the same as energy",
+      "\"natural\" does not mean safe, and nothing about it was tested"
+     ]
+    }
+   ],
+   "sample": "First, nurses were tested once, two hours after one pill. That cannot show that it is safe or that it works for life, and the higher heart rate is a reason to look more closely. Second, a faster key press is not the same as more energy or better work."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "In both groups some nurses were much faster than others. The company suggests that \"a gene for alertness\" explains this. Give one reason to doubt it.",
+   "rubric": [
+    {
+     "point": "Traits like this are linked to many genes with tiny effects, along with surroundings such as sleep.",
+     "accept": [
+      "no single gene",
+      "many claims about single genes failed in large samples",
+      "sleep before the shift could explain the differences"
+     ]
+    }
+   ],
+   "sample": "Alertness, like nearly all psychological traits, is linked to very many genes that each have a tiny effect, and to surroundings such as how long each nurse slept. Claims about one gene for a behavior have mostly failed when large samples were tested."
+  }
+ ]
+}
