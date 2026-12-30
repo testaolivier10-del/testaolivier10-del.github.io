@@ -342,9 +342,9 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "A painter paints half of a wall on day 1, half of the rest on day 2, half of what is then left on day 3, and so on. What fraction of the wall is painted after 5 days? You may type a fraction.",
+   "q": "A painter paints a third of a wall on day 1, a third of the rest on day 2, a third of what is then left on day 3, and so on. What fraction of the wall is painted after 4 days? You may type a fraction.",
    "why": {
-    "correct": "Each day the white part is halved, so after 5 days $\\frac{1}{32}$ is white. Painted: $\\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} + \\frac{1}{16} + \\frac{1}{32} = \\frac{31}{32}$."
+    "correct": "Each day $\\frac{2}{3}$ of the white part stays white, so after 4 days $\\frac{16}{81}$ is white. Painted: $\\frac{1}{3} + \\frac{2}{9} + \\frac{4}{27} + \\frac{8}{81} = \\frac{65}{81} \\approx 0.802$."
    },
    "numeric": {
     "from": {
@@ -354,8 +354,14 @@
       {
        "fn": "pow",
        "args": [
-        0.5,
-        5
+        {
+         "fn": "div",
+         "args": [
+          2,
+          3
+         ]
+        },
+        4
        ]
       }
      ]
@@ -364,12 +370,12 @@
     "tol": 0.002,
     "mistakes": [
      {
-      "value": 0.03125,
+      "value": 0.197531,
       "why": "That is the part that is still white."
      },
      {
-      "value": 0.9375,
-      "why": "That is the state after 4 days."
+      "value": 0.703704,
+      "why": "That is the state after 3 days."
      }
     ]
    }
