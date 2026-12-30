@@ -1,0 +1,659 @@
+{
+ "stimuli": {
+  "glucose-metabolism-s1": {
+   "kind": "quantitative",
+   "title": "One glucose, stage by stage",
+   "text": "The table follows a single glucose molecule until nothing is left of it.",
+   "source": "Typical values. The ATP of the last stage is an estimate",
+   "table": {
+    "caption": "From glucose to carbon dioxide and water",
+    "cols": [
+     "Stage",
+     "Where",
+     "Carbon dioxide released",
+     "ATP made at this stage"
+    ],
+    "rows": [
+     [
+      "Glycolysis",
+      "Fluid of the cell",
+      "0",
+      "2"
+     ],
+     [
+      "Pyruvate to acetyl-CoA",
+      "Mitochondrion",
+      "2",
+      "0"
+     ],
+     [
+      "Citric acid cycle",
+      "Mitochondrion",
+      "4",
+      "2"
+     ],
+     [
+      "Electron transport chain",
+      "Mitochondrion",
+      "0",
+      "about 27"
+     ]
+    ]
+   }
+  },
+  "glucose-metabolism-s2": {
+   "kind": "quantitative",
+   "title": "On the rowing machine",
+   "text": "A rower works at five rising speeds, a few minutes each. After each one, a drop of blood is tested for lactate.",
+   "invented": true,
+   "table": {
+    "caption": "Lactate at five speeds (invented data for practice)",
+    "cols": [
+     "Speed (watts)",
+     "Lactate in blood (mmol/L)"
+    ],
+    "rows": [
+     [
+      "100",
+      "1.1"
+     ],
+     [
+      "150",
+      "1.2"
+     ],
+     [
+      "200",
+      "1.8"
+     ],
+     [
+      "250",
+      "4.0"
+     ],
+     [
+      "300",
+      "8.6"
+     ]
+    ]
+   }
+  },
+  "glucose-metabolism-s3": {
+   "kind": "quantitative",
+   "title": "A labeled drink",
+   "text": "An invented volunteer at rest drinks 75 g of glucose whose carbon atoms can be traced. Six hours later, a lab adds up where the glucose went.",
+   "invented": true,
+   "table": {
+    "caption": "Where 75 g of glucose went (invented data for practice)",
+    "cols": [
+     "Fate of the glucose",
+     "Grams"
+    ],
+    "rows": [
+     [
+      "Burned to carbon dioxide and water",
+      "39"
+     ],
+     [
+      "Stored as liver glycogen",
+      "14"
+     ],
+     [
+      "Stored as muscle glycogen",
+      "16"
+     ],
+     [
+      "Turned into fat",
+      "2"
+     ],
+     [
+      "Still in blood, or in other molecules",
+      "4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-glucose-metabolism-1",
+   "unit": "metabolism",
+   "topic": "glucose-metabolism",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the end product of glycolysis?",
+   "options": [
+    "Two molecules of carbon dioxide",
+    "Two molecules of pyruvate",
+    "One molecule of glycogen",
+    "Six molecules of oxygen"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The word means \"splitting sugar\".",
+    "options": [
+     "Carbon dioxide is released in later steps, inside mitochondria.",
+     "Right: one glucose with six carbon atoms becomes two pyruvates with three each.",
+     "Glycogen is built from glucose. That is the opposite direction.",
+     "Oxygen is used at the end of the last stage. It is not made."
+    ]
+   }
+  },
+  {
+   "id": "ntr-glucose-metabolism-2",
+   "unit": "metabolism",
+   "topic": "glucose-metabolism",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "About how many ATP are made from one glucose in all?",
+   "stimulus": "glucose-metabolism-s1",
+   "why": {
+    "correct": "$2 + 0 + 2 + 27 = 31$. Books give 30 to 32, and older ones up to 38."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      0,
+      2,
+      27
+     ]
+    },
+    "prob": false,
+    "tol": 1.05,
+    "mistakes": [
+     {
+      "value": 27,
+      "why": "That is the last stage alone. Add the 2 from glycolysis and the 2 from the cycle."
+     },
+     {
+      "value": 4,
+      "why": "You left out the last stage, which makes most of the ATP."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-glucose-metabolism-3",
+   "unit": "metabolism",
+   "topic": "glucose-metabolism",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the ATP comes from the electron transport chain?",
+   "stimulus": "glucose-metabolism-s1",
+   "why": {
+    "correct": "$\\frac{27}{31} \\times 100 = 87\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      27,
+      31
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 2.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2,
+        31
+       ]
+      },
+      "why": "That is the share of glycolysis. Use the 27 of the last stage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-glucose-metabolism-4",
+   "unit": "metabolism",
+   "topic": "glucose-metabolism",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Glucose has 6 carbon atoms. How can you check that all of them have left?",
+   "stimulus": "glucose-metabolism-s1",
+   "options": [
+    "Add the carbon dioxide: 2 + 4 = 6",
+    "Add the ATP: 2 + 2 = 4",
+    "Count the four stages of the table",
+    "Count the water that is made"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You breathe out the carbon of your food.",
+    "options": [
+     "Right: each carbon dioxide holds one carbon atom.",
+     "ATP does not hold the carbon atoms of the glucose.",
+     "The number of stages says nothing about atoms.",
+     "Water has no carbon."
+    ]
+   }
+  },
+  {
+   "id": "ntr-glucose-metabolism-5",
+   "unit": "metabolism",
+   "topic": "glucose-metabolism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A poison blocks the electron transport chain. How much ATP can the cell still make from one glucose, and what happens to the cycle?",
+   "stimulus": "glucose-metabolism-s1",
+   "options": [
+    "About 27, and the cycle speeds up",
+    "About 1, and glycolysis stops at once",
+    "About 2, and the cycle stops as well",
+    "About 31, but more slowly"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cyanide and carbon monoxide do harm in part by blocking this last stage.",
+    "options": [
+     "The 27 come from the blocked stage.",
+     "Glycolysis can go on if pyruvate is turned into lactate.",
+     "Right: its electron carriers cannot unload, so the cycle has none left to use.",
+     "Most of the ATP needs the last stage."
+    ]
+   }
+  },
+  {
+   "id": "ntr-glucose-metabolism-6",
+   "unit": "metabolism",
+   "topic": "glucose-metabolism",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the table show?",
+   "stimulus": "glucose-metabolism-s2",
+   "options": [
+    "Lactate rises by the same amount at each step",
+    "Lactate falls when the work gets hard",
+    "Lactate is zero in easy work",
+    "Lactate stays low, then climbs fast"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Some lactate is made all the time, and other cells use it.",
+    "options": [
+     "It hardly changes at first and then rises steeply.",
+     "It rises.",
+     "It is 1.1 even at the lowest speed.",
+     "Right: from 100 to 150 watts it changes by 0.1, and from 250 to 300 by 4.6."
+    ]
+   }
+  },
+  {
+   "id": "ntr-glucose-metabolism-7",
+   "unit": "metabolism",
+   "topic": "glucose-metabolism",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as high is lactate at 300 watts as at 200 watts?",
+   "stimulus": "glucose-metabolism-s2",
+   "why": {
+    "correct": "$\\frac{8.6}{1.8} = 4.8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8.6,
+      1.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        8.6,
+        1.8
+       ]
+      },
+      "why": "You subtracted. \"How many times\" asks for a division."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        300,
+        200
+       ]
+      },
+      "why": "You compared the speeds. Compare the lactate values."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-glucose-metabolism-8",
+   "unit": "metabolism",
+   "topic": "glucose-metabolism",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does lactate climb at high speed?",
+   "stimulus": "glucose-metabolism-s2",
+   "options": [
+    "The muscles have run out of glucose",
+    "Pyruvate is made faster than mitochondria take it in",
+    "Fat turns into lactate in hard work",
+    "The lungs breathe out less carbon dioxide than at rest"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Glycolysis gives little ATP for each glucose, but it is very fast.",
+    "options": [
+     "Then there would be nothing to make lactate from.",
+     "Right: the surplus becomes lactate, which lets glycolysis go on.",
+     "Lactate comes from glucose.",
+     "They breathe out far more in hard work."
+    ]
+   }
+  },
+  {
+   "id": "ntr-glucose-metabolism-9",
+   "unit": "metabolism",
+   "topic": "glucose-metabolism",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The rower stops and rests. What happens to most of the lactate?",
+   "stimulus": "glucose-metabolism-s2",
+   "options": [
+    "Heart, muscle and liver take it up and use it",
+    "It stays in the muscle for days and makes it sore",
+    "It is stored as fat under the skin",
+    "It leaves in the urine and is lost"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Lactate is a fuel on its way to another cell, not a waste product.",
+    "options": [
+     "Right: it is turned back into pyruvate and burned, or the liver makes glucose from it.",
+     "It is back to the resting level within about an hour. Soreness has other causes.",
+     "That is not where it goes.",
+     "Little is lost that way."
+    ]
+   }
+  },
+  {
+   "id": "ntr-glucose-metabolism-10",
+   "unit": "metabolism",
+   "topic": "glucose-metabolism",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the glucose was stored as glycogen?",
+   "stimulus": "glucose-metabolism-s3",
+   "why": {
+    "correct": "$14 + 16 = 30$ g, and $\\frac{30}{75} \\times 100 = 40\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        14,
+        16
+       ]
+      },
+      75
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        16,
+        75
+       ]
+      },
+      "why": "That is muscle glycogen alone. Add the liver."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-glucose-metabolism-11",
+   "unit": "metabolism",
+   "topic": "glucose-metabolism",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A friend says: \"Extra sugar is turned straight into fat.\" What do these numbers say?",
+   "stimulus": "glucose-metabolism-s3",
+   "options": [
+    "The friend is right, since fat is the largest share",
+    "The body has no way to turn sugar into fat",
+    "Here most of it is burned or stored as glycogen",
+    "Sugar turns into protein first"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Too much total energy still adds fat, mostly because the fat eaten at the same time is stored.",
+    "options": [
+     "Fat is the smallest share here: 2 g of 75.",
+     "A little was. With large amounts over days, more is.",
+     "Right: together that is 69 of 75 g. While glucose is burned, less fat is burned.",
+     "The table shows no such step."
+    ]
+   }
+  },
+  {
+   "id": "ntr-glucose-metabolism-12",
+   "unit": "metabolism",
+   "topic": "glucose-metabolism",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose the volunteer had cycled for 2 hours just before the drink. Which share would grow most?",
+   "stimulus": "glucose-metabolism-s3",
+   "options": [
+    "Turned into fat",
+    "Still in the blood",
+    "Lost with the breath as whole glucose",
+    "Stored as muscle glycogen"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Where glucose goes depends on what the body needs at that time.",
+    "options": [
+     "Empty glycogen stores take in glucose first.",
+     "Muscles would take up glucose faster, not more slowly.",
+     "Glucose is not breathed out. Its carbon leaves as carbon dioxide after burning.",
+     "Right: the used stores are filled again."
+    ]
+   }
+  },
+  {
+   "id": "ntr-glucose-metabolism-13",
+   "unit": "metabolism",
+   "topic": "glucose-metabolism",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Follow a glucose molecule when there is plenty of oxygen.",
+   "why": {
+    "correct": "That last step is the reason why you have to breathe."
+   },
+   "specific": {
+    "frame": "Glycolysis splits it into two ___. Inside the mitochondrion each one loses a carbon and becomes ___. The carriers loaded on the way bring their electrons to ___.",
+    "slots": {
+     "a": {
+      "label": "After glycolysis",
+      "options": [
+       "pyruvates",
+       "fatty acids"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fatty acids are not made in glycolysis."
+      }
+     },
+     "b": {
+      "label": "In the mitochondrion",
+      "options": [
+       "acetyl-CoA",
+       "glycogen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glycogen is a store. It is not a step on the way to carbon dioxide."
+      }
+     },
+     "c": {
+      "label": "The end",
+      "options": [
+       "oxygen",
+       "nitrogen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nitrogen in the air takes no part in this."
+      }
+     }
+    },
+    "model": "Glycolysis splits it into two pyruvates. Inside the mitochondrion each one loses a carbon and becomes acetyl-CoA. The carriers bring their electrons to oxygen."
+   }
+  },
+  {
+   "id": "ntr-glucose-metabolism-14",
+   "unit": "metabolism",
+   "topic": "glucose-metabolism",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A red blood cell has no mitochondria. How does it get its ATP?",
+   "options": [
+    "From fatty acids in the blood",
+    "From glycolysis, with lactate as the end product",
+    "From the oxygen that it carries",
+    "From ATP that the liver sends"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The liver takes the lactate and makes glucose from it again.",
+    "options": [
+     "Burning fat needs mitochondria.",
+     "Right: this gives 2 ATP for each glucose.",
+     "It carries oxygen and cannot use it.",
+     "Cells do not send ATP to one another as fuel."
+    ]
+   }
+  },
+  {
+   "id": "ntr-glucose-metabolism-15",
+   "unit": "metabolism",
+   "topic": "glucose-metabolism",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Thiamin is part of a coenzyme needed to turn pyruvate into acetyl-CoA. A person has had too little thiamin for weeks. Which results fit? Select all that apply.",
+   "options": [
+    "Pyruvate and lactate in the blood rise",
+    "Glycolysis stops at its first step",
+    "The body makes more ATP from glucose",
+    "The brain suffers early"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "You will meet the disease, beriberi, in the chapter on vitamins.",
+    "options": [
+     "Right: what comes before the slow step piles up.",
+     "Not right: it needs no thiamin.",
+     "Not right: the largest part of the ATP lies behind the slow step.",
+     "Right: it depends on glucose and needs much energy."
+    ]
+   }
+  },
+  {
+   "id": "ntr-glucose-metabolism-16",
+   "unit": "metabolism",
+   "topic": "glucose-metabolism",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these make carbon dioxide? Select all that apply.",
+   "options": [
+    "Glycolysis",
+    "The electron transport chain",
+    "The citric acid cycle",
+    "Turning pyruvate into lactate"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The other two carbon atoms leave when pyruvate becomes acetyl-CoA.",
+    "options": [
+     "Not right: all six carbon atoms are still there, in two pyruvates.",
+     "Not right: it makes water.",
+     "Right: four carbon atoms of each glucose leave here.",
+     "Not right: both have three carbon atoms."
+    ]
+   }
+  },
+  {
+   "id": "ntr-glucose-metabolism-17",
+   "unit": "metabolism",
+   "topic": "glucose-metabolism",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Glycolysis alone gives 2 ATP for each glucose. With oxygen, a cell gets about 31. A yeast cell needs 620 ATP. How many glucose molecules does it need without and with oxygen?",
+   "options": [
+    "310 without and 20 with",
+    "20 without and 310 with",
+    "1,240 without and 620 with",
+    "622 without and 651 with"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why yeast without oxygen eats sugar so quickly.",
+    "options": [
+     "Right: 620 divided by 2 is 310, and 620 divided by 31 is 20.",
+     "You swapped the two. The poor method needs more glucose.",
+     "Divide the need by the yield. Do not multiply.",
+     "You added the yield to the need."
+    ]
+   }
+  }
+ ]
+}

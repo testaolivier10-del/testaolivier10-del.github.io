@@ -1,0 +1,71 @@
+{
+ "topic": "glucose-metabolism",
+ "hook": "Hold your breath, and within a minute your body insists on air. Almost all of that oxygen has one job: it waits at the end of a line of reactions that begins with a molecule of sugar or fat.",
+ "prereq": [
+  {
+   "q": "What is ATP?",
+   "options": [
+    "A molecule that carries energy within a cell",
+    "A store of energy for the winter",
+    "A hormone from the pancreas"
+   ],
+   "correct": 0,
+   "why": "It is used and made again within minutes.",
+   "review": "metabolism-overview"
+  },
+  {
+   "q": "Which cells have no mitochondria?",
+   "options": [
+    "Red blood cells",
+    "Liver cells",
+    "Heart muscle cells"
+   ],
+   "correct": 0,
+   "why": "They must live on glucose.",
+   "review": "carbohydrate-functions"
+  }
+ ],
+ "figure": {
+  "figure": "glucose-metabolism-stages",
+  "caption": "Count the carbon atoms as you go down. Where do they leave?"
+ },
+ "chain": [
+  {
+   "cause": "Glycolysis splits glucose",
+   "effect": "two pyruvates and 2 ATP, without oxygen"
+  },
+  {
+   "cause": "Pyruvate enters a mitochondrion and loses a carbon",
+   "effect": "acetyl-CoA and carbon dioxide"
+  },
+  {
+   "cause": "The citric acid cycle takes the rest apart",
+   "effect": "more carbon dioxide, and carriers full of electrons"
+  },
+  {
+   "cause": "The electron transport chain hands the electrons to oxygen",
+   "effect": "water and most of the ATP"
+  }
+ ],
+ "ideas": [
+  "<b>Glycolysis:</b> outside mitochondria, fast, 2 ATP, no oxygen needed.",
+  "<b>Lactate</b> forms when pyruvate is made faster than mitochondria can take it in. It is a fuel for other cells.",
+  "<b>Acetyl-CoA</b> is the meeting point: glucose, fat and many amino acids all pass through it.",
+  "With oxygen, one glucose gives about 30 to 32 ATP."
+ ],
+ "misconception": {
+  "wrong": "Lactic acid stays in the muscles and makes them sore the next day.",
+  "right": "Lactate is back to its resting level within about an hour. Soreness a day later comes from small damage and repair in the muscle."
+ },
+ "check": [
+  "ntr-glucose-metabolism-1",
+  "ntr-glucose-metabolism-2",
+  "ntr-glucose-metabolism-4",
+  "ntr-glucose-metabolism-5",
+  "ntr-glucose-metabolism-8",
+  "ntr-glucose-metabolism-13",
+  "ntr-glucose-metabolism-14",
+  "ntr-glucose-metabolism-16"
+ ],
+ "summary": "Glucose is burned in stages. Glycolysis splits it into two pyruvates and gives 2 ATP without oxygen. In mitochondria, pyruvate becomes acetyl-CoA, the citric acid cycle releases carbon dioxide, and the electron transport chain uses oxygen to make most of the ATP. When mitochondria cannot keep up, pyruvate becomes lactate."
+}
