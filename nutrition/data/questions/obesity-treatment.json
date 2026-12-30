@@ -1,0 +1,608 @@
+{
+ "stimuli": {
+  "obesity-treatment-s1": {
+   "kind": "quantitative",
+   "title": "A trial and what came after",
+   "text": "Adults with obesity or overweight and no diabetes got semaglutide or a placebo once a week for 68 weeks, all with coaching on food and activity. In a follow-up, 327 of them stopped both the shots and the coaching and were weighed again a year later.",
+   "source": "Wilding and others, New England Journal of Medicine 2021, and Diabetes, Obesity and Metabolism 2022 (STEP 1)",
+   "table": {
+    "caption": "Average change in body weight",
+    "cols": [
+     "Time",
+     "Semaglutide",
+     "Placebo"
+    ],
+    "rows": [
+     [
+      "Change after 68 weeks, all 1,961 people",
+      "−14.9%",
+      "−2.4%"
+     ],
+     [
+      "Follow-up group: change after 68 weeks",
+      "−17.3%",
+      "−2.0%"
+     ],
+     [
+      "Follow-up group: regained in the year after",
+      "11.6 points",
+      "1.9 points"
+     ]
+    ]
+   }
+  },
+  "obesity-treatment-s2": {
+   "kind": "quantitative",
+   "title": "Two operations",
+   "text": "A surgeon explains two operations with a table.",
+   "source": "Averages: MSD Manual, Metabolic and Bariatric Surgery (read December 2026)",
+   "table": {
+    "caption": "Sleeve and bypass",
+    "cols": [
+     "Feature",
+     "Sleeve gastrectomy",
+     "Gastric bypass"
+    ],
+    "rows": [
+     [
+      "Stomach",
+      "About 80% is removed",
+      "A small pouch is made. The rest stays but gets no food"
+     ],
+     [
+      "Small intestine",
+      "Unchanged",
+      "The first part is bypassed"
+     ],
+     [
+      "Average loss of body weight after 5 years",
+      "About 23%",
+      "About 26%"
+     ]
+    ]
+   }
+  },
+  "obesity-treatment-s3": {
+   "kind": "text",
+   "title": "A talk at the pharmacy",
+   "text": "Read the conversation. Then answer the questions.",
+   "source": "Invented conversation for practice",
+   "passage": "<p><b>Dana:</b> My cousin gave me two of her weekly shots. She has diabetes. I just want to look good at a wedding.</p><p><b>Pharmacist:</b> Please do not use them. Has anybody asked about your health? Thyroid cancer in the family, trouble with the pancreas, a pregnancy?</p><p><b>Dana:</b> No. I also saw a cheap one online, \"same as the brand\".</p><p><b>Pharmacist:</b> Some of those are mixed badly or are fakes. These drugs are for a medical condition, with a doctor who follows you.</p><p><b>Dana:</b> I had not thought of that. I will give them back to her.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-obesity-treatment-1",
+   "unit": "energy-weight",
+   "topic": "obesity-treatment",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How do GLP-1 medicines lower food intake?",
+   "options": [
+    "They act like a gut hormone that signals fullness",
+    "They burn fat in the fat cells by themselves",
+    "They block the enzymes that digest fat",
+    "They fill the stomach like a balloon"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The body's own GLP-1 is gone within minutes. The medicines last for a day to a week.",
+    "options": [
+     "Right: hunger falls, and the stomach empties more slowly.",
+     "They act mainly on the brain and the gut.",
+     "Another, older drug does that.",
+     "A balloon is a device and not a medicine."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-treatment-2",
+   "unit": "energy-weight",
+   "topic": "obesity-treatment",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many percentage points more did the medicine group lose than the placebo group, among all 1,961 people?",
+   "stimulus": "obesity-treatment-s1",
+   "why": {
+    "correct": "$14.9 - 2.4 = 12.5$ percentage points. This is the effect of the medicine itself."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      14.9,
+      2.4
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 14.9,
+      "why": "The placebo group lost weight too. Subtract its 2.4%."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        14.9,
+        2.4
+       ]
+      },
+      "why": "You added. Compare the groups by subtraction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-treatment-3",
+   "unit": "energy-weight",
+   "topic": "obesity-treatment",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of the lost weight came back within a year after stopping semaglutide? Give a percent.",
+   "stimulus": "obesity-treatment-s1",
+   "why": {
+    "correct": "$\\frac{11.6}{17.3} \\times 100 = 67\\%$, about two thirds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      11.6,
+      17.3
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        17.3,
+        11.6
+       ]
+      },
+      "why": "That is what was still lost. Divide what came back by what was lost."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        11.6,
+        14.9
+       ]
+      },
+      "why": "Use the loss of the follow-up group, 17.3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-treatment-4",
+   "unit": "energy-weight",
+   "topic": "obesity-treatment",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the regain suggest about obesity?",
+   "stimulus": "obesity-treatment-s1",
+   "options": [
+    "The medicine did not work",
+    "The people had not tried",
+    "It acts like a lasting condition",
+    "Weight can be fixed by one good year"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "People who start should know that it may be a long treatment.",
+    "options": [
+     "It worked while it was taken.",
+     "Regain is what biology pushes for.",
+     "Right: when the treatment stops, hunger returns, as blood pressure does after its pills stop.",
+     "The table shows the opposite."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-treatment-5",
+   "unit": "energy-weight",
+   "topic": "obesity-treatment",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did the placebo group lose some weight as well?",
+   "stimulus": "obesity-treatment-s1",
+   "options": [
+    "The placebo held a little semaglutide",
+    "It got coaching on food and activity",
+    "Salt water burns fat",
+    "Its members were lighter at the start"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Without that group, the medicine would get credit for the coaching.",
+    "options": [
+     "A placebo holds no drug.",
+     "Right: both groups did. The placebo group shows what that does alone.",
+     "It has no such effect.",
+     "The groups were drawn by lot and were alike."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-treatment-6",
+   "unit": "energy-weight",
+   "topic": "obesity-treatment",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do both operations change besides the size of the stomach?",
+   "stimulus": "obesity-treatment-s2",
+   "options": [
+    "The number of taste buds",
+    "The place of the liver",
+    "The kind of blood cells",
+    "Gut hormones and hunger"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why the name now has \"metabolic\" in it.",
+    "options": [
+     "The operations do not touch the tongue.",
+     "The liver stays where it is.",
+     "Blood cells are made in bone marrow.",
+     "Right: ghrelin falls and GLP-1 rises after meals. That is a large part of the effect."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-treatment-7",
+   "unit": "energy-weight",
+   "topic": "obesity-treatment",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After which operation is a lack of iron and calcium more likely, and why?",
+   "stimulus": "obesity-treatment-s2",
+   "options": [
+    "Bypass, since food skips the duodenum",
+    "Sleeve, since the duodenum is removed",
+    "Sleeve, since the stomach makes iron",
+    "Bypass, since bones are cut in the operation"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both groups need supplements and blood tests for life, set by their team.",
+    "options": [
+     "Right: much iron and calcium is absorbed there.",
+     "The sleeve leaves the intestine unchanged.",
+     "The stomach makes no iron. Its acid helps to absorb it.",
+     "Bones are not part of it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-treatment-8",
+   "unit": "energy-weight",
+   "topic": "obesity-treatment",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Three months after a bypass, a patient feels dizzy, sweaty and has cramps 20 minutes after sweet drinks. What is the likely cause?",
+   "stimulus": "obesity-treatment-s2",
+   "options": [
+    "An allergy to sugar",
+    "Dumping syndrome",
+    "Lack of vitamin A",
+    "Too much stomach acid"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Smaller meals with less sugar usually help. The care team should know about it.",
+    "options": [
+     "Sugar does not set off the immune system.",
+     "Right: sugar rushes into the intestine and pulls water in.",
+     "That would show in the eyes and takes long.",
+     "That causes burning, not this pattern."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-treatment-9",
+   "unit": "energy-weight",
+   "topic": "obesity-treatment",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which vitamin is most at risk when much of the stomach is out of use?",
+   "stimulus": "obesity-treatment-s2",
+   "options": [
+    "Vitamin C",
+    "Vitamin K",
+    "Vitamin B12",
+    "Vitamin E"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You will meet that stomach protein in the topic on vitamin B12.",
+    "options": [
+     "It is absorbed in the small intestine without help from the stomach.",
+     "It needs fat and bile, and less so the stomach.",
+     "Right: acid and a protein from the stomach are needed for it.",
+     "It is absorbed with fat in the small intestine."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-treatment-10",
+   "unit": "energy-weight",
+   "topic": "obesity-treatment",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the main reason not to take the cousin's shots?",
+   "stimulus": "obesity-treatment-s3",
+   "options": [
+    "They work in people with diabetes and in nobody else",
+    "Shots are weaker than pills",
+    "The wedding is too soon",
+    "Nobody has checked whether they are safe for Dana"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "And the cousin needs her medicine herself.",
+    "options": [
+     "They also work in people without it.",
+     "That is not the point here.",
+     "Timing is not the safety problem.",
+     "Right: a prescription belongs to one person and one history."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-treatment-11",
+   "unit": "energy-weight",
+   "topic": "obesity-treatment",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which question of the pharmacist concerns a boxed warning on this group of drugs?",
+   "stimulus": "obesity-treatment-s3",
+   "options": [
+    "The one about pregnancy",
+    "The one about thyroid cancer",
+    "The one about the pancreas",
+    "The one about the wedding"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The warning comes from studies in rats and mice. It has not been settled for humans, so care is taken.",
+    "options": [
+     "It matters, but it is not the boxed warning.",
+     "Right: a rare kind of thyroid cancer in the person or family rules these drugs out.",
+     "It matters, but it is not in the box.",
+     "The pharmacist did not ask about it, and it is no safety question."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-treatment-12",
+   "unit": "energy-weight",
+   "topic": "obesity-treatment",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Dana says that the online product is \"same as the brand\". What is the best answer?",
+   "stimulus": "obesity-treatment-s3",
+   "options": [
+    "Nobody can know that",
+    "It is the same if the price is lower",
+    "It is the same if the label looks good",
+    "It is better, since it is newer"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The FDA has warned about fake and unapproved versions.",
+    "options": [
+     "Right: the content, the strength and the cleanliness are open.",
+     "A price proves nothing about the content.",
+     "Labels are easy to copy.",
+     "New or not, it has not been checked."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-treatment-13",
+   "unit": "energy-weight",
+   "topic": "obesity-treatment",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Explain why medicine and surgery need nutrition care.",
+   "why": {
+    "correct": "The goal is health, and not the lowest number on a scale."
+   },
+   "specific": {
+    "frame": "A person who eats much less also takes in less ___ and fewer vitamins. Part of the lost weight is ___. Care teams therefore plan food, blood tests and ___ exercise.",
+    "slots": {
+     "a": {
+      "label": "Less of",
+      "options": [
+       "protein",
+       "oxygen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Oxygen comes from the air and not from food."
+      }
+     },
+     "b": {
+      "label": "Also lost",
+      "options": [
+       "muscle",
+       "brain tissue"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is not what is lost in such treatment."
+      }
+     },
+     "c": {
+      "label": "Kind of exercise",
+      "options": [
+       "strength",
+       "eye"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Eye exercise does nothing for muscle mass."
+      }
+     }
+    },
+    "model": "A person who eats much less also takes in less protein and fewer vitamins. Part of the lost weight is muscle. Care teams therefore plan food, blood tests and strength exercise."
+   }
+  },
+  {
+   "id": "ntr-obesity-treatment-14",
+   "unit": "energy-weight",
+   "topic": "obesity-treatment",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which effects of GLP-1 medicines are common? Select all that apply.",
+   "options": [
+    "Nausea",
+    "Better hearing",
+    "Constipation or diarrhea",
+    "Red hair"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Rare but serious are gallstones and inflammation of the pancreas. Strong belly pain needs a doctor.",
+    "options": [
+     "Right: it is the most common one, often in the first weeks.",
+     "Not right: there is no such effect.",
+     "Right: the gut slows down or is upset.",
+     "Not right: they do not act on hair color."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-treatment-15",
+   "unit": "energy-weight",
+   "topic": "obesity-treatment",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can be said about surgery for obesity? Select all that apply.",
+   "options": [
+    "It is cosmetic surgery",
+    "It works without follow-up",
+    "It has no risks",
+    "In long studies, fewer people die than without it"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Most of these long studies are not randomized, so some of the difference may come from who was chosen.",
+    "options": [
+     "Not right: it is done for health, for example for type 2 diabetes.",
+     "Not right: supplements and checks are needed for life.",
+     "Not right: about 1 in 1,000 people dies, and about 4 in 100 have a serious complication.",
+     "Right: deaths from all causes are about a quarter lower."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-treatment-16",
+   "unit": "energy-weight",
+   "topic": "obesity-treatment",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a trial, people with heart disease who took semaglutide had fewer heart attacks and strokes, and the benefit showed before most of the weight was lost. What does this suggest?",
+   "options": [
+    "The trial was too short to count",
+    "Weight has no link with heart disease in people",
+    "The drug may help in other ways too",
+    "The placebo caused the heart attacks"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Weight is one path to better health, and not the only one.",
+    "options": [
+     "It ran for more than three years on average.",
+     "One trial of a drug cannot show that.",
+     "Right: effects on inflammation, glucose and blood vessels are being studied.",
+     "A placebo holds no active drug."
+    ]
+   }
+  },
+  {
+   "id": "ntr-obesity-treatment-17",
+   "unit": "energy-weight",
+   "topic": "obesity-treatment",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a trial of 72 weeks, people on the pill orforglipron lost 11.1% on average and people on a placebo 2.1% (all treated people). How many percentage points did the pill add?",
+   "why": {
+    "correct": "$11.1 - 2.1 = 9.0$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      11.1,
+      2.1
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        11.1,
+        2.1
+       ]
+      },
+      "why": "That is a ratio. Points are a plain difference."
+     }
+    ]
+   }
+  }
+ ]
+}

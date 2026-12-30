@@ -1382,7 +1382,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    4,
+    5,
+    6
    ],
    "searchPhrase": "underweight and health explained"
   },
@@ -1485,7 +1487,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "blood pressure and diet explained"
   },
@@ -7755,6 +7760,46 @@
    ]
   },
   {
+   "id": "constitutional-thinness",
+   "term": "constitutional thinness",
+   "aliases": [],
+   "taughtIn": "underweight",
+   "dependsOn": [
+    "underweight"
+   ]
+  },
+  {
+   "id": "unintentional-weight-loss",
+   "term": "unintentional weight loss",
+   "aliases": [
+    "unintended weight loss"
+   ],
+   "taughtIn": "underweight",
+   "dependsOn": [
+    "underweight"
+   ]
+  },
+  {
+   "id": "food-enrichment",
+   "term": "food enrichment for people who eat little",
+   "aliases": [],
+   "taughtIn": "underweight",
+   "dependsOn": [
+    "energy-density"
+   ]
+  },
+  {
+   "id": "oral-nutrition-supplement",
+   "term": "oral nutrition supplement",
+   "aliases": [
+    "oral nutrition supplements"
+   ],
+   "taughtIn": "underweight",
+   "dependsOn": [
+    "registered-dietitian"
+   ]
+  },
+  {
    "id": "total-body-water",
    "term": "total body water",
    "aliases": [
@@ -8078,6 +8123,61 @@
    "dependsOn": [
     "potassium-chloride",
     "sodium-chloride"
+   ]
+  },
+  {
+   "id": "systolic-pressure",
+   "term": "systolic pressure",
+   "aliases": [
+    "systolic"
+   ],
+   "taughtIn": "blood-pressure-diet",
+   "dependsOn": []
+  },
+  {
+   "id": "diastolic-pressure",
+   "term": "diastolic pressure",
+   "aliases": [
+    "diastolic"
+   ],
+   "taughtIn": "blood-pressure-diet",
+   "dependsOn": []
+  },
+  {
+   "id": "hypertension",
+   "term": "hypertension",
+   "aliases": [],
+   "taughtIn": "blood-pressure-diet",
+   "dependsOn": [
+    "systolic-pressure",
+    "diastolic-pressure"
+   ]
+  },
+  {
+   "id": "salt-sensitivity",
+   "term": "salt sensitivity",
+   "aliases": [
+    "salt-sensitive",
+    "salt sensitive"
+   ],
+   "taughtIn": "blood-pressure-diet",
+   "dependsOn": [
+    "hypertension",
+    "sodium-chloride"
+   ]
+  },
+  {
+   "id": "dash-eating-plan",
+   "term": "DASH eating plan",
+   "aliases": [
+    "DASH",
+    "DASH pattern",
+    "DASH diet"
+   ],
+   "taughtIn": "blood-pressure-diet",
+   "dependsOn": [
+    "hypertension",
+    "eating-pattern"
    ]
   }
  ],
