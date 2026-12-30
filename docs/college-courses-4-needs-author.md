@@ -135,3 +135,9 @@ Doubts for a person, one line each.
 - Nutrition chapters 3 and 4: facts still from memory are listed in `college-courses-4-reviews/nutrition-digestion-absorption-accuracy.md` and `nutrition-carbohydrates-accuracy.md`.
 - Nutrition 2.3 (Dietary Guidelines): the numbers were read in two copies of the PDF and two summaries, not in the official file (realfood.gov). Compare once before launch. The debate is told without a verdict: please read the wording once.
 - Nutrition 2.7: the FDA front-of-package label is told as "still a proposal in June 2026", and "healthy" has until February 2028. Check both on the day of launch.
+- Nutrition 15.4 (HIV and breastfeeding, alcohol), 15.5 and 15.7 (formula, infant botulism signs, choking): a pediatrician or lactation consultant should read them once.
+- Nutrition 15.5: FDA proposed new nutrient levels for infant formula in October 2026, and two powdered brands were recalled for infant botulism (2025, 2026). Check both on the day of launch.
+- Nutrition 16.2: USDA proposed new school meal rules in December 2026 (comments until January 4, 2027). Check on the day of launch.
+- Nutrition 16.6 (food and medicines): a pharmacist should read it once. Facts still from memory in chapters 15 and 16 are listed in the two accuracy reports.
+- Calculus, typed answers: `√x e^x` without brackets is read as √(x·e^x), so a right answer typed that way is marked wrong (the preview shows it; 5.3 item 12 has a note). Should `√` stop after one number or letter? One change in `ccl-cas.js` for all chapters.
+- Nutrition 12.2 (calcium): the page gives the 2018 advice of the US Preventive Services Task Force on calcium and vitamin D pills. Check whether a final new version (draft on falls and fractures) has replaced it.
