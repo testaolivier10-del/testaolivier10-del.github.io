@@ -69,3 +69,20 @@ allowed in the map only when the word is a concept's term or alias there; otherw
 - A slot explanation in `fill` needs 20 characters or more. A set has 3 to 5 items.
 - Fixed: preview boxes were looked for under another course's class name in `scripts/lib/developmentalpsychology-map.mjs`.
 - Practices: 1 explain, 2 apply, 3 evaluate a study, 4 data, 5 compare ages, 6 variation or warning sign. Use 5 and 6 where the topic allows; chapters 1 and 2 have few of them.
+
+## Notes for Sociology
+From the first author (chapters 1 and 2). Nothing in the engine needed more than two small repairs: passages are now read by the order check, and preview boxes use the class `sgy-preview`.
+- **Half problems, 40% in sets, with little to calculate:** any item in a set counts as a problem. Each topic has three sets of 3 or 4 items (10 or 11 of 17 items) and 6 or 7 items alone. Usual mix:
+  one small table with a percent, a gap or a ratio (3 or 4 `num` a topic), then "what does this show", "what does it not show" and "what would X say"; one real table with its source;
+  one passage. 14 of the 17 or more are apply or analyze.
+- **A passage set:** `T.set(title, 'Read the passage. Then answer the questions.', kind='text', passage='...', source='Invented passage for practice')`. A text set needs `source`, not `invented`. Field notes,
+  two columns, a letter or two reports on one event work well: ask which idea fits, what the last line adds, what it cannot show. For quotes inside a passage use ‘ ’.
+- Useful recipes: `pct`, `pctChange`, `sub`, `div`, `mul`, `average`, `ratePer`. `prob` is off in `num`. Say "percentage points" when two percents are subtracted.
+- **Terms owned by chapters 1 and 2** (use them, do not claim them): society, social structure and social pattern (1.1; 2.1 repeats the first two in a line), empirical evidence (1.5), social institution
+  (2.1), power, capitalism, social class, class consciousness (2.3), definition of the situation (2.4), patriarchy, standpoint theory, intersectionality (2.5), reciprocity, free rider (2.6), discourse (2.7).
+  The Thomas theorem is described in 2.4 without its name: 5.5 owns the name. False consciousness, rationalization, alienation, anomie, agency, norm, status and role are not used in chapters 1 and 2.
+- `everydayWords` has the outline check's list plus culture, group, inequality, discrimination, organization, symbol, wealth, poverty, household, unemployment and labor union. The topic that owns one still teaches it.
+  A term with a bracket, such as "power (sociology)", is not scanned: use it when the bare word has a daily sense.
+- Settings already used: marriage age, dining halls, unemployment, a closed child care center, Manchester, crime beliefs (Gallup and BJS), a farmers' market, a bakery, union membership, a beach path, weekly pay by race and
+  gender, a shared garden, a pool, a cafeteria, a volunteer fire company, a night bus.
+- `written(...)` lists absolute words in wrong options: keep them at zero, since the bank limit is 2.4%. Its "longest" note may stay for at most 4 in 10 single items.
