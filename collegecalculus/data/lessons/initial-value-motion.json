@@ -1,0 +1,71 @@
+{
+ "topic": "initial-value-motion",
+ "hook": "Lean over the rail of a bridge, toss a stone straight up and count until you hear the splash. With that one number and the pull of gravity you can work out how high the bridge is. All you need is to go back from acceleration to velocity to height.",
+ "prereq": [
+  {
+   "q": "What is $\\int (6t - 4)\\,dt$?",
+   "options": [
+    "$3t^2 - 4t + C$",
+    "$6 + C$",
+    "$6t^2 - 4t + C$"
+   ],
+   "correct": 0,
+   "why": "Add 1 to each exponent and divide by the new one.",
+   "review": "antiderivatives"
+  },
+  {
+   "q": "$s(t)$ is a position. What is $s''(t)$?",
+   "options": [
+    "the acceleration",
+    "the velocity",
+    "the distance"
+   ],
+   "correct": 0,
+   "why": "The first derivative is the velocity, the second is the acceleration.",
+   "review": "higher-derivatives"
+  }
+ ],
+ "figure": {
+  "figure": "initial-value-motion-stone",
+  "caption": "Read from top to bottom. Each graph is an antiderivative of the one above it, and the dot on the left is the value you have to know."
+ },
+ "chain": [
+  {
+   "cause": "The acceleration is known",
+   "effect": "an antiderivative gives the velocity, up to a constant"
+  },
+  {
+   "cause": "The velocity at one time is known",
+   "effect": "the first constant is fixed"
+  },
+  {
+   "cause": "One more antiderivative",
+   "effect": "gives the position, up to a constant"
+  },
+  {
+   "cause": "The position at one time is known",
+   "effect": "everything is fixed"
+  }
+ ],
+ "ideas": [
+  "First find the general antiderivative, then use the known value to find the constant.",
+  "Each step back needs one known value. From acceleration to position you need two.",
+  "Choose a positive direction and keep it. With up as positive, gravity is −9.8 m/s².",
+  "The highest point is where $v = 0$. The ground is where $s = 0$."
+ ],
+ "misconception": {
+  "wrong": "The constant $C$ is the given value.",
+  "right": "That holds when the formula without $C$ gives 0 there. For $y = 2x^3 - 4x + C$ and $y(1) = 3$ the constant is 5."
+ },
+ "check": [
+  "ccl-initial-value-motion-10",
+  "ccl-initial-value-motion-1",
+  "ccl-initial-value-motion-2",
+  "ccl-initial-value-motion-3",
+  "ccl-initial-value-motion-6",
+  "ccl-initial-value-motion-7",
+  "ccl-initial-value-motion-11",
+  "ccl-initial-value-motion-14"
+ ],
+ "summary": "An initial value problem gives a derivative and one value. Find the antiderivative with its constant, put in the value, and solve for the constant. For motion do this twice, from acceleration to velocity and from velocity to position. The known values are the start velocity and the start position."
+}

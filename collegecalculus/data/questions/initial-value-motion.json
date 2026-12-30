@@ -1,0 +1,696 @@
+{
+ "stimuli": {
+  "initial-value-motion-s1": {
+   "kind": "visual",
+   "title": "One floor up",
+   "text": "An elevator starts from rest at time 0. For 6 seconds its acceleration is $a(t) = 0.6 - 0.2t$ meters per second squared, with up as positive. The graph shows $a(t)$.",
+   "invented": true,
+   "figure": "initial-value-motion-elevator"
+  },
+  "initial-value-motion-s2": {
+   "kind": "quantitative",
+   "title": "A package from a drone",
+   "text": "A drone climbs at 4.9 m/s. At a height of 58.8 m it lets go of a package. From then on the package moves in free fall, with acceleration $-9.8$ m/s². Air resistance is ignored, and up is positive. The clock starts at the release.",
+   "invented": true,
+   "table": {
+    "caption": "The moment of release (invented data for practice)",
+    "cols": [
+     "Known at $t = 0$",
+     "Value"
+    ],
+    "rows": [
+     [
+      "height",
+      "58.8 m"
+     ],
+     [
+      "velocity",
+      "4.9 m/s upward"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-initial-value-motion-1",
+   "unit": "optimization-newton",
+   "topic": "initial-value-motion",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the velocity $v(t)$ in meters per second.",
+   "stimulus": "initial-value-motion-s1",
+   "why": {
+    "correct": "An antiderivative of $a$ is $0.6t - 0.1t^2 + C$. From rest means $v(0) = 0$, so $C = 0$."
+   },
+   "expr": {
+    "answer": "0.6t-0.1t^2",
+    "lhs": "v(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0,
+     6
+    ],
+    "mistakes": [
+     {
+      "expr": "0.6t-0.2t^2",
+      "why": "The antiderivative of $0.2t$ is $0.1t^2$."
+     },
+     {
+      "expr": "-0.2",
+      "why": "That is the derivative of $a$. You need to go the other way."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-initial-value-motion-2",
+   "unit": "optimization-newton",
+   "topic": "initial-value-motion",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the greatest speed of the elevator, in m/s?",
+   "stimulus": "initial-value-motion-s1",
+   "why": {
+    "correct": "$v$ is largest where $a(t) = 0$, at $t = 3$. There $v(3) = 1.8 - 0.9 = 0.9$ m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "0.6x-0.1x^2",
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the time in seconds. Put it into $v$."
+     },
+     {
+      "value": 0.6,
+      "why": "That is the greatest acceleration."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-initial-value-motion-3",
+   "unit": "optimization-newton",
+   "topic": "initial-value-motion",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far does the elevator rise in the 6 seconds, in meters?",
+   "stimulus": "initial-value-motion-s1",
+   "why": {
+    "correct": "$s(t) = 0.3t^2 - \\frac{t^3}{30}$ with $s(0) = 0$. So $s(6) = 10.8 - 7.2 = 3.6$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "0.3x^2-x^3/30",
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "That is $v(6)$. The elevator stops there, but it has moved."
+     },
+     {
+      "value": -3.6,
+      "why": "The antiderivative of $0.6t$ is $0.3t^2$, which gives 10.8, and $\\frac{t^3}{30}$ gives 7.2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-initial-value-motion-4",
+   "unit": "optimization-newton",
+   "topic": "initial-value-motion",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens after 3 seconds, when the acceleration turns negative?",
+   "stimulus": "initial-value-motion-s1",
+   "options": [
+    "The elevator goes back down",
+    "The elevator still rises but slows down",
+    "The elevator stands still",
+    "The elevator rises faster and faster"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The sign of $a$ tells you about the change of $v$, not about the direction of motion.",
+    "options": [
+     "The velocity is still positive until 6 s, so it goes on rising.",
+     "Right: velocity up, acceleration down. At 6 s it stops, one floor higher.",
+     "At 3 s it is at its fastest.",
+     "That was in the first 3 seconds."
+    ]
+   }
+  },
+  {
+   "id": "ccl-initial-value-motion-5",
+   "unit": "optimization-newton",
+   "topic": "initial-value-motion",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the package have a velocity of 4.9 m/s upward at the release?",
+   "stimulus": "initial-value-motion-s2",
+   "options": [
+    "The drone pushes it up while letting go",
+    "Gravity has not started to act yet",
+    "It was moving up together with the drone",
+    "Velocity is counted upward by definition"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Dropped\" does not always mean \"from rest\". Ask how the thing moved just before.",
+    "options": [
+     "Letting go is enough. No push is needed.",
+     "Gravity acts all the time, also before the release.",
+     "Right: a velocity cannot jump at the moment of release.",
+     "The sign is our choice. The motion is real."
+    ]
+   }
+  },
+  {
+   "id": "ccl-initial-value-motion-6",
+   "unit": "optimization-newton",
+   "topic": "initial-value-motion",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the height $s(t)$ of the package in meters.",
+   "stimulus": "initial-value-motion-s2",
+   "why": {
+    "correct": "$v(t) = -9.8t + 4.9$ and $s(t) = -4.9t^2 + 4.9t + 58.8$. The two known values are the two constants."
+   },
+   "expr": {
+    "answer": "58.8+4.9t-4.9t^2",
+    "lhs": "s(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "58.8-4.9t^2",
+      "why": "The package is not released from rest. The velocity 4.9 m/s adds the term $4.9t$."
+     },
+     {
+      "expr": "58.8+4.9t-9.8t^2",
+      "why": "The antiderivative of $-9.8t$ is $-4.9t^2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-initial-value-motion-7",
+   "unit": "optimization-newton",
+   "topic": "initial-value-motion",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "After how many seconds does it reach the ground?",
+   "stimulus": "initial-value-motion-s2",
+   "why": {
+    "correct": "$-4.9t^2 + 4.9t + 58.8 = 0$. Divide by −4.9: $t^2 - t - 12 = (t - 4)(t + 3) = 0$. The time is 4 seconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        1,
+        {
+         "fn": "sqrt",
+         "args": [
+          49
+         ]
+        }
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 3.46,
+      "why": "That is the time from rest. The package first rises for half a second."
+     },
+     {
+      "value": 3,
+      "why": "The factors are $(t - 4)(t + 3)$, so 3 comes with a minus sign."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-initial-value-motion-8",
+   "unit": "optimization-newton",
+   "topic": "initial-value-motion",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is its greatest height, in meters? Give one decimal.",
+   "stimulus": "initial-value-motion-s2",
+   "why": {
+    "correct": "The velocity is 0 at $t = 0.5$. Then $s(0.5) = 58.8 + 2.45 - 1.225 \\approx 60.0$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "58.8+4.9x-4.9x^2",
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 58.8,
+      "why": "It goes on rising for half a second after the release."
+     },
+     {
+      "value": 0.5,
+      "why": "That is the time of the highest point in seconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-initial-value-motion-9",
+   "unit": "optimization-newton",
+   "topic": "initial-value-motion",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How fast is it moving when it reaches the ground, in m/s?",
+   "stimulus": "initial-value-motion-s2",
+   "why": {
+    "correct": "$v(4) = -39.2 + 4.9 = -34.3$. The speed is 34.3 m/s, and the minus sign says that it moves down."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        9.8,
+        4
+       ]
+      },
+      4.9
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 39.2,
+      "why": "That leaves out the 4.9 m/s upward at the start."
+     },
+     {
+      "value": 44.1,
+      "why": "The first velocity points up and gravity pulls down, so they have opposite signs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-initial-value-motion-10",
+   "unit": "optimization-newton",
+   "topic": "initial-value-motion",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the job of an initial condition?",
+   "options": [
+    "It gives the derivative",
+    "It gives the time at which the motion ends",
+    "It tells you which rule to use",
+    "It fixes the constant of integration"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The derivative gives the shape, the condition gives the height.",
+    "options": [
+     "The derivative is given separately.",
+     "It gives a value at one input, often at the start.",
+     "The rule depends on the formula of the derivative.",
+     "Right: out of a whole family it picks the one function that fits."
+    ]
+   }
+  },
+  {
+   "id": "ccl-initial-value-motion-11",
+   "unit": "optimization-newton",
+   "topic": "initial-value-motion",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Solve $\\frac{dy}{dx} = 6x^2 - 4$ with $y(1) = 3$.",
+   "why": {
+    "correct": "$y = 2x^3 - 4x + C$. At 1: $2 - 4 + C = 3$, so $C = 5$."
+   },
+   "expr": {
+    "answer": "2x^3-4x+5",
+    "lhs": "y =",
+    "mistakes": [
+     {
+      "expr": "2x^3-4x+3",
+      "why": "$C$ is not always the given value. Put in $x = 1$ and solve for $C$."
+     },
+     {
+      "expr": "2x^3-4x",
+      "why": "This one has $y(1) = -2$. Find the constant that gives 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-initial-value-motion-12",
+   "unit": "optimization-newton",
+   "topic": "initial-value-motion",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $f(x)$ for $x \\gt 0$ if $f'(x) = \\frac{3}{x}$ and $f(e) = 5$.",
+   "why": {
+    "correct": "$f(x) = 3\\ln x + C$. At $e$ this is $3 + C = 5$, so $C = 2$."
+   },
+   "expr": {
+    "answer": "3ln(x)+2",
+    "lhs": "f(x) =",
+    "domain": [
+     0.5,
+     5
+    ],
+    "mistakes": [
+     {
+      "expr": "3ln(x)+5",
+      "why": "$\\ln e = 1$, so $3\\ln e$ already gives 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-initial-value-motion-13",
+   "unit": "optimization-newton",
+   "topic": "initial-value-motion",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find $f(x)$ if $f''(x) = 6x$, $f(0) = 2$ and $f(1) = 5$.",
+   "why": {
+    "correct": "$f'(x) = 3x^2 + C$ and $f(x) = x^3 + Cx + D$. From $f(0) = 2$ you get $D = 2$, and from $f(1) = 1 + C + 2 = 5$ you get $C = 2$."
+   },
+   "expr": {
+    "answer": "x^3+2x+2",
+    "lhs": "f(x) =",
+    "mistakes": [
+     {
+      "expr": "x^3+4",
+      "why": "The first constant becomes $Cx$ in the second step. One number at the end is not enough."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-initial-value-motion-14",
+   "unit": "optimization-newton",
+   "topic": "initial-value-motion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A car goes 24 m/s when the driver brakes. It slows down by 6 m/s in each second. How far does it go until it stops, in meters?",
+   "why": {
+    "correct": "$v(t) = 24 - 6t$ is 0 after 4 s. $s(t) = 24t - 3t^2$, so $s(4) = 96 - 48 = 48$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        24,
+        2
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 96,
+      "why": "That is 24 m/s for 4 s. The car slows down in this time."
+     },
+     {
+      "value": 4,
+      "why": "That is the time in seconds. Put it into $s$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-initial-value-motion-15",
+   "unit": "optimization-newton",
+   "topic": "initial-value-motion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same car brakes in the same way from twice the speed. What happens to the braking distance?",
+   "options": [
+    "It becomes four times as long",
+    "It becomes twice as long",
+    "It grows by the same number of meters as the speed",
+    "It stays about the same, since the brakes are the same"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In general $s = \\frac{v_0^2}{2b}$ for a start at $v_0$ and a braking rate $b$. The speed is squared.",
+    "options": [
+     "Right: the time doubles and the average speed doubles.",
+     "That is true for the time, not for the distance.",
+     "Speed and distance have different units, so they do not compare like this.",
+     "The car starts faster and needs more time to stop."
+    ]
+   }
+  },
+  {
+   "id": "ccl-initial-value-motion-16",
+   "unit": "optimization-newton",
+   "topic": "initial-value-motion",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A lake holds 100 trout. A program adds trout at a rate that fades: $\\frac{dP}{dt} = 40e^{-t/5}$ fish per year. Find $P(t)$.",
+   "why": {
+    "correct": "The antiderivative is $-200e^{-t/5} + C$. At $t = 0$ it is $-200 + C = 100$, so $C = 300$."
+   },
+   "expr": {
+    "answer": "300-200e^(-t/5)",
+    "lhs": "P(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0,
+     10
+    ],
+    "mistakes": [
+     {
+      "expr": "100-200e^(-t/5)",
+      "why": "$e^0 = 1$, so at $t = 0$ this gives −100. The constant is 300."
+     },
+     {
+      "expr": "300-8e^(-t/5)",
+      "why": "Divide by $-\\frac{1}{5}$, which means multiply by −5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-initial-value-motion-17",
+   "unit": "optimization-newton",
+   "topic": "initial-value-motion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A train starts from rest with constant acceleration and covers 150 m in the first 10 s. What is its acceleration, in m/s²?",
+   "why": {
+    "correct": "$s(t) = \\frac{a}{2}t^2$. From $50a = 150$ you get $a = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        150
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        10,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "The formula has $\\frac{a}{2}$, so $\\frac{150}{100}$ is half of the acceleration."
+     },
+     {
+      "value": 15,
+      "why": "That is the average velocity in m/s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-initial-value-motion-18",
+   "unit": "optimization-newton",
+   "topic": "initial-value-motion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$f'(x) = \\frac{1}{x^2}$ for $x \\ne 0$, and $f(1) = 0$. What do you know about $f(-1)$?",
+   "options": [
+    "$f(-1) = 0$",
+    "Nothing",
+    "$f(-1) = 2$",
+    "$f(-1) = -2$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One condition fixes the constant on one interval. The function has a gap at 0.",
+    "options": [
+     "That would need a symmetry that nobody promised.",
+     "Right: the two sides of 0 are separate intervals, and each has its own constant.",
+     "You used $1 - \\frac{1}{x}$ on both sides. The left side may have another constant.",
+     "The value on the left is not tied to the value on the right."
+    ]
+   }
+  },
+  {
+   "id": "ccl-initial-value-motion-19",
+   "unit": "optimization-newton",
+   "topic": "initial-value-motion",
+   "type": "specific",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Derive the formula for motion with constant acceleration $a$, starting at position $s_0$ with velocity $v_0$.",
+   "why": {
+    "correct": "Each step backward brings one constant, and each constant has a meaning in the story."
+   },
+   "specific": {
+    "frame": "From s ″ = a you get v(t) = ___. The value v(0) = v₀ gives C = ___. A second step gives s(t) = ___ + D, and s(0) = s₀ gives D = ___.",
+    "slots": {
+     "a": {
+      "label": "First step",
+      "options": [
+       "at + C",
+       "a²/2 + C"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You integrate with respect to t. The acceleration a is a constant."
+      }
+     },
+     "b": {
+      "label": "First constant",
+      "options": [
+       "v₀",
+       "0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would mean a start from rest."
+      }
+     },
+     "c": {
+      "label": "Second step",
+      "options": [
+       "at²/2 + v₀t",
+       "at² + v₀t"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The antiderivative of t is t²/2."
+      }
+     },
+     "d": {
+      "label": "Second constant",
+      "options": [
+       "s₀",
+       "v₀"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The second constant is a position, not a velocity."
+      }
+     }
+    },
+    "model": "From s ″ = a you get v(t) = at + C. The value v(0) = v₀ gives C = v₀. A second step gives s(t) = at²/2 + v₀t + D, and s(0) = s₀ gives D = s₀."
+   }
+  }
+ ]
+}

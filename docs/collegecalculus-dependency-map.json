@@ -1026,7 +1026,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "initial value problems and motion explained"
   },
@@ -4241,6 +4245,49 @@
    "taughtIn": "antiderivatives",
    "dependsOn": [
     "antiderivative"
+   ]
+  },
+  {
+   "id": "initial-value-problem",
+   "term": "initial value problem",
+   "aliases": [
+    "initial value problems"
+   ],
+   "taughtIn": "initial-value-motion",
+   "dependsOn": [
+    "antiderivative",
+    "constant-of-integration"
+   ]
+  },
+  {
+   "id": "initial-condition",
+   "term": "initial condition",
+   "aliases": [
+    "initial conditions"
+   ],
+   "taughtIn": "initial-value-motion",
+   "dependsOn": [
+    "initial-value-problem"
+   ]
+  },
+  {
+   "id": "constant-acceleration",
+   "term": "motion with constant acceleration",
+   "aliases": [
+    "constant acceleration"
+   ],
+   "taughtIn": "initial-value-motion",
+   "dependsOn": [
+    "initial-value-problem"
+   ]
+  },
+  {
+   "id": "free-fall",
+   "term": "free fall",
+   "aliases": [],
+   "taughtIn": "initial-value-motion",
+   "dependsOn": [
+    "constant-acceleration"
    ]
   }
  ],
