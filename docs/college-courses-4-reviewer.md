@@ -14,3 +14,7 @@ Order of work:
 7. **Order and bank checks** for your chapters: `check-<key>-map.mjs`, `check-<key>-content.mjs --topic`, `written(...)`, and `checkFrq` plus the term scan on written problems. If a later chapter's term fails your
    text, narrow the term in the map (as the authors did) instead of rewriting good text.
 Fix what you find, commit after each topic (only your paths), and say plainly what you did not check. Never write "checked" for a result title. Do not push, start agents or build pages.
+
+**Found often so far, look for these:** a "Select all that apply" question worded as if it had one answer; a "check my number" box for a value the prompt never asks for; a figure or table that prints the answer to its
+own question; a second option that is also defensible; a source line above a number nobody read (make it "Based on ..." or invented); a sentence in the notes whose study the paper describes more weakly; data too
+close to another of our courses. The map check does not read question explanations: scan them for later terms too.
