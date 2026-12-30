@@ -1,0 +1,561 @@
+{
+ "stimuli": {
+  "school-age-memory-s1": {
+   "kind": "quantitative",
+   "title": "Twelve words",
+   "text": "For an invented study children look at 12 pictures for two minutes: four animals, four tools, four fruits, all mixed. Then they name what they remember. Before that, half of each group had been shown how to sort the cards into groups.",
+   "invented": true,
+   "table": {
+    "caption": "Sorting and remembering (invented data for practice)",
+    "cols": [
+     "Age",
+     "No hint: sorts by itself",
+     "No hint: words recalled",
+     "Shown how to sort: words recalled"
+    ],
+    "rows": [
+     [
+      "5 years",
+      "5%",
+      "4.1",
+      "4.3"
+     ],
+     [
+      "7 years",
+      "20%",
+      "5.2",
+      "7.4"
+     ],
+     [
+      "10 years",
+      "75%",
+      "8.3",
+      "8.6"
+     ]
+    ]
+   }
+  },
+  "school-age-memory-s2": {
+   "kind": "quantitative",
+   "title": "Who knows the birds?",
+   "text": "An invented study compares 30 children of 9 who love birds with 30 adults who know little about them. Both groups try to remember 10 bird names and 10 digits.",
+   "invented": true,
+   "table": {
+    "caption": "Average number recalled (invented data for practice)",
+    "cols": [
+     "Group",
+     "Bird names",
+     "Digits"
+    ],
+    "rows": [
+     [
+      "Children, bird experts",
+      "7.8",
+      "5.6"
+     ],
+     [
+      "Adults, beginners",
+      "4.9",
+      "7.1"
+     ]
+    ]
+   }
+  },
+  "school-age-memory-s3": {
+   "kind": "text",
+   "title": "Before the spelling test",
+   "text": "Two girls of 9 study the same 20 words on Thursday.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Ola</b> reads the list five times. “I know them all now,” she says after ten minutes and closes the book.</p><p><b>Femi</b> reads the list once, covers it, writes the words, and checks. She marks the six wrong ones. “The ones with silent letters are hard for me.” She practices those, plays outside, and tests herself again before bed.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-school-age-memory-1",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-memory",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is rehearsal?",
+   "options": [
+    "Whispering a phone number again and again",
+    "Sorting a shopping list into fruit, bread and drinks",
+    "Imagining a banana that wears a hat",
+    "Writing a list of things to buy and putting it in a pocket before leaving the house"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is the first strategy that most children use by themselves, at about 6 to 8.",
+    "options": [
+     "Right: repeating keeps it in working memory.",
+     "This is organization.",
+     "This is elaboration with a picture.",
+     "This stores it on paper. It is a good idea, but not rehearsal."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-memory-2",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-memory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many more words do seven-year-olds recall if they were shown how to sort?",
+   "stimulus": "school-age-memory-s1",
+   "why": {
+    "correct": "$7.4 - 5.2 = 2.2$ words."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      7.4,
+      5.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        4.3,
+        4.1
+       ]
+      },
+      "why": "That is the gain at 5 years."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        8.6,
+        8.3
+       ]
+      },
+      "why": "That is the gain at 10 years."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-memory-3",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-memory",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the numbers for the seven-year-olds show?",
+   "stimulus": "school-age-memory-s1",
+   "options": [
+    "They are not yet able to use the strategy",
+    "They can use it but rarely think of it",
+    "They use it without any gain",
+    "They already use it by themselves in most cases, like the ten-year-olds"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A short hint is most useful just here, between \"not yet able\" and \"does it anyway\".",
+    "options": [
+     "They gain 2.2 words when they are shown how.",
+     "Right: this is a production deficiency.",
+     "Then the last column would be as low as the one before it.",
+     "20% do, against 75%."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-memory-4",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-memory",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the hint hardly help the five-year-olds?",
+   "stimulus": "school-age-memory-s1",
+   "options": [
+    "They do not know the animals",
+    "They remember nothing",
+    "They are bored by pictures of animals, tools and fruits more quickly than older children",
+    "Sorting takes up the room that remembering needs"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Using a strategy without gaining from it is a utilization deficiency. With practice the gain comes.",
+    "options": [
+     "The pictures show common things.",
+     "They recall about four words.",
+     "The table does not measure boredom.",
+     "Right: a new strategy costs effort at first, so the gain is missing."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-memory-5",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-memory",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "And why does it hardly help the ten-year-olds?",
+   "stimulus": "school-age-memory-s1",
+   "options": [
+    "They refuse hints",
+    "Ten-year-olds have reached the limit of 12 words",
+    "Most of them sort anyway",
+    "Sorting works well for young children and loses its power with increasing age"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same table shows three states: not yet useful, not yet used, in use.",
+    "options": [
+     "Nothing in the table says so.",
+     "They recall 8 to 9 of 12.",
+     "Right: 75% did it without a hint.",
+     "Children who sort by themselves gain from it at 10 as well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-memory-6",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-memory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many bird names were the children ahead of the adults?",
+   "stimulus": "school-age-memory-s2",
+   "why": {
+    "correct": "$7.8 - 4.9 = 2.9$ names."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      7.8,
+      4.9
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        7.1,
+        5.6
+       ]
+      },
+      "why": "That is the lead of the adults with digits."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-memory-7",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-memory",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the column with digits needed?",
+   "stimulus": "school-age-memory-s2",
+   "options": [
+    "It shows that the children's memory is not better in general",
+    "It makes the test longer",
+    "It shows that children dislike numbers",
+    "It proves that adults learn birds more slowly because they are not interested in nature"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without it one might think that the study had picked unusually clever children.",
+    "options": [
+     "Right: with digits the adults are ahead, as usual.",
+     "Length is no reason.",
+     "The study does not ask what they like.",
+     "Interest was not measured."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-memory-8",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-memory",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the result say about memory?",
+   "stimulus": "school-age-memory-s2",
+   "options": [
+    "Memory gets worse with age",
+    "Birds are easier than digits",
+    "What you already know helps you to remember",
+    "Children have a special memory for animals, which adults have lost over the years"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In 1978 Michelene Chi found this pattern with children who were good at chess.",
+    "options": [
+     "The adults are ahead with digits.",
+     "Not for the adults: 4.9 against 7.1.",
+     "Right: the knowledge base gives new names a place.",
+     "The adults were beginners. Adult experts would do very well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-memory-9",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-memory",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which sentence of Femi's shows metacognition?",
+   "stimulus": "school-age-memory-s3",
+   "options": [
+    "She reads the list once",
+    "She plays outside",
+    "She writes the words",
+    "\"The ones with silent letters are hard for me\""
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Knowing what you do not know yet is where good studying begins.",
+    "options": [
+     "Reading alone does not show it.",
+     "A pause is useful, but it is not a thought about thinking.",
+     "Writing is part of her test.",
+     "Right: she knows something about her own learning."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-memory-10",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-memory",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does Ola believe that she knows the words?",
+   "stimulus": "school-age-memory-s3",
+   "options": [
+    "She wants to impress Femi",
+    "Rereading makes the words feel familiar",
+    "Ten minutes are enough for 20 words",
+    "She has learned them, since five times are enough to move words to long-term memory"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Even college students fall for this.",
+    "options": [
+     "The text gives no hint of this.",
+     "Right: feeling familiar is not the same as being able to write them.",
+     "The test on Friday will tell. Her feeling cannot.",
+     "Repeating without testing is a weak way to learn."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-memory-11",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-memory",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What part of Femi's way is supported best by research?",
+   "stimulus": "school-age-memory-s3",
+   "options": [
+    "Testing herself, with pauses in between",
+    "Working outside",
+    "Doing the hard words just once, so as not to get tired of them",
+    "Studying in the evening"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Trying to recall is more than a check. It strengthens the memory itself.",
+    "options": [
+     "Right: retrieval practice and spreading it out both help.",
+     "She plays outside and does not study there.",
+     "She does the opposite.",
+     "The time of day is not the main thing."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-memory-12",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-memory",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A teacher reads digits aloud, one a second, and children repeat them. Which result is typical?",
+   "options": [
+    "5 years: 8 digits, 10 years: 4 digits",
+    "Each age: 7 digits",
+    "5 years: about 4, 10 years: about 6",
+    "5 years: 1 digit, 10 years: 12 digits, since school doubles the span each year"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Faster processing, practice with numbers and strategies each add to it.",
+    "options": [
+     "The span grows with age.",
+     "Seven is typical for adults.",
+     "Right: the span grows by about two in these years.",
+     "Neither number is typical."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-memory-13",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-memory",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two children read in a noisy bus. Tilda looks up at each stop. Her brother, 11, finishes his chapter. Which ability grows a lot between 6 and 11 and explains this?",
+   "options": [
+    "Object permanence",
+    "Selective attention",
+    "Infantile amnesia",
+    "Hearing, which is much better at 11 than at 6"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It rests on inhibitory control, which you met with preschoolers.",
+    "options": [
+     "This is complete in the toddler years.",
+     "Right: taking in what matters and leaving out the rest.",
+     "This is about lost early memories.",
+     "Hearing is good at both ages. What differs is what they do with it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-memory-14",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-memory",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are examples of elaboration? Select all that apply.",
+   "options": [
+    "Remembering \"piano\" by the picture of a pie on a piano",
+    "Reading the word \"piano\" out loud six times",
+    "Putting \"piano\" and \"drum\" under \"instruments\"",
+    "Making up a story in which each word on the list appears"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "It usually comes last of the three. Many people use it rarely unless someone shows them.",
+    "options": [
+     "Correct: a made-up link.",
+     "This is rehearsal.",
+     "This is organization.",
+     "Correct: a story ties the words together."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-memory-15",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-memory",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which advice for a class of eight-year-olds fits the research best? Select all that apply.",
+   "options": [
+    "\"Read the page three times, then you will know it\"",
+    "\"Learn everything the evening before\"",
+    "\"Close the book and tell your partner what you remember\"",
+    "\"You have a bad memory, so write everything down\""
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "It takes two minutes at the end of a lesson.",
+    "options": [
+     "Rereading gives a feeling of knowing and little more.",
+     "Learning spread over days lasts longer.",
+     "Correct: this is retrieval practice, and it needs no material.",
+     "Beliefs like this make children give up strategies."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-memory-16",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-memory",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A company says, \"Our memory game raised children's scores in our game by 40%.\" What would you want to know first?",
+   "options": [
+    "Whether the children liked the colors",
+    "Whether 40% is a round number",
+    "Whether adults improved as well",
+    "Whether they got better at anything outside the game"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A control group that plays another game would be the second question.",
+    "options": [
+     "This may matter for sales.",
+     "This has no bearing on the claim.",
+     "Interesting, but it does not test the promise for children.",
+     "Right: practice helps with the game itself. Far transfer is rare."
+    ]
+   }
+  },
+  {
+   "id": "dvp-school-age-memory-17",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "school-age-memory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which child of 9 would you want to know more about?",
+   "options": [
+    "One who forgets simple instructions daily, at home and at school",
+    "One who recalls 6 of 12 pictures",
+    "One who knows each soccer score and forgets to bring his gym bag home",
+    "One who rereads her notes and does not test herself"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It could be memory, attention, hearing, sleep or worry. The next step is to look and not to label.",
+    "options": [
+     "Right: often, in several places, and it gets in the way of daily life.",
+     "This is within the usual range.",
+     "What interests us sticks. The gym bag does not interest him.",
+     "This is common even among adults."
+    ]
+   }
+  }
+ ]
+}
