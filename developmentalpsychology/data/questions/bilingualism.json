@@ -1,0 +1,606 @@
+{
+ "stimuli": {
+  "bilingualism-s1": {
+   "kind": "quantitative",
+   "title": "Counting words",
+   "text": "At 30 months the parents of three children tick the words that each child says. \"Shared\" are things for which the child has a word in both languages, such as \"milk\" and \"leche\".",
+   "invented": true,
+   "table": {
+    "caption": "Three vocabularies (invented cases) (invented data for practice)",
+    "cols": [
+     "Child",
+     "English words",
+     "Spanish words",
+     "Shared"
+    ],
+    "rows": [
+     [
+      "Ana",
+      "260",
+      "210",
+      "90"
+     ],
+     [
+      "Ben",
+      "420",
+      "0",
+      "0"
+     ],
+     [
+      "Luz",
+      "150",
+      "330",
+      "70"
+     ]
+    ]
+   }
+  },
+  "bilingualism-s2": {
+   "kind": "quantitative",
+   "title": "Languages at home",
+   "text": "The table shows children of 5 to 17 years in the United States.",
+   "source": "US Census Bureau data in table FAM5, Forum on Child and Family Statistics",
+   "table": {
+    "caption": "Home languages, ages 5 to 17",
+    "cols": [
+     "Year",
+     "Speak another language than English at home",
+     "Also have difficulty speaking English"
+    ],
+    "rows": [
+     [
+      "1979",
+      "8.5%",
+      "2.8%"
+     ],
+     [
+      "2022",
+      "21.4%",
+      "4.8%"
+     ]
+    ]
+   }
+  },
+  "bilingualism-s3": {
+   "kind": "quantitative",
+   "title": "Three kinds of school",
+   "text": "An invented city assigns 300 children who are learning English by lottery to one of three programs from kindergarten on. The scores are in English reading, with a national average of 50.",
+   "invented": true,
+   "table": {
+    "caption": "Average scores in English reading (invented data for practice)",
+    "cols": [
+     "Program",
+     "Grade 2",
+     "Grade 6"
+    ],
+    "rows": [
+     [
+      "English only",
+      "48",
+      "44"
+     ],
+     [
+      "Home language for two years, then English",
+      "45",
+      "47"
+     ],
+     [
+      "Both languages up to grade 6",
+      "43",
+      "52"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-bilingualism-1",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "bilingualism",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Mateo hears Spanish from his mother and English from his father from birth. What is he?",
+   "options": [
+    "A sequential bilingual",
+    "A late talker who needs a speech therapist",
+    "A simultaneous bilingual",
+    "A child with no first language"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many researchers draw the line at about age 3. It is a convention, not a cliff.",
+    "options": [
+     "Then one language would come clearly before the other.",
+     "Nothing suggests a delay.",
+     "Right: both languages from the start.",
+     "He has two first languages."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bilingualism-2",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "bilingualism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For how many different things does Ana have a word in at least one language?",
+   "stimulus": "bilingualism-s1",
+   "why": {
+    "correct": "$260 + 210 - 90 = 380$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        260,
+        210
+       ]
+      },
+      90
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        260,
+        210
+       ]
+      },
+      "why": "Things with two words are counted twice here. Subtract the shared ones."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        260,
+        90
+       ]
+      },
+      "why": "You left out the Spanish words."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-bilingualism-3",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "bilingualism",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A test counts English words alone. What does it conclude about Ana, and is that fair?",
+   "stimulus": "bilingualism-s1",
+   "options": [
+    "She is ahead of Ben; yes",
+    "She is far behind Ben; no, it ignores a language",
+    "She is far behind Ben; yes, since English is what counts at school",
+    "Nothing, because she speaks two languages and no test can be used with her"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A large delay seen in one language is a reason to look at the other as well.",
+    "options": [
+     "260 is less than 420.",
+     "Right: 380 things against 420 is a small gap.",
+     "It measures her English. It does not measure how well she learns language.",
+     "Tests in both languages work well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bilingualism-4",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "bilingualism",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which finding would point to a real language delay in a bilingual child?",
+   "stimulus": "bilingualism-s1",
+   "options": [
+    "Fewer English words than classmates",
+    "Mixing two languages in one sentence",
+    "An accent in the second language",
+    "Few words and short sentences in both languages"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two languages do not cause language disorders. They do not protect from them either.",
+    "options": [
+     "Common, since her time is shared between two languages.",
+     "Common and mostly orderly.",
+     "No sign of a delay.",
+     "Right: a delay shows in each language."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bilingualism-5",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "bilingualism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2022, of the children who spoke another language at home, about what percent had difficulty speaking English?",
+   "stimulus": "bilingualism-s2",
+   "why": {
+    "correct": "$\\frac{4.8}{21.4} = 22\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      4.8,
+      21.4
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 4.8,
+      "why": "That is their share among <i>all</i> children. Divide by the 21.4% who speak another language at home."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.8,
+        8.5
+       ]
+      },
+      "why": "That is the value for 1979."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-bilingualism-6",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "bilingualism",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the comparison of 1979 and 2022 show?",
+   "stimulus": "bilingualism-s2",
+   "options": [
+    "More home languages, and a smaller share of them with difficulty in English",
+    "Children learn English less well than before",
+    "One child in two speaks another language at home",
+    "The number of children in the country has more than doubled since 1979"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look at both columns together. 4.8% is more than 2.8%, and it is a smaller part of a larger group.",
+    "options": [
+     "Right: from about 33% to about 22% within that group.",
+     "Within the group the share with difficulty fell.",
+     "It is about one in five.",
+     "Percents do not give numbers of children."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bilingualism-7",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "bilingualism",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the rest of the world, how common is growing up with more than one language?",
+   "stimulus": "bilingualism-s2",
+   "options": [
+    "Very rare, found in a few border regions",
+    "Very common; by many estimates about half of all people use two or more",
+    "It is found just in rich countries",
+    "It was common long ago and has now almost disappeared in most parts of the world"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One language per person is the exception in many places.",
+    "options": [
+     "In much of Africa and Asia it is part of daily life.",
+     "Right: exact counts depend on what one counts as speaking a language.",
+     "The most multilingual countries include Papua New Guinea, Nigeria and India.",
+     "Small languages are dying out, but using two or more is still common."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bilingualism-8",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "bilingualism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many points were the children with both languages ahead of the English-only group in grade 6?",
+   "stimulus": "bilingualism-s3",
+   "why": {
+    "correct": "$52 - 44 = 8$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      52,
+      44
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        48,
+        43
+       ]
+      },
+      "why": "That is the lead of the English-only group in grade 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-bilingualism-9",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "bilingualism",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A school board looks at grade 2 and wants to stop the program with both languages. What would the table tell it?",
+   "stimulus": "bilingualism-s3",
+   "options": [
+    "The board is right, since 43 is the lowest score",
+    "The programs do not differ",
+    "The order turns around by grade 6",
+    "The scores in grade 2 were probably mixed up with the ones in grade 6 by mistake"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Lottery studies in Portland and elsewhere found a gain in English reading by the middle grades.",
+    "options": [
+     "This holds for grade 2 alone.",
+     "They differ in both grades, in opposite order.",
+     "Right: reading learned in one language carries over, but it takes time.",
+     "Real studies show a similar turn."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bilingualism-10",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "bilingualism",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the lottery matter here?",
+   "stimulus": "bilingualism-s3",
+   "options": [
+    "It is fairer to teachers",
+    "It makes sure that each group has the same number of girls named Ana",
+    "It tells the researchers which program the parents would have liked best",
+    "Families who choose a program may differ from others"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You know this as random assignment.",
+    "options": [
+     "Fairness is welcome and not the scientific reason.",
+     "No lot does this, and it is not needed.",
+     "A lottery ignores what parents wish.",
+     "Right: without a lottery, interest and means could explain the gap."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bilingualism-11",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "bilingualism",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two girls of 9 talk: \"Me gusta tu bike, but the seat está muy alto.\" Which statement is right?",
+   "options": [
+    "This is code-switching, and it follows rules",
+    "They have not learned either language",
+    "They are confused about which language is which",
+    "They should be stopped, because mixing languages delays the development of both"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Speakers switch to include someone, to quote, or because a word fits better.",
+    "options": [
+     "Right: the parts fit the grammar of both languages.",
+     "Mixing well takes knowledge of both.",
+     "With their English teacher they speak English.",
+     "There is no good evidence for this."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bilingualism-12",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "bilingualism",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is known about the claim that bilinguals are better at controlling attention? Select all that apply.",
+   "options": [
+    "It is proved and the effect is large",
+    "Some studies find a small advantage, many find none",
+    "Studies without an effect were less often published at first",
+    "It was disproved that two languages have any use"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "There are good reasons to learn languages without this one.",
+    "options": [
+     "It is neither.",
+     "Correct: large studies with children mostly found little or nothing.",
+     "Correct: this made the advantage look larger.",
+     "Being able to talk with more people is a clear use."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bilingualism-13",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "bilingualism",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which description shows the gap between conversational and academic language? Select all that apply.",
+   "options": [
+    "A girl speaks Hmong at home and English at school",
+    "A boy has a slight accent after five years",
+    "A girl learns to read in two alphabets",
+    "A boy jokes with friends in English and is lost in the science book"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Teachers may think that he does not try. In truth he is in the middle of learning.",
+    "options": [
+     "This describes where each language is used.",
+     "Accent is another matter.",
+     "This is about writing systems.",
+     "Correct: talk with friends is learned in about 1 to 3 years, textbook language in about 5 to 7."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bilingualism-14",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "bilingualism",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Parents who speak Vietnamese well and English poorly are told to speak just English with their daughter. What does research suggest?",
+   "options": [
+    "Good advice, since one language is easier",
+    "Poor advice: rich talk in Vietnamese helps more",
+    "Good advice, since Vietnamese is of little use at school",
+    "It makes no difference which language they use, as long as the television is on in English"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Losing the heritage language can also mean losing the talk with grandparents.",
+    "options": [
+     "Children handle two well.",
+     "Right: it gives her words, stories and closeness, and it supports English later.",
+     "Skills in the first language carry over.",
+     "Children learn little language from a screen alone."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bilingualism-15",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "bilingualism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A family moves to a new country. After one year the son, 12, speaks the new language better than the daughter, 5. After ten years she sounds like a native speaker and he has an accent. What does this show?",
+   "options": [
+    "Boys learn faster at first",
+    "The five-year-old did not try",
+    "Adults and teenagers do not learn new languages",
+    "Older learners start faster, younger ones often end up further"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Older children use what they know about language. Younger ones have more years ahead.",
+    "options": [
+     "Two children cannot show a difference between the sexes.",
+     "Nothing suggests this.",
+     "He learned it, and faster at first.",
+     "Right: this fits a sensitive period, above all for accent and grammar."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bilingualism-16",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "bilingualism",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Luz, 5, says to her father, \"Dame el... the thing for the soup.\" She does not know the Spanish word for ladle. What is the best description?",
+   "options": [
+    "She fills a gap with her other language",
+    "She has begun to lose her Spanish",
+    "She does not know that Spanish and English are two languages",
+    "She is being impolite, because she is expected to use one language at home"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If he says the word \"cucharón\" now, she has learned it.",
+    "options": [
+     "Right: she uses what she has, and he understands.",
+     "One missing word does not show a loss.",
+     "She speaks Spanish to her father up to the gap.",
+     "Nothing in her words is rude."
+    ]
+   }
+  },
+  {
+   "id": "dvp-bilingualism-17",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "bilingualism",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Anneke, 7, has used her home language with nobody but her mother for two years. Her mother speaks English to her more and more often. What is the most likely course?",
+   "options": [
+    "Her home language stays as it is, because a first language is stored for good",
+    "She will mix up both languages for life",
+    "Her home language weakens, first in speaking",
+    "Her English will suffer"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "More partners and more reasons to use it would turn this around.",
+    "options": [
+     "Children can lose even a first language within a few years.",
+     "Less use leads to loss, not to confusion.",
+     "Right: she may still understand it for a long time.",
+     "It is the language she uses most."
+    ]
+   }
+  }
+ ]
+}
