@@ -1,0 +1,636 @@
+{
+ "stimuli": {
+  "reading-math-s1": {
+   "kind": "quantitative",
+   "title": "Reading is a product",
+   "text": "A school tests three pupils in third grade. Each score is a share from 0 to 1. According to the simple view, understanding of a text is about decoding × understanding of spoken language.",
+   "invented": true,
+   "table": {
+    "caption": "Two parts of reading (invented data for practice)",
+    "cols": [
+     "Pupil",
+     "Decoding",
+     "Spoken language"
+    ],
+    "rows": [
+     [
+      "Tilda",
+      "0.9",
+      "0.9"
+     ],
+     [
+      "Emre",
+      "0.9",
+      "0.4"
+     ],
+     [
+      "Finn",
+      "0.3",
+      "0.9"
+     ]
+    ]
+   }
+  },
+  "reading-math-s2": {
+   "kind": "quantitative",
+   "title": "Fourth graders and reading",
+   "text": "In the United States a national sample of children takes the same test every few years (NAEP).",
+   "source": "National Assessment Governing Board and NAEP, results of 2024",
+   "table": {
+    "caption": "National results in reading",
+    "cols": [
+     "Result in reading, 2024",
+     "Fourth graders"
+    ],
+    "rows": [
+     [
+      "Below the level called Basic",
+      "about 40%"
+     ],
+     [
+      "At or above the level called Proficient",
+      "31%"
+     ]
+    ]
+   }
+  },
+  "reading-math-s3": {
+   "kind": "quantitative",
+   "title": "Three ways to answer 6 + 7",
+   "text": "For an invented study 50 children of each grade solve small sums and say how they did it.",
+   "invented": true,
+   "table": {
+    "caption": "Ways to solve small sums (invented data for practice)",
+    "cols": [
+     "Grade",
+     "Counts on fingers from 1",
+     "Counts on from the larger number",
+     "Uses a known sum (\"6 and 6 is 12, one more\")",
+     "Just knows it"
+    ],
+    "rows": [
+     [
+      "First",
+      "20",
+      "18",
+      "7",
+      "5"
+     ],
+     [
+      "Third",
+      "2",
+      "9",
+      "14",
+      "25"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-reading-math-1",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "reading-math",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is decoding in reading?",
+   "options": [
+    "Guessing a word from the picture",
+    "Turning letters into sounds",
+    "Understanding what a story means",
+    "Reading a text aloud with much feeling and with the right pauses between sentences"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A child can decode a word without knowing what it means, as in \"glim\".",
+    "options": [
+     "A guess skips the letters.",
+     "Right: \"sh\", \"i\", \"p\" become \"ship\".",
+     "This is comprehension, the goal of reading.",
+     "That is part of fluency."
+    ]
+   }
+  },
+  {
+   "id": "dvp-reading-math-2",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "reading-math",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What reading comprehension does the simple view expect for Emre?",
+   "stimulus": "reading-math-s1",
+   "why": {
+    "correct": "$0.9 \\times 0.4 = 0.36$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.9,
+      0.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "average",
+       "args": [
+        [
+         0.9,
+         0.4
+        ]
+       ]
+      },
+      "why": "That is the average. The simple view multiplies the two parts."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.3,
+        0.9
+       ]
+      },
+      "why": "That is the product for Finn, not for Emre."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-reading-math-3",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "reading-math",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Finn enjoys it when his teacher reads to him, and he retells each story well. What does he need most?",
+   "stimulus": "reading-math-s1",
+   "options": [
+    "Practice with letters and sounds",
+    "More words",
+    "Easier stories read aloud to him",
+    "Nothing for now, since he will learn to decode by himself as he gets older"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two children with weak comprehension can need opposite kinds of help.",
+    "options": [
+     "Right: his spoken language is strong, and decoding is the bottleneck.",
+     "His language is at 0.9.",
+     "He already understands stories that are read to him.",
+     "Children who decode poorly in third grade seldom catch up without help."
+    ]
+   }
+  },
+  {
+   "id": "dvp-reading-math-4",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "reading-math",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the simple view use a product and not a sum?",
+   "stimulus": "reading-math-s1",
+   "options": [
+    "Products are easier to calculate",
+    "Children learn both parts at the same time",
+    "It makes the scores smaller",
+    "If one part is zero, nothing is understood"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Read a page of a language you can pronounce but do not speak, and you will see.",
+    "options": [
+     "Convenience is not the reason.",
+     "They often do, but this would fit a sum as well.",
+     "They do become smaller, which is a side effect.",
+     "Right: perfect decoding of an unknown language gives no meaning."
+    ]
+   }
+  },
+  {
+   "id": "dvp-reading-math-5",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "reading-math",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "About what share of the fourth graders was between the two levels: at Basic, but not yet Proficient?",
+   "stimulus": "reading-math-s2",
+   "why": {
+    "correct": "$100 - 40 - 31 = 29\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        40
+       ]
+      },
+      31
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        31
+       ]
+      },
+      "why": "These are all children below Proficient, including those below Basic."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        40,
+        31
+       ]
+      },
+      "why": "This subtracts two groups that do not overlap."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-reading-math-6",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "reading-math",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A newspaper writes, \"Two thirds of fourth graders are unable to read.\" What is wrong with it?",
+   "stimulus": "reading-math-s2",
+   "options": [
+    "The number should be one third",
+    "The test was taken by adults",
+    "Below Proficient does not mean unable to read",
+    "The test covers mathematics, so it says nothing about how well the children can read"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The makers of the test say this themselves. Always ask what a level means.",
+    "options": [
+     "69% were below Proficient, so \"two thirds\" is about right as a number.",
+     "It was taken by children.",
+     "Right: Proficient is a demanding level, and it does not mean \"at grade level\".",
+     "These are the results in reading."
+    ]
+   }
+  },
+  {
+   "id": "dvp-reading-math-7",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "reading-math",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can these two rows not tell us?",
+   "stimulus": "reading-math-s2",
+   "options": [
+    "How large the group below Basic was",
+    "Why the children did as they did",
+    "In which year the test was taken",
+    "Whether more children were below Basic than at or above Proficient in that year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A national test is a thermometer. It is not a diagnosis.",
+    "options": [
+     "The first row gives it, about 40%.",
+     "Right: teaching, home, health and missed school are not in the table.",
+     "The heading says 2024.",
+     "40% against 31%: yes."
+    ]
+   }
+  },
+  {
+   "id": "dvp-reading-math-8",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "reading-math",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the third graders just knew the answer?",
+   "stimulus": "reading-math-s3",
+   "why": {
+    "correct": "$\\frac{25}{50} = 50\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      25,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        5,
+        50
+       ]
+      },
+      "why": "These are the first graders."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-reading-math-9",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "reading-math",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row for the first grade illustrate?",
+   "stimulus": "reading-math-s3",
+   "options": [
+    "A stage in which children do the same",
+    "That fingers are harmful",
+    "That children do not think about sums",
+    "Overlapping waves of strategies"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Robert Siegler built this idea largely on children doing sums.",
+    "options": [
+     "Four ways are in use at the same time.",
+     "Counting on fingers is a useful step on the way.",
+     "Each way takes thought.",
+     "Right: several ways side by side, and the better ones slowly win."
+    ]
+   }
+  },
+  {
+   "id": "dvp-reading-math-10",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "reading-math",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which answer shows the most conceptual knowledge?",
+   "stimulus": "reading-math-s3",
+   "options": [
+    "\"6 and 6 is 12, one more makes 13\"",
+    "\"13. I just know it\"",
+    "\"1, 2, 3 ... 13\"",
+    "\"My teacher says you have to put the larger number first, so I do that\""
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Facts, steps and understanding feed one another. Good teaching works on all three.",
+    "options": [
+     "Right: the child takes numbers apart and uses how they are related.",
+     "A fact that is ready is useful. It does not show why it is true.",
+     "This counts everything and is safe but slow.",
+     "This is a rule without a reason."
+    ]
+   }
+  },
+  {
+   "id": "dvp-reading-math-11",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "reading-math",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Noor, 6, writes: \"I luv mi dog. He iz fune.\" What is the best reading of her spelling?",
+   "options": [
+    "She has a learning problem",
+    "She has not learned any letters",
+    "She hears the sounds and picks letters that fit",
+    "She should stop writing until she has learned how each of these words is spelled"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Fune\" for \"funny\" is sensible: she wrote down what she heard.",
+    "options": [
+     "At 6 this is typical.",
+     "She uses many of them, and with care.",
+     "Right: invented spelling shows that she grasps how writing works.",
+     "Writing by sound goes with better reading later. Normal spelling is taught alongside."
+    ]
+   }
+  },
+  {
+   "id": "dvp-reading-math-12",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "reading-math",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What did the National Reading Panel in the United States find in 2000? Select all that apply.",
+   "options": [
+    "Planned phonics worked better than little or no phonics",
+    "Silent reading alone was proved to raise reading skills",
+    "Guided reading aloud with feedback improved fluency and comprehension",
+    "Phonics makes other teaching of reading unnecessary"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The older quarrel \"phonics or whole language\" has mostly given way to \"phonics, and rich language too\".",
+    "options": [
+     "Correct: it was based on 38 studies, and the effect was largest in the early grades.",
+     "The panel found no reliable proof of this. That is not a proof against it.",
+     "Correct: this held across grades.",
+     "The panel named five parts: awareness of sounds, phonics, fluency, vocabulary and comprehension."
+    ]
+   }
+  },
+  {
+   "id": "dvp-reading-math-13",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "reading-math",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Children in Brazil who sold coconuts on the street worked out prices in their heads with almost no errors. At a desk, with the same sums on paper, they made many. What does this show?",
+   "options": [
+    "They had no understanding of numbers",
+    "Knowledge can be tied to a situation",
+    "Street sums are easier, since the prices are round numbers",
+    "School makes children worse at math"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Terezinha Nunes and her colleagues reported this in 1985.",
+    "options": [
+     "They used it well all day.",
+     "Right: they had good methods of their own and did not connect them with school methods.",
+     "The sums were the same in both places.",
+     "The study does not show this. It shows a missing bridge."
+    ]
+   }
+  },
+  {
+   "id": "dvp-reading-math-14",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "reading-math",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which child reads in a way that is typical of a skilled third grader and not of a beginner? Select all that apply.",
+   "options": [
+    "Points at each letter and says its sound",
+    "Reads \"house\" as \"home\" because of the picture",
+    "Reads fast, but does not know what the page was about",
+    "Reads most words at a glance and slows down for a new one"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Third grade is often called the turn from learning to read to reading to learn. In truth both go on together.",
+    "options": [
+     "Typical of first grade.",
+     "This is guessing from the context, common in weak or early readers.",
+     "Speed without meaning is not skilled reading.",
+     "Correct: automatic for known words, sounding out for unknown ones."
+    ]
+   }
+  },
+  {
+   "id": "dvp-reading-math-15",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "reading-math",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the usual path to reading in an alphabet.",
+   "why": {
+    "correct": "Automaticity again: what runs by itself leaves room for thinking."
+   },
+   "specific": {
+    "frame": "First children notice that words are made of ___. Then they link these with ___. With much practice words are recognized ___, and attention is free for the meaning.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "sounds",
+       "sentences"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sentences are made of words, not the other way round."
+      }
+     },
+     "b": {
+      "label": "Then",
+      "options": [
+       "letters",
+       "pictures"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Pictures can help with a story but do not carry the sounds."
+      }
+     },
+     "c": {
+      "label": "Later",
+      "options": [
+       "at a glance",
+       "by guessing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Skilled readers look at nearly each letter, very fast."
+      }
+     }
+    },
+    "model": "First children notice that words are made of sounds. Then they link these with letters. With much practice words are recognized at a glance, and attention is free for the meaning."
+   }
+  },
+  {
+   "id": "dvp-reading-math-16",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "reading-math",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which child in the spring of first grade most needs a closer look at reading?",
+   "options": [
+    "One who reads slowly and gets most words right",
+    "One who still cannot hear that \"sun\" and \"sit\" start alike",
+    "One who writes \"becuz\"",
+    "One who prefers books about trucks and does not care for the stories that the class reads"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Waiting until third grade makes help harder. Short daily practice in a small group works well in first grade.",
+    "options": [
+     "Slow and correct is a normal step on the way.",
+     "Right: hearing sounds in words comes before decoding, and help works best early.",
+     "This shows good ears for sounds.",
+     "A matter of taste. Truck books teach reading as well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-reading-math-17",
+   "unit": "middle-childhood-physical-cognitive",
+   "topic": "reading-math",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Marek counts 8 + 5 as \"8 ... 9, 10, 11, 12, 13\". What does he already know that a child who starts at 1 does not use?",
+   "options": [
+    "That 13 is an odd number",
+    "The answer by heart",
+    "That addition can be undone by taking 5 away from the 13 again",
+    "That \"8\" already stands for eight counted things"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is quicker and leaves fewer chances for an error.",
+    "options": [
+     "He does not say anything about this.",
+     "Then he would not have to count.",
+     "He may know it, but his counting does not show it.",
+     "Right: he can start there and add the five."
+    ]
+   }
+  }
+ ]
+}
