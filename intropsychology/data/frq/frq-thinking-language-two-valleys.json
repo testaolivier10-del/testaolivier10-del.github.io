@@ -1,0 +1,169 @@
+{
+ "id": "frq-thinking-language-two-valleys",
+ "type": "problem",
+ "points": 8,
+ "title": "One test, two valleys",
+ "units": [
+  "thinking-language"
+ ],
+ "topics": [
+  "intelligence-differences",
+  "intelligence-tests"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Scores before and after new schools",
+  "invented": true,
+  "text": "All 18-year-olds in two mountain valleys take the same reasoning test. Until 2010 the Upper Valley had school for just five months a year, since the road was closed in winter. Then it got a school of its own. Within each valley, twin studies give a heritability of about 50%. The test gives very similar results when it is taken twice (<i>r</i> = 0.91). It was written in the Lower Valley, and one part asks about words used in boat building, a trade that exists just there.",
+  "table": {
+   "caption": "Mean scores (invented data for practice)",
+   "cols": [
+    "Year of test",
+    "Upper Valley",
+    "Lower Valley"
+   ],
+   "rows": [
+    [
+     "2008",
+     "92",
+     "100"
+    ],
+    [
+     "2026",
+     "99",
+     "102"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "By what percent did the gap between the valleys shrink from 2008 to 2026? Show your steps.",
+   "rubric": [
+    {
+     "point": "The gaps are 100 - 92 = 8 and 102 - 99 = 3 points.",
+     "accept": [
+      "8 and 3"
+     ]
+    },
+    {
+     "point": "(8 - 3)/8 = 62.5%.",
+     "accept": [
+      "about 63 percent",
+      "5/8"
+     ]
+    }
+   ],
+   "sample": "In 2008 the gap was $100 - 92 = 8$ points. In 2026 it was $102 - 99 = 3$ points. It shrank by $5/8 = 62.5\\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         8,
+         3
+        ]
+       },
+       8
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "value": 5,
+       "why": "That is the change in points. Divide it by the old gap of 8."
+      },
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         3,
+         8
+        ]
+       },
+       "why": "That is the share of the gap that is left. The question asks how much is gone."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "An official says, \"The heritability is 50%, so half of the gap in 2008 was genetic.\" Explain the error and use the table to support your answer.",
+   "rubric": [
+    {
+     "point": "Heritability describes differences within a valley and says nothing about the cause of a gap between valleys.",
+     "accept": [
+      "within-group is not between-group"
+     ]
+    },
+    {
+     "point": "The gap shrank by more than half in 18 years while the genes of the valleys hardly changed, which points to surroundings such as schooling.",
+     "accept": [
+      "too fast for genes"
+     ]
+    }
+   ],
+   "sample": "The 50% comes from differences between people within one valley. It cannot be carried over to the gap between the valleys. The table shows that the gap shrank from 8 to 3 points in 18 years. Genes do not change that fast, but the schools did."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Judge the test. What does the value 0.91 show, and which quality is in doubt because of the part about boat building?",
+   "rubric": [
+    {
+     "point": "0.91 shows good test-retest reliability: scores are consistent.",
+     "accept": [
+      "reliable",
+      "reliability"
+     ]
+    },
+    {
+     "point": "Construct validity is in doubt: this part measures knowledge of a local trade, not reasoning, and puts the Upper Valley at a disadvantage.",
+     "accept": [
+      "validity",
+      "does not measure reasoning"
+     ]
+    }
+   ],
+   "sample": "The correlation of 0.91 shows that the test is reliable, since people get similar results twice. Its validity is in doubt. Questions about boat building measure local knowledge and not reasoning, so the scores of the Upper Valley may be too low. A test can be reliable and still not valid."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The standard deviation is 15 in both valleys. A college in the Lower Valley hesitates to accept Runa because she comes from the Upper Valley. What do the averages say about Runa? Explain.",
+   "rubric": [
+    {
+     "point": "Almost nothing: differences between people within a valley are much larger than the gap of 3 points.",
+     "accept": [
+      "large overlap",
+      "within-group variation is larger"
+     ]
+    },
+    {
+     "point": "The college should look at Runa's own results and work.",
+     "accept": [
+      "judge the person, not the group"
+     ]
+    }
+   ],
+   "sample": "The averages say almost nothing about Runa. The gap is 3 points, and people within each valley typically differ from their average by about 15. Many people from the Upper Valley score above the average of the Lower Valley. The college should look at Runa's own record."
+  }
+ ]
+}
