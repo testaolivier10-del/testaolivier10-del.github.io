@@ -1,0 +1,634 @@
+{
+ "stimuli": {
+  "food-assistance-s1": {
+   "kind": "quantitative",
+   "title": "Working out a benefit",
+   "text": "A household is expected to spend 30% of its net income on food. SNAP pays the difference to the highest benefit.",
+   "source": "USDA, SNAP Fiscal Year 2027 Cost-of-Living Adjustments, August 2026",
+   "table": {
+    "caption": "October 2026 to September 2027",
+    "cols": [
+     "People in the household",
+     "Highest monthly benefit, 48 states"
+    ],
+    "rows": [
+     [
+      "1",
+      "306 dollars"
+     ],
+     [
+      "2",
+      "562 dollars"
+     ],
+     [
+      "3",
+      "808 dollars"
+     ],
+     [
+      "4",
+      "1,023 dollars"
+     ]
+    ]
+   }
+  },
+  "food-assistance-s2": {
+   "kind": "quantitative",
+   "title": "Who can get what?",
+   "text": "A social worker looks at four people with a low income. SNAP is for low-income households in general. WIC is for people who are pregnant, for up to a year after birth while breastfeeding, and for children under five.",
+   "invented": true,
+   "table": {
+    "caption": "Four cases (invented for practice) (invented data for practice)",
+    "cols": [
+     "Person",
+     "Situation"
+    ],
+    "rows": [
+     [
+      "Mei, 24",
+      "In month five of pregnancy"
+     ],
+     [
+      "Carl, 71",
+      "Lives alone on a small pension"
+     ],
+     [
+      "Tess and Ivo",
+      "Parents of a boy of 3 and a girl of 8"
+     ],
+     [
+      "Ray, 45",
+      "Lives alone, low wage"
+     ]
+    ]
+   }
+  },
+  "food-assistance-s3": {
+   "kind": "quantitative",
+   "title": "Which works better?",
+   "text": "In an invented trial, 48 stores in one state are put into three groups by lot. SNAP customers get either no change, 30 cents back for each dollar spent on fruits and vegetables, or a rule that sugary drinks cannot be bought with SNAP.",
+   "invented": true,
+   "table": {
+    "caption": "Diet after one year (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Group",
+     "Fruits and vegetables (cups a day)",
+     "Sugary drinks (ounces a day)"
+    ],
+    "rows": [
+     [
+      "No change",
+      "1.9",
+      "11.8"
+     ],
+     [
+      "30 cents back",
+      "2.3",
+      "11.6"
+     ],
+     [
+      "No sugary drinks with SNAP",
+      "1.9",
+      "10.9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-food-assistance-1",
+   "unit": "food-systems",
+   "topic": "food-assistance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A family of four has a net income of 1,150 dollars a month. What is its SNAP benefit?",
+   "stimulus": "food-assistance-s1",
+   "why": {
+    "correct": "Own share: $0.30 \\times 1{,}150 = 345$ dollars. Benefit: $1{,}023 - 345 = 678$ dollars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1023,
+      {
+       "fn": "mul",
+       "args": [
+        0.3,
+        1150
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.3,
+        1150
+       ]
+      },
+      "why": "That is what the family is expected to pay itself. Subtract it from the highest benefit."
+     },
+     {
+      "value": 1023,
+      "why": "A family with income gets less than the highest benefit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-assistance-2",
+   "unit": "food-systems",
+   "topic": "food-assistance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Later one parent earns more, and the net income rises by 200 dollars. By how much does the benefit fall?",
+   "stimulus": "food-assistance-s1",
+   "why": {
+    "correct": "$0.30 \\times 200 = 60$ dollars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.3,
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "The benefit falls by 30% of the extra net income, not by all of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-assistance-3",
+   "unit": "food-systems",
+   "topic": "food-assistance",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the second result mean for the family?",
+   "stimulus": "food-assistance-s1",
+   "options": [
+    "It is worse off after the raise",
+    "It gains, but less than the raise",
+    "Nothing changes",
+    "It loses the whole benefit at once"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Help that fades slowly keeps work worthwhile. At the upper income limit, though, a small raise can end the help.",
+    "options": [
+     "It keeps 140 of the 200 dollars.",
+     "Right: 200 more in pay, 60 less in benefits.",
+     "The total rises by 140 dollars.",
+     "It still gets 618 dollars."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-assistance-4",
+   "unit": "food-systems",
+   "topic": "food-assistance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who can get WIC, if the income is low enough?",
+   "stimulus": "food-assistance-s2",
+   "options": [
+    "Mei alone",
+    "Mei, Tess and Ivo's boy and girl",
+    "Mei and the boy of 3",
+    "Carl and Ray"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The girl can get free or cheaper meals at school.",
+    "options": [
+     "The boy of 3 qualifies as well.",
+     "A girl of 8 is too old.",
+     "Right: WIC ends at the fifth birthday.",
+     "Neither is pregnant or a small child."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-assistance-5",
+   "unit": "food-systems",
+   "topic": "food-assistance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Carl gets SNAP, but he has trouble walking to the shop. Which further help fits?",
+   "stimulus": "food-assistance-s2",
+   "options": [
+    "Meals brought to his home",
+    "WIC",
+    "A school lunch",
+    "A lecture on budgeting at the community college on the other side of town"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many older adults who could get SNAP do not apply. Shame, forms and not knowing are common reasons.",
+    "options": [
+     "Right: programs for older adults do this.",
+     "It is for families with small children.",
+     "He is not a student.",
+     "He could hardly get there."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-assistance-6",
+   "unit": "food-systems",
+   "topic": "food-assistance",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "WIC gives set foods, such as milk, eggs, whole grain bread, fruit and infant formula. SNAP lets people choose nearly any food. Which statement explains the difference best?",
+   "stimulus": "food-assistance-s2",
+   "options": [
+    "WIC is meant to save money, and SNAP is meant to spend it",
+    "WIC comes from charity, and those who give want to decide what is bought",
+    "SNAP is older, so it is less strict",
+    "WIC aims at nutrients in a critical time, SNAP at buying power"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Iron, folate, iodine and protein matter most in pregnancy and the first years.",
+    "options": [
+     "Both cost money and aim to help.",
+     "Both are paid by the federal government.",
+     "Age does not explain it.",
+     "Right: they were built for two goals."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-assistance-7",
+   "unit": "food-systems",
+   "topic": "food-assistance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent were fruits and vegetables higher in the group with money back than in the group without change?",
+   "stimulus": "food-assistance-s3",
+   "why": {
+    "correct": "$\\frac{2.3 - 1.9}{1.9} \\times 100 = 21\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      1.9,
+      2.3
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        2.3,
+        1.9
+       ]
+      },
+      "why": "That is the difference in cups. Divide by 1.9."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-assistance-8",
+   "unit": "food-systems",
+   "topic": "food-assistance",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the third row show?",
+   "stimulus": "food-assistance-s3",
+   "options": [
+    "The rule had no effect of any kind",
+    "The rule cut sugary drinks by half",
+    "A small fall in sugary drinks, and no more vegetables",
+    "The rule made people healthier"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Real rules of this kind are new, so their effects are still being studied.",
+    "options": [
+     "Drinks fell by 0.9 ounces.",
+     "They fell from 11.8 to 10.9.",
+     "Right: people can still buy drinks with their own money.",
+     "Health was not measured."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-assistance-9",
+   "unit": "food-systems",
+   "topic": "food-assistance",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two people read the same table. One wants the money back program, the other wants the rule. Can the data alone decide?",
+   "stimulus": "food-assistance-s3",
+   "options": [
+    "No, since cost, choice and fairness count too",
+    "Yes, the higher number wins",
+    "No, since trials with stores are worthless",
+    "Yes, since both measures are paid by the state and the cheaper one is better"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Evidence narrows a debate. It does not end one about values.",
+    "options": [
+     "Right: data show effects, and people weigh the goals.",
+     "It depends on which number you care about.",
+     "They are a strong design.",
+     "The table shows no costs."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-assistance-10",
+   "unit": "food-systems",
+   "topic": "food-assistance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is SNAP?",
+   "options": [
+    "A free lunch at school",
+    "A monthly amount for groceries, for households with low income",
+    "A box of canned food for older people",
+    "A tax on sugary drinks that pays for vegetables in poor areas"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In the budget year 2025 about 42 million people took part each month, about one in eight.",
+    "options": [
+     "That is another program.",
+     "Right: it comes on a card.",
+     "That is a smaller program.",
+     "It is not a tax."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-assistance-11",
+   "unit": "food-systems",
+   "topic": "food-assistance",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these cannot be bought with SNAP in any state? Select all that apply.",
+   "options": [
+    "Seeds to grow tomatoes",
+    "Beer",
+    "Vitamin pills",
+    "Bread"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Soap, pet food and most hot meals are excluded too. Some states have added limits for soda or candy.",
+    "options": [
+     "They are allowed.",
+     "Right: alcohol is excluded.",
+     "Right: supplements are excluded.",
+     "It is allowed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-assistance-12",
+   "unit": "food-systems",
+   "topic": "food-assistance",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "People on SNAP have poorer diets on average than people with higher incomes. A blogger concludes: \"SNAP harms diets.\" What is wrong?",
+   "options": [
+    "Diets are private, so they are not open to comparison",
+    "The two groups have the same income",
+    "The blogger should have asked shops",
+    "Income, stress and time differ too"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Comparisons over time and place suggest that children with access to food stamps became healthier adults.",
+    "options": [
+     "Surveys compare them each year.",
+     "They do not, and that is the point.",
+     "It would not solve the problem.",
+     "Right: compare with people of the same income who are not on SNAP."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-assistance-13",
+   "unit": "food-systems",
+   "topic": "food-assistance",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the chain.",
+   "why": {
+    "correct": "WIC works differently: Congress sets a fixed sum each year."
+   },
+   "specific": {
+    "frame": "The price of a cheap healthy diet, the ___, sets the highest benefit. Households are expected to add 30% of their ___. In a recession more people qualify, so spending ___ by itself.",
+    "slots": {
+     "a": {
+      "label": "Basis",
+      "options": [
+       "Thrifty Food Plan",
+       "Daily Value",
+       "poverty line"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a number for labels.",
+       "2": "It is used for the income limits."
+      }
+     },
+     "b": {
+      "label": "Basis",
+      "options": [
+       "net income",
+       "rent",
+       "savings"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "High rent counts as a deduction.",
+       "2": "They play a part in some states, but not in this sum."
+      }
+     },
+     "c": {
+      "label": "Effect",
+      "options": [
+       "rises",
+       "falls",
+       "stays the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More people means more spending.",
+       "2": "SNAP grows with the need."
+      }
+     }
+    },
+    "model": "The Thrifty Food Plan sets the highest benefit, 30% of net income is subtracted, and spending rises in a recession."
+   }
+  },
+  {
+   "id": "ntr-food-assistance-14",
+   "unit": "food-systems",
+   "topic": "food-assistance",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A recession doubles the number of people without work in a region. What happens to SNAP and to WIC there, if no law is changed?",
+   "options": [
+    "Both stay as they are",
+    "SNAP grows with the need; WIC has a fixed budget and may have to choose",
+    "WIC grows without limit, and SNAP is capped",
+    "Both shrink, since fewer people pay taxes and the programs live from the taxes of the same region"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In practice Congress has mostly given WIC enough to serve all who apply, but it has to act each time.",
+    "options": [
+     "More people qualify for each.",
+     "Right: they are paid for in different ways.",
+     "It is the other way round.",
+     "The money comes from the federal budget."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-assistance-15",
+   "unit": "food-systems",
+   "topic": "food-assistance",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A state tests a new work rule. After a year 30% fewer people are on SNAP. An official says: \"The rule moved them into jobs.\" What do you need to know?",
+   "options": [
+    "How many people work in other states",
+    "How much the program costs",
+    "How many of those who left found work, compared with a group without the rule",
+    "If the official believes in the rule"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same holds for the opposite claim. Leaving the program and finding a job are two different outcomes.",
+    "options": [
+     "It says little about these people.",
+     "It is a fair question, but a different one.",
+     "Right: people also leave because of paperwork.",
+     "Belief is not evidence."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-assistance-16",
+   "unit": "food-systems",
+   "topic": "food-assistance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Nora earns too much for SNAP by 20 dollars a month. Her rent is high, and she has a son of 4. What should a counselor check first?",
+   "options": [
+    "WIC, which has a higher income limit, and food banks",
+    "A better-paid second job",
+    "A cheaper brand of cereal",
+    "A lower wage, so that she falls under the limit"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Limits differ from program to program and from state to state. A \"no\" from one is not a \"no\" from each.",
+    "options": [
+     "Right: the limit for WIC is 185% of the poverty line.",
+     "It may help, but takes time.",
+     "It will not close the gap.",
+     "She would lose more than she gains."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-assistance-17",
+   "unit": "food-systems",
+   "topic": "food-assistance",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a county 18,400 people are eligible for a program and 14,352 take part. What is the participation rate? Write the calculation.",
+   "why": {
+    "correct": "$\\frac{14{,}352}{18{,}400} \\times 100 = 78\\%$."
+   },
+   "setup": {
+    "answer": "14352 / 18400 * 100",
+    "mistakes": [
+     {
+      "expr": "(18400 - 14352) / 18400 * 100",
+      "why": "That is the share who do not take part."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       14352,
+       18400
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.4
+    }
+   }
+  }
+ ]
+}
