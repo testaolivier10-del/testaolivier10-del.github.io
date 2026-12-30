@@ -1,0 +1,201 @@
+{
+ "id": "frq-curfew-in-larkfield",
+ "type": "problem",
+ "points": 10,
+ "title": "A curfew for teenagers",
+ "units": [
+  "deviance-crime"
+ ],
+ "topics": [
+  "criminal-justice",
+  "crime-statistics",
+  "control-theory",
+  "conflict-deviance"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A curfew in Larkfield",
+  "invented": true,
+  "text": "In 2024 the city of Larkfield forbids anyone under 17 to be out after 10 p.m. \"The rule is the same for every teenager,\" says the mayor. A year later the mayor reports: \"Car break-ins known to the police are down by a third. The curfew works.\" A student looks further. Each year the city also surveys 2,000 residents, chosen at random. The two districts have about the same number of teenagers, and observers saw about as many of them out late in each.",
+  "table": {
+   "caption": "Before and after the curfew (invented data for practice)",
+   "cols": [
+    "",
+    "2023",
+    "2025"
+   ],
+   "rows": [
+    [
+     "Car break-ins known to the police",
+     "600",
+     "400"
+    ],
+    [
+     "Residents in the survey whose car was broken into",
+     "80",
+     "78"
+    ],
+    [
+     "Of these, told the police",
+     "48",
+     "31"
+    ],
+    [
+     "Curfew stops, Hillcrest (high incomes)",
+     "no curfew",
+     "12"
+    ],
+    [
+     "Curfew stops, Dockside (low incomes)",
+     "no curfew",
+     "168"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Work out what percent of the victims in the survey told the police in 2023 and in 2025. Use the result to judge the mayor's claim.",
+   "rubric": [
+    {
+     "point": "2023: 48 of 80 = 60%.",
+     "accept": [
+      "60%"
+     ]
+    },
+    {
+     "point": "2025: 31 of 78 = about 40%.",
+     "accept": [
+      "39.7%",
+      "40%"
+     ]
+    },
+    {
+     "point": "Break-ins hardly changed (80 and 78 victims). Fewer were reported, so the claim is not supported.",
+     "accept": [
+      "the drop is in reporting"
+     ]
+    }
+   ],
+   "sample": "In 2023, 48 of 80 victims told the police, which is 60%. In 2025 it was 31 of 78, about 40%. The number of victims was almost the same. The police count fell because fewer people reported, so the data do not show that the curfew works.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       31,
+       78
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "value": 31,
+       "why": "That is the number of victims who told the police. Divide it by the 78 victims."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Explain how a conflict theorist would use the last two rows to answer the mayor's sentence \"The rule is the same for every teenager.\" Name the concept.",
+   "rubric": [
+    {
+     "point": "Selective enforcement.",
+     "accept": [
+      "uneven enforcement",
+      "selective policing"
+     ]
+    },
+    {
+     "point": "Dockside had 14 times as many stops (168 against 12), although about as many teenagers were out late in both districts.",
+     "accept": [
+      "the same behavior, far more stops in the poorer district"
+     ]
+    },
+    {
+     "point": "The rule is neutral in words, and its weight falls on those with less money and power.",
+     "accept": [
+      "power shapes how the law is used"
+     ]
+    }
+   ],
+   "sample": "This is selective enforcement. About as many teenagers were out late in both districts, but there were 168 stops in Dockside and 12 in Hillcrest, 14 times as many. The rule sounds neutral, and in practice it is used on young people from poorer families.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       168,
+       12
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 156,
+       "why": "That is the difference in stops. Divide to see how many times as many."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Give one other explanation for the gap in stops that the student should check, and say what data would test it.",
+   "rubric": [
+    {
+     "point": "Another explanation, such as more calls from residents, more officers on duty there for other reasons, or teenagers who refuse to go home.",
+     "accept": [
+      "any reasonable alternative"
+     ]
+    },
+    {
+     "point": "Data that would test it, such as the number of calls, officers on duty in each district, or stops per officer.",
+     "accept": [
+      "data that match the explanation"
+     ]
+    }
+   ],
+   "sample": "Perhaps residents of Dockside called the police more often about teenagers. The student could compare the number of such calls in the two districts and see whether the gap in stops is still there for the same number of calls."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Suggest one step, based on social control theory or on collective efficacy, that might reduce break-ins without a curfew. Explain how it would work.",
+   "rubric": [
+    {
+     "point": "A step that fits the theory, such as evening jobs, clubs or teams for teenagers, or a street association.",
+     "accept": [
+      "any step that builds ties"
+     ]
+    },
+    {
+     "point": "The mechanism: stronger bonds (attachment, commitment, involvement) or neighbors who trust each other and step in.",
+     "accept": [
+      "ties give people something to lose",
+      "neighbors watch and act"
+     ]
+    }
+   ],
+   "sample": "The city could fund paid evening jobs for teenagers. In Hirschi's terms this adds commitment, since they have something to lose, and involvement, since their time is filled. Another answer is a street association, which builds the trust that neighbors need to step in."
+  }
+ ]
+}
