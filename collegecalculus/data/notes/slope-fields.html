@@ -22,7 +22,7 @@
 <thead><tr><th>You see</th><th>So the right side</th><th>Example</th></tr></thead>
 <tbody>
 <tr><th>segments in each column are parallel</th><td>contains only $x$</td><td>$y' = \cos x$</td></tr>
-<tr><th>segments in each row are parallel</th><td>contains only $y$</td><td>$y' = 3 - y$</td></tr>
+<tr><th>segments in each row are parallel</th><td>contains only $y$</td><td>$y' = y^2$</td></tr>
 <tr><th>level segments on a curve</th><td>is 0 on that curve</td><td>$y' = y - x^2$</td></tr>
 <tr><th>steeper and steeper toward a line</th><td>grows without bound there</td><td>$y' = \frac{1}{x}$ near $x = 0$</td></tr>
 </tbody>
@@ -32,12 +32,12 @@
 <h2>Constant solutions</h2>
 <p>An equation $y' = g(y)$, in which the input does not appear, is called <b>autonomous</b>. The law does not change with time. Many laws of nature are like that. If $g(c) = 0$, then the constant function $y = c$ is a solution, since both sides are 0. It is an <b>equilibrium solution</b>: whoever starts there stays there.</p>
 <p>More interesting is what the neighbors do. An equilibrium is stable if solutions that start near it come closer. It is unstable if they move away, and semistable if one side comes closer and the other moves away.</p>
-<figure id="fig-colony" data-fig="slope-fields-colony"><figcaption>A colony with more than 1,000 birds grows toward 4,000. One with fewer dies out. The dashed lines are the equilibria above 0.</figcaption></figure>
+<figure id="fig-colony" data-fig="slope-fields-colony"><figcaption>A model for a colony of seabirds, in thousands. The dashed lines are constant solutions. Watch what the neighbors do.</figcaption></figure>
 <div class="worked">
-<p><b>Worked problem: find and sort the equilibria.</b> Take $y' = \frac{1}{4}y(y - 1)(4 - y)$ for $y \ge 0$.</p>
-<p><b>1. Zeros:</b> $y = 0$, $y = 1$ and $y = 4$.</p>
-<p><b>2. Signs between them:</b> for $0 \lt y \lt 1$ negative (test 0.5), for $1 \lt y \lt 4$ positive (test 2), for $y \gt 4$ negative (test 5).</p>
-<p><b>3. Neighbors:</b> around 4, solutions rise from below and fall from above. So 4 is stable. Around 1, they move away on both sides. So 1 is unstable. And 0 attracts what is just above it.</p>
+<p><b>Worked problem: find and sort the equilibria.</b> Take $y' = y(y - 2)(y - 5)$ for $y \ge 0$.</p>
+<p><b>1. Zeros:</b> $y = 0$, $y = 2$ and $y = 5$.</p>
+<p><b>2. Signs between them:</b> for $0 \lt y \lt 2$ positive (test 1), for $2 \lt y \lt 5$ negative (test 3), for $y \gt 5$ positive (test 6).</p>
+<p><b>3. Neighbors:</b> around 2, solutions rise from below and fall from above. So 2 is stable. Around 5, they move away on both sides. So 5 is unstable. And just above 0 they move away from 0.</p>
 </div>
 <p>There is a shortcut. If $g$ falls through 0 at $c$, that is $g'(c) \lt 0$, the equilibrium is stable. If $g'(c) \gt 0$, it is unstable. If $g'(c) = 0$, look at the signs.</p>
 

@@ -32,13 +32,13 @@
     "$y' = y - x^2$",
     "$y' = y + x^2$"
    ],
-   "correct": 2,
+   "correct": 0,
    "why": {
     "correct": "Look for the level segments first.",
     "options": [
-     "At $(0, 2)$ this gives $-2$, but the segments there rise.",
+     "Right: the slope is 0 on the parabola $y = x^2$ and negative above it.",
      "Then the level segments would lie on a line.",
-     "Right: the slope is 0 on the parabola $y = x^2$ and positive above it.",
+     "At $(0, 2)$ this gives 2, but the segments there fall.",
      "At $(1, 1)$ this gives 2, but the segment there is level."
     ]
    }
@@ -51,29 +51,33 @@
    "practice": "2",
    "level": "apply",
    "diff": 1,
-   "q": "Use the equation with the slope $y - x^2$. What is the slope at $(-1, 3)$?",
+   "q": "Use the equation with the slope $x^2 - y$. What is the slope at $(-1, 3)$?",
    "stimulus": "slope-fields-s1",
    "why": {
-    "correct": "$3 - (-1)^2 = 2$."
+    "correct": "$(-1)^2 - 3 = -2$."
    },
    "numeric": {
     "from": {
      "fn": "sub",
      "args": [
-      3,
-      1
+      1,
+      3
      ]
     },
     "prob": false,
     "tol": 0.01,
     "mistakes": [
      {
-      "value": 4,
-      "why": "$(-1)^2 = 1$ is subtracted from 3."
+      "value": -4,
+      "why": "$(-1)^2 = 1$, not $-1$."
      },
      {
-      "value": -10,
+      "value": 10,
       "why": "You swapped the coordinates. Here $x = -1$ and $y = 3$."
+     },
+     {
+      "value": 2,
+      "why": "The square comes first: $1 - 3$, not $3 - 1$."
      }
     ]
    }
@@ -89,16 +93,16 @@
    "q": "A solution starts at $(0, 1)$ and goes to the right. What happens where it meets the parabola $y = x^2$?",
    "stimulus": "slope-fields-s1",
    "options": [
-    "It is level there and falls after that",
+    "It is level there and rises after that",
     "It breaks off, since the slope is 0",
     "It follows the parabola from there on",
-    "It turns back up"
+    "It is level there and goes on falling"
    ],
    "correct": 0,
    "why": {
-    "correct": "Which sign has $y - x^2$ on the two sides of the parabola?",
+    "correct": "Which sign has $x^2 - y$ on the two sides of the parabola?",
     "options": [
-     "Right: below the parabola all slopes are negative.",
+     "Right: below the parabola all slopes are positive.",
      "A slope of 0 is a level tangent line and no obstacle.",
      "The parabola has slopes $2x$, and the field asks for 0 there. So it is not a solution.",
      "For that it would have to be above the parabola again."
@@ -113,13 +117,13 @@
    "practice": "2",
    "level": "analyze",
    "diff": 3,
-   "q": "One solution of $y' = y - x^2$ is itself a parabola, $y = ax^2 + bx + c$. Find it.",
+   "q": "One solution of $y' = x^2 - y$ is itself a parabola, $y = ax^2 + bx + c$. Find it.",
    "stimulus": "slope-fields-s1",
    "why": {
-    "correct": "$y' = 2ax + b$ has to equal $(a - 1)x^2 + bx + c$ for all $x$. So $a = 1$, then $b = 2a = 2$ and $c = b = 2$."
+    "correct": "$y' = 2ax + b$ has to equal $(1 - a)x^2 - bx - c$ for all $x$. So $a = 1$, then $b = -2a = -2$ and $c = -b = 2$."
    },
    "expr": {
-    "answer": "x^2+2x+2",
+    "answer": "x^2-2x+2",
     "lhs": "y =",
     "mistakes": [
      {
@@ -127,8 +131,12 @@
       "why": "On this curve the field has the slope 0, but the curve has the slope $2x$."
      },
      {
-      "expr": "x^2+2x",
-      "why": "Compare the constants: $b = c$, so $c = 2$."
+      "expr": "x^2-2x",
+      "why": "Compare the constants: $b = -c$, so $c = 2$."
+     },
+     {
+      "expr": "x^2+2x+2",
+      "why": "Compare the terms with $x$: $2a = -b$, so $b = -2$."
      }
     ]
    }
