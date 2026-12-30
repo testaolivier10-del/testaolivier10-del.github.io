@@ -1,0 +1,645 @@
+{
+ "stimuli": {
+  "endocrine-behavior-s1": {
+   "kind": "quantitative",
+   "title": "After the near miss",
+   "text": "A driver brakes hard to avoid a deer. The table compares the driver with calm levels before the event. Each number is a percent of the calm level.",
+   "invented": true,
+   "table": {
+    "caption": "Percent of the calm level (invented data for practice)",
+    "cols": [
+     "Time after",
+     "Heart rate",
+     "Epinephrine in blood",
+     "Cortisol in blood"
+    ],
+    "rows": [
+     [
+      "Before",
+      "100",
+      "100",
+      "100"
+     ],
+     [
+      "1 minute",
+      "160",
+      "420",
+      "105"
+     ],
+     [
+      "20 minutes",
+      "110",
+      "130",
+      "190"
+     ],
+     [
+      "90 minutes",
+      "100",
+      "100",
+      "115"
+     ]
+    ]
+   }
+  },
+  "endocrine-behavior-s2": {
+   "kind": "quantitative",
+   "title": "Two hormones over a day",
+   "text": "Levels in a healthy adult who sleeps from 11 pm to 7 am, as a percent of each hormone's own daily high.",
+   "invented": true,
+   "table": {
+    "caption": "Percent of the daily high (invented data for practice)",
+    "cols": [
+     "Time",
+     "Cortisol",
+     "Melatonin"
+    ],
+    "rows": [
+     [
+      "7 am",
+      "100",
+      "15"
+     ],
+     [
+      "Noon",
+      "55",
+      "3"
+     ],
+     [
+      "6 pm",
+      "30",
+      "4"
+     ],
+     [
+      "11 pm",
+      "12",
+      "60"
+     ],
+     [
+      "3 am",
+      "25",
+      "100"
+     ]
+    ]
+   }
+  },
+  "endocrine-behavior-s3": {
+   "kind": "quantitative",
+   "title": "A thermostat for a hormone",
+   "text": "When cortisol rises, the hypothalamus and pituitary cut back the hormone that calls for more. Three invented people are tested. \"Signal\" is the pituitary hormone that tells the adrenal glands to release cortisol.",
+   "invented": true,
+   "table": {
+    "caption": "Blood tests (units differ between columns) (invented data for practice)",
+    "cols": [
+     "Person",
+     "Signal",
+     "Cortisol"
+    ],
+    "rows": [
+     [
+      "Typical range",
+      "10 to 50",
+      "5 to 20"
+     ],
+     [
+      "Wren",
+      "30",
+      "12"
+     ],
+     [
+      "Ash",
+      "140",
+      "2"
+     ],
+     [
+      "Lou",
+      "3",
+      "2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-endocrine-behavior-1",
+   "unit": "brain-behavior",
+   "topic": "endocrine-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main difference between a hormone and a neurotransmitter?",
+   "options": [
+    "A hormone travels in the blood",
+    "A hormone can act without a receptor site",
+    "A hormone is made in the brain and a neurotransmitter in glands",
+    "A hormone acts faster than a neurotransmitter"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Some chemicals do both jobs. Norepinephrine is a neurotransmitter in the brain and a hormone in the blood.",
+    "options": [
+     "Right: it can reach cells far from the gland. A neurotransmitter crosses one tiny gap.",
+     "Hormones also work by binding to receptor sites.",
+     "Most hormones come from glands, and neurons make neurotransmitters.",
+     "It is the other way around: blood takes seconds, a synapse about a millisecond."
+    ]
+   }
+  },
+  {
+   "id": "ips-endocrine-behavior-2",
+   "unit": "brain-behavior",
+   "topic": "endocrine-behavior",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which measure peaks last?",
+   "stimulus": "endocrine-behavior-s1",
+   "options": [
+    "Cortisol",
+    "Epinephrine",
+    "Heart rate",
+    "Heart rate and epinephrine together"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Epinephrine is the sprinter. Cortisol is the distance runner.",
+    "options": [
+     "Right: it is highest at 20 minutes, when the others are nearly back.",
+     "It peaks in the first minute.",
+     "It peaks in the first minute, driven by nerves and epinephrine.",
+     "Both peak early."
+    ]
+   }
+  },
+  {
+   "id": "ips-endocrine-behavior-3",
+   "unit": "brain-behavior",
+   "topic": "endocrine-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The driver's calm heart rate was 70 beats per minute. What was it 1 minute after the event?",
+   "stimulus": "endocrine-behavior-s1",
+   "why": {
+    "correct": "160% of 70 is $1.60 \\times 70 = 112$ beats per minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.6,
+      70
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        70,
+        60
+       ]
+      },
+      "why": "You added 60 beats. The rise is 60 percent of 70, which is 42."
+     },
+     {
+      "value": 42,
+      "why": "That is the rise. Add it to 70."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-endocrine-behavior-4",
+   "unit": "brain-behavior",
+   "topic": "endocrine-behavior",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The heart rate shot up within 2 seconds, before the blood had carried any epinephrine to the heart. What caused this first jump?",
+   "stimulus": "endocrine-behavior-s1",
+   "options": [
+    "Cortisol from the adrenal glands",
+    "Feedback from the slowing heart",
+    "Oxytocin from the pituitary gland",
+    "Sympathetic nerves to the heart"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Nerves are the phone call. Hormones are the letter that keeps arriving for a while.",
+    "options": [
+     "Cortisol takes minutes to rise.",
+     "The heart was not slowing at that point.",
+     "It is not the messenger that speeds the heart in a fright.",
+     "Right: the nervous system reaches the heart directly. The hormone then keeps the effect going."
+    ]
+   }
+  },
+  {
+   "id": "ips-endocrine-behavior-5",
+   "unit": "brain-behavior",
+   "topic": "endocrine-behavior",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The driver says, \"I still felt shaky half an hour later, so the danger must still have been affecting me.\" What is a better explanation?",
+   "stimulus": "endocrine-behavior-s1",
+   "options": [
+    "Neurotransmitters stay in the synapse for hours",
+    "The adrenal glands store the memory of the event",
+    "Hormones vanish the moment danger ends",
+    "Hormones in the blood fade slowly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The body calms more slowly than the situation does.",
+    "options": [
+     "They are cleared in thousandths of a second.",
+     "Glands release hormones. They do not store events.",
+     "Release can stop at once, but what is in the blood remains for a time.",
+     "Right: the event is over, but the messages it started are still being cleared."
+    ]
+   }
+  },
+  {
+   "id": "ips-endocrine-behavior-6",
+   "unit": "brain-behavior",
+   "topic": "endocrine-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "From 1 minute to 20 minutes, by what percent does the epinephrine in the blood fall?",
+   "stimulus": "endocrine-behavior-s1",
+   "why": {
+    "correct": "It falls from 420 to 130, a drop of 290. Then $290/420 = 0.69$, about 69%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        420,
+        130
+       ]
+      },
+      420
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 290,
+      "why": "That is the drop in points. Divide it by the starting value, 420."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        130,
+        420
+       ]
+      },
+      "why": "That is what is left. The question asks how much is gone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-endocrine-behavior-7",
+   "unit": "brain-behavior",
+   "topic": "endocrine-behavior",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which statement fits the table?",
+   "stimulus": "endocrine-behavior-s2",
+   "options": [
+    "Cortisol is highest near waking",
+    "Both hormones peak at 3 am",
+    "Cortisol stays level through the day",
+    "Melatonin is highest at noon"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cortisol is not simply a \"stress hormone\". It has a daily job.",
+    "options": [
+     "Right: it is at 100% at 7 am and helps make energy available for the day.",
+     "Melatonin does. Cortisol is at 25%.",
+     "It falls from 100 to 12.",
+     "It is at its lowest around noon."
+    ]
+   }
+  },
+  {
+   "id": "ips-endocrine-behavior-8",
+   "unit": "brain-behavior",
+   "topic": "endocrine-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points does melatonin rise from 6 pm to 11 pm?",
+   "stimulus": "endocrine-behavior-s2",
+   "why": {
+    "correct": "$60 - 4 = 56$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      60,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        60,
+        3
+       ]
+      },
+      "why": "You used the value at noon. Start from 6 pm, which is 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-endocrine-behavior-9",
+   "unit": "brain-behavior",
+   "topic": "endocrine-behavior",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lab wants to test whether a loud noise raises cortisol. Group 1 hears the noise at 8 am and group 2 sits quietly at 5 pm. Why is this a poor design?",
+   "stimulus": "endocrine-behavior-s2",
+   "options": [
+    "Hormones are impossible to measure in people",
+    "Two groups are too few for a comparison",
+    "The time of day differs between the groups",
+    "Cortisol does not respond to noise at any hour"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Test both groups at the same hour. Then only the noise differs.",
+    "options": [
+     "They can be measured in blood or saliva.",
+     "Two groups are fine if they differ in one thing.",
+     "Right: cortisol is higher in the morning anyway, so noise and time are mixed up.",
+     "That is the question the study is meant to answer."
+    ]
+   }
+  },
+  {
+   "id": "ips-endocrine-behavior-10",
+   "unit": "brain-behavior",
+   "topic": "endocrine-behavior",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the chain of command.",
+   "why": {
+    "correct": "The brain is in charge of the glands, by way of the pituitary."
+   },
+   "specific": {
+    "frame": "The ___ in the brain controls the ___ just below it. That gland releases hormones that tell other glands, such as the ___ on the kidneys, what to do.",
+    "slots": {
+     "a": {
+      "label": "Brain region",
+      "options": [
+       "hypothalamus",
+       "spinal cord"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The spinal cord carries nerve signals. It does not direct this gland."
+      }
+     },
+     "b": {
+      "label": "Gland",
+      "options": [
+       "pituitary gland",
+       "pineal gland"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The pineal gland releases melatonin. It does not direct the other glands."
+      }
+     },
+     "c": {
+      "label": "Target",
+      "options": [
+       "adrenal glands",
+       "salivary glands"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those release saliva into the mouth, not hormones into the blood."
+      }
+     }
+    },
+    "model": "The hypothalamus controls the pituitary gland, and the pituitary tells other glands, such as the adrenal glands, what to do."
+   }
+  },
+  {
+   "id": "ips-endocrine-behavior-11",
+   "unit": "brain-behavior",
+   "topic": "endocrine-behavior",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where is Ash's problem most likely?",
+   "stimulus": "endocrine-behavior-s3",
+   "options": [
+    "In the adrenal glands",
+    "Nowhere, since the loop is in balance",
+    "In the pituitary gland",
+    "In the pineal gland"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "High signal and low result: look at the gland that should respond.",
+    "options": [
+     "Right: the signal is shouting for cortisol, and the glands do not answer.",
+     "A cortisol level of 2 is below the typical range.",
+     "The pituitary is sending far more signal than usual, as it should when cortisol is low.",
+     "The pineal gland makes melatonin."
+    ]
+   }
+  },
+  {
+   "id": "ips-endocrine-behavior-12",
+   "unit": "brain-behavior",
+   "topic": "endocrine-behavior",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Lou has the same low cortisol as Ash. Why does Lou's case point to a different place?",
+   "stimulus": "endocrine-behavior-s3",
+   "options": [
+    "Lou's signal is within the typical range",
+    "Lou's cortisol is lower than Ash's",
+    "Lou's adrenal glands are ignoring a strong signal",
+    "Lou's signal is low as well"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One number tells you that something is wrong. Two tell you where.",
+    "options": [
+     "The typical range starts at 10, and Lou has 3.",
+     "Both have a cortisol level of 2.",
+     "That describes Ash. Lou's signal is weak.",
+     "Right: the adrenal glands are not being asked, so look at the pituitary or hypothalamus."
+    ]
+   }
+  },
+  {
+   "id": "ips-endocrine-behavior-13",
+   "unit": "brain-behavior",
+   "topic": "endocrine-behavior",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Wren takes a medicine that acts like cortisol for several weeks. What should happen to Wren's own signal from the pituitary?",
+   "stimulus": "endocrine-behavior-s3",
+   "options": [
+    "It should fall",
+    "It should rise",
+    "It should swing up and down each minute",
+    "It should stay at 30"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "That is why doctors reduce such medicines step by step. The body's own supply needs time to restart.",
+    "options": [
+     "Right: the loop senses plenty of cortisol and stops asking for more.",
+     "It rises when cortisol is lacking.",
+     "A steady supply gives a steadily low signal.",
+     "The signal responds to the level in the blood."
+    ]
+   }
+  },
+  {
+   "id": "ips-endocrine-behavior-14",
+   "unit": "brain-behavior",
+   "topic": "endocrine-behavior",
+   "type": "order",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cortisol in the blood has risen too high. Put the steps of negative feedback in order.",
+   "options": [
+    "The hypothalamus and pituitary sense the high level",
+    "The pituitary releases less of the hormone that calls for cortisol",
+    "The adrenal glands release less cortisol",
+    "The level in the blood falls back into its range"
+   ],
+   "why": {
+    "correct": "Sense, signal less, release less, level falls. The rise has turned down its own cause."
+   }
+  },
+  {
+   "id": "ips-endocrine-behavior-15",
+   "unit": "brain-behavior",
+   "topic": "endocrine-behavior",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A headline says, \"Oxytocin, the love hormone, makes people trust strangers.\" What should a careful reader know? Select all that apply.",
+   "options": [
+    "Animal studies have found no link with bonding",
+    "Oxytocin has other jobs, such as in childbirth",
+    "A well-known trust study has been hard to repeat",
+    "It is made by the adrenal glands during a threat"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "A hormone can matter for bonds without being a potion for love.",
+    "options": [
+     "Work with prairie voles is a main reason why researchers suspect a link.",
+     "Right: it makes the womb contract and releases milk.",
+     "Right: later and larger attempts with nasal sprays did not reliably find the effect.",
+     "It is made in the hypothalamus and released by the pituitary."
+    ]
+   }
+  },
+  {
+   "id": "ips-endocrine-behavior-16",
+   "unit": "brain-behavior",
+   "topic": "endocrine-behavior",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a survey, men with higher testosterone report more dominant behavior. What may we conclude?",
+   "options": [
+    "Testosterone causes dominant behavior",
+    "Dominant behavior has nothing to do with testosterone",
+    "The two go together, and either could affect the other",
+    "Women do not have testosterone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Hormones influence behavior, and behavior influences hormones.",
+    "options": [
+     "A survey cannot show that. The cause may run the other way.",
+     "The survey did find a link.",
+     "Right: winning a contest can raise testosterone, so the arrow may run both ways.",
+     "They do, usually at lower levels, and it was not part of this survey."
+    ]
+   }
+  },
+  {
+   "id": "ips-endocrine-behavior-17",
+   "unit": "brain-behavior",
+   "topic": "endocrine-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A hormone reaches nearly every cell through the blood, yet just some cells respond. Why?",
+   "options": [
+    "Responding cells have matching receptor sites",
+    "The hormone is aimed at them by the gland",
+    "Other cells have a stronger membrane charge",
+    "Other cells are too far from the heart"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A radio signal is everywhere too. You hear the station you are tuned to.",
+    "options": [
+     "Right: without the right site, the hormone passes by unnoticed.",
+     "The gland releases it into the blood, which goes everywhere.",
+     "The difference lies in the receptor sites.",
+     "Blood reaches almost all of them."
+    ]
+   }
+  }
+ ]
+}
