@@ -1,0 +1,700 @@
+{
+ "stimuli": {
+  "foodborne-illness-s1": {
+   "kind": "quantitative",
+   "title": "Common is not the same as deadly",
+   "text": "The CDC estimates how many people in the United States get ill each year from germs in food eaten in the country.",
+   "source": "CDC, Burden of Foodborne Illness (estimates for 2019, published 2025)",
+   "table": {
+    "caption": "Yearly estimates for five germs",
+    "cols": [
+     "Germ",
+     "Illnesses",
+     "Hospital stays",
+     "Deaths"
+    ],
+    "rows": [
+     [
+      "Norovirus",
+      "5,540,000",
+      "22,400",
+      "174"
+     ],
+     [
+      "Campylobacter",
+      "1,870,000",
+      "13,000",
+      "197"
+     ],
+     [
+      "Salmonella",
+      "1,280,000",
+      "12,500",
+      "238"
+     ],
+     [
+      "STEC",
+      "357,000",
+      "3,150",
+      "66"
+     ],
+     [
+      "Listeria",
+      "1,250",
+      "1,070",
+      "172"
+     ]
+    ]
+   }
+  },
+  "foodborne-illness-s2": {
+   "kind": "quantitative",
+   "title": "The rowing club picnic",
+   "text": "Forty people ate at a picnic at noon. By 4 pm eighteen of them were vomiting. Nobody had a fever, and all were well the next day. A cook with an infected cut on her hand had made the potato salad, which stood in the sun for four hours.",
+   "invented": true,
+   "table": {
+    "caption": "Who ate what (invented data for practice)",
+    "cols": [
+     "Food",
+     "Ate it: ill",
+     "Ate it: not ill",
+     "Did not eat it: ill",
+     "Did not eat it: not ill"
+    ],
+    "rows": [
+     [
+      "Potato salad",
+      "17",
+      "7",
+      "1",
+      "15"
+     ],
+     [
+      "Grilled corn",
+      "12",
+      "14",
+      "6",
+      "8"
+     ],
+     [
+      "Lemonade",
+      "15",
+      "18",
+      "3",
+      "4"
+     ]
+    ]
+   }
+  },
+  "foodborne-illness-s3": {
+   "kind": "quantitative",
+   "title": "Three calls to a clinic",
+   "text": "A nurse writes down three calls on one Monday.",
+   "invented": true,
+   "table": {
+    "caption": "Notes from the phone (invented cases for practice) (invented data for practice)",
+    "cols": [
+     "Caller",
+     "Symptoms",
+     "Suspected food",
+     "Time from food to symptoms"
+    ],
+    "rows": [
+     [
+      "Ines, 34",
+      "Sudden vomiting, watery diarrhea, a day and a half",
+      "Oysters, raw",
+      "30 hours"
+     ],
+     [
+      "Leo, 4",
+      "Bloody diarrhea, now pale and hardly passing urine",
+      "Pink burger",
+      "4 days, then 6 more"
+     ],
+     [
+      "Mr. Abe, 61",
+      "Blurred vision, drooping eyelids, slurred speech, no fever",
+      "Green beans canned at home",
+      "20 hours"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-foodborne-illness-1",
+   "unit": "food-safety",
+   "topic": "foodborne-illness",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the people with a <i>Listeria</i> illness end up in the hospital?",
+   "stimulus": "foodborne-illness-s1",
+   "why": {
+    "correct": "$\\frac{1070}{1250} \\times 100 = 86\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1070,
+      1250
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        172,
+        1250
+       ]
+      },
+      "why": "That is the share who die. The question asks about hospital stays."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-foodborne-illness-2",
+   "unit": "food-safety",
+   "topic": "foodborne-illness",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many norovirus illnesses are there for each norovirus death?",
+   "stimulus": "foodborne-illness-s1",
+   "why": {
+    "correct": "$\\frac{5{,}540{,}000}{174} = 31{,}839$, or about 32,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5540000,
+      174
+     ]
+    },
+    "prob": false,
+    "unit": "illnesses",
+    "askUnit": false,
+    "tol": 400,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5540000,
+        22400
+       ]
+      },
+      "why": "That is illnesses for each hospital stay. Divide by the deaths."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-foodborne-illness-3",
+   "unit": "food-safety",
+   "topic": "foodborne-illness",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement fits the table?",
+   "stimulus": "foodborne-illness-s1",
+   "options": [
+    "The germ with the most illnesses also causes the most deaths",
+    "Two germs with similar numbers of deaths can differ hugely in illnesses",
+    "STEC sends more people to the hospital than <i>Campylobacter</i>",
+    "<i>Listeria</i> is a common illness in the United States that is seldom serious for those who catch it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "How often an illness strikes and how hard it strikes are two separate questions.",
+    "options": [
+     "Norovirus leads in illnesses, <i>Salmonella</i> in deaths.",
+     "Right: norovirus and <i>Listeria</i> both cause about 170 deaths, from 5.5 million and 1,250 illnesses.",
+     "3,150 is less than 13,000.",
+     "It is rare and severe."
+    ]
+   }
+  },
+  {
+   "id": "ntr-foodborne-illness-4",
+   "unit": "food-safety",
+   "topic": "foodborne-illness",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Laboratories confirm far fewer cases than the table shows. Why does the CDC use estimates?",
+   "stimulus": "foodborne-illness-s1",
+   "options": [
+    "Laboratory tests for these germs do not exist yet",
+    "Hospitals are not allowed to report infections",
+    "The numbers are meant to alarm the public",
+    "Most ill people are never tested"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Estimates correct for people who did not see a doctor, were not tested or were not reported.",
+    "options": [
+     "They exist and are used each day.",
+     "Many of these infections have to be reported.",
+     "They come from a published method with stated uncertainty.",
+     "Right: they stay home and recover, so counts miss them."
+    ]
+   }
+  },
+  {
+   "id": "ntr-foodborne-illness-5",
+   "unit": "food-safety",
+   "topic": "foodborne-illness",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Among those who ate the potato salad, what percent became ill?",
+   "stimulus": "foodborne-illness-s2",
+   "why": {
+    "correct": "$17 + 7 = 24$ people ate it. $\\frac{17}{24} \\times 100 = 71\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      17,
+      {
+       "fn": "add",
+       "args": [
+        17,
+        7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        17,
+        18
+       ]
+      },
+      "why": "That is the share of the ill who ate it. Divide by those who ate the salad."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        17,
+        40
+       ]
+      },
+      "why": "Divide by those who ate the salad, not by the whole club."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-foodborne-illness-6",
+   "unit": "food-safety",
+   "topic": "foodborne-illness",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Calculate the risk ratio for the potato salad: the risk of those who ate it, divided by the risk of those who did not.",
+   "stimulus": "foodborne-illness-s2",
+   "why": {
+    "correct": "$\\frac{17/24}{1/16} = \\frac{0.708}{0.0625} = 11.3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "riskRatio",
+     "args": [
+      17,
+      24,
+      1,
+      16
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        17,
+        1
+       ]
+      },
+      "why": "Those are counts. First divide each by the size of its group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-foodborne-illness-7",
+   "unit": "food-safety",
+   "topic": "foodborne-illness",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which cause fits best?",
+   "stimulus": "foodborne-illness-s2",
+   "options": [
+    "A toxin made by <i>Staphylococcus aureus</i>",
+    "Norovirus",
+    "<i>Campylobacter</i> from the corn",
+    "STEC in the lemonade"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The clock is the best clue. A few hours point to a poison that was already in the food.",
+    "options": [
+     "Right: infected skin, hours in the sun, a start within four hours and no fever.",
+     "It needs 12 to 48 hours.",
+     "It takes two to five days, and corn was not linked to the illness.",
+     "It takes three to four days, and the lemonade was not linked either."
+    ]
+   }
+  },
+  {
+   "id": "ntr-foodborne-illness-8",
+   "unit": "food-safety",
+   "topic": "foodborne-illness",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A member suggests: \"We should have reheated the salad until it steamed.\" What would that have done?",
+   "stimulus": "foodborne-illness-s2",
+   "options": [
+    "It would have made the salad safe, since heat destroys poisons and germs alike",
+    "It would have added new bacteria",
+    "It would have killed the bacteria and left the toxin",
+    "It would have turned the toxin into a vitamin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cold storage from the start prevents the toxin. Heat afterwards comes too late.",
+    "options": [
+     "This toxin survives cooking.",
+     "Heat kills bacteria.",
+     "Right: the toxin is heat-stable.",
+     "No such change happens."
+    ]
+   }
+  },
+  {
+   "id": "ntr-foodborne-illness-9",
+   "unit": "food-safety",
+   "topic": "foodborne-illness",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What should worry the nurse most about Leo?",
+   "stimulus": "foodborne-illness-s3",
+   "options": [
+    "A food allergy",
+    "Hemolytic uremic syndrome",
+    "Lactose intolerance",
+    "A normal course that will pass by itself in a day or two"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This complication follows some STEC infections, most often in children under five. Leo needs a hospital now.",
+    "options": [
+     "An allergy starts within minutes to two hours and does not cause bloody diarrhea after days.",
+     "Right: pale skin and little urine after bloody diarrhea point to broken red blood cells and failing kidneys.",
+     "It causes gas and loose stools, not blood.",
+     "The new signs mean that it is getting worse."
+    ]
+   }
+  },
+  {
+   "id": "ntr-foodborne-illness-10",
+   "unit": "food-safety",
+   "topic": "foodborne-illness",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mr. Abe has no diarrhea at all. Which illness fits?",
+   "stimulus": "foodborne-illness-s3",
+   "options": [
+    "Norovirus",
+    "A <i>Salmonella</i> infection",
+    "Listeriosis",
+    "Botulism"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Botulism is rare and an emergency, since the muscles of breathing can fail. There is an antitoxin.",
+    "options": [
+     "It causes vomiting and diarrhea.",
+     "It brings fever, cramps and diarrhea.",
+     "It mostly brings fever and muscle aches.",
+     "Right: the toxin blocks nerves, starting with the eyes and the face."
+    ]
+   }
+  },
+  {
+   "id": "ntr-foodborne-illness-11",
+   "unit": "food-safety",
+   "topic": "foodborne-illness",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which cause fits the call of Ines?",
+   "stimulus": "foodborne-illness-s3",
+   "options": [
+    "Norovirus",
+    "<i>Staphylococcus aureus</i> toxin",
+    "STEC",
+    "<i>Clostridium botulinum</i>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Oysters filter sea water and collect viruses from sewage in it.",
+    "options": [
+     "Right: raw oysters, 30 hours, sudden vomiting and a quick end.",
+     "It would have started within 8 hours.",
+     "It takes days and often brings blood.",
+     "It affects nerves."
+    ]
+   }
+  },
+  {
+   "id": "ntr-foodborne-illness-12",
+   "unit": "food-safety",
+   "topic": "foodborne-illness",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between a foodborne infection and a foodborne intoxication?",
+   "options": [
+    "An infection comes from meat and an intoxication from plants",
+    "An infection is mild and an intoxication is deadly",
+    "In an infection living germs multiply in the body",
+    "An infection starts within an hour and an intoxication after a week"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The difference explains the clock, the fever and why heat helps in one case and not in the other.",
+    "options": [
+     "Both can come from either.",
+     "Both range from mild to deadly.",
+     "Right: in an intoxication, a poison was made in the food before the meal.",
+     "It is closer to the reverse."
+    ]
+   }
+  },
+  {
+   "id": "ntr-foodborne-illness-13",
+   "unit": "food-safety",
+   "topic": "foodborne-illness",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who is more likely to become seriously ill from germs in food? Select all that apply.",
+   "options": [
+    "Adults of 65 and older",
+    "School children of ten",
+    "Adults of 25 who exercise",
+    "People in cancer treatment"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Children under five and pregnant people belong on this list too. For these groups, some foods such as raw oysters and raw milk carry a much larger danger.",
+    "options": [
+     "Right: the immune defense weakens and the stomach makes less acid.",
+     "They can get ill, but severe illness is less common than under five.",
+     "They can get ill, but severe illness is less common.",
+     "Right: many treatments weaken the immune system."
+    ]
+   }
+  },
+  {
+   "id": "ntr-foodborne-illness-14",
+   "unit": "food-safety",
+   "topic": "foodborne-illness",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison of two germs.",
+   "why": {
+    "correct": "No single sign is proof. A laboratory test is."
+   },
+   "specific": {
+    "frame": "A poison that is already in the food acts within ___. Germs that must first multiply in the gut need ___. Fever is a sign of ___.",
+    "slots": {
+     "a": {
+      "label": "Time",
+      "options": [
+       "hours",
+       "weeks",
+       "months"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The poison does not have to grow.",
+       "2": "Nothing in food acts that slowly by poison alone."
+      }
+     },
+     "b": {
+      "label": "Time",
+      "options": [
+       "a day or more",
+       "a few minutes",
+       "exactly one hour"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They have to multiply first.",
+       "2": "Growth takes longer and varies."
+      }
+     },
+     "c": {
+      "label": "Meaning",
+      "options": [
+       "the body fighting an infection",
+       "a poison leaving the food",
+       "a food that was too hot"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fever is made by the body.",
+       "2": "The heat of a meal does not cause fever."
+      }
+     }
+    },
+    "model": "Toxins act within hours, infections take a day or more, and fever shows that the body fights an infection."
+   }
+  },
+  {
+   "id": "ntr-foodborne-illness-15",
+   "unit": "food-safety",
+   "topic": "foodborne-illness",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"I felt sick an hour after lunch at the diner, so the diner did it.\" What is the best reply?",
+   "options": [
+    "That is right, since the last meal is the usual cause",
+    "The cause may lie in a meal of the days before",
+    "Food from restaurants is not a cause of illness",
+    "A doctor has to say what caused an illness, so guessing is of no use"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Investigators ask about the food of the past three to seven days, and longer for some germs.",
+    "options": [
+     "Most food germs take a day or longer.",
+     "Right: only a few toxins act within hours.",
+     "Many outbreaks begin there.",
+     "You can reason from the clock, though a test is needed for proof."
+    ]
+   }
+  },
+  {
+   "id": "ntr-foodborne-illness-16",
+   "unit": "food-safety",
+   "topic": "foodborne-illness",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a town of 48,000 people, 12 cases of <i>Salmonella</i> illness were confirmed in a year. Suppose that there are 29 illnesses for each confirmed one. Estimate the illnesses per 1,000 people. Write the calculation.",
+   "why": {
+    "correct": "$12 \\times 29 = 348$ illnesses. $\\frac{348}{48{,}000} \\times 1{,}000 = 7.25$ per 1,000."
+   },
+   "setup": {
+    "answer": "12 * 29 / 48000 * 1000",
+    "mistakes": [
+     {
+      "expr": "12 / 48000 * 1000",
+      "why": "That counts only the confirmed cases."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           12,
+           29
+          ]
+         },
+         48000
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "unit": "per 1,000",
+     "askUnit": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "ntr-foodborne-illness-17",
+   "unit": "food-safety",
+   "topic": "foodborne-illness",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A canteen cooks a huge pot of beef gravy at noon, turns off the heat and serves it at 6 pm, lukewarm. Which illness becomes more likely?",
+   "options": [
+    "Norovirus illness",
+    "Botulism from the beef",
+    "Illness from <i>Clostridium perfringens</i>",
+    "Listeriosis within the same hour"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Large pots cool slowly. Outbreaks of this kind often begin at banquets and in canteens.",
+    "options": [
+     "A virus does not grow in food.",
+     "The gravy is not sealed from air for days.",
+     "Right: its spores survive cooking and grow in big warm pots.",
+     "It takes much longer to begin."
+    ]
+   }
+  }
+ ]
+}
