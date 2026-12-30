@@ -2286,7 +2286,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "space curves explained"
   },
@@ -8641,6 +8644,53 @@
    ],
    "taughtIn": "quadric-surfaces",
    "dependsOn": [
+    "quadric-surface"
+   ]
+  },
+  {
+   "id": "space-curve",
+   "term": "space curve",
+   "aliases": [
+    "space curves",
+    "curve in space"
+   ],
+   "taughtIn": "space-curves",
+   "dependsOn": [
+    "vector-function",
+    "coordinates-in-space"
+   ]
+  },
+  {
+   "id": "helix",
+   "term": "helix",
+   "aliases": [
+    "helices"
+   ],
+   "taughtIn": "space-curves",
+   "dependsOn": [
+    "space-curve"
+   ]
+  },
+  {
+   "id": "tangent-line-space-curve",
+   "term": "tangent line to a space curve",
+   "aliases": [],
+   "taughtIn": "space-curves",
+   "dependsOn": [
+    "space-curve",
+    "line-in-space",
+    "velocity-vector"
+   ]
+  },
+  {
+   "id": "curve-of-intersection",
+   "term": "curve of intersection",
+   "aliases": [
+    "curves of intersection"
+   ],
+   "taughtIn": "space-curves",
+   "dependsOn": [
+    "space-curve",
     "quadric-surface"
    ]
   }

@@ -1,0 +1,72 @@
+{
+ "topic": "space-curves",
+ "hook": "A spring, a spiral staircase, the thread of a screw, a strand of DNA: they all have the same shape. It is easy to build. Let one point run around a circle, and let it rise at the same time. Three short formulas describe it.",
+ "prereq": [
+  {
+   "q": "What is $\\mathbf{r}'(t)$ for $\\mathbf{r} = \\left\\langle \\cos t, \\sin t \\right\\rangle $?",
+   "options": [
+    "$\\left\\langle -\\sin t, \\cos t \\right\\rangle $",
+    "$\\left\\langle \\sin t, -\\cos t \\right\\rangle $",
+    "$\\left\\langle -\\cos t, -\\sin t \\right\\rangle $"
+   ],
+   "correct": 0,
+   "why": "Differentiate each component.",
+   "review": "vector-functions-plane"
+  },
+  {
+   "q": "What is $x^2 + y^2 = 4$ in space?",
+   "options": [
+    "A tube around the $z$-axis",
+    "A circle",
+    "A sphere"
+   ],
+   "correct": 0,
+   "why": "$z$ is free.",
+   "review": "quadric-surfaces"
+  }
+ ],
+ "figure": {
+  "figure": "space-curves-helix",
+  "caption": "The point goes around the tube and up. Its velocity points along the curve."
+ },
+ "chain": [
+  {
+   "cause": "Add a third component to r(t)",
+   "effect": "the tip draws a curve in space"
+  },
+  {
+   "cause": "Look for an equation without t",
+   "effect": "you find a surface that holds the curve"
+  },
+  {
+   "cause": "Differentiate each component",
+   "effect": "you get the velocity and the tangent line"
+  },
+  {
+   "cause": "Cut two surfaces with each other",
+   "effect": "you get a curve that you can describe with one parameter"
+  }
+ ],
+ "ideas": [
+  "$\\mathbf{r}(t) = \\left\\langle x(t), y(t), z(t) \\right\\rangle $. Derivatives and integrals work component by component.",
+  "Helix: $\\left\\langle a\\cos t, a\\sin t, bt \\right\\rangle $. It lies on the cylinder $x^2 + y^2 = a^2$.",
+  "Tangent line at $t_0$: $\\mathbf{r}(t_0) + s\\,\\mathbf{r}'(t_0)$.",
+  "Intersection of two surfaces: choose a parameter for one of them, then use the other equation.",
+  "Collision: same $t$. Crossing paths: two letters."
+ ],
+ "misconception": {
+  "wrong": "Two paths cross, so the two drones collide.",
+  "right": "They collide only if both are at the crossing at the same time. Test all three coordinates with the same $t$."
+ },
+ "check": [
+  "ccl-space-curves-14",
+  "ccl-space-curves-5",
+  "ccl-space-curves-6",
+  "ccl-space-curves-7",
+  "ccl-space-curves-1",
+  "ccl-space-curves-9",
+  "ccl-space-curves-10",
+  "ccl-space-curves-11"
+ ],
+ "summary": "A space curve is the path of a vector function with three components. To see its shape, look at its shadows and find a surface on which it lies. The helix lies on a cylinder. Derivatives, tangent lines and integrals work component by component, just as in the plane. The common points of two surfaces usually form a space curve."
+}

@@ -1,0 +1,597 @@
+{
+ "stimuli": {
+  "space-curves-s1": {
+   "kind": "visual",
+   "title": "A spiral staircase",
+   "text": "The handrail of a spiral staircase follows $\\mathbf{r}(t) = \\left\\langle 2\\cos t, 2\\sin t, bt \\right\\rangle $, in meters. With each full turn it rises 3 m.",
+   "source": "Invented numbers for practice",
+   "figure": "space-curves-helix"
+  },
+  "space-curves-s2": {
+   "kind": "quantitative",
+   "title": "Two drones",
+   "text": "Two drones fly at the same time, $t \\ge 0$ in seconds, with positions in meters: $\\mathbf{p}(t) = \\left\\langle 2t, t^2, 3 + t \\right\\rangle $ and $\\mathbf{q}(t) = \\left\\langle t + 2, 3t - 2, 9 - 2t \\right\\rangle $.",
+   "invented": true,
+   "table": {
+    "caption": "Two drones (invented data for practice)",
+    "cols": [
+     "$t$",
+     "0",
+     "1",
+     "3"
+    ],
+    "rows": [
+     [
+      "$\\mathbf{p}$",
+      "$\\left\\langle 0, 0, 3 \\right\\rangle $",
+      "$\\left\\langle 2, 1, 4 \\right\\rangle $",
+      "$\\left\\langle 6, 9, 6 \\right\\rangle $"
+     ],
+     [
+      "$\\mathbf{q}$",
+      "$\\left\\langle 2, -2, 9 \\right\\rangle $",
+      "$\\left\\langle 3, 1, 7 \\right\\rangle $",
+      "$\\left\\langle 5, 7, 3 \\right\\rangle $"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-space-curves-1",
+   "unit": "three-dimensions",
+   "topic": "space-curves",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $b$. Give the exact value.",
+   "stimulus": "space-curves-s1",
+   "why": {
+    "correct": "One turn is $t = 2\\pi$, so $2\\pi b = 3$ and $b = \\frac{3}{2\\pi} \\approx 0.477$."
+   },
+   "expr": {
+    "answer": "3/(2pi)",
+    "lhs": "b =",
+    "mistakes": [
+     {
+      "expr": "3",
+      "why": "That is the rise for a full turn, not for one radian."
+     },
+     {
+      "expr": "3/pi",
+      "why": "A full turn is $2\\pi$, not $\\pi$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-curves-2",
+   "unit": "three-dimensions",
+   "topic": "space-curves",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $|\\mathbf{r}'(t)|$, in meters per radian. Round to two decimals.",
+   "stimulus": "space-curves-s1",
+   "why": {
+    "correct": "$\\mathbf{r}' = \\left\\langle -2\\sin t, 2\\cos t, b \\right\\rangle $. Its magnitude is $\\sqrt{4 + b^2} = \\sqrt{4 + 0.228} \\approx 2.06$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "sqrt(4+(3/(2*x))^2)",
+      {
+       "fn": "value",
+       "args": [
+        "pi",
+        0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "You left out the way up."
+     },
+     {
+      "value": 2.48,
+      "why": "The root of a sum is not the sum of the roots."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-curves-3",
+   "unit": "three-dimensions",
+   "topic": "space-curves",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "How steep is the handrail? Give the angle to the horizontal in degrees, rounded to one decimal.",
+   "stimulus": "space-curves-s1",
+   "why": {
+    "correct": "The velocity has the horizontal part $\\sqrt{4\\sin^2 t + 4\\cos^2 t} = 2$ and the vertical part $b \\approx 0.477$. $\\arctan\\frac{0.477}{2} \\approx 13.4^\\circ$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "arctan(3/(4*x))*180/pi",
+      {
+       "fn": "value",
+       "args": [
+        "pi",
+        0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 76.6,
+      "why": "That is the angle to the vertical."
+     },
+     {
+      "value": 56.3,
+      "why": "You used the rise of a full turn with the way of one radian."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-curves-4",
+   "unit": "three-dimensions",
+   "topic": "space-curves",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The staircase is drawn as seen from straight above. What does the handrail look like?",
+   "stimulus": "space-curves-s1",
+   "options": [
+    "A spiral that gets wider",
+    "A wavy line",
+    "A straight line",
+    "A circle"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The shadow on the $xy$-plane has the equations $x = 2\\cos t$, $y = 2\\sin t$.",
+    "options": [
+     "The distance from the axis stays at 2 m.",
+     "That is what you see from the side: $y = 2\\sin t$, $z = bt$.",
+     "From above you still see the turning.",
+     "Right: looking down removes $z$: $x^2 + y^2 = 4$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-curves-5",
+   "unit": "three-dimensions",
+   "topic": "space-curves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which time do they collide, in seconds?",
+   "stimulus": "space-curves-s2",
+   "why": {
+    "correct": "$2t = t + 2$ gives $t = 2$. Test the others: $t^2 = 4 = 3t - 2$, and $3 + t = 5 = 9 - 2t$. All three agree, at the point $(4, 4, 5)$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "At $t = 1$ only the $y$-coordinates agree."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-curves-6",
+   "unit": "three-dimensions",
+   "topic": "space-curves",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the speed of the first drone as a function of $t$.",
+   "stimulus": "space-curves-s2",
+   "why": {
+    "correct": "$\\mathbf{p}' = \\left\\langle 2, 2t, 1 \\right\\rangle $. The magnitude is $\\sqrt{4 + 4t^2 + 1}$."
+   },
+   "expr": {
+    "answer": "sqrt(5+4t^2)",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "3+2t",
+      "why": "The root of a sum is not the sum of the roots."
+     },
+     {
+      "expr": "sqrt(4t^2+t^4+(3+t)^2)",
+      "why": "That is the distance from the origin. Differentiate first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-curves-7",
+   "unit": "three-dimensions",
+   "topic": "space-curves",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "At which angle do their paths cross at the collision? Give degrees, rounded to one decimal.",
+   "stimulus": "space-curves-s2",
+   "why": {
+    "correct": "$\\mathbf{p}'(2) = \\left\\langle 2, 4, 1 \\right\\rangle $ and $\\mathbf{q}' = \\left\\langle 1, 3, -2 \\right\\rangle $. $\\cos\\theta = \\frac{2 + 12 - 2}{\\sqrt{21}\\sqrt{14}} \\approx 0.700$, so $\\theta \\approx 45.6^\\circ$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "arccos(12/sqrt(21*x))*180/pi",
+      14
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 44.4,
+      "why": "Use the arccosine, not the arcsine."
+     },
+     {
+      "value": 29.6,
+      "why": "Use the velocities at the crossing, not the positions, and mind the sign of $-2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-curves-8",
+   "unit": "three-dimensions",
+   "topic": "space-curves",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "How far apart are they at the start, in meters? Round to one decimal.",
+   "stimulus": "space-curves-s2",
+   "why": {
+    "correct": "$\\mathbf{q}(0) - \\mathbf{p}(0) = \\left\\langle 2, -2, 6 \\right\\rangle $. Its magnitude is $\\sqrt{4 + 4 + 36} \\approx 6.6$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "sqrt(x)",
+      44
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "You left out the difference in $x$ and $y$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-curves-9",
+   "unit": "three-dimensions",
+   "topic": "space-curves",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The cylinder $x^2 + y^2 = 9$ meets the plane $z = 5 - 2y$. Describe the curve with $x = 3\\cos t$, $y = 3\\sin t$. What is $z(t)$?",
+   "why": {
+    "correct": "Put $y = 3\\sin t$ into the equation of the plane: $z = 5 - 2 \\cdot 3\\sin t$."
+   },
+   "expr": {
+    "answer": "5-6sin(t)",
+    "lhs": "z(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0,
+     6
+    ],
+    "mistakes": [
+     {
+      "expr": "5-2sin(t)",
+      "why": "$y$ is $3\\sin t$, not $\\sin t$."
+     },
+     {
+      "expr": "5-6cos(t)",
+      "why": "$y$ belongs to the sine here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-curves-10",
+   "unit": "three-dimensions",
+   "topic": "space-curves",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "On which surface does the curve $\\left\\langle t\\cos t, t\\sin t, t \\right\\rangle $ lie?",
+   "options": [
+    "On the cone $z^2 = x^2 + y^2$",
+    "On the cylinder $x^2 + y^2 = 1$",
+    "On the sphere $x^2 + y^2 + z^2 = 1$",
+    "On the bowl $z = x^2 + y^2$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for a combination of the coordinates in which $t$ disappears.",
+    "options": [
+     "Right: $x^2 + y^2 = t^2(\\cos^2 t + \\sin^2 t) = t^2 = z^2$.",
+     "The distance from the axis is $|t|$. It grows.",
+     "The sum of the squares is $2t^2$, not a constant.",
+     "$x^2 + y^2$ is $t^2$, but $z$ is $t$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-curves-11",
+   "unit": "three-dimensions",
+   "topic": "space-curves",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "The tangent line to $\\left\\langle t, t^2, t^3 \\right\\rangle $ at $t = 1$ meets the plane $z = 0$. At which $x$?",
+   "why": {
+    "correct": "The point is $(1, 1, 1)$, and $\\mathbf{r}'(1) = \\left\\langle 1, 2, 3 \\right\\rangle $. The line is $\\left\\langle 1 + s, 1 + 2s, 1 + 3s \\right\\rangle $. $z = 0$ for $s = -\\frac{1}{3}$, so $x = \\frac{2}{3}$."
+   },
+   "expr": {
+    "answer": "2/3",
+    "lhs": "x =",
+    "mistakes": [
+     {
+      "expr": "-1/3",
+      "why": "That is the parameter $s$. Put it into $x = 1 + s$."
+     },
+     {
+      "expr": "0",
+      "why": "The curve passes the origin, but the tangent line at $t = 1$ does not."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-curves-12",
+   "unit": "three-dimensions",
+   "topic": "space-curves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A ball is kicked with the velocity $\\left\\langle 20, 0, 9.8 \\right\\rangle $ in m/s from the ground. A side wind gives it a constant acceleration of 0.5 m/s² in the $y$-direction. How far to the side does it land, in meters? Use $g = 9.8$ m/s².",
+   "why": {
+    "correct": "The height is $9.8t - 4.9t^2$, which is 0 at $t = 2$. The motion to the side is $y = \\frac{1}{2} \\cdot 0.5t^2 = 0.25 \\cdot 4 = 1$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.25,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "The antiderivative of $0.5t$ is $0.25t^2$."
+     },
+     {
+      "value": 0.25,
+      "why": "That is after one second, when the ball is highest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-curves-13",
+   "unit": "three-dimensions",
+   "topic": "space-curves",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A curve $\\mathbf{r}(t)$ stays on a sphere around the origin. What is true at each $t$?",
+   "options": [
+    "$\\mathbf{r}'(t)$ is parallel to $\\mathbf{r}(t)$",
+    "$\\mathbf{r}'(t)$ has a constant magnitude",
+    "$\\mathbf{r}'(t)$ is orthogonal to $\\mathbf{r}(t)$",
+    "$\\mathbf{r}'(t)$ points to the origin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is the same argument as for the circle.",
+    "options": [
+     "Then the point would move away from the origin or toward it.",
+     "The point may move faster and slower on the sphere.",
+     "Right: $\\mathbf{r} \\cdot \\mathbf{r}$ is constant, so its derivative $2\\mathbf{r} \\cdot \\mathbf{r}'$ is 0.",
+     "It is tangent to the sphere."
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-curves-14",
+   "unit": "three-dimensions",
+   "topic": "space-curves",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do you check whether two <i>paths</i> cross, whichever the times are?",
+   "options": [
+    "Use the same $t$ in both",
+    "Set the derivatives equal: $\\mathbf{p}'(t) = \\mathbf{q}'(t)$",
+    "Use two parameters: $\\mathbf{p}(t) = \\mathbf{q}(s)$",
+    "Set the magnitudes equal: $|\\mathbf{p}| = |\\mathbf{q}|$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It gives three equations for the two unknowns $t$ and $s$.",
+    "options": [
+     "That finds collisions only. A crossing at different times is missed.",
+     "That compares velocities, not places.",
+     "Right: then the point may be reached at two different times.",
+     "That only says that both are equally far from the origin."
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-curves-15",
+   "unit": "three-dimensions",
+   "topic": "space-curves",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A point has the velocity $\\left\\langle 2t, 3, \\cos t \\right\\rangle $ and starts at $\\left\\langle 1, 0, 4 \\right\\rangle $. Find $z(t)$.",
+   "why": {
+    "correct": "$z = \\sin t + C$ with $z(0) = 4$, so $C = 4$."
+   },
+   "expr": {
+    "answer": "4+sin(t)",
+    "lhs": "z(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0,
+     5
+    ],
+    "mistakes": [
+     {
+      "expr": "sin(t)",
+      "why": "At $t = 0$ the height has to be 4."
+     },
+     {
+      "expr": "4-sin(t)",
+      "why": "The derivative of $\\sin t$ is $+\\cos t$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-curves-16",
+   "unit": "three-dimensions",
+   "topic": "space-curves",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is true about the helix $\\left\\langle \\cos t, \\sin t, 4t \\right\\rangle $? Select all that apply.",
+   "options": [
+    "Its speed grows with $t$",
+    "Its velocity vector is constant",
+    "It comes back to its starting point",
+    "Two points with a difference of $2\\pi$ in $t$ lie straight above each other"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "The motion is a turn at constant speed and a steady climb.",
+    "options": [
+     "It is $\\sqrt{1 + 16}$ at all times.",
+     "The magnitude is constant, but the direction turns.",
+     "$z = 4t$ grows all the time.",
+     "Right: $x$ and $y$ repeat, and $z$ is $8\\pi$ larger."
+    ]
+   }
+  },
+  {
+   "id": "ccl-space-curves-17",
+   "unit": "three-dimensions",
+   "topic": "space-curves",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How do you find the tangent line to a space curve?",
+   "why": {
+    "correct": "It is the same recipe as in the plane, with one more component."
+   },
+   "specific": {
+    "frame": "Find the point by putting t₀ into ___. Find the direction by putting t₀ into ___. The line is point plus s times direction. Use a new letter s, because ___.",
+    "slots": {
+     "a": {
+      "label": "Point",
+      "options": [
+       "r(t)",
+       "r′(t)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That gives a direction, not a place."
+      }
+     },
+     "b": {
+      "label": "Direction",
+      "options": [
+       "r′(t)",
+       "r(t)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the arrow from the origin to the point."
+      }
+     },
+     "c": {
+      "label": "Letter",
+      "options": [
+       "t₀ is a fixed number now",
+       "s is always the arc length"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Here s is just a parameter along the line."
+      }
+     }
+    },
+    "model": "Find the point by putting t₀ into r(t). Find the direction by putting t₀ into r′(t). The line is point plus s times direction. Use a new letter s, because t₀ is a fixed number now."
+   }
+  }
+ ]
+}
