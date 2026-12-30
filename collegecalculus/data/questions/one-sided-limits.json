@@ -1,0 +1,579 @@
+{
+ "stimuli": {
+  "one-sided-limits-s1": {
+   "kind": "visual",
+   "title": "Renting a locker",
+   "text": "A station locker costs 3 dollars for up to 1 hour and 2 dollars more for each further hour that is started. The graph shows the cost $C$ after $t$ hours.",
+   "invented": true,
+   "figure": "one-sided-limits-locker-steps"
+  },
+  "one-sided-limits-s2": {
+   "kind": "quantitative",
+   "title": "A function with an unknown number",
+   "text": "A function $f$ is given in three pieces. The number $c$ is not known yet.",
+   "invented": true,
+   "table": {
+    "caption": "The rule for f (invented data for practice)",
+    "cols": [
+     "When",
+     "$f(x)$ is"
+    ],
+    "rows": [
+     [
+      "$x < 2$",
+      "$cx + 1$"
+     ],
+     [
+      "$x = 2$",
+      "$9$"
+     ],
+     [
+      "$x > 2$",
+      "$x^2 + 3$"
+     ]
+    ]
+   }
+  },
+  "one-sided-limits-s3": {
+   "kind": "quantitative",
+   "title": "An absolute value below",
+   "text": "Let $q(x) = \\frac{x^2 - 9}{|x - 3|}$. The table gives some outputs.",
+   "invented": true,
+   "table": {
+    "caption": "Outputs of q near 3 (invented data for practice)",
+    "cols": [
+     "$x$",
+     "2.9",
+     "2.99",
+     "3.01",
+     "3.1"
+    ],
+    "rows": [
+     [
+      "$q(x)$",
+      "−5.9",
+      "−5.99",
+      "6.01",
+      "6.1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-one-sided-limits-1",
+   "unit": "limits",
+   "topic": "one-sided-limits",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the small minus sign in $\\lim_{x \\to 5^-} f(x)$ mean?",
+   "options": [
+    "$x$ comes close to −5",
+    "The limit is a negative number",
+    "$x$ comes close to 5 through values below 5",
+    "$x$ moves to the left, away from 5"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Read $5^-$ as \"5 from below\" and $5^+$ as \"5 from above\".",
+    "options": [
+     "The sign belongs to the direction. The number is still 5.",
+     "The sign says nothing about the outputs.",
+     "Right: such as 4.9, 4.99 and 4.999.",
+     "It comes toward 5, from the left side."
+    ]
+   }
+  },
+  {
+   "id": "ccl-one-sided-limits-2",
+   "unit": "limits",
+   "topic": "one-sided-limits",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is $\\lim_{t \\to 2^-} C(t)$, in dollars?",
+   "stimulus": "one-sided-limits-s1",
+   "why": {
+    "correct": "Just before 2 hours the cost is 5 dollars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "units": [
+     "$"
+    ],
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That is the cost just after 2 hours, the limit from the right."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-one-sided-limits-3",
+   "unit": "limits",
+   "topic": "one-sided-limits",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is $\\lim_{t \\to 2^+} C(t)$, in dollars?",
+   "stimulus": "one-sided-limits-s1",
+   "why": {
+    "correct": "Just after 2 hours the third hour has started: $3 + 2 + 2 = 7$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "units": [
+     "$"
+    ],
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the cost up to and including 2 hours. After 2 hours a new hour starts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-one-sided-limits-4",
+   "unit": "limits",
+   "topic": "one-sided-limits",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about $t = 2$ is right?",
+   "stimulus": "one-sided-limits-s1",
+   "options": [
+    "$C(2) = 7$, and the limit there is 7",
+    "$C(2) = 5$, and there is no limit there",
+    "$C(2)$ is undefined, and there is no limit there",
+    "$C(2) = 5$, so the limit there is 5"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A value and a limit are separate questions. Answer each by itself.",
+    "options": [
+     "The filled dot is on the lower step: $C(2) = 5$.",
+     "Right: the value exists, but the two sides head for 5 and 7.",
+     "Two hours is a time you can rent for. It costs 5 dollars.",
+     "The value does not decide the limit. The right side heads for 7."
+    ]
+   }
+  },
+  {
+   "id": "ccl-one-sided-limits-5",
+   "unit": "limits",
+   "topic": "one-sided-limits",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is $\\lim_{t \\to 1.5} C(t)$, in dollars?",
+   "stimulus": "one-sided-limits-s1",
+   "why": {
+    "correct": "Around 1.5 hours the graph is flat at 5, on both sides. So the limit exists and is 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "units": [
+     "$"
+    ],
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "No time costs 4 dollars. At 1.5 hours the second hour has started."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-one-sided-limits-6",
+   "unit": "limits",
+   "topic": "one-sided-limits",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\lim_{x \\to 2^+} f(x)$.",
+   "stimulus": "one-sided-limits-s2",
+   "why": {
+    "correct": "For $x > 2$ use the last rule: $2^2 + 3 = 7$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "x^2+3",
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is $f(2)$. For the limit from the right use the rule for $x > 2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-one-sided-limits-7",
+   "unit": "limits",
+   "topic": "one-sided-limits",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\lim_{x \\to 2^-} f(x)$ in terms of $c$.",
+   "stimulus": "one-sided-limits-s2",
+   "why": {
+    "correct": "For $x < 2$ the rule is $cx + 1$, and as $x$ comes close to 2 this comes close to $2c + 1$."
+   },
+   "expr": {
+    "answer": "2c + 1",
+    "vars": [
+     "c"
+    ],
+    "mistakes": [
+     {
+      "expr": "c + 1",
+      "why": "Put the 2 in for $x$: $c \\cdot 2 + 1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-one-sided-limits-8",
+   "unit": "limits",
+   "topic": "one-sided-limits",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which $c$ does $\\lim_{x \\to 2} f(x)$ exist?",
+   "stimulus": "one-sided-limits-s2",
+   "why": {
+    "correct": "The two sides have to agree: $2c + 1 = 7$, so $c = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        7,
+        1
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "You set the left side equal to $f(2) = 9$. The value does not matter. Compare the two sides."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-one-sided-limits-9",
+   "unit": "limits",
+   "topic": "one-sided-limits",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With that $c$, what is $\\lim_{x \\to 2} f(x)$ ?",
+   "stimulus": "one-sided-limits-s2",
+   "options": [
+    "7, although $f(2) = 9$",
+    "9, because $f(2) = 9$",
+    "8, halfway between 7 and 9",
+    "It does not exist, because $f(2) \\ne 7$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two-sided limit: compare left and right, and leave the value out of it.",
+    "options": [
+     "Right: both sides head for 7. The point $(2, 9)$ sits above the hole.",
+     "The outputs near $x = 2$ are near 7.",
+     "A limit does not take an average.",
+     "The limit exists as soon as the two sides agree."
+    ]
+   }
+  },
+  {
+   "id": "ccl-one-sided-limits-10",
+   "unit": "limits",
+   "topic": "one-sided-limits",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For $x < 3$, write $q(x)$ without a fraction or absolute value bars.",
+   "stimulus": "one-sided-limits-s3",
+   "why": {
+    "correct": "For $x < 3$, $|x - 3| = -(x - 3)$. So $q(x) = \\frac{(x - 3)(x + 3)}{-(x - 3)} = -(x + 3)$."
+   },
+   "expr": {
+    "answer": "-x-3",
+    "lhs": "q(x) =",
+    "domain": [
+     -3,
+     2.9
+    ],
+    "forbid": [
+     "/",
+     "|",
+     "abs"
+    ],
+    "mistakes": [
+     {
+      "expr": "x+3",
+      "why": "That is right for $x > 3$. Below 3 the inside of the bars is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-one-sided-limits-11",
+   "unit": "limits",
+   "topic": "one-sided-limits",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\lim_{x \\to 3^+} q(x)$ exactly.",
+   "stimulus": "one-sided-limits-s3",
+   "why": {
+    "correct": "For $x > 3$ the bars change nothing, so $q(x) = x + 3$, and that comes close to 6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "x+3",
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": -6,
+      "why": "That is the limit from the left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-one-sided-limits-12",
+   "unit": "limits",
+   "topic": "one-sided-limits",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Does $\\lim_{x \\to 3} q(x)$ exist?",
+   "stimulus": "one-sided-limits-s3",
+   "options": [
+    "Yes, it is 6, because $x + 3$ is close to 6",
+    "Yes, it is 0, the average of −6 and 6",
+    "No, because $q(3)$ is $\\frac{0}{0}$",
+    "No, because the sides give −6 and 6"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An absolute value often makes the two sides differ. Split it at the point where its inside is 0.",
+    "options": [
+     "That is one side. From the left the outputs head for −6.",
+     "No output of $q$ near 3 is close to 0.",
+     "A missing value does not stop a limit. Compare the sides.",
+     "Right: the one-sided limits exist but are different."
+    ]
+   }
+  },
+  {
+   "id": "ccl-one-sided-limits-13",
+   "unit": "limits",
+   "topic": "one-sided-limits",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What can you say about $\\sqrt{4 - x}$ as $x$ comes close to 4?",
+   "options": [
+    "Both one-sided limits are 0",
+    "The limit from the left is 0, and the right side has no outputs",
+    "The limit from the right is 0, and the left side has no outputs",
+    "Neither one-sided limit exists"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "At the end of a domain, one side is all there is. Many books then speak of the one-sided limit and leave it at that.",
+    "options": [
+     "Above 4 the function has no outputs, so there is nothing to watch from the right.",
+     "Right: the domain is $x \\le 4$, so 4 can be approached from below only.",
+     "For $x = 4.01$ the root would be of $-0.01$. The outputs are on the other side.",
+     "For $x = 3.99$ the output is 0.1, and closer in it shrinks to 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-one-sided-limits-14",
+   "unit": "limits",
+   "topic": "one-sided-limits",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The floor function $\\lfloor x \\rfloor$ gives the largest whole number that is not more than $x$. Find $\\lim_{x \\to -2^-} \\lfloor x \\rfloor$.",
+   "why": {
+    "correct": "Just below −2, say at −2.01, the largest whole number that is not more than $x$ is −3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -2,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -2,
+      "why": "That is the limit from the right, and also the value at −2. For −2.01, rounding down gives −3."
+     },
+     {
+      "value": -1,
+      "why": "Below −2 means further to the left on the number line. Try −2.01."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-one-sided-limits-15",
+   "unit": "limits",
+   "topic": "one-sided-limits",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find the exact value of $\\lim_{x \\to 0^+} \\arctan\\frac{1}{x}$.",
+   "why": {
+    "correct": "As $x$ shrinks to 0 through positive values, $\\frac{1}{x}$ grows without end. Arctangent of a huge positive number is close to $\\frac{\\pi}{2}$."
+   },
+   "expr": {
+    "answer": "pi/2",
+    "mistakes": [
+     {
+      "expr": "-pi/2",
+      "why": "That is the limit from the left, where $\\frac{1}{x}$ is hugely negative."
+     },
+     {
+      "expr": "0",
+      "why": "$\\arctan 0 = 0$, but here the input $\\frac{1}{x}$ is huge, not small."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-one-sided-limits-16",
+   "unit": "limits",
+   "topic": "one-sided-limits",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is $\\lim_{x \\to 0^-} 2^{1/x}$ ?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "It does not exist, since the outputs grow without end"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Follow the inside first: what does $\\frac{1}{x}$ do on this side?",
+    "options": [
+     "Right: for small negative $x$, $\\frac{1}{x}$ is hugely negative. At $x = -0.01$ the output is $2^{-100}$.",
+     "$2^0 = 1$, but the exponent $\\frac{1}{x}$ is nowhere near 0.",
+     "That would need an exponent close to 1.",
+     "That happens from the right, where the exponent is hugely positive."
+    ]
+   }
+  },
+  {
+   "id": "ccl-one-sided-limits-17",
+   "unit": "limits",
+   "topic": "one-sided-limits",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You know that $\\lim_{x \\to 1^-} f(x) = 4$ and $\\lim_{x \\to 1^+} f(x) = 4$. Which statements follow? Select all that apply.",
+   "options": [
+    "$f(1) = 4$",
+    "$\\lim_{x \\to 1} f(x) = 4$",
+    "$f(x) = 4$ for $x$ near 1",
+    "$f$ has the same rule on both sides of 1"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Two equal one-sided limits give the two-sided limit, and nothing more.",
+    "options": [
+     "Does not follow: the value may be different or missing.",
+     "Follows: both sides agree, and that is just what the two-sided limit needs.",
+     "Does not follow: the outputs come close to 4 and need not equal it.",
+     "Does not follow: two different formulas can meet at the same height."
+    ]
+   }
+  }
+ ]
+}

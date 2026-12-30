@@ -1,0 +1,53 @@
+<p>Some functions change their mind at a point. A price goes up at midnight, a rule has two pieces, an absolute value switches sign. At such a point one question, "where do the outputs go?", splits into two: where do they go from the left, and where from the right?</p>
+
+<h2>One side at a time</h2>
+<p>A locker costs 3 dollars for up to an hour and 2 dollars more for every further hour that is started. Just before 2 hours you owe 5 dollars. Just after, you owe 7. We write</p>
+<p>$$\lim_{t \to 2^-} C(t) = 5 \qquad \lim_{t \to 2^+} C(t) = 7$$</p>
+<p>The first is the <b>left-hand limit</b>. It uses the inputs below 2. The second is the <b>right-hand limit</b>, and it uses the inputs above 2. Together they are called <b>one-sided limits</b>. The small sign stands for the side and not for a negative number.</p>
+<figure id="fig-steps" data-fig="one-sided-limits-locker-steps"><figcaption>At 2 hours the left side heads for 5 and the right side for 7. The filled dot says that exactly 2 hours cost 5.</figcaption></figure>
+
+<h2>Putting the sides together</h2>
+<p>The two-sided limit needs both:</p>
+<p>$$\lim_{x \to a} f(x) = L \quad \text{exactly when} \quad \lim_{x \to a^-} f(x) = L \text{ and } \lim_{x \to a^+} f(x) = L$$</p>
+<p>This works in both directions. If the sides agree, you have the limit. If they differ, you have a proof that there is none. "The limit does not exist, because the left-hand limit is 5 and the right-hand limit is 7" is a complete answer.</p>
+<table class="compare">
+<thead><tr><th>Left</th><th>Right</th><th>Value at $a$</th><th>Limit at $a$</th></tr></thead>
+<tbody>
+<tr><th>4</th><td>4</td><td>4</td><td>4</td></tr>
+<tr><th>4</th><td>4</td><td>1, or none</td><td>4</td></tr>
+<tr><th>4</th><td>6</td><td>4</td><td>does not exist</td></tr>
+</tbody>
+</table>
+
+<h2>Piecewise functions</h2>
+<div class="worked">
+<p><b>Worked problem: choose a number so that the pieces meet.</b> Let $f(x) = x^2 + k$ for $x \lt 3$ and $f(x) = kx - 1$ for $x \gt 3$. For which $k$ does $\lim_{x \to 3} f(x)$ exist?</p>
+<p><b>1. Left side:</b> use $x^2 + k$. The outputs head for $9 + k$.</p>
+<p><b>2. Right side:</b> use $kx - 1$. The outputs head for $3k - 1$.</p>
+<p><b>3. They have to agree:</b> $9 + k = 3k - 1$, so $2k = 10$ and $k = 5$.</p>
+<p><b>4. Check:</b> $9 + 5 = 14$ and $15 - 1 = 14$. The limit is 14, although $f(3)$ was never given.</p>
+</div>
+<p>The rule at $x = 3$ itself, if there is one, is not needed. A common mistake is to use it anyway.</p>
+
+<h2>Absolute values</h2>
+<p>An absolute value is a piecewise function in disguise. Split it where its inside is 0.</p>
+<div class="worked">
+<p><b>Worked problem: split the bars.</b> Find $\lim_{x \to 3} \frac{x^2 - 9}{|x - 3|}$.</p>
+<p><b>1. Right of 3:</b> $|x - 3| = x - 3$. The quotient is $\frac{(x - 3)(x + 3)}{x - 3} = x + 3$, which heads for 6.</p>
+<p><b>2. Left of 3:</b> $|x - 3| = -(x - 3)$. The quotient is $-(x + 3)$, which heads for −6.</p>
+<p><b>3. Compare:</b> $6 \ne -6$, so the limit does not exist.</p>
+</div>
+<figure id="fig-sides" data-fig="one-sided-limits-two-sides"><figcaption>The graph of the worked problem. Each half is part of a line.</figcaption></figure>
+<p>Not every absolute value causes this. For $\lim_{x \to 3} |x - 3|$ both sides give 0, and the limit is 0.</p>
+
+<h2>Rounding down, and the ends of a domain</h2>
+<p>The <b>floor function</b> $\lfloor x \rfloor$ rounds down to a whole number: $\lfloor 2.9 \rfloor = 2$ and $\lfloor -2.1 \rfloor = -3$. At each whole number $n$ the left-hand limit is $n - 1$ and the right-hand limit is $n$. So it has no limit at whole numbers, and a limit everywhere else.</p>
+<p>At the end of a domain only one side is there. $\sqrt{4 - x}$ accepts inputs up to 4, so $\lim_{x \to 4^-} \sqrt{4 - x} = 0$ and there is no right-hand limit. Books differ on whether to write $\lim_{x \to 4} \sqrt{4 - x} = 0$ here. To be safe, write the one-sided limit.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading $2^-$ as −2.</b> It means "2 from below".</li>
+<li><b>Using the wrong piece.</b> For $x \to 3^-$ use the rule for $x \lt 3$, even if the rule for 3 is another one.</li>
+<li><b>Rounding negative numbers the wrong way.</b> Down means to the left: $\lfloor -2.1 \rfloor$ is −3.</li>
+<li><b>Splitting when there is no need.</b> If one formula holds on both sides of $a$, look at both sides at once.</li>
+</ul>
