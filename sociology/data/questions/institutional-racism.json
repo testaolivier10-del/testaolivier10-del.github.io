@@ -1,0 +1,618 @@
+{
+ "stimuli": {
+  "institutional-racism-s1": {
+   "kind": "quantitative",
+   "title": "Hiring through friends",
+   "text": "A shipping firm has 200 workers: 180 white and 20 Black. It fills openings by asking its workers to bring a friend. Qualified people in the area are 70% white and 30% Black.",
+   "invented": true,
+   "table": {
+    "caption": "One year of hiring (invented data for practice)",
+    "cols": [
+     "",
+     "White",
+     "Black"
+    ],
+    "rows": [
+     [
+      "Workers in the firm",
+      "180",
+      "20"
+     ],
+     [
+      "Friends brought in this year",
+      "54",
+      "6"
+     ],
+     [
+      "Hired from among them",
+      "27",
+      "3"
+     ]
+    ]
+   }
+  },
+  "institutional-racism-s2": {
+   "kind": "quantitative",
+   "title": "Four gates to a home",
+   "text": "An invented bank follows 1,000 Black and 1,000 white families who want to buy a home. The table shows what percent get through each step.",
+   "invented": true,
+   "table": {
+    "caption": "Three steps to a loan (invented data for practice)",
+    "cols": [
+     "Step",
+     "White families",
+     "Black families"
+    ],
+    "rows": [
+     [
+      "Has enough saved for the first payment",
+      "60%",
+      "40%"
+     ],
+     [
+      "Applies and is approved",
+      "90%",
+      "80%"
+     ],
+     [
+      "Home is valued at the asking price",
+      "95%",
+      "90%"
+     ]
+    ]
+   }
+  },
+  "institutional-racism-s3": {
+   "kind": "text",
+   "title": "What people say",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>A researcher asks people in a town why Black students are rarely in the advanced classes of the high school.</p><p><b>1:</b> ‘I don’t see color. I treat them all the same.’</p><p><b>2:</b> ‘People just like to be with their own kind. It’s natural.’</p><p><b>3:</b> ‘The test for the class costs \\$150 and is on Saturdays, when many kids work.’</p><p><b>4:</b> ‘Their parents don’t value school.’</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-institutional-racism-1",
+   "unit": "race-ethnicity",
+   "topic": "institutional-racism",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What marks institutional racism off from the racism of a single person?",
+   "options": [
+    "It works through rules and routines",
+    "It is found in government and not in firms",
+    "It is worse in each case than a personal insult",
+    "It ended when segregation laws were struck down"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Kwame Ture (then Stokely Carmichael) and Charles Hamilton made the term known in 1967.",
+    "options": [
+     "Right: it can go on when nobody involved means harm.",
+     "Banks, schools, clinics and firms are institutions as well.",
+     "The difference is in how it works, not in how bad it is.",
+     "Rules without the word race can still have unequal results."
+    ]
+   }
+  },
+  {
+   "id": "sgy-institutional-racism-2",
+   "unit": "race-ethnicity",
+   "topic": "institutional-racism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of those hired this year were Black?",
+   "stimulus": "institutional-racism-s1",
+   "why": {
+    "correct": "$\\frac{3}{27 + 3} = 10\\%$, the same as the share in the firm now."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3,
+        27
+       ]
+      },
+      "why": "Divide by all 30 people hired, not by the white ones."
+     },
+     {
+      "value": 50,
+      "why": "That is the share of the friends brought in who were hired."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-institutional-racism-3",
+   "unit": "race-ethnicity",
+   "topic": "institutional-racism",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The firm hired half of the friends of each group. Why is the result still unequal?",
+   "stimulus": "institutional-racism-s1",
+   "options": [
+    "The Black applicants had weaker records",
+    "The person who chose among the friends was biased",
+    "The pool copies the staff that is already there",
+    "The area has few qualified Black workers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ties are mostly within groups. You met this as homophily.",
+    "options": [
+     "Half of each group was hired. Nothing shows a difference in quality.",
+     "The choice from the pool was even: 27 of 54 and 3 of 6.",
+     "Right: 10% of the friends were Black, against 30% of qualified people in the area.",
+     "They are 30% of qualified people."
+    ]
+   }
+  },
+  {
+   "id": "sgy-institutional-racism-4",
+   "unit": "race-ethnicity",
+   "topic": "institutional-racism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If 30 people had been hired at random from qualified people in the area, how many Black workers would you expect among them?",
+   "stimulus": "institutional-racism-s1",
+   "why": {
+    "correct": "$30 \\times 0.30 = 9$, three times as many as were hired."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      30,
+      0.3
+     ]
+    },
+    "prob": false,
+    "unit": "workers",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the number who were hired."
+     },
+     {
+      "value": 6,
+      "why": "That is the shortfall: 9 expected less 3 hired."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-institutional-racism-5",
+   "unit": "race-ethnicity",
+   "topic": "institutional-racism",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change goes to the root of the pattern?",
+   "stimulus": "institutional-racism-s1",
+   "options": [
+    "Post openings in public and stop relying on friends",
+    "Ask the head of hiring to be kinder in interviews",
+    "Hold a talk on the history of the shipping trade",
+    "Hire fewer people each year"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If a rule makes the gap, change the rule.",
+    "options": [
+     "Right: this changes who gets into the pool.",
+     "The interviews were even already.",
+     "It would leave the routine in place.",
+     "The share would stay the same."
+    ]
+   }
+  },
+  {
+   "id": "sgy-institutional-racism-6",
+   "unit": "race-ethnicity",
+   "topic": "institutional-racism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of the 1,000 Black families, how many get through all three steps?",
+   "stimulus": "institutional-racism-s2",
+   "why": {
+    "correct": "$1{,}000 \\times 0.40 \\times 0.80 \\times 0.90 = 288$ families."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "product",
+       "args": [
+        0.4,
+        0.8,
+        0.9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "families",
+    "tol": 1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 700,
+      "why": "You averaged the percents. Each step works on those who are left, so multiply."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "product",
+         "args": [
+          0.6,
+          0.9,
+          0.95
+         ]
+        }
+       ]
+      },
+      "why": "That is the number of white families."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-institutional-racism-7",
+   "unit": "race-ethnicity",
+   "topic": "institutional-racism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "513 white families get through. How many times as many is that?",
+   "stimulus": "institutional-racism-s2",
+   "why": {
+    "correct": "$\\frac{513}{288} = 1.78$ times as many, although the last two steps differ by 10 points or less."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      513,
+      288
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 225,
+      "why": "That is the difference. Divide to compare."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-institutional-racism-8",
+   "unit": "race-ethnicity",
+   "topic": "institutional-racism",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the first step carry into the present?",
+   "stimulus": "institutional-racism-s2",
+   "options": [
+    "Differences in how much families want a home of their own",
+    "Wealth that earlier generations could or could not build",
+    "Mistakes that the bank made in adding up the applications",
+    "Differences in age between the two sets of families"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the racial wealth gap at work. It hands past discrimination on without a new act.",
+    "options": [
+     "Each family in the table wants to buy.",
+     "Right: savings often come from parents and grandparents.",
+     "The first step is about savings, not about the bank's sums.",
+     "The table gives no ages."
+    ]
+   }
+  },
+  {
+   "id": "sgy-institutional-racism-9",
+   "unit": "race-ethnicity",
+   "topic": "institutional-racism",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which speaker gives an explanation that points to an institutional cause?",
+   "stimulus": "institutional-racism-s3",
+   "options": [
+    "The third",
+    "The first",
+    "The second",
+    "The fourth"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You could check it: drop the fee, move the date, and see who comes.",
+    "options": [
+     "Right: a fee and a date keep some students out, whatever anyone thinks of them.",
+     "This is about the speaker's own attitude.",
+     "This makes the gap seem natural.",
+     "This blames the culture of the families."
+    ]
+   }
+  },
+  {
+   "id": "sgy-institutional-racism-10",
+   "unit": "race-ethnicity",
+   "topic": "institutional-racism",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Bonilla-Silva would call three of the answers frames of color-blind racism. What do they have in common?",
+   "stimulus": "institutional-racism-s3",
+   "options": [
+    "They use openly hostile words about Black students",
+    "They deny that there is a gap in the classes",
+    "They ask the school to change how it chooses students",
+    "They leave the school's rules out"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Critics of this idea reply that treating each person without regard to race is a sincere ideal and not a cover.",
+    "options": [
+     "None of them does. That is his point about the present.",
+     "They accept it and explain it away.",
+     "The third speaker comes closest to this.",
+     "Right: it then looks natural, deserved, or like nobody's business."
+    ]
+   }
+  },
+  {
+   "id": "sgy-institutional-racism-11",
+   "unit": "race-ethnicity",
+   "topic": "institutional-racism",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How could a researcher test the fourth answer?",
+   "stimulus": "institutional-racism-s3",
+   "options": [
+    "Count the Black students in the advanced classes again",
+    "Ask the fourth speaker how sure he is",
+    "Ask parents of both groups about their goals",
+    "Compare the school's budget with that of last year"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Surveys in the United States find that Black parents rate a college degree at least as highly as white parents do.",
+    "options": [
+     "This repeats the fact that needs explaining.",
+     "Being sure is not evidence.",
+     "Right: if goals are alike, the answer fails.",
+     "It does not touch what parents value."
+    ]
+   }
+  },
+  {
+   "id": "sgy-institutional-racism-12",
+   "unit": "race-ethnicity",
+   "topic": "institutional-racism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two scholars look at one gap in pay. One says that systemic racism is the main cause. The other says that schooling, region and family matter more. What would move the debate forward?",
+   "options": [
+    "Ask which of the scholars has published more books on pay",
+    "Compare groups alike in those things",
+    "Leave race out of the data, so that both can agree",
+    "Take the average of what the two scholars believe"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Schooling and region can be causes and can themselves be results of past discrimination. Both scholars have to face this.",
+    "options": [
+     "Fame is not evidence.",
+     "Right: this tests one view. Then ask what made schooling and region differ, which tests the other.",
+     "Then the gap could not be studied.",
+     "Truth is not found halfway by rule."
+    ]
+   }
+  },
+  {
+   "id": "sgy-institutional-racism-13",
+   "unit": "race-ethnicity",
+   "topic": "institutional-racism",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which cases could show institutional racism even if nobody is prejudiced? Select all that apply.",
+   "options": [
+    "A bank lends less on homes in areas once marked as Black",
+    "A city puts most of its waste plants in Latino districts, where land is cheap",
+    "A man shouts an insult at a woman on a bus",
+    "A tenant refuses to greet a neighbor because of her origin"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Test the routine: what happens to each group when all follow the rule?",
+    "options": [
+     "Right: an old rule lives on in how prices are set.",
+     "Right: the routine choice of cheap land has an unequal effect.",
+     "Not right: this is an act of one person.",
+     "Not right: this is a personal act too."
+    ]
+   }
+  },
+  {
+   "id": "sgy-institutional-racism-14",
+   "unit": "race-ethnicity",
+   "topic": "institutional-racism",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2023 the Supreme Court ruled that Harvard and the University of North Carolina may not use race in choosing students. Which pair states the two sides fairly?",
+   "options": [
+    "Colleges should choose by lottery; colleges should choose by test scores and nothing more",
+    "Race has no history in colleges; history is of no interest",
+    "Colleges are too expensive; colleges are too cheap",
+    "Each person should be judged without race; a past of exclusion calls for race-conscious steps"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Whether affirmative action is just is a question of values. What it did to who was admitted is a question of fact.",
+    "options": [
+     "The case was about race, not about lotteries or tests alone.",
+     "Both sides spoke at length about history.",
+     "Cost was not the question in this case.",
+     "Right: both sides speak in the name of equality."
+    ]
+   }
+  },
+  {
+   "id": "sgy-institutional-racism-15",
+   "unit": "race-ethnicity",
+   "topic": "institutional-racism",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement.",
+   "why": {
+    "correct": "The Supreme Court used this reasoning about job tests in Griggs v. Duke Power in 1971."
+   },
+   "specific": {
+    "frame": "A manager who refuses to hire Black workers shows ___ racism. A test that has nothing to do with the job, and that shuts out more Black than white applicants, has a ___. When one loss leads to the next, we speak of ___.",
+    "slots": {
+     "a": {
+      "label": "Level",
+      "options": [
+       "individual",
+       "institutional"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is the act of one person, though a firm may back it."
+      }
+     },
+     "b": {
+      "label": "Legal term",
+      "options": [
+       "disparate impact",
+       "latent function"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is an unintended effect that serves the system."
+      }
+     },
+     "c": {
+      "label": "Adding up",
+      "options": [
+       "cumulative disadvantage",
+       "exchange mobility"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is people trading places in the ranks."
+      }
+     }
+    },
+    "model": "The manager shows individual racism. The test has a disparate impact. When one loss leads to the next we speak of cumulative disadvantage."
+   }
+  },
+  {
+   "id": "sgy-institutional-racism-16",
+   "unit": "race-ethnicity",
+   "topic": "institutional-racism",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Lena, who is white and poor, says, \"What privilege? I clean offices at night.\" Which answer states the concept correctly?",
+   "options": [
+    "She is probably richer than she thinks, since white people as a group have more",
+    "Her race is not among the things that hold her back",
+    "The concept is refuted by each white person who has little money",
+    "She should feel guilty about what other people did before she was born"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Intersectionality helps here: class, race and gender work together in one life.",
+    "options": [
+     "A group average does not describe Lena.",
+     "Right: she can be held back by class and spared the burdens of race.",
+     "It is not a claim about wealth.",
+     "The concept describes advantages. It does not assign guilt."
+    ]
+   }
+  },
+  {
+   "id": "sgy-institutional-racism-17",
+   "unit": "race-ethnicity",
+   "topic": "institutional-racism",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A city switches from an interview to a written test for bus drivers. The share of Black drivers falls from 40% to 22%. Test scores do not predict accidents or lateness. What is the strongest reason to call this institutional discrimination?",
+   "options": [
+    "The rule has an unequal effect and no use for the job",
+    "The share fell, and a fall in a share is proof by itself",
+    "The people who chose the test wanted fewer Black drivers in the city",
+    "Written tests are unfair for each kind of work and each group of people"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Three questions: neutral on paper, unequal in effect, needed for the job?",
+    "options": [
+     "Right: neutral words, unequal results and no need.",
+     "A fall raises the question. The need for the rule matters too.",
+     "Nothing in the case shows intent, and none is needed.",
+     "Some jobs need what a test measures."
+    ]
+   }
+  }
+ ]
+}
