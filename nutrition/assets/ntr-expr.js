@@ -33,7 +33,10 @@
   var UNIT_CANON = {
     offspring: 'offspring', progeny: 'offspring', plants: 'plant', plant: 'plant', seeds: 'seed', seed: 'seed', flies: 'fly', fly: 'fly', mice: 'mouse', mouse: 'mouse',
     children: 'child', child: 'child', people: 'person', person: 'person', gametes: 'gamete', gamete: 'gamete', families: 'family', family: 'family',
-    cM: 'cM', bp: 'bp', kb: 'kb', generations: 'generation', generation: 'generation'
+    cM: 'cM', bp: 'bp', kb: 'kb', generations: 'generation', generation: 'generation',
+    // Food units, so a setup may be typed with them ("26 g * 4 kcal/g"). Units are labels: they never change the value.
+    kg: 'kg', g: 'g', mg: 'mg', mcg: 'mcg', ug: 'mcg', grams: 'g', gram: 'g', kcal: 'kcal', Calories: 'kcal', Calorie: 'kcal', calories: 'kcal', calorie: 'kcal', Cal: 'kcal', kJ: 'kJ',
+    L: 'L', mL: 'mL', oz: 'oz', cups: 'cup', cup: 'cup', servings: 'serving', serving: 'serving', days: 'day', day: 'day'
   };
   var WHOLE_ONLY = {}, POWER_OF = {};   // one-letter units and squared lengths: none in nutrition
   var ALIAS = { asin: 'arcsin', acos: 'arccos', atan: 'arctan' };

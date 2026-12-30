@@ -94,7 +94,8 @@
     'litre': 'L', 'litres': 'L', 'l': 'L', 'milliliter': 'mL', 'milliliters': 'mL', 'ml': 'mL', 'microliter': 'uL',
     'microliters': 'uL', 'mole': 'mol', 'moles': 'mol', 'millimole': 'mmol', 'millimoles': 'mmol', 'kelvin': 'K',
     'kelvins': 'K', 'molar': 'M', 'molars': 'M', 'molal': 'm', 'molals': 'm', 'joule': 'J', 'joules': 'J',
-    'kilojoule': 'kJ', 'kilojoules': 'kJ', 'calorie': 'cal', 'calories': 'cal', 'kilocalorie': 'kcal',
+    'kilojoule': 'kJ', 'kilojoules': 'kJ', 'calorie': 'kcal', 'calories': 'kcal', 'Cal': 'kcal', 'Cals': 'kcal', 'kcals': 'kcal', 'kilocalorie': 'kcal',   // food Calories: 1 Calorie = 1 kcal; 'cal' stays the small calorie
+    'mcg': 'ug', 'ounce': 'oz', 'ounces': 'oz', 'oz': 'oz', 'cup': 'cup', 'cups': 'cup', 'egg': 'egg', 'eggs': 'egg',
     'kilocalories': 'kcal', 'volt': 'V', 'volts': 'V', 'millivolt': 'mV', 'millivolts': 'mV', 'kilovolt': 'kV',
     'kilovolts': 'kV', 'ampere': 'A', 'amperes': 'A', 'amp': 'A', 'milliampere': 'mA', 'milliamperes': 'mA',
     'milliamp': 'mA', 'milliamps': 'mA', 'coulomb': 'C', 'coulombs': 'C', 'pascal': 'Pa', 'pascals': 'Pa',
