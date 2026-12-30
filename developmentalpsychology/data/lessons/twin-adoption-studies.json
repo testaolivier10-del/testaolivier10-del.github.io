@@ -1,0 +1,71 @@
+{
+ "topic": "twin-adoption-studies",
+ "hook": "Two women with the same DNA grow up in the same bedroom. One loves parties and the other leaves early. If genes and home are the same, what made the difference? Twins let researchers ask that question with numbers.",
+ "prereq": [
+  {
+   "q": "What does a correlation of 0 between two sets of scores mean?",
+   "options": [
+    "No straight-line link between them",
+    "The scores are the same",
+    "One set causes the other"
+   ],
+   "correct": 0,
+   "why": "A value near 1 or -1 is a strong link. Zero is none.",
+   "review": "correlation-experiments-dev"
+  },
+  {
+   "q": "How much of the varying DNA do full sisters share, on average?",
+   "options": [
+    "About half",
+    "All of it",
+    "About a quarter"
+   ],
+   "correct": 0,
+   "why": "Each got a random half from each parent.",
+   "review": "genes-chromosomes-dev"
+  }
+ ],
+ "figure": {
+  "figure": "dvp-twin-correlations",
+  "caption": "The gap between the two bars points to genes. The distance from 1 to the taller bar points to the nonshared environment."
+ },
+ "chain": [
+  {
+   "cause": "One zygote splits in two",
+   "effect": "the twins start with practically the same DNA"
+  },
+  {
+   "cause": "Two eggs are fertilized",
+   "effect": "the twins share about half of the varying genes"
+  },
+  {
+   "cause": "Both kinds share a home",
+   "effect": "a larger likeness in the first kind points to genes"
+  },
+  {
+   "cause": "Even twins with the same DNA differ",
+   "effect": "experiences they do not share, and chance, matter too"
+  }
+ ],
+ "ideas": [
+  "Rough estimates: heritability $2(r_{MZ} - r_{DZ})$, shared environment $2r_{DZ} - r_{MZ}$, nonshared $1 - r_{MZ}$.",
+  "Heritability is about differences in a group, never about one person.",
+  "It can change with age, place and time.",
+  "Adoption studies: birth relatives share genes, adoptive relatives share a home."
+ ],
+ "misconception": {
+  "wrong": "If a trait is highly heritable, there is no point in trying to change it.",
+  "right": "Heritability describes the differences there are now. Average height rose for a century while height stayed highly heritable, because living conditions improved for nearly everyone."
+ },
+ "check": [
+  "dvp-twin-adoption-studies-1",
+  "dvp-twin-adoption-studies-2",
+  "dvp-twin-adoption-studies-3",
+  "dvp-twin-adoption-studies-4",
+  "dvp-twin-adoption-studies-5",
+  "dvp-twin-adoption-studies-11",
+  "dvp-twin-adoption-studies-13",
+  "dvp-twin-adoption-studies-15"
+ ],
+ "summary": "Twin and adoption studies separate genes from environments by comparing people who share more or less of each. Across thousands of traits, about half of the differences go with genetic differences, and nearly all traits show an environmental part as well. Heritability belongs to a group at a time. It does not divide a person, and it does not limit change."
+}

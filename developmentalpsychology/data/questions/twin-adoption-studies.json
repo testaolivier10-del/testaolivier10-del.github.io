@@ -1,0 +1,661 @@
+{
+ "stimuli": {
+  "twin-adoption-studies-s1": {
+   "kind": "quantitative",
+   "title": "Fifty years of twin studies",
+   "text": "Polderman and colleagues (2015) pooled 2,748 publications on twins. The table gives the average correlation between twins for some kinds of traits, for monozygotic (MZ) and dizygotic (DZ) pairs. A simple estimate of heritability is $2 \\times (r_{MZ} - r_{DZ})$.",
+   "source": "Polderman and colleagues, Nature Genetics, 2015",
+   "table": {
+    "caption": "Average twin correlations, rounded",
+    "cols": [
+     "Trait",
+     "MZ correlation",
+     "DZ correlation"
+    ],
+    "rows": [
+     [
+      "Height",
+      "0.91",
+      "0.54"
+     ],
+     [
+      "Thinking skills, such as reasoning",
+      "0.71",
+      "0.44"
+     ],
+     [
+      "Temperament and personality",
+      "0.47",
+      "0.23"
+     ]
+    ]
+   }
+  },
+  "twin-adoption-studies-s2": {
+   "kind": "quantitative",
+   "title": "Adopted at birth",
+   "text": "A team tests the vocabulary of 200 children who were adopted in their first weeks. It also tests their birth mothers and adoptive mothers.",
+   "invented": true,
+   "table": {
+    "caption": "How alike are children and their mothers? (invented data for practice)",
+    "cols": [
+     "Child's age",
+     "Correlation with birth mother",
+     "Correlation with adoptive mother"
+    ],
+    "rows": [
+     [
+      "4",
+      "0.10",
+      "0.22"
+     ],
+     [
+      "10",
+      "0.19",
+      "0.15"
+     ],
+     [
+      "16",
+      "0.30",
+      "0.04"
+     ]
+    ]
+   }
+  },
+  "twin-adoption-studies-s3": {
+   "kind": "quantitative",
+   "title": "Both twins or one?",
+   "text": "A clinic follows same-sex twin pairs in which at least one twin has a certain skin condition.",
+   "invented": true,
+   "table": {
+    "caption": "A skin condition in twins (invented data for practice)",
+    "cols": [
+     "Kind of twins",
+     "Pairs with at least one affected",
+     "Pairs with both affected"
+    ],
+    "rows": [
+     [
+      "Monozygotic",
+      "80",
+      "36"
+     ],
+     [
+      "Dizygotic",
+      "120",
+      "18"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-twin-adoption-studies-1",
+   "unit": "genes-environment",
+   "topic": "twin-adoption-studies",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why do researchers compare monozygotic with dizygotic twins, not just look at monozygotic twins?",
+   "options": [
+    "Dizygotic twins are more alike in most of their traits",
+    "Both kinds share a home, but they share genes to different degrees",
+    "Monozygotic twins grow up in different homes",
+    "Monozygotic twins are too rare to study alone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Likeness of one kind of twin alone could come from genes or from the home. The comparison pulls them apart.",
+    "options": [
+     "They are usually less alike.",
+     "Right: if the first kind is more alike, their extra genetic likeness is a likely reason.",
+     "Most grow up together, as dizygotic twins do.",
+     "They are about 3 to 4 in 1,000 births everywhere, enough for large studies."
+    ]
+   }
+  },
+  {
+   "id": "dvp-twin-adoption-studies-2",
+   "unit": "genes-environment",
+   "topic": "twin-adoption-studies",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a heritability of 0.40 for a trait mean?",
+   "options": [
+    "40% of a person's trait comes from the genes",
+    "40% of people have inherited the trait",
+    "40% of the differences in that group go with genetic differences",
+    "The trait can be changed by 60% at most"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Always finish the sentence: of the differences, in this group, at this time.",
+    "options": [
+     "It is not about one person. It describes differences in a group.",
+     "It is not a share of people.",
+     "Right: it describes variation in one population at one time.",
+     "Heritability sets no limit on change."
+    ]
+   }
+  },
+  {
+   "id": "dvp-twin-adoption-studies-3",
+   "unit": "genes-environment",
+   "topic": "twin-adoption-studies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Estimate the heritability of height from the table.",
+   "stimulus": "twin-adoption-studies-s1",
+   "why": {
+    "correct": "$2 \\times (0.91 - 0.54) = 2 \\times 0.37 = 0.74$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "sub",
+       "args": [
+        0.91,
+        0.54
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.91,
+        0.54
+       ]
+      },
+      "why": "Double the difference. DZ twins still share half of the genes that vary, so the gap shows only half of the genetic part."
+     },
+     {
+      "value": 0.91,
+      "why": "That is how alike MZ twins are. It includes the effect of the shared home."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-twin-adoption-studies-4",
+   "unit": "genes-environment",
+   "topic": "twin-adoption-studies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The part of the differences due to nonshared environment can be estimated as $1 - r_{MZ}$. What is it for temperament and personality?",
+   "stimulus": "twin-adoption-studies-s1",
+   "why": {
+    "correct": "$1 - 0.47 = 0.53$. MZ twins have the same genes and home, so what makes them differ must be something else, including errors of measurement."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      0.47
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        0.23
+       ]
+      },
+      "why": "Use the MZ correlation. DZ twins also differ because of their genes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-twin-adoption-studies-5",
+   "unit": "genes-environment",
+   "topic": "twin-adoption-studies",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For temperament and personality, the DZ correlation is about half of the MZ correlation. What does that suggest about the shared environment?",
+   "stimulus": "twin-adoption-studies-s1",
+   "options": [
+    "It adds little to likeness in this trait",
+    "It is the main reason why twins are alike",
+    "It explains about half of the differences",
+    "It has no effect on the children in harsh homes either"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A small average effect of the shared home does not mean that parents do not matter. It means that growing up together does not make siblings much alike in personality.",
+    "options": [
+     "Right: genes alone predict that DZ twins are half as alike as MZ twins, and that is what we see.",
+     "Then DZ twins would be nearly as alike as MZ twins.",
+     "The estimate is $2 \\times 0.23 - 0.47$, which is about 0.",
+     "This is an average. A home of violence or neglect can matter a great deal for a child in it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-twin-adoption-studies-6",
+   "unit": "genes-environment",
+   "topic": "twin-adoption-studies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The shared environment can be estimated as $2 r_{DZ} - r_{MZ}$. What is it for thinking skills?",
+   "stimulus": "twin-adoption-studies-s1",
+   "why": {
+    "correct": "$2 \\times 0.44 - 0.71 = 0.17$. With heritability $2 \\times (0.71 - 0.44) = 0.54$ and the nonshared part $1 - 0.71 = 0.29$, the three add up to 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.44
+       ]
+      },
+      0.71
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.71,
+        0.44
+       ]
+      },
+      "why": "That is the gap between the two kinds of twins. It leads to heritability when you double it."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.71
+         ]
+        },
+        0.44
+       ]
+      },
+      "why": "Double the DZ correlation, not the MZ one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-twin-adoption-studies-7",
+   "unit": "genes-environment",
+   "topic": "twin-adoption-studies",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "With whom do the children have a home but no close genetic link?",
+   "stimulus": "twin-adoption-studies-s2",
+   "options": [
+    "Their birth mothers",
+    "Their adoptive mothers",
+    "Both mothers alike",
+    "Neither of the mothers"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Adoption separates the two things that usually come together.",
+    "options": [
+     "They share genes with them and, after the first weeks, no home.",
+     "Right: likeness here points to the environment.",
+     "The birth mothers gave them half of their genes.",
+     "They live with one of the two."
+    ]
+   }
+  },
+  {
+   "id": "dvp-twin-adoption-studies-8",
+   "unit": "genes-environment",
+   "topic": "twin-adoption-studies",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What pattern do the correlations show as the children get older?",
+   "stimulus": "twin-adoption-studies-s2",
+   "options": [
+    "Both links grow stronger",
+    "Both links grow weaker",
+    "The home counts for less and the genes for more",
+    "The children forget most of the words they learned"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Real studies find the same trend for thinking skills. Teenagers choose more of their own surroundings, and their choices partly reflect their genes.",
+    "options": [
+     "The link with the adoptive mother falls from 0.22 to 0.04.",
+     "The link with the birth mother rises.",
+     "Right: one column falls and the other rises.",
+     "Correlations say who scores above whom. They do not show the number of words."
+    ]
+   }
+  },
+  {
+   "id": "dvp-twin-adoption-studies-9",
+   "unit": "genes-environment",
+   "topic": "twin-adoption-studies",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Agencies often place children with families like the birth family in education and income. How would that affect the study?",
+   "stimulus": "twin-adoption-studies-s2",
+   "options": [
+    "It would mix genes and environment up again",
+    "It would make the study a true experiment",
+    "It would lower the correlation with both mothers",
+    "It would have no effect, since they were adopted early"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This problem is called selective placement. Good studies measure it.",
+    "options": [
+     "Right: a child could resemble the birth mother because the new home is like hers.",
+     "In an experiment chance decides the placement. Here the agency chooses.",
+     "Placing like with like tends to raise likeness.",
+     "Early adoption limits shared experience before the move, not the choice of the new home."
+    ]
+   }
+  },
+  {
+   "id": "dvp-twin-adoption-studies-10",
+   "unit": "genes-environment",
+   "topic": "twin-adoption-studies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 16, what share of the differences in vocabulary is linked to the birth mother's score? Square the correlation and give a percent.",
+   "stimulus": "twin-adoption-studies-s2",
+   "why": {
+    "correct": "$0.30^2 = 0.09$, or 9%. The correlation of 0.30 is the largest in the table and still leaves most of the differences unexplained."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.3,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is the correlation as a percent. Square it first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-twin-adoption-studies-11",
+   "unit": "genes-environment",
+   "topic": "twin-adoption-studies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the concordance rate for the monozygotic pairs, as a percent?",
+   "stimulus": "twin-adoption-studies-s3",
+   "why": {
+    "correct": "$\\frac{36}{80} = 0.45 = 45\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      36,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        36,
+        54
+       ]
+      },
+      "why": "Divide by the monozygotic pairs with at least one affected twin, not by all pairs with two."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        44,
+        80
+       ]
+      },
+      "why": "That is the share of pairs with only one affected twin."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-twin-adoption-studies-12",
+   "unit": "genes-environment",
+   "topic": "twin-adoption-studies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times higher is the monozygotic rate than the dizygotic rate?",
+   "stimulus": "twin-adoption-studies-s3",
+   "why": {
+    "correct": "The dizygotic rate is $\\frac{18}{120} = 15\\%$. So $\\frac{45}{15} = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        36,
+        80
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        18,
+        120
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        36,
+        18
+       ]
+      },
+      "why": "That compares numbers of pairs. The groups differ in size, so compare the rates."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-twin-adoption-studies-13",
+   "unit": "genes-environment",
+   "topic": "twin-adoption-studies",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two rates tell us about the condition?",
+   "stimulus": "twin-adoption-studies-s3",
+   "options": [
+    "It is caused by genes and by nothing else",
+    "Genes matter, and so does something else",
+    "It is caused by the home that twins share",
+    "It is passed on by a dominant allele"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at two things: the gap between the rates, and how far the monozygotic rate is from 100%.",
+    "options": [
+     "Then both twins would be affected in close to 100% of monozygotic pairs.",
+     "Right: the higher monozygotic rate points to genes, and 55% of those pairs with only one affected twin point to other causes.",
+     "Then the two rates would be about equal.",
+     "A rate of 45% in monozygotic pairs does not fit one allele that always shows."
+    ]
+   }
+  },
+  {
+   "id": "dvp-twin-adoption-studies-14",
+   "unit": "genes-environment",
+   "topic": "twin-adoption-studies",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts would weaken the conclusion that a trait is heritable because monozygotic twins are more alike? Select all that apply.",
+   "options": [
+    "Dizygotic twins share a pregnancy as well",
+    "Parents treat monozygotic twins more alike, and this treatment affects the trait",
+    "The study included several thousand pairs",
+    "Many pairs were put in the wrong group by eye, without a DNA test"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "The first weakness has a name: the equal environments assumption. Tests of it suggest that it holds well for many traits, and not for all.",
+    "options": [
+     "That is true of both kinds, so it is part of the fair comparison.",
+     "Weakens it: then the extra likeness could come from treatment.",
+     "A large sample makes the estimate steadier.",
+     "Weakens it: a mix-up of the groups makes the comparison unreliable."
+    ]
+   }
+  },
+  {
+   "id": "dvp-twin-adoption-studies-15",
+   "unit": "genes-environment",
+   "topic": "twin-adoption-studies",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a country where every child gets good food, the heritability of height is 0.80. Which statement follows? Select all that apply.",
+   "options": [
+    "Better food would not make anyone taller",
+    "80% of a woman's height is due to her genes",
+    "In a country with uneven food supply the figure could be lower",
+    "A difference in average height between two countries is 80% genetic"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Heritability belongs to a group and its conditions. Change the conditions and the number can change.",
+    "options": [
+     "Heritability is about differences under present conditions. A change for everyone can move the average.",
+     "The number describes differences between people, not one person.",
+     "Follows: food would then cause more of the differences, so genes would account for a smaller share.",
+     "Heritability within a group says nothing about the cause of a gap between groups."
+    ]
+   }
+  },
+  {
+   "id": "dvp-twin-adoption-studies-16",
+   "unit": "genes-environment",
+   "topic": "twin-adoption-studies",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "Same genes, same home: what is left is what they do not share."
+   },
+   "specific": {
+    "frame": "If two people grew from one zygote, they are ___ twins. Suppose they differ in a trait although they grew up in one home. The difference points to the ___ environment.",
+    "slots": {
+     "a": {
+      "label": "Twins",
+      "options": [
+       "monozygotic",
+       "dizygotic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those come from two eggs and two sperm."
+      }
+     },
+     "b": {
+      "label": "Environment",
+      "options": [
+       "nonshared",
+       "shared"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The shared environment makes them more alike, so it cannot explain a difference."
+      }
+     }
+    },
+    "model": "If two people grew from one zygote, they are monozygotic twins. Their difference points to the nonshared environment."
+   }
+  }
+ ]
+}
