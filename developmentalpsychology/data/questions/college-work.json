@@ -1,0 +1,625 @@
+{
+ "stimuli": {
+  "college-work-s1": {
+   "kind": "quantitative",
+   "title": "Pay and jobs by schooling",
+   "text": "The Bureau of Labor Statistics publishes these numbers each year for people of 25 and older. Pay is the median for full-time workers.",
+   "source": "US Bureau of Labor Statistics, Career Outlook, 2026 (averages of 11 months)",
+   "table": {
+    "caption": "Pay and unemployment by schooling, United States, 2025",
+    "cols": [
+     "Highest level of schooling",
+     "Median pay per week",
+     "Unemployment"
+    ],
+    "rows": [
+     [
+      "High school diploma",
+      "\\$966",
+      "4.3%"
+     ],
+     [
+      "Associate's degree",
+      "\\$1,135",
+      "3.0%"
+     ],
+     [
+      "Bachelor's degree",
+      "\\$1,578",
+      "2.8%"
+     ],
+     [
+      "Master's degree",
+      "\\$1,876",
+      "2.6%"
+     ]
+    ]
+   }
+  },
+  "college-work-s2": {
+   "kind": "text",
+   "title": "Six people, one career center",
+   "text": "Read what they say. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Baptiste:</b> “I like fixing things with my hands, outside if I can.”</p><p><b>Yolanda:</b> “I want to know why. I can read about one enzyme all day.”</p><p><b>Edda:</b> “Give me a blank page and no rules.”</p><p><b>Mustafa:</b> “I am happy when someone understands a thing because I explained it.”</p><p><b>Clementine:</b> “I like to sell an idea and win people over.”</p><p><b>Per:</b> “I like it when the columns add up.”</p>"
+  },
+  "college-work-s3": {
+   "kind": "quantitative",
+   "title": "Who sets the shifts?",
+   "text": "In an invented company 150 parents of small children in one plant may choose their shifts for six months. In a second plant 150 parents get shifts by plan. Scales run from 1 to 10.",
+   "invented": true,
+   "table": {
+    "caption": "Average scores before and after six months (invented data for practice)",
+    "cols": [
+     "Measure",
+     "Choice: before",
+     "Choice: after",
+     "Plan: before",
+     "Plan: after"
+    ],
+    "rows": [
+     [
+      "Conflict between work and family",
+      "6.8",
+      "5.2",
+      "6.7",
+      "6.5"
+     ],
+     [
+      "Job satisfaction",
+      "5.9",
+      "6.8",
+      "6.0",
+      "6.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-college-work-1",
+   "unit": "early-adulthood",
+   "topic": "college-work",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does John Holland's theory say?",
+   "options": [
+    "Work makes people more alike",
+    "People should take the job that pays best",
+    "People are most content in jobs that match their interests",
+    "Career choices are fixed by the age of 12 and can hardly be changed after that"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is one of the most used ideas in career counseling, with a small to medium link to satisfaction and staying.",
+    "options": [
+     "It is about interests that people bring along.",
+     "Pay is not part of it.",
+     "Right: he sorted both people and jobs into six types.",
+     "He did not claim this."
+    ]
+   }
+  },
+  {
+   "id": "dvp-college-work-2",
+   "unit": "early-adulthood",
+   "topic": "college-work",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent is the median pay with a bachelor's degree higher than with a high school diploma?",
+   "stimulus": "college-work-s1",
+   "why": {
+    "correct": "$\\frac{1{,}578 - 966}{966} = 63\\%$ higher."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      966,
+      1578
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1578,
+        966
+       ]
+      },
+      "why": "That is the gap in dollars a week. Divide it by 966."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1578,
+          966
+         ]
+        },
+        1578
+       ]
+      },
+      "why": "Divide by the pay you compare with, 966."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-college-work-3",
+   "unit": "early-adulthood",
+   "topic": "college-work",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Does the degree itself bring the whole gap?",
+   "stimulus": "college-work-s1",
+   "options": [
+    "Yes, since the numbers come from the government",
+    "Not all of it: people who finish college differ in other ways, too",
+    "No, degrees have no effect on pay",
+    "It depends on the week in which the pay was measured, because pay goes up and down"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A selection effect again: who gets a degree is not decided by lot.",
+    "options": [
+     "A good source does not turn a comparison into an experiment.",
+     "Right: family money, school marks and health play a part.",
+     "Studies of similar people find a real effect, smaller than the raw gap.",
+     "The numbers are averages over months."
+    ]
+   }
+  },
+  {
+   "id": "dvp-college-work-4",
+   "unit": "early-adulthood",
+   "topic": "college-work",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone earns \\$1,700 a week with a high school diploma. How does this fit the table?",
+   "stimulus": "college-work-s1",
+   "options": [
+    "The table has an error",
+    "Such pay is not possible without a degree",
+    "The person has probably lied about the diploma or about the pay",
+    "It fits: half of this group earns more than \\$966, some of them much more"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The field of study and the kind of trade matter as much as the level of schooling.",
+    "options": [
+     "Medians say nothing about the highest pay.",
+     "Many electricians and plumbers earn as much.",
+     "The table gives no reason for this suspicion.",
+     "Right: a median splits a group in the middle."
+    ]
+   }
+  },
+  {
+   "id": "dvp-college-work-5",
+   "unit": "early-adulthood",
+   "topic": "college-work",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of Holland's types fits Clementine?",
+   "stimulus": "college-work-s2",
+   "options": [
+    "Enterprising",
+    "Social",
+    "Artistic",
+    "Conventional, because selling is a job that has been done in the same way for ages"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The six types: realistic, investigative, artistic, social, enterprising, conventional.",
+    "options": [
+     "Right: leading, selling, persuading.",
+     "This is about helping and teaching. It fits Mustafa.",
+     "This fits Edda.",
+     "The word here means order and data, and fits Per."
+    ]
+   }
+  },
+  {
+   "id": "dvp-college-work-6",
+   "unit": "early-adulthood",
+   "topic": "college-work",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Yolanda takes a job in telephone sales because it pays well. What would Holland predict?",
+   "stimulus": "college-work-s2",
+   "options": [
+    "She will become enterprising within a few weeks, as the job asks for it",
+    "She will earn less than the others",
+    "A higher chance that she is discontent and leaves",
+    "She will do well, because she is curious"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A prediction about odds. Kind coworkers and good hours can make up for much.",
+    "options": [
+     "Interests are quite stable in adults.",
+     "He makes no claim about pay here.",
+     "Right: an investigative person in an enterprising job is a poor fit.",
+     "She is curious about enzymes, not about winning people over."
+    ]
+   }
+  },
+  {
+   "id": "dvp-college-work-7",
+   "unit": "early-adulthood",
+   "topic": "college-work",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does an interest test leave out when Baptiste chooses a job?",
+   "stimulus": "college-work-s2",
+   "options": [
+    "What he likes to do",
+    "Which jobs exist where he lives and whom employers hire",
+    "Whether he prefers people or things",
+    "Whether he wants to work outside or at a desk, since this is not a matter of interests"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Theories of choice fit people who have choices. For many, a first job is the one that was open.",
+    "options": [
+     "This is just what it measures.",
+     "Right: chance, place, money and discrimination shape careers.",
+     "The six types cover this.",
+     "It is a matter of interests, and is covered."
+    ]
+   }
+  },
+  {
+   "id": "dvp-college-work-8",
+   "unit": "early-adulthood",
+   "topic": "college-work",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how much more did the conflict fall with a choice of shifts than with shifts by plan?",
+   "stimulus": "college-work-s3",
+   "why": {
+    "correct": "$(6.8 - 5.2) - (6.7 - 6.5) = 1.6 - 0.2 = 1.4$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        6.8,
+        5.2
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        6.7,
+        6.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        6.8,
+        5.2
+       ]
+      },
+      "why": "That is the fall with a choice. Take away the fall in the other plant."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        6.5,
+        5.2
+       ]
+      },
+      "why": "That is the difference at the end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-college-work-9",
+   "unit": "early-adulthood",
+   "topic": "college-work",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which need from self-determination theory does the choice of shifts serve most directly?",
+   "stimulus": "college-work-s3",
+   "options": [
+    "Autonomy",
+    "Relatedness",
+    "Competence",
+    "Safety, since a parent who chooses the shift is sure to keep the job in the coming year"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Control over time is one of the best supported ways to lower the conflict between work and family.",
+    "options": [
+     "Right: a say in when one works.",
+     "It may help the family, but the direct change is control over time.",
+     "The tasks have stayed the same.",
+     "Nothing was promised about keeping jobs."
+    ]
+   }
+  },
+  {
+   "id": "dvp-college-work-10",
+   "unit": "early-adulthood",
+   "topic": "college-work",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The two plants were not chosen by lot. Which fact would worry you most?",
+   "stimulus": "college-work-s3",
+   "options": [
+    "Both plants have 150 parents in the study",
+    "The two plants started with almost the same scores",
+    "The scales run from 1 to 10",
+    "A child care center opened near the first plant in month two"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such a quasi-experiment needs a close look at what else happened.",
+    "options": [
+     "Equal numbers are convenient.",
+     "This is a strength.",
+     "Both plants used the same scale.",
+     "Right: this could explain the fall as well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-college-work-11",
+   "unit": "early-adulthood",
+   "topic": "college-work",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these raise the chance that a student finishes college? Select all that apply.",
+   "options": [
+    "Living far from friends and taking part in nothing",
+    "Contact with teachers and a group on campus",
+    "Money that covers rent and food",
+    "Working 35 hours a week in a job off campus"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "In the US about six in ten of those who start a four-year degree full-time finish within six years, with large differences between colleges.",
+    "options": [
+     "Feeling that one does not belong is a reason to leave.",
+     "Correct: belonging counts a lot, above all in the first year.",
+     "Correct: worry about money and long hours of paid work are main reasons for leaving.",
+     "Long hours cost study time and lower the chance."
+    ]
+   }
+  },
+  {
+   "id": "dvp-college-work-12",
+   "unit": "early-adulthood",
+   "topic": "college-work",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which student is a first-generation college student? Select all that apply.",
+   "options": [
+    "Anouk, whose parents both left school at 18 and run a farm",
+    "Balthasar, who is the first of three brothers to start college; his mother is a lawyer",
+    "Chidi, whose parents studied in Lagos and drive taxis here",
+    "Doreen, who started college twice"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Such students often do as well once they know the unwritten rules: office hours, deadlines, whom to ask.",
+    "options": [
+     "Correct: neither parent has a four-year degree.",
+     "His mother has a degree. Brothers do not count.",
+     "They have degrees, though they work in other jobs.",
+     "The word is about her parents."
+    ]
+   }
+  },
+  {
+   "id": "dvp-college-work-13",
+   "unit": "early-adulthood",
+   "topic": "college-work",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 21 Raoul tries three fields. At 34 he has a trade, a workshop and regular customers. Which of Donald Super's stages are these?",
+   "options": [
+    "Growth, then maintenance",
+    "Establishment, then exploration",
+    "Exploration, then establishment",
+    "Disengagement at both ages, because he leaves two of the three fields that he has tried"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Super saw later that many people go through a small round of these stages again with each big change.",
+    "options": [
+     "Growth is childhood. Maintenance is mostly the forties and fifties.",
+     "The order is turned round.",
+     "Right: about 15 to 24, and about 25 to 44.",
+     "Disengagement is the step out of working life."
+    ]
+   }
+  },
+  {
+   "id": "dvp-college-work-14",
+   "unit": "early-adulthood",
+   "topic": "college-work",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two nurses finish an equally hard shift. One checks work messages until midnight. The other sings in a choir. Who will be fresher tomorrow, going by studies on recovery?",
+   "options": [
+    "The first, since she knows what awaits her",
+    "The second, since her mind leaves work",
+    "Both the same, since the shifts were equally hard",
+    "The first, because singing costs strength that a nurse needs for the next day at work"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Leisure is not a leftover of life. In early adulthood it is also where many friendships are made and kept.",
+    "options": [
+     "The mind stays at work.",
+     "Right: distance in the mind and doing something one likes restore strength.",
+     "What follows the shift makes a difference.",
+     "Active leisure often gives more than it takes."
+    ]
+   }
+  },
+  {
+   "id": "dvp-college-work-15",
+   "unit": "early-adulthood",
+   "topic": "college-work",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two students feel lost in the first month of college. Gerrit's mother, an engineer, says, \"That happened to me, too. Go to the office hours.\" Lupe's parents, who left school at 16, say, \"Maybe it is not for people like us.\" What does this show?",
+   "options": [
+    "Gerrit is the better student",
+    "Lupe's parents do not love her",
+    "Parents should not talk with students about college, since it makes things worse",
+    "The same trouble gets a different meaning"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Programs for first-generation students try to supply what Gerrit hears at home.",
+    "options": [
+     "Both feel lost, and nothing is said about marks.",
+     "They may be trying to protect her.",
+     "Gerrit's mother helps him.",
+     "Right: for one it is a normal start, for the other a sign of not belonging."
+    ]
+   }
+  },
+  {
+   "id": "dvp-college-work-16",
+   "unit": "early-adulthood",
+   "topic": "college-work",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 23 Severin changes jobs for the fourth time. At 48 his father changes jobs for the second time. How does the usual course of careers read these facts?",
+   "options": [
+    "Frequent changes are typical at 23 and rarer at 48",
+    "Severin is less loyal by nature than his father",
+    "His father is in the exploration stage for good",
+    "Both are in the same stage, because both have changed their jobs in the same year of history"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many of the early changes bring better pay or a better fit.",
+    "options": [
+     "Right: exploring comes first, and most people settle later.",
+     "Age and time explain a lot before character does.",
+     "A single change does not make a stage.",
+     "A shared year is a period, not a career stage."
+    ]
+   }
+  },
+  {
+   "id": "dvp-college-work-17",
+   "unit": "early-adulthood",
+   "topic": "college-work",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences on motives for work.",
+   "why": {
+    "correct": "Most people work for both reasons. Low pay can spoil a job that one loves."
+   },
+   "specific": {
+    "frame": "Working because the task itself is interesting is ___ motivation. Working for pay or praise is ___ motivation. A strong link with satisfaction is found for ___.",
+    "slots": {
+     "a": {
+      "label": "Task",
+      "options": [
+       "intrinsic",
+       "extrinsic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Extrinsic means that the reward lies outside the task."
+      }
+     },
+     "b": {
+      "label": "Reward",
+      "options": [
+       "extrinsic",
+       "intrinsic"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Intrinsic means that the task is its own reward."
+      }
+     },
+     "c": {
+      "label": "Link",
+      "options": [
+       "interesting work with some say in it",
+       "pay alone, once basic needs are met"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Pay matters, but the link with satisfaction is weak."
+      }
+     }
+    },
+    "model": "Working because the task itself is interesting is intrinsic motivation. Working for pay or praise is extrinsic motivation. A strong link with satisfaction is found for interesting work with some say in it."
+   }
+  }
+ ]
+}
