@@ -1,0 +1,640 @@
+{
+ "stimuli": {
+  "taylor-polynomials-s1": {
+   "kind": "quantitative",
+   "title": "A drone for half a second",
+   "text": "At $t = 2$ s a drone loses its signal. The last values are known. Let $h(t)$ be its height in meters and $t$ the time in seconds.",
+   "invented": true,
+   "table": {
+    "caption": "A drone for half a second (invented data for practice)",
+    "cols": [
+     "Quantity at $t = 2$",
+     "Value"
+    ],
+    "rows": [
+     [
+      "height $h$",
+      "30 m"
+     ],
+     [
+      "velocity $h'$",
+      "4 m/s"
+     ],
+     [
+      "acceleration $h''$",
+      "−1.2 m/s²"
+     ],
+     [
+      "jerk $h'''$",
+      "0.6 m/s³"
+     ]
+    ]
+   }
+  },
+  "taylor-polynomials-s2": {
+   "kind": "visual",
+   "title": "The cosine at 0",
+   "text": "The picture shows $\\cos x$ and three of its Maclaurin polynomials.",
+   "invented": true,
+   "figure": "taylor-polynomials-cosine"
+  },
+  "taylor-polynomials-s3": {
+   "kind": "visual",
+   "title": "A cube root",
+   "text": "The picture shows $f(x) = \\sqrt[3]{x}$, the tangent line at $x = 1$ and $T_2$ with center 1.",
+   "invented": true,
+   "figure": "taylor-polynomials-cube-root"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-taylor-polynomials-1",
+   "unit": "power-taylor-series",
+   "topic": "taylor-polynomials",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the Taylor polynomial $T_2(t)$ with center 2. Type it with powers of $t - 2$.",
+   "stimulus": "taylor-polynomials-s1",
+   "why": {
+    "correct": "$T_2(t) = h(2) + h'(2)(t - 2) + \\frac{h''(2)}{2}(t - 2)^2$, and $\\frac{-1.2}{2} = -0.6$."
+   },
+   "expr": {
+    "answer": "30+4(t-2)-0.6(t-2)^2",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     1,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "30+4(t-2)-1.2(t-2)^2",
+      "why": "Divide the second derivative by $2! = 2$."
+     },
+     {
+      "expr": "30+4t-0.6t^2",
+      "why": "The powers are those of $t - 2$, since we know the values at $t = 2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-polynomials-2",
+   "unit": "power-taylor-series",
+   "topic": "taylor-polynomials",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the coefficient of $(t - 2)^3$ in $T_3$?",
+   "stimulus": "taylor-polynomials-s1",
+   "why": {
+    "correct": "$\\frac{h'''(2)}{3!} = \\frac{0.6}{6} = 0.1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.6,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.2,
+      "why": "Divide by $3! = 6$, not by 3."
+     },
+     {
+      "value": 0.6,
+      "why": "Divide the third derivative by $3!$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-polynomials-3",
+   "unit": "power-taylor-series",
+   "topic": "taylor-polynomials",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use $T_3$ to estimate the height in meters at $t = 2.5$. Round to two decimals.",
+   "stimulus": "taylor-polynomials-s1",
+   "why": {
+    "correct": "$t - 2 = 0.5$: $30 + 2 - 0.15 + 0.0125 = 31.8625$, about 31.86 m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "30+4*x-0.6*x^2+0.1*x^3",
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "That is $T_1$, as if the velocity stayed 4 m/s."
+     },
+     {
+      "value": 37.81,
+      "why": "Put in $t - 2 = 0.5$, not 2.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-polynomials-4",
+   "unit": "power-taylor-series",
+   "topic": "taylor-polynomials",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the estimate with $T_1$ take for granted?",
+   "stimulus": "taylor-polynomials-s1",
+   "options": [
+    "that the drone stands still",
+    "that the acceleration stays at −1.2 m/s²",
+    "that the height does not change after the signal is lost",
+    "that the velocity stays at 4 m/s"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each higher degree uses one more derivative.",
+    "options": [
+     "The velocity 4 m/s is part of $T_1$.",
+     "That is what $T_2$ does.",
+     "$T_1$ grows by 4 m each second.",
+     "Right: $T_1$ is a line, and its slope is the velocity at $t = 2$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-polynomials-5",
+   "unit": "power-taylor-series",
+   "topic": "taylor-polynomials",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write $T_6(x)$ for $\\cos x$.",
+   "stimulus": "taylor-polynomials-s2",
+   "why": {
+    "correct": "The derivatives at 0 are $1, 0, -1, 0, 1, 0, -1$. Divide by the factorials."
+   },
+   "expr": {
+    "answer": "1-x^2/2+x^4/24-x^6/720",
+    "domain": [
+     -2,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "1-x^2/2+x^4/4-x^6/6",
+      "why": "The bottoms are $2!$, $4!$ and $6!$."
+     },
+     {
+      "expr": "x-x^3/6+x^5/120",
+      "why": "Those are the odd powers of the sine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-polynomials-6",
+   "unit": "power-taylor-series",
+   "topic": "taylor-polynomials",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $T_4(2)$ to three decimals.",
+   "stimulus": "taylor-polynomials-s2",
+   "why": {
+    "correct": "$1 - 2 + \\frac{16}{24} = -0.333$. The true value is $\\cos 2 \\approx -0.416$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "1-x^2/2+x^4/24",
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": -1,
+      "why": "That is $T_2(2)$. Add the term of degree 4."
+     },
+     {
+      "value": 1.6667,
+      "why": "The sign of the second term is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-polynomials-7",
+   "unit": "power-taylor-series",
+   "topic": "taylor-polynomials",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Compare with the curve close to 0, but not at 0. Which statement is right?",
+   "stimulus": "taylor-polynomials-s2",
+   "options": [
+    "$T_2$ lies below the cosine and $T_4$ above it",
+    "Each of the three polynomials lies below it",
+    "$T_2$ lies above the cosine and $T_4$ below it",
+    "They are equal to the cosine there"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Near the center the first missing term decides the sign of the error.",
+    "options": [
+     "Right: after $T_2$ the next term $\\frac{x^4}{24}$ is positive, after $T_4$ it is negative.",
+     "$T_4$ is missing a negative term, so it is too large.",
+     "Look at the sign of the first missing term.",
+     "They agree at 0. Next to it the difference is tiny, but not 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-polynomials-8",
+   "unit": "power-taylor-series",
+   "topic": "taylor-polynomials",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $f''(1)$. You may type a fraction.",
+   "stimulus": "taylor-polynomials-s3",
+   "why": {
+    "correct": "$f'(x) = \\frac{1}{3}x^{-2/3}$ and $f''(x) = -\\frac{2}{9}x^{-5/3}$. At 1 this is $-\\frac{2}{9}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -2,
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.2222,
+      "why": "The exponent $-\\frac{2}{3}$ comes down with its sign."
+     },
+     {
+      "value": -0.1111,
+      "why": "That is the coefficient in $T_2$, already divided by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-polynomials-9",
+   "unit": "power-taylor-series",
+   "topic": "taylor-polynomials",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate $\\sqrt[3]{1.3}$ with $T_2$.",
+   "stimulus": "taylor-polynomials-s3",
+   "why": {
+    "correct": "$1 + \\frac{0.3}{3} - \\frac{0.09}{9} = 1.09$. The true value is about 1.0914."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "1+x/3-x^2/9",
+      0.3
+     ]
+    },
+    "prob": false,
+    "tol": 0.0015,
+    "mistakes": [
+     {
+      "value": 1.1,
+      "why": "That is the tangent line alone."
+     },
+     {
+      "value": 1.08,
+      "why": "Divide $f''(1) = -\\frac{2}{9}$ by $2!$ first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-polynomials-10",
+   "unit": "power-taylor-series",
+   "topic": "taylor-polynomials",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find the coefficient of $(x - 1)^3$ in $T_3$. Give the exact value.",
+   "stimulus": "taylor-polynomials-s3",
+   "why": {
+    "correct": "$f'''(x) = \\frac{10}{27}x^{-8/3}$, so $\\frac{10/27}{6} = \\frac{5}{81}$."
+   },
+   "expr": {
+    "answer": "5/81",
+    "mistakes": [
+     {
+      "expr": "10/27",
+      "why": "That is the third derivative. Divide it by $3! = 6$."
+     },
+     {
+      "expr": "-5/81",
+      "why": "Two negative factors, $-\\frac{2}{3}$ and $-\\frac{5}{3}$, make the third derivative positive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-polynomials-11",
+   "unit": "power-taylor-series",
+   "topic": "taylor-polynomials",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the coefficient of $(x - a)^4$ in a Taylor polynomial of $f$?",
+   "options": [
+    "$f^{(4)}(a)$",
+    "$\\frac{f^{(4)}(a)}{4}$",
+    "$\\frac{f^{(4)}(a)}{4!}$",
+    "$\\frac{f^{(4)}(x)}{4!}$, with $x$ as the variable"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$\\frac{f^{(k)}(a)}{k!}$ for each $k$.",
+    "options": [
+     "The factorial is missing.",
+     "Four derivatives of $(x - a)^4$ give $4 \\cdot 3 \\cdot 2 \\cdot 1$.",
+     "Right: divide by $4! = 24$.",
+     "Coefficients are numbers. The derivative is taken at $a$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-polynomials-12",
+   "unit": "power-taylor-series",
+   "topic": "taylor-polynomials",
+   "type": "numeric",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$T_4(x) = 7 - 3(x + 2)^2 + \\frac{1}{2}(x + 2)^4$ is the Taylor polynomial of $f$ with center $-2$. Find $f^{(4)}(-2)$.",
+   "why": {
+    "correct": "$\\frac{f^{(4)}(-2)}{4!} = \\frac{1}{2}$, so $f^{(4)}(-2) = 12$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      {
+       "fn": "factorial",
+       "args": [
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is the coefficient. Multiply by $4!$."
+     },
+     {
+      "value": 2,
+      "why": "Multiply by $4! = 24$, not by 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-polynomials-13",
+   "unit": "power-taylor-series",
+   "topic": "taylor-polynomials",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $T_3(x)$ for $\\tan x$ with center 0. (The third derivative of $\\tan x$ at 0 is 2.)",
+   "why": {
+    "correct": "$\\tan 0 = 0$, $\\sec^2 0 = 1$, the second derivative at 0 is 0, and $\\frac{2}{3!} = \\frac{1}{3}$."
+   },
+   "expr": {
+    "answer": "x+x^3/3",
+    "domain": [
+     -1,
+     1
+    ],
+    "mistakes": [
+     {
+      "expr": "x+2x^3",
+      "why": "Divide the third derivative by $3! = 6$."
+     },
+     {
+      "expr": "x+x^3/6",
+      "why": "$\\frac{2}{6} = \\frac{1}{3}$. That one belongs to $\\sinh x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-polynomials-14",
+   "unit": "power-taylor-series",
+   "topic": "taylor-polynomials",
+   "type": "expr",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A function has $y' = x + y^2$ and $y(0) = 1$. Find its Taylor polynomial $T_2(x)$ with center 0.",
+   "why": {
+    "correct": "$y'(0) = 0 + 1 = 1$. Differentiate the equation: $y'' = 1 + 2yy'$, so $y''(0) = 3$. Then $T_2(x) = 1 + x + \\frac{3}{2}x^2$."
+   },
+   "expr": {
+    "answer": "1+x+3x^2/2",
+    "domain": [
+     -1,
+     1
+    ],
+    "mistakes": [
+     {
+      "expr": "1+x+3x^2",
+      "why": "Divide $y''(0) = 3$ by 2."
+     },
+     {
+      "expr": "1+x+x^2",
+      "why": "$y'' = 1 + 2yy'$. The derivative of $x$ gives the 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-polynomials-15",
+   "unit": "power-taylor-series",
+   "topic": "taylor-polynomials",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which functions have the same $T_2$ at 0 as $e^x$? Select all that apply.",
+   "options": [
+    "$\\frac{1}{1 - x}$",
+    "$1 + x + \\frac{x^2}{2} + x^5$",
+    "$e^x + x^3$",
+    "$\\left(1 + \\frac{x}{2}\\right)^2$"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Value, first and second derivative at 0 have to match.",
+    "options": [
+     "Its $T_2$ is $1 + x + x^2$. The last coefficient differs.",
+     "Right: $x^5$ has the first two derivatives 0 at 0.",
+     "Right: $x^3$ changes nothing up to degree 2.",
+     "This is $1 + x + \\frac{x^2}{4}$. The second derivative at 0 is $\\frac{1}{2}$, not 1."
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-polynomials-16",
+   "unit": "power-taylor-series",
+   "topic": "taylor-polynomials",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $T_2(x)$ for $f(x) = x^3$ with center 2. Type it with powers of $x - 2$.",
+   "why": {
+    "correct": "$f(2) = 8$, $f'(2) = 12$, $f''(2) = 12$, and $\\frac{12}{2} = 6$."
+   },
+   "expr": {
+    "answer": "8+12(x-2)+6(x-2)^2",
+    "domain": [
+     0,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "8+12(x-2)+12(x-2)^2",
+      "why": "Divide the second derivative 12 by $2!$."
+     },
+     {
+      "expr": "8+12x+6x^2",
+      "why": "The powers are those of $x - 2$, since the center is 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-polynomials-17",
+   "unit": "power-taylor-series",
+   "topic": "taylor-polynomials",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "And what is $T_3$ for $x^3$ with center 2?",
+   "options": [
+    "$x^3$ itself, written with powers of $x - 2$",
+    "A good copy of $x^3$ near 2, with a small error farther out",
+    "The same as $T_2$, since the third derivative is constant",
+    "$(x - 2)^3$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A polynomial of degree $n$ is equal to its own $T_n$, at any center.",
+    "options": [
+     "Right: $8 + 12(x - 2) + 6(x - 2)^2 + (x - 2)^3 = x^3$. All later derivatives are 0.",
+     "The two polynomials of degree 3 agree in value and three derivatives, so they are the same.",
+     "It is constant but not 0: $\\frac{6}{3!} = 1$ is the next coefficient.",
+     "The terms of $T_2$ stay. Only one term is added."
+    ]
+   }
+  },
+  {
+   "id": "ccl-taylor-polynomials-18",
+   "unit": "power-taylor-series",
+   "topic": "taylor-polynomials",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is there a factorial below? Take p(x) = c · (x − a)³.",
+   "why": {
+    "correct": "In general $k$ derivatives of $(x - a)^k$ give $k!$."
+   },
+   "specific": {
+    "frame": "Differentiate p three times. The exponents come down one after the other, and the result is ___. This has to be equal to ___. So c = ___.",
+    "slots": {
+     "a": {
+      "label": "Result",
+      "options": [
+       "6c",
+       "3c"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The factors are 3, then 2, then 1."
+      }
+     },
+     "b": {
+      "label": "Target",
+      "options": [
+       "f‴(a)",
+       "f(a)³"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "We match derivatives, not powers of the value."
+      }
+     },
+     "c": {
+      "label": "Coefficient",
+      "options": [
+       "f‴(a)/6",
+       "6 · f‴(a)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Solve 6c = f‴(a) for c by dividing."
+      }
+     }
+    },
+    "model": "Differentiate p three times. The exponents come down one after the other, and the result is 6c. This has to be equal to f‴(a). So c = f‴(a)/6."
+   }
+  }
+ ]
+}

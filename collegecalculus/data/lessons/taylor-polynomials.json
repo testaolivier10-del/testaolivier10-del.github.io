@@ -1,0 +1,76 @@
+{
+ "topic": "taylor-polynomials",
+ "hook": "A tangent line copies the value and the slope of a curve. Then the curve bends away, and the line does not notice. Give it a bend, too. And then a change of the bend. With each step the copy gets better.",
+ "prereq": [
+  {
+   "q": "What is the tangent line approximation of $f$ at $a$?",
+   "options": [
+    "$f(a) + f'(a)(x - a)$",
+    "$f(a) + f'(x)(x - a)$",
+    "$f'(a)x + f(a)$"
+   ],
+   "correct": 0,
+   "why": "Value plus slope times step.",
+   "review": "linear-approximation"
+  },
+  {
+   "q": "What is $4!$?",
+   "options": [
+    "24",
+    "16",
+    "10"
+   ],
+   "correct": 0,
+   "why": "$4 \\cdot 3 \\cdot 2 \\cdot 1$.",
+   "review": "sequences"
+  }
+ ],
+ "figure": {
+  "figure": "taylor-polynomials-cube-root",
+  "caption": "The line has the right slope at x = 1. The parabola also has the right bend, and it stays with the curve longer."
+ },
+ "chain": [
+  {
+   "cause": "Copy the value",
+   "effect": "T₀ = f(a), a horizontal line"
+  },
+  {
+   "cause": "Copy the slope",
+   "effect": "T₁, the tangent line"
+  },
+  {
+   "cause": "Copy the second derivative",
+   "effect": "T₂, with the coefficient f″(a)/2"
+  },
+  {
+   "cause": "Go on up to the n-th derivative",
+   "effect": "Tₙ, with the coefficients divided by k!"
+  },
+  {
+   "cause": "Stay near a, or raise the degree",
+   "effect": "a small error"
+  }
+ ],
+ "ideas": [
+  "$T_n(x) = f(a) + f'(a)(x - a) + \\frac{f''(a)}{2!}(x - a)^2 + \\dots + \\frac{f^{(n)}(a)}{n!}(x - a)^n$",
+  "$T_1$ is the linear approximation.",
+  "Center 0: a Maclaurin polynomial.",
+  "To raise the degree, add a term. The old ones stay.",
+  "Backward: $f^{(k)}(a) = k!$ times the coefficient."
+ ],
+ "misconception": {
+  "wrong": "A Taylor polynomial of higher degree is a good copy everywhere.",
+  "right": "It is a good copy <i>near the center</i>. Far away a higher degree can even be worse, as you see for $T_8$ beyond the ends of the picture."
+ },
+ "check": [
+  "ccl-taylor-polynomials-11",
+  "ccl-taylor-polynomials-1",
+  "ccl-taylor-polynomials-3",
+  "ccl-taylor-polynomials-5",
+  "ccl-taylor-polynomials-9",
+  "ccl-taylor-polynomials-12",
+  "ccl-taylor-polynomials-14",
+  "ccl-taylor-polynomials-16"
+ ],
+ "summary": "The Taylor polynomial of degree n copies a function at one point: value, slope, and all derivatives up to the n-th. The coefficient of (x − a) to the power k is the k-th derivative at a divided by k!. The tangent line is the case n = 1. The copy is best near the center, and a higher degree makes it good farther out."
+}

@@ -1,0 +1,55 @@
+<p>How would you find $\sqrt[3]{9}$ without a calculator? You know $\sqrt[3]{8} = 2$, and 9 is close to 8. The tangent line at 8 gives 2.0833. That is not bad, but the line is too high, because the curve bends down. A better copy has to bend with it.</p>
+
+<h2>From the line to the parabola</h2>
+<p>The linear approximation $f(a) + f'(a)(x - a)$ has the same value and the same slope as $f$ at $a$. Now add a term that repairs the second derivative and leaves the rest alone. The term $c(x - a)^2$ does it: at $x = a$ its value is 0 and its slope is 0. Its second derivative is $2c$. This should be $f''(a)$, so $c = \frac{f''(a)}{2}$.</p>
+<figure id="fig-root" data-fig="taylor-polynomials-cube-root"><figcaption>The cube root near x = 1. Between 0.6 and 1.5 you can hardly tell the parabola from the curve.</figcaption></figure>
+<p>Go on in the same way. The term $c(x - a)^3$ has the third derivative $3 \cdot 2 \cdot 1 \cdot c = 6c$, so $c = \frac{f'''(a)}{6}$. In general you get the <b>Taylor polynomial</b> of degree $n$ with center $a$:</p>
+<p>$$T_n(x) = \sum_{k=0}^n \frac{f^{(k)}(a)}{k!}(x - a)^k$$</p>
+<p>Here $f^{(k)}$ is the $k$-th derivative, $f^{(0)}$ is $f$ itself, and $0! = 1$. The numbers $\frac{f^{(k)}(a)}{k!}$ are the <b>Taylor coefficients</b>. For $a = 0$ the polynomial is also called a <b>Maclaurin polynomial</b>. Some books write $P_n$ instead of $T_n$.</p>
+
+<h2>How to build one</h2>
+<p>Make a table with four columns: $k$, the derivative, its value at $a$, and the value divided by $k!$.</p>
+<div class="worked">
+<p><b>Worked problem: a cube root.</b> Find $T_2$ for $f(x) = \sqrt[3]{x}$ with center 8, and estimate $\sqrt[3]{9}$.</p>
+<p><b>1. Derivatives:</b> $f'(x) = \frac{1}{3}x^{-2/3}$, $f''(x) = -\frac{2}{9}x^{-5/3}$.</p>
+<p><b>2. Values at 8:</b> $f(8) = 2$, $f'(8) = \frac{1}{3 \cdot 4} = \frac{1}{12}$, $f''(8) = -\frac{2}{9 \cdot 32} = -\frac{1}{144}$.</p>
+<p><b>3. Divide by $k!$:</b> $2$, $\frac{1}{12}$, $-\frac{1}{288}$.</p>
+<p><b>4. Polynomial:</b> $T_2(x) = 2 + \frac{1}{12}(x - 8) - \frac{1}{288}(x - 8)^2$.</p>
+<p><b>5. At $x = 9$:</b> $2 + 0.08333 - 0.00347 = 2.07986$. The true value is $2.08008\dots$</p>
+</div>
+<p>The error went from 0.0033 with the line to 0.0002 with the parabola.</p>
+<div class="worked">
+<p><b>Worked problem: a trig function away from 0.</b> Find $T_3$ for $\sin x$ with center $\frac{\pi}{6}$.</p>
+<p><b>1. Derivatives:</b> $\sin x$, $\cos x$, $-\sin x$, $-\cos x$.</p>
+<p><b>2. Values:</b> $\frac{1}{2}$, $\frac{\sqrt{3}}{2}$, $-\frac{1}{2}$, $-\frac{\sqrt{3}}{2}$.</p>
+<p><b>3. Divide by 1, 1, 2, 6:</b> $T_3(x) = \frac{1}{2} + \frac{\sqrt{3}}{2}\left(x - \frac{\pi}{6}\right) - \frac{1}{4}\left(x - \frac{\pi}{6}\right)^2 - \frac{\sqrt{3}}{12}\left(x - \frac{\pi}{6}\right)^3$.</p>
+<p>Leave it like this. Do not multiply the brackets out: near the center $x - \frac{\pi}{6}$ is a small number, and that is what makes the form useful.</p>
+</div>
+
+<h2>What the terms mean</h2>
+<p>If $f(t)$ is the position of something that moves, the terms have names. $f(a)$ is where it is now. $f'(a)(t - a)$ is what the present velocity adds. $\frac{1}{2}f''(a)(t - a)^2$ is what the present acceleration adds. You know this formula from free fall. There the acceleration is constant, and $T_2$ is not just an estimate but the exact position. If the acceleration changes, $T_2$ is good for a short time, and the next term corrects it.</p>
+<p>In the same way you can read $T_n$ for any quantity: a forecast that uses what you know about this moment. The longer you look ahead, the less it is worth.</p>
+
+<h2>The polynomials you will meet most</h2>
+<table class="compare">
+<thead><tr><th>Function</th><th>Derivatives at 0</th><th>Maclaurin polynomial</th></tr></thead>
+<tbody>
+<tr><th>$e^x$</th><td>1, 1, 1, 1, …</td><td>$1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots$</td></tr>
+<tr><th>$\sin x$</th><td>0, 1, 0, −1, …</td><td>$x - \frac{x^3}{3!} + \frac{x^5}{5!} - \dots$</td></tr>
+<tr><th>$\cos x$</th><td>1, 0, −1, 0, …</td><td>$1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \dots$</td></tr>
+</tbody>
+</table>
+<figure id="fig-cosine" data-fig="taylor-polynomials-cosine"><figcaption>All polynomials agree with the cosine near 0. The higher the degree, the later they let go.</figcaption></figure>
+<p>The cosine is an even function, and only even powers appear. The sine is odd and has only odd powers. This saves half of the work. It also means that a polynomial can have a lower degree than its number says: for the sine, $T_4$ is the same as $T_3$, since the coefficient of $x^4$ is 0.</p>
+
+<h2>Reading a polynomial backward</h2>
+<p>Suppose $5 + 2(x - 1) - 4(x - 1)^3$ is $T_3$ of some function $f$ with center 1. Then $f(1) = 5$ and $f'(1) = 2$. There is no square term, so $f''(1) = 0$. And $f'''(1) = 3! \cdot (-4) = -24$. You do not need a formula for $f$. The coefficients carry the information about the derivatives at the center, and about nothing else.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Leaving out the factorial.</b> Test with $T_2$: its second derivative should be $f''(a)$.</li>
+<li><b>Keeping $x$ in the coefficients.</b> Put $a$ into each derivative. If a coefficient contains $x$, it is not a polynomial of this kind.</li>
+<li><b>Writing powers of $x$ for a center other than 0.</b> They are powers of $x - a$.</li>
+<li><b>Dividing by $k$ instead of $k!$.</b> From $k = 3$ on this makes a difference.</li>
+<li><b>Choosing a poor center.</b> Take a point near your $x$ where you know the derivatives exactly.</li>
+</ul>
