@@ -1,0 +1,583 @@
+{
+ "stimuli": {
+  "more-theories-s1": {
+   "kind": "quantitative",
+   "title": "Songs from a formula",
+   "text": "A student codes the 100 most played songs of two years. \"Same pattern\" means verse and chorus of the usual length, with the title in the chorus.",
+   "invented": true,
+   "table": {
+    "caption": "The 100 most played songs (invented data for practice)",
+    "cols": [
+     "",
+     "Year A",
+     "Year B"
+    ],
+    "rows": [
+     [
+      "Songs with the same pattern",
+      "54",
+      "81"
+     ],
+     [
+      "Songs written by one person",
+      "40",
+      "9"
+     ],
+     [
+      "Companies that own the 100 songs",
+      "22",
+      "5"
+     ]
+    ]
+   }
+  },
+  "more-theories-s2": {
+   "kind": "text",
+   "title": "Two signs at the pool",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "In 1955 the sign at the city pool said: \"Unfit persons will be removed.\" In 2015 a new sign said: \"We support healthy choices. Ask us about your goals.\" Nobody is thrown out now. But members get a card that turns green when they come three times a week, and Lou, who used to float on his back and look at the sky, has started to count his laps. \"I feel that I am being watched,\" he says, \"though it is only me who looks at the card.\""
+  },
+  "more-theories-s3": {
+   "kind": "quantitative",
+   "title": "Big stories",
+   "text": "A survey asks 400 adults if they agree with four statements.",
+   "invented": true,
+   "table": {
+    "caption": "What people believe (invented data for practice)",
+    "cols": [
+     "Statement",
+     "Agree"
+    ],
+    "rows": [
+     [
+      "\"Science will solve our main problems in time.\"",
+      "148"
+     ],
+     [
+      "\"My country has a special task in history.\"",
+      "172"
+     ],
+     [
+      "\"There is no single true story about where we are heading.\"",
+      "228"
+     ],
+     [
+      "\"I trust the news that my friends share more than experts.\"",
+      "116"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-more-theories-1",
+   "unit": "theories",
+   "topic": "more-theories",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What sets critical theory apart from most other perspectives?",
+   "options": [
+    "It looks at small groups and leaves the economy to others",
+    "It wants to help free people, not just to describe society",
+    "It holds that social life is a set of fair trades between equal partners",
+    "It denies that power has anything to do with culture"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Max Horkheimer drew this contrast in an essay of 1937.",
+    "options": [
+     "It looks at the economy and culture together.",
+     "Right: the Frankfurt School held that a theory of society should serve human freedom.",
+     "That is closer to exchange theory, and \"equal\" would be doubted.",
+     "Power in culture is its main subject."
+    ]
+   }
+  },
+  {
+   "id": "sgy-more-theories-2",
+   "unit": "theories",
+   "topic": "more-theories",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did the share of songs with the same pattern rise?",
+   "stimulus": "more-theories-s1",
+   "why": {
+    "correct": "Out of 100 songs, a count is a percent: $81 - 54 = 27$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      81,
+      54
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        54,
+        81
+       ]
+      },
+      "why": "That is the relative rise in percent. The question asks for percentage points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-more-theories-3",
+   "unit": "theories",
+   "topic": "more-theories",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "On average, how many of the 100 songs did each company own in year B?",
+   "stimulus": "more-theories-s1",
+   "why": {
+    "correct": "$\\frac{100}{5} = 20$ songs each. In year A it was about 4.5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        22
+       ]
+      },
+      "why": "That is the average for year A."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-more-theories-4",
+   "unit": "theories",
+   "topic": "more-theories",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How would Adorno and Horkheimer read the table?",
+   "stimulus": "more-theories-s1",
+   "options": [
+    "Songs keep society in balance by calming people",
+    "Songs have got better, since more people like them",
+    "Songs are turned out like goods, by a few firms",
+    "Songs mean whatever each of the listeners wants them to mean"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "They wrote about this in the 1940s, in exile in the United States.",
+    "options": [
+     "They might agree about the calming, but they would not call it balance.",
+     "They distrusted popularity as a sign of worth.",
+     "Right: more sameness and fewer owners fit their picture of a culture industry.",
+     "That is closer to an interactionist or a postmodern view."
+    ]
+   }
+  },
+  {
+   "id": "sgy-more-theories-5",
+   "unit": "theories",
+   "topic": "more-theories",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which finding would speak against their view that listeners are lulled into accepting things as they are?",
+   "stimulus": "more-theories-s1",
+   "options": [
+    "Fans buy more songs from the same five companies",
+    "Fans rewrite the songs for protest marches",
+    "The five companies merge into three",
+    "More songs follow the same pattern in the next year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Later scholars found many active audiences. A theory gains from facts that could count against it.",
+    "options": [
+     "That fits their view quite well.",
+     "Right: then people use mass culture for their own ends and are not lulled.",
+     "Fewer owners would strengthen their point.",
+     "That fits their view as well."
+    ]
+   }
+  },
+  {
+   "id": "sgy-more-theories-6",
+   "unit": "theories",
+   "topic": "more-theories",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How would Foucault describe the change from the first sign to the second?",
+   "stimulus": "more-theories-s2",
+   "options": [
+    "Control moved from the guard into Lou's own head",
+    "Control has ended, since nobody is removed now",
+    "Control passed from the city to the owners of the means of production",
+    "Control was replaced by a fair trade of laps for a card"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Foucault argued in 1975 that modern power works less by punishing and more by making people watch themselves.",
+    "options": [
+     "Right: he watches himself by a standard that others have set.",
+     "Lou counts laps that he never wanted to count.",
+     "That is a class analysis. Nothing in the passage is about owners.",
+     "The card is hardly a payment. It is a judgment."
+    ]
+   }
+  },
+  {
+   "id": "sgy-more-theories-7",
+   "unit": "theories",
+   "topic": "more-theories",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Healthy choices\" and \"goals\" form a discourse. What does that mean here?",
+   "stimulus": "more-theories-s2",
+   "options": [
+    "A lie that the city tells to its members on purpose",
+    "A talk between Lou and one of the guards",
+    "A law that makes swimming laps a duty",
+    "A way of speaking that makes floating look like failure"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask what a way of speaking makes easy to say, and what it makes hard to say.",
+    "options": [
+     "A discourse need not be a lie, and often no one plans it.",
+     "In daily speech a discourse is a talk. Here it is a whole way of speaking.",
+     "There is no such law. That is what makes it interesting.",
+     "Right: the words set what counts as a good use of the pool."
+    ]
+   }
+  },
+  {
+   "id": "sgy-more-theories-8",
+   "unit": "theories",
+   "topic": "more-theories",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A functionalist reads the same passage. What might they point out in reply?",
+   "stimulus": "more-theories-s2",
+   "options": [
+    "The card shows that the city is run by a single class of owners",
+    "The word \"healthy\" means something else to each person",
+    "The card may help the city keep people well",
+    "Lou should be removed from the pool"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same card can improve health and make people watch themselves. The theories light up different sides.",
+    "options": [
+     "That is a conflict view.",
+     "That is closer to an interactionist remark.",
+     "Right: a healthier public serves the whole, and that effect counts too.",
+     "That is not an explanation."
+    ]
+   }
+  },
+  {
+   "id": "sgy-more-theories-9",
+   "unit": "theories",
+   "topic": "more-theories",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent agree that there is no single true story?",
+   "stimulus": "more-theories-s3",
+   "why": {
+    "correct": "$\\frac{228}{400} = 57\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      228,
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 228,
+      "why": "That is the number of people. Divide by 400."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-more-theories-10",
+   "unit": "theories",
+   "topic": "more-theories",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement is a metanarrative, in Lyotard's sense?",
+   "stimulus": "more-theories-s3",
+   "options": [
+    "\"Science will solve our main problems in time.\"",
+    "\"There is no single true story about where we are heading.\"",
+    "\"I trust the news that my friends share more than experts.\"",
+    "\"400 adults were asked four questions.\""
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"My country has a special task in history\" is one as well. Such stories can be religious, national, political or scientific.",
+    "options": [
+     "Right: it tells one big story of progress that covers everybody.",
+     "That is doubt about big stories, which is the postmodern stance.",
+     "That is about whom to trust. It tells no story of history.",
+     "That describes the survey."
+    ]
+   }
+  },
+  {
+   "id": "sgy-more-theories-11",
+   "unit": "theories",
+   "topic": "more-theories",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Critics say that the statement \"no big story is true\" runs into a problem. Which one?",
+   "stimulus": "more-theories-s3",
+   "options": [
+    "It is too hard for ordinary people to understand",
+    "It was disproved by the 172 people who believe in a national task",
+    "It applies to Europe and not to other parts of the world",
+    "It is itself a big claim about all stories"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A milder form avoids this: be careful with big stories, and ask whose voices they leave out.",
+    "options": [
+     "228 people understood it well enough to agree.",
+     "Agreement in a survey does not settle whether a claim is true.",
+     "Its authors made no such limit.",
+     "Right: if it holds for each big story, it seems to hold for itself."
+    ]
+   }
+  },
+  {
+   "id": "sgy-more-theories-12",
+   "unit": "theories",
+   "topic": "more-theories",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match each idea with its author.",
+   "why": {
+    "correct": "Habermas belongs to the second generation of the Frankfurt School."
+   },
+   "specific": {
+    "frame": "___ defined the postmodern as doubt toward metanarratives (1979). ___ wrote that copies and images can come to replace the real thing (1981). ___ hoped for a public where the better argument wins.",
+    "slots": {
+     "a": {
+      "label": "1979",
+      "options": [
+       "Jean-François Lyotard",
+       "Karl Marx"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He told one of the biggest stories of all, about class and history."
+      }
+     },
+     "b": {
+      "label": "1981",
+      "options": [
+       "Jean Baudrillard",
+       "Emile Durkheim"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He died in 1917."
+      }
+     },
+     "c": {
+      "label": "Public debate",
+      "options": [
+       "Jürgen Habermas",
+       "Theodor Adorno"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He was much darker about what public life could be."
+      }
+     }
+    },
+    "model": "Jean-François Lyotard defined the postmodern as doubt toward metanarratives (1979). Jean Baudrillard wrote that copies and images can come to replace the real thing (1981). Jürgen Habermas hoped for a public where the better argument wins."
+   }
+  },
+  {
+   "id": "sgy-more-theories-13",
+   "unit": "theories",
+   "topic": "more-theories",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements describe critical theory and not postmodern theory? Select all that apply.",
+   "options": [
+    "Reason can free people if it is used against domination",
+    "Big stories about progress should be met with doubt",
+    "There are many truths, and each depends on where one speaks from",
+    "Images have come to replace the things they show"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Both distrust power. They differ over whether reason and one shared truth can stand against it.",
+    "options": [
+     "Right: the Frankfurt School kept faith in reason, though it was often gloomy.",
+     "Not right: that is the postmodern stance.",
+     "Not right: this is close to postmodern views.",
+     "Not right: that is Baudrillard, who is usually counted as postmodern."
+    ]
+   }
+  },
+  {
+   "id": "sgy-more-theories-14",
+   "unit": "theories",
+   "topic": "more-theories",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which questions would a critical theorist ask about a free video app? Select all that apply.",
+   "options": [
+    "Whose interests are served by keeping us entertained?",
+    "What does the like button mean to two friends?",
+    "What might the feed keep us from thinking about?",
+    "How many minutes of video fit on a phone?"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "They ask how culture can make an unequal order feel normal.",
+    "options": [
+     "Right: it links pleasure with profit and power.",
+     "Not right: that is an interactionist question.",
+     "Right: the worry is about what is crowded out.",
+     "Not right: that is a technical matter."
+    ]
+   }
+  },
+  {
+   "id": "sgy-more-theories-15",
+   "unit": "theories",
+   "topic": "more-theories",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Maya edits each holiday photo until the beach looks better than it was. Friends travel there \"to see the photo\". Which thinker fits best?",
+   "options": [
+    "Coleman: people weigh their costs and benefits before they travel",
+    "Durkheim: shared outrage brings people together",
+    "Parsons: the system finds a new balance",
+    "Baudrillard: the image comes before the real place"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "He called a copy that no longer needs an original a simulacrum.",
+    "options": [
+     "They may, but that is not what is striking here.",
+     "No one is outraged.",
+     "Nothing is said about a system.",
+     "Right: people measure the beach against the picture."
+    ]
+   }
+  },
+  {
+   "id": "sgy-more-theories-16",
+   "unit": "theories",
+   "topic": "more-theories",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"This documentary shows how banking works and helps borrowers to fight unfair fees.\" Which perspective would like the second half most?",
+   "options": [
+    "Structural functionalism",
+    "Rational choice theory",
+    "Critical theory",
+    "Postmodern theory"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The aim of freeing people is the mark of the Frankfurt School.",
+    "options": [
+     "It explains how parts serve the whole and does not aim to help one side.",
+     "It explains how borrowers choose. Helping them is not its aim.",
+     "Right: it holds that knowledge should help people to free themselves.",
+     "It would ask whose story the documentary tells, and it is wary of promises to set people free."
+    ]
+   }
+  },
+  {
+   "id": "sgy-more-theories-17",
+   "unit": "theories",
+   "topic": "more-theories",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A report calls people without a home \"service users who refuse to engage\". How would an analysis of discourse proceed?",
+   "options": [
+    "Count how many people without a home there are in the city this year",
+    "Ask what the phrase makes easy to say and to overlook",
+    "Ask the author whether the phrase was meant kindly",
+    "Replace the phrase and close the case"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at who becomes the problem in the sentence.",
+    "options": [
+     "Useful, but it would not study the way of speaking.",
+     "Right: it turns a lack of homes into a fault of attitude. The words steer what is done next.",
+     "A discourse works whatever the author meant.",
+     "That would be a proposal, and it skips the analysis."
+    ]
+   }
+  }
+ ]
+}
