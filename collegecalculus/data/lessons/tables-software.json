@@ -1,0 +1,72 @@
+{
+ "topic": "tables-software",
+ "hook": "A program can integrate faster than you ever will. So why learn all this? Because it answers exactly the question you typed, and not always the one you meant. You are the one who has to notice when an area comes out as 0 although the curve lies above the axis.",
+ "prereq": [
+  {
+   "q": "Complete the square: $x^2 - 6x + 10$ is",
+   "options": [
+    "$(x - 3)^2 + 1$",
+    "$(x - 3)^2 + 10$",
+    "$(x - 6)^2 - 26$"
+   ],
+   "correct": 0,
+   "why": "Half of 6 is 3, and $10 - 9 = 1$.",
+   "review": "trig-substitution"
+  },
+  {
+   "q": "What does part 2 of the fundamental theorem ask of $F$ on $[a, b]$?",
+   "options": [
+    "$F' = f$ on the whole interval",
+    "$F(a) = 0$",
+    "$F$ is positive"
+   ],
+   "correct": 0,
+   "why": "If $F$ has a break inside the interval, the rule may give a wrong number.",
+   "review": "ftc-part-two"
+  }
+ ],
+ "figure": {
+  "figure": "tables-software-jump",
+  "caption": "The orange formula is right on the left half and on the right half. But it jumps down in the middle, and the jump hides the whole area."
+ },
+ "chain": [
+  {
+   "cause": "Bring the integral into standard form",
+   "effect": "substitute or complete the square"
+  },
+  {
+   "cause": "Match the letters",
+   "effect": "$u$, $a$, $b$ and the factor from $du$"
+  },
+  {
+   "cause": "Take over the result",
+   "effect": "add $+ C$"
+  },
+  {
+   "cause": "Check",
+   "effect": "differentiate, or compare numbers"
+  }
+ ],
+ "ideas": [
+  "Table lines are written in $u$. If $u$ is not just $x$, $du$ brings a factor.",
+  "$a^2$ in the table means that $a$ is the root of your number.",
+  "Programs often print a different but equal form, and they leave out $+ C$.",
+  "Make sure that a printed antiderivative has no jump between your limits.",
+  "A quick midpoint sum finds most errors."
+ ],
+ "misconception": {
+  "wrong": "The program shows a different formula than mine, so mine is wrong.",
+  "right": "Subtract the two, or put in a few values. If the difference stays the same, both are right. Trig identities, logarithm laws and constants make equal answers look different."
+ },
+ "check": [
+  "ccl-tables-software-12",
+  "ccl-tables-software-1",
+  "ccl-tables-software-2",
+  "ccl-tables-software-5",
+  "ccl-tables-software-6",
+  "ccl-tables-software-9",
+  "ccl-tables-software-10",
+  "ccl-tables-software-17"
+ ],
+ "summary": "Integral tables and programs save work if you use them with care. Bring your integral into the form of the table, match u and a, and keep the factor from du. Programs leave out the constant and may print an unfamiliar form. Check by differentiating, by comparing values, or with a midpoint sum, and watch for jumps in a printed antiderivative."
+}

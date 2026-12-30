@@ -1,0 +1,61 @@
+<p>Outside the classroom hardly anybody integrates by hand. Engineers look things up or ask a program. That is sensible, but it does not make this chapter useless. You have to bring the problem into the right form, and you have to judge the answer. Both need exactly what you have learned here.</p>
+
+<h2>Using a table</h2>
+<p>An <b>integral table</b> lists integrals with letters in them, such as $a$ and $b$. A line fits a whole family of problems. In print they fill several pages, sorted by type: forms with $a + bu$, with $\sqrt{a^2 - u^2}$, with $u^2 + a^2$, with trig functions, and so on. Your task has three parts.</p>
+<ol>
+<li>Find the type.</li>
+<li>Match the letters. Often you first substitute or complete the square.</li>
+<li>Change $dx$ into $du$ and keep the factor.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: match the letters.</b> A table says $\int \frac{1}{u^2\sqrt{u^2 + a^2}}\,du = -\frac{\sqrt{u^2 + a^2}}{a^2u} + C$. Find $\int \frac{1}{x^2\sqrt{9x^2 + 4}}\,dx$ for $x \gt 0$.</p>
+<p><b>1. Compare the roots:</b> $9x^2 + 4 = u^2 + a^2$ with $u = 3x$ and $a = 2$.</p>
+<p><b>2. Change the rest:</b> $dx = \frac{1}{3}du$ and $\frac{1}{x^2} = \frac{9}{u^2}$. The factor in front is $\frac{9}{3} = 3$.</p>
+<p><b>3. Use the line:</b> $3 \cdot \left(-\frac{\sqrt{9x^2 + 4}}{4 \cdot 3x}\right) = -\frac{\sqrt{9x^2 + 4}}{4x}$.</p>
+<p><b>4. Answer:</b> $-\frac{\sqrt{9x^2 + 4}}{4x} + C$.</p>
+</div>
+<p>Step 2 is where most errors happen. The table knows nothing about your $x$. Each $x$ outside the root has to be rewritten too.</p>
+<p>Some lines are reduction formulas. They leave an integral on the right side, and you use them several times in a row, until the power is low enough.</p>
+
+<h2>Using a program</h2>
+<p>A <b>computer algebra system</b> works with formulas. You type an integrand, and it prints an antiderivative. Behind the scenes there are lists of patterns, and also a procedure that Robert Risch worked out in 1968. It decides whether an elementary antiderivative exists. The full procedure is so long that no program contains all of it. So if a program finds nothing, that is a hint and not yet a proof.</p>
+<p>Four things about the output surprise many students:</p>
+<table class="compare">
+<thead><tr><th>What you see</th><th>What it means</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><th>no $+ C$</th><td>you get one antiderivative</td><td>add the constant yourself</td></tr>
+<tr><th>$\log$ in place of $\ln$, and no bars</th><td>many programs write the natural log that way</td><td>check the sign of the input and add bars</td></tr>
+<tr><th>a different form</th><td>an identity or a constant separates the answers</td><td>compare values, or differentiate</td></tr>
+<tr><th>an unknown name, or the integral again</th><td>no elementary antiderivative was found</td><td>ask for a number with limits</td></tr>
+</tbody>
+</table>
+<figure id="fig-shift" data-fig="tables-software-shift"><figcaption>Two antiderivatives of tan x sec² x. The bars between them are all 0.5 long, so both are right.</figcaption></figure>
+
+<h2>Three ways to check</h2>
+<p><b>Differentiate.</b> This is the only check that proves something. If the derivative is hard to simplify, let the program do it, or put in two or three values of $x$.</p>
+<p><b>Compare two answers.</b> Compute both at several points. If the difference is the same each time, they very likely differ by a constant. If not, one of them is wrong.</p>
+<p><b>Use a number.</b> For a definite integral, a <b>numerical check</b> with a midpoint sum takes a minute. Even simpler: is the sign right? Is the value between the smallest height times the length and the largest height times the length?</p>
+<div class="worked">
+<p><b>Worked problem: catch an error.</b> Somebody claims that $\int_0^2 xe^{-x}\,dx = 1 - e^{-2} \approx 0.86$. Test it.</p>
+<p><b>1. Largest value:</b> $xe^{-x}$ has its maximum at $x = 1$, and it is $e^{-1} \approx 0.37$.</p>
+<p><b>2. Upper bound:</b> the integral is at most $0.37 \cdot 2 = 0.74$. So 0.86 is impossible.</p>
+<p><b>3. Do it right:</b> $\Big[-(x + 1)e^{-x}\Big]_0^2 = 1 - 3e^{-2} \approx 0.59$.</p>
+<p><b>4. Midpoint sum with two strips:</b> $1 \cdot (0.5e^{-0.5} + 1.5e^{-1.5}) \approx 0.64$. That fits 0.59 well enough.</p>
+</div>
+
+<h2>When a right formula gives a wrong number</h2>
+<p>There is a trap that even good programs have fallen into. A printed antiderivative can be right on two pieces of an interval and jump between them.</p>
+<figure id="fig-jump" data-fig="tables-software-jump"><figcaption>F has the right slope on both sides of π. But from 0 to 2π it ends where it began, because of the jump.</figcaption></figure>
+<p>Part 2 of the fundamental theorem asks for one antiderivative on the whole interval. If $F$ jumps, $F(b) - F(a)$ misses the size of the jump. The cure is simple: cut the interval at the jump and add up the pieces. Formulas with $\tan\frac{x}{2}$ or with $\arctan$ of a quotient are the usual suspects. A look at the graph of $F$ is enough to find out.</p>
+
+<h2>What stays your job</h2>
+<p>A program does not know that your $x$ is a length and cannot be negative. It does not ask whether the integral you typed is the one that the problem needs. Setting up the integral, choosing the limits, and reading the result with its units remain yours. If you are allowed to use software in class, write down what you entered and how you checked the output.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading $a^2$ as $a$.</b> In $u^2 + 7$ the letter $a$ is $\sqrt{7}$.</li>
+<li><b>Forgetting the factor from $du$.</b></li>
+<li><b>Leaving an $x$ in place</b> while the rest is in $u$.</li>
+<li><b>Typing without brackets.</b> A program reads <code>1/2x</code> in its own way, and maybe not in yours.</li>
+<li><b>Trusting the first output.</b> A check takes less time than a wrong homework set.</li>
+</ul>
