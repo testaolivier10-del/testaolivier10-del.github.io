@@ -26,7 +26,7 @@ Content check, order check and `checkFrq`: ok. Each calculated key was printed b
 ## Originality
 `college_overlap.py`: one set used the same CDC table and title as Microbiology and was replaced. The rest is JSON keys and stock wording. No search for lookalikes: all 12 searches went to facts.
 ## For later authors
-- Terms are in the map. In brackets, so free to use as plain words: preservative, famine, pasteurized, Food Code, greenhouse gas, spoilage, natural.
+- Terms are in the map. In brackets, so free to use as plain words: preservative, famine, pasteurized, Food Code, food insecurity, food bank, water activity, methane, greenhouse gas, spoilage, natural.
 ## Open points
 - Told without a verdict: raw milk, dyes, GRAS, organic, engineered crops, glyphosate, SNAP work rules and food limits, meat and climate. Please read the wording once.
 - 19.2 names the famine findings for Sudan and Gaza, with Israel's objection. Please read this line once.
