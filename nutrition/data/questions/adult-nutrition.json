@@ -1,0 +1,670 @@
+{
+ "stimuli": {
+  "adult-nutrition-s1": {
+   "kind": "quantitative",
+   "title": "Before and after 50",
+   "text": "Reference intakes for adults, for a day.",
+   "source": "Dietary Reference Intakes, National Academies",
+   "table": {
+    "caption": "Adults, two age groups",
+    "cols": [
+     "Nutrient",
+     "Women 19 to 50",
+     "Women 51 to 70",
+     "Men 19 to 50",
+     "Men 51 to 70"
+    ],
+    "rows": [
+     [
+      "Calcium (RDA)",
+      "1,000 mg",
+      "1,200 mg",
+      "1,000 mg",
+      "1,000 mg"
+     ],
+     [
+      "Iron (RDA)",
+      "18 mg",
+      "8 mg",
+      "8 mg",
+      "8 mg"
+     ],
+     [
+      "Vitamin B6 (RDA)",
+      "1.3 mg",
+      "1.5 mg",
+      "1.3 mg",
+      "1.7 mg"
+     ],
+     [
+      "Fiber (AI)",
+      "25 g",
+      "21 g",
+      "38 g",
+      "30 g"
+     ]
+    ]
+   }
+  },
+  "adult-nutrition-s2": {
+   "kind": "quantitative",
+   "title": "Years and healthy years",
+   "text": "A cohort of 50-year-olds is followed until death. Researchers count how many habits each person had at 50, out of five: not smoking, moving, eating well, little or no alcohol, blood pressure in range.",
+   "invented": true,
+   "table": {
+    "caption": "Life after 50 (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Habits at 50",
+     "More years alive",
+     "of these, years without heart disease, cancer or diabetes"
+    ],
+    "rows": [
+     [
+      "0 or 1",
+      "28",
+      "21"
+     ],
+     [
+      "2 or 3",
+      "32",
+      "27"
+     ],
+     [
+      "4 or 5",
+      "37",
+      "33"
+     ]
+    ]
+   }
+  },
+  "adult-nutrition-s3": {
+   "kind": "quantitative",
+   "title": "Soy and the heat",
+   "text": "In an invented trial, 200 women with at least seven hot flashes a day take soy isoflavones or a placebo for 12 weeks. No one knows who gets what.",
+   "invented": true,
+   "table": {
+    "caption": "Hot flashes in 12 weeks (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Group",
+     "Hot flashes a day, start",
+     "Hot flashes a day, week 12"
+    ],
+    "rows": [
+     [
+      "Isoflavones",
+      "10.0",
+      "5.5"
+     ],
+     [
+      "Placebo",
+      "10.0",
+      "6.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-adult-nutrition-1",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adult-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What one event explains two of the changes in the columns for women?",
+   "stimulus": "adult-nutrition-s1",
+   "options": [
+    "Retirement",
+    "The end of menstrual periods",
+    "A slower heartbeat",
+    "A loss of taste, which begins in most women in the year of the fiftieth birthday"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For men there is no such step at 50. The RDA for calcium rises for them at 71.",
+    "options": [
+     "It changes the day, not the RDA for iron.",
+     "Right: iron is no longer lost each month, and less estrogen speeds up the loss of bone.",
+     "It has nothing to do with these values.",
+     "No such date exists."
+    ]
+   }
+  },
+  {
+   "id": "ntr-adult-nutrition-2",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adult-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent does the RDA for iron fall for women after 50?",
+   "stimulus": "adult-nutrition-s1",
+   "why": {
+    "correct": "$\\frac{18 - 8}{18} \\times 100 = 56\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        10,
+        18
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        8,
+        18
+       ]
+      },
+      "why": "That is the share that is left. The question asks for the fall."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-adult-nutrition-3",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adult-nutrition",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the AI for fiber fall with age, although fiber stays as useful?",
+   "stimulus": "adult-nutrition-s1",
+   "options": [
+    "Older guts handle fiber badly",
+    "Fiber becomes harmful after 50",
+    "It is set at 14 g per 1,000 kcal, and energy needs fall",
+    "The committee wanted to make the goal easier to reach for people who have less time to cook"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The density stays the same. A person who eats more than the average can use more fiber.",
+    "options": [
+     "They do well with it, and it eases constipation.",
+     "There is no such finding.",
+     "Right: less food in all gives a smaller number.",
+     "The rule is about calories."
+    ]
+   }
+  },
+  {
+   "id": "ntr-adult-nutrition-4",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adult-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Elena, 58, still takes the prenatal type of multivitamin with 27 mg of iron that she liked in her thirties. What should she ask her pharmacist about?",
+   "stimulus": "adult-nutrition-s1",
+   "options": [
+    "A product without iron",
+    "Two tablets a day",
+    "A product with more vitamin A",
+    "A product without calcium"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Supplements are often kept for decades out of habit. The body they were meant for has changed.",
+    "options": [
+     "Right: her need has fallen to 8 mg, and stores can fill up over the years.",
+     "That would be 54 mg of iron, above the upper limit of 45.",
+     "Too much retinol is linked with weaker bones.",
+     "Her need for calcium has risen."
+    ]
+   }
+  },
+  {
+   "id": "ntr-adult-nutrition-5",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adult-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many more healthy years does the group with 4 or 5 habits have than the group with 0 or 1?",
+   "stimulus": "adult-nutrition-s2",
+   "why": {
+    "correct": "$33 - 21 = 12$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      33,
+      21
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        37,
+        28
+       ]
+      },
+      "why": "That is the gain in years alive. Use the last column."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-adult-nutrition-6",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adult-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What share of the remaining years is spent in good health in the group with 0 or 1 habits?",
+   "stimulus": "adult-nutrition-s2",
+   "why": {
+    "correct": "$\\frac{21}{28} \\times 100 = 75\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      21,
+      28
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        33,
+        37
+       ]
+      },
+      "why": "That is the group with 4 or 5 habits, 89%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-adult-nutrition-7",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adult-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which word describes the last column, and what does the table say about it?",
+   "stimulus": "adult-nutrition-s2",
+   "options": [
+    "Lifespan; it falls with good habits",
+    "Fertility; it ends at 50 in each group",
+    "Life course; it is the same in the three groups",
+    "Healthspan; it grows more than the years alive"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Fewer years of illness is a gain that a table of deaths alone does not show.",
+    "options": [
+     "Lifespan is the middle column, and it rises.",
+     "That is another subject.",
+     "It is a way of looking, not a number.",
+     "Right: 12 healthy years compared with 9 years of life."
+    ]
+   }
+  },
+  {
+   "id": "ntr-adult-nutrition-8",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adult-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A friend says: \"So eating well adds 12 healthy years.\" What is the main objection?",
+   "stimulus": "adult-nutrition-s2",
+   "options": [
+    "The table shows that food has no effect",
+    "Five habits were counted together, in people who chose them",
+    "Twelve is not the right difference",
+    "A cohort has to be shorter than ten years to be valid"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is an observational study. It fits with trials on blood pressure and cholesterol, which makes it more believable.",
+    "options": [
+     "It cannot show that either.",
+     "Right: the part of food is not separated, and other differences may play in.",
+     "It is right: 33 minus 21.",
+     "Long follow-up is a strength."
+    ]
+   }
+  },
+  {
+   "id": "ntr-adult-nutrition-9",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adult-nutrition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many hot flashes a day does soy take away beyond the placebo?",
+   "stimulus": "adult-nutrition-s3",
+   "why": {
+    "correct": "With soy 4.5 fewer, with placebo 3.5 fewer. $4.5 - 3.5 = 1.0$ a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        10,
+        5.5
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        10,
+        6.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        10,
+        5.5
+       ]
+      },
+      "why": "That is the whole fall with soy. A fall of 3.5 came without any soy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-adult-nutrition-10",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adult-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the placebo group improve so much?",
+   "stimulus": "adult-nutrition-s3",
+   "options": [
+    "The placebo had hidden estrogen",
+    "Hot flashes do not exist outside the mind",
+    "Hot flashes change over time, and hope plays a part",
+    "They ate more soy at home than the women in the soy group did"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Any remedy for hot flashes \"works\" without a control group. Ask for the comparison.",
+    "options": [
+     "Nothing in the text says so.",
+     "They are measurable: skin warms and sweat flows.",
+     "Right: people join a trial when it is at its worst.",
+     "Chance spreads such habits over both groups."
+    ]
+   }
+  },
+  {
+   "id": "ntr-adult-nutrition-11",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adult-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A woman with severe hot flashes asks what helps most. What is the honest answer?",
+   "stimulus": "adult-nutrition-s3",
+   "options": [
+    "Hormone therapy works best, and a doctor weighs risks",
+    "Soy, since it is natural",
+    "Nothing, it has to be endured",
+    "Dropping coffee and wine, which stops them in most women"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Food has a role around menopause. For strong symptoms it is a side role.",
+    "options": [
+     "Right: there are also medicines without hormones. Soy is a small help at most.",
+     "Its effect beyond placebo was one a day.",
+     "Effective treatments exist.",
+     "It helps some, and it seldom ends them."
+    ]
+   }
+  },
+  {
+   "id": "ntr-adult-nutrition-12",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adult-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is primary prevention?",
+   "options": [
+    "The first treatment after a heart attack",
+    "A test that finds a disease early",
+    "Care by a family doctor",
+    "Action that keeps a disease from starting"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Most of the nutrition advice for adults belongs here.",
+    "options": [
+     "That is to keep it from coming back: secondary prevention.",
+     "That is screening, often counted as secondary prevention.",
+     "That is primary care.",
+     "Right: for example less trans fat in a country's food."
+    ]
+   }
+  },
+  {
+   "id": "ntr-adult-nutrition-13",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adult-nutrition",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the picture of midlife.",
+   "why": {
+    "correct": "That is why blood pressure, lipids, glucose and bone get more attention from the fifties on."
+   },
+   "specific": {
+    "frame": "After the last period, LDL cholesterol tends to ___, bone is lost ___ for some years, and more fat is stored ___.",
+    "slots": {
+     "a": {
+      "label": "LDL",
+      "options": [
+       "rise",
+       "fall",
+       "disappear"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Estrogen had helped to keep it lower.",
+       "2": "LDL is always present."
+      }
+     },
+     "b": {
+      "label": "Bone",
+      "options": [
+       "faster",
+       "more slowly",
+       "without any calcium"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Estrogen had held osteoclasts back.",
+       "2": "Bone holds calcium, and it is lost with it."
+      }
+     },
+     "c": {
+      "label": "Fat",
+      "options": [
+       "around the organs of the belly",
+       "in the bones of the hand",
+       "in the blood vessels of the brain"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Bone holds marrow, and this is not where fat shifts.",
+       "2": "That is not where the body stores fat."
+      }
+     }
+    },
+    "model": "LDL rises, bone is lost faster, and more fat is stored in the belly."
+   }
+  },
+  {
+   "id": "ntr-adult-nutrition-14",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adult-nutrition",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A man of 55 eats 2,400 kcal a day. With 14 g of fiber per 1,000 kcal, how much fiber fits his intake? Write the calculation.",
+   "why": {
+    "correct": "$\\frac{2400}{1000} \\times 14 = 33.6$ g."
+   },
+   "setup": {
+    "answer": "2400 / 1000 * 14",
+    "mistakes": [
+     {
+      "expr": "2400 / 14 * 1",
+      "why": "The rule gives 14 g for each 1,000 kcal. Multiply, do not divide."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       2.4,
+       14
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "askUnit": false,
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "ntr-adult-nutrition-15",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adult-nutrition",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about adults of 19 to 39 fit the evidence? Select all that apply.",
+   "options": [
+    "Heart disease begins at 60, so food does not matter yet",
+    "Cooking skills and habits formed now often last",
+    "Bone is safe, since loss starts at 65",
+    "Many have high blood pressure without knowing it"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Young adults see doctors least of all. Chronic disease uses the time.",
+    "options": [
+     "Fatty streaks in arteries can be found in the twenties.",
+     "Right: that is one reason to look at this age.",
+     "It starts slowly in the thirties or forties.",
+     "Right: a cuff takes a minute, and pressure gives no signs."
+    ]
+   }
+  },
+  {
+   "id": "ntr-adult-nutrition-16",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adult-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Jorge moved from a job on his feet to a desk at 34. His meals have not changed, and he feels hungry as before. What has changed in his energy balance?",
+   "options": [
+    "His basal metabolism fell by half with the new job",
+    "The thermic effect of food has vanished",
+    "His energy out fell, mainly NEAT",
+    "Energy in fell, since food at a desk is absorbed less"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Adults often blame age. In healthy people, energy use at rest per kilogram of lean tissue stays about level from 20 to 60.",
+    "options": [
+     "It stays about the same.",
+     "It is still about 10%.",
+     "Right: standing and walking at work used several hundred kcal a day.",
+     "Absorption does not depend on the chair."
+    ]
+   }
+  },
+  {
+   "id": "ntr-adult-nutrition-17",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adult-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two sisters, 44 and 57, share a kitchen and eat the same meals. For whom is a diet with 9 mg of iron and 1,000 mg of calcium short of iron, and for whom short of calcium?",
+   "options": [
+    "Both nutrients are short for the older sister",
+    "Iron for the younger, calcium for the older",
+    "Calcium for the younger, iron for the older",
+    "Neither is short, since they eat the same food"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same table can be enough for one adult and not for another.",
+    "options": [
+     "9 mg is above her RDA for iron of 8.",
+     "Right: 9 is below 18, and 1,000 is below 1,200.",
+     "It is the other way round.",
+     "Needs differ even when plates do not."
+    ]
+   }
+  }
+ ]
+}
