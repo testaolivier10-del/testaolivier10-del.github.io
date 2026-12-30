@@ -1,0 +1,666 @@
+{
+ "stimuli": {
+  "fluids-exercise-s1": {
+   "kind": "quantitative",
+   "title": "Three workers on a hot roof",
+   "text": "They wear the same clothes and work two hours. No one uses the toilet.",
+   "invented": true,
+   "table": {
+    "caption": "Weight and drinks in two hours (invented data for practice)",
+    "cols": [
+     "Person",
+     "Weight before (kg)",
+     "Weight after (kg)",
+     "Drank (L)"
+    ],
+    "rows": [
+     [
+      "Lin",
+      "61.0",
+      "60.4",
+      "0.8"
+     ],
+     [
+      "Max",
+      "88.0",
+      "86.5",
+      "1.3"
+     ],
+     [
+      "Nel",
+      "70.0",
+      "70.6",
+      "1.8"
+     ]
+    ]
+   }
+  },
+  "fluids-exercise-s2": {
+   "kind": "quantitative",
+   "title": "What is in the bottle?",
+   "text": "Four drinks, 100 mL each.",
+   "source": "Typical label values, rounded; the last row follows the WHO formula for oral rehydration",
+   "table": {
+    "caption": "Four drinks compared (typical values)",
+    "cols": [
+     "Drink",
+     "Sugar (g)",
+     "Sodium (mg)"
+    ],
+    "rows": [
+     [
+      "Water",
+      "0",
+      "1"
+     ],
+     [
+      "Sports drink",
+      "6",
+      "45"
+     ],
+     [
+      "Cola",
+      "11",
+      "4"
+     ],
+     [
+      "Salt and sugar solution for diarrhea",
+      "1.4",
+      "170"
+     ]
+    ]
+   }
+  },
+  "fluids-exercise-s3": {
+   "kind": "quantitative",
+   "title": "At the water station",
+   "text": "A nurse at a charity run in July sees three runners.",
+   "invented": true,
+   "table": {
+    "caption": "Three runners in the heat (invented data for practice)",
+    "cols": [
+     "Runner",
+     "What the nurse sees",
+     "Core temperature"
+    ],
+    "rows": [
+     [
+      "1",
+      "Sweaty, pale, dizzy, talks clearly",
+      "38.8 °C"
+     ],
+     [
+      "2",
+      "Staggers, does not know the date, hot skin",
+      "41.2 °C"
+     ],
+     [
+      "3",
+      "Clear mind, a painful cramp in the calf",
+      "38.1 °C"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-fluids-exercise-1",
+   "unit": "sports-nutrition",
+   "topic": "fluids-exercise",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the sweat rate of Max in liters an hour? One liter weighs 1 kg.",
+   "stimulus": "fluids-exercise-s1",
+   "why": {
+    "correct": "He lost 1.5 kg and drank 1.3 L, so he sweated $1.5 + 1.3 = 2.8$ L in two hours, or $\\frac{2.8}{2} = 1.4$ L an hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          88,
+          86.5
+         ]
+        },
+        1.3
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          88,
+          86.5
+         ]
+        },
+        1.3
+       ]
+      },
+      "why": "That is the sweat of two hours. Divide by 2."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          88,
+          86.5
+         ]
+        },
+        2
+       ]
+      },
+      "why": "Add what he drank. The scale shows only the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluids-exercise-2",
+   "unit": "sports-nutrition",
+   "topic": "fluids-exercise",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of the three drank more than was sweated?",
+   "stimulus": "fluids-exercise-s1",
+   "options": [
+    "Lin",
+    "Max",
+    "Nobody, since a person in the heat is unable to drink more than the sweat",
+    "Nel"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Weight gained during work in the heat means that too much was drunk.",
+    "options": [
+     "The weight went down a little.",
+     "He lost the most.",
+     "People can, and it is a risk in long events.",
+     "Right: the weight went up by 0.6 kg."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluids-exercise-3",
+   "unit": "sports-nutrition",
+   "topic": "fluids-exercise",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The crew leader wants one rule for all: a liter an hour. What is wrong with it?",
+   "stimulus": "fluids-exercise-s1",
+   "options": [
+    "Water should not be drunk at work",
+    "A liter an hour is beyond what a stomach can pass on",
+    "Too much for one and too little for another",
+    "It is too much for each of them, since sweat is mostly salt"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Water in reach, breaks in the shade and thirst as a guide suit more people.",
+    "options": [
+     "It should.",
+     "Many people manage about a liter.",
+     "Right: here sweat was 0.7, 1.4 and 0.6 L an hour.",
+     "Sweat is about 99% water."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluids-exercise-4",
+   "unit": "sports-nutrition",
+   "topic": "fluids-exercise",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which drink fits a soccer match of two hours in the heat, when both fuel and fluid count?",
+   "stimulus": "fluids-exercise-s2",
+   "options": [
+    "The cola",
+    "The sports drink",
+    "The solution for diarrhea",
+    "Water in large amounts, since it has no sugar that could hold the water back in the gut"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For an hour of ordinary exercise plain water would do.",
+    "options": [
+     "11% sugar slows the emptying of the stomach, and there is hardly any sodium.",
+     "Right: 6% sugar leaves the stomach well, and there is some sodium.",
+     "It has little fuel and tastes salty.",
+     "It lacks fuel. A little sugar helps water across the gut wall."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluids-exercise-5",
+   "unit": "sports-nutrition",
+   "topic": "fluids-exercise",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many grams of sugar are in a 600 mL bottle of the sports drink?",
+   "stimulus": "fluids-exercise-s2",
+   "why": {
+    "correct": "$6 \\times 6 = 36$ g, since 600 mL is 6 times 100 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the sugar in 100 mL. The bottle holds six times as much."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluids-exercise-6",
+   "unit": "sports-nutrition",
+   "topic": "fluids-exercise",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A liter of sweat holds about 900 mg of sodium. What percent of the sodium in a liter of sweat does a liter of the sports drink replace?",
+   "stimulus": "fluids-exercise-s2",
+   "why": {
+    "correct": "A liter of the drink has $10 \\times 45 = 450$ mg. $\\frac{450}{900} \\times 100 = 50\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      450,
+      900
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        45,
+        900
+       ]
+      },
+      "why": "45 mg is in 100 mL. Take a full liter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluids-exercise-7",
+   "unit": "sports-nutrition",
+   "topic": "fluids-exercise",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student studies for five hours with two bottles of sports drink \"to stay hydrated\". What is the main point?",
+   "stimulus": "fluids-exercise-s2",
+   "options": [
+    "The sodium will dry the student out",
+    "Without sweat there is no need, and 70 g of sugar come along",
+    "The drink is an energy drink with much caffeine",
+    "It is a good choice, since the brain needs sugar that comes in liquid form while a person reads"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A sports drink is made for long, sweaty work.",
+    "options": [
+     "The amount is small.",
+     "Right: water does the job at a desk.",
+     "Sports drinks usually have none.",
+     "The brain takes glucose from blood, which meals and the liver supply."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluids-exercise-8",
+   "unit": "sports-nutrition",
+   "topic": "fluids-exercise",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which runner is in danger of death?",
+   "stimulus": "fluids-exercise-s3",
+   "options": [
+    "Runner 2",
+    "Runner 1",
+    "Runner 3",
+    "Runners 1 and 3 together, since they still sweat and lose water"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In heat stroke during exercise the skin may still be wet.",
+    "options": [
+     "Right: above 40 °C with confusion is heat stroke.",
+     "This is heat exhaustion. It needs rest, shade and watching.",
+     "A cramp hurts and is not dangerous by itself.",
+     "The confused mind is the sign that counts."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluids-exercise-9",
+   "unit": "sports-nutrition",
+   "topic": "fluids-exercise",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What comes first for that runner?",
+   "stimulus": "fluids-exercise-s3",
+   "options": [
+    "A large bottle of water to drink",
+    "A ride home to rest",
+    "A pill against fever, since the temperature is above 40 °C",
+    "Cooling the whole body at once, best in cold water, and a call to 911"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The rule of sports medicine is: cool first, transport second.",
+    "options": [
+     "A confused person may choke.",
+     "Minutes decide.",
+     "Fever pills do not work on heat from muscles, and they can harm.",
+     "Right: each minute above 40 °C counts."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluids-exercise-10",
+   "unit": "sports-nutrition",
+   "topic": "fluids-exercise",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two weeks later runner 1 has trained each day in the heat. What has changed?",
+   "stimulus": "fluids-exercise-s3",
+   "options": [
+    "Less sweat, so that water is saved",
+    "A core temperature that stays at 34 °C during a run",
+    "More blood volume, and sweat that starts earlier and holds less sodium",
+    "The skin has grown thicker and keeps the sun out"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Teams that start practice in August raise the load step by step for this reason.",
+    "options": [
+     "People sweat more after getting used to heat.",
+     "It rises in work, though less than before.",
+     "Right: this is heat acclimatization.",
+     "The main changes are in blood and sweat glands."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluids-exercise-11",
+   "unit": "sports-nutrition",
+   "topic": "fluids-exercise",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does sweat cool the body?",
+   "options": [
+    "By dripping to the ground",
+    "By carrying cold water from the stomach to the skin",
+    "By evaporating from the skin",
+    "By washing salt from the skin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That is why humid heat is more dangerous than dry heat.",
+    "options": [
+     "Sweat that drips off cools very little.",
+     "Sweat is as warm as the body.",
+     "Right: each gram that turns to vapor takes heat along.",
+     "Salt has nothing to do with it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluids-exercise-12",
+   "unit": "sports-nutrition",
+   "topic": "fluids-exercise",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two days have the same temperature of 32 °C (90 °F). On one the air is dry, on the other very humid. When is a hard run more dangerous?",
+   "options": [
+    "On the dry day",
+    "On the humid day",
+    "Equal, since the thermometer shows the same",
+    "On the dry day, since dry air pulls so much water out of the lungs that the heart runs short of blood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Coaches use an index that combines temperature, humidity, sun and wind.",
+    "options": [
+     "Sweat evaporates fast and cools well.",
+     "Right: sweat hardly evaporates, so the core heats up.",
+     "Humidity decides how well sweat works.",
+     "This loss is small compared with sweat."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluids-exercise-13",
+   "unit": "sports-nutrition",
+   "topic": "fluids-exercise",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens in the body when much water is lost in the heat? Select all that apply.",
+   "options": [
+    "The heart beats faster",
+    "The core temperature rises faster",
+    "Glycogen is refilled",
+    "The blood gets thinner"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "In long work in the heat, losses above about 2% of body weight often lower performance.",
+    "options": [
+     "Right: there is less blood to pump, so each beat moves less.",
+     "Right: less blood reaches the skin.",
+     "Not right: more of it is used.",
+     "Not right: it gets more concentrated."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluids-exercise-14",
+   "unit": "sports-nutrition",
+   "topic": "fluids-exercise",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which advice about drinking in sport fits the evidence? Select all that apply.",
+   "options": [
+    "Drink as much as you can hold",
+    "Start well hydrated, and let thirst guide you in most sports",
+    "Wait until a break, since drinking during sport causes cramps",
+    "Salt tablets for each workout"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Football players and others with very high sweat rates sometimes plan by weighing themselves.",
+    "options": [
+     "Not right: this has killed runners through low blood sodium.",
+     "Right: for a few athletes with very high losses a personal plan helps.",
+     "Not right: this old belief did harm.",
+     "Not right: food replaces the sodium after ordinary exercise."
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluids-exercise-15",
+   "unit": "sports-nutrition",
+   "topic": "fluids-exercise",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A player ends a match 1.4 kg lighter. Experts suggest about 1.25 L of fluid for each kilogram lost if the next match is soon. How many liters is that?",
+   "why": {
+    "correct": "$1.4 \\times 1.25 = 1.75$ L, spread over the next hours, with food that brings sodium."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.4,
+      1.25
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 1.4,
+      "why": "The kidneys let some of it out, so the amount is a bit more than the loss."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluids-exercise-16",
+   "unit": "sports-nutrition",
+   "topic": "fluids-exercise",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Before getting used to the heat, a rower sweats 1.2 L an hour with 1,100 mg of sodium per liter. Two weeks later it is 1.6 L with 600 mg per liter. How many milligrams less sodium are lost in an hour?",
+   "why": {
+    "correct": "Before: $1.2 \\times 1100 = 1320$ mg. After: $1.6 \\times 600 = 960$ mg. The difference is 360 mg, although there is more sweat."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.2,
+        1100
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        1.6,
+        600
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 500,
+      "why": "That is the difference in one liter. Multiply each value by the sweat of an hour first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-fluids-exercise-17",
+   "unit": "sports-nutrition",
+   "topic": "fluids-exercise",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Heat from work is about 75% of the energy used. An invented cyclist uses 600 kcal in an hour, and a liter of evaporated sweat removes 580 kcal of heat. How much sweat would have to evaporate? Write the calculation.",
+   "why": {
+    "correct": "$0.75 \\times 600 = 450$ kcal of heat, and $\\frac{450}{580} = 0.78$ L."
+   },
+   "setup": {
+    "answer": "0.75 * 600 / 580",
+    "mistakes": [
+     {
+      "expr": "600 / 580 * 1",
+      "why": "Not all of the energy becomes heat here. Take 75% first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.75,
+         600
+        ]
+       },
+       580
+      ]
+     },
+     "prob": false,
+     "unit": "L",
+     "askUnit": false,
+     "tol": 0.02
+    }
+   }
+  }
+ ]
+}
