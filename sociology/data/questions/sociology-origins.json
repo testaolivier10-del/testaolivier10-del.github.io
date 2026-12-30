@@ -1,0 +1,622 @@
+{
+ "stimuli": {
+  "sociology-origins-s1": {
+   "kind": "quantitative",
+   "title": "A town becomes a city",
+   "text": "Manchester, in the north of England, was a center of the cotton industry.",
+   "source": "Census counts published by Manchester City Council (boundaries changed over time)",
+   "table": {
+    "caption": "Population of Manchester at each census",
+    "cols": [
+     "Census year",
+     "Population"
+    ],
+    "rows": [
+     [
+      "1801",
+      "70,409"
+     ],
+     [
+      "1811",
+      "79,459"
+     ],
+     [
+      "1821",
+      "108,016"
+     ],
+     [
+      "1831",
+      "142,026"
+     ],
+     [
+      "1841",
+      "242,983"
+     ],
+     [
+      "1851",
+      "303,382"
+     ]
+    ]
+   }
+  },
+  "sociology-origins-s2": {
+   "kind": "quantitative",
+   "title": "Standing up",
+   "text": "At a boarding school of 480 students, everyone is expected to stand when a visitor enters. A quarter of the students leave each spring and new ones take their places.",
+   "invented": true,
+   "table": {
+    "caption": "Students who stood (invented data for practice)",
+    "cols": [
+     "School year",
+     "Stood when a visitor came (%)"
+    ],
+    "rows": [
+     [
+      "2019",
+      "94"
+     ],
+     [
+      "2020",
+      "95"
+     ],
+     [
+      "2021",
+      "93"
+     ],
+     [
+      "2022",
+      "94"
+     ],
+     [
+      "2023",
+      "94"
+     ]
+    ]
+   }
+  },
+  "sociology-origins-s3": {
+   "kind": "text",
+   "title": "Two visitors at a market",
+   "text": "Two students of society spend a month at the same weekly market. Read their notes.",
+   "source": "Invented passage for practice",
+   "passage": "<b>First notebook.</b> \"I counted. On 4 market days, 7 of 10 buyers returned to the seller they had used before. The share is about the same in rain and in sun. I will count at three other markets and look for a rule that holds in all of them.\"<br><b>Second notebook.</b> \"I asked why they return. An old man said that to pass his seller by would be an insult to the seller's father, who once gave his family credit. For him, buying onions is keeping a promise. I had taken it for a habit.\""
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-sociology-origins-1",
+   "unit": "sociological-perspective",
+   "topic": "sociology-origins",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Who gave sociology its name in print, in 1838, and wanted it to be a science?",
+   "options": [
+    "Emile Durkheim",
+    "Auguste Comte",
+    "Harriet Martineau",
+    "Ibn Khaldun"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The idea is much older than the name.",
+    "options": [
+     "He made sociology a university subject, two generations later.",
+     "Right: he used the word for a new science of society. (Emmanuel Sieyès had written it down around 1780, in notes that he did not publish.)",
+     "She brought this work to English readers and studied American society herself.",
+     "He wrote about how societies rise and fall in 1377, long before the word."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-origins-2",
+   "unit": "sociological-perspective",
+   "topic": "sociology-origins",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as large was Manchester in 1851 as in 1801?",
+   "stimulus": "sociology-origins-s1",
+   "why": {
+    "correct": "$\\frac{303{,}382}{70{,}409} = 4.3$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      303382,
+      70409
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        142026,
+        70409
+       ]
+      },
+      "why": "You used the count for 1831. Go down to 1851."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-origins-3",
+   "unit": "sociological-perspective",
+   "topic": "sociology-origins",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the population grow from 1831 to 1841?",
+   "stimulus": "sociology-origins-s1",
+   "why": {
+    "correct": "$\\frac{242{,}983 - 142{,}026}{142{,}026} = 0.711$, or 71%. Part of the jump may come from changed boundaries."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      142026,
+      242983
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        242983,
+        142026
+       ]
+      },
+      "why": "That is the 1841 figure as a percent of 1831. Subtract the starting 100%."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          242983,
+          142026
+         ]
+        },
+        242983
+       ]
+      },
+      "why": "You divided by the later figure. Growth is measured from the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-origins-4",
+   "unit": "sociological-perspective",
+   "topic": "sociology-origins",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did changes like this lead people to ask sociological questions?",
+   "stimulus": "sociology-origins-s1",
+   "options": [
+    "Census takers were trained as sociologists",
+    "Cities had not existed before the year 1801",
+    "Old ways of living together no longer fit",
+    "Factory owners paid scholars to study workers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "When the arrangements that everyone took for granted break, people start to see them.",
+    "options": [
+     "There was no such training. The word itself dates from 1838.",
+     "Rome, Baghdad and many others were large cities long before.",
+     "Right: strangers now lived side by side, worked by the clock and had no village to turn to.",
+     "Some studies came later. That is not why the questions arose."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-origins-5",
+   "unit": "sociological-perspective",
+   "topic": "sociology-origins",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What can the table NOT tell you about Manchester?",
+   "stimulus": "sociology-origins-s1",
+   "options": [
+    "Whether its people grew in number in each decade",
+    "Whether its people lived better than before",
+    "Which decade added the most people",
+    "How many people were counted there in 1821"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Know the limits of a source before you lean on it.",
+    "options": [
+     "It does: each count is higher than the one before.",
+     "Right: a count of people says nothing about wages, health or how they felt.",
+     "It does: 1831 to 1841 added about 101,000.",
+     "It does: 108,016."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-origins-6",
+   "unit": "sociological-perspective",
+   "topic": "sociology-origins",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many students are replaced each year?",
+   "stimulus": "sociology-origins-s2",
+   "why": {
+    "correct": "A quarter of 480 is $\\frac{480}{4} = 120$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      480,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        480,
+        0.75
+       ]
+      },
+      "why": "That is how many stay. A quarter leave."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-origins-7",
+   "unit": "sociological-perspective",
+   "topic": "sociology-origins",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By 2023 all of the 2019 students have left. What is striking about the table?",
+   "stimulus": "sociology-origins-s2",
+   "options": [
+    "The rate fell a little and then it fell again",
+    "The new students were more polite than the old ones",
+    "The number of students went down each year",
+    "The rate held while the people changed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is the sort of thing Durkheim wanted us to notice.",
+    "options": [
+     "It moved between 93 and 95 with no trend.",
+     "They stood about as often, not more often.",
+     "Those who left were replaced.",
+     "Right: so the habit cannot belong to those particular students. It belongs to the school."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-origins-8",
+   "unit": "sociological-perspective",
+   "topic": "sociology-origins",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Durkheim would call the habit of standing a social fact. Why?",
+   "stimulus": "sociology-origins-s2",
+   "options": [
+    "It is true, and the table proves that it is true",
+    "Each student invented it again on the first day",
+    "It was there before each student came and presses on them",
+    "It is written down in the laws of the country"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A quick test of a social fact: resist it, and see what happens.",
+    "options": [
+     "\"Fact\" here does not just mean \"true\". It means a thing outside the person.",
+     "They found it there. That is the point.",
+     "Right: it exists outside each person, and a student who stays seated feels it.",
+     "Some social facts are laws. This one is a custom of one school."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-origins-9",
+   "unit": "sociological-perspective",
+   "topic": "sociology-origins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would Weber want to ask that the table leaves out?",
+   "stimulus": "sociology-origins-s2",
+   "options": [
+    "How many visitors came to the school in each of the years",
+    "What standing up means to the students",
+    "Whether the school is good or bad",
+    "Which students are the fittest to lead"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same act can be a different action when it means something else.",
+    "options": [
+     "That is another count. It does not reach the meaning.",
+     "Right: it could be respect, fear or plain habit. He wanted explanations to include the meaning.",
+     "Weber warned scholars to keep that judgment apart from explaining.",
+     "That is closer to social Darwinism."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-origins-10",
+   "unit": "sociological-perspective",
+   "topic": "sociology-origins",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which idea fits the first notebook best?",
+   "stimulus": "sociology-origins-s3",
+   "options": [
+    "Positivism",
+    "Verstehen",
+    "Social Darwinism",
+    "Revolution"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Comte hoped that sociology would find laws, as physics had.",
+    "options": [
+     "Right: it observes, counts, compares and looks for a general rule.",
+     "That fits the notebook that asks what buying means to the buyer.",
+     "Nothing here ranks people as fit or unfit.",
+     "No one in the notes wants to overturn the market."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-origins-11",
+   "unit": "sociological-perspective",
+   "topic": "sociology-origins",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sentence shows verstehen most clearly?",
+   "stimulus": "sociology-origins-s3",
+   "options": [
+    "\"The share is about the same in rain and in sun.\"",
+    "\"I will count at three other markets and look for a rule that holds.\"",
+    "\"On 4 market days, 7 of 10 buyers returned.\"",
+    "\"For him, buying onions is keeping a promise.\""
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Verstehen does not mean that you agree with the man. It means that you see the act as he does.",
+    "options": [
+     "That reports a steady rate. It does not reach the meaning.",
+     "That looks for a general law.",
+     "That is a count.",
+     "Right: it explains the act by what it means to the man who does it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-origins-12",
+   "unit": "sociological-perspective",
+   "topic": "sociology-origins",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do the two notebooks relate to each other?",
+   "stimulus": "sociology-origins-s3",
+   "options": [
+    "The second one shows that the first one is wrong",
+    "The first is science and the second is just an opinion",
+    "Each answers a question that the other cannot",
+    "They repeat the same finding in other words"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Most sociologists today use both, often in the same study.",
+    "options": [
+     "The count still stands. Now we know more about one buyer.",
+     "What a man says about his reasons is evidence too, and it can be checked with others.",
+     "Right: one shows how common the pattern is, the other what it means to a buyer.",
+     "A share of buyers and a reason to buy are different findings."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-origins-13",
+   "unit": "sociological-perspective",
+   "topic": "sociology-origins",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match each founder with an idea.",
+   "why": {
+    "correct": "One question each is enough to start. Later chapters fill in the answers."
+   },
+   "specific": {
+    "frame": "___ asked how an economy of owners and workers drives history. ___ asked what holds a society together. ___ asked what an action means to the one who acts.",
+    "slots": {
+     "a": {
+      "label": "Owners and workers",
+      "options": [
+       "Karl Marx",
+       "Auguste Comte"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He looked for the laws of social order and progress. He did not center on owners and workers."
+      }
+     },
+     "b": {
+      "label": "What holds it together",
+      "options": [
+       "Emile Durkheim",
+       "Herbert Spencer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He compared society to a living body and thought it should be left to compete."
+      }
+     },
+     "c": {
+      "label": "Meaning",
+      "options": [
+       "Max Weber",
+       "Emile Durkheim"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He looked for facts outside the person."
+      }
+     }
+    },
+    "model": "Karl Marx asked how an economy of owners and workers drives history. Emile Durkheim asked what holds a society together. Max Weber asked what an action means to the one who acts."
+   }
+  },
+  {
+   "id": "sgy-sociology-origins-14",
+   "unit": "sociological-perspective",
+   "topic": "sociology-origins",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these are social facts in Durkheim's sense? Select all that apply.",
+   "options": [
+    "The grammar of the language you grew up with",
+    "A person's height in centimeters",
+    "The law that sets the voting age",
+    "Your private dislike of olives",
+    "The boiling point of water"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Two marks: it is outside the person, and it presses on the person.",
+    "options": [
+     "Right: it was there before you, and others correct you when you break it.",
+     "Not right: that is a fact about a body.",
+     "Right: it exists outside each person and limits what they can do.",
+     "Not right: it is a taste of yours. Nobody else feels its pull.",
+     "Not right: that is a fact of nature, not of society."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-origins-15",
+   "unit": "sociological-perspective",
+   "topic": "sociology-origins",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about Harriet Martineau is accurate? Select all that apply.",
+   "options": [
+    "She compared what Americans said they believed with what they did",
+    "She was the first head of a sociology department",
+    "She rejected the work of Comte and kept it from readers",
+    "She argued that observers need no method"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "She was doing sociology while the field was still getting its name.",
+    "options": [
+     "Right: in <i>Society in America</i> (1837) she set the promise of equality beside slavery and the position of women.",
+     "Not right: she never held a university post. Women could not then.",
+     "Not right: she condensed it and put it into English in 1853.",
+     "Not right: she wrote a whole book on how to observe, in 1838."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-origins-16",
+   "unit": "sociological-perspective",
+   "topic": "sociology-origins",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"The poor are poor because they are less fit, so helping them goes against nature.\" What is the main fault in this social Darwinist claim?",
+   "options": [
+    "It gets the date wrong at which Darwin published his main book",
+    "It fails to say which country it is about",
+    "It takes the result of an arrangement for a law of nature",
+    "It counts poor people in the wrong way"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The claim was popular around 1900 and was used against aid to the poor. Scholars reject it today.",
+    "options": [
+     "The date is not the point, and none is given.",
+     "A claim can be general. The fault is in the reasoning.",
+     "Right: wages, laws and inheritance decide much of who is poor. Being on top does not show fitness.",
+     "It does not count at all."
+    ]
+   }
+  },
+  {
+   "id": "sgy-sociology-origins-17",
+   "unit": "sociological-perspective",
+   "topic": "sociology-origins",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Ibn Khaldun wrote in 1377 that groups rise when a feeling of belonging unites them. A team wins for years, then its rich players stop practicing together and it falls apart. Which part of this fits his argument?",
+   "options": [
+    "The fittest members of a group end up on top",
+    "Comfort wears down the bond that made the group strong",
+    "A team should be studied by counting its wins and losses",
+    "Success depends on the wealth that a group starts with"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "He asked why groups hold together, which is still a central question of sociology.",
+    "options": [
+     "That is closer to social Darwinism, five centuries later.",
+     "Right: he held that ease weakens the feeling of belonging, and then the group falls.",
+     "That is a positivist step. His point was about the bond.",
+     "In his account wealth comes after success and undermines it."
+    ]
+   }
+  }
+ ]
+}

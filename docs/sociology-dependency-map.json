@@ -457,8 +457,9 @@
    "chapter": "sociology-research",
    "kind": "concept",
    "practices": [
-    1,
-    2
+    2,
+    3,
+    4
    ],
    "searchPhrase": "variables correlation and cause explained"
   },
@@ -2263,6 +2264,87 @@
    ],
    "taughtIn": "research-process-soc",
    "dependsOn": []
+  },
+  {
+   "id": "variable",
+   "term": "variable",
+   "aliases": [
+    "variables"
+   ],
+   "taughtIn": "variables-causation-soc",
+   "dependsOn": []
+  },
+  {
+   "id": "independent-variable",
+   "term": "independent variable",
+   "aliases": [],
+   "taughtIn": "variables-causation-soc",
+   "dependsOn": [
+    "variable"
+   ]
+  },
+  {
+   "id": "dependent-variable",
+   "term": "dependent variable",
+   "aliases": [],
+   "taughtIn": "variables-causation-soc",
+   "dependsOn": [
+    "variable"
+   ]
+  },
+  {
+   "id": "correlation",
+   "term": "correlation",
+   "aliases": [
+    "correlated",
+    "positive correlation",
+    "negative correlation"
+   ],
+   "taughtIn": "variables-causation-soc",
+   "dependsOn": [
+    "variable"
+   ]
+  },
+  {
+   "id": "spurious-correlation",
+   "term": "spurious correlation",
+   "aliases": [
+    "spurious",
+    "spurious relationship"
+   ],
+   "taughtIn": "variables-causation-soc",
+   "dependsOn": [
+    "correlation"
+   ]
+  },
+  {
+   "id": "control-variable",
+   "term": "control variable",
+   "aliases": [
+    "controlling for"
+   ],
+   "taughtIn": "variables-causation-soc",
+   "dependsOn": [
+    "spurious-correlation"
+   ]
+  },
+  {
+   "id": "reverse-causation",
+   "term": "reverse causation",
+   "aliases": [],
+   "taughtIn": "variables-causation-soc",
+   "dependsOn": [
+    "correlation"
+   ]
+  },
+  {
+   "id": "causal-mechanism",
+   "term": "causal mechanism",
+   "aliases": [],
+   "taughtIn": "variables-causation-soc",
+   "dependsOn": [
+    "correlation"
+   ]
   }
  ],
  "circularDependencies": []
