@@ -392,49 +392,49 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "Worldwide 62 million tonnes were thrown away, and 22.3% had documented recycling. How many million tonnes had none?",
+   "q": "An invented country of 50 million people throws away and recycles as much per person as the Americas. How many million kilograms a year have no record of recycling?",
    "stimulus": "technology-society-s3",
    "why": {
-    "correct": "$62 \\times 0.223 = 13.8$. $62 - 13.8 = 48.2$ million tonnes."
+    "correct": "$14.1 - 4.2 = 9.9$ kg per person. $9.9 \\times 50 = 495$ million kilograms."
    },
    "numeric": {
     "from": {
-     "fn": "sub",
+     "fn": "mul",
      "args": [
-      62,
       {
-       "fn": "mul",
+       "fn": "sub",
        "args": [
-        62,
-        0.223
+        14.1,
+        4.2
        ]
-      }
+      },
+      50
      ]
     },
     "prob": false,
-    "unit": "million tonnes",
-    "tol": 0.3,
+    "unit": "million kilograms",
+    "tol": 3,
     "askUnit": false,
     "mistakes": [
      {
       "from": {
        "fn": "mul",
        "args": [
-        62,
-        0.223
+        14.1,
+        50
        ]
       },
-      "why": "That is the part that was recycled."
+      "why": "That is all that is thrown away. Take off the recycled part."
      },
      {
       "from": {
-       "fn": "sub",
+       "fn": "mul",
        "args": [
-        62,
-        22.3
+        4.2,
+        50
        ]
       },
-      "why": "22.3 is a percent. Find 22.3% of 62 first."
+      "why": "That is the part with a record of recycling."
      }
     ]
    }
