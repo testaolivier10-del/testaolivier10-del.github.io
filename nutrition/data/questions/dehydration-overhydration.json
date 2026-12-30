@@ -1,0 +1,666 @@
+{
+ "stimuli": {
+  "dehydration-overhydration-s1": {
+   "kind": "quantitative",
+   "title": "Before and after the shift",
+   "text": "Four invented workers at a glass factory step on a scale before and after a hot shift, in dry clothes and with an empty bladder.",
+   "invented": true,
+   "table": {
+    "caption": "Body weight around a hot shift (invented data for practice)",
+    "cols": [
+     "Worker",
+     "Before (kg)",
+     "After (kg)",
+     "Drank in the shift (L)"
+    ],
+    "rows": [
+     [
+      "Amara",
+      "62.0",
+      "61.4",
+      "1.5"
+     ],
+     [
+      "Bram",
+      "90.0",
+      "87.3",
+      "0.8"
+     ],
+     [
+      "Chiara",
+      "58.0",
+      "58.9",
+      "3.6"
+     ],
+     [
+      "Dov",
+      "74.0",
+      "72.9",
+      "1.2"
+     ]
+    ]
+   }
+  },
+  "dehydration-overhydration-s2": {
+   "kind": "quantitative",
+   "title": "Three people in an emergency room",
+   "text": "Sodium in the blood is normally 135 to 145 mmol per liter. All three invented people are confused and tired.",
+   "invented": true,
+   "table": {
+    "caption": "Blood sodium of three people (invented data for practice)",
+    "cols": [
+     "Person",
+     "What happened",
+     "Blood sodium (mmol/L)"
+    ],
+    "rows": [
+     [
+      "Mr. Okafor, 84",
+      "Three hot days alone, drank little",
+      "158"
+     ],
+     [
+      "Petra, 29",
+      "Long charity walk, drank 9 L of water",
+      "122"
+     ],
+     [
+      "Leif, 41",
+      "Slept badly",
+      "140"
+     ]
+    ]
+   }
+  },
+  "dehydration-overhydration-s3": {
+   "kind": "quantitative",
+   "title": "Runners at a finish line",
+   "text": "After the 2002 Boston Marathon, researchers took blood from runners. They estimated what the results would mean for all 14,573 finishers.",
+   "source": "Almond and others (2005), as reported by the Harvard Gazette",
+   "table": {
+    "caption": "Low blood sodium in a marathon",
+    "cols": [
+     "Estimate for all finishers",
+     "Runners"
+    ],
+    "rows": [
+     [
+      "Finished the race",
+      "14,573"
+     ],
+     [
+      "Low blood sodium",
+      "about 1,900"
+     ],
+     [
+      "Dangerously low sodium",
+      "about 90"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-dehydration-overhydration-1",
+   "unit": "water-electrolytes",
+   "topic": "dehydration-overhydration",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is hyponatremia?",
+   "options": [
+    "Too little sodium for the water in the blood",
+    "Too little water in the body",
+    "Too little glucose in the blood",
+    "Too little salt in the food that a person eats"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Hypo\" is low, \"natr\" is sodium, and \"emia\" is in the blood.",
+    "options": [
+     "Right: below 135 mmol per liter.",
+     "That is dehydration.",
+     "That is hypoglycemia.",
+     "The word is about the blood. Low intake is rarely the cause."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dehydration-overhydration-2",
+   "unit": "water-electrolytes",
+   "topic": "dehydration-overhydration",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of body weight did Bram lose?",
+   "stimulus": "dehydration-overhydration-s1",
+   "why": {
+    "correct": "$90.0 - 87.3 = 2.7$ kg, and $\\frac{2.7}{90} \\times 100 = 3.0\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        90,
+        87.3
+       ]
+      },
+      90
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        90,
+        87.3
+       ]
+      },
+      "why": "That is the loss in kilograms. Divide it by 90 and multiply by 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-dehydration-overhydration-3",
+   "unit": "water-electrolytes",
+   "topic": "dehydration-overhydration",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many liters did Bram sweat? A liter of water weighs 1 kg. Write the calculation.",
+   "stimulus": "dehydration-overhydration-s1",
+   "why": {
+    "correct": "He lost 2.7 kg although he drank 0.8 L: $2.7 + 0.8 = 3.5$ L."
+   },
+   "setup": {
+    "answer": "90.0 - 87.3 + 0.8",
+    "mistakes": [
+     {
+      "expr": "90.0 - 87.3 - 0.8",
+      "why": "What he drank hid a part of the loss. Add it."
+     },
+     {
+      "expr": "90.0 - 87.3",
+      "why": "That is the loss that is left after drinking 0.8 L."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         90,
+         87.3
+        ]
+       },
+       0.8
+      ]
+     },
+     "prob": false,
+     "unit": "L",
+     "askUnit": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "ntr-dehydration-overhydration-4",
+   "unit": "water-electrolytes",
+   "topic": "dehydration-overhydration",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which worker is at risk of low blood sodium?",
+   "stimulus": "dehydration-overhydration-s1",
+   "options": [
+    "Amara",
+    "Bram",
+    "Chiara",
+    "Dov"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Gaining weight during long, hot work is a warning sign.",
+    "options": [
+     "She lost only 0.6 kg, about 1%.",
+     "He is short of water. His blood is more concentrated.",
+     "Right: she gained 0.9 kg, so she drank more than she lost.",
+     "He lost about 1.5% and has no extra water."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dehydration-overhydration-5",
+   "unit": "water-electrolytes",
+   "topic": "dehydration-overhydration",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the most likely effect of Bram's loss?",
+   "stimulus": "dehydration-overhydration-s1",
+   "options": [
+    "Stronger muscles, since he weighs less",
+    "A faster heartbeat",
+    "Seizures within the hour",
+    "Clear and plentiful urine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "From about 2% on, work in the heat usually suffers.",
+    "options": [
+     "Water loss does not build strength.",
+     "Right: with less blood volume the heart has to beat faster, and the work feels harder.",
+     "Severe signs come at much larger losses.",
+     "ADH is high, so his urine is scant and dark."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dehydration-overhydration-6",
+   "unit": "water-electrolytes",
+   "topic": "dehydration-overhydration",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement fits Mr. Okafor?",
+   "stimulus": "dehydration-overhydration-s2",
+   "options": [
+    "He has too much body sodium, since he ate a lot of salt",
+    "He has drunk too much",
+    "He has hyponatremia",
+    "He has lost mostly water, so sodium is concentrated"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A concentration rises when the water goes, even if no sodium is added.",
+    "options": [
+     "Nothing says so. The likely cause is missing water.",
+     "He drank little.",
+     "His value is high, not low.",
+     "Right: 158 is above 145."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dehydration-overhydration-7",
+   "unit": "water-electrolytes",
+   "topic": "dehydration-overhydration",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is Petra confused?",
+   "stimulus": "dehydration-overhydration-s2",
+   "options": [
+    "Water entered her brain cells",
+    "Water moved out of her brain cells, and they shrank",
+    "Her brain ran out of water",
+    "Her kidneys turned sodium into urea"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is osmosis again. The brain is the organ where it is most dangerous.",
+    "options": [
+     "Right: the fluid around them became thin, and the skull leaves no room for swelling.",
+     "That happens when sodium is too high, as in Mr. Okafor.",
+     "She has too much water.",
+     "Minerals cannot be turned into something else."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dehydration-overhydration-8",
+   "unit": "water-electrolytes",
+   "topic": "dehydration-overhydration",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "A friend wants to give Petra another liter of water \"to flush it out\". What is right?",
+   "stimulus": "dehydration-overhydration-s2",
+   "options": [
+    "Give the water, since tired people are usually dry",
+    "Let her sleep and look again in the morning",
+    "No more water, and call for help",
+    "Give the water, but slowly"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In the US the number is 911. Hospitals raise the sodium carefully.",
+    "options": [
+     "In her case it makes things worse.",
+     "Confusion after a long effort is an emergency.",
+     "Right: water would thin the sodium further.",
+     "Even slowly, it adds to the water she has too much of."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dehydration-overhydration-9",
+   "unit": "water-electrolytes",
+   "topic": "dehydration-overhydration",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All three felt tired and confused. What does this case teach?",
+   "stimulus": "dehydration-overhydration-s2",
+   "options": [
+    "Tiredness is a sure sign that a person needs water",
+    "The feeling alone does not tell which problem it is",
+    "Blood sodium is not useful",
+    "Confusion comes from salt"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What did the person drink, and for how long? Those questions help.",
+    "options": [
+     "Petra had too much of it.",
+     "Right: the history and a blood test do.",
+     "It separates the three clearly.",
+     "It can come from high sodium, low sodium or something else."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dehydration-overhydration-10",
+   "unit": "water-electrolytes",
+   "topic": "dehydration-overhydration",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the finishers would have had low blood sodium?",
+   "stimulus": "dehydration-overhydration-s3",
+   "why": {
+    "correct": "$\\frac{1900}{14573} \\times 100 = 13\\%$, about one in eight."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1900,
+      14573
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        90,
+        14573
+       ]
+      },
+      "why": "That is the dangerously low group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-dehydration-overhydration-11",
+   "unit": "water-electrolytes",
+   "topic": "dehydration-overhydration",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "One in how many finishers would have been in the dangerous group?",
+   "stimulus": "dehydration-overhydration-s3",
+   "why": {
+    "correct": "$\\frac{14573}{90} = 162$, so about 1 in 160."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      14573,
+      90
+     ]
+    },
+    "prob": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        14573,
+        1900
+       ]
+      },
+      "why": "That is for all low values. Use the 90 in danger."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        90,
+        14573
+       ]
+      },
+      "why": "That is a percent. Divide the finishers by the 90."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-dehydration-overhydration-12",
+   "unit": "water-electrolytes",
+   "topic": "dehydration-overhydration",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Gaining weight during the race went with low sodium. Drinks with electrolytes did not protect the runners. What explains both?",
+   "stimulus": "dehydration-overhydration-s3",
+   "options": [
+    "Sweat contains no sodium",
+    "Such drinks have more sodium than blood",
+    "Runners who gain weight have eaten too much",
+    "Too much of either fluid thins the blood"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "How much people drank mattered more than which drink it was.",
+    "options": [
+     "It does contain some, about 1 g per liter on average.",
+     "They have much less.",
+     "Within a few hours it is water, not fat.",
+     "Right: sports drinks are mostly water, with far less sodium than blood."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dehydration-overhydration-13",
+   "unit": "water-electrolytes",
+   "topic": "dehydration-overhydration",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A scout leader weighs 70 kg at breakfast. What is the weight, in kilograms, at which 2% of body weight has been lost?",
+   "why": {
+    "correct": "2% of 70 is 1.4 kg, and $70 - 1.4 = 68.6$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      70,
+      0.98
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 1.4,
+      "why": "That is the loss. Take it away from 70."
+     },
+     {
+      "value": 68,
+      "why": "2% is not 2 kg. Work out 2% of 70."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-dehydration-overhydration-14",
+   "unit": "water-electrolytes",
+   "topic": "dehydration-overhydration",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do babies dry out faster than adults when they have diarrhea?",
+   "options": [
+    "They lose more water for their size and cannot ask for a drink",
+    "Their bodies hold less water, as a share of weight, than those of adults",
+    "Their kidneys save water better than those of adults",
+    "They have no sweat glands"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Few wet diapers, no tears and a sunken soft spot on the head are signs to get medical help.",
+    "options": [
+     "Right: they also have a large skin surface for their weight.",
+     "A baby's share is higher, about three quarters.",
+     "Young kidneys do this less well.",
+     "They have them."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dehydration-overhydration-15",
+   "unit": "water-electrolytes",
+   "topic": "dehydration-overhydration",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "Color is a rough guide. Beets, some medicines and vitamins change it too."
+   },
+   "specific": {
+    "frame": "After a hot day with little to drink, urine is ___. After drinking far more than needed, it is ___. B vitamin pills can make it bright ___ in either case.",
+    "slots": {
+     "a": {
+      "label": "Little to drink",
+      "options": [
+       "dark yellow and scant",
+       "clear and plentiful"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "ADH is high, so the kidneys keep water."
+      }
+     },
+     "b": {
+      "label": "Too much to drink",
+      "options": [
+       "nearly clear and plentiful",
+       "dark and scant"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "ADH is low then, and the kidneys let water go."
+      }
+     },
+     "c": {
+      "label": "After the pills",
+      "options": [
+       "yellow",
+       "blue"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Riboflavin, one of the B vitamins, is yellow."
+      }
+     }
+    },
+    "model": "After a hot day with little to drink, urine is dark yellow and scant. After drinking far more than needed, it is nearly clear and plentiful. B vitamin pills can make it bright yellow in either case."
+   }
+  },
+  {
+   "id": "ntr-dehydration-overhydration-16",
+   "unit": "water-electrolytes",
+   "topic": "dehydration-overhydration",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which people are at higher risk of dehydration? Select all that apply.",
+   "options": [
+    "An older adult who feels little thirst",
+    "A healthy office worker with a water tap nearby",
+    "A person with vomiting and diarrhea",
+    "A person who drinks coffee each morning"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Some medicines that make people pass more water raise the risk as well.",
+    "options": [
+     "Right: thirst gets weaker with age.",
+     "Not right: thirst and the kidneys handle this.",
+     "Right: water and electrolytes are lost quickly.",
+     "Not right: coffee counts toward the intake."
+    ]
+   }
+  },
+  {
+   "id": "ntr-dehydration-overhydration-17",
+   "unit": "water-electrolytes",
+   "topic": "dehydration-overhydration",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes hyponatremia more likely on a very long, slow walk? Select all that apply.",
+   "options": [
+    "Skipping drinks when not thirsty",
+    "Eating salted snacks on the way",
+    "Drinking at every stop although not thirsty",
+    "Walking at a faster pace"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Healthy kidneys can remove up to about a liter an hour at rest. During long effort they often manage less, because ADH stays up.",
+    "options": [
+     "Not right: that does not add water.",
+     "Not right: a little sodium does no harm here.",
+     "Right: the water comes in faster than the kidneys can remove it.",
+     "Not right: fast walkers are out for less time and drink less."
+    ]
+   }
+  }
+ ]
+}
