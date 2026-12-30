@@ -1,0 +1,659 @@
+{
+ "stimuli": {
+  "nutrition-status-s1": {
+   "kind": "quantitative",
+   "title": "A visit to the clinic",
+   "text": "Noor (an invented patient, 34) has felt worn out for months. The notes of the visit are below.",
+   "invented": true,
+   "table": {
+    "caption": "Notes from one visit (invented data for practice)",
+    "cols": [
+     "Note",
+     "Finding"
+    ],
+    "rows": [
+     [
+      "1",
+      "Height 1.64 m, weight 61 kg, no change in weight this year"
+     ],
+     [
+      "2",
+      "Blood: iron stores low, hemoglobin (the red, oxygen carrying protein in blood) just inside the usual range"
+     ],
+     [
+      "3",
+      "Skin, nails, tongue and eyes look healthy"
+     ],
+     [
+      "4",
+      "Recall: coffee and toast; salad and bread; pasta with tomato sauce"
+     ],
+     [
+      "5",
+      "Heavy periods; cannot always afford groceries at the end of the month"
+     ]
+    ]
+   }
+  },
+  "nutrition-status-s2": {
+   "kind": "quantitative",
+   "title": "What they said and what they burned",
+   "text": "In an invented study, 4 groups of adults with steady weight keep a food diary for a week. A lab method measures the energy that each group really uses. With steady weight, energy eaten should equal energy used.",
+   "invented": true,
+   "table": {
+    "caption": "Reported and measured energy (invented data for practice)",
+    "cols": [
+     "Group",
+     "Diary (kcal a day)",
+     "Energy used (kcal a day)"
+    ],
+    "rows": [
+     [
+      "Office staff",
+      "1,870",
+      "2,280"
+     ],
+     [
+      "Nurses",
+      "2,010",
+      "2,400"
+     ],
+     [
+      "Builders",
+      "2,720",
+      "3,400"
+     ],
+     [
+      "Dietitians",
+      "2,150",
+      "2,230"
+     ]
+    ]
+   }
+  },
+  "nutrition-status-s3": {
+   "kind": "quantitative",
+   "title": "Four stages, four people",
+   "text": "A clinic follows four invented adults who eat too little of nutrient N. The table shows three measures for each. The usual ranges are: diet 80 or more, stores 40 or more, function test 90 or more.",
+   "invented": true,
+   "table": {
+    "caption": "Nutrient N in four people (invented data for practice)",
+    "cols": [
+     "Person",
+     "Nutrient N in the diet (mg)",
+     "Stores (units)",
+     "Function test (%)",
+     "Visible signs"
+    ],
+    "rows": [
+     [
+      "Ravi",
+      "55",
+      "62",
+      "98",
+      "none"
+     ],
+     [
+      "Sol",
+      "50",
+      "21",
+      "97",
+      "none"
+     ],
+     [
+      "Tess",
+      "48",
+      "9",
+      "71",
+      "none"
+     ],
+     [
+      "Udo",
+      "40",
+      "3",
+      "42",
+      "sore mouth, pale skin"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-nutrition-status-1",
+   "unit": "nutrition-science",
+   "topic": "nutrition-status",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is malnutrition?",
+   "options": [
+    "Having too little food, but not having too much",
+    "Lacking vitamins, but not lacking energy",
+    "Any harmful lack, excess or imbalance of nutrients",
+    "Skipping a meal now and then on a busy day"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Undernutrition and overnutrition are both malnutrition, and one person can have both: plenty of energy and too little iron.",
+    "options": [
+     "Too little is one form. The word covers more.",
+     "A lack of either one counts.",
+     "Right: \"mal\" means bad, not \"too little\".",
+     "One missed meal does not change a person's status."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-status-2",
+   "unit": "nutrition-science",
+   "topic": "nutrition-status",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which note holds the anthropometric measurements?",
+   "stimulus": "nutrition-status-s1",
+   "options": [
+    "Note 1, with height and weight",
+    "Note 2, with the results from the blood",
+    "Note 3, with the look of the skin and nails",
+    "Note 4, with the meals of the day before"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Four kinds of information, one letter each: Anthropometric, Biochemical, Clinical, Dietary. ABCD.",
+    "options": [
+     "Right: they describe the size of the body.",
+     "That is a biochemical test.",
+     "That is the clinical exam.",
+     "That is dietary information."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-status-3",
+   "unit": "nutrition-science",
+   "topic": "nutrition-status",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Low iron stores, no visible signs, hemoglobin still in range. What is the best description?",
+   "stimulus": "nutrition-status-s1",
+   "options": [
+    "A deficiency disease that is now fully developed",
+    "A poor diet that has not yet touched the body",
+    "Good status, since the hemoglobin is in range",
+    "A subclinical deficiency, found by the blood test"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Stores fall first, function next, and signs come last. A blood test can catch the problem in the middle.",
+    "options": [
+     "There would be signs, and the hemoglobin would be low.",
+     "The stores in the body are already low.",
+     "The stores tell a different story.",
+     "Right: the lab sees it before the eye does."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-status-4",
+   "unit": "nutrition-science",
+   "topic": "nutrition-status",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is Note 5 as useful as the blood test?",
+   "stimulus": "nutrition-status-s1",
+   "options": [
+    "It shows how much iron is stored in the body",
+    "It points to causes that the plan needs to deal with",
+    "It proves that the low iron comes from the diet alone",
+    "It replaces the diet recall, which people get wrong"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Medical and social history explain the \"why\". Advice that ignores the food budget will not be followed.",
+    "options": [
+     "Only the blood test does that.",
+     "Right: blood loss raises the need for iron, and money limits the food.",
+     "It suggests two causes at once.",
+     "It adds to it. Each source covers a gap in the others."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-status-5",
+   "unit": "nutrition-science",
+   "topic": "nutrition-status",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the weakest point of Note 4?",
+   "stimulus": "nutrition-status-s1",
+   "options": [
+    "It lists foods and leaves out the nutrients in them",
+    "It was written down by a clinic worker, not by Noor",
+    "It covers one day, which may not be a usual one",
+    "It leaves out the weight, which was measured before"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Several recalls on different days, with a weekend among them, give a fairer picture.",
+    "options": [
+     "Nutrients can be looked up in food tables.",
+     "A trained interviewer usually makes a recall better.",
+     "Right: a single day says little about a person's habits.",
+     "Weight belongs to a different part of the visit."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-status-6",
+   "unit": "nutrition-science",
+   "topic": "nutrition-status",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the builders' diaries fall short of the energy they used?",
+   "stimulus": "nutrition-status-s2",
+   "why": {
+    "correct": "$\\frac{3400 - 2720}{3400} \\times 100 = \\frac{680}{3400} \\times 100 = 20\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        3400,
+        2720
+       ]
+      },
+      3400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          3400,
+          2720
+         ]
+        },
+        2720
+       ]
+      },
+      "why": "You divided by the diary. The true value, 3,400, goes below the line."
+     },
+     {
+      "value": 680,
+      "why": "That is the gap in kilocalories. Divide by 3,400 for a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-status-7",
+   "unit": "nutrition-science",
+   "topic": "nutrition-status",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which reading of the table is the most reasonable?",
+   "stimulus": "nutrition-status-s2",
+   "options": [
+    "People who write a food diary use less energy than others",
+    "Diaries miss food, and trained people miss less of it",
+    "The lab method is wrong, since the four groups disagree",
+    "The builders lied, and the other three groups did not"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "People forget the oil in the pan and the bites while cooking. Some also eat less, or write less, because they are being watched.",
+    "options": [
+     "Energy used was measured. It is the diary that falls short.",
+     "Right: the gap is 16 to 20% in three groups and 4% among the dietitians.",
+     "Different groups are expected to use different amounts.",
+     "Three groups fell short by similar amounts, and forgetting is common."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-status-8",
+   "unit": "nutrition-science",
+   "topic": "nutrition-status",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A researcher divides all diary values by 0.82 to correct them. For which group would this do the most harm?",
+   "stimulus": "nutrition-status-s2",
+   "options": [
+    "The office staff, who fell short by about 18%",
+    "The builders, who fell short by 20%",
+    "The nurses, who fell short by about 16%",
+    "The dietitians, who fell short by about 4%"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One correction for all assumes that all people err alike. They do not.",
+    "options": [
+     "For them the correction fits almost exactly.",
+     "They would come out at 3,317, close to 3,400.",
+     "They would come out at 2,451, near 2,400.",
+     "Right: they would come out at 2,622, far above the true 2,230."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-status-9",
+   "unit": "nutrition-science",
+   "topic": "nutrition-status",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match the tool to the job.",
+   "why": {
+    "correct": "Exact and cheap pull in opposite directions. Choose by the question."
+   },
+   "specific": {
+    "frame": "To learn what 20,000 adults usually ate over the past year at low cost, use ___. To learn exactly what one athlete ate this week, use ___. To find out whether a toddler is growing as expected, use ___.",
+    "slots": {
+     "a": {
+      "label": "20,000 adults",
+      "options": [
+       "a food frequency questionnaire",
+       "a weighed food diary",
+       "a single 24-hour recall"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Accurate, but far too much work for 20,000 people and a whole year.",
+       "2": "One day does not show what a person usually eats over a year."
+      }
+     },
+     "b": {
+      "label": "One athlete",
+      "options": [
+       "a food diary with weighed portions",
+       "a food frequency questionnaire"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It gives rough habits, not this week's exact amounts."
+      }
+     },
+     "c": {
+      "label": "A toddler",
+      "options": [
+       "height and weight on a growth chart",
+       "a list of favorite foods"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Likes do not show growth."
+      }
+     }
+    },
+    "model": "To learn what 20,000 adults usually ate over the past year at low cost, use a food frequency questionnaire. To learn exactly what one athlete ate this week, use a food diary with weighed portions. To find out whether a toddler is growing as expected, use height and weight on a growth chart."
+   }
+  },
+  {
+   "id": "ntr-nutrition-status-10",
+   "unit": "nutrition-science",
+   "topic": "nutrition-status",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Tiredness, dry skin and brittle nails are often blamed on a missing vitamin. Which statement about such signs is right? Select all that apply.",
+   "options": [
+    "Each of them points to a lack of one certain vitamin",
+    "They appear before the stores in the body run low",
+    "They are clues that tests and history need to back up",
+    "They can be left out of an exam, since they prove nothing"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "That is why the four kinds of information are used together.",
+    "options": [
+     "Each has many causes, from poor sleep to cold weather.",
+     "Signs come last, after stores and functions have failed.",
+     "Right: several kinds of information have to agree.",
+     "They prove nothing alone, and they still tell a doctor where to look."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-status-11",
+   "unit": "nutrition-science",
+   "topic": "nutrition-status",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "For whom is the problem still only in the diet?",
+   "stimulus": "nutrition-status-s3",
+   "options": [
+    "Sol, whose function test is still normal",
+    "Ravi, whose stores are still above 40",
+    "Tess, who has no visible signs so far",
+    "Udo, who has the lowest intake of the four"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read the row from left to right: diet, stores, function, signs. The first normal value after the low ones shows the stage.",
+    "options": [
+     "Sol's stores are already below 40.",
+     "Right: the intake is low, and the body has not run down yet.",
+     "Tess has low stores and a low function test.",
+     "Udo has reached the last stage."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-status-12",
+   "unit": "nutrition-science",
+   "topic": "nutrition-status",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who has a subclinical deficiency that already affects how the body works?",
+   "stimulus": "nutrition-status-s3",
+   "options": [
+    "Ravi, with stores of 62 units",
+    "Sol, with a function test of 97%",
+    "Tess, with a function test of 71%",
+    "Udo, with a sore mouth and pale skin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Subclinical\" means below what a doctor can see.",
+    "options": [
+     "Ravi's stores and function are both normal.",
+     "The stores are low, but the function is not touched yet.",
+     "Right: the lab sees a failure, and the eye does not.",
+     "With visible signs the deficiency is no longer subclinical."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-status-13",
+   "unit": "nutrition-science",
+   "topic": "nutrition-status",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A program screens people only by looking for visible signs. Of these four, how many with low stores would it miss?",
+   "stimulus": "nutrition-status-s3",
+   "options": [
+    "Two",
+    "One",
+    "Three",
+    "Zero"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "By the time signs show, the lack is deep. Screening by blood test finds it earlier but costs more.",
+    "options": [
+     "Right: Sol and Tess have low stores and no signs. Udo would be found.",
+     "Both Sol and Tess have low stores without signs.",
+     "Ravi also has no signs, but his stores are normal.",
+     "Udo is the only one with signs."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-status-14",
+   "unit": "nutrition-science",
+   "topic": "nutrition-status",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a survey 412 of 3,150 women have low iron stores. What percent is that?",
+   "why": {
+    "correct": "$\\frac{412}{3150} \\times 100 = 13.1\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      412,
+      3150
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        412,
+        2738
+       ]
+      },
+      "why": "You divided by those without low stores. Use all 3,150 women."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-status-15",
+   "unit": "nutrition-science",
+   "topic": "nutrition-status",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A country finds that 9% of its people say in a recall that they eat enough vitamin D, yet 80% have normal vitamin D in the blood. What is the likeliest explanation?",
+   "options": [
+    "The blood test is useless, since the two numbers differ",
+    "People eat more vitamin D than the food tables can show",
+    "Vitamin D is not needed, since most people do without it",
+    "The body has a source of vitamin D other than food"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Diet tells you what goes in by mouth. Blood tells you what the body has. When they disagree, ask why.",
+    "options": [
+     "The two measure different things.",
+     "That might add a little, not a jump from 9% to 80%.",
+     "A normal blood level shows that they have it.",
+     "Right: skin makes it in sunlight."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-status-16",
+   "unit": "nutrition-science",
+   "topic": "nutrition-status",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Lena eats 14 mg of iron on Monday, 9 mg on Tuesday and 19 mg on Saturday. Write the setup for the average of the three days. Then give the number.",
+   "why": {
+    "correct": "$\\frac{14 + 9 + 19}{3} = \\frac{42}{3} = 14$ mg a day."
+   },
+   "setup": {
+    "answer": "(14+9+19)/3",
+    "mistakes": [
+     {
+      "expr": "14+9+19",
+      "why": "That is the total. Divide by the number of days."
+     },
+     {
+      "expr": "(14+9)/2",
+      "why": "You left out Saturday. Weekends often differ, so they belong in the average."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "average",
+      "args": [
+       [
+        14,
+        9,
+        19
+       ]
+      ]
+     },
+     "prob": false,
+     "unit": "mg",
+     "askUnit": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "ntr-nutrition-status-17",
+   "unit": "nutrition-science",
+   "topic": "nutrition-status",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A school nurse can measure one thing in 600 children once a year with no lab. Which choice would best show children whose growth is slowing?",
+   "options": [
+    "The foods they ate for breakfast that morning",
+    "Height and weight, compared with last year",
+    "The color of the skin under their eyes",
+    "Their answers to the question \"do you eat well?\""
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Body measurements are cheap, and they mean most when they are repeated in the same child.",
+    "options": [
+     "One meal says little about growth.",
+     "Right: a change over time on a growth chart is an early and cheap sign.",
+     "It has many causes and does not measure growth.",
+     "Children and parents may see this in very different ways."
+    ]
+   }
+  }
+ ]
+}
