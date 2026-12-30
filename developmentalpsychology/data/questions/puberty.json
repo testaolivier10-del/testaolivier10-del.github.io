@@ -1,0 +1,596 @@
+{
+ "stimuli": {
+  "puberty-s1": {
+   "kind": "quantitative",
+   "title": "Growing fast",
+   "text": "A school nurse has measured two students each year on their birthday.",
+   "invented": true,
+   "table": {
+    "caption": "Height by age (invented data for practice)",
+    "cols": [
+     "Age",
+     "Girl, height in cm",
+     "Boy, height in cm"
+    ],
+    "rows": [
+     [
+      "10",
+      "139",
+      "138"
+     ],
+     [
+      "11",
+      "146",
+      "143"
+     ],
+     [
+      "12",
+      "154",
+      "148"
+     ],
+     [
+      "13",
+      "159",
+      "155"
+     ],
+     [
+      "14",
+      "161",
+      "164"
+     ],
+     [
+      "15",
+      "162",
+      "170"
+     ]
+    ]
+   }
+  },
+  "puberty-s2": {
+   "kind": "text",
+   "title": "Two visits",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented cases for practice",
+   "passage": "<p>Imani, 9, has had body odor and a few oily spots on her forehead since last year. She has no breast buds.</p><p>Leif, 12, tells the nurse that nothing is happening: \"My voice is the same, and I have no beard.\" The examination shows that his testes have begun to grow.</p>"
+  },
+  "puberty-s3": {
+   "kind": "quantitative",
+   "title": "A relay of hormones",
+   "text": "For an invented lesson a class gets three case cards. Each names a link of the chain hypothalamus, pituitary gland, gonads that does not work.",
+   "invented": true,
+   "table": {
+    "caption": "Hormone levels in three teenagers without signs of puberty (invented data for practice)",
+    "cols": [
+     "Case",
+     "Signal from hypothalamus",
+     "Signals from pituitary (LH, FSH)",
+     "Sex hormones"
+    ],
+    "rows": [
+     [
+      "P",
+      "low",
+      "low",
+      "low"
+     ],
+     [
+      "Q",
+      "high",
+      "high",
+      "low"
+     ],
+     [
+      "R",
+      "high",
+      "low",
+      "low"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-puberty-1",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the first visible sign of puberty in most girls?",
+   "options": [
+    "The first period",
+    "The end of growth",
+    "A deeper voice, which is easy to hear within a few weeks",
+    "Breast buds"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In most boys the first sign is growth of the testes, between about 9 and 14 years. It is often not noticed.",
+    "options": [
+     "It comes about two to three years later.",
+     "Growth ends near the close of puberty.",
+     "The voice changes far more in boys, and gradually.",
+     "Right: they usually appear between 8 and 13 years."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-2",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much did the boy grow in his fastest year?",
+   "stimulus": "puberty-s1",
+   "why": {
+    "correct": "From 13 to 14 he grew $164 - 155 = 9$ cm. No other year has a larger difference."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      164,
+      155
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        155,
+        148
+       ]
+      },
+      "why": "This is the year from 12 to 13. Check the next one."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        170,
+        138
+       ]
+      },
+      "why": "This is the growth over five years. Look for the largest step between two birthdays."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-3",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many years earlier was the girl's fastest year?",
+   "stimulus": "puberty-s1",
+   "options": [
+    "Zero, both grew fastest at the same age",
+    "Two",
+    "Four",
+    "One, because she grew by 7 cm between her tenth and her eleventh birthday"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two years is also the average difference between girls and boys.",
+    "options": [
+     "Her largest step is 8 cm between 11 and 12.",
+     "Right: hers was from 11 to 12, his from 13 to 14.",
+     "This would put her peak at about 9 to 10.",
+     "The step from 11 to 12 was larger."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-4",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 12 the girl is 6 cm taller, at 15 she is 8 cm shorter. What explains most of this?",
+   "stimulus": "puberty-s1",
+   "options": [
+    "She ate too little",
+    "Boys grow more in each year of childhood",
+    "He had more years of growth before the spurt",
+    "Girls stop growing at 12, and the values after this age come from errors of measurement"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sex hormones first speed growth up and in the end close the growth zones of the bones.",
+    "options": [
+     "Nothing in the table suggests it.",
+     "Before about 10 girls and boys grow at almost the same pace.",
+     "Right: and his spurt is a little larger too.",
+     "She grew 8 cm more after 12."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-5",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What most likely explains Imani's signs?",
+   "stimulus": "puberty-s2",
+   "options": [
+    "Adrenarche",
+    "Menarche",
+    "The growth spurt",
+    "The end of puberty, since spots on the skin are typical of teenagers near its close"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Adrenarche runs on its own track. The ovaries or testes may start years later.",
+    "options": [
+     "Right: hormones of the adrenal glands rise at about 6 to 8 years.",
+     "She has had no period, and it comes late in puberty.",
+     "It is a matter of height.",
+     "There are no signs that it has even begun in the ovaries."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-6",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What can the nurse tell Leif?",
+   "stimulus": "puberty-s2",
+   "options": [
+    "He is late and needs hormones",
+    "His puberty is almost over",
+    "He should wait for a sign, since nothing can be said before the voice breaks",
+    "His puberty has begun; voice and beard come later"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Usual order in boys: testes, pubic hair, fast growth, voice, beard. A beard is often one of the last signs.",
+    "options": [
+     "At 12 he is well within the usual range.",
+     "He is at its start.",
+     "Growth of the testes is the first sign, and it is there.",
+     "Right: the order is the news here, not the speed."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-7",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do clinicians use Tanner stages and not just age?",
+   "stimulus": "puberty-s2",
+   "options": [
+    "Age is hard to find out",
+    "Children of one age differ by years in maturity",
+    "The stages show how tall someone will be",
+    "Because the stages are reached by each child at one and the same age around the world"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The stages also help in choosing sports groups, judging growth and spotting a puberty that is very early or very late.",
+    "options": [
+     "Most families know a birthday.",
+     "Right: a 12-year-old may be at stage 1 or at stage 4.",
+     "They describe maturity, not final height.",
+     "If this were so, age would do."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-8",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which case are the gonads themselves the weak link?",
+   "stimulus": "puberty-s3",
+   "options": [
+    "P",
+    "R",
+    "Q",
+    "In P, Q and R alike, since the sex hormones are low in each row"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Doctors use just this logic: high LH and FSH with low sex hormones point to the ovaries or testes.",
+    "options": [
+     "Here the first signal is missing, so nothing after it can start.",
+     "The pituitary does not pass the message on.",
+     "Right: the brain sends loud signals, and no sex hormones follow.",
+     "Low sex hormones are the result. Look for the first step that fails."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-9",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are the signals of the brain high in case Q?",
+   "stimulus": "puberty-s3",
+   "options": [
+    "Sex hormones are missing as a brake",
+    "The brain has more cells than before",
+    "High signals cause low sex hormones",
+    "The pituitary makes the sex hormones itself when the gonads fail"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is negative feedback, as in a heater with a thermostat.",
+    "options": [
+     "Right: normally they act back on the brain and calm it.",
+     "The number of cells has nothing to do with it.",
+     "Normally high signals raise them.",
+     "It makes LH and FSH, not sex hormones."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-10",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How would the levels change in case P if the first signal were given as a medicine in natural pulses?",
+   "stimulus": "puberty-s3",
+   "options": [
+    "Nothing changes",
+    "Sex hormones rise, LH and FSH stay low",
+    "The levels fall, because a hormone given from outside switches the body's own ones off",
+    "LH and FSH rise, then sex hormones"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It shows that the clock of puberty is in the brain: the gonads could work years earlier if they were called.",
+    "options": [
+     "The later links are healthy as far as we know.",
+     "The message has to pass through the pituitary.",
+     "A steady high dose can do this. Natural pulses do not.",
+     "Right: the later links work and were just waiting."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-11",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are secondary sex characteristics? Select all that apply.",
+   "options": [
+    "A beard",
+    "The ovaries",
+    "Wider hips",
+    "The testes"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Test question: is the organ itself needed for reproduction? Then it is primary.",
+    "options": [
+     "Correct: it is a sign of maturity and is not needed for having children.",
+     "They are primary: they release eggs and make hormones.",
+     "Correct: the shape of the body changes, not an organ of reproduction.",
+     "They are primary: they make sperm and hormones."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-12",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A girl has her first period at 12 and is 156 cm tall. Her mother asks how much more she will grow. What is usual?",
+   "options": [
+    "Not a centimeter more",
+    "A few centimeters over the next two years or so",
+    "About 25 cm, since the spurt starts now",
+    "It depends on whether the periods come at regular times in the first year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The order spurt, then menarche is quite firm, even though the ages differ widely.",
+    "options": [
+     "Most girls grow about 5 to 7 cm more.",
+     "Right: menarche comes after the peak of growth.",
+     "The spurt has already passed its peak.",
+     "Regular periods say little about height."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-13",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Many boys see some swelling of breast tissue at 13 or 14. What should a boy who worries about it hear?",
+   "options": [
+    "He is turning into a girl",
+    "He has to lose weight",
+    "It is common and mostly goes away in a year or two",
+    "It is a rare disease that has to be operated on in the next few months"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A doctor should look if there is pain, a one-sided lump, or no change after two years.",
+    "options": [
+     "Hormones of both kinds are found in each body.",
+     "It happens in slim boys too.",
+     "Right: it comes from a passing mix of hormones.",
+     "About half of all boys have it for a while."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-14",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which finding is a reason to see a doctor about puberty? Select all that apply.",
+   "options": [
+    "A girl of 7 whose breasts have been growing for months",
+    "A girl of 11 without a period",
+    "A boy of 12 without a beard",
+    "A girl of 13 with uneven periods in the first year"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The next topic gives the borders for very early and very late puberty.",
+    "options": [
+     "Correct: before 8 in girls is early enough to check.",
+     "The average is about 12 to 12.5.",
+     "A beard comes late.",
+     "The first years are often irregular."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-15",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the chain for a girl at the start of puberty.",
+   "why": {
+    "correct": "Brain, gland below the brain, gonads: three links in a row."
+   },
+   "specific": {
+    "frame": "The {a} sends pulses of a hormone. The {b} answers with LH and FSH. The {c} then make more estrogen.",
+    "slots": {
+     "a": {
+      "label": "first link",
+      "options": [
+       "hypothalamus",
+       "uterus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The uterus receives hormones in this chain. It does not start it."
+      }
+     },
+     "b": {
+      "label": "second link",
+      "options": [
+       "pituitary gland",
+       "adrenal gland"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The adrenal glands run on their own track, called adrenarche."
+      }
+     },
+     "c": {
+      "label": "third link",
+      "options": [
+       "ovaries",
+       "bones"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Bones react to estrogen. They do not make it in this chain."
+      }
+     }
+    },
+    "model": "The hypothalamus sends pulses of a hormone. The pituitary gland answers with LH and FSH. The ovaries then make more estrogen."
+   }
+  },
+  {
+   "id": "dvp-puberty-16",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In infancy growth goes from the center of the body outward. What is different in the growth spurt?",
+   "options": [
+    "Hands and feet grow first, the trunk last",
+    "The head grows fastest",
+    "Each part grows at the same speed",
+    "Nothing is different, because the pattern from infancy holds for the whole of life"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why a 13-year-old may look all legs for a year. The proportions settle later.",
+    "options": [
+     "Right: the order is turned around.",
+     "The head is nearly adult in size by then.",
+     "Then shoes would not be outgrown before trousers.",
+     "The proximodistal pattern describes early growth."
+    ]
+   }
+  },
+  {
+   "id": "dvp-puberty-17",
+   "unit": "adolescence-physical-cognitive",
+   "topic": "puberty",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A study asks 40-year-olds at what age they had their first period or their voice broke. What is the main weakness for the voice?",
+   "options": [
+    "Men do not like to talk about it",
+    "The voice does not change in puberty",
+    "Self-report is of no use in the study of the body",
+    "It is a slow change without a clear date"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is one reason why we know the timing of girls' puberty better than that of boys.",
+    "options": [
+     "Some do not, but memory is the larger problem.",
+     "It does, since the larynx grows.",
+     "For the first period it works fairly well, because it is a clear event.",
+     "Right: most men can only guess."
+    ]
+   }
+  }
+ ]
+}
