@@ -1,0 +1,57 @@
+<p>Some equations cannot be solved with algebra. Try $\cos x = x^3$. Before you spend an evening on it, you would like to know that a solution exists. Continuity answers that kind of question.</p>
+
+<h2>The theorem</h2>
+<p>Put a dot at $(a, f(a))$ and another at $(b, f(b))$. Draw a horizontal line at some height $N$ between them. Now join the dots with an unbroken curve. You have to cross the line.</p>
+<figure id="fig-cross" data-fig="intermediate-value-theorem-crossing"><figcaption>The curve may cross more than once. It cannot cross zero times.</figcaption></figure>
+<p>That is the <b>intermediate value theorem</b>, or IVT:</p>
+<p><b>Condition:</b> $f$ is continuous on the closed interval $[a, b]$, and $N$ is a number between $f(a)$ and $f(b)$.</p>
+<p><b>Conclusion:</b> there is at least one $c$ in $[a, b]$ with $f(c) = N$.</p>
+<p>The picture makes it look obvious. A full proof rests on the fact that the real number line has no gaps, and books on analysis give it. If you allow only fractions as inputs, the theorem is false: $x^2 - 2$ goes from −1 at 1 to 2 at 2, and no fraction makes it 0.</p>
+
+<h2>What it promises and what it does not</h2>
+<p>The IVT is an <b>existence theorem</b>. It tells you that a $c$ is there. Compare:</p>
+<table class="compare">
+<thead><tr><th>Claim</th><th>Does the IVT give it?</th></tr></thead>
+<tbody>
+<tr><th>At least one $c$ with $f(c) = N$</th><td>yes</td></tr>
+<tr><th>Exactly one such $c$</th><td>no, there could be three or thirty</td></tr>
+<tr><th>The value of $c$</th><td>no</td></tr>
+<tr><th>Heights outside $f(a)$ to $f(b)$ are not reached</th><td>no, the curve may go higher or lower in between</td></tr>
+<tr><th>Anything at all when $f$ has a break in $[a, b]$</th><td>no</td></tr>
+</tbody>
+</table>
+<p>The last row deserves an example. For $f(x) = \frac{1}{x - 3}$ we have $f(2) = -1$ and $f(5) = \frac{1}{2}$. The outputs change sign, and still $f$ is nowhere 0. The asymptote at 3 lets the graph change sides without crossing.</p>
+
+<h2>Trapping a root</h2>
+<p>Most often the target is $N = 0$. If a continuous function is negative at one end and positive at the other, it has a root between them. To use this for an equation, move everything to one side first.</p>
+<div class="worked">
+<p><b>Worked problem: does a solution exist?</b> Show that $\cos x = x^3$ has a solution.</p>
+<p><b>1. One side:</b> let $g(x) = \cos x - x^3$. A solution of the equation is a root of $g$.</p>
+<p><b>2. Condition:</b> cosine and $x^3$ are continuous everywhere, so $g$ is continuous on $[0, 1]$.</p>
+<p><b>3. Ends:</b> $g(0) = 1 - 0 = 1$, which is positive. $g(1) = \cos 1 - 1 \approx -0.46$, which is negative. (Radians, as always in calculus.)</p>
+<p><b>4. Conclusion:</b> 0 lies between these, so by the IVT there is a $c$ in $(0, 1)$ with $g(c) = 0$, that is, $\cos c = c^3$.</p>
+</div>
+<p>How do you find the interval? Try easy inputs such as 0, 1, −1 and 2 until the sign changes. If you find none, that proves nothing. The function may have no root, or you may have stepped over two at once.</p>
+
+<h2>From "exists" to a number</h2>
+<p>The <b>bisection method</b> squeezes the root. Cut the interval in half and find the sign at the middle. One of the halves still has a sign change, so it still holds a root. Keep it and cut again.</p>
+<figure id="fig-halves" data-fig="intermediate-value-theorem-bisection"><figcaption>After four halvings the root is known to within 0.0625.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: three halvings.</b> Find an interval of width 0.125 that holds a root of $f(x) = x^3 + x - 4$.</p>
+<p><b>1. Start:</b> $f(1) = -2$ and $f(2) = 6$. The root is in $[1, 2]$.</p>
+<p><b>2. Middle 1.5:</b> $3.375 + 1.5 - 4 = 0.875$, positive. Keep $[1, 1.5]$.</p>
+<p><b>3. Middle 1.25:</b> $1.953 + 1.25 - 4 = -0.797$, negative. Keep $[1.25, 1.5]$.</p>
+<p><b>4. Middle 1.375:</b> $2.600 + 1.375 - 4 = -0.025$, negative. Keep $[1.375, 1.5]$.</p>
+<p>After $n$ halvings the width is the first width divided by $2^n$. Ten halvings make it about a thousand times shorter.</p>
+</div>
+
+<h2>A surprising use</h2>
+<p>At this moment there are two points on the equator, exactly opposite each other, with the same air temperature. Pick a point and let $d$ be its temperature minus the temperature opposite. Walk halfway around: now the two points have swapped places, so $d$ has changed its sign. Temperature varies continuously from place to place, so somewhere on the walk $d$ was 0.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Not mentioning continuity.</b> Without it the argument has no reason. Say why $f$ is continuous.</li>
+<li><b>Using ends with the same sign to rule out a root.</b> The theorem stays silent there.</li>
+<li><b>Claiming exactly one root.</b> You need an extra reason, such as a function that keeps rising.</li>
+<li><b>Checking the sign of the wrong function.</b> For $h(x) = k(x)$, test the difference $h(x) - k(x)$.</li>
+</ul>

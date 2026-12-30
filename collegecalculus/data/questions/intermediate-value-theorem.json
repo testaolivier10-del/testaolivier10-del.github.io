@@ -1,0 +1,644 @@
+{
+ "stimuli": {
+  "intermediate-value-theorem-s1": {
+   "kind": "quantitative",
+   "title": "A dive log",
+   "text": "A diver checks the depth now and then. Between the readings the depth changes continuously.",
+   "invented": true,
+   "table": {
+    "caption": "Depth during one dive (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "0",
+     "4",
+     "9",
+     "15",
+     "20"
+    ],
+    "rows": [
+     [
+      "Depth (m)",
+      "0",
+      "14",
+      "9",
+      "22",
+      "0"
+     ]
+    ]
+   }
+  },
+  "intermediate-value-theorem-s2": {
+   "kind": "quantitative",
+   "title": "Halving a table",
+   "text": "The function $f(x) = x^3 + 3x - 9$ is a polynomial, so it is continuous. Some of its values are listed.",
+   "invented": true,
+   "table": {
+    "caption": "Values of $f$, rounded (invented data for practice)",
+    "cols": [
+     "$x$",
+     "1",
+     "1.5",
+     "1.5625",
+     "1.625",
+     "1.75",
+     "2"
+    ],
+    "rows": [
+     [
+      "$f(x)$",
+      "−5",
+      "−1.125",
+      "−0.498",
+      "0.166",
+      "1.609",
+      "5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-intermediate-value-theorem-1",
+   "unit": "continuity",
+   "topic": "intermediate-value-theorem",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What must be true of $f$ on $[a, b]$ before you may use the intermediate value theorem?",
+   "options": [
+    "$f$ is continuous on $[a, b]$",
+    "$f(a)$ and $f(b)$ have opposite signs",
+    "$f$ rises steadily from $a$ to $b$",
+    "$f$ is given by a single formula"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Check the condition, then the target height, then state the conclusion.",
+    "options": [
+     "Right: that is the single condition. Both ends are included.",
+     "That helps when you look for a zero. For another target height it is not needed.",
+     "The curve may wander up and down in between.",
+     "A table or a graph works too, if you know that the function is continuous."
+    ]
+   }
+  },
+  {
+   "id": "ccl-intermediate-value-theorem-2",
+   "unit": "continuity",
+   "topic": "intermediate-value-theorem",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the smallest number of times at which the diver is 12 m deep?",
+   "stimulus": "intermediate-value-theorem-s1",
+   "why": {
+    "correct": "12 lies between 0 and 14, between 14 and 9, between 9 and 22, and between 22 and 0. Each stretch gives at least one time, so there are at least 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Use every stretch between readings, not only the whole dive."
+     },
+     {
+      "value": 2,
+      "why": "Check the middle stretches too: 14 to 9 and 9 to 22 both pass through 12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-intermediate-value-theorem-3",
+   "unit": "continuity",
+   "topic": "intermediate-value-theorem",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "On which stretches is a depth of 20 m guaranteed? Select all that apply.",
+   "stimulus": "intermediate-value-theorem-s1",
+   "options": [
+    "0 to 4 min",
+    "4 to 9 min",
+    "9 to 15 min",
+    "15 to 20 min"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Compare the target with the two readings at the ends of a stretch.",
+    "options": [
+     "20 is not between 0 and 14.",
+     "20 is not between 14 and 9.",
+     "Right: 20 lies between 9 and 22.",
+     "Right: 20 lies between 22 and 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-intermediate-value-theorem-4",
+   "unit": "continuity",
+   "topic": "intermediate-value-theorem",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Did the diver ever go to 25 m?",
+   "stimulus": "intermediate-value-theorem-s1",
+   "options": [
+    "Yes, because depth is continuous",
+    "No, because the deepest reading is 22 m",
+    "The log does not tell us",
+    "Yes, at a time between 9 and 15 min"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The theorem gives you what must happen. It does not list what else could happen.",
+    "options": [
+     "Continuity gives the heights between two readings. 25 is above both ends of each stretch.",
+     "The diver may have gone deeper between two readings.",
+     "Right: the theorem promises values between readings, and it does not forbid other values.",
+     "9 and 22 are the readings there, and 25 is not between them."
+    ]
+   }
+  },
+  {
+   "id": "ccl-intermediate-value-theorem-5",
+   "unit": "continuity",
+   "topic": "intermediate-value-theorem",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is it reasonable to treat the depth as continuous?",
+   "stimulus": "intermediate-value-theorem-s1",
+   "options": [
+    "The readings in the log are whole numbers of meters",
+    "A diver passes through each depth on the way",
+    "The dive starts and ends at 0 m",
+    "The log has five readings, which is enough to be sure"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In a story, continuity comes from what the quantity is, not from the data.",
+    "options": [
+     "Rounded readings say nothing about what happens between them.",
+     "Right: moving from 9 m to 22 m takes time, and no depth can be skipped.",
+     "A function with jumps could do that as well.",
+     "No number of readings can show that there are no jumps between them."
+    ]
+   }
+  },
+  {
+   "id": "ccl-intermediate-value-theorem-6",
+   "unit": "continuity",
+   "topic": "intermediate-value-theorem",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "The bisection method starts with $[1, 2]$. The first midpoint is 1.5. What is the next midpoint?",
+   "stimulus": "intermediate-value-theorem-s2",
+   "why": {
+    "correct": "$f(1.5)$ is negative and $f(2)$ is positive, so the root is in $[1.5, 2]$. Its midpoint is 1.75."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        1.5,
+        2
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 1.25,
+      "why": "That is the middle of $[1, 1.5]$, where both ends are negative. Keep the half with a sign change."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-intermediate-value-theorem-7",
+   "unit": "continuity",
+   "topic": "intermediate-value-theorem",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which is the shortest interval in the table that must contain a root?",
+   "stimulus": "intermediate-value-theorem-s2",
+   "options": [
+    "$[1.5, 1.5625]$",
+    "$[1.625, 1.75]$",
+    "$[1.5, 1.75]$",
+    "$[1.5625, 1.625]$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look for neighbors in the table with opposite signs.",
+    "options": [
+     "Both outputs are negative there.",
+     "Both outputs are positive there.",
+     "It does contain a root, but a shorter one is available.",
+     "Right: the outputs −0.498 and 0.166 have opposite signs."
+    ]
+   }
+  },
+  {
+   "id": "ccl-intermediate-value-theorem-8",
+   "unit": "continuity",
+   "topic": "intermediate-value-theorem",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Starting from $[1, 2]$, how many halvings make the interval shorter than 0.01?",
+   "stimulus": "intermediate-value-theorem-s2",
+   "why": {
+    "correct": "After $n$ halvings the width is $\\frac{1}{2^n}$. Since $2^6 = 64$ and $2^7 = 128$, you need 7: $\\frac{1}{128} \\approx 0.0078$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      6,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "$\\frac{1}{64} \\approx 0.0156$, which is still too wide."
+     },
+     {
+      "value": 100,
+      "why": "Each step halves the width; it does not take away 0.01."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-intermediate-value-theorem-9",
+   "unit": "continuity",
+   "topic": "intermediate-value-theorem",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What more would you need in order to say that $f$ has <b>exactly one</b> root in $[1, 2]$?",
+   "stimulus": "intermediate-value-theorem-s2",
+   "options": [
+    "That the outputs $f(1)$ and $f(2)$ have opposite signs",
+    "That $f(x)$ goes up the whole way from 1 to 2",
+    "That $f$ is continuous on $[1, 2]$",
+    "That a midpoint gives exactly 0"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"At least one\" comes from the theorem. \"At most one\" needs a second reason.",
+    "options": [
+     "This gives at least one root. There could still be three.",
+     "Right: a function that keeps rising can pass through 0 once at most.",
+     "That is already used for at least one root.",
+     "This finds one root and does not exclude others."
+    ]
+   }
+  },
+  {
+   "id": "ccl-intermediate-value-theorem-10",
+   "unit": "continuity",
+   "topic": "intermediate-value-theorem",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which intervals does the theorem guarantee a root of $x^3 - 5x^2 + 3$? Select all that apply.",
+   "options": [
+    "$[-1, 0]$",
+    "$[0, 1]$",
+    "$[1, 2]$",
+    "$[4, 5]$",
+    "$[5, 6]$"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Put in the ends and look for opposite signs. A cubic has at most three real roots, so these are all of them.",
+    "options": [
+     "Right: the outputs are −3 and 3.",
+     "Right: the outputs are 3 and −1.",
+     "Both outputs are negative, −1 and −9.",
+     "Right: the outputs are −13 and 3.",
+     "Both outputs are positive, 3 and 39."
+    ]
+   }
+  },
+  {
+   "id": "ccl-intermediate-value-theorem-11",
+   "unit": "continuity",
+   "topic": "intermediate-value-theorem",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to show that $2^x = 5 - x^2$ has a solution. Which function and interval work?",
+   "options": [
+    "$2^x + x^2 - 5$ on $[1, 2]$",
+    "$2^x + x^2 - 5$ on $[0, 1]$",
+    "$2^x - x^2 - 5$ on $[1, 2]$",
+    "$\\frac{2^x}{5 - x^2}$ on $[1, 2]$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Move everything to one side, then look for a sign change.",
+    "options": [
+     "Right: it is continuous, with outputs −2 at 1 and 3 at 2, so it is 0 in between.",
+     "The outputs are −4 and −2, with no change of sign.",
+     "Moving $5 - x^2$ to the left gives $+x^2$, not $-x^2$.",
+     "A solution makes this quotient 1, not 0. Its outputs are 0.5 and 4, so you would aim at 1."
+    ]
+   }
+  },
+  {
+   "id": "ccl-intermediate-value-theorem-12",
+   "unit": "continuity",
+   "topic": "intermediate-value-theorem",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$\\tan\\frac{\\pi}{4} = 1$ and $\\tan\\frac{3\\pi}{4} = -1$, but tangent is never 0 between them. Why does this not break the theorem?",
+   "options": [
+    "0 is not between −1 and 1",
+    "The outputs are in the wrong order",
+    "Tangent is not continuous at $\\frac{\\pi}{2}$",
+    "The theorem is about polynomials"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With the condition missing, the conclusion may be true or false. Here it is false.",
+    "options": [
+     "It is. The target height is fine.",
+     "The theorem works whether the function starts high or low.",
+     "Right: the interval contains an asymptote, so the condition fails and nothing is promised.",
+     "It holds for any continuous function."
+    ]
+   }
+  },
+  {
+   "id": "ccl-intermediate-value-theorem-13",
+   "unit": "continuity",
+   "topic": "intermediate-value-theorem",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "$f$ is continuous on $[2, 7]$, with $f(2) = -3$ and $f(7) = 8$. For how many whole numbers $k$ strictly between −3 and 8 must $f(x) = k$ have a solution?",
+   "why": {
+    "correct": "All of −2, −1, 0, up to 7 lie between the end values. That is $7 - (-2) + 1 = 10$ numbers."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        7,
+        -2
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "Count again: from −2 to 7, with 0 counted once."
+     },
+     {
+      "value": 9,
+      "why": "Add 1 when you count from −2 to 7 with both ends included."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-intermediate-value-theorem-14",
+   "unit": "continuity",
+   "topic": "intermediate-value-theorem",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Bisection starts with an interval of width 3. How wide is it after 5 halvings?",
+   "why": {
+    "correct": "$\\frac{3}{2^5} = \\frac{3}{32} \\approx 0.094$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.3,
+      "why": "Halving five times divides by $2^5 = 32$, not by $2 \\cdot 5 = 10$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-intermediate-value-theorem-15",
+   "unit": "continuity",
+   "topic": "intermediate-value-theorem",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$f$ is continuous on $[0, 6]$, with $f(0) = 5$ and $f(6) = 2$. To show that $f(c) = c$ for some $c$, you use $g(x) = f(x) - x$. What is $g(6)$?",
+   "why": {
+    "correct": "$g(6) = 2 - 6 = -4$ and $g(0) = 5 - 0 = 5$. $g$ is continuous and changes sign, so $g(c) = 0$ for some $c$, which means $f(c) = c$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is $f(6)$. Subtract the input as well."
+     },
+     {
+      "value": 4,
+      "why": "The order is $f(x) - x$, so the result is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-intermediate-value-theorem-16",
+   "unit": "continuity",
+   "topic": "intermediate-value-theorem",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which argument shows that some number $c$ has $c^3 = 20$?",
+   "options": [
+    "$20$ is positive, so it has a cube root",
+    "A calculator shows $2.7144$",
+    "$2^3$ and $3^3$ are whole numbers, and so is $20$ itself",
+    "$x^3$ is continuous, and $2^3 \\lt 20 \\lt 3^3$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is how calculus knows that roots exist at all.",
+    "options": [
+     "That assumes what you want to show.",
+     "That cubes to nearly 20. It does not show that some number gives exactly 20.",
+     "So they are, but the key point is that 20 lies between them.",
+     "Right: it runs from 8 to 27 without a break, so it is 20 somewhere between 2 and 3."
+    ]
+   }
+  },
+  {
+   "id": "ccl-intermediate-value-theorem-17",
+   "unit": "continuity",
+   "topic": "intermediate-value-theorem",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does each polynomial of degree 5 have at least one real root?",
+   "options": [
+    "It has 5 factors, so it has 5 real roots",
+    "Its two ends go opposite ways",
+    "Its constant term is one of its roots",
+    "It is continuous, and that is enough"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same reasoning works for any odd degree. It fails for even degrees, where both ends point the same way.",
+    "options": [
+     "Some of its roots may not be real.",
+     "Right: far out on one side it is negative and on the other positive, so it crosses 0 in between.",
+     "The constant term is the output at 0. It is not a root in general.",
+     "$x^2 + 1$ is continuous too, and it has no real root."
+    ]
+   }
+  },
+  {
+   "id": "ccl-intermediate-value-theorem-18",
+   "unit": "continuity",
+   "topic": "intermediate-value-theorem",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the proof that $\\ln x = 4 - x$ has a solution in $[2, 3]$.",
+   "why": {
+    "correct": "Function, condition, two signs, conclusion. That order works for every problem of this kind."
+   },
+   "specific": {
+    "frame": "Let g(x) = ___. It is ___. Since g(2) is ___ and g(3) is ___, there is a c in between with g(c) = 0.",
+    "slots": {
+     "a": {
+      "label": "Function",
+      "options": [
+       "ln x + x − 4",
+       "ln x − x − 4"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Moving 4 − x to the left side changes both signs."
+      }
+     },
+     "b": {
+      "label": "Condition",
+      "options": [
+       "continuous on [2, 3]",
+       "positive on [2, 3]"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is negative at 2. The condition you need is continuity."
+      }
+     },
+     "c": {
+      "label": "g(2)",
+      "options": [
+       "negative",
+       "positive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "$\\ln 2 + 2 - 4 \\approx -1.31$."
+      }
+     },
+     "d": {
+      "label": "g(3)",
+      "options": [
+       "positive",
+       "negative"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "$\\ln 3 + 3 - 4 \\approx 0.10$."
+      }
+     }
+    },
+    "model": "Let g(x) = ln x + x − 4. It is continuous on [2, 3]. Since g(2) is negative and g(3) is positive, there is a c in between with g(c) = 0."
+   }
+  }
+ ]
+}

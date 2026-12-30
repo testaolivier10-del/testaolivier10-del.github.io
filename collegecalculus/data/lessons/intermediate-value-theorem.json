@@ -1,0 +1,71 @@
+{
+ "topic": "intermediate-value-theorem",
+ "hook": "Drive from Denver, high in the mountains, down to the sea. At some moment you were exactly 1,000 meters above sea level. You may not have noticed when, and it may have happened several times. But you cannot have skipped it.",
+ "prereq": [
+  {
+   "q": "Where is $\\frac{1}{x - 4}$ continuous?",
+   "options": [
+    "at each $x \\ne 4$",
+    "at each real $x$",
+    "for $x \\gt 4$ and nowhere else"
+   ],
+   "correct": 0,
+   "why": "A quotient of polynomials is continuous wherever its bottom is not 0.",
+   "review": "continuity-point"
+  },
+  {
+   "q": "A function has the limits 2 and 5 on the two sides of a point. What is that called?",
+   "options": [
+    "A jump discontinuity",
+    "A removable discontinuity",
+    "An infinite discontinuity"
+   ],
+   "correct": 0,
+   "why": "Both sides reach a number, and the numbers differ.",
+   "review": "types-discontinuity"
+  }
+ ],
+ "figure": {
+  "figure": "intermediate-value-theorem-crossing",
+  "caption": "Try to draw a path from the left dot to the right dot that avoids the orange line. A pen that stays on the paper cannot do it."
+ },
+ "chain": [
+  {
+   "cause": "$f$ is continuous on $[a, b]$",
+   "effect": "its graph has no gaps between the two ends"
+  },
+  {
+   "cause": "$N$ lies between $f(a)$ and $f(b)$",
+   "effect": "the graph starts on one side of height $N$ and ends on the other"
+  },
+  {
+   "cause": "It has to get across",
+   "effect": "$f(c) = N$ for at least one $c$ between $a$ and $b$"
+  },
+  {
+   "cause": "Take $N = 0$",
+   "effect": "a change of sign traps a root"
+  }
+ ],
+ "ideas": [
+  "Two things to check: continuity on the closed interval, and a target between the two end values.",
+  "To solve an equation, move everything to one side and look for a sign change.",
+  "The theorem says \"at least one\". It does not say where, how many, or that other heights are missed.",
+  "Bisection turns the promise into a number: halve, keep the half with the sign change, repeat."
+ ],
+ "misconception": {
+  "wrong": "$f(1)$ and $f(4)$ are both positive, so $f$ has no root in $[1, 4]$.",
+  "right": "The theorem is silent when the signs agree. The curve could dip below 0 and come back up."
+ },
+ "check": [
+  "ccl-intermediate-value-theorem-1",
+  "ccl-intermediate-value-theorem-2",
+  "ccl-intermediate-value-theorem-3",
+  "ccl-intermediate-value-theorem-4",
+  "ccl-intermediate-value-theorem-6",
+  "ccl-intermediate-value-theorem-7",
+  "ccl-intermediate-value-theorem-10",
+  "ccl-intermediate-value-theorem-12"
+ ],
+ "summary": "If $f$ is continuous on $[a, b]$, it takes each value between $f(a)$ and $f(b)$. A sign change therefore traps a root, and halving the interval finds it as closely as you like. The theorem promises at least one input and says nothing when continuity is missing or the target is outside the end values."
+}
