@@ -1,0 +1,581 @@
+{
+ "stimuli": {
+  "postpartum-s1": {
+   "kind": "quantitative",
+   "title": "Four new parents",
+   "text": "A nurse calls families after a birth and takes notes.",
+   "invented": true,
+   "table": {
+    "caption": "Notes from four calls (invented data for practice)",
+    "cols": [
+     "Parent",
+     "Time since birth",
+     "What the nurse hears"
+    ],
+    "rows": [
+     [
+      "Ilse",
+      "4 days",
+      "cries at a song on the radio, laughs a minute later, sleeps when the baby sleeps"
+     ],
+     [
+      "Xiomara",
+      "9 weeks",
+      "no joy in anything for a month, lies awake while the baby sleeps, feels worthless"
+     ],
+     [
+      "Winona",
+      "8 days",
+      "has hardly slept in three days, says the baby has been swapped, is confused"
+     ],
+     [
+      "Dov, a father",
+      "5 months",
+      "irritable, avoids home, has stopped seeing friends since the third month"
+     ]
+    ]
+   }
+  },
+  "postpartum-s2": {
+   "kind": "quantitative",
+   "title": "Screening at the six week visit",
+   "text": "A clinic gives the ten-question Edinburgh scale to 500 mothers. All of them also have a long interview, which decides who is depressed.",
+   "invented": true,
+   "table": {
+    "caption": "Screening and interview for 500 mothers (invented data for practice)",
+    "cols": [
+     "Screening result",
+     "Depressed (interview)",
+     "Not depressed (interview)"
+    ],
+    "rows": [
+     [
+      "High score",
+      "51",
+      "39"
+     ],
+     [
+      "Low score",
+      "9",
+      "401"
+     ]
+    ]
+   }
+  },
+  "postpartum-s3": {
+   "kind": "text",
+   "title": "Forty days",
+   "source": "Invented case for practice",
+   "passage": "In Leticia's family, a new mother does not cook, clean or lift anything for forty days. Her aunts bring soup. \"My American friends feel sorry for me, because I am not supposed to go out,\" she says. \"I feel sorry for them. One went back to work after twelve days. Nobody had washed her hair for her.\"<br>Her friend Bea answers: \"I would go mad with four aunts in the kitchen. I wanted to walk. But I would have taken the soup.\""
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-postpartum-1",
+   "unit": "birth-newborn",
+   "topic": "postpartum",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How long do the baby blues usually last?",
+   "options": [
+    "About a year",
+    "Until the mother stops nursing",
+    "About three months",
+    "Two weeks at most"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two weeks is the line that doctors use when they tell the blues from depression.",
+    "options": [
+     "That would point to another problem.",
+     "Nursing can go on for months. The blues do not.",
+     "By then something more than the blues is going on.",
+     "Right: they start in the first days and pass by themselves."
+    ]
+   }
+  },
+  {
+   "id": "dvp-postpartum-2",
+   "unit": "birth-newborn",
+   "topic": "postpartum",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which parent needs emergency help today?",
+   "stimulus": "postpartum-s1",
+   "options": [
+    "Ilse",
+    "Xiomara",
+    "Winona",
+    "Dov"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Psychosis after a birth is rare, starts suddenly and can be treated. Someone has to stay with her.",
+    "options": [
+     "Quick changes of mood on day four are typical.",
+     "She needs help soon, and an appointment this week is right unless she is in danger.",
+     "Right: confusion and a false belief with almost no sleep point to postpartum psychosis.",
+     "He needs an appointment. Nothing here points to an emergency."
+    ]
+   }
+  },
+  {
+   "id": "dvp-postpartum-3",
+   "unit": "birth-newborn",
+   "topic": "postpartum",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What tells Xiomara's state from Ilse's?",
+   "stimulus": "postpartum-s1",
+   "options": [
+    "How long it lasts and how much it takes away",
+    "Xiomara cries and Ilse does not",
+    "Ilse has more help at home",
+    "Xiomara has a weaker character"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two weeks, and daily life: these are the two questions to ask.",
+    "options": [
+     "Right: a month without joy, against tears that pass within minutes.",
+     "It is Ilse who is described as crying.",
+     "The notes do not say so.",
+     "Depression is an illness and not a flaw."
+    ]
+   }
+  },
+  {
+   "id": "dvp-postpartum-4",
+   "unit": "birth-newborn",
+   "topic": "postpartum",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The nurse writes for Dov: \"Screen for depression.\" Is that reasonable?",
+   "stimulus": "postpartum-s1",
+   "options": [
+    "No, since it takes the hormones of a birth mother",
+    "Yes, since fathers can become depressed after a birth",
+    "No, since he would say so himself if he were ill",
+    "Yes, since each father becomes depressed at some point"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A depressed father affects the child and the mother as well. Adoptive parents can be affected too.",
+    "options": [
+     "Hormones are one of several causes. Lost sleep, worry and earlier depression count too.",
+     "Right: about one in ten does, often three to six months after the birth.",
+     "Many do not, and in men it often shows as anger or retreat.",
+     "Most do not."
+    ]
+   }
+  },
+  {
+   "id": "dvp-postpartum-5",
+   "unit": "birth-newborn",
+   "topic": "postpartum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the depressed mothers did the scale find?",
+   "stimulus": "postpartum-s2",
+   "why": {
+    "correct": "60 mothers were depressed, and 51 had a high score: $\\frac{51}{60} = 85\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      51,
+      {
+       "fn": "add",
+       "args": [
+        51,
+        9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        51,
+        {
+         "fn": "add",
+         "args": [
+          51,
+          39
+         ]
+        }
+       ]
+      },
+      "why": "That is the share of high scores that were right. Divide by the 60 depressed mothers."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        51,
+        500
+       ]
+      },
+      "why": "Divide by the depressed mothers, and not by all 500."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-postpartum-6",
+   "unit": "birth-newborn",
+   "topic": "postpartum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the mothers with a high score were depressed?",
+   "stimulus": "postpartum-s2",
+   "why": {
+    "correct": "90 mothers had a high score: $\\frac{51}{90} = 57\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      51,
+      {
+       "fn": "add",
+       "args": [
+        51,
+        39
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        51,
+        60
+       ]
+      },
+      "why": "That is the share of depressed mothers who were found. Here divide by the 90 high scores."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-postpartum-7",
+   "unit": "birth-newborn",
+   "topic": "postpartum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of all 500 mothers were depressed?",
+   "stimulus": "postpartum-s2",
+   "why": {
+    "correct": "$\\frac{51 + 9}{500} = 12\\%$, close to the one in eight found in US surveys."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        51,
+        9
+       ]
+      },
+      500
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          51,
+          39
+         ]
+        },
+        500
+       ]
+      },
+      "why": "That is the share with a high score. Add the two numbers in the column \"Depressed\"."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-postpartum-8",
+   "unit": "birth-newborn",
+   "topic": "postpartum",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What should happen after a high score?",
+   "stimulus": "postpartum-s2",
+   "options": [
+    "Treatment for depression starts the same day",
+    "Nothing, since the scale is wrong so often",
+    "The mother takes the scale again until the score is low",
+    "A professional talks with her"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the same logic as in prenatal screening: a screen sorts, and a diagnosis follows.",
+    "options": [
+     "39 of the 90 had no depression, so the score by itself is not enough.",
+     "It found 85% of the depressed mothers.",
+     "That would hide the problem.",
+     "Right: the scale points to people, and a conversation makes the diagnosis."
+    ]
+   }
+  },
+  {
+   "id": "dvp-postpartum-9",
+   "unit": "birth-newborn",
+   "topic": "postpartum",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do Leticia's forty days have in common with \"sitting the month\" in China?",
+   "stimulus": "postpartum-s3",
+   "options": [
+    "Both are based on trials that showed a drop in depression",
+    "Rest and help from others are planned for the mother",
+    "Both keep the father away from the child",
+    "Both end with a return to paid work"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The Spanish name is <i>la cuarentena</i>, from the word for forty.",
+    "options": [
+     "They are old customs, and studies of their effect are mixed.",
+     "Right: many cultures set aside about a month, with food, warmth and relatives.",
+     "The passage says nothing about that.",
+     "They are about recovery at home."
+    ]
+   }
+  },
+  {
+   "id": "dvp-postpartum-10",
+   "unit": "birth-newborn",
+   "topic": "postpartum",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Bea's answer points to a finding from studies of such customs. Which one?",
+   "stimulus": "postpartum-s3",
+   "options": [
+    "Rest harms a mother's health",
+    "Soup is the part that works",
+    "Help protects when it is wanted",
+    "Younger women have no need of support"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What counts is how supported a mother feels, and not the number of helpers.",
+    "options": [
+     "Early walking is good for the blood, but rest and help are valuable too.",
+     "Nobody has tested the soup by itself.",
+     "Right: support that is unwelcome or full of conflict does not lower the risk.",
+     "She says that she would have taken some of it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-postpartum-11",
+   "unit": "birth-newborn",
+   "topic": "postpartum",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In Bronfenbrenner's terms, what is a country's law on paid leave for new parents?",
+   "stimulus": "postpartum-s3",
+   "options": [
+    "Part of the macrosystem, felt in the baby's daily life",
+    "A microsystem",
+    "A mesosystem",
+    "It lies outside the systems he described"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Some books place a single law in the exosystem. The path is the same: from law to job to home.",
+    "options": [
+     "Right: the law shapes who is at home, and so it reaches the baby.",
+     "A microsystem is a setting the baby is in, such as the family.",
+     "That is a link between two of the baby's settings.",
+     "Laws and customs are part of the model."
+    ]
+   }
+  },
+  {
+   "id": "dvp-postpartum-12",
+   "unit": "birth-newborn",
+   "topic": "postpartum",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes are typical in the first six weeks after a birth? Select all that apply.",
+   "options": [
+    "The uterus shrinks back to about its old size",
+    "A fever of 39 °C (102 °F) in the second week",
+    "Estrogen and progesterone fall sharply in the first days",
+    "Heavy bleeding that soaks a pad within an hour"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Severe headache, chest pain, trouble breathing and a swollen, painful leg are also reasons to get help at once, for up to a year.",
+    "options": [
+     "Typical: it is helped by oxytocin.",
+     "Fever is a warning sign of infection.",
+     "Typical: the placenta, which made most of them, is gone.",
+     "That is an emergency. Lighter bleeding that fades over weeks is typical."
+    ]
+   }
+  },
+  {
+   "id": "dvp-postpartum-13",
+   "unit": "birth-newborn",
+   "topic": "postpartum",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about the causes of postpartum depression is best supported? Select all that apply.",
+   "options": [
+    "It comes from hormones and from nothing else",
+    "Earlier depression and lack of support raise the risk",
+    "It is found in rich countries alone",
+    "It shows that the child was not wanted"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Several causes add up, as in the diathesis-stress model.",
+    "options": [
+     "Hormones fall in all mothers, and most do not become depressed.",
+     "Supported: these are among the strongest risk factors.",
+     "Rates are as high or higher in many low-income countries.",
+     "It also affects parents who longed for the child."
+    ]
+   }
+  },
+  {
+   "id": "dvp-postpartum-14",
+   "unit": "birth-newborn",
+   "topic": "postpartum",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the 1970s two doctors claimed that mothers had to hold their babies in the first hours or the bond would suffer. What did later research show?",
+   "options": [
+    "The first hours decide the relation for life",
+    "Early contact is harmful to babies",
+    "Early contact is good but not required",
+    "Closeness depends on giving birth oneself"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The claim did some good, since it opened hospital doors. As a rule about nature it was wrong, and it frightened many parents.",
+    "options": [
+     "No lasting effect of the first hours was confirmed.",
+     "It helps warmth, breathing and feeding.",
+     "Right: adoptive parents and parents of ill newborns grow close to their children too.",
+     "Fathers and adoptive parents show that it does not."
+    ]
+   }
+  },
+  {
+   "id": "dvp-postpartum-15",
+   "unit": "birth-newborn",
+   "topic": "postpartum",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Choose the right word for each case.",
+   "why": {
+    "correct": "Ask when it started, how long it lasts, and whether the person is in touch with reality."
+   },
+   "specific": {
+    "frame": "Tears and worry on day three that pass in a week: ___. Low mood and no interest for two months: ___. Sudden confusion and false beliefs in week two: ___.",
+    "slots": {
+     "a": {
+      "label": "Day three",
+      "options": [
+       "the baby blues",
+       "postpartum depression"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That lasts two weeks or longer."
+      }
+     },
+     "b": {
+      "label": "Two months",
+      "options": [
+       "postpartum depression",
+       "the baby blues"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They are gone within about two weeks."
+      }
+     },
+     "c": {
+      "label": "Week two",
+      "options": [
+       "postpartum psychosis",
+       "postpartum depression"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Confusion and false beliefs go beyond depression alone."
+      }
+     }
+    },
+    "model": "Day three: the baby blues. Two months: postpartum depression. Sudden confusion: postpartum psychosis."
+   }
+  }
+ ]
+}
