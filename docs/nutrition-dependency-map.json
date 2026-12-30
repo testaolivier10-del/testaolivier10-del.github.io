@@ -847,7 +847,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "hydrogenation and trans fats explained"
   },
@@ -5234,6 +5238,79 @@
    "dependsOn": [
     "arachidonic-acid",
     "epa"
+   ]
+  },
+  {
+   "id": "hydrogenation",
+   "term": "hydrogenation",
+   "aliases": [
+    "hydrogenated"
+   ],
+   "taughtIn": "trans-fats",
+   "dependsOn": [
+    "double-bond",
+    "unsaturated-fatty-acid"
+   ]
+  },
+  {
+   "id": "partially-hydrogenated-oil",
+   "term": "partially hydrogenated oil",
+   "aliases": [
+    "partially hydrogenated oils"
+   ],
+   "taughtIn": "trans-fats",
+   "dependsOn": [
+    "hydrogenation"
+   ]
+  },
+  {
+   "id": "fully-hydrogenated-oil",
+   "term": "fully hydrogenated oil",
+   "aliases": [
+    "fully hydrogenated oils"
+   ],
+   "taughtIn": "trans-fats",
+   "dependsOn": [
+    "hydrogenation",
+    "saturated-fatty-acid"
+   ]
+  },
+  {
+   "id": "cis-double-bond",
+   "term": "cis double bond",
+   "aliases": [
+    "cis double bonds",
+    "cis fatty acid",
+    "cis fatty acids"
+   ],
+   "taughtIn": "trans-fats",
+   "dependsOn": [
+    "double-bond"
+   ]
+  },
+  {
+   "id": "trans-fat",
+   "term": "trans fat",
+   "aliases": [
+    "trans fats",
+    "trans fatty acid",
+    "trans fatty acids"
+   ],
+   "taughtIn": "trans-fats",
+   "dependsOn": [
+    "cis-double-bond"
+   ]
+  },
+  {
+   "id": "interesterification",
+   "term": "interesterification",
+   "aliases": [
+    "interesterified"
+   ],
+   "taughtIn": "trans-fats",
+   "dependsOn": [
+    "triglyceride",
+    "fully-hydrogenated-oil"
    ]
   }
  ],
