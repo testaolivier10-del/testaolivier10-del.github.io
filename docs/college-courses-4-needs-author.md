@@ -94,3 +94,7 @@ Doubts for a person, one line each.
 - Developmental Psychology chapters 17 and 18: facts written from memory are listed in the two self reports.
 - Nutrition chapter 17 (illness): a dietitian or nurse should read all six topics before launch. Facts written from memory are listed in `college-courses-4-reviews/nutrition-clinical-nutrition-self.md`.
 - Nutrition 17.6: trials on the neutropenic diet disagree (a trial of December 2025 favors the restriction). The page takes no side. Check for newer guidance before launch.
+- Nutrition 15.5 and 15.7 (infant formula, solid foods): CDC, FDA and AAP pages as of December 30, 2026. A pediatrician should read both, and the CDC formula page should be opened again on the day of launch. No homemade recipe is given.
+- Nutrition 15.4: advice on HIV and breastfeeding is told in one line ("depends on treatment"), from memory; the AAP statement of 2022 that was read still advised against it. Check the current AAP and CDC wording.
+- Nutrition 16.3 (teenagers): general warning signs of eating disorders and 988, no numbers. A clinician should read it once. Nutrition 16.6 (medicines): a pharmacist should read it once.
+- Nutrition chapters 15 and 16: facts written from memory are listed in the two self reports.
