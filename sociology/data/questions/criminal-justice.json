@@ -1,0 +1,611 @@
+{
+ "stimuli": {
+  "criminal-justice-s1": {
+   "kind": "quantitative",
+   "title": "How federal cases end",
+   "text": "In a year about 72,000 people had their federal criminal cases decided. The table shows how.",
+   "source": "Pew Research Center, June 2023, from federal court data",
+   "table": {
+    "caption": "Federal criminal defendants, United States, fiscal year 2022",
+    "cols": [
+     "Outcome",
+     "Share of defendants"
+    ],
+    "rows": [
+     [
+      "Pleaded guilty",
+      "89.5%"
+     ],
+     [
+      "Case dismissed",
+      "8.2%"
+     ],
+     [
+      "Went to trial and was convicted",
+      "1.9%"
+     ],
+     [
+      "Went to trial and was acquitted",
+      "0.4%"
+     ]
+    ]
+   }
+  },
+  "criminal-justice-s2": {
+   "kind": "text",
+   "title": "Two people, one charge",
+   "text": "Read what happened to two people charged with the same theft. Neither has been convicted.",
+   "source": "Invented passage for practice",
+   "passage": "A judge sets bail at \\$2,000 for each. <b>Wes</b> has savings. He pays by noon and goes back to work. He meets his lawyer three times. The lawyer finds a witness, and after five months the charge is dropped.<br><b>Zoe</b> earns the same per hour and has \\$140. She stays in jail. After nine days she loses her job, and the landlord writes. On day 16 she is told: ‘Plead guilty, and you can go home today, with the time you've served.' She signs."
+  },
+  "criminal-justice-s3": {
+   "kind": "quantitative",
+   "title": "Searches at the roadside",
+   "text": "A city looks at traffic stops in one year. Officers may search a car when they suspect something illegal.",
+   "invented": true,
+   "table": {
+    "caption": "One city, two groups of drivers (invented data for practice)",
+    "cols": [
+     "",
+     "Drivers of group G",
+     "Drivers of group H"
+    ],
+    "rows": [
+     [
+      "Stops",
+      "8000",
+      "8000"
+     ],
+     [
+      "Cars searched",
+      "240",
+      "640"
+     ],
+     [
+      "Something illegal found",
+      "72",
+      "96"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-criminal-justice-1",
+   "unit": "deviance-crime",
+   "topic": "criminal-justice",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a plea bargain?",
+   "options": [
+    "A guilty plea in return for a lighter charge or sentence",
+    "Money paid to wait for the trial at home and not in a cell",
+    "A lowest sentence that the law sets for a certain crime",
+    "An apology to the victim in front of a judge and a jury"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Most convictions in the United States come about this way.",
+    "options": [
+     "Right: both sides avoid the risk and cost of a trial.",
+     "That is bail.",
+     "That is a mandatory minimum.",
+     "An apology may be part of a case, but it is not the deal."
+    ]
+   }
+  },
+  {
+   "id": "sgy-criminal-justice-2",
+   "unit": "deviance-crime",
+   "topic": "criminal-justice",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the defendants went to trial?",
+   "stimulus": "criminal-justice-s1",
+   "why": {
+    "correct": "$1.9 + 0.4 = 2.3\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1.9,
+      0.4
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 1.9,
+      "why": "That leaves out those who were acquitted. They had a trial too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-criminal-justice-3",
+   "unit": "deviance-crime",
+   "topic": "criminal-justice",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of those who went to trial, what percent were convicted?",
+   "stimulus": "criminal-justice-s1",
+   "why": {
+    "correct": "$\\frac{1.9}{2.3} = 83\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1.9,
+      {
+       "fn": "add",
+       "args": [
+        1.9,
+        0.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 1.9,
+      "why": "That is the share of all defendants. The question is about those who had a trial."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.4,
+        2.3
+       ]
+      },
+      "why": "That is the share who were acquitted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-criminal-justice-4",
+   "unit": "deviance-crime",
+   "topic": "criminal-justice",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An innocent person is offered six months for a guilty plea, or a trial with a risk of ten years. What does the example show about pleas?",
+   "stimulus": "criminal-justice-s1",
+   "options": [
+    "Guilty pleas are made by guilty people",
+    "A guilty plea is not proof of guilt",
+    "Trials are easier to win than to lose",
+    "Judges decide what a person pleads"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Defenders of the system answer that deals spare victims a trial and that courts could not try each case.",
+    "options": [
+     "The example gives a reason why an innocent person might plead guilty.",
+     "Right: the size of the risk can make the deal look sensible even to someone who did nothing.",
+     "At the federal level about five in six trials end in conviction.",
+     "The accused decides, usually with a lawyer."
+    ]
+   }
+  },
+  {
+   "id": "sgy-criminal-justice-5",
+   "unit": "deviance-crime",
+   "topic": "criminal-justice",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "What made the difference between the two cases?",
+   "stimulus": "criminal-justice-s2",
+   "options": [
+    "The money at hand",
+    "The hourly pay",
+    "The seriousness of the crime",
+    "The work of the witness for Zoe"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In American local jails in the middle of 2022 about 70% of the people held had not been convicted (Bureau of Justice Statistics).",
+    "options": [
+     "Right: charge and bail were the same. One could pay and the other could not.",
+     "The passage says that they earn the same per hour.",
+     "The charge was the same.",
+     "There was no witness in her case, since nobody had time to look."
+    ]
+   }
+  },
+  {
+   "id": "sgy-criminal-justice-6",
+   "unit": "deviance-crime",
+   "topic": "criminal-justice",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A year later a researcher counts convictions. Zoe is in the file and Wes is not. What should the researcher conclude?",
+   "stimulus": "criminal-justice-s2",
+   "options": [
+    "Zoe is more likely than Wes to be a thief",
+    "Judges set a higher sum for women than for men",
+    "Zoe's lawyer was better, since the case ended sooner",
+    "The file partly shows who could wait for a trial at home"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Studies that compare similar cases find that people held before trial plead guilty more often.",
+    "options": [
+     "Nothing in the two cases shows that.",
+     "The sum was the same for both.",
+     "It ended sooner because she gave up her defense.",
+     "Right: conviction depended on more than what each had done."
+    ]
+   }
+  },
+  {
+   "id": "sgy-criminal-justice-7",
+   "unit": "deviance-crime",
+   "topic": "criminal-justice",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do supporters of money bail say in its favor?",
+   "stimulus": "criminal-justice-s2",
+   "options": [
+    "It lets the poor go home sooner than the rich",
+    "It is a punishment that fits the crime",
+    "It gives people a reason to come back to court",
+    "It removes the need for a trial in court"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some places have replaced money bail with reminders and supervision. Illinois ended it in 2023. Its effects are still being studied.",
+    "options": [
+     "The passage shows the reverse.",
+     "Bail comes before any verdict, so it may not be a punishment.",
+     "Right: they lose the money if they stay away.",
+     "It is meant to secure the trial."
+    ]
+   }
+  },
+  {
+   "id": "sgy-criminal-justice-8",
+   "unit": "deviance-crime",
+   "topic": "criminal-justice",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In what percent of the searched cars of group H was something illegal found?",
+   "stimulus": "criminal-justice-s3",
+   "why": {
+    "correct": "$\\frac{96}{640} = 15\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      96,
+      640
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        96,
+        8000
+       ]
+      },
+      "why": "That is the share of all stops. The question is about searched cars."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-criminal-justice-9",
+   "unit": "deviance-crime",
+   "topic": "criminal-justice",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For group G the figure is 30%. What does the pair suggest?",
+   "stimulus": "criminal-justice-s3",
+   "options": [
+    "Officers searched drivers of group H on weaker grounds",
+    "Drivers of group H carry illegal things twice as often",
+    "Officers searched both groups on the same grounds",
+    "Drivers of group G were stopped more often than group H"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is known as the outcome test. It has limits, so researchers use several tests side by side.",
+    "options": [
+     "Right: if the bar were the same, searches would succeed about equally often.",
+     "Of their searched cars a smaller share had something, 15% against 30%.",
+     "Then the two success rates should be close.",
+     "Both groups were stopped 8,000 times."
+    ]
+   }
+  },
+  {
+   "id": "sgy-criminal-justice-10",
+   "unit": "deviance-crime",
+   "topic": "criminal-justice",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The police chief replies that group H was searched more because more things were found in its cars, 96 against 72. What is wrong with this argument?",
+   "stimulus": "criminal-justice-s3",
+   "options": [
+    "The numbers 96 and 72 are not in the table",
+    "Finding things is not the aim of a search",
+    "The chief should have compared dollars and not cars",
+    "More searches turn up more, whoever is searched"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such numbers can feed themselves: look harder in one place, find more there, and take that as a reason to look harder still.",
+    "options": [
+     "They are in the last row.",
+     "It is. That is why the success rate matters.",
+     "Nothing here is measured in dollars.",
+     "Right: the count follows the number of searches. The rate was lower."
+    ]
+   }
+  },
+  {
+   "id": "sgy-criminal-justice-11",
+   "unit": "deviance-crime",
+   "topic": "criminal-justice",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Officer Lund stops two drivers with a broken tail light. One gets a friendly word, the other a fine. The law allows both. What is this?",
+   "options": [
+    "A plea bargain",
+    "A mandatory minimum",
+    "Police discretion",
+    "Racial profiling, whatever the reason was"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Without discretion the courts would drown. With it, bias has room to enter. Both are true.",
+    "options": [
+     "No charge and no deal are involved.",
+     "That binds a judge at sentencing.",
+     "Right: the officer may choose how to act within the law.",
+     "It would be, if race guided the choice. The case does not say."
+    ]
+   }
+  },
+  {
+   "id": "sgy-criminal-justice-12",
+   "unit": "deviance-crime",
+   "topic": "criminal-justice",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The United States Sentencing Commission compared federal sentences from 2017 to 2021, holding crime, record and other factors equal. Black men received sentences 13.4% longer than white men. If a white man got 60 months, what would a Black man in a similar case have received on average, in months?",
+   "why": {
+    "correct": "$60 \\times 1.134 = 68$ months."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      60,
+      1.134
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        60,
+        0.134
+       ]
+      },
+      "why": "That is the difference alone, about 8 months. Add it to the 60."
+     },
+     {
+      "value": 73.4,
+      "why": "13.4% is a percent of 60, not 13.4 months."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-criminal-justice-13",
+   "unit": "deviance-crime",
+   "topic": "criminal-justice",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did the Commission hold the crime and the criminal record equal before it compared groups?",
+   "options": [
+    "To see whether a gap remains between similar cases",
+    "To hide how large the full gap between the groups is",
+    "To prove that judges mean to treat people unequally",
+    "To make sure that each group has the same number of people"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A caution runs the other way too: a longer record can itself come from closer policing. Holding it equal may hide part of the inequality.",
+    "options": [
+     "Right: otherwise differences in the cases could explain the gap.",
+     "It published its method. The step sharpens the question.",
+     "The figures show a gap, not what judges had in mind.",
+     "Holding a factor equal is not about group size."
+    ]
+   }
+  },
+  {
+   "id": "sgy-criminal-justice-14",
+   "unit": "deviance-crime",
+   "topic": "criminal-justice",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which steps build procedural justice at a traffic stop? Select all that apply.",
+   "options": [
+    "The officer explains the reason for the stop",
+    "The officer lets the driver tell their side",
+    "The officer waives each fine",
+    "The officer says nothing in order to save time"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Tom Tyler found that people obey the law more readily when they see officials as fair, not just when they fear them.",
+    "options": [
+     "Right: people judge fairness by whether they are told why.",
+     "Right: having a voice matters even if the fine stays.",
+     "Not right: this changes the outcome. Procedure is about how one is treated.",
+     "Not right: silence is often read as disrespect."
+    ]
+   }
+  },
+  {
+   "id": "sgy-criminal-justice-15",
+   "unit": "deviance-crime",
+   "topic": "criminal-justice",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which is an example of a mandatory minimum? Select all that apply.",
+   "options": [
+    "A law says that a certain offense brings at least five years, whatever the judge thinks",
+    "A judge gives five years after weighing the case",
+    "A prosecutor offers two years for a guilty plea",
+    "A jury finds the accused not guilty"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "It limits judges and shifts power to prosecutors, who choose the charge.",
+    "options": [
+     "Right: the floor is fixed by law.",
+     "Not right: the judge chose the number.",
+     "Not right: this is a plea bargain.",
+     "Not right: then there is no sentence."
+    ]
+   }
+  },
+  {
+   "id": "sgy-criminal-justice-16",
+   "unit": "deviance-crime",
+   "topic": "criminal-justice",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A town halves its number of trials by offering much lighter sentences for early guilty pleas. The mayor speaks of \"less crime\". What is the best reply?",
+   "options": [
+    "Fewer trials prove that the courts are lazy",
+    "Fewer trials can come from more deals",
+    "Fewer trials mean that fewer people were punished",
+    "Fewer trials mean that the police caught nobody"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each number from the system measures the system's own work first.",
+    "options": [
+     "The change was made on purpose, to save time.",
+     "Right: the number of offenses may be just the same.",
+     "People who plead guilty are punished too.",
+     "The deals show that many were charged."
+    ]
+   }
+  },
+  {
+   "id": "sgy-criminal-justice-17",
+   "unit": "deviance-crime",
+   "topic": "criminal-justice",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Follow the steps of a case.",
+   "why": {
+    "correct": "Small differences at each step can add up to a large one at the end."
+   },
+   "specific": {
+    "frame": "___ decide whether to stop and arrest. ___ decide what to charge and what deal to offer. After a conviction ___ set most sentences.",
+    "slots": {
+     "a": {
+      "label": "Arrest",
+      "options": [
+       "Police officers",
+       "Juries"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Juries come in much later, if there is a trial."
+      }
+     },
+     "b": {
+      "label": "Charge",
+      "options": [
+       "Prosecutors",
+       "Defense lawyers"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They answer the charge."
+      }
+     },
+     "c": {
+      "label": "Sentence",
+      "options": [
+       "judges",
+       "victims"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Victims may speak in court. They do not set the sentence."
+      }
+     }
+    },
+    "model": "Police officers decide whether to stop and arrest. Prosecutors decide what to charge and what deal to offer. After a conviction judges set most sentences."
+   }
+  }
+ ]
+}
