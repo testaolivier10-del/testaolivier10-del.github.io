@@ -1,0 +1,208 @@
+{
+ "id": "frq-infancy-the-can-that-had-to-last",
+ "type": "problem",
+ "points": 10,
+ "title": "The can that had to last",
+ "units": [
+  "pregnancy-infancy-nutrition"
+ ],
+ "topics": [
+  "infant-formula",
+  "infant-needs",
+  "complementary-foods"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Kofi at four months",
+  "invented": true,
+  "text": "Kofi was born on time and is fed with powdered formula. Mixed as the label says, it has 67 kcal and 18 mg of sodium in 100 mL. When money got short, his parents began to use more water, so that the powder for 600 mL is now spread over 900 mL. Kofi drinks 800 mL a day.",
+  "table": {
+   "caption": "Kofi on the growth chart (invented data for practice)",
+   "cols": [
+    "Age",
+    "Weight (kg)",
+    "Percentile"
+   ],
+   "rows": [
+    [
+     "Birth",
+     "3.4",
+     "52nd"
+    ],
+    [
+     "2 months",
+     "5.5",
+     "48th"
+    ],
+    [
+     "3 months",
+     "6.0",
+     "31st"
+    ],
+    [
+     "4 months",
+     "6.2",
+     "12th"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many kilocalories are in 100 mL of the thin formula? Type the number to check it.",
+   "rubric": [
+    {
+     "point": "The powder for 600 mL holds $6 \\times 67 = 402$ kcal.",
+     "accept": [
+      "402 kcal"
+     ]
+    },
+    {
+     "point": "Spread over 900 mL, that is $\\frac{402}{9} = 45$ kcal in 100 mL.",
+     "accept": [
+      "44.7 kcal"
+     ]
+    }
+   ],
+   "sample": "The powder holds $6 \\times 67 = 402$ kcal. In 900 mL there are 9 portions of 100 mL, so each has $\\frac{402}{9} = 45$ kcal.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         6,
+         67
+        ]
+       },
+       9
+      ]
+     },
+     "prob": false,
+     "unit": "kcal",
+     "askUnit": false,
+     "tol": 0.8,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         67,
+         9
+        ]
+       },
+       "why": "First find the energy in all the powder: 6 portions with 67 kcal."
+      },
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         67,
+         1.5
+        ]
+       },
+       "why": "More water makes the mix thinner, so the number has to fall."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How much energy does Kofi miss each day compared with 800 mL of the right mix?",
+   "rubric": [
+    {
+     "point": "Right mix $8 \\times 67 = 536$ kcal and thin mix $8 \\times 44.7 = 357$ kcal.",
+     "accept": [
+      "536 and 357",
+      "536 and 360"
+     ]
+    },
+    {
+     "point": "He misses about 179 kcal, one third.",
+     "accept": [
+      "about 176 to 180 kcal",
+      "a third less"
+     ]
+    }
+   ],
+   "sample": "With the right mix he would get 536 kcal, and with the thin one 357. He misses about 179 kcal a day, one third of his energy."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What does the growth chart show? Why is the fall more important than the fact that he is at the 12th percentile?",
+   "rubric": [
+    {
+     "point": "He drops from about the 50th to the 12th percentile within two months: faltering growth.",
+     "accept": [
+      "crosses lines of the chart"
+     ]
+    },
+    {
+     "point": "A steady 12th percentile can be healthy. A fall means that something has changed.",
+     "accept": [
+      "someone has to be at the 12th percentile",
+      "the course counts, not the point"
+     ]
+    }
+   ],
+   "sample": "Kofi falls from the 48th to the 12th percentile in two months, which is faltering growth. A baby who has always been at the 12th percentile can be perfectly healthy. The drop shows that he gets too little."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Kofi has become sleepy and had a short seizure. Explain how the extra water can cause this.",
+   "rubric": [
+    {
+     "point": "He gets little sodium with much water, so blood sodium falls: hyponatremia.",
+     "accept": [
+      "low blood sodium"
+     ]
+    },
+    {
+     "point": "Water moves into cells, and swelling brain cells cause sleepiness and seizures. Young kidneys clear extra water slowly.",
+     "accept": [
+      "brain cells swell",
+      "the kidneys cannot get rid of the water"
+     ]
+    }
+   ],
+   "sample": "The thin formula brings much water and little sodium, and his kidneys clear water slowly. Blood sodium falls. Water moves into the cells, and swelling in the brain causes sleepiness and seizures. He needs emergency care."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Kofi is well again. Name two safe ways to help the family feed him, and say why neither cow's milk nor a homemade formula is one of them.",
+   "rubric": [
+    {
+     "point": "Help such as WIC, a food bank, the pediatrician or a cheaper standard brand, mixed as the label says.",
+     "accept": [
+      "WIC",
+      "another standard brand is fine"
+     ]
+    },
+    {
+     "point": "Cow's milk before 12 months can cause bleeding in the gut and strains the kidneys, and homemade formula can lack vital nutrients or carry germs.",
+     "accept": [
+      "neither meets the needs of a baby safely"
+     ]
+    }
+   ],
+   "sample": "The family can ask WIC, the pediatrician or a food bank, and any standard brand will do if it is mixed as the label says. Cow's milk before 12 months can cause bleeding in the gut and strain the kidneys. Homemade formula has not been evaluated and has led to low blood calcium."
+  }
+ ]
+}
