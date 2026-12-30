@@ -367,7 +367,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4
    ],
    "searchPhrase": "ethics of research with children explained"
   },
@@ -542,7 +544,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    3,
+    4
    ],
    "searchPhrase": "epigenetics explained"
   },
@@ -2479,6 +2482,79 @@
    ]
   },
   {
+   "id": "informed-consent",
+   "term": "informed consent",
+   "aliases": [],
+   "taughtIn": "development-ethics",
+   "dependsOn": []
+  },
+  {
+   "id": "parental-permission",
+   "term": "parental permission",
+   "aliases": [],
+   "taughtIn": "development-ethics",
+   "dependsOn": [
+    "informed-consent"
+   ]
+  },
+  {
+   "id": "assent",
+   "term": "assent",
+   "aliases": [],
+   "taughtIn": "development-ethics",
+   "dependsOn": [
+    "informed-consent"
+   ]
+  },
+  {
+   "id": "confidentiality",
+   "term": "confidentiality",
+   "aliases": [
+    "confidential"
+   ],
+   "taughtIn": "development-ethics",
+   "dependsOn": []
+  },
+  {
+   "id": "debriefing",
+   "term": "debriefing",
+   "aliases": [
+    "debriefed",
+    "debrief"
+   ],
+   "taughtIn": "development-ethics",
+   "dependsOn": []
+  },
+  {
+   "id": "deception",
+   "term": "deception",
+   "aliases": [],
+   "taughtIn": "development-ethics",
+   "dependsOn": [
+    "informed-consent"
+   ]
+  },
+  {
+   "id": "minimal-risk",
+   "term": "minimal risk",
+   "aliases": [],
+   "taughtIn": "development-ethics",
+   "dependsOn": []
+  },
+  {
+   "id": "irb",
+   "term": "institutional review board",
+   "aliases": [
+    "IRB",
+    "IRBs",
+    "institutional review boards"
+   ],
+   "taughtIn": "development-ethics",
+   "dependsOn": [
+    "minimal-risk"
+   ]
+  },
+  {
    "id": "gene",
    "term": "gene",
    "aliases": [
@@ -2917,6 +2993,50 @@
    "taughtIn": "gene-environment-interplay",
    "dependsOn": [
     "ge-correlation"
+   ]
+  },
+  {
+   "id": "gene-expression",
+   "term": "gene expression",
+   "aliases": [],
+   "taughtIn": "epigenetics-dev",
+   "dependsOn": [
+    "gene"
+   ]
+  },
+  {
+   "id": "epigenetics",
+   "term": "epigenetics",
+   "aliases": [
+    "epigenetic"
+   ],
+   "taughtIn": "epigenetics-dev",
+   "dependsOn": [
+    "gene-expression"
+   ]
+  },
+  {
+   "id": "dna-methylation",
+   "term": "DNA methylation",
+   "aliases": [
+    "methylation",
+    "methyl group",
+    "methyl groups"
+   ],
+   "taughtIn": "epigenetics-dev",
+   "dependsOn": [
+    "epigenetics"
+   ]
+  },
+  {
+   "id": "cross-fostering",
+   "term": "cross-fostering",
+   "aliases": [
+    "cross-fostered"
+   ],
+   "taughtIn": "epigenetics-dev",
+   "dependsOn": [
+    "adoption-study"
    ]
   }
  ],

@@ -1,0 +1,662 @@
+{
+ "stimuli": {
+  "correlation-experiments-dev-s1": {
+   "kind": "quantitative",
+   "title": "Songs and words",
+   "text": "A student asks the parents of six toddlers how many songs they sing to the child on a typical day, and counts the different words that each toddler says in an hour of play.",
+   "invented": true,
+   "table": {
+    "caption": "Six toddlers, all 22 months old (invented data for practice)",
+    "cols": [
+     "Toddler",
+     "Songs a day",
+     "Different words in an hour"
+    ],
+    "rows": [
+     [
+      "Aiko",
+      "1",
+      "12"
+     ],
+     [
+      "Brenna",
+      "2",
+      "18"
+     ],
+     [
+      "Caio",
+      "4",
+      "15"
+     ],
+     [
+      "Dalia",
+      "5",
+      "24"
+     ],
+     [
+      "Emre",
+      "7",
+      "21"
+     ],
+     [
+      "Freya",
+      "11",
+      "30"
+     ]
+    ]
+   }
+  },
+  "correlation-experiments-dev-s2": {
+   "kind": "quantitative",
+   "title": "Counting while cooking",
+   "text": "To test whether number talk helps, researchers let a computer assign 120 families with a 4-year-old to one of two groups by chance. Both groups cook together twice a week for eight weeks. One group gets recipe cards that ask the child to count and compare amounts. The testers do not know which child is in which group.",
+   "invented": true,
+   "table": {
+    "caption": "Mean scores, out of 25 (invented data for practice)",
+    "cols": [
+     "Group",
+     "Children",
+     "Number test before",
+     "Number test after"
+    ],
+    "rows": [
+     [
+      "Cards with number questions",
+      "60",
+      "11.2",
+      "15.9"
+     ],
+     [
+      "Cards without number questions",
+      "60",
+      "11.0",
+      "13.2"
+     ]
+    ]
+   }
+  },
+  "correlation-experiments-dev-s3": {
+   "kind": "quantitative",
+   "title": "Born a day too late",
+   "text": "In one city, children start first grade in the fall if they turn 6 by September 1. Researchers test two groups in the following May: children with birthdays in the last two weeks of August, and children with birthdays in the first two weeks of September, who are still in kindergarten.",
+   "invented": true,
+   "table": {
+    "caption": "Scores in May (invented data for practice)",
+    "cols": [
+     "Group",
+     "Mean age in May",
+     "Reading score",
+     "Jumping score"
+    ],
+    "rows": [
+     [
+      "August birthdays, first grade",
+      "6.7 years",
+      "34",
+      "21"
+     ],
+     [
+      "September birthdays, kindergarten",
+      "6.7 years",
+      "19",
+      "21"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-correlation-experiments-dev-1",
+   "unit": "studying-development",
+   "topic": "correlation-experiments-dev",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use a calculator or spreadsheet: what is the correlation coefficient <i>r</i> between songs and words? Round to two decimals.",
+   "stimulus": "correlation-experiments-dev-s1",
+   "why": {
+    "correct": "The mean is 5 songs and 20 words. The products of the distances from the means add up to 105, and $r = \\frac{105}{\\sqrt{66 \\times 210}} = 0.89$, a strong positive link."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pearson",
+     "args": [
+      [
+       1,
+       2,
+       4,
+       5,
+       7,
+       11
+      ],
+      [
+       12,
+       18,
+       15,
+       24,
+       21,
+       30
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "value": -0.89,
+      "why": "The size is right. More songs go with more words, so the sign is plus."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-correlation-experiments-dev-2",
+   "unit": "studying-development",
+   "topic": "correlation-experiments-dev",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How should this result be put into words?",
+   "stimulus": "correlation-experiments-dev-s1",
+   "options": [
+    "Singing makes toddlers talk more, by 89%",
+    "Toddlers who hear more songs tend to say fewer words",
+    "Toddlers who hear more songs tend to say more words",
+    "Each extra song adds 0.89 of a word to what a toddler says"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Direction and strength come first: positive, strong. The word \"cause\" stays out.",
+    "options": [
+     "A coefficient is not a percent, and a link does not show a cause.",
+     "The link is positive.",
+     "Right: \"tend to\" is honest, since the dots do not lie on a line.",
+     "The coefficient tells how close the link is. It is not a slope."
+    ]
+   }
+  },
+  {
+   "id": "dvp-correlation-experiments-dev-3",
+   "unit": "studying-development",
+   "topic": "correlation-experiments-dev",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which third variable could create the link without any effect of singing?",
+   "stimulus": "correlation-experiments-dev-s1",
+   "options": [
+    "Parents with more free time sing more and also talk more",
+    "Toddlers were counted for one hour each",
+    "The six toddlers were the same age, 22 months, when they were counted",
+    "Some songs have more words than others"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A third variable has to affect both measures.",
+    "options": [
+     "Right: time would raise both numbers, and the talk would do the work.",
+     "This was the same for all six, so it cannot create a link.",
+     "A thing that is the same for all of them cannot explain differences.",
+     "That is about the songs. It does not make some toddlers talk more and be sung to more."
+    ]
+   }
+  },
+  {
+   "id": "dvp-correlation-experiments-dev-4",
+   "unit": "studying-development",
+   "topic": "correlation-experiments-dev",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Maybe talkative toddlers ask for more songs.\" What problem does this comment raise?",
+   "stimulus": "correlation-experiments-dev-s1",
+   "options": [
+    "The sample is too small for a link to be of any use to parents",
+    "The number of words was not measured well",
+    "The link between the two measures is weak",
+    "The effect could run in the other direction"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A link between X and Y may mean X leads to Y, Y leads to X, or something else leads to both.",
+    "options": [
+     "Six is few, but the comment is about something else.",
+     "The comment accepts the numbers.",
+     "An <i>r</i> of 0.89 is strong.",
+     "Right: words could lead to songs instead of songs to words."
+    ]
+   }
+  },
+  {
+   "id": "dvp-correlation-experiments-dev-5",
+   "unit": "studying-development",
+   "topic": "correlation-experiments-dev",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Name the parts of this experiment.",
+   "stimulus": "correlation-experiments-dev-s2",
+   "why": {
+    "correct": "Changed: independent. Measured: dependent."
+   },
+   "specific": {
+    "frame": "The independent variable is ___. The dependent variable is ___. The families that got plain cards are the ___.",
+    "slots": {
+     "a": {
+      "label": "Changed by the researchers",
+      "options": [
+       "the kind of recipe card",
+       "the number test score",
+       "the age of the child"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is measured. The researchers do not set it.",
+       "2": "The children are all 4, so age does not vary."
+      }
+     },
+     "b": {
+      "label": "Measured at the end",
+      "options": [
+       "the number test score",
+       "the kind of recipe card",
+       "the number of meals"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what the researchers change.",
+       "2": "Both groups cook twice a week."
+      }
+     },
+     "c": {
+      "label": "Plain cards",
+      "options": [
+       "control group",
+       "third variable",
+       "hypothesis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is something that is not controlled.",
+       "2": "That is a prediction and not a group of people."
+      }
+     }
+    },
+    "model": "The independent variable is the kind of recipe card. The dependent variable is the number test score. The families that got plain cards are the control group."
+   }
+  },
+  {
+   "id": "dvp-correlation-experiments-dev-6",
+   "unit": "studying-development",
+   "topic": "correlation-experiments-dev",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many points of the gain can be credited to the number questions?",
+   "stimulus": "correlation-experiments-dev-s2",
+   "why": {
+    "correct": "The gains are $15.9 - 11.2 = 4.7$ and $13.2 - 11.0 = 2.2$. The difference is $4.7 - 2.2 = 2.5$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        15.9,
+        11.2
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        13.2,
+        11.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4.7,
+      "why": "That is the whole gain of the first group. The control group gained as well."
+     },
+     {
+      "value": 2.2,
+      "why": "That is what cooking, growing older and a second test bring without the questions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-correlation-experiments-dev-7",
+   "unit": "studying-development",
+   "topic": "correlation-experiments-dev",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the researchers let chance decide who got which cards?",
+   "stimulus": "correlation-experiments-dev-s2",
+   "options": [
+    "It makes the 120 families typical of families in the whole country",
+    "It spreads differences between families over both groups",
+    "It keeps the families from knowing which study they are in",
+    "It makes sure that both groups gain the same"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Chance balances even the differences that nobody thought of.",
+    "options": [
+     "That depends on who was invited, not on how they were divided.",
+     "Right: eager parents, quick children and all the rest land in both groups about equally.",
+     "They can know that it is a study. Chance has another job.",
+     "Then there would be no effect to find."
+    ]
+   }
+  },
+  {
+   "id": "dvp-correlation-experiments-dev-8",
+   "unit": "studying-development",
+   "topic": "correlation-experiments-dev",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why should the testers not know which group a child is in?",
+   "stimulus": "correlation-experiments-dev-s2",
+   "options": [
+    "The children would become nervous if the testers knew",
+    "Their knowledge would change the kind of card a family gets",
+    "Their hopes could color how they score unclear answers",
+    "It would make the groups differ in size"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Keeping testers unaware is called blinding.",
+    "options": [
+     "The children have no way to tell.",
+     "The cards were handed out before the test.",
+     "Right: a tester who believes in the cards may be more generous without noticing.",
+     "Each group has 60 children whatever the testers know."
+    ]
+   }
+  },
+  {
+   "id": "dvp-correlation-experiments-dev-9",
+   "unit": "studying-development",
+   "topic": "correlation-experiments-dev",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What kind of study is this?",
+   "stimulus": "correlation-experiments-dev-s3",
+   "options": [
+    "A quasi-experiment, since a rule formed the groups",
+    "An experiment, since there are two groups to compare",
+    "A case study, since it looks at one city",
+    "A naturalistic observation of children in their classrooms"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Life formed the groups. The researcher found them.",
+    "options": [
+     "Right: the researchers used groups that the rule had made.",
+     "The researchers did not assign anyone.",
+     "Case studies follow one person or a few in depth.",
+     "The children were tested, not watched in daily life."
+    ]
+   }
+  },
+  {
+   "id": "dvp-correlation-experiments-dev-10",
+   "unit": "studying-development",
+   "topic": "correlation-experiments-dev",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the pattern of scores suggest?",
+   "stimulus": "correlation-experiments-dev-s3",
+   "options": [
+    "Reading and jumping both come from growing older",
+    "Reading and jumping are both taught in first grade",
+    "Children with August birthdays are brighter than September children",
+    "Reading gains depend on school, jumping gains on age"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Nearly the same age, different schooling. That separates two things that usually go together.",
+    "options": [
+     "Then the groups, who are nearly the same age, would match in both.",
+     "The jumping scores do not differ.",
+     "Two weeks of birthdays should not matter for that, and the jumping scores match.",
+     "Right: a year of first grade made a difference to reading alone."
+    ]
+   }
+  },
+  {
+   "id": "dvp-correlation-experiments-dev-11",
+   "unit": "studying-development",
+   "topic": "correlation-experiments-dev",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The researchers chose birthdays within two weeks of the cutoff. What would go wrong with birthdays from the whole year?",
+   "stimulus": "correlation-experiments-dev-s3",
+   "options": [
+    "There would be too many children for the team to test in May",
+    "The first graders would be much older on average",
+    "The cutoff rule would no longer apply",
+    "The reading test would become too easy"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The closer the birthdays are to the cutoff, the more alike the groups are in everything except school.",
+    "options": [
+     "More children would not make the comparison unfair.",
+     "Right: then age and schooling would differ together.",
+     "The rule applies to birthdays in any month.",
+     "The test is the same whoever takes it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-correlation-experiments-dev-12",
+   "unit": "studying-development",
+   "topic": "correlation-experiments-dev",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which correlation is the strongest?",
+   "options": [
+    "+0.45",
+    "+0.60",
+    "−0.72",
+    "−0.10"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ignore the sign when you judge strength.",
+    "options": [
+     "Its distance from zero is 0.45.",
+     "Its distance from zero is 0.60.",
+     "Right: strength is the distance from zero, and the sign gives the direction.",
+     "This is close to no link at all."
+    ]
+   }
+  },
+  {
+   "id": "dvp-correlation-experiments-dev-13",
+   "unit": "studying-development",
+   "topic": "correlation-experiments-dev",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Across towns, the more storks there are, the more babies are born. Which statement is right? Select all that apply.",
+   "options": [
+    "Storks raise the number of births",
+    "The link is probably a mistake in the counting",
+    "Larger towns could have both more roofs for storks and more families",
+    "An experiment with storks would be needed to count the births"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Look for something that would raise both numbers.",
+    "options": [
+     "Not right: a link does not show a cause.",
+     "Not right: a true link can exist without a cause between the two.",
+     "Right: size of town is a third variable.",
+     "Not right: counting needs no experiment."
+    ]
+   }
+  },
+  {
+   "id": "dvp-correlation-experiments-dev-14",
+   "unit": "studying-development",
+   "topic": "correlation-experiments-dev",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A school lets parents choose whether a child joins a chess club, and finds that chess players do better in mathematics. What would turn this into an experiment?",
+   "options": [
+    "Testing the children in mathematics twice instead of once",
+    "Asking more schools to send in their results",
+    "Drawing lots to decide who gets a place in the club",
+    "Letting the best players teach the others"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask who or what decides the groups. In an experiment, chance does.",
+    "options": [
+     "Two tests help, but the groups would still be chosen by parents.",
+     "More of the same comparison keeps the same weakness.",
+     "Right: then chance and not the parents forms the groups.",
+     "This changes the club and not the way the groups are formed."
+    ]
+   }
+  },
+  {
+   "id": "dvp-correlation-experiments-dev-15",
+   "unit": "studying-development",
+   "topic": "correlation-experiments-dev",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a test of a sleep routine, 48 of 60 toddlers with the routine slept through the night, and 33 of 60 toddlers in the control group did. By how many percentage points did the routine raise the share?",
+   "why": {
+    "correct": "$\\frac{48}{60} = 80\\%$ and $\\frac{33}{60} = 55\\%$: a difference of 25 points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        48,
+        60
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        33,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the difference in children. Turn both counts into percents first."
+     },
+     {
+      "value": 80,
+      "why": "That is the share with the routine. Subtract what happens without it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-correlation-experiments-dev-16",
+   "unit": "studying-development",
+   "topic": "correlation-experiments-dev",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which questions cannot be answered with a true experiment for ethical reasons? Select all that apply.",
+   "options": [
+    "Does neglect in the first year slow growth?",
+    "Does smoking in pregnancy lower birth weight?",
+    "Does background music slow puzzle solving in 8-year-olds?",
+    "Does a memory game improve recall in people of 70?"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "When a possible cause is harmful, researchers rely on careful comparisons, natural experiments and many studies that point the same way.",
+    "options": [
+     "Right: nobody may assign babies to neglect. Researchers study children who have already lived through it.",
+     "Right: nobody may assign women to smoke.",
+     "Not one of them: families can agree to this small, harmless change.",
+     "Not one of them: people can be assigned to a game."
+    ]
+   }
+  },
+  {
+   "id": "dvp-correlation-experiments-dev-17",
+   "unit": "studying-development",
+   "topic": "correlation-experiments-dev",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which sentence is a hypothesis that can be tested?",
+   "options": [
+    "Families matter more than anything else in life",
+    "What do children learn from play?",
+    "Some children may or may not enjoy music",
+    "Toddlers who nap after a lesson recall more of it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A hypothesis sticks its neck out: some result would show it to be wrong.",
+    "options": [
+     "It is not clear what would count against this.",
+     "That is a question and not a prediction.",
+     "Nothing could show this to be wrong.",
+     "Right: it names a comparison, and the result could go against it."
+    ]
+   }
+  }
+ ]
+}
