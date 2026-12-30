@@ -68,7 +68,7 @@
   },
   "tables-software-s3": {
    "kind": "visual",
-   "title": "A formula with a jump",
+   "title": "A program says 0",
    "text": "For $f(x) = \\frac{1}{2 + \\cos x}$ a program prints the antiderivative $F(x) = \\frac{2}{\\sqrt{3}}\\arctan\\left(\\frac{1}{\\sqrt{3}}\\tan\\frac{x}{2}\\right)$. You want $\\int_0^{2\\pi} f(x)\\,dx$.",
    "invented": true,
    "figure": "tables-software-jump"
@@ -601,10 +601,11 @@
     "That $a$ is the number that you see under your root",
     "That $dx$ has been turned into $du$, with its factor",
     "That your integral has no limits",
-    "That your integral has the letter $u$ in it"
+    "That your numbers meet the condition of the line, such as $a^2 \\gt u^2$"
    ],
    "correct": [
-    1
+    1,
+    3
    ],
    "why": {
     "correct": "A table line is a formula with letters. Match each letter and each condition.",
@@ -612,7 +613,7 @@
      "Under the root stands $a^2$. For $x^2 + 7$ the letter $a$ is $\\sqrt{7}$.",
      "Right: for $u = 3x$ there is a factor $\\frac{1}{3}$.",
      "Limits are fine. Evaluate the antiderivative at both ends.",
-     "$u$ can stand for any expression, such as $3x$ or $\\sin x$."
+     "Right: some lines hold only for some $u$. A line with $\\sqrt{a^2 - u^2}$ makes no sense for $u$ larger than $a$."
     ]
    }
   },
