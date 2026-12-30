@@ -2107,7 +2107,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "social epidemiology explained"
   },
@@ -11096,6 +11100,103 @@
    "taughtIn": "sick-role",
    "dependsOn": [
     "medicalization"
+   ]
+  },
+  {
+   "id": "social-epidemiology-term",
+   "term": "social epidemiology",
+   "aliases": [
+    "epidemiology",
+    "epidemiologist",
+    "epidemiologists"
+   ],
+   "taughtIn": "social-epidemiology",
+   "dependsOn": [
+    "health-term"
+   ]
+  },
+  {
+   "id": "incidence",
+   "term": "incidence",
+   "aliases": [
+    "incidence rate"
+   ],
+   "taughtIn": "social-epidemiology",
+   "dependsOn": [
+    "social-epidemiology-term"
+   ]
+  },
+  {
+   "id": "prevalence",
+   "term": "prevalence",
+   "aliases": [
+    "prevalence rate"
+   ],
+   "taughtIn": "social-epidemiology",
+   "dependsOn": [
+    "incidence"
+   ]
+  },
+  {
+   "id": "mortality-rate",
+   "term": "mortality rate",
+   "aliases": [
+    "mortality rates",
+    "death rate",
+    "death rates",
+    "mortality"
+   ],
+   "taughtIn": "social-epidemiology",
+   "dependsOn": [
+    "social-epidemiology-term"
+   ]
+  },
+  {
+   "id": "age-adjusted-rate",
+   "term": "age-adjusted rate",
+   "aliases": [
+    "age-adjusted rates",
+    "age-adjusted death rate",
+    "age-adjusted"
+   ],
+   "taughtIn": "social-epidemiology",
+   "dependsOn": [
+    "mortality-rate"
+   ]
+  },
+  {
+   "id": "infant-mortality-rate",
+   "term": "infant mortality rate",
+   "aliases": [
+    "infant mortality"
+   ],
+   "taughtIn": "social-epidemiology",
+   "dependsOn": [
+    "mortality-rate"
+   ]
+  },
+  {
+   "id": "social-gradient",
+   "term": "social gradient in health",
+   "aliases": [
+    "social gradient"
+   ],
+   "taughtIn": "social-epidemiology",
+   "dependsOn": [
+    "mortality-rate",
+    "socioeconomic-status"
+   ]
+  },
+  {
+   "id": "fundamental-cause",
+   "term": "fundamental cause theory",
+   "aliases": [
+    "fundamental cause",
+    "fundamental causes"
+   ],
+   "taughtIn": "social-epidemiology",
+   "dependsOn": [
+    "social-gradient"
    ]
   },
   {

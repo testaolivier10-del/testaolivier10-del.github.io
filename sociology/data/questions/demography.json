@@ -717,7 +717,7 @@
    "diff": 3,
    "q": "In 2025 there were 3,612,012 births in the United States, and the general fertility rate was 53.2 (National Center for Health Statistics). About how many million women from 15 to 44 were there?",
    "why": {
-    "correct": "$\\\\frac{3{,}612{,}012}{53.2} \\\\times 1000 \\\\approx 67.9$ million women."
+    "correct": "$\\frac{3{,}612{,}012}{53.2} \\times 1000 \\approx 67.9$ million women."
    },
    "numeric": {
     "from": {
@@ -758,17 +758,11 @@
       "from": {
        "fn": "div",
        "args": [
-        {
-         "fn": "div",
-         "args": [
-          3612012,
-          53.2
-         ]
-        },
-        1000000
+        3612012,
+        53.2
        ]
       },
-      "why": "Remember that the rate is for each 1,000 women."
+      "why": "That is the number in thousands, since the rate is for each 1,000 women. Divide by 1,000 for millions."
      }
     ]
    }
