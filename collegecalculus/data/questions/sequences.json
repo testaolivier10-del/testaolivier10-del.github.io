@@ -1,11 +1,31 @@
 {
  "stimuli": {
   "sequences-s1": {
-   "kind": "visual",
-   "title": "An inbox that never empties",
-   "text": "An inbox holds 20 messages. Each day 40% of the messages in it are answered and removed, and after that 60 new ones arrive. Let $a_n$ be the number after $n$ days. So $a_0 = 20$ and $a_{n+1} = 0.6a_n + 60$. The model allows parts of a message.",
+   "kind": "quantitative",
+   "title": "A repair desk with a queue",
+   "text": "A city has 60 open repair requests. Each week 25% of the open requests are closed, and after that 45 new ones come in. Let $a_n$ be the number of open requests after $n$ weeks. So $a_0 = 60$ and $a_{n+1} = 0.75a_n + 45$. The model allows parts of a request.",
    "invented": true,
-   "figure": "sequences-inbox"
+   "table": {
+    "caption": "The repair desk",
+    "cols": [
+     "What",
+     "Number"
+    ],
+    "rows": [
+     [
+      "Open at the start",
+      "60"
+     ],
+     [
+      "Closed each week",
+      "25% of the open ones"
+     ],
+     [
+      "New each week",
+      "45"
+     ]
+    ]
+   }
   },
   "sequences-s2": {
    "kind": "quantitative",
@@ -48,10 +68,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "How many messages does the rule give after two days?",
+   "q": "How many open requests does the rule give after two weeks?",
    "stimulus": "sequences-s1",
    "why": {
-    "correct": "$a_1 = 0.6 \\cdot 20 + 60 = 72$, and $a_2 = 0.6 \\cdot 72 + 60 = 103.2$."
+    "correct": "$a_1 = 0.75 \\cdot 60 + 45 = 90$, and $a_2 = 0.75 \\cdot 90 + 45 = 112.5$."
    },
    "numeric": {
     "from": {
@@ -60,23 +80,23 @@
       {
        "fn": "mul",
        "args": [
-        0.6,
-        72
+        0.75,
+        90
        ]
       },
-      60
+      45
      ]
     },
     "prob": false,
     "tol": 0.1,
     "mistakes": [
      {
-      "value": 72,
+      "value": 90,
       "why": "That is $a_1$. Use the rule once more."
      },
      {
-      "value": 87.2,
-      "why": "You kept 40% of the messages each day. 40% are removed, so 60% stay."
+      "value": 60,
+      "why": "You kept 25% of the requests each week. 25% are closed, so 75% stay."
      }
     ]
    }
@@ -89,21 +109,21 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "The picture shows that the numbers settle. Which number do they approach?",
+   "q": "In the long run the numbers settle. Which number do they approach?",
    "stimulus": "sequences-s1",
    "why": {
-    "correct": "If $a_n \\to L$, then $a_{n+1} \\to L$ as well. So $L = 0.6L + 60$, which gives $0.4L = 60$ and $L = 150$. At 150 messages, the 60 answered and the 60 new ones balance."
+    "correct": "If $a_n \\to L$, then $a_{n+1} \\to L$ as well. So $L = 0.75L + 45$, which gives $0.25L = 45$ and $L = 180$. At 180 requests, the 45 closed and the 45 new ones balance."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      60,
+      45,
       {
        "fn": "sub",
        "args": [
         1,
-        0.6
+        0.75
        ]
       }
      ]
@@ -111,12 +131,12 @@
     "prob": false,
     "mistakes": [
      {
-      "value": 100,
-      "why": "Bring the $0.6L$ to the left side first: $L - 0.6L = 0.4L$."
+      "value": 60,
+      "why": "You divided by 0.75. Bring $0.75L$ to the left side first: $L - 0.75L = 0.25L$."
      },
      {
-      "value": 60,
-      "why": "That is the number of new messages a day, not the level."
+      "value": 45,
+      "why": "That is the number of new requests a week, not the level."
      }
     ]
    }
@@ -129,13 +149,13 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "The distance from 150 shrinks by the same factor each day. Use this to write a formula for $a_n$.",
+   "q": "The distance from the limit shrinks by the same factor each week. Use this to write a formula for $a_n$.",
    "stimulus": "sequences-s1",
    "why": {
-    "correct": "The distance starts at $150 - 20 = 130$ and is multiplied by 0.6 each day. So $a_n = 150 - 130(0.6)^n$. Check: $n = 1$ gives $150 - 78 = 72$."
+    "correct": "The distance starts at $180 - 60 = 120$ and is multiplied by 0.75 each week. So $a_n = 180 - 120(0.75)^n$. Check: $n = 1$ gives $180 - 90 = 90$."
    },
    "expr": {
-    "answer": "150-130*0.6^n",
+    "answer": "180-120*0.75^n",
     "lhs": "a_n =",
     "vars": [
      "n"
@@ -146,16 +166,16 @@
     ],
     "mistakes": [
      {
-      "expr": "150-130*0.4^n",
-      "why": "Each day 60% of the distance is left, not 40%."
+      "expr": "180-120*0.25^n",
+      "why": "Each week 75% of the distance is left, not 25%."
      },
      {
-      "expr": "150-20*0.6^n",
-      "why": "The distance at the start is $150 - 20$, not 20."
+      "expr": "180-60*0.75^n",
+      "why": "The distance at the start is $180 - 60$, not 60."
      },
      {
-      "expr": "20*0.6^n+60",
-      "why": "The 60 arrive each day, and older ones are removed in part."
+      "expr": "60*0.75^n+45",
+      "why": "The 45 arrive each week, and older ones are closed in part."
      }
     ]
    }
@@ -168,22 +188,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "What happens if the inbox starts with 300 messages?",
+   "q": "What happens if the city starts with 400 open requests?",
    "stimulus": "sequences-s1",
    "options": [
-    "It grows without bound, since 60 new ones arrive each day",
+    "It grows without bound, since 45 new ones arrive each week",
     "It falls toward 0",
-    "It falls toward 150",
-    "It stays at 300"
+    "It falls toward the same limit as before",
+    "It stays at 400"
    ],
    "correct": 2,
    "why": {
     "correct": "The limit of this rule does not depend on the start.",
     "options": [
-     "On day 1 it loses 120 messages and gains 60.",
-     "Near 0 almost nothing is removed, and 60 still arrive.",
-     "Right: the distance from 150 starts at 150 and shrinks by the factor 0.6 each day.",
-     "That would need 120 new messages a day."
+     "In week 1 it loses 100 requests and gains 45.",
+     "Near 0 almost nothing is closed, and 45 still arrive.",
+     "Right: the distance from 180 starts at 220 and shrinks by the factor 0.75 each week.",
+     "That would need 100 new requests a week."
     ]
    }
   },
@@ -522,21 +542,21 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "Let $a_1 = 3$ and $a_{n+1} = 3a_n - 4$. A student solves $L = 3L - 4$, gets 2, and says that the sequence converges to 2. What is wrong?",
+   "q": "Let $a_1 = 2$ and $a_{n+1} = 4a_n - 3$. A student solves $L = 4L - 3$, gets 1, and says that the sequence converges to 1. What is wrong?",
    "options": [
-    "The equation has the solution $L = 1$",
+    "The equation has the solution $L = 2$",
     "The method assumes that a limit exists",
-    "A limit has to be larger than the first term $a_1 = 3$",
+    "A limit has to be larger than the first term $a_1 = 2$",
     "The rule needs $a_0$ to get started"
    ],
    "correct": 1,
    "why": {
-    "correct": "The equation says: if there is a limit, it is 2. It does not say that there is one.",
+    "correct": "The equation says: if there is a limit, it is 1. It does not say that there is one.",
     "options": [
-     "$3 \\cdot 2 - 4 = 2$, so 2 does solve it.",
-     "Right: the terms are 3, 5, 11, 29. The distance from 2 triples in each step.",
+     "$4 \\cdot 1 - 3 = 1$, so 1 does solve it.",
+     "Right: the terms are 2, 5, 17, 65. The distance from 1 is multiplied by 4 in each step.",
      "A sequence may fall. Its limit can lie below the first term.",
-     "The first term $a_1 = 3$ is enough."
+     "The first term $a_1 = 2$ is enough."
     ]
    }
   },
