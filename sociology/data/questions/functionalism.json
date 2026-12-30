@@ -1,0 +1,583 @@
+{
+ "stimuli": {
+  "functionalism-s1": {
+   "kind": "quantitative",
+   "title": "A Saturday market",
+   "text": "A town starts a farmers' market so that people can buy fresh food. A year later a team asks 500 visitors what the market gives them. A visitor could name more than one thing.",
+   "invented": true,
+   "table": {
+    "caption": "What the market gives (invented data for practice)",
+    "cols": [
+     "What visitors named",
+     "Visitors"
+    ],
+    "rows": [
+     [
+      "Fresh food",
+      "410"
+     ],
+     [
+      "Meeting neighbors",
+      "325"
+     ],
+     [
+      "News about town affairs",
+      "140"
+     ],
+     [
+      "Trouble with parking and noise",
+      "95"
+     ]
+    ]
+   }
+  },
+  "functionalism-s2": {
+   "kind": "text",
+   "title": "When the mill closed on Sundays",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "For eighty years a mill stopped its machines on Sundays. The owner said that it was for church. When the mill was sold, the new firm ran it on all seven days and gave each worker a different day off. Output rose by a tenth. Within two years the town's soccer league had folded, the volunteer choir could not find a common evening, and the diner had lost its Sunday crowd. Marriages were under strain, a pastor said, \"because nobody is home on the same day\". A manager was surprised. \"We only changed the schedule,\" he said."
+  },
+  "functionalism-s3": {
+   "kind": "quantitative",
+   "title": "Functions of a college",
+   "text": "A researcher sorts what 200 graduates say that college gave them.",
+   "invented": true,
+   "table": {
+    "caption": "What college gave them (invented data for practice)",
+    "cols": [
+     "What they gained",
+     "Graduates",
+     "Did the college plan it?"
+    ],
+    "rows": [
+     [
+      "Knowledge for a job",
+      "164",
+      "Yes"
+     ],
+     [
+      "A partner for life",
+      "44",
+      "No"
+     ],
+     [
+      "Friends who later helped with work",
+      "118",
+      "No"
+     ],
+     [
+      "Debt that delayed other plans",
+      "72",
+      "No"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-functionalism-1",
+   "unit": "theories",
+   "topic": "functionalism",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does structural functionalism picture society?",
+   "options": [
+    "As groups that struggle over who gets what",
+    "As connected parts that keep a whole stable",
+    "As a stream of talks in which meaning is made",
+    "As a market where each person seeks a gain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The picture goes back to Spencer and Durkheim. In the twentieth century Talcott Parsons and Robert K. Merton developed it.",
+    "options": [
+     "That is the starting point of another perspective, which comes next.",
+     "Right: it asks what each part does for the system.",
+     "That is a view from the micro level.",
+     "That view starts with single choices."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalism-2",
+   "unit": "theories",
+   "topic": "functionalism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the visitors named meeting neighbors?",
+   "stimulus": "functionalism-s1",
+   "why": {
+    "correct": "$\\frac{325}{500} = 65\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      325,
+      500
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        325,
+        970
+       ]
+      },
+      "why": "You divided by the total of the column. Visitors could name several things, so divide by the 500 people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalism-3",
+   "unit": "theories",
+   "topic": "functionalism",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which row is the manifest function of the market?",
+   "stimulus": "functionalism-s1",
+   "options": [
+    "Meeting neighbors",
+    "News about town affairs",
+    "Trouble with parking and noise",
+    "Fresh food"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Manifest means open to view: intended and recognized.",
+    "options": [
+     "Nobody set up the market for this. It came along.",
+     "This is useful, and it was not the plan.",
+     "This is a harm, so it is a dysfunction.",
+     "Right: it is the aim that the town had and announced."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalism-4",
+   "unit": "theories",
+   "topic": "functionalism",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The market moves online. People still get fresh food by van. What would Merton expect to be lost?",
+   "stimulus": "functionalism-s1",
+   "options": [
+    "The manifest function, since the food is no longer fresh",
+    "The dysfunctions, so the town gains in each way",
+    "The latent functions, such as meeting neighbors",
+    "Nothing, since a market is just a way to sell food"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Looking for latent functions helps you to see what a change will really cost.",
+    "options": [
+     "The question says that people still get fresh food.",
+     "Parking trouble goes, but other effects go with it.",
+     "Right: nobody planned them, so nobody thinks of replacing them.",
+     "325 of 500 visitors named something else."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalism-5",
+   "unit": "theories",
+   "topic": "functionalism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For people who live beside the square, Saturday noise is a burden. For the bakery on the corner, the crowd is a gift. What does this show?",
+   "stimulus": "functionalism-s1",
+   "options": [
+    "The market has no function, since people disagree about it",
+    "A thing can be useful for some and harmful for others",
+    "The neighbors do not understand how society works",
+    "Manifest functions are more important than latent ones"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Merton pressed his fellow functionalists on this point.",
+    "options": [
+     "Effects can differ between groups. Both kinds are real.",
+     "Right: you have to ask: functional for whom?",
+     "They describe a real effect on them.",
+     "The question is about gains and harms, not about intention."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalism-6",
+   "unit": "theories",
+   "topic": "functionalism",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was a latent function of the free Sunday?",
+   "stimulus": "functionalism-s2",
+   "options": [
+    "It gave the whole town one day together",
+    "It gave workers time to go to church",
+    "It raised the output of the mill by a tenth",
+    "It made the new firm buy the mill"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Often a latent function shows itself when the arrangement ends.",
+    "options": [
+     "Right: no one had planned it, and it was noticed when it was gone.",
+     "That was the announced reason, so it is manifest.",
+     "Output rose after the free Sunday ended.",
+     "Nothing in the passage says so."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalism-7",
+   "unit": "theories",
+   "topic": "functionalism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The manager says, \"We only changed the schedule.\" What would a functionalist reply?",
+   "stimulus": "functionalism-s2",
+   "options": [
+    "Schedules have no effect on life outside of work",
+    "The old owner was right about religion",
+    "The town should have kept its league going by law",
+    "Parts are connected, so a change in one moves the others"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is what \"system\" means: you cannot pull one thread by itself.",
+    "options": [
+     "The passage shows the opposite.",
+     "Whether he was right about faith is not the question.",
+     "That is a proposal, not an explanation.",
+     "Right: work hours touched sport, music, business and family life."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalism-8",
+   "unit": "theories",
+   "topic": "functionalism",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which later event would Parsons have expected in a town like this?",
+   "stimulus": "functionalism-s2",
+   "options": [
+    "The town splits into two camps that fight for the mill",
+    "Nothing more happens, since people get used to being alone",
+    "New shared times grow up, such as a town evening on Wednesdays",
+    "The mill returns to free Sundays because it is the right thing"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Whether a system really finds a new balance has to be checked in each case.",
+    "options": [
+     "That is what a view centered on struggle might expect.",
+     "He expected systems to respond, not to stand still.",
+     "Right: he thought that systems tend to adjust and to find a new balance.",
+     "He spoke of balance, not of justice."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalism-9",
+   "unit": "theories",
+   "topic": "functionalism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent gained friends who later helped with work?",
+   "stimulus": "functionalism-s3",
+   "why": {
+    "correct": "$\\frac{118}{200} = 59\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      118,
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 118,
+      "why": "That is the number of graduates. Divide by 200."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalism-10",
+   "unit": "theories",
+   "topic": "functionalism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of the four rows are latent functions, that is, unplanned effects that serve people?",
+   "stimulus": "functionalism-s3",
+   "why": {
+    "correct": "Two: a partner for life, and friends who help with work. Knowledge is planned, so it is manifest. Debt is unplanned, but it is a burden, so it is a dysfunction."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Three rows are unplanned. Debt is one of them, and it is a harm, not a service."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalism-11",
+   "unit": "theories",
+   "topic": "functionalism",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"Colleges exist in order to help people find partners.\" What is wrong with this claim?",
+   "stimulus": "functionalism-s3",
+   "options": [
+    "It is based on too few graduates to say anything about college",
+    "It leaves out that friends are more common",
+    "It mistakes a manifest function for a harm",
+    "It turns an effect into a reason for existing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A useful effect does not explain how a thing came to be. History has to do that.",
+    "options": [
+     "More people would not fix it. The step from effect to purpose is the fault.",
+     "True in the table, but that is not what is wrong with the reasoning.",
+     "It mentions neither.",
+     "Right: 44 graduates did find a partner. That does not explain why colleges were founded."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalism-12",
+   "unit": "theories",
+   "topic": "functionalism",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Fill in the terms for a school lunch program.",
+   "why": {
+    "correct": "First ask if the effect helps or harms. Then ask if it was intended."
+   },
+   "specific": {
+    "frame": "Children are less hungry in class: a ___ function. Children from different streets become friends: a ___ function. Children with free meals are teased: a ___.",
+    "slots": {
+     "a": {
+      "label": "Less hunger",
+      "options": [
+       "manifest",
+       "latent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is the stated aim of the program."
+      }
+     },
+     "b": {
+      "label": "New friends",
+      "options": [
+       "latent",
+       "manifest"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nobody started the program for this."
+      }
+     },
+     "c": {
+      "label": "Teasing",
+      "options": [
+       "dysfunction",
+       "latent function"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It was not planned, but it harms. A function serves."
+      }
+     }
+    },
+    "model": "Children are less hungry in class: a manifest function. Children from different streets become friends: a latent function. Children with free meals are teased: a dysfunction."
+   }
+  },
+  {
+   "id": "sgy-functionalism-13",
+   "unit": "theories",
+   "topic": "functionalism",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are common criticisms of functionalism? Select all that apply.",
+   "options": [
+    "It explains stability better than change",
+    "It looks at single persons and forgets society",
+    "It can make inequality look useful and so natural",
+    "It denies that parts of society are connected"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Merton answered some of this by adding dysfunctions and by asking \"for whom?\"",
+    "options": [
+     "Right: if each part keeps the balance, it is hard to say where upheaval comes from.",
+     "Not right: it does the reverse: it starts with the whole.",
+     "Right: if whatever lasts must be useful, then unfair arrangements seem justified.",
+     "Not right: connection is its main idea."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalism-14",
+   "unit": "theories",
+   "topic": "functionalism",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which question would a functionalist ask first about funerals? Select all that apply.",
+   "options": [
+    "What do they do for the group that is left behind?",
+    "Which firm earns most from them?",
+    "What does a black tie mean to one guest?",
+    "Is burial morally better than cremation?"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The key words are \"what does it do for the whole?\"",
+    "options": [
+     "Right: gathering the living and renewing their ties is an effect on the whole.",
+     "Not right: that follows money and advantage, as a conflict view does.",
+     "Not right: that is about meaning at the micro level.",
+     "Not right: that is a value question."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalism-15",
+   "unit": "theories",
+   "topic": "functionalism",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Durkheim argued that a crime can bring people together. How could that be a function?",
+   "options": [
+    "Crime makes victims stronger than they were before it",
+    "Crime creates jobs, so a country should want more of it",
+    "Crime vanishes once people come together against it",
+    "Shared outrage reminds people of the rules they hold in common"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "To find a function is not to approve. The victim is still harmed.",
+    "options": [
+     "He was not speaking of the victims.",
+     "He did not call for crime. Jobs were not his point.",
+     "He thought that no society is free of it.",
+     "Right: the reaction, not the harm, is what binds them."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalism-16",
+   "unit": "theories",
+   "topic": "functionalism",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Parsons held that a system does something after it has been disturbed. What?",
+   "options": [
+    "It breaks into two parties that fight each other to the end",
+    "It goes back to exactly what it was before",
+    "It adjusts until it finds a new balance",
+    "It stops until its members agree on a new plan"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Critics found that this fits quiet times better than times of upheaval.",
+    "options": [
+     "That is closer to Marx.",
+     "He allowed for change. The new balance can differ from the old one.",
+     "Right: he saw social change mostly as slow adjustment.",
+     "Systems adjust without a vote or a plan."
+    ]
+   }
+  },
+  {
+   "id": "sgy-functionalism-17",
+   "unit": "theories",
+   "topic": "functionalism",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A hospital bans visitors to cut noise. Patients then press the call button far more often. How would Merton describe the result?",
+   "options": [
+    "The ban had a manifest function, which was to make patients call more often",
+    "The visitors had a latent function that the hospital missed",
+    "The patients have shown that they dislike quiet",
+    "The nurses have stopped playing their part"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Before you remove something, ask what it does that nobody has noticed.",
+    "options": [
+     "The stated aim was less noise.",
+     "Right: they had fetched water and calmed people, and no one had written that down.",
+     "Pressing the button is about help, not about noise.",
+     "They are being called more than before."
+    ]
+   }
+  }
+ ]
+}
