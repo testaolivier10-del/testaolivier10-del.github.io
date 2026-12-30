@@ -1,0 +1,675 @@
+{
+ "stimuli": {
+  "osteoporosis-s1": {
+   "kind": "quantitative",
+   "title": "Four scans",
+   "text": "A T-score is the measured density minus the average of young adults, divided by their standard deviation. At the hip, this lab uses an average of 0.86 and a standard deviation of 0.12 g per cm².",
+   "invented": true,
+   "table": {
+    "caption": "Hip density of four adults (invented data for practice)",
+    "cols": [
+     "Person",
+     "Hip density (g per cm²)"
+    ],
+    "rows": [
+     [
+      "A, 67",
+      "0.53"
+     ],
+     [
+      "B, 58",
+      "0.68"
+     ],
+     [
+      "C, 71",
+      "0.80"
+     ],
+     [
+      "D, 49",
+      "0.90"
+     ]
+    ]
+   }
+  },
+  "osteoporosis-s2": {
+   "kind": "quantitative",
+   "title": "How common is it?",
+   "text": "Bone density at hip and spine was measured in US adults aged 50 and older in 2017 to 2018.",
+   "source": "CDC, NCHS Data Brief 405, March 2021",
+   "table": {
+    "caption": "Osteoporosis and low bone mass in the US",
+    "cols": [
+     "Group",
+     "Osteoporosis",
+     "Low bone mass"
+    ],
+    "rows": [
+     [
+      "Women, 50 and older",
+      "19.6%",
+      "51.5%"
+     ],
+     [
+      "Men, 50 and older",
+      "4.4%",
+      "33.5%"
+     ],
+     [
+      "Women, 50 to 64",
+      "13.1%",
+      "50.3%"
+     ],
+     [
+      "Women, 65 and older",
+      "27.1%",
+      "52.9%"
+     ]
+    ]
+   }
+  },
+  "osteoporosis-s3": {
+   "kind": "quantitative",
+   "title": "To screen or not to screen",
+   "text": "In trials with older women, some were offered screening and others were not. They were followed for about four years.",
+   "source": "US Preventive Services Task Force, January 2025",
+   "table": {
+    "caption": "Effect of screening for osteoporosis",
+    "cols": [
+     "Outcome",
+     "Fewer with screening, per 1,000 people"
+    ],
+    "rows": [
+     [
+      "Hip fractures",
+      "5"
+     ],
+     [
+      "Major fractures from osteoporosis",
+      "6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-osteoporosis-1",
+   "unit": "bone-nutrients",
+   "topic": "osteoporosis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is often the first sign of osteoporosis?",
+   "options": [
+    "Aching muscles after sport",
+    "A broken bone",
+    "Swollen finger joints",
+    "White spots on the nails"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Doctors call it a silent disease. This is why older women are offered a scan.",
+    "options": [
+     "This has nothing to do with it.",
+     "Right: the loss itself does not hurt, so it goes unnoticed for years.",
+     "They point to a disease of the joints.",
+     "They are no sign of bone loss."
+    ]
+   }
+  },
+  {
+   "id": "ntr-osteoporosis-2",
+   "unit": "bone-nutrients",
+   "topic": "osteoporosis",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the T-score of person A? Write the calculation.",
+   "stimulus": "osteoporosis-s1",
+   "why": {
+    "correct": "$\\frac{0.53 - 0.86}{0.12} = -2.75$."
+   },
+   "setup": {
+    "answer": "(0.53 - 0.86) / 0.12",
+    "mistakes": [
+     {
+      "expr": "(0.86 - 0.53) / 0.12",
+      "why": "The sign is turned around. A density below the average gives a negative score."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "zscore",
+      "args": [
+       0.53,
+       0.86,
+       0.12
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "ntr-osteoporosis-3",
+   "unit": "bone-nutrients",
+   "topic": "osteoporosis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Person B has a T-score of −1.5. Which group is this?",
+   "stimulus": "osteoporosis-s1",
+   "options": [
+    "Normal bone density",
+    "Osteoporosis",
+    "Low bone mass",
+    "Dense bone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Low bone mass is common. Whether treatment is needed depends on age and other risks.",
+    "options": [
+     "That is −1.0 or higher.",
+     "That starts at −2.5 and lower.",
+     "Right: between −1 and −2.5.",
+     "Then the score would be above zero."
+    ]
+   }
+  },
+  {
+   "id": "ntr-osteoporosis-4",
+   "unit": "bone-nutrients",
+   "topic": "osteoporosis",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Below which density would this lab call the result osteoporosis?",
+   "stimulus": "osteoporosis-s1",
+   "why": {
+    "correct": "$0.86 - 2.5 \\times 0.12 = 0.86 - 0.30 = 0.56$ g per cm²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0.86,
+      {
+       "fn": "mul",
+       "args": [
+        2.5,
+        0.12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g/cm²",
+    "askUnit": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.86,
+        2.5
+       ]
+      },
+      "why": "Multiply 2.5 by the standard deviation, 0.12, before you subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-osteoporosis-5",
+   "unit": "bone-nutrients",
+   "topic": "osteoporosis",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as common is osteoporosis in women as in men of 50 and older?",
+   "stimulus": "osteoporosis-s2",
+   "why": {
+    "correct": "$\\frac{19.6}{4.4} = 4.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      19.6,
+      4.4
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        19.6,
+        4.4
+       ]
+      },
+      "why": "That is the difference in percentage points. Divide for \"how many times\"."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-osteoporosis-6",
+   "unit": "bone-nutrients",
+   "topic": "osteoporosis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What share of women aged 50 and older had neither condition?",
+   "stimulus": "osteoporosis-s2",
+   "options": [
+    "28.9%",
+    "80.4%",
+    "48.5%",
+    "71.1%"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "More than two thirds of women over 50 have bones below the young range. This is part of aging, and only some of them will break a bone.",
+    "options": [
+     "Right: 100 − 19.6 − 51.5.",
+     "That still includes low bone mass.",
+     "That still includes osteoporosis.",
+     "That is the share with one of the two."
+    ]
+   }
+  },
+  {
+   "id": "ntr-osteoporosis-7",
+   "unit": "bone-nutrients",
+   "topic": "osteoporosis",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conclusion does the table support?",
+   "stimulus": "osteoporosis-s2",
+   "options": [
+    "Osteoporosis is a disease of women, and men are safe",
+    "Each woman gets osteoporosis if she lives long enough",
+    "Low bone mass turns into osteoporosis within a year",
+    "It is about twice as common after 65 as before"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Age is the strongest risk factor, stronger than density alone.",
+    "options": [
+     "About 1 in 23 men has it, and men who break a hip fare worse.",
+     "About 27% of those over 65 had it.",
+     "One survey cannot show a change over time in a person.",
+     "Right: 27.1% of women against 13.1% at 50 to 64."
+    ]
+   }
+  },
+  {
+   "id": "ntr-osteoporosis-8",
+   "unit": "bone-nutrients",
+   "topic": "osteoporosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many people have to be offered screening to prevent one hip fracture in that time?",
+   "stimulus": "osteoporosis-s3",
+   "why": {
+    "correct": "$\\frac{1000}{5} = 200$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1000,
+        6
+       ]
+      },
+      "why": "You used the row for major fractures. Hip fractures are 5 in 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-osteoporosis-9",
+   "unit": "bone-nutrients",
+   "topic": "osteoporosis",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The panel advises screening for women from 65 on, and says \"evidence is insufficient\" for men. What does the second part mean?",
+   "stimulus": "osteoporosis-s3",
+   "options": [
+    "Men do not get osteoporosis",
+    "Too few good studies exist to decide",
+    "Screening harms men",
+    "Men are advised to be screened each year"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"We do not know yet\" is a result too.",
+    "options": [
+     "They do, less often.",
+     "Right: it is not advice against screening.",
+     "This was not found.",
+     "The panel makes no such call."
+    ]
+   }
+  },
+  {
+   "id": "ntr-osteoporosis-10",
+   "unit": "bone-nutrients",
+   "topic": "osteoporosis",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A woman of 57 has a mother who broke a hip, weighs little and smokes. What fits the advice?",
+   "stimulus": "osteoporosis-s3",
+   "options": [
+    "Wait until 65, as for each woman",
+    "Take high-dose calcium and skip the scan",
+    "Ask her doctor about a scan now",
+    "Avoid exercise, since bones may break"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Low weight, smoking and a parent with a hip fracture are known risk factors.",
+    "options": [
+     "For women with risk factors the scan can come sooner.",
+     "Pills cannot show her density.",
+     "Right: after menopause, risk factors can justify an earlier scan.",
+     "The right exercise lowers the risk."
+    ]
+   }
+  },
+  {
+   "id": "ntr-osteoporosis-11",
+   "unit": "bone-nutrients",
+   "topic": "osteoporosis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two women lose bone at the same speed after 50. One reached a peak 10% higher than the other. What follows?",
+   "options": [
+    "She reaches the fragile range years later",
+    "She reaches it at the same time, since the loss is equal",
+    "She reaches it sooner, since she has more to lose",
+    "She will not break a bone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why the teens matter for an illness of old age.",
+    "options": [
+     "Right: the same loss starts from a higher point.",
+     "The starting points differ.",
+     "More bone at the start is a reserve.",
+     "Her risk is lower, not zero."
+    ]
+   }
+  },
+  {
+   "id": "ntr-osteoporosis-12",
+   "unit": "bone-nutrients",
+   "topic": "osteoporosis",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Peak density is 0.90 g per cm² in one woman and 0.80 in another. Each loses 0.01 a year from age 50 on. How many years later does the first reach 0.56?",
+   "why": {
+    "correct": "First: $\\frac{0.90 - 0.56}{0.01} = 34$ years. Second: $\\frac{0.80 - 0.56}{0.01} = 24$ years. The first gains 10 years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          0.9,
+          0.56
+         ]
+        },
+        0.01
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          0.8,
+          0.56
+         ]
+        },
+        0.01
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          0.9,
+          0.56
+         ]
+        },
+        0.01
+       ]
+      },
+      "why": "That is the time for the first woman. Subtract the time for the second."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-osteoporosis-13",
+   "unit": "bone-nutrients",
+   "topic": "osteoporosis",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An advertisement says: \"Our bone drink raised bone density by 1% in a year.\" The scan itself can be off by 1 to 2%. What is missing before you believe it?",
+   "options": [
+    "The flavor of the drink",
+    "The kcal of the drink",
+    "The age of the company",
+    "A placebo group and many people"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "And density is a stand-in. What counts in the end is fewer fractures.",
+    "options": [
+     "It has no bearing on bone.",
+     "Useful to know, but not for this claim.",
+     "It says nothing about the effect.",
+     "Right: without them, the 1% may be measuring error or chance."
+    ]
+   }
+  },
+  {
+   "id": "ntr-osteoporosis-14",
+   "unit": "bone-nutrients",
+   "topic": "osteoporosis",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Tell two bone diseases apart.",
+   "why": {
+    "correct": "Osteomalacia heals when vitamin D and calcium are replaced. Osteoporosis can be slowed, but lost struts do not come back easily."
+   },
+   "specific": {
+    "frame": "In osteoporosis there is ___ bone, and what is there is hard. In osteomalacia the bone is ___, because ___ is missing.",
+    "slots": {
+     "a": {
+      "label": "Amount",
+      "options": [
+       "too little",
+       "too much"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the T-score would be high."
+      }
+     },
+     "b": {
+      "label": "Quality",
+      "options": [
+       "soft",
+       "as hard as enamel"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Enamel is in teeth."
+      }
+     },
+     "c": {
+      "label": "What is missing",
+      "options": [
+       "mineral",
+       "collagen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The collagen is laid down. It does not harden."
+      }
+     }
+    },
+    "model": "In osteoporosis there is too little bone, and what is there is hard. In osteomalacia the bone is soft, because mineral is missing."
+   }
+  },
+  {
+   "id": "ntr-osteoporosis-15",
+   "unit": "bone-nutrients",
+   "topic": "osteoporosis",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these raise the risk of osteoporosis? Select all that apply.",
+   "options": [
+    "Early menopause",
+    "Lifting weights twice a week",
+    "Long treatment with cortisone-type medicines",
+    "A peak bone mass above average",
+    "Drinking tap water",
+    "Smoking"
+   ],
+   "correct": [
+    0,
+    2,
+    5
+   ],
+   "why": {
+    "correct": "Low weight, heavy drinking, some gut and gland diseases and a family history add to it.",
+    "options": [
+     "Right: more years without estrogen.",
+     "Not right: this helps bone and balance.",
+     "Right: a common cause of secondary osteoporosis.",
+     "Not right: this is a head start.",
+     "Not right: it does not matter here.",
+     "Right: it speeds up loss."
+    ]
+   }
+  },
+  {
+   "id": "ntr-osteoporosis-16",
+   "unit": "bone-nutrients",
+   "topic": "osteoporosis",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which step lowers the number of broken hips by making falls less likely? Select all that apply.",
+   "options": [
+    "A higher dose of vitamin D for healthy adults",
+    "A bisphosphonate",
+    "A glass of milk before bed",
+    "Balance and strength training"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Most hips break in a fall. Good shoes, light at night and a check of medicines that cause dizziness also help.",
+    "options": [
+     "Not right: trials found no fewer falls.",
+     "Not right: it helps the bone, not the balance.",
+     "Not right: it brings calcium, which does not steady the feet.",
+     "Right: trials show fewer falls."
+    ]
+   }
+  },
+  {
+   "id": "ntr-osteoporosis-17",
+   "unit": "bone-nutrients",
+   "topic": "osteoporosis",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does a bisphosphonate work?",
+   "options": [
+    "It slows osteoclasts",
+    "It adds calcium to the bone directly",
+    "It replaces the collagen of the bone",
+    "It makes the gut absorb phosphate"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It sticks to the mineral. When an osteoclast dissolves that spot, it takes the medicine up and stops working.",
+    "options": [
+     "Right: less old bone is removed, and building can catch up.",
+     "It is not a source of calcium.",
+     "It does nothing of the kind.",
+     "That is an effect of calcitriol."
+    ]
+   }
+  }
+ ]
+}
