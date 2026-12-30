@@ -1,0 +1,685 @@
+{
+ "stimuli": {
+  "world-religions-soc-s1": {
+   "kind": "quantitative",
+   "title": "The world's religious groups, 2010 to 2020",
+   "text": "The table shows shares of the world's population and the change in the number of people.",
+   "source": "Pew Research Center, How the Global Religious Landscape Changed From 2010 to 2020 (June 9, 2025)",
+   "table": {
+    "caption": "Religious groups in the world",
+    "cols": [
+     "Group",
+     "Share 2010",
+     "Share 2020",
+     "Change in number"
+    ],
+    "rows": [
+     [
+      "Christians",
+      "30.6%",
+      "28.8%",
+      "+122 million"
+     ],
+     [
+      "Muslims",
+      "23.8%",
+      "25.6%",
+      "+347 million"
+     ],
+     [
+      "Religiously unaffiliated",
+      "23.3%",
+      "24.2%",
+      "+270 million"
+     ],
+     [
+      "Hindus",
+      "14.9%",
+      "14.9%",
+      "+126 million"
+     ],
+     [
+      "Buddhists",
+      "4.9%",
+      "4.1%",
+      "−19 million"
+     ]
+    ]
+   }
+  },
+  "world-religions-soc-s2": {
+   "kind": "text",
+   "title": "One staircase on Canal Road",
+   "text": "A student asked four neighbors in an invented city what religion meant in their week. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Fatima Idrisi:</b> ‘It is Ramadan, so I do not eat or drink from dawn to sunset. The first date tastes like nothing else. On Friday my brother goes to the mosque. I pray here, and I send money to my aunt. That is prayer too, for me.’<br><b>Deepa Nair:</b> ‘There is a small shrine by the fridge. I light a lamp to Krishna and one to my grandmother. My husband says that all the gods are one. I say: then he can light the lamp.’<br><b>Daniel Roth:</b> ‘Friday night we light candles, say the blessing and turn off the phones. Do I believe in God? Ask me on Monday. But my grandfather lit these candles.’<br><b>Mai Suwan:</b> ‘I give food to the monks when I visit my mother. I try not to get angry on the bus. That is the hard part of being Buddhist.’"
+  },
+  "world-religions-soc-s3": {
+   "kind": "quantitative",
+   "title": "Why people come to the gurdwara",
+   "text": "A gurdwara is the Sikh place of worship. An invented one, in a city far from Punjab, asked 400 adults for the reasons why they come. They could name several.",
+   "invented": true,
+   "table": {
+    "caption": "Reasons for coming, by place of birth (invented data for practice)",
+    "cols": [
+     "Reason",
+     "Born in Punjab (240)",
+     "Born here (160)"
+    ],
+    "rows": [
+     [
+      "To worship",
+      "75%",
+      "60%"
+     ],
+     [
+      "To meet people from home",
+      "70%",
+      "25%"
+     ],
+     [
+      "To hear and speak Punjabi",
+      "60%",
+      "45%"
+     ],
+     [
+      "To help in the free kitchen",
+      "40%",
+      "65%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-world-religions-soc-1",
+   "unit": "religion",
+   "topic": "world-religions-soc",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the study of lived religion look at?",
+   "options": [
+    "What the oldest texts of a faith say",
+    "Which faith has the most followers",
+    "Whether prayers are answered",
+    "What people do and feel day by day"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It helps to keep apart what a faith teaches, what its leaders say, and what its members do.",
+    "options": [
+     "That is the study of scripture. Lived religion may differ from it.",
+     "Counting is useful, and it is another job.",
+     "No study of this kind can tell.",
+     "Right: kitchens, bus rides and bedsides count as much as holy books."
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-religions-soc-2",
+   "unit": "religion",
+   "topic": "world-religions-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What share of the world's people were Christian or Muslim in 2020?",
+   "stimulus": "world-religions-soc-s1",
+   "why": {
+    "correct": "$28.8 + 25.6 = 54.4\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      28.8,
+      25.6
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        28.8,
+        25.6
+       ]
+      },
+      "why": "That is the difference between the two. Add the shares."
+     },
+     {
+      "from": {
+       "fn": "average",
+       "args": [
+        [
+         28.8,
+         25.6
+        ]
+       ]
+      },
+      "why": "That is the average. The question asks for both together."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-religions-soc-3",
+   "unit": "religion",
+   "topic": "world-religions-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The number of Christians rose by 122 million, yet their share fell. How can both be true?",
+   "stimulus": "world-religions-soc-s1",
+   "options": [
+    "Christians were counted twice in 2010",
+    "The rest of the world's population grew faster",
+    "The number of Christians fell in each country",
+    "A share is less reliable than a number"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Hindus show the case in the middle: 126 million more people and the same share, since they grew at the pace of the world.",
+    "options": [
+     "No error is needed. Shares and numbers can move in different ways.",
+     "Right: a larger part of a much larger whole can be a smaller share.",
+     "It rose for the world as a whole.",
+     "Both come from the same data and answer different questions."
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-religions-soc-4",
+   "unit": "religion",
+   "topic": "world-religions-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Muslims gained most. Pew found that few people moved into or out of Islam. What then explains most of the growth?",
+   "stimulus": "world-religions-soc-s1",
+   "options": [
+    "Muslims are younger and have more children",
+    "Most Muslims move to richer countries",
+    "People of other faiths became Muslim in large numbers",
+    "Muslims were left out of earlier counts"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For the size of a faith, births and ages usually count for more than sermons. The unaffiliated are an exception: they grew since many people left the religion of their childhood.",
+    "options": [
+     "Right: a third of them were under 15 in 2020.",
+     "Moving changes where people live and not how many there are.",
+     "The same report found that joining and leaving nearly balance out.",
+     "They were in the count for 2010 as well."
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-religions-soc-5",
+   "unit": "religion",
+   "topic": "world-religions-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Nine in ten people in China are counted as unaffiliated. Many of them visit family graves with offerings and mark temple festivals. What should a reader of the table keep in mind?",
+   "stimulus": "world-religions-soc-s1",
+   "options": [
+    "People in China are hiding a faith from the survey",
+    "The unaffiliated have no beliefs of any kind",
+    "The table should leave China out",
+    "The count is about naming a religion, not about practice"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The idea of a religion as a box with a label, to which one belongs, comes from Europe. It fits some traditions better than others.",
+    "options": [
+     "Some may. The larger point is that the question fits their practice poorly.",
+     "Many believe in a god, in fate or in ancestors who watch over them.",
+     "Then a sixth of the world's people would be missing.",
+     "Right: people can take part in rites and claim no religion."
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-religions-soc-6",
+   "unit": "religion",
+   "topic": "world-religions-soc",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which idea do all four answers show?",
+   "stimulus": "world-religions-soc-s2",
+   "options": [
+    "Syncretism",
+    "Collective effervescence",
+    "Lived religion",
+    "A state religion"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fatima sends money and calls it prayer. Mai counts her temper on the bus. Neither would show up in a count of attendance.",
+    "options": [
+     "No one blends two religions into a new one here.",
+     "That is the feeling in an excited crowd. These are quiet moments.",
+     "Right: each tells of a practice at home, on the bus or at the table.",
+     "The state does not come up in any answer."
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-religions-soc-7",
+   "unit": "religion",
+   "topic": "world-religions-soc",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Daniel is unsure about God and keeps the Friday candles. How is this best described?",
+   "stimulus": "world-religions-soc-s2",
+   "options": [
+    "Believing without belonging",
+    "Belonging without a firm belief",
+    "Leaving Judaism",
+    "Hypocrisy, since a person should believe before taking part"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Judaism is a religion and a people at once. Survey questions built around belief alone would miss much of it.",
+    "options": [
+     "This turns it around. He belongs and is unsure about belief.",
+     "Right: the practice ties him to family and people.",
+     "He keeps one of its best-known practices each week.",
+     "That is a judgment. Many Jews see practice, family and people as the center."
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-religions-soc-8",
+   "unit": "religion",
+   "topic": "world-religions-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What may the student not conclude from the four answers?",
+   "stimulus": "world-religions-soc-s2",
+   "options": [
+    "That most Hindus keep a shrine by the fridge",
+    "That a religious act can happen in a kitchen",
+    "That members of one family can see a faith in different ways",
+    "That sending money can count as a religious act for someone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Four interviews give depth. For \"most\" or \"how many\" you need a sample drawn from the group.",
+    "options": [
+     "Right: one voice shows that a practice exists, not how common it is.",
+     "Deepa gives an example, which is enough to show this.",
+     "Deepa and her husband do.",
+     "Fatima says that it does for her."
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-religions-soc-9",
+   "unit": "religion",
+   "topic": "world-religions-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of the 400 adults named the free kitchen as a reason?",
+   "stimulus": "world-religions-soc-s3",
+   "why": {
+    "correct": "$0.40 \\times 240 = 96$ and $0.65 \\times 160 = 104$. Together 200."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        240,
+        0.4
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        160,
+        0.65
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        400,
+        0.525
+       ]
+      },
+      "why": "You took the plain average of the two percents. The groups differ in size, so work out each number of people."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        240,
+        0.4
+       ]
+      },
+      "why": "That is the group born in Punjab. Add the group born here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-religions-soc-10",
+   "unit": "religion",
+   "topic": "world-religions-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which reason differs most between the two groups?",
+   "stimulus": "world-religions-soc-s3",
+   "options": [
+    "To worship",
+    "To help in the free kitchen",
+    "To meet people from home",
+    "To hear and speak Punjabi"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Home\" is another place for the children. For them the house of worship does a different job.",
+    "options": [
+     "The gap is 15 points.",
+     "The gap is 25 points, in the other direction.",
+     "Right: 70% against 25%, a gap of 45 points.",
+     "The gap is 15 points."
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-religions-soc-11",
+   "unit": "religion",
+   "topic": "world-religions-soc",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How would a functionalist read the table as a whole?",
+   "stimulus": "world-religions-soc-s3",
+   "options": [
+    "The children have lost their religion",
+    "The gurdwara serves newcomers and their children in different ways",
+    "The free kitchen keeps the poor quiet",
+    "Each member gives the word \"home\" a private meaning"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Every gurdwara runs such a kitchen, the langar. Anyone may eat there, and all sit on the same level, as a sign that people are equal before God.",
+    "options": [
+     "Six in ten of them come to worship, and more of them help in the kitchen.",
+     "Right: first ties and language, later service to the city.",
+     "This would be a reading in the style of Marx.",
+     "That is closer to an interactionist's question."
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-religions-soc-12",
+   "unit": "religion",
+   "topic": "world-religions-soc",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these religions are monotheistic in the words of their own members? Select all that apply.",
+   "options": [
+    "Islam",
+    "Buddhism",
+    "Sikhism",
+    "The religion of ancient Rome"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Hinduism does not fit the pair of words. Many Hindus honor several deities and hold that all are forms of one reality, and others worship one god as supreme.",
+    "options": [
+     "Right: \"There is no god but God\" is the first statement of faith.",
+     "Not right: most forms have no creator god at the center.",
+     "Right: it teaches one God, without form and present everywhere.",
+     "Not right: Romans honored many gods."
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-religions-soc-13",
+   "unit": "religion",
+   "topic": "world-religions-soc",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented port, people brought from West Africa were made to take the religion of the slave owners. They kept their own spirits under the names of the owners' saints. Later both were honored at one festival. What is this?",
+   "options": [
+    "Animism",
+    "A denomination",
+    "Cultural leveling",
+    "Syncretism"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Real cases include Candomblé in Brazil and Vodou in Haiti. The blend was at first also a way to keep a banned faith alive.",
+    "options": [
+     "That is belief in spirits in the natural world. The point here is the blend.",
+     "That is a kind of organization within a religion.",
+     "That is when places grow alike. Here something new came up.",
+     "Right: two traditions have grown into a new one."
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-religions-soc-14",
+   "unit": "religion",
+   "topic": "world-religions-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2020 there were about 2.3 billion Christians, and 30.7% of them lived in sub-Saharan Africa (Pew Research Center, 2025). How many people is that, in millions?",
+   "why": {
+    "correct": "$2.3$ billion is 2,300 million. $0.307 \\times 2300 \\approx 706$ million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2300,
+      0.307
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "tol": 6,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2300,
+        0.693
+       ]
+      },
+      "why": "That is the number who lived elsewhere."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.3,
+        0.307
+       ]
+      },
+      "why": "That is in billions. The question asks for millions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-religions-soc-15",
+   "unit": "religion",
+   "topic": "world-religions-soc",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a province two groups of different faith fight. One owns the good land and holds the offices, the other farms the hills. A newspaper writes, \"They have hated each other's religion for centuries.\" What would a sociologist add?",
+   "options": [
+    "Religion has no part in the conflict",
+    "The line between the faiths is also a line of land and power",
+    "People of different faiths are unable to live together",
+    "The conflict would end if one side changed its faith"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare places where the same two faiths live in peace. What differs there tells you more than the holy books, which are the same.",
+    "options": [
+     "It gives names, symbols and meeting places to each side.",
+     "Right: faith marks the sides, but the quarrel has other roots as well.",
+     "Many do, in the same towns, for long times.",
+     "The land and the offices would still be divided."
+    ]
+   }
+  },
+  {
+   "id": "sgy-world-religions-soc-16",
+   "unit": "religion",
+   "topic": "world-religions-soc",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on the words used to compare religions.",
+   "why": {
+    "correct": "Such words sort ideas about gods. They do not tell you how people live with them."
+   },
+   "specific": {
+    "frame": "Belief in one God is ___. A people spread over many countries with a shared homeland is a ___. A religion without a creator god at its center is called ___.",
+    "slots": {
+     "a": {
+      "label": "One God",
+      "options": [
+       "monotheism",
+       "polytheism"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is belief in more than one god."
+      }
+     },
+     "b": {
+      "label": "A spread people",
+      "options": [
+       "diaspora",
+       "denomination",
+       "dyad"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a settled religious group beside others.",
+       "2": "That is a group of two people."
+      }
+     },
+     "c": {
+      "label": "No creator god",
+      "options": [
+       "nontheistic",
+       "profane"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In Durkheim's sense that means ordinary, not set apart."
+      }
+     }
+    },
+    "model": "Belief in one God is monotheism. A people spread over many countries with a shared homeland is a diaspora. A religion without a creator god at its center is called nontheistic."
+   }
+  },
+  {
+   "id": "sgy-world-religions-soc-17",
+   "unit": "religion",
+   "topic": "world-religions-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2020 there were about 324 million Buddhists, 19 million fewer than in 2010 (Pew Research Center, 2025). By what percent did their number fall?",
+   "why": {
+    "correct": "In 2010: $324 + 19 = 343$ million. $\\frac{19}{343} = 5.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "pctChange",
+       "args": [
+        343,
+        324
+       ]
+      },
+      -1
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        19,
+        324
+       ]
+      },
+      "why": "You divided by the number in 2020. A percent change is taken from the starting value."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        4.9,
+        4.1
+       ]
+      },
+      "why": "That is the change in their share of the world, in points."
+     }
+    ]
+   }
+  }
+ ]
+}
