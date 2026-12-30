@@ -924,8 +924,9 @@
    "chapter": "memory",
    "kind": "concept",
    "practices": [
-    1,
-    2
+    2,
+    4,
+    5
    ],
    "searchPhrase": "models of memory explained"
   },
@@ -1137,7 +1138,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    4,
+    6
    ],
    "searchPhrase": "genes environment and test scores explained"
   },
@@ -6497,6 +6499,110 @@
    "taughtIn": "observational-learning",
    "dependsOn": [
     "observational-learning"
+   ]
+  },
+  {
+   "id": "memory",
+   "term": "memory",
+   "aliases": [
+    "memories"
+   ],
+   "taughtIn": "memory-models",
+   "dependsOn": [
+    "learning"
+   ]
+  },
+  {
+   "id": "encoding",
+   "term": "encoding",
+   "aliases": [
+    "encode",
+    "encodes",
+    "encoded"
+   ],
+   "taughtIn": "memory-models",
+   "dependsOn": [
+    "memory"
+   ]
+  },
+  {
+   "id": "memory-storage",
+   "term": "storage (memory)",
+   "aliases": [],
+   "taughtIn": "memory-models",
+   "dependsOn": [
+    "memory"
+   ]
+  },
+  {
+   "id": "memory-retrieval",
+   "term": "retrieval",
+   "aliases": [
+    "retrieve",
+    "retrieves",
+    "retrieved"
+   ],
+   "taughtIn": "memory-models",
+   "dependsOn": [
+    "memory"
+   ]
+  },
+  {
+   "id": "three-stage-model",
+   "term": "three-stage model of memory",
+   "aliases": [
+    "Atkinson-Shiffrin model",
+    "three-stage model",
+    "multi-store model"
+   ],
+   "taughtIn": "memory-models",
+   "dependsOn": [
+    "memory"
+   ]
+  },
+  {
+   "id": "sensory-memory",
+   "term": "sensory memory",
+   "aliases": [],
+   "taughtIn": "memory-models",
+   "dependsOn": [
+    "three-stage-model"
+   ]
+  },
+  {
+   "id": "iconic-memory",
+   "term": "iconic memory",
+   "aliases": [],
+   "taughtIn": "memory-models",
+   "dependsOn": [
+    "sensory-memory"
+   ]
+  },
+  {
+   "id": "echoic-memory",
+   "term": "echoic memory",
+   "aliases": [],
+   "taughtIn": "memory-models",
+   "dependsOn": [
+    "sensory-memory"
+   ]
+  },
+  {
+   "id": "short-term-memory",
+   "term": "short-term memory",
+   "aliases": [],
+   "taughtIn": "memory-models",
+   "dependsOn": [
+    "three-stage-model"
+   ]
+  },
+  {
+   "id": "long-term-memory",
+   "term": "long-term memory",
+   "aliases": [],
+   "taughtIn": "memory-models",
+   "dependsOn": [
+    "three-stage-model"
    ]
   },
   {

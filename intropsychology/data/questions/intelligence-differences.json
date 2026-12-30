@@ -1,0 +1,601 @@
+{
+ "stimuli": {
+  "intelligence-differences-s1": {
+   "kind": "quantitative",
+   "title": "Twins at three ages",
+   "text": "Researchers combined studies of about 11,000 pairs of twins from four countries and estimated how heritable general mental ability is at each age.",
+   "source": "Haworth and colleagues, 2010, Molecular Psychiatry",
+   "table": {
+    "caption": "Heritability of general mental ability",
+    "cols": [
+     "Mean age",
+     "Heritability"
+    ],
+    "rows": [
+     [
+      "9",
+      "41%"
+     ],
+     [
+      "12",
+      "55%"
+     ],
+     [
+      "17",
+      "66%"
+     ]
+    ]
+   }
+  },
+  "intelligence-differences-s2": {
+   "kind": "quantitative",
+   "title": "Two towns and their water",
+   "text": "In Northam the old water pipes contain lead, which harms the growing brain. In Southam they do not. Both towns are alike in other ways. After Northam gets new pipes, children born later are tested too. Within each town the heritability of the scores is about 50%.",
+   "invented": true,
+   "table": {
+    "caption": "Mean test scores (invented data for practice)",
+    "cols": [
+     "Children born",
+     "Northam, mean score",
+     "Southam, mean score"
+    ],
+    "rows": [
+     [
+      "Before the new pipes",
+      "92",
+      "100"
+     ],
+     [
+      "After the new pipes",
+      "98",
+      "100"
+     ]
+    ]
+   }
+  },
+  "intelligence-differences-s3": {
+   "kind": "quantitative",
+   "title": "The same people, two rulers",
+   "text": "In 2020, 300 adults take two versions of an intelligence test. For each version, 100 is the average of the norm group that took it at the time.",
+   "invented": true,
+   "table": {
+    "caption": "One group, two versions (invented data for practice)",
+    "cols": [
+     "Version",
+     "Norm group tested in",
+     "Mean score of the 300 adults"
+    ],
+    "rows": [
+     [
+      "Old",
+      "1995",
+      "107"
+     ],
+     [
+      "New",
+      "2020",
+      "100"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-intelligence-differences-1",
+   "unit": "thinking-language",
+   "topic": "intelligence-differences",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the Flynn effect?",
+   "options": [
+    "Children score higher on the second test than on the first",
+    "Scores fall when people are afraid of confirming a stereotype",
+    "Identical twins become more alike in intelligence as they grow older",
+    "Average test scores rose from decade to decade in the 1900s"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "James Flynn made this rise widely known in the 1980s.",
+    "options": [
+     "That is a gain from practice.",
+     "That idea is called stereotype threat.",
+     "This is a finding from twin studies and has another name.",
+     "Right: by roughly 3 points in ten years in many countries."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-differences-2",
+   "unit": "thinking-language",
+   "topic": "intelligence-differences",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points does the estimate rise from age 9 to age 17?",
+   "stimulus": "intelligence-differences-s1",
+   "why": {
+    "correct": "$66 - 41 = 25$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      66,
+      41
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pctChange",
+       "args": [
+        41,
+        66
+       ]
+      },
+      "why": "You worked out the relative rise. Percentage points are a simple difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-differences-3",
+   "unit": "thinking-language",
+   "topic": "intelligence-differences",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which explanation of the rise is accepted by many researchers?",
+   "stimulus": "intelligence-differences-s1",
+   "options": [
+    "Twins of 17 no longer live in the same country as each other",
+    "Children receive new genes during the teens",
+    "Parents of teenagers have more influence than parents of small children",
+    "Older children choose more of their own surroundings"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "So the rise does not mean that experience stops counting. It works through the choices that people make.",
+    "options": [
+     "Most still share a home at that age.",
+     "Genes are fixed at conception.",
+     "The effect of the shared home gets smaller with age.",
+     "Right: a child who likes puzzles seeks out puzzles. Small genetic differences then lead to different experience."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-differences-4",
+   "unit": "thinking-language",
+   "topic": "intelligence-differences",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A reader concludes, \"Two thirds of my intelligence at 17 came from my genes.\" What is wrong?",
+   "stimulus": "intelligence-differences-s1",
+   "options": [
+    "The study looked at twins, and twins have different genes from other people",
+    "Heritability is about differences within a group",
+    "The right number for a person of 17 is 41%",
+    "Genes play no part in intelligence"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Think of the area of a field. You cannot say how much of it comes from the length and how much from the width.",
+    "options": [
+     "Twins have ordinary genes and score much like others.",
+     "Right: it says how much of the variation among these teenagers goes along with genes. It cannot be split up for one person.",
+     "That is the value for age 9, and it is not about one person either.",
+     "They do play a part in the differences between people."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-differences-5",
+   "unit": "thinking-language",
+   "topic": "intelligence-differences",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the gap between the towns shrink?",
+   "stimulus": "intelligence-differences-s2",
+   "why": {
+    "correct": "The gap was $100 - 92 = 8$ points and is now $100 - 98 = 2$. It shrank by $6/8 = 75\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        8,
+        2
+       ]
+      },
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the change in points. Divide it by the old gap of 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-differences-6",
+   "unit": "thinking-language",
+   "topic": "intelligence-differences",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the data say about the old gap?",
+   "stimulus": "intelligence-differences-s2",
+   "options": [
+    "Nothing can be said, since averages have no causes",
+    "Half of it was genetic, since the heritability is 50%",
+    "Most of it came from the surroundings",
+    "It came from the genes, because the scores are heritable in both towns"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Lead in water and paint is a real cause of lower scores, and removing it is a real remedy.",
+    "options": [
+     "Averages can change for a reason, and here we see one.",
+     "The 50% is about differences within each town. It says nothing about the gap between them.",
+     "Right: the pipes changed, the genes of the towns did not, and the gap nearly closed.",
+     "This is the most common mistake on this subject. High heritability within groups fits a gap that is wholly due to surroundings."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-differences-7",
+   "unit": "thinking-language",
+   "topic": "intelligence-differences",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Peter from Northam scores 118. Ana from Southam scores 95. Does this contradict the table?",
+   "stimulus": "intelligence-differences-s2",
+   "options": [
+    "No, because Peter and Ana took different tests",
+    "Yes, since Northam has the lower average",
+    "Yes, unless Peter was born after the new pipes",
+    "No, since averages do not fix single scores"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The average of a group is a poor guide to a person.",
+    "options": [
+     "The text says nothing of this kind.",
+     "A lower average still leaves many people above the other town's average.",
+     "He could score 118 in either case.",
+     "Right: people within a town differ far more than the towns do."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-differences-8",
+   "unit": "thinking-language",
+   "topic": "intelligence-differences",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many points did the average rise in ten years, judging from these data?",
+   "stimulus": "intelligence-differences-s3",
+   "why": {
+    "correct": "The gap is 7 points over 25 years: $7/25 \\times 10 = 2.8$ points in ten years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        7,
+        25
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That is the change over all 25 years."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-differences-9",
+   "unit": "thinking-language",
+   "topic": "intelligence-differences",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do test makers renew their norms from time to time?",
+   "stimulus": "intelligence-differences-s3",
+   "options": [
+    "The standard deviation grows by 15 points each year",
+    "Tests wear out after they have been used by too many people",
+    "An old norm group makes people of today look better than average",
+    "The old questions have been proved wrong"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This matters in real decisions, for example when support depends on a cutoff.",
+    "options": [
+     "It is fixed at 15 for each version.",
+     "The trouble is the comparison and not the paper.",
+     "Right: the 300 adults are average for 2020 but score 107 on the old version.",
+     "A question can be good and still need a new comparison group."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-differences-10",
+   "unit": "thinking-language",
+   "topic": "intelligence-differences",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which point speaks most clearly against a genetic cause of such a rise?",
+   "stimulus": "intelligence-differences-s3",
+   "options": [
+    "It is far too fast",
+    "Some people scored below 100 on both versions of the test",
+    "It was found with intelligence tests",
+    "It took place in many countries"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Better food and health, more years of school and more practice with abstract problems are the likely causes.",
+    "options": [
+     "Right: the genes of a population hardly change in one or two generations.",
+     "Single scores say nothing about the cause of the rise.",
+     "The kind of test does not point to a cause.",
+     "A shared cause could be of either kind."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-differences-11",
+   "unit": "thinking-language",
+   "topic": "intelligence-differences",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In Sweden, researchers compared brothers of whom one was adopted into a home with more education while the other stayed with the biological parents. At 18 the adopted brothers scored about 4 points higher on average. What does this show?",
+   "options": [
+    "Genes have no effect on scores",
+    "Four points are too few to be measured in a study",
+    "Adopted children score higher than other children in general",
+    "A better supplied home can raise scores"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Kenneth Kendler and colleagues published this in 2015.",
+    "options": [
+     "The study shows an effect of the home. It does not rule out effects of genes.",
+     "With hundreds of pairs, such an average can be measured well.",
+     "The comparison is just with their own brothers.",
+     "Right: brothers share half of the genes that vary, on average, and chance decides which ones. The homes differed."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-differences-12",
+   "unit": "thinking-language",
+   "topic": "intelligence-differences",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the United States, average test scores differ between racial groups. What does the evidence allow us to say?",
+   "options": [
+    "Unequal conditions contribute, and no genetic cause has been shown",
+    "The gap is genetic, since intelligence is heritable",
+    "The gap is fixed, because test scores do not change from one generation to the next",
+    "The gap tells us how able a person from one of the groups is"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Race is a social way of grouping people. It is a poor guide to genes: most genetic variation lies within each such group.",
+    "options": [
+     "Right: gaps have changed within a few decades as conditions changed. Wealth, schools, health and pollution still differ greatly.",
+     "Heritability within groups does not explain a gap between groups. Remember the two towns.",
+     "The gap between Black and white Americans became clearly smaller between the 1970s and the early 2000s.",
+     "People within each group differ far more than the averages do."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-differences-13",
+   "unit": "thinking-language",
+   "topic": "intelligence-differences",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In 1995 Claude Steele and Joshua Aronson reported that Black students scored lower on a hard test when it was called a test of ability. Later studies tested stereotype threat in many groups. In a planned test in 2018 with about 2,000 Dutch high school students, girls did not score lower in mathematics when threatened. What is the best summary?",
+   "options": [
+    "The effect is uncertain and probably smaller than first thought",
+    "The effect has been proved, since a well-known study found it",
+    "The effect explains the gaps between groups",
+    "The first study was a fraud"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It can still be wise to give clear and friendly test instructions. That costs nothing.",
+    "options": [
+     "Right: large, planned studies find little or nothing, and small positive ones were easier to publish.",
+     "One study, however famous, does not settle a question.",
+     "Even its supporters do not claim that. The first study did not show it.",
+     "A result can fail to repeat without any fraud."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-differences-14",
+   "unit": "thinking-language",
+   "topic": "intelligence-differences",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An admission test predicts an average grade of 2.6 for applicants from schools in the hills and 2.6 for applicants from the city. After a year the averages are 3.1 and 2.6. What does this suggest?",
+   "options": [
+    "The test is biased against applicants from the city",
+    "The test has no reliability, since the grades differ",
+    "The test is biased against applicants from the hills",
+    "The test is fair, since it predicted the same grade for both"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is test bias in the technical sense: a prediction that is off for one group.",
+    "options": [
+     "For them the prediction was right.",
+     "Reliability is about the agreement of scores with each other.",
+     "Right: equal scores do not mean the same thing. It predicts too low for one group.",
+     "Equal predictions are fair just if they come true equally well."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-differences-15",
+   "unit": "thinking-language",
+   "topic": "intelligence-differences",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Men have better spatial ability, so our company should hire men as crane drivers.\" What is the best reply?",
+   "options": [
+    "It is right, since an average holds for most members",
+    "The groups overlap a lot, so test each applicant",
+    "Crane drivers do not need spatial ability",
+    "There is no average difference in any mental task"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is also against the law in many countries to hire by sex instead of skill.",
+    "options": [
+     "An average does not tell you where a certain person stands.",
+     "Right: many women do better than many men at spatial tasks, and practice raises scores.",
+     "They probably do. That is a reason to test for it directly.",
+     "On some tasks, such as mental rotation, small to medium differences are found."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-differences-16",
+   "unit": "thinking-language",
+   "topic": "intelligence-differences",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which findings show that surroundings affect test scores? Select all that apply.",
+   "options": [
+    "Each extra year of school raises scores by about 1 to 5 points",
+    "Scores have risen from one generation to the next",
+    "Identical twins score more alike than fraternal twins",
+    "Adopted children grow more like their biological parents with age"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Both kinds of evidence are sound. Nature and nurture both matter.",
+    "options": [
+     "Right: this comes from a review of studies in which school laws or cutoff dates decided who stayed longer.",
+     "Right: genes cannot change that fast.",
+     "This points to genes.",
+     "This points to genes as well."
+    ]
+   }
+  },
+  {
+   "id": "ips-intelligence-differences-17",
+   "unit": "thinking-language",
+   "topic": "intelligence-differences",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the description.",
+   "why": {
+    "correct": "Bias in this sense can be checked with data: compare what the test predicts with what happens."
+   },
+   "specific": {
+    "frame": "Two sisters grew up with the same books and rules: their ___. Jo had an illness and a great teacher that Liv did not have: part of the ___. A college finds that students from one region do better in their courses than their admission test predicts. For this use, the test shows ___.",
+    "slots": {
+     "a": {
+      "label": "Same for both",
+      "options": [
+       "shared environment",
+       "heritability"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a number for a group and not a set of experiences."
+      }
+     },
+     "b": {
+      "label": "Different for each",
+      "options": [
+       "nonshared environment",
+       "Flynn effect"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about generations, not about sisters."
+      }
+     },
+     "c": {
+      "label": "Problem of the test",
+      "options": [
+       "bias",
+       "the Flynn effect"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nothing here is about changes over decades."
+      }
+     }
+    },
+    "model": "What sisters share is the shared environment, what they do not share is the nonshared environment. A test that predicts too low for one group is biased."
+   }
+  }
+ ]
+}
