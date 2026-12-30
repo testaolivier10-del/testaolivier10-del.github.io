@@ -1,0 +1,632 @@
+{
+ "stimuli": {
+  "midlife-health-s1": {
+   "kind": "quantitative",
+   "title": "High blood pressure in the United States",
+   "text": "A national health survey measured adults from August 2021 to August 2023. It shows how many have hypertension, and how many of those know it and have it under control.",
+   "source": "National Center for Health Statistics, Data Brief 511, 2024",
+   "table": {
+    "caption": "High blood pressure in the United States",
+    "cols": [
+     "Age",
+     "Have it",
+     "Of these: know it",
+     "Of these: under control"
+    ],
+    "rows": [
+     [
+      "18 to 39",
+      "23.4%",
+      "27.2%",
+      "4.5%"
+     ],
+     [
+      "40 to 59",
+      "52.5%",
+      "56.7%",
+      "18.1%"
+     ],
+     [
+      "60 and older",
+      "71.6%",
+      "73.7%",
+      "29.2%"
+     ]
+    ]
+   }
+  },
+  "midlife-health-s2": {
+   "kind": "quantitative",
+   "title": "A say at work",
+   "text": "An invented study follows 1,200 employees of a transit company for ten years. At the start each one tells how much say he or she has over tasks and breaks. Pay is about the same in both groups.",
+   "invented": true,
+   "table": {
+    "caption": "Heart disease by control at work (invented data for practice)",
+    "cols": [
+     "Say over own work",
+     "People",
+     "New heart disease within ten years"
+    ],
+    "rows": [
+     [
+      "Little",
+      "600",
+      "48"
+     ],
+     [
+      "Much",
+      "600",
+      "30"
+     ]
+    ]
+   }
+  },
+  "midlife-health-s3": {
+   "kind": "text",
+   "title": "Water in the archive",
+   "text": "A pipe burst in a town archive, and thousands of old papers got wet. Four employees in their fifties talk about the weeks after. Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Gwendolyn:</b> “I made a list. Freeze first, dry later. On the second day we had three freezers from the fish market.”</p><p><b>Nestor:</b> “My map from 1690 was lost. Nothing to be done. I walked by the river every evening until I could think about it calmly.”</p><p><b>Ottoline:</b> “I went home and had a drink. The next day two. I did not open the mail from the insurance company.”</p><p><b>Lorcan:</b> “I called my brother each night. He knows nothing about archives. It helped anyway.”</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-midlife-health-1",
+   "unit": "middle-adulthood",
+   "topic": "midlife-health",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is allostatic load?",
+   "options": [
+    "The heaviest weight a person can lift",
+    "The number of tasks in a working day",
+    "A sudden shock that the body gets over within an hour or two",
+    "Wear on the body from long or repeated stress"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Blood pressure, stress hormones, blood sugar and waist size are among the signs that researchers count.",
+    "options": [
+     "It has nothing to do with lifting.",
+     "Tasks can be a source of stress. The term names the effect on the body.",
+     "That is one normal stress response. The load builds up over years.",
+     "Right: the alarm helps for a short time and does harm if it stays on."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-health-2",
+   "unit": "middle-adulthood",
+   "topic": "midlife-health",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Out of 1,000 adults aged 40 to 59, how many have hypertension and do not know it?",
+   "stimulus": "midlife-health-s1",
+   "why": {
+    "correct": "52.5% of 1,000 is 525 people. Of these, $100 - 56.7 = 43.3\\%$ do not know it: $525 \\times 0.433 = 227$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      525,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.567
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        525,
+        0.567
+       ]
+      },
+      "why": "That is the number who do know it."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        0.433
+       ]
+      },
+      "why": "The 43.3% are a share of the people with hypertension, not of all 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-health-3",
+   "unit": "middle-adulthood",
+   "topic": "midlife-health",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which group is least likely to know that something is wrong?",
+   "stimulus": "midlife-health-s1",
+   "options": [
+    "People of 18 to 39 with hypertension",
+    "People of 40 to 59 with hypertension",
+    "People of 60 and older with hypertension, since the illness is most frequent among them",
+    "The table does not show it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Hypertension causes no pain. Young adults are measured less often, and nobody expects it.",
+    "options": [
+     "Right: just 27.2% of them know it.",
+     "More than half of them know it.",
+     "It is most frequent there, and it is also known most often: 73.7%.",
+     "The third column does."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-health-4",
+   "unit": "middle-adulthood",
+   "topic": "midlife-health",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does it matter that so many people do not feel their high blood pressure?",
+   "stimulus": "midlife-health-s1",
+   "options": [
+    "What is not felt does no harm",
+    "It shows that the measurements are wrong",
+    "Damage builds up for years before treatment",
+    "People who feel nothing have a mild form, and it goes away by itself in most of them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is one reason for regular checks in midlife, when more than half have it.",
+    "options": [
+     "It strains heart, brain and kidneys for years without a sign.",
+     "Measuring is reliable if it is repeated.",
+     "Right: a cuff on the arm finds it in a minute.",
+     "How it feels says nothing about how high it is."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-health-5",
+   "unit": "middle-adulthood",
+   "topic": "midlife-health",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as high is the risk in the group with little say?",
+   "stimulus": "midlife-health-s2",
+   "why": {
+    "correct": "$\\frac{48}{600} = 8\\%$ and $\\frac{30}{600} = 5\\%$. $\\frac{8}{5} = 1.6$ times as high."
+   },
+   "numeric": {
+    "from": {
+     "fn": "riskRatio",
+     "args": [
+      48,
+      600,
+      30,
+      600
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        8,
+        5
+       ]
+      },
+      "why": "That is the difference in percentage points. The question asks for a ratio."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30,
+        48
+       ]
+      },
+      "why": "This is the ratio turned around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-health-6",
+   "unit": "middle-adulthood",
+   "topic": "midlife-health",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which finding would weaken the idea that lack of control causes the disease?",
+   "stimulus": "midlife-health-s2",
+   "options": [
+    "People with little say also sleep worse",
+    "Those with little say smoked more before they were hired",
+    "The gap was larger after ten years than after five",
+    "Men and women in the company showed about the same gap when they were looked at separately"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A third variable has to come before the job, or beside it. A step in between is part of the cause.",
+    "options": [
+     "Bad sleep may be one of the steps from stress to disease.",
+     "Right: then smoking could explain the gap, whatever the job is like.",
+     "This fits an effect that builds up.",
+     "This makes the result more solid."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-health-7",
+   "unit": "middle-adulthood",
+   "topic": "midlife-health",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The company wants to use the result. Which step follows most directly?",
+   "stimulus": "midlife-health-s2",
+   "options": [
+    "Hire people who do not mind being told what to do",
+    "Offer a yearly talk on healthy food",
+    "Pay drivers with little say a bonus for the higher risk that they run at their work",
+    "Let teams plan their own shifts and breaks"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Changing conditions reaches everyone, also those who have no strength left for good resolutions.",
+    "options": [
+     "This picks people. It does not change the work.",
+     "That may help, but the study is not about food.",
+     "A bonus leaves the risk where it is.",
+     "Right: it changes the very thing that differed, and one can test it in half of the teams first."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-health-8",
+   "unit": "middle-adulthood",
+   "topic": "midlife-health",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Who shows problem-focused coping?",
+   "stimulus": "midlife-health-s3",
+   "options": [
+    "Nestor",
+    "Lorcan",
+    "Gwendolyn",
+    "Ottoline, because she takes time off from the problem to gather strength for the next day"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You know the two forms of coping from Stress and resilience.",
+    "options": [
+     "He works on his feelings, since the map cannot be saved.",
+     "He gets support for himself.",
+     "Right: she changes the situation itself, step by step.",
+     "She avoids it. The mail stays closed."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-health-9",
+   "unit": "middle-adulthood",
+   "topic": "midlife-health",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Was Nestor's way of coping a poor choice?",
+   "stimulus": "midlife-health-s3",
+   "options": [
+    "Yes, action is better in each case",
+    "No, the loss could not be undone",
+    "Yes, since walks do not bring back a map",
+    "No, because feelings should come first and practical steps can wait in nearly any situation"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Good coping fits the situation. Flexible people use both forms, and midlife adults on average are good at this.",
+    "options": [
+     "Action helps where something can be changed.",
+     "Right: when nothing can be changed, calming the feelings is the task left.",
+     "Nothing can bring it back. That is the point.",
+     "The freezers could not wait."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-health-10",
+   "unit": "middle-adulthood",
+   "topic": "midlife-health",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Lorcan's brother gives no advice on wet paper. Why do the calls help?",
+   "stimulus": "midlife-health-s3",
+   "options": [
+    "Feeling supported weakens the stress response",
+    "They distract him from sleeping",
+    "The brother solves the problem without knowing it",
+    "Any talk helps, even with a person who blames or belittles the one who calls"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In many long studies people with firm ties live longer than people who are alone, even when health at the start is counted in.",
+    "options": [
+     "Right: this is stress buffering. Being heard counts even without a solution.",
+     "Lack of sleep would add to the stress.",
+     "The archive is not helped by the calls.",
+     "Support that hurts is not support. Quarrels raise the load."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-health-11",
+   "unit": "middle-adulthood",
+   "topic": "midlife-health",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which sign in the passage calls for concern?",
+   "stimulus": "midlife-health-s3",
+   "options": [
+    "Gwendolyn borrows freezers",
+    "Nestor walks alone",
+    "Lorcan calls his brother each night, which shows that he is unable to cope by himself",
+    "Ottoline drinks more from day to day"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Avoiding brings relief for an evening. The problem waits, and a second one may join it. A friend or doctor could ask how she is doing.",
+    "options": [
+     "This is a clever solution.",
+     "He does it to think, and it works.",
+     "Asking for company is a strength.",
+     "Right: more alcohol and closed letters make the trouble grow."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-health-12",
+   "unit": "middle-adulthood",
+   "topic": "midlife-health",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are links from long stress to heart disease? Select all that apply.",
+   "options": [
+    "Raised blood pressure and sugar in the blood",
+    "Better sleep",
+    "A stronger immune system over the years",
+    "More smoking, less movement"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "There is a direct path through the body and an indirect one through behavior.",
+    "options": [
+     "Correct: these are effects of the alarm that does not end.",
+     "Long stress disturbs sleep.",
+     "Long stress weakens some defenses and feeds inflammation.",
+     "Correct: habits carry a good part of the effect."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-health-13",
+   "unit": "middle-adulthood",
+   "topic": "midlife-health",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which cause of death takes more people from 45 to 64 than from 25 to 44, in number and in rank? Select all that apply.",
+   "options": [
+    "Road crashes",
+    "Cancer",
+    "Homicide",
+    "Drowning"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "In early adulthood death comes mostly from outside. In midlife illness takes over.",
+    "options": [
+     "They rank higher among younger adults.",
+     "Correct: it is among the two leading causes in midlife, with heart disease.",
+     "It mostly takes young lives.",
+     "It is rare at both ages and most frequent in small children."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-health-14",
+   "unit": "middle-adulthood",
+   "topic": "midlife-health",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the 1950s two heart doctors described \"Type A\": hurried, competitive, easily angered. Later studies looked at each part alone. What held up best?",
+   "options": [
+    "Hurry",
+    "Hostility",
+    "Hard work",
+    "No part of it, since the idea was made up by journalists and was not tested in any study"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The link is modest. Smoking, blood pressure, cholesterol and diabetes weigh more.",
+    "options": [
+     "Being fast on its own was not a clear risk.",
+     "Right: lasting anger and distrust go with more heart disease.",
+     "People who like their hard work are not at special risk.",
+     "It was tested in large studies, with mixed results."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-health-15",
+   "unit": "middle-adulthood",
+   "topic": "midlife-health",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person of 25 and a person of 55 both smoke. Why does quitting at 55 still pay?",
+   "options": [
+    "At 55 the damage has not begun",
+    "Quitting undoes the damage within a month",
+    "The risk of heart disease falls within a few years",
+    "It does not pay, since habits of thirty years have done their work and nothing can change the outcome"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Too late\" is one of the most costly mistakes about midlife.",
+    "options": [
+     "It has, but it is not complete.",
+     "Some of it stays for good.",
+     "Right: and years of life are gained, though fewer than by quitting at 25.",
+     "Large studies show gains at 55 and even at 65."
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-health-16",
+   "unit": "middle-adulthood",
+   "topic": "midlife-health",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Phelan, 58, is nervous at the doctor's. The upper value of his blood pressure is 150 on the first day and 136, 133 and 133 on three later days. What is the average of the three later days?",
+   "why": {
+    "correct": "$\\frac{136 + 133 + 133}{3} = \\frac{402}{3} = 134$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "average",
+     "args": [
+      [
+       136,
+       133,
+       133
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "mm Hg",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "average",
+       "args": [
+        [
+         150,
+         136,
+         133,
+         133
+        ]
+       ]
+      },
+      "why": "The first day is not among the three later days."
+     },
+     {
+      "value": 150,
+      "why": "That is the reading of the nervous first day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-midlife-health-17",
+   "unit": "middle-adulthood",
+   "topic": "midlife-health",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences on the arteries.",
+   "why": {
+    "correct": "Chest pain, or sudden breathlessness with sweating, is a reason to call 911 at once. In women the signs can be less typical."
+   },
+   "specific": {
+    "frame": "Fatty patches in the walls of arteries are called ___. They begin ___. A heart attack happens when ___.",
+    "slots": {
+     "a": {
+      "label": "Name",
+      "options": [
+       "atherosclerosis",
+       "type 2 diabetes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Diabetes speeds this up, but it is a problem of blood sugar."
+      }
+     },
+     "b": {
+      "label": "Start",
+      "options": [
+       "decades before any sign",
+       "on the day of the first pain"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Pain comes late."
+      }
+     },
+     "c": {
+      "label": "Attack",
+      "options": [
+       "a clot blocks an artery of the heart",
+       "the heart beats too fast from fear"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fear makes it race. That is not a heart attack."
+      }
+     }
+    },
+    "model": "Fatty patches in the walls of arteries are called atherosclerosis. They begin decades before any sign. A heart attack happens when a clot blocks an artery of the heart."
+   }
+  }
+ ]
+}
