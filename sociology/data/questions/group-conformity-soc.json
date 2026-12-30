@@ -1,0 +1,597 @@
+{
+ "stimuli": {
+  "group-conformity-soc-s1": {
+   "kind": "quantitative",
+   "title": "One against how many?",
+   "text": "In Solomon Asch's experiments of the 1950s, a student had to say which of three lines matched a fourth. The answer was plain to see. The others in the room worked for Asch and all gave the same wrong answer aloud.",
+   "source": "Asch, 1955 report of his line experiments",
+   "table": {
+    "caption": "Following a wrong majority",
+    "cols": [
+     "Others giving the wrong answer",
+     "Share of the student's answers that followed them"
+    ],
+    "rows": [
+     [
+      "1",
+      "3.6%"
+     ],
+     [
+      "2",
+      "13.6%"
+     ],
+     [
+      "3",
+      "31.8%"
+     ]
+    ]
+   }
+  },
+  "group-conformity-soc-s2": {
+   "kind": "text",
+   "title": "The festival committee",
+   "text": "Read the account of a meeting. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "Seven friends have run the river festival for twelve years. They are proud of never having had a serious quarrel. In April they meet to decide on fireworks from a raft. Arlo says: ‘We all love this plan, right?' Heads nod. Wen has read that the river may be in flood in June. Wen starts to speak, sees the smiles and says only: ‘Looks lovely.' Pia says that the river office ‘always complains about something'. No one calls the office. No one asks what they will do if it rains. The vote is seven to zero, and it takes nine minutes. On the way out Wen learns that two others had the same worry."
+  },
+  "group-conformity-soc-s3": {
+   "kind": "quantitative",
+   "title": "Under orders",
+   "text": "Stanley Milgram told people to give what they believed were stronger and stronger electric shocks to another person whenever that person made a mistake. No shocks were real. Each version of the study changed one thing. Forty people took part in each of these versions.",
+   "source": "Milgram, 1974, percentages rounded",
+   "table": {
+    "caption": "Three versions of one experiment",
+    "cols": [
+     "Version",
+     "Went to the highest level"
+    ],
+    "rows": [
+     [
+      "The experimenter sits in the same room",
+      "65%"
+     ],
+     [
+      "The experimenter gives orders by telephone",
+      "21%"
+     ],
+     [
+      "Two other \"teachers\" refuse to go on",
+      "10%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-group-conformity-soc-1",
+   "unit": "groups-organizations",
+   "topic": "group-conformity-soc",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between conformity and obedience?",
+   "options": [
+    "Conformity follows peers, obedience follows an order",
+    "Conformity is harmful, obedience is useful",
+    "Conformity is about beliefs, obedience is about clothes and manners",
+    "Conformity happens in small groups, obedience in countries"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask where the push comes from.",
+    "options": [
+     "Right: one is pressure from the side, the other from above.",
+     "Both can help or harm. Traffic runs on both of them.",
+     "Both can touch any kind of behavior.",
+     "Either can happen in a pair or in a nation."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-conformity-soc-2",
+   "unit": "groups-organizations",
+   "topic": "group-conformity-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points does following rise when the others go from one person to three?",
+   "stimulus": "group-conformity-soc-s1",
+   "why": {
+    "correct": "$31.8 - 3.6 = 28.2$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      31.8,
+      3.6
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.15,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        31.8,
+        3.6
+       ]
+      },
+      "why": "That is how many times larger it is. The question asks for the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-conformity-soc-3",
+   "unit": "groups-organizations",
+   "topic": "group-conformity-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With larger majorities, up to 15 people, Asch found shares of about a third again. What does that add?",
+   "stimulus": "group-conformity-soc-s1",
+   "options": [
+    "The more people there are, the stronger the pressure gets",
+    "Large groups free people to say what they see",
+    "The third voice counts far more than the tenth",
+    "Asch's students could not see the lines well"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A unanimous three can feel like everybody.",
+    "options": [
+     "That holds from one to three. After that the curve is nearly flat.",
+     "The share stayed at about a third. It did not fall back to zero.",
+     "Right: pressure rises steeply up to three and then levels off.",
+     "Alone, they were wrong less than 1% of the time."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-conformity-soc-4",
+   "unit": "groups-organizations",
+   "topic": "group-conformity-soc",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In another version one other person in the room gave the right answer. What happened to the student's errors?",
+   "stimulus": "group-conformity-soc-s1",
+   "options": [
+    "They rose, since the split confused the student",
+    "They dropped sharply",
+    "They stayed the same, since the majority was still large",
+    "They disappeared"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why a single dissenting voice in a meeting matters, even if it wins no vote.",
+    "options": [
+     "A split makes it easier to trust your own eyes.",
+     "Right: one ally was enough to break the spell for most.",
+     "It was the unity of the majority that had the force, more than its size.",
+     "They fell to a fraction of the earlier level, not to zero."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-conformity-soc-5",
+   "unit": "groups-organizations",
+   "topic": "group-conformity-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"A third of people are conformists.\" Why is this a poor summary of Asch's result?",
+   "stimulus": "group-conformity-soc-s1",
+   "options": [
+    "The third is a share of answers, not a kind of person",
+    "The true figure was nearer to two thirds of the answers",
+    "The students were paid to agree with the others",
+    "A laboratory is no place to measure conformity"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "About three quarters of the students followed at least once, and about a quarter never did.",
+    "options": [
+     "Right: most gave in at least once, and most answers were still independent.",
+     "About a third of the critical answers followed the group.",
+     "The others were in on it. The student was not.",
+     "It was measured there. The question is what the number stands for."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-conformity-soc-6",
+   "unit": "groups-organizations",
+   "topic": "group-conformity-soc",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the best name for how the committee decided?",
+   "stimulus": "group-conformity-soc-s2",
+   "options": [
+    "Obedience",
+    "Social loafing",
+    "A coalition of three against four",
+    "Groupthink"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Irving Janis used the word in 1972 for failed decisions by close advisers.",
+    "options": [
+     "Nobody gave an order. Arlo is a friend among friends.",
+     "They did not hide in pooled work. They hid a doubt.",
+     "The three did not know of each other until the vote was over.",
+     "Right: a close group guarded its harmony and skipped the hard questions."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-conformity-soc-7",
+   "unit": "groups-organizations",
+   "topic": "group-conformity-soc",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Wen knew about the flood and said \"Looks lovely\". Which kind of influence is this?",
+   "stimulus": "group-conformity-soc-s2",
+   "options": [
+    "Informational",
+    "Neither, since no one put pressure on Wen",
+    "Normative",
+    "Obedience to the person in charge"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask what Wen believes in private. If the belief has not changed, the push was about belonging.",
+    "options": [
+     "That would mean that Wen came to believe that the plan was safe.",
+     "Smiles and a loaded question are pressure too.",
+     "Right: Wen wants to stay on good terms and does not think that the others know better.",
+     "Arlo asked a question. The force came from the nodding heads."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-conformity-soc-8",
+   "unit": "groups-organizations",
+   "topic": "group-conformity-soc",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two others had the same worry and said nothing either. What does this show?",
+   "stimulus": "group-conformity-soc-s2",
+   "options": [
+    "The worry about the river was wrong",
+    "Silence was read as agreement",
+    "Most of the committee was against the plan",
+    "Friends tell each other what they think"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In a unanimous vote you see the votes. You do not see the doubts.",
+    "options": [
+     "Three people had it. Nothing shows that it was wrong.",
+     "Right: each of the three took the others' quiet for support of the plan.",
+     "Three out of seven had doubts. We do not know about the other four.",
+     "Here they did not, and friendship was the reason."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-conformity-soc-9",
+   "unit": "groups-organizations",
+   "topic": "group-conformity-soc",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which rule would do most to prevent such a decision next year?",
+   "stimulus": "group-conformity-soc-s2",
+   "options": [
+    "Name one member to argue against each plan",
+    "Limit each meeting to nine minutes",
+    "Admit people who already know the others well",
+    "Take each vote by a show of hands"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Other steps: ask outsiders, let the leader speak last, collect worries on paper first.",
+    "options": [
+     "Right: doubt becomes a duty and no longer a breach of friendship.",
+     "Speed was part of the trouble.",
+     "Closeness without challenge is what brought them here.",
+     "People see the others' hands, which adds to the pressure."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-conformity-soc-10",
+   "unit": "groups-organizations",
+   "topic": "group-conformity-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In the first version, how many of the 40 people went to the highest level?",
+   "stimulus": "group-conformity-soc-s3",
+   "why": {
+    "correct": "$40 \\times 0.65 = 26$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      40,
+      0.65
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 65,
+      "why": "That is the percent. There were 40 people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-conformity-soc-11",
+   "unit": "groups-organizations",
+   "topic": "group-conformity-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the three versions show, taken together?",
+   "stimulus": "group-conformity-soc-s3",
+   "options": [
+    "About two thirds of people are cruel by nature",
+    "Orders have little effect on what people do",
+    "The situation changes how many people obey",
+    "People obey more when the leader is farther away"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A trait would travel with the person. This result moved with the room.",
+    "options": [
+     "Then the share would not fall to 21% or 10% in the other versions.",
+     "In the first version most went to the end under orders.",
+     "Right: similar people did very different things when the setting changed.",
+     "The telephone version shows the opposite."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-conformity-soc-12",
+   "unit": "groups-organizations",
+   "topic": "group-conformity-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which point is a fair criticism of the study?",
+   "stimulus": "group-conformity-soc-s3",
+   "options": [
+    "It had no comparison between different versions",
+    "Some people may have suspected that the shocks were fake",
+    "It told people the full truth before they began",
+    "It was carried out on children"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Researchers still debate how much of the behavior was blind obedience and how much was belief in the cause of science.",
+    "options": [
+     "Comparing versions was the heart of the project.",
+     "Right: letters and recordings that were studied later raise that doubt.",
+     "It misled them, which is the ethical objection.",
+     "The people who took part were adults."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-conformity-soc-13",
+   "unit": "groups-organizations",
+   "topic": "group-conformity-soc",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "You arrive in a foreign train station. Nobody buys a ticket at the window, and all walk to a machine by the wall. You follow. Which influence is at work?",
+   "options": [
+    "Informational influence",
+    "Normative influence",
+    "Obedience",
+    "Group polarization"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Copying others is often the smartest thing to do when you do not know the place.",
+    "options": [
+     "Right: you take the others' behavior as knowledge about how things work here.",
+     "You are not trying to win the strangers' approval.",
+     "No one told you to do it.",
+     "No group has talked itself into a stronger view."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-conformity-soc-14",
+   "unit": "groups-organizations",
+   "topic": "group-conformity-soc",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which outcomes fit group polarization? Select all that apply.",
+   "options": [
+    "People who mildly favor a new park favor it strongly after an evening of talk with each other",
+    "A group that is split in half ends up near the middle",
+    "Cautious savers agree on an even safer plan after they compare notes",
+    "A member changes sides because the leader orders it"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "When like minds talk, each hears new reasons for what they already think.",
+    "options": [
+     "Right: they started on one side and moved further out.",
+     "Not right: there was no shared lean to push further.",
+     "Right: the lean can be toward caution as well as toward risk.",
+     "Not right: that is obedience."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-conformity-soc-15",
+   "unit": "groups-organizations",
+   "topic": "group-conformity-soc",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which case shows obedience? Select all that apply.",
+   "options": [
+    "A clerk shreds a file because the manager says so",
+    "A teenager buys the shoes that friends wear",
+    "A guest claps when the rest of the hall claps",
+    "A tourist follows the crowd to find the exit"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Look for a person in charge and a command.",
+    "options": [
+     "Right: someone in charge gives an order, and it is carried out.",
+     "Not right: the push comes from peers, so this is conformity.",
+     "Not right: nobody gave an order.",
+     "Not right: this is informational influence."
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-conformity-soc-16",
+   "unit": "groups-organizations",
+   "topic": "group-conformity-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Six members of a cycling club rate a new helmet rule before a talk: 7, 6, 8, 7, 6 and 8 (10 means strongly for). After the talk they say 9, 8, 9, 9, 8 and 8. By how many points did the average move?",
+   "why": {
+    "correct": "Before: $\\frac{42}{6} = 7$. After: $\\frac{51}{6} = 8.5$. The move is 1.5 points, further in the direction where they began."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "average",
+       "args": [
+        [
+         9,
+         8,
+         9,
+         9,
+         8,
+         8
+        ]
+       ]
+      },
+      {
+       "fn": "average",
+       "args": [
+        [
+         7,
+         6,
+         8,
+         7,
+         6,
+         8
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is the change in the sum. Divide it by the six members."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-group-conformity-soc-17",
+   "unit": "groups-organizations",
+   "topic": "group-conformity-soc",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "One dissenter gives others permission."
+   },
+   "specific": {
+    "frame": "Asch's students faced pressure from ___. Milgram's participants faced pressure from ___. In both, the pull became weaker when ___.",
+    "slots": {
+     "a": {
+      "label": "Asch",
+      "options": [
+       "people like themselves",
+       "a person in charge"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That was Milgram's setup."
+      }
+     },
+     "b": {
+      "label": "Milgram",
+      "options": [
+       "a person in charge",
+       "a vote among friends"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There was no vote. There was an experimenter."
+      }
+     },
+     "c": {
+      "label": "What weakened it",
+      "options": [
+       "someone else refused to go along",
+       "the group grew larger"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In Asch's studies a larger group added pressure, up to a point."
+      }
+     }
+    },
+    "model": "Asch's students faced pressure from people like themselves. Milgram's participants faced pressure from a person in charge. In both, the pull became weaker when someone else refused to go along."
+   }
+  }
+ ]
+}
