@@ -1,0 +1,655 @@
+{
+ "stimuli": {
+  "behavior-therapy-s1": {
+   "kind": "quantitative",
+   "title": "Eight rides",
+   "text": "Leo, 29, has avoided elevators for six years. With his therapist he rides one eight times in a row and stays in until his fear drops. He rates it from 0 to 100.",
+   "invented": true,
+   "table": {
+    "caption": "Leo’s ratings (invented data for practice)",
+    "cols": [
+     "Ride",
+     "Highest fear",
+     "Fear at the end"
+    ],
+    "rows": [
+     [
+      "1",
+      "90",
+      "60"
+     ],
+     [
+      "2",
+      "84",
+      "50"
+     ],
+     [
+      "4",
+      "66",
+      "34"
+     ],
+     [
+      "6",
+      "48",
+      "20"
+     ],
+     [
+      "8",
+      "35",
+      "10"
+     ]
+    ]
+   }
+  },
+  "behavior-therapy-s2": {
+   "kind": "quantitative",
+   "title": "Two weeks of Yara’s diary",
+   "text": "Yara, 33, is depressed. For behavioral activation she notes each evening what she did and how her mood was from 0 (low) to 10.",
+   "invented": true,
+   "table": {
+    "caption": "From the first week (invented data for practice)",
+    "cols": [
+     "Day",
+     "Activity",
+     "Mood"
+    ],
+    "rows": [
+     [
+      "Mon",
+      "Stayed in bed",
+      "2"
+     ],
+     [
+      "Tue",
+      "Watered the plants, called her aunt",
+      "4"
+     ],
+     [
+      "Wed",
+      "Scrolled on the phone for five hours",
+      "2"
+     ],
+     [
+      "Thu",
+      "Walked to the lake with a neighbor",
+      "6"
+     ],
+     [
+      "Fri",
+      "Planned a walk but waited to feel like it",
+      "2"
+     ]
+    ]
+   }
+  },
+  "behavior-therapy-s3": {
+   "kind": "quantitative",
+   "title": "A house with tokens",
+   "text": "In a supported home, ten adults with severe mental illness earn a token for each agreed task and trade tokens in a small shop. Tasks done per day are counted.",
+   "invented": true,
+   "table": {
+    "caption": "Tasks in four phases (invented data for practice)",
+    "cols": [
+     "Phase",
+     "Tasks per day, whole house"
+    ],
+    "rows": [
+     [
+      "Two weeks before",
+      "14"
+     ],
+     [
+      "Weeks 3 to 6, tokens",
+      "38"
+     ],
+     [
+      "Weeks 7 to 8, tokens stopped",
+      "20"
+     ],
+     [
+      "Weeks 9 to 12, tokens again",
+      "40"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-behavior-therapy-1",
+   "unit": "treatment",
+   "topic": "behavior-therapy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the highest fear fall from ride 1 to ride 8?",
+   "stimulus": "behavior-therapy-s1",
+   "why": {
+    "correct": "$(90 - 35)/90 = 0.61$, or 61%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        90,
+        35
+       ]
+      },
+      90
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        90,
+        35
+       ]
+      },
+      "why": "This is the fall in points. Divide it by 90."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        35,
+        90
+       ]
+      },
+      "why": "This is the share of the fear that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-behavior-therapy-2",
+   "unit": "treatment",
+   "topic": "behavior-therapy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which learning process is at work?",
+   "stimulus": "behavior-therapy-s1",
+   "options": [
+    "Negative reinforcement",
+    "Extinction",
+    "Shaping",
+    "Observational learning"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The old fear is not erased. A new lesson, \"elevators are safe\", is laid on top of it.",
+    "options": [
+     "This would reward him for getting out early. It is what kept the fear alive.",
+     "Right: the signal comes again and again, and the disaster does not.",
+     "Nobody rewards small steps toward a new act here.",
+     "He rides himself."
+    ]
+   }
+  },
+  {
+   "id": "ips-behavior-therapy-3",
+   "unit": "treatment",
+   "topic": "behavior-therapy",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Six months later Leo’s fear is back in an old, narrow elevator in another city. How could the treatment have prepared him?",
+   "stimulus": "behavior-therapy-s1",
+   "options": [
+    "By telling him that fear stays away",
+    "By riding many different elevators",
+    "By riding the same elevator eighty times",
+    "By avoiding old elevators for good"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the renewal effect that you met with extinction.",
+    "options": [
+     "It can, and it helps to know that this is no failure.",
+     "Right: new learning clings to its place. Varied practice makes it travel.",
+     "It would be boring and still be one elevator.",
+     "This would feed the fear."
+    ]
+   }
+  },
+  {
+   "id": "ips-behavior-therapy-4",
+   "unit": "treatment",
+   "topic": "behavior-therapy",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the diary show?",
+   "stimulus": "behavior-therapy-s2",
+   "options": [
+    "Her phone cures low mood",
+    "Mood goes up as the week goes on",
+    "Mood has nothing to do with what she does",
+    "Better mood on days with activity and people"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Seeing it in one’s own hand convinces more than a lecture.",
+    "options": [
+     "Wednesday was among the lowest days.",
+     "Friday is as low as Monday.",
+     "The numbers say otherwise.",
+     "Right: 4 and 6 against 2 on the other days."
+    ]
+   }
+  },
+  {
+   "id": "ips-behavior-therapy-5",
+   "unit": "treatment",
+   "topic": "behavior-therapy",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Does the diary prove that activity lifted her mood?",
+   "stimulus": "behavior-therapy-s2",
+   "options": [
+    "Yes, since the numbers are clear",
+    "Yes, since she wrote it down each day",
+    "No, since moods do not fit into numbers",
+    "No, the arrow could point either way"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Trials with random assignment have settled the general question: planning activity does help.",
+    "options": [
+     "A clear link is still a link.",
+     "Careful notes do not settle the direction.",
+     "A rating by the person is a useful measure.",
+     "Right: a better day may have made activity easier. A plan made ahead of time helps: do it, whatever the mood is, and look."
+    ]
+   }
+  },
+  {
+   "id": "ips-behavior-therapy-6",
+   "unit": "treatment",
+   "topic": "behavior-therapy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What should Yara do about Friday?",
+   "stimulus": "behavior-therapy-s2",
+   "options": [
+    "Give up walking",
+    "Plan a marathon to make up for it",
+    "Set a time and go",
+    "Wait, since forcing oneself does harm"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Outside in\" is the motto: from action to mood, and not the other way around.",
+    "options": [
+     "One missed walk says little.",
+     "Steps should be small enough to succeed.",
+     "Right: in depression the wish often comes after the first steps.",
+     "Waiting is what the illness asks for."
+    ]
+   }
+  },
+  {
+   "id": "ips-behavior-therapy-7",
+   "unit": "treatment",
+   "topic": "behavior-therapy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What are the tokens in the language of learning?",
+   "stimulus": "behavior-therapy-s3",
+   "options": [
+    "Conditioned reinforcers",
+    "Unconditioned stimuli",
+    "Punishers",
+    "Discriminative stimuli for sleep"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Money works the same way.",
+    "options": [
+     "Right: a token is worth something because it can be traded.",
+     "A token does nothing by itself.",
+     "Tasks went up and not down.",
+     "They follow the tasks and do not signal sleep."
+    ]
+   }
+  },
+  {
+   "id": "ips-behavior-therapy-8",
+   "unit": "treatment",
+   "topic": "behavior-therapy",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the staff stop the tokens for two weeks?",
+   "stimulus": "behavior-therapy-s3",
+   "options": [
+    "To let the residents sleep longer",
+    "To test what the tokens did",
+    "To save money for the shop",
+    "To punish the residents"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This design, on, off and on again, works with few people.",
+    "options": [
+     "Sleep is not mentioned.",
+     "Right: tasks fell when tokens stopped and rose when they came back. Time alone would not do this.",
+     "This may be a side effect.",
+     "It was part of the study plan."
+    ]
+   }
+  },
+  {
+   "id": "ips-behavior-therapy-9",
+   "unit": "treatment",
+   "topic": "behavior-therapy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best criticism of such a program?",
+   "stimulus": "behavior-therapy-s3",
+   "options": [
+    "It has no effect on what people do",
+    "Gains may fade afterward",
+    "It works through hidden conflicts",
+    "It needs a couch and years of time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Critics also ask who decides what is worth a token. This is a question of respect.",
+    "options": [
+     "The table shows a large effect.",
+     "Right: tasks fell from 38 to 20. So one should move step by step to natural rewards, such as praise, wages and a nice kitchen. Residents should also agree to the plan.",
+     "It does not deal with them.",
+     "It needs neither."
+    ]
+   }
+  },
+  {
+   "id": "ips-behavior-therapy-10",
+   "unit": "treatment",
+   "topic": "behavior-therapy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "On which idea does behavior therapy rest?",
+   "options": [
+    "People grow when they are accepted",
+    "What was learned can be changed by new learning",
+    "Problems are signs of conflicts outside awareness, which have to be brought to light",
+    "Thoughts cause feelings"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It keeps count as it goes: fewer checks, more floors, more evenings out.",
+    "options": [
+     "This is the idea of Carl Rogers.",
+     "Right: it works on behavior directly, in the present.",
+     "This is the psychodynamic idea.",
+     "This is the cognitive idea, which comes next."
+    ]
+   }
+  },
+  {
+   "id": "ips-behavior-therapy-11",
+   "unit": "treatment",
+   "topic": "behavior-therapy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Nora has OCD and washes her hands 40 times a day. After treatment it is 12 times. By what percent did it fall?",
+   "why": {
+    "correct": "$(40 - 12)/40 = 0.70$, or 70%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        40,
+        12
+       ]
+      },
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        12,
+        40
+       ]
+      },
+      "why": "This is the share that is left."
+     },
+     {
+      "value": 28,
+      "why": "This is the drop in number of washes. Divide it by 40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-behavior-therapy-12",
+   "unit": "treatment",
+   "topic": "behavior-therapy",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put Nia’s fear of needles into a hierarchy.",
+   "why": {
+    "correct": "Nia herself gives each step a number. What is hard for one person is easy for another."
+   },
+   "specific": {
+    "frame": "Easiest: {a}. Then: {b}. Hardest: {c}.",
+    "slots": {
+     "a": {
+      "label": "Easiest",
+      "options": [
+       "looking at a drawing of a needle",
+       "getting a vaccination",
+       "holding a real syringe"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is the goal and comes last.",
+       "2": "This is harder than a drawing."
+      }
+     },
+     "b": {
+      "label": "Middle",
+      "options": [
+       "holding a real syringe without a needle",
+       "looking at a drawing of a needle",
+       "having blood drawn twice in one week"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is easier and comes first.",
+       "2": "This is beyond the first goal."
+      }
+     },
+     "c": {
+      "label": "Hardest",
+      "options": [
+       "getting a vaccination",
+       "watching a cartoon about a nurse",
+       "saying the word \"needle\""
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This would be one of the easiest steps.",
+       "2": "This is an early step."
+      }
+     }
+    },
+    "model": "Looking at a drawing, then holding a syringe without a needle, then getting a vaccination."
+   }
+  },
+  {
+   "id": "ips-behavior-therapy-13",
+   "unit": "treatment",
+   "topic": "behavior-therapy",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does systematic desensitization add to plain exposure?",
+   "options": [
+    "Something unpleasant after each step",
+    "A prize for each step",
+    "A talk about early childhood",
+    "Deep relaxation at each step"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Joseph Wolpe developed it in the 1950s. Later studies found that exposure does the main work, with or without relaxing.",
+    "options": [
+     "This would be closer to aversion therapy.",
+     "This would be reinforcement.",
+     "This belongs to another school.",
+     "Right: calm and fear do not go well together. This is counterconditioning."
+    ]
+   }
+  },
+  {
+   "id": "ips-behavior-therapy-14",
+   "unit": "treatment",
+   "topic": "behavior-therapy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Emil checks his iron eleven times. What would exposure and response prevention ask of him?",
+   "options": [
+    "Argue with the thought until it is gone",
+    "Leave once and let the doubt be there",
+    "Check twelve times to be on the safe side",
+    "Throw the iron away"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is one of the best treatments for OCD. The first days are hard, so a trained therapist matters.",
+    "options": [
+     "For many people this becomes a new compulsion.",
+     "Right: the doubt rises, and then it falls without a check. He learns that he can stand it.",
+     "More checking feeds the doubt.",
+     "The doubt would move to the stove."
+    ]
+   }
+  },
+  {
+   "id": "ips-behavior-therapy-15",
+   "unit": "treatment",
+   "topic": "behavior-therapy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Exposure sounds cruel to some people: \"You make them suffer!\" What is the best answer?",
+   "options": [
+    "A bit of cruelty is needed in each treatment",
+    "It is right, and so it is hardly used",
+    "People feel no fear during exposure",
+    "The person agrees and sets the pace"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Throwing someone into deep water without asking is not therapy.",
+    "options": [
+     "It is not cruelty, and no treatment needs it.",
+     "It is among the best supported treatments. Many therapists still use it too seldom.",
+     "They do, and it is part of how it works.",
+     "Right: it is done with consent and step by step. The fear that is felt in treatment is far less than what years of avoiding cost."
+    ]
+   }
+  },
+  {
+   "id": "ips-behavior-therapy-16",
+   "unit": "treatment",
+   "topic": "behavior-therapy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Aversion therapy once paired alcohol with a drug that causes nausea. Why is it rarely used now?",
+   "options": [
+    "It was too cheap to be of interest to clinics",
+    "The effect fades outside the clinic",
+    "Nausea is not a response that people learn",
+    "Alcohol does not cause problems"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It also has a dark history: it was used to try to change gay people, which did harm and did not work.",
+    "options": [
+     "Cost was not the reason.",
+     "Right: in the bar there is no nausea drug. There are also kinder methods that work better.",
+     "Taste aversion shows how easily it can.",
+     "It causes many."
+    ]
+   }
+  },
+  {
+   "id": "ips-behavior-therapy-17",
+   "unit": "treatment",
+   "topic": "behavior-therapy",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these use operant conditioning? Select all that apply.",
+   "options": [
+    "A clinic gives a small voucher for each drug-free test",
+    "A woman relaxes while she imagines a bridge",
+    "A father praises his son for staying at the table for five minutes",
+    "A man rides an elevator until the fear drops"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Ask: does the change come from what follows an act, or from linking two signals?",
+    "options": [
+     "Right: the act is followed by a reward. This has strong evidence for stimulant use.",
+     "This links a signal with calm, which is classical.",
+     "Right: praise follows the act.",
+     "This is extinction of a conditioned fear."
+    ]
+   }
+  }
+ ]
+}
