@@ -1,0 +1,716 @@
+{
+ "stimuli": {
+  "sleep-stages-s1": {
+   "kind": "quantitative",
+   "title": "Four half minutes",
+   "text": "A sleep laboratory scores the night in pieces of 30 seconds. Here are four pieces from one sleeper, in mixed order.",
+   "invented": true,
+   "table": {
+    "caption": "What the sensors show (invented data for practice)",
+    "cols": [
+     "Piece",
+     "Brain waves",
+     "Eyes",
+     "Muscles of the chin"
+    ],
+    "rows": [
+     [
+      "P",
+      "Large and slow",
+      "Still",
+      "Low tone"
+     ],
+     [
+      "Q",
+      "Small and fast, close to waking",
+      "Quick darting movements",
+      "Almost no tone"
+     ],
+     [
+      "R",
+      "Medium, with short bursts of fast waves",
+      "Still",
+      "Low tone"
+     ],
+     [
+      "S",
+      "Small and mixed, slower than waking",
+      "Slow rolling",
+      "Some tone"
+     ]
+    ]
+   }
+  },
+  "sleep-stages-s2": {
+   "kind": "quantitative",
+   "title": "One night in numbers",
+   "text": "The table shows how long one healthy adult of 24 spent in each stage, cycle by cycle.",
+   "invented": true,
+   "table": {
+    "caption": "Minutes in each stage (invented data for practice)",
+    "cols": [
+     "Cycle",
+     "N1 (min)",
+     "N2 (min)",
+     "N3 (min)",
+     "REM (min)"
+    ],
+    "rows": [
+     [
+      "1",
+      "8",
+      "20",
+      "50",
+      "5"
+     ],
+     [
+      "2",
+      "3",
+      "42",
+      "30",
+      "15"
+     ],
+     [
+      "3",
+      "4",
+      "55",
+      "8",
+      "22"
+     ],
+     [
+      "4",
+      "5",
+      "50",
+      "0",
+      "30"
+     ],
+     [
+      "5",
+      "4",
+      "41",
+      "0",
+      "33"
+     ]
+    ]
+   }
+  },
+  "sleep-stages-s3": {
+   "kind": "quantitative",
+   "title": "Three sleepers",
+   "text": "Three healthy people spend a night in a laboratory.",
+   "invented": true,
+   "table": {
+    "caption": "Newborn sleep is scored in other terms than adult sleep (invented data for practice)",
+    "cols": [
+     "Sleeper",
+     "Total sleep (min)",
+     "N3 (min)",
+     "REM (min)",
+     "Times awake in the night"
+    ],
+    "rows": [
+     [
+      "Newborn, 2 weeks",
+      "960",
+      "not scored",
+      "480",
+      "many"
+     ],
+     [
+      "Ruth, 23",
+      "450",
+      "90",
+      "105",
+      "2"
+     ],
+     [
+      "Hal, 78",
+      "375",
+      "30",
+      "70",
+      "9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-sleep-stages-1",
+   "unit": "consciousness",
+   "topic": "sleep-stages",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which three signals do sleep laboratories use to tell the stages apart?",
+   "options": [
+    "Brain waves, hunger and body weight",
+    "Brain waves, eye movements and muscle tone",
+    "Snoring, dreams and how rested a person feels in the morning",
+    "Heart rate, body temperature and room light"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Watching a sleeper from the doorway tells you very little. The skin sensors tell a lot.",
+    "options": [
+     "Only the first of these is a sleep signal.",
+     "Right: together they separate all four stages.",
+     "Reports come after the night. Stages are scored from recordings, 30 seconds at a time.",
+     "These may be recorded too, but they do not define the stages."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-stages-2",
+   "unit": "consciousness",
+   "topic": "sleep-stages",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which piece is REM sleep?",
+   "stimulus": "sleep-stages-s1",
+   "options": [
+    "Piece P",
+    "Piece S",
+    "Piece Q",
+    "Piece R"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It used to be called paradoxical sleep: the brain looks awake and the body looks switched off.",
+    "options": [
+     "Large slow waves mark N3.",
+     "Slow rolling eyes come with drifting off, in N1.",
+     "Right: a busy brain, darting eyes and limp muscles are found together in this stage alone.",
+     "The short bursts are sleep spindles, a sign of N2."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-stages-3",
+   "unit": "consciousness",
+   "topic": "sleep-stages",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The sleeper is shaken gently during each piece. In which one is the sleeper hardest to wake?",
+   "stimulus": "sleep-stages-s1",
+   "options": [
+    "Piece Q, since the muscles have the least tone",
+    "Piece R",
+    "Piece P",
+    "Piece S"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Deep\" describes how hard it is to wake someone. It does not describe the muscles.",
+    "options": [
+     "Limp muscles do not mean deep sleep. It varies, but N3 is the hardest.",
+     "N2 is deeper than N1, but not the deepest.",
+     "Right: this is N3, slow-wave sleep. People woken from it are often confused for a few minutes.",
+     "In N1 a whisper may be enough, and people often say that they had not been asleep."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-stages-4",
+   "unit": "consciousness",
+   "topic": "sleep-stages",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For someone who falls asleep in the usual way, in which order would these pieces first appear?",
+   "stimulus": "sleep-stages-s1",
+   "options": [
+    "P, then R, then S, then Q",
+    "S, then Q, then R, then P",
+    "Q, then S, then R, then P",
+    "S, then R, then P, then Q"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Down the stairs, then partly up again, and then the first dream-rich stage.",
+    "options": [
+     "Sleep goes from light to deep, not the other way round.",
+     "The first REM period comes after the deep sleep, not before it.",
+     "Starting the night in REM is unusual and can be a sign of narcolepsy.",
+     "Right: N1, N2, N3, and later the first REM period."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-stages-5",
+   "unit": "consciousness",
+   "topic": "sleep-stages",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long did the third cycle last, in minutes?",
+   "stimulus": "sleep-stages-s2",
+   "why": {
+    "correct": "$4 + 55 + 8 + 22 = 89$ minutes, close to the typical 90."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      {
+       "fn": "add",
+       "args": [
+        55,
+        {
+         "fn": "add",
+         "args": [
+          8,
+          22
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 67,
+      "why": "You left out the REM minutes. A cycle ends with its REM period."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-stages-6",
+   "unit": "consciousness",
+   "topic": "sleep-stages",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the night's N3 came in the first two cycles?",
+   "stimulus": "sleep-stages-s2",
+   "why": {
+    "correct": "In total there were $50 + 30 + 8 = 88$ minutes of N3. The first two cycles hold 80 of them, and $80/88 = 0.91$, or 91%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        50,
+        30
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        50,
+        {
+         "fn": "add",
+         "args": [
+          30,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "That is the number of minutes. Divide it by the 88 minutes of N3 in the whole night."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-stages-7",
+   "unit": "consciousness",
+   "topic": "sleep-stages",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The next night is the same, but an alarm rings after four cycles. What percent of the REM sleep is lost?",
+   "stimulus": "sleep-stages-s2",
+   "why": {
+    "correct": "The night holds $5 + 15 + 22 + 30 + 33 = 105$ minutes of REM. The fifth cycle has 33, and $33/105 = 0.31$, about 31%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      33,
+      {
+       "fn": "add",
+       "args": [
+        5,
+        {
+         "fn": "add",
+         "args": [
+          15,
+          {
+           "fn": "add",
+           "args": [
+            22,
+            {
+             "fn": "add",
+             "args": [
+              30,
+              33
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "You took one cycle out of five. The cycles do not hold equal amounts of REM."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        33,
+        72
+       ]
+      },
+      "why": "You divided by the REM of the first four cycles. Divide by the whole amount, 105."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-stages-8",
+   "unit": "consciousness",
+   "topic": "sleep-stages",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to N3 and REM sleep over the night?",
+   "stimulus": "sleep-stages-s2",
+   "options": [
+    "N3 grows and REM periods shrink",
+    "Both keep about the same share of each cycle through the whole night",
+    "N3 shrinks and REM periods grow from the first cycle to the last one",
+    "Both shrink from one cycle to the next"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "So a short night costs little deep sleep but a good part of the REM sleep.",
+    "options": [
+     "It is the other way round.",
+     "N3 falls from 50 minutes to none.",
+     "Right: deep sleep comes early, and most REM sleep comes late.",
+     "REM grows from 5 to 33 minutes."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-stages-9",
+   "unit": "consciousness",
+   "topic": "sleep-stages",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points does Hal's share of N3 differ from Ruth's?",
+   "stimulus": "sleep-stages-s3",
+   "why": {
+    "correct": "Ruth: $90/450 = 20\\%$. Hal: $30/375 = 8\\%$. The gap is 12 points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        90,
+        450
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        30,
+        375
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the difference in minutes. First turn each into a share of that person's sleep."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-stages-10",
+   "unit": "consciousness",
+   "topic": "sleep-stages",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the newborn row suggest?",
+   "stimulus": "sleep-stages-s3",
+   "options": [
+    "Newborns sleep as long as adults, but in pieces",
+    "Half of a newborn's sleep is REM sleep",
+    "Newborns dream about twice as much as adults do",
+    "Newborns get less REM sleep than adults"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Researchers suspect that REM sleep helps the young brain to develop. Why it is so plentiful is still being worked out.",
+    "options": [
+     "960 minutes is 16 hours.",
+     "Right: 480 of 960 minutes. In adults it is about a fifth to a quarter.",
+     "REM sleep is not the same as dreaming. We cannot ask a newborn.",
+     "480 minutes is far more than 105."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-stages-11",
+   "unit": "consciousness",
+   "topic": "sleep-stages",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Hal worries that waking nine times means a sleep disorder. What do the general facts about age suggest?",
+   "stimulus": "sleep-stages-s3",
+   "options": [
+    "Waking at night is a sign of illness at each age",
+    "Older people sleep as deeply as young adults",
+    "People need no deep sleep once they are past the age of seventy",
+    "Lighter, more broken sleep is common with age"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Typical is not the same as harmless, and unusual is not the same as sick.",
+    "options": [
+     "Even Ruth woke twice. Short awakenings are normal.",
+     "The table and larger studies show less N3.",
+     "They get less of it. That does not show that they do not need it.",
+     "Right: less N3 and more short awakenings are typical. If he feels tired by day, a doctor should still have a look."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-stages-12",
+   "unit": "consciousness",
+   "topic": "sleep-stages",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the description of one cycle.",
+   "why": {
+    "correct": "Four to six such cycles make up a typical night."
+   },
+   "specific": {
+    "frame": "A cycle takes about ___ minutes. After the deep sleep of N3, the sleeper usually returns to ___ and then enters ___.",
+    "slots": {
+     "a": {
+      "label": "Length",
+      "options": [
+       "90",
+       "24"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That number belongs to the circadian rhythm, and in hours."
+      }
+     },
+     "b": {
+      "label": "On the way up",
+      "options": [
+       "N2",
+       "full waking"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A short awakening can happen, but it is not a regular step."
+      }
+     },
+     "c": {
+      "label": "Last part",
+      "options": [
+       "REM sleep",
+       "a coma"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A sleeper can be woken. A person in a coma cannot."
+      }
+     }
+    },
+    "model": "A cycle takes about 90 minutes. After N3 the sleeper usually returns to N2 and then enters REM sleep."
+   }
+  },
+  {
+   "id": "ips-sleep-stages-13",
+   "unit": "consciousness",
+   "topic": "sleep-stages",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cat sleeps in the crouching \"bread loaf\" position. When it enters REM sleep, it has to lie down flat. Why?",
+   "options": [
+    "REM sleep raises the body temperature",
+    "REM atonia lets the muscles go limp",
+    "Darting eyes make the animal lose its sense of balance",
+    "N3 has used up the energy of the muscles"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Muscles for breathing and for moving the eyes are spared.",
+    "options": [
+     "Heat would not make a crouching body sink.",
+     "Right: signals from the brainstem hold back the motor neurons, and the head and body sink.",
+     "The eyes move, but the limp muscles are what ends the crouch.",
+     "Sleep does not empty the muscles."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-stages-14",
+   "unit": "consciousness",
+   "topic": "sleep-stages",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A father carries his son, 6, from the car to bed an hour after the boy fell asleep. The boy does not wake up. What best explains this?",
+   "options": [
+    "He has had too little sleep to be woken",
+    "The boy is in N3, which is long and deep in children",
+    "Children have weaker hearing than adults",
+    "The boy is in REM sleep, so his senses are switched off"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Try the same with a grandfather, and he will probably open his eyes.",
+    "options": [
+     "Lack of sleep deepens N3, but nothing here says that he is short of sleep.",
+     "Right: an hour in, a child is usually in slow-wave sleep and is very hard to wake.",
+     "They hear well. Deep sleep is the difference.",
+     "The first long REM periods come later in the night."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-stages-15",
+   "unit": "consciousness",
+   "topic": "sleep-stages",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A dog barks twice in the street at 2 am. Lin's EEG shows spindle after spindle at that moment, and she sleeps on. Noah has few spindles and wakes up. What does this fit?",
+   "options": [
+    "Noah was in a coma",
+    "Spindles may help shield sleep from noise",
+    "Spindles are a sign that a person is about to wake up",
+    "Spindles are dreams about sounds"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two sleepers are a hint and not a proof. The link comes from studies that played sounds to many people.",
+    "options": [
+     "A sound woke him. A person in a coma cannot be woken.",
+     "Right: people who have many spindles tend to sleep through more sounds.",
+     "Lin has many of them and stays asleep.",
+     "They are bursts of fast waves in N2, not a report of a dream."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-stages-16",
+   "unit": "consciousness",
+   "topic": "sleep-stages",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about REM sleep are correct? Select all that apply.",
+   "options": [
+    "Dreams reported from it tend to be vivid and like a story",
+    "It is the deepest of the stages",
+    "The brain waves look much like those of a person who is awake",
+    "It is where sleepwalking usually starts"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Dreams occur in NREM sleep as well. They tend to be shorter and more like thoughts.",
+    "options": [
+     "Right: people woken from REM sleep usually report a dream.",
+     "That is N3.",
+     "Right: that is why the stage was such a surprise when it was found in 1953.",
+     "Sleepwalking comes out of N3. In REM sleep the muscles are limp."
+    ]
+   }
+  },
+  {
+   "id": "ips-sleep-stages-17",
+   "unit": "consciousness",
+   "topic": "sleep-stages",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A company sells a ring that measures pulse and movement and claims to show your \"exact sleep stages\". What is the weak point?",
+   "options": [
+    "It does not record brain waves, which define the stages",
+    "A ring is too small to hold any sensor",
+    "Stages can be seen from the face of a sleeper",
+    "Pulse stays the same during the whole night"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask how the ring was compared with a real sleep study, and in which people.",
+    "options": [
+     "Right: it has to guess the stage from other signs. Such devices are fair at total sleep time and weaker at stages.",
+     "It holds sensors for pulse and movement.",
+     "They need brain, eye and muscle recordings.",
+     "It changes, and that is why a guess is possible at all."
+    ]
+   }
+  }
+ ]
+}

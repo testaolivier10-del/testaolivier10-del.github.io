@@ -735,7 +735,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4
    ],
    "searchPhrase": "sleep stages explained"
   },
@@ -5252,6 +5253,99 @@
    "dependsOn": [
     "jet-lag",
     "chronotype"
+   ]
+  },
+  {
+   "id": "sleep-study",
+   "term": "polysomnography",
+   "aliases": [
+    "polysomnogram",
+    "sleep study"
+   ],
+   "taughtIn": "sleep-stages",
+   "dependsOn": [
+    "eeg"
+   ]
+  },
+  {
+   "id": "nrem-sleep",
+   "term": "NREM sleep",
+   "aliases": [
+    "non-REM sleep",
+    "NREM",
+    "non-REM"
+   ],
+   "taughtIn": "sleep-stages",
+   "dependsOn": [
+    "sleep-study"
+   ]
+  },
+  {
+   "id": "rem-sleep",
+   "term": "REM sleep",
+   "aliases": [
+    "rapid eye movement sleep",
+    "REM"
+   ],
+   "taughtIn": "sleep-stages",
+   "dependsOn": [
+    "sleep-study"
+   ]
+  },
+  {
+   "id": "slow-wave-sleep",
+   "term": "slow-wave sleep",
+   "aliases": [
+    "N3",
+    "delta waves",
+    "slow waves"
+   ],
+   "taughtIn": "sleep-stages",
+   "dependsOn": [
+    "nrem-sleep"
+   ]
+  },
+  {
+   "id": "sleep-spindle",
+   "term": "sleep spindle",
+   "aliases": [
+    "sleep spindles"
+   ],
+   "taughtIn": "sleep-stages",
+   "dependsOn": [
+    "nrem-sleep"
+   ]
+  },
+  {
+   "id": "sleep-cycle",
+   "term": "sleep cycle",
+   "aliases": [
+    "sleep cycles"
+   ],
+   "taughtIn": "sleep-stages",
+   "dependsOn": [
+    "nrem-sleep",
+    "rem-sleep"
+   ]
+  },
+  {
+   "id": "hypnogram",
+   "term": "hypnogram",
+   "aliases": [
+    "hypnograms"
+   ],
+   "taughtIn": "sleep-stages",
+   "dependsOn": [
+    "sleep-cycle"
+   ]
+  },
+  {
+   "id": "rem-atonia",
+   "term": "REM atonia",
+   "aliases": [],
+   "taughtIn": "sleep-stages",
+   "dependsOn": [
+    "rem-sleep"
    ]
   }
  ],
