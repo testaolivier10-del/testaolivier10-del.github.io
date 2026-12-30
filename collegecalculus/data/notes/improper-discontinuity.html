@@ -1,0 +1,54 @@
+<p>The integral $\int_0^9 \frac{1}{(x - 1)^2}\,dx$ looks harmless. An antiderivative is $-\frac{1}{x - 1}$, and the bracket gives $-\frac{1}{8} - 1 = -\frac{9}{8}$. A negative area under a graph that is positive everywhere? Something went wrong. It is not the arithmetic.</p>
+
+<h2>When a function explodes</h2>
+<p>The fundamental theorem asks for a function that is continuous on the closed interval. Here $x = 1$ lies inside, and the function grows past each bound there. We say that the <b>integrand is unbounded</b>. Such an integral is improper, too, although both limits of integration are ordinary numbers. And nothing in the notation warns you.</p>
+<figure id="fig-inside" data-fig="improper-discontinuity-inside"><figcaption>The antiderivative F jumps at the asymptote. A bracket across a jump gives a number, but the number means nothing.</figcaption></figure>
+<p>The way out is the same as before: stay away from the bad point, integrate, and then come closer with a limit. If the bad point is the left end $a$,</p>
+<p>$$\int_a^b f(x)\,dx = \lim_{t \to a^+} \int_t^b f(x)\,dx$$</p>
+<p>and if it is the right end $b$, you go to $b$ from the left. If the limit is finite, the integral converges.</p>
+<div class="worked">
+<p><b>Worked problem: emptying a barrel.</b> Water runs out of a hole at the bottom. At the height $h$ (in cm), a step $dh$ takes $\frac{3}{\sqrt{h}}\,dh$ minutes. How long until the level has gone from 64 cm to 0?</p>
+<p><b>1. Bad point:</b> $h = 0$, the lower limit. The time per centimeter grows without bound there.</p>
+<p><b>2. Down to a small height $t$:</b> $\int_t^{64} 3h^{-1/2}\,dh = \Big[6\sqrt{h}\Big]_t^{64} = 48 - 6\sqrt{t}$.</p>
+<p><b>3. Limit:</b> $6\sqrt{t} \to 0$. The barrel is empty after 48 minutes.</p>
+</div>
+<p>This square root is a real law for thin liquids, named after Torricelli. For thick liquids in a thin tube the flow is closer to proportional to $h$ itself. Then a step takes a time like $\frac{1}{h}\,dh$, the integral is a logarithm, and it diverges. In that model the vessel is never quite empty.</p>
+
+<h2>Powers near zero</h2>
+<p>How thin must a spike be? Look at the <b>p-integrals at zero</b>:</p>
+<p>$$\int_t^1 \frac{1}{x^p}\,dx = \frac{1 - t^{1 - p}}{1 - p}$$</p>
+<p>For $p \lt 1$ the exponent $1 - p$ is positive, $t^{1 - p}$ goes to 0, and the value is $\frac{1}{1 - p}$. For $p \gt 1$ the power grows without bound. For $p = 1$ you get $-\ln t$, which grows as well.</p>
+<figure id="fig-spikes" data-fig="improper-discontinuity-two-spikes"><figcaption>Near 0 the square root is much larger than x, so 1/√x hugs the axis more closely than 1/x.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Power</th><th>From 0 to 1</th><th>From 1 to infinity</th></tr></thead>
+<tbody>
+<tr><th>$p \lt 1$, such as $\frac{1}{\sqrt{x}}$</th><td>converges to $\frac{1}{1 - p}$</td><td>diverges</td></tr>
+<tr><th>$p = 1$</th><td>diverges</td><td>diverges</td></tr>
+<tr><th>$p \gt 1$, such as $\frac{1}{x^2}$</th><td>diverges</td><td>converges to $\frac{1}{p - 1}$</td></tr>
+</tbody>
+</table>
+<p>You can see why the two columns are opposite. Mirror the graph of $\frac{1}{x^2}$ at the line $y = x$, and you get $\frac{1}{\sqrt{x}}$. The long tail of one is the spike of the other. For a spike at another place $c$, the same rule holds for $\frac{1}{(x - c)^p}$.</p>
+
+<h2>A bad point inside</h2>
+<p>If the asymptote lies between the limits, cut the interval there. This <b>splitting at a discontinuity</b> gives two improper integrals, and both have to converge.</p>
+<div class="worked">
+<p><b>Worked problem: check both sides.</b> Find $\int_0^{35} \frac{1}{\sqrt[3]{x - 8}}\,dx$, if it converges.</p>
+<p><b>1. Bad point:</b> $x = 8$, inside the interval. The exponent is $\frac{1}{3}$, less than 1, so there is hope.</p>
+<p><b>2. Antiderivative:</b> $\frac{3}{2}(x - 8)^{2/3}$.</p>
+<p><b>3. Left piece:</b> $\lim_{t \to 8^-} \frac{3}{2}(t - 8)^{2/3} - \frac{3}{2}(-8)^{2/3} = 0 - \frac{3}{2} \cdot 4 = -6$.</p>
+<p><b>4. Right piece:</b> $\frac{3}{2} \cdot 27^{2/3} - 0 = \frac{3}{2} \cdot 9 = 13.5$.</p>
+<p><b>5. Sum:</b> $13.5 - 6 = 7.5$.</p>
+</div>
+<p>Here the plain bracket would have given the same number, because the antiderivative is continuous at 8. But you know that only after you have looked. For $\frac{1}{(x - 1)^2}$ the first piece is $\lim_{t \to 1^-}\left(-\frac{1}{t - 1} - 1\right) = \infty$. That integral diverges, and the $-\frac{9}{8}$ was nonsense.</p>
+<p>If an integral has two problems, for example a spike at 0 and an endless tail, cut it as well, so that each piece has one problem.</p>
+
+<h2>Not each gap is a problem</h2>
+<p>A hole or a jump does no harm. $\frac{\sin x}{x}$ is not defined at 0, but it stays near 1, so its integral is an ordinary one after you fill the hole. Trouble comes only from functions that grow without bound.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Not looking.</b> Before you use a bracket, ask where the denominator is 0 and where a logarithm or a tangent explodes.</li>
+<li><b>Mixing up the two p-rules.</b> At 0 you need $p \lt 1$, at infinity $p \gt 1$.</li>
+<li><b>Letting infinite pieces cancel.</b> Each piece gets its own limit.</li>
+<li><b>Going to the wrong side.</b> For a bad left end, come from the right.</li>
+</ul>

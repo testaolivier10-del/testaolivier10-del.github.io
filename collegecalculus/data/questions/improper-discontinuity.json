@@ -1,0 +1,620 @@
+{
+ "stimuli": {
+  "improper-discontinuity-s1": {
+   "kind": "quantitative",
+   "title": "Two barrels with a hole",
+   "text": "Barrel 1 holds water, barrel 2 thick syrup. Each has a small hole at the bottom and is filled 100 cm high. With the height $h$ in cm, the time for the level to fall by a small step $dh$ is shown in the table.",
+   "invented": true,
+   "table": {
+    "caption": "Two barrels with a hole (invented data for practice)",
+    "cols": [
+     "Barrel",
+     "Minutes for a step $dh$ at the height $h$"
+    ],
+    "rows": [
+     [
+      "1, water",
+      "$\\frac{2.4}{\\sqrt{h}}\\,dh$"
+     ],
+     [
+      "2, syrup",
+      "$\\frac{30}{h}\\,dh$"
+     ]
+    ]
+   }
+  },
+  "improper-discontinuity-s2": {
+   "kind": "quantitative",
+   "title": "Homework with a gap at 1",
+   "text": "A student finds three integrals from 0 to 9 with the evaluation bracket and pays no attention to $x = 1$.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "Homework with a gap at 1",
+    "cols": [
+     "Row",
+     "Integral",
+     "Student's value"
+    ],
+    "rows": [
+     [
+      "1",
+      "$\\int_0^9 \\frac{1}{(x - 1)^{2/3}}\\,dx$",
+      "$9$"
+     ],
+     [
+      "2",
+      "$\\int_0^9 \\frac{1}{x - 1}\\,dx$",
+      "$\\ln 8$"
+     ],
+     [
+      "3",
+      "$\\int_0^9 \\frac{1}{(x - 1)^2}\\,dx$",
+      "$-\\frac{9}{8}$"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-improper-discontinuity-1",
+   "unit": "numerical-improper",
+   "topic": "improper-discontinuity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many minutes does it take until barrel 1 is empty?",
+   "stimulus": "improper-discontinuity-s1",
+   "why": {
+    "correct": "$\\int_0^{100} \\frac{2.4}{\\sqrt{h}}\\,dh = \\lim_{a \\to 0^+}\\Big[4.8\\sqrt{h}\\Big]_a^{100} = 48 - 0 = 48$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "4.8*sqrt(100)",
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "unit": "min",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "$\\int h^{-1/2}\\,dh = 2h^{1/2}$. The factor 2 is missing."
+     },
+     {
+      "value": 0.24,
+      "why": "That is the time per centimeter at the full height, not the total."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-discontinuity-2",
+   "unit": "numerical-improper",
+   "topic": "improper-discontinuity",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of these minutes does it take for the upper half of the height, from 100 cm to 50 cm? One decimal.",
+   "stimulus": "improper-discontinuity-s1",
+   "why": {
+    "correct": "$\\Big[4.8\\sqrt{h}\\Big]_{50}^{100} = 48 - 33.9 \\approx 14.1$ minutes. The lower half takes much longer, since the water runs out more slowly."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "48-4.8*sqrt(50)",
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.08,
+    "unit": "min",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "The level does not fall evenly. Half the height is not half the time."
+     },
+     {
+      "value": 33.94,
+      "why": "That is the lower half, from 50 cm to 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-discontinuity-3",
+   "unit": "numerical-improper",
+   "topic": "improper-discontinuity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many minutes does it take until the syrup in barrel 2 is only 1 cm high? Round to the nearest minute.",
+   "stimulus": "improper-discontinuity-s1",
+   "why": {
+    "correct": "$\\int_1^{100} \\frac{30}{h}\\,dh = 30\\ln 100 \\approx 138$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      30,
+      {
+       "fn": "ln",
+       "args": [
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.7,
+    "unit": "min",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That uses the logarithm with base 10. An antiderivative of $\\frac{1}{h}$ is $\\ln h$."
+     },
+     {
+      "value": 29.7,
+      "why": "Do not use $\\frac{1}{h^2}$ here. The antiderivative of $\\frac{1}{h}$ is a logarithm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-discontinuity-4",
+   "unit": "numerical-improper",
+   "topic": "improper-discontinuity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When is barrel 2 empty, by this model?",
+   "stimulus": "improper-discontinuity-s1",
+   "options": [
+    "After about 276 minutes, twice the time for the first 99 cm",
+    "Never: $30\\ln\\frac{100}{a}$ grows without bound as $a \\to 0^+$",
+    "After 138 minutes, since the last centimeter hardly counts",
+    "It has no answer, since the time is negative near 0"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Write the time down to the height $a$ and let $a$ go to 0.",
+    "options": [
+     "The last centimeter does not take the same time again. It takes longer than any time you name.",
+     "Right: the integral diverges. In reality surface tension and the last thin film end the model earlier.",
+     "Each halving of the height takes $30\\ln 2 \\approx 21$ minutes, also near the bottom.",
+     "The integrand is positive."
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-discontinuity-5",
+   "unit": "numerical-improper",
+   "topic": "improper-discontinuity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For row 1, find the right piece $\\int_1^9 \\frac{1}{(x - 1)^{2/3}}\\,dx$.",
+   "stimulus": "improper-discontinuity-s2",
+   "why": {
+    "correct": "$\\lim_{a \\to 1^+}\\Big[3(x - 1)^{1/3}\\Big]_a^9 = 3 \\cdot 2 - 0 = 6$. The left piece gives $0 - 3(-1) = 3$. So the value 9 is right."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "3*8^(1/3)",
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "The reverse power rule divides by $\\frac{1}{3}$. That is a factor 3."
+     },
+     {
+      "value": 9,
+      "why": "That is the whole integral from 0 to 9. The question asks for the piece from 1 to 9."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-discontinuity-6",
+   "unit": "numerical-improper",
+   "topic": "improper-discontinuity",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For row 2, find $\\int_0^b \\frac{1}{x - 1}\\,dx$ for $0 \\lt b \\lt 1$.",
+   "stimulus": "improper-discontinuity-s2",
+   "why": {
+    "correct": "$\\Big[\\ln|x - 1|\\Big]_0^b = \\ln|b - 1| - \\ln 1 = \\ln(1 - b)$, since $b - 1$ is negative."
+   },
+   "expr": {
+    "answer": "ln(1-b)",
+    "lhs": "=",
+    "vars": [
+     "b"
+    ],
+    "domain": [
+     0.1,
+     0.9
+    ],
+    "mistakes": [
+     {
+      "expr": "-ln(1-b)",
+      "why": "The integrand is negative on $(0, 1)$, so the integral is negative too. $\\ln(1 - b)$ already is."
+     },
+     {
+      "expr": "ln(1+b)",
+      "why": "$|b - 1| = 1 - b$ for $b \\lt 1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-discontinuity-7",
+   "unit": "numerical-improper",
+   "topic": "improper-discontinuity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What follows for row 2?",
+   "stimulus": "improper-discontinuity-s2",
+   "options": [
+    "It diverges, since $\\ln(1 - b) \\to -\\infty$ as $b \\to 1^-$",
+    "The value is $\\ln 8$, since the infinite parts on the two sides of 1 cancel each other",
+    "The value is 0, since the function is odd",
+    "It converges, but the right piece is needed for the value"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Treat the two sides of 1 separately.",
+    "options": [
+     "Right: one bad piece is enough. The other piece does not matter any more.",
+     "Two infinite areas do not cancel. Each piece needs its own limit.",
+     "It has a symmetry about $x = 1$, but the interval is not symmetric, and the pieces diverge.",
+     "The left piece already has no finite limit."
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-discontinuity-8",
+   "unit": "numerical-improper",
+   "topic": "improper-discontinuity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How can you tell from the graph alone that the value in row 3 is wrong?",
+   "stimulus": "improper-discontinuity-s2",
+   "options": [
+    "The interval is longer than 1",
+    "The value is a fraction, and the area should be a whole number",
+    "The graph is symmetric about 1, so the value has to be 0",
+    "The function is positive and the value is negative"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What is the sign of $\\frac{1}{(x - 1)^2}$?",
+    "options": [
+     "That says nothing about the value.",
+     "Areas can have any positive value.",
+     "The function is positive on both sides.",
+     "Right: a wrong sign is the warning. The integral diverges."
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-discontinuity-9",
+   "unit": "numerical-improper",
+   "topic": "improper-discontinuity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "$f$ is continuous on $(2, 5]$ and has the vertical asymptote $x = 2$. How is $\\int_2^5 f(x)\\,dx$ defined?",
+   "options": [
+    "as $\\lim_{b \\to 5^-} \\int_2^b f(x)\\,dx$",
+    "as $\\int_2^5 f(x)\\,dx = F(5) - F(2)$, as for a continuous function",
+    "as $\\lim_{a \\to 2^+} \\int_a^5 f(x)\\,dx$",
+    "It has no meaning"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Move away from the bad point, then come back with a limit.",
+    "options": [
+     "There is no problem at 5. The bad end is 2.",
+     "$F(2)$ may not exist, and the fundamental theorem needs a continuous function on the closed interval.",
+     "Right: stay a little to the right of 2, then go there.",
+     "It has a value whenever the limit is finite."
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-discontinuity-10",
+   "unit": "numerical-improper",
+   "topic": "improper-discontinuity",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Let $p \\lt 1$. Find $\\int_0^1 \\frac{1}{x^p}\\,dx$ in terms of $p$.",
+   "why": {
+    "correct": "$\\Big[\\frac{x^{1 - p}}{1 - p}\\Big]_a^1 = \\frac{1 - a^{1 - p}}{1 - p}$. The exponent $1 - p$ is positive, so $a^{1 - p} \\to 0$."
+   },
+   "expr": {
+    "answer": "1/(1-p)",
+    "lhs": "=",
+    "vars": [
+     "p"
+    ],
+    "domain": [
+     -1,
+     0.9
+    ],
+    "mistakes": [
+     {
+      "expr": "1/(p-1)",
+      "why": "That is the value from 1 to infinity for $p \\gt 1$. For $p \\lt 1$ it would be negative."
+     },
+     {
+      "expr": "1-p",
+      "why": "Dividing by the new exponent puts it below the line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-discontinuity-11",
+   "unit": "numerical-improper",
+   "topic": "improper-discontinuity",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_0^3 \\frac{1}{\\sqrt{9 - x^2}}\\,dx$. Give the exact value.",
+   "why": {
+    "correct": "$\\lim_{b \\to 3^-}\\arcsin\\frac{b}{3} - \\arcsin 0 = \\frac{\\pi}{2}$."
+   },
+   "expr": {
+    "answer": "pi/2",
+    "lhs": "=",
+    "mistakes": [
+     {
+      "expr": "pi/6",
+      "why": "$\\arcsin\\frac{x}{3}$ has no factor $\\frac{1}{3}$ in front."
+     },
+     {
+      "expr": "pi",
+      "why": "$\\arcsin 1 = \\frac{\\pi}{2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-discontinuity-12",
+   "unit": "numerical-improper",
+   "topic": "improper-discontinuity",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find $\\int_0^1 x\\ln x\\,dx$.",
+   "why": {
+    "correct": "By parts: $\\Big[\\frac{x^2}{2}\\ln x - \\frac{x^2}{4}\\Big]_a^1 = -\\frac{1}{4} - \\frac{a^2}{2}\\ln a + \\frac{a^2}{4}$. As $a \\to 0^+$, $a^2\\ln a \\to 0$ (L'Hôpital's rule for $\\frac{\\ln a}{a^{-2}}$). The value is $-\\frac{1}{4}$."
+   },
+   "expr": {
+    "answer": "-1/4",
+    "lhs": "=",
+    "mistakes": [
+     {
+      "expr": "1/4",
+      "why": "$\\ln x$ is negative between 0 and 1, so the integral is negative."
+     },
+     {
+      "expr": "-1/2",
+      "why": "The second term is $\\int \\frac{x}{2}\\,dx = \\frac{x^2}{4}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-discontinuity-13",
+   "unit": "numerical-improper",
+   "topic": "improper-discontinuity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\int_2^6 \\frac{x}{\\sqrt{x - 2}}\\,dx$. Two decimals or a fraction.",
+   "why": {
+    "correct": "With $u = x - 2$: $\\int_0^4 \\frac{u + 2}{\\sqrt{u}}\\,du = \\Big[\\frac{2}{3}u^{3/2} + 4\\sqrt{u}\\Big]_0^4 = \\frac{16}{3} + 8 = \\frac{40}{3} \\approx 13.33$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "40/3",
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 5.333,
+      "why": "You left out the part $\\frac{2}{\\sqrt{u}}$. The $x$ on top is $u + 2$."
+     },
+     {
+      "value": 4,
+      "why": "That is the integral without the $x$ on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-discontinuity-14",
+   "unit": "numerical-improper",
+   "topic": "improper-discontinuity",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $\\int_0^\\infty \\frac{1}{\\sqrt{x}\\,(4 + x)}\\,dx$. Give the exact value.",
+   "why": {
+    "correct": "It is improper at both ends. With $u = \\sqrt{x}$, $dx = 2u\\,du$: $\\int_0^\\infty \\frac{2}{4 + u^2}\\,du = \\lim_{b \\to \\infty}\\arctan\\frac{b}{2} = \\frac{\\pi}{2}$."
+   },
+   "expr": {
+    "answer": "pi/2",
+    "lhs": "=",
+    "mistakes": [
+     {
+      "expr": "pi",
+      "why": "$\\int \\frac{2}{4 + u^2}\\,du = \\arctan\\frac{u}{2}$, without another factor 2."
+     },
+     {
+      "expr": "pi/4",
+      "why": "Use $dx = 2u\\,du$. The factor 2 is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-discontinuity-15",
+   "unit": "numerical-improper",
+   "topic": "improper-discontinuity",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these integrals are improper? Select all that apply.",
+   "options": [
+    "$\\int_0^2 \\frac{1}{x - 3}\\,dx$",
+    "$\\int_0^2 \\tan x\\,dx$",
+    "$\\int_0^4 \\frac{1}{x^2 - x - 2}\\,dx$",
+    "$\\int_{-1}^{1} \\frac{\\sin x}{x}\\,dx$"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Look for zeros of the denominator, and check whether they lie in the interval.",
+    "options": [
+     "The asymptote $x = 3$ lies outside the interval.",
+     "Right: the asymptote $\\frac{\\pi}{2} \\approx 1.57$ lies inside.",
+     "Right: the denominator is $(x - 2)(x + 1)$, and 2 lies inside.",
+     "At 0 there is only a hole, with the limit 1. The function stays bounded."
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-discontinuity-16",
+   "unit": "numerical-improper",
+   "topic": "improper-discontinuity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For which $p$ does $\\int_0^\\infty \\frac{1}{x^p}\\,dx$ converge?",
+   "options": [
+    "For $p \\lt 1$",
+    "For $p \\gt 1$",
+    "For no $p$",
+    "For $p = 1$, the border between the two cases"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cut at 1 and look at both pieces.",
+    "options": [
+     "Then the piece near 0 is fine, but the piece out to infinity diverges.",
+     "Then the far piece is fine, but the spike at 0 has an infinite area.",
+     "Right: one end needs $p \\lt 1$, the other $p \\gt 1$.",
+     "For $p = 1$ both ends diverge."
+    ]
+   }
+  },
+  {
+   "id": "ccl-improper-discontinuity-17",
+   "unit": "numerical-improper",
+   "topic": "improper-discontinuity",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fill in the steps for the integral of 1/(x − 4)^(1/3) from 4 to 12.",
+   "why": {
+    "correct": "The exponent is 1/3, less than 1, so the spike has a finite area."
+   },
+   "specific": {
+    "frame": "The function is unbounded at x = ___. So start at a and let a go to 4 from the ___. An antiderivative is ___. The value is ___.",
+    "slots": {
+     "a": {
+      "label": "Bad point",
+      "options": [
+       "4",
+       "0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Look for a zero of the denominator. And 0 is not in the interval."
+      }
+     },
+     "b": {
+      "label": "Side",
+      "options": [
+       "right",
+       "left"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The interval lies to the right of 4."
+      }
+     },
+     "c": {
+      "label": "Antiderivative",
+      "options": [
+       "(3/2)(x − 4)^(2/3)",
+       "3(x − 4)^(1/3)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Raise the exponent −1/3 by 1. That is 2/3."
+      }
+     },
+     "d": {
+      "label": "Value",
+      "options": [
+       "6",
+       "12"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "8^(2/3) is 4, and 4 times 3/2 is 6."
+      }
+     }
+    },
+    "model": "The function is unbounded at x = 4. So start at a and let a go to 4 from the right. An antiderivative is (3/2)(x − 4)^(2/3). The value is 6."
+   }
+  }
+ ]
+}

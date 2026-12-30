@@ -1,0 +1,71 @@
+{
+ "topic": "improper-discontinuity",
+ "hook": "Drill a hole in the bottom of a barrel. The lower the water stands, the more slowly it runs out, and the last centimeter seems to take forever. Near the bottom, the time for a millimeter grows past each bound. Will the barrel ever be empty? For water the answer is yes, for thick syrup the same math says no.",
+ "prereq": [
+  {
+   "q": "What does $\\int_1^\\infty \\frac{1}{x^3}\\,dx$ mean?",
+   "options": [
+    "$\\lim_{b \\to \\infty} \\int_1^b \\frac{1}{x^3}\\,dx$",
+    "$F(\\infty) - F(1)$",
+    "the largest value of the function"
+   ],
+   "correct": 0,
+   "why": "An improper integral is a limit of ordinary integrals.",
+   "review": "improper-infinite-interval"
+  },
+  {
+   "q": "Where does $\\frac{1}{(x - 1)^2}$ have a vertical asymptote?",
+   "options": [
+    "at $x = 1$",
+    "at $x = -1$",
+    "at $x = 0$"
+   ],
+   "correct": 0,
+   "why": "The denominator is 0 there and the top is not.",
+   "review": "infinite-limits"
+  }
+ ],
+ "figure": {
+  "figure": "improper-discontinuity-two-spikes",
+  "caption": "Both curves shoot up at 0. Under the green one, the area from 0 to 1 is exactly 2. Under the orange one it is infinite."
+ },
+ "chain": [
+  {
+   "cause": "The function grows without bound near a point",
+   "effect": "the evaluation bracket is not allowed there"
+  },
+  {
+   "cause": "Stay a little away from the point",
+   "effect": "you get an ordinary integral"
+  },
+  {
+   "cause": "Move toward the point",
+   "effect": "a finite limit means that the spike has a finite area"
+  },
+  {
+   "cause": "The bad point lies inside",
+   "effect": "cut there, and test both pieces"
+  }
+ ],
+ "ideas": [
+  "Bad left end: $\\int_a^b f(x)\\,dx = \\lim_{t \\to a^+} \\int_t^b f(x)\\,dx$. Bad right end: go there from the left.",
+  "A bad point inside: split. Both pieces have to converge.",
+  "$\\int_0^1 \\frac{1}{x^p}\\,dx$ converges for $p \\lt 1$ and diverges for $p \\ge 1$. That is the other way round than from 1 to infinity.",
+  "Look for asymptotes before you integrate. The notation gives no warning."
+ ],
+ "misconception": {
+  "wrong": "$\\int_{-1}^{2} \\frac{1}{x^4}\\,dx = \\Big[-\\frac{1}{3x^3}\\Big]_{-1}^{2} = -\\frac{3}{8}$.",
+  "right": "The function is positive, so a negative value is impossible. The asymptote $x = 0$ lies inside the interval. Split there, and you see that the integral diverges."
+ },
+ "check": [
+  "ccl-improper-discontinuity-9",
+  "ccl-improper-discontinuity-5",
+  "ccl-improper-discontinuity-6",
+  "ccl-improper-discontinuity-7",
+  "ccl-improper-discontinuity-8",
+  "ccl-improper-discontinuity-10",
+  "ccl-improper-discontinuity-11",
+  "ccl-improper-discontinuity-15"
+ ],
+ "summary": "An integral is also improper if the function has a vertical asymptote at an end or inside the interval. Go near the bad point with a limit, and split the interval if the point lies inside. A spike like 1 over the square root of x has a finite area, a spike like 1 over x has not."
+}
