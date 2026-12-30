@@ -1,0 +1,72 @@
+{
+ "topic": "dot-product",
+ "hook": "A video site knows which films you like. It wants to find people with the same taste. To do so, it turns each person into a vector and looks for small angles. It never measures an angle, though. It multiplies and adds a few numbers.",
+ "prereq": [
+  {
+   "q": "What is the magnitude of $\\left\\langle 2, -1, 2 \\right\\rangle $?",
+   "options": [
+    "3",
+    "9",
+    "$\\sqrt{3}$"
+   ],
+   "correct": 0,
+   "why": "$\\sqrt{4 + 1 + 4} = 3$.",
+   "review": "space-vectors"
+  },
+  {
+   "q": "For which angles between 0 and $\\pi$ is the cosine negative?",
+   "options": [
+    "Those above $\\frac{\\pi}{2}$",
+    "Those below $\\frac{\\pi}{2}$",
+    "None"
+   ],
+   "correct": 0,
+   "why": "$\\cos\\frac{\\pi}{2} = 0$, and after that it goes down to $-1$.",
+   "review": "trig-review"
+  }
+ ],
+ "figure": {
+  "figure": "dot-product-shadow",
+  "caption": "The dot product is the length of a times the length of the orange shadow."
+ },
+ "chain": [
+  {
+   "cause": "Multiply matching components and add",
+   "effect": "you get a number, the dot product"
+  },
+  {
+   "cause": "Compare with the law of cosines",
+   "effect": "the number is |a| |b| cos θ"
+  },
+  {
+   "cause": "Look at its sign",
+   "effect": "you know whether the angle is acute, right or obtuse"
+  },
+  {
+   "cause": "Divide by |a|",
+   "effect": "you get the length of the shadow of b on a"
+  }
+ ],
+ "ideas": [
+  "$\\mathbf{a} \\cdot \\mathbf{b} = a_1b_1 + a_2b_2 + a_3b_3 = |\\mathbf{a}||\\mathbf{b}|\\cos\\theta$.",
+  "Orthogonal: $\\mathbf{a} \\cdot \\mathbf{b} = 0$.",
+  "$\\mathbf{a} \\cdot \\mathbf{a} = |\\mathbf{a}|^2$.",
+  "Projection of $\\mathbf{b}$ onto $\\mathbf{a}$: length $\\frac{\\mathbf{a} \\cdot \\mathbf{b}}{|\\mathbf{a}|}$, as a vector $\\frac{\\mathbf{a} \\cdot \\mathbf{b}}{|\\mathbf{a}|^2}\\,\\mathbf{a}$.",
+  "Work of a constant force: $W = \\mathbf{F} \\cdot \\mathbf{d}$."
+ ],
+ "misconception": {
+  "wrong": "$\\left\\langle 1, 2, 3 \\right\\rangle  \\cdot \\left\\langle 4, 5, 6 \\right\\rangle  = \\left\\langle 4, 10, 18 \\right\\rangle $.",
+  "right": "The dot product is a number. Add the three products: $4 + 10 + 18 = 32$."
+ },
+ "check": [
+  "ccl-dot-product-13",
+  "ccl-dot-product-5",
+  "ccl-dot-product-6",
+  "ccl-dot-product-7",
+  "ccl-dot-product-9",
+  "ccl-dot-product-10",
+  "ccl-dot-product-12",
+  "ccl-dot-product-14"
+ ],
+ "summary": "The dot product multiplies two vectors and gives a number. From the components it is easy to compute, and it equals |a| |b| cos θ. So it finds angles, tests for right angles and measures how much of one vector lies along another. The work of a constant force is the dot product of force and displacement."
+}

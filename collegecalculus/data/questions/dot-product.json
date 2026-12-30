@@ -1,0 +1,631 @@
+{
+ "stimuli": {
+  "dot-product-s1": {
+   "kind": "quantitative",
+   "title": "Wind and drone",
+   "text": "A drone flies in a straight line from $(0, 0, 2)$ to $(8, 4, 6)$, in meters. The wind pushes it with the constant force $\\mathbf{F} = \\left\\langle 6, -2, 3 \\right\\rangle $, in newtons.",
+   "invented": true,
+   "table": {
+    "caption": "Wind and drone (invented data for practice)",
+    "cols": [
+     "Vector",
+     "Components",
+     "Magnitude"
+    ],
+    "rows": [
+     [
+      "Way $\\mathbf{d}$",
+      "$\\left\\langle 8, 4, 4 \\right\\rangle $",
+      "$\\sqrt{96}$"
+     ],
+     [
+      "Force $\\mathbf{F}$",
+      "$\\left\\langle 6, -2, 3 \\right\\rangle $",
+      "7"
+     ]
+    ]
+   }
+  },
+  "dot-product-s2": {
+   "kind": "quantitative",
+   "title": "Who likes the same films?",
+   "text": "Three films are rated from $-2$ (awful) to 2 (great). Each person is a vector with three components. The smaller the angle between two vectors, the more alike the tastes.",
+   "invented": true,
+   "table": {
+    "caption": "Who likes the same films? (invented data for practice)",
+    "cols": [
+     "Person",
+     "Film 1",
+     "Film 2",
+     "Film 3",
+     "Magnitude"
+    ],
+    "rows": [
+     [
+      "Ana",
+      "2",
+      "−1",
+      "2",
+      "3"
+     ],
+     [
+      "Ben",
+      "1",
+      "−2",
+      "2",
+      "3"
+     ],
+     [
+      "Cleo",
+      "−2",
+      "2",
+      "−1",
+      "3"
+     ],
+     [
+      "Dee",
+      "0",
+      "2",
+      "1",
+      "$\\sqrt{5}$"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-dot-product-1",
+   "unit": "three-dimensions",
+   "topic": "dot-product",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much work does the wind do on the drone, in joules?",
+   "stimulus": "dot-product-s1",
+   "why": {
+    "correct": "$\\mathbf{F} \\cdot \\mathbf{d} = 6 \\cdot 8 + (-2) \\cdot 4 + 3 \\cdot 4 = 48 - 8 + 12 = 52$ J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        48,
+        8
+       ]
+      },
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 68,
+      "why": "The second product is $-8$, not $+8$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-dot-product-2",
+   "unit": "three-dimensions",
+   "topic": "dot-product",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the angle between the force and the way, in degrees? Round to a whole number.",
+   "stimulus": "dot-product-s1",
+   "why": {
+    "correct": "$\\cos\\theta = \\frac{52}{7\\sqrt{96}} \\approx 0.758$, so $\\theta \\approx 41^\\circ$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "arccos(52/(7*sqrt(x)))*180/pi",
+      96
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 49,
+      "why": "That is the arcsine. The dot product goes with the cosine."
+     },
+     {
+      "value": 0.71,
+      "why": "That is the angle in radians."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-dot-product-3",
+   "unit": "three-dimensions",
+   "topic": "dot-product",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How strong is the part of the wind force along the way, in newtons? Round to one decimal.",
+   "stimulus": "dot-product-s1",
+   "why": {
+    "correct": "The scalar projection is $\\frac{\\mathbf{F} \\cdot \\mathbf{d}}{|\\mathbf{d}|} = \\frac{52}{\\sqrt{96}} \\approx 5.3$ N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "52/sqrt(x)",
+      96
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That is the whole force."
+     },
+     {
+      "value": 7.4,
+      "why": "Divide by the magnitude of the way, not by that of the force."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-dot-product-4",
+   "unit": "three-dimensions",
+   "topic": "dot-product",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On the way back from $(8, 4, 6)$ to $(0, 0, 2)$ the wind is the same. What is its work?",
+   "stimulus": "dot-product-s1",
+   "options": [
+    "52 J again",
+    "$-52$ J",
+    "0 J, since the drone is back at the start",
+    "104 J"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Work is negative if the force points against the motion.",
+    "options": [
+     "The force is the same, but the way is reversed.",
+     "Right: the way is $-\\mathbf{d}$, so the dot product changes its sign. The wind slows the drone down.",
+     "That is the sum of both ways.",
+     "Nothing is doubled on the way back."
+    ]
+   }
+  },
+  {
+   "id": "ccl-dot-product-5",
+   "unit": "three-dimensions",
+   "topic": "dot-product",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the dot product of the vectors of Ana and Ben.",
+   "stimulus": "dot-product-s2",
+   "why": {
+    "correct": "$2 \\cdot 1 + (-1)(-2) + 2 \\cdot 2 = 2 + 2 + 4 = 8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        2,
+        2
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "$(-1)(-2) = +2$, not $-2$."
+     },
+     {
+      "value": 9,
+      "why": "That is the product of the two magnitudes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-dot-product-6",
+   "unit": "three-dimensions",
+   "topic": "dot-product",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the angle between the vectors of Ana and Ben, in degrees? Round to a whole number.",
+   "stimulus": "dot-product-s2",
+   "why": {
+    "correct": "$\\cos\\theta = \\frac{8}{3 \\cdot 3} \\approx 0.889$, so $\\theta \\approx 27^\\circ$. Their tastes are similar."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "arccos(x)*180/pi",
+      {
+       "fn": "div",
+       "args": [
+        8,
+        9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 63,
+      "why": "That is the arcsine. Use the arccosine."
+     },
+     {
+      "value": 48,
+      "why": "You divided by 12. The product of the magnitudes is $3 \\cdot 3 = 9$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-dot-product-7",
+   "unit": "three-dimensions",
+   "topic": "dot-product",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the vectors of Ana and Dee tell you?",
+   "stimulus": "dot-product-s2",
+   "options": [
+    "They are opposite: what one likes, the other hates",
+    "They are parallel, so the tastes are the same",
+    "Nothing, because their magnitudes are different",
+    "They are perpendicular: the tastes are unrelated"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A dot product of 0 means a right angle.",
+    "options": [
+     "That would give a strongly negative dot product, as for Ana and Cleo.",
+     "For parallel vectors one is a multiple of the other.",
+     "The angle does not depend on the magnitudes.",
+     "Right: $2 \\cdot 0 + (-1) \\cdot 2 + 2 \\cdot 1 = 0$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-dot-product-8",
+   "unit": "three-dimensions",
+   "topic": "dot-product",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A program should suggest films to Ana. Whose ratings should it use, and why?",
+   "stimulus": "dot-product-s2",
+   "options": [
+    "Those of Ben, since the angle between their vectors is the smallest",
+    "Those of Cleo, since the dot product has the same size as for Ben",
+    "Those of Dee, since a dot product of 0 means no difference",
+    "Those of the person with the largest magnitude"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Real programs work the same way, with thousands of components.",
+    "options": [
+     "Right: the cosines are $\\frac{8}{9}$, $-\\frac{8}{9}$ and 0.",
+     "Its sign is negative: they disagree about nearly everything.",
+     "0 means no relation, not no difference.",
+     "The magnitude shows how strongly someone rates, not what."
+    ]
+   }
+  },
+  {
+   "id": "ccl-dot-product-9",
+   "unit": "three-dimensions",
+   "topic": "dot-product",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which $k$ are $\\left\\langle k, 3, -2 \\right\\rangle $ and $\\left\\langle 4, k, 7 \\right\\rangle $ orthogonal?",
+   "why": {
+    "correct": "$4k + 3k - 14 = 0$ gives $k = 2$."
+   },
+   "expr": {
+    "answer": "2",
+    "lhs": "k =",
+    "mistakes": [
+     {
+      "expr": "14",
+      "why": "Collect both terms with $k$: $7k = 14$."
+     },
+     {
+      "expr": "-2",
+      "why": "Mind the sign: $-2 \\cdot 7 = -14$ goes to the other side as $+14$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-dot-product-10",
+   "unit": "three-dimensions",
+   "topic": "dot-product",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find the first component of the vector projection of $\\mathbf{b} = \\left\\langle 4, 1, 0 \\right\\rangle $ onto $\\mathbf{a} = \\left\\langle 1, 2, 2 \\right\\rangle $.",
+   "why": {
+    "correct": "$\\frac{\\mathbf{a} \\cdot \\mathbf{b}}{|\\mathbf{a}|^2}\\,\\mathbf{a} = \\frac{4 + 2 + 0}{9}\\left\\langle 1, 2, 2 \\right\\rangle  = \\frac{2}{3}\\left\\langle 1, 2, 2 \\right\\rangle $."
+   },
+   "expr": {
+    "answer": "2/3",
+    "mistakes": [
+     {
+      "expr": "2",
+      "why": "You divided by $|\\mathbf{a}|$ once. Divide by $|\\mathbf{a}|^2 = 9$, once for the length and once for the unit vector."
+     },
+     {
+      "expr": "24/17",
+      "why": "That is the projection of $\\mathbf{a}$ onto $\\mathbf{b}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-dot-product-11",
+   "unit": "three-dimensions",
+   "topic": "dot-product",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the angle between an edge of a cube and the long diagonal that starts at the same corner? Give degrees, rounded to one decimal.",
+   "why": {
+    "correct": "With $\\mathbf{a} = \\left\\langle 1, 0, 0 \\right\\rangle $ and $\\mathbf{b} = \\left\\langle 1, 1, 1 \\right\\rangle $: $\\cos\\theta = \\frac{1}{\\sqrt{3}}$, so $\\theta \\approx 54.7^\\circ$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "arccos(1/sqrt(x))*180/pi",
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "That is the angle to the diagonal of a side."
+     },
+     {
+      "value": 35.3,
+      "why": "That is the angle between the long diagonal and the diagonal of a side."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-dot-product-12",
+   "unit": "three-dimensions",
+   "topic": "dot-product",
+   "type": "expr",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two vectors have $|\\mathbf{a}| = 3$, $|\\mathbf{b}| = 4$ and $\\mathbf{a} \\cdot \\mathbf{b} = 2$. Find $|\\mathbf{a} + \\mathbf{b}|$. Give the exact value.",
+   "why": {
+    "correct": "$|\\mathbf{a} + \\mathbf{b}|^2 = (\\mathbf{a} + \\mathbf{b}) \\cdot (\\mathbf{a} + \\mathbf{b}) = |\\mathbf{a}|^2 + 2\\,\\mathbf{a} \\cdot \\mathbf{b} + |\\mathbf{b}|^2 = 9 + 4 + 16 = 29$."
+   },
+   "expr": {
+    "answer": "sqrt(29)",
+    "mistakes": [
+     {
+      "expr": "7",
+      "why": "That would need parallel vectors."
+     },
+     {
+      "expr": "5",
+      "why": "That would need orthogonal vectors. Here the dot product is 2."
+     },
+     {
+      "expr": "sqrt(27)",
+      "why": "The dot product appears twice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-dot-product-13",
+   "unit": "three-dimensions",
+   "topic": "dot-product",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these expressions makes sense, for vectors $\\mathbf{a}$, $\\mathbf{b}$, $\\mathbf{c}$ in space?",
+   "options": [
+    "$(\\mathbf{a} \\cdot \\mathbf{b}) \\cdot \\mathbf{c}$",
+    "$\\mathbf{a} \\cdot \\mathbf{b} + \\mathbf{c}$",
+    "$(\\mathbf{a} \\cdot \\mathbf{b})\\,\\mathbf{c}$",
+    "$|\\mathbf{a} \\cdot \\mathbf{b} \\cdot \\mathbf{c}|$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Check for each step: is it a number or a vector?",
+    "options": [
+     "The bracket is a number. You cannot take the dot product of a number and a vector.",
+     "A number and a vector cannot be added.",
+     "Right: $\\mathbf{a} \\cdot \\mathbf{b}$ is a number, and a number times a vector is a vector.",
+     "After the first dot product a number is left, so the second one makes no sense."
+    ]
+   }
+  },
+  {
+   "id": "ccl-dot-product-14",
+   "unit": "three-dimensions",
+   "topic": "dot-product",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A point moves so that $|\\mathbf{r}(t)|$ is constant. What follows from differentiating $\\mathbf{r} \\cdot \\mathbf{r} = c$?",
+   "options": [
+    "$\\mathbf{r}' = 0$: the point stands still, as its distance is fixed",
+    "$\\mathbf{r}'$ points to the origin",
+    "$\\mathbf{r} \\cdot \\mathbf{r}' = 0$: the two are perpendicular",
+    "$|\\mathbf{r}'|$ is constant too"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The product rule holds for the dot product as well.",
+    "options": [
+     "It can move on a circle or on a sphere.",
+     "Then the distance from the origin would shrink.",
+     "Right: the product rule gives $2\\,\\mathbf{r} \\cdot \\mathbf{r}' = 0$. This is why the tangent of a circle or sphere is perpendicular to the radius.",
+     "The point may move along the circle faster and slower."
+    ]
+   }
+  },
+  {
+   "id": "ccl-dot-product-15",
+   "unit": "three-dimensions",
+   "topic": "dot-product",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $\\mathbf{u}(t) = \\left\\langle t, t^2, 1 \\right\\rangle $ and $\\mathbf{v}(t) = \\left\\langle 1, t, -t \\right\\rangle $. Find the derivative of $\\mathbf{u} \\cdot \\mathbf{v}$.",
+   "why": {
+    "correct": "$\\mathbf{u} \\cdot \\mathbf{v} = t + t^3 - t = t^3$. Its derivative is $3t^2$. The product rule gives the same."
+   },
+   "expr": {
+    "answer": "3t^2",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0.5,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "t^3",
+      "why": "That is the dot product. Differentiate it."
+     },
+     {
+      "expr": "2t",
+      "why": "$\\mathbf{u}' \\cdot \\mathbf{v}'$ is not the derivative of the product. Use the product rule, or multiply first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-dot-product-16",
+   "unit": "three-dimensions",
+   "topic": "dot-product",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two vectors, neither of them zero, have a negative dot product. Which statements are true? Select all that apply.",
+   "options": [
+    "They point in opposite directions",
+    "The angle between them is larger than $90^\\circ$",
+    "One of them has a negative magnitude",
+    "The shadow of one on the line of the other points backward"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "$\\mathbf{a} \\cdot \\mathbf{b} = |\\mathbf{a}||\\mathbf{b}|\\cos\\theta$, and the two magnitudes are positive.",
+    "options": [
+     "They may, but any angle above 90 degrees gives a minus sign.",
+     "Right: the cosine is negative just for these angles.",
+     "Magnitudes are never negative.",
+     "Right: the scalar projection has the sign of the dot product."
+    ]
+   }
+  },
+  {
+   "id": "ccl-dot-product-17",
+   "unit": "three-dimensions",
+   "topic": "dot-product",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Compare the two formulas for the dot product.",
+   "why": {
+    "correct": "One formula is good for calculating, the other one for understanding."
+   },
+   "specific": {
+    "frame": "You can compute the dot product from the components: multiply matching ones and ___. The result is a ___. The same number is |a| |b| times ___, so you can find the angle.",
+    "slots": {
+     "a": {
+      "label": "Next step",
+      "options": [
+       "add",
+       "write them as a new vector"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That product would be a vector. The dot product adds the three numbers."
+      }
+     },
+     "b": {
+      "label": "Result",
+      "options": [
+       "number",
+       "vector"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The components are added up to a single number."
+      }
+     },
+     "c": {
+      "label": "Factor",
+      "options": [
+       "cos θ",
+       "sin θ"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "For parallel vectors, θ = 0, the dot product is largest. The sine would be 0."
+      }
+     }
+    },
+    "model": "You can compute the dot product from the components: multiply matching ones and add. The result is a number. The same number is |a| |b| times cos θ, so you can find the angle."
+   }
+  }
+ ]
+}

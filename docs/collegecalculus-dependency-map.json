@@ -2228,7 +2228,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "the dot product explained"
   },
@@ -8372,6 +8375,66 @@
    "taughtIn": "space-vectors",
    "dependsOn": [
     "coordinates-in-space"
+   ]
+  },
+  {
+   "id": "dot-product-def",
+   "term": "dot product",
+   "aliases": [
+    "dot products",
+    "scalar product",
+    "inner product"
+   ],
+   "taughtIn": "dot-product",
+   "dependsOn": [
+    "vector-in-space"
+   ]
+  },
+  {
+   "id": "angle-between-vectors",
+   "term": "angle between two vectors",
+   "aliases": [
+    "angle between the vectors"
+   ],
+   "taughtIn": "dot-product",
+   "dependsOn": [
+    "dot-product-def"
+   ]
+  },
+  {
+   "id": "orthogonal-vectors",
+   "term": "orthogonal vectors",
+   "aliases": [
+    "orthogonal"
+   ],
+   "taughtIn": "dot-product",
+   "dependsOn": [
+    "angle-between-vectors"
+   ]
+  },
+  {
+   "id": "vector-projection",
+   "term": "projection of a vector",
+   "aliases": [
+    "scalar projection",
+    "vector projection",
+    "projection",
+    "projections"
+   ],
+   "taughtIn": "dot-product",
+   "dependsOn": [
+    "dot-product-def",
+    "unit-vector"
+   ]
+  },
+  {
+   "id": "work-as-dot-product",
+   "term": "work as a dot product",
+   "aliases": [],
+   "taughtIn": "dot-product",
+   "dependsOn": [
+    "dot-product-def",
+    "work-physics"
    ]
   }
  ],
