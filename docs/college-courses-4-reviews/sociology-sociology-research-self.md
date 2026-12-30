@@ -1,6 +1,6 @@
 # Sociology Chapter 3, Doing sociological research: author's self check (2026-12-30)
 
-- 8 of 8 topics, 17 questions each (136). 13 figures, drawn in code and looked at. Written problem: `frq-community-fridge-neighbors` (10 points).
+- 8 of 8 topics, 17 questions each (136). 14 figures, drawn in code and looked at. Written problem: `frq-community-fridge-neighbors` (10 points).
 - Every calculated key was read against its own worked explanation. All topics pass the content check and the map check.
 
 ## Sources opened on 2026-12-30 (through WebFetch, which returns a summary of the page)
