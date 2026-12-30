@@ -1,0 +1,202 @@
+{
+ "id": "frq-the-cannery-at-tolm",
+ "type": "problem",
+ "points": 10,
+ "title": "The cannery at Tolm",
+ "units": [
+  "economy-work"
+ ],
+ "topics": [
+  "corporations",
+  "automation-gig",
+  "labor-market",
+  "work-history"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Tolm, 2010 and 2025",
+  "invented": true,
+  "text": "Tolm is a harbor town. In 2010 its fish cannery belonged to a local family. In 2014 Norvek, a corporation with plants in nine countries, bought it. In 2018 Norvek put in machines that clean and pack the fish. In 2023 it moved canning abroad and kept a cold store. Norvek saved \\$4 million a year. The town now spends \\$1 million a year more on aid and has lost \\$2 million a year in taxes. Many former workers deliver parcels through an app. The mayor says, \"Unemployment is only 6%. Tolm has recovered.\"",
+  "table": {
+   "caption": "Adults of Tolm (invented data for practice)",
+   "cols": [
+    "",
+    "2010",
+    "2025"
+   ],
+   "rows": [
+    [
+     "Work full time",
+     "4,500",
+     "2,700"
+    ],
+    [
+     "Work part time but want full-time work",
+     "100",
+     "1,060"
+    ],
+    [
+     "No job, looking for one",
+     "200",
+     "240"
+    ],
+    [
+     "Want a job, stopped looking",
+     "50",
+     "400"
+    ],
+    [
+     "Not working and not looking for other reasons",
+     "2,150",
+     "2,600"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Check the mayor's figure for 2025. Then work out the wider rate that adds those who stopped looking and those who want full-time work. (Divide by the labor force plus those who stopped looking.)",
+   "rubric": [
+    {
+     "point": "Official rate: labor force 2,700 + 1,060 + 240 = 4,000, and 240 ÷ 4,000 = 6%.",
+     "accept": [
+      "6%",
+      "240/4000"
+     ]
+    },
+    {
+     "point": "Wider rate: (240 + 400 + 1,060) ÷ (4,000 + 400) = 1,700 ÷ 4,400 = 38.6%.",
+     "accept": [
+      "38.6%",
+      "about 39%"
+     ]
+    }
+   ],
+   "sample": "The labor force is 2,700 + 1,060 + 240 = 4,000 people, so the official rate is 240 ÷ 4,000 = 6%. The mayor's figure is right. The wider rate is (240 + 400 + 1,060) ÷ 4,400 = 38.6%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       1700,
+       4400
+      ]
+     },
+     "prob": false,
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         1700,
+         4000
+        ]
+       },
+       "why": "Add the 400 who stopped looking to the bottom of the fraction as well."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Has Tolm recovered? Use two facts from the table to answer the mayor.",
+   "rubric": [
+    {
+     "point": "Full-time work fell by 1,800 (from 4,500 to 2,700, or 40%).",
+     "accept": [
+      "1,800 fewer",
+      "down 40%"
+     ]
+    },
+    {
+     "point": "Underemployment or discouraged workers grew: part-time workers who want more rose from 100 to 1,060, or those who stopped looking from 50 to 400.",
+     "accept": [
+      "100 to 1,060",
+      "50 to 400"
+     ]
+    }
+   ],
+   "sample": "The official rate hides a lot. Full-time work fell from 4,500 to 2,700 people, a loss of 40%. People stuck in part-time work rose from 100 to 1,060, and those who gave up looking from 50 to 400. The town has work again, but much less of it than people want."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Name the process that Tolm went through, and give the two causes of it that the text shows.",
+   "rubric": [
+    {
+     "point": "Deindustrialization.",
+     "accept": [
+      "deindustrialization",
+      "loss of factory jobs"
+     ]
+    },
+    {
+     "point": "Causes: automation in 2018, and moving production abroad (offshoring) in 2023.",
+     "accept": [
+      "machines",
+      "canning moved abroad"
+     ]
+    }
+   ],
+   "sample": "Tolm went through deindustrialization. Machines took over cleaning and packing in 2018, and in 2023 canning moved to another country."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "What term describes the \\$3 million a year that the move costs the town? Explain why the term fits, and compare the amount with Norvek's gain.",
+   "rubric": [
+    {
+     "point": "An externality: the town had no part in the decision and bears the cost.",
+     "accept": [
+      "externality",
+      "falls on people outside the deal"
+     ]
+    },
+    {
+     "point": "Norvek gains 4 million and the town loses 3 million, so the total is a gain of 1 million, but the gain and the loss fall on different people.",
+     "accept": [
+      "4 - 3 = 1",
+      "gain and loss fall on different people"
+     ]
+    }
+   ],
+   "sample": "It is an externality: the cost falls on people who had no part in the decision. Norvek gains 4 million dollars a year and the town loses 3 million (1 million in aid and 2 million in taxes). Together that is a gain of 1 million, but the firm has the gain and the town has the loss. Workers' lost wages would come on top."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Explain the change in Tolm once as a functionalist and once as a conflict theorist.",
+   "rubric": [
+    {
+     "point": "Functionalist: the economy adapts, work moves to where it can be done at lower cost, or the cannery's loss disturbs other parts of town life until a new balance is found.",
+     "accept": [
+      "adapts",
+      "new balance",
+      "other institutions are disturbed"
+     ]
+    },
+    {
+     "point": "Conflict theorist: owners outside the town decide in their own interest, and workers who have no say carry the risk (for example as contractors for an app).",
+     "accept": [
+      "owners decide",
+      "power",
+      "workers carry the risk"
+     ]
+    }
+   ],
+   "sample": "A functionalist would say that the parts of a society are linked. When the cannery went, families, schools and clubs were disturbed, and the town is looking for a new balance. A conflict theorist would point to who decided. Norvek's owners live elsewhere and gained, while the workers had no say and now carry the risk of slow days themselves."
+  }
+ ]
+}
