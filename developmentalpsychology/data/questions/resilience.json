@@ -1,0 +1,572 @@
+{
+ "stimuli": {
+  "resilience-s1": {
+   "kind": "text",
+   "title": "Three children, three kinds of stress",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented cases for practice",
+   "passage": "<p>Kalle has his first swim test today. His heart is pounding. An hour later he shows his badge around.</p><p>Meera's grandfather, who lived with them, has died. She weeps a great deal. Each evening her mother sits with her, and they look at photos.</p><p>For two years no one has known when Jorun's father will come home drunk and shouting. Her mother is too worn out to talk. Jorun sleeps badly and jumps at each noise.</p>"
+  },
+  "resilience-s2": {
+   "kind": "quantitative",
+   "title": "How many hard experiences?",
+   "text": "In 2023 the CDC asked US high school students about eight kinds of adverse childhood experiences.",
+   "source": "CDC, Youth Risk Behavior Survey, MMWR Supplement, October 2024",
+   "table": {
+    "caption": "ACEs reported by US high school students, 2023",
+    "cols": [
+     "Number of kinds",
+     "Share of students"
+    ],
+    "rows": [
+     [
+      "At least one",
+      "76.1%"
+     ],
+     [
+      "Four or more",
+      "18.5%"
+     ]
+    ]
+   }
+  },
+  "resilience-s3": {
+   "kind": "quantitative",
+   "title": "What was good?",
+   "text": "In an invented study 1,000 adults report hard experiences and also good ones in childhood, such as an adult who listened, a friend, a place where they belonged. All of the adults below had four or more ACEs.",
+   "invented": true,
+   "table": {
+    "caption": "Adults with many ACEs (invented data for practice)",
+    "cols": [
+     "Good experiences",
+     "Adults",
+     "In poor mental health now"
+    ],
+    "rows": [
+     [
+      "0 to 2",
+      "80",
+      "40"
+     ],
+     [
+      "6 to 7",
+      "50",
+      "10"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-resilience-1",
+   "unit": "middle-childhood-social",
+   "topic": "resilience",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is resilience?",
+   "options": [
+    "Doing well in spite of serious hardship",
+    "Feeling no sadness",
+    "A life without problems",
+    "An inborn toughness that a child either has from birth or will not get"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ann Masten called it \"ordinary magic\", because it mostly comes from ordinary things: a caring adult, school, friends.",
+    "options": [
+     "Right: it needs both parts, the hardship and the good outcome.",
+     "Resilient children feel pain too.",
+     "Without hardship there is nothing to overcome.",
+     "It depends on people and places and can change."
+    ]
+   }
+  },
+  {
+   "id": "dvp-resilience-2",
+   "unit": "middle-childhood-social",
+   "topic": "resilience",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which kind of stress does Meera have?",
+   "stimulus": "resilience-s1",
+   "options": [
+    "Positive stress",
+    "Toxic stress",
+    "No stress, since her mother is with her each evening to comfort her",
+    "Tolerable stress"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same event could become toxic for a child whom nobody comforts.",
+    "options": [
+     "This is short and mild, like Kalle's.",
+     "It would be long and without support.",
+     "Comfort softens stress. It does not remove the loss.",
+     "Right: it is strong, and an adult helps her to bear it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-resilience-3",
+   "unit": "middle-childhood-social",
+   "topic": "resilience",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens in Jorun's body that does not happen in Kalle's?",
+   "stimulus": "resilience-s1",
+   "options": [
+    "His heart beats, hers does not",
+    "The alarm stays on for months",
+    "Her body makes no stress hormones",
+    "Kalle has no reaction, because a test in a pool is not a real danger to him"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A long alarm can disturb sleep, attention, learning and the defense against infection.",
+    "options": [
+     "Hers beats fast as well, and often.",
+     "Right: stress hormones return again and again without rest.",
+     "It makes them too often. After years the pattern may flatten.",
+     "His heart is pounding: a normal, short reaction."
+    ]
+   }
+  },
+  {
+   "id": "dvp-resilience-4",
+   "unit": "middle-childhood-social",
+   "topic": "resilience",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change would help Jorun first?",
+   "stimulus": "resilience-s1",
+   "options": [
+    "A course in positive thinking",
+    "Being told that others have it worse",
+    "A safe, steady adult and an end to the shouting",
+    "Harder homework, so that she learns to deal with stress and grows from it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Help for the parents is help for the child: treatment for the father, relief for the mother.",
+    "options": [
+     "It leaves the danger in place.",
+     "It shuts her up and does not help.",
+     "Right: support and safety come before exercises.",
+     "More load without support makes it worse."
+    ]
+   }
+  },
+  {
+   "id": "dvp-resilience-5",
+   "unit": "middle-childhood-social",
+   "topic": "resilience",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the students reported one, two or three kinds?",
+   "stimulus": "resilience-s2",
+   "why": {
+    "correct": "$76.1\\% - 18.5\\% = 57.6\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      76.1,
+      18.5
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        76.1
+       ]
+      },
+      "why": "These students reported none."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        76.1,
+        18.5
+       ]
+      },
+      "why": "The second group is already inside the first. Subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-resilience-6",
+   "unit": "middle-childhood-social",
+   "topic": "resilience",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Students who miss a lot of school are less likely to be in such a survey. In which direction does this push the result?",
+   "stimulus": "resilience-s2",
+   "options": [
+    "The true share is probably higher",
+    "The true share is probably lower",
+    "It has no effect in a large survey",
+    "It makes no difference, because students who are absent would have been asked at home by post"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The authors of the report name this limit themselves.",
+    "options": [
+     "Right: students with many ACEs are absent more often.",
+     "This would hold if absent students had an easier life.",
+     "A large sample does not repair a gap of this kind.",
+     "They were not."
+    ]
+   }
+  },
+  {
+   "id": "dvp-resilience-7",
+   "unit": "middle-childhood-social",
+   "topic": "resilience",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A clinic wants to use the number of ACEs to tell a girl of 12 how her life will go. What is wrong with this?",
+   "stimulus": "resilience-s2",
+   "options": [
+    "A girl of 12 is too young to have ACEs",
+    "ACEs have no link with later health",
+    "The number is too low at 12, so that the clinic should wait until she is 18 and ask then",
+    "Averages of groups do not foretell one life"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The count also leaves out how bad, how long and at what age, and it leaves out what was good.",
+    "options": [
+     "They can happen at any age before 18.",
+     "In groups the link is strong.",
+     "The score would still not foretell her life.",
+     "Right: many people with a high count do well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-resilience-8",
+   "unit": "middle-childhood-social",
+   "topic": "resilience",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many percentage points lower is the share in poor mental health among those with many good experiences?",
+   "stimulus": "resilience-s3",
+   "why": {
+    "correct": "$\\frac{40}{80} = 50\\%$ and $\\frac{10}{50} = 20\\%$. The difference is 30 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        40,
+        80
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        10,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        10,
+        50
+       ]
+      },
+      "why": "This is the share in the second group. Subtract it from the first."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40,
+        10
+       ]
+      },
+      "why": "This compares counts from groups of different size."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-resilience-9",
+   "unit": "middle-childhood-social",
+   "topic": "resilience",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What are the good experiences in this table called?",
+   "stimulus": "resilience-s3",
+   "options": [
+    "Stressors",
+    "Protective factors",
+    "Selection effects",
+    "Cumulative risks, since they were added up in the same manner as the others"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You met the term in the topic on maltreatment. A caring adult is the one found most often.",
+    "options": [
+     "These add strain.",
+     "Right: they lower the risk when hardship is there.",
+     "This is about how groups come to differ before a study starts.",
+     "Risks add up on the other side of the scale."
+    ]
+   }
+  },
+  {
+   "id": "dvp-resilience-10",
+   "unit": "middle-childhood-social",
+   "topic": "resilience",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The adults reported their childhood from memory. Why is this a problem?",
+   "stimulus": "resilience-s3",
+   "options": [
+    "Adults have forgotten their childhood",
+    "Memories are private",
+    "Present mood can color memory",
+    "It makes the shares in the table impossible to calculate, so no conclusion can be drawn"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A study that asks children now and sees them again as adults avoids this.",
+    "options": [
+     "They remember a good deal, though not without errors.",
+     "They were given freely, and this is about accuracy.",
+     "Right: those who feel bad may recall more of the bad.",
+     "The shares are easy to calculate. They need care in reading."
+    ]
+   }
+  },
+  {
+   "id": "dvp-resilience-11",
+   "unit": "middle-childhood-social",
+   "topic": "resilience",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sipho, 10, has a hard math test next week. He makes a plan and asks his sister to explain fractions. What kind of coping is this?",
+   "options": [
+    "Problem-focused",
+    "Emotion-focused",
+    "Avoiding",
+    "No coping, because it starts once the stressful event has happened and not before it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It fits what can be changed. For what cannot be changed, such as a death, handling the feelings fits better.",
+    "options": [
+     "Right: he works on the cause of the stress.",
+     "It would aim at his feelings, such as breathing slowly.",
+     "He would play and not think of the test.",
+     "Getting ready is a form of coping."
+    ]
+   }
+  },
+  {
+   "id": "dvp-resilience-12",
+   "unit": "middle-childhood-social",
+   "topic": "resilience",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does coping usually change between 5 and 11 years? Select all that apply.",
+   "options": [
+    "Children find more ways to deal with stress",
+    "They stop needing adults",
+    "They match the way to the situation more often",
+    "They give up emotion-focused coping"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Metacognition helps: a child can now ask, \"What helped me last time?\"",
+    "options": [
+     "Correct: they add thinking, planning and asking friends.",
+     "Support from adults stays important.",
+     "Correct: they see better what can be changed.",
+     "They get better at it, for example by seeing things in another light."
+    ]
+   }
+  },
+  {
+   "id": "dvp-resilience-13",
+   "unit": "middle-childhood-social",
+   "topic": "resilience",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about cumulative risk is right? Select all that apply.",
+   "options": [
+    "Several risks together weigh more than any one of them",
+    "One risk is enough to cause a disorder",
+    "Risks cancel one another out",
+    "Risks add up while supports do not"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "So help has many places to start. Taking away one load or adding one support already shifts the balance.",
+    "options": [
+     "Correct: the number of risks predicts problems best.",
+     "Most children with a single risk do well.",
+     "They add up.",
+     "Supports add up as well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-resilience-14",
+   "unit": "middle-childhood-social",
+   "topic": "resilience",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a storm a school wants to help its pupils. Which plan fits the research on resilience?",
+   "options": [
+    "Have each pupil describe the worst moment in class",
+    "Wait until a pupil asks for help",
+    "Tell the pupils not to talk about the storm, so that they forget it more quickly",
+    "Open soon, with familiar teachers and routines"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Then watch over the next weeks. The few who do not settle need more than routines.",
+    "options": [
+     "Being made to tell can do harm.",
+     "Many do not ask.",
+     "Children need room to talk when they want to.",
+     "Right: order and known faces calm the alarm."
+    ]
+   }
+  },
+  {
+   "id": "dvp-resilience-15",
+   "unit": "middle-childhood-social",
+   "topic": "resilience",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Emmy Werner followed all the babies born in 1955 on the Hawaiian island of Kauai. About one third of those with many risks became capable, caring adults. What can this study show that a survey of adults cannot?",
+   "options": [
+    "What each family should do",
+    "What came before what",
+    "That risks do no harm",
+    "That the findings are true of each place, because an entire island took part in it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Common to many of the resilient ones: an easygoing nature, a skill they were proud of, and one adult who was there for them.",
+    "options": [
+     "A study describes. It does not give orders.",
+     "Right: the children were seen from birth on.",
+     "Two of three children at high risk had serious problems.",
+     "One island in one time is still one place."
+    ]
+   }
+  },
+  {
+   "id": "dvp-resilience-16",
+   "unit": "middle-childhood-social",
+   "topic": "resilience",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which child may have an anxiety disorder rather than a common fear?",
+   "options": [
+    "Nils, 6, who wants a light on at night",
+    "Aya, 9, who has a dry mouth before a recital",
+    "Ewa, who for three months has not gone to school from fear of being sick there",
+    "Bo, 8, who was afraid of dogs for a week after one had barked at him and then petted it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Treatment helps most children with anxiety: small steps toward what they fear, with a trained therapist and the parents.",
+    "options": [
+     "A common fear at this age.",
+     "Short stress before a show is normal.",
+     "Right: the fear is strong, lasts, and stops her life.",
+     "It passed quickly."
+    ]
+   }
+  },
+  {
+   "id": "dvp-resilience-17",
+   "unit": "middle-childhood-social",
+   "topic": "resilience",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Depression in children can look different from that in adults. Which sign is easily missed?",
+   "options": [
+    "Being irritable and bored for weeks",
+    "Crying at a sad film",
+    "Speaking of sadness in clear words",
+    "Being in a bad mood on the morning after a night with too little sleep"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Other signs: no joy in play, pulling back, pains without a cause, poor sleep. A child who speaks of wanting to be dead needs help the same day. In the US call or text 988.",
+    "options": [
+     "Right: it looks like bad manners.",
+     "This is a normal feeling.",
+     "Children often do not do this, but it would not be missed.",
+     "It has a simple cause and passes."
+    ]
+   }
+  }
+ ]
+}
