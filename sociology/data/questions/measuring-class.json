@@ -1,0 +1,617 @@
+{
+ "stimuli": {
+  "measuring-class-s1": {
+   "kind": "quantitative",
+   "title": "Four neighbors on one landing",
+   "text": "Four people share a floor of an apartment building. Prestige is a rating of the occupation from 0 to 100.",
+   "invented": true,
+   "table": {
+    "caption": "Three measures for each neighbor (invented data for practice)",
+    "cols": [
+     "Person",
+     "Years of schooling",
+     "Income a year",
+     "Prestige of the job"
+    ],
+    "rows": [
+     [
+      "Plumber with own firm",
+      "12",
+      "\\$104,000",
+      "46"
+     ],
+     [
+      "Museum guide",
+      "18",
+      "\\$38,000",
+      "52"
+     ],
+     [
+      "Dentist",
+      "20",
+      "\\$172,000",
+      "76"
+     ],
+     [
+      "Hotel cleaner",
+      "10",
+      "\\$29,000",
+      "24"
+     ]
+    ]
+   }
+  },
+  "measuring-class-s2": {
+   "kind": "quantitative",
+   "title": "What class would you say you are in?",
+   "text": "In April 2024 Gallup asked 1,001 adults in the United States which of five classes they belong to.",
+   "source": "Gallup, Economy and Personal Finance poll, April 2024",
+   "table": {
+    "caption": "Class that people chose for themselves",
+    "cols": [
+     "Answer",
+     "All",
+     "Income under \\$40,000",
+     "Income \\$100,000 or more"
+    ],
+    "rows": [
+     [
+      "Upper",
+      "2%",
+      "1%",
+      "5%"
+     ],
+     [
+      "Upper-middle",
+      "15%",
+      "2%",
+      "36%"
+     ],
+     [
+      "Middle",
+      "39%",
+      "28%",
+      "41%"
+     ],
+     [
+      "Working",
+      "31%",
+      "34%",
+      "17%"
+     ],
+     [
+      "Lower",
+      "12%",
+      "34%",
+      "1%"
+     ]
+    ]
+   }
+  },
+  "measuring-class-s3": {
+   "kind": "text",
+   "title": "Two views of a scholarship dinner",
+   "text": "Two first-year students write about the same evening.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Mina.</b> The dinner for new students was lovely. I knew the dean's wife from sailing, so I had someone to talk to. My aunt had told me which fork to use when I was six. A partner in a law firm gave me his card. I did nothing special to deserve it, and until I sat down to write this I had not thought about it.<br><b>Teo.</b> I borrowed a jacket. I watched the others to see what to do with the small knife. A man asked where I <i>summered</i>. I have better grades than most at that table. On the bus home I worked out that the taxi they called for me would have cost a day's pay, so I had said no."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-measuring-class-1",
+   "unit": "social-class",
+   "topic": "measuring-class",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which three facts are usually combined in a measure of socioeconomic status?",
+   "options": [
+    "Income, age and place of birth",
+    "Taste, manners and way of speaking",
+    "Trust, friendship and number of social ties",
+    "Income, education and occupation"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "SES turns a big idea, class, into something that can be counted.",
+    "options": [
+     "Age and birthplace may matter for a life, but they are not parts of SES.",
+     "These can signal class. Surveys seldom use them to measure SES.",
+     "Those belong to the study of networks.",
+     "Right: each captures a part of a person's position."
+    ]
+   }
+  },
+  {
+   "id": "sgy-measuring-class-2",
+   "unit": "social-class",
+   "topic": "measuring-class",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which neighbor is the clearest case of status inconsistency?",
+   "stimulus": "measuring-class-s1",
+   "options": [
+    "The dentist",
+    "The hotel cleaner",
+    "The museum guide",
+    "The building itself, since rich and poor live there"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The plumber is a milder case: high income, average schooling. Measures of class often go together, and often do not.",
+    "options": [
+     "High on each of the three measures.",
+     "Low on each of the three measures.",
+     "Right: 18 years of schooling go with the second lowest income.",
+     "The term is about one person's measures, not about a mixed address."
+    ]
+   }
+  },
+  {
+   "id": "sgy-measuring-class-3",
+   "unit": "social-class",
+   "topic": "measuring-class",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as high as the museum guide's income is the plumber's income?",
+   "stimulus": "measuring-class-s1",
+   "why": {
+    "correct": "$\\frac{104{,}000}{38{,}000} = 2.7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      104000,
+      38000
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.06,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        172000,
+        38000
+       ]
+      },
+      "why": "That compares the dentist with the guide."
+     },
+     {
+      "value": 66000,
+      "why": "That is the difference in dollars. Divide to get how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-measuring-class-4",
+   "unit": "social-class",
+   "topic": "measuring-class",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A researcher ranks the four by income alone. Another ranks them by schooling alone. What happens?",
+   "stimulus": "measuring-class-s1",
+   "options": [
+    "The plumber and the guide change places",
+    "The two rankings come out the same",
+    "The dentist drops from first place to third",
+    "The cleaner moves up to second place"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What you find depends on what you measure. This is why a study has to say how it defined class.",
+    "options": [
+     "Right: the plumber is second by income and third by schooling.",
+     "Compare the plumber and the guide in each column.",
+     "The dentist leads in both columns.",
+     "The cleaner is last in both."
+    ]
+   }
+  },
+  {
+   "id": "sgy-measuring-class-5",
+   "unit": "social-class",
+   "topic": "measuring-class",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why might a researcher prefer a combined score to income alone?",
+   "stimulus": "measuring-class-s1",
+   "options": [
+    "Income is hard to express as a number",
+    "Schooling and occupation are the same thing, so two facts count double",
+    "A combined score removes differences of opinion about what class is",
+    "Income jumps about, while schooling and job are steadier"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The price of a combined score is that it can hide which part is doing the work.",
+    "options": [
+     "It is the easiest of the three to count. People do sometimes refuse to report it.",
+     "They differ: the guide has more schooling than the plumber.",
+     "Someone still has to decide what goes in and how much each part counts.",
+     "Right: one bad year does not change a dentist into a cleaner."
+    ]
+   }
+  },
+  {
+   "id": "sgy-measuring-class-6",
+   "unit": "social-class",
+   "topic": "measuring-class",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of all adults called themselves working class or lower class?",
+   "stimulus": "measuring-class-s2",
+   "why": {
+    "correct": "$31 + 12 = 43\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      31,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 31,
+      "why": "That leaves out the people who said lower class."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        34,
+        34
+       ]
+      },
+      "why": "That is the column for incomes under $\\$40{,}000$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-measuring-class-7",
+   "unit": "social-class",
+   "topic": "measuring-class",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Does the table measure subjective or objective class?",
+   "stimulus": "measuring-class-s2",
+   "options": [
+    "Objective class, since the answers are given in percent",
+    "Subjective class, since people placed themselves",
+    "Objective class, since Gallup is a neutral company",
+    "Both, since income appears in the table"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Income is an objective fact here. The class label is what people say about themselves.",
+    "options": [
+     "Percents can count opinions as well as facts.",
+     "Right: the researcher did not assign anyone to a class.",
+     "Who asks does not change what is asked.",
+     "Income is used to split the table. The class itself is the person's own answer."
+    ]
+   }
+  },
+  {
+   "id": "sgy-measuring-class-8",
+   "unit": "social-class",
+   "topic": "measuring-class",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last column show?",
+   "stimulus": "measuring-class-s2",
+   "options": [
+    "Few people with high incomes choose plain \"upper\"",
+    "Most people with high incomes call themselves upper class",
+    "People with high incomes do not know how much they earn",
+    "No one with a high income feels working class"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In the United States many people at both ends lean toward the middle when they name their class.",
+    "options": [
+     "Right: 5% chose upper, while 77% chose middle or upper-middle.",
+     "The table gives 5% for that answer in this column.",
+     "They reported their incomes. They did not connect them with the label.",
+     "17% said that they are working class."
+    ]
+   }
+  },
+  {
+   "id": "sgy-measuring-class-9",
+   "unit": "social-class",
+   "topic": "measuring-class",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Someone with \\$110,000 a year says \"working class\". Which explanation should a sociologist consider first?",
+   "stimulus": "measuring-class-s2",
+   "options": [
+    "The person did not understand the question",
+    "The survey was held on the wrong day of the week",
+    "The person is mistaken, since class is a matter of income",
+    "The person may go by job or family background"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A 2026 Pew survey found that 50% of upper-income adults said that \"working class\" describes them very or extremely well.",
+    "options": [
+     "Possible for a few. It does not explain a pattern in 17% of a group.",
+     "The day does not explain why some people choose this label.",
+     "Income is one measure of class. Occupation, wealth and origin are others.",
+     "Right: people weigh more than this year's income when they name a class."
+    ]
+   }
+  },
+  {
+   "id": "sgy-measuring-class-10",
+   "unit": "social-class",
+   "topic": "measuring-class",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which line of Mina's best shows privilege in the sociological sense?",
+   "stimulus": "measuring-class-s3",
+   "options": [
+    "\"The dinner for new students was lovely\"",
+    "\"I had someone to talk to\"",
+    "\"I did nothing special to deserve it\"",
+    "\"A partner in a law firm gave me his card\""
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The word does not say that a person had an easy life or did something wrong. It names an advantage that comes with a position.",
+    "options": [
+     "That is her opinion of an evening.",
+     "This alone could be true of anyone. What matters is where the tie came from.",
+     "Right: the advantage was unearned, and it was hard for her to see.",
+     "This is an advantage. The line does not show whether it was earned or noticed."
+    ]
+   }
+  },
+  {
+   "id": "sgy-measuring-class-11",
+   "unit": "social-class",
+   "topic": "measuring-class",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Teo has better grades than most. How would Max Weber describe what still sets Teo and Mina apart?",
+   "stimulus": "measuring-class-s3",
+   "options": [
+    "They have different degrees of effort",
+    "They have different life chances",
+    "They belong to two different castes",
+    "They follow two different sets of laws"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Life chances are odds for groups. They do not settle what will happen to Teo or to Mina.",
+    "options": [
+     "The passage suggests that Teo worked hard. Weber's point is about odds.",
+     "Right: their positions give them different odds of reaching the same goals.",
+     "Birth and marriage rules are not described, and both go to the same school.",
+     "The same laws hold for both."
+    ]
+   }
+  },
+  {
+   "id": "sgy-measuring-class-12",
+   "unit": "social-class",
+   "topic": "measuring-class",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A reader concludes, \"Rich students feel at ease at college and poor students do not.\" What is wrong with this step?",
+   "stimulus": "measuring-class-s3",
+   "options": [
+    "Two voices cannot show how common this is",
+    "Feelings are not something that sociologists can study",
+    "Teo said that he enjoyed the dinner as much as Mina did",
+    "The passage has nothing to say about money"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A case can show what something looks like. A survey can show how widespread it is.",
+    "options": [
+     "Right: for that you would need answers from many students.",
+     "They can and do, with interviews and surveys.",
+     "He said nothing of the kind.",
+     "It mentions a taxi that would cost a day's pay."
+    ]
+   }
+  },
+  {
+   "id": "sgy-measuring-class-13",
+   "unit": "social-class",
+   "topic": "measuring-class",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements are about life chances as Weber meant them? Select all that apply.",
+   "options": [
+    "Babies in one group of districts are more likely to reach age 80 than babies in another",
+    "Children of owners are more likely to finish college than children of tenants",
+    "Pavel won a prize in a raffle",
+    "Ines likes her job more than her sister does"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Life chances link a position in society to the odds of getting things that people value.",
+    "options": [
+     "Right: it compares the odds of a long life by position.",
+     "Right: it is about the odds of getting schooling.",
+     "Not right: a raffle has the same odds for each ticket, whatever the position of the buyer.",
+     "Not right: that is a feeling of one person."
+    ]
+   }
+  },
+  {
+   "id": "sgy-measuring-class-14",
+   "unit": "social-class",
+   "topic": "measuring-class",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In surveys, firefighters are rated higher than many office jobs that pay more. What does this show?",
+   "options": [
+    "People do not know what firefighters are paid",
+    "Prestige is a matter of personal taste, so it has no pattern",
+    "Prestige and pay are different things",
+    "Firefighters earn more than the surveys say"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Occupational prestige belongs to the job. A lazy judge still has a respected occupation.",
+    "options": [
+     "They may or may not. The rating is about respect.",
+     "Ratings are remarkably similar from person to person and change slowly over time.",
+     "Right: respect can rest on risk, skill or service as well as on money.",
+     "Nothing here is about errors in pay."
+    ]
+   }
+  },
+  {
+   "id": "sgy-measuring-class-15",
+   "unit": "social-class",
+   "topic": "measuring-class",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Lea leaves a job as a surgeon in one country. In a new country her papers do not count, and she drives a delivery van. How does this case show the limits of a single measure of class?",
+   "options": [
+    "Her class has not changed, since she is the same person",
+    "Her schooling is high, but income and prestige have dropped",
+    "Her class is impossible to study, since she moved abroad",
+    "Her prestige is still high, since she can remember the job that she had before"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Migration, layoffs and divorce often pull the measures apart.",
+    "options": [
+     "Her position has changed a good deal, whatever her character.",
+     "Right: each measure now gives a different answer.",
+     "It can. The measures just have to be read one at a time.",
+     "Prestige depends on how others rate the job she has."
+    ]
+   }
+  },
+  {
+   "id": "sgy-measuring-class-16",
+   "unit": "social-class",
+   "topic": "measuring-class",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two studies of the same town disagree. One says that 20% of residents are working class. The other says 55%. Both were done with care. What is the likeliest reason?",
+   "options": [
+    "They defined working class in different ways",
+    "One of the studies made up its numbers",
+    "The town changed between breakfast and dinner",
+    "Working class people move house more often than others do"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for the operational definition before you compare two figures.",
+    "options": [
+     "Right: one may have used income, the other jobs or people's own answers.",
+     "Nothing suggests fraud, and the simpler reason comes first.",
+     "The question says nothing about time, and class structure changes slowly.",
+     "Even if true, it would not produce a gap of this size in one town."
+    ]
+   }
+  },
+  {
+   "id": "sgy-measuring-class-17",
+   "unit": "social-class",
+   "topic": "measuring-class",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the summary.",
+   "why": {
+    "correct": "Good studies often report both, since the two can differ."
+   },
+   "specific": {
+    "frame": "If you ask people which class they are in, you measure ___ class. If you sort them by facts about income or schooling, you measure ___ class. The respect that goes with a job is its ___.",
+    "slots": {
+     "a": {
+      "label": "Asking people",
+      "options": [
+       "subjective",
+       "objective"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Objective class rests on facts that a researcher sorts."
+      }
+     },
+     "b": {
+      "label": "Sorting by facts",
+      "options": [
+       "objective",
+       "subjective"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Subjective class is what people say about themselves."
+      }
+     },
+     "c": {
+      "label": "Respect",
+      "options": [
+       "prestige",
+       "income",
+       "privilege"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A job can be respected and badly paid.",
+       "2": "Privilege is an unearned advantage of a group."
+      }
+     }
+    },
+    "model": "If you ask people which class they are in, you measure subjective class. If you sort them by facts about income or schooling, you measure objective class. The respect that goes with a job is its prestige."
+   }
+  }
+ ]
+}
