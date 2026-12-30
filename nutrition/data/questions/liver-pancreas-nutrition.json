@@ -1,0 +1,662 @@
+{
+ "stimuli": {
+  "liver-pancreas-nutrition-s1": {
+   "kind": "quantitative",
+   "title": "What the scale hides",
+   "text": "Mr. Koval, 61, has cirrhosis with fluid in his belly. A year ago he had no fluid. Today a doctor drains 7.0 L from his belly. One liter weighs about 1 kg.",
+   "invented": true,
+   "table": {
+    "caption": "One year in the life of an invented patient (invented data for practice)",
+    "cols": [
+     "",
+     "A year ago",
+     "Today, before draining",
+     "Today, after draining"
+    ],
+    "rows": [
+     [
+      "Weight (kg)",
+      "79.0",
+      "77.5",
+      "70.5"
+     ],
+     [
+      "Upper arm (cm around)",
+      "31",
+      "26",
+      "26"
+     ],
+     [
+      "Grip strength (kg)",
+      "38",
+      "24",
+      "24"
+     ]
+    ]
+   }
+  },
+  "liver-pancreas-nutrition-s2": {
+   "kind": "quantitative",
+   "title": "Should protein be cut?",
+   "text": "When the liver fails to clear ammonia, a person can become confused. For decades patients were given little protein. In 2004 a team in Barcelona placed 30 patients with cirrhosis and an episode of confusion by lot. One group started with little protein and got more step by step. The other had a normal amount from the first day. Both got the same medicines for 14 days.",
+   "source": "Córdoba and others, Journal of Hepatology, 2004 (abstract)",
+   "table": {
+    "caption": "Results of the trial, in words",
+    "cols": [
+     "",
+     "Low protein first",
+     "Normal protein"
+    ],
+    "rows": [
+     [
+      "Course of the confusion",
+      "no clear difference",
+      "no clear difference"
+     ],
+     [
+      "Building of body protein",
+      "similar",
+      "similar"
+     ],
+     [
+      "Breakdown of body protein",
+      "higher",
+      "lower"
+     ]
+    ]
+   }
+  },
+  "liver-pancreas-nutrition-s3": {
+   "kind": "quantitative",
+   "title": "Before and after the capsules",
+   "text": "Ms. Lund has had inflammation of the pancreas for years. She eats 80 g of fat a day. The fat in her stool is measured, first without and then with enzyme capsules at meals.",
+   "invented": true,
+   "table": {
+    "caption": "Fat that was not absorbed (invented data for practice)",
+    "cols": [
+     "",
+     "Fat in stool (g a day)",
+     "Weight (kg)"
+    ],
+    "rows": [
+     [
+      "Without capsules",
+      "32",
+      "55.0"
+     ],
+     [
+      "After three months with capsules",
+      "10",
+      "57.8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-liver-pancreas-nutrition-1",
+   "unit": "clinical-nutrition",
+   "topic": "liver-pancreas-nutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of his body weight has he really lost in the year, without the fluid?",
+   "stimulus": "liver-pancreas-nutrition-s1",
+   "why": {
+    "correct": "$\\frac{79.0 - 70.5}{79.0} \\times 100 = 11\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        79,
+        70.5
+       ]
+      },
+      79
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          79,
+          77.5
+         ]
+        },
+        79
+       ]
+      },
+      "why": "This still counts 7 kg of fluid as if it were body."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-liver-pancreas-nutrition-2",
+   "unit": "clinical-nutrition",
+   "topic": "liver-pancreas-nutrition",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "His clinic had written: \"Weight nearly stable.\" Which values could have warned them?",
+   "stimulus": "liver-pancreas-nutrition-s1",
+   "options": [
+    "The weight before draining",
+    "The table has no such value",
+    "Arm and grip strength",
+    "The amount drained, since each liter of fluid holds the protein of one liter of muscle"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In liver disease the arms and legs get thin while the belly grows.",
+    "options": [
+     "It includes 7 kg of fluid.",
+     "Two of them fell clearly.",
+     "Right: fluid in the belly does not change them.",
+     "Fluid is not muscle."
+    ]
+   }
+  },
+  {
+   "id": "ntr-liver-pancreas-nutrition-3",
+   "unit": "clinical-nutrition",
+   "topic": "liver-pancreas-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does fluid collect in his belly?",
+   "stimulus": "liver-pancreas-nutrition-s1",
+   "options": [
+    "He drinks too much water each day",
+    "Back pressure in the portal vein, and little albumin",
+    "His stomach leaks",
+    "Fat in the belly melts and turns to water when the liver is ill"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The scarred liver resists the flow of blood. It also makes less albumin. The kidneys then hold on to sodium, which adds more fluid.",
+    "options": [
+     "A healthy body would pass it as urine.",
+     "Right: fluid is pressed out and not drawn back.",
+     "The fluid comes from vessels, not from the stomach.",
+     "Fat does not turn to water this way."
+    ]
+   }
+  },
+  {
+   "id": "ntr-liver-pancreas-nutrition-4",
+   "unit": "clinical-nutrition",
+   "topic": "liver-pancreas-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "His team advises less sodium. What is the reason?",
+   "stimulus": "liver-pancreas-nutrition-s1",
+   "options": [
+    "Sodium harms liver cells directly",
+    "Water follows sodium, so less of it stays",
+    "Sodium turns into ammonia",
+    "Salted food has too much energy for a man with a weak liver and strong thirst"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The limit must not cost him his appetite. A tasteless plate that stays full makes the loss of muscle worse.",
+    "options": [
+     "The point is fluid.",
+     "Right: fluid comes back more slowly.",
+     "Ammonia comes from nitrogen.",
+     "Salt has no energy."
+    ]
+   }
+  },
+  {
+   "id": "ntr-liver-pancreas-nutrition-5",
+   "unit": "clinical-nutrition",
+   "topic": "liver-pancreas-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What did the trial find?",
+   "stimulus": "liver-pancreas-nutrition-s2",
+   "options": [
+    "Cutting protein brought no gain and cost muscle",
+    "Cutting protein cured the confusion faster",
+    "A normal amount of protein made patients more confused than the low amount did",
+    "Protein has no effect on the body in cirrhosis"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Muscle also helps to clear ammonia. Losing it can make the next episode more likely.",
+    "options": [
+     "Right: the confusion went the same way in both groups.",
+     "No clear difference was found.",
+     "It did not.",
+     "Breakdown differed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-liver-pancreas-nutrition-6",
+   "unit": "clinical-nutrition",
+   "topic": "liver-pancreas-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which weakness of the trial should a careful reader name?",
+   "stimulus": "liver-pancreas-nutrition-s2",
+   "options": [
+    "Nobody was compared with anyone",
+    "The patients chose their own group, so the sicker ones may have picked the low protein diet",
+    "The groups had different medicines",
+    "With 30 patients, a small difference could be missed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Later guidelines still agree: do not cut protein in cirrhosis as a routine.",
+    "options": [
+     "There were two groups.",
+     "Lot decided.",
+     "They had the same.",
+     "Right: larger trials could still find one."
+    ]
+   }
+  },
+  {
+   "id": "ntr-liver-pancreas-nutrition-7",
+   "unit": "clinical-nutrition",
+   "topic": "liver-pancreas-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where does the ammonia in this disease come from?",
+   "stimulus": "liver-pancreas-nutrition-s2",
+   "options": [
+    "Fat that was not absorbed",
+    "Glucose burned without oxygen",
+    "Amino acids and gut bacteria that split nitrogen compounds",
+    "The kidneys, which turn urea from the blood back into sugar"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One common medicine is a sugar that is not absorbed. It changes the bacteria in the colon and traps ammonia there.",
+    "options": [
+     "Fat has no nitrogen.",
+     "Glucose has no nitrogen.",
+     "Right: the liver would turn it into urea.",
+     "They filter urea out."
+    ]
+   }
+  },
+  {
+   "id": "ntr-liver-pancreas-nutrition-8",
+   "unit": "clinical-nutrition",
+   "topic": "liver-pancreas-nutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the fat did she absorb without capsules?",
+   "stimulus": "liver-pancreas-nutrition-s3",
+   "why": {
+    "correct": "$\\frac{80 - 32}{80} \\times 100 = 60\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        80,
+        32
+       ]
+      },
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        32,
+        80
+       ]
+      },
+      "why": "40% is the share that was lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-liver-pancreas-nutrition-9",
+   "unit": "clinical-nutrition",
+   "topic": "liver-pancreas-nutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many more kcal a day does she absorb with capsules, from fat alone?",
+   "stimulus": "liver-pancreas-nutrition-s3",
+   "why": {
+    "correct": "$(32 - 10) \\times 9 = 198$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        32,
+        10
+       ]
+      },
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          32,
+          10
+         ]
+        },
+        4
+       ]
+      },
+      "why": "Fat has 9 kcal per gram."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        32,
+        10
+       ]
+      },
+      "why": "That is in grams. Multiply by 9 kcal per gram."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-liver-pancreas-nutrition-10",
+   "unit": "clinical-nutrition",
+   "topic": "liver-pancreas-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which vitamins should her team check?",
+   "stimulus": "liver-pancreas-nutrition-s3",
+   "options": [
+    "Vitamin C and the B vitamins except B12",
+    "There is no need, since capsules contain vitamins",
+    "A, D, E and K",
+    "Vitamin C, because it is made in the pancreas"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Bones can thin over the years, since vitamin D and calcium are lost.",
+    "options": [
+     "They dissolve in water and do not need fat.",
+     "They contain enzymes.",
+     "Right: they travel with fat and leave with it.",
+     "Humans do not make vitamin C."
+    ]
+   }
+  },
+  {
+   "id": "ntr-liver-pancreas-nutrition-11",
+   "unit": "clinical-nutrition",
+   "topic": "liver-pancreas-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "She once took the capsules in the evening for the whole day, and the fat came back in her stool. Why?",
+   "stimulus": "liver-pancreas-nutrition-s3",
+   "options": [
+    "The capsules have to be absorbed into the blood first",
+    "Enzymes work only on food that is there with them",
+    "In the evening the gut is asleep, so that no food can be moved along",
+    "She needs sunlight for the enzymes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Her care team tells her how to take them. The principle is: enzyme and food at the same time.",
+    "options": [
+     "They act inside the gut and are not absorbed.",
+     "Right: they have to mix with the meal in the gut.",
+     "The gut moves at night too.",
+     "Light plays no part."
+    ]
+   }
+  },
+  {
+   "id": "ntr-liver-pancreas-nutrition-12",
+   "unit": "clinical-nutrition",
+   "topic": "liver-pancreas-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gallstone gets stuck at the shared exit of the bile duct and the duct of the pancreas. What can happen?",
+   "options": [
+    "Bile and enzymes both back up",
+    "The stomach fills with bile",
+    "Protein is digested better, because the enzymes stay together in one place",
+    "Nothing, as the pancreas has no link to bile"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Gallstones and alcohol are the two most common causes of acute pancreatitis.",
+    "options": [
+     "Right: jaundice and acute pancreatitis can follow.",
+     "The block is further down.",
+     "They do not reach the food.",
+     "Both ducts open at the same spot."
+    ]
+   }
+  },
+  {
+   "id": "ntr-liver-pancreas-nutrition-13",
+   "unit": "clinical-nutrition",
+   "topic": "liver-pancreas-nutrition",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What raises the risk of gallstones? Select all that apply.",
+   "options": [
+    "Very fast weight loss",
+    "Pregnancy",
+    "Drinking coffee",
+    "Eating nuts"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Older age, family history, obesity and some diseases of the liver and gut add to the risk. Most stones never cause trouble.",
+    "options": [
+     "Right: the liver sends more cholesterol into bile, and the gallbladder empties less.",
+     "Right: hormones raise cholesterol in bile and slow the gallbladder.",
+     "Not right: coffee drinkers do not have more of them.",
+     "Not right: no higher risk is known."
+    ]
+   }
+  },
+  {
+   "id": "ntr-liver-pancreas-nutrition-14",
+   "unit": "clinical-nutrition",
+   "topic": "liver-pancreas-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "People with acute pancreatitis used to fast for days \"to rest the pancreas\". What did trials show for mild cases?",
+   "options": [
+    "Early food doubles the number of deaths",
+    "Fasting for a week heals the pancreas faster than anything else that was tested",
+    "Feeding by vein is best for each patient",
+    "Food within two days is safe, and people go home sooner"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The review was reported by the University of Michigan in 2017. For severe cases the evidence is weaker, and a tube may be needed.",
+    "options": [
+     "No such rise was seen.",
+     "It lengthens the stay.",
+     "The gut road is preferred here too.",
+     "Right: that is the result of 11 randomized studies with almost 1,000 patients."
+    ]
+   }
+  },
+  {
+   "id": "ntr-liver-pancreas-nutrition-15",
+   "unit": "clinical-nutrition",
+   "topic": "liver-pancreas-nutrition",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a night without food cost so much in cirrhosis?",
+   "why": {
+    "correct": "One night can cost the body as much as two or three days of fasting cost a healthy person."
+   },
+   "specific": {
+    "frame": "A scarred liver stores little [a]. After a few hours it has to make glucose from [b]. A late evening snack [c].",
+    "slots": {
+     "a": {
+      "label": "store",
+      "options": [
+       "glycogen",
+       "vitamin C",
+       "urea"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The body has no large store of it.",
+       "2": "Urea leaves with the urine."
+      }
+     },
+     "b": {
+      "label": "material",
+      "options": [
+       "amino acids from muscle",
+       "fatty acids",
+       "cholesterol"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They cannot be turned into glucose.",
+       "2": "It cannot be turned into glucose."
+      }
+     },
+     "c": {
+      "label": "effect",
+      "options": [
+       "shortens the time without food",
+       "heals the scars",
+       "keeps bile in the liver"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Food does not remove scars.",
+       "2": "Food makes bile flow."
+      }
+     }
+    },
+    "model": "A scarred liver stores little glycogen. After a few hours it has to make glucose from amino acids from muscle. A late evening snack shortens the time without food."
+   }
+  },
+  {
+   "id": "ntr-liver-pancreas-nutrition-16",
+   "unit": "clinical-nutrition",
+   "topic": "liver-pancreas-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does jaundice look like?",
+   "options": [
+    "Red, itchy patches after a meal",
+    "Blue lips",
+    "Orange palms with white eyes",
+    "Yellow skin and eyes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The eyes tell jaundice and carotene apart. Stool can turn pale, because the pigment also gives stool its color.",
+    "options": [
+     "That fits an allergy.",
+     "That points to too little oxygen.",
+     "That comes from a lot of carotene in food and is harmless.",
+     "Right: a pigment from old red blood cells stays in the body."
+    ]
+   }
+  },
+  {
+   "id": "ntr-liver-pancreas-nutrition-17",
+   "unit": "clinical-nutrition",
+   "topic": "liver-pancreas-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mr. Moss had his gallbladder removed last month. What is the best description of his fat digestion now?",
+   "options": [
+    "He can no longer digest fat",
+    "His pancreas has taken over the making of bile",
+    "Bile drips into the gut all day, and most people eat as before",
+    "He needs enzyme capsules for the rest of his life with each meal"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some people have loose stools for a time, above all after a very fatty meal.",
+    "options": [
+     "He still has bile and lipase.",
+     "The liver makes bile, as before.",
+     "Right: the liver still makes it.",
+     "His pancreas is not affected."
+    ]
+   }
+  }
+ ]
+}
