@@ -1,0 +1,591 @@
+{
+ "stimuli": {
+  "psychology-fields-s1": {
+   "kind": "quantitative",
+   "title": "What the numbers say about jobs",
+   "text": "The US Bureau of Labor Statistics (BLS) counted about 209,400 psychologist jobs in 2025. The median is the middle worker: half earn more and half earn less.",
+   "source": "US Bureau of Labor Statistics, Occupational Outlook Handbook, May 2025 data",
+   "table": {
+    "caption": "Median pay of US psychologists, May 2025",
+    "cols": [
+     "Group",
+     "Median pay a year"
+    ],
+    "rows": [
+     [
+      "All psychologists",
+      "\\$99,110"
+     ],
+     [
+      "Industrial-organizational",
+      "\\$193,950"
+     ],
+     [
+      "Clinical and counseling",
+      "\\$100,580"
+     ],
+     [
+      "School",
+      "\\$95,990"
+     ]
+    ]
+   }
+  },
+  "psychology-fields-s2": {
+   "kind": "quantitative",
+   "title": "Who can help?",
+   "text": "Four adults want help. The cases are invented.",
+   "invented": true,
+   "table": {
+    "caption": "Four people and their needs (invented data for practice)",
+    "cols": [
+     "Person",
+     "Situation"
+    ],
+    "rows": [
+     [
+      "Lucia, 41",
+      "Her manager wants a fairer way to choose new hires"
+     ],
+     [
+      "Hank, 58",
+      "His heart doctor says to walk daily, and he keeps giving up after a week"
+     ],
+     [
+      "Rosa, 33",
+      "She has a severe depression and wants to ask about medication as well as talking"
+     ],
+     [
+      "Mr. Bell, 29",
+      "He teaches a class in which one pupil has suddenly fallen far behind"
+     ]
+    ]
+   }
+  },
+  "psychology-fields-s3": {
+   "kind": "quantitative",
+   "title": "Five research projects",
+   "text": "A foundation sorts five projects before it gives money.",
+   "invented": true,
+   "table": {
+    "caption": "Projects waiting for money (invented data for practice)",
+    "cols": [
+     "Project",
+     "Question"
+    ],
+    "rows": [
+     [
+      "P1",
+      "How many shapes can people hold in mind for one second?"
+     ],
+     [
+      "P2",
+      "Which warning sound wakes sleeping people fastest in a fire?"
+     ],
+     [
+      "P3",
+      "Do newborn babies prefer faces to other patterns?"
+     ],
+     [
+      "P4",
+      "Does a checklist reduce mistakes when nurses change shifts?"
+     ],
+     [
+      "P5",
+      "How does the eye tell a small near object from a large far one?"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-psychology-fields-1",
+   "unit": "psychology-science",
+   "topic": "psychology-fields",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "BLS expects about 11,600 new jobs from 2025 to 2035. What percent growth is that? Round to one decimal.",
+   "stimulus": "psychology-fields-s1",
+   "why": {
+    "correct": "11,600 ÷ 209,400 = 0.0554, or about 5.5%. BLS rounds this to 6%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      11600,
+      209400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.55,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        209400,
+        11600
+       ]
+      },
+      "why": "That is upside down. Divide the new jobs by the jobs that exist now."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-fields-2",
+   "unit": "psychology-science",
+   "topic": "psychology-fields",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much more a year does the median industrial-organizational psychologist earn than the median school psychologist, in dollars?",
+   "stimulus": "psychology-fields-s1",
+   "why": {
+    "correct": "193,950 − 95,990 = 97,960 dollars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      193950,
+      95990
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        193950,
+        100580
+       ]
+      },
+      "why": "That is the gap to clinical and counseling psychologists."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-fields-3",
+   "unit": "psychology-science",
+   "topic": "psychology-fields",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A friend reads the table and says, \"If I study industrial-organizational psychology, I will earn \\$193,950.\" What is wrong with this?",
+   "stimulus": "psychology-fields-s1",
+   "options": [
+    "The table is about psychologists, and that field is business",
+    "Pay in the table is monthly, so the real number is higher",
+    "Half of the people in that job earn less than this",
+    "The number is an average of the other three rows"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A figure for a group is not a promise to one person.",
+    "options": [
+     "It is a field of psychology that studies people at work.",
+     "The caption says median pay a year.",
+     "Right: a median describes the middle of a group, and beginners often earn less.",
+     "It is a separate group’s own median, and it is higher than the other rows."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-fields-4",
+   "unit": "psychology-science",
+   "topic": "psychology-fields",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which specialist fits Lucia’s need best?",
+   "stimulus": "psychology-fields-s2",
+   "options": [
+    "A school psychologist",
+    "An industrial-organizational psychologist",
+    "A psychiatrist",
+    "A counseling psychologist"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Industrial-organizational psychology is the psychology of work.",
+    "options": [
+     "That specialist works with students, families and teachers.",
+     "Right: choosing and training workers is the core of that field.",
+     "Nobody here needs medical treatment.",
+     "This is a question about hiring, not about someone’s distress."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-fields-5",
+   "unit": "psychology-science",
+   "topic": "psychology-fields",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which specialist fits Hank’s need best?",
+   "stimulus": "psychology-fields-s2",
+   "options": [
+    "A forensic psychologist, who knows the law",
+    "An industrial-organizational psychologist",
+    "A developmental psychologist, who studies aging",
+    "A health psychologist"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Health psychologists work where behavior and the body meet.",
+    "options": [
+     "No court or legal question is involved.",
+     "Hank’s problem is about health, not his job.",
+     "That field studies change across life. It is not about building a walking habit.",
+     "Right: they study why healthy habits are hard to keep and what helps."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-fields-6",
+   "unit": "psychology-science",
+   "topic": "psychology-fields",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In most US states, which of these can prescribe a medicine for Rosa?",
+   "stimulus": "psychology-fields-s2",
+   "options": [
+    "A psychiatrist, who is a physician",
+    "A clinical psychologist with a PhD, in any state she lives in",
+    "A licensed counselor with a master’s degree",
+    "A social psychologist at a university"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Rosa could also see a psychologist for therapy and a physician for medication. Many people do both.",
+    "options": [
+     "Right: psychiatrists go to medical school and can prescribe in every state.",
+     "As of 2026 only a few states allow it, and only after extra training.",
+     "Counselors provide talk therapy. They do not prescribe.",
+     "Social psychologists do research on groups. They do not treat patients."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-fields-7",
+   "unit": "psychology-science",
+   "topic": "psychology-fields",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Whom should Mr. Bell call first?",
+   "stimulus": "psychology-fields-s2",
+   "options": [
+    "A forensic psychologist from the county court",
+    "An experimental psychologist from the university",
+    "The school psychologist",
+    "A sport psychologist who works with teams"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "School psychologists can look at learning, behavior and life at home together.",
+    "options": [
+     "No legal question has come up.",
+     "That person does research and does not assess pupils at the school.",
+     "Right: finding out why a pupil struggles, together with family and teachers, is that job.",
+     "Sport psychologists help athletes and exercisers."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-fields-8",
+   "unit": "psychology-science",
+   "topic": "psychology-fields",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which projects are applied research? Select all that apply.",
+   "stimulus": "psychology-fields-s3",
+   "options": [
+    "P1, shapes held in mind",
+    "P2, the fire warning",
+    "P3, newborns and faces",
+    "P4, the nurses’ checklist"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Ask whether the project sets out to solve a particular practical problem.",
+    "options": [
+     "This asks how the mind works. No use is named.",
+     "Right: it aims at a practical result, waking people in time.",
+     "This asks what babies are like, for its own sake.",
+     "Right: it aims to reduce mistakes in a hospital."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-fields-9",
+   "unit": "psychology-science",
+   "topic": "psychology-fields",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A donor says, \"Pay for P2 and P4 only. The rest is useless.\" What is the best answer?",
+   "stimulus": "psychology-fields-s3",
+   "options": [
+    "Correct, since basic research has no uses at all",
+    "Basic findings often become the base for later uses",
+    "Correct, since applied research is more scientific",
+    "Applied research should wait until basic work is done"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Basic and applied research are two ends of one line, and ideas travel both ways.",
+    "options": [
+     "It often finds uses later, in ways nobody planned.",
+     "Right: knowing how much people can hold in mind, for example, can improve warning signs.",
+     "Both use the same methods and standards.",
+     "The two feed each other and run side by side."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-fields-10",
+   "unit": "psychology-science",
+   "topic": "psychology-fields",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The team behind P5 begins to design a windshield display that stops drivers from misjudging distance. What has happened to the project?",
+   "stimulus": "psychology-fields-s3",
+   "options": [
+    "It has moved toward applied research",
+    "It has moved toward basic research",
+    "It has stopped being psychology",
+    "It has become clinical work"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same topic can be basic at one point and applied at another. The goal decides.",
+    "options": [
+     "Right: it now aims at a practical goal.",
+     "A display for drivers is a use, not a question about how sight works.",
+     "Studying how people judge distance is still psychology.",
+     "Nobody is being treated."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-fields-11",
+   "unit": "psychology-science",
+   "topic": "psychology-fields",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main difference between a psychiatrist and a clinical psychologist?",
+   "options": [
+    "A psychiatrist treats adults, and a clinical psychologist treats children",
+    "A psychiatrist does research, and a clinical psychologist treats patients",
+    "A psychiatrist talks with patients, and a clinical psychologist gives medicine",
+    "A psychiatrist is a physician, and a clinical psychologist trained in psychology"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Medical school is the difference. Both diagnose and treat mental disorders.",
+    "options": [
+     "Both may treat people of any age.",
+     "Either one may do either job.",
+     "That is close to the reverse of the usual roles.",
+     "Right: MD or DO for one, usually PhD or PsyD for the other."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-fields-12",
+   "unit": "psychology-science",
+   "topic": "psychology-fields",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which question would a social psychologist ask?",
+   "options": [
+    "How does a child’s vocabulary grow between ages 1 and 3?",
+    "Do people clap longer when others near them are clapping?",
+    "Which brain area becomes active when we hear a tune?",
+    "How do people solve a puzzle they have never seen before?"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Social psychology studies how the presence, real or imagined, of other people changes us.",
+    "options": [
+     "That is a question for a developmental psychologist.",
+     "Right: it is about how other people affect what we do.",
+     "That is a question for a biological psychologist.",
+     "That is a question for a cognitive psychologist."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-fields-13",
+   "unit": "psychology-science",
+   "topic": "psychology-fields",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A court asks a psychologist whether a defendant understands the trial. Which field is this?",
+   "options": [
+    "Community psychology",
+    "Sport psychology",
+    "Forensic psychology",
+    "Personality psychology"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Forensic\" means having to do with courts of law.",
+    "options": [
+     "That field works with neighborhoods and groups to prevent problems.",
+     "No athletes are involved.",
+     "Right: it is where psychology meets the law.",
+     "That field studies how people differ. The court asks a legal question."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-fields-14",
+   "unit": "psychology-science",
+   "topic": "psychology-fields",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which job title in the US normally needs a license from the state before a person may treat patients alone? Select all that apply.",
+   "options": [
+    "Research assistant in a memory laboratory",
+    "Clinical psychologist in private practice",
+    "Professor who studies how groups make choices",
+    "Data analyst who studies customers"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A license protects the public. It is about treating people, not about knowing psychology.",
+    "options": [
+     "A research assistant does not treat patients.",
+     "Right: a doctorate, supervised hours and an exam come before the license.",
+     "Teaching and research need no license.",
+     "Studying customers is not treatment."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-fields-15",
+   "unit": "psychology-science",
+   "topic": "psychology-fields",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2024, about 3,777,000 US workers had a bachelor’s degree in psychology, and 50% of them also had an advanced degree in some field. About how many had no advanced degree? Answer in millions.",
+   "why": {
+    "correct": "Half of 3.777 million is about 1.89 million people. They work in teaching, business, health, social services and much more. (Source: BLS, Field of Degree: Psychology.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3777000,
+        0.5
+       ]
+      },
+      1000000
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 3.777,
+      "why": "That is everyone with the degree. Take half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-fields-16",
+   "unit": "psychology-science",
+   "topic": "psychology-fields",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a flood, a psychologist helps a whole neighborhood set up a meeting place and a phone chain, so that fewer people end up in distress. Which field is this?",
+   "options": [
+    "Clinical psychology, because distress is involved",
+    "Cognitive psychology",
+    "Industrial-organizational psychology",
+    "Community psychology"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Community psychologists change surroundings, not one patient at a time.",
+    "options": [
+     "Clinical psychologists mostly treat individual people. Here the work is with a neighborhood, before trouble grows.",
+     "That field studies thinking and memory.",
+     "No workplace is involved.",
+     "Right: it works with groups and places to prevent problems."
+    ]
+   }
+  },
+  {
+   "id": "ips-psychology-fields-17",
+   "unit": "psychology-science",
+   "topic": "psychology-fields",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A website says, \"With a bachelor’s degree in psychology you can work as a psychologist.\" How does this fit the facts?",
+   "options": [
+    "Poorly: psychologists in the US need graduate training",
+    "Well: the title of the degree and the job are the same",
+    "Well: BLS lists a bachelor’s degree as typical training",
+    "Poorly: the degree is of no use for any kind of job"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The degree is useful. The job title needs more.",
+    "options": [
+     "Right: at least a master’s degree, and usually a doctorate to treat patients.",
+     "A degree in a subject is not the same as the training for a profession.",
+     "BLS names at least a master’s degree.",
+     "Millions of people use it in many jobs, though under other titles."
+    ]
+   }
+  }
+ ]
+}

@@ -414,7 +414,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4
    ],
    "searchPhrase": "how neurons signal explained"
   },
@@ -2193,6 +2194,102 @@
    "taughtIn": "neurons-glia",
    "dependsOn": [
     "neuron"
+   ]
+  },
+  {
+   "id": "resting-potential",
+   "term": "resting potential",
+   "aliases": [
+    "resting potentials"
+   ],
+   "taughtIn": "neural-signals",
+   "dependsOn": [
+    "neuron"
+   ]
+  },
+  {
+   "id": "neural-threshold",
+   "term": "threshold (neuron)",
+   "aliases": [
+    "threshold of excitation"
+   ],
+   "taughtIn": "neural-signals",
+   "dependsOn": [
+    "resting-potential"
+   ]
+  },
+  {
+   "id": "action-potential",
+   "term": "action potential",
+   "aliases": [
+    "action potentials",
+    "nerve impulse"
+   ],
+   "taughtIn": "neural-signals",
+   "dependsOn": [
+    "axon",
+    "neural-threshold"
+   ]
+  },
+  {
+   "id": "all-or-none",
+   "term": "all-or-none principle",
+   "aliases": [
+    "all-or-none"
+   ],
+   "taughtIn": "neural-signals",
+   "dependsOn": [
+    "action-potential"
+   ]
+  },
+  {
+   "id": "refractory-period",
+   "term": "refractory period",
+   "aliases": [
+    "refractory periods"
+   ],
+   "taughtIn": "neural-signals",
+   "dependsOn": [
+    "action-potential"
+   ]
+  },
+  {
+   "id": "synapse",
+   "term": "synapse",
+   "aliases": [
+    "synapses",
+    "synaptic gap",
+    "synaptic cleft",
+    "synaptic"
+   ],
+   "taughtIn": "neural-signals",
+   "dependsOn": [
+    "axon-terminal",
+    "dendrite"
+   ]
+  },
+  {
+   "id": "excitatory-signal",
+   "term": "excitatory signal",
+   "aliases": [
+    "excitatory"
+   ],
+   "taughtIn": "neural-signals",
+   "dependsOn": [
+    "synapse",
+    "action-potential"
+   ]
+  },
+  {
+   "id": "inhibitory-signal",
+   "term": "inhibitory signal",
+   "aliases": [
+    "inhibitory"
+   ],
+   "taughtIn": "neural-signals",
+   "dependsOn": [
+    "synapse",
+    "action-potential"
    ]
   }
  ],
