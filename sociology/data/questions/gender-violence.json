@@ -1,0 +1,644 @@
+{
+ "stimuli": {
+  "gender-violence-s1": {
+   "kind": "quantitative",
+   "title": "What a national survey found",
+   "text": "The Centers for Disease Control and Prevention (CDC) interviewed 15,609 adults in the United States between September 2023 and September 2024. The first two rows count physical violence, sexual violence or stalking by a partner.",
+   "source": "CDC, National Intimate Partner and Sexual Violence Survey, 2023/2024 data brief (February 2026)",
+   "table": {
+    "caption": "Violence by an intimate partner, adults in the United States",
+    "cols": [
+     "Experience",
+     "Women",
+     "Men"
+    ],
+    "rows": [
+     [
+      "In their lifetime",
+      "34.0%",
+      "17.0%"
+     ],
+     [
+      "In the past 12 months",
+      "5.2%",
+      "2.3%"
+     ],
+     [
+      "Emotional abuse by a partner, lifetime",
+      "30.2%",
+      "22.3%"
+     ]
+    ]
+   }
+  },
+  "gender-violence-s2": {
+   "kind": "quantitative",
+   "title": "One world, different rates",
+   "text": "The World Health Organization (WHO) and other UN bodies put together surveys from 168 countries. The table shows women aged 15 and over who have had a partner and who experienced physical or sexual violence by a partner in the past 12 months.",
+   "source": "WHO and UN partners, estimates for 2023, news release of November 19, 2025",
+   "table": {
+    "caption": "Partner violence in the past 12 months, by region",
+    "cols": [
+     "Region",
+     "Share of women"
+    ],
+    "rows": [
+     [
+      "Oceania without Australia and New Zealand",
+      "38%"
+     ],
+     [
+      "Southern Asia",
+      "19%"
+     ],
+     [
+      "Sub-Saharan Africa",
+      "17%"
+     ],
+     [
+      "Eastern and South-Eastern Asia",
+      "8%"
+     ],
+     [
+      "Latin America and the Caribbean",
+      "7%"
+     ],
+     [
+      "Europe and Northern America",
+      "5%"
+     ]
+    ]
+   }
+  },
+  "gender-violence-s3": {
+   "kind": "quantitative",
+   "title": "After the center opened",
+   "text": "In an invented city a support center opened at the start of year 2, with trained staff and a help line. Each year the city also ran the same anonymous survey of adults.",
+   "invented": true,
+   "table": {
+    "caption": "Three measures in one city (invented data for practice)",
+    "cols": [
+     "Measure",
+     "Year 1",
+     "Year 3"
+    ],
+    "rows": [
+     [
+      "Reports to the police",
+      "210",
+      "336"
+     ],
+     [
+      "Calls to a help line",
+      "0 (none existed)",
+      "1,900"
+     ],
+     [
+      "Adults who said in the survey that a partner had harmed them in the past year",
+      "4.1%",
+      "4.0%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-gender-violence-1",
+   "unit": "gender-sexuality",
+   "topic": "gender-violence",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which statement about intimate partner violence fits what research shows?",
+   "options": [
+    "It ends when the couple separates",
+    "It is limited to couples who are married",
+    "It is caused by the behavior of the person who is harmed",
+    "It happens at all incomes, to women and to men"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The definition includes present and former partners of any gender.",
+    "options": [
+     "The risk often goes on after a separation, and sometimes it rises.",
+     "Dating partners and former partners are included.",
+     "That is victim blaming. The person who does harm is responsible for it.",
+     "Right: it is found in each social group, though not equally often."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-violence-2",
+   "unit": "gender-sexuality",
+   "topic": "gender-violence",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as common was lifetime experience among women as among men?",
+   "stimulus": "gender-violence-s1",
+   "why": {
+    "correct": "$\\frac{34.0}{17.0} = 2$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      34,
+      17
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "unit": "times",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 17,
+      "why": "That is the difference in percentage points. The question asks how many times as common."
+     },
+     {
+      "value": 0.5,
+      "why": "You divided the men's share by the women's."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-violence-3",
+   "unit": "gender-sexuality",
+   "topic": "gender-violence",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A county has 20,000 women aged 18 and over. If the national rate held there, how many experienced this in the past 12 months?",
+   "stimulus": "gender-violence-s1",
+   "why": {
+    "correct": "$20{,}000 \\times 0.052 = 1{,}040$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20000,
+      0.052
+     ]
+    },
+    "prob": false,
+    "unit": "women",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 6800,
+      "why": "You used the lifetime share. The question is about the past 12 months."
+     },
+     {
+      "value": 104000,
+      "why": "That is more than all the women in the county. 5.2% is 0.052."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-violence-4",
+   "unit": "gender-sexuality",
+   "topic": "gender-violence",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Only 16.5% of the people who were contacted took part in the survey. Why does this matter?",
+   "stimulus": "gender-violence-s1",
+   "options": [
+    "Those who took part may differ from those who did not",
+    "A low response rate makes the sample too small to use",
+    "It proves that the true figures are much higher than those in the table",
+    "The survey counts just the cases that the police already know about"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is nonresponse bias. The CDC weights its results to reduce it, and says openly that some of it may remain.",
+    "options": [
+     "Right: people with such an experience may be more or less willing to talk.",
+     "More than 15,000 people is a large sample. The worry is who they are.",
+     "The error could run in either direction.",
+     "It asks people directly, whether they told the police or not."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-violence-5",
+   "unit": "gender-sexuality",
+   "topic": "gender-violence",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What follows from the table about men?",
+   "stimulus": "gender-violence-s1",
+   "options": [
+    "They are affected so rarely that services for them are not needed",
+    "They are affected as often as women once emotional abuse is counted",
+    "They are the ones who do most of the harm to other men",
+    "They too are affected, about half as often"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Help lines serve people of any gender. Men, and people in same-sex couples, often report that they did not think a service was meant for them.",
+    "options": [
+     "One in six is not rare.",
+     "22.3% is still below 30.2%.",
+     "The table does not say who did the harm.",
+     "Right: 17% is about one man in six."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-violence-6",
+   "unit": "gender-sexuality",
+   "topic": "gender-violence",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points does Southern Asia differ from Europe and Northern America?",
+   "stimulus": "gender-violence-s2",
+   "why": {
+    "correct": "$19 - 5 = 14$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      19,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        19,
+        5
+       ]
+      },
+      "why": "That is how many times as high. The question asks for points."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        38,
+        5
+       ]
+      },
+      "why": "That is the row for Oceania."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-violence-7",
+   "unit": "gender-sexuality",
+   "topic": "gender-violence",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do such large differences between regions suggest about the causes?",
+   "stimulus": "gender-violence-s2",
+   "options": [
+    "People in some regions are violent by nature",
+    "Laws, norms and resources matter",
+    "The violence has one cause, which is poverty",
+    "Women in some regions are to blame for staying"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Studies link higher rates with norms that accept control of wives, with weak laws, and with women's lack of money of their own.",
+    "options": [
+     "Nature does not differ this way. Rates within one country can change in a generation.",
+     "Right: if human nature alone were the cause, rates would be much closer.",
+     "Poverty raises the risk. Rich countries have the problem as well.",
+     "This puts the cause in the person who is harmed."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-violence-8",
+   "unit": "gender-sexuality",
+   "topic": "gender-violence",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why should even good regional figures be read with care?",
+   "stimulus": "gender-violence-s2",
+   "options": [
+    "Willingness to tell an interviewer varies from place to place",
+    "Surveys are not used in most of these countries",
+    "The figures come from the police",
+    "Percents are of no use when the regions differ in size"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "WHO says that its figures are likely too low. By its estimate about one woman in three has faced partner violence or sexual violence in her lifetime, 840 million people, and the share has hardly moved since 2000.",
+    "options": [
+     "Right: where it is shameful or risky to speak, more stays hidden.",
+     "The report draws on surveys from 168 countries.",
+     "They come from surveys of women.",
+     "Comparing groups of different size is what percents are good for."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-violence-9",
+   "unit": "gender-sexuality",
+   "topic": "gender-violence",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did reports to the police rise from year 1 to year 3?",
+   "stimulus": "gender-violence-s3",
+   "why": {
+    "correct": "$\\frac{336 - 210}{210} = 60\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      210,
+      336
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 126,
+      "why": "That is the rise in number of reports. Divide it by 210."
+     },
+     {
+      "value": 37.5,
+      "why": "You divided by year 3. A change is measured from the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-violence-10",
+   "unit": "gender-sexuality",
+   "topic": "gender-violence",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A headline says, \"Violence up 60% since the center opened.\" What does the table suggest instead?",
+   "stimulus": "gender-violence-s3",
+   "options": [
+    "The center caused more violence, since the calls started at the same time",
+    "Violence fell by 60%, and the police failed to notice",
+    "More people came forward, and violence stayed about the same",
+    "The police made up reports in order to get more money"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Reports count what is told. The survey is closer to what happened. A rise in reports can be good news.",
+    "options": [
+     "The survey, which does not depend on reports, shows no rise.",
+     "Nothing in the table fell by that much.",
+     "Right: the survey share hardly moved, from 4.1% to 4.0%.",
+     "Nothing points to this. People now have help with coming forward."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-violence-11",
+   "unit": "gender-sexuality",
+   "topic": "gender-violence",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the unchanged survey share tell the city about the center?",
+   "stimulus": "gender-violence-s3",
+   "options": [
+    "It is of no use and ought to be closed",
+    "It helps people afterward but has not yet prevented harm",
+    "It has ended the problem, and the money is free for other things",
+    "Its staff are doing the job of the police"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Prevention works earlier: with young people, with norms, with money and housing, and with those who have done harm.",
+    "options": [
+     "It gave help in 1,900 calls. Prevention was a different aim.",
+     "Right: support and prevention are two tasks.",
+     "4% of adults a year is far from an end.",
+     "The table does not describe what the police do."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-violence-12",
+   "unit": "gender-sexuality",
+   "topic": "gender-violence",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "One partner in a couple decides whom the other may see, holds both bank cards and checks the phone each night. There has been no physical violence. Which term fits?",
+   "options": [
+    "Coercive control",
+    "Role conflict",
+    "Emotional labor",
+    "A private matter, since there has been no physical violence"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The sociologist Evan Stark argued that this pattern harms people as much as single acts do, and that courts long overlooked it.",
+    "options": [
+     "Right: a lasting pattern takes away the other person's freedom.",
+     "That is about demands from two roles held by one person.",
+     "That is managing one's feelings as part of a paid job.",
+     "Harm does not begin with physical violence. Some countries, such as England and Wales since 2015, treat this pattern as a crime."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-violence-13",
+   "unit": "gender-sexuality",
+   "topic": "gender-violence",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two explanations are offered. One points to unequal power between women and men in society. The other points to stress, drinking and habits learned in the family of origin. How do most researchers now treat them?",
+   "options": [
+    "As two names for the same thing",
+    "The first is right, and the second is simply an excuse",
+    "The second is right, since most men are not violent",
+    "As parts of one picture at different levels"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A risk factor raises the chance. It does not take the choice, or the responsibility, away from the person who does harm.",
+    "options": [
+     "One is about social structure, the other about persons and families.",
+     "Each has evidence. Naming a risk factor does not excuse the act.",
+     "Most are not. Unequal norms can still raise the rate.",
+     "Right: society, community, couple and person each add to the risk."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-violence-14",
+   "unit": "gender-sexuality",
+   "topic": "gender-violence",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are cases of victim blaming? Select all that apply.",
+   "options": [
+    "\"Why didn't she just leave?\"",
+    "\"I believe you. What would help you now?\"",
+    "\"Well, he should have known better than to go there.\"",
+    "\"The office has a new form for complaints.\""
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Researchers find that fear of blame is a main reason for silence. How the first person reacts matters a great deal.",
+    "options": [
+     "Right: it asks what the harmed person did wrong, and leaves out danger, money and children.",
+     "Not right: this offers support and leaves the choice to the person.",
+     "Right: it moves the blame from the person who did harm to the person who was harmed.",
+     "Not right: this is information and blames nobody."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-violence-15",
+   "unit": "gender-sexuality",
+   "topic": "gender-violence",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At a hotel, housekeepers report unwanted remarks from guests. The manager says, \"We can hardly control guests.\" Which step looks at the structure of the job and not at one guest?",
+   "options": [
+    "Ask the housekeepers to smile less",
+    "Work in pairs and let staff stop service to a guest",
+    "Send a letter of apology to the last housekeeper who complained about a remark",
+    "Find out whether the guests were on vacation or on business"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Risk is higher where people work alone, depend on tips or fear for their job. Rules can change each of these.",
+    "options": [
+     "This puts the task on the people who are harmed.",
+     "Right: this changes who holds power in the hallway.",
+     "It is kind. It leaves the next day as it was.",
+     "It may be of interest, but it changes nothing about the job."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-violence-16",
+   "unit": "gender-sexuality",
+   "topic": "gender-violence",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A college tests a bystander program. After it, students say that they are more willing to step in. What is still unknown?",
+   "options": [
+    "Whether they do, and whether fewer people are harmed",
+    "Whether the students were in the program",
+    "Whether attitudes can be measured with a questionnaire at all",
+    "Whether the program should be required, which the study was made to settle"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Reviews of such programs find this same pattern: clear effects on attitudes, weaker evidence on harm.",
+    "options": [
+     "Right: a willing answer on a form is not yet an act.",
+     "The study knows who took part.",
+     "They can, with limits. The gap is between attitude and act.",
+     "That is a choice for the college. A study can inform it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-violence-17",
+   "unit": "gender-sexuality",
+   "topic": "gender-violence",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences.",
+   "why": {
+    "correct": "The last term comes from Measuring crime."
+   },
+   "specific": {
+    "frame": "Unwanted sexual attention at work is sexual ___. Training witnesses to step in safely is ___ intervention. Violence that nobody reports is part of the ___ of crime.",
+    "slots": {
+     "a": {
+      "label": "At work",
+      "options": [
+       "harassment",
+       "segregation",
+       "scripting"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about who works in which job.",
+       "2": "This is not a name for unwanted attention."
+      }
+     },
+     "b": {
+      "label": "Witnesses",
+      "options": [
+       "bystander",
+       "clearance"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A clearance rate is the share of crimes that the police solve."
+      }
+     },
+     "c": {
+      "label": "Unreported",
+      "options": [
+       "dark figure",
+       "glass ceiling",
+       "second shift"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is about barriers to top jobs.",
+       "2": "That is unpaid work at home."
+      }
+     }
+    },
+    "model": "Unwanted sexual attention at work is sexual harassment. Training witnesses to step in safely is bystander intervention. Violence that nobody reports is part of the dark figure of crime."
+   }
+  }
+ ]
+}
