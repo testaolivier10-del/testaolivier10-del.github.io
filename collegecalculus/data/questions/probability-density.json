@@ -1,0 +1,632 @@
+{
+ "stimuli": {
+  "probability-density-s1": {
+   "kind": "visual",
+   "title": "A tram that is late",
+   "text": "A tram is between 0 and 10 minutes late. The picture shows the density $f(x) = k(10 - x)^2$ for the minutes $x$.",
+   "invented": true,
+   "figure": "probability-density-tram-question"
+  },
+  "probability-density-s2": {
+   "kind": "visual",
+   "title": "Rain on a skylight",
+   "text": "In light rain, a drop hits a small skylight every 4 seconds on average. The gap between two drops has the density $f(x) = \\frac{1}{4}e^{-x/4}$ for $x \\ge 0$.",
+   "invented": true,
+   "figure": "probability-density-raindrops"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-probability-density-1",
+   "unit": "numerical-improper",
+   "topic": "probability-density",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $k$, so that $f$ is a density.",
+   "stimulus": "probability-density-s1",
+   "why": {
+    "correct": "$\\int_0^{10} (10 - x)^2\\,dx = \\Big[-\\frac{(10 - x)^3}{3}\\Big]_0^{10} = \\frac{1000}{3}$. The total area has to be 1, so $k = \\frac{3}{1000}$."
+   },
+   "expr": {
+    "answer": "3/1000",
+    "lhs": "k =",
+    "mistakes": [
+     {
+      "expr": "1000/3",
+      "why": "That is the area without $k$. Divide 1 by it."
+     },
+     {
+      "expr": "1/100",
+      "why": "That makes the height at 0 equal to 1. The area has to be 1, not the height."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-probability-density-2",
+   "unit": "numerical-improper",
+   "topic": "probability-density",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the trams are more than 5 minutes late?",
+   "stimulus": "probability-density-s1",
+   "why": {
+    "correct": "$\\frac{3}{1000}\\int_5^{10} (10 - x)^2\\,dx = \\frac{3}{1000} \\cdot \\frac{125}{3} = \\frac{1}{8}$, or 12.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "integral",
+       "args": [
+        "3*(10-x)^2/1000",
+        5,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "unit": "%",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 87.5,
+      "why": "That is the share of trams that are at most 5 minutes late."
+     },
+     {
+      "value": 7.5,
+      "why": "That is the height of the graph at 5. A probability is an area."
+     },
+     {
+      "value": 50,
+      "why": "The density is not level: small delays are more common."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-probability-density-3",
+   "unit": "numerical-improper",
+   "topic": "probability-density",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many minutes late is the tram on average?",
+   "stimulus": "probability-density-s1",
+   "why": {
+    "correct": "$\\int_0^{10} x \\cdot \\frac{3}{1000}(100 - 20x + x^2)\\,dx = \\frac{3}{1000}\\left(5000 - \\frac{20{,}000}{3} + 2500\\right) = 2.5$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "x*3*(10-x)^2/1000",
+      0,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "unit": "min",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the middle of the interval. The region has more area on the left."
+     },
+     {
+      "value": 1,
+      "why": "That is the total area. Multiply the density by $x$ before you integrate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-probability-density-4",
+   "unit": "numerical-improper",
+   "topic": "probability-density",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Half of the trams are less than $m$ minutes late. Find $m$. Two decimals.",
+   "stimulus": "probability-density-s1",
+   "why": {
+    "correct": "The share above $m$ is $\\frac{(10 - m)^3}{1000}$. Set it equal to $\\frac{1}{2}$: $10 - m = 10\\sqrt[3]{0.5} \\approx 7.94$, so $m \\approx 2.06$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "10-10*(0.5)^(1/3)",
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "unit": "min",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 7.94,
+      "why": "That is $10 - m$. Subtract it from 10."
+     },
+     {
+      "value": 2.5,
+      "why": "That is the mean. The long tail pulls it to the right of the median."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-probability-density-5",
+   "unit": "numerical-improper",
+   "topic": "probability-density",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the probability that a gap is longer than $t$ seconds.",
+   "stimulus": "probability-density-s2",
+   "why": {
+    "correct": "$\\int_t^\\infty \\frac{1}{4}e^{-x/4}\\,dx = \\lim_{b \\to \\infty}\\Big[-e^{-x/4}\\Big]_t^b = e^{-t/4}$."
+   },
+   "expr": {
+    "answer": "e^(-t/4)",
+    "lhs": "=",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0.5,
+     15
+    ],
+    "mistakes": [
+     {
+      "expr": "1-e^(-t/4)",
+      "why": "That is the probability of a gap shorter than $t$."
+     },
+     {
+      "expr": "e^(-t/4)/4",
+      "why": "That is the height of the density at $t$. You need the area to the right."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-probability-density-6",
+   "unit": "numerical-improper",
+   "topic": "probability-density",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the gaps are longer than the average gap of 4 seconds? Round to one decimal.",
+   "stimulus": "probability-density-s2",
+   "why": {
+    "correct": "$e^{-4/4} = e^{-1} \\approx 0.368$, or 36.8%. A few long gaps pull the average up, so most gaps are shorter than it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "exp",
+       "args": [
+        -1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "unit": "%",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "Half of the gaps lie above the median, not above the mean."
+     },
+     {
+      "value": 63.2,
+      "why": "That is the share of shorter gaps."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-probability-density-7",
+   "unit": "numerical-improper",
+   "topic": "probability-density",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the median gap in seconds. Two decimals.",
+   "stimulus": "probability-density-s2",
+   "why": {
+    "correct": "$e^{-m/4} = \\frac{1}{2}$ gives $m = 4\\ln 2 \\approx 2.77$ seconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      {
+       "fn": "ln",
+       "args": [
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "unit": "s",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the mean. The median halves the area."
+     },
+     {
+      "value": 2,
+      "why": "The density is not level. Solve $e^{-m/4} = \\frac{1}{2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-probability-density-8",
+   "unit": "numerical-improper",
+   "topic": "probability-density",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "No drop has fallen for 6 seconds. What is the probability that you have to wait at least 4 seconds more?",
+   "stimulus": "probability-density-s2",
+   "options": [
+    "$e^{-10/4}$, since the gap is then longer than 10 seconds",
+    "$e^{-1}$, the same as right after a drop",
+    "Less than $e^{-1}$, since a drop is overdue",
+    "0, since 6 seconds is longer than the average gap"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Among the gaps longer than 6 seconds, which share is longer than 10?",
+    "options": [
+     "That is the share among all gaps. You already know that this gap is longer than 6 seconds.",
+     "Right: $\\frac{e^{-10/4}}{e^{-6/4}} = e^{-1}$. The rain does not remember how long you have waited.",
+     "With this density nothing is ever overdue.",
+     "Long gaps are rare, but they happen."
+    ]
+   }
+  },
+  {
+   "id": "ccl-probability-density-9",
+   "unit": "numerical-improper",
+   "topic": "probability-density",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a probability in a model with a density?",
+   "options": [
+    "a height of the graph",
+    "a slope of the graph",
+    "an area under the graph",
+    "the largest value of the function on the interval"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Think of the unit on each axis.",
+    "options": [
+     "A height can even be larger than 1. It is probability per unit of $x$.",
+     "The slope says how the density changes.",
+     "Right: over the interval you ask about.",
+     "That tells you where values are most crowded, not how likely the interval is."
+    ]
+   }
+  },
+  {
+   "id": "ccl-probability-density-10",
+   "unit": "numerical-improper",
+   "topic": "probability-density",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "For which $c$ is $f(x) = ce^{-5x}$, $x \\ge 0$, a density?",
+   "why": {
+    "correct": "$\\int_0^\\infty e^{-5x}\\,dx = \\frac{1}{5}$, so $c = 5$."
+   },
+   "expr": {
+    "answer": "5",
+    "lhs": "c =",
+    "mistakes": [
+     {
+      "expr": "1/5",
+      "why": "That is the area without $c$. The product has to be 1."
+     },
+     {
+      "expr": "1",
+      "why": "Then the total area is $\\frac{1}{5}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-probability-density-11",
+   "unit": "numerical-improper",
+   "topic": "probability-density",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "All values between $a$ and $b$ are equally likely, so the density is the constant $\\frac{1}{b - a}$ on $[a, b]$. Find the mean.",
+   "why": {
+    "correct": "$\\int_a^b \\frac{x}{b - a}\\,dx = \\frac{b^2 - a^2}{2(b - a)} = \\frac{a + b}{2}$, the middle of the interval."
+   },
+   "expr": {
+    "answer": "(a+b)/2",
+    "lhs": "=",
+    "vars": [
+     "a",
+     "b"
+    ],
+    "domain": {
+     "a": [
+      0.5,
+      3
+     ],
+     "b": [
+      4,
+      9
+     ]
+    },
+    "mistakes": [
+     {
+      "expr": "(b-a)/2",
+      "why": "That is half the length. For $a = 6$ and $b = 8$ the mean has to be 7."
+     },
+     {
+      "expr": "a+b",
+      "why": "The factor $\\frac{1}{2}$ from $\\frac{x^2}{2}$ is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-probability-density-12",
+   "unit": "numerical-improper",
+   "topic": "probability-density",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A weight has a continuous density. What is the probability that it is exactly 70 kilograms, with no rounding at all?",
+   "options": [
+    "the height of the density at 70",
+    "1, if 70 is the mean",
+    "It depends on the unit",
+    "0"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What is $\\int_{70}^{70} f(x)\\,dx$?",
+    "options": [
+     "A height is not a probability.",
+     "The area over a single point is 0, also at the mean.",
+     "In each unit the answer is the same.",
+     "Right: over a single point there is no area. \"70 kilograms on the scale\" is a small interval."
+    ]
+   }
+  },
+  {
+   "id": "ccl-probability-density-13",
+   "unit": "numerical-improper",
+   "topic": "probability-density",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The density of a quantity is $f(x) = \\frac{2}{x^3}$ for $x \\ge 1$. Find the mean.",
+   "why": {
+    "correct": "$\\int_1^\\infty x \\cdot \\frac{2}{x^3}\\,dx = \\int_1^\\infty \\frac{2}{x^2}\\,dx = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is the total area. Multiply by $x$ first."
+     },
+     {
+      "value": 1.414,
+      "why": "That is the median: $\\frac{1}{m^2} = \\frac{1}{2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-probability-density-14",
+   "unit": "numerical-improper",
+   "topic": "probability-density",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$f(x) = \\frac{1}{x^2}$ for $x \\ge 1$ has the total area 1, so it is a density. What about its mean?",
+   "options": [
+    "It has none: $\\int_1^\\infty \\frac{1}{x}\\,dx$ diverges",
+    "It is 1, like the total area",
+    "It is 2, since half of the values lie below 2",
+    "It is infinite, so $f$ is not a density, although the total area is 1"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Write down the integral for the mean.",
+    "options": [
+     "Right: very large values are too common for an average to settle.",
+     "The mean is the integral of $x f(x)$, not of $f(x)$.",
+     "That is the median: $1 - \\frac{1}{m} = \\frac{1}{2}$.",
+     "A density needs a total area of 1. A mean is not required."
+    ]
+   }
+  },
+  {
+   "id": "ccl-probability-density-15",
+   "unit": "numerical-improper",
+   "topic": "probability-density",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which functions are densities? Select all that apply.",
+   "options": [
+    "$\\frac{1}{2}\\sin x$ on $[0, \\pi]$",
+    "$2x - 1$ on $[0, 2]$",
+    "$\\frac{1}{x}$ for $x \\ge 1$",
+    "$4$ on $\\left[0, \\frac{1}{4}\\right]$"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Two tests: nowhere negative, total area 1.",
+    "options": [
+     "Right: not negative there, and the area is $\\frac{1}{2} \\cdot 2 = 1$.",
+     "The integral is 2, and the function is negative at the start.",
+     "The total area is infinite.",
+     "Right: a height of 4 is allowed. The area is 1."
+    ]
+   }
+  },
+  {
+   "id": "ccl-probability-density-16",
+   "unit": "numerical-improper",
+   "topic": "probability-density",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A machine fills jars. The weights have a normal density with mean 500 g and standard deviation 4 g. With $z = \\frac{x - 500}{4}$, the share between 496 g and 504 g is $\\int_{-1}^{1} \\frac{1}{\\sqrt{2\\pi}}e^{-z^2/2}\\,dz$. Estimate it in percent with Simpson's rule and two or more strips. Round to a whole number.",
+   "why": {
+    "correct": "With two strips: $\\frac{1}{3} \\cdot \\frac{1}{\\sqrt{2\\pi}}\\left(e^{-1/2} + 4 + e^{-1/2}\\right) \\approx 0.694$. With four strips you get 0.683, and that is right to three decimals. About 68% of the jars are within one standard deviation."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "integral",
+       "args": [
+        "e^(-x^2/2)/sqrt(2*pi)",
+        -1,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1.5,
+    "unit": "%",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 48.4,
+      "why": "That is the trapezoid from $-1$ to 1. The height in the middle counts four times."
+     },
+     {
+      "value": 79.8,
+      "why": "That is the height in the middle times the width 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-probability-density-17",
+   "unit": "numerical-improper",
+   "topic": "probability-density",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The minutes between two calls at a help desk have the density (1/6)e^(−x/6) for x ≥ 0. Fill in the statements.",
+   "why": {
+    "correct": "The median is 6 ln 2, about 4.2 minutes."
+   },
+   "specific": {
+    "frame": "The mean gap is ___. The probability of a gap longer than 12 minutes is ___. The probability of a gap shorter than 12 minutes is ___. The median gap is ___ than the mean.",
+    "slots": {
+     "a": {
+      "label": "Mean",
+      "options": [
+       "6 minutes",
+       "1/6 minute"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "1/6 is the rate, in calls per minute. The mean is its reciprocal."
+      }
+     },
+     "b": {
+      "label": "Longer than 12",
+      "options": [
+       "e^(−2)",
+       "e^(−12)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The exponent is −12/6."
+      }
+     },
+     "c": {
+      "label": "Shorter than 12",
+      "options": [
+       "1 − e^(−2)",
+       "e^(−1/2)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The two probabilities add up to 1."
+      }
+     },
+     "d": {
+      "label": "Median",
+      "options": [
+       "smaller",
+       "larger"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The long tail on the right pulls the mean up, not the median."
+      }
+     }
+    },
+    "model": "The mean gap is 6 minutes. The probability of a gap longer than 12 minutes is e^(−2). The probability of a gap shorter than 12 minutes is 1 − e^(−2). The median gap is smaller than the mean."
+   }
+  }
+ ]
+}
