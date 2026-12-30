@@ -140,3 +140,4 @@ Doubts for a person, one line each.
 - Nutrition 16.6 (food and medicines): a pharmacist should read it once. Facts still from memory in chapters 15 and 16 are listed in the two accuracy reports.
 - Calculus, typed answers: `√x e^x` without brackets is read as √(x·e^x), so a right answer typed that way is marked wrong (the preview shows it; 5.3 item 12 has a note). Should `√` stop after one number or letter? One change in `ccl-cas.js` for all chapters.
 - Nutrition 12.2 (calcium): the page gives the 2018 advice of the US Preventive Services Task Force on calcium and vitamin D pills. Check whether a final new version (draft on falls and fractures) has replaced it.
+- Calculus, typed answers: `cos √x` and `ln √x` without brackets are sent back with "A function needs something to act on", though 10.8 prints sin √x that way; and 3.14159 passes as the exact value π. Two small changes in `ccl-cas.js`.
