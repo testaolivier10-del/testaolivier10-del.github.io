@@ -1284,7 +1284,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "surface area of revolution explained"
   },
@@ -1344,7 +1348,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5,
+    6
    ],
    "searchPhrase": "integration by parts explained"
   },
@@ -5035,6 +5042,99 @@
    "dependsOn": [
     "arc-length-graph",
     "accumulation-function"
+   ]
+  },
+  {
+   "id": "surface-of-revolution",
+   "term": "surface of revolution",
+   "aliases": [
+    "surfaces of revolution"
+   ],
+   "taughtIn": "surface-area-revolution",
+   "dependsOn": [
+    "solid-of-revolution"
+   ]
+  },
+  {
+   "id": "slant-height",
+   "term": "slant height",
+   "aliases": [],
+   "taughtIn": "surface-area-revolution",
+   "dependsOn": [
+    "length-element"
+   ]
+  },
+  {
+   "id": "band-of-surface",
+   "term": "band of a surface",
+   "aliases": [
+    "thin band",
+    "thin bands"
+   ],
+   "taughtIn": "surface-area-revolution",
+   "dependsOn": [
+    "surface-of-revolution",
+    "slant-height"
+   ]
+  },
+  {
+   "id": "surface-area-formula",
+   "term": "surface area of revolution",
+   "aliases": [
+    "surface area formula"
+   ],
+   "taughtIn": "surface-area-revolution",
+   "dependsOn": [
+    "band-of-surface",
+    "arc-length-graph"
+   ]
+  },
+  {
+   "id": "sphere-zone",
+   "term": "zone of a sphere",
+   "aliases": [
+    "spherical zone"
+   ],
+   "taughtIn": "surface-area-revolution",
+   "dependsOn": [
+    "surface-area-formula"
+   ]
+  },
+  {
+   "id": "integration-by-parts",
+   "term": "integration by parts",
+   "aliases": [
+    "integrate by parts",
+    "parts formula"
+   ],
+   "taughtIn": "integration-by-parts",
+   "dependsOn": [
+    "product-rule",
+    "indefinite-integral"
+   ]
+  },
+  {
+   "id": "choosing-u-dv",
+   "term": "choice of u and dv",
+   "aliases": [
+    "LIATE"
+   ],
+   "taughtIn": "integration-by-parts",
+   "dependsOn": [
+    "integration-by-parts"
+   ]
+  },
+  {
+   "id": "parts-with-limits",
+   "term": "integration by parts with limits",
+   "aliases": [
+    "boundary term",
+    "boundary terms"
+   ],
+   "taughtIn": "integration-by-parts",
+   "dependsOn": [
+    "integration-by-parts",
+    "ftc-2"
    ]
   }
  ],

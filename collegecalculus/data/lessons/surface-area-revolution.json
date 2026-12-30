@@ -1,0 +1,67 @@
+{
+ "topic": "surface-area-revolution",
+ "hook": "How much gold leaf covers a dome? How much paint does a lamp need? The volume does not help. You need the skin. And the skin of a slanted wall is larger than that of a straight one.",
+ "prereq": [
+  {
+   "q": "What is the length of a tiny piece of $y = f(x)$?",
+   "options": [
+    "$\\sqrt{1 + f'(x)^2}\\,dx$",
+    "$f'(x)\\,dx$",
+    "$dx$"
+   ],
+   "correct": 0,
+   "why": "The long side of a triangle with the sides $dx$ and $dy$.",
+   "review": "arc-length"
+  },
+  {
+   "q": "A strip at the distance $r$ from the axis is turned once around. How far does it travel?",
+   "options": [
+    "$2\\pi r$",
+    "$\\pi r^2$",
+    "$2r$"
+   ],
+   "correct": 0,
+   "why": "It runs once around a circle.",
+   "review": "cylindrical-shells"
+  }
+ ],
+ "figure": {
+  "figure": "surface-area-revolution-band",
+  "caption": "The band is a ring. Cut it open: its length is the way around, and its width is measured along the curve."
+ },
+ "chain": [
+  {
+   "cause": "A tiny piece of the curve turns",
+   "effect": "it sweeps out a narrow band"
+  },
+  {
+   "cause": "Open the band",
+   "effect": "it is a strip, 2πr long and ds wide"
+  },
+  {
+   "cause": "Add all bands",
+   "effect": "the area is ∫ 2πr ds"
+  }
+ ],
+ "ideas": [
+  "About the x-axis: S = 2π ∫ y ds. About the y-axis: S = 2π ∫ x ds.",
+  "ds = √(1 + f′(x)²) dx, no matter which axis you choose.",
+  "The curve makes the skin, not the ends. Add flat ends one by one if you need them.",
+  "On a ball the area between two parallel cuts depends only on their distance: 2πRh."
+ ],
+ "misconception": {
+  "wrong": "The surface area is ∫ 2πy dx, since each band is almost a straight tube.",
+  "right": "A slanted band is wider than a straight one, and this does not go away for thin bands. Use ds, not dx."
+ },
+ "check": [
+  "ccl-surface-area-revolution-13",
+  "ccl-surface-area-revolution-1",
+  "ccl-surface-area-revolution-2",
+  "ccl-surface-area-revolution-3",
+  "ccl-surface-area-revolution-9",
+  "ccl-surface-area-revolution-12",
+  "ccl-surface-area-revolution-14",
+  "ccl-surface-area-revolution-16"
+ ],
+ "summary": "If a curve is turned about an axis, each tiny piece makes a band with the area 2π · distance · ds. The distance is y for the x-axis and x for the y-axis. The length element ds comes from the curve and stays the same for each axis."
+}

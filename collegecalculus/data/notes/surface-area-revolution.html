@@ -1,0 +1,50 @@
+<p>Turn a region, and you get a solid. Turn just a curve, and you get its skin: a <b>surface of revolution</b>. A lamp shade, a dome and a vase are examples. This page finds the area of such a skin, which is what you need for paint, sheet metal or heat loss.</p>
+
+<h2>A band and its slant</h2>
+<p>Take a tiny piece of the curve and turn it about the axis. It sweeps out a narrow ring, a <b>band of the surface</b>. Cut the ring open and lay it flat. You get a strip.</p>
+<ul>
+<li>Its length is the way around, $2\pi r$, where $r$ is the distance from the piece to the axis.</li>
+<li>Its width is the length of the piece itself, $ds = \sqrt{1 + f'(x)^2}\,dx$. This is the <b>slant height</b> of the band, measured along the curve.</li>
+</ul>
+<p>So one band has the area $2\pi r\,ds$, and the whole <b>surface area of revolution</b> is</p>
+<p>$$S = \int 2\pi r\,ds$$</p>
+<figure id="fig-band" data-fig="surface-area-revolution-band"><figcaption>The curve $y = \sqrt{x}$ turns about the $x$-axis. Each band is a strip that is $2\pi y$ long and $ds$ wide.</figcaption></figure>
+<p>For the graph of $f$ this means:</p>
+<table class="compare">
+<thead><tr><th>Axis</th><th>Distance $r$</th><th>Area</th></tr></thead>
+<tbody>
+<tr><th>$x$-axis</th><td>$f(x)$, if $f(x) \ge 0$</td><td>$2\pi\int_a^b f(x)\sqrt{1 + f'(x)^2}\,dx$</td></tr>
+<tr><th>$y$-axis</th><td>$x$, if $a \ge 0$</td><td>$2\pi\int_a^b x\sqrt{1 + f'(x)^2}\,dx$</td></tr>
+</tbody>
+</table>
+<p>Both formulas need a continuous derivative, as for arc length. Only the distance depends on the axis. The length element belongs to the curve.</p>
+<div class="worked">
+<p><b>Worked problem: a dish.</b> The curve $y = \frac{x^2}{4}$ from $x = 0$ to $x = 2\sqrt{3}$ is turned about the $y$-axis and makes a dish. Find its area.</p>
+<p><b>1. Distance:</b> to the $y$-axis it is $x$.</p>
+<p><b>2. Length element:</b> $y' = \frac{x}{2}$, so $ds = \sqrt{1 + \frac{x^2}{4}}\,dx$.</p>
+<p><b>3. Set up:</b> $S = 2\pi\int_0^{2\sqrt{3}} x\sqrt{1 + \frac{x^2}{4}}\,dx$.</p>
+<p><b>4. Substitute:</b> $u = 1 + \frac{x^2}{4}$, $x\,dx = 2\,du$, and $u$ runs from 1 to 4. $S = 4\pi\int_1^4 \sqrt{u}\,du = \frac{8\pi}{3}(8 - 1) = \frac{56\pi}{3} \approx 58.6$.</p>
+<p><b>5. Compare:</b> the opening is a circle with the area $\pi \cdot 12 \approx 37.7$. A dish needs more metal than a flat lid. Good.</p>
+</div>
+<p>The factor $x$ from the distance made the substitution possible. That happens often: an arc length integral may be hopeless, while the surface integral for the same curve is easy.</p>
+
+<h2>Why not straight tubes?</h2>
+<p>For volumes we used disks with straight edges and still got the exact value. Why does the skin need more care? Think of a cone whose side has the slope 1. Replace it by many tiny steps, like a staircase of tubes. The volume of the staircase gets closer and closer to that of the cone. But the skin of the tubes stays too small by the factor $\sqrt{2}$, however fine the steps are. The slant is a matter of direction, and small steps do not change directions.</p>
+
+<h2>A surprise on the ball</h2>
+<div class="worked">
+<p><b>Worked problem: a zone of a sphere.</b> Turn $y = \sqrt{R^2 - x^2}$ from $x = a$ to $x = b$ about the $x$-axis. This gives the part of a ball's skin between two parallel cuts, a <b>zone of a sphere</b>.</p>
+<p><b>1. Derivative:</b> $y' = \frac{-x}{\sqrt{R^2 - x^2}}$.</p>
+<p><b>2. Length element:</b> $1 + (y')^2 = \frac{R^2 - x^2 + x^2}{R^2 - x^2} = \frac{R^2}{y^2}$, so $ds = \frac{R}{y}\,dx$.</p>
+<p><b>3. Area:</b> $S = 2\pi\int_a^b y \cdot \frac{R}{y}\,dx = 2\pi R(b - a)$.</p>
+</div>
+<p>The $y$ cancels. So the area depends only on the distance between the cuts, not on where you cut. Near the edge the bands are shorter but slant more, and the two effects balance exactly. With $a = -R$ and $b = R$ you get the whole sphere, $4\pi R^2$. (At the two ends the tangent is vertical and $y'$ does not exist. Take cuts close to the ends and let them move there: the limit is the same.)</p>
+<figure id="fig-globe" data-fig="surface-area-revolution-globe"><figcaption>The cut at 30° N is half a radius above the equator. So half of the northern skin lies below it and half above.</figcaption></figure>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>$dx$ instead of $ds$.</b> $\int 2\pi y\,dx$ is the area of straight tubes. It is too small.</li>
+<li><b>The wrong distance.</b> For the $y$-axis the distance is $x$, even if the curve is given as $y = f(x)$.</li>
+<li><b>$\pi y^2$.</b> That is the area of a slice and leads to a volume.</li>
+<li><b>Forgotten ends.</b> The formula gives the side only. A closed can needs its lid and its bottom too.</li>
+</ul>

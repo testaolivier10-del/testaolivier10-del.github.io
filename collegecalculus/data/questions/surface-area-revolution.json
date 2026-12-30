@@ -1,0 +1,547 @@
+{
+ "stimuli": {
+  "surface-area-revolution-s1": {
+   "kind": "visual",
+   "title": "A trumpet end",
+   "text": "The curve $y = \\sqrt{x}$ from $x = \\frac{3}{4}$ to $x = 2$ is turned about the $x$-axis. It makes a surface that is open at both ends. The unit is 1 dm (10 cm).",
+   "invented": true,
+   "figure": "surface-area-revolution-band"
+  },
+  "surface-area-revolution-s2": {
+   "kind": "visual",
+   "title": "Belts on a globe",
+   "text": "Take the Earth as a ball with the radius $R = 6371$ km. The picture shows cuts at right angles to its axis. The area of the skin between two cuts is $2\\pi R h$, where $h$ is the distance between the cuts.",
+   "invented": true,
+   "figure": "surface-area-revolution-globe"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-surface-area-revolution-1",
+   "unit": "physical-applications",
+   "topic": "surface-area-revolution",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Simplify $1 + (y')^2$ and write it as one formula in $x$.",
+   "stimulus": "surface-area-revolution-s1",
+   "why": {
+    "correct": "$y' = \\frac{1}{2\\sqrt{x}}$, and its square is $\\frac{1}{4x}$. So the sum is $1 + \\frac{1}{4x} = \\frac{4x + 1}{4x}$."
+   },
+   "expr": {
+    "answer": "1+1/(4x)",
+    "domain": [
+     0.75,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "1+1/(2sqrt(x))",
+      "why": "Square the derivative first."
+     },
+     {
+      "expr": "1+1/(2x)",
+      "why": "Square the 2 as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-surface-area-revolution-2",
+   "unit": "physical-applications",
+   "topic": "surface-area-revolution",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Multiply $y = \\sqrt{x}$ by $\\sqrt{1 + (y')^2}$ and simplify.",
+   "stimulus": "surface-area-revolution-s1",
+   "why": {
+    "correct": "$\\sqrt{x} \\cdot \\sqrt{1 + \\frac{1}{4x}} = \\sqrt{x + \\frac{1}{4}}$. Under one root the $x$ in the denominator cancels."
+   },
+   "expr": {
+    "answer": "sqrt(x+1/4)",
+    "domain": [
+     0.75,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "sqrt(x)+1/2",
+      "why": "The root of a sum is not the sum of the roots."
+     },
+     {
+      "expr": "x+1/4",
+      "why": "The root is still there."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-surface-area-revolution-3",
+   "unit": "physical-applications",
+   "topic": "surface-area-revolution",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the area of the surface. Give the exact value.",
+   "stimulus": "surface-area-revolution-s1",
+   "why": {
+    "correct": "$2\\pi\\int_{3/4}^{2} \\sqrt{x + \\frac{1}{4}}\\,dx = \\frac{4\\pi}{3}\\left[\\left(x + \\frac{1}{4}\\right)^{3/2}\\right]_{3/4}^{2} = \\frac{4\\pi}{3}\\left(\\frac{27}{8} - 1\\right) = \\frac{19\\pi}{6} \\approx 9.95$."
+   },
+   "expr": {
+    "answer": "19pi/6",
+    "mistakes": [
+     {
+      "expr": "19pi/12",
+      "why": "The way around is $2\\pi y$, not $\\pi y$."
+     },
+     {
+      "expr": "9pi/2",
+      "why": "The lower limit gives 1, not 0. Subtract it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-surface-area-revolution-4",
+   "unit": "physical-applications",
+   "topic": "surface-area-revolution",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The sheet metal has a mass of 80 g per square decimeter. What is the mass of the trumpet end, in grams?",
+   "stimulus": "surface-area-revolution-s1",
+   "why": {
+    "correct": "$80 \\cdot \\frac{19\\pi}{6} \\approx 796$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      80,
+      {
+       "fn": "value",
+       "args": [
+        "19pi/6",
+        0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 432,
+      "why": "Use the area of the surface, not the volume or another integral."
+     },
+     {
+      "value": 253.3,
+      "why": "The factor $\\pi$ is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-surface-area-revolution-5",
+   "unit": "physical-applications",
+   "topic": "surface-area-revolution",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What part of the Earth's surface lies between 30° N and 30° S? Give a decimal.",
+   "stimulus": "surface-area-revolution-s2",
+   "why": {
+    "correct": "The cuts are at the heights $R\\sin 30^{\\circ} = \\frac{R}{2}$ and $-\\frac{R}{2}$. So $h = R$, half of the full height $2R$. That is one half of the surface: 0.5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "value",
+         "args": [
+          "sin(pi/6)",
+          0
+         ]
+        }
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.333,
+      "why": "60 of 180 degrees are one third, but the area goes with the height, not with the angle."
+     },
+     {
+      "value": 0.25,
+      "why": "That is the part between the equator and 30° N."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-surface-area-revolution-6",
+   "unit": "physical-applications",
+   "topic": "surface-area-revolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What area lies north of 60° N, in millions of square kilometers?",
+   "stimulus": "surface-area-revolution-s2",
+   "why": {
+    "correct": "$h = R(1 - \\sin 60^{\\circ}) \\approx 0.134R$. The area is $2\\pi \\cdot 6371^2 \\cdot 0.134 \\approx 34.2$ million km²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "value",
+         "args": [
+          "2pi*x^2",
+          6371
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "value",
+           "args": [
+            "sin(pi/3)",
+            0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      1000000
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 127.5,
+      "why": "That is the area for $h = \\frac{R}{2}$. At 60° the cut is higher up."
+     },
+     {
+      "value": 220.9,
+      "why": "You used $h = R\\sin 60^{\\circ}$. That is the part between the equator and 60° N."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-surface-area-revolution-7",
+   "unit": "physical-applications",
+   "topic": "surface-area-revolution",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Compare the part between the equator and 30° N with the part between 30° N and the pole.",
+   "stimulus": "surface-area-revolution-s2",
+   "options": [
+    "The first part is larger, since the Earth is widest there",
+    "The second part is larger, since 60 degrees are more than 30",
+    "Both have the same area",
+    "The first part has about two thirds of the area, since it is closer to the equator than the other"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The area of a belt depends on its height $h$ alone.",
+    "options": [
+     "It is wider, but its skin runs almost straight up, so there is less slant.",
+     "Near the pole the circles are short.",
+     "Right: both have the height $\\frac{R}{2}$.",
+     "The height decides, and both are $\\frac{R}{2}$ high."
+    ]
+   }
+  },
+  {
+   "id": "ccl-surface-area-revolution-8",
+   "unit": "physical-applications",
+   "topic": "surface-area-revolution",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A round loaf is a half ball with an even crust. It is cut into slices of equal thickness by cuts at right angles to its flat bottom. Which slice has the most crust on its round side?",
+   "stimulus": "surface-area-revolution-s2",
+   "options": [
+    "The middle slice, since it is the largest",
+    "All slices have the same",
+    "The two end pieces, since most of what they have is crust",
+    "It depends on the radius of the loaf"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Zone: $2\\pi R h$. Half of it: $\\pi R h$, the same for each slice.",
+    "options": [
+     "It is the tallest, but the crust there runs almost straight across the slice.",
+     "Right: each one is half of a zone with the same distance between the cuts.",
+     "Their crust slants a lot, but its circles are short. The two effects balance.",
+     "For each radius the slices agree with one another."
+    ]
+   }
+  },
+  {
+   "id": "ccl-surface-area-revolution-9",
+   "unit": "physical-applications",
+   "topic": "surface-area-revolution",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "The line $y = \\frac{3x}{4}$ from 0 to 8 is turned about the $x$-axis. Find the area of the cone, without its base. Give the exact value.",
+   "why": {
+    "correct": "$\\sqrt{1 + (y')^2} = \\sqrt{1 + \\frac{9}{16}} = \\frac{5}{4}$. $2\\pi\\int_0^8 \\frac{3x}{4} \\cdot \\frac{5}{4}\\,dx = 2\\pi \\cdot \\frac{15}{16} \\cdot 32 = 60\\pi$. The known formula agrees: $\\pi \\cdot 6 \\cdot 10 = 60\\pi$."
+   },
+   "expr": {
+    "answer": "60pi",
+    "mistakes": [
+     {
+      "expr": "48pi",
+      "why": "You used $dx$ instead of the length element. The factor $\\frac{5}{4}$ is missing."
+     },
+     {
+      "expr": "96pi",
+      "why": "That is the volume of the cone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-surface-area-revolution-10",
+   "unit": "physical-applications",
+   "topic": "surface-area-revolution",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The curve $y = \\frac{x^3}{3}$ from 0 to 1 is turned about the $x$-axis. Find the area of the surface. Give the exact value.",
+   "why": {
+    "correct": "$y' = x^2$. $2\\pi\\int_0^1 \\frac{x^3}{3}\\sqrt{1 + x^4}\\,dx$. With $u = 1 + x^4$ this is $\\frac{2\\pi}{12}\\int_1^2 \\sqrt{u}\\,du = \\frac{\\pi}{9}\\left(2\\sqrt{2} - 1\\right) \\approx 0.64$."
+   },
+   "expr": {
+    "answer": "pi/9*(2sqrt(2)-1)",
+    "mistakes": [
+     {
+      "expr": "pi/9*2sqrt(2)",
+      "why": "Subtract the value at the lower limit, where $u = 1$."
+     },
+     {
+      "expr": "4pi/9*(2sqrt(2)-1)",
+      "why": "$du = 4x^3\\,dx$ gives the factor $\\frac{1}{4}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-surface-area-revolution-11",
+   "unit": "physical-applications",
+   "topic": "surface-area-revolution",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The curve $y = \\frac{x^2}{2}$ from $x = 0$ to $x = \\sqrt{3}$ is turned about the <i>$y$-axis</i>. Find the area of the surface. Give the exact value.",
+   "why": {
+    "correct": "The distance to the $y$-axis is $x$, and $y' = x$. $2\\pi\\int_0^{\\sqrt{3}} x\\sqrt{1 + x^2}\\,dx = \\frac{2\\pi}{3}\\left[(1 + x^2)^{3/2}\\right]_0^{\\sqrt{3}} = \\frac{2\\pi}{3}(8 - 1) = \\frac{14\\pi}{3}$."
+   },
+   "expr": {
+    "answer": "14pi/3",
+    "mistakes": [
+     {
+      "expr": "16pi/3",
+      "why": "Subtract the value at $x = 0$, which is 1."
+     },
+     {
+      "expr": "28pi/3",
+      "why": "With $u = 1 + x^2$ you have $x\\,dx = \\frac{1}{2}du$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-surface-area-revolution-12",
+   "unit": "physical-applications",
+   "topic": "surface-area-revolution",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The curve $y = e^x$, $0 \\le x \\le 1$, is turned about the $y$-axis. Which integral gives the area of the surface?",
+   "options": [
+    "$2\\pi\\int_0^1 e^x\\sqrt{1 + e^{2x}}\\,dx$",
+    "$2\\pi\\int_0^1 x e^x\\,dx$",
+    "$2\\pi\\int_0^1 x\\sqrt{1 + e^x}\\,dx$",
+    "$2\\pi\\int_0^1 x\\sqrt{1 + e^{2x}}\\,dx$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The axis changes only the distance. The length element belongs to the curve.",
+    "options": [
+     "That is for the $x$-axis, where the distance is $y = e^x$.",
+     "That is the volume with shells.",
+     "The derivative has to be squared: $e^{2x}$.",
+     "Right: the distance to the $y$-axis is $x$, and the length element stays the same."
+    ]
+   }
+  },
+  {
+   "id": "ccl-surface-area-revolution-13",
+   "unit": "physical-applications",
+   "topic": "surface-area-revolution",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Turn $y = \\cosh x$, $0 \\le x \\le 1$, about the $x$-axis. Find the area. Use $\\cosh^2 x = \\frac{1 + \\cosh 2x}{2}$ and give the exact value.",
+   "why": {
+    "correct": "$\\sqrt{1 + \\sinh^2 x} = \\cosh x$. So the area is $2\\pi\\int_0^1 \\cosh^2 x\\,dx = \\pi\\int_0^1 (1 + \\cosh 2x)\\,dx = \\pi\\left(1 + \\frac{\\sinh 2}{2}\\right) \\approx 8.84$."
+   },
+   "expr": {
+    "answer": "pi*(1+sinh(2)/2)",
+    "mistakes": [
+     {
+      "expr": "pi*(1+sinh(2))",
+      "why": "The antiderivative of $\\cosh 2x$ is $\\frac{1}{2}\\sinh 2x$."
+     },
+     {
+      "expr": "2pi*sinh(1)",
+      "why": "That uses $\\cosh x$ once. It appears twice: as the distance and in the length element."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-surface-area-revolution-14",
+   "unit": "physical-applications",
+   "topic": "surface-area-revolution",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For a volume you may treat a thin slice as a disk with a straight edge. For the area of the skin you may not treat the band as a straight tube. Why?",
+   "options": [
+    "The slant does not vanish in the limit",
+    "The band is thinner than the disk, so rounding matters more",
+    "The band has no volume, and adding works for volumes but not for areas",
+    "The radius changes too fast inside the band"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A cone with a slope of 1 has $\\sqrt{2}$ times the skin that straight tubes would give, no matter how many tubes you use.",
+    "options": [
+     "Right: the band is $\\sqrt{1 + m^2}$ times as wide as the tube, however thin it is.",
+     "Both get as thin as you like.",
+     "Areas can be added too.",
+     "The change of the radius does vanish in the limit."
+    ]
+   }
+  },
+  {
+   "id": "ccl-surface-area-revolution-15",
+   "unit": "physical-applications",
+   "topic": "surface-area-revolution",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All lengths of a curve and its distance to the axis are doubled. Which statements about the surface are true? Select all that apply.",
+   "options": [
+    "The way around each band doubles",
+    "The area doubles",
+    "The area becomes 4 times as large",
+    "The area becomes 8 times as large"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "An area is a product of two lengths.",
+    "options": [
+     "Right: $2\\pi r$ grows with $r$.",
+     "Two lengths double, so the area is multiplied by 4.",
+     "Right: $2 \\cdot 2 = 4$.",
+     "That is what happens to the volume."
+    ]
+   }
+  },
+  {
+   "id": "ccl-surface-area-revolution-16",
+   "unit": "physical-applications",
+   "topic": "surface-area-revolution",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Put the formula together.",
+   "why": {
+    "correct": "2π, distance, ds: the same three parts for each axis."
+   },
+   "specific": {
+    "frame": "A tiny piece of the curve sweeps out a band. Its way around is 2π times the ___. Its width is the ___. The area of the surface is the ___ of their product.",
+    "slots": {
+     "a": {
+      "label": "Radius",
+      "options": [
+       "distance to the axis",
+       "length of the curve"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The way around depends on how far the piece is from the axis."
+      }
+     },
+     "b": {
+      "label": "Width",
+      "options": [
+       "length element ds",
+       "step dx"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The band slants. Its width is measured along the curve."
+      }
+     },
+     "c": {
+      "label": "Adding up",
+      "options": [
+       "integral",
+       "derivative"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You add many bands."
+      }
+     }
+    },
+    "model": "A tiny piece of the curve sweeps out a band. Its way around is 2π times the distance to the axis. Its width is the length element ds. The area of the surface is the integral of their product."
+   }
+  }
+ ]
+}
