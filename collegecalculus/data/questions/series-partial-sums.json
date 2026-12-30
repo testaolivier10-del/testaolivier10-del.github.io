@@ -3,7 +3,7 @@
   "series-partial-sums-s1": {
    "kind": "visual",
    "title": "Bars that grow",
-   "text": "The bars show the partial sums $S_n = \\frac{3n}{n + 2}$ of a series $\\sum_{n=1}^{\\infty} a_n$. The orange piece on top of bar $n$ is the term $a_n$.",
+   "text": "The bars show the partial sums $S_n = \\frac{4n}{n + 3}$ of a series $\\sum_{n=1}^{\\infty} a_n$. The orange piece on top of bar $n$ is the term $a_n$.",
    "invented": true,
    "figure": "series-partial-sums-bars"
   },
@@ -59,13 +59,13 @@
    "q": "Find the sum of the series.",
    "stimulus": "series-partial-sums-s1",
    "why": {
-    "correct": "The sum is the limit of the partial sums: $\\frac{3n}{n + 2} \\to 3$."
+    "correct": "The sum is the limit of the partial sums: $\\frac{4n}{n + 3} \\to 4$."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      3,
+      4,
       1
      ]
     },
@@ -77,8 +77,8 @@
       "why": "That is $S_1$, the first bar."
      },
      {
-      "value": 1.5,
-      "why": "Compare the highest powers: $\\frac{3n}{n}$ gives 3."
+      "value": 1.333,
+      "why": "Compare the highest powers: $\\frac{4n}{n}$ gives 4."
      }
     ]
    }
@@ -94,7 +94,7 @@
    "q": "Find $a_4$, the orange piece of the fourth bar. You may type a fraction.",
    "stimulus": "series-partial-sums-s1",
    "why": {
-    "correct": "$a_4 = S_4 - S_3 = \\frac{12}{6} - \\frac{9}{5} = 2 - 1.8 = 0.2$."
+    "correct": "$a_4 = S_4 - S_3 = \\frac{16}{7} - \\frac{12}{6} = \\frac{2}{7} \\approx 0.286$."
    },
    "numeric": {
     "from": {
@@ -103,15 +103,15 @@
       {
        "fn": "div",
        "args": [
-        12,
-        6
+        16,
+        7
        ]
       },
       {
        "fn": "div",
        "args": [
-        9,
-        5
+        12,
+        6
        ]
       }
      ]
@@ -120,11 +120,11 @@
     "tol": 0.003,
     "mistakes": [
      {
-      "value": 2,
+      "value": 2.2857,
       "why": "That is $S_4$, the whole bar. Subtract the bar before it."
      },
      {
-      "value": 1.8,
+      "value": 2,
       "why": "That is $S_3$, the third bar."
      }
     ]
@@ -141,10 +141,10 @@
    "q": "Find a formula for $a_n$, for $n \\ge 1$.",
    "stimulus": "series-partial-sums-s1",
    "why": {
-    "correct": "$S_n - S_{n-1} = \\frac{3n}{n + 2} - \\frac{3(n - 1)}{n + 1} = \\frac{3n(n + 1) - 3(n - 1)(n + 2)}{(n + 1)(n + 2)} = \\frac{6}{(n + 1)(n + 2)}$. Check: $a_1 = \\frac{6}{6} = 1 = S_1$."
+    "correct": "$S_n - S_{n-1} = \\frac{4n}{n + 3} - \\frac{4(n - 1)}{n + 2} = \\frac{4n(n + 2) - 4(n - 1)(n + 3)}{(n + 2)(n + 3)} = \\frac{12}{(n + 2)(n + 3)}$. Check: $a_1 = \\frac{12}{12} = 1 = S_1$."
    },
    "expr": {
-    "answer": "6/((n+1)(n+2))",
+    "answer": "12/((n+2)(n+3))",
     "lhs": "a_n =",
     "vars": [
      "n"
@@ -155,11 +155,11 @@
     ],
     "mistakes": [
      {
-      "expr": "3n/(n+2)",
+      "expr": "4n/(n+3)",
       "why": "That is the partial sum $S_n$. The term is the difference of two partial sums."
      },
      {
-      "expr": "6/((n+2)(n+3))",
+      "expr": "12/((n+3)(n+4))",
       "why": "That is $S_{n+1} - S_n$, the next term."
      }
     ]
@@ -173,22 +173,22 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "How much do all terms after the tenth add up to?",
+   "q": "How much do all terms after the ninth add up to?",
    "stimulus": "series-partial-sums-s1",
    "options": [
     "0, since the bars have almost stopped growing",
-    "0.5",
-    "2.5",
+    "1",
+    "3",
     "The rest has no end, so it has no sum"
    ],
    "correct": 1,
    "why": {
     "correct": "The gap between a bar and the dashed line is the tail.",
     "options": [
-     "The tenth bar has the height 2.5. There is still a gap to 3.",
-     "Right: the whole sum is 3 and $S_{10} = \\frac{30}{12} = 2.5$.",
-     "That is what the first ten terms add up to.",
-     "The rest is a series too. Its sum is 3 minus the first ten terms."
+     "The ninth bar has the height 3. There is still a gap to 4.",
+     "Right: the whole sum is 4 and $S_9 = \\frac{36}{12} = 3$.",
+     "That is what the first nine terms add up to.",
+     "The rest is a series too. Its sum is 4 minus the first nine terms."
     ]
    }
   },
@@ -327,7 +327,7 @@
    "why": {
     "correct": "A series has a sum if the sequence $S_n$ has a limit.",
     "options": [
-     "The terms can go to 0 while the sum is 3.",
+     "The terms can go to 0 while the sum is 4.",
      "Right: add the first $n$ terms, and then let $n$ go to infinity.",
      "Nobody can finish these additions. That is why we need a limit.",
      "With negative terms, the partial sums can pass the limit and come back."
