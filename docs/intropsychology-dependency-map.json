@@ -388,7 +388,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "significance and effect size explained"
   },
@@ -540,8 +543,9 @@
    "chapter": "brain-behavior",
    "kind": "concept",
    "practices": [
-    1,
-    2
+    2,
+    3,
+    4
    ],
    "searchPhrase": "how the brain is studied explained"
   },
@@ -2796,6 +2800,114 @@
    ]
   },
   {
+   "id": "inferential-statistics",
+   "term": "inferential statistics",
+   "aliases": [
+    "inferential statistic"
+   ],
+   "taughtIn": "statistical-inference-psych",
+   "dependsOn": [
+    "descriptive-statistics",
+    "sample",
+    "population"
+   ]
+  },
+  {
+   "id": "null-hypothesis",
+   "term": "null hypothesis",
+   "aliases": [
+    "null hypotheses"
+   ],
+   "taughtIn": "statistical-inference-psych",
+   "dependsOn": [
+    "hypothesis"
+   ]
+  },
+  {
+   "id": "p-value",
+   "term": "p value",
+   "aliases": [
+    "p-value",
+    "p values",
+    "p-values"
+   ],
+   "taughtIn": "statistical-inference-psych",
+   "dependsOn": [
+    "null-hypothesis"
+   ]
+  },
+  {
+   "id": "statistical-significance",
+   "term": "statistical significance",
+   "aliases": [
+    "statistically significant"
+   ],
+   "taughtIn": "statistical-inference-psych",
+   "dependsOn": [
+    "p-value"
+   ]
+  },
+  {
+   "id": "effect-size",
+   "term": "effect size",
+   "aliases": [
+    "effect sizes",
+    "Cohen’s d",
+    "Cohen's d"
+   ],
+   "taughtIn": "statistical-inference-psych",
+   "dependsOn": [
+    "standard-deviation"
+   ]
+  },
+  {
+   "id": "confidence-interval",
+   "term": "confidence interval",
+   "aliases": [
+    "confidence intervals"
+   ],
+   "taughtIn": "statistical-inference-psych",
+   "dependsOn": [
+    "sample",
+    "population"
+   ]
+  },
+  {
+   "id": "false-positive",
+   "term": "false positive",
+   "aliases": [
+    "false positives",
+    "Type I error",
+    "type I errors"
+   ],
+   "taughtIn": "statistical-inference-psych",
+   "dependsOn": [
+    "statistical-significance"
+   ]
+  },
+  {
+   "id": "false-negative",
+   "term": "false negative",
+   "aliases": [
+    "false negatives",
+    "Type II error",
+    "type II errors"
+   ],
+   "taughtIn": "statistical-inference-psych",
+   "dependsOn": [
+    "statistical-significance"
+   ]
+  },
+  {
+   "id": "statistical-power",
+   "term": "statistical power",
+   "aliases": [],
+   "taughtIn": "statistical-inference-psych",
+   "dependsOn": [
+    "false-negative"
+   ]
+  },
+  {
    "id": "neuron",
    "term": "neuron",
    "aliases": [
@@ -3653,6 +3765,91 @@
    "dependsOn": [
     "cortical-remapping"
    ]
+  },
+  {
+   "id": "lesion",
+   "term": "lesion",
+   "aliases": [
+    "lesions"
+   ],
+   "taughtIn": "studying-brain",
+   "dependsOn": []
+  },
+  {
+   "id": "eeg",
+   "term": "electroencephalogram",
+   "aliases": [
+    "EEG",
+    "electroencephalography"
+   ],
+   "taughtIn": "studying-brain",
+   "dependsOn": [
+    "action-potential"
+   ]
+  },
+  {
+   "id": "ct-scan",
+   "term": "CT scan",
+   "aliases": [
+    "CT scans",
+    "CT"
+   ],
+   "taughtIn": "studying-brain",
+   "dependsOn": []
+  },
+  {
+   "id": "mri",
+   "term": "magnetic resonance imaging",
+   "aliases": [
+    "MRI"
+   ],
+   "taughtIn": "studying-brain",
+   "dependsOn": []
+  },
+  {
+   "id": "fmri",
+   "term": "functional MRI",
+   "aliases": [
+    "fMRI"
+   ],
+   "taughtIn": "studying-brain",
+   "dependsOn": [
+    "mri"
+   ]
+  },
+  {
+   "id": "pet-scan",
+   "term": "PET scan",
+   "aliases": [
+    "PET scans",
+    "PET",
+    "positron emission tomography"
+   ],
+   "taughtIn": "studying-brain",
+   "dependsOn": []
+  },
+  {
+   "id": "tms",
+   "term": "transcranial magnetic stimulation",
+   "aliases": [
+    "TMS"
+   ],
+   "taughtIn": "studying-brain",
+   "dependsOn": []
+  },
+  {
+   "id": "spatial-resolution",
+   "term": "spatial resolution",
+   "aliases": [],
+   "taughtIn": "studying-brain",
+   "dependsOn": []
+  },
+  {
+   "id": "temporal-resolution",
+   "term": "temporal resolution",
+   "aliases": [],
+   "taughtIn": "studying-brain",
+   "dependsOn": []
   }
  ],
  "circularDependencies": []

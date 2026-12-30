@@ -1,0 +1,592 @@
+{
+ "stimuli": {
+  "studying-brain-s1": {
+   "kind": "quantitative",
+   "title": "Four tools",
+   "text": "The numbers are typical values, rounded.",
+   "invented": true,
+   "table": {
+    "caption": "How sharp each tool is in space and time (invented data for practice)",
+    "cols": [
+     "Method",
+     "Smallest area it can tell apart",
+     "Smallest time step"
+    ],
+    "rows": [
+     [
+      "EEG",
+      "several cm",
+      "0.001 s"
+     ],
+     [
+      "fMRI",
+      "2 to 3 mm",
+      "about 2 s"
+     ],
+     [
+      "PET",
+      "about 5 mm",
+      "a minute or so"
+     ],
+     [
+      "TMS (disturbs)",
+      "about 1 cm",
+      "about 0.01 s"
+     ]
+    ]
+   }
+  },
+  "studying-brain-s2": {
+   "kind": "quantitative",
+   "title": "Blood follows thought",
+   "text": "A person taps the fingers for 1 second. The table shows the fMRI signal in the motor cortex, as a change from rest.",
+   "invented": true,
+   "table": {
+    "caption": "fMRI signal (invented data for practice)",
+    "cols": [
+     "Seconds after the tapping",
+     "Signal change (%)"
+    ],
+    "rows": [
+     [
+      "0",
+      "0.0"
+     ],
+     [
+      "2",
+      "0.4"
+     ],
+     [
+      "4",
+      "1.5"
+     ],
+     [
+      "6",
+      "2.0"
+     ],
+     [
+      "10",
+      "0.5"
+     ],
+     [
+      "16",
+      "0.0"
+     ]
+    ]
+   }
+  },
+  "studying-brain-s3": {
+   "kind": "text",
+   "title": "The salmon that seemed to think",
+   "text": "",
+   "source": "Our summary of Bennett and colleagues, 2009",
+   "passage": "<p>In 2009 Craig Bennett and colleagues put a salmon in an MRI scanner and showed it photographs of people in social situations. A scan of this kind contains many thousands of tiny blocks, and each block is tested for a change in signal. A few blocks in the salmon's brain passed the usual test. The salmon was dead. When the team used a stricter method that allows for so many tests, no block passed.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-studying-brain-1",
+   "unit": "brain-behavior",
+   "topic": "studying-brain",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which method uses a magnet to make a detailed picture of the brain's structure?",
+   "options": [
+    "MRI",
+    "PET scan",
+    "CT scan",
+    "EEG"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "MRI is a photograph. Add an \"f\", and it becomes a slow film of activity.",
+    "options": [
+     "Right: it shows soft tissue in fine detail and uses no X-rays.",
+     "It follows a radioactive substance.",
+     "It uses X-rays.",
+     "It records electrical activity and makes no picture of structure."
+    ]
+   }
+  },
+  {
+   "id": "ips-studying-brain-2",
+   "unit": "brain-behavior",
+   "topic": "studying-brain",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A team wants to know whether the brain notices a wrong word within a fifth of a second. Which tool fits best?",
+   "stimulus": "studying-brain-s1",
+   "options": [
+    "fMRI",
+    "PET",
+    "EEG",
+    "An MRI of structure"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"When\" questions need sharp timing. \"Where\" questions need sharp pictures.",
+    "options": [
+     "Its steps of about 2 seconds are ten times too slow.",
+     "It averages over a minute or so.",
+     "Right: it follows changes by the millisecond, and the question is about when.",
+     "It shows anatomy, not activity."
+    ]
+   }
+  },
+  {
+   "id": "ips-studying-brain-3",
+   "unit": "brain-behavior",
+   "topic": "studying-brain",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Another team wants to know which small part of the temporal lobe responds more to faces than to houses. Which tool fits best?",
+   "stimulus": "studying-brain-s1",
+   "options": [
+    "EEG",
+    "A CT scan",
+    "fMRI",
+    "A reaction time test"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Here \"where\" is the whole question, and a pause of seconds does no harm.",
+    "options": [
+     "It blurs activity over several centimeters.",
+     "It shows structure, not which area is active.",
+     "Right: it can tell apart areas a few millimeters wide.",
+     "It shows behavior, not a place in the brain."
+    ]
+   }
+  },
+  {
+   "id": "ips-studying-brain-4",
+   "unit": "brain-behavior",
+   "topic": "studying-brain",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many EEG time steps fit into one fMRI time step of 2 seconds?",
+   "stimulus": "studying-brain-s1",
+   "why": {
+    "correct": "$2 / 0.001 = 2000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2,
+      0.001
+     ]
+    },
+    "prob": false,
+    "tol": 10,
+    "mistakes": [
+     {
+      "value": 0.0005,
+      "why": "You divided the wrong way round. Ask how many short steps fit into the long one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-studying-brain-5",
+   "unit": "brain-behavior",
+   "topic": "studying-brain",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "fMRI shows that an area becomes active when people remember a route. What could TMS add?",
+   "stimulus": "studying-brain-s1",
+   "options": [
+    "A record of the area over several years",
+    "Whether people need the area for the task",
+    "A measure of the sugar the area uses",
+    "A sharper picture of the area"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Scans watch. TMS steps in. Stepping in is what tests a cause.",
+    "options": [
+     "That would need repeated scans.",
+     "Right: if a brief disturbance there makes them worse, the area matters and does not just join in.",
+     "PET can do that.",
+     "TMS makes no picture."
+    ]
+   }
+  },
+  {
+   "id": "ips-studying-brain-6",
+   "unit": "brain-behavior",
+   "topic": "studying-brain",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "When does the signal peak?",
+   "stimulus": "studying-brain-s2",
+   "options": [
+    "At the moment of the tapping",
+    "About 16 seconds after the tapping",
+    "About 2 seconds after the tapping",
+    "About 6 seconds after the tapping"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "fMRI does not see neurons fire. It sees fresh blood arrive.",
+    "options": [
+     "The signal is 0.0 there.",
+     "By then it is back at rest.",
+     "It is still rising, at 0.4%.",
+     "Right: the neurons fired in the first second, and the blood took several more to respond."
+    ]
+   }
+  },
+  {
+   "id": "ips-studying-brain-7",
+   "unit": "brain-behavior",
+   "topic": "studying-brain",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At rest the scanner reads 850 units in this area. What does it read at the peak?",
+   "stimulus": "studying-brain-s2",
+   "why": {
+    "correct": "A rise of 2.0% is $0.02 \\times 850 = 17$ units, so the reading is $850 + 17 = 867$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      850,
+      1.02
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 17,
+      "why": "That is the rise. Add it to 850."
+     },
+     {
+      "value": 852,
+      "why": "You added 2 units. The change is 2 percent of 850."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-studying-brain-8",
+   "unit": "brain-behavior",
+   "topic": "studying-brain",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same person taps at 0 seconds and again at 1 second. What is the problem for fMRI?",
+   "stimulus": "studying-brain-s2",
+   "options": [
+    "The second tap uses a different area",
+    "The two responses run into each other",
+    "The brain does not respond to a second tap",
+    "The magnet stops the second tap"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Good designs space events out or vary the gaps between them.",
+    "options": [
+     "The same fingers use the same area.",
+     "Right: each lasts more than ten seconds, so they pile up in one bump.",
+     "It does. The slow signal hides it.",
+     "The magnet does not hinder movement."
+    ]
+   }
+  },
+  {
+   "id": "ips-studying-brain-9",
+   "unit": "brain-behavior",
+   "topic": "studying-brain",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A news site writes, \"The picture shows neurons lighting up.\" What would be more accurate?",
+   "stimulus": "studying-brain-s2",
+   "options": [
+    "Colors mark the thoughts a person had in the scanner",
+    "Colors mark places where blood oxygen changed more than in a comparison",
+    "Colors mark the areas that were in use, and the gray areas were idle",
+    "Colors mark the light that active neurons give off"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Always ask: more active than when?",
+    "options": [
+     "A scan does not read thoughts from colors.",
+     "Right: the colors are added by a computer after a statistical test.",
+     "Gray areas are active too. They just did not differ between the conditions.",
+     "Neurons do not glow. The colors are added later."
+    ]
+   }
+  },
+  {
+   "id": "ips-studying-brain-10",
+   "unit": "brain-behavior",
+   "topic": "studying-brain",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose a scan has 60,000 blocks and nothing at all is going on. If each block has a 0.1% chance of passing by luck, how many blocks would you expect to pass?",
+   "stimulus": "studying-brain-s3",
+   "why": {
+    "correct": "0.1% is 0.001, and $60000 \\times 0.001 = 60$ blocks."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      60000,
+      0.001
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 6000,
+      "why": "That is 10%. As a decimal, 0.1% is 0.001."
+     },
+     {
+      "value": 6,
+      "why": "That is 0.01%. As a decimal, 0.1% is 0.001."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-studying-brain-11",
+   "unit": "brain-behavior",
+   "topic": "studying-brain",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the point of scanning a dead fish?",
+   "stimulus": "studying-brain-s3",
+   "options": [
+    "To show that many tests produce false alarms",
+    "To show that fish understand people",
+    "To show that fMRI does not work",
+    "To show that scanners are unsafe for animals"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Roll a hundred dice and you will see sixes. That does not make the dice special.",
+    "options": [
+     "Right: with thousands of chances, some will come up by luck unless you correct for it.",
+     "The fish was dead, and the signals were noise.",
+     "With the correction the scan gave the right answer: nothing.",
+     "The salmon was dead before the scan."
+    ]
+   }
+  },
+  {
+   "id": "ips-studying-brain-12",
+   "unit": "brain-behavior",
+   "topic": "studying-brain",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You read a brain scan study. Which question is the one the salmon teaches you to ask?",
+   "stimulus": "studying-brain-s3",
+   "options": [
+    "Did they include animals as well as people?",
+    "Did they use a big enough scanner?",
+    "Did they correct for the number of tests?",
+    "Did they show photographs or words?"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Correction is standard practice today, in part thanks to a fish.",
+    "options": [
+     "The fish was a warning about statistics, not a model for people.",
+     "A stronger scanner does not remove false alarms by itself.",
+     "Right: without it, a few colored spots mean little.",
+     "The kind of stimulus is not the lesson here."
+    ]
+   }
+  },
+  {
+   "id": "ips-studying-brain-13",
+   "unit": "brain-behavior",
+   "topic": "studying-brain",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match each need to a tool.",
+   "why": {
+    "correct": "Speed, chemistry, timing: each tool has its strong point."
+   },
+   "specific": {
+    "frame": "A patient hit her head an hour ago, and doctors must look for bleeding fast: ___. A researcher wants to see where a drug attaches to receptor sites: ___. A sleep lab follows brain activity all night: ___.",
+    "slots": {
+     "a": {
+      "label": "Bleeding",
+      "options": [
+       "CT scan",
+       "PET scan"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "PET takes longer and shows chemistry. A CT scan takes minutes."
+      }
+     },
+     "b": {
+      "label": "Receptor sites",
+      "options": [
+       "PET scan",
+       "EEG"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "EEG records electrical activity and says nothing about receptor sites."
+      }
+     },
+     "c": {
+      "label": "All night",
+      "options": [
+       "EEG",
+       "fMRI"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sleeping all night in a loud, narrow scanner is hardly practical."
+      }
+     }
+    },
+    "model": "Doctors use a CT scan to look for bleeding, a PET scan shows where a drug attaches, and an EEG follows the brain all night."
+   }
+  },
+  {
+   "id": "ips-studying-brain-14",
+   "unit": "brain-behavior",
+   "topic": "studying-brain",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these methods can show that an area is needed for a task, and not just active during it? Select all that apply.",
+   "options": [
+    "Taking an fMRI scan during the task",
+    "Disturbing the area with TMS",
+    "Measuring the size of the area with MRI",
+    "Recording an EEG during the task"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "To test a need, something has to be taken away or disturbed.",
+    "options": [
+     "This too shows a link.",
+     "Right: the researcher changes the area and watches the task.",
+     "Size says nothing about what happens during the task.",
+     "This shows activity that goes along with the task."
+    ]
+   }
+  },
+  {
+   "id": "ips-studying-brain-15",
+   "unit": "brain-behavior",
+   "topic": "studying-brain",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "To test whether a spot is needed for reading, a team gives TMS over that spot on Monday and no TMS on Tuesday. Everyone reads worse on Monday. What should the team have added?",
+   "options": [
+    "A PET scan of the people on Tuesday",
+    "An easier text on the Monday",
+    "TMS over a spot not linked to reading",
+    "A group of people who cannot read"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Mixing up the order of the days would help too. Otherwise Tuesday readers have had practice.",
+    "options": [
+     "It would not explain why they read worse on Monday.",
+     "Then the text would differ as well, and the comparison would be worse.",
+     "Right: the clicks and taps of the coil alone might disturb reading. A second spot controls for that.",
+     "They could not do the task."
+    ]
+   }
+  },
+  {
+   "id": "ips-studying-brain-16",
+   "unit": "brain-behavior",
+   "topic": "studying-brain",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A man has a lesion in one area and can no longer name tools. Which are good reasons for caution before calling this area \"the tool center\"? Select all that apply.",
+   "options": [
+    "Other patients with damage elsewhere can still name tools",
+    "Lesions tell us nothing about what an area is for",
+    "His lesion may also have cut fibers that pass through",
+    "His brain may have reorganized since the injury"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "The strongest evidence comes when lesions, scans and stimulation point the same way.",
+    "options": [
+     "This would support a link with the area.",
+     "They tell us a great deal, if we read them with care.",
+     "Right: the area might be a road and not the destination.",
+     "Right: what you see today is not simply the old brain minus one part."
+    ]
+   }
+  },
+  {
+   "id": "ips-studying-brain-17",
+   "unit": "brain-behavior",
+   "topic": "studying-brain",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Scans show that the amygdala is active when people feel afraid. A reporter sees an active amygdala in a voter looking at a candidate and writes, \"The voter is afraid.\" What is the mistake?",
+   "options": [
+    "The amygdala is not visible in a scan",
+    "Voters do not have feelings about candidates",
+    "The amygdala is active in other states as well",
+    "The amygdala is active in one person at a time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Fear activates the amygdala\" does not mean \"the amygdala is active, so it is fear\".",
+    "options": [
+     "fMRI can show it.",
+     "They may well have them. The scan does not say which.",
+     "Right: it reacts to exciting and pleasant things too, so you cannot reason backward from activity to one feeling.",
+     "Each scan is of one person, but that is not the flaw."
+    ]
+   }
+  }
+ ]
+}
