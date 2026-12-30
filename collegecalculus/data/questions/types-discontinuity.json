@@ -1,0 +1,669 @@
+{
+ "stimuli": {
+  "types-discontinuity-s1": {
+   "kind": "quantitative",
+   "title": "Limits of four functions at 2",
+   "text": "Each row describes one function near $x = 2$. Away from 2 all four are continuous.",
+   "invented": true,
+   "table": {
+    "caption": "Behavior near 2 (invented data for practice)",
+    "cols": [
+     "Function",
+     "Limit from the left",
+     "Limit from the right",
+     "Value at 2"
+    ],
+    "rows": [
+     [
+      "$p$",
+      "5",
+      "5",
+      "none"
+     ],
+     [
+      "$q$",
+      "5",
+      "−1",
+      "5"
+     ],
+     [
+      "$r$",
+      "$\\infty$",
+      "$\\infty$",
+      "none"
+     ],
+     [
+      "$s$",
+      "4",
+      "4",
+      "7"
+     ]
+    ]
+   }
+  },
+  "types-discontinuity-s2": {
+   "kind": "visual",
+   "title": "A hole and an asymptote",
+   "text": "The graph shows $f(x) = \\frac{x^2 + x - 12}{x^2 - 2x - 3}$. The dashed line is $x = -1$.",
+   "invented": true,
+   "figure": "types-discontinuity-hole-asymptote"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-types-discontinuity-1",
+   "unit": "continuity",
+   "topic": "types-discontinuity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a discontinuity at $a$ removable?",
+   "options": [
+    "$f(a)$ does not exist",
+    "The one-sided limits differ",
+    "The graph goes to infinity near $a$",
+    "$\\lim_{x \\to a} f(x)$ exists as a number"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look at the limit, not at the value. If the limit is a number, one dot in the right place fixes the graph.",
+    "options": [
+     "A missing value also happens at vertical asymptotes, which cannot be repaired.",
+     "That is a jump. No single value can join two different heights.",
+     "Then no number fits at $a$, so nothing can be filled in.",
+     "Right: that number is the value that repairs the break."
+    ]
+   }
+  },
+  {
+   "id": "ccl-types-discontinuity-2",
+   "unit": "continuity",
+   "topic": "types-discontinuity",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which functions have a removable discontinuity at 2? Select all that apply.",
+   "stimulus": "types-discontinuity-s1",
+   "options": [
+    "$p$",
+    "$q$",
+    "$r$",
+    "$s$"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "A removable one shows the same number twice in the limit columns.",
+    "options": [
+     "Right: the limit is 5 and there is no value. Setting $p(2) = 5$ repairs it.",
+     "The two sides head for different heights, 5 and −1.",
+     "The function grows without bound, so there is no number to fill in.",
+     "Right: the limit is 4. Changing the value from 7 to 4 repairs it."
+    ]
+   }
+  },
+  {
+   "id": "ccl-types-discontinuity-3",
+   "unit": "continuity",
+   "topic": "types-discontinuity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How far apart are the two heights at the jump of $q$?",
+   "stimulus": "types-discontinuity-s1",
+   "why": {
+    "correct": "From 5 down to −1 is a distance of $5 - (-1) = 6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5,
+      -1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Subtracting a negative number adds: $5 - (-1) = 6$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-types-discontinuity-4",
+   "unit": "continuity",
+   "topic": "types-discontinuity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "$q(2) = 5$. What can you say about $q$ at 2?",
+   "stimulus": "types-discontinuity-s1",
+   "options": [
+    "It is continuous there, since the value is a limit",
+    "It is continuous from the left there",
+    "It is continuous from the right there",
+    "It has a removable discontinuity there"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A jump is often continuous from one side, depending on which piece owns the point.",
+    "options": [
+     "It is the limit from one side. The right-hand limit is −1.",
+     "Right: the left-hand limit and the value are both 5.",
+     "The right-hand limit is −1 and the value is 5.",
+     "Whatever value you choose, one side will not match it."
+    ]
+   }
+  },
+  {
+   "id": "ccl-types-discontinuity-5",
+   "unit": "continuity",
+   "topic": "types-discontinuity",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone sets $r(2) = 1000$ to repair $r$. What happens?",
+   "stimulus": "types-discontinuity-s1",
+   "options": [
+    "It has an infinite discontinuity at 2, as before",
+    "It becomes a jump discontinuity at 2",
+    "It becomes continuous, as 1000 is large enough",
+    "It becomes a removable discontinuity at 2"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The type depends on the limits, and one changed value never changes a limit.",
+    "options": [
+     "Right: close enough to 2 the outputs pass 1000 and keep growing, so they do not approach it.",
+     "A jump needs a number as the limit on each side.",
+     "The outputs near 2 pass any number you choose.",
+     "That needs a limit that is a number."
+    ]
+   }
+  },
+  {
+   "id": "ccl-types-discontinuity-6",
+   "unit": "continuity",
+   "topic": "types-discontinuity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the height of the hole at $x = 3$?",
+   "stimulus": "types-discontinuity-s2",
+   "why": {
+    "correct": "Factor: $\\frac{(x + 4)(x - 3)}{(x + 1)(x - 3)} = \\frac{x + 4}{x + 1}$ for $x \\ne 3$. At 3 this gives $\\frac{7}{4} = 1.75$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      7,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The top is 0 at 3, but the bottom is 0 too. Cancel first."
+     },
+     {
+      "value": 4,
+      "why": "That is the height at $x = 0$. Put 3 into the simplified form."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-types-discontinuity-7",
+   "unit": "continuity",
+   "topic": "types-discontinuity",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the break at $x = -1$ of a different type from the one at $x = 3$?",
+   "stimulus": "types-discontinuity-s2",
+   "options": [
+    "The top is 0 at both inputs",
+    "$f$ has a value at 3 but not at −1",
+    "The factor $x + 1$ does not cancel",
+    "−1 is negative and 3 is positive"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A factor that cancels leaves a hole. A factor that stays in the bottom gives a vertical asymptote.",
+    "options": [
+     "At $-1$ the top is $1 - 1 - 12 = -12$.",
+     "$f$ has no value at either input.",
+     "Right: near −1 the bottom goes to 0 while the top stays near −12, so the outputs grow without bound.",
+     "The sign of the input plays no part."
+    ]
+   }
+  },
+  {
+   "id": "ccl-types-discontinuity-8",
+   "unit": "continuity",
+   "topic": "types-discontinuity",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write a formula for the continuous extension of $f$ to $x = 3$. Simplify it so that it has a value at 3.",
+   "stimulus": "types-discontinuity-s2",
+   "why": {
+    "correct": "Cancel $x - 3$: $\\frac{x + 4}{x + 1}$. It agrees with $f$ for $x \\ne 3$ and has the value $\\frac{7}{4}$ at 3."
+   },
+   "expr": {
+    "answer": "(x+4)/(x+1)",
+    "domain": [
+     0,
+     5
+    ],
+    "mistakes": [
+     {
+      "expr": "(x-4)/(x+1)",
+      "why": "Check the factoring: $(x + 4)(x - 3) = x^2 + x - 12$."
+     },
+     {
+      "expr": "(x+4)/(x-1)",
+      "why": "Check the bottom: $(x + 1)(x - 3) = x^2 - 2x - 3$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-types-discontinuity-9",
+   "unit": "continuity",
+   "topic": "types-discontinuity",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At how many inputs is $f$ discontinuous?",
+   "stimulus": "types-discontinuity-s2",
+   "why": {
+    "correct": "The denominator is 0 at −1 and at 3. Canceling explains the type at 3, but $f$ still has no value there. So there are 2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "A hole counts as well: $f(3)$ does not exist."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-types-discontinuity-10",
+   "unit": "continuity",
+   "topic": "types-discontinuity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which value $k$ makes the discontinuity of $\\frac{x^2 + kx - 10}{x - 2}$ at 2 removable?",
+   "why": {
+    "correct": "The top must be 0 at 2 so that $x - 2$ cancels: $4 + 2k - 10 = 0$, so $k = 3$. Then the top is $(x - 2)(x + 5)$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        10,
+        4
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -3,
+      "why": "Check with $x = 2$: $4 - 6 - 10 = -12$, not 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-types-discontinuity-11",
+   "unit": "continuity",
+   "topic": "types-discontinuity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Let $f(x) = \\frac{|x^2 - 4|}{x - 2}$. How large is the jump at $x = 2$?",
+   "why": {
+    "correct": "For $x$ just above 2, $f(x) = x + 2$, with limit 4. Just below 2, $x^2 - 4$ is negative, so $f(x) = -(x + 2)$, with limit −4. The jump is $4 - (-4) = 8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4,
+      -4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The absolute value matters: on the left of 2 the fraction is negative."
+     },
+     {
+      "value": 4,
+      "why": "That is the height on the right. Measure from −4 up to 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-types-discontinuity-12",
+   "unit": "continuity",
+   "topic": "types-discontinuity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "$\\frac{1 - \\cos x}{x^2}$ has no value at 0. Which value there makes it continuous?",
+   "why": {
+    "correct": "Multiply top and bottom by $1 + \\cos x$: $\\frac{\\sin^2 x}{x^2} \\cdot \\frac{1}{1 + \\cos x}$. The limit at 0 is $1 \\cdot \\frac{1}{2} = \\frac{1}{2}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "That is the limit of $\\frac{1 - \\cos x}{x}$. Here the bottom is $x^2$."
+     },
+     {
+      "value": 1,
+      "why": "The factor $\\frac{1}{1 + \\cos x}$ is $\\frac{1}{2}$ at 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-types-discontinuity-13",
+   "unit": "continuity",
+   "topic": "types-discontinuity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What kind of discontinuity does $\\sin\\left(\\frac{1}{x}\\right)$ have at 0?",
+   "options": [
+    "Removable: $\\sin 0 = 0$ fits",
+    "Oscillating: it settles on no height",
+    "Jump: from −1 up to 1 at 0",
+    "Infinite: $\\frac{1}{x}$ grows without bound"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "No limit exists on either side, and yet the function stays bounded.",
+    "options": [
+     "Near 0 the input $\\frac{1}{x}$ is huge, not 0. The outputs keep running from −1 to 1.",
+     "Right: however close you get to 0, the function still reaches both 1 and −1.",
+     "A jump needs one height on each side. Here each side has none.",
+     "$\\frac{1}{x}$ does, but its sine stays between −1 and 1."
+    ]
+   }
+  },
+  {
+   "id": "ccl-types-discontinuity-14",
+   "unit": "continuity",
+   "topic": "types-discontinuity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What about $x \\sin\\left(\\frac{1}{x}\\right)$ at 0?",
+   "options": [
+    "It has an oscillating discontinuity",
+    "It has a jump discontinuity",
+    "It is continuous at 0 as it stands",
+    "It has a removable discontinuity"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Setting the value at 0 to be 0 repairs it.",
+    "options": [
+     "It does wiggle, but the wiggles shrink to height 0.",
+     "Both one-sided limits are 0.",
+     "It has no value at 0, since $\\frac{1}{0}$ does not exist.",
+     "Right: it lies between $-|x|$ and $|x|$, so the squeeze theorem gives the limit 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-types-discontinuity-15",
+   "unit": "continuity",
+   "topic": "types-discontinuity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The greatest whole number that is not above $u$ is written ⌊<i>u</i>⌋, so ⌊2.7⌋ = 2. At how many inputs in $0 \\lt x \\lt 3$ does ⌊2<i>x</i>⌋ jump?",
+   "why": {
+    "correct": "It jumps where $2x$ is a whole number: $x = 0.5, 1, 1.5, 2, 2.5$. That is 5 inputs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      6,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "You counted whole numbers $x$. It jumps when $2x$ is whole."
+     },
+     {
+      "value": 6,
+      "why": "0 and 3 are not inside the interval."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-types-discontinuity-16",
+   "unit": "continuity",
+   "topic": "types-discontinuity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which function has a removable discontinuity at 1 and an infinite one at −2?",
+   "options": [
+    "$\\frac{x - 1}{(x - 1)(x + 2)}$",
+    "$\\frac{x + 2}{(x - 1)(x + 2)}$",
+    "$\\frac{1}{(x - 1)(x + 2)}$",
+    "$\\frac{(x - 1)(x + 2)}{x - 1}$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Holes come from factors shared by top and bottom. Asymptotes come from factors left in the bottom.",
+    "options": [
+     "Right: $x - 1$ cancels and leaves $\\frac{1}{x + 2}$, which has an asymptote at −2.",
+     "Here $x + 2$ cancels, so the hole is at −2 and the asymptote at 1.",
+     "Nothing cancels, so there is an asymptote at both inputs.",
+     "This is $x + 2$ with a hole at 1. Nothing happens at −2."
+    ]
+   }
+  },
+  {
+   "id": "ccl-types-discontinuity-17",
+   "unit": "continuity",
+   "topic": "types-discontinuity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What happens to $e^{1/x}$ at $x = 0$?",
+   "options": [
+    "Both sides approach 1",
+    "Both sides grow without bound",
+    "Left side approaches 0, right side grows without bound",
+    "Left side grows without bound, right side approaches 0"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One unbounded side is enough to call the discontinuity infinite.",
+    "options": [
+     "That would be right for $e^x$. Here $\\frac{1}{x}$ is far from 0.",
+     "From the left $\\frac{1}{x} \\to -\\infty$, and there $e^{1/x} \\to 0$.",
+     "Right: $\\frac{1}{x}$ goes to $-\\infty$ on the left and to $\\infty$ on the right.",
+     "These are swapped. Try $x = 0.1$: $e^{10}$ is large."
+    ]
+   }
+  },
+  {
+   "id": "ccl-types-discontinuity-18",
+   "unit": "continuity",
+   "topic": "types-discontinuity",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The outputs of $\\arctan\\left(\\frac{1}{x}\\right)$ jump at 0. Find the exact size of the jump.",
+   "why": {
+    "correct": "From the right $\\frac{1}{x} \\to \\infty$ and the arctangent approaches $\\frac{\\pi}{2}$. From the left it approaches $-\\frac{\\pi}{2}$. The jump is $\\frac{\\pi}{2} - \\left(-\\frac{\\pi}{2}\\right) = \\pi$."
+   },
+   "expr": {
+    "answer": "pi",
+    "mistakes": [
+     {
+      "expr": "pi/2",
+      "why": "That is the height on the right side. The left side ends at the opposite height, below the axis."
+     },
+     {
+      "expr": "0",
+      "why": "The heights have opposite signs. Subtract them; do not add them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-types-discontinuity-19",
+   "unit": "continuity",
+   "topic": "types-discontinuity",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $u(x) = \\frac{x^2 - 6x + 8}{x^2 - 16}$. Classify its two discontinuities.",
+   "why": {
+    "correct": "After canceling, $u(x) = \\frac{x - 2}{x + 4}$ for $x \\ne 4$."
+   },
+   "specific": {
+    "frame": "At x = 4 the discontinuity is ___, because ___. At x = −4 it is ___.",
+    "slots": {
+     "a": {
+      "label": "At 4",
+      "options": [
+       "removable",
+       "infinite"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The factor $x - 4$ is in the top too: $x^2 - 6x + 8 = (x - 2)(x - 4)$."
+      }
+     },
+     "b": {
+      "label": "Reason",
+      "options": [
+       "the factor x − 4 cancels",
+       "the denominator is 0 there"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is true at −4 as well. The type depends on what happens after canceling."
+      }
+     },
+     "c": {
+      "label": "At −4",
+      "options": [
+       "infinite",
+       "removable",
+       "a jump"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The top is $16 + 24 + 8 = 48$ at −4, so nothing cancels.",
+       "2": "A quotient of polynomials has no jumps."
+      }
+     }
+    },
+    "model": "At x = 4 the discontinuity is removable, because the factor x − 4 cancels. At x = −4 it is infinite."
+   }
+  },
+  {
+   "id": "ccl-types-discontinuity-20",
+   "unit": "continuity",
+   "topic": "types-discontinuity",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which discontinuities can be repaired by changing or adding a single value? Select all that apply.",
+   "options": [
+    "One where the sides reach 2 and 3",
+    "One where both sides reach 2 and the value is 0",
+    "One where the outputs grow without bound",
+    "One where the outputs swing between 0 and 1"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "You need a two-sided limit that is a number.",
+    "options": [
+     "One value cannot match both sides.",
+     "Right: change the value to 2.",
+     "There is no number that the outputs approach.",
+     "There is no limit to use as the value."
+    ]
+   }
+  }
+ ]
+}
