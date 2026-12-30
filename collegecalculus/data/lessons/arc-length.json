@@ -1,0 +1,67 @@
+{
+ "topic": "arc-length",
+ "hook": "How long is a bent wire? You could lay a string along it. But an engineer has to order the steel before the arch exists. All there is so far is an equation, and an equation is enough.",
+ "prereq": [
+  {
+   "q": "What is the derivative of $y = x^{3/2}$?",
+   "options": [
+    "$\\frac{3}{2}\\sqrt{x}$",
+    "$\\frac{3}{2}x^{5/2}$",
+    "$\\sqrt{x}$"
+   ],
+   "correct": 0,
+   "why": "Bring the exponent down and lower it by 1.",
+   "review": "power-sum-rules"
+  },
+  {
+   "q": "Find $\\int_0^1 \\sqrt{1 + 3x}\\,dx$.",
+   "options": [
+    "$\\frac{14}{9}$",
+    "$\\frac{14}{3}$",
+    "$\\frac{16}{9}$"
+   ],
+   "correct": 0,
+   "why": "With $u = 1 + 3x$: $\\frac{1}{3} \\cdot \\frac{2}{3}\\left(4^{3/2} - 1\\right) = \\frac{14}{9}$.",
+   "review": "substitution-definite"
+  }
+ ],
+ "figure": {
+  "figure": "arc-length-chords",
+  "caption": "The orange chords are a little shorter than the curve. With more chords the difference disappears."
+ },
+ "chain": [
+  {
+   "cause": "Replace the curve by short chords",
+   "effect": "each chord is the long side of a right triangle"
+  },
+  {
+   "cause": "Write the rise as slope times run",
+   "effect": "the chord is √(1 + f′(x)²) times the run"
+  },
+  {
+   "cause": "Let the chords get shorter",
+   "effect": "the sum becomes an integral"
+  }
+ ],
+ "ideas": [
+  "L = ∫ √(1 + f′(x)²) dx. The formula needs a continuous derivative.",
+  "Square the derivative first, then add 1. Often the sum is a perfect square, and the root disappears.",
+  "For x = g(y) use ∫ √(1 + g′(y)²) dy.",
+  "Check: the length is at least the straight distance between the two ends."
+ ],
+ "misconception": {
+  "wrong": "√(1 + m²) is 1 + m, so I can take the root term by term.",
+  "right": "The root of a sum is not the sum of the roots. For m = 1 you get √2 ≈ 1.41, not 2."
+ },
+ "check": [
+  "ccl-arc-length-14",
+  "ccl-arc-length-1",
+  "ccl-arc-length-2",
+  "ccl-arc-length-3",
+  "ccl-arc-length-9",
+  "ccl-arc-length-10",
+  "ccl-arc-length-12",
+  "ccl-arc-length-15"
+ ],
+ "summary": "A curve is measured with tiny chords. By the Pythagorean theorem a piece has the length √(1 + f′(x)²) dx, and the integral adds these pieces. The derivative goes into the formula, not the function. Few such integrals can be done by hand; for the others use a sum or a computer."
+}

@@ -1,0 +1,632 @@
+{
+ "stimuli": {
+  "arc-length-s1": {
+   "kind": "visual",
+   "title": "The arch of a greenhouse",
+   "text": "A steel tube follows the curve $y = 5 - 2\\cosh\\frac{x}{2}$ from $x = -3$ to $x = 3$, in meters. The two ends stand on low walls.",
+   "invented": true,
+   "figure": "arc-length-arch"
+  },
+  "arc-length-s2": {
+   "kind": "quantitative",
+   "title": "A trail through the hills",
+   "text": "A map shows a trail as a straight line of 600 m. On the way the slope of the ground was measured every 100 m. A slope of $-0.3$ means 0.3 m down for each meter on the map.",
+   "invented": true,
+   "table": {
+    "caption": "A trail through the hills (invented data for practice)",
+    "cols": [
+     "Map distance (m)",
+     "0",
+     "100",
+     "200",
+     "300",
+     "400",
+     "500",
+     "600"
+    ],
+    "rows": [
+     [
+      "Slope",
+      "−0.1",
+      "−0.3",
+      "−0.5",
+      "−0.4",
+      "−0.6",
+      "−0.2",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-arc-length-1",
+   "unit": "physical-applications",
+   "topic": "arc-length",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the derivative.",
+   "stimulus": "arc-length-s1",
+   "why": {
+    "correct": "The outer derivative of $\\cosh$ is $\\sinh$, and the inner derivative is $\\frac{1}{2}$. So $y' = -2 \\cdot \\frac{1}{2}\\sinh\\frac{x}{2} = -\\sinh\\frac{x}{2}$."
+   },
+   "expr": {
+    "answer": "-sinh(x/2)",
+    "lhs": "y' =",
+    "mistakes": [
+     {
+      "expr": "sinh(x/2)",
+      "why": "The minus sign in front of the 2 stays."
+     },
+     {
+      "expr": "-2sinh(x/2)",
+      "why": "The chain rule gives a factor $\\frac{1}{2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-arc-length-2",
+   "unit": "physical-applications",
+   "topic": "arc-length",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is $\\sqrt{1 + (y')^2}$ here, in its simplest form?",
+   "stimulus": "arc-length-s1",
+   "options": [
+    "$1 + \\sinh\\frac{x}{2}$",
+    "$\\cosh\\frac{x}{2}$",
+    "$\\sqrt{1 - \\sinh^2\\frac{x}{2}}$",
+    "$2\\cosh\\frac{x}{2}$, since the arch has the factor 2"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Use the hyperbolic identity $\\cosh^2 u - \\sinh^2 u = 1$.",
+    "options": [
+     "The root of a sum is not the sum of the roots.",
+     "Right: $1 + \\sinh^2 u = \\cosh^2 u$, and $\\cosh$ is positive.",
+     "The minus sign disappears when you square.",
+     "The factor 2 is gone after differentiating."
+    ]
+   }
+  },
+  {
+   "id": "ccl-arc-length-3",
+   "unit": "physical-applications",
+   "topic": "arc-length",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long is the tube, in meters? Give two decimals.",
+   "stimulus": "arc-length-s1",
+   "why": {
+    "correct": "$\\int_{-3}^{3} \\cosh\\frac{x}{2}\\,dx = \\left[2\\sinh\\frac{x}{2}\\right]_{-3}^{3} = 4\\sinh 1.5 \\approx 8.52$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "arcLength",
+       "args": [
+        "-sinh(x/2)",
+        0,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 4.26,
+      "why": "That is one half of the arch."
+     },
+     {
+      "value": 2.13,
+      "why": "The antiderivative of $\\cosh\\frac{x}{2}$ is $2\\sinh\\frac{x}{2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-arc-length-4",
+   "unit": "physical-applications",
+   "topic": "arc-length",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The ends are 6 m apart, and the arch rises about 2.7 m above them. Two straight poles from the ends to the top would be $2\\sqrt{3^2 + 2.7^2} \\approx 8.07$ m long. Why does the tube have to be longer?",
+   "stimulus": "arc-length-s1",
+   "options": [
+    "Because steel gets longer when it is bent",
+    "Because the poles stand on the low walls and the tube starts on the ground",
+    "Because the integral counts the part under the axis as positive",
+    "Because a straight line is the shortest way between two points"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This comparison is a useful check: a curve is at least as long as the chord between its ends.",
+    "options": [
+     "The formula measures the curve and knows nothing about the material.",
+     "Both start at the same two points.",
+     "The arch lies above the axis.",
+     "Right: each half of the arch takes a longer way than the pole."
+    ]
+   }
+  },
+  {
+   "id": "ccl-arc-length-5",
+   "unit": "physical-applications",
+   "topic": "arc-length",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate the true length of the trail with three midpoints, in meters.",
+   "stimulus": "arc-length-s2",
+   "why": {
+    "correct": "The middles are at 100, 300 and 500 m. $200\\left(\\sqrt{1 + 0.3^2} + \\sqrt{1 + 0.4^2} + \\sqrt{1 + 0.2^2}\\right) \\approx 200 \\cdot 3.1409 \\approx 628$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "sqrt",
+           "args": [
+            1.09
+           ]
+          },
+          {
+           "fn": "sqrt",
+           "args": [
+            1.16
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "sqrt",
+         "args": [
+          1.04
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 600,
+      "why": "That is the length on the map."
+     },
+     {
+      "value": 780,
+      "why": "You added the slopes to 1. Square, add 1, then take the root."
+     },
+     {
+      "value": 314.1,
+      "why": "Each piece is 200 m wide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-arc-length-6",
+   "unit": "physical-applications",
+   "topic": "arc-length",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much lower is the end than the start, in meters? Use the same midpoints.",
+   "stimulus": "arc-length-s2",
+   "why": {
+    "correct": "The drop is the integral of the slope: $200(0.3 + 0.4 + 0.2) = 180$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          0.3,
+          0.4
+         ]
+        },
+        0.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 90,
+      "why": "Each piece is 200 m wide."
+     },
+     {
+      "value": 628,
+      "why": "That is the length. For the drop, add the slopes themselves."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-arc-length-7",
+   "unit": "physical-applications",
+   "topic": "arc-length",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second trail has the slopes with the opposite signs, so it goes up. How does its length compare?",
+   "stimulus": "arc-length-s2",
+   "options": [
+    "It is the same",
+    "It is longer, since climbing takes more effort than going down does",
+    "It is shorter, since the slopes are positive",
+    "It depends on the height of the start"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In $\\sqrt{1 + (y')^2}$ the sign of $y'$ is lost.",
+    "options": [
+     "Right: the slope is squared, so its sign does not matter.",
+     "Length is not effort.",
+     "$\\sqrt{1 + m^2}$ is the same for $m$ and $-m$.",
+     "The height does not appear in the formula."
+    ]
+   }
+  },
+  {
+   "id": "ccl-arc-length-8",
+   "unit": "physical-applications",
+   "topic": "arc-length",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where the slope is $-0.6$, how many extra meters does the trail have for each 100 m on the map?",
+   "stimulus": "arc-length-s2",
+   "why": {
+    "correct": "$100\\sqrt{1 + 0.36} \\approx 116.6$. So the trail is about 16.6 m longer than on the map."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sqrt",
+         "args": [
+          1.36
+         ]
+        }
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the drop in height."
+     },
+     {
+      "value": 116.6,
+      "why": "That is the whole length. The question asks for the extra part."
+     },
+     {
+      "value": 36,
+      "why": "Take the root of 1.36 before you subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-arc-length-9",
+   "unit": "physical-applications",
+   "topic": "arc-length",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the length of $y = \\frac{1}{3}(x^2 + 2)^{3/2}$ from $x = 0$ to $x = 3$.",
+   "why": {
+    "correct": "$y' = x\\sqrt{x^2 + 2}$, so $1 + (y')^2 = 1 + x^4 + 2x^2 = (x^2 + 1)^2$. The length is $\\int_0^3 (x^2 + 1)\\,dx = 9 + 3 = 12$."
+   },
+   "expr": {
+    "answer": "12",
+    "mistakes": [
+     {
+      "expr": "9",
+      "why": "You lost the 1 under the root."
+     },
+     {
+      "expr": "9.22",
+      "why": "Do not use the derivative alone. Square it, add 1 and take the root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-arc-length-10",
+   "unit": "physical-applications",
+   "topic": "arc-length",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the length of $y = \\frac{x^2}{8} - \\ln x$ from $x = 1$ to $x = 4$. Give the exact value.",
+   "why": {
+    "correct": "$y' = \\frac{x}{4} - \\frac{1}{x}$ and $(y')^2 = \\frac{x^2}{16} - \\frac{1}{2} + \\frac{1}{x^2}$. Adding 1 turns $-\\frac{1}{2}$ into $+\\frac{1}{2}$: $\\left(\\frac{x}{4} + \\frac{1}{x}\\right)^2$. So the length is $\\left[\\frac{x^2}{8} + \\ln x\\right]_1^4 = \\frac{15}{8} + \\ln 4 \\approx 3.26$."
+   },
+   "expr": {
+    "answer": "15/8+ln(4)",
+    "mistakes": [
+     {
+      "expr": "15/8-ln(4)",
+      "why": "That is the change in height. After adding 1 the sign in the middle is plus."
+     },
+     {
+      "expr": "2+ln(4)",
+      "why": "Subtract the value at $x = 1$, which is $\\frac{1}{8}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-arc-length-11",
+   "unit": "physical-applications",
+   "topic": "arc-length",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "A curve is given as $x = \\frac{y^3}{3} + \\frac{1}{4y}$ from $y = 1$ to $y = 3$. Find its length. Give the exact value.",
+   "why": {
+    "correct": "Integrate with $dy$: $\\frac{dx}{dy} = y^2 - \\frac{1}{4y^2}$, and $1 + \\left(\\frac{dx}{dy}\\right)^2 = \\left(y^2 + \\frac{1}{4y^2}\\right)^2$. $\\left[\\frac{y^3}{3} - \\frac{1}{4y}\\right]_1^3 = \\left(9 - \\frac{1}{12}\\right) - \\left(\\frac{1}{3} - \\frac{1}{4}\\right) = \\frac{53}{6}$."
+   },
+   "expr": {
+    "answer": "53/6",
+    "vars": [
+     "y"
+    ],
+    "mistakes": [
+     {
+      "expr": "17/2",
+      "why": "That is the change in $x$, not the length. The middle sign becomes plus."
+     },
+     {
+      "expr": "26/3",
+      "why": "You lost the part $\\frac{1}{4y^2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-arc-length-12",
+   "unit": "physical-applications",
+   "topic": "arc-length",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $s(x)$ be the length of $y = 2x^{3/2}$ from 0 to $x$. Find a formula for $s(x)$.",
+   "why": {
+    "correct": "$y' = 3\\sqrt{x}$, so $s(x) = \\int_0^x \\sqrt{1 + 9t}\\,dt = \\left[\\frac{2}{27}(1 + 9t)^{3/2}\\right]_0^x = \\frac{2}{27}\\left((1 + 9x)^{3/2} - 1\\right)$."
+   },
+   "expr": {
+    "answer": "2/27*((1+9x)^(3/2)-1)",
+    "lhs": "s(x) =",
+    "domain": [
+     0,
+     5
+    ],
+    "mistakes": [
+     {
+      "expr": "2/27*(1+9x)^(3/2)",
+      "why": "At $x = 0$ the length has to be 0. Subtract the value at the start."
+     },
+     {
+      "expr": "2/3*((1+9x)^(3/2)-1)",
+      "why": "Divide by the inner derivative, 9."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-arc-length-13",
+   "unit": "physical-applications",
+   "topic": "arc-length",
+   "type": "expr",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which function belongs under the integral for the length of $y = \\tan x$, $0 \\le x \\le 1$? Type the integrand.",
+   "why": {
+    "correct": "$y' = \\sec^2 x$, so the integrand is $\\sqrt{1 + \\sec^4 x}$. This integral has no simple antiderivative, so in practice you would use a sum or a calculator."
+   },
+   "expr": {
+    "answer": "sqrt(1+(sec(x))^4)",
+    "domain": [
+     0,
+     1
+    ],
+    "mistakes": [
+     {
+      "expr": "sqrt(1+(tan(x))^2)",
+      "why": "That uses the function. The formula needs its derivative."
+     },
+     {
+      "expr": "sqrt(1+(sec(x))^2)",
+      "why": "Square the derivative: $(\\sec^2 x)^2 = \\sec^4 x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-arc-length-14",
+   "unit": "physical-applications",
+   "topic": "arc-length",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$\\int_0^2 \\sqrt{1 + 9x^4}\\,dx$ is the length of which curve?",
+   "options": [
+    "$y = 9x^4$ from 0 to 2",
+    "$y = 3x^2$ from 0 to 2",
+    "$y = x^3 + 5$ from 0 to 2",
+    "$y = \\frac{9x^5}{5}$ from 0 to 2, as its derivative is $9x^4$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Read $9x^4$ as $(y')^2$, so $y' = 3x^2$ or $-3x^2$.",
+    "options": [
+     "Then $(y')^2$ would be $(36x^3)^2$.",
+     "Here $3x^2$ has to be the derivative, not the function.",
+     "Right: $y' = 3x^2$. The 5 only moves the curve.",
+     "$9x^4$ is the square of the derivative."
+    ]
+   }
+  },
+  {
+   "id": "ccl-arc-length-15",
+   "unit": "physical-applications",
+   "topic": "arc-length",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone computes the length of $y = |x - 1|$ from 0 to 3 in one integral. What is the difficulty?",
+   "options": [
+    "The function has a corner at 1, so split there",
+    "The function is not continuous at 1",
+    "The derivative is negative left of 1, so the length is negative there",
+    "A line has no length by this formula"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The formula needs a continuous derivative. At the corner there is no derivative.",
+    "options": [
+     "Right: each part is a line, and the lengths add up to $3\\sqrt{2}$.",
+     "It is continuous. The two lines meet at $(1, 0)$.",
+     "The derivative gets squared.",
+     "For a line the formula gives the usual distance."
+    ]
+   }
+  },
+  {
+   "id": "ccl-arc-length-16",
+   "unit": "physical-applications",
+   "topic": "arc-length",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A smooth curve $y = f(x)$ goes from $x = 0$ to $x = 5$ and has the length $L$. Which statements are true? Select all that apply.",
+   "options": [
+    "$f(x) + 3$ has the length $L + 3$",
+    "$L$ is at least 5",
+    "$2f(x)$ has the length $2L$",
+    "$L$ equals the area under the curve"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Think of $\\sqrt{1 + (f'(x))^2}$ as the stretch factor for each step to the right.",
+    "options": [
+     "Moving the curve up does not stretch it.",
+     "Right: the integrand $\\sqrt{1 + m^2}$ is at least 1.",
+     "Only the heights are doubled, not the way across. The 1 under the root stays.",
+     "The two have different units."
+    ]
+   }
+  },
+  {
+   "id": "ccl-arc-length-17",
+   "unit": "physical-applications",
+   "topic": "arc-length",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Explain the arc length formula.",
+   "why": {
+    "correct": "It is the Pythagorean theorem, used over and over again."
+   },
+   "specific": {
+    "frame": "Cut the curve into tiny pieces. One piece is the ___ of a right triangle with the sides dx and dy. Since dy equals ___, its length is ___. The integral adds up the pieces.",
+    "slots": {
+     "a": {
+      "label": "Side",
+      "options": [
+       "longest side",
+       "area"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "You are looking for a length."
+      }
+     },
+     "b": {
+      "label": "dy",
+      "options": [
+       "f′(x) dx",
+       "f(x) dx"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The step up is slope times step to the right."
+      }
+     },
+     "c": {
+      "label": "Length",
+      "options": [
+       "√(1 + f′(x)²) dx",
+       "(1 + f′(x)) dx"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Take the root of the sum of the squares, not the sum of the sides."
+      }
+     }
+    },
+    "model": "Cut the curve into tiny pieces. One piece is the longest side of a right triangle with the sides dx and dy. Since dy equals f′(x) dx, its length is √(1 + f′(x)²) dx. The integral adds up the pieces."
+   }
+  }
+ ]
+}
