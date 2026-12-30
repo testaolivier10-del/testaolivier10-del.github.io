@@ -113,37 +113,41 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "By what percent is the median pay with a bachelor's degree higher than with a high school diploma?",
+   "q": "How many times as high is the unemployment rate without a high school diploma as with a bachelor's degree?",
    "stimulus": "higher-education-s1",
    "why": {
-    "correct": "$\\frac{1{,}578 - 966}{966} = \\frac{612}{966} = 63.4\\%$."
+    "correct": "$\\frac{6.1}{2.8} \\approx 2.2$ times."
    },
    "numeric": {
     "from": {
-     "fn": "pctChange",
+     "fn": "div",
      "args": [
-      966,
-      1578
+      6.1,
+      2.8
      ]
     },
     "prob": false,
-    "unit": "%",
-    "tol": 0.6,
-    "askUnit": false,
+    "tol": 0.05,
     "mistakes": [
      {
-      "value": 612,
-      "why": "That is the difference in dollars a week."
+      "from": {
+       "fn": "sub",
+       "args": [
+        6.1,
+        2.8
+       ]
+      },
+      "why": "That is the gap in percentage points. Divide the rates."
      },
      {
       "from": {
-       "fn": "pct",
+       "fn": "div",
        "args": [
-        612,
-        1578
+        4.3,
+        2.8
        ]
       },
-      "why": "You divided by the higher pay. The question compares with the diploma."
+      "why": "You used the row for a high school diploma."
      }
     ]
    }
@@ -226,7 +230,7 @@
    "practice": "3",
    "level": "analyze",
    "diff": 3,
-   "q": "A poster says, \"A degree will raise your pay by 63%.\" What is wrong with it?",
+   "q": "Median pay with a bachelor's degree is 63% above that with a high school diploma. A poster says, \"A degree will raise your pay by 63%.\" What is wrong with it?",
    "stimulus": "higher-education-s1",
    "options": [
     "The two groups differed before college",
