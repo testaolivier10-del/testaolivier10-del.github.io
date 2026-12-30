@@ -1,0 +1,592 @@
+{
+ "stimuli": {
+  "health-behavior-s1": {
+   "kind": "quantitative",
+   "title": "Sixty years of cigarettes",
+   "text": "Since the 1960s the National Health Interview Survey has asked adults in the United States whether they smoke cigarettes.",
+   "source": "CDC, National Center for Health Statistics, Health, United States, Tobacco Use",
+   "table": {
+    "caption": "Current cigarette smoking, adjusted for age (education: ages 25 and over)",
+    "cols": [
+     "Year and group",
+     "Adults who smoke"
+    ],
+    "rows": [
+     [
+      "1965, all adults",
+      "41.9%"
+     ],
+     [
+      "2009, all adults",
+      "20.6%"
+     ],
+     [
+      "2019, all adults",
+      "14.2%"
+     ],
+     [
+      "2019, no high school diploma",
+      "23.9%"
+     ],
+     [
+      "2019, bachelor’s degree or more",
+      "5.8%"
+     ]
+    ]
+   }
+  },
+  "health-behavior-s2": {
+   "kind": "quantitative",
+   "title": "When and where?",
+   "text": "A clinic sends a letter to 2,000 adults: \"You can have your eyes checked free of charge.\" For half of them, chosen at random, the letter has two more lines: \"I will go on ____ (day) at ____ (time).\"",
+   "invented": true,
+   "table": {
+    "caption": "Visits within six weeks (invented data for practice)",
+    "cols": [
+     "Letter",
+     "People",
+     "Came for the eye check"
+    ],
+    "rows": [
+     [
+      "Plain letter",
+      "1,000",
+      "330"
+     ],
+     [
+      "Letter with day and time to fill in",
+      "1,000",
+      "390"
+     ]
+    ]
+   }
+  },
+  "health-behavior-s3": {
+   "kind": "text",
+   "title": "Four people at a rock concert",
+   "text": "",
+   "source": "Invented passage for practice",
+   "passage": "<p>Loud concerts can damage hearing for good. In the break, a volunteer offers free earplugs and talks with four people.</p><p><b>Ivo:</b> \"My ears are fine. I have never thought about it, and I do not plan to.\"</p><p><b>Jana:</b> \"My ears rang for two days last time. I know I should do something. But music with plugs? I am not sure.\"</p><p><b>Kim:</b> \"I have ordered a good pair. They come on Friday, and the next concert is on Saturday.\"</p><p><b>Luis:</b> \"I have worn mine for two years. When I forget them, I go back home.\"</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-health-behavior-1",
+   "unit": "stress-health",
+   "topic": "health-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did the share of smokers fall from 1965 to 2019?",
+   "stimulus": "health-behavior-s1",
+   "why": {
+    "correct": "$(41.9 - 14.2)/41.9 = 0.66$, a fall of about two thirds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        41.9,
+        14.2
+       ]
+      },
+      41.9
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 27.7,
+      "why": "That is the fall in percentage points. Divide it by the share in 1965."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        14.2,
+        41.9
+       ]
+      },
+      "why": "That is the part that is left. The question asks how much is gone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-health-behavior-2",
+   "unit": "stress-health",
+   "topic": "health-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2019, how many times as common was smoking among people without a high school diploma as among people with a bachelor’s degree?",
+   "stimulus": "health-behavior-s1",
+   "why": {
+    "correct": "$23.9/5.8 = 4.1$ times as common."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      23.9,
+      5.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 18.1,
+      "why": "That is the gap in percentage points. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-health-behavior-3",
+   "unit": "stress-health",
+   "topic": "health-behavior",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best reading of the gap by education?",
+   "stimulus": "health-behavior-s1",
+   "options": [
+    "People without a diploma do not know that smoking is harmful",
+    "Life conditions shape health behavior",
+    "People with less education have less willpower",
+    "A degree protects the lungs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Health habits look like private choices. The pattern shows that they are also social.",
+    "options": [
+     "Nearly everyone knows. Knowledge alone does not explain a gap of four to one.",
+     "Right: stress, advertising, friends who smoke, access to help and money all differ between the groups.",
+     "Nothing in the data measures willpower, and the rates have fallen over the years in each group.",
+     "The table is about who smokes, not about lungs."
+    ]
+   }
+  },
+  {
+   "id": "ips-health-behavior-4",
+   "unit": "stress-health",
+   "topic": "health-behavior",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Between 1965 and 2009 came warnings on packs, higher taxes, smoke-free workplaces and programs for quitting. What makes it hard to say which one worked best?",
+   "stimulus": "health-behavior-s1",
+   "options": [
+    "The share of smokers did not change much",
+    "Laws have no influence on behavior",
+    "The survey counted too few people",
+    "They came at overlapping times"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Researchers compare states or countries that took one step at different times.",
+    "options": [
+     "It was cut in half in these years.",
+     "Studies of single measures, above all of price, show effects.",
+     "It asks tens of thousands of adults.",
+     "Right: when several things change together, their effects are tangled."
+    ]
+   }
+  },
+  {
+   "id": "ips-health-behavior-5",
+   "unit": "stress-health",
+   "topic": "health-behavior",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many more people out of 100 came when the letter asked for a day and a time?",
+   "stimulus": "health-behavior-s2",
+   "why": {
+    "correct": "$39 - 33 = 6$ more out of 100."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      39,
+      33
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the number out of 1,000. Per 100 it is 6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-health-behavior-6",
+   "unit": "stress-health",
+   "topic": "health-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the two extra lines help people to form?",
+   "stimulus": "health-behavior-s2",
+   "options": [
+    "An implementation intention",
+    "A stronger belief that eyesight is precious",
+    "A habit",
+    "An external reward"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"I will have my eyes checked\" is a wish. \"Tuesday at ten, after the bakery\" is a plan.",
+    "options": [
+     "Right: they tie the action to a moment, so that the moment calls it up.",
+     "The lines say nothing about eyes.",
+     "A habit needs many repetitions. This is one visit.",
+     "Nobody is paid."
+    ]
+   }
+  },
+  {
+   "id": "ips-health-behavior-7",
+   "unit": "stress-health",
+   "topic": "health-behavior",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Six in a hundred is nothing,\" says the director. What is the best reply?",
+   "stimulus": "health-behavior-s2",
+   "options": [
+    "The difference is due to chance, whatever its size",
+    "The plain letter should have been sent to nobody",
+    "For two lines of print, it is a lot",
+    "The effect is large by any standard"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Judge an effect together with its price.",
+    "options": [
+     "With 1,000 in each group, a gap of 6 in 100 is not easily produced by chance.",
+     "Without it there would have been no comparison.",
+     "Right: a small effect at almost no cost, in a city of a million, means many people.",
+     "It is modest. Most people in both groups did not come."
+    ]
+   }
+  },
+  {
+   "id": "ips-health-behavior-8",
+   "unit": "stress-health",
+   "topic": "health-behavior",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match the people with the stages of change.",
+   "stimulus": "health-behavior-s3",
+   "why": {
+    "correct": "The technical names are precontemplation, contemplation and preparation. Luis is in maintenance."
+   },
+   "specific": {
+    "frame": "Ivo is {a}, Jana is {b}, and Kim is {c}.",
+    "slots": {
+     "a": {
+      "label": "Ivo",
+      "options": [
+       "not thinking of a change",
+       "thinking about it",
+       "keeping it up"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He says that he has never thought about it.",
+       "2": "There is nothing yet to keep up."
+      }
+     },
+     "b": {
+      "label": "Jana",
+      "options": [
+       "thinking about it",
+       "preparing",
+       "not thinking of a change"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She has taken no step and has set no date.",
+       "2": "She sees the problem and is of two minds."
+      }
+     },
+     "c": {
+      "label": "Kim",
+      "options": [
+       "preparing",
+       "keeping it up",
+       "thinking about it"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Kim has not worn them yet.",
+       "2": "Kim has gone further and has ordered a pair."
+      }
+     }
+    },
+    "model": "Ivo is not thinking of a change, Jana is thinking about it, and Kim is preparing."
+   }
+  },
+  {
+   "id": "ips-health-behavior-9",
+   "unit": "stress-health",
+   "topic": "health-behavior",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Critics of this model would point to which of these findings?",
+   "stimulus": "health-behavior-s3",
+   "options": [
+    "People find reasons for and against a change",
+    "People in the same stage say similar things",
+    "People differ in how ready they are",
+    "People skip stages and slide back"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The stages are useful as a description of readiness. As fixed steps they are doubtful.",
+    "options": [
+     "The model expects this in the second stage.",
+     "This would support the stages.",
+     "This is the idea of the model and not a problem for it.",
+     "Right: Luis may forget his plugs for a month and start again without \"thinking about it\" first."
+    ]
+   }
+  },
+  {
+   "id": "ips-health-behavior-10",
+   "unit": "stress-health",
+   "topic": "health-behavior",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which reply to Jana fits motivational interviewing?",
+   "stimulus": "health-behavior-s3",
+   "options": [
+    "\"I would not worry, one concert more does no harm\"",
+    "\"What would be good for you about trying them?\"",
+    "\"You will be deaf at fifty if you go on like this\"",
+    "\"Here are ten facts about hearing loss, please read them now\""
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The method starts from the fact that people of two minds argue for the side that nobody else is taking.",
+    "options": [
+     "This ends the talk about change.",
+     "Right: she gives her own reasons, and people believe what they hear themselves say.",
+     "Fear and pressure tend to call up arguments against the change.",
+     "She already knows that there is a problem."
+    ]
+   }
+  },
+  {
+   "id": "ips-health-behavior-11",
+   "unit": "stress-health",
+   "topic": "health-behavior",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the intention-behavior gap mean?",
+   "options": [
+    "People often do not do what they mean to do",
+    "People differ in what they mean to do",
+    "People often do not mean what they do",
+    "People change their goals from week to week"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In reviews, roughly half of the people with a firm intention act on it.",
+    "options": [
+     "Right: good intentions predict action only in part.",
+     "The gap lies within one person.",
+     "This is about slips and accidents.",
+     "The gap is there even when the goal stays the same."
+    ]
+   }
+  },
+  {
+   "id": "ips-health-behavior-12",
+   "unit": "stress-health",
+   "topic": "health-behavior",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Omar has been told that his blood pressure is high. He feels nothing, thinks that pills cause side effects, and often leaves them out. Which part of the health belief model explains this best?",
+   "options": [
+    "He sees a high risk and a low cost",
+    "He is in the stage of maintenance",
+    "He sees little risk and a high cost",
+    "He is not intelligent enough to understand the advice"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A good talk would ask about the side effects first. In long treatments, about half of the patients do not follow the plan fully.",
+    "options": [
+     "With these beliefs he would take the pills.",
+     "This belongs to another model, and he is not keeping it up.",
+     "Right: no symptoms, so no threat is felt, while the side effects seem real.",
+     "The model is about beliefs, and Omar’s make sense from where he stands."
+    ]
+   }
+  },
+  {
+   "id": "ips-health-behavior-13",
+   "unit": "stress-health",
+   "topic": "health-behavior",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a study, 96 students chose a new daily habit. On average it took 66 days until it felt almost automatic, with a range from 18 days to an estimated 254. What follows for the claim \"a habit takes 21 days\"?",
+   "options": [
+    "It is right for most people",
+    "It is wrong, since habits take exactly 66 days",
+    "It is right if no day is missed",
+    "It is far too simple"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Phillippa Lally and colleagues published the study in 2010. Drinking water became automatic sooner than doing sit-ups.",
+    "options": [
+     "The average was three times as long.",
+     "That is an average. The spread is huge.",
+     "One missed day made little difference in the study.",
+     "Right: it depends on the behavior and the person, and for most it took much longer."
+    ]
+   }
+  },
+  {
+   "id": "ips-health-behavior-14",
+   "unit": "stress-health",
+   "topic": "health-behavior",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mateo wants to floss each night. Which plan uses best what is known about habits?",
+   "options": [
+    "\"I will floss more often from now on\"",
+    "\"After I put down my toothbrush, I floss\"",
+    "\"I will floss for an hour on Sunday\"",
+    "\"I will floss whenever I feel like it\""
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Old habits make good hooks for new ones.",
+    "options": [
+     "No cue, no moment, no number.",
+     "Right: a cue that is already there each night, and the action right after it.",
+     "A habit grows from frequent repetition in the same setting.",
+     "Feelings are an unreliable cue."
+    ]
+   }
+  },
+  {
+   "id": "ips-health-behavior-15",
+   "unit": "stress-health",
+   "topic": "health-behavior",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do we know about scaring people into healthy behavior, for example with pictures on cigarette packs? Select all that apply.",
+   "options": [
+    "Fear is needed for each change of behavior",
+    "Fear works better together with a clear step that people can take",
+    "Fear has no effect on what people do",
+    "Fear works best when it is so strong that nobody can look"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Threat without a way out leads to avoiding. You know this from the topic on coping.",
+    "options": [
+     "Many people change for joy, money or love.",
+     "Right: \"Here is the number that helps you quit\" gives the fear somewhere to go.",
+     "On average, messages with some fear do have an effect.",
+     "People look away or make jokes when they see no way out."
+    ]
+   }
+  },
+  {
+   "id": "ips-health-behavior-16",
+   "unit": "stress-health",
+   "topic": "health-behavior",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A town wants its people to walk more. Research on health behavior suggests that the strongest single step may be which one?",
+   "options": [
+    "A prize for the person who walks the most in a month",
+    "A poster that explains why walking is healthy",
+    "Safe paths that lead to shops and schools",
+    "A letter that criticizes people who drive"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Make the healthy choice the easy one. It is often said, and it holds up well.",
+    "options": [
+     "It moves a few, for a month.",
+     "Most people know. Knowledge rarely closes the gap.",
+     "Right: the setting works each day and on everyone, and it needs no willpower.",
+     "Criticism invites resistance."
+    ]
+   }
+  },
+  {
+   "id": "ips-health-behavior-17",
+   "unit": "stress-health",
+   "topic": "health-behavior",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is an implementation intention? Select all that apply.",
+   "options": [
+    "\"I want to become fit this year\"",
+    "\"I will try my very best from now on\"",
+    "\"If the elevator door opens, I turn to the stairs\"",
+    "\"I am a person who looks after my body\""
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Look for \"if\" or \"when\", followed by one clear act.",
+    "options": [
+     "A goal without a situation.",
+     "Neither a cue nor an action is named.",
+     "Right: a situation and an action, tied together.",
+     "This is about who you are, not about when and what."
+    ]
+   }
+  }
+ ]
+}
