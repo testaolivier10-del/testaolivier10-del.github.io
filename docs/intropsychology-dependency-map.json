@@ -1707,9 +1707,9 @@
    "chapter": "psychological-disorders",
    "kind": "concept",
    "practices": [
+    1,
     2,
-    4,
-    5
+    4
    ],
    "searchPhrase": "ocd and trauma-related disorders explained"
   },
@@ -1720,8 +1720,9 @@
    "chapter": "psychological-disorders",
    "kind": "concept",
    "practices": [
-    1,
-    2
+    2,
+    4,
+    5
    ],
    "searchPhrase": "depressive and bipolar disorders explained"
   },
@@ -1903,10 +1904,15 @@
    "PTSD",
    "addicted",
    "addiction",
+   "aggression",
+   "aggressive",
+   "aggressively",
    "antidepressant",
    "antidepressants",
    "anxiety disorder",
    "anxiety disorders",
+   "attitude",
+   "attitudes",
    "autism",
    "autistic",
    "behavioral therapy",
@@ -1948,21 +1954,32 @@
    "mental disorders",
    "motivation",
    "naloxone",
+   "obedience",
+   "obey",
+   "obeyed",
    "panic attack",
    "panic attacks",
    "perception",
    "perceptions",
    "personalities",
    "personality",
+   "persuade",
+   "persuaded",
+   "persuasive",
    "phobia",
    "phobias",
+   "prejudice",
+   "prejudices",
    "psychosis",
    "pupil",
    "pupils",
    "schizophrenia",
+   "self-esteem",
    "sensation",
    "sensations",
    "sleepwalking",
+   "stereotype",
+   "stereotypes",
    "stress",
    "stressed",
    "stressful",
@@ -10594,6 +10611,731 @@
    "taughtIn": "culture-self",
    "dependsOn": [
     "self-construal"
+   ]
+  },
+  {
+   "id": "causal-attribution",
+   "term": "causal attribution",
+   "aliases": [
+    "causal attributions"
+   ],
+   "taughtIn": "attribution",
+   "dependsOn": []
+  },
+  {
+   "id": "dispositional-attribution",
+   "term": "dispositional attribution",
+   "aliases": [
+    "dispositional attributions"
+   ],
+   "taughtIn": "attribution",
+   "dependsOn": [
+    "causal-attribution"
+   ]
+  },
+  {
+   "id": "situational-attribution",
+   "term": "situational attribution",
+   "aliases": [
+    "situational attributions"
+   ],
+   "taughtIn": "attribution",
+   "dependsOn": [
+    "causal-attribution"
+   ]
+  },
+  {
+   "id": "fundamental-attribution-error",
+   "term": "fundamental attribution error",
+   "aliases": [
+    "correspondence bias"
+   ],
+   "taughtIn": "attribution",
+   "dependsOn": [
+    "dispositional-attribution",
+    "situational-attribution"
+   ]
+  },
+  {
+   "id": "actor-observer-difference",
+   "term": "actor-observer difference",
+   "aliases": [
+    "actor-observer bias"
+   ],
+   "taughtIn": "attribution",
+   "dependsOn": [
+    "fundamental-attribution-error"
+   ]
+  },
+  {
+   "id": "self-serving-bias",
+   "term": "self-serving bias",
+   "aliases": [],
+   "taughtIn": "attribution",
+   "dependsOn": [
+    "causal-attribution"
+   ]
+  },
+  {
+   "id": "just-world-belief",
+   "term": "just-world belief",
+   "aliases": [
+    "just-world hypothesis"
+   ],
+   "taughtIn": "attribution",
+   "dependsOn": [
+    "causal-attribution"
+   ]
+  },
+  {
+   "id": "self-fulfilling-prophecy",
+   "term": "self-fulfilling prophecy",
+   "aliases": [
+    "self-fulfilling prophecies"
+   ],
+   "taughtIn": "attribution",
+   "dependsOn": []
+  },
+  {
+   "id": "attitude",
+   "term": "attitude",
+   "aliases": [
+    "attitudes"
+   ],
+   "taughtIn": "attitudes-dissonance",
+   "dependsOn": []
+  },
+  {
+   "id": "cognitive-dissonance",
+   "term": "cognitive dissonance",
+   "aliases": [
+    "dissonance"
+   ],
+   "taughtIn": "attitudes-dissonance",
+   "dependsOn": [
+    "attitude"
+   ]
+  },
+  {
+   "id": "effort-justification",
+   "term": "effort justification",
+   "aliases": [],
+   "taughtIn": "attitudes-dissonance",
+   "dependsOn": [
+    "cognitive-dissonance"
+   ]
+  },
+  {
+   "id": "induced-compliance",
+   "term": "induced compliance",
+   "aliases": [],
+   "taughtIn": "attitudes-dissonance",
+   "dependsOn": [
+    "cognitive-dissonance"
+   ]
+  },
+  {
+   "id": "post-decision-dissonance",
+   "term": "post-decision dissonance",
+   "aliases": [],
+   "taughtIn": "attitudes-dissonance",
+   "dependsOn": [
+    "cognitive-dissonance"
+   ]
+  },
+  {
+   "id": "self-perception-theory",
+   "term": "self-perception theory",
+   "aliases": [],
+   "taughtIn": "attitudes-dissonance",
+   "dependsOn": [
+    "attitude"
+   ]
+  },
+  {
+   "id": "persuasion",
+   "term": "persuasion",
+   "aliases": [
+    "persuade",
+    "persuaded",
+    "persuasive"
+   ],
+   "taughtIn": "persuasion",
+   "dependsOn": [
+    "attitude"
+   ]
+  },
+  {
+   "id": "elaboration-likelihood-model",
+   "term": "elaboration likelihood model",
+   "aliases": [],
+   "taughtIn": "persuasion",
+   "dependsOn": [
+    "persuasion"
+   ]
+  },
+  {
+   "id": "central-route",
+   "term": "central route",
+   "aliases": [
+    "central route to persuasion"
+   ],
+   "taughtIn": "persuasion",
+   "dependsOn": [
+    "elaboration-likelihood-model"
+   ]
+  },
+  {
+   "id": "peripheral-route",
+   "term": "peripheral route",
+   "aliases": [
+    "peripheral route to persuasion"
+   ],
+   "taughtIn": "persuasion",
+   "dependsOn": [
+    "elaboration-likelihood-model"
+   ]
+  },
+  {
+   "id": "source-credibility",
+   "term": "source credibility",
+   "aliases": [],
+   "taughtIn": "persuasion",
+   "dependsOn": [
+    "persuasion"
+   ]
+  },
+  {
+   "id": "foot-in-the-door",
+   "term": "foot-in-the-door technique",
+   "aliases": [
+    "foot-in-the-door"
+   ],
+   "taughtIn": "persuasion",
+   "dependsOn": [
+    "persuasion"
+   ]
+  },
+  {
+   "id": "door-in-the-face",
+   "term": "door-in-the-face technique",
+   "aliases": [
+    "door-in-the-face"
+   ],
+   "taughtIn": "persuasion",
+   "dependsOn": [
+    "persuasion"
+   ]
+  },
+  {
+   "id": "attitude-inoculation",
+   "term": "attitude inoculation",
+   "aliases": [],
+   "taughtIn": "persuasion",
+   "dependsOn": [
+    "persuasion"
+   ]
+  },
+  {
+   "id": "conformity",
+   "term": "conformity",
+   "aliases": [
+    "conform",
+    "conforms",
+    "conformed"
+   ],
+   "taughtIn": "conformity",
+   "dependsOn": []
+  },
+  {
+   "id": "automatic-mimicry",
+   "term": "automatic mimicry",
+   "aliases": [
+    "chameleon effect"
+   ],
+   "taughtIn": "conformity",
+   "dependsOn": []
+  },
+  {
+   "id": "social-norm",
+   "term": "social norm",
+   "aliases": [
+    "social norms"
+   ],
+   "taughtIn": "conformity",
+   "dependsOn": [
+    "conformity"
+   ]
+  },
+  {
+   "id": "descriptive-norm",
+   "term": "descriptive norm",
+   "aliases": [
+    "descriptive norms"
+   ],
+   "taughtIn": "conformity",
+   "dependsOn": [
+    "social-norm"
+   ]
+  },
+  {
+   "id": "injunctive-norm",
+   "term": "injunctive norm",
+   "aliases": [
+    "injunctive norms"
+   ],
+   "taughtIn": "conformity",
+   "dependsOn": [
+    "social-norm"
+   ]
+  },
+  {
+   "id": "normative-influence",
+   "term": "normative influence",
+   "aliases": [
+    "normative social influence"
+   ],
+   "taughtIn": "conformity",
+   "dependsOn": [
+    "conformity"
+   ]
+  },
+  {
+   "id": "informational-influence",
+   "term": "informational influence",
+   "aliases": [
+    "informational social influence"
+   ],
+   "taughtIn": "conformity",
+   "dependsOn": [
+    "conformity"
+   ]
+  },
+  {
+   "id": "obedience",
+   "term": "obedience",
+   "aliases": [
+    "obey",
+    "obeys",
+    "obeyed"
+   ],
+   "taughtIn": "obedience",
+   "dependsOn": []
+  },
+  {
+   "id": "legitimate-authority",
+   "term": "legitimate authority",
+   "aliases": [],
+   "taughtIn": "obedience",
+   "dependsOn": [
+    "obedience"
+   ]
+  },
+  {
+   "id": "agentic-state",
+   "term": "agentic state",
+   "aliases": [],
+   "taughtIn": "obedience",
+   "dependsOn": [
+    "obedience"
+   ]
+  },
+  {
+   "id": "engaged-followership",
+   "term": "engaged followership",
+   "aliases": [],
+   "taughtIn": "obedience",
+   "dependsOn": [
+    "obedience"
+   ]
+  },
+  {
+   "id": "social-role",
+   "term": "social role (expectations)",
+   "aliases": [],
+   "taughtIn": "obedience",
+   "dependsOn": [
+    "social-norm"
+   ]
+  },
+  {
+   "id": "social-power",
+   "term": "social power",
+   "aliases": [
+    "bases of power"
+   ],
+   "taughtIn": "obedience",
+   "dependsOn": [
+    "obedience"
+   ]
+  },
+  {
+   "id": "social-facilitation",
+   "term": "social facilitation",
+   "aliases": [],
+   "taughtIn": "group-behavior",
+   "dependsOn": []
+  },
+  {
+   "id": "social-loafing",
+   "term": "social loafing",
+   "aliases": [
+    "free riding"
+   ],
+   "taughtIn": "group-behavior",
+   "dependsOn": []
+  },
+  {
+   "id": "deindividuation",
+   "term": "deindividuation",
+   "aliases": [
+    "deindividuated"
+   ],
+   "taughtIn": "group-behavior",
+   "dependsOn": []
+  },
+  {
+   "id": "group-polarization",
+   "term": "group polarization",
+   "aliases": [],
+   "taughtIn": "group-behavior",
+   "dependsOn": []
+  },
+  {
+   "id": "groupthink",
+   "term": "groupthink",
+   "aliases": [],
+   "taughtIn": "group-behavior",
+   "dependsOn": [
+    "conformity"
+   ]
+  },
+  {
+   "id": "minority-influence",
+   "term": "minority influence",
+   "aliases": [],
+   "taughtIn": "group-behavior",
+   "dependsOn": [
+    "conformity"
+   ]
+  },
+  {
+   "id": "stereotype",
+   "term": "stereotype",
+   "aliases": [
+    "stereotypes",
+    "stereotyping"
+   ],
+   "taughtIn": "prejudice-discrimination",
+   "dependsOn": []
+  },
+  {
+   "id": "prejudice",
+   "term": "prejudice",
+   "aliases": [
+    "prejudices",
+    "prejudiced"
+   ],
+   "taughtIn": "prejudice-discrimination",
+   "dependsOn": [
+    "attitude"
+   ]
+  },
+  {
+   "id": "social-discrimination",
+   "term": "discrimination (social)",
+   "aliases": [],
+   "taughtIn": "prejudice-discrimination",
+   "dependsOn": [
+    "prejudice"
+   ]
+  },
+  {
+   "id": "in-group-bias",
+   "term": "in-group bias",
+   "aliases": [
+    "in-group",
+    "out-group",
+    "in-groups",
+    "out-groups"
+   ],
+   "taughtIn": "prejudice-discrimination",
+   "dependsOn": [
+    "prejudice"
+   ]
+  },
+  {
+   "id": "out-group-homogeneity",
+   "term": "out-group homogeneity effect",
+   "aliases": [
+    "out-group homogeneity"
+   ],
+   "taughtIn": "prejudice-discrimination",
+   "dependsOn": [
+    "in-group-bias"
+   ]
+  },
+  {
+   "id": "implicit-bias",
+   "term": "implicit bias",
+   "aliases": [],
+   "taughtIn": "prejudice-discrimination",
+   "dependsOn": [
+    "prejudice"
+   ]
+  },
+  {
+   "id": "implicit-association-test",
+   "term": "Implicit Association Test",
+   "aliases": [
+    "IAT"
+   ],
+   "taughtIn": "prejudice-discrimination",
+   "dependsOn": [
+    "implicit-bias"
+   ]
+  },
+  {
+   "id": "scapegoat",
+   "term": "scapegoat",
+   "aliases": [
+    "scapegoats",
+    "scapegoating"
+   ],
+   "taughtIn": "prejudice-discrimination",
+   "dependsOn": [
+    "prejudice"
+   ]
+  },
+  {
+   "id": "contact-hypothesis",
+   "term": "contact hypothesis",
+   "aliases": [],
+   "taughtIn": "prejudice-discrimination",
+   "dependsOn": [
+    "prejudice"
+   ]
+  },
+  {
+   "id": "superordinate-goal",
+   "term": "superordinate goal",
+   "aliases": [
+    "superordinate goals"
+   ],
+   "taughtIn": "prejudice-discrimination",
+   "dependsOn": [
+    "in-group-bias"
+   ]
+  },
+  {
+   "id": "aggression",
+   "term": "aggression",
+   "aliases": [
+    "aggressive",
+    "aggressively"
+   ],
+   "taughtIn": "aggression",
+   "dependsOn": []
+  },
+  {
+   "id": "hostile-aggression",
+   "term": "hostile aggression",
+   "aliases": [
+    "reactive aggression"
+   ],
+   "taughtIn": "aggression",
+   "dependsOn": [
+    "aggression"
+   ]
+  },
+  {
+   "id": "instrumental-aggression",
+   "term": "instrumental aggression",
+   "aliases": [
+    "proactive aggression"
+   ],
+   "taughtIn": "aggression",
+   "dependsOn": [
+    "aggression"
+   ]
+  },
+  {
+   "id": "relational-aggression",
+   "term": "relational aggression",
+   "aliases": [],
+   "taughtIn": "aggression",
+   "dependsOn": [
+    "aggression"
+   ]
+  },
+  {
+   "id": "frustration-aggression",
+   "term": "frustration-aggression hypothesis",
+   "aliases": [
+    "frustration-aggression"
+   ],
+   "taughtIn": "aggression",
+   "dependsOn": [
+    "aggression"
+   ]
+  },
+  {
+   "id": "weapons-effect",
+   "term": "weapons effect",
+   "aliases": [],
+   "taughtIn": "aggression",
+   "dependsOn": [
+    "aggression"
+   ]
+  },
+  {
+   "id": "aggressive-script",
+   "term": "aggressive script",
+   "aliases": [
+    "aggressive scripts"
+   ],
+   "taughtIn": "aggression",
+   "dependsOn": [
+    "aggression",
+    "observational-learning"
+   ]
+  },
+  {
+   "id": "mere-exposure-effect",
+   "term": "mere exposure effect",
+   "aliases": [
+    "mere exposure"
+   ],
+   "taughtIn": "attraction-love",
+   "dependsOn": []
+  },
+  {
+   "id": "proximity-attraction",
+   "term": "proximity (attraction)",
+   "aliases": [],
+   "taughtIn": "attraction-love",
+   "dependsOn": []
+  },
+  {
+   "id": "matching-hypothesis",
+   "term": "matching hypothesis",
+   "aliases": [],
+   "taughtIn": "attraction-love",
+   "dependsOn": []
+  },
+  {
+   "id": "self-disclosure",
+   "term": "self-disclosure",
+   "aliases": [],
+   "taughtIn": "attraction-love",
+   "dependsOn": []
+  },
+  {
+   "id": "passionate-love",
+   "term": "passionate love",
+   "aliases": [],
+   "taughtIn": "attraction-love",
+   "dependsOn": []
+  },
+  {
+   "id": "companionate-love",
+   "term": "companionate love",
+   "aliases": [],
+   "taughtIn": "attraction-love",
+   "dependsOn": [
+    "passionate-love"
+   ]
+  },
+  {
+   "id": "triangular-theory-love",
+   "term": "triangular theory of love",
+   "aliases": [],
+   "taughtIn": "attraction-love",
+   "dependsOn": [
+    "passionate-love",
+    "companionate-love"
+   ]
+  },
+  {
+   "id": "equity-relationships",
+   "term": "equity (relationships)",
+   "aliases": [],
+   "taughtIn": "attraction-love",
+   "dependsOn": []
+  },
+  {
+   "id": "prosocial-behavior",
+   "term": "prosocial behavior",
+   "aliases": [],
+   "taughtIn": "helping",
+   "dependsOn": []
+  },
+  {
+   "id": "altruism",
+   "term": "altruism",
+   "aliases": [
+    "altruistic"
+   ],
+   "taughtIn": "helping",
+   "dependsOn": [
+    "prosocial-behavior"
+   ]
+  },
+  {
+   "id": "bystander-effect",
+   "term": "bystander effect",
+   "aliases": [],
+   "taughtIn": "helping",
+   "dependsOn": [
+    "prosocial-behavior"
+   ]
+  },
+  {
+   "id": "diffusion-of-responsibility",
+   "term": "diffusion of responsibility",
+   "aliases": [],
+   "taughtIn": "helping",
+   "dependsOn": [
+    "bystander-effect"
+   ]
+  },
+  {
+   "id": "pluralistic-ignorance",
+   "term": "pluralistic ignorance",
+   "aliases": [],
+   "taughtIn": "helping",
+   "dependsOn": [
+    "bystander-effect"
+   ]
+  },
+  {
+   "id": "kin-selection",
+   "term": "kin selection",
+   "aliases": [],
+   "taughtIn": "helping",
+   "dependsOn": [
+    "altruism",
+    "natural-selection"
+   ]
+  },
+  {
+   "id": "reciprocity-norm",
+   "term": "reciprocity norm",
+   "aliases": [
+    "norm of reciprocity"
+   ],
+   "taughtIn": "helping",
+   "dependsOn": [
+    "social-norm"
+   ]
+  },
+  {
+   "id": "empathy-altruism",
+   "term": "empathy-altruism hypothesis",
+   "aliases": [],
+   "taughtIn": "helping",
+   "dependsOn": [
+    "altruism"
    ]
   },
   {
