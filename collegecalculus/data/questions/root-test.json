@@ -1,0 +1,663 @@
+{
+ "stimuli": {
+  "root-test-s1": {
+   "kind": "visual",
+   "title": "A series that limps",
+   "text": "Let $a_n = \\frac{1}{3 \\cdot 2^n}$ for odd $n$ and $a_n = \\frac{3}{2^n}$ for even $n$. The picture shows the ratios $\\frac{a_{n+1}}{a_n}$ and the roots $\\sqrt[n]{a_n}$.",
+   "invented": true,
+   "figure": "root-test-uneven"
+  },
+  "root-test-s2": {
+   "kind": "quantitative",
+   "title": "Four terms with an exponent n",
+   "text": "All series start at $n = 2$.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "Four terms with an exponent n",
+    "cols": [
+     "Name",
+     "Term"
+    ],
+    "rows": [
+     [
+      "A",
+      "$\\left(\\frac{3n + 1}{4n + 5}\\right)^n$"
+     ],
+     [
+      "B",
+      "$\\left(1 + \\frac{1}{n}\\right)^{n^2}$"
+     ],
+     [
+      "C",
+      "$\\frac{n^5}{6^n}$"
+     ],
+     [
+      "D",
+      "$\\left(\\frac{n}{n + 2}\\right)^n$"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-root-test-1",
+   "unit": "convergence-tests",
+   "topic": "root-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the ratio $\\frac{a_4}{a_3}$.",
+   "stimulus": "root-test-s1",
+   "why": {
+    "correct": "$\\frac{3}{16} \\cdot \\frac{3 \\cdot 8}{1} = \\frac{72}{16} = 4.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        3,
+        16
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        24
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That would be the ratio without the changing factor 3."
+     },
+     {
+      "value": 0.2222,
+      "why": "You divided $a_3$ by $a_4$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-root-test-2",
+   "unit": "convergence-tests",
+   "topic": "root-test",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the ratio test say?",
+   "stimulus": "root-test-s1",
+   "options": [
+    "The series diverges, since some ratios are larger than 1",
+    "The series converges, since some ratios are far below 1",
+    "Nothing, since the ratios have no limit",
+    "Nothing, since the limit is 1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The ratio test needs a limit of the ratios.",
+    "options": [
+     "Single large ratios do not decide.",
+     "Single small ratios do not decide either.",
+     "Right: they jump between 4.5 and $\\frac{1}{18}$.",
+     "There is no limit at all."
+    ]
+   }
+  },
+  {
+   "id": "ccl-root-test-3",
+   "unit": "convergence-tests",
+   "topic": "root-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\lim_{n \\to \\infty} \\sqrt[n]{a_n}$.",
+   "stimulus": "root-test-s1",
+   "why": {
+    "correct": "For even $n$ the root is $\\frac{3^{1/n}}{2}$, for odd $n$ it is $\\frac{1}{3^{1/n} \\cdot 2}$. Since $3^{1/n} \\to 1$, both go to $\\frac{1}{2}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "The factor 3 is under the root too: $3^{1/n} \\to 1$."
+     },
+     {
+      "value": 1,
+      "why": "The root of $2^n$ is 2, so a factor $\\frac{1}{2}$ stays."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-root-test-4",
+   "unit": "convergence-tests",
+   "topic": "root-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The series converges by the root test. Its odd and even terms form two geometric series. Find the sum. You may type a fraction.",
+   "stimulus": "root-test-s1",
+   "why": {
+    "correct": "Odd terms: $\\frac{1}{6} + \\frac{1}{24} + \\dots = \\frac{1/6}{3/4} = \\frac{2}{9}$. Even terms: $\\frac{3}{4} + \\frac{3}{16} + \\dots = \\frac{3/4}{3/4} = 1$. Together $\\frac{11}{9}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          6
+         ]
+        },
+        0.75
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        0.75,
+        0.75
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is the sum of $\\frac{1}{2^n}$, or of the even terms alone."
+     },
+     {
+      "value": 1.8333,
+      "why": "From one odd term to the next odd one, the factor is $\\frac{1}{4}$, not $\\frac{1}{2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-root-test-5",
+   "unit": "convergence-tests",
+   "topic": "root-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "For series A, find the limit of the $n$th roots.",
+   "stimulus": "root-test-s2",
+   "why": {
+    "correct": "The root undoes the exponent: $\\frac{3n + 1}{4n + 5} \\to \\frac{3}{4}$. This is less than 1, so series A converges."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.2,
+      "why": "For large $n$ the constants 1 and 5 do not count."
+     },
+     {
+      "value": 1,
+      "why": "$3n + 1$ and $4n + 5$ do not grow at the same rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-root-test-6",
+   "unit": "convergence-tests",
+   "topic": "root-test",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For series B, find the exact limit of the $n$th roots.",
+   "stimulus": "root-test-s2",
+   "why": {
+    "correct": "$\\left(1 + \\frac{1}{n}\\right)^{n^2 \\cdot 1/n} = \\left(1 + \\frac{1}{n}\\right)^n \\to e$. This is larger than 1, so series B diverges."
+   },
+   "expr": {
+    "answer": "e",
+    "mistakes": [
+     {
+      "expr": "1",
+      "why": "The exponent $n^2$ divided by $n$ leaves $n$, not 1."
+     },
+     {
+      "expr": "e^2",
+      "why": "The exponent is $\\frac{n^2}{n} = n$, not $2n$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-root-test-7",
+   "unit": "convergence-tests",
+   "topic": "root-test",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For series C, write the $n$th root of the term as a formula in $n$.",
+   "stimulus": "root-test-s2",
+   "why": {
+    "correct": "$\\left(\\frac{n^5}{6^n}\\right)^{1/n} = \\frac{n^{5/n}}{6}$. Since $n^{1/n} \\to 1$, this goes to $\\frac{1}{6}$, and series C converges."
+   },
+   "expr": {
+    "answer": "n^(5/n)/6",
+    "lhs": "\\sqrt[n]{a_n} =",
+    "vars": [
+     "n"
+    ],
+    "domain": [
+     2,
+     12
+    ],
+    "mistakes": [
+     {
+      "expr": "n^5/6",
+      "why": "The root belongs to $n^5$ as well: $(n^5)^{1/n} = n^{5/n}$."
+     },
+     {
+      "expr": "1/6",
+      "why": "That is the limit. For a finite $n$ the factor $n^{5/n}$ is still there."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-root-test-8",
+   "unit": "convergence-tests",
+   "topic": "root-test",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is true of series D?",
+   "stimulus": "root-test-s2",
+   "options": [
+    "The root test gives a limit below 1, so it converges",
+    "The root test is silent, and the terms go to $e^{-2}$, so it diverges",
+    "The root test is silent, and the terms go to 0, so nothing is known",
+    "The root test gives $e^{-2}$, which is below 1, so it converges"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If the root test is silent, look at the terms themselves.",
+    "options": [
+     "$\\frac{n}{n + 2} \\to 1$, not below 1.",
+     "Right: $\\left(\\frac{n}{n + 2}\\right)^n = \\frac{1}{(1 + 2/n)^n} \\to e^{-2}$, which is not 0.",
+     "The terms do not go to 0. The base goes to 1 and the exponent to infinity.",
+     "$e^{-2}$ is the limit of the terms, not of the roots."
+    ]
+   }
+  },
+  {
+   "id": "ccl-root-test-9",
+   "unit": "convergence-tests",
+   "topic": "root-test",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Let $L = \\lim_{n \\to \\infty} \\sqrt[n]{|a_n|}$. For which $L$ does the root test show convergence?",
+   "options": [
+    "$L \\lt 1$",
+    "$L \\le 1$",
+    "$L = 0$ and no other value",
+    "$L \\gt 1$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same border as in the ratio test.",
+    "options": [
+     "Right: then the terms shrink like those of a geometric series. The convergence is absolute.",
+     "For $L = 1$ the test is silent.",
+     "Each value below 1 is enough.",
+     "Then the terms grow, and the series diverges."
+    ]
+   }
+  },
+  {
+   "id": "ccl-root-test-10",
+   "unit": "convergence-tests",
+   "topic": "root-test",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does $\\sqrt[n]{n}$ go to 1?",
+   "options": [
+    "Because $n$ goes to infinity and roots make numbers smaller",
+    "Because $\\sqrt[n]{n} = \\sqrt{n}\\,/\\,n$ for large $n$",
+    "Because each root of a whole number is 1",
+    "Because its logarithm $\\frac{\\ln n}{n}$ goes to 0"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Take the logarithm of a power with a changing exponent.",
+    "options": [
+     "That does not tell you how much smaller.",
+     "That is a different expression, and it goes to 0.",
+     "$\\sqrt[3]{3} \\approx 1.44$.",
+     "Right: and $e^0 = 1$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-root-test-11",
+   "unit": "convergence-tests",
+   "topic": "root-test",
+   "type": "expr",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The function $f(x) = x^{1/x}$ rises at first and then falls toward 1. Find the exact $x$ at which it is largest.",
+   "why": {
+    "correct": "$\\ln f(x) = \\frac{\\ln x}{x}$ has the derivative $\\frac{1 - \\ln x}{x^2}$. It is 0 at $x = e$. That is why $\\sqrt[3]{3}$ is the largest of all $\\sqrt[n]{n}$."
+   },
+   "expr": {
+    "answer": "e",
+    "mistakes": [
+     {
+      "expr": "1",
+      "why": "At $x = 1$ the derivative $\\frac{1 - \\ln x}{x^2}$ is 1, not 0."
+     },
+     {
+      "expr": "1/e",
+      "why": "Solve $\\ln x = 1$, not $\\ln x = -1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-root-test-12",
+   "unit": "convergence-tests",
+   "topic": "root-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the limit of the $n$th roots for $\\sum \\left(\\frac{2n}{5n - 1}\\right)^{3n}$.",
+   "why": {
+    "correct": "The $n$th root of a power with the exponent $3n$ leaves the exponent 3: $\\left(\\frac{2n}{5n - 1}\\right)^3 \\to \\left(\\frac{2}{5}\\right)^3 = 0.064$. The series converges."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.4,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "The exponent is $3n$, so a third power is left."
+     },
+     {
+      "value": 1.2,
+      "why": "The 3 is an exponent, not a factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-root-test-13",
+   "unit": "convergence-tests",
+   "topic": "root-test",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which $c \\gt 0$ does the root test show that $\\sum \\left(\\frac{cn + 1}{3n + 2}\\right)^n$ converges?",
+   "options": [
+    "$c \\lt 1$",
+    "$c \\le 3$",
+    "$c \\lt 3$",
+    "$c \\gt 3$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Find the limit in terms of $c$, then compare with 1.",
+    "options": [
+     "More values work. Look at the limit $\\frac{c}{3}$.",
+     "For $c = 3$ the limit is 1, and the test is silent.",
+     "Right: the roots go to $\\frac{c}{3}$, and this has to be less than 1.",
+     "Then the limit is larger than 1, and the series diverges."
+    ]
+   }
+  },
+  {
+   "id": "ccl-root-test-14",
+   "unit": "convergence-tests",
+   "topic": "root-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $\\lim_{n \\to \\infty} \\sqrt[n]{2^n + 3^n}$.",
+   "why": {
+    "correct": "Take out the larger power: $\\sqrt[n]{3^n\\left(1 + \\left(\\frac{2}{3}\\right)^n\\right)} = 3 \\cdot \\sqrt[n]{1 + \\left(\\frac{2}{3}\\right)^n} \\to 3 \\cdot 1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "The root of a sum is not the sum of the roots."
+     },
+     {
+      "value": 2,
+      "why": "The larger base wins, not the smaller one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-root-test-15",
+   "unit": "convergence-tests",
+   "topic": "root-test",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the root test work? Let the roots go to 0.6.",
+   "why": {
+    "correct": "The root turns the question into \"is the average factor below 1?\""
+   },
+   "specific": {
+    "frame": "From some place N on, the nth root of |a_n| is below ___. So |a_n| is below ___. This is ___, so the series converges absolutely by comparison.",
+    "slots": {
+     "a": {
+      "label": "Bound",
+      "options": [
+       "0.7",
+       "0.5"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The roots come close to 0.6, so they do not stay below 0.5."
+      }
+     },
+     "b": {
+      "label": "Size",
+      "options": [
+       "0.7^n",
+       "0.7 · n"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Undo an nth root by raising to the power n."
+      }
+     },
+     "c": {
+      "label": "Ceiling",
+      "options": [
+       "the term of a convergent geometric series",
+       "the term of a p-series"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The exponent n is in the power, so it is geometric."
+      }
+     }
+    },
+    "model": "From some place N on, the nth root of |a_n| is below 0.7. So |a_n| is below 0.7^n. This is the term of a convergent geometric series, so the series converges absolutely by comparison."
+   }
+  },
+  {
+   "id": "ccl-root-test-16",
+   "unit": "convergence-tests",
+   "topic": "root-test",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For some series the limit of the ratios is 1. Will the root test help?",
+   "options": [
+    "No: then the roots go to 1 as well",
+    "Yes: the two limits are different in most cases",
+    "Yes, if the terms have changing signs",
+    "No: the root test is for terms without powers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The root test can do more than the ratio test only if the ratios have no limit.",
+    "options": [
+     "Right: if the ratios have a limit, the roots have the same one.",
+     "If both limits exist, they are equal.",
+     "Both tests work without signs.",
+     "It is made for powers with the exponent $n$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-root-test-17",
+   "unit": "convergence-tests",
+   "topic": "root-test",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which series is the root test the natural choice? Select all that apply.",
+   "options": [
+    "$\\sum \\left(\\frac{n}{2n + 1}\\right)^n$",
+    "$\\sum \\frac{n!}{7^n}$",
+    "$\\sum \\frac{(\\arctan n)^n}{2^n}$",
+    "$\\sum \\frac{1}{n^2 + n}$"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Look for \"everything to the power $n$\".",
+    "options": [
+     "Right: the whole term is a power with the exponent $n$.",
+     "The factorial has no simple $n$th root. Use ratios.",
+     "Right: the root is $\\frac{\\arctan n}{2} \\to \\frac{\\pi}{4}$.",
+     "The roots go to 1. Compare with $\\frac{1}{n^2}$, or let it telescope."
+    ]
+   }
+  },
+  {
+   "id": "ccl-root-test-18",
+   "unit": "convergence-tests",
+   "topic": "root-test",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Let $a_n = \\left(\\frac{2 + (-1)^n}{4}\\right)^n$. The roots jump between $\\frac{1}{4}$ and $\\frac{3}{4}$. What about the series?",
+   "options": [
+    "It diverges, since the roots have no limit",
+    "It converges, since $a_n \\le \\left(\\frac{3}{4}\\right)^n$",
+    "It converges, since the average of the roots is $\\frac{1}{2}$",
+    "Nothing can be said about it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Go back to the idea behind the test: a geometric ceiling.",
+    "options": [
+     "No limit means that the test in its simple form is silent. It does not mean divergence.",
+     "Right: all roots are at most $\\frac{3}{4}$, so a convergent geometric series lies above.",
+     "The average does not count. What counts is that they all stay below a number less than 1.",
+     "Direct comparison settles it."
+    ]
+   }
+  },
+  {
+   "id": "ccl-root-test-19",
+   "unit": "convergence-tests",
+   "topic": "root-test",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the root test say about $\\sum \\frac{1}{n^p}$? Select all that apply.",
+   "options": [
+    "It converges for each $p$, since the roots are less than 1",
+    "The roots go to $\\frac{1}{p}$",
+    "It converges for $p \\gt 1$ and diverges for $p \\le 1$",
+    "It is silent for each $p$"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Powers of $n$ are too slow for this test.",
+    "options": [
+     "They are less than 1, but they go to 1.",
+     "They go to 1, whatever $p$ is.",
+     "That is true, but this test cannot show it.",
+     "Right: $\\sqrt[n]{n^p} = \\left(\\sqrt[n]{n}\\right)^p \\to 1$."
+    ]
+   }
+  }
+ ]
+}

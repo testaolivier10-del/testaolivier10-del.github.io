@@ -1,0 +1,58 @@
+<p>Look at $\sum_{n=1}^\infty \left(\frac{2n + 7}{3n + 1}\right)^n$. You could form the ratio of neighboring terms, but it is ugly: the base changes and the exponent changes. Yet the term is one single power. An $n$th root would remove the exponent in one stroke. That is the idea of this page.</p>
+
+<h2>An average factor</h2>
+<p>In a geometric series with $|a_n| = r^n$ you find $r$ by taking the $n$th root. For any other series, $\sqrt[n]{|a_n|}$ is the factor that you would need if all $n$ steps from 1 to $|a_n|$ were equal. Call it the <b>average factor per step</b>. The single steps may be wild. The average can still settle.</p>
+<p>If it settles below 1, say at 0.6, then from some place on it is below 0.7. That means $|a_n| \lt 0.7^n$, and a convergent geometric series lies above ours. If it settles above 1, then $|a_n| \gt 1$ from some place on, and the terms do not go to 0. This is the <b>root test</b>. With $L = \lim_{n \to \infty} \sqrt[n]{|a_n|}$:</p>
+<ul>
+<li>$L \lt 1$: the series converges absolutely.</li>
+<li>$L \gt 1$, or $L = \infty$: the series diverges.</li>
+<li>$L = 1$: the test is silent.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: one big power.</b> Does $\sum_{n=1}^\infty \left(\frac{2n + 7}{3n + 1}\right)^n$ converge?</p>
+<p><b>1. Root:</b> $\sqrt[n]{a_n} = \frac{2n + 7}{3n + 1}$.</p>
+<p><b>2. Limit:</b> $\frac{2}{3}$.</p>
+<p><b>3. Conclusion:</b> $\frac{2}{3} \lt 1$, so the series converges absolutely.</p>
+<p>(The first terms are large: $\frac{9}{4}$, then about 2.5. That does no harm.)</p>
+</div>
+
+<h2>What the nth root does to powers of n</h2>
+<p>Often there is an extra factor such as $n$ or $n^3$ or 40. What becomes of it under the root? Take the logarithm of $n^{1/n}$. It is $\frac{\ln n}{n}$, and this goes to 0. So</p>
+<p>$$\sqrt[n]{n} \to 1 \qquad \sqrt[n]{n^k} = \left(\sqrt[n]{n}\right)^k \to 1 \qquad \sqrt[n]{c} \to 1 \text{ for } c \gt 0$$</p>
+<figure id="fig-roots" data-fig="root-test-nth-roots"><figcaption>The way to 1 is slow. For n = 62 the nth root of n is still 1.07. But the limit is all that counts.</figcaption></figure>
+<p>So constants and powers of $n$ are forgotten. Only exponential parts are left. That is the same effect as in the ratio test.</p>
+<div class="worked">
+<p><b>Worked problem: with extra factors.</b> Does $\sum_{n=1}^\infty \frac{4n^2 \cdot 3^{2n}}{8^n}$ converge?</p>
+<p><b>1. Root:</b> $\sqrt[n]{4} \cdot \sqrt[n]{n^2} \cdot \frac{3^2}{8}$.</p>
+<p><b>2. Limit:</b> $1 \cdot 1 \cdot \frac{9}{8} = \frac{9}{8}$.</p>
+<p><b>3. Conclusion:</b> $\frac{9}{8} \gt 1$, so the series diverges.</p>
+<p><b>4. Check:</b> $3^{2n} = 9^n$, so the terms are $4n^2\left(\frac{9}{8}\right)^n$. They grow.</p>
+</div>
+
+<h2>Root or ratio?</h2>
+<table class="compare">
+<thead><tr><th>The term contains</th><th>Better test</th><th>Why</th></tr></thead>
+<tbody>
+<tr><th>$n!$ or $(2n)!$</th><td>ratio</td><td>factorials cancel in a quotient</td></tr>
+<tr><th>$(\dots)^n$ as a whole</th><td>root</td><td>the exponent disappears</td></tr>
+<tr><th>$n^k \cdot c^n$</th><td>either</td><td>both give $|c|$</td></tr>
+<tr><th>powers of $n$ only</th><td>neither</td><td>both give 1</td></tr>
+</tbody>
+</table>
+<p>The two tests are close relatives. If the ratios have a limit, the roots have the same limit. So if the ratio test gives 1, do not try the root test in the hope of more luck. But the reverse is not true. The roots can have a limit when the ratios have none.</p>
+<figure id="fig-uneven" data-fig="root-test-uneven"><figcaption>The terms are 1/(3 · 2ⁿ) for odd n and 3/2ⁿ for even n. The ratios jump forever. The roots go to 1/2, and so the series converges.</figcaption></figure>
+<p>In this sense the root test is the stronger one. In practice you will use the ratio test more often, because factorials are common.</p>
+<p>What if the roots jump as well? Then go back to the idea behind the test. If all roots stay below one number $r \lt 1$, then $|a_n| \lt r^n$, and direct comparison gives convergence. No limit is needed for that.</p>
+
+<h2>With a variable in the term</h2>
+<p>The root test also handles terms that contain an $x$. Take $\sum \frac{n^2x^n}{5^n}$. The $n$th root of the size is $\left(\sqrt[n]{n}\right)^2 \cdot \frac{|x|}{5}$, and this goes to $\frac{|x|}{5}$. So the series converges for $|x| \lt 5$ and diverges for $|x| \gt 5$. An extreme case is $\sum \frac{x^n}{n^n}$. Here the root is $\frac{|x|}{n}$, and it goes to 0 for each $x$. So this series converges whatever $x$ is, even for $x = 1000$. For $x = 1000$ the terms grow to an enormous size at first. But as soon as $n$ passes 1,000, the root is below 1, and from then on the terms die out very fast.</p>
+<p>In the next chapter you will meet such series all the time. For most of them you can use either test, and many people simply choose the one that they find easier to write down.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Taking the root of only one part.</b> $\sqrt[n]{\frac{n^5}{6^n}}$ is $\frac{n^{5/n}}{6}$, not $\frac{n^5}{6}$.</li>
+<li><b>Splitting a sum.</b> $\sqrt[n]{2^n + 3^n}$ is not 5. It goes to 3.</li>
+<li><b>Forgetting that exponents multiply.</b> The $n$th root of $b^{n^2}$ is $b^n$, and that of $b^{3n}$ is $b^3$.</li>
+<li><b>Reading $L = 1$ as an answer.</b> $\sum \frac{1}{n}$ and $\sum \frac{1}{n^2}$ both give 1.</li>
+<li><b>Mixing up the limit of the terms with the limit of the roots.</b> $\left(\frac{n}{n + 2}\right)^n \to e^{-2}$, but the roots go to 1.</li>
+</ul>
