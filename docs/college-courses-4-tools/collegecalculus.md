@@ -6,6 +6,7 @@ Planned 2026-12-30. Eight picks in build order; the first is free, the rest Prem
 | Tool | State | Brief |
 |---|---|---|
 | `epsilon-delta-lab` | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-epsilon-delta-lab-brief.md` |
+| `shells-washers-lab` | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-shells-washers-lab-brief.md` |
 
 ## For the next builder on this course (first builder's notes, 2026-12-30)
 - The forked adapter `CclTools` works as it is: `T.mount`, `T.studioOf`, `T.record`, model `CclMath.<camelSlug>`. `CclCas` (typed answers) and `CclTex` are on every tool page. Fixed: the checks' `runtime(slug)` now
@@ -14,6 +15,9 @@ Planned 2026-12-30. Eight picks in build order; the first is free, the rest Prem
 - **Shared files are listed per tool** in `pages.json`: `"libs": ["ccl-quiz"]` loads `assets/tools/ccl-quiz.js` and `.css` before the tool's script.
 - **`ccl-quiz.js` is the whole Test yourself side** (typed answers with a live "Reads as", choices, lines to put in order, hints, answer, Next problem, records, `?seed=&type=`). A tool gives it its model
   (`TYPES`, `generate`, `check`, `field`) and draws the picture. Its header is the reference; `epsilon-delta-lab.js` is the example.
+- **3D without WebGL is `ccl-solid.js`** (`"libs": ["ccl-quiz", "ccl-solid"]`): a camera that fits, blends and is turned by hand, lit faces, rings and tubes, a tube that unrolls, boxes, arrows, and
+  `surface()` for z = f(x, y) (tools 5 and 6) with the course's axes (z up, y away from you). Read its header: faces are sorted by depth, and `layer` and `radial` are for where that is not enough.
+  Paint what always lies behind (a table, a wheel) first, in its own `paint()`. `surface()` has a unit test and no tool yet: look at it closely the first time.
 - The greek table of `CclCas` has no ε: `field()` in the Epsilon-Delta model turns ε, e and epsilon into a variable E first.
 - Give the scene `window.CclCheck` (see the end of `epsilon-delta-lab.js`) and run `node scripts/tools-v2/ccl-tools-sweep.mjs <page url>`: overlaps, overflow and errors at 7 sizes in both themes.
 - With motion off, `.tk2-cue`, `.tk2-tag` and `.tk2-knob` measure one frame late (a kit bug): copy the last rule of `epsilon-delta-lab.css`.
