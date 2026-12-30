@@ -1,0 +1,595 @@
+{
+ "stimuli": {
+  "maternal-factors-s1": {
+   "kind": "quantitative",
+   "title": "Risks by age of the mother",
+   "text": "The table pulls together US figures for 2023 and 2024. Maternal deaths are counted per 100,000 live births. The chance of a baby with Down syndrome is given at 16 weeks of pregnancy.",
+   "source": "CDC (maternal deaths, 2023) and published age-specific rates (Down syndrome)",
+   "table": {
+    "caption": "Two risks that change with age",
+    "cols": [
+     "Age of the mother",
+     "Maternal deaths per 100,000 (2023)",
+     "Chance of Down syndrome"
+    ],
+    "rows": [
+     [
+      "Under 25",
+      "12.5",
+      "about 1 in 1,100 at age 25"
+     ],
+     [
+      "25 to 39",
+      "18.1",
+      "about 1 in 700 at age 30"
+     ],
+     [
+      "40 and older",
+      "59.8",
+      "about 1 in 86 at age 40"
+     ]
+    ]
+   }
+  },
+  "maternal-factors-s2": {
+   "kind": "quantitative",
+   "title": "Conditions in pregnancy, US births",
+   "text": "Figures from US birth certificates for 2024, and one estimate from a large study of 2019 births.",
+   "source": "CDC, Births: Final Data for 2024; Wheeler and colleagues, 2022",
+   "table": {
+    "caption": "How common are they?",
+    "cols": [
+     "Condition",
+     "Share of births"
+    ],
+    "rows": [
+     [
+      "Gestational diabetes",
+      "8.5%"
+     ],
+     [
+      "High blood pressure in pregnancy, including eclampsia",
+      "8.1% (2019)"
+     ],
+     [
+      "Smoking during pregnancy",
+      "2.4%"
+     ],
+     [
+      "Twin births",
+      "3.0%"
+     ]
+    ]
+   }
+  },
+  "maternal-factors-s3": {
+   "kind": "quantitative",
+   "title": "Stress during pregnancy",
+   "text": "In an imagined study, 600 pregnant women fill in a stress questionnaire in the second trimester and are sorted into three groups. Birth weight is recorded.",
+   "invented": true,
+   "table": {
+    "caption": "Stress, birth weight and early birth (invented data for practice)",
+    "cols": [
+     "Stress group",
+     "Women",
+     "Average birth weight (g)",
+     "Born before 37 weeks"
+    ],
+    "rows": [
+     [
+      "low",
+      "220",
+      "3,380",
+      "6%"
+     ],
+     [
+      "middle",
+      "240",
+      "3,310",
+      "8%"
+     ],
+     [
+      "high",
+      "140",
+      "3,120",
+      "15%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-maternal-factors-1",
+   "unit": "prenatal",
+   "topic": "maternal-factors",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why is folic acid recommended before a pregnancy begins, not after it is confirmed?",
+   "options": [
+    "It takes several months to build up in the blood",
+    "The neural tube closes four weeks after conception",
+    "It prevents nausea in the first weeks",
+    "It works on the mother and not on the fetus"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The US recommendation is 400 micrograms a day for women who could become pregnant.",
+    "options": [
+     "It works quickly, and the timing of the tube is the point.",
+     "Right: many women have a positive test only then.",
+     "That is not what it is for.",
+     "It lowers the risk of neural tube defects in the fetus."
+    ]
+   }
+  },
+  {
+   "id": "dvp-maternal-factors-2",
+   "unit": "prenatal",
+   "topic": "maternal-factors",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is preeclampsia?",
+   "options": [
+    "High blood sugar that appears in pregnancy",
+    "An infection of the uterus after birth",
+    "A clash between the blood types of the mother and the baby",
+    "High blood pressure with strain on organs"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Checking blood pressure and urine is one reason for regular visits.",
+    "options": [
+     "That is gestational diabetes.",
+     "It begins during pregnancy and is not an infection.",
+     "That is Rh incompatibility.",
+     "Right: every prenatal visit checks for it, since it can turn dangerous quickly."
+    ]
+   }
+  },
+  {
+   "id": "dvp-maternal-factors-3",
+   "unit": "prenatal",
+   "topic": "maternal-factors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times higher is the maternal death rate at 40 and older than at 25 to 39?",
+   "stimulus": "maternal-factors-s1",
+   "why": {
+    "correct": "$\\frac{59.8}{18.1} = 3.3$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      59.8,
+      18.1
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        59.8,
+        18.1
+       ]
+      },
+      "why": "That is the difference per 100,000. Divide to compare."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-maternal-factors-4",
+   "unit": "prenatal",
+   "topic": "maternal-factors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a city with 30,000 births a year to women aged 25 to 39, about how many maternal deaths would this rate predict?",
+   "stimulus": "maternal-factors-s1",
+   "why": {
+    "correct": "$18.1 \\times \\frac{30{,}000}{100{,}000} = 5.4$ deaths a year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      18.1,
+      {
+       "fn": "div",
+       "args": [
+        30000,
+        100000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 18.1,
+      "why": "That is the rate per 100,000 births. Scale it to 30,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-maternal-factors-5",
+   "unit": "prenatal",
+   "topic": "maternal-factors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A woman of 41 reads the first column and concludes that her pregnancy will probably end in her death. What is wrong?",
+   "stimulus": "maternal-factors-s1",
+   "options": [
+    "59.8 per 100,000 is a chance of about 0.06%",
+    "The rate covers first pregnancies and no others",
+    "Maternal deaths go uncounted in the United States",
+    "The rate at 40 and older is lower than at 25 to 39"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Saying \"three times higher\" without the size of the risk can frighten people out of proportion.",
+    "options": [
+     "Right: three times the younger rate, and still very small.",
+     "It covers all births in that year.",
+     "They are counted, from death certificates.",
+     "It is higher."
+    ]
+   }
+  },
+  {
+   "id": "dvp-maternal-factors-6",
+   "unit": "prenatal",
+   "topic": "maternal-factors",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Most babies with Down syndrome are born to mothers under 35, although the chance per pregnancy rises with age. How can both be true?",
+   "stimulus": "maternal-factors-s1",
+   "options": [
+    "Older mothers are tested for it and younger mothers are not",
+    "The chance falls again after 40",
+    "Far more babies are born to younger women",
+    "The figures for younger women include other conditions"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Rate and count answer different questions. Always ask which one a claim uses.",
+    "options": [
+     "Testing is offered to all pregnant women.",
+     "It keeps rising.",
+     "Right: a small chance in a large group gives many cases.",
+     "Both rows count the same condition."
+    ]
+   }
+  },
+  {
+   "id": "dvp-maternal-factors-7",
+   "unit": "prenatal",
+   "topic": "maternal-factors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a hospital with 1,800 births a year, about how many would involve gestational diabetes at this rate?",
+   "stimulus": "maternal-factors-s2",
+   "why": {
+    "correct": "$0.085 \\times 1800 = 153$ births."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1800,
+      0.085
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1800,
+        0.024
+       ]
+      },
+      "why": "That uses the smoking figure."
+     },
+     {
+      "value": 85,
+      "why": "That is the rate for 1,000 births. There are 1,800."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-maternal-factors-8",
+   "unit": "prenatal",
+   "topic": "maternal-factors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times more common is gestational diabetes than smoking during pregnancy?",
+   "stimulus": "maternal-factors-s2",
+   "why": {
+    "correct": "$\\frac{8.5}{2.4} = 3.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8.5,
+      2.4
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        8.5,
+        2.4
+       ]
+      },
+      "why": "That is the difference in percentage points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-maternal-factors-9",
+   "unit": "prenatal",
+   "topic": "maternal-factors",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Smoking on birth certificates is based on what the mother reports. How is the true figure likely to compare?",
+   "stimulus": "maternal-factors-s2",
+   "options": [
+    "Lower than 2.4%, because some records are missing",
+    "Higher than 2.4%, because some do not report it",
+    "Exactly 2.4%, since certificates are legal documents",
+    "Impossible to judge in one direction or the other"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When you read a survey figure, ask who answered and what they had reason to leave out.",
+    "options": [
+     "Missing records are a smaller problem than the reporting itself.",
+     "Right: people understate behavior that is frowned upon.",
+     "A legal form is still filled in from what someone says.",
+     "Studies that measure nicotine in blood find more smoking than women report."
+    ]
+   }
+  },
+  {
+   "id": "dvp-maternal-factors-10",
+   "unit": "prenatal",
+   "topic": "maternal-factors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much lower is the average birth weight in the high-stress group than in the low-stress group?",
+   "stimulus": "maternal-factors-s3",
+   "why": {
+    "correct": "$3380 - 3120 = 260$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3380,
+      3120
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        3380,
+        3310
+       ]
+      },
+      "why": "That compares low with middle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-maternal-factors-11",
+   "unit": "prenatal",
+   "topic": "maternal-factors",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which weakness in this study matters most for a causal claim?",
+   "stimulus": "maternal-factors-s3",
+   "options": [
+    "Birth weight was measured in grams",
+    "The three groups are of different sizes",
+    "The groups may differ in many other ways",
+    "Stress was measured in the second trimester"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why researchers also study sudden events that strike a whole area, such as an earthquake or an ice storm.",
+    "options": [
+     "The unit is not a problem.",
+     "Averages can be compared across unequal groups.",
+     "Right: income, housing, safety, food and health care travel with stress.",
+     "A single measure is a limit, and it is not the main problem here."
+    ]
+   }
+  },
+  {
+   "id": "dvp-maternal-factors-12",
+   "unit": "prenatal",
+   "topic": "maternal-factors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is a fair way to describe this result to a pregnant woman who feels stressed?",
+   "stimulus": "maternal-factors-s3",
+   "options": [
+    "Severe stress will lower your baby's birth weight",
+    "Stress during pregnancy has no real effect on the baby",
+    "You should stop working to protect the baby",
+    "Severe lasting stress is linked to lower weight on average"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Telling people not to worry rarely helps. Practical support does more.",
+    "options": [
+     "It raises a chance in a group.",
+     "Lasting, severe stress is linked to earlier birth and lower weight.",
+     "That is advice, and losing an income can add stress.",
+     "Right: that reports the finding as a group average, and support helps."
+    ]
+   }
+  },
+  {
+   "id": "dvp-maternal-factors-13",
+   "unit": "prenatal",
+   "topic": "maternal-factors",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about Rh incompatibility are correct? Select all that apply.",
+   "options": [
+    "It matters when the mother is Rh negative and the baby Rh positive",
+    "The first such pregnancy is usually the one at risk",
+    "An injection of Rh immune globulin prevents the antibodies from forming",
+    "It is a problem for the mother's health and not the baby's"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "This was once a common cause of serious illness in newborns and is now largely preventable.",
+    "options": [
+     "Correct: her immune system can treat the baby's red cells as foreign.",
+     "Later pregnancies carry the higher risk, once antibodies have been made.",
+     "Correct: it is given during pregnancy and after birth when needed.",
+     "The risk is to the baby's red blood cells."
+    ]
+   }
+  },
+  {
+   "id": "dvp-maternal-factors-14",
+   "unit": "prenatal",
+   "topic": "maternal-factors",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about pregnancy loss fit the evidence? Select all that apply.",
+   "options": [
+    "Many early losses involve a wrong number of chromosomes",
+    "Most losses are caused by lifting, exercise or an argument",
+    "About 10% to 20% of recognized pregnancies end in miscarriage",
+    "One miscarriage means the next pregnancy will probably fail"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Many people grieve a loss that others never knew about, and saying so plainly helps.",
+    "options": [
+     "Fits: that is the most common finding in early miscarriage.",
+     "Does not fit, and this belief adds to the guilt that many women feel.",
+     "Fits, and the share including very early losses is higher.",
+     "Most women who have one go on to have a healthy pregnancy."
+    ]
+   }
+  },
+  {
+   "id": "dvp-maternal-factors-15",
+   "unit": "prenatal",
+   "topic": "maternal-factors",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about two conditions of pregnancy.",
+   "why": {
+    "correct": "Routine checks exist because both can be silent at first."
+   },
+   "specific": {
+    "frame": "High blood sugar that first appears in pregnancy is ___. High blood pressure with strain on organs is ___. Both are found at ___ visits.",
+    "slots": {
+     "a": {
+      "label": "Sugar",
+      "options": [
+       "gestational diabetes",
+       "preeclampsia"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That one involves blood pressure."
+      }
+     },
+     "b": {
+      "label": "Pressure",
+      "options": [
+       "preeclampsia",
+       "gestational diabetes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That one involves blood sugar."
+      }
+     },
+     "c": {
+      "label": "When",
+      "options": [
+       "prenatal",
+       "postpartum"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those come after the birth."
+      }
+     }
+    },
+    "model": "High blood sugar that first appears in pregnancy is gestational diabetes. High blood pressure with strain on organs is preeclampsia. Both are found at prenatal visits."
+   }
+  }
+ ]
+}
