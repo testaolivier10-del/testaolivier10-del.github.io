@@ -1,0 +1,644 @@
+{
+ "stimuli": {
+  "variables-causation-soc-s1": {
+   "kind": "quantitative",
+   "title": "Commutes and clubs",
+   "text": "A survey in five suburbs records the usual trip to work and the share of adults who belong to a local club, team or choir.",
+   "invented": true,
+   "table": {
+    "caption": "Trip to work and club membership (invented data for practice)",
+    "cols": [
+     "Suburb",
+     "Usual trip to work (minutes)",
+     "Adults in a local club (%)"
+    ],
+    "rows": [
+     [
+      "Aldine",
+      "12",
+      "46"
+     ],
+     [
+      "Brook",
+      "20",
+      "44"
+     ],
+     [
+      "Carver",
+      "31",
+      "33"
+     ],
+     [
+      "Dunmore",
+      "44",
+      "29"
+     ],
+     [
+      "Eastlea",
+      "53",
+      "18"
+     ]
+    ]
+   }
+  },
+  "variables-causation-soc-s2": {
+   "kind": "quantitative",
+   "title": "The paper on the doorstep",
+   "text": "In one town, 400 adults say whether they subscribe to a printed newspaper and whether they voted in the last local election.",
+   "invented": true,
+   "table": {
+    "caption": "Newspapers and voting (invented data for practice)",
+    "cols": [
+     "Age group",
+     "Subscribers: voted / asked",
+     "Not subscribers: voted / asked"
+    ],
+    "rows": [
+     [
+      "Under 45",
+      "20 / 40",
+      "80 / 160"
+     ],
+     [
+      "45 and over",
+      "128 / 160",
+      "32 / 40"
+     ],
+     [
+      "All ages",
+      "148 / 200",
+      "112 / 200"
+     ]
+    ]
+   }
+  },
+  "variables-causation-soc-s3": {
+   "kind": "text",
+   "title": "More patrols, more burglaries",
+   "text": "Read this note from a city meeting.",
+   "source": "Invented passage for practice",
+   "passage": "A council member shows a map. The districts where officers walk the streets most often are also the districts with the most burglaries. \"The patrols are not working,\" she says. \"They may even be drawing trouble.\" An analyst asks when the patrols began. It turns out that the police add patrols to a district in the month after its burglaries rise."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-variables-causation-soc-1",
+   "unit": "sociology-research",
+   "topic": "variables-causation-soc",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In the claim \"longer working hours reduce the time people spend with friends\", which is the dependent variable?",
+   "options": [
+    "The number of hours worked",
+    "The number of friends a person has",
+    "The kind of work that a person does",
+    "Time spent with friends"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask which one depends on the other.",
+    "options": [
+     "That does the influencing, so it is the independent variable.",
+     "The claim is about time with friends, not how many there are.",
+     "The claim mentions hours, not kinds of work.",
+     "Right: it is what the claim says is changed by the other variable."
+    ]
+   }
+  },
+  {
+   "id": "sgy-variables-causation-soc-2",
+   "unit": "sociology-research",
+   "topic": "variables-causation-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Calculate the correlation coefficient <i>r</i> between the two columns, to two decimals. (Use a spreadsheet or calculator.)",
+   "stimulus": "variables-causation-soc-s1",
+   "why": {
+    "correct": "The points fall close to a line that slopes down, so <i>r</i> is about −0.98."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pearson",
+     "args": [
+      [
+       12,
+       20,
+       31,
+       44,
+       53
+      ],
+      [
+       46,
+       44,
+       33,
+       29,
+       18
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pearson",
+       "args": [
+        [
+         53,
+         44,
+         31,
+         20,
+         12
+        ],
+        [
+         46,
+         44,
+         33,
+         29,
+         18
+        ]
+       ]
+      },
+      "why": "The sign should be negative: club membership falls as trips get longer. Check that each trip is paired with its own suburb."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-variables-causation-soc-3",
+   "unit": "sociology-research",
+   "topic": "variables-causation-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How would you put this correlation in words?",
+   "stimulus": "variables-causation-soc-s1",
+   "options": [
+    "Longer trips and club membership are unrelated",
+    "Suburbs with longer trips tend to have fewer club members",
+    "Suburbs with longer trips tend to have more club members",
+    "Each extra minute of travel makes one more person leave a club"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Negative describes the direction. It does not mean weak or bad.",
+    "options": [
+     "The share falls in step with the trip: 46, 44, 33, 29, 18.",
+     "Right: one goes up while the other goes down, which is a negative correlation.",
+     "That would be a positive correlation. Here membership falls.",
+     "That claims a cause and a rate for persons. The table shows a link between suburbs."
+    ]
+   }
+  },
+  {
+   "id": "sgy-variables-causation-soc-4",
+   "unit": "sociology-research",
+   "topic": "variables-causation-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A reporter writes, \"Long commutes kill clubs.\" What would weaken that claim most?",
+   "stimulus": "variables-causation-soc-s1",
+   "options": [
+    "Finding that long-commute suburbs are newer and have fewer halls and fields",
+    "Finding that the correlation is −0.98 and not exactly −1",
+    "Finding that some commuters in Eastlea do belong to clubs",
+    "Finding that people in Aldine enjoy their short trip to work each day"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To weaken a causal claim, look for something else that differs along with the supposed cause.",
+    "options": [
+     "Right: then lack of places to meet could explain the low membership.",
+     "A correlation that close to −1 is still very strong.",
+     "Of course some do: 18% of adults. A pattern has exceptions.",
+     "Whether they enjoy it does not offer another reason for the link."
+    ]
+   }
+  },
+  {
+   "id": "sgy-variables-causation-soc-5",
+   "unit": "sociology-research",
+   "topic": "variables-causation-soc",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which would be a causal mechanism for the reporter's claim?",
+   "stimulus": "variables-causation-soc-s1",
+   "options": [
+    "The correlation between trip and membership is close to −1",
+    "The survey covered five suburbs of one large city",
+    "Club membership has been measured in many countries since the 1950s",
+    "People who get home at seven miss the practices that start at six"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A mechanism answers \"how would that happen?\"",
+    "options": [
+     "Strength describes the link. It does not explain how it works.",
+     "That describes the study.",
+     "That is background. It says nothing about how a trip leads to not joining.",
+     "Right: it spells out a step by which a long trip could lower membership."
+    ]
+   }
+  },
+  {
+   "id": "sgy-variables-causation-soc-6",
+   "unit": "sociology-research",
+   "topic": "variables-causation-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Look at all ages together. By how many percentage points is voting higher among subscribers?",
+   "stimulus": "variables-causation-soc-s2",
+   "why": {
+    "correct": "74% minus 56% is 18 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        148,
+        200
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        112,
+        200
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 36,
+      "why": "That is the difference in people. Divide each count by its 200 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-variables-causation-soc-7",
+   "unit": "sociology-research",
+   "topic": "variables-causation-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Now look only at adults aged 45 and over. By how many percentage points do subscribers and others differ?",
+   "stimulus": "variables-causation-soc-s2",
+   "why": {
+    "correct": "$\\frac{128}{160} = 80\\%$ and $\\frac{32}{40} = 80\\%$, so the difference is 0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        128,
+        160
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        32,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 96,
+      "why": "You compared counts. Four times as many subscribers were asked in this group, so use percents."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-variables-causation-soc-8",
+   "unit": "sociology-research",
+   "topic": "variables-causation-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What explains the difference that appears for all ages together?",
+   "stimulus": "variables-causation-soc-s2",
+   "options": [
+    "Older adults subscribe more and also vote more",
+    "Reading the paper leads people to go and vote",
+    "Voting makes people want a newspaper",
+    "Too few people were asked to see the real pattern"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is a spurious correlation: real in the total, gone once age is held steady.",
+    "options": [
+     "Right: within each age group the two shares are equal, so age accounts for the whole gap.",
+     "Then subscribers would vote more within each age group. They do not.",
+     "Then there would still be a gap among people of the same age.",
+     "The groups are large enough to show a clear overall gap and none within ages."
+    ]
+   }
+  },
+  {
+   "id": "sgy-variables-causation-soc-9",
+   "unit": "sociology-research",
+   "topic": "variables-causation-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What role does age play in this analysis?",
+   "stimulus": "variables-causation-soc-s2",
+   "options": [
+    "It is the dependent variable",
+    "It is the independent variable of the claim",
+    "It is a causal mechanism that links the newspaper to the vote",
+    "It is a control variable"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Controlling for age means comparing like with like.",
+    "options": [
+     "Voting is what is being explained.",
+     "The claim was that newspapers affect voting, so subscribing has that role.",
+     "Newspapers do not make people older. Age comes before both.",
+     "Right: people are compared only with others in their own age group."
+    ]
+   }
+  },
+  {
+   "id": "sgy-variables-causation-soc-10",
+   "unit": "sociology-research",
+   "topic": "variables-causation-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the analyst's fact suggest?",
+   "stimulus": "variables-causation-soc-s3",
+   "options": [
+    "Patrols lead to burglaries, as the council member said",
+    "The map probably mixes up the districts",
+    "Burglaries lead to patrols, so the cause may run the other way",
+    "Burglaries and patrols are unrelated"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask what came first.",
+    "options": [
+     "The burglaries rose first. A later event cannot cause an earlier one.",
+     "The map can be right. The reading of it is the problem.",
+     "Right: the patrols were a response, which is reverse causation.",
+     "They are clearly linked. The question is which leads to which."
+    ]
+   }
+  },
+  {
+   "id": "sgy-variables-causation-soc-11",
+   "unit": "sociology-research",
+   "topic": "variables-causation-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which comparison would best show whether patrols reduce burglaries?",
+   "stimulus": "variables-causation-soc-s3",
+   "options": [
+    "Districts with patrols against districts that had hardly any burglaries to begin with",
+    "Districts with the same rise in burglaries, some given patrols and some not",
+    "One district's burglaries in summer against its own in winter",
+    "The number of officers in this city against the number in a larger one"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A fair test compares places that were alike before.",
+    "options": [
+     "They differ from the start, which is the trouble with the map.",
+     "Right: they start alike, so a later difference can be traced to the patrols.",
+     "Seasons change many things, with or without patrols.",
+     "That says nothing about what the patrols do."
+    ]
+   }
+  },
+  {
+   "id": "sgy-variables-causation-soc-12",
+   "unit": "sociology-research",
+   "topic": "variables-causation-soc",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about the council member's claim.",
+   "stimulus": "variables-causation-soc-s3",
+   "why": {
+    "correct": "Cause must come before effect."
+   },
+   "specific": {
+    "frame": "She treated patrols as the ___ variable. The timing shows ___, because the rise in burglaries came ___ the patrols.",
+    "slots": {
+     "a": {
+      "label": "Role",
+      "options": [
+       "independent",
+       "dependent",
+       "control"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She claimed that patrols do the influencing.",
+       "2": "A control variable is held steady. She treated patrols as the cause."
+      }
+     },
+     "b": {
+      "label": "Problem",
+      "options": [
+       "reverse causation",
+       "a spurious correlation from age"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No third variable is described here. The order of the two is the issue."
+      }
+     },
+     "c": {
+      "label": "Order",
+      "options": [
+       "before",
+       "after"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The police add patrols in the month after the rise."
+      }
+     }
+    },
+    "model": "She treated patrols as the independent variable. The timing shows reverse causation, because the rise in burglaries came before the patrols."
+   }
+  },
+  {
+   "id": "sgy-variables-causation-soc-13",
+   "unit": "sociology-research",
+   "topic": "variables-causation-soc",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What must be shown before a link is called a cause? Select all that apply.",
+   "options": [
+    "The two variables go together",
+    "The supposed cause comes first in time",
+    "Other explanations have been ruled out as far as possible",
+    "The correlation is exactly 1 or −1",
+    "Most people already believe the claim"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Link, order, and no better explanation. A clear mechanism makes the case stronger.",
+    "options": [
+     "Right: without a link there is nothing to explain.",
+     "Right: an effect cannot come before its cause.",
+     "Right: a third variable might produce the link.",
+     "Not right: causes in social life work alongside many others, so links are far from perfect.",
+     "Not right: belief is not evidence."
+    ]
+   }
+  },
+  {
+   "id": "sgy-variables-causation-soc-14",
+   "unit": "sociology-research",
+   "topic": "variables-causation-soc",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Children who own more books read better at age nine. Which finding would suggest that the link is at least partly spurious? Select all that apply.",
+   "options": [
+    "The link shrinks when only families with the same income and schooling are compared",
+    "The link is the same in the north and the south of the country",
+    "Some children with few books read very well",
+    "Teachers say that they expected the link"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Hold the third variable steady and see what is left.",
+    "options": [
+     "Right: then family background explains part of it.",
+     "Not right: a link that repeats across places is, if anything, more convincing.",
+     "Not right: exceptions do not make a pattern spurious.",
+     "Not right: expecting it does not explain it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-variables-causation-soc-15",
+   "unit": "sociology-research",
+   "topic": "variables-causation-soc",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "People who attend a weekly dance class report feeling less lonely. Which third variable could produce this link?",
+   "options": [
+    "Music, which is played during the class",
+    "Good health, which helps people go out and see friends",
+    "The day of the week on which the class is held",
+    "Loneliness itself, as reported by the same people in the survey"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A third variable has to be connected to both sides.",
+    "options": [
+     "It is part of the class, so it could be how the class helps.",
+     "Right: it affects both the class and loneliness.",
+     "It is the same for everyone in the class and does not explain who feels lonely.",
+     "That is the dependent variable. It cannot be its own third variable."
+    ]
+   }
+  },
+  {
+   "id": "sgy-variables-causation-soc-16",
+   "unit": "sociology-research",
+   "topic": "variables-causation-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a study of 30 towns, <i>r</i> = 0.05 between the number of parks and the share of adults who vote. What does this mean?",
+   "options": [
+    "Knowing the parks tells you almost nothing about the voting",
+    "Parks raise voting by 5 percentage points",
+    "Five percent of towns with parks have high voting",
+    "Parks lower voting a little, since the number is so small"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "<i>r</i> runs from −1 to 1. The sign is the direction, and the distance from 0 is the strength.",
+    "options": [
+     "Right: a value near 0 means that there is no straight line link to speak of.",
+     "<i>r</i> is not a number of points. It has no unit.",
+     "<i>r</i> is not a share of towns.",
+     "A small positive value is not a negative link."
+    ]
+   }
+  },
+  {
+   "id": "sgy-variables-causation-soc-17",
+   "unit": "sociology-research",
+   "topic": "variables-causation-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Fine, the correlation is spurious, so the numbers were wrong.\" What is the best reply?",
+   "options": [
+    "Yes, a spurious correlation comes from errors in counting",
+    "Yes, and the study should be thrown away",
+    "No, a spurious correlation shows that both of the variables cause each other",
+    "The numbers can be right while the explanation is wrong"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Spurious describes the interpretation, not the data.",
+    "options": [
+     "It comes from a third variable, not from bad counting.",
+     "The study showed what explains the link. That is a useful result.",
+     "Neither affects the other. A third variable lies behind both.",
+     "Right: the link in the total is real. What fails is the idea that one variable affects the other."
+    ]
+   }
+  }
+ ]
+}
