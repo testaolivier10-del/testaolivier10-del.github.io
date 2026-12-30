@@ -283,7 +283,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "theories hypotheses and operational definitions explained"
   },
@@ -429,7 +432,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4
    ],
    "searchPhrase": "neurotransmitters explained"
   },
@@ -2159,6 +2163,70 @@
    "dependsOn": []
   },
   {
+   "id": "scientific-method",
+   "term": "scientific method",
+   "aliases": [],
+   "taughtIn": "scientific-method-psych",
+   "dependsOn": [
+    "empirical-evidence"
+   ]
+  },
+  {
+   "id": "scientific-theory",
+   "term": "scientific theory",
+   "aliases": [
+    "scientific theories"
+   ],
+   "taughtIn": "scientific-method-psych",
+   "dependsOn": [
+    "empirical-evidence"
+   ]
+  },
+  {
+   "id": "hypothesis",
+   "term": "hypothesis",
+   "aliases": [
+    "hypotheses"
+   ],
+   "taughtIn": "scientific-method-psych",
+   "dependsOn": [
+    "scientific-theory"
+   ]
+  },
+  {
+   "id": "falsifiable",
+   "term": "falsifiable",
+   "aliases": [
+    "falsifiability",
+    "falsify"
+   ],
+   "taughtIn": "scientific-method-psych",
+   "dependsOn": [
+    "hypothesis"
+   ]
+  },
+  {
+   "id": "variable",
+   "term": "variable",
+   "aliases": [],
+   "taughtIn": "scientific-method-psych",
+   "dependsOn": []
+  },
+  {
+   "id": "operational-definition",
+   "term": "operational definition",
+   "aliases": [
+    "operationally define",
+    "operationally defined",
+    "operationalize",
+    "operationalized"
+   ],
+   "taughtIn": "scientific-method-psych",
+   "dependsOn": [
+    "variable"
+   ]
+  },
+  {
    "id": "neuron",
    "term": "neuron",
    "aliases": [
@@ -2366,6 +2434,128 @@
    "dependsOn": [
     "synapse",
     "action-potential"
+   ]
+  },
+  {
+   "id": "neurotransmitter",
+   "term": "neurotransmitter",
+   "aliases": [
+    "neurotransmitters"
+   ],
+   "taughtIn": "neurotransmitters-psych",
+   "dependsOn": [
+    "synapse"
+   ]
+  },
+  {
+   "id": "receptor-site",
+   "term": "receptor site",
+   "aliases": [
+    "receptor sites"
+   ],
+   "taughtIn": "neurotransmitters-psych",
+   "dependsOn": [
+    "neurotransmitter"
+   ]
+  },
+  {
+   "id": "reuptake",
+   "term": "reuptake",
+   "aliases": [],
+   "taughtIn": "neurotransmitters-psych",
+   "dependsOn": [
+    "neurotransmitter"
+   ]
+  },
+  {
+   "id": "agonist",
+   "term": "agonist",
+   "aliases": [
+    "agonists"
+   ],
+   "taughtIn": "neurotransmitters-psych",
+   "dependsOn": [
+    "receptor-site"
+   ]
+  },
+  {
+   "id": "antagonist",
+   "term": "antagonist",
+   "aliases": [
+    "antagonists"
+   ],
+   "taughtIn": "neurotransmitters-psych",
+   "dependsOn": [
+    "receptor-site"
+   ]
+  },
+  {
+   "id": "acetylcholine",
+   "term": "acetylcholine",
+   "aliases": [],
+   "taughtIn": "neurotransmitters-psych",
+   "dependsOn": [
+    "neurotransmitter"
+   ]
+  },
+  {
+   "id": "dopamine",
+   "term": "dopamine",
+   "aliases": [],
+   "taughtIn": "neurotransmitters-psych",
+   "dependsOn": [
+    "neurotransmitter"
+   ]
+  },
+  {
+   "id": "serotonin",
+   "term": "serotonin",
+   "aliases": [],
+   "taughtIn": "neurotransmitters-psych",
+   "dependsOn": [
+    "neurotransmitter"
+   ]
+  },
+  {
+   "id": "norepinephrine",
+   "term": "norepinephrine",
+   "aliases": [
+    "noradrenaline"
+   ],
+   "taughtIn": "neurotransmitters-psych",
+   "dependsOn": [
+    "neurotransmitter"
+   ]
+  },
+  {
+   "id": "gaba",
+   "term": "GABA",
+   "aliases": [],
+   "taughtIn": "neurotransmitters-psych",
+   "dependsOn": [
+    "neurotransmitter",
+    "inhibitory-signal"
+   ]
+  },
+  {
+   "id": "glutamate",
+   "term": "glutamate",
+   "aliases": [],
+   "taughtIn": "neurotransmitters-psych",
+   "dependsOn": [
+    "neurotransmitter",
+    "excitatory-signal"
+   ]
+  },
+  {
+   "id": "endorphins",
+   "term": "endorphins",
+   "aliases": [
+    "endorphin"
+   ],
+   "taughtIn": "neurotransmitters-psych",
+   "dependsOn": [
+    "neurotransmitter"
    ]
   }
  ],

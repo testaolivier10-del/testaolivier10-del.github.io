@@ -1,0 +1,621 @@
+{
+ "stimuli": {
+  "neurotransmitters-psych-s1": {
+   "kind": "quantitative",
+   "title": "Four tests on a muscle",
+   "text": "In a dish, a strip of muscle tightens when acetylcholine is added. Researchers test three drugs alone and together with acetylcholine.",
+   "invented": true,
+   "table": {
+    "caption": "Force of the muscle (invented data for practice)",
+    "cols": [
+     "Added to the dish",
+     "Force of the muscle (units)"
+    ],
+    "rows": [
+     [
+      "Nothing",
+      "0"
+     ],
+     [
+      "Acetylcholine",
+      "10"
+     ],
+     [
+      "Drug P alone",
+      "8"
+     ],
+     [
+      "Drug Q alone",
+      "0"
+     ],
+     [
+      "Drug Q with acetylcholine",
+      "2"
+     ],
+     [
+      "Drug R alone",
+      "0"
+     ],
+     [
+      "Drug R with acetylcholine",
+      "17"
+     ]
+    ]
+   }
+  },
+  "neurotransmitters-psych-s2": {
+   "kind": "quantitative",
+   "title": "Clearing the gap",
+   "text": "A model follows one message. The terminal releases 800 units of a neurotransmitter. Half of what is left in the gap is cleared every millisecond. With a reuptake blocker, a quarter is cleared every millisecond.",
+   "invented": true,
+   "table": {
+    "caption": "Neurotransmitter left in the gap (invented data for practice)",
+    "cols": [
+     "Time (ms)",
+     "Units left, no drug",
+     "Units left, with blocker"
+    ],
+    "rows": [
+     [
+      "0",
+      "800",
+      "800"
+     ],
+     [
+      "1",
+      "400",
+      "600"
+     ],
+     [
+      "2",
+      "200",
+      "450"
+     ],
+     [
+      "3",
+      "?",
+      "337.5"
+     ]
+    ]
+   }
+  },
+  "neurotransmitters-psych-s3": {
+   "kind": "quantitative",
+   "title": "Three cases",
+   "text": "Each person below is invented. Use the main jobs of the neurotransmitters.",
+   "invented": true,
+   "table": {
+    "caption": "What is seen (invented data for practice)",
+    "cols": [
+     "Person",
+     "What is seen"
+    ],
+    "rows": [
+     [
+      "Noor, 68",
+      "Stiff muscles, a shaking hand at rest, trouble starting to walk"
+     ],
+     [
+      "Teo, 41",
+      "A food toxin stops the release of a chemical at the muscles, and they go limp"
+     ],
+     [
+      "Ines, 29",
+      "Hardly notices a twisted ankle until the marathon is over"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-neurotransmitters-psych-1",
+   "unit": "brain-behavior",
+   "topic": "neurotransmitters-psych",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does reuptake do?",
+   "options": [
+    "It carries a neurotransmitter down the axon to the terminal",
+    "It opens the receptor sites on the next neuron",
+    "It turns an excitatory neurotransmitter into an inhibitory one",
+    "It returns a neurotransmitter to the neuron that released it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Release, bind, clear away. Without the last step, one message would run into the next.",
+    "options": [
+     "That is a delivery inside the cell, before any message is sent.",
+     "A neurotransmitter does that when it binds.",
+     "The chemical is not changed. It is taken back.",
+     "Right: the message ends, and the chemical can be used again."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurotransmitters-psych-2",
+   "unit": "brain-behavior",
+   "topic": "neurotransmitters-psych",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which description fits drug P?",
+   "stimulus": "neurotransmitters-psych-s1",
+   "options": [
+    "It clears acetylcholine out of the gap more quickly",
+    "It keeps acetylcholine from reaching the receptor sites",
+    "It has no effect on this muscle, like plain water",
+    "It acts like acetylcholine at the receptor sites"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A drug that works alone does not depend on the natural chemical being there.",
+    "options": [
+     "No acetylcholine was present when P was tested.",
+     "A blocker alone would leave the muscle slack.",
+     "Water gives a force of 0. Drug P gives 8.",
+     "Right: it tightens the muscle by itself, so it can stand in for the natural chemical."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurotransmitters-psych-3",
+   "unit": "brain-behavior",
+   "topic": "neurotransmitters-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent does drug Q cut the force that acetylcholine produces?",
+   "stimulus": "neurotransmitters-psych-s1",
+   "why": {
+    "correct": "The force falls from 10 to 2. That is a drop of 8, and $8/10 = 80\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        10,
+        2
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is how much is left. The question asks how much is lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-neurotransmitters-psych-4",
+   "unit": "brain-behavior",
+   "topic": "neurotransmitters-psych",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Drug R does nothing alone but raises the force when acetylcholine is present. What could it be doing?",
+   "stimulus": "neurotransmitters-psych-s1",
+   "options": [
+    "Slowing the removal of acetylcholine from the gap",
+    "Filling the receptor sites and leaving them off",
+    "Destroying the receptor sites of the muscle",
+    "Filling the receptor sites and switching them on"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A drug can raise a neurotransmitter's effect without touching a receptor site.",
+    "options": [
+     "Right: with nothing to remove it does nothing, and with acetylcholine present each message lasts longer.",
+     "That would lower the force, as with drug Q.",
+     "The muscle would then respond less, not more.",
+     "Then it would tighten the muscle when tested alone, as drug P does."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurotransmitters-psych-5",
+   "unit": "brain-behavior",
+   "topic": "neurotransmitters-psych",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the wide sense that most introductory courses use, which of the drugs are agonists?",
+   "stimulus": "neurotransmitters-psych-s1",
+   "options": [
+    "P and R",
+    "Q",
+    "Q and R",
+    "P, Q and R"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Some courses keep \"agonist\" for a drug that switches on the receptor site itself. By that narrower rule, P is the one that fits.",
+    "options": [
+     "Right: both increase the effect of acetylcholine, by different routes.",
+     "Q is the antagonist here.",
+     "R raises the force, but Q lowers it.",
+     "Q lowers the force from 10 to 2, so it works against acetylcholine."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurotransmitters-psych-6",
+   "unit": "brain-behavior",
+   "topic": "neurotransmitters-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many units are left after 3 milliseconds without the drug?",
+   "stimulus": "neurotransmitters-psych-s2",
+   "why": {
+    "correct": "It halves each millisecond: 800, 400, 200, 100."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      800,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "You took away 200 again. Half of what is left goes each time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-neurotransmitters-psych-7",
+   "unit": "brain-behavior",
+   "topic": "neurotransmitters-psych",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 2 milliseconds, how many times as much neurotransmitter is in the gap with the blocker as without it?",
+   "stimulus": "neurotransmitters-psych-s2",
+   "why": {
+    "correct": "$450 / 200 = 2.25$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      450,
+      200
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 250,
+      "why": "That is the difference in units. \"How many times as much\" asks you to divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-neurotransmitters-psych-8",
+   "unit": "brain-behavior",
+   "topic": "neurotransmitters-psych",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would you expect the next neuron to do when the blocker is present?",
+   "stimulus": "neurotransmitters-psych-s2",
+   "options": [
+    "Stop responding once the gap is empty of the drug",
+    "Respond for longer to the same release",
+    "Release the neurotransmitter back toward the first neuron",
+    "Respond as if less had been released"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many medicines for depression block the reuptake of serotonin. This first effect takes hours, while relief usually takes weeks, so the full story is longer.",
+    "options": [
+     "The response follows the neurotransmitter, which is still there.",
+     "Right: the chemical stays near the receptor sites for more time.",
+     "The message runs from the first neuron to the next.",
+     "More of the chemical remains at each moment, not less."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurotransmitters-psych-9",
+   "unit": "brain-behavior",
+   "topic": "neurotransmitters-psych",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison of the two most common messengers in the brain.",
+   "why": {
+    "correct": "Together these two do most of the talking in the brain."
+   },
+   "specific": {
+    "frame": "The main \"go\" signal is ___. The main \"slow down\" signal is ___. A drug that strengthens the second one tends to make a person ___.",
+    "slots": {
+     "a": {
+      "label": "Go",
+      "options": [
+       "glutamate",
+       "GABA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "GABA makes neurons less likely to fire."
+      }
+     },
+     "b": {
+      "label": "Slow down",
+      "options": [
+       "GABA",
+       "glutamate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glutamate makes neurons more likely to fire."
+      }
+     },
+     "c": {
+      "label": "Effect",
+      "options": [
+       "calm or sleepy",
+       "alert and restless"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More inhibition quiets the brain."
+      }
+     }
+    },
+    "model": "The main go signal is glutamate, the main slow down signal is GABA, and strengthening GABA tends to make a person calm or sleepy."
+   }
+  },
+  {
+   "id": "ips-neurotransmitters-psych-10",
+   "unit": "brain-behavior",
+   "topic": "neurotransmitters-psych",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Noor's signs fit Parkinson's disease. Loss of the neurons that make which chemical is behind them?",
+   "stimulus": "neurotransmitters-psych-s3",
+   "options": [
+    "Serotonin",
+    "Dopamine",
+    "Endorphins",
+    "GABA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Dopamine is best known for reward, yet movement depends on it as well.",
+    "options": [
+     "Serotonin is tied more to mood, sleep and appetite.",
+     "Right: the neurons that supply dopamine to the movement circuits die off in this disease.",
+     "These are tied to pain relief.",
+     "The neurons lost in this disease are the ones that make dopamine."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurotransmitters-psych-11",
+   "unit": "brain-behavior",
+   "topic": "neurotransmitters-psych",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which chemical is no longer released at Teo's muscles?",
+   "stimulus": "neurotransmitters-psych-s3",
+   "options": [
+    "Glutamate",
+    "Norepinephrine",
+    "Dopamine",
+    "Acetylcholine"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Stiff and limp point to different steps: planning a movement, and reaching the muscle.",
+    "options": [
+     "Glutamate is the main excitatory messenger inside the brain.",
+     "It raises alertness. It is not the messenger that makes limb muscles contract.",
+     "Too little dopamine makes movement stiff and slow. The muscles themselves can still be reached.",
+     "Right: motor neurons use it to make muscles contract. The toxin of botulism blocks its release."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurotransmitters-psych-12",
+   "unit": "brain-behavior",
+   "topic": "neurotransmitters-psych",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A coach says, \"Ines felt no pain because of endorphins. That is a fact.\" What is the most careful reply?",
+   "stimulus": "neurotransmitters-psych-s3",
+   "options": [
+    "It is wrong, because the body makes no chemical like morphine",
+    "It is possible, but attention and other chemicals could explain it too",
+    "It is wrong, because endorphins increase pain",
+    "It is proven, because she ran a marathon"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Naming a chemical is not the same as showing that it was the cause.",
+    "options": [
+     "Endorphins act at the same receptor sites as morphine.",
+     "Right: nothing was measured in Ines, and the body has more than one way to dampen pain.",
+     "They reduce pain.",
+     "A long run is a reason to suspect endorphins, not a measurement of them."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurotransmitters-psych-13",
+   "unit": "brain-behavior",
+   "topic": "neurotransmitters-psych",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A magazine says, \"Dopamine is the pleasure chemical, so a treat gives you a dopamine hit.\" What is wrong or missing here? Select all that apply.",
+   "options": [
+    "Dopamine also supports movement",
+    "Dopamine is found in treats and absorbed from them",
+    "Dopamine has no connection to reward",
+    "Dopamine seems tied to wanting and learning at least as much as to enjoying"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "One chemical, many jobs. One job, many chemicals.",
+    "options": [
+     "Right: Parkinson's disease shows what happens when that supply fails.",
+     "The brain makes its own, and dopamine in food does not get into the brain.",
+     "It has a clear one. The mistake is to make it the whole story.",
+     "Right: in many studies it responds most when a reward is better than expected."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurotransmitters-psych-14",
+   "unit": "brain-behavior",
+   "topic": "neurotransmitters-psych",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Curare, once used on hunting darts, fills the receptor sites on muscles without switching them on. What happens?",
+   "options": [
+    "Muscles are unchanged, since release still goes on",
+    "Muscles cramp, because the sites are switched on",
+    "Muscles tighten later, once the curare reaches the brain",
+    "Muscles go limp, because acetylcholine cannot bind"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A key that fits but does not turn still blocks the lock.",
+    "options": [
+     "Release alone is not enough. The chemical must bind.",
+     "It fills them without switching them on.",
+     "It acts at the muscle.",
+     "Right: curare is an antagonist. The message is sent, but the lock is already filled."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurotransmitters-psych-15",
+   "unit": "brain-behavior",
+   "topic": "neurotransmitters-psych",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Depression is just a shortage of serotonin.\" How well does this fit the evidence?",
+   "options": [
+    "Poorly: serotonin has no part in mood",
+    "Well: medicines that act on serotonin help some people",
+    "Poorly: studies have not found a simple shortage",
+    "Well: serotonin is involved in mood"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What treats a condition and what causes it are separate questions.",
+    "options": [
+     "It does have a part. The claim fails because it is too simple.",
+     "A helpful medicine does not show what caused the problem. Aspirin eases a headache, but headaches are not a lack of aspirin.",
+     "Right: large reviews find no consistent sign of low serotonin in people with depression.",
+     "Being involved is a much weaker claim than being the single cause."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurotransmitters-psych-16",
+   "unit": "brain-behavior",
+   "topic": "neurotransmitters-psych",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would work against a neurotransmitter? Select all that apply.",
+   "options": [
+    "A drug that acts like it at the receptor sites",
+    "A drug that blocks its receptor sites",
+    "A drug that blocks its reuptake",
+    "A drug that makes the terminal release more of it"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Ask one question: does the next cell end up with more of the message or less?",
+    "options": [
+     "That adds to its effect.",
+     "Right: this is the classic antagonist.",
+     "This leaves more in the gap for longer.",
+     "More release means a stronger message."
+    ]
+   }
+  },
+  {
+   "id": "ips-neurotransmitters-psych-17",
+   "unit": "brain-behavior",
+   "topic": "neurotransmitters-psych",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Naloxone, a rescue medicine, sits on the receptor sites that morphine uses and does not switch them on. What is it, and what might it do to the body's own pain relief?",
+   "options": [
+    "A neurotransmitter, and it would replace it",
+    "An antagonist, and it would leave it unchanged",
+    "An antagonist, and it could weaken it",
+    "An agonist, and it could strengthen it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Researchers have used this trick: if naloxone removes a relief, endorphins were probably part of it.",
+    "options": [
+     "It is a medicine, and it carries no message.",
+     "Endorphins need those same sites to work.",
+     "Right: endorphins use the same sites, so blocking the sites blocks them too.",
+     "It does not switch the sites on, so it adds no relief."
+    ]
+   }
+  }
+ ]
+}
