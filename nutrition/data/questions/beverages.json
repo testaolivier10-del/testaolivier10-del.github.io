@@ -1,0 +1,690 @@
+{
+ "stimuli": {
+  "beverages-s1": {
+   "kind": "quantitative",
+   "title": "Caffeine in a cup",
+   "text": "The FDA gives typical amounts of caffeine for 12 fluid ounces. It cites 400 mg a day as an amount that is not generally linked to harm in most healthy adults.",
+   "source": "FDA, \"Spilling the Beans\", August 2024",
+   "table": {
+    "caption": "Caffeine in five drinks",
+    "cols": [
+     "Drink (12 fl oz)",
+     "Caffeine (mg)"
+    ],
+    "rows": [
+     [
+      "Regular brewed coffee",
+      "113 to 247"
+     ],
+     [
+      "Energy drink",
+      "41 to 246"
+     ],
+     [
+      "Caffeinated soft drink",
+      "23 to 83"
+     ],
+     [
+      "Black tea",
+      "71"
+     ],
+     [
+      "Green tea",
+      "37"
+     ]
+    ]
+   }
+  },
+  "beverages-s2": {
+   "kind": "quantitative",
+   "title": "An afternoon coffee",
+   "text": "An invented office worker drinks a coffee with 200 mg of caffeine at 3 p.m. In this person half of the caffeine is gone after every 5 hours.",
+   "invented": true,
+   "table": {
+    "caption": "Caffeine in the body (invented data for practice)",
+    "cols": [
+     "Time",
+     "Caffeine left (mg)"
+    ],
+    "rows": [
+     [
+      "3 p.m.",
+      "200"
+     ],
+     [
+      "8 p.m.",
+      "100"
+     ],
+     [
+      "1 a.m.",
+      "?"
+     ],
+     [
+      "6 a.m.",
+      "25"
+     ]
+    ]
+   }
+  },
+  "beverages-s3": {
+   "kind": "quantitative",
+   "title": "What is in the drink?",
+   "text": "A school board compares drinks for a vending machine. All values are for one bottle or carton.",
+   "invented": true,
+   "table": {
+    "caption": "Four drinks in a machine (invented data for practice)",
+    "cols": [
+     "Drink",
+     "Volume (mL)",
+     "Calories",
+     "Added sugars (g)",
+     "Protein (g)"
+    ],
+    "rows": [
+     [
+      "Water",
+      "500",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "Cola",
+      "500",
+      "210",
+      "52",
+      "0"
+     ],
+     [
+      "Orange juice (100%)",
+      "300",
+      "140",
+      "0",
+      "2"
+     ],
+     [
+      "Milk, 1% fat",
+      "300",
+      "130",
+      "0",
+      "10"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-beverages-1",
+   "unit": "water-electrolytes",
+   "topic": "beverages",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does caffeine keep a person awake?",
+   "options": [
+    "It gives the brain energy to burn",
+    "It raises the vitamin level of the blood",
+    "It blocks a sleepiness signal in the brain",
+    "It adds water to the brain cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The signal is a molecule named adenosine. It builds up while you are awake.",
+    "options": [
+     "Caffeine has practically no energy.",
+     "It is not a vitamin and does not change them.",
+     "Right: the tiredness is still there and is felt less.",
+     "It does not."
+    ]
+   }
+  },
+  {
+   "id": "ntr-beverages-2",
+   "unit": "water-electrolytes",
+   "topic": "beverages",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many 12-ounce cups of the strongest coffee in the range reach 400 mg?",
+   "stimulus": "beverages-s1",
+   "why": {
+    "correct": "$\\frac{400}{247} = 1.6$ cups."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      400,
+      247
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        400,
+        113
+       ]
+      },
+      "why": "That is the weakest coffee in the range."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        247,
+        400
+       ]
+      },
+      "why": "Turn it around: how often does 247 fit into 400?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-beverages-3",
+   "unit": "water-electrolytes",
+   "topic": "beverages",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A student drinks two 12-ounce black teas and one 12-ounce energy drink from the top of its range. How many milligrams of caffeine is that?",
+   "stimulus": "beverages-s1",
+   "why": {
+    "correct": "$2 \\times 71 + 246 = 388$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        71
+       ]
+      },
+      246
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        71,
+        246
+       ]
+      },
+      "why": "There are two teas. Count 71 mg twice."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          71
+         ]
+        },
+        41
+       ]
+      },
+      "why": "That uses the bottom of the range."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-beverages-4",
+   "unit": "water-electrolytes",
+   "topic": "beverages",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Energy drinks have more caffeine than coffee.\" What does the table say?",
+   "stimulus": "beverages-s1",
+   "options": [
+    "Both ranges are wide and overlap",
+    "It is true for each product",
+    "Energy drinks are free of caffeine",
+    "Coffee has more in each case"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many cans hold more than 12 ounces, so read the total on the can.",
+    "options": [
+     "Right: it depends on the product and the size of the can.",
+     "Some have as little as 41 mg.",
+     "They have 41 to 246 mg.",
+     "A weak coffee has less than a strong energy drink."
+    ]
+   }
+  },
+  {
+   "id": "ntr-beverages-5",
+   "unit": "water-electrolytes",
+   "topic": "beverages",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "For whom is 400 mg not the right guide?",
+   "stimulus": "beverages-s1",
+   "options": [
+    "A healthy adult of 35",
+    "A healthy office worker who drinks coffee daily",
+    "A tall adult",
+    "A pregnant woman"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is also not for children, for teenagers or for people with some heart conditions.",
+    "options": [
+     "This is the group that it was meant for.",
+     "The number is about such adults.",
+     "Healthy adults of all heights are included.",
+     "Right: medical groups in the US advise less than 200 mg a day in pregnancy."
+    ]
+   }
+  },
+  {
+   "id": "ntr-beverages-6",
+   "unit": "water-electrolytes",
+   "topic": "beverages",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many milligrams are left at 1 a.m.?",
+   "stimulus": "beverages-s2",
+   "why": {
+    "correct": "From 8 p.m. to 1 a.m. is another 5 hours. $\\frac{100}{2} = 50$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Half is lost in each 5 hours, not 100 mg."
+     },
+     {
+      "value": 75,
+      "why": "The amount halves. It does not fall in equal steps."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-beverages-7",
+   "unit": "water-electrolytes",
+   "topic": "beverages",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The person goes to bed at 11 p.m. and sleeps badly. What does the table suggest?",
+   "stimulus": "beverages-s2",
+   "options": [
+    "The coffee was gone by 8 p.m.",
+    "Much of the caffeine is still at work",
+    "Caffeine does not matter, since the coffee was in the afternoon",
+    "The person needs more caffeine in the morning to sleep better"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "People often fall asleep and still sleep less deeply.",
+    "options": [
+     "Half of it was still there.",
+     "Right: more than 50 mg is left, about as much as in a cola.",
+     "The table shows that it lasts into the night.",
+     "That would add to it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-beverages-8",
+   "unit": "water-electrolytes",
+   "topic": "beverages",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A second person clears caffeine more slowly, with a half-life of 10 hours. How much of 200 mg is left at 1 a.m.?",
+   "stimulus": "beverages-s2",
+   "options": [
+    "25 mg",
+    "50 mg",
+    "100 mg",
+    "200 mg"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Genes, pregnancy, liver disease and some medicines slow the clearing. Smoking speeds it up.",
+    "options": [
+     "That would be three halvings.",
+     "That is the first person, after two halvings.",
+     "Right: 10 hours is one half-life here.",
+     "Some of it has been cleared."
+    ]
+   }
+  },
+  {
+   "id": "ntr-beverages-9",
+   "unit": "water-electrolytes",
+   "topic": "beverages",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the Calories in the cola come from added sugar?",
+   "stimulus": "beverages-s3",
+   "why": {
+    "correct": "$52 \\times 4 = 208$ kcal, and $\\frac{208}{210} \\times 100 = 99\\%$: practically all of it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctKcal",
+     "args": [
+      52,
+      4,
+      210
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        52,
+        210
+       ]
+      },
+      "why": "Turn the grams into kilocalories first: 4 for each gram."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-beverages-10",
+   "unit": "water-electrolytes",
+   "topic": "beverages",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A teenager drinks one such cola on each of the 180 school days. How many kilocalories is that in a school year?",
+   "stimulus": "beverages-s3",
+   "why": {
+    "correct": "$180 \\times 210 = 37800$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      180,
+      210
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 50,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        180,
+        52
+       ]
+      },
+      "why": "That is grams of sugar."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-beverages-11",
+   "unit": "water-electrolytes",
+   "topic": "beverages",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The juice has no added sugars and 140 Calories. What is the best reading?",
+   "stimulus": "beverages-s3",
+   "options": [
+    "It has natural sugar and little fiber",
+    "It has no sugar",
+    "Its energy comes from protein",
+    "It is the same as a cola in each way that matters"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A whole orange has the fiber as well and takes longer to eat.",
+    "options": [
+     "Right: the label counts added sugars, and juice is full of the fruit's own.",
+     "Nearly all its energy is sugar.",
+     "2 g of protein give only 8 kcal.",
+     "It brings vitamin C, potassium and folate."
+    ]
+   }
+  },
+  {
+   "id": "ntr-beverages-12",
+   "unit": "water-electrolytes",
+   "topic": "beverages",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why might 210 kcal in a drink lead to more energy eaten that day than 210 kcal in bread and cheese?",
+   "stimulus": "beverages-s3",
+   "options": [
+    "Drinks have more energy for each kilocalorie",
+    "The body absorbs solid food poorly",
+    "Bread and cheese burn more than they contain",
+    "Drinks fill people less"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sugary drinks are the best studied case.",
+    "options": [
+     "A kilocalorie is a kilocalorie.",
+     "Both are absorbed well.",
+     "No food does that.",
+     "Right: many trials found this, though not all."
+    ]
+   }
+  },
+  {
+   "id": "ntr-beverages-13",
+   "unit": "water-electrolytes",
+   "topic": "beverages",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Coffee dehydrates you, so it does not count as fluid.\" What does the evidence show?",
+   "options": [
+    "It is right for each cup of coffee",
+    "Coffee counts toward the day's water",
+    "Coffee counts if it has no milk in it",
+    "It is right for tea and wrong for coffee"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The National Academies came to this result in 2004.",
+    "options": [
+     "A cup brings much more water than it drives out.",
+     "Right: in people used to it, urine rises little, if at all.",
+     "Milk is mostly water as well.",
+     "Tea has less caffeine and counts just the same."
+    ]
+   }
+  },
+  {
+   "id": "ntr-beverages-14",
+   "unit": "water-electrolytes",
+   "topic": "beverages",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two words with \"diuretic\".",
+   "why": {
+    "correct": "You met ADH in the topic on fluid balance."
+   },
+   "specific": {
+    "frame": "A diuretic makes the kidneys produce ___ urine. Alcohol does this by lowering the hormone ___. Caffeine does it ___, above all in people who seldom have it.",
+    "slots": {
+     "a": {
+      "label": "How much urine?",
+      "options": [
+       "more",
+       "less"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what ADH does."
+      }
+     },
+     "b": {
+      "label": "Which hormone?",
+      "options": [
+       "ADH",
+       "insulin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Insulin acts on glucose."
+      }
+     },
+     "c": {
+      "label": "How strongly?",
+      "options": [
+       "weakly",
+       "more strongly than any medicine"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Diuretic medicines are far stronger."
+      }
+     }
+    },
+    "model": "A diuretic makes the kidneys produce more urine. Alcohol does this by lowering the hormone ADH. Caffeine does it weakly, above all in people who seldom have it."
+   }
+  },
+  {
+   "id": "ntr-beverages-15",
+   "unit": "water-electrolytes",
+   "topic": "beverages",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person who drinks four coffees a day stops on Saturday. On Sunday the person has a bad headache and is tired and grumpy. What fits best?",
+   "options": [
+    "Caffeine withdrawal",
+    "Low blood sodium",
+    "A lack of vitamin C",
+    "An overdose of caffeine"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cutting down step by step avoids most of it.",
+    "options": [
+     "Right: it starts within a day or so and fades in about a week.",
+     "Nobody drank large amounts of water here.",
+     "That takes weeks and has other signs.",
+     "That brings a racing heart and shaking, soon after taking a lot."
+    ]
+   }
+  },
+  {
+   "id": "ntr-beverages-16",
+   "unit": "water-electrolytes",
+   "topic": "beverages",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these can be a sign of too much caffeine? Select all that apply.",
+   "options": [
+    "A racing heart and shaking",
+    "Deep and long sleep",
+    "Feeling anxious and unable to rest",
+    "Dark urine with a smell of coffee"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Pure caffeine powder is another matter: about half a teaspoon can be toxic. The FDA warns against it.",
+    "options": [
+     "Right: along with restlessness and an upset stomach.",
+     "Not right: sleep gets shorter and lighter.",
+     "Right: some people get this from one cup.",
+     "Not right: that is no sign of an overdose."
+    ]
+   }
+  },
+  {
+   "id": "ntr-beverages-17",
+   "unit": "water-electrolytes",
+   "topic": "beverages",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about sports drinks is right? Select all that apply.",
+   "options": [
+    "They are the same as energy drinks",
+    "They can help in long, hard exercise",
+    "They can replace meals for people who sit a lot",
+    "They have more sodium than blood"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "For a walk or a short workout, water does the job.",
+    "options": [
+     "Not right: sports drinks have sugar and sodium, and usually no caffeine.",
+     "Right: they bring water, sugar and some sodium.",
+     "Not right: they are mostly sugar water with some salt.",
+     "Not right: they have far less."
+    ]
+   }
+  }
+ ]
+}
