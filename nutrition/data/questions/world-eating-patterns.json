@@ -1,0 +1,643 @@
+{
+ "stimuli": {
+  "world-eating-patterns-s1": {
+   "kind": "quantitative",
+   "title": "Four plates from four places",
+   "text": "An invented textbook team describes a common home meal in four families.",
+   "invented": true,
+   "table": {
+    "caption": "A common meal in four families (invented data for practice)",
+    "cols": [
+     "Family in",
+     "Grain or root",
+     "Beans or animal food",
+     "Vegetables and fruit",
+     "Main fat"
+    ],
+    "rows": [
+     [
+      "Oaxaca, Mexico",
+      "maize tortillas",
+      "black beans",
+      "tomato, squash, chili",
+      "a little lard"
+     ],
+     [
+      "Tamil Nadu, India",
+      "rice",
+      "lentils, yogurt",
+      "okra, tamarind, coconut",
+      "coconut oil"
+     ],
+     [
+      "Crete, Greece",
+      "bread",
+      "chickpeas, a little feta",
+      "tomato, wild greens",
+      "olive oil"
+     ],
+     [
+      "Kagoshima, Japan",
+      "rice",
+      "tofu, small fish",
+      "sweet potato, seaweed, radish",
+      "soy oil, very little"
+     ]
+    ]
+   }
+  },
+  "world-eating-patterns-s2": {
+   "kind": "quantitative",
+   "title": "A famous trial, printed twice",
+   "text": "PREDIMED tested a Mediterranean diet in Spain in 7,447 people aged 55 to 80 at high risk of heart disease. Chance was to decide who got advice for a Mediterranean diet with free olive oil, the same diet with free nuts, or advice to eat less fat. It was published in 2013. In 2018 the paper was withdrawn and printed again: 1,588 people had not been, or might not have been, assigned by chance.",
+   "source": "Harvard T.H. Chan School of Public Health, The Nutrition Source, June 2018",
+   "table": {
+    "caption": "Two versions of one trial",
+    "cols": [
+     "Version",
+     "What was analyzed",
+     "Major heart events, Mediterranean groups against control"
+    ],
+    "rows": [
+     [
+      "2013",
+      "all 7,447 people, as if assigned by chance",
+      "about 30% lower"
+     ],
+     [
+      "2018",
+      "with corrections, also without the 1,588 people",
+      "about 30% lower"
+     ]
+    ]
+   }
+  },
+  "world-eating-patterns-s3": {
+   "kind": "quantitative",
+   "title": "One country in fifty years",
+   "text": "An invented country grows richer between 1975 and 2025. The table shows food supply and health.",
+   "invented": true,
+   "table": {
+    "caption": "A nutrition transition (invented data for practice)",
+    "cols": [
+     "Measure",
+     "1975",
+     "2025"
+    ],
+    "rows": [
+     [
+      "Energy from rice and other staples (%)",
+      "74",
+      "46"
+     ],
+     [
+      "Energy from added sugars and oils (%)",
+      "9",
+      "28"
+     ],
+     [
+      "Hours of physical work a week",
+      "38",
+      "14"
+     ],
+     [
+      "Adults with type 2 diabetes (%)",
+      "2",
+      "11"
+     ],
+     [
+      "Children with stunted growth (%)",
+      "44",
+      "12"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-world-eating-patterns-1",
+   "unit": "diet-planning",
+   "topic": "world-eating-patterns",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do researchers mean by an \"eating pattern\"?",
+   "options": [
+    "A plan with set meals for each day of the week",
+    "The times of day at which a person has meals",
+    "The mix of foods that is usual over time",
+    "The order in which courses are served at a meal"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "People eat mixtures, day after day. Studying the mixture can show effects that no single nutrient has.",
+    "options": [
+     "That is a menu. A pattern describes what people usually eat.",
+     "Timing can be part of it, but it is not the main sense.",
+     "Right: the whole mix, not one food or one day.",
+     "That is a custom at the table."
+    ]
+   }
+  },
+  {
+   "id": "ntr-world-eating-patterns-2",
+   "unit": "diet-planning",
+   "topic": "world-eating-patterns",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do all four meals share?",
+   "stimulus": "world-eating-patterns-s1",
+   "options": [
+    "A grain, a bean and vegetables",
+    "A large helping of meat or fish",
+    "The same source of fat for cooking",
+    "Rice as the food with the most energy"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The foods differ, and the design repeats. Grains and beans also cover for each other in protein, as a later lesson shows.",
+    "options": [
+     "Right: tortillas with beans, rice with lentils, bread with chickpeas, rice with tofu.",
+     "The animal foods are few or small.",
+     "Lard, coconut oil, olive oil and soy oil differ.",
+     "Two of the four use maize or wheat."
+    ]
+   }
+  },
+  {
+   "id": "ntr-world-eating-patterns-3",
+   "unit": "diet-planning",
+   "topic": "world-eating-patterns",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which meal probably has the largest share of saturated fat, and why?",
+   "stimulus": "world-eating-patterns-s1",
+   "options": [
+    "The one from Crete, since olive oil is a pure fat",
+    "The one from Tamil Nadu, since coconut oil is used",
+    "The one from Kagoshima, since fish is an animal food",
+    "The one from Oaxaca, since beans are rich in saturated fat"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Plant or animal is not the same question as unsaturated or saturated. Coconut and palm oil are plant fats and largely saturated.",
+    "options": [
+     "It is, but its fat is mostly unsaturated, the kind that is liquid at room temperature.",
+     "Right: coconut oil is more than 80% saturated.",
+     "Small fish in small amounts bring little saturated fat.",
+     "Beans hold almost no fat."
+    ]
+   }
+  },
+  {
+   "id": "ntr-world-eating-patterns-4",
+   "unit": "diet-planning",
+   "topic": "world-eating-patterns",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The family from Oaxaca moves to a city where fresh maize tortillas are hard to find. Which swap keeps the pattern?",
+   "stimulus": "world-eating-patterns-s1",
+   "options": [
+    "Sweet corn chips and a soda",
+    "A plate of beans with no grain",
+    "White rice in place of the vegetables",
+    "Whole wheat tortillas and beans"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A pattern is a set of roles. Different foods can play each role.",
+    "options": [
+     "It keeps the plant and loses the pattern: added sugar, salt and little fiber.",
+     "The grain is a main part of the meal.",
+     "It replaces the wrong part.",
+     "Right: another whole grain fills the same place."
+    ]
+   }
+  },
+  {
+   "id": "ntr-world-eating-patterns-5",
+   "unit": "diet-planning",
+   "topic": "world-eating-patterns",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the 7,447 people had an assignment that was in doubt?",
+   "stimulus": "world-eating-patterns-s2",
+   "why": {
+    "correct": "$\\frac{1588}{7447} \\times 100 = 21\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1588,
+      7447
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1588,
+        5859
+       ]
+      },
+      "why": "You divided by those without a problem. Use all 7,447 people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-world-eating-patterns-6",
+   "unit": "diet-planning",
+   "topic": "world-eating-patterns",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does it matter that some households and one clinic were assigned as groups and not person by person?",
+   "stimulus": "world-eating-patterns-s2",
+   "options": [
+    "Married people eat too much olive oil for a fair test",
+    "Too few people were left in the study to count",
+    "The groups may then differ in ways other than diet",
+    "The people in a household knew what the diet was"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Chance is what makes the groups alike. Where chance is skipped, confounders can come back in.",
+    "options": [
+     "The amount of oil is not the issue.",
+     "More than 5,800 people remained.",
+     "Right: a clinic can serve a richer or healthier area.",
+     "All the people knew their diet. That is so in any trial of food."
+    ]
+   }
+  },
+  {
+   "id": "ntr-world-eating-patterns-7",
+   "unit": "diet-planning",
+   "topic": "world-eating-patterns",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the fairest summary of the evidence from this trial?",
+   "stimulus": "world-eating-patterns-s2",
+   "options": [
+    "The withdrawal shows that the diet has no effect on the heart",
+    "The benefit is likely, with less certainty than in 2013",
+    "The diet lowers the risk by 30% in people of any age",
+    "The free olive oil, and nothing else, explains the result"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Withdrawing and correcting a paper in public is science at work. Other studies also point the same way, and that helps.",
+    "options": [
+     "The corrected analysis found about the same result.",
+     "Right: the result held, and part of the trial works more like an observational study.",
+     "These were older adults at high risk in Spain.",
+     "The group with nuts did as well."
+    ]
+   }
+  },
+  {
+   "id": "ntr-world-eating-patterns-8",
+   "unit": "diet-planning",
+   "topic": "world-eating-patterns",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as common was type 2 diabetes in 2025 as in 1975?",
+   "stimulus": "world-eating-patterns-s3",
+   "why": {
+    "correct": "$\\frac{11}{2} = 5.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      11,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is the difference in percentage points. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-world-eating-patterns-9",
+   "unit": "diet-planning",
+   "topic": "world-eating-patterns",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement describes the change best?",
+   "stimulus": "world-eating-patterns-s3",
+   "options": [
+    "Everything about nutrition became worse with the new diet",
+    "Everything about nutrition became better with more income",
+    "Diet did not change, and the diseases changed by chance",
+    "Lacks became rarer, and chronic disease rose"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many countries carry both burdens at once: children who lack nutrients and adults with diabetes, sometimes in one home.",
+    "options": [
+     "Stunted growth fell from 44% to 12%.",
+     "Diabetes rose more than fivefold.",
+     "Staples fell from 74 to 46% of energy.",
+     "Right: this double change is typical of a nutrition transition."
+    ]
+   }
+  },
+  {
+   "id": "ntr-world-eating-patterns-10",
+   "unit": "diet-planning",
+   "topic": "world-eating-patterns",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A newspaper says: \"Sugar and oil caused the rise in diabetes.\" Which row is the best reason for caution?",
+   "stimulus": "world-eating-patterns-s3",
+   "options": [
+    "Physical work, which fell from 38 to 14 hours",
+    "Stunted growth, which fell from 44 to 12%",
+    "Staples, which fell from 74 to 46% of energy",
+    "Diabetes, which rose from 2 to 11%"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When many things change together in one country, the country alone cannot tell you which of them did it.",
+    "options": [
+     "Right: less movement changed at the same time and also raises the risk.",
+     "It moved the other way and is a different problem.",
+     "That is the other side of the same change in diet.",
+     "That is the result to be explained."
+    ]
+   }
+  },
+  {
+   "id": "ntr-world-eating-patterns-11",
+   "unit": "diet-planning",
+   "topic": "world-eating-patterns",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Match the pattern to its features.",
+   "why": {
+    "correct": "No pattern is perfect. The traditional Japanese one is high in salt, and that goes with high blood pressure and stroke."
+   },
+   "specific": {
+    "frame": "Olive oil, beans, vegetables, nuts and some fish mark the ___. Rice, soy foods, fish, seaweed and salty pickles mark the ___. In both, ___ is eaten in small amounts.",
+    "slots": {
+     "a": {
+      "label": "First",
+      "options": [
+       "Mediterranean pattern",
+       "traditional Japanese pattern"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Olive oil is not part of it."
+      }
+     },
+     "b": {
+      "label": "Second",
+      "options": [
+       "traditional Japanese pattern",
+       "Mediterranean pattern"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Seaweed and soy point to East Asia."
+      }
+     },
+     "c": {
+      "label": "Small amounts",
+      "options": [
+       "red meat",
+       "vegetable food"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Vegetables are large in both."
+      }
+     }
+    },
+    "model": "Olive oil, beans, vegetables, nuts and some fish mark the Mediterranean pattern. Rice, soy foods, fish, seaweed and salty pickles mark the traditional Japanese pattern. In both, red meat is eaten in small amounts."
+   }
+  },
+  {
+   "id": "ntr-world-eating-patterns-12",
+   "unit": "diet-planning",
+   "topic": "world-eating-patterns",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A magazine finds a village where many people live past 95 and prints \"their secret: purple yams\". What is the main flaw?",
+   "options": [
+    "Yams are a root and not a true vegetable",
+    "Yams are one of many things special to the village",
+    "People who live past 95 have stopped eating yams",
+    "Purple foods hold no nutrients that people can use"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Long-lived places are a good source of ideas and a poor source of proof. Records of very old ages have also turned out to be wrong in some of them.",
+    "options": [
+     "That is a matter of naming.",
+     "Right: work, family, genes, few smokers and even errors in birth records may differ.",
+     "The article does not say so, and it would not matter much.",
+     "They do hold nutrients."
+    ]
+   }
+  },
+  {
+   "id": "ntr-world-eating-patterns-13",
+   "unit": "diet-planning",
+   "topic": "world-eating-patterns",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The World Health Organization advises adults to eat less than 5 g of salt a day. Salt is 39% sodium by weight. How many milligrams of sodium is 5 g of salt?",
+   "why": {
+    "correct": "$5 \\times 0.39 = 1.95$ g, which is 1,950 mg. The WHO rounds it to 2,000 mg, a little stricter than the 2,300 mg in the US."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      0.39,
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 60,
+    "mistakes": [
+     {
+      "value": 5000,
+      "why": "That is the salt. Sodium is 39% of it."
+     },
+     {
+      "value": 1.95,
+      "why": "That is in grams. Multiply by 1,000 for milligrams."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-world-eating-patterns-14",
+   "unit": "diet-planning",
+   "topic": "world-eating-patterns",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Eating patterns that go with good health look different on the plate. What do they tend to have in common? Select all that apply.",
+   "options": [
+    "Many plant foods, such as vegetables, beans, fruit and whole grains",
+    "The same share of energy from fat, close to 20%",
+    "A single food that is found in no other pattern",
+    "Few highly processed foods, sweet drinks and processed meats"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "There is more than one good way to eat. The shared outline leaves plenty of room for taste and culture.",
+    "options": [
+     "Right: this is the most constant feature.",
+     "The share ranges from under 20% to about 40%.",
+     "No single food explains them.",
+     "Right: what is missing matters as much as what is there."
+    ]
+   }
+  },
+  {
+   "id": "ntr-world-eating-patterns-15",
+   "unit": "diet-planning",
+   "topic": "world-eating-patterns",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented village, an adult eats 420 g of cooked maize a day at 1.2 kcal per gram and 2,100 kcal in all. Write the setup for the percent of energy that the staple brings. Then give the number.",
+   "why": {
+    "correct": "$\\frac{420 \\times 1.2}{2100} \\times 100 = \\frac{504}{2100} \\times 100 = 24\\%$."
+   },
+   "setup": {
+    "answer": "420*1.2/2100*100",
+    "mistakes": [
+     {
+      "expr": "420/2100*100",
+      "why": "You divided grams by kilocalories. Turn the maize into kilocalories first."
+     },
+     {
+      "expr": "420*1.2/2100",
+      "why": "That is the fraction. Multiply by 100 for a percent."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         420,
+         1.2
+        ]
+       },
+       2100
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "ntr-world-eating-patterns-16",
+   "unit": "diet-planning",
+   "topic": "world-eating-patterns",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A country where most people eat rice twice a day wants its new food guide to be used. Which plan is the most promising?",
+   "options": [
+    "Copy the plate of another country, with bread and cheese",
+    "Print the table of DRIs in the national language",
+    "Build it around rice, and show what to add and trade",
+    "Ask people to stop eating rice within a year or two"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Food-based guidelines are written in terms of foods that people know, can buy and enjoy.",
+    "options": [
+     "Few homes there would see their own food in it.",
+     "People shop for food, not for nutrients.",
+     "Right: advice works better when it starts from what people eat.",
+     "It is cheap, liked and part of the culture."
+    ]
+   }
+  },
+  {
+   "id": "ntr-world-eating-patterns-17",
+   "unit": "diet-planning",
+   "topic": "world-eating-patterns",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cohort study gives each person a score from 0 to 9 for how close their food is to the Mediterranean pattern. Why use a score and not the amount of olive oil?",
+   "options": [
+    "Foods come together, and the score captures the mix",
+    "Olive oil has no measurable effect on the body",
+    "A score removes confounders such as smoking",
+    "Amounts of oil are impossible to ask people about"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A score is a way to turn a whole pattern into one number that can be compared with health years later.",
+    "options": [
+     "Right: people who eat much of one item often differ in the others too.",
+     "It has effects. The question is about the whole pattern.",
+     "It does not. Those still need to be measured.",
+     "They can be asked, with some error."
+    ]
+   }
+  }
+ ]
+}
