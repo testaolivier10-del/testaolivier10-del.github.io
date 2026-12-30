@@ -1,0 +1,612 @@
+{
+ "stimuli": {
+  "integrity-life-review-s1": {
+   "kind": "quantitative",
+   "title": "Three people of 80",
+   "text": "A local paper asks three readers how they see their lives. All three were divorced, and all three once lost a job.",
+   "invented": true,
+   "table": {
+    "caption": "Answers to one question (invented data for practice)",
+    "cols": [
+     "Reader",
+     "Answer"
+    ],
+    "rows": [
+     [
+      "Joachim",
+      "\"I made a mess of my first marriage. I was twenty-three and proud. I have said sorry, and I like the life that came after.\""
+     ],
+     [
+      "Hedwig",
+      "\"Everything went wrong because of other people. Now it is too late to put it right. Please do not ask me again.\""
+     ],
+     [
+      "Ekow",
+      "\"I never look back. I have a garden, a choir and a bad knee, and that is enough to be getting on with.\""
+     ]
+    ]
+   }
+  },
+  "integrity-life-review-s2": {
+   "kind": "quantitative",
+   "title": "Eight afternoons",
+   "text": "A town library invites 120 people aged 70 to 88 who feel low. By lot, half join eight afternoons of guided looking back, one for each part of life. The others wait. Mood is scored from 0 to 30. Higher means more signs of depression.",
+   "invented": true,
+   "table": {
+    "caption": "Mean score for signs of depression (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Before",
+     "After",
+     "Six months later"
+    ],
+    "rows": [
+     [
+      "Guided life review",
+      "60",
+      "14.0",
+      "9.5",
+      "10.4"
+     ],
+     [
+      "Waiting list",
+      "60",
+      "13.8",
+      "13.1",
+      "12.9"
+     ]
+    ]
+   }
+  },
+  "integrity-life-review-s3": {
+   "kind": "text",
+   "title": "The biscuit tin",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>On Sundays Philomena, 84, opens the biscuit tin with the photographs. Her grandson Kunal holds up one at a time. For the first weeks she tells funny stories: the goat in the kitchen, the hat that blew into the sea.</p><p>Then he holds up a photograph of a young woman. Philomena is quiet. “That is my sister. We did not speak for nineteen years. I thought about it every night.” The next Sunday she returns to it by herself, and the next. She tells it a little differently each time. In November she says, “We were both frightened, you know. I wish I had written. But she came to my wedding in the end.”</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-integrity-life-review-1",
+   "unit": "late-adulthood-social",
+   "topic": "integrity-life-review",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Who shows ego integrity in Erikson's sense?",
+   "stimulus": "integrity-life-review-s1",
+   "options": [
+    "Joachim",
+    "Hedwig",
+    "Nobody, since each of the three has had a divorce and has lost a job along the way",
+    "Hedwig and Joachim alike"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Acceptance is not the same as approval. Joachim still thinks that he behaved badly.",
+    "options": [
+     "Right: he sees the failure, owns his part, and accepts the whole.",
+     "She blames and feels that time has run out.",
+     "Integrity is not a life without failures.",
+     "They look back in opposite ways."
+    ]
+   }
+  },
+  {
+   "id": "dvp-integrity-life-review-2",
+   "unit": "late-adulthood-social",
+   "topic": "integrity-life-review",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mark of despair in Hedwig's answer?",
+   "stimulus": "integrity-life-review-s1",
+   "options": [
+    "She has had a hard life",
+    "She is angry with a newspaper",
+    "Regret, with the feeling that no time is left",
+    "She lives alone, which at her age leads to despair in nearly each case that has been studied"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Despair in this sense is an outlook on one's life. It is not a diagnosis. Lasting low mood at 80 should be checked and can be treated.",
+    "options": [
+     "So have the other two.",
+     "This is how it shows, not what it is.",
+     "Right: this is how Erikson described the negative pole.",
+     "Nothing is said about how she lives, and most people who live alone do not despair."
+    ]
+   }
+  },
+  {
+   "id": "dvp-integrity-life-review-3",
+   "unit": "late-adulthood-social",
+   "topic": "integrity-life-review",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ekow does not look back and seems content. What does he show about the theory?",
+   "stimulus": "integrity-life-review-s1",
+   "options": [
+    "That it is wrong about everybody",
+    "That a life review is common but not needed for a good old age",
+    "That he is hiding his despair, since a person who does not look back has to be unhappy inside",
+    "That men have no life review"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Studies agree: a good number of older people say that they have never reviewed their lives, and many of them are well.",
+    "options": [
+     "One case cannot show that.",
+     "Right: some people do well without one.",
+     "A theory that reads each answer as support cannot be tested.",
+     "Joachim is looking back."
+    ]
+   }
+  },
+  {
+   "id": "dvp-integrity-life-review-4",
+   "unit": "late-adulthood-social",
+   "topic": "integrity-life-review",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many points more did the life review group improve than the waiting group, from before to after?",
+   "stimulus": "integrity-life-review-s2",
+   "why": {
+    "correct": "$(14.0 - 9.5) - (13.8 - 13.1) = 4.5 - 0.7 = 3.8$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        14.0,
+        9.5
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        13.8,
+        13.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        14.0,
+        9.5
+       ]
+      },
+      "why": "That is the change in one group. Take away what happened without the program."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        13.1,
+        9.5
+       ]
+      },
+      "why": "This compares the scores after. The groups did not start at quite the same level."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-integrity-life-review-5",
+   "unit": "late-adulthood-social",
+   "topic": "integrity-life-review",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the drop in the life review group was still there six months later?",
+   "stimulus": "integrity-life-review-s2",
+   "why": {
+    "correct": "$\\frac{14.0 - 10.4}{14.0 - 9.5} = \\frac{3.6}{4.5} = 80\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        14.0,
+        10.4
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        14.0,
+        9.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        10.4,
+        14.0
+       ]
+      },
+      "why": "This compares two scores. The question is about the drop."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-integrity-life-review-6",
+   "unit": "late-adulthood-social",
+   "topic": "integrity-life-review",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which other explanation does this design leave open?",
+   "stimulus": "integrity-life-review-s2",
+   "options": [
+    "The groups differed in mood from the start",
+    "People feel better in time, whatever is done",
+    "The program worked for people who had volunteered to take part and who had paid for it themselves",
+    "Company, and not looking back, did the work"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A better comparison group would meet just as often and talk about something else, such as films.",
+    "options": [
+     "They were nearly equal, and the lot decided.",
+     "The waiting group shows how much time alone does.",
+     "Both groups had volunteered, and nothing is said about paying.",
+     "Right: eight afternoons with others might help whatever the subject is."
+    ]
+   }
+  },
+  {
+   "id": "dvp-integrity-life-review-7",
+   "unit": "late-adulthood-social",
+   "topic": "integrity-life-review",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the difference between the first weeks and what begins with the sister's photograph?",
+   "stimulus": "integrity-life-review-s3",
+   "options": [
+    "From long-term to short-term memory",
+    "From reminiscence to a life review",
+    "From a true story to an invented one",
+    "From integrity to despair, since an old person who is silent and sad about the past has given up hope"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Reminiscence is any recalling of one's past. A life review looks at the whole, the painful parts as well, and tries to make sense of it.",
+    "options": [
+     "Both come from long-term memory.",
+     "Right: from telling memories to weighing and settling them.",
+     "Nothing suggests that she made anything up.",
+     "She is working on it, and she gets somewhere."
+    ]
+   }
+  },
+  {
+   "id": "dvp-integrity-life-review-8",
+   "unit": "late-adulthood-social",
+   "topic": "integrity-life-review",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Her story changes over the weeks. How is this best understood?",
+   "stimulus": "integrity-life-review-s3",
+   "options": [
+    "She is finding a meaning that she can live with",
+    "It is a first sign of dementia",
+    "She was lying at the start",
+    "Her grandson has talked her into it with leading questions, as happens to small children in a courtroom"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Remembering rebuilds the past each time. Here this helps.",
+    "options": [
+     "Right: \"We were both frightened\" is new, and it is kinder to both.",
+     "Retelling with a new view needs memory and thought.",
+     "A new view of an event is not a lie about it.",
+     "He holds up photographs. It is she who returns to the subject."
+    ]
+   }
+  },
+  {
+   "id": "dvp-integrity-life-review-9",
+   "unit": "late-adulthood-social",
+   "topic": "integrity-life-review",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does Kunal do that helps?",
+   "stimulus": "integrity-life-review-s3",
+   "options": [
+    "He corrects her dates",
+    "He tells her not to be sad",
+    "He listens, comes back, and leaves the lead to her",
+    "He acts as her therapist and treats an illness that she has had for nineteen years without knowing it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "He gains as well: he learns where he comes from, as in the family stories of the identity topic.",
+    "options": [
+     "He does not, and it would not help much.",
+     "He lets her be quiet and sad.",
+     "Right: a patient listener makes the telling easier.",
+     "He is a grandson with a biscuit tin, and she is not ill."
+    ]
+   }
+  },
+  {
+   "id": "dvp-integrity-life-review-10",
+   "unit": "late-adulthood-social",
+   "topic": "integrity-life-review",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the crisis of late adulthood in Erikson's theory?",
+   "options": [
+    "Integrity versus despair",
+    "Generativity versus stagnation",
+    "Intimacy versus isolation",
+    "Trust versus mistrust, which returns when an old person depends on the care of others once again"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The strength that can grow from it is wisdom.",
+    "options": [
+     "Right: can I accept the one life I have lived?",
+     "This is the crisis of middle adulthood.",
+     "This belongs to early adulthood.",
+     "Joan Erikson did say that old crises return. The name of the stage is another."
+    ]
+   }
+  },
+  {
+   "id": "dvp-integrity-life-review-11",
+   "unit": "late-adulthood-social",
+   "topic": "integrity-life-review",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 16 a person asks, \"Who will I be?\" What is the matching question of a life review?",
+   "options": [
+    "\"Who are my friends?\"",
+    "\"What did I earn?\"",
+    "\"How long will I live, and what can I do now in order to live a few years longer than that?\"",
+    "\"Who have I been, and can I stand by it?\""
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Narrative identity begins in the teens. Late in life the story is nearly complete, and its meaning can still change.",
+    "options": [
+     "This one can come up at each age.",
+     "It may come up, but it is not the heart of the matter.",
+     "This looks ahead. A review looks back.",
+     "Right: the same story of a life, now seen from its far end."
+    ]
+   }
+  },
+  {
+   "id": "dvp-integrity-life-review-12",
+   "unit": "late-adulthood-social",
+   "topic": "integrity-life-review",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Joan Erikson described a ninth stage, after 80 or so. Which ideas belong to it? Select all that apply.",
+   "options": [
+    "Failing strength can bring back old crises, such as trust and autonomy",
+    "Hope and trust can help a person through it",
+    "Development stops at 80",
+    "People of 90 have no new tasks"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "She added this chapter in 1997, after her husband's death, from her own experience.",
+    "options": [
+     "Correct: a body one cannot rely on puts them in question again.",
+     "Correct: the strength from the very first crisis is needed again.",
+     "She argued the reverse.",
+     "She wrote about it at about that age, as a task of its own."
+    ]
+   }
+  },
+  {
+   "id": "dvp-integrity-life-review-13",
+   "unit": "late-adulthood-social",
+   "topic": "integrity-life-review",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Lars Tornstam called one change that some older people report gerotranscendence. Which statement fits it? Select all that apply.",
+   "options": [
+    "\"I have joined three clubs, and I am busier than ever.\"",
+    "\"I want to be remembered as the best.\"",
+    "\"I need fewer things and small talk now. I feel close to people long dead.\"",
+    "\"I am bored, and nobody comes to visit.\""
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "It is debated how common the change is, and how far it is a matter of Swedish culture, where he did his studies.",
+    "options": [
+     "This is a full calendar, which he did not mean.",
+     "He described less interest in oneself, not more.",
+     "Correct: a wider sense of time, and less weight on things and roles.",
+     "This is loneliness. He was describing a change that people welcome."
+    ]
+   }
+  },
+  {
+   "id": "dvp-integrity-life-review-14",
+   "unit": "late-adulthood-social",
+   "topic": "integrity-life-review",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"In a survey, people of 75 say more often than people of 25 that religion is very important to them. So people become more religious as they age.\" What is the main weakness?",
+   "options": [
+    "Religion is not something that can be measured",
+    "It may be a cohort effect",
+    "People of 75 are too old for surveys",
+    "A survey at one time can show no difference between age groups, however large the sample may be"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Studies that follow the same people find that faith is fairly stable, with a small rise late in life for some. Spirituality, a sense of connection to something larger, can go with religion or without it.",
+    "options": [
+     "One can ask, count visits and compare.",
+     "Right: people born earlier may have been more religious all along.",
+     "They answer as well as others.",
+     "It does show a difference. The question is where it comes from."
+    ]
+   }
+  },
+  {
+   "id": "dvp-integrity-life-review-15",
+   "unit": "late-adulthood-social",
+   "topic": "integrity-life-review",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "For months Alarik, 79, has gone round the same three regrets. He sleeps badly, eats little and has stopped seeing his friends. What is the best view?",
+   "options": [
+    "This is a normal life review, best left alone",
+    "Old people are often sad, so there is nothing to be done",
+    "This may be depression, which can be treated",
+    "He has failed the last stage, and as it is the last one there will be no further chance for him to put it right"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In the US, 988 answers calls and texts at any hour, for him and for anyone who worries about him.",
+    "options": [
+     "A review moves. This circles, and his daily life is shrinking.",
+     "Most older people are not depressed.",
+     "Right: brooding, sleep, appetite and withdrawal together are a reason to see a doctor.",
+     "No stage is passed or failed for good."
+    ]
+   }
+  },
+  {
+   "id": "dvp-integrity-life-review-16",
+   "unit": "late-adulthood-social",
+   "topic": "integrity-life-review",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "People who had cared for children, pupils or a cause in midlife often report more integrity at 80. How would Erikson explain the link?",
+   "options": [
+    "Busy people have less time to think",
+    "One crisis settled well prepares the next",
+    "Children pay for their parents' old age, and people who are paid for feel more satisfied with life",
+    "Integrity comes first and causes the caring 30 years before"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The link comes from studies that watch people and do not assign them. Health and money may stand behind both.",
+    "options": [
+     "They have time at 80, and they do look back.",
+     "Right: generativity gives a person something to look back on and hand on.",
+     "This may play a part in some families. It is not his point.",
+     "This turns the order in time around."
+    ]
+   }
+  },
+  {
+   "id": "dvp-integrity-life-review-17",
+   "unit": "late-adulthood-social",
+   "topic": "integrity-life-review",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the summary.",
+   "why": {
+    "correct": "Before Butler, doctors often took an old person's talk about the past for a symptom."
+   },
+   "specific": {
+    "frame": "Robert Butler (1963) saw a life review as ___. Telling a funny old story is ___. A person with integrity ___.",
+    "slots": {
+     "a": {
+      "label": "Butler",
+      "options": [
+       "a normal task of later life",
+       "a sign of a failing mind"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That was the common view he argued against."
+      }
+     },
+     "b": {
+      "label": "A story",
+      "options": [
+       "reminiscence, not yet a review",
+       "despair"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A funny story is hardly that."
+      }
+     },
+     "c": {
+      "label": "Integrity",
+      "options": [
+       "accepts the life as a whole, regrets included",
+       "has nothing to regret"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Hardly anyone could reach that."
+      }
+     }
+    },
+    "model": "Robert Butler (1963) saw a life review as a normal task of later life. Telling a funny old story is reminiscence, not yet a review. A person with integrity accepts the life as a whole, regrets included."
+   }
+  }
+ ]
+}
