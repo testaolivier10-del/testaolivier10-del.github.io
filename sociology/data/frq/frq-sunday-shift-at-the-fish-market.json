@@ -1,0 +1,189 @@
+{
+ "id": "frq-sunday-shift-at-the-fish-market",
+ "type": "problem",
+ "points": 10,
+ "title": "The Sunday shift at the fish market",
+ "units": [
+  "family"
+ ],
+ "topics": [
+  "changing-families",
+  "theories-family",
+  "family-problems",
+  "family-forms"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A new shift plan",
+  "invented": true,
+  "text": "A wholesale fish market now also opens on Sundays. Half of its workers get their shifts four weeks ahead. The other half learn on Thursday whether they work that weekend. After a year a researcher asked all workers with children under 12 whether work and family \"often\" clash. The manager says, \"Good parents plan ahead. My own mother lived with us, and we never had a problem.\"",
+  "table": {
+   "caption": "Parents at the fish market (invented data for practice)",
+   "cols": [
+    "Shift plan",
+    "Parents",
+    "Work and family often clash",
+    "A grandparent lives in the home"
+   ],
+   "rows": [
+    [
+     "Known four weeks ahead",
+     "80",
+     "20",
+     "24"
+    ],
+    [
+     "Known on Thursday",
+     "120",
+     "66",
+     "36"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "What percent of the parents in each group report frequent clashes? How many times as high is the share in the second group as in the first?",
+   "rubric": [
+    {
+     "point": "First group: 20 ÷ 80 = 25%.",
+     "accept": [
+      "25%"
+     ]
+    },
+    {
+     "point": "Second group: 66 ÷ 120 = 55%.",
+     "accept": [
+      "55%"
+     ]
+    },
+    {
+     "point": "55 ÷ 25 = 2.2 times.",
+     "accept": [
+      "2.2"
+     ]
+    }
+   ],
+   "sample": "In the first group 20 of 80 parents, or 25%, report frequent clashes. In the second it is 66 of 120, or 55%. The share is 2.2 times as high.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "pct",
+        "args": [
+         66,
+         120
+        ]
+       },
+       {
+        "fn": "pct",
+        "args": [
+         20,
+         80
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.03,
+     "mistakes": [
+      {
+       "value": 3.3,
+       "why": "You divided the counts, 66 by 20. The groups differ in size, so divide the shares."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Name the concept that the researcher measured. Then use the data to turn the manager's \"good parents plan ahead\" from a personal trouble into a public issue.",
+   "rubric": [
+    {
+     "point": "Work-family conflict.",
+     "accept": [
+      "role conflict between job and family"
+     ]
+    },
+    {
+     "point": "More than half of those with late notice report it, against a quarter with early notice, so the shift plan matters and not just the parent.",
+     "accept": [
+      "the pattern follows the rule at work",
+      "many people in the same position"
+     ]
+    }
+   ],
+   "sample": "The researcher measured work-family conflict. If it were a matter of good or bad parents, it should be about equally common under both plans. It is more than twice as common among those who get their shifts on Thursday. The cause lies largely in a rule at work."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The manager points to the grandmother in the home. What kind of home is this? Does the table suggest that the two groups differ in this respect? Show the numbers.",
+   "rubric": [
+    {
+     "point": "A multigenerational (extended) home.",
+     "accept": [
+      "extended family",
+      "multigenerational"
+     ]
+    },
+    {
+     "point": "No: 24 of 80 and 36 of 120 are both 30%, so this cannot explain the gap.",
+     "accept": [
+      "30% in both groups"
+     ]
+    }
+   ],
+   "sample": "It is a multigenerational home, a form of extended family. In the first group 24 of 80 parents have a grandparent at home, and in the second 36 of 120. Both are 30%, so grandparents do not explain why the second group reports more clashes."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Describe the unpaid help of the grandmother first as a functionalist and then as a feminist scholar would.",
+   "rubric": [
+    {
+     "point": "Functionalist: the family raises the children and steadies the workers, so it keeps the economy and the home going.",
+     "accept": [
+      "function of the family"
+     ]
+    },
+    {
+     "point": "Feminist: it is unpaid work, mostly done by women, and the market profits from it without paying.",
+     "accept": [
+      "reproduction of labor",
+      "hidden work"
+     ]
+    }
+   ],
+   "sample": "A functionalist would say that the grandmother helps the family to do its task: the children are cared for, and the parents can work. A feminist scholar would call it unpaid work. The market can change shifts at short notice because a woman at home, who is not on its payroll, makes up for it."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Name one limit of this study for the claim that the shift plan causes the clashes, and say what would make the evidence stronger.",
+   "rubric": [
+    {
+     "point": "A limit and a remedy: the groups may differ in other ways (pay, job, age of children), so let chance decide who gets which plan, or measure the same workers before and after.",
+     "accept": [
+      "no random assignment, so assign by chance",
+      "before and after comparison"
+     ]
+    }
+   ],
+   "sample": "We are not told how the workers came to their plan. Those with late notice may have worse jobs or younger children. If chance decided who gets early notice, or if the same workers were asked before and after a change, the evidence would be stronger."
+  }
+ ]
+}
