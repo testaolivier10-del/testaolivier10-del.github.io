@@ -1,0 +1,62 @@
+<p>Until now the function came first and the derivative second. Often it is the other way round. You can measure how fast something changes and want to know the thing itself. For this you need to undo the derivative.</p>
+
+<h2>One answer brings a whole family</h2>
+<p>$F$ is an <b>antiderivative</b> of $f$ on an interval if $F'(x) = f(x)$ there. For $f(x) = 3x^2$ you can take $F(x) = x^3$. But $x^3 + 5$ works just as well, and so does $x^3 - 12$, because constants vanish when you differentiate.</p>
+<p>Are there others, of a completely different kind? No. By the mean value theorem, two functions with the same derivative on an interval differ by a constant. So if you have one antiderivative $F$, you have them all: $F(x) + C$. This is the general antiderivative, and $C$ is the <b>constant of integration</b>.</p>
+<figure id="fig-family" data-fig="antiderivatives-family"><figcaption>The derivative fixes the shape. The constant fixes the height.</figcaption></figure>
+<p>The symbol for the whole family is the <b>indefinite integral</b>:</p>
+<p>$$\int f(x)\,dx = F(x) + C$$</p>
+<p>The function between $\int$ and $dx$ is the <b>integrand</b>. The $dx$ names the variable. Why the symbol looks like a stretched S becomes clear in the next chapters.</p>
+
+<h2>Reading the rules backward</h2>
+<p>Each derivative you know gives you an antiderivative for free.</p>
+<table class="compare">
+<thead><tr><th>Integrand</th><th>Antiderivative</th><th>Note</th></tr></thead>
+<tbody>
+<tr><th>$x^n$, $n \ne -1$</th><td>$\frac{x^{n + 1}}{n + 1}$</td><td>$n$ may be negative or a fraction</td></tr>
+<tr><th>$\frac{1}{x}$</th><td>$\ln|x|$</td><td>on one side of 0 at a time</td></tr>
+<tr><th>$e^{kx}$</th><td>$\frac{1}{k}e^{kx}$</td><td>$k \ne 0$</td></tr>
+<tr><th>$a^x$</th><td>$\frac{a^x}{\ln a}$</td><td>$a \gt 0$, $a \ne 1$</td></tr>
+<tr><th>$\cos kx$</th><td>$\frac{1}{k}\sin kx$</td><td></td></tr>
+<tr><th>$\sin kx$</th><td>$-\frac{1}{k}\cos kx$</td><td>mind the minus sign</td></tr>
+<tr><th>$\sec^2 x$</th><td>$\tan x$</td><td></td></tr>
+<tr><th>$\sec x\tan x$</th><td>$\sec x$</td><td></td></tr>
+<tr><th>$\frac{1}{1 + x^2}$</th><td>$\arctan x$</td><td></td></tr>
+<tr><th>$\frac{1}{\sqrt{1 - x^2}}$</th><td>$\arcsin x$</td><td>for $-1 \lt x \lt 1$</td></tr>
+</tbody>
+</table>
+<p>The first row is the <b>reverse power rule</b>. For $n = -1$ it would divide by 0, and that is exactly the gap that the logarithm fills.</p>
+<p>You do not have to memorize the table as something new. Guess, differentiate, and repair. For $\cos 5x$ the guess is $\sin 5x$. Its derivative is $5\cos 5x$, which is five times too much. So take $\frac{1}{5}\sin 5x$.</p>
+
+<h2>Sums, constants, and nothing else</h2>
+<p>Sums and constant factors behave as you would hope: $\int (af(x) + bg(x))\,dx = a\int f(x)\,dx + b\int g(x)\,dx$. One $C$ at the end is enough for all terms together.</p>
+<p>Products, quotients and inner functions have no such rule. Rewrite the integrand as a sum before you start.</p>
+<div class="worked">
+<p><b>Worked problem: rewrite first.</b> Find $\int \frac{x^3 + 4\sqrt{x}}{x^2}\,dx$ for $x \gt 0$.</p>
+<p><b>1. Split:</b> $\frac{x^3}{x^2} + \frac{4x^{1/2}}{x^2} = x + 4x^{-3/2}$.</p>
+<p><b>2. Add 1 and divide:</b> $\frac{x^2}{2} + 4 \cdot \frac{x^{-1/2}}{-1/2} = \frac{x^2}{2} - \frac{8}{\sqrt{x}}$.</p>
+<p><b>3. Answer:</b> $\frac{x^2}{2} - \frac{8}{\sqrt{x}} + C$.</p>
+<p><b>4. Check:</b> the derivative is $x + 4x^{-3/2}$. That is the integrand again.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: one member of the family.</b> Find the antiderivative $F$ of $f(x) = 6e^{2x} - \frac{1}{x}$ on $x \gt 0$ with $F(1) = 0$.</p>
+<p><b>1. General:</b> $F(x) = 3e^{2x} - \ln x + C$, since the derivative of $e^{2x}$ has the factor 2.</p>
+<p><b>2. Use the point:</b> $F(1) = 3e^2 - 0 + C = 0$, so $C = -3e^2$.</p>
+<p><b>3. Answer:</b> $F(x) = 3e^{2x} - \ln x - 3e^2$.</p>
+</div>
+
+<h2>The picture</h2>
+<p>If you are given the graph of $f$ and want to sketch an antiderivative, read heights as slopes. Where $f$ is above the axis, $F$ rises. Where $f$ crosses the axis, $F$ turns. Where $f$ is high, $F$ is steep. You may start at any height, because each vertical shift is as good as the next.</p>
+
+<h2>Not every search ends well</h2>
+<p>Differentiation is a routine: with enough patience every formula can be done. Going back is not. Each continuous function has an antiderivative, as we will see soon, but for some of them, such as $e^{x^2}$, no formula built from the usual functions exists. So do not be surprised that later chapters collect one method after another.</p>
+<p>The good news is that checking is always easy. Differentiate your answer. If you get the integrand, you are right.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Leaving out $+ C$.</b> The indefinite integral is a family, not one function.</li>
+<li><b>Differentiating by habit.</b> $\int x^3\,dx$ is $\frac{x^4}{4} + C$, not $3x^2$.</li>
+<li><b>Multiplying by $k$ instead of dividing.</b> For $e^{kx}$ the derivative brings $k$ in, so the way back takes it out.</li>
+<li><b>Integrating top and bottom of a fraction.</b> Split it into single terms.</li>
+<li><b>Using the reverse power rule on $\frac{1}{x}$.</b> It gives $\frac{x^0}{0}$, which means nothing.</li>
+</ul>

@@ -1,0 +1,71 @@
+{
+ "topic": "antiderivatives",
+ "hook": "You know the speed of a drone at each moment and want to know where it is. You know how fast a tank fills and want to know how full it is. In both cases you have the derivative and want the function. So far you have only walked the road in one direction. Now you turn around.",
+ "prereq": [
+  {
+   "q": "$F'(x) = G'(x)$ on an interval. What do you know?",
+   "options": [
+    "$F$ and $G$ differ by a constant",
+    "$F$ and $G$ are equal",
+    "nothing about $F$ and $G$"
+   ],
+   "correct": 0,
+   "why": "Their difference has derivative 0, so it is constant.",
+   "review": "mean-value-theorem"
+  },
+  {
+   "q": "What is the derivative of $e^{5x}$?",
+   "options": [
+    "$5e^{5x}$",
+    "$e^{5x}$",
+    "$\\frac{e^{5x}}{5}$"
+   ],
+   "correct": 0,
+   "why": "The inner derivative 5 comes out as a factor.",
+   "review": "chain-rule"
+  }
+ ],
+ "figure": {
+  "figure": "antiderivatives-family",
+  "caption": "Look at the dashed line. The three curves have different heights there and the same slope. Their derivative is the same function."
+ },
+ "chain": [
+  {
+   "cause": "You know $f = F'$",
+   "effect": "you know the slope of $F$ at each input"
+  },
+  {
+   "cause": "The slopes fix the shape",
+   "effect": "but not the height"
+  },
+  {
+   "cause": "So there is a whole family",
+   "effect": "$F(x) + C$"
+  },
+  {
+   "cause": "One known point",
+   "effect": "picks one member of the family"
+  }
+ ],
+ "ideas": [
+  "Guess a function, differentiate it, and repair the constant factor.",
+  "Powers: add 1 to the exponent, divide by the new exponent. For $\\frac{1}{x}$ use $\\ln|x|$.",
+  "Take sums and constant factors apart. Products and quotients have to be rewritten first.",
+  "Write $+ C$ for the whole family, and check by differentiating."
+ ],
+ "misconception": {
+  "wrong": "$\\int x \\cdot x^2\\,dx = \\frac{x^2}{2} \\cdot \\frac{x^3}{3} + C$.",
+  "right": "Multiply first: $\\int x^3\\,dx = \\frac{x^4}{4} + C$. An integral does not split over a product."
+ },
+ "check": [
+  "ccl-antiderivatives-9",
+  "ccl-antiderivatives-1",
+  "ccl-antiderivatives-2",
+  "ccl-antiderivatives-3",
+  "ccl-antiderivatives-5",
+  "ccl-antiderivatives-6",
+  "ccl-antiderivatives-10",
+  "ccl-antiderivatives-14"
+ ],
+ "summary": "An antiderivative of f is a function whose derivative is f. All antiderivatives on an interval differ by a constant, so we write F(x) + C and call it the indefinite integral. Read each derivative rule backward, rewrite products and quotients first, and check by differentiating."
+}
