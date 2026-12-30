@@ -1,0 +1,660 @@
+{
+ "stimuli": {
+  "oxidation-antioxidants-s1": {
+   "kind": "quantitative",
+   "title": "Walnut oil in three bottles",
+   "text": "A shop tests one batch of walnut oil. It is rich in polyunsaturated fat. The shop measures peroxides, products that form when fatty acids are oxidized. More than 10 units tastes rancid.",
+   "invented": true,
+   "table": {
+    "caption": "Peroxides in the oil (units) (invented data for practice)",
+    "cols": [
+     "Bottle",
+     "Day 0",
+     "Day 30",
+     "Day 60"
+    ],
+    "rows": [
+     [
+      "Dark and cool",
+      "1",
+      "2",
+      "4"
+     ],
+     [
+      "On a sunny shelf",
+      "1",
+      "9",
+      "26"
+     ],
+     [
+      "On a sunny shelf, vitamin E added",
+      "1",
+      "4",
+      "9"
+     ]
+    ]
+   }
+  },
+  "oxidation-antioxidants-s2": {
+   "kind": "quantitative",
+   "title": "How far does a chain run?",
+   "text": "A model of a cell membrane counts how many fatty acids are damaged after one radical starts a chain. In one membrane nothing stops the chain early. In the other, vitamin E sits between the fatty acids.",
+   "invented": true,
+   "table": {
+    "caption": "Chain length in a model membrane (invented data for practice)",
+    "cols": [
+     "Membrane",
+     "Chains started",
+     "Fatty acids damaged in all"
+    ],
+    "rows": [
+     [
+      "Without vitamin E",
+      "20",
+      "1,000"
+     ],
+     [
+      "With vitamin E",
+      "20",
+      "60"
+     ]
+    ]
+   }
+  },
+  "oxidation-antioxidants-s3": {
+   "kind": "quantitative",
+   "title": "A pill, a pigment and ten years",
+   "text": "A trial gives 8,000 adults who smoke either a high dose of an antioxidant pigment or a placebo. Earlier, smokers who ate many vegetables with this pigment had less lung cancer.",
+   "invented": true,
+   "table": {
+    "caption": "Results of the pill trial (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Lung cancer after 10 years"
+    ],
+    "rows": [
+     [
+      "Pigment pill",
+      "4,000",
+      "150"
+     ],
+     [
+      "Placebo",
+      "4,000",
+      "125"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-oxidation-antioxidants-1",
+   "unit": "antioxidants-vision",
+   "topic": "oxidation-antioxidants",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a free radical so reactive?",
+   "options": [
+    "It carries more protons than other molecules",
+    "It has an unpaired electron",
+    "It holds more energy from food, counted in kcal",
+    "It is larger than the molecules around it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The missing partner is the whole story. The radical fills the gap at the cost of another molecule.",
+    "options": [
+     "The number of protons decides which element an atom is. It does not make a radical.",
+     "Right: electrons are stable in pairs, so the radical takes one from a neighbor.",
+     "Radicals are not fuel, and their reactivity is not measured in kcal.",
+     "Many radicals are tiny. Size is not the point."
+    ]
+   }
+  },
+  {
+   "id": "ntr-oxidation-antioxidants-2",
+   "unit": "antioxidants-vision",
+   "topic": "oxidation-antioxidants",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many units did peroxides rise in the oil on the sunny shelf without vitamin E, from day 0 to day 60?",
+   "stimulus": "oxidation-antioxidants-s1",
+   "why": {
+    "correct": "$26 - 1 = 25$ units."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      26,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 26,
+      "why": "That is the level on day 60. Subtract the level at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-oxidation-antioxidants-3",
+   "unit": "antioxidants-vision",
+   "topic": "oxidation-antioxidants",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Compare the rise over 60 days on the sunny shelf. By what percent was the rise smaller when vitamin E was added?",
+   "stimulus": "oxidation-antioxidants-s1",
+   "why": {
+    "correct": "The rise was 25 units without it and $9 - 1 = 8$ with it. $\\frac{25 - 8}{25} \\times 100 = 68\\%$ smaller."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          25,
+          8
+         ]
+        },
+        25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          8,
+          25
+         ]
+        }
+       ]
+      },
+      "why": "That is the share of the rise that remained. The question asks how much smaller it was."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-oxidation-antioxidants-4",
+   "unit": "antioxidants-vision",
+   "topic": "oxidation-antioxidants",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this test show?",
+   "stimulus": "oxidation-antioxidants-s1",
+   "options": [
+    "Vitamin E keeps people who eat the oil from getting ill",
+    "Light has no effect on oil as long as it is kept in a closed bottle",
+    "Vitamin E slows the oxidation of this oil",
+    "Vitamin E stops oxidation completely"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A result in a bottle is a good start. It does not tell what a pill does in a body.",
+    "options": [
+     "No person was studied. The test is about oil in a bottle.",
+     "The sunny bottles were closed too, and one of them went rancid.",
+     "Right: same oil, same shelf, and a much smaller rise.",
+     "Peroxides still rose from 1 to 9."
+    ]
+   }
+  },
+  {
+   "id": "ntr-oxidation-antioxidants-5",
+   "unit": "antioxidants-vision",
+   "topic": "oxidation-antioxidants",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The shop repeats the test with coconut oil, which has very little polyunsaturated fat. What should it see on the sunny shelf?",
+   "stimulus": "oxidation-antioxidants-s1",
+   "options": [
+    "A much slower rise",
+    "A faster rise",
+    "The same rise, since both fats give 9 kcal per gram",
+    "No fatty acids left after a week"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You met rancidity with triglycerides. The more double bonds, the faster an oil spoils.",
+    "options": [
+     "Right: the double bonds of polyunsaturated fat are the places where radicals attack most easily.",
+     "Saturated fatty acids are harder to oxidize, not easier.",
+     "The kcal of a fat say nothing about how easily it is oxidized.",
+     "Light and air do not remove a fat within days."
+    ]
+   }
+  },
+  {
+   "id": "ntr-oxidation-antioxidants-6",
+   "unit": "antioxidants-vision",
+   "topic": "oxidation-antioxidants",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many fatty acids does one chain damage in the membrane without vitamin E?",
+   "stimulus": "oxidation-antioxidants-s2",
+   "why": {
+    "correct": "$\\frac{1000}{20} = 50$ fatty acids for each chain."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        20
+       ]
+      },
+      "why": "You multiplied. Share the damage among the 20 chains."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-oxidation-antioxidants-7",
+   "unit": "antioxidants-vision",
+   "topic": "oxidation-antioxidants",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the damage does vitamin E prevent in this model? Write the calculation.",
+   "stimulus": "oxidation-antioxidants-s2",
+   "why": {
+    "correct": "$\\frac{1000 - 60}{1000} \\times 100 = 94\\%$."
+   },
+   "setup": {
+    "answer": "(1000 - 60) / 1000 * 100",
+    "mistakes": [
+     {
+      "expr": "60 / 1000 * 100",
+      "why": "That is the damage that is left. Prevented is the rest."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           1000,
+           60
+          ]
+         },
+         1000
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "ntr-oxidation-antioxidants-8",
+   "unit": "antioxidants-vision",
+   "topic": "oxidation-antioxidants",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Both membranes had 20 chains started. What does this say about how vitamin E works here?",
+   "stimulus": "oxidation-antioxidants-s2",
+   "options": [
+    "It keeps radicals from forming in the first place",
+    "It repairs fatty acids after the damage",
+    "It takes oxygen out of the membrane",
+    "It ends chains early"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Some defenses prevent the start. Vitamin E breaks the chain.",
+    "options": [
+     "Then fewer than 20 chains would have started.",
+     "Repair would not make the chains shorter.",
+     "Nothing in the table is about the amount of oxygen.",
+     "Right: just as many begin, and each one stops after about 3 steps."
+    ]
+   }
+  },
+  {
+   "id": "ntr-oxidation-antioxidants-9",
+   "unit": "antioxidants-vision",
+   "topic": "oxidation-antioxidants",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the risk ratio for lung cancer, pill compared with placebo?",
+   "stimulus": "oxidation-antioxidants-s3",
+   "why": {
+    "correct": "$\\frac{150/4000}{125/4000} = \\frac{0.0375}{0.03125} = 1.2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "riskRatio",
+     "args": [
+      150,
+      4000,
+      125,
+      4000
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "riskRatio",
+       "args": [
+        125,
+        4000,
+        150,
+        4000
+       ]
+      },
+      "why": "You divided the placebo group by the pill group. The pill group goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-oxidation-antioxidants-10",
+   "unit": "antioxidants-vision",
+   "topic": "oxidation-antioxidants",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Earlier studies found less lung cancer in people who ate vegetables with this pigment. Why can the pill still fail?",
+   "stimulus": "oxidation-antioxidants-s3",
+   "options": [
+    "The trial has to be wrong, since vegetables are healthy",
+    "People who eat many vegetables differ in other ways",
+    "The pigment in a pill has no carbon",
+    "Ten years is too short for a cancer to be found"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A food can go along with less disease while one part of it, given alone in a high dose, does not help.",
+    "options": [
+     "A randomized trial tests the pill directly. It is the stronger evidence about the pill.",
+     "Right: they may smoke less, and vegetables hold far more than one pigment.",
+     "It is the same molecule in the pill and in the plant.",
+     "There were 275 cases, enough to compare the groups."
+    ]
+   }
+  },
+  {
+   "id": "ntr-oxidation-antioxidants-11",
+   "unit": "antioxidants-vision",
+   "topic": "oxidation-antioxidants",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person who smokes asks whether this trial speaks for taking such a pill. What does the evidence say?",
+   "stimulus": "oxidation-antioxidants-s3",
+   "options": [
+    "It speaks against it for people who smoke",
+    "It speaks for it, since antioxidants fight radicals",
+    "It says nothing, because the people smoked",
+    "It speaks for a double dose"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two real trials, ATBC and CARET, found the same pattern with beta-carotene.",
+    "options": [
+     "Right: the pill group had more lung cancer, not less.",
+     "That is the theory. The trial tested it, and the result went the other way.",
+     "The person who asks smokes too, so the trial fits well.",
+     "Nothing here suggests that more would turn harm into help."
+    ]
+   }
+  },
+  {
+   "id": "ntr-oxidation-antioxidants-12",
+   "unit": "antioxidants-vision",
+   "topic": "oxidation-antioxidants",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the description of a chain reaction.",
+   "why": {
+    "correct": "Damage spreads because the victim turns into the next attacker."
+   },
+   "specific": {
+    "frame": "A radical takes an electron from a fatty acid. The fatty acid becomes ___, which attacks ___. The chain ends when ___ gives up an electron and stays stable.",
+    "slots": {
+     "a": {
+      "label": "The fatty acid becomes",
+      "options": [
+       "a radical itself",
+       "a protein"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A fatty acid does not turn into a protein. It is still a fatty acid, now with an unpaired electron."
+      }
+     },
+     "b": {
+      "label": "It attacks",
+      "options": [
+       "its neighbor",
+       "the nearest vitamin pill"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The chain runs inside the membrane, from one molecule to the next."
+      }
+     },
+     "c": {
+      "label": "What ends it",
+      "options": [
+       "an antioxidant",
+       "a mitochondrion"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Mitochondria are where many radicals start."
+      }
+     }
+    },
+    "model": "A radical takes an electron from a fatty acid. The fatty acid becomes a radical itself, which attacks its neighbor. The chain ends when an antioxidant gives up an electron and stays stable."
+   }
+  },
+  {
+   "id": "ntr-oxidation-antioxidants-13",
+   "unit": "antioxidants-vision",
+   "topic": "oxidation-antioxidants",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these add to the reactive oxygen species in the body? Select all that apply.",
+   "options": [
+    "Making ATP in mitochondria",
+    "Tobacco smoke",
+    "Drinking a glass of water",
+    "White blood cells killing bacteria",
+    "Storing glycogen",
+    "Chewing"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Some sources come from outside. Others belong to normal life.",
+    "options": [
+     "Right: a small share of the electrons slips out to oxygen on the way.",
+     "Right: smoke carries radicals and sets off more.",
+     "Not right: water is an end product of the defense, not a source.",
+     "Right: they make these molecules on purpose, as a weapon.",
+     "Not right: this joins glucose units and is not a notable source.",
+     "Not right: it breaks food by force, without oxidation in the cells."
+    ]
+   }
+  },
+  {
+   "id": "ntr-oxidation-antioxidants-14",
+   "unit": "antioxidants-vision",
+   "topic": "oxidation-antioxidants",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person is born with an antioxidant enzyme that does not work well. Which results are likely? Select all that apply.",
+   "options": [
+    "More kcal from each gram of fat",
+    "No radicals form any more",
+    "More oxidized molecules in the cells",
+    "A greater need for dietary cholesterol"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The balance has two sides: how much is made and how much is cleared.",
+    "options": [
+     "Not right: the energy in fat does not depend on this enzyme.",
+     "Not right: radicals form as before. What is missing is a way to clear them.",
+     "Right: the balance tips toward damage.",
+     "Not right: there is no such link."
+    ]
+   }
+  },
+  {
+   "id": "ntr-oxidation-antioxidants-15",
+   "unit": "antioxidants-vision",
+   "topic": "oxidation-antioxidants",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A juice label boasts the highest antioxidant score of all juices, measured in a test tube. Why is the score a weak guide to health?",
+   "options": [
+    "Test tubes contain no oxygen",
+    "Antioxidants lose their electrons as soon as they are bottled",
+    "A juice holds no antioxidants, while whole fruit does",
+    "Much of it is never absorbed or is changed in the body"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The US Department of Agriculture took its table of such scores off the web in 2012 for this reason.",
+    "options": [
+     "They stand in air, and the test itself uses oxidation.",
+     "Many are quite stable in a bottle.",
+     "Juices do hold them.",
+     "Right: what works in a tube may not reach a cell."
+    ]
+   }
+  },
+  {
+   "id": "ntr-oxidation-antioxidants-16",
+   "unit": "antioxidants-vision",
+   "topic": "oxidation-antioxidants",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do the minerals selenium, zinc, copper and manganese have to do with this topic?",
+   "options": [
+    "They are free radicals that the body clears from food",
+    "They give energy to antioxidants",
+    "They are parts of antioxidant enzymes",
+    "They replace the electrons in fat"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "So a mineral that is no antioxidant by itself can still be part of the defense.",
+    "options": [
+     "They are nutrients. The body needs them.",
+     "Minerals give no energy.",
+     "Right: without its metal or selenium, such an enzyme does not work.",
+     "They do not hand electrons to fatty acids."
+    ]
+   }
+  },
+  {
+   "id": "ntr-oxidation-antioxidants-17",
+   "unit": "antioxidants-vision",
+   "topic": "oxidation-antioxidants",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A trainer sells high-dose vitamin C and E pills \"to wipe out the radicals of your workout\". What is the best objection?",
+   "options": [
+    "Exercise lowers the making of radicals",
+    "Muscles use some radicals as a signal to adapt",
+    "Vitamins C and E have nothing to do with radicals",
+    "Radicals of a workout stay in the lungs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Some trials found that high doses weakened the usual gains from training. Results are mixed, and the claim on the bottle is not supported.",
+    "options": [
+     "It does, since working muscles use far more oxygen.",
+     "Right: wiping them out could even blunt what training is meant to bring.",
+     "Both give electrons to radicals.",
+     "They form mainly inside the working muscle cells."
+    ]
+   }
+  }
+ ]
+}
