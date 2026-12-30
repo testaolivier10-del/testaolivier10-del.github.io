@@ -1,0 +1,87 @@
+{
+ "about": "The app pages of sociology/. scripts/build-sociology.mjs writes each page's shell from this file; the page's behavior is its script in sociology/assets/<script>, mounted into #app. premium names the Premium feature. tools[] is empty until the course has tools: a tool with \"premium\": \"tools\" is Premium, one without is free (docs/college-courses-4.md).",
+ "apps": [
+  {
+   "slug": "practice",
+   "premium": "question-bank",
+   "section": "practice",
+   "h1": "Practice",
+   "title": "Practice questions",
+   "desc": "Sociology practice problems by chapter, topic or skill: studies, tables, graphs and real situations, with every answer explained.",
+   "card": "Drill a chapter, a topic or a skill, with studies, tables and real situations.",
+   "script": "pages/practice.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "exams",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Exams",
+   "title": "Exams",
+   "desc": "Sociology chapter tests, midterms over the chapters you pick and a 50 question cumulative final, drawn from the question bank each time and timed.",
+   "card": "Chapter tests, midterms and a cumulative final, new questions each time.",
+   "script": "pages/exams.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "frq",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Written problems",
+   "title": "Written problems",
+   "desc": "Sociology problems in several parts, from reading a table to comparing two theories on one case, each with a rubric and a full answer.",
+   "card": "Problems in several parts, scored with a rubric.",
+   "script": "pages/frq.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "flashcards",
+   "section": "practice",
+   "h1": "Flashcards",
+   "title": "Flashcards",
+   "desc": "Spaced repetition sociology flashcards built from the glossary and the topic summaries, by chapter and topic.",
+   "card": "Spaced cards from the glossary and the topic summaries.",
+   "script": "pages/flashcards.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "tools",
+   "section": "tools",
+   "h1": "Tools",
+   "title": "Tools",
+   "desc": "Sociology tools to try an idea with your own hands: change one thing, see what happens, then test yourself with problems.",
+   "card": "Change one thing, see what happens, then test yourself.",
+   "script": "pages/tools.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "dashboard",
+   "section": "dashboard",
+   "siteScripts": [
+    "exam-date.js"
+   ],
+   "h1": "Progress",
+   "title": "Progress",
+   "desc": "Your sociology mastery by chapter, topic and skill, with every miss linked to the lesson that teaches it.",
+   "card": "Mastery by chapter, topic and skill.",
+   "script": "pages/dashboard.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "search",
+   "section": "",
+   "h1": "Search",
+   "title": "Search the course",
+   "desc": "Search every sociology lesson, notes page, glossary term and tool in the course.",
+   "script": "pages/search.js",
+   "css": "pages/pages.css"
+  }
+ ],
+ "tools": []
+}

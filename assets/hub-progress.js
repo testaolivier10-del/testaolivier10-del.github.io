@@ -250,6 +250,56 @@
       { min: 20, title: 'Genome Analyst' },
       { min: 30, title: 'Genetics Legend' },
     ],
+    // Provisional (docs/nutrition-spec.md).
+    nutrition: [
+      { min: 1, title: 'Label Reader' },
+      { min: 3, title: 'Nutrient Sorter' },
+      { min: 6, title: 'Digestion Tracer' },
+      { min: 10, title: 'Vitamin Finder' },
+      { min: 15, title: 'Claim Checker' },
+      { min: 20, title: 'Life Stage Planner' },
+      { min: 30, title: 'Nutrition Legend' },
+    ],
+    // Provisional (docs/developmentalpsychology-spec.md).
+    developmentalpsychology: [
+      { min: 1, title: 'Milestone Marker' },
+      { min: 3, title: 'Reflex Checker' },
+      { min: 6, title: 'First Word Hearer' },
+      { min: 10, title: 'Stage Comparer' },
+      { min: 15, title: 'Identity Explorer' },
+      { min: 20, title: 'Lifespan Mapper' },
+      { min: 30, title: 'Developmental Psychology Legend' },
+    ],
+    // Provisional (docs/sociology-spec.md).
+    sociology: [
+      { min: 1, title: 'People Watcher' },
+      { min: 3, title: 'Norm Spotter' },
+      { min: 6, title: 'Survey Taker' },
+      { min: 10, title: 'Theory User' },
+      { min: 15, title: 'Structure Seer' },
+      { min: 20, title: 'Data Interpreter' },
+      { min: 30, title: 'Sociology Legend' },
+    ],
+    // Provisional (docs/intropsychology-spec.md).
+    intropsychology: [
+      { min: 1, title: 'Question Asker' },
+      { min: 3, title: 'Study Reader' },
+      { min: 6, title: 'Neuron Tracer' },
+      { min: 10, title: 'Memory Tester' },
+      { min: 15, title: 'Theory Comparer' },
+      { min: 20, title: 'Behavior Analyst' },
+      { min: 30, title: 'Introductory Psychology Legend' },
+    ],
+    // Provisional (docs/collegecalculus-spec.md).
+    collegecalculus: [
+      { min: 1, title: 'Graph Sketcher' },
+      { min: 3, title: 'Limit Finder' },
+      { min: 6, title: 'Slope Taker' },
+      { min: 10, title: 'Area Adder' },
+      { min: 15, title: 'Integral Solver' },
+      { min: 20, title: 'Series Tester' },
+      { min: 30, title: 'Calculus Legend' },
+    ],
     // Provisional (docs/generalbiology-spec.md).
     generalbiology: [
       { min: 1, title: 'Seed Planter' },

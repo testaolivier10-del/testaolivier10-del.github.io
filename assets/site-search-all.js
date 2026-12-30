@@ -1118,6 +1118,231 @@
         });
       }],
     ],
+    // Nutrition: the same, from scripts/build-nutrition.mjs (empty until a chapter is published; the course is hidden).
+    nutrition: [
+      ['lessons', function () {
+        return loadScript('nutrition/assets/ntr-curriculum.js').then(function () {
+          return apbioStructureChunks(window.NtrCurriculum, 'nutrition', 'nutrition');
+        });
+      }],
+      ['glossary', function () {
+        return loadScript('nutrition/assets/ntr-math.js').catch(function () {}).then(function () {
+          return getJson('nutrition/assets/glossary.json');
+        }).then(function (g) {
+          return glossaryChunks('nutrition', termsFromJson(g), function (x) { return { file: 'glossary.html#t-' + x.id }; });
+        });
+      }],
+      ['notes', function () {
+        return loadScript('nutrition/assets/ntr-math.js').catch(function () {}).then(function () {
+          return getJson('nutrition/assets/notes-index.json');
+        }).then(function (list) {
+          return Promise.all(list.map(function (n) {
+            var id = String(n.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+            var href = 'nutrition/notes/' + id + '.html';
+            return getText(href).then(function (html) {
+              var doc = parseHtml(html);
+              var root = doc.querySelector('.ntr-prose') || doc.querySelector('main') || doc.body;
+              root.querySelectorAll('.ntr-crumb,.ntr-onward,.ntr-share,.ntr-foot').forEach(function (x) { x.remove(); });
+              // Each formula as plain text, not its MathML symbols plus the TeX kept in its annotation.
+              root.querySelectorAll('math').forEach(function (m) { m.replaceWith(doc.createTextNode(mathText(m.outerHTML))); });
+              root.normalize();
+              var out = [];
+              var heading = n.title;
+              var hid = '';
+              root.querySelectorAll('h2,h3,p,li,td,th,dd,figcaption').forEach(function (el) {
+                var text = (el.textContent || '').replace(/\s+/g, ' ').trim().replace(/ ([.,;:])/g, '$1');
+                if (!text) return;
+                if (/^H[23]$/.test(el.tagName)) { heading = text; hid = el.id || ''; return; }
+                if (text.length < 30) return;
+                out.push({ course: 'nutrition', kind: 'Notes', file: href + (hid ? '#' + hid : ''), frag: true,
+                  heading: heading === n.title ? n.title : n.title + ' — ' + heading, text: text });
+              });
+              return out;
+            }).catch(function () { return []; });
+          })).then(function (all) { return [].concat.apply([], all); });
+        });
+      }],
+    ],
+    // Developmental Psychology: the same, from scripts/build-developmentalpsychology.mjs (empty until a chapter is published; the course is hidden).
+    developmentalpsychology: [
+      ['lessons', function () {
+        return loadScript('developmentalpsychology/assets/dvp-curriculum.js').then(function () {
+          return apbioStructureChunks(window.DvpCurriculum, 'developmentalpsychology', 'developmentalpsychology');
+        });
+      }],
+      ['glossary', function () {
+        return loadScript('developmentalpsychology/assets/dvp-math.js').catch(function () {}).then(function () {
+          return getJson('developmentalpsychology/assets/glossary.json');
+        }).then(function (g) {
+          return glossaryChunks('developmentalpsychology', termsFromJson(g), function (x) { return { file: 'glossary.html#t-' + x.id }; });
+        });
+      }],
+      ['notes', function () {
+        return loadScript('developmentalpsychology/assets/dvp-math.js').catch(function () {}).then(function () {
+          return getJson('developmentalpsychology/assets/notes-index.json');
+        }).then(function (list) {
+          return Promise.all(list.map(function (n) {
+            var id = String(n.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+            var href = 'developmentalpsychology/notes/' + id + '.html';
+            return getText(href).then(function (html) {
+              var doc = parseHtml(html);
+              var root = doc.querySelector('.dvp-prose') || doc.querySelector('main') || doc.body;
+              root.querySelectorAll('.dvp-crumb,.dvp-onward,.dvp-share,.dvp-foot').forEach(function (x) { x.remove(); });
+              // Each formula as plain text, not its MathML symbols plus the TeX kept in its annotation.
+              root.querySelectorAll('math').forEach(function (m) { m.replaceWith(doc.createTextNode(mathText(m.outerHTML))); });
+              root.normalize();
+              var out = [];
+              var heading = n.title;
+              var hid = '';
+              root.querySelectorAll('h2,h3,p,li,td,th,dd,figcaption').forEach(function (el) {
+                var text = (el.textContent || '').replace(/\s+/g, ' ').trim().replace(/ ([.,;:])/g, '$1');
+                if (!text) return;
+                if (/^H[23]$/.test(el.tagName)) { heading = text; hid = el.id || ''; return; }
+                if (text.length < 30) return;
+                out.push({ course: 'developmentalpsychology', kind: 'Notes', file: href + (hid ? '#' + hid : ''), frag: true,
+                  heading: heading === n.title ? n.title : n.title + ' — ' + heading, text: text });
+              });
+              return out;
+            }).catch(function () { return []; });
+          })).then(function (all) { return [].concat.apply([], all); });
+        });
+      }],
+    ],
+    // Sociology: the same, from scripts/build-sociology.mjs (empty until a chapter is published; the course is hidden).
+    sociology: [
+      ['lessons', function () {
+        return loadScript('sociology/assets/sgy-curriculum.js').then(function () {
+          return apbioStructureChunks(window.SgyCurriculum, 'sociology', 'sociology');
+        });
+      }],
+      ['glossary', function () {
+        return loadScript('sociology/assets/sgy-math.js').catch(function () {}).then(function () {
+          return getJson('sociology/assets/glossary.json');
+        }).then(function (g) {
+          return glossaryChunks('sociology', termsFromJson(g), function (x) { return { file: 'glossary.html#t-' + x.id }; });
+        });
+      }],
+      ['notes', function () {
+        return loadScript('sociology/assets/sgy-math.js').catch(function () {}).then(function () {
+          return getJson('sociology/assets/notes-index.json');
+        }).then(function (list) {
+          return Promise.all(list.map(function (n) {
+            var id = String(n.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+            var href = 'sociology/notes/' + id + '.html';
+            return getText(href).then(function (html) {
+              var doc = parseHtml(html);
+              var root = doc.querySelector('.sgy-prose') || doc.querySelector('main') || doc.body;
+              root.querySelectorAll('.sgy-crumb,.sgy-onward,.sgy-share,.sgy-foot').forEach(function (x) { x.remove(); });
+              // Each formula as plain text, not its MathML symbols plus the TeX kept in its annotation.
+              root.querySelectorAll('math').forEach(function (m) { m.replaceWith(doc.createTextNode(mathText(m.outerHTML))); });
+              root.normalize();
+              var out = [];
+              var heading = n.title;
+              var hid = '';
+              root.querySelectorAll('h2,h3,p,li,td,th,dd,figcaption').forEach(function (el) {
+                var text = (el.textContent || '').replace(/\s+/g, ' ').trim().replace(/ ([.,;:])/g, '$1');
+                if (!text) return;
+                if (/^H[23]$/.test(el.tagName)) { heading = text; hid = el.id || ''; return; }
+                if (text.length < 30) return;
+                out.push({ course: 'sociology', kind: 'Notes', file: href + (hid ? '#' + hid : ''), frag: true,
+                  heading: heading === n.title ? n.title : n.title + ' — ' + heading, text: text });
+              });
+              return out;
+            }).catch(function () { return []; });
+          })).then(function (all) { return [].concat.apply([], all); });
+        });
+      }],
+    ],
+    // Introductory Psychology: the same, from scripts/build-intropsychology.mjs (empty until a chapter is published; the course is hidden).
+    intropsychology: [
+      ['lessons', function () {
+        return loadScript('intropsychology/assets/ips-curriculum.js').then(function () {
+          return apbioStructureChunks(window.IpsCurriculum, 'intropsychology', 'intropsychology');
+        });
+      }],
+      ['glossary', function () {
+        return loadScript('intropsychology/assets/ips-math.js').catch(function () {}).then(function () {
+          return getJson('intropsychology/assets/glossary.json');
+        }).then(function (g) {
+          return glossaryChunks('intropsychology', termsFromJson(g), function (x) { return { file: 'glossary.html#t-' + x.id }; });
+        });
+      }],
+      ['notes', function () {
+        return loadScript('intropsychology/assets/ips-math.js').catch(function () {}).then(function () {
+          return getJson('intropsychology/assets/notes-index.json');
+        }).then(function (list) {
+          return Promise.all(list.map(function (n) {
+            var id = String(n.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+            var href = 'intropsychology/notes/' + id + '.html';
+            return getText(href).then(function (html) {
+              var doc = parseHtml(html);
+              var root = doc.querySelector('.ips-prose') || doc.querySelector('main') || doc.body;
+              root.querySelectorAll('.ips-crumb,.ips-onward,.ips-share,.ips-foot').forEach(function (x) { x.remove(); });
+              // Each formula as plain text, not its MathML symbols plus the TeX kept in its annotation.
+              root.querySelectorAll('math').forEach(function (m) { m.replaceWith(doc.createTextNode(mathText(m.outerHTML))); });
+              root.normalize();
+              var out = [];
+              var heading = n.title;
+              var hid = '';
+              root.querySelectorAll('h2,h3,p,li,td,th,dd,figcaption').forEach(function (el) {
+                var text = (el.textContent || '').replace(/\s+/g, ' ').trim().replace(/ ([.,;:])/g, '$1');
+                if (!text) return;
+                if (/^H[23]$/.test(el.tagName)) { heading = text; hid = el.id || ''; return; }
+                if (text.length < 30) return;
+                out.push({ course: 'intropsychology', kind: 'Notes', file: href + (hid ? '#' + hid : ''), frag: true,
+                  heading: heading === n.title ? n.title : n.title + ' — ' + heading, text: text });
+              });
+              return out;
+            }).catch(function () { return []; });
+          })).then(function (all) { return [].concat.apply([], all); });
+        });
+      }],
+    ],
+    // Calculus: the same, from scripts/build-collegecalculus.mjs (empty until a chapter is published; the course is hidden).
+    collegecalculus: [
+      ['lessons', function () {
+        return loadScript('collegecalculus/assets/ccl-curriculum.js').then(function () {
+          return apbioStructureChunks(window.CclCurriculum, 'collegecalculus', 'collegecalculus');
+        });
+      }],
+      ['glossary', function () {
+        return loadScript('collegecalculus/assets/ccl-math.js').catch(function () {}).then(function () {
+          return getJson('collegecalculus/assets/glossary.json');
+        }).then(function (g) {
+          return glossaryChunks('collegecalculus', termsFromJson(g), function (x) { return { file: 'glossary.html#t-' + x.id }; });
+        });
+      }],
+      ['notes', function () {
+        return loadScript('collegecalculus/assets/ccl-math.js').catch(function () {}).then(function () {
+          return getJson('collegecalculus/assets/notes-index.json');
+        }).then(function (list) {
+          return Promise.all(list.map(function (n) {
+            var id = String(n.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+            var href = 'collegecalculus/notes/' + id + '.html';
+            return getText(href).then(function (html) {
+              var doc = parseHtml(html);
+              var root = doc.querySelector('.ccl-prose') || doc.querySelector('main') || doc.body;
+              root.querySelectorAll('.ccl-crumb,.ccl-onward,.ccl-share,.ccl-foot').forEach(function (x) { x.remove(); });
+              // Each formula as plain text, not its MathML symbols plus the TeX kept in its annotation.
+              root.querySelectorAll('math').forEach(function (m) { m.replaceWith(doc.createTextNode(mathText(m.outerHTML))); });
+              root.normalize();
+              var out = [];
+              var heading = n.title;
+              var hid = '';
+              root.querySelectorAll('h2,h3,p,li,td,th,dd,figcaption').forEach(function (el) {
+                var text = (el.textContent || '').replace(/\s+/g, ' ').trim().replace(/ ([.,;:])/g, '$1');
+                if (!text) return;
+                if (/^H[23]$/.test(el.tagName)) { heading = text; hid = el.id || ''; return; }
+                if (text.length < 30) return;
+                out.push({ course: 'collegecalculus', kind: 'Notes', file: href + (hid ? '#' + hid : ''), frag: true,
+                  heading: heading === n.title ? n.title : n.title + ' — ' + heading, text: text });
+              });
+              return out;
+            }).catch(function () { return []; });
+          })).then(function (all) { return [].concat.apply([], all); });
+        });
+      }],
+    ],
     // General Biology: the same, from scripts/build-generalbiology.mjs (empty until a chapter is published; the course is hidden).
     generalbiology: [
       ['lessons', function () {

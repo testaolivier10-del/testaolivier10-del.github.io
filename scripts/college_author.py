@@ -26,6 +26,8 @@ class Topic:
     def many(s, p, level, diff, q, keys, opts, why): s._add('multi', p, level, diff, q + ' Select all that apply.', options=[o[0] for o in opts], correct=keys, why=dict(correct=why, options=[o[1] for o in opts]))
     def _m(s, ms): return [({'from': a} if isinstance(a, dict) else {'value': a}) | {'why': w} for a, w in ms]
     def num(s, p, level, diff, q, recipe, why, mistakes=(), **n): s._add('numeric', p, level, diff, q, why=dict(correct=why), numeric={'from': recipe, 'prob': False, **n, 'mistakes': s._m(mistakes)})
+    def expr(s, p, level, diff, q, answer, why, mistakes=(), **e):   # Calculus only: lhs="f'(x) =", vars=['x'], domain=[0.5, 3], mode='constant' for + C
+        s._add('expr', p, level, diff, q, why=dict(correct=why), expr=dict(answer=answer, **e, mistakes=[dict(expr=a, why=w) for a, w in mistakes]))
     def setup(s, p, level, diff, q, expr, recipe, why, mistakes=(), units=None, **n):
         d = dict(answer=expr, mistakes=[dict(expr=a, why=w) for a, w in mistakes], then={'from': recipe, 'prob': False, **n})
         if units: d['units'] = units

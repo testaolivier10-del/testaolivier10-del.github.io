@@ -1,0 +1,36 @@
+# Brief: chapter author (Calculus, Introductory Psychology, Sociology, Developmental Psychology, Nutrition)
+
+Everything in `docs/college-courses-3-author.md` applies (general not one college's course, not a copy of what the site has, own folder, terms, format, counts, checks,
+commits), with these changes. Branch `claude/college-courses-4`. Self reports: `docs/college-courses-4-reviews/<key>-<chapter>-self.md`. Doubts for a person:
+`docs/college-courses-4-needs-author.md`. Set each topic's `practices` in the map (1 to 6) when you write it.
+
+| Course | Topic(...) | Recipes: header of | Reader |
+|---|---|---|---|
+| Calculus | `Topic('collegecalculus','ccl',chapter,id)` | `collegecalculus/assets/ccl-calc.js` | algebra and trigonometry, perhaps rusty; no calculus |
+| Introductory Psychology | `Topic('intropsychology','ips',chapter,id)` | `intropsychology/assets/ips-calc.js` | a first year student; nothing assumed |
+| Sociology | `Topic('sociology','sgy',chapter,id)` | `sociology/assets/sgy-calc.js` | a first year student; nothing assumed |
+| Developmental Psychology | `Topic('developmentalpsychology','dvp',chapter,id)` | `developmentalpsychology/assets/dvp-calc.js` | no psychology assumed: a term from intro psychology is explained again |
+| Nutrition | `Topic('nutrition','ntr',chapter,id)` | `nutrition/assets/ntr-calc.js` | no college biology or chemistry assumed |
+
+**Overlap to watch:** AP® Calculus AB and BC, AP® Psychology, AP® Human Geography (population, cities), Biostatistics, Human Physiology, Biochemistry, A&P, and the two psychology
+courses here with each other. Run `python3 scripts/college_overlap.py <key> <chapter>`. New functions, settings, studies told in new words, new data.
+
+**Calculus.** `expr(...)` takes a typed derivative, antiderivative or other expression and accepts every equivalent form: give `lhs="f'(x) ="`, a `domain` where the key is real, and
+`mode='constant'` when + C is needed. Use it for most "find the derivative or integral" questions. Name each theorem's conditions. Radians. Idea on a graph before symbols; every
+curve is computed from its real equation. Notation: teach Leibniz and prime notation both. Where books differ (shape words for concavity, log for ln), accept both.
+
+**Introductory Psychology.** Name the study, its people and its limits. Say plainly when a classic was criticized or did not replicate (Stanford prison study, ego depletion, facial
+feedback, learning styles). Disorders by the current DSM-5-TR, in our own words, never its criteria copied. Person first wording. Cases are invented adults.
+
+**Sociology.** Every statistic has a source and a year (Census Bureau, BLS, Pew, UN, World Bank). Each theory in its strongest form, then its main criticism. On contested political
+questions describe the positions fairly and take no side; a question never has an opinion as its key. Patterns in groups, never claims about a person.
+
+**Developmental Psychology.** Ages are typical ranges, and say so. CDC milestone ages follow the current CDC list, dated. Say which culture and cohort a finding comes from. No
+parenting or medical advice. Maltreatment: what it is, its effects and how to report it, no descriptive detail.
+
+**Nutrition.** General science only, never advice to the reader. Reference values with source and year (DRI tables, the current Dietary Guidelines, FDA Daily Values). Never call a food good
+or bad. No diets, meal plans, fasting schedules, calorie targets or "how to lose weight" steps: `weight-management` covers what trials found. Energy questions use invented adults, never
+the reader's own numbers. Supplements: evidence and safety, never a dose to take. Infant feeding and formula follow CDC or AAP, dated.
+
+**Eating disorders, suicide, substance use (all three courses).** Warning signs in general words, causes, treatment that works, how to help, and where to get help (988 in the US). Never
+weights, calorie amounts, methods, or tips that could be copied; no data sets, calculations or cases built on them. If a safety check stops you, skip the topic and say so.

@@ -299,6 +299,11 @@ body[data-course="aphug"]{--ctint:#E1F1F4;--cink:#094953;}
 :root[data-theme="dark"] body[data-course="aphug"]{--ctint:rgba(80,190,205,0.10);--cink:#A8DEE6;}
 /* Genetics: slate mauve (provisional, docs/genetics-architecture.md). --cink on --ctint 7.0:1 light, 9.0:1 dark. */
 body[data-course="genetics"]{--ctint:#F0EBF2;--cink:#574A5E;}
+body[data-course="nutrition"]{--ctint:#F1F5DC;--cink:#4F6200;}
+body[data-course="developmentalpsychology"]{--ctint:#FAE9F1;--cink:#8A2F63;}
+body[data-course="sociology"]{--ctint:#E3F4EF;--cink:#0B6B57;}
+body[data-course="intropsychology"]{--ctint:#FCEEE3;--cink:#A23A00;}
+body[data-course="collegecalculus"]{--ctint:#E6EEFA;--cink:#1C4FA0;}
 body[data-course="generalbiology"]{--ctint:#E7F3E8;--cink:#2C5A14;}
 body[data-course="immunology"]{--ctint:#F5E8F8;--cink:#7A2E8C;}
 body[data-course="biostatistics"]{--ctint:#ECEAF8;--cink:#4B3F9E;}
@@ -311,6 +316,11 @@ body[data-course="cellbiology"]{--ctint:#E6F1FA;--cink:#1F5B8F;}
 body[data-course="microbiology"]{--ctint:#E2F4F0;--cink:#0A5549;}
 body[data-course="biochemistry"]{--ctint:#EEEFF2;--cink:#3D3F47;}
 :root[data-theme="dark"] body[data-course="genetics"]{--ctint:rgba(190,160,210,0.12);--cink:#DDCFE4;}
+:root[data-theme="dark"] body[data-course="nutrition"]{--ctint:rgba(200,220,100,0.12);--cink:#D5E58A;}
+:root[data-theme="dark"] body[data-course="developmentalpsychology"]{--ctint:rgba(240,130,185,0.12);--cink:#F7B8D6;}
+:root[data-theme="dark"] body[data-course="sociology"]{--ctint:rgba(105,215,185,0.12);--cink:#9FE0CE;}
+:root[data-theme="dark"] body[data-course="intropsychology"]{--ctint:rgba(255,155,90,0.12);--cink:#FFC79E;}
+:root[data-theme="dark"] body[data-course="collegecalculus"]{--ctint:rgba(120,165,245,0.12);--cink:#AFCBFA;}
 :root[data-theme="dark"] body[data-course="generalbiology"]{--ctint:rgba(130,210,140,0.12);--cink:#B5E3B4;}
 :root[data-theme="dark"] body[data-course="immunology"]{--ctint:rgba(205,130,230,0.12);--cink:#E5B8F2;}
 :root[data-theme="dark"] body[data-course="biostatistics"]{--ctint:rgba(165,155,240,0.12);--cink:#C9C2F5;}
@@ -326,7 +336,7 @@ body[data-course="biochemistry"]{--ctint:#EEEFF2;--cink:#3D3F47;}
    light / dark: ochem 8.4 / 10.5, A&P 6.5 / 10.5, Biology 6.6 / 12.3,
    Chemistry 8.6 / 10.7, Physics 8.4 / 12.1, Calculus 9.4 / 10.8, Calculus BC 9.7 / 11.2, Statistics 9.8 / 10.9, Environmental Science 8.6 / 12.5, Psychology 8.3 / 12.2,
    Precalculus 8.0 / 12.9, Human Geography 9.8 / 11.8. */
-body:is([data-course="ochem"],[data-course="anp"],[data-course="bio"],[data-course="apchem"],[data-course="apphys"],[data-course="apcalc"],[data-course="apcalcbc"],[data-course="apstat"],[data-course="apenv"],[data-course="appsych"],[data-course="apprecalc"],[data-course="apmacro"],[data-course="apmicro"],[data-course="aphug"],[data-course="genetics"],[data-course="generalbiology"],[data-course="immunology"],[data-course="biostatistics"],[data-course="humanphysiology"],[data-course="ecology"],[data-course="evolution"],[data-course="collegephysics"],[data-course="generalchemistry"],[data-course="cellbiology"],[data-course="microbiology"],[data-course="biochemistry"],.bio,.chem,.phys,.calc){--btn-bg:var(--cink);--btn-ink:var(--paper);}
+body:is([data-course="ochem"],[data-course="anp"],[data-course="bio"],[data-course="apchem"],[data-course="apphys"],[data-course="apcalc"],[data-course="apcalcbc"],[data-course="apstat"],[data-course="apenv"],[data-course="appsych"],[data-course="apprecalc"],[data-course="apmacro"],[data-course="apmicro"],[data-course="aphug"],[data-course="genetics"],[data-course="nutrition"],[data-course="developmentalpsychology"],[data-course="sociology"],[data-course="intropsychology"],[data-course="collegecalculus"],[data-course="generalbiology"],[data-course="immunology"],[data-course="biostatistics"],[data-course="humanphysiology"],[data-course="ecology"],[data-course="evolution"],[data-course="collegephysics"],[data-course="generalchemistry"],[data-course="cellbiology"],[data-course="microbiology"],[data-course="biochemistry"],.bio,.chem,.phys,.calc){--btn-bg:var(--cink);--btn-ink:var(--paper);}
 
 /* The same pairs for a course's card outside its pages (hub cards, polish A3). */
 [data-tint="ochem"]{--ctint:#ECE8FB;--cink:#4B3BA8;}
@@ -344,6 +354,11 @@ body:is([data-course="ochem"],[data-course="anp"],[data-course="bio"],[data-cour
 [data-tint="apmicro"]{--ctint:#F8E6F1;--cink:#7E1A5E;}
 [data-tint="aphug"]{--ctint:#E1F1F4;--cink:#094953;}
 [data-tint="genetics"]{--ctint:#F0EBF2;--cink:#574A5E;}
+[data-tint="nutrition"]{--ctint:#F1F5DC;--cink:#4F6200;}
+[data-tint="developmentalpsychology"]{--ctint:#FAE9F1;--cink:#8A2F63;}
+[data-tint="sociology"]{--ctint:#E3F4EF;--cink:#0B6B57;}
+[data-tint="intropsychology"]{--ctint:#FCEEE3;--cink:#A23A00;}
+[data-tint="collegecalculus"]{--ctint:#E6EEFA;--cink:#1C4FA0;}
 [data-tint="generalbiology"]{--ctint:#E7F3E8;--cink:#2C5A14;}
 [data-tint="immunology"]{--ctint:#F5E8F8;--cink:#7A2E8C;}
 [data-tint="biostatistics"]{--ctint:#ECEAF8;--cink:#4B3F9E;}
@@ -370,6 +385,11 @@ body:is([data-course="ochem"],[data-course="anp"],[data-course="bio"],[data-cour
 :root[data-theme="dark"] [data-tint="apmicro"]{--ctint:rgba(230,120,190,0.10);--cink:#F3B9DD;}
 :root[data-theme="dark"] [data-tint="aphug"]{--ctint:rgba(80,190,205,0.10);--cink:#A8DEE6;}
 :root[data-theme="dark"] [data-tint="genetics"]{--ctint:rgba(190,160,210,0.12);--cink:#DDCFE4;}
+:root[data-theme="dark"] [data-tint="nutrition"]{--ctint:rgba(200,220,100,0.12);--cink:#D5E58A;}
+:root[data-theme="dark"] [data-tint="developmentalpsychology"]{--ctint:rgba(240,130,185,0.12);--cink:#F7B8D6;}
+:root[data-theme="dark"] [data-tint="sociology"]{--ctint:rgba(105,215,185,0.12);--cink:#9FE0CE;}
+:root[data-theme="dark"] [data-tint="intropsychology"]{--ctint:rgba(255,155,90,0.12);--cink:#FFC79E;}
+:root[data-theme="dark"] [data-tint="collegecalculus"]{--ctint:rgba(120,165,245,0.12);--cink:#AFCBFA;}
 :root[data-theme="dark"] [data-tint="generalbiology"]{--ctint:rgba(130,210,140,0.12);--cink:#B5E3B4;}
 :root[data-theme="dark"] [data-tint="immunology"]{--ctint:rgba(205,130,230,0.12);--cink:#E5B8F2;}
 :root[data-theme="dark"] [data-tint="biostatistics"]{--ctint:rgba(165,155,240,0.12);--cink:#C9C2F5;}

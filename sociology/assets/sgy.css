@@ -1,0 +1,497 @@
+/* Sociology course styles, on top of assets/theme.css. Forked from the
+   Environmental Science stylesheet (docs/sociology-spec.md decision 1): the same visual language
+   tokens (Okabe–Ito based, colorblind-safe, light and dark), page shell,
+   stepped lesson, textbook frame and question styles, renamed sgy-*, plus
+   what this course adds: stimulus panels and sets, numeric answers, charts,
+   unit pages, the printable unit sheet and the course home.
+
+   The course color: slate mauve on every page (body.sgy; docs/sociology-spec.md decision 5, provisional), the
+   same values as body[data-course="sociology"] in assets/theme.css and IDENTITY.accent in
+   scripts/lib/sociology-build.mjs. A greyed violet, the only low-chroma accent of the sixteen, so it sits clear of
+   Organic Chemistry's indigo, Calculus BC's violet and Statistics' plum. Contrast is in the theme.css comment.
+   Then the math layer: formulas (MathML from sgy-math.js), data figures (sgy-plot.js), pedigrees
+   (sgy-pedigree.js), typed setups and numbers. */
+body.sgy{--ctint:#F0EBF2;--cink:#574A5E;}
+:root[data-theme="dark"] body.sgy{--ctint:rgba(190,160,210,0.12);--cink:#DDCFE4;}
+
+/* ============================================================ 0. Math */
+/* Formulas: MathML, in a math font where the device has one. Display
+   formulas scroll sideways on a phone rather than overflow the page. */
+math.sgy-m{font-family:"STIX Two Math","Cambria Math","Latin Modern Math","STIXGeneral",math,serif;font-size:1.08em;}
+math.sgy-m[display="block"]{display:block math;margin:.6em 0;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0;}
+math.sgy-m mtext{font-family:var(--font-body,inherit);}
+.sgy-q-calc{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:var(--ctint);color:var(--cink);font:800 12px var(--font-ui);letter-spacing:.02em;vertical-align:2px;}
+/* Plots (sgy-plot.js): Okabe-Ito based series, lighter in dark mode;
+   open points are hollow. Color is never the only cue: curves carry labels. */
+.sgy-plot-wrap{overflow-x:auto;max-width:100%;}
+.sgy-plot{display:block;max-width:100%;height:auto;margin:0 auto;font:600 12px var(--font-ui);}
+.sgy-plot text{fill:var(--ink-2,var(--ink));}
+.sgy-plot .sgy-plot-axlabel,.sgy-plot .sgy-plot-label{font-weight:800;fill:var(--ink);}
+.sgy-plot-grid line{stroke:var(--line);stroke-width:1;}
+.sgy-plot-axis line{stroke:var(--ink);stroke-width:1.3;}
+.sgy-plot-curve{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;}
+.sgy-plot-curve.is-dashed,.sgy-plot-line.is-dashed{stroke-dasharray:6 5;}
+.sgy-plot-line{stroke-width:1.8;}
+.sgy-plot-asym{stroke:var(--ink-3,#777);stroke-width:1.3;stroke-dasharray:4 4;}
+.sgy-plot-field line{stroke:var(--ink-2,#555);stroke-width:1.3;stroke-linecap:round;}
+.sgy-plot-shade{fill:var(--cink);fill-opacity:.16;}
+.sgy-plot-pt{stroke-width:2;}
+.sgy-plot-pt.is-open{fill:var(--white,#fff);}
+/* Data figures: bars, pyramid halves, the legend's swatches. */
+.sgy-plot-bar{fill:currentColor;fill-opacity:.22;stroke-width:1.4;}
+.sgy-plot-bar.is-box{fill-opacity:.12;}
+.sgy-plot-bar.is-shaded{fill-opacity:.6;}
+.sgy-plot-legend text{font:700 12px var(--font-ui);fill:var(--ink);}
+.sgy-plot .sgy-plot-legend .sgy-plot-bar{fill-opacity:.5;}
+.sgy-plot text.sgy-plot-pylabel{font-weight:800;paint-order:stroke;stroke:var(--white,#fff);stroke-width:3px;}
+.sgy-plot .s1{stroke:#574A5E;color:#574A5E;} .sgy-plot .s2{stroke:#0072B2;color:#0072B2;} .sgy-plot .s3{stroke:#009E73;color:#009E73;}
+.sgy-plot .s4{stroke:#D55E00;color:#D55E00;} .sgy-plot .s5{stroke:#7A4F9E;color:#7A4F9E;}
+.sgy-plot .sgy-plot-pt.s1:not(.is-open){fill:#574A5E;} .sgy-plot .sgy-plot-pt.s2:not(.is-open){fill:#0072B2;} .sgy-plot .sgy-plot-pt.s3:not(.is-open){fill:#009E73;}
+.sgy-plot .sgy-plot-pt.s4:not(.is-open){fill:#D55E00;} .sgy-plot .sgy-plot-pt.s5:not(.is-open){fill:#7A4F9E;}
+.sgy-plot text.s1{fill:#574A5E;stroke:none;} .sgy-plot text.s2{fill:#0072B2;stroke:none;} .sgy-plot text.s3{fill:#00805C;stroke:none;}
+:root[data-theme="dark"] .sgy-plot .s1{stroke:#DDCFE4;color:#DDCFE4;} :root[data-theme="dark"] .sgy-plot .s2{stroke:#6BB4E8;color:#6BB4E8;}
+:root[data-theme="dark"] .sgy-plot .s3{stroke:#52CFA6;color:#52CFA6;} :root[data-theme="dark"] .sgy-plot .s4{stroke:#F29A5C;color:#F29A5C;}
+:root[data-theme="dark"] .sgy-plot .s5{stroke:#C3A3E0;color:#C3A3E0;}
+:root[data-theme="dark"] .sgy-plot .sgy-plot-pt.s1:not(.is-open){fill:#DDCFE4;} :root[data-theme="dark"] .sgy-plot .sgy-plot-pt.s2:not(.is-open){fill:#6BB4E8;}
+:root[data-theme="dark"] .sgy-plot text.s1{fill:#DDCFE4;} :root[data-theme="dark"] .sgy-plot text.s2{fill:#6BB4E8;} :root[data-theme="dark"] .sgy-plot text.s3{fill:#52CFA6;}
+/* Series strokes are for paths, lines and points: a label in a series colour keeps a plain glyph. */
+.sgy-plot text.s4,.sgy-plot text.s5,:root[data-theme="dark"] .sgy-plot text.s1,:root[data-theme="dark"] .sgy-plot text.s2,:root[data-theme="dark"] .sgy-plot text.s3,:root[data-theme="dark"] .sgy-plot text.s4,:root[data-theme="dark"] .sgy-plot text.s5{stroke:none;}
+/* A typed expression: the box, its left-hand side and the live preview. */
+.sgy-expr{display:grid;gap:6px;}
+.sgy-expr label{font:800 14px var(--font-ui);}
+.sgy-expr-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.sgy-expr-row input{flex:1 1 220px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font:600 18px var(--font-ui);}
+.sgy-expr-row input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;}
+.sgy-expr-lhs{font-size:18px;white-space:nowrap;}
+.sgy-expr-preview{min-height:2.2em;padding:6px 10px;border-radius:10px;background:var(--ctint);color:var(--ink);overflow-x:auto;}
+.sgy-expr-preview:empty{min-height:0;padding:0;background:none;} /* collapsed, not display:none: it stays a live region */
+.sgy-expr-err{color:var(--bad-text,#A0291E);font:700 14px var(--font-ui);}
+
+
+/* ============================================================ 1. Visual language */
+:root{
+  --sgy-o2:#D55E00;        /* oxygenated blood: vermillion */
+  --sgy-o2-fill:#F6D2BD;
+  --sgy-deo2:#0072B2;      /* deoxygenated blood: blue */
+  --sgy-deo2-fill:#C3DDF0;
+  --sgy-symp:#CC79A7;      /* sympathetic: reddish purple */
+  --sgy-symp-fill:#F1DAE7;
+  --sgy-para:#009E73;      /* parasympathetic: bluish green */
+  --sgy-para-fill:#C4E8DC;
+  --sgy-aff:#E69F00;       /* afferent (toward the control center): orange */
+  --sgy-aff-fill:#F8E3B8;
+  --sgy-eff:#56B4E9;       /* efferent (away from it): sky blue */
+  --sgy-eff-fill:#D2EAF8;
+  --sgy-hi:#8E3B2E;        /* the high side of a gradient */
+  --sgy-hi-fill:#EFD5CF;
+  --sgy-lo:#5B6B8C;        /* the low side */
+  --sgy-lo-fill:#E1E6F0;
+  --sgy-memb:#6B5E3C;      /* membranes */
+  --sgy-shape:#5D6B69;     /* neutral structure */
+  --sgy-shape-fill:#EEF2F1;
+  --sgy-causes:#1F2A28;    /* "causes" arrows */
+  --sgy-flows:#1F2A28;     /* "flows to" arrows */
+  --sgy-mask:#FFF7E6;
+}
+:root[data-theme="dark"]{
+  --sgy-o2:#FF9A5C;  --sgy-o2-fill:rgba(213,94,0,0.28);
+  --sgy-deo2:#6CB8EC; --sgy-deo2-fill:rgba(0,114,178,0.30);
+  --sgy-symp:#E7A5CA; --sgy-symp-fill:rgba(204,121,167,0.26);
+  --sgy-para:#4FD1AA; --sgy-para-fill:rgba(0,158,115,0.26);
+  --sgy-aff:#F3C04F;  --sgy-aff-fill:rgba(230,159,0,0.26);
+  --sgy-eff:#8FD0F5;  --sgy-eff-fill:rgba(86,180,233,0.24);
+  --sgy-hi:#F0A08F;   --sgy-hi-fill:rgba(142,59,46,0.34);
+  --sgy-lo:#AEBBD6;   --sgy-lo-fill:rgba(91,107,140,0.30);
+  --sgy-memb:#D8C58F;
+  --sgy-shape:#B7C4C1; --sgy-shape-fill:rgba(183,196,193,0.10);
+  --sgy-causes:#E6EEEC; --sgy-flows:#E6EEEC;
+  --sgy-mask:#2B3432;
+}
+
+/* SVG vocabulary. Fill classes color a shape; add .line for a stroke only. */
+.sgy-fig svg, svg.sgy-svg{max-width:100%;height:auto;overflow:visible;}
+/* Inline stimulus drawings (particle views) carry a fixed width; they shrink to the column on a phone. */
+.sgy-stim-html svg{max-width:100%;height:auto;}
+.sgy-fig .shape{fill:var(--sgy-shape-fill);stroke:var(--sgy-shape);stroke-width:2;}
+.sgy-fig .o2{fill:var(--sgy-o2-fill);stroke:var(--sgy-o2);stroke-width:2;}
+.sgy-fig .deo2{fill:var(--sgy-deo2-fill);stroke:var(--sgy-deo2);stroke-width:2;}
+.sgy-fig .symp{fill:var(--sgy-symp-fill);stroke:var(--sgy-symp);stroke-width:2;}
+.sgy-fig .para{fill:var(--sgy-para-fill);stroke:var(--sgy-para);stroke-width:2;}
+.sgy-fig .aff{fill:var(--sgy-aff-fill);stroke:var(--sgy-aff);stroke-width:2;}
+.sgy-fig .eff{fill:var(--sgy-eff-fill);stroke:var(--sgy-eff);stroke-width:2;}
+.sgy-fig .hi{fill:var(--sgy-hi-fill);stroke:var(--sgy-hi);stroke-width:2;}
+.sgy-fig .lo{fill:var(--sgy-lo-fill);stroke:var(--sgy-lo);stroke-width:2;}
+.sgy-fig .memb{fill:none;stroke:var(--sgy-memb);stroke-width:3;}
+.sgy-fig .accent{fill:var(--ctint);stroke:var(--cink);stroke-width:2;}
+.sgy-fig .line{fill:none !important;}
+.sgy-fig .o2.line{stroke:var(--sgy-o2);} .sgy-fig .deo2.line{stroke:var(--sgy-deo2);}
+/* The two arrow kinds (spec section 6). "causes": solid, filled head.
+   "flows": dashed, open head. The heads are markers defined once per page by
+   sgy-core.js, so an author only writes class="causes" or class="flows". */
+.sgy-fig .causes{fill:none;stroke:var(--sgy-causes);stroke-width:2.5;marker-end:url(#sgy-head-causes);}
+.sgy-fig .flows{fill:none;stroke:var(--sgy-flows);stroke-width:2.2;stroke-dasharray:7 5;marker-end:url(#sgy-head-flows);}
+.sgy-fig .o2.flows{stroke:var(--sgy-o2);} .sgy-fig .deo2.flows{stroke:var(--sgy-deo2);}
+.sgy-fig .lbl{fill:var(--ink);font:800 16px var(--font-ui);}
+.sgy-fig .lbl-sm{fill:var(--muted);font:700 12px var(--font-ui);}
+.sgy-fig text{fill:var(--ink);font-family:var(--font-ui);}
+#sgy-defs{position:absolute;width:0;height:0;overflow:hidden;}
+
+/* ============================================================ 2. Page shell */
+.sgy-crumb{font:800 12px var(--font-ui);color:var(--muted);margin:18px 0 0;}
+.sgy-crumb a{color:var(--muted);text-decoration:none;}
+.sgy-crumb a:hover{color:var(--ink);text-decoration:underline;}
+.sgy-hero{padding-top:22px;}
+.sgy-hero h1{max-width:24ch;}
+.sgy-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;}
+.sgy-tag{display:inline-block;padding:4px 11px;border-radius:999px;background:var(--ctint);color:var(--cink);font:800 12px var(--font-ui);text-decoration:none;}
+a.sgy-tag:hover{text-decoration:underline;}
+.sgy-part{margin:0 0 30px;max-width:760px;}
+.sgy-part h2{display:flex;align-items:baseline;gap:10px;font-size:20px;margin:0 0 12px;}
+.sgy-part p,.sgy-prose p,.sgy-prose li{font-weight:600;line-height:1.7;}
+.sgy-hint{color:var(--muted);font-size:14px;}
+.sgy-small{color:var(--muted);font:700 14px var(--font-ui);}
+.sgy-unbuilt{color:var(--muted);}
+.sgy-links{margin:0;padding-left:20px;}
+.sgy-links li{margin:4px 0;}
+.sgy-plain{margin:6px 0 14px;padding-left:20px;}
+.sgy-hook{background:var(--ctint);border-radius:var(--radius, 18px);padding:18px 22px;}
+
+/* The causal chain: numbered cause -> effect steps. */
+.sgy-chain{list-style:none;counter-reset:step;margin:0;padding:0;}
+.sgy-chain li{counter-increment:step;display:grid;grid-template-columns:32px 1fr;column-gap:12px;row-gap:4px;padding:12px 0;border-bottom:1px solid var(--line, rgba(0,0,0,0.08));}
+.sgy-chain li::before{content:counter(step);grid-row:1 / span 3;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cink);color:var(--paper);font:900 14px var(--font-ui);}
+.sgy-chain .sgy-arrow{color:var(--cink);font-weight:900;}
+.sgy-chain .sgy-cause{font-weight:700;}
+.sgy-ideas{margin:0;padding-left:20px;}.sgy-ideas li{margin:0 0 10px;}
+.sgy-core-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.sgy-core{display:inline-block;padding:6px 13px;border-radius:12px;background:var(--white);box-shadow:var(--lift-sm);font:800 14px var(--font-ui);color:var(--ink);text-decoration:none;}
+.sgy-misconception{border-left:4px solid var(--warn, #C98A1A);padding-left:16px;}
+.sgy-wrong b{color:var(--bad-text, #B3261E);}
+.sgy-right b{color:var(--good-text, #1B7B5B);}
+
+/* Figures and the lesson figure panel. */
+.sgy-figure{margin:18px 0 24px;}
+.sgy-figure figcaption{font:600 14px/1.5 var(--font-ui);color:var(--muted);margin-top:8px;}
+.sgy-credit{display:block;font-size:12px;margin-top:3px;}
+.sgy-figimg{position:relative;display:inline-block;max-width:100%;}
+.sgy-figimg img{display:block;max-width:100%;height:auto;border-radius:10px;background:#fff;}
+/* Trait colors are the content (white flowers, yellow peas), so a figure is never inverted or dimmed: in dark mode it
+   stays in its true colors on a light card. */
+:root[data-theme="dark"] .sgy-figimg img{background:#fff;}
+/* Room around the drawing, except where label masks are placed over it by percent. */
+:root[data-theme="dark"] .sgy-figimg:not(.has-masks) img{padding:10px;box-sizing:border-box;}
+.sgy-mask{position:absolute;border:0;padding:0;margin:0;background:transparent;cursor:default;color:transparent;border-radius:4px;}
+.sgy-mask span{position:absolute;left:-9999px;}
+.sgy-labels-hidden .sgy-mask{background:var(--sgy-mask);outline:2px solid var(--cink);cursor:pointer;}
+.sgy-labels-hidden .sgy-mask:focus-visible{outline:3px solid var(--accent);}
+.sgy-labels-hidden .sgy-mask.revealed{background:transparent;outline:2px dashed var(--good, #1B7B5B);}
+.sgy-toggle-labels{margin-top:4px;}
+
+/* Prose (notes pages). */
+.sgy-prose{max-width:760px;}
+.sgy-prose h2{font-size:26px;margin:34px 0 10px;}
+.sgy-prose h3{font-size:18px;margin:24px 0 8px;}
+.sgy-prose table.compare{width:100%;border-collapse:collapse;margin:18px 0;font:600 14px/1.5 var(--font-ui);display:block;overflow-x:auto;}
+.sgy-prose table.compare th,.sgy-prose table.compare td{padding:9px 11px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;vertical-align:top;}
+.sgy-prose table.compare thead th{background:var(--ctint);color:var(--cink);}
+.sgy-prose table.compare tbody th{font-weight:800;}
+.sgy-prose .worked{background:var(--white);box-shadow:var(--lift-sm);border-radius:14px;padding:14px 18px;margin:18px 0;}
+.sgy-prose .worked::before{content:'Worked example';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cink);margin-bottom:6px;}
+.going-further,.sgy-preview,.for-your-exam{border-radius:14px;padding:12px 16px;margin:18px 0;}
+.going-further{background:var(--paper-2, rgba(0,0,0,0.035));}
+.going-further::before{content:'Going further';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.sgy-preview{border:2px dashed var(--cink);}
+.sgy-preview::before{content:'Preview';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cink);margin-bottom:4px;}
+.for-your-exam{background:var(--ctint);}
+.sgy-disclaimer{color:var(--muted);font:600 12px/1.5 var(--font-ui);max-width:760px;}
+.sgy-foot{padding:26px 0 40px;}
+.sgy-gate{margin:0 0 18px;}.sgy-gate .premium-card{margin:0;}.sgy-gate-notes{margin:8px 0 0;font:700 14px/1.5 var(--font-ui);}
+.sgy-accuracy-note{color:var(--muted);font:600 14px/1.5 var(--font-ui);max-width:760px;}
+.sgy-beta{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--cink);color:var(--paper);font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;}
+.sgy-q-credit{margin:4px 0 0;color:var(--muted);}
+
+/* ============================================================ Lesson layout (redesign)
+   A rail with the lesson's parts, a coral title card joined to a white card
+   and chip rows under it. Without JS every part shows in one scroll and the
+   rail links jump to them; sgy-lesson.js adds .sgy-stepped (one part a step). */
+.sgy-ls{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 clamp(24px,4vw,54px);align-items:start;}
+.sgy-ls-rail{position:sticky;top:calc(var(--site-header-h,112px) + 18px);display:flex;flex-direction:column;gap:14px;padding:22px 0 26px;max-height:calc(100vh - var(--site-header-h,112px) - 36px);overflow-y:auto;}
+.sgy-ls-main{min-width:0;}
+.sgy-ls-k{font:900 12px/1.5 var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0;}
+.sgy-ls-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0;}
+.sgy-ls-links a{display:inline-flex;align-items:center;gap:6px;font:800 14px var(--font-ui);color:var(--ink);text-decoration:none;}
+.sgy-ls-links a:hover,.sgy-ls-chips a:hover{color:var(--cink);}
+.sgy-ls-prog{display:flex;align-items:center;gap:12px;}
+.sgy-ls-prog[hidden]{display:none;}
+.sgy-ls-track{flex:1;height:8px;border-radius:999px;background:var(--track);overflow:hidden;}
+.sgy-ls-fill{width:0;height:100%;background:var(--cink);border-radius:999px;transition:width .25s ease;}
+.sgy-ls-count{font:900 12px var(--font-mono);color:var(--muted);white-space:nowrap;}
+.sgy-ls-steps{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;}
+.sgy-ls-steps a{display:flex;align-items:flex-start;gap:10px;padding:7px 8px;border-radius:9px;font:800 12px/1.35 var(--font-ui);color:var(--muted);text-decoration:none;}
+.sgy-ls-steps a:hover{background:var(--hover-tint);}
+.sgy-ls-steps .n{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);font:900 12px var(--font-mono);margin-top:-2px;}
+.sgy-ls-steps .done a{color:var(--ink);}
+.sgy-ls-steps .current .n{background:var(--cink);color:var(--paper);}
+.sgy-ls-steps .done:not(.current) .n{background:var(--good-text);color:var(--white);font-size:0;}
+.sgy-ls-steps .done:not(.current) .n::after{content:"\2713";font:900 12px var(--font-ui);}
+.sgy-ls-hint{font:700 14px var(--font-ui);color:var(--muted);margin-left:auto;text-align:right;}
+.sgy-ls-hint:empty{display:none;}
+.sgy-ls-hint + .sgy-ls-go{margin-left:0;}
+.sgy-ls-go:disabled{opacity:.5;cursor:not-allowed;filter:none;}
+.sgy-free-first{margin:16px 0;padding:18px 20px;border-radius:var(--radius-lg);background:var(--white);border:var(--bw,2px) solid var(--line);}
+.sgy-free-first p{margin:0 0 12px;font-weight:700;color:var(--muted);}
+.sgy-ls-steps .current a{background:var(--ctint);color:var(--cink);}
+.sgy-ls-hero{margin-top:16px;padding:clamp(24px,4vw,44px) clamp(24px,4vw,44px) 26px;background:var(--ctint);border-radius:var(--radius-lg) var(--radius-lg) 0 0;}
+.sgy-ls-hero .eyebrow{color:var(--cink);}
+.sgy-ls-hero .sgy-tag{background:var(--white);}
+.sgy-ls-hero h1{margin:0 0 6px;max-width:20ch;}
+.sgy-ls-hero .lede{margin:0 0 14px;max-width:52ch;color:var(--muted);font-weight:700;}
+.sgy-ls-card{background:var(--white);border:var(--bw,2px) solid var(--line);border-radius:var(--radius-lg);margin-top:-2px;padding:clamp(20px,4vw,32px);box-shadow:var(--lift-lg);}
+.sgy-ls [id],.sgy-ls-card{scroll-margin-top:calc(var(--site-header-h,112px) + 12px);}
+/* on a phone the pinned Contents button sits under the header: a step lands below it, not behind it */
+@media (max-width:860px){.sgy-ls [id],.sgy-ls-card{scroll-margin-top:max(calc(env(safe-area-inset-top,0px) + 130px), calc(var(--site-header-h,59px) + 32px));}}
+.sgy-stepped .sgy-ls-card{min-height:360px;display:flex;flex-direction:column;}
+.sgy-ls-card .sgy-part{max-width:72ch;}
+.sgy-ls-card #figure{max-width:none;}
+.sgy-stepped .sgy-step{display:none;flex:1;margin:0;}
+.sgy-stepped .sgy-step.is-on{display:block;}
+.sgy-step .sgy-step-k{font:900 12px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--cink);margin:0 0 6px;}
+.sgy-step h2{font:900 clamp(19px,3vw,24px) var(--font-ui);margin:0 0 14px;}
+.sgy-step h2:focus{outline:none;}
+.sgy-step-body > :first-child{margin-top:0;}
+.sgy-step-body > :last-child{margin-bottom:0;}
+.sgy-ls-actions{display:flex;align-items:center;gap:12px;margin-top:26px;}
+.sgy-ls-actions[hidden],.sgy-ls-actions [hidden]{display:none;}
+.sgy-ls-back{font:800 14px var(--font-ui);color:var(--muted);background:none;border:0;padding:10px 6px;cursor:pointer;}
+.sgy-ls-back:hover{color:var(--ink);}
+.sgy-ls-go{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:900 16px var(--font-ui);color:var(--paper);background:var(--cink);padding:13px 24px;border-radius:var(--radius);border:0;cursor:pointer;text-decoration:none;box-shadow:var(--lift-sm);}
+.sgy-ls-go:hover{filter:brightness(1.07);color:var(--paper);}
+.sgy-ls-related{margin:22px 0 30px;display:flex;flex-direction:column;gap:10px;}
+.sgy-ls-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;}
+.sgy-ls-label{font:900 12px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:74px;}
+.sgy-ls-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0;}
+.sgy-ls-chips a,.sgy-ls-chips .sgy-unbuilt,.sgy-ls-chips summary{display:inline-block;color:var(--ink);background:var(--white);border:var(--bw,2px) solid var(--line);border-radius:var(--radius-sm);padding:6px 11px;font:700 12px var(--font-ui);text-decoration:none;}
+.sgy-ls-chips details{display:contents;}
+.sgy-ls-chips summary{cursor:pointer;color:var(--cink);list-style:none;}
+@media (prefers-reduced-motion:no-preference){.sgy-stepped .sgy-step.is-on{animation:sgy-step-in .25s ease both;}}
+@keyframes sgy-step-in{from{opacity:0;transform:translateY(6px);}}
+@media (max-width:900px){
+  .sgy-ls{display:block;}
+  .sgy-ls-rail{position:static;max-height:none;overflow:visible;padding:14px 0 0;gap:10px;}
+  .sgy-ls-links{flex-direction:row;flex-wrap:wrap;gap:6px 18px;}
+  .sgy-ls-steps{flex-direction:row;flex-wrap:wrap;gap:6px;}
+  .sgy-ls-steps a{padding:5px 9px 5px 5px;background:var(--white);box-shadow:var(--lift-sm);}
+  .sgy-stepped .sgy-ls-steps .t{display:none;}
+  .sgy-stepped .sgy-ls-steps .current .t{display:inline;}
+}
+@media (max-width:560px){.sgy-ls-label{min-width:0;flex-basis:100%;}}
+/* No JavaScript: the lesson reads as one scroll, every part shown, no step
+   controls (the stepped classes are in the markup for the first paint). */
+@media (scripting: none){.sgy-stepped .sgy-step{display:block;margin:0 0 28px;}.sgy-ls-prog,.sgy-ls-actions{display:none;}.sgy-stepped .sgy-ls-steps .t{display:inline;}}
+@media print{.sgy-ls{display:block;}.sgy-ls-rail,.sgy-ls-actions{display:none !important;}.sgy-stepped .sgy-step{display:block;}}
+
+/* Glossary terms in running text: underlined, with a definition on hover,
+   focus or tap (sgy-glossary.js). */
+.gl{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;color:inherit;}
+a.gl{cursor:pointer;}
+
+/* Questions. */
+.sgy-qs{display:grid;gap:14px;}
+.sgy-q{background:var(--white);box-shadow:var(--lift-sm);border-radius:16px;padding:16px 18px;}
+.sgy-q-stem{margin:0 0 10px;font-weight:700;}
+.sgy-q-n{color:var(--cink);font-weight:900;}
+.sgy-opts{margin:0;padding-left:20px;}
+.sgy-opt-btns{display:grid;gap:8px;}
+.sgy-opt{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);color:var(--ink);font:700 16px/1.45 var(--font-ui);cursor:pointer;}
+.sgy-opt:hover:not(:disabled):not([aria-disabled="true"]){border-color:var(--cink);}
+.sgy-opt[aria-disabled="true"]{cursor:default;}
+.sgy-opt[aria-checked="true"]{border-color:var(--cink);background:var(--ctint);}
+.sgy-opt.is-right{border-color:var(--good, #1B7B5B);background:var(--good-tint, rgba(27,123,91,0.1));}
+.sgy-opt.is-wrong{border-color:var(--bad, #B3261E);background:var(--bad-tint, rgba(179,38,30,0.08));}
+.sgy-opt .sgy-opt-why{display:block;font-weight:600;font-size:14px;color:var(--muted);margin-top:4px;}
+.sgy-q-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;}
+.sgy-q-feedback{margin-top:12px;font-weight:600;line-height:1.6;}
+.sgy-q-feedback .sgy-verdict{font-weight:900;}
+.sgy-q-feedback .ok{color:var(--good-text, #1B7B5B);} .sgy-q-feedback .no{color:var(--bad-text, #B3261E);}
+.sgy-order{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
+.sgy-order li{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);}
+.sgy-order li.pos-ok{border-color:var(--good, #1B7B5B);} .sgy-order li.pos-no{border-color:var(--bad, #B3261E);}
+.sgy-order .sgy-order-text{flex:1;font-weight:700;}
+.sgy-order button{min-width:34px;min-height:34px;border-radius:9px;border:0;background:var(--ctint);color:var(--cink);font:900 16px var(--font-ui);cursor:pointer;}
+.sgy-predict{width:100%;border-collapse:collapse;}
+.sgy-predict th,.sgy-predict td{padding:8px 6px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;}
+.sgy-predict .sgy-dir{display:flex;gap:6px;flex-wrap:wrap;}
+.sgy-predict .sgy-dir button{padding:6px 12px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);font:800 14px var(--font-ui);color:var(--ink);cursor:pointer;}
+.sgy-predict .sgy-dir button[aria-pressed="true"]{border-color:var(--cink);background:var(--ctint);}
+.sgy-predict tr.var-ok th{color:var(--good-text, #1B7B5B);} .sgy-predict tr.var-no th{color:var(--bad-text, #B3261E);}
+.sgy-predict .sgy-var-why{font-weight:600;font-size:14px;color:var(--muted);}
+.sgy-q-key summary{cursor:pointer;font-weight:800;color:var(--cink);margin-top:8px;}
+.js .sgy-q-key{display:none;}
+
+/* Mastery text, study cards and filters. */
+.sgy-mastery{font:900 12px var(--font-ui);color:var(--cink);}
+.sgy-cards{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));}
+.sgy-cards li a{display:flex;flex-direction:column;gap:4px;height:100%;padding:15px 17px;border-radius:16px;background:var(--white);box-shadow:var(--lift-sm);text-decoration:none;color:var(--ink);}
+.sgy-cards li a span{color:var(--muted);font:600 14px/1.45 var(--font-ui);}
+.sgy-filter{display:inline-flex;align-items:center;gap:8px;font:800 14px var(--font-ui);margin-top:6px;}
+.sgy-filter input,.sgy-filter select{padding:8px 11px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);color:var(--ink);font:700 14px var(--font-ui);}
+
+
+/* ============ Unit, notes and Learn pages
+   The textbook layout is shared by every course: assets/course/book.css
+   (.bk-*), loaded by those pages after base.css. Only Chem specifics stay. */
+
+@media (max-width:560px){
+  .sgy-part h2{font-size:20px;}
+}
+@media print{
+  .sgy-toggle-labels,.sgy-q-actions,#site-header,.course-nav{display:none !important;}
+  .js .sgy-q-key{display:block;}
+}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;}
+/* The wrap is the one that scrolls (it takes the keyboard focus), so the table inside it does not. */
+body.sgy .table-wrap table.compare{display:table;overflow:visible;}
+.sgy-cover{position:absolute;background:#fff;border-radius:3px;pointer-events:none;}
+.sgy-fix{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.sgy-pin{position:absolute;background:#fff;border:3px solid var(--accent,#A33B26);border-radius:4px;box-shadow:0 0 0 3px rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font:800 14px var(--font-ui,system-ui);color:var(--accent,#A33B26);pointer-events:none;}
+.sgy-report-page{margin:18px 0 0;color:var(--muted);font:600 14px/1.5 var(--font-ui);}
+
+/* Learn: the book column keeps the footer below the fold while the chosen
+   chapter's topics load in order (sgy-book.js), so nothing on screen moves. */
+#sgy-book{min-height:100vh;}
+
+/* ============================================================ Course additions */
+/* 44 px touch targets on every control a student answers with. */
+.sgy-opt,.sgy-ls-go,.sgy-ls-back,.bk-btn,.sgy-check,.sgy-dir button,.sgy-order button,.sgy-num input{min-height:44px;}
+.sgy-order button{min-width:44px;}
+.sgy-foot .report-btn,.sgy-report-page .report-btn{min-height:44px;}
+.sgy-disclaimer{color:var(--muted);font:600 12px/1.5 var(--font-ui);max-width:760px;margin:8px 0 0;}
+.sgy-review-note{font:700 14px/1.5 var(--font-ui);color:var(--muted);margin:14px 0 0;}
+.sgy-soon{padding:18px 20px;border-radius:var(--radius-lg,18px);background:var(--white);border:var(--bw,2px) solid var(--line);font-weight:700;}
+.sgy-hero{padding-top:22px;}
+
+/* Answer marks: a word as well as a colour (A&P decision 81). */
+.sgy-mark{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font:900 12px var(--font-ui);vertical-align:middle;}
+.sgy-mark.ok{background:var(--good-text,#1B7B5B);color:var(--white,#fff);}
+.sgy-mark.no{background:var(--bad-text,#B3261E);color:var(--white,#fff);}
+.sgy-mark.miss{background:var(--amber-text,#8A5A00);color:var(--white,#fff);}
+.sgy-mark.ok::before{content:"\2713  ";}.sgy-mark.no::before{content:"\2715  ";}
+.sgy-dir button[aria-checked="true"]{border-color:var(--cink);background:var(--ctint);}
+.sgy-predict .sgy-dir{display:flex;gap:6px;flex-wrap:wrap;}
+.sgy-predict .sgy-dir button{padding:6px 12px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);font:800 14px var(--font-ui);color:var(--ink);cursor:pointer;}
+
+/* Stimulus sets: one panel, then its 4-5 questions, held together. */
+.sgy-set{border:var(--bw,2px) solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;background:var(--paper);}
+.sgy-set>*,.sgy-qs>*{min-width:0;}
+.sgy-qs{grid-template-columns:minmax(0,1fr);}
+.sgy-stim{background:var(--white);border-radius:14px;padding:16px 18px;box-shadow:var(--lift-sm);}
+.sgy-stim-k{font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cink);margin:0 0 4px;}
+.sgy-stim h3{font:900 18px var(--font-ui);margin:0 0 8px;}
+.sgy-stim-text p{font-weight:600;line-height:1.6;margin:0 0 10px;}
+table.sgy-data{width:100%;border-collapse:collapse;font:600 14px/1.45 var(--font-ui);}
+table.sgy-data caption{text-align:left;font:800 14px var(--font-ui);color:var(--muted);padding:0 0 6px;}
+table.sgy-data th,table.sgy-data td{padding:8px 10px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;vertical-align:top;}
+table.sgy-data thead th{background:var(--ctint);color:var(--cink);}
+table.sgy-data td{font-variant-numeric:tabular-nums;}
+
+/* Charts drawn by the generator (scripts/lib/sociology-build.mjs chartSvg).
+   Series differ by colour AND marker shape, in light and dark. */
+:root{--sgy-s1:#0072B2;--sgy-s2:#D55E00;--sgy-s3:#009E73;--sgy-s4:#CC79A7;--sgy-s5:#5E5E5E;}
+:root[data-theme="dark"]{--sgy-s1:#6CB8EC;--sgy-s2:#FF9A5C;--sgy-s3:#4FD1AA;--sgy-s4:#E7A5CA;--sgy-s5:#C9C9C9;}
+.sgy-chart{margin:4px 0;}
+.sgy-svg{width:100%;max-width:560px;height:auto;display:block;}
+.sgy-svg .axis{stroke:var(--ink);stroke-width:1.5;}
+.sgy-svg .grid{stroke:var(--line, rgba(0,0,0,0.1));stroke-width:1;}
+.sgy-svg .tick{fill:var(--muted);font:700 12px var(--font-ui);}
+.sgy-svg .lbl{fill:var(--ink);font:800 14px var(--font-ui);}
+.sgy-svg .series{fill:none;stroke-width:2.5;}
+.sgy-svg .err{stroke:var(--ink);stroke-width:1.5;fill:none;}
+.sgy-svg .s1{stroke:var(--sgy-s1);} .sgy-svg .s2{stroke:var(--sgy-s2);} .sgy-svg .s3{stroke:var(--sgy-s3);} .sgy-svg .s4{stroke:var(--sgy-s4);} .sgy-svg .s5{stroke:var(--sgy-s5);} .sgy-svg .series.s5{stroke-dasharray:7 4;}
+.sgy-svg .pt.s1,.sgy-svg .bar.s1{fill:var(--sgy-s1);} .sgy-svg .pt.s2,.sgy-svg .bar.s2{fill:var(--sgy-s2);} .sgy-svg .pt.s3,.sgy-svg .bar.s3{fill:var(--sgy-s3);} .sgy-svg .pt.s4,.sgy-svg .bar.s4{fill:var(--sgy-s4);} .sgy-svg .pt.s5,.sgy-svg .bar.s5{fill:var(--sgy-s5);}
+.sgy-legend{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 0;font:800 14px var(--font-ui);}
+.sgy-legend i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;}
+.sgy-legend .s1 i{background:var(--sgy-s1);} .sgy-legend .s2 i{background:var(--sgy-s2);} .sgy-legend .s3 i{background:var(--sgy-s3);} .sgy-legend .s4 i{background:var(--sgy-s4);} .sgy-legend .s5 i{background:var(--sgy-s5);}
+.sgy-chart-data summary{cursor:pointer;font:800 14px var(--font-ui);color:var(--cink);margin-top:6px;min-height:32px;}
+
+/* Numeric answers. */
+.sgy-num{display:flex;flex-direction:column;gap:6px;}
+.sgy-num label{font:800 14px var(--font-ui);}
+.sgy-num-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.sgy-num input{width:12ch;padding:8px 12px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:800 18px var(--font-mono, monospace);}
+.sgy-num input:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.sgy-num-unit{font:800 16px var(--font-ui);color:var(--muted);}
+.sgy-num-ulabel{font:800 14px var(--font-ui);margin-left:6px;}
+.sgy-num input.sgy-num-u{width:10ch;}
+.sgy-then{margin-top:12px;}
+/* Value, units and significant figures, each with its own mark. */
+.sgy-num-parts{list-style:none;margin:8px 0 4px;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font:700 14px var(--font-ui);}
+.sgy-num-parts li{display:flex;align-items:center;gap:6px;}
+.sgy-num-notes{margin:6px 0;padding-left:20px;font-size:14px;line-height:1.5;}
+.sgy-num-notes li{margin:2px 0;}
+/* "Make it specific" builders, slot by slot (specific items in sgy-questions.js and the
+   "Make it specific" builder in pages/justify.js): one labelled select per
+   slot, stacked, full width so long wordings stay readable at phone width. */
+.sgy-cl{display:flex;flex-direction:column;gap:12px;margin:6px 0;}
+.sgy-cl-slot{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font:800 14px var(--font-ui);}
+.sgy-cl-slot select{width:100%;max-width:100%;min-height:44px;padding:8px 10px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:600 16px var(--font-ui);}
+.sgy-cl-slot select:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.sgy-cl-slot .sgy-mark{margin-left:0;}
+.sgy-cl-write{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+.sgy-cl-write label{font:800 14px var(--font-ui);}
+.sgy-cl-write textarea{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:500 16px var(--font-ui);}
+
+
+
+/* Glossary page: its styles are inlined in sociology/glossary.html (build-sociology.mjs, GLOSSARY_CSS). */
+
+/* The printable unit sheet: one page on screen, compact on paper. */
+.sgy-sheet-head h1{margin:6px 0 10px;}
+.sgy-sheet-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));margin:10px 0 24px;}
+.sgy-sheet-topic{background:var(--white);border-radius:14px;padding:14px 16px;box-shadow:var(--lift-sm);font:600 14px/1.5 var(--font-ui);}
+.sgy-sheet-topic h2{font:900 16px var(--font-ui);margin:0 0 6px;}
+.sgy-sheet-topic h2 span{color:var(--cink);}
+.sgy-sheet-topic ul{margin:6px 0;padding-left:18px;}
+.sgy-sheet-chain{color:var(--muted);}
+.sgy-sheet-terms{margin:6px 0 0;display:grid;gap:4px;}
+.sgy-sheet-terms dt{display:inline;font-weight:900;}
+.sgy-sheet-terms dt::after{content:": ";}
+.sgy-sheet-terms dd{display:inline;margin:0;}
+@media print{
+  body.sgy{background:#fff;color:#000;}
+  .sgy-foot .privacy-link,.sgy-crumb,.sgy-nav-ref .btn-press,.report-btn{display:none !important;}
+  .sgy-sheet-grid{grid-template-columns:1fr 1fr;gap:8px;}
+  .sgy-sheet-topic{box-shadow:none;border:1px solid #999;padding:8px 10px;font-size:10.5pt;break-inside:avoid;}
+  .sgy-sheet-head h1{font-size:16pt;}
+  .sgy-set{border-color:#999;}
+}
+@media (max-width:560px){.sgy-sheet-grid{grid-template-columns:minmax(0,1fr);}.sgy-set{padding:10px;}}
+
+/* Share bar: Share to Google Classroom, Copy link, Print (lessons, notes,
+   unit sheets, FRQs; scripts/build-sociology.mjs shareBar). Fixed height, so
+   nothing shifts when the copy label changes. */
+.sgy-share{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;}
+.sgy-share-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--white);color:var(--cink);font:800 14px var(--font-ui);text-decoration:none;cursor:pointer;white-space:nowrap;min-width:7.5em;justify-content:center;}
+.sgy-share-btn:hover{border-color:var(--cink);color:var(--cink);}
+.sgy-share-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+@media print{.sgy-share{display:none !important;}}
+
+/* ============================================================ Pedigrees (assets/tools/sgy-pedigree.js)
+   Filled = affected; shape and fill carry the meaning, never color alone. A wide family scrolls inside its own box
+   on a phone instead of shrinking until the numbers cannot be read. */
+.sgy-ped{margin:10px 0 4px;}
+.sgy-ped-scroll{overflow-x:auto;max-width:100%;padding:6px 0;border-radius:10px;}
+.sgy-ped-scroll:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.sgy-ped-svg{display:block;width:100%;height:auto;margin:0 auto;}
+.sgy-ped-off,.sgy-ped-on,.sgy-ped-line{stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;}
+.sgy-ped-line{fill:none;}
+.sgy-ped-off{fill:var(--white,#fff);}
+.sgy-ped-on,.sgy-ped-mark{fill:var(--cink);}
+.sgy-ped-mark{stroke:var(--ink);stroke-width:2;}
+.sgy-ped-svg text{font:700 12.5px var(--font-ui);fill:var(--ink);}
+.sgy-ped-svg .sgy-ped-sgy{font-weight:900;font-size:15px;fill:var(--cink);}
+.sgy-ped-svg .sgy-ped-label{font-weight:600;font-style:italic;}
+.sgy-ped-key{display:flex;flex-wrap:wrap;gap:2px 16px;list-style:none;margin:6px 0 4px;padding:0;font:600 13.5px var(--font-ui);}
+.sgy-ped-key li{display:inline-flex;align-items:center;gap:5px;margin:0;}
+.sgy-ped-text summary{cursor:pointer;font:700 14px var(--font-ui);color:var(--cink);padding:6px 0;}
+.sgy-ped-text ul{margin:4px 0 6px;padding-left:20px;font-size:14.5px;}
+.sgy-stim-src{margin:6px 0 0;}

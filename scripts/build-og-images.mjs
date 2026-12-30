@@ -292,6 +292,41 @@ const CARDS = [
     title: 'College general biology, one living thing at a time',
     sub: 'Both semesters of college general biology in one course, each topic taught from scratch before it is used: Part 1 from molecules to genes, Part 2 from evolution to ecosystems.',
   },
+  {
+    out: 'collegecalculus/assets/og-image.png',
+    badge: 'Free notes',
+    brand: 'LevlPrep',
+    title: 'College calculus, one step at a time',
+    sub: 'Calculus 1 and 2 in one college course, each topic taught from scratch before it is used: Part 1 from limits to the integral, Part 2 from volumes to series and polar curves.',
+  },
+  {
+    out: 'intropsychology/assets/og-image.png',
+    badge: 'Free notes',
+    brand: 'LevlPrep',
+    title: 'College introductory psychology, one study at a time',
+    sub: 'A full college introductory psychology course, each topic taught from scratch before it is used, with the evidence behind the ideas and a clear word on what later research changed.',
+  },
+  {
+    out: 'sociology/assets/og-image.png',
+    badge: 'Free notes',
+    brand: 'LevlPrep',
+    title: 'College sociology, one pattern at a time',
+    sub: 'A full college sociology course, each topic taught from scratch before it is used, from the sociological imagination to inequality, institutions and social change.',
+  },
+  {
+    out: 'developmentalpsychology/assets/og-image.png',
+    badge: 'Free notes',
+    brand: 'LevlPrep',
+    title: 'College developmental psychology, one age at a time',
+    sub: 'A full college developmental psychology course across the whole lifespan, each topic taught from scratch before it is used, from genes and prenatal life to late adulthood and grief.',
+  },
+  {
+    out: 'nutrition/assets/og-image.png',
+    badge: 'Free notes',
+    brand: 'LevlPrep',
+    title: 'College nutrition, one nutrient at a time',
+    sub: 'A full college nutrition course, each topic taught from scratch before it is used: what every nutrient does, how the body handles it, and how to judge a nutrition claim.',
+  },
 ];
 // ONLY=<out path> renders just that card (adding a course need not re-render the others).
 if (process.env.ONLY) CARDS.splice(0, CARDS.length, ...CARDS.filter((c) => c.out === process.env.ONLY));

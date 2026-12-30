@@ -658,6 +658,11 @@ const SHELL_BUDGETS = [
      GenCalc (gen-calc.js) and the expression parser (gen-expr.js). Pedigrees are drawn at build time, so
      gen-pedigree.js is not shell. GEN_SHELL above, measured at Phase 0. */
   ['genetics', GEN_SHELL],
+  ['nutrition', GEN_SHELL],
+  ['developmentalpsychology', GEN_SHELL],
+  ['sociology', GEN_SHELL],
+  ['intropsychology', GEN_SHELL],
+  ['collegecalculus', GEN_SHELL],
   ['generalbiology', GEN_SHELL],
   ['immunology', GEN_SHELL],
   ['biostatistics', GEN_SHELL + 2], // the statistics calculator: measured 93.1 KB
@@ -1031,6 +1036,11 @@ const BUDGETS = [
   ['human-geography/models.html', 27.5],
   ['human-geography/justify.html', 5],
   ['genetics/index.html', 8.5], // as environmental-science/index.html
+  ['nutrition/index.html', 8.5], // as environmental-science/index.html
+  ['developmentalpsychology/index.html', 8.5], // as environmental-science/index.html
+  ['sociology/index.html', 8.5], // as environmental-science/index.html
+  ['intropsychology/index.html', 8.5], // as environmental-science/index.html
+  ['collegecalculus/index.html', 8.5], // as environmental-science/index.html
   ['generalbiology/index.html', 8.5], // as environmental-science/index.html
   ['immunology/index.html', 8.5], // as environmental-science/index.html
   ['biostatistics/index.html', 8.5], // as environmental-science/index.html
@@ -1043,6 +1053,11 @@ const BUDGETS = [
   ['microbiology/index.html', 8.5], // as environmental-science/index.html
   ['biochemistry/index.html', 8.5], // as environmental-science/index.html
   ['genetics/practice.html', 3.8],
+  ['nutrition/practice.html', 3.8],
+  ['developmentalpsychology/practice.html', 3.8],
+  ['sociology/practice.html', 3.8],
+  ['intropsychology/practice.html', 3.8],
+  ['collegecalculus/practice.html', 3.8],
   ['generalbiology/practice.html', 3.8],
   ['immunology/practice.html', 3.8],
   ['biostatistics/practice.html', 3.8],
@@ -1055,6 +1070,11 @@ const BUDGETS = [
   ['microbiology/practice.html', 3.8],
   ['biochemistry/practice.html', 3.8],
   ['genetics/exams.html', 3],
+  ['nutrition/exams.html', 3],
+  ['developmentalpsychology/exams.html', 3],
+  ['sociology/exams.html', 3],
+  ['intropsychology/exams.html', 3],
+  ['collegecalculus/exams.html', 3],
   ['generalbiology/exams.html', 3],
   ['immunology/exams.html', 3],
   ['biostatistics/exams.html', 3],
@@ -1067,6 +1087,11 @@ const BUDGETS = [
   ['microbiology/exams.html', 3],
   ['biochemistry/exams.html', 3],
   ['genetics/frq.html', 3],
+  ['nutrition/frq.html', 3],
+  ['developmentalpsychology/frq.html', 3],
+  ['sociology/frq.html', 3],
+  ['intropsychology/frq.html', 3],
+  ['collegecalculus/frq.html', 3],
   ['generalbiology/frq.html', 3],
   ['immunology/frq.html', 3],
   ['biostatistics/frq.html', 3],
@@ -1079,6 +1104,11 @@ const BUDGETS = [
   ['microbiology/frq.html', 3],
   ['biochemistry/frq.html', 3],
   ['genetics/glossary.html', 30],
+  ['nutrition/glossary.html', 30],
+  ['developmentalpsychology/glossary.html', 30],
+  ['sociology/glossary.html', 30],
+  ['intropsychology/glossary.html', 30],
+  ['collegecalculus/glossary.html', 30],
   ['generalbiology/glossary.html', 30],
   ['immunology/glossary.html', 30],
   ['biostatistics/glossary.html', 30],
@@ -1091,6 +1121,11 @@ const BUDGETS = [
   ['microbiology/glossary.html', 30],
   ['biochemistry/glossary.html', 30],
   ['genetics/tools.html', 5],
+  ['nutrition/tools.html', 5],
+  ['developmentalpsychology/tools.html', 5],
+  ['sociology/tools.html', 5],
+  ['intropsychology/tools.html', 5],
+  ['collegecalculus/tools.html', 5],
   ['generalbiology/tools.html', 5],
   ['immunology/tools.html', 5],
   ['biostatistics/tools.html', 5],

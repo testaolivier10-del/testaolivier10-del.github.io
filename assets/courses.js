@@ -231,6 +231,36 @@
       path: '/generalbiology/', dir: 'generalbiology', storagePrefix: 'generalbiology_', rankLabel: 'General Biology rank',
       searchLabel: 'General Biology', aliases: ['genbio', 'gen-bio', 'gbi'], paid: false, status: 'hidden', order: 23,
     },
+    {
+      // A college course on the Genetics engine (docs/collegecalculus-spec.md). Hidden, and unpaid until its launch.
+      key: 'collegecalculus', short: 'Calculus', name: 'Calculus', productName: 'Calculus',
+      path: '/collegecalculus/', dir: 'collegecalculus', storagePrefix: 'collegecalculus_', rankLabel: 'Calculus rank',
+      searchLabel: 'Calculus', aliases: ['college-calculus', 'calculus-1', 'calculus-2', 'calc-1', 'calc-2', 'ccl'], paid: false, status: 'hidden', order: 28,
+    },
+    {
+      // A college course on the Genetics engine (docs/intropsychology-spec.md). Hidden, and unpaid until its launch.
+      key: 'intropsychology', short: 'Intro Psych', name: 'Introductory Psychology', productName: 'Introductory Psychology',
+      path: '/intropsychology/', dir: 'intropsychology', storagePrefix: 'intropsychology_', rankLabel: 'Introductory Psychology rank',
+      searchLabel: 'Introductory Psychology', aliases: ['intro-psych', 'introduction-to-psychology', 'general-psychology', 'ips'], paid: false, status: 'hidden', order: 29,
+    },
+    {
+      // A college course on the Genetics engine (docs/sociology-spec.md). Hidden, and unpaid until its launch.
+      key: 'sociology', short: 'Sociology', name: 'Sociology', productName: 'Sociology',
+      path: '/sociology/', dir: 'sociology', storagePrefix: 'sociology_', rankLabel: 'Sociology rank',
+      searchLabel: 'Sociology', aliases: ['introduction-to-sociology', 'intro-sociology', 'sgy'], paid: false, status: 'hidden', order: 30,
+    },
+    {
+      // A college course on the Genetics engine (docs/developmentalpsychology-spec.md). Hidden, and unpaid until its launch.
+      key: 'developmentalpsychology', short: 'Dev Psych', name: 'Developmental Psychology', productName: 'Developmental Psychology',
+      path: '/developmentalpsychology/', dir: 'developmentalpsychology', storagePrefix: 'developmentalpsychology_', rankLabel: 'Developmental Psychology rank',
+      searchLabel: 'Developmental Psychology', aliases: ['lifespan-development', 'human-development', 'dev-psych', 'dvp'], paid: false, status: 'hidden', order: 31,
+    },
+    {
+      // A college course on the Genetics engine (docs/nutrition-spec.md). Hidden, and unpaid until its launch.
+      key: 'nutrition', short: 'Nutrition', name: 'Nutrition', productName: 'Nutrition',
+      path: '/nutrition/', dir: 'nutrition', storagePrefix: 'nutrition_', rankLabel: 'Nutrition rank',
+      searchLabel: 'Nutrition', aliases: ['human-nutrition', 'intro-nutrition', 'ntr'], paid: false, status: 'hidden', order: 32,
+    },
   ];
 
   var list = LIST.slice().sort(function (a, b) { return a.order - b.order; });

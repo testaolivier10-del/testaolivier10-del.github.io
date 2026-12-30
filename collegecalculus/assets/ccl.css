@@ -1,0 +1,497 @@
+/* Calculus course styles, on top of assets/theme.css. Forked from the
+   Environmental Science stylesheet (docs/collegecalculus-spec.md decision 1): the same visual language
+   tokens (Okabe–Ito based, colorblind-safe, light and dark), page shell,
+   stepped lesson, textbook frame and question styles, renamed ccl-*, plus
+   what this course adds: stimulus panels and sets, numeric answers, charts,
+   unit pages, the printable unit sheet and the course home.
+
+   The course color: slate mauve on every page (body.ccl; docs/collegecalculus-spec.md decision 5, provisional), the
+   same values as body[data-course="collegecalculus"] in assets/theme.css and IDENTITY.accent in
+   scripts/lib/collegecalculus-build.mjs. A greyed violet, the only low-chroma accent of the sixteen, so it sits clear of
+   Organic Chemistry's indigo, Calculus BC's violet and Statistics' plum. Contrast is in the theme.css comment.
+   Then the math layer: formulas (MathML from ccl-math.js), data figures (ccl-plot.js), pedigrees
+   (ccl-pedigree.js), typed setups and numbers. */
+body.ccl{--ctint:#F0EBF2;--cink:#574A5E;}
+:root[data-theme="dark"] body.ccl{--ctint:rgba(190,160,210,0.12);--cink:#DDCFE4;}
+
+/* ============================================================ 0. Math */
+/* Formulas: MathML, in a math font where the device has one. Display
+   formulas scroll sideways on a phone rather than overflow the page. */
+math.ccl-m{font-family:"STIX Two Math","Cambria Math","Latin Modern Math","STIXGeneral",math,serif;font-size:1.08em;}
+math.ccl-m[display="block"]{display:block math;margin:.6em 0;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0;}
+math.ccl-m mtext{font-family:var(--font-body,inherit);}
+.ccl-q-calc{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:var(--ctint);color:var(--cink);font:800 12px var(--font-ui);letter-spacing:.02em;vertical-align:2px;}
+/* Plots (ccl-plot.js): Okabe-Ito based series, lighter in dark mode;
+   open points are hollow. Color is never the only cue: curves carry labels. */
+.ccl-plot-wrap{overflow-x:auto;max-width:100%;}
+.ccl-plot{display:block;max-width:100%;height:auto;margin:0 auto;font:600 12px var(--font-ui);}
+.ccl-plot text{fill:var(--ink-2,var(--ink));}
+.ccl-plot .ccl-plot-axlabel,.ccl-plot .ccl-plot-label{font-weight:800;fill:var(--ink);}
+.ccl-plot-grid line{stroke:var(--line);stroke-width:1;}
+.ccl-plot-axis line{stroke:var(--ink);stroke-width:1.3;}
+.ccl-plot-curve{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;}
+.ccl-plot-curve.is-dashed,.ccl-plot-line.is-dashed{stroke-dasharray:6 5;}
+.ccl-plot-line{stroke-width:1.8;}
+.ccl-plot-asym{stroke:var(--ink-3,#777);stroke-width:1.3;stroke-dasharray:4 4;}
+.ccl-plot-field line{stroke:var(--ink-2,#555);stroke-width:1.3;stroke-linecap:round;}
+.ccl-plot-shade{fill:var(--cink);fill-opacity:.16;}
+.ccl-plot-pt{stroke-width:2;}
+.ccl-plot-pt.is-open{fill:var(--white,#fff);}
+/* Data figures: bars, pyramid halves, the legend's swatches. */
+.ccl-plot-bar{fill:currentColor;fill-opacity:.22;stroke-width:1.4;}
+.ccl-plot-bar.is-box{fill-opacity:.12;}
+.ccl-plot-bar.is-shaded{fill-opacity:.6;}
+.ccl-plot-legend text{font:700 12px var(--font-ui);fill:var(--ink);}
+.ccl-plot .ccl-plot-legend .ccl-plot-bar{fill-opacity:.5;}
+.ccl-plot text.ccl-plot-pylabel{font-weight:800;paint-order:stroke;stroke:var(--white,#fff);stroke-width:3px;}
+.ccl-plot .s1{stroke:#574A5E;color:#574A5E;} .ccl-plot .s2{stroke:#0072B2;color:#0072B2;} .ccl-plot .s3{stroke:#009E73;color:#009E73;}
+.ccl-plot .s4{stroke:#D55E00;color:#D55E00;} .ccl-plot .s5{stroke:#7A4F9E;color:#7A4F9E;}
+.ccl-plot .ccl-plot-pt.s1:not(.is-open){fill:#574A5E;} .ccl-plot .ccl-plot-pt.s2:not(.is-open){fill:#0072B2;} .ccl-plot .ccl-plot-pt.s3:not(.is-open){fill:#009E73;}
+.ccl-plot .ccl-plot-pt.s4:not(.is-open){fill:#D55E00;} .ccl-plot .ccl-plot-pt.s5:not(.is-open){fill:#7A4F9E;}
+.ccl-plot text.s1{fill:#574A5E;stroke:none;} .ccl-plot text.s2{fill:#0072B2;stroke:none;} .ccl-plot text.s3{fill:#00805C;stroke:none;}
+:root[data-theme="dark"] .ccl-plot .s1{stroke:#DDCFE4;color:#DDCFE4;} :root[data-theme="dark"] .ccl-plot .s2{stroke:#6BB4E8;color:#6BB4E8;}
+:root[data-theme="dark"] .ccl-plot .s3{stroke:#52CFA6;color:#52CFA6;} :root[data-theme="dark"] .ccl-plot .s4{stroke:#F29A5C;color:#F29A5C;}
+:root[data-theme="dark"] .ccl-plot .s5{stroke:#C3A3E0;color:#C3A3E0;}
+:root[data-theme="dark"] .ccl-plot .ccl-plot-pt.s1:not(.is-open){fill:#DDCFE4;} :root[data-theme="dark"] .ccl-plot .ccl-plot-pt.s2:not(.is-open){fill:#6BB4E8;}
+:root[data-theme="dark"] .ccl-plot text.s1{fill:#DDCFE4;} :root[data-theme="dark"] .ccl-plot text.s2{fill:#6BB4E8;} :root[data-theme="dark"] .ccl-plot text.s3{fill:#52CFA6;}
+/* Series strokes are for paths, lines and points: a label in a series colour keeps a plain glyph. */
+.ccl-plot text.s4,.ccl-plot text.s5,:root[data-theme="dark"] .ccl-plot text.s1,:root[data-theme="dark"] .ccl-plot text.s2,:root[data-theme="dark"] .ccl-plot text.s3,:root[data-theme="dark"] .ccl-plot text.s4,:root[data-theme="dark"] .ccl-plot text.s5{stroke:none;}
+/* A typed expression: the box, its left-hand side and the live preview. */
+.ccl-expr{display:grid;gap:6px;}
+.ccl-expr label{font:800 14px var(--font-ui);}
+.ccl-expr-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.ccl-expr-row input{flex:1 1 220px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font:600 18px var(--font-ui);}
+.ccl-expr-row input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;}
+.ccl-expr-lhs{font-size:18px;white-space:nowrap;}
+.ccl-expr-preview{min-height:2.2em;padding:6px 10px;border-radius:10px;background:var(--ctint);color:var(--ink);overflow-x:auto;}
+.ccl-expr-preview:empty{min-height:0;padding:0;background:none;} /* collapsed, not display:none: it stays a live region */
+.ccl-expr-err{color:var(--bad-text,#A0291E);font:700 14px var(--font-ui);}
+
+
+/* ============================================================ 1. Visual language */
+:root{
+  --ccl-o2:#D55E00;        /* oxygenated blood: vermillion */
+  --ccl-o2-fill:#F6D2BD;
+  --ccl-deo2:#0072B2;      /* deoxygenated blood: blue */
+  --ccl-deo2-fill:#C3DDF0;
+  --ccl-symp:#CC79A7;      /* sympathetic: reddish purple */
+  --ccl-symp-fill:#F1DAE7;
+  --ccl-para:#009E73;      /* parasympathetic: bluish green */
+  --ccl-para-fill:#C4E8DC;
+  --ccl-aff:#E69F00;       /* afferent (toward the control center): orange */
+  --ccl-aff-fill:#F8E3B8;
+  --ccl-eff:#56B4E9;       /* efferent (away from it): sky blue */
+  --ccl-eff-fill:#D2EAF8;
+  --ccl-hi:#8E3B2E;        /* the high side of a gradient */
+  --ccl-hi-fill:#EFD5CF;
+  --ccl-lo:#5B6B8C;        /* the low side */
+  --ccl-lo-fill:#E1E6F0;
+  --ccl-memb:#6B5E3C;      /* membranes */
+  --ccl-shape:#5D6B69;     /* neutral structure */
+  --ccl-shape-fill:#EEF2F1;
+  --ccl-causes:#1F2A28;    /* "causes" arrows */
+  --ccl-flows:#1F2A28;     /* "flows to" arrows */
+  --ccl-mask:#FFF7E6;
+}
+:root[data-theme="dark"]{
+  --ccl-o2:#FF9A5C;  --ccl-o2-fill:rgba(213,94,0,0.28);
+  --ccl-deo2:#6CB8EC; --ccl-deo2-fill:rgba(0,114,178,0.30);
+  --ccl-symp:#E7A5CA; --ccl-symp-fill:rgba(204,121,167,0.26);
+  --ccl-para:#4FD1AA; --ccl-para-fill:rgba(0,158,115,0.26);
+  --ccl-aff:#F3C04F;  --ccl-aff-fill:rgba(230,159,0,0.26);
+  --ccl-eff:#8FD0F5;  --ccl-eff-fill:rgba(86,180,233,0.24);
+  --ccl-hi:#F0A08F;   --ccl-hi-fill:rgba(142,59,46,0.34);
+  --ccl-lo:#AEBBD6;   --ccl-lo-fill:rgba(91,107,140,0.30);
+  --ccl-memb:#D8C58F;
+  --ccl-shape:#B7C4C1; --ccl-shape-fill:rgba(183,196,193,0.10);
+  --ccl-causes:#E6EEEC; --ccl-flows:#E6EEEC;
+  --ccl-mask:#2B3432;
+}
+
+/* SVG vocabulary. Fill classes color a shape; add .line for a stroke only. */
+.ccl-fig svg, svg.ccl-svg{max-width:100%;height:auto;overflow:visible;}
+/* Inline stimulus drawings (particle views) carry a fixed width; they shrink to the column on a phone. */
+.ccl-stim-html svg{max-width:100%;height:auto;}
+.ccl-fig .shape{fill:var(--ccl-shape-fill);stroke:var(--ccl-shape);stroke-width:2;}
+.ccl-fig .o2{fill:var(--ccl-o2-fill);stroke:var(--ccl-o2);stroke-width:2;}
+.ccl-fig .deo2{fill:var(--ccl-deo2-fill);stroke:var(--ccl-deo2);stroke-width:2;}
+.ccl-fig .symp{fill:var(--ccl-symp-fill);stroke:var(--ccl-symp);stroke-width:2;}
+.ccl-fig .para{fill:var(--ccl-para-fill);stroke:var(--ccl-para);stroke-width:2;}
+.ccl-fig .aff{fill:var(--ccl-aff-fill);stroke:var(--ccl-aff);stroke-width:2;}
+.ccl-fig .eff{fill:var(--ccl-eff-fill);stroke:var(--ccl-eff);stroke-width:2;}
+.ccl-fig .hi{fill:var(--ccl-hi-fill);stroke:var(--ccl-hi);stroke-width:2;}
+.ccl-fig .lo{fill:var(--ccl-lo-fill);stroke:var(--ccl-lo);stroke-width:2;}
+.ccl-fig .memb{fill:none;stroke:var(--ccl-memb);stroke-width:3;}
+.ccl-fig .accent{fill:var(--ctint);stroke:var(--cink);stroke-width:2;}
+.ccl-fig .line{fill:none !important;}
+.ccl-fig .o2.line{stroke:var(--ccl-o2);} .ccl-fig .deo2.line{stroke:var(--ccl-deo2);}
+/* The two arrow kinds (spec section 6). "causes": solid, filled head.
+   "flows": dashed, open head. The heads are markers defined once per page by
+   ccl-core.js, so an author only writes class="causes" or class="flows". */
+.ccl-fig .causes{fill:none;stroke:var(--ccl-causes);stroke-width:2.5;marker-end:url(#ccl-head-causes);}
+.ccl-fig .flows{fill:none;stroke:var(--ccl-flows);stroke-width:2.2;stroke-dasharray:7 5;marker-end:url(#ccl-head-flows);}
+.ccl-fig .o2.flows{stroke:var(--ccl-o2);} .ccl-fig .deo2.flows{stroke:var(--ccl-deo2);}
+.ccl-fig .lbl{fill:var(--ink);font:800 16px var(--font-ui);}
+.ccl-fig .lbl-sm{fill:var(--muted);font:700 12px var(--font-ui);}
+.ccl-fig text{fill:var(--ink);font-family:var(--font-ui);}
+#ccl-defs{position:absolute;width:0;height:0;overflow:hidden;}
+
+/* ============================================================ 2. Page shell */
+.ccl-crumb{font:800 12px var(--font-ui);color:var(--muted);margin:18px 0 0;}
+.ccl-crumb a{color:var(--muted);text-decoration:none;}
+.ccl-crumb a:hover{color:var(--ink);text-decoration:underline;}
+.ccl-hero{padding-top:22px;}
+.ccl-hero h1{max-width:24ch;}
+.ccl-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;}
+.ccl-tag{display:inline-block;padding:4px 11px;border-radius:999px;background:var(--ctint);color:var(--cink);font:800 12px var(--font-ui);text-decoration:none;}
+a.ccl-tag:hover{text-decoration:underline;}
+.ccl-part{margin:0 0 30px;max-width:760px;}
+.ccl-part h2{display:flex;align-items:baseline;gap:10px;font-size:20px;margin:0 0 12px;}
+.ccl-part p,.ccl-prose p,.ccl-prose li{font-weight:600;line-height:1.7;}
+.ccl-hint{color:var(--muted);font-size:14px;}
+.ccl-small{color:var(--muted);font:700 14px var(--font-ui);}
+.ccl-unbuilt{color:var(--muted);}
+.ccl-links{margin:0;padding-left:20px;}
+.ccl-links li{margin:4px 0;}
+.ccl-plain{margin:6px 0 14px;padding-left:20px;}
+.ccl-hook{background:var(--ctint);border-radius:var(--radius, 18px);padding:18px 22px;}
+
+/* The causal chain: numbered cause -> effect steps. */
+.ccl-chain{list-style:none;counter-reset:step;margin:0;padding:0;}
+.ccl-chain li{counter-increment:step;display:grid;grid-template-columns:32px 1fr;column-gap:12px;row-gap:4px;padding:12px 0;border-bottom:1px solid var(--line, rgba(0,0,0,0.08));}
+.ccl-chain li::before{content:counter(step);grid-row:1 / span 3;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cink);color:var(--paper);font:900 14px var(--font-ui);}
+.ccl-chain .ccl-arrow{color:var(--cink);font-weight:900;}
+.ccl-chain .ccl-cause{font-weight:700;}
+.ccl-ideas{margin:0;padding-left:20px;}.ccl-ideas li{margin:0 0 10px;}
+.ccl-core-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.ccl-core{display:inline-block;padding:6px 13px;border-radius:12px;background:var(--white);box-shadow:var(--lift-sm);font:800 14px var(--font-ui);color:var(--ink);text-decoration:none;}
+.ccl-misconception{border-left:4px solid var(--warn, #C98A1A);padding-left:16px;}
+.ccl-wrong b{color:var(--bad-text, #B3261E);}
+.ccl-right b{color:var(--good-text, #1B7B5B);}
+
+/* Figures and the lesson figure panel. */
+.ccl-figure{margin:18px 0 24px;}
+.ccl-figure figcaption{font:600 14px/1.5 var(--font-ui);color:var(--muted);margin-top:8px;}
+.ccl-credit{display:block;font-size:12px;margin-top:3px;}
+.ccl-figimg{position:relative;display:inline-block;max-width:100%;}
+.ccl-figimg img{display:block;max-width:100%;height:auto;border-radius:10px;background:#fff;}
+/* Trait colors are the content (white flowers, yellow peas), so a figure is never inverted or dimmed: in dark mode it
+   stays in its true colors on a light card. */
+:root[data-theme="dark"] .ccl-figimg img{background:#fff;}
+/* Room around the drawing, except where label masks are placed over it by percent. */
+:root[data-theme="dark"] .ccl-figimg:not(.has-masks) img{padding:10px;box-sizing:border-box;}
+.ccl-mask{position:absolute;border:0;padding:0;margin:0;background:transparent;cursor:default;color:transparent;border-radius:4px;}
+.ccl-mask span{position:absolute;left:-9999px;}
+.ccl-labels-hidden .ccl-mask{background:var(--ccl-mask);outline:2px solid var(--cink);cursor:pointer;}
+.ccl-labels-hidden .ccl-mask:focus-visible{outline:3px solid var(--accent);}
+.ccl-labels-hidden .ccl-mask.revealed{background:transparent;outline:2px dashed var(--good, #1B7B5B);}
+.ccl-toggle-labels{margin-top:4px;}
+
+/* Prose (notes pages). */
+.ccl-prose{max-width:760px;}
+.ccl-prose h2{font-size:26px;margin:34px 0 10px;}
+.ccl-prose h3{font-size:18px;margin:24px 0 8px;}
+.ccl-prose table.compare{width:100%;border-collapse:collapse;margin:18px 0;font:600 14px/1.5 var(--font-ui);display:block;overflow-x:auto;}
+.ccl-prose table.compare th,.ccl-prose table.compare td{padding:9px 11px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;vertical-align:top;}
+.ccl-prose table.compare thead th{background:var(--ctint);color:var(--cink);}
+.ccl-prose table.compare tbody th{font-weight:800;}
+.ccl-prose .worked{background:var(--white);box-shadow:var(--lift-sm);border-radius:14px;padding:14px 18px;margin:18px 0;}
+.ccl-prose .worked::before{content:'Worked example';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cink);margin-bottom:6px;}
+.going-further,.ccl-preview,.for-your-exam{border-radius:14px;padding:12px 16px;margin:18px 0;}
+.going-further{background:var(--paper-2, rgba(0,0,0,0.035));}
+.going-further::before{content:'Going further';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.ccl-preview{border:2px dashed var(--cink);}
+.ccl-preview::before{content:'Preview';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cink);margin-bottom:4px;}
+.for-your-exam{background:var(--ctint);}
+.ccl-disclaimer{color:var(--muted);font:600 12px/1.5 var(--font-ui);max-width:760px;}
+.ccl-foot{padding:26px 0 40px;}
+.ccl-gate{margin:0 0 18px;}.ccl-gate .premium-card{margin:0;}.ccl-gate-notes{margin:8px 0 0;font:700 14px/1.5 var(--font-ui);}
+.ccl-accuracy-note{color:var(--muted);font:600 14px/1.5 var(--font-ui);max-width:760px;}
+.ccl-beta{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--cink);color:var(--paper);font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;}
+.ccl-q-credit{margin:4px 0 0;color:var(--muted);}
+
+/* ============================================================ Lesson layout (redesign)
+   A rail with the lesson's parts, a coral title card joined to a white card
+   and chip rows under it. Without JS every part shows in one scroll and the
+   rail links jump to them; ccl-lesson.js adds .ccl-stepped (one part a step). */
+.ccl-ls{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 clamp(24px,4vw,54px);align-items:start;}
+.ccl-ls-rail{position:sticky;top:calc(var(--site-header-h,112px) + 18px);display:flex;flex-direction:column;gap:14px;padding:22px 0 26px;max-height:calc(100vh - var(--site-header-h,112px) - 36px);overflow-y:auto;}
+.ccl-ls-main{min-width:0;}
+.ccl-ls-k{font:900 12px/1.5 var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0;}
+.ccl-ls-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0;}
+.ccl-ls-links a{display:inline-flex;align-items:center;gap:6px;font:800 14px var(--font-ui);color:var(--ink);text-decoration:none;}
+.ccl-ls-links a:hover,.ccl-ls-chips a:hover{color:var(--cink);}
+.ccl-ls-prog{display:flex;align-items:center;gap:12px;}
+.ccl-ls-prog[hidden]{display:none;}
+.ccl-ls-track{flex:1;height:8px;border-radius:999px;background:var(--track);overflow:hidden;}
+.ccl-ls-fill{width:0;height:100%;background:var(--cink);border-radius:999px;transition:width .25s ease;}
+.ccl-ls-count{font:900 12px var(--font-mono);color:var(--muted);white-space:nowrap;}
+.ccl-ls-steps{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;}
+.ccl-ls-steps a{display:flex;align-items:flex-start;gap:10px;padding:7px 8px;border-radius:9px;font:800 12px/1.35 var(--font-ui);color:var(--muted);text-decoration:none;}
+.ccl-ls-steps a:hover{background:var(--hover-tint);}
+.ccl-ls-steps .n{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);font:900 12px var(--font-mono);margin-top:-2px;}
+.ccl-ls-steps .done a{color:var(--ink);}
+.ccl-ls-steps .current .n{background:var(--cink);color:var(--paper);}
+.ccl-ls-steps .done:not(.current) .n{background:var(--good-text);color:var(--white);font-size:0;}
+.ccl-ls-steps .done:not(.current) .n::after{content:"\2713";font:900 12px var(--font-ui);}
+.ccl-ls-hint{font:700 14px var(--font-ui);color:var(--muted);margin-left:auto;text-align:right;}
+.ccl-ls-hint:empty{display:none;}
+.ccl-ls-hint + .ccl-ls-go{margin-left:0;}
+.ccl-ls-go:disabled{opacity:.5;cursor:not-allowed;filter:none;}
+.ccl-free-first{margin:16px 0;padding:18px 20px;border-radius:var(--radius-lg);background:var(--white);border:var(--bw,2px) solid var(--line);}
+.ccl-free-first p{margin:0 0 12px;font-weight:700;color:var(--muted);}
+.ccl-ls-steps .current a{background:var(--ctint);color:var(--cink);}
+.ccl-ls-hero{margin-top:16px;padding:clamp(24px,4vw,44px) clamp(24px,4vw,44px) 26px;background:var(--ctint);border-radius:var(--radius-lg) var(--radius-lg) 0 0;}
+.ccl-ls-hero .eyebrow{color:var(--cink);}
+.ccl-ls-hero .ccl-tag{background:var(--white);}
+.ccl-ls-hero h1{margin:0 0 6px;max-width:20ch;}
+.ccl-ls-hero .lede{margin:0 0 14px;max-width:52ch;color:var(--muted);font-weight:700;}
+.ccl-ls-card{background:var(--white);border:var(--bw,2px) solid var(--line);border-radius:var(--radius-lg);margin-top:-2px;padding:clamp(20px,4vw,32px);box-shadow:var(--lift-lg);}
+.ccl-ls [id],.ccl-ls-card{scroll-margin-top:calc(var(--site-header-h,112px) + 12px);}
+/* on a phone the pinned Contents button sits under the header: a step lands below it, not behind it */
+@media (max-width:860px){.ccl-ls [id],.ccl-ls-card{scroll-margin-top:max(calc(env(safe-area-inset-top,0px) + 130px), calc(var(--site-header-h,59px) + 32px));}}
+.ccl-stepped .ccl-ls-card{min-height:360px;display:flex;flex-direction:column;}
+.ccl-ls-card .ccl-part{max-width:72ch;}
+.ccl-ls-card #figure{max-width:none;}
+.ccl-stepped .ccl-step{display:none;flex:1;margin:0;}
+.ccl-stepped .ccl-step.is-on{display:block;}
+.ccl-step .ccl-step-k{font:900 12px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--cink);margin:0 0 6px;}
+.ccl-step h2{font:900 clamp(19px,3vw,24px) var(--font-ui);margin:0 0 14px;}
+.ccl-step h2:focus{outline:none;}
+.ccl-step-body > :first-child{margin-top:0;}
+.ccl-step-body > :last-child{margin-bottom:0;}
+.ccl-ls-actions{display:flex;align-items:center;gap:12px;margin-top:26px;}
+.ccl-ls-actions[hidden],.ccl-ls-actions [hidden]{display:none;}
+.ccl-ls-back{font:800 14px var(--font-ui);color:var(--muted);background:none;border:0;padding:10px 6px;cursor:pointer;}
+.ccl-ls-back:hover{color:var(--ink);}
+.ccl-ls-go{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:900 16px var(--font-ui);color:var(--paper);background:var(--cink);padding:13px 24px;border-radius:var(--radius);border:0;cursor:pointer;text-decoration:none;box-shadow:var(--lift-sm);}
+.ccl-ls-go:hover{filter:brightness(1.07);color:var(--paper);}
+.ccl-ls-related{margin:22px 0 30px;display:flex;flex-direction:column;gap:10px;}
+.ccl-ls-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;}
+.ccl-ls-label{font:900 12px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:74px;}
+.ccl-ls-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0;}
+.ccl-ls-chips a,.ccl-ls-chips .ccl-unbuilt,.ccl-ls-chips summary{display:inline-block;color:var(--ink);background:var(--white);border:var(--bw,2px) solid var(--line);border-radius:var(--radius-sm);padding:6px 11px;font:700 12px var(--font-ui);text-decoration:none;}
+.ccl-ls-chips details{display:contents;}
+.ccl-ls-chips summary{cursor:pointer;color:var(--cink);list-style:none;}
+@media (prefers-reduced-motion:no-preference){.ccl-stepped .ccl-step.is-on{animation:ccl-step-in .25s ease both;}}
+@keyframes ccl-step-in{from{opacity:0;transform:translateY(6px);}}
+@media (max-width:900px){
+  .ccl-ls{display:block;}
+  .ccl-ls-rail{position:static;max-height:none;overflow:visible;padding:14px 0 0;gap:10px;}
+  .ccl-ls-links{flex-direction:row;flex-wrap:wrap;gap:6px 18px;}
+  .ccl-ls-steps{flex-direction:row;flex-wrap:wrap;gap:6px;}
+  .ccl-ls-steps a{padding:5px 9px 5px 5px;background:var(--white);box-shadow:var(--lift-sm);}
+  .ccl-stepped .ccl-ls-steps .t{display:none;}
+  .ccl-stepped .ccl-ls-steps .current .t{display:inline;}
+}
+@media (max-width:560px){.ccl-ls-label{min-width:0;flex-basis:100%;}}
+/* No JavaScript: the lesson reads as one scroll, every part shown, no step
+   controls (the stepped classes are in the markup for the first paint). */
+@media (scripting: none){.ccl-stepped .ccl-step{display:block;margin:0 0 28px;}.ccl-ls-prog,.ccl-ls-actions{display:none;}.ccl-stepped .ccl-ls-steps .t{display:inline;}}
+@media print{.ccl-ls{display:block;}.ccl-ls-rail,.ccl-ls-actions{display:none !important;}.ccl-stepped .ccl-step{display:block;}}
+
+/* Glossary terms in running text: underlined, with a definition on hover,
+   focus or tap (ccl-glossary.js). */
+.gl{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;color:inherit;}
+a.gl{cursor:pointer;}
+
+/* Questions. */
+.ccl-qs{display:grid;gap:14px;}
+.ccl-q{background:var(--white);box-shadow:var(--lift-sm);border-radius:16px;padding:16px 18px;}
+.ccl-q-stem{margin:0 0 10px;font-weight:700;}
+.ccl-q-n{color:var(--cink);font-weight:900;}
+.ccl-opts{margin:0;padding-left:20px;}
+.ccl-opt-btns{display:grid;gap:8px;}
+.ccl-opt{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);color:var(--ink);font:700 16px/1.45 var(--font-ui);cursor:pointer;}
+.ccl-opt:hover:not(:disabled):not([aria-disabled="true"]){border-color:var(--cink);}
+.ccl-opt[aria-disabled="true"]{cursor:default;}
+.ccl-opt[aria-checked="true"]{border-color:var(--cink);background:var(--ctint);}
+.ccl-opt.is-right{border-color:var(--good, #1B7B5B);background:var(--good-tint, rgba(27,123,91,0.1));}
+.ccl-opt.is-wrong{border-color:var(--bad, #B3261E);background:var(--bad-tint, rgba(179,38,30,0.08));}
+.ccl-opt .ccl-opt-why{display:block;font-weight:600;font-size:14px;color:var(--muted);margin-top:4px;}
+.ccl-q-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;}
+.ccl-q-feedback{margin-top:12px;font-weight:600;line-height:1.6;}
+.ccl-q-feedback .ccl-verdict{font-weight:900;}
+.ccl-q-feedback .ok{color:var(--good-text, #1B7B5B);} .ccl-q-feedback .no{color:var(--bad-text, #B3261E);}
+.ccl-order{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
+.ccl-order li{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);}
+.ccl-order li.pos-ok{border-color:var(--good, #1B7B5B);} .ccl-order li.pos-no{border-color:var(--bad, #B3261E);}
+.ccl-order .ccl-order-text{flex:1;font-weight:700;}
+.ccl-order button{min-width:34px;min-height:34px;border-radius:9px;border:0;background:var(--ctint);color:var(--cink);font:900 16px var(--font-ui);cursor:pointer;}
+.ccl-predict{width:100%;border-collapse:collapse;}
+.ccl-predict th,.ccl-predict td{padding:8px 6px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;}
+.ccl-predict .ccl-dir{display:flex;gap:6px;flex-wrap:wrap;}
+.ccl-predict .ccl-dir button{padding:6px 12px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);font:800 14px var(--font-ui);color:var(--ink);cursor:pointer;}
+.ccl-predict .ccl-dir button[aria-pressed="true"]{border-color:var(--cink);background:var(--ctint);}
+.ccl-predict tr.var-ok th{color:var(--good-text, #1B7B5B);} .ccl-predict tr.var-no th{color:var(--bad-text, #B3261E);}
+.ccl-predict .ccl-var-why{font-weight:600;font-size:14px;color:var(--muted);}
+.ccl-q-key summary{cursor:pointer;font-weight:800;color:var(--cink);margin-top:8px;}
+.js .ccl-q-key{display:none;}
+
+/* Mastery text, study cards and filters. */
+.ccl-mastery{font:900 12px var(--font-ui);color:var(--cink);}
+.ccl-cards{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));}
+.ccl-cards li a{display:flex;flex-direction:column;gap:4px;height:100%;padding:15px 17px;border-radius:16px;background:var(--white);box-shadow:var(--lift-sm);text-decoration:none;color:var(--ink);}
+.ccl-cards li a span{color:var(--muted);font:600 14px/1.45 var(--font-ui);}
+.ccl-filter{display:inline-flex;align-items:center;gap:8px;font:800 14px var(--font-ui);margin-top:6px;}
+.ccl-filter input,.ccl-filter select{padding:8px 11px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);color:var(--ink);font:700 14px var(--font-ui);}
+
+
+/* ============ Unit, notes and Learn pages
+   The textbook layout is shared by every course: assets/course/book.css
+   (.bk-*), loaded by those pages after base.css. Only Chem specifics stay. */
+
+@media (max-width:560px){
+  .ccl-part h2{font-size:20px;}
+}
+@media print{
+  .ccl-toggle-labels,.ccl-q-actions,#site-header,.course-nav{display:none !important;}
+  .js .ccl-q-key{display:block;}
+}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;}
+/* The wrap is the one that scrolls (it takes the keyboard focus), so the table inside it does not. */
+body.ccl .table-wrap table.compare{display:table;overflow:visible;}
+.ccl-cover{position:absolute;background:#fff;border-radius:3px;pointer-events:none;}
+.ccl-fix{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.ccl-pin{position:absolute;background:#fff;border:3px solid var(--accent,#A33B26);border-radius:4px;box-shadow:0 0 0 3px rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font:800 14px var(--font-ui,system-ui);color:var(--accent,#A33B26);pointer-events:none;}
+.ccl-report-page{margin:18px 0 0;color:var(--muted);font:600 14px/1.5 var(--font-ui);}
+
+/* Learn: the book column keeps the footer below the fold while the chosen
+   chapter's topics load in order (ccl-book.js), so nothing on screen moves. */
+#ccl-book{min-height:100vh;}
+
+/* ============================================================ Course additions */
+/* 44 px touch targets on every control a student answers with. */
+.ccl-opt,.ccl-ls-go,.ccl-ls-back,.bk-btn,.ccl-check,.ccl-dir button,.ccl-order button,.ccl-num input{min-height:44px;}
+.ccl-order button{min-width:44px;}
+.ccl-foot .report-btn,.ccl-report-page .report-btn{min-height:44px;}
+.ccl-disclaimer{color:var(--muted);font:600 12px/1.5 var(--font-ui);max-width:760px;margin:8px 0 0;}
+.ccl-review-note{font:700 14px/1.5 var(--font-ui);color:var(--muted);margin:14px 0 0;}
+.ccl-soon{padding:18px 20px;border-radius:var(--radius-lg,18px);background:var(--white);border:var(--bw,2px) solid var(--line);font-weight:700;}
+.ccl-hero{padding-top:22px;}
+
+/* Answer marks: a word as well as a colour (A&P decision 81). */
+.ccl-mark{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font:900 12px var(--font-ui);vertical-align:middle;}
+.ccl-mark.ok{background:var(--good-text,#1B7B5B);color:var(--white,#fff);}
+.ccl-mark.no{background:var(--bad-text,#B3261E);color:var(--white,#fff);}
+.ccl-mark.miss{background:var(--amber-text,#8A5A00);color:var(--white,#fff);}
+.ccl-mark.ok::before{content:"\2713  ";}.ccl-mark.no::before{content:"\2715  ";}
+.ccl-dir button[aria-checked="true"]{border-color:var(--cink);background:var(--ctint);}
+.ccl-predict .ccl-dir{display:flex;gap:6px;flex-wrap:wrap;}
+.ccl-predict .ccl-dir button{padding:6px 12px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);font:800 14px var(--font-ui);color:var(--ink);cursor:pointer;}
+
+/* Stimulus sets: one panel, then its 4-5 questions, held together. */
+.ccl-set{border:var(--bw,2px) solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;background:var(--paper);}
+.ccl-set>*,.ccl-qs>*{min-width:0;}
+.ccl-qs{grid-template-columns:minmax(0,1fr);}
+.ccl-stim{background:var(--white);border-radius:14px;padding:16px 18px;box-shadow:var(--lift-sm);}
+.ccl-stim-k{font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cink);margin:0 0 4px;}
+.ccl-stim h3{font:900 18px var(--font-ui);margin:0 0 8px;}
+.ccl-stim-text p{font-weight:600;line-height:1.6;margin:0 0 10px;}
+table.ccl-data{width:100%;border-collapse:collapse;font:600 14px/1.45 var(--font-ui);}
+table.ccl-data caption{text-align:left;font:800 14px var(--font-ui);color:var(--muted);padding:0 0 6px;}
+table.ccl-data th,table.ccl-data td{padding:8px 10px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;vertical-align:top;}
+table.ccl-data thead th{background:var(--ctint);color:var(--cink);}
+table.ccl-data td{font-variant-numeric:tabular-nums;}
+
+/* Charts drawn by the generator (scripts/lib/collegecalculus-build.mjs chartSvg).
+   Series differ by colour AND marker shape, in light and dark. */
+:root{--ccl-s1:#0072B2;--ccl-s2:#D55E00;--ccl-s3:#009E73;--ccl-s4:#CC79A7;--ccl-s5:#5E5E5E;}
+:root[data-theme="dark"]{--ccl-s1:#6CB8EC;--ccl-s2:#FF9A5C;--ccl-s3:#4FD1AA;--ccl-s4:#E7A5CA;--ccl-s5:#C9C9C9;}
+.ccl-chart{margin:4px 0;}
+.ccl-svg{width:100%;max-width:560px;height:auto;display:block;}
+.ccl-svg .axis{stroke:var(--ink);stroke-width:1.5;}
+.ccl-svg .grid{stroke:var(--line, rgba(0,0,0,0.1));stroke-width:1;}
+.ccl-svg .tick{fill:var(--muted);font:700 12px var(--font-ui);}
+.ccl-svg .lbl{fill:var(--ink);font:800 14px var(--font-ui);}
+.ccl-svg .series{fill:none;stroke-width:2.5;}
+.ccl-svg .err{stroke:var(--ink);stroke-width:1.5;fill:none;}
+.ccl-svg .s1{stroke:var(--ccl-s1);} .ccl-svg .s2{stroke:var(--ccl-s2);} .ccl-svg .s3{stroke:var(--ccl-s3);} .ccl-svg .s4{stroke:var(--ccl-s4);} .ccl-svg .s5{stroke:var(--ccl-s5);} .ccl-svg .series.s5{stroke-dasharray:7 4;}
+.ccl-svg .pt.s1,.ccl-svg .bar.s1{fill:var(--ccl-s1);} .ccl-svg .pt.s2,.ccl-svg .bar.s2{fill:var(--ccl-s2);} .ccl-svg .pt.s3,.ccl-svg .bar.s3{fill:var(--ccl-s3);} .ccl-svg .pt.s4,.ccl-svg .bar.s4{fill:var(--ccl-s4);} .ccl-svg .pt.s5,.ccl-svg .bar.s5{fill:var(--ccl-s5);}
+.ccl-legend{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 0;font:800 14px var(--font-ui);}
+.ccl-legend i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;}
+.ccl-legend .s1 i{background:var(--ccl-s1);} .ccl-legend .s2 i{background:var(--ccl-s2);} .ccl-legend .s3 i{background:var(--ccl-s3);} .ccl-legend .s4 i{background:var(--ccl-s4);} .ccl-legend .s5 i{background:var(--ccl-s5);}
+.ccl-chart-data summary{cursor:pointer;font:800 14px var(--font-ui);color:var(--cink);margin-top:6px;min-height:32px;}
+
+/* Numeric answers. */
+.ccl-num{display:flex;flex-direction:column;gap:6px;}
+.ccl-num label{font:800 14px var(--font-ui);}
+.ccl-num-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.ccl-num input{width:12ch;padding:8px 12px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:800 18px var(--font-mono, monospace);}
+.ccl-num input:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.ccl-num-unit{font:800 16px var(--font-ui);color:var(--muted);}
+.ccl-num-ulabel{font:800 14px var(--font-ui);margin-left:6px;}
+.ccl-num input.ccl-num-u{width:10ch;}
+.ccl-then{margin-top:12px;}
+/* Value, units and significant figures, each with its own mark. */
+.ccl-num-parts{list-style:none;margin:8px 0 4px;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font:700 14px var(--font-ui);}
+.ccl-num-parts li{display:flex;align-items:center;gap:6px;}
+.ccl-num-notes{margin:6px 0;padding-left:20px;font-size:14px;line-height:1.5;}
+.ccl-num-notes li{margin:2px 0;}
+/* "Make it specific" builders, slot by slot (specific items in ccl-questions.js and the
+   "Make it specific" builder in pages/justify.js): one labelled select per
+   slot, stacked, full width so long wordings stay readable at phone width. */
+.ccl-cl{display:flex;flex-direction:column;gap:12px;margin:6px 0;}
+.ccl-cl-slot{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font:800 14px var(--font-ui);}
+.ccl-cl-slot select{width:100%;max-width:100%;min-height:44px;padding:8px 10px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:600 16px var(--font-ui);}
+.ccl-cl-slot select:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.ccl-cl-slot .ccl-mark{margin-left:0;}
+.ccl-cl-write{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+.ccl-cl-write label{font:800 14px var(--font-ui);}
+.ccl-cl-write textarea{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:500 16px var(--font-ui);}
+
+
+
+/* Glossary page: its styles are inlined in collegecalculus/glossary.html (build-collegecalculus.mjs, GLOSSARY_CSS). */
+
+/* The printable unit sheet: one page on screen, compact on paper. */
+.ccl-sheet-head h1{margin:6px 0 10px;}
+.ccl-sheet-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));margin:10px 0 24px;}
+.ccl-sheet-topic{background:var(--white);border-radius:14px;padding:14px 16px;box-shadow:var(--lift-sm);font:600 14px/1.5 var(--font-ui);}
+.ccl-sheet-topic h2{font:900 16px var(--font-ui);margin:0 0 6px;}
+.ccl-sheet-topic h2 span{color:var(--cink);}
+.ccl-sheet-topic ul{margin:6px 0;padding-left:18px;}
+.ccl-sheet-chain{color:var(--muted);}
+.ccl-sheet-terms{margin:6px 0 0;display:grid;gap:4px;}
+.ccl-sheet-terms dt{display:inline;font-weight:900;}
+.ccl-sheet-terms dt::after{content:": ";}
+.ccl-sheet-terms dd{display:inline;margin:0;}
+@media print{
+  body.ccl{background:#fff;color:#000;}
+  .ccl-foot .privacy-link,.ccl-crumb,.ccl-nav-ref .btn-press,.report-btn{display:none !important;}
+  .ccl-sheet-grid{grid-template-columns:1fr 1fr;gap:8px;}
+  .ccl-sheet-topic{box-shadow:none;border:1px solid #999;padding:8px 10px;font-size:10.5pt;break-inside:avoid;}
+  .ccl-sheet-head h1{font-size:16pt;}
+  .ccl-set{border-color:#999;}
+}
+@media (max-width:560px){.ccl-sheet-grid{grid-template-columns:minmax(0,1fr);}.ccl-set{padding:10px;}}
+
+/* Share bar: Share to Google Classroom, Copy link, Print (lessons, notes,
+   unit sheets, FRQs; scripts/build-collegecalculus.mjs shareBar). Fixed height, so
+   nothing shifts when the copy label changes. */
+.ccl-share{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;}
+.ccl-share-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--white);color:var(--cink);font:800 14px var(--font-ui);text-decoration:none;cursor:pointer;white-space:nowrap;min-width:7.5em;justify-content:center;}
+.ccl-share-btn:hover{border-color:var(--cink);color:var(--cink);}
+.ccl-share-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+@media print{.ccl-share{display:none !important;}}
+
+/* ============================================================ Pedigrees (assets/tools/ccl-pedigree.js)
+   Filled = affected; shape and fill carry the meaning, never color alone. A wide family scrolls inside its own box
+   on a phone instead of shrinking until the numbers cannot be read. */
+.ccl-ped{margin:10px 0 4px;}
+.ccl-ped-scroll{overflow-x:auto;max-width:100%;padding:6px 0;border-radius:10px;}
+.ccl-ped-scroll:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.ccl-ped-svg{display:block;width:100%;height:auto;margin:0 auto;}
+.ccl-ped-off,.ccl-ped-on,.ccl-ped-line{stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;}
+.ccl-ped-line{fill:none;}
+.ccl-ped-off{fill:var(--white,#fff);}
+.ccl-ped-on,.ccl-ped-mark{fill:var(--cink);}
+.ccl-ped-mark{stroke:var(--ink);stroke-width:2;}
+.ccl-ped-svg text{font:700 12.5px var(--font-ui);fill:var(--ink);}
+.ccl-ped-svg .ccl-ped-ccl{font-weight:900;font-size:15px;fill:var(--cink);}
+.ccl-ped-svg .ccl-ped-label{font-weight:600;font-style:italic;}
+.ccl-ped-key{display:flex;flex-wrap:wrap;gap:2px 16px;list-style:none;margin:6px 0 4px;padding:0;font:600 13.5px var(--font-ui);}
+.ccl-ped-key li{display:inline-flex;align-items:center;gap:5px;margin:0;}
+.ccl-ped-text summary{cursor:pointer;font:700 14px var(--font-ui);color:var(--cink);padding:6px 0;}
+.ccl-ped-text ul{margin:4px 0 6px;padding-left:20px;font-size:14.5px;}
+.ccl-stim-src{margin:6px 0 0;}

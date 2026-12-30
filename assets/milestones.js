@@ -120,6 +120,16 @@
     blurb: 'A full college immunology course, each topic taught from scratch before it is used, from the first minutes of an infection to memory, vaccines and what happens when immunity goes wrong.' };
   COURSES.generalbiology = { name: 'General Biology', home: '/generalbiology/', dash: '/generalbiology/dashboard.html', path: '/assets/path/generalbiology.json',
     blurb: 'Both semesters of college general biology in one course, each topic taught from scratch before it is used: Part 1 from molecules to genes, Part 2 from evolution to ecosystems.' };
+  COURSES.collegecalculus = { name: 'Calculus', home: '/collegecalculus/', dash: '/collegecalculus/dashboard.html', path: '/assets/path/collegecalculus.json',
+    blurb: 'Calculus 1 and 2 in one college course, each topic taught from scratch before it is used: Part 1 from limits to the integral, Part 2 from volumes to series and polar curves.' };
+  COURSES.intropsychology = { name: 'Introductory Psychology', home: '/intropsychology/', dash: '/intropsychology/dashboard.html', path: '/assets/path/intropsychology.json',
+    blurb: 'A full college introductory psychology course, each topic taught from scratch before it is used, with the evidence behind the ideas and a clear word on what later research changed.' };
+  COURSES.sociology = { name: 'Sociology', home: '/sociology/', dash: '/sociology/dashboard.html', path: '/assets/path/sociology.json',
+    blurb: 'A full college sociology course, each topic taught from scratch before it is used, from the sociological imagination to inequality, institutions and social change.' };
+  COURSES.developmentalpsychology = { name: 'Developmental Psychology', home: '/developmentalpsychology/', dash: '/developmentalpsychology/dashboard.html', path: '/assets/path/developmentalpsychology.json',
+    blurb: 'A full college developmental psychology course across the whole lifespan, each topic taught from scratch before it is used, from genes and prenatal life to late adulthood and grief.' };
+  COURSES.nutrition = { name: 'Nutrition', home: '/nutrition/', dash: '/nutrition/dashboard.html', path: '/assets/path/nutrition.json',
+    blurb: 'A full college nutrition course, each topic taught from scratch before it is used: what every nutrient does, how the body handles it, and how to judge a nutrition claim.' };
   var PATHS = {};
 
   function esc(s){

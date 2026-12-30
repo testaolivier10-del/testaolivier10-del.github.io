@@ -163,6 +163,11 @@ steps); read it first. All 264 topics and nine tools (`docs/college-bio-tools.md
 unpaid and unpublished until Olivier says so. See every page with `scripts/trial-college-3.sh`. Author and reader briefs:
 `docs/college-courses-3-author.md`, `docs/college-courses-3-reviewer.md`; reviews: `docs/college-courses-3-reviews/`.
 
+## Calculus, Introductory Psychology, Sociology, Developmental Psychology, Nutrition (college, started 2026-12-30)
+
+`docs/college-courses-4.md` is the status file for all five; read it first. Shells and topic lists only so far, hidden and unpaid. Keys `collegecalculus` and
+`intropsychology`: `calculus/` and `psychology/` are the AP® courses. Author brief: `docs/college-courses-4-author.md`.
+
 ## AI FRQ grader (AP® courses)
 
 `docs/frq-grader.md` is the status file (owner decisions, design, setup, eval and launch rule). Worker:
