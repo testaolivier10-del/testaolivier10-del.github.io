@@ -1,0 +1,48 @@
+{
+ "topic": "function-basics",
+ "hook": "Your phone knows the temperature at noon, at 12:01, at 12:02 and so on. One time, one temperature. That simple promise, one output for each input, is what calculus works with from the first page to the last.",
+ "prereq": [],
+ "figure": {
+  "figure": "function-basics-domain-range",
+  "caption": "Shine a light straight down on the graph and its shadow is the domain. Shine it from the side and the shadow is the range."
+ },
+ "chain": [
+  {
+   "cause": "A rule gives one output for each input",
+   "effect": "it is a function, and $f(x)$ names that output"
+  },
+  {
+   "cause": "Some inputs break the rule, such as 0 in a denominator",
+   "effect": "they are left out of the domain"
+  },
+  {
+   "cause": "The allowed inputs go through the rule",
+   "effect": "the outputs that come out form the range"
+  },
+  {
+   "cause": "A situation has different rules for different inputs",
+   "effect": "the function is written in pieces"
+  }
+ ],
+ "ideas": [
+  "A function gives exactly one output for each input. On a graph, a vertical line meets it at most once.",
+  "To find a domain, look for trouble: a denominator that is 0, or an even root of a negative number.",
+  "$f(x + h)$ means: put $x + h$ wherever $x$ stood, in brackets.",
+  "Even: $f(-x) = f(x)$, mirror image in the $y$-axis. Odd: $f(-x) = -f(x)$, half turn about the origin."
+ ],
+ "misconception": {
+  "wrong": "$f(x + h)$ is the same as $f(x) + h$.",
+  "right": "For $f(x) = x^2$, $f(x + h) = (x + h)^2 = x^2 + 2xh + h^2$. The $h$ goes into the input, not onto the output."
+ },
+ "check": [
+  "ccl-function-basics-1",
+  "ccl-function-basics-2",
+  "ccl-function-basics-3",
+  "ccl-function-basics-4",
+  "ccl-function-basics-5",
+  "ccl-function-basics-10",
+  "ccl-function-basics-12",
+  "ccl-function-basics-15"
+ ],
+ "summary": "A function gives one output for each input. Its domain holds the inputs it accepts and its range holds the outputs it produces. Denominators and even roots limit the domain, and so can the story behind a formula. In a piecewise function, choose the formula by looking at the input first."
+}

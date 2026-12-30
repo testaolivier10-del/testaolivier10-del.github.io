@@ -47,6 +47,7 @@
   }
   function tokenize(src, names){
     var s = normalize(src), out = [], i = 0;
+    if(s.indexOf('=') > -1) throw new ExprError('Type only the expression, without "y =" or "=".', s.indexOf('='));
     while(i < s.length){
       var c = s.charAt(i);
       if(/\s/.test(c)){ i++; continue; }
@@ -58,15 +59,16 @@
       if(/[A-Za-z]/.test(c)){
         var run = /^[A-Za-z]+/.exec(s.slice(i))[0], j = 0;
         while(j < run.length){
-          var rest = run.slice(j), hit = null;
+          var rest = run.slice(j), hit = null, low = rest.charAt(0).toLowerCase() + rest.slice(1);
           for(var k = 0; k < names.length && !hit; k++) if(rest.indexOf(names[k].name) === 0) hit = names[k];
+          // A phone capitalizes the first letter (X^2, Sin(x)); a small c is the constant C.
+          for(k = 0; k < names.length && !hit; k++) if(low.indexOf(names[k].name) === 0 || rest.charAt(0) === 'c' && names[k].name === 'C') hit = names[k];
           if(!hit) throw new ExprError('"' + rest.charAt(0) + '" is not a variable or function here.' + (names.vars.length ? ' Use ' + names.vars.join(', ') + '.' : ''), i + j);
           out.push({ t: hit.kind, v: hit.name, at: i + j }); j += hit.name.length;
         }
         i += run.length; continue;
       }
       if('+-*/^(),|_!'.indexOf(c) > -1){ out.push({ t: c, at: i }); i++; continue; }
-      if(c === '=') throw new ExprError('Type only the expression, without "y =" or "=".', i);
       throw new ExprError('"' + c + '" cannot be read.', i);
     }
     return out;
@@ -157,6 +159,8 @@
         next();
         var f = ALIAS[k.v] || k.v, powr = null, base = null;
         if(f === 'log' && is('_')){ next(); base = primary(); }
+        // log2(x) typed without the underscore: a number right after log, then a bracket.
+        else if(f === 'log' && is('num') && peek().at === k.at + 3 && toks[p + 1] && toks[p + 1].t === '(') base = primary();
         if(is('^')){
           // sin^2(x) is (sin x)^2; sin^-1(x) is arcsin(x).
           next();
@@ -393,16 +397,25 @@
     if(!res.valid) return { valid: false, correct: false, score: 0, error: res.error };
     var notes = [], mistake = null, correct = !!res.equal;
     var needC = mode === 'constant' && E.needC !== false;
-    if(correct && needC && !res.hasC){ correct = false; notes.push('Add + C: an indefinite integral is a whole family of antiderivatives, and the exam takes the point without it.'); }
+    if(correct && needC && !res.hasC){ correct = false; notes.push('Add + C: an indefinite integral is a whole family of antiderivatives, not one of them.'); }
+    // Many college books write log for ln: accept it, and say how it was read.
+    if(!correct && !notes.length && /log(?!\s*_)/i.test(String(typed))){
+      var asLn = compare(String(typed).replace(/log(?!\s*_)/gi, 'ln'), E.answer, opts);
+      if(asLn.valid && asLn.equal && (!needC || asLn.hasC)){ correct = true; notes.push('Your log was read as the natural logarithm, ln, as many books write it.'); }
+    }
     if(!correct && !notes.length){
+      var kt = parse(String(E.answer), { vars: vars }), fixed = vars.every(function(v){ return !uses(kt, v); });
       (E.mistakes || []).some(function(m){
         var r = compare(String(typed), m.expr, { vars: vars, domain: E.domain, mode: m.mode || mode, seed: E.seed });
         if(r.valid && r.equal){ mistake = m; return true; }
         return false;
       });
       if(mistake) notes.push(mistake.why);
-      else if(res.sign) notes.push('The size is right but the sign is wrong everywhere. Check a minus sign (the derivative of cos x is -sin x).');
-      else if(res.factor != null) notes.push('Your answer is ' + niceNum(res.factor) + ' times the right one everywhere. Check a constant factor: one from the chain rule, or a coefficient you dropped.');
+      // A key that is one exact number (pi/3): a rounded decimal is close, not exact.
+      else if(fixed && !res.exact && res.constant && Math.abs(res.diff) <= 0.005 * Math.abs(number(E.answer))) notes.push('That is a rounded decimal. Type the exact value, such as pi/6 or sqrt(3)/2.');
+      else if(fixed) notes.push('Not this value. Check the steps one at a time.');
+      else if(res.sign) notes.push('The size is right but the sign is wrong everywhere. Check a minus sign.');
+      else if(res.factor != null) notes.push('Your answer is ' + niceNum(res.factor) + ' times the right one everywhere. Check for a constant factor you dropped or added.');
       else if(mode === 'exact' && res.constant) notes.push('Your answer differs from the right one by a constant (' + niceNum(res.diff) + '). Check the constant term.');
     }
     return { valid: true, correct: correct, score: correct ? 1 : 0, notes: notes, mistake: mistake, tex: res.tex };

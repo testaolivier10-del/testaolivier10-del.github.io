@@ -1,0 +1,641 @@
+{
+ "stimuli": {
+  "function-basics-s1": {
+   "kind": "visual",
+   "title": "A graph in two pieces",
+   "text": "The graph shows a function $f$. A filled dot belongs to the graph and an open circle does not. The curved piece is $y = x^2 - 2$ and the straight piece is $y = 3 - x$.",
+   "invented": true,
+   "figure": "function-basics-two-piece-graph"
+  },
+  "function-basics-s2": {
+   "kind": "quantitative",
+   "title": "Renting a cargo bike",
+   "text": "A cargo bike costs a flat fee for the first 20 minutes and then a price per minute. Here $C(t)$ is the cost in dollars of a ride of $t$ minutes. The longest ride allowed is 120 minutes.",
+   "invented": true,
+   "table": {
+    "caption": "The price rule (invented data for practice)",
+    "cols": [
+     "Ride time $t$ (min)",
+     "Cost $C(t)$ (dollars)"
+    ],
+    "rows": [
+     [
+      "$0 < t \\le 20$",
+      "$1.50$"
+     ],
+     [
+      "$20 < t \\le 120$",
+      "$1.50 + 0.18(t - 20)$"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-function-basics-1",
+   "unit": "functions-review",
+   "topic": "function-basics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a rule a function?",
+   "options": [
+    "Each output comes from just one input",
+    "Each input gives exactly one output",
+    "It can be written as one formula",
+    "Its graph has no breaks or corners"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Check the inputs, not the outputs: an input may not have two different outputs.",
+    "options": [
+     "That is a stronger property. Squaring is a function, yet 9 comes from both 3 and −3.",
+     "Right: put the same input in twice and you get the same single output.",
+     "Many functions need two formulas or a table. The single output is what counts.",
+     "A graph with a break can still show one height above each input."
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-basics-2",
+   "unit": "functions-review",
+   "topic": "function-basics",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is $f(1)$?",
+   "stimulus": "function-basics-s1",
+   "why": {
+    "correct": "Two marks sit above and below $x = 1$. The filled one, at height $-1$, is the value."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "x^2-2",
+      1
+     ]
+    },
+    "prob": false,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the open circle, which is not part of the graph. Use the filled dot."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-basics-3",
+   "unit": "functions-review",
+   "topic": "function-basics",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the domain of $f$?",
+   "stimulus": "function-basics-s1",
+   "options": [
+    "$[-2, 2]$",
+    "$[-2, 1) \\cup (1, 4]$",
+    "$[-2, 4]$",
+    "$(-2, 4)$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look along the $x$-axis and ask where the graph has a point.",
+    "options": [
+     "Those are the lowest and highest outputs. The domain is read left to right.",
+     "There is a filled dot at $x = 1$, so 1 has an output and belongs.",
+     "Right: there is a point of the graph above or below each $x$ from −2 to 4, ends included.",
+     "Both ends are filled dots, so both ends belong."
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-basics-4",
+   "unit": "functions-review",
+   "topic": "function-basics",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many solutions does $f(x) = 0$ have?",
+   "stimulus": "function-basics-s1",
+   "why": {
+    "correct": "The curved piece crosses the $x$-axis once, at $x = -\\sqrt{2}$. The straight piece crosses once, at $x = 3$. That makes 2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "The equation $x^2 - 2 = 0$ also has the root $\\sqrt{2} \\approx 1.41$, but the curved piece stops at $x = 1$."
+     },
+     {
+      "value": 1,
+      "why": "Look at both pieces: each one crosses the axis."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-basics-5",
+   "unit": "functions-review",
+   "topic": "function-basics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the range of $f$?",
+   "stimulus": "function-basics-s1",
+   "options": [
+    "$[-2, 2]$",
+    "$[-2, 2)$",
+    "$[-1, 2]$",
+    "$[-2, 4]$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Collect the heights from both pieces, then put them together.",
+    "options": [
+     "Right: the curve covers each height from −2 to 2, and it includes the 2 at its left end.",
+     "The straight piece misses 2, but the curve reaches it at $x = -2$.",
+     "The curve goes lower than −1. Its lowest point is $(0, -2)$.",
+     "Those are the ends of the domain."
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-basics-6",
+   "unit": "functions-review",
+   "topic": "function-basics",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does a 50-minute ride cost, in dollars?",
+   "stimulus": "function-basics-s2",
+   "why": {
+    "correct": "50 is more than 20, so use the second rule: $1.50 + 0.18(50 - 20) = 1.50 + 5.40 = 6.90$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1.5,
+      {
+       "fn": "mul",
+       "args": [
+        0.18,
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "units": [
+     "$",
+     "USD"
+    ],
+    "askUnit": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 10.5,
+      "why": "You charged for all 50 minutes. The first 20 are covered by the flat fee."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-basics-7",
+   "unit": "functions-review",
+   "topic": "function-basics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A rider pays 12.30 dollars. How many minutes was the ride?",
+   "stimulus": "function-basics-s2",
+   "why": {
+    "correct": "Solve $1.50 + 0.18(t - 20) = 12.30$. Then $0.18(t - 20) = 10.80$, so $t - 20 = 60$ and $t = 80$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      20,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          12.3,
+          1.5
+         ]
+        },
+        0.18
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the time after the first 20 minutes. Add those 20 back."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-basics-8",
+   "unit": "functions-review",
+   "topic": "function-basics",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For $20 < t \\le 120$, write $C(t)$ in the form $mt + b$.",
+   "stimulus": "function-basics-s2",
+   "why": {
+    "correct": "$1.50 + 0.18t - 0.18 \\cdot 20 = 0.18t + 1.50 - 3.60 = 0.18t - 2.10$. The negative constant is no problem, because this formula is not used near $t = 0$."
+   },
+   "expr": {
+    "answer": "0.18t - 2.1",
+    "lhs": "C(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     21,
+     120
+    ],
+    "mistakes": [
+     {
+      "expr": "0.18t + 1.5",
+      "why": "You dropped the $-20$. Multiply it by 0.18 as well, which gives $-3.60$."
+     },
+     {
+      "expr": "0.18t - 18.5",
+      "why": "Multiply the 20 by 0.18 before you combine it with 1.50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-basics-9",
+   "unit": "functions-review",
+   "topic": "function-basics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the range of $C$?",
+   "stimulus": "function-basics-s2",
+   "options": [
+    "From 0 to 19.50 dollars",
+    "From 0 to 120 minutes",
+    "From 1.50 to 21.60 dollars",
+    "From 1.50 to 19.50 dollars"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The range is made of costs, so its unit is dollars.",
+    "options": [
+     "No ride costs nothing: even one minute costs 1.50.",
+     "That describes the inputs, which are times.",
+     "21.60 is $0.18 \\times 120$. The last ride costs $1.50 + 0.18 \\times 100$.",
+     "Right: the smallest cost is the flat fee, and a 120-minute ride costs $1.50 + 18.00$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-basics-10",
+   "unit": "functions-review",
+   "topic": "function-basics",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $f(x) = x^2 - 3x$. Expand and simplify $f(x + h) - f(x)$.",
+   "why": {
+    "correct": "$f(x+h) = (x+h)^2 - 3(x+h) = x^2 + 2xh + h^2 - 3x - 3h$. Subtract $x^2 - 3x$ and three terms are left: $2xh + h^2 - 3h$."
+   },
+   "expr": {
+    "answer": "2x*h + h^2 - 3h",
+    "vars": [
+     "x",
+     "h"
+    ],
+    "mistakes": [
+     {
+      "expr": "h^2 - 3h",
+      "why": "You wrote $(x+h)^2$ as $x^2 + h^2$. It also has the middle term $2xh$."
+     },
+     {
+      "expr": "h^2 + 2x*h + 3h",
+      "why": "Keep the minus sign: $-3(x+h)$ gives $-3h$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-basics-11",
+   "unit": "functions-review",
+   "topic": "function-basics",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $g(x) = \\frac{x}{x+1}$. Find $g\\left(\\frac{1}{x}\\right)$ as a single fraction.",
+   "why": {
+    "correct": "Replace each $x$ by $\\frac{1}{x}$: $\\frac{1/x}{1/x + 1}$. Multiply top and bottom by $x$ to get $\\frac{1}{1 + x}$."
+   },
+   "expr": {
+    "answer": "1/(1+x)",
+    "lhs": "g\\left(\\frac{1}{x}\\right) =",
+    "domain": [
+     0.5,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "(x+1)/x",
+      "why": "That is $\\frac{1}{g(x)}$, one over the output. Here the input changes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-basics-12",
+   "unit": "functions-review",
+   "topic": "function-basics",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the domain of $k(x) = \\frac{\\sqrt{6 - 2x}}{x + 1}$?",
+   "options": [
+    "$x \\le 3$",
+    "$x \\le 3$ and $x \\ne -1$",
+    "$x < 3$ and $x \\ne -1$",
+    "$x \\ge 3$ and $x \\ne -1$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two rules act here, and an input has to pass both.",
+    "options": [
+     "That handles the root. The denominator is also 0 at $x = -1$.",
+     "Right: the root needs $6 - 2x \\ge 0$, and the denominator may not be 0.",
+     "At $x = 3$ the root is $\\sqrt{0} = 0$, which is allowed on top of a fraction.",
+     "Dividing $-2x \\ge -6$ by −2 turns the inequality around."
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-basics-13",
+   "unit": "functions-review",
+   "topic": "function-basics",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which functions are even? Select all that apply.",
+   "options": [
+    "$x^4 - 3x^2$",
+    "$x^3 + x$",
+    "$(x - 1)^2$",
+    "$|x| + 5$"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Replace $x$ by $-x$ and simplify. If you get the same formula back, the function is even.",
+    "options": [
+     "Right: even powers do not notice the sign of $x$.",
+     "Not even: replacing $x$ by $-x$ changes the sign of the output, so it is odd.",
+     "Not even: at 1 it is 0, and at −1 it is 4.",
+     "Right: $|-x| = |x|$, and adding 5 changes nothing about that."
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-basics-14",
+   "unit": "functions-review",
+   "topic": "function-basics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which equation does <b>not</b> give $y$ as a function of $x$?",
+   "options": [
+    "$x^2 + y = 9$",
+    "$y = |x - 2|$",
+    "$y^2 = x + 4$",
+    "$x = y^3$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Solve for $y$ and watch for a ± sign.",
+    "options": [
+     "Solve it: $y = 9 - x^2$, one output for each $x$.",
+     "Each $x$ has one absolute value.",
+     "Right: at $x = 0$ both $y = 2$ and $y = -2$ work, so a vertical line hits twice.",
+     "Each number has one real cube root, so $y = \\sqrt[3]{x}$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-basics-15",
+   "unit": "functions-review",
+   "topic": "function-basics",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "$g$ is an odd function with $g(3) = -7$ and $g(-2) = 5$. Find $g(-3) + 2g(2)$.",
+   "why": {
+    "correct": "Odd means $g(-x) = -g(x)$. So $g(-3) = 7$ and $g(2) = -5$, and $7 + 2(-5) = -3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      7,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        -5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "You treated $g$ as even. For an odd function the output changes sign when the input does."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-basics-16",
+   "unit": "functions-review",
+   "topic": "function-basics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Are $f(x) = \\frac{x^2 - 4}{x - 2}$ and $g(x) = x + 2$ the same function?",
+   "options": [
+    "Yes, because the top factors and cancels",
+    "Yes, because both graphs are straight lines",
+    "No, because $f$ grows faster far from 0",
+    "No, because $f$ has no value at $x = 2$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two functions are the same when they have the same domain and the same outputs. This small difference is at the heart of the next chapter.",
+    "options": [
+     "Canceling is right for each $x$ except 2. It does not give $f$ an output at 2.",
+     "The graph of $f$ is the line with one point missing.",
+     "For each $x \\ne 2$ the two outputs are equal.",
+     "Right: $f(2)$ would be $\\frac{0}{0}$, while $g(2) = 4$. Their domains differ."
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-basics-17",
+   "unit": "functions-review",
+   "topic": "function-basics",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 10 m string of lights goes once around a rectangular sign of width $w$ meters. Complete the statement about the area $A$.",
+   "why": {
+    "correct": "A formula has a natural domain, and the story can shrink it. Say both when you set up a model."
+   },
+   "specific": {
+    "frame": "The area is $A(w) =$ ___ . In this setting the domain is ___ , because ___ .",
+    "slots": {
+     "a": {
+      "label": "Formula",
+      "options": [
+       "$w(5 - w)$",
+       "$w(10 - w)$",
+       "$w(10 - 2w)$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The two widths and two heights add to 10, so one width and one height add to 5.",
+       "2": "That is the area with three sides lit. Here all four sides are lit."
+      }
+     },
+     "b": {
+      "label": "Domain",
+      "options": [
+       "$0 < w < 5$",
+       "all real numbers",
+       "$0 < w < 10$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The formula accepts any number, but a sign cannot have a negative width.",
+       "2": "A width of 7 m would use 14 m of lights for the two widths."
+      }
+     },
+     "c": {
+      "label": "Reason",
+      "options": [
+       "both side lengths have to be positive",
+       "the area has to be less than 10"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The area is at most 6.25. That is a result, not a condition you start from."
+      }
+     }
+    },
+    "model": "The area is $A(w) = w(5 - w)$. In this setting the domain is $0 < w < 5$, because both side lengths have to be positive."
+   }
+  },
+  {
+   "id": "ccl-function-basics-18",
+   "unit": "functions-review",
+   "topic": "function-basics",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A function $f$ has domain $[0, 10]$ and range $[2, 5]$. Which statement is certain? Select all that apply.",
+   "options": [
+    "$f(0) = 2$",
+    "$2 \\le f(4) \\le 5$",
+    "$f(x) = 3$ has exactly one solution",
+    "$f(12)$ is larger than 5"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Domain and range say which inputs and outputs occur. They do not say how the two are matched.",
+    "options": [
+     "Not certain: the lowest output can happen at any input.",
+     "Certain: 4 is in the domain, so its output is in the range.",
+     "Not certain: the graph can pass height 3 many times.",
+     "Not so: 12 is outside the domain, so $f(12)$ does not exist."
+    ]
+   }
+  },
+  {
+   "id": "ccl-function-basics-19",
+   "unit": "functions-review",
+   "topic": "function-basics",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For $x < 2$, write $|x - 2| + 3x$ without absolute value bars.",
+   "why": {
+    "correct": "When $x < 2$, the inside $x - 2$ is negative, so $|x - 2| = -(x - 2) = 2 - x$. Then $2 - x + 3x = 2x + 2$."
+   },
+   "expr": {
+    "answer": "2x + 2",
+    "domain": [
+     -5,
+     1.9
+    ],
+    "mistakes": [
+     {
+      "expr": "4x - 2",
+      "why": "That is right for $x \\ge 2$. Here the inside is negative, so the bars change its sign."
+     }
+    ]
+   }
+  }
+ ]
+}

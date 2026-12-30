@@ -1,0 +1,62 @@
+<p>Every idea in calculus is a question about a function. How fast is it changing? How much has it added up to? So it pays to be quick and sure with functions before anything else. This page is a review, and it points out the places where later chapters trip people up.</p>
+
+<h2>One input, one output</h2>
+<p>Weigh a letter at the post office and the scale shows one number. Weigh it again and you get the same number. A <b>function</b> works like that: it is a rule that gives exactly one output for each allowed input. We write $f(x)$ for the output that $f$ gives to the input $x$.</p>
+<p>The rule can be a formula, a table, a graph or a sentence. Two inputs may share an output. For $f(x) = x^2$, both 3 and −3 give 9, and that is fine. What may not happen is one input with two outputs.</p>
+<p>On a graph, the outputs for $x = 3$ are the heights of all the points on the vertical line through 3. So a graph shows a function when no vertical line meets it more than once. This is the <b>vertical line test</b>. A full circle fails it.</p>
+
+<h2>Domain and range</h2>
+<p>The <b>domain</b> is the set of inputs the function accepts. The <b>range</b> is the set of outputs it really produces.</p>
+<figure id="fig-shadow" data-fig="function-basics-domain-range"><figcaption>Read the domain along the horizontal axis and the range along the vertical one.</figcaption></figure>
+<p>When a function is given only by a formula, its domain is every real number for which the formula makes sense. With the functions of algebra, two things cause trouble:</p>
+<ul>
+<li>a denominator equal to 0,</li>
+<li>a square root (or any even root) of a negative number.</li>
+</ul>
+<p>We write domains with intervals. A square bracket includes the end and a round one leaves it out, so $[2, 7)$ means $2 \le x \lt 7$. The sign $\cup$ joins two intervals.</p>
+<div class="worked">
+<p><b>Worked problem: a domain with two conditions.</b> Find the domain of $f(x) = \frac{\sqrt{x + 5}}{x^2 - 9}$.</p>
+<p><b>1. The root:</b> $x + 5 \ge 0$, so $x \ge -5$.</p>
+<p><b>2. The denominator:</b> $x^2 - 9 = (x - 3)(x + 3)$, so $x \ne 3$ and $x \ne -3$.</p>
+<p><b>3. Both at once:</b> $[-5, -3) \cup (-3, 3) \cup (3, \infty)$.</p>
+<p><b>4. Test one input:</b> $x = -4$ gives $\frac{\sqrt{1}}{7}$, which is a number. Good.</p>
+</div>
+<p>A story can shrink the domain further. The formula $A(w) = w(5 - w)$ accepts any number, but if $w$ is the width of a sign, then only $0 \lt w \lt 5$ makes sense.</p>
+
+<h2>Putting an expression into a function</h2>
+<p>The input does not have to be a number. To find $f(x + h)$, write $(x + h)$, with its brackets, wherever $x$ stood. You will do this hundreds of times in the next chapters.</p>
+<div class="worked">
+<p><b>Worked problem: a change in output.</b> Let $f(x) = 2x^2 - 5x$. Simplify $f(x + h) - f(x)$.</p>
+<p><b>1. Replace:</b> $f(x + h) = 2(x + h)^2 - 5(x + h)$.</p>
+<p><b>2. Expand:</b> $2x^2 + 4xh + 2h^2 - 5x - 5h$.</p>
+<p><b>3. Subtract all of $f(x)$:</b> $2x^2 + 4xh + 2h^2 - 5x - 5h - 2x^2 + 5x$.</p>
+<p><b>4. Collect:</b> $4xh + 2h^2 - 5h$.</p>
+<p>Every term that is left has an $h$ in it. If one of yours does not, look for a slip: when $h = 0$ the output has not changed, so the answer has to be 0.</p>
+</div>
+
+<h2>Functions in pieces</h2>
+<p>A <b>piecewise function</b> uses one formula on part of its domain and another formula elsewhere:</p>
+<p>$$f(x) = \begin{cases} x^2 - 2 & \text{if } -2 \le x \le 1 \\ 3 - x & \text{if } 1 \lt x \le 4 \end{cases}$$</p>
+<p>Look at the input first and choose the row it belongs to. Then use that row alone. For $f(1)$ the first row applies, so $f(1) = 1 - 2 = -1$.</p>
+<figure id="fig-pieces" data-fig="function-basics-two-piece-graph"><figcaption>The filled dot at $(1, -1)$ is the value at 1. The open circle at $(1, 2)$ shows where the line would have started.</figcaption></figure>
+<p>The absolute value is the example you will meet most: $|x|$ is $x$ when $x \ge 0$ and $-x$ when $x \lt 0$. To remove the bars from $|x - 2|$, ask when the inside is negative. For $x \lt 2$ it is, so there $|x - 2| = 2 - x$.</p>
+
+<h2>Even and odd</h2>
+<p>Replace $x$ by $-x$ and simplify.</p>
+<table class="compare">
+<thead><tr><th>You get</th><th>Name</th><th>Graph</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>$f(x)$ again</th><td><b>even function</b></td><td>mirror image in the $y$-axis</td><td>$x^2$, $x^4 + 1$, $|x|$</td></tr>
+<tr><th>$-f(x)$</th><td><b>odd function</b></td><td>same after a half turn about the origin</td><td>$x$, $x^3$, $\frac{1}{x}$</td></tr>
+<tr><th>something else</th><td>neither</td><td>neither symmetry</td><td>$x^2 + x$</td></tr>
+</tbody>
+</table>
+<p>Most functions are neither. When there is a symmetry, it halves your work: you study one side and copy the other.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Writing $f(x + h)$ as $f(x) + h$.</b> The $h$ changes the input. For $x^2$ you need $(x + h)^2$.</li>
+<li><b>Dropping the brackets when you subtract.</b> $-(2x^2 - 5x)$ is $-2x^2 + 5x$.</li>
+<li><b>Canceling and then forgetting the domain.</b> $\frac{x^2 - 4}{x - 2}$ equals $x + 2$ for every $x$ except 2, where it has no value.</li>
+<li><b>Reading an open circle as a value.</b> The filled dot is the value.</li>
+</ul>

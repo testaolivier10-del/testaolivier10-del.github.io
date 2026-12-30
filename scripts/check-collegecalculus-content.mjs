@@ -346,7 +346,7 @@ export function rateUnitWarning(q) {
 }
 
 const textOfItem = q => [q.q, ...(q.options || []), q.why?.correct, ...((q.why && q.why.options) || []),
-  ...((q.setup && q.setup.mistakes) || []).map(m => m.why), ...((q.numeric && q.numeric.mistakes) || []).map(m => m.why),
+  ...((q.expr && q.expr.mistakes) || []).map(m => m.why), ...((q.setup && q.setup.mistakes) || []).map(m => m.why), ...((q.numeric && q.numeric.mistakes) || []).map(m => m.why),
   q.specific && q.specific.model, ...Object.values((q.specific && q.specific.slots) || {}).flatMap(sl => sl.options || [])].map(x => String(x ?? '')).join('\n');
 
 /* Concepts taught after this topic whose words, or whose notation in $...$
@@ -397,7 +397,7 @@ export function checkTopic(map, id, { glossary, figures }) {
     for (const sid of Object.keys(stimuli)) if (!bySet.has(sid)) warn(`stimulus ${sid} is used by no item`);
     for (const q of items) { const r = rateUnitWarning(q); if (r) warn(r); }
     const problems = items.filter(q => isProblem(q)).length;
-    if (items.length && problems / items.length < MIN_PROBLEMS) err(`questions: ${problems} of ${items.length} are problems (numeric, setup or an item in a set); at least half`);
+    if (items.length && problems / items.length < MIN_PROBLEMS) err(`questions: ${problems} of ${items.length} are problems (numeric, expr, setup or an item in a set); at least half`);
     if (topic.kind === 'concept' && items.length < MIN_ITEMS) err(`questions: ${items.length}, need at least ${MIN_ITEMS}`);
     if (items.length && higher / items.length < MIN_HIGHER) err(`questions: ${(100 * higher / items.length).toFixed(0)}% apply/analyze; at least 60%`);
     if (topic.kind === 'concept' && items.length && inSets / items.length < MIN_IN_SETS) err(`questions: ${(100 * inSets / items.length).toFixed(0)}% of items are in stimulus sets; at least 40%`);

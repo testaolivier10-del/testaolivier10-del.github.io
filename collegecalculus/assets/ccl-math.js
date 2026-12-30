@@ -43,7 +43,7 @@
   var GREEK = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', varepsilon: 'ε', zeta: 'ζ', eta: 'η', theta: 'θ', iota: 'ι', kappa: 'κ',
     lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', phi: 'φ', varphi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω',
     Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ', Lambda: 'Λ', Sigma: 'Σ', Pi: 'Π', Phi: 'Φ', Omega: 'Ω' };
-  var OPS = { cdot: '⋅', times: '×', pm: '±', mp: '∓', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', approx: '≈', to: '→',
+  var OPS = { lt: '<', gt: '>', cdot: '⋅', times: '×', pm: '±', mp: '∓', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', approx: '≈', to: '→',
     rightarrow: '→', Rightarrow: '⇒', leftarrow: '←', Leftrightarrow: '⇔', implies: '⇒', in: '∈', notin: '∉', circ: '∘', ldots: '…', cdots: '⋯', dots: '…',
     mid: '|', lvert: '|', rvert: '|', vert: '|', lbrace: '{', rbrace: '}', '{': '{', '}': '}', '%': '%', '$': '$', '&': '&', '#': '#', '_': '_',
     sim: '∼', equiv: '≡', cap: '∩', cup: '∪', subset: '⊂', div: '÷', ast: '∗', star: '⋆', prime: '′', angle: '∠', triangle: '△', perp: '⊥', parallel: '∥', degree: '°' };
