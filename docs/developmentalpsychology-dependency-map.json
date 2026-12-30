@@ -879,7 +879,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4
    ],
    "searchPhrase": "learning and memory in infancy explained"
   },
@@ -4501,6 +4503,85 @@
    "aliases": [],
    "taughtIn": "object-permanence",
    "dependsOn": []
+  },
+  {
+   "id": "habituation",
+   "term": "habituation",
+   "aliases": [
+    "habituate",
+    "habituates",
+    "habituated"
+   ],
+   "taughtIn": "infant-learning-memory",
+   "dependsOn": []
+  },
+  {
+   "id": "dishabituation",
+   "term": "dishabituation",
+   "aliases": [
+    "dishabituate",
+    "dishabituates"
+   ],
+   "taughtIn": "infant-learning-memory",
+   "dependsOn": [
+    "habituation"
+   ]
+  },
+  {
+   "id": "novelty-preference",
+   "term": "novelty preference",
+   "aliases": [],
+   "taughtIn": "infant-learning-memory",
+   "dependsOn": [
+    "habituation"
+   ]
+  },
+  {
+   "id": "mobile-task",
+   "term": "mobile conjugate reinforcement task",
+   "aliases": [
+    "mobile task"
+   ],
+   "taughtIn": "infant-learning-memory",
+   "dependsOn": [
+    "reinforcement"
+   ]
+  },
+  {
+   "id": "memory-reactivation",
+   "term": "reactivation of a memory",
+   "aliases": [
+    "reactivation",
+    "reactivated"
+   ],
+   "taughtIn": "infant-learning-memory",
+   "dependsOn": [
+    "mobile-task"
+   ]
+  },
+  {
+   "id": "explicit-implicit-memory",
+   "term": "explicit and implicit memory",
+   "aliases": [
+    "explicit memory",
+    "explicit memories",
+    "implicit memory"
+   ],
+   "taughtIn": "infant-learning-memory",
+   "dependsOn": [
+    "long-term-memory"
+   ]
+  },
+  {
+   "id": "infantile-amnesia",
+   "term": "infantile amnesia",
+   "aliases": [
+    "childhood amnesia"
+   ],
+   "taughtIn": "infant-learning-memory",
+   "dependsOn": [
+    "explicit-implicit-memory"
+   ]
   }
  ],
  "circularDependencies": []

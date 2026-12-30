@@ -1,0 +1,586 @@
+{
+ "stimuli": {
+  "birth-approaches-s1": {
+   "kind": "quantitative",
+   "title": "Planned place of birth in Oregon",
+   "text": "Oregon asks on the birth certificate where a woman planned to give birth. Researchers compared about 3,800 births planned outside a hospital with about 76,000 planned in a hospital in 2012 and 2013. A birth that moved to a hospital midway counts under the original plan.",
+   "source": "Snowden and colleagues, New England Journal of Medicine, 2015",
+   "table": {
+    "caption": "Results by planned place",
+    "cols": [
+     "Outcome",
+     "Planned outside a hospital",
+     "Planned in a hospital"
+    ],
+    "rows": [
+     [
+      "Baby died before, during or within a month of birth (per 1,000)",
+      "3.9",
+      "1.8"
+     ],
+     [
+      "Cesarean birth (%)",
+      "5.3",
+      "24.7"
+     ]
+    ]
+   }
+  },
+  "birth-approaches-s2": {
+   "kind": "quantitative",
+   "title": "Company in labor",
+   "text": "A hospital randomly assigns 240 women in labor to a trained companion who stays from admission to birth, or to usual care by nurses who come and go.",
+   "invented": true,
+   "table": {
+    "caption": "Results of one trial (invented data for practice)",
+    "cols": [
+     "Result",
+     "Companion (120 women)",
+     "Usual care (120 women)"
+    ],
+    "rows": [
+     [
+      "Cesarean birth",
+      "18",
+      "27"
+     ],
+     [
+      "Average length of labor (hours)",
+      "8.1",
+      "8.9"
+     ],
+     [
+      "Rated the birth as a bad experience",
+      "12",
+      "21"
+     ]
+    ]
+   }
+  },
+  "birth-approaches-s3": {
+   "kind": "text",
+   "title": "Three plans",
+   "source": "Invented passage for practice",
+   "passage": "<b>Farrah</b> wants an epidural as soon as she is allowed one. \"I have nothing to prove,\" she says.<br><b>Sunniva</b> has read about a nearby birth center. She expects twins and has high blood pressure.<br><b>Thuy</b> hopes to walk around and use a warm tub, with her sister beside her. She writes: \"If something goes wrong, I trust you to change this page.\""
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-birth-approaches-1",
+   "unit": "birth-newborn",
+   "topic": "birth-approaches",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a doula do during labor?",
+   "options": [
+    "Delivers the baby and stitches tears",
+    "Gives comfort and encouragement",
+    "Decides when surgery is needed",
+    "Gives medicine for pain when the mother asks for it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Midwife and doula are easy to mix up. One is responsible for the birth, the other for company and comfort.",
+    "options": [
+     "That is the work of a midwife or a doctor.",
+     "Right: support for the mother, with no medical tasks.",
+     "A doctor decides that together with the mother.",
+     "Nurses and doctors give medicines."
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-approaches-2",
+   "unit": "birth-newborn",
+   "topic": "birth-approaches",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many more deaths per 1,000 births were there in the group planned outside a hospital?",
+   "stimulus": "birth-approaches-s1",
+   "why": {
+    "correct": "$3.9 - 1.8 = 2.1$ more deaths per 1,000 births."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3.9,
+      1.8
+     ]
+    },
+    "prob": false,
+    "unit": "per 1,000",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3.9,
+        1.8
+       ]
+      },
+      "why": "That is how many times higher the rate was. Subtract to get extra deaths per 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-approaches-3",
+   "unit": "birth-newborn",
+   "topic": "birth-approaches",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Out of 1,000 births in each group, how many more cesareans were there in the hospital group?",
+   "stimulus": "birth-approaches-s1",
+   "why": {
+    "correct": "24.7% of 1,000 is 247, and 5.3% is 53: $247 - 53 = 194$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      247,
+      53
+     ]
+    },
+    "prob": false,
+    "unit": "cesareans",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        24.7,
+        5.3
+       ]
+      },
+      "why": "That is the difference per 100 births. The question asks about 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-approaches-4",
+   "unit": "birth-newborn",
+   "topic": "birth-approaches",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did it matter to count births by <i>planned</i> place?",
+   "stimulus": "birth-approaches-s1",
+   "options": [
+    "Plans are easier to find in the records than actual places",
+    "Women who plan are healthier than women who do not",
+    "Troubled births that moved would count against the hospital",
+    "The law treats a plan as binding"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same idea is used in trials: people are counted in the group where they started.",
+    "options": [
+     "Actual place is on every certificate too. Ease was not the reason.",
+     "Both groups had a plan. What differs is which one.",
+     "Right: a birth that goes wrong at home often ends in the hospital. Counting by actual place would hide the risk.",
+     "A plan can change at any time."
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-approaches-5",
+   "unit": "birth-newborn",
+   "topic": "birth-approaches",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which summary is fairest to these results?",
+   "stimulus": "birth-approaches-s1",
+   "options": [
+    "A small added risk for the baby, and far fewer operations",
+    "Birth outside a hospital doubles the danger, so it is reckless",
+    "Birth outside a hospital is safer, since surgery is dangerous",
+    "The place of birth makes no difference to mother or child"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "People weigh such results in different ways. A fair summary gives them both numbers.",
+    "options": [
+     "Right: both parts belong in the summary, with the size of each.",
+     "\"Doubles\" is close to true, but it hides that 996 of 1,000 babies survived in one group and 998 in the other.",
+     "Deaths of babies were more frequent in that group.",
+     "Both outcomes differ clearly."
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-approaches-6",
+   "unit": "birth-newborn",
+   "topic": "birth-approaches",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the risk ratio for a cesarean, companion compared with usual care?",
+   "stimulus": "birth-approaches-s2",
+   "why": {
+    "correct": "$\\frac{18/120}{27/120} = \\frac{0.15}{0.225} = 0.67$. The rate with a companion was two thirds of the rate without."
+   },
+   "numeric": {
+    "from": {
+     "fn": "riskRatio",
+     "args": [
+      18,
+      120,
+      27,
+      120
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        27,
+        18
+       ]
+      },
+      "why": "That is the ratio upside down. Put the companion group on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-approaches-7",
+   "unit": "birth-newborn",
+   "topic": "birth-approaches",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the women with usual care rated the birth as a bad experience?",
+   "stimulus": "birth-approaches-s2",
+   "why": {
+    "correct": "$\\frac{21}{120} = 17.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      21,
+      120
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        12,
+        120
+       ]
+      },
+      "why": "That is the companion group."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        21,
+        240
+       ]
+      },
+      "why": "Divide by the 120 women in that group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-approaches-8",
+   "unit": "birth-newborn",
+   "topic": "birth-approaches",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What allows the hospital to say that the companion <i>caused</i> the difference?",
+   "stimulus": "birth-approaches-s2",
+   "options": [
+    "The companions were trained for the job",
+    "Both groups gave birth in one hospital",
+    "Women who wanted company got it",
+    "Chance decided who got a companion"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If women had chosen, those with a companion might also have been healthier or better prepared.",
+    "options": [
+     "Training makes the support better. It does not make the comparison fair.",
+     "That helps, but the women could still differ in other ways.",
+     "They had no choice. If they had, the groups would differ.",
+     "Right: random assignment makes the groups alike at the start."
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-approaches-9",
+   "unit": "birth-newborn",
+   "topic": "birth-approaches",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Whose plan is most likely to be turned down, and why?",
+   "stimulus": "birth-approaches-s3",
+   "options": [
+    "Farrah's, because an epidural before birth harms most babies",
+    "Sunniva's, because birth centers take low-risk births",
+    "Thuy's, because walking slows labor",
+    "Thuy's, because she wants a relative with her"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Birth centers check for risks first and send women on when something changes.",
+    "options": [
+     "Epidurals are widely used, and serious harm is rare.",
+     "Right: twins and high blood pressure both call for a hospital.",
+     "Moving around is safe for most women and may shorten the first stage.",
+     "Most hospitals welcome a companion, and the evidence supports it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-approaches-10",
+   "unit": "birth-newborn",
+   "topic": "birth-approaches",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Thuy's last sentence shows a good use of a birth plan. What does it show?",
+   "stimulus": "birth-approaches-s3",
+   "options": [
+    "A plan states wishes and leaves room for change",
+    "A plan is a contract that staff have to follow to the letter",
+    "A plan is pointless, since something will go wrong",
+    "A plan replaces the talk with the midwife"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Women who felt heard and involved tend to be more satisfied, even when the birth went differently.",
+    "options": [
+     "Right: labor cannot be ordered in advance.",
+     "It states wishes. Safety and events in labor come first.",
+     "Most births go well, and talking about wishes helps in any case.",
+     "It is a start for that talk."
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-approaches-11",
+   "unit": "birth-newborn",
+   "topic": "birth-approaches",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Farrah's grandmother gave birth in 1950, asleep under drugs and alone with the staff. What changed between the two births?",
+   "stimulus": "birth-approaches-s3",
+   "options": [
+    "Women now feel less pain, since their bodies have changed",
+    "Birth moved from the hospital back to the home for most women",
+    "Mothers are now awake and may have family with them",
+    "Doctors no longer give any relief from pain"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "How people give birth is a matter of history and culture as well as of medicine.",
+    "options": [
+     "Bodies did not change in 75 years. Methods and customs did.",
+     "Most US births still take place in hospitals.",
+     "Right: heavy drugs went out of use, and partners were let in from the 1970s on.",
+     "About seven in ten US women have an epidural or a similar method."
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-approaches-12",
+   "unit": "birth-newborn",
+   "topic": "birth-approaches",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is an advantage of an epidural over strong drugs that put the mother to sleep?",
+   "options": [
+    "It makes the second stage much shorter",
+    "It can be given by the family at home",
+    "It has no side effects of any kind for the woman",
+    "She stays awake, and little of it reaches the baby"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In current studies, epidurals do not raise the chance of a cesarean.",
+    "options": [
+     "If anything, that stage gets a little longer.",
+     "It needs a specialist and monitoring.",
+     "It can lower her blood pressure and cause a headache or fever.",
+     "Right: the drug works near the spinal cord, in the lower body."
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-approaches-13",
+   "unit": "birth-newborn",
+   "topic": "birth-approaches",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Prepared childbirth teaches slow breathing, relaxing and knowing what comes next. Through which path can this ease pain?",
+   "options": [
+    "It blocks the nerves that run from the uterus to the spine",
+    "Less fear and tension makes pain easier to bear",
+    "It stops the contractions for a while",
+    "It shrinks the baby's head"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fernand Lamaze and Grantly Dick-Read both built their methods on this idea in the middle of the twentieth century.",
+    "options": [
+     "That is how an epidural works.",
+     "Right: fear tightens muscles and draws attention to the pain.",
+     "Contractions go on. They are what opens the cervix.",
+     "The skull bones can shift, but breathing has nothing to do with it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-approaches-14",
+   "unit": "birth-newborn",
+   "topic": "birth-approaches",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are accepted reasons for an induction of labor? Select all that apply.",
+   "options": [
+    "The pregnancy has gone past 41 weeks",
+    "The mother dislikes the hospital's food",
+    "The mother has preeclampsia near her due date",
+    "The baby is head down at 34 weeks"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "About a third of US labors are now started or helped to start in this way.",
+    "options": [
+     "Accepted: risks to the baby rise slowly after that.",
+     "Not a reason to start labor.",
+     "Accepted: the cure is delivery.",
+     "That is a good position, and 34 weeks is too early without a medical reason."
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-approaches-15",
+   "unit": "birth-newborn",
+   "topic": "birth-approaches",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Anthropologists have compared birth in many cultures. Which statement fits what they find? Select all that apply.",
+   "options": [
+    "Women lie flat on their backs to give birth in most cultures",
+    "Birth is treated as an illness wherever it happens",
+    "Fathers are present at births in most cultures",
+    "In most cultures, other women stay with the mother"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Brigitte Jordan's <i>Birth in Four Cultures</i> (1978) is the classic comparison.",
+    "options": [
+     "In many places women squat, kneel, sit or hold on to a rope or a person.",
+     "Many cultures treat it as a normal, though risky, event of family life.",
+     "In many cultures men have been kept out. Practice varies widely.",
+     "Accurate: company in labor is one of the most common customs on record."
+    ]
+   }
+  },
+  {
+   "id": "dvp-birth-approaches-16",
+   "unit": "birth-newborn",
+   "topic": "birth-approaches",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Choose the right person or place for each woman.",
+   "why": {
+    "correct": "The higher the risk, the closer the birth should be to an operating room."
+   },
+   "specific": {
+    "frame": "For a normal birth led by a nurse with graduate training, Ilse sees ___. For someone to hold her hand all night, she hires ___. For a birth with a known heart problem, she goes to ___.",
+    "slots": {
+     "a": {
+      "label": "Leads the birth",
+      "options": [
+       "a certified nurse-midwife",
+       "a doula"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A doula supports. A doula does not lead a birth."
+      }
+     },
+     "b": {
+      "label": "Support",
+      "options": [
+       "a doula",
+       "a surgeon"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Surgeons are there for operations, not for company all night."
+      }
+     },
+     "c": {
+      "label": "Place",
+      "options": [
+       "a hospital",
+       "a birth center",
+       "her home"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Birth centers take low-risk births.",
+       "2": "A heart problem needs specialists close by."
+      }
+     }
+    },
+    "model": "Ilse sees a certified nurse-midwife. She hires a doula. With a known heart problem, she goes to a hospital."
+   }
+  }
+ ]
+}
