@@ -841,7 +841,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "feeding and nutrition in infancy explained"
   },
@@ -853,7 +857,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "infant sleep and safe sleep explained"
   },
@@ -5120,6 +5128,158 @@
    "dependsOn": [
     "synaptic-pruning"
    ]
+  },
+  {
+   "id": "exclusive-breastfeeding",
+   "term": "exclusive breastfeeding",
+   "aliases": [
+    "exclusively breastfed"
+   ],
+   "taughtIn": "infant-nutrition-dev",
+   "dependsOn": []
+  },
+  {
+   "id": "colostrum",
+   "term": "colostrum",
+   "aliases": [],
+   "taughtIn": "infant-nutrition-dev",
+   "dependsOn": []
+  },
+  {
+   "id": "infant-formula",
+   "term": "infant formula",
+   "aliases": [],
+   "taughtIn": "infant-nutrition-dev",
+   "dependsOn": []
+  },
+  {
+   "id": "complementary-foods",
+   "term": "complementary foods",
+   "aliases": [
+    "complementary feeding"
+   ],
+   "taughtIn": "infant-nutrition-dev",
+   "dependsOn": [
+    "exclusive-breastfeeding"
+   ]
+  },
+  {
+   "id": "responsive-feeding",
+   "term": "responsive feeding",
+   "aliases": [],
+   "taughtIn": "infant-nutrition-dev",
+   "dependsOn": []
+  },
+  {
+   "id": "child-malnutrition",
+   "term": "malnutrition",
+   "aliases": [
+    "malnourished"
+   ],
+   "taughtIn": "infant-nutrition-dev",
+   "dependsOn": [
+    "faltering-growth"
+   ]
+  },
+  {
+   "id": "stunting",
+   "term": "stunting",
+   "aliases": [
+    "stunted"
+   ],
+   "taughtIn": "infant-nutrition-dev",
+   "dependsOn": [
+    "child-malnutrition",
+    "percentile"
+   ]
+  },
+  {
+   "id": "wasting",
+   "term": "wasting",
+   "aliases": [],
+   "taughtIn": "infant-nutrition-dev",
+   "dependsOn": [
+    "child-malnutrition"
+   ]
+  },
+  {
+   "id": "iron-deficiency",
+   "term": "iron deficiency",
+   "aliases": [],
+   "taughtIn": "infant-nutrition-dev",
+   "dependsOn": [
+    "child-malnutrition"
+   ]
+  },
+  {
+   "id": "suid",
+   "term": "sudden unexpected infant death",
+   "aliases": [
+    "SUID",
+    "sudden unexpected infant deaths"
+   ],
+   "taughtIn": "infant-sleep",
+   "dependsOn": []
+  },
+  {
+   "id": "sids",
+   "term": "sudden infant death syndrome",
+   "aliases": [
+    "SIDS"
+   ],
+   "taughtIn": "infant-sleep",
+   "dependsOn": [
+    "suid"
+   ]
+  },
+  {
+   "id": "safe-sleep",
+   "term": "safe sleep",
+   "aliases": [],
+   "taughtIn": "infant-sleep",
+   "dependsOn": [
+    "sids"
+   ]
+  },
+  {
+   "id": "triple-risk",
+   "term": "triple-risk model",
+   "aliases": [],
+   "taughtIn": "infant-sleep",
+   "dependsOn": [
+    "sids"
+   ]
+  },
+  {
+   "id": "co-sleeping",
+   "term": "co-sleeping",
+   "aliases": [
+    "bed sharing",
+    "bed-sharing",
+    "room sharing"
+   ],
+   "taughtIn": "infant-sleep",
+   "dependsOn": [
+    "safe-sleep"
+   ]
+  },
+  {
+   "id": "sleep-consolidation",
+   "term": "sleep consolidation",
+   "aliases": [],
+   "taughtIn": "infant-sleep",
+   "dependsOn": [
+    "newborn-states"
+   ]
+  },
+  {
+   "id": "circadian-dev",
+   "term": "day and night rhythm",
+   "aliases": [
+    "circadian rhythm"
+   ],
+   "taughtIn": "infant-sleep",
+   "dependsOn": []
   },
   {
    "id": "sensorimotor-substages",

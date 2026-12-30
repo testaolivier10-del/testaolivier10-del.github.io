@@ -1,0 +1,623 @@
+{
+ "stimuli": {
+  "infant-nutrition-dev-s1": {
+   "kind": "quantitative",
+   "title": "How US babies are fed",
+   "text": "The CDC asks families across the US how they fed their child. The table is for children born in 2019.",
+   "source": "CDC, Breastfeeding Report Card, 2022",
+   "table": {
+    "caption": "Feeding of US children born in 2019",
+    "cols": [
+     "How the baby was fed",
+     "Share of babies"
+    ],
+    "rows": [
+     [
+      "Ever given breast milk",
+      "83.2%"
+     ],
+     [
+      "Breast milk and nothing else through 6 months",
+      "24.9%"
+     ],
+     [
+      "Any breast milk at 6 months",
+      "55.8%"
+     ],
+     [
+      "Any breast milk at 12 months",
+      "35.9%"
+     ]
+    ]
+   }
+  },
+  "infant-nutrition-dev-s2": {
+   "kind": "quantitative",
+   "title": "Early or late with peanut?",
+   "text": "Doctors once advised families to keep peanut away from babies at high risk of allergy. In a trial in London, 530 babies with severe eczema or egg allergy, whose skin test for peanut was negative, were assigned at random to eat peanut foods regularly from 4 to 11 months of age or to avoid them until age 5.",
+   "source": "Du Toit and colleagues (LEAP), New England Journal of Medicine, 2015",
+   "table": {
+    "caption": "Peanut allergy at age 5",
+    "cols": [
+     "Group",
+     "Allergic to peanut at age 5"
+    ],
+    "rows": [
+     [
+      "Ate peanut foods",
+      "1.9%"
+     ],
+     [
+      "Avoided peanut",
+      "13.7%"
+     ]
+    ]
+   }
+  },
+  "infant-nutrition-dev-s3": {
+   "kind": "quantitative",
+   "title": "Three small children in a clinic",
+   "text": "A nurse in a district with little food measures children. For each she notes how the child compares with the WHO standard.",
+   "invented": true,
+   "table": {
+    "caption": "Three children, compared with the WHO standard (invented data for practice)",
+    "cols": [
+     "Child",
+     "Age (months)",
+     "Length for age",
+     "Weight for length"
+    ],
+    "rows": [
+     [
+      "Amadou",
+      "22",
+      "far below",
+      "typical"
+     ],
+     [
+      "Tigist",
+      "14",
+      "typical",
+      "far below"
+     ],
+     [
+      "Lucia",
+      "18",
+      "typical",
+      "typical"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-infant-nutrition-dev-1",
+   "unit": "infancy-physical",
+   "topic": "infant-nutrition-dev",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Until about what age is breast milk or formula by itself enough for most babies?",
+   "options": [
+    "6 weeks",
+    "3 months",
+    "6 months",
+    "12 months"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Milk stays the main food through the first year, with other foods beside it.",
+    "options": [
+     "Growth is fast then, and milk covers it.",
+     "Most babies cannot yet eat from a spoon at that age.",
+     "Right: after that, milk no longer supplies enough iron and energy.",
+     "By then most babies eat many of the foods of the family."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-nutrition-dev-2",
+   "unit": "infancy-physical",
+   "topic": "infant-nutrition-dev",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of the babies who ever got breast milk, what percent still got some at 6 months?",
+   "stimulus": "infant-nutrition-dev-s1",
+   "why": {
+    "correct": "$\\frac{55.8}{83.2} = 67\\%$, two in three."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      55.8,
+      83.2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 55.8,
+      "why": "That is the share of all babies. Divide it by the share who ever started."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        83.2,
+        55.8
+       ]
+      },
+      "why": "That is the drop in percentage points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-nutrition-dev-3",
+   "unit": "infancy-physical",
+   "topic": "infant-nutrition-dev",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement fits the table?",
+   "stimulus": "infant-nutrition-dev-s1",
+   "options": [
+    "Most families start, and many stop early",
+    "Most US mothers do not want to nurse",
+    "Most babies get nothing but breast milk for six months",
+    "Babies who get formula are not healthy"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A drop like this points to obstacles on the way and not to a lack of interest at the start.",
+    "options": [
+     "Right: 83% start, and one in four reaches six months with nothing else.",
+     "More than four in five start.",
+     "That is true of about one in four.",
+     "The table says nothing about health."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-nutrition-dev-4",
+   "unit": "infancy-physical",
+   "topic": "infant-nutrition-dev",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A politician says: \"Mothers stop because they lack willpower.\" Which finding would speak most directly against this?",
+   "stimulus": "infant-nutrition-dev-s1",
+   "options": [
+    "Breast milk contains antibodies",
+    "Mothers with paid leave nurse longer",
+    "Some mothers feed with formula from the first day",
+    "Formula is sold in most supermarkets"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pain, low milk supply, return to work, and little help are the reasons that mothers name most often.",
+    "options": [
+     "True, but this says nothing about why mothers stop.",
+     "Right, if the groups are otherwise alike: conditions of work matter with the same willpower.",
+     "This is compatible with many explanations.",
+     "That does not test the claim."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-nutrition-dev-5",
+   "unit": "infancy-physical",
+   "topic": "infant-nutrition-dev",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent lower was the rate of allergy in the group that ate peanut?",
+   "stimulus": "infant-nutrition-dev-s2",
+   "why": {
+    "correct": "$\\frac{13.7 - 1.9}{13.7} = 86\\%$ lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        13.7,
+        1.9
+       ]
+      },
+      13.7
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        13.7,
+        1.9
+       ]
+      },
+      "why": "That is the difference in percentage points. Divide it by 13.7."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.9,
+        13.7
+       ]
+      },
+      "why": "That is the share that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-nutrition-dev-6",
+   "unit": "infancy-physical",
+   "topic": "infant-nutrition-dev",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why could this trial change advice, when earlier studies of families could not?",
+   "stimulus": "infant-nutrition-dev-s2",
+   "options": [
+    "It was done in a large city",
+    "Its babies were healthier than most",
+    "It asked parents what they believed",
+    "Chance decided who ate peanut"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Advice on feeding has reversed more than once. Good trials are the reason to trust the present version more.",
+    "options": [
+     "Place is not the reason.",
+     "They had a high risk of allergy.",
+     "Beliefs were not the outcome.",
+     "Right: in ordinary life, families who fear allergy avoid peanut, so cause and effect are mixed."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-nutrition-dev-7",
+   "unit": "infancy-physical",
+   "topic": "infant-nutrition-dev",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A father wants to copy the trial at home. His baby has severe eczema. What is the sensible first step?",
+   "stimulus": "infant-nutrition-dev-s2",
+   "options": [
+    "Give whole peanuts at 4 months",
+    "Ask the baby's doctor first",
+    "Wait until the child is 5",
+    "Give peanut a single time and then stop"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For babies without eczema or food allergy, US advice is simply to include such foods with other foods once they eat solids.",
+    "options": [
+     "Whole nuts can choke a small child. The trial used smooth foods.",
+     "Right: with severe eczema, a test is often done before the first taste.",
+     "That was the group with more allergy.",
+     "The babies ate it several times a week."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-nutrition-dev-8",
+   "unit": "infancy-physical",
+   "topic": "infant-nutrition-dev",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which words describe Amadou and Tigist?",
+   "stimulus": "infant-nutrition-dev-s3",
+   "options": [
+    "Amadou is stunted, and Tigist shows wasting",
+    "Amadou shows wasting, and Tigist is stunted",
+    "Both are stunted",
+    "Neither has a problem, since Lucia is healthy too"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Short is slow and lasting. Thin is recent.",
+    "options": [
+     "Right: too short for age, and too thin for length.",
+     "It is the other way round.",
+     "Tigist has a typical length.",
+     "Both are far below the standard in one measure."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-nutrition-dev-9",
+   "unit": "infancy-physical",
+   "topic": "infant-nutrition-dev",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Who needs treatment most urgently?",
+   "stimulus": "infant-nutrition-dev-s3",
+   "options": [
+    "Amadou, since lost height is hard to make up",
+    "Lucia, since she is next",
+    "Tigist, since severe thinness can kill",
+    "The three children alike, since each lives in a poor district"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ready-to-use pastes with peanut, milk powder, oil and vitamins let most of these children be treated at home.",
+    "options": [
+     "Part of it can. But his state is not a sudden danger.",
+     "Her measures are typical.",
+     "Right: wasting is an emergency, treated with special food and medicine.",
+     "Their measures differ, and so does the danger."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-nutrition-dev-10",
+   "unit": "infancy-physical",
+   "topic": "infant-nutrition-dev",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In 2024, about 150 million children under 5 worldwide were stunted, about 23% of the age group (UNICEF, WHO and World Bank). Why is a short child not simply counted as \"from a short family\"?",
+   "stimulus": "infant-nutrition-dev-s3",
+   "options": [
+    "Because families do not differ in height",
+    "Because height is hard to measure in poor countries",
+    "Because short parents tend to have tall children",
+    "Because well-fed groups grow much alike"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One child can be short by family. A quarter of a population cannot.",
+    "options": [
+     "They do.",
+     "It is measured in many surveys.",
+     "That is not the case.",
+     "Right: WHO found this in six countries. When a quarter of children are far below, food and illness are the reason."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-nutrition-dev-11",
+   "unit": "infancy-physical",
+   "topic": "infant-nutrition-dev",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are not safe in the first year? Select all that apply.",
+   "options": [
+    "Honey",
+    "Cow's milk as the main drink",
+    "Mashed beans at 7 months",
+    "Smooth peanut butter mixed into porridge at 7 months"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Whole nuts, grapes and other hard or round foods are a choking danger well beyond the first year.",
+    "options": [
+     "Not safe before 12 months: it can carry spores that cause botulism in babies.",
+     "Not before 12 months: it has too little iron and is hard on the kidneys and gut.",
+     "A good source of iron at that age.",
+     "Fine for most babies. With severe eczema or an egg allergy, a doctor is asked first."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-nutrition-dev-12",
+   "unit": "infancy-physical",
+   "topic": "infant-nutrition-dev",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement compares breast milk and formula accurately? Select all that apply.",
+   "options": [
+    "Formula has the same antibodies as breast milk",
+    "Babies fed with formula do not grow well",
+    "Breastfed babies have fewer infections of gut and ear",
+    "Formula may be thinned with water to make it last"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Where water is not clean, the difference is much larger, since bottles carry germs.",
+    "options": [
+     "It has none of the mother's antibodies.",
+     "They grow well on it.",
+     "Accurate: this is among the best supported differences.",
+     "Never: it can lead to too little food and to dangerous changes in the blood."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-nutrition-dev-13",
+   "unit": "infancy-physical",
+   "topic": "infant-nutrition-dev",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A trial in Belarus found gut infections in 9.1% of babies in hospitals with a program to support nursing, and in 13.2% in the others. How many babies per 1,000 were spared an infection?",
+   "why": {
+    "correct": "$132 - 91 = 41$ per 1,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      132,
+      91
+     ]
+    },
+    "prob": false,
+    "unit": "per 1,000",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        13.2,
+        9.1
+       ]
+      },
+      "why": "That is per 100 babies. Multiply by 10."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          13.2,
+          9.1
+         ]
+        },
+        13.2
+       ]
+      },
+      "why": "That is the relative drop in percent. The question asks for a number per 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-nutrition-dev-14",
+   "unit": "infancy-physical",
+   "topic": "infant-nutrition-dev",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Nine-month-old Oskar closes his mouth and looks at the cat. His spoonful goes back into the bowl. \"He will be hungry later, and then we will offer again,\" says his mother. What is she practicing?",
+   "options": [
+    "Strict feeding by the clock",
+    "Responsive feeding",
+    "Exclusive breastfeeding",
+    "Neglect of his needs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The adult decides what is offered and when. The baby decides how much.",
+    "options": [
+     "She goes by his signs and not by the time.",
+     "Right: he shows that he has had enough, and she answers.",
+     "He is eating from a spoon.",
+     "She plans to offer food again soon."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-nutrition-dev-15",
+   "unit": "infancy-physical",
+   "topic": "infant-nutrition-dev",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do babies need far more food for each kilogram of body weight than adults do?",
+   "options": [
+    "They grow fast and lose heat quickly",
+    "They move more than adults",
+    "Their stomach is larger than that of adults",
+    "Milk contains hardly any energy"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A baby's brain alone uses about half of the energy that the body burns at rest.",
+    "options": [
+     "Right: growth, a large brain and a large surface for their size all cost energy.",
+     "A young baby moves little.",
+     "It is much smaller, which is why they eat so often.",
+     "About half of its energy comes from fat."
+    ]
+   }
+  },
+  {
+   "id": "dvp-infant-nutrition-dev-16",
+   "unit": "infancy-physical",
+   "topic": "infant-nutrition-dev",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about starting with other foods.",
+   "why": {
+    "correct": "Meat, beans and cereals with added iron are common choices."
+   },
+   "specific": {
+    "frame": "A baby is ready for the first foods at about ___, when it can ___. Early foods should supply ___, since the store from before birth is running out.",
+    "slots": {
+     "a": {
+      "label": "Age",
+      "options": [
+       "6 months",
+       "6 weeks"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The tongue still pushes food out at that age."
+      }
+     },
+     "b": {
+      "label": "Sign",
+      "options": [
+       "sit with support and hold its head steady",
+       "walk to the table"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That comes at about a year."
+      }
+     },
+     "c": {
+      "label": "Nutrient",
+      "options": [
+       "iron",
+       "sugar"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Added sugar is not needed, and US advice is to avoid it before age 2."
+      }
+     }
+    },
+    "model": "A baby is ready at about 6 months, when it can sit with support and hold its head steady. Early foods should supply iron."
+   }
+  }
+ ]
+}
