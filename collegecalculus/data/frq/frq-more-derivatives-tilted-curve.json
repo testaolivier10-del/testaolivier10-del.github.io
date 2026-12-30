@@ -140,7 +140,11 @@
      "mistakes": [
       {
        "value": -0.14,
-       "why": "You treated $y$ as a constant in $x + 4y$, or lost the second term of the quotient rule."
+       "why": "The second term of the quotient rule is missing: $-(2x + y)$ times the derivative of $x + 4y$."
+      },
+      {
+       "value": -0.08,
+       "why": "You treated $y$ as a constant in $x + 4y$. Its derivative is $1 + 4\\frac{dy}{dx}$, not 1."
       }
      ]
     }
