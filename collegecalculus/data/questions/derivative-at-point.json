@@ -249,6 +249,9 @@
       "expr": "-4 + 3h",
       "why": "You wrote $(2 + h)^2$ as $4 + h^2$. The middle term $4h$ is missing."
      }
+    ],
+    "forbid": [
+     "/"
     ]
    }
   },
@@ -529,24 +532,24 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "For the same function, $f'(a) = 2a - 6$. At which input is the tangent line horizontal?",
+   "q": "At an input $a$, a function has the slope $f'(a) = 4a - 12$. At which input is the tangent line horizontal?",
    "why": {
-    "correct": "A horizontal line has slope 0. $2a - 6 = 0$ gives $a = 3$, the lowest point of the parabola."
+    "correct": "A horizontal line has slope 0. $4a - 12 = 0$ gives $a = 3$."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      6,
-      2
+      12,
+      4
      ]
     },
     "prob": false,
     "tol": 0.01,
     "mistakes": [
      {
-      "value": -9,
-      "why": "That is the height of the curve there. The question asks for the input."
+      "value": -12,
+      "why": "That is the slope at $a = 0$. The question asks for the input where the slope is 0."
      }
     ]
    }
