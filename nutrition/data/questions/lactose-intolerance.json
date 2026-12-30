@@ -1,0 +1,641 @@
+{
+ "stimuli": {
+  "lactose-intolerance-s1": {
+   "kind": "quantitative",
+   "title": "Breath after a drink of milk",
+   "text": "Three adults drink 500 mL of milk. Hydrogen in their breath is measured in parts per million (ppm). In this clinic, a rise of 20 ppm or more over the start counts as positive.",
+   "invented": true,
+   "table": {
+    "caption": "Breath hydrogen (ppm) (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Rosa",
+     "Theo",
+     "Wen"
+    ],
+    "rows": [
+     [
+      "0",
+      "4",
+      "6",
+      "3"
+     ],
+     [
+      "60",
+      "5",
+      "14",
+      "7"
+     ],
+     [
+      "120",
+      "6",
+      "41",
+      "30"
+     ],
+     [
+      "180",
+      "5",
+      "62",
+      "38"
+     ]
+    ]
+   }
+  },
+  "lactose-intolerance-s2": {
+   "kind": "quantitative",
+   "title": "Lactose on the table",
+   "text": "Typical amounts of lactose.",
+   "source": "Rounded from Penn State Extension, Lactose Intolerance",
+   "table": {
+    "caption": "Lactose in dairy foods",
+    "cols": [
+     "Food",
+     "Lactose (g)"
+    ],
+    "rows": [
+     [
+      "Milk, 1 cup",
+      "12"
+     ],
+     [
+      "Lactose-free milk, 1 cup",
+      "0"
+     ],
+     [
+      "Plain Greek yogurt, 5 oz",
+      "3"
+     ],
+     [
+      "Cottage cheese, 1/2 cup",
+      "3"
+     ],
+     [
+      "Cheddar, 1 oz",
+      "0.5"
+     ]
+    ]
+   }
+  },
+  "lactose-intolerance-s3": {
+   "kind": "quantitative",
+   "title": "Genes and milk",
+   "text": "Adults in three invented towns give a cheek sample and take a breath test.",
+   "invented": true,
+   "table": {
+    "caption": "Two results for each town (invented data for practice)",
+    "cols": [
+     "Town",
+     "Tested",
+     "With a lactase persistence variant",
+     "Positive breath test"
+    ],
+    "rows": [
+     [
+      "Northhaven",
+      "200",
+      "172",
+      "30"
+     ],
+     [
+      "Lakeside",
+      "200",
+      "90",
+      "112"
+     ],
+     [
+      "Eastport",
+      "200",
+      "14",
+      "184"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-lactose-intolerance-1",
+   "unit": "carbohydrates",
+   "topic": "lactose-intolerance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is lactose intolerance?",
+   "options": [
+    "An attack of the immune system on milk protein",
+    "A lack of lactose in the diet",
+    "Symptoms from lactose that was not digested",
+    "An infection carried by milk that was not heated"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two parts belong to the definition: lactose escapes digestion, and the person has symptoms.",
+    "options": [
+     "That is a milk allergy, a different condition.",
+     "Lactose is not an essential nutrient.",
+     "Right: too little lactase, and symptoms as a result.",
+     "That would be food poisoning."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lactose-intolerance-2",
+   "unit": "carbohydrates",
+   "topic": "lactose-intolerance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the largest rise in ppm for Wen?",
+   "stimulus": "lactose-intolerance-s1",
+   "why": {
+    "correct": "$38 - 3 = 35$ ppm, so the test is positive."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      38,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "ppm",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 38,
+      "why": "That is the reading. Subtract the value at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-lactose-intolerance-3",
+   "unit": "carbohydrates",
+   "topic": "lactose-intolerance",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where does the hydrogen come from?",
+   "stimulus": "lactose-intolerance-s1",
+   "options": [
+    "From lactase as it splits the lactose in milk",
+    "From bacteria in the colon",
+    "From acid in the stomach",
+    "From milk fat burned in muscle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Some of the gas enters the blood and leaves through the lungs. The breath tells what happens in the colon.",
+    "options": [
+     "That gives glucose and galactose and no gas.",
+     "Right: human cells do not make hydrogen gas.",
+     "That is a different form of hydrogen, and it is not breathed out as gas.",
+     "Burning fuel gives carbon dioxide and water."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lactose-intolerance-4",
+   "unit": "carbohydrates",
+   "topic": "lactose-intolerance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Wen has no symptoms at all after the milk. Which description fits?",
+   "stimulus": "lactose-intolerance-s1",
+   "options": [
+    "Lactose intolerance without malabsorption",
+    "A milk allergy that was found early",
+    "Normal digestion of lactose",
+    "Malabsorption without intolerance"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many people with little lactase notice nothing after ordinary amounts of milk.",
+    "options": [
+     "Intolerance needs symptoms, and Wen has none.",
+     "The test does not look at the immune system.",
+     "The hydrogen shows that lactose reached the colon.",
+     "Right: the breath test is positive, and there are no symptoms."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lactose-intolerance-5",
+   "unit": "carbohydrates",
+   "topic": "lactose-intolerance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the rise start only after about an hour?",
+   "stimulus": "lactose-intolerance-s1",
+   "options": [
+    "The milk has to reach the colon",
+    "Lactase needs an hour to begin working",
+    "The lungs store hydrogen for an hour",
+    "Milk needs an hour to turn sour"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A very early rise can mean that bacteria are growing in the small intestine, where few belong.",
+    "options": [
+     "Right: the bacteria that make the gas live there.",
+     "If lactase did the job, there would be no rise.",
+     "Lungs do not store it.",
+     "It is not the milk turning sour that is measured."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lactose-intolerance-6",
+   "unit": "carbohydrates",
+   "topic": "lactose-intolerance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many ounces of cheddar hold as much lactose as one cup of milk?",
+   "stimulus": "lactose-intolerance-s2",
+   "why": {
+    "correct": "$\\frac{12}{0.5} = 24$ oz."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "oz",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        12,
+        0.5
+       ]
+      },
+      "why": "Divide the lactose in the milk by the lactose in one ounce."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-lactose-intolerance-7",
+   "unit": "carbohydrates",
+   "topic": "lactose-intolerance",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does aged cheese hold so little?",
+   "stimulus": "lactose-intolerance-s2",
+   "options": [
+    "The heat of aging breaks lactose down",
+    "Cows that give milk for cheese make less lactose",
+    "It drains off, and bacteria use the rest",
+    "Salt turns lactose into fat"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The bacteria that make cheese and yogurt live on lactose.",
+    "options": [
+     "Cheese ages in a cool room.",
+     "The milk is much the same.",
+     "Right: most of the lactose is in the whey, the liquid that is drained from the curds.",
+     "Salt does not do that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lactose-intolerance-8",
+   "unit": "carbohydrates",
+   "topic": "lactose-intolerance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An invented adult gets symptoms from more than 14 g of lactose at once. Which meal goes over that?",
+   "stimulus": "lactose-intolerance-s2",
+   "options": [
+    "A cup of milk with a slice of bread",
+    "A cup of milk with cottage cheese",
+    "Greek yogurt with cottage cheese",
+    "Lactose-free milk with cheddar"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The dose matters. Most people with intolerance can handle some lactose.",
+    "options": [
+     "That is 12 g.",
+     "Right: $12 + 3 = 15$ g.",
+     "That is 6 g.",
+     "That is 0.5 g."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lactose-intolerance-9",
+   "unit": "carbohydrates",
+   "topic": "lactose-intolerance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the adults in Eastport had a positive breath test?",
+   "stimulus": "lactose-intolerance-s3",
+   "why": {
+    "correct": "$\\frac{184}{200} \\times 100 = 92\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      184,
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        14,
+        200
+       ]
+      },
+      "why": "That is the share with the gene variant."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-lactose-intolerance-10",
+   "unit": "carbohydrates",
+   "topic": "lactose-intolerance",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What pattern do the three towns show?",
+   "stimulus": "lactose-intolerance-s3",
+   "options": [
+    "The more people carry the variant, the fewer have a positive test",
+    "The variant and the test have nothing to do with each other",
+    "The more people carry the variant, the more have a positive test",
+    "Eastport has the most adults who digest lactose"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One copy of the variant is enough to keep making lactase.",
+    "options": [
+     "Right: 86%, 45% and 7% carry it, and 15%, 56% and 92% test positive.",
+     "They move in opposite directions in all three towns.",
+     "It is the other way around.",
+     "It has the fewest."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lactose-intolerance-11",
+   "unit": "carbohydrates",
+   "topic": "lactose-intolerance",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"Lactose malabsorption is a disease that some towns have more of.\" What is the best reply?",
+   "stimulus": "lactose-intolerance-s3",
+   "options": [
+    "Correct, since a positive test means illness",
+    "Correct, since most adults in the world digest lactose well",
+    "Wrong, since the three towns have the same number of cases",
+    "Less lactase after childhood is the usual human pattern"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Young mammals need lactase for milk, and most make less of it once they are weaned.",
+    "options": [
+     "A positive test means that lactose reached the colon.",
+     "Most do not.",
+     "They have 30, 112 and 184.",
+     "Right: about two thirds of people worldwide have it. Persistence is the newer trait."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lactose-intolerance-12",
+   "unit": "carbohydrates",
+   "topic": "lactose-intolerance",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two conditions, one food.",
+   "why": {
+    "correct": "An allergy can be dangerous in tiny amounts. Intolerance is unpleasant and depends on the dose."
+   },
+   "specific": {
+    "frame": "Lactose intolerance is a problem with a ___. A milk allergy is a reaction of the ___ to milk ___.",
+    "slots": {
+     "a": {
+      "label": "Kind",
+      "options": [
+       "sugar",
+       "fat"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Lactose is a carbohydrate and not a fat."
+      }
+     },
+     "b": {
+      "label": "System",
+      "options": [
+       "immune system",
+       "stomach acid"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Acid does not react to milk in an allergy."
+      }
+     },
+     "c": {
+      "label": "Part",
+      "options": [
+       "protein",
+       "sugar"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The sugar causes intolerance, not allergy."
+      }
+     }
+    },
+    "model": "Lactose intolerance is a problem with a sugar. A milk allergy is a reaction of the immune system to milk protein."
+   }
+  },
+  {
+   "id": "ntr-lactose-intolerance-13",
+   "unit": "carbohydrates",
+   "topic": "lactose-intolerance",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Undigested lactose causes loose stool. How?",
+   "options": [
+    "It scrapes the lining of the colon",
+    "It holds water in the gut",
+    "It stops the kidneys from making urine",
+    "It blocks the pancreas"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Bacteria add gas and acids, and that gives cramps and bloating.",
+    "options": [
+     "It is dissolved and does no such damage.",
+     "Right: dissolved sugar draws water in and keeps it there.",
+     "The kidneys are not involved.",
+     "The pancreas works normally."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lactose-intolerance-14",
+   "unit": "carbohydrates",
+   "topic": "lactose-intolerance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After a week of stomach flu, a child who drank milk without trouble gets diarrhea from it. Two months later milk is fine again. What happened?",
+   "options": [
+    "A gene for lactase was lost and came back",
+    "The child became allergic to milk and recovered in weeks",
+    "The infection damaged the villi, and they healed",
+    "The virus used up the lactose in the milk"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is secondary lactase deficiency. The cause is the damage, not the genes.",
+    "options": [
+     "Genes do not change like that.",
+     "An allergy usually lasts far longer and has other signs.",
+     "Right: lactase sits on the tips of the villi, so it is lost first and returns last.",
+     "A virus does not digest sugar."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lactose-intolerance-15",
+   "unit": "carbohydrates",
+   "topic": "lactose-intolerance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A glass of milk has 12 g of lactose. An enzyme tablet splits 75% of it. How many grams are left to reach the colon if the person makes no lactase?",
+   "why": {
+    "correct": "25% is left: $12 \\times 0.25 = 3$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      0.25
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        12,
+        0.75
+       ]
+      },
+      "why": "That is the part that was split."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-lactose-intolerance-16",
+   "unit": "carbohydrates",
+   "topic": "lactose-intolerance",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person avoids all dairy foods because of lactose. Which nutrients deserve a second look in the diet? Select all that apply.",
+   "options": [
+    "Calcium",
+    "Vitamin C",
+    "Vitamin D",
+    "Fiber"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Lactose-free milk, fortified soy drinks and hard cheese bring the same nutrients with little or no lactose.",
+    "options": [
+     "Right: dairy is the largest source in many diets.",
+     "Not right: dairy has very little to begin with.",
+     "Right: in the US it is added to milk.",
+     "Not right: milk has none, so none is lost."
+    ]
+   }
+  },
+  {
+   "id": "ntr-lactose-intolerance-17",
+   "unit": "carbohydrates",
+   "topic": "lactose-intolerance",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements are right? Select all that apply.",
+   "options": [
+    "Lactose intolerance damages the lining of the gut",
+    "Many people with it can drink some milk with a meal",
+    "Lactose-free milk has had its calcium taken out",
+    "Goat milk is free of lactose"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Food slows the stomach, so lactose arrives in smaller amounts.",
+    "options": [
+     "Not right: it is unpleasant and does no lasting harm to the gut.",
+     "Right: about 12 g at a time gives most of them few symptoms or none.",
+     "Not right: lactase is added, and the calcium stays.",
+     "Not right: it has nearly as much as cow milk."
+    ]
+   }
+  }
+ ]
+}

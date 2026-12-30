@@ -674,7 +674,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "lactose intolerance explained"
   },
@@ -4419,6 +4423,60 @@
    "taughtIn": "carbohydrate-digestion",
    "dependsOn": [
     "sodium-glucose-cotransport"
+   ]
+  },
+  {
+   "id": "lactose-malabsorption",
+   "term": "lactose malabsorption",
+   "aliases": [],
+   "taughtIn": "lactose-intolerance",
+   "dependsOn": [
+    "lactase",
+    "malabsorption"
+   ]
+  },
+  {
+   "id": "lactose-intolerance",
+   "term": "lactose intolerance",
+   "aliases": [
+    "lactose intolerant"
+   ],
+   "taughtIn": "lactose-intolerance",
+   "dependsOn": [
+    "lactose-malabsorption"
+   ]
+  },
+  {
+   "id": "lactase-persistence",
+   "term": "lactase persistence",
+   "aliases": [
+    "lactase persistent"
+   ],
+   "taughtIn": "lactose-intolerance",
+   "dependsOn": [
+    "lactase"
+   ]
+  },
+  {
+   "id": "hydrogen-breath-test",
+   "term": "hydrogen breath test",
+   "aliases": [
+    "hydrogen breath tests"
+   ],
+   "taughtIn": "lactose-intolerance",
+   "dependsOn": [
+    "lactose-malabsorption",
+    "fermentation"
+   ]
+  },
+  {
+   "id": "secondary-lactase-deficiency",
+   "term": "secondary lactase deficiency",
+   "aliases": [],
+   "taughtIn": "lactose-intolerance",
+   "dependsOn": [
+    "lactase",
+    "villus"
    ]
   }
  ],
