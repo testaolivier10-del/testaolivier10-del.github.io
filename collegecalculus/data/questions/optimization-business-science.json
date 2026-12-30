@@ -1,0 +1,702 @@
+{
+ "stimuli": {
+  "optimization-business-science-s1": {
+   "kind": "quantitative",
+   "title": "Lantern tour on a lake",
+   "text": "A company runs one evening boat tour. The price at which it sells $q$ seats is $p(q) = 90 - 0.5q$ dollars. The cost of the evening is $C(q) = 600 + 18q + 0.1q^2$ dollars.",
+   "invented": true,
+   "table": {
+    "caption": "Prices and costs from the two formulas (invented data for practice)",
+    "cols": [
+     "Seats $q$",
+     "20",
+     "40",
+     "80"
+    ],
+    "rows": [
+     [
+      "Price $p(q)$ (dollars)",
+      "80",
+      "70",
+      "50"
+     ],
+     [
+      "Cost $C(q)$ (dollars)",
+      "1,000",
+      "1,480",
+      "2,680"
+     ]
+    ]
+   }
+  },
+  "optimization-business-science-s2": {
+   "kind": "quantitative",
+   "title": "How much to order",
+   "text": "A cafe uses 1,200 kg of coffee a year. Each delivery costs 24 dollars, whatever its size. Storing coffee costs 4 dollars per kg and year. With orders of $q$ kg there are $\\frac{1200}{q}$ deliveries a year, and on average $\\frac{q}{2}$ kg lie in storage.",
+   "invented": true,
+   "table": {
+    "caption": "Three order sizes (invented data for practice)",
+    "cols": [
+     "Order size $q$ (kg)",
+     "60",
+     "100",
+     "200"
+    ],
+    "rows": [
+     [
+      "Deliveries a year",
+      "20",
+      "12",
+      "6"
+     ],
+     [
+      "Average in storage (kg)",
+      "30",
+      "50",
+      "100"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-optimization-business-science-1",
+   "unit": "optimization-newton",
+   "topic": "optimization-business-science",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the profit $P$ as a function of $q$.",
+   "stimulus": "optimization-business-science-s1",
+   "why": {
+    "correct": "The revenue is $q \\cdot p(q) = 90q - 0.5q^2$. Subtract the cost: $P(q) = 72q - 0.6q^2 - 600$."
+   },
+   "expr": {
+    "answer": "72q-0.6q^2-600",
+    "lhs": "P(q) =",
+    "vars": [
+     "q"
+    ],
+    "domain": [
+     1,
+     100
+    ],
+    "mistakes": [
+     {
+      "expr": "72q-0.4q^2-600",
+      "why": "Subtract the whole cost: $-0.5q^2 - 0.1q^2 = -0.6q^2$."
+     },
+     {
+      "expr": "90-0.5q-600-18q-0.1q^2",
+      "why": "You used the price instead of the revenue. Multiply the price by $q$ first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-optimization-business-science-2",
+   "unit": "optimization-newton",
+   "topic": "optimization-business-science",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many seats give the largest profit?",
+   "stimulus": "optimization-business-science-s1",
+   "why": {
+    "correct": "$P'(q) = 72 - 1.2q$ is 0 at $q = 60$ and changes from positive to negative there."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      72,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 90,
+      "why": "That is where the revenue is largest. The cost matters too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-optimization-business-science-3",
+   "unit": "optimization-newton",
+   "topic": "optimization-business-science",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What ticket price should the company set, in dollars?",
+   "stimulus": "optimization-business-science-s1",
+   "why": {
+    "correct": "To sell 60 seats the price has to be $p(60) = 90 - 30 = 60$ dollars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      90,
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 1560,
+      "why": "That is the profit in dollars. The question asks for the price of one seat."
+     },
+     {
+      "value": 30,
+      "why": "That is the marginal revenue at 60 seats. The price is $p(60)$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-optimization-business-science-4",
+   "unit": "optimization-newton",
+   "topic": "optimization-business-science",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The boat has just 45 seats. What is the largest possible profit now, in dollars?",
+   "stimulus": "optimization-business-science-s1",
+   "why": {
+    "correct": "On $[0, 45]$ the profit still increases, since $P'(q) \\gt 0$ up to 60. So the best choice is the end, 45 seats: $3,240 - 1,215 - 600 = 1,425$ dollars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "value",
+     "args": [
+      "72x-0.6x^2-600",
+      45
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 1560,
+      "why": "That is the profit with 60 seats, which the boat does not have."
+     },
+     {
+      "value": 2025,
+      "why": "Subtract the fixed cost of 600 dollars as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-optimization-business-science-5",
+   "unit": "optimization-newton",
+   "topic": "optimization-business-science",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the yearly cost $K(q)$ of deliveries and storage together.",
+   "stimulus": "optimization-business-science-s2",
+   "why": {
+    "correct": "Deliveries cost $24 \\cdot \\frac{1200}{q} = \\frac{28800}{q}$ dollars and storage costs $4 \\cdot \\frac{q}{2} = 2q$ dollars."
+   },
+   "expr": {
+    "answer": "28800/q+2q",
+    "lhs": "K(q) =",
+    "vars": [
+     "q"
+    ],
+    "domain": [
+     20,
+     300
+    ],
+    "mistakes": [
+     {
+      "expr": "28800/q+4q",
+      "why": "On average half of an order is in storage, not all of it."
+     },
+     {
+      "expr": "1200/q+2q",
+      "why": "Each delivery costs 24 dollars. Multiply the number of deliveries by 24."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-optimization-business-science-6",
+   "unit": "optimization-newton",
+   "topic": "optimization-business-science",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which order size costs least, in kg?",
+   "stimulus": "optimization-business-science-s2",
+   "why": {
+    "correct": "$K'(q) = -\\frac{28800}{q^2} + 2 = 0$ gives $q^2 = 14400$, so $q = 120$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        28800,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 14400,
+      "why": "That is $q^2$. Take the square root."
+     },
+     {
+      "value": 480,
+      "why": "That is the lowest yearly cost in dollars."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-optimization-business-science-7",
+   "unit": "optimization-newton",
+   "topic": "optimization-business-science",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is special about the two parts of the cost at the best order size?",
+   "stimulus": "optimization-business-science-s2",
+   "options": [
+    "The delivery cost is 0",
+    "The storage cost is as small as it can be",
+    "They are equal, 240 dollars each",
+    "The delivery cost is twice the storage cost"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This holds for each sum $\\frac{a}{q} + bq$ with positive $a$ and $b$. At the lowest point $\\frac{a}{q^2} = b$, so $\\frac{a}{q} = bq$.",
+    "options": [
+     "It is 240 dollars a year.",
+     "Smaller orders would lower the storage cost further.",
+     "Right: $\\frac{28800}{120} = 240$ and $2 \\cdot 120 = 240$.",
+     "Put 120 into both terms. Each gives 240."
+    ]
+   }
+  },
+  {
+   "id": "ccl-optimization-business-science-8",
+   "unit": "optimization-newton",
+   "topic": "optimization-business-science",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In general, let $D$ be the yearly use, $k$ the cost of one delivery and $h$ the storage cost per kg and year. Find the best $q$.",
+   "stimulus": "optimization-business-science-s2",
+   "why": {
+    "correct": "$K(q) = \\frac{kD}{q} + \\frac{hq}{2}$ and $K'(q) = -\\frac{kD}{q^2} + \\frac{h}{2} = 0$. So $q^2 = \\frac{2kD}{h}$."
+   },
+   "expr": {
+    "answer": "sqrt(2D*k/h)",
+    "lhs": "q =",
+    "vars": [
+     "D",
+     "k",
+     "h"
+    ],
+    "domain": {
+     "D": [
+      5,
+      20
+     ],
+     "k": [
+      2,
+      9
+     ],
+     "h": [
+      1,
+      4
+     ]
+    },
+    "mistakes": [
+     {
+      "expr": "sqrt(D*k/h)",
+      "why": "The storage cost is $\\frac{hq}{2}$. Its derivative $\\frac{h}{2}$ brings a factor 2."
+     },
+     {
+      "expr": "2D*k/h",
+      "why": "That is $q^2$. Take the square root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-optimization-business-science-9",
+   "unit": "optimization-newton",
+   "topic": "optimization-business-science",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "At the number of units with the largest profit, inside the possible range, what is true?",
+   "options": [
+    "The revenue is the largest that can be reached",
+    "Marginal revenue equals marginal cost",
+    "Revenue equals cost",
+    "The marginal cost is 0"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One more unit brings in just as much as it costs. Before that point it brings more, after it less.",
+    "options": [
+     "Past the best point revenue may still grow, but cost grows faster.",
+     "Right: $P'(q) = R'(q) - C'(q) = 0$.",
+     "Then the profit is 0.",
+     "One more unit still costs something there."
+    ]
+   }
+  },
+  {
+   "id": "ccl-optimization-business-science-10",
+   "unit": "optimization-newton",
+   "topic": "optimization-business-science",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 300 units a month, a workshop has a marginal revenue of 42 dollars and a marginal cost of 35 dollars. What does this suggest?",
+   "options": [
+    "Make a little more, since the next unit adds about 7 dollars of profit",
+    "Make a little less, since each unit now costs more than it brings in",
+    "Stay at 300, since the profit is at its largest there",
+    "Raise the price, since the profit is 7 dollars"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "$P'(300) \\approx 42 - 35 = 7$.",
+    "options": [
+     "Right: the profit still rises at this point.",
+     "The next unit brings in 42 and costs 35.",
+     "At the largest profit the two numbers would be equal.",
+     "7 dollars is the change for one more unit, not the total."
+    ]
+   }
+  },
+  {
+   "id": "ccl-optimization-business-science-11",
+   "unit": "optimization-newton",
+   "topic": "optimization-business-science",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A shop sells $q$ umbrellas a week at a price of $p(q) = 36 - 0.2q$ dollars. Each one costs the shop 12 dollars. How many should it sell for the largest profit?",
+   "why": {
+    "correct": "$P(q) = 36q - 0.2q^2 - 12q = 24q - 0.2q^2$ and $P'(q) = 24 - 0.4q$, which is 0 at 60."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        36,
+        12
+       ]
+      },
+      0.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 90,
+      "why": "That is where the revenue is largest. Include the cost of 12 dollars each."
+     },
+     {
+      "value": 120,
+      "why": "The derivative of $0.2q^2$ is $0.4q$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-optimization-business-science-12",
+   "unit": "optimization-newton",
+   "topic": "optimization-business-science",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An enzyme works at the rate $v(s) = \\frac{60s}{s^2 + 4s + 9}$ when the concentration of its substrate is $s$. Too much substrate slows it down. At which $s$ is it fastest?",
+   "why": {
+    "correct": "$v'(s) = \\frac{60(9 - s^2)}{(s^2 + 4s + 9)^2}$ changes from positive to negative at $s = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the greatest rate $v(3)$, not the concentration."
+     },
+     {
+      "value": 9,
+      "why": "$s^2 = 9$. Take the square root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-optimization-business-science-13",
+   "unit": "optimization-newton",
+   "topic": "optimization-business-science",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A fish population of size $N$ grows by $G(N) = 0.3N\\left(1 - \\frac{N}{K}\\right)$ fish a year, where $K$ is a positive constant. At which $N$ is the growth fastest?",
+   "why": {
+    "correct": "$G(N) = 0.3N - \\frac{0.3N^2}{K}$ and $G'(N) = 0.3 - \\frac{0.6N}{K}$, which is 0 at $N = \\frac{K}{2}$."
+   },
+   "expr": {
+    "answer": "K/2",
+    "lhs": "N =",
+    "vars": [
+     "K"
+    ],
+    "domain": [
+     100,
+     900
+    ],
+    "mistakes": [
+     {
+      "expr": "K",
+      "why": "At $N = K$ the growth is 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-optimization-business-science-14",
+   "unit": "optimization-newton",
+   "topic": "optimization-business-science",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A small plane burns $f(v) = \\frac{v^2}{800} + \\frac{8000}{v}$ liters per hour at a speed of $v$ km/h. At which speed, in km/h, does it burn the least per hour? Give a whole number.",
+   "why": {
+    "correct": "$f'(v) = \\frac{v}{400} - \\frac{8000}{v^2} = 0$ gives $v^3 = 3,200,000$, so $v \\approx 147$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        3200000,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          3
+         ]
+        }
+       ]
+      },
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 185.7,
+      "why": "The derivative of $\\frac{v^2}{800}$ is $\\frac{2v}{800} = \\frac{v}{400}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-optimization-business-science-15",
+   "unit": "optimization-newton",
+   "topic": "optimization-business-science",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The pilot wants to fly 500 km with the least fuel in all, not per hour. Which function should be minimized?",
+   "options": [
+    "$f(v)$, as before",
+    "$v \\cdot f(v)$",
+    "$\\frac{500}{v}$, since a short flight is best",
+    "$\\frac{500f(v)}{v}$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Check the units: liters per hour times hours gives liters. The best speed for the distance is higher than the best speed for the time in the air.",
+    "options": [
+     "The slowest burn per hour also takes the most hours.",
+     "Fuel per hour times km per hour is not an amount of fuel.",
+     "That is the time of the flight. It says nothing about fuel.",
+     "Right: the flight takes $\\frac{500}{v}$ hours, and each hour burns $f(v)$ liters."
+    ]
+   }
+  },
+  {
+   "id": "ccl-optimization-business-science-16",
+   "unit": "optimization-newton",
+   "topic": "optimization-business-science",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes leave the best number of seats unchanged? The profit is $P(q) = R(q) - C(q)$. Select all that apply.",
+   "options": [
+    "A higher fixed cost for the evening",
+    "A higher cost for each seat",
+    "A demand function that is steeper",
+    "Counting the profit in cents instead of dollars"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Adding a constant or multiplying by a positive one does not move a peak sideways.",
+    "options": [
+     "Right: a constant disappears in the derivative.",
+     "This changes the marginal cost and with it the best number.",
+     "This changes the marginal revenue.",
+     "Right: all values are multiplied by 100, and the highest point stays where it is."
+    ]
+   }
+  },
+  {
+   "id": "ccl-optimization-business-science-17",
+   "unit": "optimization-newton",
+   "topic": "optimization-business-science",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cost function has $C'(q) = 14$ and a revenue function has $R'(q) = 14$ at $q = 80$. What else do you need for a maximum of the profit there?",
+   "options": [
+    "$R(80) = C(80)$",
+    "$C''(80) \\lt 0$, so that the cost graph is a cap there",
+    "$R''(80) \\lt C''(80)$",
+    "$R'(80) \\gt 0$"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Equal slopes make 80 a critical number. It could also be the place with the smallest profit.",
+    "options": [
+     "That would mean a profit of 0.",
+     "The bend of the cost alone does not decide.",
+     "Right: then $P''(80) = R''(80) - C''(80)$ is negative.",
+     "It is 14, but that does not separate a maximum from a minimum."
+    ]
+   }
+  },
+  {
+   "id": "ccl-optimization-business-science-18",
+   "unit": "optimization-newton",
+   "topic": "optimization-business-science",
+   "type": "specific",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Each year a town pays for potholes and for new road surface. If it renews the surface every $T$ years, the surface costs $\\frac{90}{T}$ and the potholes $0.4T$, in thousand dollars per year. Explain the best $T$.",
+   "why": {
+    "correct": "Orders, repairs, cleaning, checkups: whenever one cost falls and another rises, the same function appears."
+   },
+   "specific": {
+    "frame": "A long gap between renewals makes the surface cost ___ and the pothole cost ___. The total cost has the derivative ___, which is 0 at T = ___ years.",
+    "slots": {
+     "a": {
+      "label": "Surface",
+      "options": [
+       "small",
+       "large"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The cost 90/T is spread over more years."
+      }
+     },
+     "b": {
+      "label": "Potholes",
+      "options": [
+       "large",
+       "small"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The cost 0.4T grows with the gap."
+      }
+     },
+     "c": {
+      "label": "Derivative",
+      "options": [
+       "0.4 − 90/T²",
+       "0.4 + 90/T²"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The derivative of 90/T is −90/T²."
+      }
+     },
+     "d": {
+      "label": "Best gap",
+      "options": [
+       "15",
+       "225"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is T squared. Take the square root."
+      }
+     }
+    },
+    "model": "A long gap between renewals makes the surface cost small and the pothole cost large. The total cost has the derivative 0.4 − 90/T², which is 0 at T = 15 years."
+   }
+  }
+ ]
+}

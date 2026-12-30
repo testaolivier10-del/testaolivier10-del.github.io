@@ -1,0 +1,71 @@
+{
+ "topic": "optimization-business-science",
+ "hook": "A tour boat leaves the pier with a third of its seats empty. That looks like bad business. With a lower price every seat would be taken. But the owner did the calculus: a full boat would earn less.",
+ "prereq": [
+  {
+   "q": "What does $C'(100) = 12$ mean for a cost function in dollars?",
+   "options": [
+    "the next unit costs about 12 dollars",
+    "100 units cost 12 dollars",
+    "each of the 100 units costs 12 dollars"
+   ],
+   "correct": 0,
+   "why": "The marginal cost is the rate at which the cost grows.",
+   "review": "rates-of-change"
+  },
+  {
+   "q": "What do you do first in an optimization problem with two variables?",
+   "options": [
+    "use the constraint to remove one of them",
+    "differentiate both",
+    "set both equal to 0"
+   ],
+   "correct": 0,
+   "why": "The objective function should have one variable.",
+   "review": "optimization-geometry"
+  }
+ ],
+ "figure": {
+  "figure": "optimization-business-science-gap",
+  "caption": "Slide a ruler up and down between the curves. The gap is largest where the two tangent lines are parallel."
+ },
+ "chain": [
+  {
+   "cause": "A lower price",
+   "effect": "sells more units"
+  },
+  {
+   "cause": "More units",
+   "effect": "raise both revenue and cost"
+  },
+  {
+   "cause": "As long as one more unit brings in more than it costs",
+   "effect": "the profit grows"
+  },
+  {
+   "cause": "Marginal revenue equals marginal cost",
+   "effect": "the profit is at its peak"
+  }
+ ],
+ "ideas": [
+  "Revenue is price times quantity. Profit is revenue minus cost.",
+  "Inside the range, the best quantity has equal marginal revenue and marginal cost.",
+  "A sum of a falling and a rising term has its lowest point where the two pulls balance.",
+  "Check the range: seats, storage or speed limits can move the answer to an end."
+ ],
+ "misconception": {
+  "wrong": "The largest revenue gives the largest profit.",
+  "right": "The last units may cost more than they bring in. Compare the slopes, not the heights."
+ },
+ "check": [
+  "ccl-optimization-business-science-9",
+  "ccl-optimization-business-science-1",
+  "ccl-optimization-business-science-2",
+  "ccl-optimization-business-science-3",
+  "ccl-optimization-business-science-5",
+  "ccl-optimization-business-science-6",
+  "ccl-optimization-business-science-10",
+  "ccl-optimization-business-science-14"
+ ],
+ "summary": "Business and science problems use the same five moves. The objective is a profit, a cost, a rate or an amount of fuel. Profit peaks where marginal revenue equals marginal cost. Costs that pull in opposite directions balance at the lowest point of their sum. Then check the range and answer with units."
+}

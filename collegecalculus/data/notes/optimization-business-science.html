@@ -1,0 +1,50 @@
+<p>The best shape was a question of geometry. The best price, the best order and the best speed are questions of the same kind. The words change, and the calculus stays.</p>
+
+<h2>Price, revenue, profit</h2>
+<p>If you want to sell more, you usually have to ask for less. The <b>demand function</b> $p(q)$ gives the price at which $q$ units find a buyer. From it you get everything else:</p>
+<table class="compare">
+<thead><tr><th>Quantity</th><th>Formula</th><th>Derivative</th></tr></thead>
+<tbody>
+<tr><th>Revenue</th><td>$R(q) = q \cdot p(q)$</td><td>marginal revenue $R'(q)$</td></tr>
+<tr><th>Cost</th><td>$C(q)$</td><td>marginal cost $C'(q)$</td></tr>
+<tr><th>Profit</th><td>$P(q) = R(q) - C(q)$</td><td>$P'(q) = R'(q) - C'(q)$</td></tr>
+</tbody>
+</table>
+<p>The third function is the <b>profit function</b>. Where it is largest inside the range, its derivative is 0. So we have the <b>marginal profit rule</b>: at the largest profit, marginal revenue equals marginal cost. It makes sense without a formula, too. As long as the next unit brings in more than it costs, go on. When it brings in less, you have gone too far.</p>
+<div class="worked">
+<p><b>Worked problem: a pottery class.</b> A studio fills $q$ places a week at a price of $p(q) = 80 - 2q$ dollars. The week costs $C(q) = 150 + 8q + q^2$ dollars. Find the best number of places and the price.</p>
+<p><b>1. Revenue:</b> $R(q) = 80q - 2q^2$.</p>
+<p><b>2. Slopes:</b> $R'(q) = 80 - 4q$ and $C'(q) = 8 + 2q$.</p>
+<p><b>3. Equal slopes:</b> $80 - 4q = 8 + 2q$ gives $q = 12$.</p>
+<p><b>4. Reason:</b> $P''(q) = -4 - 2 = -6$ is negative for each $q$, so this is the absolute maximum.</p>
+<p><b>5. Answer:</b> 12 places at $p(12) = 56$ dollars. The profit is $672 - 390 = 282$ dollars a week.</p>
+</div>
+<figure id="fig-gap" data-fig="optimization-business-science-gap"><figcaption>Revenue and cost of a boat tour. The profit is the length of the black line.</figcaption></figure>
+<p>Note that the fixed cost, 150 dollars in the example, does not change the best quantity. It is a constant, so its derivative is 0. It decides whether the class is worth running at all.</p>
+<p>The model treats $q$ as any real number. Places and seats are whole numbers, so if the calculus says 12.4, compare 12 and 13.</p>
+
+<h2>One cost falls, another rises</h2>
+<p>Many decisions are a balance. Order coffee in large sacks and you pay for storage. Order in small bags and you pay for deliveries. The total has the form $\frac{a}{q} + bq$. This <b>order size model</b> is known in business as the economic order quantity.</p>
+<figure id="fig-order" data-fig="optimization-business-science-order"><figcaption>The total is lowest where the two dashed costs are equal.</figcaption></figure>
+<p>Set the derivative to 0: $-\frac{a}{q^2} + b = 0$, so $q = \sqrt{\frac{a}{b}}$. Because of the root, a business that grows to four times its size should only double its orders.</p>
+<p>The curve is flat near its lowest point. If the best order is 120 kg, an order of 140 kg costs just a little more. So a rough answer is often good enough in practice. That is a general gift of calculus: near a smooth minimum, small mistakes are cheap.</p>
+
+<h2>The same balance in nature</h2>
+<p>A model with one falling and one rising term, a <b>trade-off model</b>, describes flight as well. A slow bird works hard to stay up. A fast bird works hard against the air.</p>
+<div class="worked">
+<p><b>Worked problem: how fast should a bird fly?</b> Suppose that a bird needs the power $W(v) = \frac{v^3}{50} + \frac{160}{v}$ watts at a speed of $v$ meters per second. Which speed needs the least power?</p>
+<p><b>1. Derivative:</b> $W'(v) = \frac{3v^2}{50} - \frac{160}{v^2}$.</p>
+<p><b>2. Zero:</b> $\frac{3v^2}{50} = \frac{160}{v^2}$ gives $v^4 = \frac{8000}{3} \approx 2667$, so $v \approx 7.2$ m/s.</p>
+<p><b>3. Reason:</b> $W''(v) = \frac{6v}{50} + \frac{320}{v^3}$ is positive for each $v \gt 0$. The graph is a cup.</p>
+<p><b>4. Careful:</b> this speed keeps the bird in the air longest. To get far, it should use the least energy per meter, which is $\frac{W(v)}{v} = \frac{v^2}{50} + \frac{160}{v^2}$. That is least when $v^4 = 8000$, so at about 9.5 m/s.</p>
+</div>
+<p>The numbers are invented, but the two speeds are real ideas in the study of bird flight. The example shows how much depends on the objective. "Best" means nothing until you say best for what.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the price as the revenue.</b> Multiply by the number sold.</li>
+<li><b>Maximizing revenue when the question is about profit.</b> The two best quantities differ whenever units cost something.</li>
+<li><b>Giving $q$ when the price is asked.</b> Put $q$ into the demand function.</li>
+<li><b>Ignoring the range.</b> With 45 seats you cannot sell 60.</li>
+<li><b>Forgetting units.</b> Dollars per year, liters per hour and liters per kilometer lead to different functions.</li>
+</ul>
