@@ -1,0 +1,660 @@
+{
+ "stimuli": {
+  "adolescent-nutrition-s1": {
+   "kind": "quantitative",
+   "title": "Same age, different needs",
+   "text": "Reference intakes for a day.",
+   "source": "Dietary Reference Intakes, National Academies",
+   "table": {
+    "caption": "Teenagers and adults",
+    "cols": [
+     "Nutrient",
+     "Girls, 14 to 18",
+     "Boys, 14 to 18",
+     "Adults, 19 to 50"
+    ],
+    "rows": [
+     [
+      "Iron (RDA)",
+      "15 mg",
+      "11 mg",
+      "18 mg (women), 8 mg (men)"
+     ],
+     [
+      "Calcium (RDA)",
+      "1,300 mg",
+      "1,300 mg",
+      "1,000 mg"
+     ],
+     [
+      "Zinc (RDA)",
+      "9 mg",
+      "11 mg",
+      "8 mg (women), 11 mg (men)"
+     ],
+     [
+      "Vitamin D (RDA)",
+      "15 mcg",
+      "15 mcg",
+      "15 mcg"
+     ]
+    ]
+   }
+  },
+  "adolescent-nutrition-s2": {
+   "kind": "quantitative",
+   "title": "What fills the calories",
+   "text": "Ultra-processed foods are industrial products with additives such as colorings or emulsifiers. A national survey measured their share of the calories.",
+   "source": "National Center for Health Statistics, Data Brief 536, August 2025",
+   "table": {
+    "caption": "Ultra-processed foods in the US, August 2021 to August 2023",
+    "cols": [
+     "Age",
+     "Share of calories"
+    ],
+    "rows": [
+     [
+      "1 to 5",
+      "56.1%"
+     ],
+     [
+      "6 to 11",
+      "64.8%"
+     ],
+     [
+      "12 to 18",
+      "63.0%"
+     ],
+     [
+      "19 and older",
+      "53.0%"
+     ]
+    ]
+   }
+  },
+  "adolescent-nutrition-s3": {
+   "kind": "quantitative",
+   "title": "Two friends, two clocks",
+   "text": "Isa and Marlon, both invented, measured their height on each birthday.",
+   "invented": true,
+   "table": {
+    "caption": "Height of two friends (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Birthday",
+     "Isa (cm)",
+     "Marlon (cm)"
+    ],
+    "rows": [
+     [
+      "10",
+      "139",
+      "138"
+     ],
+     [
+      "11",
+      "146",
+      "143"
+     ],
+     [
+      "12",
+      "154",
+      "148"
+     ],
+     [
+      "13",
+      "159",
+      "154"
+     ],
+     [
+      "14",
+      "161",
+      "163"
+     ],
+     [
+      "15",
+      "162",
+      "171"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-adolescent-nutrition-1",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adolescent-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do boys of 14 to 18 need more iron than grown men?",
+   "stimulus": "adolescent-nutrition-s1",
+   "options": [
+    "Their blood loses iron in sweat during sports",
+    "They are building blood and muscle",
+    "They absorb iron worse than men do",
+    "Their red blood cells live for a shorter time, so that the iron is lost with them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In girls the reason is growth and the loss with menstrual periods.",
+    "options": [
+     "Sweat holds very little.",
+     "Right: both hold iron, and both grow fast in these years.",
+     "They absorb it at least as well.",
+     "Cells live about 120 days, and their iron is used again."
+    ]
+   }
+  },
+  {
+   "id": "ntr-adolescent-nutrition-2",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adolescent-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Nadia, 15, gets 850 mg of calcium a day. How much more would bring her to the RDA?",
+   "stimulus": "adolescent-nutrition-s1",
+   "why": {
+    "correct": "$1300 - 850 = 450$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1300,
+      850
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1000,
+        850
+       ]
+      },
+      "why": "1,000 mg is the RDA for adults. At 15 it is 1,300."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-adolescent-nutrition-3",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adolescent-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part of life pays later when calcium and movement are low in these years?",
+   "stimulus": "adolescent-nutrition-s1",
+   "options": [
+    "Hair, which stays thin",
+    "Blood, which keeps too little calcium",
+    "Teeth, which fall out by 20",
+    "Old age, since peak bone mass is lower"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You met this in the lesson on osteoporosis: it starts with what is saved in youth.",
+    "options": [
+     "Hair does not depend on calcium in this way.",
+     "Blood calcium is held steady at the cost of bone.",
+     "They were formed much earlier.",
+     "Right: about half of the adult skeleton is built in the teens."
+    ]
+   }
+  },
+  {
+   "id": "ntr-adolescent-nutrition-4",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adolescent-nutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A teenager eats 2,400 kcal in a day with the average share for 12 to 18 years. How many kcal are not from ultra-processed foods?",
+   "stimulus": "adolescent-nutrition-s2",
+   "why": {
+    "correct": "$100 - 63 = 37\\%$. $2400 \\times 0.37 = 888$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2400,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.63
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2400,
+        0.63
+       ]
+      },
+      "why": "Those are the calories from ultra-processed foods."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-adolescent-nutrition-5",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adolescent-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can this table alone not tell you?",
+   "stimulus": "adolescent-nutrition-s2",
+   "options": [
+    "That children of 6 to 11 have a higher share than adults",
+    "That more than half of the calories of teenagers come from these foods",
+    "Whether these foods harm teenagers",
+    "That the youngest have the lowest share among children"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The group is mixed as well: it holds soda, but also many whole grain breads and flavored yogurts.",
+    "options": [
+     "64.8 is more than 53.0.",
+     "63.0% is more than half.",
+     "Right: it counts what is eaten, not what follows.",
+     "56.1% is the lowest of the three."
+    ]
+   }
+  },
+  {
+   "id": "ntr-adolescent-nutrition-6",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adolescent-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change in a high school would act on many students at once, without telling anyone what to eat?",
+   "stimulus": "adolescent-nutrition-s2",
+   "options": [
+    "Free cold water and cut fruit at the front of the line",
+    "A poster with a list of forbidden foods",
+    "Weighing students in class",
+    "A lecture on additives for two students who asked"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The food environment works on everybody who walks through it.",
+    "options": [
+     "Right: the easy choice changes.",
+     "It tells people what not to do, and posters change little.",
+     "It shames and helps no one.",
+     "It reaches two."
+    ]
+   }
+  },
+  {
+   "id": "ntr-adolescent-nutrition-7",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adolescent-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many centimeters did Marlon grow in his fastest year?",
+   "stimulus": "adolescent-nutrition-s3",
+   "why": {
+    "correct": "From the 13th to the 14th birthday: $163 - 154 = 9$ cm. The other years are 5, 5, 6 and 8 cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      163,
+      154
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        171,
+        163
+       ]
+      },
+      "why": "That is the year after the fastest one, 8 cm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-adolescent-nutrition-8",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adolescent-nutrition",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two columns show about growth?",
+   "stimulus": "adolescent-nutrition-s3",
+   "options": [
+    "Boys grow taller since they eat more",
+    "Isa grew fastest about two years before Marlon",
+    "Isa stopped too early, which is a sign of a lasting illness",
+    "Both had their fastest year at the same age"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "At 12 she is taller, at 15 he is. Neither is early or late in an unusual way.",
+    "options": [
+     "The table has no data on food.",
+     "Right: 8 cm between 11 and 12, and he had 9 cm between 13 and 14.",
+     "Her pattern is typical for girls.",
+     "The gains peak in different years."
+    ]
+   }
+  },
+  {
+   "id": "ntr-adolescent-nutrition-9",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adolescent-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "When were Marlon's needs for energy, protein, calcium and zinc highest?",
+   "stimulus": "adolescent-nutrition-s3",
+   "options": [
+    "At 10, before the spurt",
+    "They stay the same from 10 to 15",
+    "Around 13 to 15, during the spurt",
+    "At 11, two years ahead of the spurt, since the body stores protein in advance"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Appetite usually rises on its own. It is a signal to trust.",
+    "options": [
+     "Growth was slow then.",
+     "They follow growth.",
+     "Right: a hungry teenager is often a growing one.",
+     "There is no such store of protein."
+    ]
+   }
+  },
+  {
+   "id": "ntr-adolescent-nutrition-10",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adolescent-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a growth plate?",
+   "options": [
+    "A dish with extra calories for teenagers",
+    "A chart that shows height by age",
+    "A metal plate that holds a broken bone",
+    "A layer of cartilage where a long bone gets longer"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "After it has closed, no food or supplement makes a person taller.",
+    "options": [
+     "The word is about bone.",
+     "That is a growth chart.",
+     "That is used in surgery.",
+     "Right: it closes when growth ends."
+    ]
+   }
+  },
+  {
+   "id": "ntr-adolescent-nutrition-11",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adolescent-nutrition",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "These are averages. Healthy teenagers start years apart."
+   },
+   "specific": {
+    "frame": "Both girls and boys need ___ mg of calcium a day at 14 to 18. Girls need more iron than boys, since they lose some with ___. The fastest growth comes about two years ___ in girls.",
+    "slots": {
+     "a": {
+      "label": "Calcium",
+      "options": [
+       "1,300",
+       "700",
+       "2,500"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is for ages 1 to 3.",
+       "2": "That is close to the upper limit."
+      }
+     },
+     "b": {
+      "label": "Loss",
+      "options": [
+       "menstrual periods",
+       "sweat",
+       "urine"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It holds very little iron.",
+       "2": "It holds hardly any iron."
+      }
+     },
+     "c": {
+      "label": "Time",
+      "options": [
+       "earlier",
+       "later",
+       "longer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Girls start first.",
+       "2": "The question is about when it starts."
+      }
+     }
+    },
+    "model": "1,300 mg for both, more iron for girls because of periods, and an earlier spurt in girls."
+   }
+  },
+  {
+   "id": "ntr-adolescent-nutrition-12",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adolescent-nutrition",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an invented survey, 84 of 350 girls and 18 of 360 boys in a high school have a low ferritin. What is the risk ratio, girls compared with boys? Write the calculation.",
+   "why": {
+    "correct": "$\\frac{84}{350} = 24\\%$ and $\\frac{18}{360} = 5\\%$. $\\frac{24}{5} = 4.8$."
+   },
+   "setup": {
+    "answer": "(84 / 350) / (18 / 360)",
+    "mistakes": [
+     {
+      "expr": "84 / 18 * 1",
+      "why": "These are counts from groups of different size. Compare the shares."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "riskRatio",
+      "args": [
+       84,
+       350,
+       18,
+       360
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "ntr-adolescent-nutrition-13",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adolescent-nutrition",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A video promises \"wide shoulders in 30 days\" with a powder. Which facts help a teenager to judge it? Select all that apply.",
+   "options": [
+    "The person in the video looks strong",
+    "The powder costs a lot, so it has to work",
+    "Muscle powders are among the supplements most often found to contain hidden drugs",
+    "The video has two million views"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Muscle grows with training, enough food, sleep and hormones that come with age. Some doctors advise teenagers against muscle supplements for these reasons.",
+    "options": [
+     "He may have trained for years, used drugs or edited the picture.",
+     "Price is no evidence.",
+     "Right: some have held steroids, and nobody tests them before sale.",
+     "Views count clicks."
+    ]
+   }
+  },
+  {
+   "id": "ntr-adolescent-nutrition-14",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adolescent-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In trials, acne in teenagers improved somewhat with a diet of lower glycemic load. What is a fair summary?",
+   "options": [
+    "A small effect is likely, and studies are few",
+    "Chocolate causes acne in each teenager",
+    "Diet has nothing to do with skin",
+    "Teenagers with acne should stop eating carbohydrates"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Good treatments for acne exist. A doctor or pharmacist can help.",
+    "options": [
+     "Right: it is one factor beside hormones and genes.",
+     "The trials did not test this, and results on chocolate differ.",
+     "The trials point to some effect.",
+     "No trial supports this, and growing bodies need them."
+    ]
+   }
+  },
+  {
+   "id": "ntr-adolescent-nutrition-15",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adolescent-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Tomas has a friend who has stopped eating with the group, talks of nothing but food rules and seems sad and cold. What is a good first step?",
+   "options": [
+    "Tell the others in the group, so that they watch him at lunch",
+    "Tell him in private that he cares",
+    "Praise his discipline",
+    "Wait until he asks for help himself"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If someone may harm themselves, call or text 988 in the US at any hour.",
+    "options": [
+     "That breaks trust and adds shame.",
+     "Right: and then involve an adult whom the friend trusts. Friends notice first, and treatment works best early.",
+     "Praise can feed the illness.",
+     "Many people with an eating disorder do not see how ill they are."
+    ]
+   }
+  },
+  {
+   "id": "ntr-adolescent-nutrition-16",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adolescent-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does an energy drink in the evening hit nutrition as well as sleep?",
+   "options": [
+    "It has more iron than the body can use",
+    "It closes the growth plates",
+    "Less sleep raises hunger for snacks the next day",
+    "It takes the calcium of one day out of the bones, so that growth stops for a week"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pediatricians advise children and teenagers not to use energy drinks.",
+    "options": [
+     "It has none to speak of.",
+     "Hormones do that at the end of puberty.",
+     "Right: and caffeine is still at work for hours.",
+     "Caffeine raises the loss of calcium by a few mg."
+    ]
+   }
+  },
+  {
+   "id": "ntr-adolescent-nutrition-17",
+   "unit": "childhood-aging-nutrition",
+   "topic": "adolescent-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rhea, 16, plays volleyball each day and has become vegan. Which plan covers what her pattern could miss?",
+   "options": [
+    "Extra bread and pasta",
+    "A multivitamin in place of dinner",
+    "More fruit and salad",
+    "Fortified soy drink, beans, tofu and a B12 source"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A vegan pattern can support growth when it is planned and brings enough energy.",
+    "options": [
+     "They bring energy, and no B12.",
+     "A pill has no energy, protein or fiber.",
+     "They hold little iron, calcium or protein.",
+     "Right: calcium, protein, iron, zinc and B12 are the points to look at."
+    ]
+   }
+  }
+ ]
+}
