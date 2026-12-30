@@ -1,0 +1,574 @@
+{
+ "stimuli": {
+  "helping-s1": {
+   "kind": "quantitative",
+   "title": "Somebody has fallen",
+   "text": "In a stairwell, an actor falls and groans. Some passersby are alone, some are with one stranger, and some are with four strangers. The strangers are part of the study and do nothing. Observers note whether the passerby helps within two minutes.",
+   "invented": true,
+   "table": {
+    "caption": "Who helps? (invented data for practice)",
+    "cols": [
+     "The passerby is",
+     "People tested",
+     "Helped"
+    ],
+    "rows": [
+     [
+      "Alone",
+      "40",
+      "34"
+     ],
+     [
+      "With one passive stranger",
+      "40",
+      "25"
+     ],
+     [
+      "With four passive strangers",
+      "40",
+      "14"
+     ]
+    ]
+   }
+  },
+  "helping-s2": {
+   "kind": "quantitative",
+   "title": "What street cameras saw",
+   "text": "Researchers looked at camera recordings of 219 public quarrels and fights in the United Kingdom, the Netherlands and South Africa.",
+   "source": "Philpot, Liebst, Levine, Bernasco and Lindegaard, \"Would I be helped?\", American Psychologist",
+   "table": {
+    "caption": "Bystanders in real conflicts",
+    "cols": [
+     "Question",
+     "Finding"
+    ],
+    "rows": [
+     [
+      "In how many cases did at least one bystander step in?",
+      "about 9 of 10"
+     ],
+     [
+      "How many stepped in, as a rule?",
+      "several"
+     ],
+     [
+      "What happened to the chance of any help when more people were there?",
+      "it rose"
+     ]
+    ]
+   }
+  },
+  "helping-s3": {
+   "kind": "text",
+   "title": "Why did they help?",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>After a storm four people clear a fallen tree from Mrs. Okoro’s driveway.</p><p><b>Tess:</b> \"She drove me to the hospital last year.\"</p><p><b>Uri:</b> \"I am her nephew.\"</p><p><b>Vera:</b> \"I saw her standing there in the rain, and I could feel how lost she was. I just wanted her to be all right.\"</p><p><b>Wim:</b> \"The local paper is taking pictures.\"</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-helping-1",
+   "unit": "social-psychology",
+   "topic": "helping",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent helped when four passive strangers were there?",
+   "stimulus": "helping-s1",
+   "why": {
+    "correct": "$14/40 = 0.35$, so 35%. Alone it was 85%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      14,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "unit": "%",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        25,
+        40
+       ]
+      },
+      "why": "That is the share with one stranger."
+     },
+     {
+      "value": 14,
+      "why": "That is the number of people. Divide it by 40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-helping-2",
+   "unit": "social-psychology",
+   "topic": "helping",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is this pattern called?",
+   "stimulus": "helping-s1",
+   "options": [
+    "Social facilitation",
+    "The bystander effect",
+    "Group polarization",
+    "The mere exposure effect"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is about the chance of <i>one given person</i>. Whether the victim gets help from <i>anyone</i> is another question.",
+    "options": [
+     "Helping does not get better with an audience here.",
+     "Right: the more others are present, the less likely it is that this one person acts.",
+     "No views become more extreme.",
+     "Nobody is liked more after repeated meetings."
+    ]
+   }
+  },
+  {
+   "id": "ips-helping-3",
+   "unit": "social-psychology",
+   "topic": "helping",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The strangers were told to do nothing. How does this limit what we can say about real streets?",
+   "stimulus": "helping-s1",
+   "options": [
+    "The study shows nothing about people",
+    "On a real street nobody ever falls",
+    "The effect is then due to chance",
+    "On a real street others may act and set an example"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A lab study isolates one cause. Life mixes several.",
+    "options": [
+     "It shows well what passive onlookers do to us.",
+     "People do fall. The question is how others behave.",
+     "A gap of 85 against 35 percent is far beyond chance.",
+     "Right: people who move can draw others along."
+    ]
+   }
+  },
+  {
+   "id": "ips-helping-4",
+   "unit": "social-psychology",
+   "topic": "helping",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "You have fallen and four people look at you. What should you say?",
+   "stimulus": "helping-s1",
+   "options": [
+    "\"Help!\" to no one in particular",
+    "\"I am sure that someone will help me soon\"",
+    "\"You in the red jacket, please call 911\"",
+    "Nothing, so that people are not bothered"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It takes away the two main brakes: doubt about what is happening and about who should act.",
+    "options": [
+     "Better than silence, but each may think that somebody else will act.",
+     "This confirms the wrong idea that someone else will.",
+     "Right: one person is chosen, and the need and the task are clear.",
+     "Then the need stays unclear."
+    ]
+   }
+  },
+  {
+   "id": "ips-helping-5",
+   "unit": "social-psychology",
+   "topic": "helping",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How can this fit with the lab result that each person helps less in a group?",
+   "stimulus": "helping-s2",
+   "options": [
+    "It does not fit, so one of the studies is wrong",
+    "People in the lab were colder than people on the street",
+    "Cameras make people help",
+    "Each one is less likely to act, and many people together make it likely that someone does"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If each of ten people helps with a chance of 0.2, someone helps in about 9 of 10 cases: $1 - 0.8^{10} = 0.89$.",
+    "options": [
+     "They ask different questions.",
+     "The setting differs, and nothing shows that the people do.",
+     "Most people do not think of the cameras. This would have to be tested.",
+     "Right: these are two different chances."
+    ]
+   }
+  },
+  {
+   "id": "ips-helping-6",
+   "unit": "social-psychology",
+   "topic": "helping",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A headline says, \"Nobody helps any more in big cities.\" What do the recordings suggest?",
+   "stimulus": "helping-s2",
+   "options": [
+    "The headline is right for the three countries",
+    "Help from strangers is the rule in open conflicts",
+    "Nothing, since cameras miss sounds",
+    "People help just when no one else is there"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cases in which nobody helped make the news. The many others do not.",
+    "options": [
+     "The recordings show the reverse.",
+     "Right: in about nine of ten cases someone stepped in.",
+     "Sound would help, but stepping in can be seen.",
+     "More people went with more help."
+    ]
+   }
+  },
+  {
+   "id": "ips-helping-7",
+   "unit": "social-psychology",
+   "topic": "helping",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What can such recordings <i>not</i> tell us?",
+   "stimulus": "helping-s2",
+   "options": [
+    "Why people stepped in",
+    "Whether people stepped in",
+    "How long it took",
+    "How many people were present"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is naturalistic observation: real behavior and little insight into thoughts.",
+    "options": [
+     "Right: motives do not show on a film without sound.",
+     "That is exactly what they show.",
+     "The time runs along on the film.",
+     "They can be counted."
+    ]
+   }
+  },
+  {
+   "id": "ips-helping-8",
+   "unit": "social-psychology",
+   "topic": "helping",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which norm does Tess follow?",
+   "stimulus": "helping-s3",
+   "options": [
+    "The norm to help relatives",
+    "A descriptive norm about storms",
+    "The reciprocity norm",
+    "A norm against taking pictures"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This norm is found in many cultures. Traders use it too: a free sample wants an answer.",
+    "options": [
+     "That fits Uri.",
+     "She does not speak of what most people do.",
+     "Right: help is given back.",
+     "Nothing like this is said."
+    ]
+   }
+  },
+  {
+   "id": "ips-helping-9",
+   "unit": "social-psychology",
+   "topic": "helping",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Whose words fit the empathy-altruism hypothesis best?",
+   "stimulus": "helping-s3",
+   "options": [
+    "Tess’s",
+    "Uri’s",
+    "Vera’s",
+    "Wim’s"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Daniel Batson tested this for decades: people with strong empathy often helped even when it was easy to walk away.",
+    "options": [
+     "She pays back a debt.",
+     "His reason is being a relative.",
+     "Right: she takes the other’s point of view and wants the other’s good.",
+     "He looks to his own image."
+    ]
+   }
+  },
+  {
+   "id": "ips-helping-10",
+   "unit": "social-psychology",
+   "topic": "helping",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A skeptic says, \"Vera helps to get rid of her own bad feeling. That is selfish too.\" How could one test this?",
+   "stimulus": "helping-s3",
+   "options": [
+    "Watch whether she smiles afterward",
+    "Give people an easy way to leave and see who still helps",
+    "Ask Vera whether she is selfish",
+    "Count how often she helps in storms"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Feeling good after helping does not prove that this was the goal.",
+    "options": [
+     "A good feeling afterward does not show what the aim was.",
+     "Right: whoever wants to end his own distress can simply go.",
+     "Her answer may be honest and still wrong, or shaded.",
+     "A count does not tell us why."
+    ]
+   }
+  },
+  {
+   "id": "ips-helping-11",
+   "unit": "social-psychology",
+   "topic": "helping",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does altruism differ from prosocial behavior?",
+   "options": [
+    "They are two words for the same thing",
+    "Altruism is about the motive: the good of the other",
+    "Altruism means giving money, and prosocial behavior means giving time",
+    "Altruism is about strangers, and prosocial behavior is about relatives"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "From the outside the two can look the same.",
+    "options": [
+     "A paid lifeguard helps. Pure altruism would not need the pay.",
+     "Right: prosocial behavior covers any help, also for pay or praise.",
+     "The gift does not matter.",
+     "Both can concern anyone."
+    ]
+   }
+  },
+  {
+   "id": "ips-helping-12",
+   "unit": "social-psychology",
+   "topic": "helping",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Smoke comes from under a door. Three people in the waiting room glance at one another. Each looks calm, so each thinks, \"It cannot be serious.\" What is this?",
+   "options": [
+    "Pluralistic ignorance",
+    "Kin selection",
+    "Diffusion of responsibility",
+    "Social loafing at a common task that counts"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "First comes the question \"Is it an emergency?\" and then \"Is it up to me?\"",
+    "options": [
+     "Right: each hides doubts and takes the calm of the others for knowledge.",
+     "They are strangers.",
+     "That would be, \"It is serious, and someone else will report it.\"",
+     "No common task has begun."
+    ]
+   }
+  },
+  {
+   "id": "ips-helping-13",
+   "unit": "social-psychology",
+   "topic": "helping",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "From the view of evolution, why might an uncle take risks for his nieces and nephews?",
+   "options": [
+    "Relatives are kinder than strangers",
+    "He plans to have more descendants in the family",
+    "They carry some of the same genes",
+    "He expects to be paid back at once"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It explains a tendency. It does not say that people count genes.",
+    "options": [
+     "Some are and some are not.",
+     "Evolution does not need a plan. Tendencies that worked are passed on.",
+     "Right: this is kin selection. A tendency to help relatives can spread in this way.",
+     "This is reciprocity, another idea."
+    ]
+   }
+  },
+  {
+   "id": "ips-helping-14",
+   "unit": "social-psychology",
+   "topic": "helping",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a group chat of 60 parents, somebody asks for a volunteer. Nobody answers. The next day she writes to six parents one by one, and four say yes. What changed most?",
+   "options": [
+    "Each one now knew that it was up to him or her",
+    "The six owed her a favor",
+    "The need became greater overnight",
+    "The six had stronger empathy than the other 54"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same rule works at work: a task for \"everyone\" is a task for no one.",
+    "options": [
+     "Right: a message to one person leaves no one else to pass it to.",
+     "This is possible, and the story does not say so.",
+     "The request was the same.",
+     "Nothing suggests that. They had been silent the day before too."
+    ]
+   }
+  },
+  {
+   "id": "ips-helping-15",
+   "unit": "social-psychology",
+   "topic": "helping",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "People who volunteer report more well-being than people who do not. A paper writes, \"Helping makes you happy.\" What would test this best?",
+   "options": [
+    "Ask volunteers how happy they are",
+    "Compare volunteers with people in a hospital",
+    "Ask people by lot to spend time or money on others or on themselves",
+    "Survey a larger number of volunteers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Happy and healthy people may also have more energy to volunteer. Experiments suggest that giving lifts the mood a little.",
+    "options": [
+     "This repeats the finding without a comparison.",
+     "The groups differ in health, not just in helping.",
+     "Right: chance makes the groups alike, and then the feelings can be compared.",
+     "A larger survey would still leave the direction open."
+    ]
+   }
+  },
+  {
+   "id": "ips-helping-16",
+   "unit": "social-psychology",
+   "topic": "helping",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes make it more likely that a person helps? Select all that apply.",
+   "options": [
+    "Having learned first aid",
+    "Being in a great hurry",
+    "Having seen someone else help a moment ago",
+    "Not being sure whether it is an emergency"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Mood, time and knowledge often matter more than being \"a good person\".",
+    "options": [
+     "Right: people who know what to do step in more often.",
+     "In a study of 1973, students in a hurry helped far less, even on their way to give a talk about helping.",
+     "Right: a model shows what to do and that one may do it.",
+     "Doubt is one of the main brakes."
+    ]
+   }
+  },
+  {
+   "id": "ips-helping-17",
+   "unit": "social-psychology",
+   "topic": "helping",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences about a cyclist who lies beside a busy road.",
+   "why": {
+    "correct": "Bibb Latané and John Darley described these five steps. Help can fail at each."
+   },
+   "specific": {
+    "frame": "A driver has to {a} the cyclist, {b} it as an emergency, feel {c}, know what to do, and then do it.",
+    "slots": {
+     "a": {
+      "label": "First step",
+      "options": [
+       "notice",
+       "blame",
+       "like"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Blaming does not help. The driver may be looking at a phone and miss it all.",
+       "2": "People help strangers whom they have never met."
+      }
+     },
+     "b": {
+      "label": "Second step",
+      "options": [
+       "read",
+       "film",
+       "dismiss"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Filming is no step toward help.",
+       "2": "This ends the chain. \"He is just resting.\""
+      }
+     },
+     "c": {
+      "label": "Third step",
+      "options": [
+       "responsible",
+       "guilty",
+       "watched"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The driver did not cause the fall.",
+       "2": "Being watched can help, but it is not one of the steps."
+      }
+     }
+    },
+    "model": "The driver has to notice the cyclist, read it as an emergency, feel responsible, know what to do, and do it."
+   }
+  }
+ ]
+}
