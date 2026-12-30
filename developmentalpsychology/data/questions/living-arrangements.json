@@ -1,0 +1,595 @@
+{
+ "stimuli": {
+  "living-arrangements-s1": {
+   "kind": "quantitative",
+   "title": "Where older Americans live",
+   "text": "The table gives the share of each age group in the United States that lived in a nursing home in 2022.",
+   "source": "Administration for Community Living, 2023 Profile of Older Americans",
+   "table": {
+    "caption": "People in nursing homes",
+    "cols": [
+     "Age",
+     "Share in a nursing home"
+    ],
+    "rows": [
+     [
+      "65 to 74",
+      "1%"
+     ],
+     [
+      "75 to 84",
+      "3%"
+     ],
+     [
+      "85 and over",
+      "8%"
+     ]
+    ]
+   }
+  },
+  "living-arrangements-s2": {
+   "kind": "quantitative",
+   "title": "Three people, seven tasks",
+   "text": "A nurse visits three people of 82 and notes what each can do without help.",
+   "invented": true,
+   "table": {
+    "caption": "Independence in daily tasks (invented data for practice)",
+    "cols": [
+     "Task",
+     "Florentin",
+     "Keziah",
+     "Laszlo"
+    ],
+    "rows": [
+     [
+      "Washing, dressing, eating",
+      "yes",
+      "yes",
+      "no"
+     ],
+     [
+      "Getting out of bed, using the toilet",
+      "yes",
+      "yes",
+      "no"
+     ],
+     [
+      "Shopping and cooking",
+      "yes",
+      "no",
+      "no"
+     ],
+     [
+      "Pills, telephone, paying bills",
+      "yes",
+      "no",
+      "no"
+     ]
+    ]
+   }
+  },
+  "living-arrangements-s3": {
+   "kind": "quantitative",
+   "title": "The plant on the windowsill",
+   "text": "In a well known study of 1976 Ellen Langer and Judith Rodin worked in a nursing home. On one floor residents were told that they were in charge of their day: how to arrange the room, which evening to see a film. Each chose a plant to look after. On another floor residents heard that the staff would take good care of them. They were given a plant, which the nurses watered.",
+   "source": "Langer and Rodin, Journal of Personality and Social Psychology, 1976",
+   "table": {
+    "caption": "Two floors of a nursing home",
+    "cols": [
+     "Three weeks later",
+     "Own say",
+     "Cared for"
+    ],
+    "rows": [
+     [
+      "Residents rated as improved by nurses",
+      "93%",
+      "21%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-living-arrangements-1",
+   "unit": "late-adulthood-social",
+   "topic": "living-arrangements",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A county has 2,500 people of 85 and over. At the national share, how many of them would live in a nursing home?",
+   "stimulus": "living-arrangements-s1",
+   "why": {
+    "correct": "$2500 \\times 0.08 = 200$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2500,
+      0.08
+     ]
+    },
+    "prob": false,
+    "unit": "people",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2500,
+        0.03
+       ]
+      },
+      "why": "This is the share for ages 75 to 84."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2500,
+        0.92
+       ]
+      },
+      "why": "These are the ones who live elsewhere."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-living-arrangements-2",
+   "unit": "late-adulthood-social",
+   "topic": "living-arrangements",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which belief does the table correct?",
+   "stimulus": "living-arrangements-s1",
+   "options": [
+    "That most very old people live in nursing homes",
+    "That the share rises with age",
+    "That nursing homes exist in the United States",
+    "That people of 65 to 74 need less care than people of 85 and over in most of the countries of the world"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many live alone, with a partner or with relatives. Others are in assisted living, which this table does not count.",
+    "options": [
+     "Right: at 85 and over more than nine in ten live elsewhere.",
+     "It does rise, from 1% to 8%.",
+     "They do.",
+     "The table does not correct this. It fits it, for one country."
+    ]
+   }
+  },
+  {
+   "id": "dvp-living-arrangements-3",
+   "unit": "late-adulthood-social",
+   "topic": "living-arrangements",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"Only 8%, so only 8 in 100 of us will ever need such a place.\" What is wrong here?",
+   "stimulus": "living-arrangements-s1",
+   "options": [
+    "The number is out of date by 30 years",
+    "The rate holds for the healthy",
+    "A share on one day is not the share over a lifetime",
+    "It should be 12%, since one has to add up the shares of the three age groups in the table first"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same mistake turns up with prison, hospital and unemployment: count of a day against count of a life.",
+    "options": [
+     "It is from 2022.",
+     "It is for the whole age group.",
+     "Right: many people spend weeks or months there at some time, for example after a broken hip.",
+     "Shares of different groups cannot be added in this way."
+    ]
+   }
+  },
+  {
+   "id": "dvp-living-arrangements-4",
+   "unit": "late-adulthood-social",
+   "topic": "living-arrangements",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does Keziah have trouble with?",
+   "stimulus": "living-arrangements-s2",
+   "options": [
+    "Activities of daily living",
+    "Instrumental activities of daily living",
+    "Neither kind",
+    "Both kinds, as a person who has trouble with shopping will not be able to wash or dress without help either"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The harder tasks are usually lost first. So trouble with bills can be an early sign that someone needs a checkup.",
+    "options": [
+     "Washing, eating and getting up all go well.",
+     "Right: tasks that keep a household going. They need more planning.",
+     "Two of her rows say no.",
+     "The table shows that she can."
+    ]
+   }
+  },
+  {
+   "id": "dvp-living-arrangements-5",
+   "unit": "late-adulthood-social",
+   "topic": "living-arrangements",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which arrangement fits Keziah best, if she wants to stay in her flat?",
+   "stimulus": "living-arrangements-s2",
+   "options": [
+    "A nursing home with care day and night",
+    "No help, since she can wash and dress",
+    "A hospital, until she has learned to cook and to pay her bills by herself again as she once did",
+    "Meals and shopping brought in, and someone to set up pills and bills"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Aging in place works when help fits the gaps, and when somebody notices as the gaps change.",
+    "options": [
+     "This is much more than she needs.",
+     "Then she would be without meals and might mix up her pills.",
+     "She is not ill, and a hospital is no home.",
+     "Right: help with exactly what is missing."
+    ]
+   }
+  },
+  {
+   "id": "dvp-living-arrangements-6",
+   "unit": "late-adulthood-social",
+   "topic": "living-arrangements",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Laszlo's wife helps him with everything, day and night. She has not been out for a month. What should the nurse ask about next?",
+   "stimulus": "living-arrangements-s2",
+   "options": [
+    "Whether they love each other",
+    "Whether Laszlo could try harder",
+    "How she is, and who could take over for some hours",
+    "Whether she has read enough about her husband's illness, since good caregivers get by without a rest"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If a caregiver breaks down, both need help. In 2022, 33% of US adults aged 65 and over reported some disability, and relatives give most of the help.",
+    "options": [
+     "This is not the open question.",
+     "He needs help with basic tasks. It is no lack of will.",
+     "Right: respite care gives the caregiver a pause.",
+     "People who care around the clock wear out, whatever they have read."
+    ]
+   }
+  },
+  {
+   "id": "dvp-living-arrangements-7",
+   "unit": "late-adulthood-social",
+   "topic": "living-arrangements",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What idea does the study support?",
+   "stimulus": "living-arrangements-s3",
+   "options": [
+    "Plants are healthy",
+    "Having a say in small things helps people do better",
+    "Nurses harm the people they look after",
+    "Older people wish to be left alone by the staff and would do best without nursing of any kind"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Letting people do what they can do takes more time than doing it for them. Care homes are short of time.",
+    "options": [
+     "Both floors had plants.",
+     "Right: the choice and the task made the difference, not the plant.",
+     "They meant well. The point is what is taken over.",
+     "They still had full care. They also had choices."
+    ]
+   }
+  },
+  {
+   "id": "dvp-living-arrangements-8",
+   "unit": "late-adulthood-social",
+   "topic": "living-arrangements",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What are good reasons for caution? Select all that apply.",
+   "stimulus": "living-arrangements-s3",
+   "options": [
+    "Whole floors were compared, and only two of them",
+    "The study took place in a nursing home",
+    "The groups were small",
+    "The result was the reverse of what was expected"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The idea has held up better than the details. Later work on choice, activity and daily say in care homes points the same way, with smaller effects. A follow-up report on death rates from the same home had to be corrected.",
+    "options": [
+     "Correct: the floors may have differed in other ways.",
+     "This is just where the question belongs.",
+     "Correct: with about 45 people on each floor chance has a good deal of room.",
+     "It was what the authors expected."
+    ]
+   }
+  },
+  {
+   "id": "dvp-living-arrangements-9",
+   "unit": "late-adulthood-social",
+   "topic": "living-arrangements",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Margret Baltes filmed daily care. When residents asked for help with dressing, staff came at once and stayed to talk. When they dressed themselves, nobody came. What does this teach the residents?",
+   "stimulus": "living-arrangements-s3",
+   "options": [
+    "To dress faster",
+    "That dressing is unimportant",
+    "To feel self-efficacy, as each small success in dressing is praised by the staff",
+    "To need help, since needing help brings company"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is learned dependency. Staff who were trained to praise what people did by themselves saw more independence.",
+    "options": [
+     "Speed brings them nothing.",
+     "It gets a lot of attention.",
+     "The film shows that success was passed over.",
+     "Right: she called it a script in which dependency is reinforced."
+    ]
+   }
+  },
+  {
+   "id": "dvp-living-arrangements-10",
+   "unit": "late-adulthood-social",
+   "topic": "living-arrangements",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does aging in place mean?",
+   "options": [
+    "Growing old in one's own home or neighborhood, with help if needed",
+    "Moving to a warm place",
+    "Staying in one room",
+    "Living in a nursing home that is found in the same town as the family and the former place of work"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It depends on stairs, shops, buses, money and people who come.",
+    "options": [
+     "Right: it is what most older people say that they want.",
+     "This is moving, and rather far.",
+     "It is about home, not about standing still.",
+     "This may be close by, but it is not one's own home."
+    ]
+   }
+  },
+  {
+   "id": "dvp-living-arrangements-11",
+   "unit": "late-adulthood-social",
+   "topic": "living-arrangements",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the usual difference between assisted living and a nursing home in the United States?",
+   "options": [
+    "One is for women and one for men",
+    "Assisted living is a hospital",
+    "Assisted living offers a flat with meals and some help; a nursing home gives nursing day and night",
+    "A nursing home is for short visits, and assisted living is where people stay who no longer get out of bed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Who pays differs, too. Medicare pays for short stays for recovery, not for years of daily care. Medicaid may, for people with little money. Rules change, so ask a local office.",
+    "options": [
+     "Both take both.",
+     "It is housing with help.",
+     "Right: the second is for people with greater medical or daily needs.",
+     "It is closer to the reverse, though people do go to nursing homes for short stays after a hospital."
+    ]
+   }
+  },
+  {
+   "id": "dvp-living-arrangements-12",
+   "unit": "late-adulthood-social",
+   "topic": "living-arrangements",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A new rail and better light cost \\$600. A fall with a broken hip costs on average \\$45,000. In 200 homes the change prevents 3 such falls. How many dollars are saved for each dollar spent? (invented numbers)",
+   "why": {
+    "correct": "Saved: $3 \\times 45{,}000 = \\$135{,}000$. Spent: $200 \\times 600 = \\$120{,}000$. $\\frac{135{,}000}{120{,}000} = 1.13$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        45000
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        200,
+        600
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        45000,
+        600
+       ]
+      },
+      "why": "This compares one fall with one home. Count the 3 falls and the 200 homes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-living-arrangements-13",
+   "unit": "late-adulthood-social",
+   "topic": "living-arrangements",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Powell Lawton's idea of environmental press says that people do best when what a place asks is slightly above what is easy for them. What would he say about a room in which everything is done for a person who could do half of it?",
+   "options": [
+    "It is ideal, since nothing can go wrong",
+    "It asks too little, and skills will waste away",
+    "It asks too much",
+    "It makes no difference what a place asks of people once they have reached an age of about eighty"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is related to Vygotsky's zone: the best place for growth is a little ahead of what is easy.",
+    "options": [
+     "Too little demand lets skills fade.",
+     "Right: too much demand overwhelms, and too little bores and weakens.",
+     "Nothing is asked of the person.",
+     "The model was made for older people above all."
+    ]
+   }
+  },
+  {
+   "id": "dvp-living-arrangements-14",
+   "unit": "late-adulthood-social",
+   "topic": "living-arrangements",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In Japan and in many countries of Asia, Africa and Latin America, more old people live with their children than in the United States. What follows about loneliness?",
+   "options": [
+    "Nobody is lonely there",
+    "Loneliness is the same everywhere",
+    "Old people in the United States are lonely because they do not live with their children any longer",
+    "Less than one thinks: it depends on what people expect and on how they are treated"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Shared homes are also becoming less common in these countries, as children move to the cities.",
+    "options": [
+     "Some are, and they are not alone in the house.",
+     "Rates differ a good deal.",
+     "Most of them are not lonely, and many prefer their own home.",
+     "Right: living together can be warm or cold, and living apart as well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-living-arrangements-15",
+   "unit": "late-adulthood-social",
+   "topic": "living-arrangements",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Prosper, 80, broke his leg. He goes to a nursing home for five weeks, learns to walk again, and goes home. How common is such a path?",
+   "options": [
+    "It does not happen: people who enter stay for good",
+    "Common: many stays are for recovery",
+    "It happens in assisted living and not in nursing homes",
+    "It is common below the age of 65, whereas older people do not learn to walk again after a fracture"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is one more reason why a count on one day hides so much.",
+    "options": [
+     "Short stays after a hospital are frequent.",
+     "Right: the same building serves two groups, people who recover and people who live there.",
+     "Recovery with daily nursing and training is what a nursing home offers.",
+     "Many do, with training."
+    ]
+   }
+  },
+  {
+   "id": "dvp-living-arrangements-16",
+   "unit": "late-adulthood-social",
+   "topic": "living-arrangements",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Kasimir, 88, lives alone. Which would make a visitor think that he now needs more help? Select all that apply.",
+   "options": [
+    "He eats supper at five",
+    "Unopened bills, spoiled food and the same shirt for a week",
+    "He talks about his youth",
+    "He does not want to move"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A sudden change needs a doctor soon: an infection, a new medicine or low mood can be behind it.",
+    "options": [
+     "A habit.",
+     "Correct: trouble with several daily tasks at once.",
+     "Quite usual, and often healthy.",
+     "Most people do not."
+    ]
+   }
+  },
+  {
+   "id": "dvp-living-arrangements-17",
+   "unit": "late-adulthood-social",
+   "topic": "living-arrangements",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two daughters want their mother, 87, to move. She understands the risks of her stairs and says, \"I know. I am staying.\" What is the fairest starting point?",
+   "options": [
+    "It is her decision, and one can make the stairs safer",
+    "The daughters decide, since they are two",
+    "A doctor should give an order",
+    "She has to move, as a person of 87 who disagrees with her children is no longer thinking clearly"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Safety and self-determination pull in different directions here. The decision looks different if she no longer understands the danger.",
+    "options": [
+     "Right: an adult who understands may take a risk. Rails, light and an alarm lower it.",
+     "Votes do not settle where somebody else lives.",
+     "Doctors advise. They do not decide where a clear-headed person lives.",
+     "Disagreement is not a sign of confusion."
+    ]
+   }
+  }
+ ]
+}
