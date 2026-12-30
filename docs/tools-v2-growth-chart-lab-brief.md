@@ -26,6 +26,7 @@ d. Ours shows the 100 babies behind the number and lets the student draw the pat
 - **Main control:** drag a dot. Quiet: Weight or Length. Presets: Small and steady, Big and steady, Crossing down (Ines of the notes), After an illness, Settling in.
 - **Motion:** the baby glides to its new place and the neighbors part; Play the year lets all 101 grow and draws the path; babies kick, clouds drift.
   Reduced motion: Next visit, a short fade, a dashed mark at the old place.
+- **The line under the picture** is one or two plain sentences on what the student did and what it caused (`K.cause().say`, owner's wish of 2026-12-28), no arrow pills.
 - **Colors:** orange this baby and its path, blue those before it, violet those after it. No green or red, and all five curves are drawn alike, so none looks like a goal.
 
 ## Test yourself (seeded, no limit)
@@ -50,7 +51,7 @@ Weight and length, Read the chart, Draw the path (six stories). At least 700 dif
   errors, no sideways scroll. Seen at 390, 768 and 1440, light and dark, beside the flagship.
 
 ## Open
-- No real phone, screen reader or student. On a phone on its side the floor is below the fold; chart, knob and cue are on the first screen.
+- No real phone, screen reader or student. On a phone on its side the floor is below the fold; chart and knob are on the first screen, the cue just reaches its foot.
 - On a phone the 100 babies are about 17 px wide: the place is clear, the faces are not.
 
 ## Files

@@ -49,8 +49,9 @@ test('each preset reads as its button says, and Ines is the case in the notes', 
 
 test('one dot out of line is a reason to measure again, not a fall', () => { assert.equal(X.read([10, 9, 10, 60, 10, 9]).kind, 'odd'); assert.equal(X.read([50, 50, 5, 50, 50, 50]).look, false); assert.equal(X.read([50, 50, 50, 50, 50, 5]).look, true); });
 
-test('the cause line, long and short, is whole for thousands of paths and never calls one dot a path', () => {
-  const r = M.rng(5); for (let i = 0; i < 4000; i++) { const n = r.int(1, 6), p = Array.from({ length: n }, () => r.int(1, 99)), m = r.pick(['w', 'l']); for (const s of [true, false]) { const c = X.chain(m, X.VISITS[n - 1], p[n - 1], p, s).map(x => x.t).join(' '); assert.doesNotMatch(c, /undefined|NaN|\d\.\d/); assert.ok(c.startsWith(p[n - 1] + ' of 100')); if (n === 1) assert.match(c, /one dot/); if (X.read(p).look && !s) assert.match(c, /not a diagnosis/); } assert.ok(n === 1 || X.takeaway(X.read(p).kind, m)); }
+test('the line under the picture is whole for thousands of paths, names the count, and calls no fall a diagnosis', () => {
+  const r = M.rng(5); for (let i = 0; i < 6000; i++) { const n = r.int(1, 6), p = Array.from({ length: n }, () => r.int(1, 99)), did = r() < 0.5 ? { i: n - 1, from: r.int(1, 99) } : null, t = X.line({ name: 'Noor', sex: r.pick(['g', 'b']), meas: r.pick(['w', 'l']), month: X.VISITS[n - 1], p: p[n - 1], path: p, did }), plain = t.replace(/\[\[\w+\|([^\]]+)\]\]/g, '$1');
+    assert.doesNotMatch(plain, /undefined|NaN|[[\]|→]|\d\.\d/); assert.ok(plain.includes(p[n - 1] + ' of 100'), plain); assert.ok(plain.length < 215, plain); if (did && did.from !== p[n - 1]) assert.match(plain, /^You made Noor (lighter|heavier|shorter|longer) /); if (X.read(p).look) assert.match(plain, /not a diagnosis/); assert.ok(n === 1 || X.takeaway(X.read(p).kind)); }
 });
 
 test('typed numbers are read forgivingly', () => { for (const [s, v] of [['12', 12], ['about 6,2 kg', 6.2], ['the 30th', 30], ['30th percentile', 30], ['97 of 100', 97], ['64.5 cm', 64.5], ['7 babies', 7], ['3/4', 0.75]]) near(X.readNum(s), v, 1e-9, s); assert.equal(X.readNum(' '), null); assert.ok(Number.isNaN(X.readNum('low'))); });

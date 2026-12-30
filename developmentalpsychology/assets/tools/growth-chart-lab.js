@@ -72,7 +72,7 @@
     bPlay.addEventListener('click', function(){ first(); tour.did('play'); play(); });
     bAgain.addEventListener('click', function(){ if(S.q){ stopFilm(); var st = S.st; st.w = S.q.p.start.slice(); S.q.touched && S.q.touched(); st.v = 3; st.month = VIS[3]; go2(); } else pickPreset(EX.base.id); });
     bW.addEventListener('click', function(){ setMeas('w'); }); bL.addEventListener('click', function(){ setMeas('l'); });
-    function setMeas(m){ if(S.st.meas === m) return; first(); stopFilm(); S.st.meas = m; fade(); bg = null; SPR = {}; sync(); words(); paint(); run(); }
+    function setMeas(m){ if(S.st.meas === m) return; first(); stopFilm(); S.st.meas = m; S.st.did = null; fade(); bg = null; SPR = {}; sync(); words(); paint(); run(); }
     function path(){ return S.st[S.st.meas]; }
     function drawn(){ return V[S.st.meas]; }
     var KN = VIS.map(function(m, i){ return K.handle(layer, { key: 'dvp-gc-dot', label: (m ? 'Visit at ' + m + ' months' : 'Birth') + ', percentile', min: 1, max: 99, step: 1, value: 50, chip: false, quiet: true,
@@ -81,9 +81,9 @@
       valuetext: function(v){ return X.ord(v) + ' percentile, ' + X.show(S.st.meas, X.value(S.st.meas, S.st.sex, m, v)); },
       tag: function(v){ return S.st.v === i && !film ? X.ord(Math.round(v)) + (G && G.nar ? '' : ' percentile') + ', ' + X.show(S.st.meas, X.value(S.st.meas, S.st.sex, m, v)) : ''; }, tagSide: function(v){ return G && G.ch && chY(G.ch, X.value(S.st.meas, S.st.sex, m, v)) - G.ch.y < 58 ? 'down' : 'up'; },
       bounds: function(){ return G && G.ch ? [G.ch.x - 40, 0, G.ch.x + G.ch.w + 40, G.H] : [0, 0, 1e4, 1e4]; },
-      onStart: function(){ first(); stopFilm(); choose(i); }, onInput: function(v){ first(); stopFilm(); choose(i, true); var st = S.st; st[st.meas][i] = v; V[st.meas][i] = v; st.id = null; if(S.q && S.q.touched) S.q.touched(); tour.did('drag'); words(); syncPre(); run(); } }); });
+      onStart: function(v){ first(); stopFilm(); choose(i); S.st.did = { i: i, from: v }; }, onInput: function(v){ first(); stopFilm(); choose(i, true); var st = S.st; if(!st.did || st.did.i !== i) st.did = { i: i, from: st[st.meas][i] }; st[st.meas][i] = v; V[st.meas][i] = v; st.id = null; if(S.q && S.q.touched) S.q.touched(); tour.did('drag'); words(); syncPre(); run(); } }); });
     KN.forEach(function(k, i){ k.knob.addEventListener('focus', function(){ if(!film && S.st.v !== i) choose(i); }); });
-    function choose(i, quiet){ var st = S.st; if(st.v === i && st.month === VIS[i]) return; st.v = i; st.month = VIS[i]; sync(); if(!quiet) words(); run(); }
+    function choose(i, quiet){ var st = S.st; if(st.v === i && st.month === VIS[i]) return; st.did = null; st.v = i; st.month = VIS[i]; sync(); if(!quiet) words(); run(); }
     function dotsOn(){ return S.st.view === 'all' && !(S.q && S.q.done); }
     function syncPre(){ [].forEach.call(pre.children, function(b){ var on = EX.id === b.dataset.id; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
     function sync(){
@@ -106,7 +106,7 @@
       font = getComputedStyle(scene).fontFamily || 'sans-serif'; dpr = Math.min(2.5, (window.devicePixelRatio || 1) * z);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; size.setAttribute('viewBox', '0 0 ' + W + ' ' + H); size.setAttribute('width', W); size.setAttribute('height', H);
       var st = S.st, nar = W < 620, g = { W: W, H: H, nar: nar, top: st.view === 'all' && bar.parentNode !== row ? 54 : 14, ch: null, mat: null, sc: null, floor: H };
-      function chart(x, y, w, h){ var L = nar ? 38 : 56, R = nar ? 47 : 62, t = nar ? 30 : 36; return { cx: x, cy: y, cw: w, ch: h, x: x + L, y: y + t, w: w - L - R, h: h - t - (nar ? 27 : 32) }; }
+      function chart(x, y, w, h){ var L = nar ? 38 : 56, R = nar ? 52 : 74, t = nar ? 30 : 36; return { cx: x, cy: y, cw: w, ch: h, x: x + L, y: y + t, w: w - L - R, h: h - t - (nar ? 27 : 32) }; }
       if(st.view === 'all'){
         var N = 100, cols = W >= 900 ? 25 : 20, rows = N / cols, cell = (W - 24) / (cols + 1), rh = Math.min(cell * 2.0, H * (nar || H < 560 ? 0.42 : 0.47) / rows), strip = 34;
         rh = Math.max(rh, 34); var mh = rows * rh; g.floor = H - mh - strip - 12; g.mat = { n: N, cols: cols, rows: rows, x: 12, w: W - 24, y: g.floor + strip, rh: rh, cell: cell };
@@ -181,8 +181,8 @@
       for(m = 0; m <= 12; m++){ var vis = VIS.indexOf(m) >= 0, x = chX(q, m); c.beginPath(); c.moveTo(x, q.y); c.lineTo(x, q.y + q.h); c.strokeStyle = vis ? 'rgba(60,90,110,.24)' : 'rgba(60,90,110,.1)'; c.stroke(); if(vis) text(c, m === 0 ? 'birth' : m === 12 ? (n ? '12 mo' : '12 months') : String(m), m === 12 ? Math.min(x, q.cx + q.cw - (n ? 22 : 38)) : x, q.y + q.h + (n ? 11 : 14), px, '#4A5B66', 'center', 700); }
       function curve(p, back){ for(var k = 0; k <= 48; k++){ var mm = back ? 12 - k / 4 : k / 4; c[k || back ? 'lineTo' : 'moveTo'](chX(q, mm), chY(q, X.value(meas, sex, mm, p), meas)); } }
       c.beginPath(); curve(3); curve(97, true); c.closePath(); c.fillStyle = 'rgba(94,140,150,.13)'; c.fill();
-      var ys = X.CURVES.map(function(p){ return chY(q, X.value(meas, sex, 12, p), meas); }), gp = px + 1; for(i = 1; i >= 0; i--) if(ys[i] < ys[i + 1] + gp) ys[i] = ys[i + 1] + gp; for(i = 3; i < 5; i++) if(ys[i] > ys[i - 1] - gp) ys[i] = ys[i - 1] - gp; // the end labels never touch
-      X.CURVES.forEach(function(p, e){ c.beginPath(); curve(p); c.lineWidth = n ? 1.6 : 2; c.strokeStyle = '#6E93A0'; c.stroke(); text(c, X.ord(p), q.x + q.w + (n ? 14 : 18), ys[e], px, '#3F6673', 'left', 900); });
+      var ys = X.CURVES.map(function(p){ return chY(q, X.value(meas, sex, 12, p), meas); }), gp = px + (n ? 3 : 5); for(i = 1; i >= 0; i--) if(ys[i] < ys[i + 1] + gp) ys[i] = ys[i + 1] + gp; for(i = 3; i < 5; i++) if(ys[i] > ys[i - 1] - gp) ys[i] = ys[i - 1] - gp; // the end labels never touch
+      X.CURVES.forEach(function(p, e){ c.beginPath(); curve(p); c.lineWidth = n ? 1.6 : 2; c.strokeStyle = '#6E93A0'; c.stroke(); text(c, X.ord(p), q.x + q.w + (n ? 17 : 27), ys[e], px, '#3F6673', 'left', 900); });
     }
     function trace(c, q, meas, sex, p, col, to, only, dash){ // a path with its dots, to month `to`
       var i, m, n = G.nar; if(!only){ c.beginPath(); for(m = 0; m <= to + 1e-6; m += 0.25) c[m ? 'lineTo' : 'moveTo'](chX(q, m), chY(q, X.value(meas, sex, m, X.along(p, m)), meas)); c.lineTo(chX(q, to), chY(q, X.value(meas, sex, to, X.along(p, to)), meas)); c.lineJoin = 'round'; c.lineWidth = n ? 6 : 8; c.strokeStyle = 'rgba(255,253,246,.9)'; c.stroke(); c.setLineDash(dash || []); c.lineWidth = n ? 3 : 4; c.strokeStyle = col; c.stroke(); c.setLineDash([]); }
@@ -265,8 +265,8 @@
     /* ---- words: the cause line and the reader's version */
     function words(){
       var st = S.st, q = S.q, t; if(q){ var p = q.p; t = st.view === 'line' ? st.n + ' babies in line by ' + X.NAME[st.meas] + '.' : st.view === 'chart' ? 'Growth chart, ' + X.NAME[p.meas] + ' for age, with the curves 3rd, 15th, 50th, 85th and 97th. ' + p.paths.map(function(o){ return o.name + ': ' + (o.only || [0, 1, 2, 3, 4, 5]).map(function(k){ return VIS[k] + ' months ' + X.show(p.meas, X.value(p.meas, p.sex, VIS[k], o.p[k])); }).join(', '); }).join('. ') + '.' : st.view === 'two' ? 'Two growth charts. Weight: ' + p.w.map(X.ord).join(', ') + '. Length: ' + p.l.map(X.ord).join(', ') + '.' : st.view === 'all' ? 'Growth chart with six dots to drag.' : 'Two babies side by side.'; cv.setAttribute('aria-label', t); return; }
-      var path0 = path(), mo = film ? V.month : st.month, P = Math.round(X.along(path0, mo)), pp = film ? path0.slice(0, film.n) : path0, ch = X.chain(st.meas, film ? Math.round(mo) : mo, P, pp, window.innerWidth < 600), key = JSON.stringify(ch); if(film && key === words.k) return; words.k = key; cause.set(ch);
-      cv.setAttribute('aria-label', 'A clinic room. The chart shows ' + st.name + ', ' + X.NAME[st.meas] + ' at six visits: ' + path0.map(X.ord).join(', ') + ' percentile. On the floor 100 other babies lie in line by ' + X.NAME[st.meas] + '.'); if(!film) say(ch.map(function(x){ return x.t; }).join('. ') + '.'); refLater();
+var path0 = path(), n = film ? film.n - 1 : st.v, mo = film ? VIS[n] : st.month, pp = film ? path0.slice(0, film.n) : path0, t2 = X.line({ name: st.name, sex: st.sex, meas: st.meas, month: mo, p: path0[n], path: pp, did: film ? null : st.did }); if(film && t2 === words.k) return; words.k = t2; cause.say(t2); // in the film the line changes at each visit
+      cv.setAttribute('aria-label', 'A clinic room. The chart shows ' + st.name + ', ' + X.NAME[st.meas] + ' at six visits: ' + path0.map(X.ord).join(', ') + ' percentile. On the floor 100 other babies lie in line by ' + X.NAME[st.meas] + '.'); if(!film) say(cause.text()); refLater();
     }
     function narrow(){ return window.innerWidth < 1000; }
     function seeTop(){ if(!narrow()) return; requestAnimationFrame(function(){ var d = scene.getBoundingClientRect().top - 64; if(d < 0) window.scrollBy({ top: d, behavior: K.reduced() ? 'auto' : 'smooth' }); }); }

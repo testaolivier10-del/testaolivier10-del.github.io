@@ -1,0 +1,59 @@
+/* Positive Screen Lab (developmentalpsychology/assets/tools/positive-screen-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea: green blue has the condition, ochre does not (a false alarm), plum the share that is real. */
+.ps-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .ps-stage{flex:1;}
+.ps-stage [hidden]{display:none !important;}
+.ps-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#2C3560;font-family:var(--font-ui);}
+.ps-size{transition:none !important;/* with reduced motion the site gives every change a 0.01 ms transition, and the knobs read this width at once */position:absolute;left:0;top:0;pointer-events:none;}
+.ps-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+.ps-bar{position:absolute;top:7px;left:12px;display:flex;gap:8px;z-index:3;}
+.ps-b{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;padding:0 14px;margin:0;border:2px solid #4A5B68;border-radius:999px;background:#fff;color:#22323F;font:900 15px/1 var(--font-ui);white-space:nowrap;cursor:pointer;box-shadow:0 3px 8px rgba(11,27,51,.2);touch-action:manipulation;}
+.ps-b:hover{background:#EDF3F7;} .ps-b .tk2-i{width:18px;height:18px;} .ps-b.is-main{background:#22323F;border-color:#22323F;color:#fff;} .ps-b.is-main:hover{background:#34495A;} .ps-b:disabled{opacity:.5;cursor:default;} .ps-b[hidden]{display:none;}
+.ps-b:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;}
+/* the picture keeps its colors in both themes, and so do its knobs */
+.ps-scene .tk2-drag{--cink:#5B2A62;--white:#fff;--card:#fff;} :root[data-theme="dark"] .ps-scene .tk2-dot{background:#fff;} .ps-scene .tk2-groove::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 6px,transparent 6px 10px);} .ps-scene.is-day .tk2-groove::before{background:repeating-linear-gradient(90deg,rgba(60,40,70,.5) 0 6px,transparent 6px 10px);}
+.ps-tog{position:absolute;top:7px;right:12px;display:flex;z-index:3;border:2px solid #4A5B68;border-radius:999px;background:#fff;overflow:hidden;box-shadow:0 3px 8px rgba(11,27,51,.2);}
+.ps-t:disabled{opacity:.4;cursor:default;} .ps-t + .ps-t{border-left:1px solid #C8D0D6;}
+.ps-t{min-height:40px;min-width:44px;padding:0 14px;border:0;background:transparent;color:#22323F;font:900 15px/1 var(--font-ui);cursor:pointer;} .ps-t.is-on{background:#22323F;color:#fff;} .ps-t:focus-visible{outline:3px solid #0B1B33;outline-offset:-4px;} .ps-t.is-on:focus-visible{outline-color:#fff;}
+.ps-row{flex:none;display:flex;align-items:center;gap:10px;} .ps-row .ps-pre{flex:1 1 auto;} .ps-row .ps-bar,.ps-row .ps-tog{position:static;flex:none;box-shadow:none;} .ps-row .ps-b{box-shadow:none;}
+:root[data-theme="dark"] .ps-row .ps-b,:root[data-theme="dark"] .ps-row .ps-tog{border-color:#9FB0BC;}
+.ps-pre{flex:none;display:flex;flex-wrap:wrap;gap:8px;}
+.ps-p{min-height:44px;padding:0 15px;border:2px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font:800 15px/1 var(--font-ui);cursor:pointer;white-space:nowrap;} .ps-p:hover{background:var(--ctint);} .ps-p.is-on{border-color:var(--cink);background:var(--ctint);color:var(--cink);} .ps-p:focus-visible{outline:3px solid var(--cink);outline-offset:2px;} .ps-short{display:none;}
+@keyframes ps-fade{from{opacity:.35;} to{opacity:1;}} .ps-scene.is-fade .ps-cv{animation:ps-fade .22s ease-out;}
+/* why */
+.ps-why{flex:none;min-height:43px;}
+.ps-why .tk2-cause{min-height:0;}
+.ps-why .is-has{--cz-ink:#0B626A;} .ps-why .is-not{--cz-ink:#80500B;} .ps-why .is-say{--cz-ink:#5B2A62;}
+:root[data-theme="dark"] .ps-why .is-has{--cz-ink:#A6E3EA;} :root[data-theme="dark"] .ps-why .is-not{--cz-ink:#F4D293;} :root[data-theme="dark"] .ps-why .is-say{--cz-ink:#EBC5EE;}
+/* Test yourself */
+.ps-num{display:flex;flex-direction:column;gap:5px;} .ps-lab{font:800 14px var(--font-ui);color:var(--ink);}
+.ps-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
+.ps-in input{width:128px;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.ps-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .ps-num.is-no input{border-color:var(--bad);} .ps-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}
+.ps-q,.ps-form,.ps-msg,.ps-act{display:flex;flex-direction:column;gap:12px;}
+.ps-msg:empty,.ps-act:empty,.ps-sol:empty,.ps-q:empty,.ps-below:empty{display:none;}
+.ps-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.ps-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.ps-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 16px/1.3 var(--font-ui);cursor:pointer;}
+.ps-op small{font:700 13px var(--font-ui);color:var(--muted);margin-left:6px;}
+.ps-op:hover{border-color:var(--cink);} .ps-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .ps-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.ps-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .ps-op input{color-scheme:dark;}
+.ps-op.is-no{border-color:var(--bad);} .ps-op.is-ok{border-color:var(--good);} .ps-op.is-off{opacity:.55;cursor:default;}
+/* on a phone an answered problem keeps its tables; the verdict above them names the answer */
+.ps-below .tk2-ok-t{margin-top:4px;} .ps-below .ps-msg:has(.tk2-ok-t) ~ .ps-form .ps-ops{display:none;}
+.ps-check{align-self:flex-start;min-width:130px;} .ps-check[hidden]{display:none;}
+.ps-msg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;} .ps-msg .tk2-ok-t{margin:0;}
+.ps-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.ps-act .tk2-btn{align-self:stretch;} .ps-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.ps-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.ps-ref p{margin:0 0 10px;} .ps-ref h3{margin:16px 0 8px;}
+@media (min-width:1000px){ .ls-root .ps-scene{min-height:430px;} }
+@media (min-width:641px) and (max-width:820px),(min-width:1000px) and (max-width:1240px){ .ps-long{display:none;} .ps-short{display:inline;} }
+@media (max-width:640px){
+  .ps-why{min-height:86px;} .ps-bar .ps-b:not(.is-main) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);} .ps-pre{gap:5px;flex-wrap:nowrap;} .ps-p{flex:1 1 auto;padding:0 4px;font-size:13px;min-width:44px;} .ps-long{display:none;} .ps-short{display:inline;} .ps-tog{right:5px;} .ps-t{padding:0 9px;font-size:14px;}
+  .ps-scene{border-radius:14px;min-height:0;} .ps-bar{left:5px;gap:5px;} .ps-b{padding:0 12px;font-size:14px;}
+}
+@media (max-width:379px){ .ls-root .ps-why .tk2-cz{font-size:12.5px;padding-left:6px;padding-right:6px;} .ls-root .ps-why .tk2-cause{gap:4px;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} .ps-stage > .tk2-head{display:none;} .ps-long{display:none;} .ps-short{display:inline;} .ps-p{padding:0 10px;} .ps-row .ps-pre{gap:5px;flex-wrap:nowrap;} .ps-row .ps-b,.ps-row .ps-t{padding:0 10px;font-size:14px;} .ps-row .ps-bar .ps-b:not(.is-main) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);} }
+@media (max-width:379px){ .ps-b{padding:0 9px;font-size:13px;gap:4px;} .ps-t{padding:0 7px;font-size:13px;} }

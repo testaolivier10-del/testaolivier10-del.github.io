@@ -7,11 +7,14 @@ courses on the same idea. Each pick says who was tested. A builder repeats that 
 
 **Status (one line per tool).**
 - `growth-chart-lab`: Built 2026-12-30, waiting for review. `docs/tools-v2-growth-chart-lab-brief.md`.
+- `positive-screen-lab`: Built 2026-12-30, waiting for review. `docs/tools-v2-positive-screen-lab-brief.md`.
 
 **For the next builder.** The forked adapter works unchanged: `DvpTools.mount`, `DvpMath.<camelSlug>`, page keys, records and the `developmentalpsychology-*` events (compared line by line with Evolution's on
 2026-12-30). What needed a fix was `scripts/preview-developmentalpsychology.sh`: it stopped because an unpublished course has no path file; it now starts from an empty one, and a line about
 `build-paths` stopping at another course is harmless. Name your chapter: `BUILD_ONLY=1 PREVIEW_DIR=/tmp/prev-<slug>/site scripts/preview-developmentalpsychology.sh prenatal`.
 who.int, PubMed and others are closed to the shell but open to the fetch tool. Presets as a row of buttons, with Play and the toggles beside them on a desktop and on the picture on a phone: copy from `growth-chart-lab`.
+The line under the picture: `K.cause().say(X.line(...))`, sentences written in the model so the test can read them. Test yourself's scaffolding (form, hints, finished card, records) is the same code in both tools.
+A tool's row in `scripts/lib/course-homes.json` (`tools`), its cover and `index.json`, and its line in `docs/tools-v2-standard.md` are part of finishing it.
 
 | # | Slug | Topic (also) | The one idea | Check 1 | Check 2 |
 |---|---|---|---|---|---|

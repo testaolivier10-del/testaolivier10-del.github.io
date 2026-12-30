@@ -8,7 +8,7 @@
      pct(meas, sex, month, x)       and back
    A path is six whole percentiles, one for each visit in VISITS (months 0, 2, 4, 6, 9, 12).
      read(path)                     { kind, look, spaces, from, to, ... }: does it hold its place? NICE NG75 1.2.1: a question, no diagnosis
-     chain(...), PRESETS, generate(r, type), check(p, answer). Types: TYPES. */
+     line(o), PRESETS, generate(r, type), check(p, answer). Types: TYPES. */
 (function(G){
   'use strict';
   var M = G.DvpMath;
@@ -76,14 +76,14 @@
   function when(m){ return m === 0 ? 'at birth' : 'at ' + m + (m === 1 ? ' month' : ' months'); }
   function less(meas, n){ return meas === 'w' ? (n === 1 ? 'weighs less' : 'weigh less') : (n === 1 ? 'is shorter' : 'are shorter'); }
   function more(meas, n){ return meas === 'w' ? (n === 1 ? 'weighs more' : 'weigh more') : (n === 1 ? 'is longer' : 'are longer'); }
-  function moved(o){ return o.kind === 'fall' || o.kind === 'low' && o.spaces >= 1 ? 'fell from the ' + ord(o.from) + ' to the ' + ord(o.to) : 'from the ' + ord(o.birth) + ' to the ' + ord(o.to); }
-  /* the cause line: the place now, the path, what it asks for. short: for a phone */
-  function chain(meas, month, p, path, short){
-    var o = read(path), a = { t: p + ' of 100 ' + less(meas, p) + (short ? '' : ' ' + when(month)), role: 'less' }, b, c;
-    if(o.kind === 'one') return [a, { t: 'one dot is only a place', role: 'path' }, { t: path[0] < 2 ? (short ? 'a closer look' : 'a closer look: a question, not a diagnosis') : short ? 'next visit?' : 'the next visit starts a path', role: 'say' }];
-    b = { steady: short ? 'keeps its place' : 'the path keeps its place', settle: short ? moved(o) : moved(o) + ', then holds', odd: short ? 'one dot stands out' : 'the dot at ' + VISITS[Math.max(0, o.odd)] + ' months stands out', shift: 'a small shift, ' + moved(o), climb: short ? moved(o) : 'climbs ' + moved(o), back: short ? 'fell, then came back' : 'fell, then came back to the ' + ord(o.to), fall: moved(o), low: o.spaces >= 1 ? moved(o) : 'below the 2nd' }[o.kind];
-    c = { steady: short ? 'steady' : p >= 50 ? 'steady growth' : 'small can be healthy', settle: short ? 'places settle early' : 'places change most in the first months', odd: short ? 'measure again' : 'measure again first, then ask why', shift: short ? 'keep watching' : 'watch the next visits', climb: short ? 'ask why' : 'ask why: catching up is one reason', back: short ? 'catching up' : 'catch-up growth', fall: short ? 'a closer look' : 'a closer look: a question, not a diagnosis', low: short ? 'a closer look' : 'a closer look: a question, not a diagnosis' }[o.kind];
-    return [a, { t: b, role: 'path' }, { t: c, role: 'say' }];
+  /* the line under the picture, in plain sentences: the place now, then the path. [[role|words]] takes the color of the idea.
+     o: { name, sex, meas, month, p, path, did: { i, from } | null } (did: the dot the student moved, and where it was) */
+  function line(o){
+    var r = read(o.path), she = o.sex === 'g' ? 'she' : 'he', her = o.sex === 'g' ? 'her' : 'his', them = o.sex === 'g' ? 'her' : 'him', kids = o.sex === 'g' ? 'girls' : 'boys', w = o.meas === 'w', d = o.did, up = d && o.p > d.from, few = (o.p <= 15 ? 'only ' : '');
+    var than = '[[less|' + o.p + ' of 100]] ' + kids + ' ' + her + ' age ' + less(o.meas, o.p) + ' than ' + them + '.';
+    var first = d && o.p !== d.from ? 'You made ' + o.name + ' ' + (w ? (up ? 'heavier' : 'lighter') : up ? 'longer' : 'shorter') + ' ' + when(o.month) + ', so now ' + few + than : cap(when(o.month)) + ' ' + o.name + ' is ' + (w ? 'heavier' : 'longer') + ' than ' + few + '[[less|' + o.p + ' of 100]] ' + kids + ' ' + her + ' age.';
+    var ask = ' That is a question for the nurse, not a diagnosis.', to = 'from the ' + ord(r.birth) + ' to the ' + ord(r.to);
+    return first + ' ' + { one: r.to < 2 ? 'Below the 2nd percentile a [[path|closer look]] is due.' + ask : 'One dot is only a place. [[path|The next visit starts a path]].', steady: 'The path [[path|keeps its place]], and that is steady growth.', settle: 'The path [[path|moved ' + to + ']] early on and then stayed.', shift: 'The path [[path|shifted ' + to + ']]. The next visits will show more.', climb: 'The path [[path|climbed ' + to + ']]. Catching up is one reason for that.', odd: 'Only [[path|the dot ' + when(VISITS[Math.max(0, r.odd)]) + ' stands out]], so a nurse would measure again first.', back: 'The path [[path|fell and came back to the ' + ord(r.to) + ']]: catch-up growth.', fall: 'But the path [[path|fell from the ' + ord(r.from) + ' to the ' + ord(r.to) + ']].' + ask, low: 'The last dot is [[path|below the 2nd percentile]].' + ask }[r.kind];
   }
   function takeaway(kind, meas){
     return { steady: 'A low or high place is not a mark. This path keeps its place, and that is what steady growth looks like.', settle: 'Size at birth reflects the pregnancy. Many healthy babies then move toward their own line and stay there.', odd: 'One dot stands out from a steady path. Weigh and measure again: a wriggling baby or a full diaper can move a dot.', shift: 'Small moves up and down are part of growing. The next visits show where the path goes.', climb: 'A climb has a reason too. After a small start or an illness it is often catch-up growth.', back: 'The illness cost places in line. The path came back: catch-up growth.', fall: 'No single dot here is a problem. The fall is what a nurse asks about: food, illness, feeding.', low: 'Below the 2nd percentile a nurse takes a closer look, whatever the path. It is still a question, not a diagnosis.' }[kind];
@@ -327,5 +327,5 @@
     var s = p.slips.filter(function(m){ return Math.abs(n - m.value) <= p.tol / 2; })[0]; if(s) return { ok: false, why: [s.why] };
     return { ok: false, why: [p.type === 'read' ? (p.ask === 'more' ? 'Not yet. Find the curve first, then count the babies above it.' : 'Not yet. Your number is too ' + (n > p.key ? 'high' : 'low') + '. Follow the grid line to the left.') : 'Not yet. Turn the percentile into a share of the line, or the share into a percentile.'] };
   }
-  M.register('growthChartLab', { LMS: LMS, VISITS: VISITS, CURVES: CURVES, SPACE: SPACE, UNIT: UNIT, NAME: NAME, phi: phi, z: z, atZ: atZ, value: value, zOf: zOf, pct: pct, along: along, need: need, read: read, ord: ord, show: show, when: when, less: less, more: more, chain: chain, takeaway: takeaway, PRESETS: PRESETS, TYPES: TYPES, makePath: makePath, fits: fits, readNum: readNum, generate: generate, check: check });
+  M.register('growthChartLab', { LMS: LMS, VISITS: VISITS, CURVES: CURVES, SPACE: SPACE, UNIT: UNIT, NAME: NAME, phi: phi, z: z, atZ: atZ, value: value, zOf: zOf, pct: pct, along: along, need: need, read: read, ord: ord, show: show, when: when, less: less, more: more, line: line, takeaway: takeaway, PRESETS: PRESETS, TYPES: TYPES, makePath: makePath, fits: fits, readNum: readNum, generate: generate, check: check });
 })(typeof window !== 'undefined' ? window : globalThis);
