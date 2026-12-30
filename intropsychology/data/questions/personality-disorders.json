@@ -1,0 +1,610 @@
+{
+ "stimuli": {
+  "personality-disorders-s1": {
+   "kind": "quantitative",
+   "title": "A shared office",
+   "text": "Five people have shared an office for six years. A colleague describes the four others.",
+   "invented": true,
+   "table": {
+    "caption": "Six years in one office (invented data for practice)",
+    "cols": [
+     "Person",
+     "What the colleague has seen again and again",
+     "What the person says about it"
+    ],
+    "rows": [
+     [
+      "Gwen",
+      "Rewrites a one-page memo fourteen times and misses the deadline. Lets nobody help",
+      "\"Others do it wrong\""
+     ],
+     [
+      "Hugo",
+      "Lies to customers, lost three jobs for theft, shrugs when an old man loses his savings",
+      "\"His own fault\""
+     ],
+     [
+      "Ilse",
+      "Would love to join lunch but stays away, sure that she would be laughed at",
+      "\"I am not good enough for them\""
+     ],
+     [
+      "Jorge",
+      "Adores a new friend, then hates her when she cancels a dinner. Has quit four times in anger and come back",
+      "\"Everybody leaves me\""
+     ]
+    ]
+   }
+  },
+  "personality-disorders-s2": {
+   "kind": "quantitative",
+   "title": "Ten years later",
+   "text": "A team followed 250 adults with borderline personality disorder. The count shows who no longer had enough signs for the diagnosis.",
+   "invented": true,
+   "table": {
+    "caption": "Out of 250 people (invented data for practice)",
+    "cols": [
+     "Year",
+     "No longer meets the description",
+     "Works or studies steadily"
+    ],
+    "rows": [
+     [
+      "2",
+      "85",
+      "60"
+     ],
+     [
+      "6",
+      "170",
+      "95"
+     ],
+     [
+      "10",
+      "215",
+      "125"
+     ]
+    ]
+   }
+  },
+  "personality-disorders-s3": {
+   "kind": "text",
+   "title": "Cold, or cruel, or both?",
+   "text": "",
+   "source": "Invented passage for practice",
+   "passage": "<p>A prison psychologist meets two men. Both have long records and fit the description of antisocial personality disorder.</p><p>The first, Otis, grew up with beatings and hunger. He explodes when he feels insulted, and at night he is sorry. The second, Quentin, is charming and calm. He cheated 40 families out of their homes. When he hears that one of the fathers lost everything, he asks what is for lunch. Pictures of people in pain leave his pulse flat.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-personality-disorders-1",
+   "unit": "psychological-disorders",
+   "topic": "personality-disorders",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pattern does each description resemble?",
+   "stimulus": "personality-disorders-s1",
+   "why": {
+    "correct": "\"Resembles\" is the right word. A colleague’s notes are no diagnosis."
+   },
+   "specific": {
+    "frame": "Gwen: {a}. Hugo: {b}. Jorge: {c}.",
+    "slots": {
+     "a": {
+      "label": "Gwen",
+      "options": [
+       "obsessive-compulsive personality disorder",
+       "obsessive-compulsive disorder",
+       "narcissistic personality disorder"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She has no unwanted thoughts that she fights. She thinks that her way is right.",
+       "2": "It is about perfect work and not about being admired."
+      }
+     },
+     "b": {
+      "label": "Hugo",
+      "options": [
+       "antisocial personality disorder",
+       "borderline personality disorder",
+       "avoidant personality disorder"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He is cold and not torn by feelings.",
+       "2": "He does not hold back from people. He uses them."
+      }
+     },
+     "c": {
+      "label": "Jorge",
+      "options": [
+       "borderline personality disorder",
+       "antisocial personality disorder",
+       "schizoid personality disorder"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He hurts, and he does not coldly use others.",
+       "2": "He wants closeness badly."
+      }
+     }
+    },
+    "model": "Gwen: obsessive-compulsive personality disorder. Hugo: antisocial personality disorder. Jorge: borderline personality disorder."
+   }
+  },
+  {
+   "id": "ips-personality-disorders-2",
+   "unit": "psychological-disorders",
+   "topic": "personality-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ilse’s pattern is called avoidant. A man with the schizoid pattern also eats alone. What is the difference?",
+   "stimulus": "personality-disorders-s1",
+   "options": [
+    "She longs for company, he does not",
+    "She fears illness, he fears crowds",
+    "She is a woman, and he is a man",
+    "She has a disorder, he has a preference"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What the person wishes for tells more than what can be seen from outside.",
+    "options": [
+     "Right: the same empty chair can mean fear or no interest.",
+     "Neither pattern is about illness or crowds.",
+     "Both patterns are found in women and men.",
+     "Either pattern can be a disorder, or no disorder, depending on suffering and trouble."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-disorders-3",
+   "unit": "psychological-disorders",
+   "topic": "personality-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Gwen sees no problem. Why is this typical of personality disorders?",
+   "stimulus": "personality-disorders-s1",
+   "options": [
+    "Gwen has lost touch with reality",
+    "People with these disorders lie about their problems",
+    "Personality disorders cause no trouble",
+    "The pattern feels like \"me\" and not like an illness"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "So people often come for something else, such as depression or a divorce, and the pattern shows later.",
+    "options": [
+     "She has not. She has high standards that have taken over.",
+     "Some may. Most simply see it differently.",
+     "The deadline has passed, and the office is annoyed.",
+     "Right: someone with a panic attack wants to be rid of it. A way of being feels normal from inside."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-disorders-4",
+   "unit": "psychological-disorders",
+   "topic": "personality-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent no longer met the description after 10 years?",
+   "stimulus": "personality-disorders-s2",
+   "why": {
+    "correct": "$215/250 = 0.86$, or 86%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      215,
+      250
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        170,
+        250
+       ]
+      },
+      "why": "This is the figure after 6 years."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        125,
+        250
+       ]
+      },
+      "why": "This is the share with steady work or studies."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-disorders-5",
+   "unit": "psychological-disorders",
+   "topic": "personality-disorders",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last column add?",
+   "stimulus": "personality-disorders-s2",
+   "options": [
+    "Most of them were worse off after ten years",
+    "Work cures the disorder",
+    "The diagnosis was wrong in the first place",
+    "Fewer signs do not yet mean a full life"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "So good care also looks at jobs, training and friends.",
+    "options": [
+     "Both columns rise.",
+     "The table shows no cause.",
+     "A pattern that eases was still there before.",
+     "Right: after ten years half of them had steady work or studies, although 86 percent had lost the diagnosis."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-disorders-6",
+   "unit": "psychological-disorders",
+   "topic": "personality-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An old textbook says, \"Personality disorders last for life.\" What do such data do to this sentence?",
+   "stimulus": "personality-disorders-s2",
+   "options": [
+    "They have no bearing on it, since 10 years is not a life",
+    "They support it, since 35 people still met the description",
+    "They support it for women",
+    "They contradict it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Hope based on data is a good thing to pass on.",
+    "options": [
+     "Ten years are long enough to show that the pattern can end.",
+     "35 of 250 is a small part.",
+     "The table does not separate women and men.",
+     "Right: real studies that followed people over ten years and longer also found that most improved."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-disorders-7",
+   "unit": "psychological-disorders",
+   "topic": "personality-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who shows more signs of psychopathy?",
+   "stimulus": "personality-disorders-s3",
+   "options": [
+    "Neither, since psychopaths kill",
+    "Quentin",
+    "Otis",
+    "Both to the same degree, since they have the same diagnosis"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many prisoners meet the description of antisocial personality disorder. A smaller number is high in psychopathy.",
+    "options": [
+     "Most people with such traits have killed nobody.",
+     "Right: charm without feeling, no remorse, a body that does not answer to the pain of others.",
+     "He has hot anger and is sorry afterward.",
+     "The diagnosis looks mostly at acts. Psychopathy looks at coldness as well."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-disorders-8",
+   "unit": "psychological-disorders",
+   "topic": "personality-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does Quentin’s flat pulse suggest?",
+   "stimulus": "personality-disorders-s3",
+   "options": [
+    "He is good at hiding strong feelings",
+    "Fear and others’ pain move his body less",
+    "He has a disease of the heart",
+    "He has a panic disorder"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A weak reaction is a risk and not an excuse. Most people with a low pulse harm nobody.",
+    "options": [
+     "A pulse is hard to hide. It seems that little is there to hide.",
+     "Right: many studies find weaker bodily reactions in people high in psychopathy. This may make it harder to learn from punishment.",
+     "A calm pulse in one situation is no heart disease.",
+     "That would be the opposite."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-disorders-9",
+   "unit": "psychological-disorders",
+   "topic": "personality-disorders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A journalist writes, \"Bad childhoods create psychopaths, as the case of Otis shows.\" Name the best objection.",
+   "stimulus": "personality-disorders-s3",
+   "options": [
+    "He was beaten, so his case does not count",
+    "Prisoners should not be mentioned in newspapers",
+    "Childhood has no influence on adults",
+    "One case, and the wrong one at that"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Twin studies find that genes explain about half of the differences in antisocial behavior.",
+    "options": [
+     "His case counts as one case.",
+     "This is not about the evidence.",
+     "It has. The claim here goes too far, but not in this direction.",
+     "Right: Otis is the hot type, and a single story cannot show a cause. Genes and upbringing both play a part."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-disorders-10",
+   "unit": "psychological-disorders",
+   "topic": "personality-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Lucia tells each visitor that her small theater will change the world. When a critic calls a play \"nice\", she does not sleep for two nights and bans him. Which pattern does this resemble?",
+   "options": [
+    "Avoidant",
+    "Schizotypal, because of her odd belief about the theater",
+    "Schizoid",
+    "Narcissistic"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Behind the grand surface there is often a self-esteem that depends on applause.",
+    "options": [
+     "She seeks the stage and does not hide.",
+     "Big plans are not the same as strange beliefs and speech.",
+     "She needs an audience very much.",
+     "Right: a grand picture of herself, and great hurt at the smallest scratch in it."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-disorders-11",
+   "unit": "psychological-disorders",
+   "topic": "personality-disorders",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the definition of a personality disorder mention culture?",
+   "options": [
+    "What counts as normal closeness, pride or modesty differs",
+    "Personality disorders occur in Western countries alone",
+    "Culture causes most personality disorders",
+    "Each culture has its own handbook of disorders"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Clinicians ask people who know the person’s background before they decide.",
+    "options": [
+     "Right: without this check, a clinician may take good manners from elsewhere for a disorder.",
+     "They are found in many cultures.",
+     "Culture sets the standard. Causes are many.",
+     "Most countries use the same two handbooks."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-disorders-12",
+   "unit": "psychological-disorders",
+   "topic": "personality-disorders",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a pattern of personality a disorder?",
+   "options": [
+    "It is rigid, lasts, and causes suffering or trouble",
+    "It is shared by few other people",
+    "It shows up under stress",
+    "It is disliked by coworkers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You know the logic from the first topic of this chapter.",
+    "options": [
+     "Right: in many areas of life, from early adulthood on.",
+     "Rare is not the same as ill.",
+     "Most people are different under stress for a while.",
+     "Being difficult is not a disorder."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-disorders-13",
+   "unit": "psychological-disorders",
+   "topic": "personality-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Vera washes her hands until they bleed and hates it. Walt irons his socks and thinks that everybody should. How do they differ?",
+   "options": [
+    "Vera has the personality disorder, Walt has OCD",
+    "Both have OCD",
+    "Vera shows signs of OCD, Walt of a personality style",
+    "Neither has a problem"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The two names sound alike, and it is one of the most common mix-ups in the field.",
+    "options": [
+     "Turn it around: OCD is what a person suffers from and wants to be rid of.",
+     "Walt has no unwanted thoughts and no distress.",
+     "Right: she fights her acts, he is proud of his.",
+     "Vera is hurting herself."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-disorders-14",
+   "unit": "psychological-disorders",
+   "topic": "personality-disorders",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Jorge texts his friend thirty times after she cancels. What may be going on inside him?",
+   "options": [
+    "He enjoys making her angry",
+    "He feels that he is being left for good",
+    "He is planning to cheat her",
+    "He has forgotten that he already wrote"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Knowing this helps his friends to answer calmly: \"I am busy tonight. I will call tomorrow at six.\" And then to call at six.",
+    "options": [
+     "People with this pattern are usually desperate, not amused.",
+     "Right: a small signal sets off a great alarm. The texts are meant to hold on, and they push her away.",
+     "This fits a different pattern.",
+     "Memory is not the trouble."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-disorders-15",
+   "unit": "psychological-disorders",
+   "topic": "personality-disorders",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Clinicians often find that a client fits two or three personality disorders at once. Which conclusion do supporters of a dimensional model draw?",
+   "options": [
+    "Such clients have no real problem",
+    "Clinicians should pick the box that they saw first",
+    "More boxes are needed",
+    "Scales describe such people better than boxes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The ICD-11 of the World Health Organization now rates severity and adds traits. The DSM-5-TR keeps the types and describes a scale model for further study.",
+    "options": [
+     "Often they have more trouble than others.",
+     "This would throw information away.",
+     "This would make more overlap.",
+     "Right: one can be high in distrust, middling in impulsiveness and low in coldness."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-disorders-16",
+   "unit": "psychological-disorders",
+   "topic": "personality-disorders",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about borderline personality disorder fit the evidence? Select all that apply.",
+   "options": [
+    "Both genes and hurtful experiences raise the risk",
+    "It is another word for bipolar disorder",
+    "Several talking treatments help",
+    "It means being on the border of having a personality"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Many who live with it are warm, funny and loyal. The label has carried much stigma, even among professionals.",
+    "options": [
+     "Right: twin studies show a genetic part, and many patients report neglect or abuse.",
+     "In bipolar disorder moods last for days to months. Here they can turn within hours, often after something between people.",
+     "Right: one of them was made for this disorder. You will meet it in the next chapter.",
+     "The name comes from an old idea of a border between two groups of illness. It is misleading."
+    ]
+   }
+  },
+  {
+   "id": "ips-personality-disorders-17",
+   "unit": "psychological-disorders",
+   "topic": "personality-disorders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A survey of 2,400 adults finds a personality disorder in 216. Of these, 135 have another disorder as well. What percent of the 216 is that?",
+   "why": {
+    "correct": "$135/216 = 0.625$, or 62.5%. Comorbidity is common here, too."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      135,
+      216
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        216,
+        2400
+       ]
+      },
+      "why": "This is the prevalence of personality disorders in the survey, 9 percent."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        135,
+        2400
+       ]
+      },
+      "why": "Divide by the 216 with a personality disorder."
+     }
+    ]
+   }
+  }
+ ]
+}
