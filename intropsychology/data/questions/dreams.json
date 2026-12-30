@@ -1,0 +1,628 @@
+{
+ "stimuli": {
+  "dreams-s1": {
+   "kind": "quantitative",
+   "title": "Dreams outside REM sleep",
+   "text": "For a study published in 2018, fourteen people were woken 735 times from NREM sleep and asked what had just been on their mind.",
+   "source": "Siclari and colleagues, 2018, Journal of Neuroscience",
+   "table": {
+    "caption": "Answers after waking from NREM sleep (one awakening not classed)",
+    "cols": [
+     "Answer",
+     "Times"
+    ],
+    "rows": [
+     [
+      "Could describe an experience",
+      "246"
+     ],
+     [
+      "Felt that they had been dreaming but could not say what",
+      "284"
+     ],
+     [
+      "Nothing at all",
+      "204"
+     ]
+    ]
+   }
+  },
+  "dreams-s2": {
+   "kind": "quantitative",
+   "title": "Hello in there",
+   "text": "In a study published in 2021, researchers in four countries put questions to 36 people in REM sleep, such as \"8 minus 6?\". The sleepers had agreed on signals beforehand, for example moving the eyes left and right. The table covers 158 questions asked while sleepers had signaled that they knew they were dreaming.",
+   "source": "Konkoly and colleagues, 2021, Current Biology",
+   "table": {
+    "caption": "Questions to people who were dreaming",
+    "cols": [
+     "Answer",
+     "Number"
+    ],
+    "rows": [
+     [
+      "Correct",
+      "29"
+     ],
+     [
+      "Unclear signal",
+      "28"
+     ],
+     [
+      "Wrong",
+      "5"
+     ],
+     [
+      "No answer",
+      "96"
+     ]
+    ]
+   }
+  },
+  "dreams-s3": {
+   "kind": "text",
+   "title": "The train without rails",
+   "text": "",
+   "source": "Invented passage for practice",
+   "passage": "<p>Zoya, a nurse, writes down a dream: \"I was pushing a hospital bed through a train. The train had no rails and rolled through my school. A dog in a uniform wanted my ticket. I had lost it, and my patient was getting worse. Then I was flying.\" Zoya had started a new job on a busy ward that week and travels there by train.</p>"
+  },
+  "dreams-s4": {
+   "kind": "quantitative",
+   "title": "What do they dream of?",
+   "text": "For a month, 30 bus drivers and 30 music students write down their dreams each morning. Raters who do not know who wrote a dream mark what occurs in it.",
+   "invented": true,
+   "table": {
+    "caption": "Dreams with each theme (invented data for practice)",
+    "cols": [
+     "Group",
+     "Dreams",
+     "With traffic",
+     "With music",
+     "With a chase or an attack"
+    ],
+    "rows": [
+     [
+      "Bus drivers",
+      "240",
+      "72",
+      "12",
+      "36"
+     ],
+     [
+      "Music students",
+      "300",
+      "30",
+      "105",
+      "45"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-dreams-1",
+   "unit": "consciousness",
+   "topic": "dreams",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In Freud's theory, what is the manifest content of a dream?",
+   "options": [
+    "The story that the dreamer remembers",
+    "The brain activity that starts the dream",
+    "The part of the dream that comes true later",
+    "The hidden wish that the dream is supposed to disguise"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Manifest\" means plain to see. \"Latent\" means hidden.",
+    "options": [
+     "Right: it is what you would tell at breakfast.",
+     "That idea belongs to the activation-synthesis theory.",
+     "Freud's theory is about wishes, not about the future.",
+     "That is the latent content."
+    ]
+   }
+  },
+  {
+   "id": "ips-dreams-2",
+   "unit": "consciousness",
+   "topic": "dreams",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In what percent of the 735 awakenings could people describe an experience?",
+   "stimulus": "dreams-s1",
+   "why": {
+    "correct": "$246/735 = 0.335$, about 33%: one time in three."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      246,
+      735
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          246,
+          284
+         ]
+        },
+        735
+       ]
+      },
+      "why": "You added those who had forgotten the content. The question asks for experiences that people could describe."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-dreams-3",
+   "unit": "consciousness",
+   "topic": "dreams",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A website says, \"We dream only in REM sleep.\" What do these data say?",
+   "stimulus": "dreams-s1",
+   "options": [
+    "People have experiences in NREM sleep as well",
+    "NREM sleep is a kind of waking",
+    "Dreams are more common in NREM sleep than in REM sleep",
+    "The website is right, since most awakenings gave no answer"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "REM sleep and dreaming go together often. They are not the same thing.",
+    "options": [
+     "Right: in about seven of ten awakenings there had been some experience, remembered or not.",
+     "People were asleep when they were woken.",
+     "The table has no REM row, so it cannot show this. Other studies find more reports from REM sleep.",
+     "People answered nearly each time."
+    ]
+   }
+  },
+  {
+   "id": "ips-dreams-4",
+   "unit": "consciousness",
+   "topic": "dreams",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do such studies wake people up instead of asking them in the morning?",
+   "stimulus": "dreams-s1",
+   "options": [
+    "Asking in the morning is not allowed by ethics boards",
+    "Dreams fade within minutes",
+    "A person who is woken up has a clearer picture of the future",
+    "People are more honest at night"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It also ties each report to a known stage of sleep.",
+    "options": [
+     "It is allowed, and dream diaries are common.",
+     "Right: by breakfast most of the night is lost, and people would report the last dream or a guess.",
+     "Dreams do not show the future.",
+     "Honesty is not the issue. Memory is."
+    ]
+   }
+  },
+  {
+   "id": "ips-dreams-5",
+   "unit": "consciousness",
+   "topic": "dreams",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Look just at the clear answers, right or wrong. What percent of them were right?",
+   "stimulus": "dreams-s2",
+   "why": {
+    "correct": "There were $29 + 5 = 34$ clear answers, and $29/34 = 0.85$, about 85%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      29,
+      {
+       "fn": "add",
+       "args": [
+        29,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        29,
+        158
+       ]
+      },
+      "why": "You divided by all questions, including those without an answer. Here the whole is the 34 clear answers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-dreams-6",
+   "unit": "consciousness",
+   "topic": "dreams",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the fairest summary of the study?",
+   "stimulus": "dreams-s2",
+   "options": [
+    "Dreamers do not hear anything",
+    "Dreamers can solve problems as well as people who are awake",
+    "Most people could learn mathematics in their sleep",
+    "Two-way contact with a dreamer is possible but often fails"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For the first time, researchers could ask about a dream while it was going on.",
+    "options": [
+     "Then right answers to different questions would hardly occur.",
+     "People who are awake would answer nearly each simple question.",
+     "They answered tiny problems that they could already solve.",
+     "Right: 29 right answers show that it can be done. 96 silences show how rarely it works."
+    ]
+   }
+  },
+  {
+   "id": "ips-dreams-7",
+   "unit": "consciousness",
+   "topic": "dreams",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did the sleepers answer with their eyes and not with their hands?",
+   "stimulus": "dreams-s2",
+   "options": [
+    "Hand signals would be seen by the other sleepers",
+    "The eyes are open in a lucid dream",
+    "The hands are too far from the brain to be used in sleep",
+    "The eye muscles still work in REM sleep"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Some sleepers used small face muscles, which can twitch in REM sleep.",
+    "options": [
+     "They were not in a room together.",
+     "They stay closed. The movement shows under the lids.",
+     "Distance does not matter. The signals are blocked in the brainstem and spinal cord.",
+     "Right: REM atonia holds most muscles still, but not those of the eyes."
+    ]
+   }
+  },
+  {
+   "id": "ips-dreams-8",
+   "unit": "consciousness",
+   "topic": "dreams",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which comment fits the activation-synthesis theory?",
+   "stimulus": "dreams-s3",
+   "options": [
+    "Zoya is practicing how to save a patient in danger",
+    "The jumps are what happens when the cortex tries to link random signals",
+    "The lost ticket stands for a wish that Zoya will not admit",
+    "Zoya dreams of trains and patients because her days are full of them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It explains well why dreams are strange. It explains less well why Zoya dreams of a ward and not of a farm.",
+    "options": [
+     "That fits threat simulation.",
+     "Right: bed, train, dog and flight are woven together after the fact.",
+     "That is a Freudian reading.",
+     "That fits the continuity hypothesis."
+    ]
+   }
+  },
+  {
+   "id": "ips-dreams-9",
+   "unit": "consciousness",
+   "topic": "dreams",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which comment fits the continuity hypothesis?",
+   "stimulus": "dreams-s3",
+   "options": [
+    "The scenes come from random activity and have no link with her week",
+    "Her job, her train ride and her worry about mistakes turn up again",
+    "Dreams like this one trained our ancestors to run from wild animals",
+    "The flight shows a hidden wish to leave her family"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Studies of many dream reports support this in general. People dream mostly about people they know and things they do.",
+    "options": [
+     "This says the opposite.",
+     "Right: dreams pick up what fills waking life.",
+     "That is the idea of threat simulation.",
+     "Hidden wishes belong to Freud."
+    ]
+   }
+  },
+  {
+   "id": "ips-dreams-10",
+   "unit": "consciousness",
+   "topic": "dreams",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A dream book says, \"A lost ticket means that you fear marriage.\" What is the main problem with this claim?",
+   "stimulus": "dreams-s3",
+   "options": [
+    "Zoya is not married, so a fear of marriage makes no sense for her",
+    "It was made before brain scans existed",
+    "No result could show that it is wrong",
+    "Few people have tickets in their dreams"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Freud's idea of a hidden meaning runs into the same trouble. No study has shown that symbols have fixed meanings.",
+    "options": [
+     "People can fear things that they have not done.",
+     "Age alone does not make a claim false.",
+     "Right: if Zoya denies the fear, the book can say that it is hidden. A claim that fits each outcome is not falsifiable.",
+     "How common tickets are does not matter here."
+    ]
+   }
+  },
+  {
+   "id": "ips-dreams-11",
+   "unit": "consciousness",
+   "topic": "dreams",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the music students' dreams had music in them?",
+   "stimulus": "dreams-s4",
+   "why": {
+    "correct": "$105/300 = 0.35$, or 35%. For bus drivers it is $12/240 = 5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      105,
+      300
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 105,
+      "why": "That is the count. The groups wrote different numbers of dreams, so turn it into a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-dreams-12",
+   "unit": "consciousness",
+   "topic": "dreams",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which theory does the chase column fit, if you take it alone?",
+   "stimulus": "dreams-s4",
+   "options": [
+    "The continuity hypothesis",
+    "Threat simulation theory",
+    "Neither of these, since the bus drivers had fewer chases",
+    "Freud's theory of latent content"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The other two columns fit continuity. Theories can each be right about a part.",
+    "options": [
+     "Hardly anyone in either group is chased by day.",
+     "Right: chases take up 15% of the dreams in both groups, whatever their jobs. Danger seems to be a common theme.",
+     "In percent the groups are equal: 36 of 240 and 45 of 300.",
+     "The raters marked what was in the story. They did not look for hidden wishes."
+    ]
+   }
+  },
+  {
+   "id": "ips-dreams-13",
+   "unit": "consciousness",
+   "topic": "dreams",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why was it important that the raters did not know who had written a dream?",
+   "stimulus": "dreams-s4",
+   "options": [
+    "They would have learned private facts about the dreamers",
+    "They would have had to fall asleep themselves",
+    "Their expectations might have colored the ratings",
+    "It made the two groups the same size"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is blinding, as in a drug trial.",
+    "options": [
+     "Privacy matters too, but it does not affect the counts.",
+     "Raters read reports. They do not dream them.",
+     "Right: a rater who knows \"this is a driver\" may see traffic in a vague scene.",
+     "The groups had 30 people each from the start."
+    ]
+   }
+  },
+  {
+   "id": "ips-dreams-14",
+   "unit": "consciousness",
+   "topic": "dreams",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about dreams are well supported? Select all that apply.",
+   "options": [
+    "People who were born blind do not dream",
+    "Many people who say that they never dream report dreams when woken in REM sleep",
+    "Dreams last for just one second, however long they seem",
+    "Common dream feelings include worry and fear"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Remembering a dream depends on when and how you wake up.",
+    "options": [
+     "They do, with sounds, touch, smells and feelings in place of pictures.",
+     "Right: they forget more than others.",
+     "Studies suggest that dream time runs roughly like real time.",
+     "Right: unpleasant feelings are frequent, though pleasant dreams are common too."
+    ]
+   }
+  },
+  {
+   "id": "ips-dreams-15",
+   "unit": "consciousness",
+   "topic": "dreams",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After damage to the brainstem most patients still dream. After damage to some areas of the cortex and nearby fibers, some patients stop dreaming, though their REM sleep is normal. For which theory is this a problem?",
+   "options": [
+    "Activation-synthesis in its first form",
+    "Each theory that links dreams to waking life",
+    "Threat simulation theory",
+    "The continuity hypothesis"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Its authors later revised the theory. That is how science should work.",
+    "options": [
+     "Right: it put the source of dreams in the brainstem. These cases say that higher areas matter just as much.",
+     "The cases say nothing about topics.",
+     "It makes no claim about which brain area is the source.",
+     "It is about what we dream, not about where dreams start."
+    ]
+   }
+  },
+  {
+   "id": "ips-dreams-16",
+   "unit": "consciousness",
+   "topic": "dreams",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the description.",
+   "why": {
+    "correct": "About half of all people report at least one in their life. Few have them often."
+   },
+   "specific": {
+    "frame": "Sol is being chased across a roof, notices that the roof is made of cheese and thinks, \"This is a ___.\" Sol is having a ___ dream. It happens mostly in ___ sleep.",
+    "slots": {
+     "a": {
+      "label": "The insight",
+      "options": [
+       "dream",
+       "memory"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A memory is of something that happened. Sol notices that none of this is real."
+      }
+     },
+     "b": {
+      "label": "Kind of dream",
+      "options": [
+       "lucid",
+       "latent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Latent content is Freud's word for a hidden meaning."
+      }
+     },
+     "c": {
+      "label": "Stage",
+      "options": [
+       "REM",
+       "N3"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Deep sleep has few vivid dreams."
+      }
+     }
+    },
+    "model": "Sol notices that it is a dream, so it is a lucid dream. It happens mostly in REM sleep."
+   }
+  },
+  {
+   "id": "ips-dreams-17",
+   "unit": "consciousness",
+   "topic": "dreams",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "After a frightening film, Uma wakes at 5 am from a dream of being hunted. What is the simplest explanation?",
+   "options": [
+    "The dream warns her of a real danger",
+    "The film damaged her hippocampus",
+    "The film was on her mind and found its way into a dream",
+    "She has REM sleep behavior disorder"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Repeated nightmares that spoil sleep are different. They can be treated, so it is worth asking a doctor.",
+    "options": [
+     "There is no evidence that dreams foretell events.",
+     "A film may scare her. It does not injure the brain.",
+     "Right: recent events and feelings often turn up, and REM sleep is plentiful at that hour.",
+     "She did not act out the dream."
+    ]
+   }
+  }
+ ]
+}
