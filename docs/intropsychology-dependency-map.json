@@ -664,8 +664,9 @@
    "chapter": "sensation-perception",
    "kind": "concept",
    "practices": [
-    1,
-    2
+    2,
+    3,
+    4
    ],
    "searchPhrase": "attention and perception explained"
   },
@@ -791,7 +792,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4
    ],
    "searchPhrase": "psychoactive drugs explained"
   },
@@ -1841,6 +1843,7 @@
    "hormones",
    "identical twins",
    "insomnia",
+   "naloxone",
    "perception",
    "perceptions",
    "pupil",
@@ -5571,6 +5574,98 @@
    "taughtIn": "dreams",
    "dependsOn": [
     "rem-sleep"
+   ]
+  },
+  {
+   "id": "psychoactive-drug",
+   "term": "psychoactive drug",
+   "aliases": [
+    "psychoactive drugs",
+    "psychoactive"
+   ],
+   "taughtIn": "drugs-behavior",
+   "dependsOn": [
+    "neurotransmitter"
+   ]
+  },
+  {
+   "id": "blood-brain-barrier",
+   "term": "blood-brain barrier",
+   "aliases": [],
+   "taughtIn": "drugs-behavior",
+   "dependsOn": []
+  },
+  {
+   "id": "depressant",
+   "term": "depressant",
+   "aliases": [
+    "depressants"
+   ],
+   "taughtIn": "drugs-behavior",
+   "dependsOn": [
+    "psychoactive-drug",
+    "gaba"
+   ]
+  },
+  {
+   "id": "stimulant",
+   "term": "stimulant",
+   "aliases": [
+    "stimulants"
+   ],
+   "taughtIn": "drugs-behavior",
+   "dependsOn": [
+    "psychoactive-drug",
+    "dopamine"
+   ]
+  },
+  {
+   "id": "opioid",
+   "term": "opioid",
+   "aliases": [
+    "opioids",
+    "opiate",
+    "opiates"
+   ],
+   "taughtIn": "drugs-behavior",
+   "dependsOn": [
+    "psychoactive-drug",
+    "endorphins"
+   ]
+  },
+  {
+   "id": "hallucinogen",
+   "term": "hallucinogen",
+   "aliases": [
+    "hallucinogens",
+    "psychedelic",
+    "psychedelics"
+   ],
+   "taughtIn": "drugs-behavior",
+   "dependsOn": [
+    "psychoactive-drug",
+    "serotonin"
+   ]
+  },
+  {
+   "id": "thc",
+   "term": "THC",
+   "aliases": [
+    "cannabinoid"
+   ],
+   "taughtIn": "drugs-behavior",
+   "dependsOn": [
+    "psychoactive-drug"
+   ]
+  },
+  {
+   "id": "naloxone",
+   "term": "naloxone",
+   "aliases": [],
+   "taughtIn": "drugs-behavior",
+   "dependsOn": [
+    "opioid",
+    "antagonist"
    ]
   }
  ],
