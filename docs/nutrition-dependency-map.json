@@ -2395,7 +2395,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "foodborne illness explained"
   },
@@ -12249,6 +12253,90 @@
    "taughtIn": "cancer-hiv-nutrition",
    "dependsOn": [
     "hiv-virus"
+   ]
+  },
+  {
+   "id": "foodborne-infection",
+   "term": "foodborne infection",
+   "aliases": [
+    "foodborne infections"
+   ],
+   "taughtIn": "foodborne-illness",
+   "dependsOn": []
+  },
+  {
+   "id": "foodborne-intoxication",
+   "term": "foodborne intoxication",
+   "aliases": [
+    "foodborne intoxications"
+   ],
+   "taughtIn": "foodborne-illness",
+   "dependsOn": [
+    "foodborne-infection"
+   ]
+  },
+  {
+   "id": "heat-stable-toxin",
+   "term": "heat-stable toxin",
+   "aliases": [
+    "heat-stable toxins"
+   ],
+   "taughtIn": "foodborne-illness",
+   "dependsOn": [
+    "foodborne-intoxication"
+   ]
+  },
+  {
+   "id": "norovirus",
+   "term": "norovirus",
+   "aliases": [],
+   "taughtIn": "foodborne-illness",
+   "dependsOn": [
+    "foodborne-infection"
+   ]
+  },
+  {
+   "id": "stec",
+   "term": "Shiga toxin-producing E. coli (STEC)",
+   "aliases": [
+    "STEC",
+    "E. coli O157:H7"
+   ],
+   "taughtIn": "foodborne-illness",
+   "dependsOn": [
+    "foodborne-infection"
+   ]
+  },
+  {
+   "id": "hemolytic-uremic-syndrome",
+   "term": "hemolytic uremic syndrome",
+   "aliases": [],
+   "taughtIn": "foodborne-illness",
+   "dependsOn": [
+    "stec"
+   ]
+  },
+  {
+   "id": "incubation-period",
+   "term": "incubation period (of a food germ)",
+   "aliases": [
+    "incubation period",
+    "incubation periods"
+   ],
+   "taughtIn": "foodborne-illness",
+   "dependsOn": [
+    "foodborne-infection"
+   ]
+  },
+  {
+   "id": "foodborne-outbreak",
+   "term": "foodborne outbreak",
+   "aliases": [
+    "foodborne outbreaks"
+   ],
+   "taughtIn": "foodborne-illness",
+   "dependsOn": [
+    "incubation-period"
    ]
   }
  ],
