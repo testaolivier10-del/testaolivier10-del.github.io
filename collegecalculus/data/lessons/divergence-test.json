@@ -1,0 +1,71 @@
+{
+ "topic": "divergence-test",
+ "hook": "A shop owner puts a coin into a jar each evening. The amounts get closer and closer to 60 cents. Will the jar ever be full? Of course: a jar cannot hold infinitely many pieces of about 60 cents. This is the first test for each series, and it takes ten seconds.",
+ "prereq": [
+  {
+   "q": "What is $\\lim_{n \\to \\infty} \\frac{2n}{n + 9}$?",
+   "options": [
+    "2",
+    "0",
+    "$\\frac{2}{9}$"
+   ],
+   "correct": 0,
+   "why": "Compare the terms with the highest power.",
+   "review": "sequences"
+  },
+  {
+   "q": "Which series diverges, although its terms go to 0?",
+   "options": [
+    "The harmonic series",
+    "The geometric series with the ratio one half",
+    "$\\sum \\frac{1}{n(n + 1)}$"
+   ],
+   "correct": 0,
+   "why": "Doubling blocks give at least one half each time.",
+   "review": "telescoping-harmonic"
+  }
+ ],
+ "figure": {
+  "figure": "divergence-test-look-alike",
+  "caption": "Left: in both rows the terms go to 0. Right: only one of the two sums stops. The test cannot tell them apart."
+ },
+ "chain": [
+  {
+   "cause": "Find the limit of the terms",
+   "effect": "one short calculation"
+  },
+  {
+   "cause": "It is not 0, or there is none",
+   "effect": "the series diverges, and you are done"
+  },
+  {
+   "cause": "It is 0",
+   "effect": "the test is silent"
+  },
+  {
+   "cause": "Silent does not mean convergent",
+   "effect": "go on to the next test"
+  }
+ ],
+ "ideas": [
+  "If $a_n$ does not go to 0, then $\\sum a_n$ diverges.",
+  "If $a_n \\to 0$, you know nothing yet.",
+  "Terms without a limit, such as $(-1)^n$, also fail to go to 0.",
+  "Convergent plus divergent is divergent. Divergent plus divergent can be anything."
+ ],
+ "misconception": {
+  "wrong": "The terms go to 0, so the test shows that the series converges.",
+  "right": "This test can never show convergence. It only finds series that diverge for the most obvious reason."
+ },
+ "check": [
+  "ccl-divergence-test-9",
+  "ccl-divergence-test-1",
+  "ccl-divergence-test-2",
+  "ccl-divergence-test-3",
+  "ccl-divergence-test-4",
+  "ccl-divergence-test-10",
+  "ccl-divergence-test-14",
+  "ccl-divergence-test-16"
+ ],
+ "summary": "Before you do anything else with a series, look at the limit of its terms. If it is not 0, or if there is none, the series diverges. If it is 0, the test for divergence is silent: the harmonic series diverges, a geometric series with ratio one half converges, and in both the terms go to 0."
+}

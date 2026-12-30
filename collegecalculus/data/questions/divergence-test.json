@@ -1,0 +1,598 @@
+{
+ "stimuli": {
+  "divergence-test-s1": {
+   "kind": "visual",
+   "title": "A sum that climbs",
+   "text": "The picture shows the partial sums of $\\sum_{n=1}^{\\infty} a_n$ with $a_n = \\frac{3n + 1}{5n + 4}$.",
+   "invented": true,
+   "figure": "divergence-test-climb"
+  },
+  "divergence-test-s2": {
+   "kind": "quantitative",
+   "title": "Five series under the test",
+   "text": "For each series the general term is given. All series start at $n = 1$.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "Five series under the test",
+    "cols": [
+     "Name",
+     "Term"
+    ],
+    "rows": [
+     [
+      "A",
+      "$\\frac{n^2}{3n^2 + 7}$"
+     ],
+     [
+      "B",
+      "$\\frac{\\ln n}{n}$"
+     ],
+     [
+      "C",
+      "$\\left(1 - \\frac{2}{n}\\right)^n$"
+     ],
+     [
+      "D",
+      "$\\frac{1}{\\sqrt{n}}$"
+     ],
+     [
+      "E",
+      "$\\cos\\frac{1}{n}$"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-divergence-test-1",
+   "unit": "sequences-series",
+   "topic": "divergence-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the limit of the terms $a_n$.",
+   "stimulus": "divergence-test-s1",
+   "why": {
+    "correct": "Compare the highest powers: $\\frac{3n}{5n} = 0.6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "For large $n$ the constants 1 and 4 do not count."
+     },
+     {
+      "value": 0,
+      "why": "Top and bottom grow at the same rate, so the quotient does not go to 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-divergence-test-2",
+   "unit": "sequences-series",
+   "topic": "divergence-test",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the test for divergence say here?",
+   "stimulus": "divergence-test-s1",
+   "options": [
+    "The series converges to 0.6",
+    "The series diverges",
+    "Nothing, since 0.6 is less than 1",
+    "The series converges, since the terms have a limit"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Terms that stay near 0.6 add about 0.6 each time.",
+    "options": [
+     "0.6 is the limit of the terms. The partial sums pass 0.6 after two terms.",
+     "Right: the terms go to 0.6 and not to 0.",
+     "The test does not compare with 1. It compares with 0.",
+     "A limit other than 0 is exactly what makes a series diverge."
+    ]
+   }
+  },
+  {
+   "id": "ccl-divergence-test-3",
+   "unit": "sequences-series",
+   "topic": "divergence-test",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "About how much does the partial sum grow from $n = 1{,}000$ to $n = 1{,}100$?",
+   "stimulus": "divergence-test-s1",
+   "why": {
+    "correct": "Each of these 100 terms is very close to 0.6. Together they add about $100 \\cdot 0.6 = 60$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      0.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "That is a single term. There are 100 of them."
+     },
+     {
+      "value": 660,
+      "why": "That is about the whole partial sum at 1,100, not the growth."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-divergence-test-4",
+   "unit": "sequences-series",
+   "topic": "divergence-test",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change of the terms would silence the test?",
+   "stimulus": "divergence-test-s1",
+   "options": [
+    "Multiplying each term by $-1$",
+    "Adding 0.4 to each term",
+    "Leaving out the first 1,000 terms of the series",
+    "Dividing each term by $n$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The test can speak only if the limit is not 0.",
+    "options": [
+     "The limit would be $-0.6$, still not 0.",
+     "The limit would be 1.",
+     "The limit of the terms would stay 0.6.",
+     "Right: then the terms go to 0, and the test cannot decide."
+    ]
+   }
+  },
+  {
+   "id": "ccl-divergence-test-5",
+   "unit": "sequences-series",
+   "topic": "divergence-test",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the exact limit of the terms of series C.",
+   "stimulus": "divergence-test-s2",
+   "why": {
+    "correct": "$n\\ln\\left(1 - \\frac{2}{n}\\right) \\to -2$, so the terms go to $e^{-2} \\approx 0.135$. That is not 0, so series C diverges."
+   },
+   "expr": {
+    "answer": "e^(-2)",
+    "mistakes": [
+     {
+      "expr": "1",
+      "why": "The base goes to 1, but the exponent grows. This is an indeterminate power."
+     },
+     {
+      "expr": "e^2",
+      "why": "The number next to $\\frac{1}{n}$ is $-2$."
+     },
+     {
+      "expr": "0",
+      "why": "The terms start small, but they go to $e^{-2}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-divergence-test-6",
+   "unit": "sequences-series",
+   "topic": "divergence-test",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which series does the test prove divergence? Select all that apply.",
+   "stimulus": "divergence-test-s2",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "correct": [
+    0,
+    2,
+    4
+   ],
+   "why": {
+    "correct": "Find each limit and ask whether it is 0.",
+    "options": [
+     "Right: the terms go to $\\frac{1}{3}$.",
+     "By L'Hôpital's rule the terms go to 0, so the test is silent.",
+     "Right: the terms go to $e^{-2}$.",
+     "The terms go to 0, so the test is silent.",
+     "Right: $\\frac{1}{n} \\to 0$ and $\\cos 0 = 1$, so the terms go to 1."
+    ]
+   }
+  },
+  {
+   "id": "ccl-divergence-test-7",
+   "unit": "sequences-series",
+   "topic": "divergence-test",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The test is silent for series D. Which argument shows that it diverges?",
+   "stimulus": "divergence-test-s2",
+   "options": [
+    "The first $n$ terms are each at least $\\frac{1}{\\sqrt{n}}$, so $S_n \\ge \\frac{n}{\\sqrt{n}} = \\sqrt{n}$",
+    "$\\frac{1}{\\sqrt{n}}$ goes to 0 more slowly than $\\frac{1}{2^n}$, which converges",
+    "A silent test means divergence",
+    "$\\sqrt{n}$ goes to infinity, and so do the terms"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Replace all terms by the smallest one, as with the harmonic series.",
+    "options": [
+     "Right: the partial sums have no ceiling.",
+     "Slower than a convergent series says nothing. It could still converge.",
+     "A silent test means that you do not know yet.",
+     "The terms are $\\frac{1}{\\sqrt{n}}$, and they go to 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-divergence-test-8",
+   "unit": "sequences-series",
+   "topic": "divergence-test",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A student finds that the terms of series B go to 0 and writes \"so B converges\". What is the best answer?",
+   "stimulus": "divergence-test-s2",
+   "options": [
+    "That is right, since terms that go to 0 make a sum finite",
+    "That is wrong, since the terms do not go to 0",
+    "The limit is right, but nothing follows from it",
+    "The limit is right, and so B converges, but not to 0"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The test works in one direction only.",
+    "options": [
+     "The harmonic series has terms that go to 0 and no sum.",
+     "$\\frac{\\ln n}{n} \\to 0$ is right.",
+     "Right: in fact B diverges, because from $n = 3$ on its terms are larger than $\\frac{1}{n}$.",
+     "The value is not the problem. There is none."
+    ]
+   }
+  },
+  {
+   "id": "ccl-divergence-test-9",
+   "unit": "sequences-series",
+   "topic": "divergence-test",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which statement is the test for divergence?",
+   "options": [
+    "If $a_n \\to 0$, then $\\sum a_n$ converges",
+    "If $\\sum a_n$ diverges, then $a_n$ does not go to 0",
+    "If $a_n \\to 0$, then $\\sum a_n$ diverges",
+    "If $a_n$ does not go to 0, then $\\sum a_n$ diverges"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The word \"convergence\" does not appear as a result of this test.",
+    "options": [
+     "The harmonic series is a counterexample.",
+     "The harmonic series diverges, and its terms go to 0.",
+     "$\\sum \\frac{1}{2^n}$ is a counterexample.",
+     "Right: terms that stay away from 0 keep moving the partial sums."
+    ]
+   }
+  },
+  {
+   "id": "ccl-divergence-test-10",
+   "unit": "sequences-series",
+   "topic": "divergence-test",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the terms of a convergent series go to 0?",
+   "why": {
+    "correct": "Turn this around: if the terms do not go to 0, there is no sum."
+   },
+   "specific": {
+    "frame": "Let S be the sum. The partial sums S_n go to S, and the partial sums S_(n−1) go to ___. The term a_n is ___. So a_n goes to ___.",
+    "slots": {
+     "a": {
+      "label": "One step earlier",
+      "options": [
+       "S as well",
+       "S − 1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The list S_(n−1) is the same list, one place later. It has the same limit."
+      }
+     },
+     "b": {
+      "label": "Term",
+      "options": [
+       "S_n − S_(n−1)",
+       "S_n + S_(n−1)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A term is what is added from one partial sum to the next."
+      }
+     },
+     "c": {
+      "label": "Limit",
+      "options": [
+       "S − S = 0",
+       "S"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the limit of the partial sums, not of the terms."
+      }
+     }
+    },
+    "model": "The partial sums S_n and S_(n−1) both go to S. The term a_n is S_n − S_(n−1). So a_n goes to S − S = 0."
+   }
+  },
+  {
+   "id": "ccl-divergence-test-11",
+   "unit": "sequences-series",
+   "topic": "divergence-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "$\\sum_{n=1}^{\\infty} n\\sin\\frac{5}{n}$ diverges. To show it, find the limit of its terms.",
+   "why": {
+    "correct": "With $t = \\frac{5}{n} \\to 0$: $n\\sin\\frac{5}{n} = 5 \\cdot \\frac{\\sin t}{t} \\to 5$. That is not 0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "$\\sin\\frac{5}{n}$ goes to 0, but $n$ goes to infinity. The two balance."
+     },
+     {
+      "value": 1,
+      "why": "$\\frac{\\sin t}{t} \\to 1$, and a factor 5 is in front."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-divergence-test-12",
+   "unit": "sequences-series",
+   "topic": "divergence-test",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the exact limit of the terms of $\\sum_{n=1}^{\\infty} \\ln\\frac{n}{3n + 1}$.",
+   "why": {
+    "correct": "$\\frac{n}{3n + 1} \\to \\frac{1}{3}$, and the logarithm is continuous. So the terms go to $\\ln\\frac{1}{3} = -\\ln 3$, and the series diverges."
+   },
+   "expr": {
+    "answer": "-ln(3)",
+    "mistakes": [
+     {
+      "expr": "1/3",
+      "why": "That is the limit inside the logarithm."
+     },
+     {
+      "expr": "ln(3)",
+      "why": "$\\ln\\frac{1}{3}$ is negative."
+     },
+     {
+      "expr": "0",
+      "why": "$\\ln$ of a fraction is 0 only if the fraction is 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-divergence-test-13",
+   "unit": "sequences-series",
+   "topic": "divergence-test",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which $r$ does the test show that $\\sum r^n$ diverges?",
+   "options": [
+    "For $r \\gt 1$ and for no other $r$",
+    "For $|r| \\ge 1$",
+    "For $|r| \\lt 1$",
+    "For $r \\ne 0$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at the limit of $r^n$.",
+    "options": [
+     "For $r = 1$, $r = -1$ and $r \\lt -1$ the terms do not go to 0 either.",
+     "Right: these are exactly the values for which $r^n$ does not go to 0. For the geometric series the test finds each case of divergence.",
+     "Then $r^n \\to 0$, and the series converges.",
+     "For $r = \\frac{1}{2}$ the series converges."
+    ]
+   }
+  },
+  {
+   "id": "ccl-divergence-test-14",
+   "unit": "sequences-series",
+   "topic": "divergence-test",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "$\\sum_{n=1}^{\\infty} a_n = 8$. What are the limits of $a_n$ and of the partial sums $S_n$?",
+   "options": [
+    "$a_n \\to 0$ and $S_n \\to 8$",
+    "$a_n \\to 8$ and $S_n \\to 0$",
+    "$a_n \\to 8$ and $S_n \\to 8$",
+    "$S_n \\to 8$, and about $a_n$ nothing is known"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two lists, two limits.",
+    "options": [
+     "Right: the balance goes to 8, and the deposits go to 0.",
+     "You have the two lists the wrong way round.",
+     "Terms near 8 would make the sum grow without bound.",
+     "A convergent series has terms that go to 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-divergence-test-15",
+   "unit": "sequences-series",
+   "topic": "divergence-test",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\sum_{n=1}^{\\infty} \\left(\\frac{4}{3^n} + \\frac{2}{n(n + 1)}\\right)$.",
+   "why": {
+    "correct": "Both parts converge. The first is geometric: $\\frac{4/3}{2/3} = 2$. The second telescopes: $2\\left(1 - \\frac{1}{N + 1}\\right) \\to 2$. Together 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "The geometric part starts at $n = 1$, so its first term is $\\frac{4}{3}$. Its sum is 2, not 6."
+     },
+     {
+      "value": 2,
+      "why": "That is only one of the two parts. Add the sum of the other one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-divergence-test-16",
+   "unit": "sequences-series",
+   "topic": "divergence-test",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What about $\\sum_{n=1}^{\\infty} \\left(\\frac{1}{2^n} + \\frac{1}{n}\\right)$?",
+   "options": [
+    "It converges, since the terms go to 0",
+    "It converges to 1, since the first part has the sum 1",
+    "It diverges",
+    "It can go either way, since one part converges and one diverges"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Convergent plus divergent is divergent.",
+    "options": [
+     "That is not enough, as you know from the harmonic series.",
+     "The second part has no sum, so there is no total.",
+     "Right: if it converged, you could subtract $\\sum \\frac{1}{2^n}$, and the harmonic series would converge too.",
+     "A convergent part cannot repair a divergent one."
+    ]
+   }
+  },
+  {
+   "id": "ccl-divergence-test-17",
+   "unit": "sequences-series",
+   "topic": "divergence-test",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$\\sum a_n$ and $\\sum b_n$ both diverge. What follows for $\\sum (a_n + b_n)$? Select all that apply.",
+   "options": [
+    "It diverges",
+    "It may converge or diverge",
+    "It converges",
+    "Its terms do not go to 0"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Two divergent series can cancel each other. Two convergent ones cannot do harm.",
+    "options": [
+     "Take $a_n = \\frac{1}{n}$ and $b_n = -\\frac{1}{n}$. The sum of the two has only zeros.",
+     "Right: with $b_n = -a_n$ it converges, and with $b_n = a_n$ it diverges.",
+     "With $a_n = b_n = 1$ it diverges.",
+     "With $a_n = b_n = \\frac{1}{n}$ they do."
+    ]
+   }
+  },
+  {
+   "id": "ccl-divergence-test-18",
+   "unit": "sequences-series",
+   "topic": "divergence-test",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$\\sum a_n$ converges, and all $a_n$ are positive. What about $\\sum \\frac{1}{a_n}$?",
+   "options": [
+    "It converges as well",
+    "It diverges",
+    "It converges to $\\frac{1}{S}$, where $S$ is the first sum",
+    "It depends on how fast $a_n$ goes to 0"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Use the test on the new terms.",
+    "options": [
+     "Small terms have large reciprocals.",
+     "Right: $a_n \\to 0$, so $\\frac{1}{a_n}$ grows without bound and does not go to 0.",
+     "The reciprocal of a sum is not the sum of the reciprocals.",
+     "The speed does not matter here. In each case the reciprocals do not go to 0."
+    ]
+   }
+  }
+ ]
+}

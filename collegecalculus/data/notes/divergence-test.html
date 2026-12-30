@@ -1,0 +1,56 @@
+<p>You have seen three kinds of series whose sum you can find: geometric, telescoping, and those built from them. For most others no formula exists. Then the question changes. We no longer ask "what is the sum?" but "is there one?" The next chapter is a toolbox for this question. Its first tool is so simple that you should use it each time before you reach for another one.</p>
+
+<h2>What convergence demands of the terms</h2>
+<p>Suppose that $\sum a_n$ converges to $S$. Then the partial sums $S_n$ go to $S$. The partial sums $S_{n-1}$ are the same list, one step behind, so they go to $S$ too. But a term is the difference of the two:</p>
+<p>$$a_n = S_n - S_{n-1} \to S - S = 0$$</p>
+<p>So the terms of a convergent series go to 0. If the balance of an account settles, the deposits have to die out.</p>
+<p>Now turn the sentence around. If the terms do <i>not</i> go to 0, the series cannot converge. This is the <b>test for divergence</b>. Many books and teachers say nth term test.</p>
+<p>$$\text{If } \lim_{n \to \infty} a_n \ne 0 \text{ or does not exist, then } \sum a_n \text{ diverges.}$$</p>
+<figure id="fig-climb" data-fig="divergence-test-climb"><figcaption>The terms go to 0.6. So ten more terms always add about 6, and the partial sums climb like a staircase with equal steps.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: three quick decisions.</b> What does the test say about $\sum \frac{n}{\sqrt{4n^2 + 1}}$, $\sum (-1)^n\frac{n + 1}{n}$ and $\sum \frac{n}{e^n}$?</p>
+<p><b>1. First series:</b> $\frac{n}{\sqrt{4n^2 + 1}} = \frac{1}{\sqrt{4 + 1/n^2}} \to \frac{1}{2}$. Not 0, so it diverges.</p>
+<p><b>2. Second series:</b> the terms are close to 1 for even $n$ and close to $-1$ for odd $n$. They have no limit, so it diverges.</p>
+<p><b>3. Third series:</b> $\frac{n}{e^n} \to 0$ by L'Hôpital's rule. The test is silent. We need another tool.</p>
+</div>
+
+<h2>What the test does not say</h2>
+<p>From "if it rains, the street is wet" you may conclude: if the street is dry, it is not raining. That is the <b>contrapositive</b>, and it says the same as the first sentence. You may not conclude: if the street is wet, it is raining. Somebody may have washed a car.</p>
+<p>With series it is the same.</p>
+<table class="compare">
+<thead><tr><th>Statement</th><th>True?</th></tr></thead>
+<tbody>
+<tr><th>If $\sum a_n$ converges, then $a_n \to 0$.</th><td>yes</td></tr>
+<tr><th>If $a_n$ does not go to 0, then $\sum a_n$ diverges.</th><td>yes, it says the same</td></tr>
+<tr><th>If $a_n \to 0$, then $\sum a_n$ converges.</th><td>no, think of $\sum \frac{1}{n}$</td></tr>
+</tbody>
+</table>
+<figure id="fig-alike" data-fig="divergence-test-look-alike"><figcaption>If you see only the terms, the two rows look alike. The partial sums show the difference.</figcaption></figure>
+<p>If the terms go to 0, we say that the test is <b>silent</b>. Books also say that it fails or that it is inconclusive. Silent is not a result. It means that both answers are still possible. So never write "converges by the test for divergence". There is no such thing, as the name of the test already tells you.</p>
+
+<h2>Sums of series, once more</h2>
+<p>The rule for sums says: convergent plus convergent is convergent. What if one part diverges?</p>
+<ul>
+<li><b>Convergent plus divergent is divergent.</b> Suppose that $\sum (a_n + b_n)$ and $\sum a_n$ both converge. Then you may subtract them, and $\sum b_n$ converges as well. So a divergent $\sum b_n$ is not possible here.</li>
+<li><b>Divergent plus divergent can go either way.</b> $\sum \frac{1}{n}$ and $\sum \left(-\frac{1}{n + 1}\right)$ both diverge, but their sum telescopes to 1.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: take it apart with care.</b> What about $\sum_{n=1}^{\infty} \frac{3^n + n}{n \cdot 3^n}$?</p>
+<p><b>1. Split the fraction:</b> $\frac{3^n}{n \cdot 3^n} + \frac{n}{n \cdot 3^n} = \frac{1}{n} + \frac{1}{3^n}$.</p>
+<p><b>2. Look at the terms first:</b> they go to 0, so the test is silent.</p>
+<p><b>3. Look at the parts:</b> $\sum \frac{1}{3^n}$ converges, and $\sum \frac{1}{n}$ diverges.</p>
+<p><b>4. Result:</b> convergent plus divergent, so the series diverges.</p>
+</div>
+
+<h2>How to use it</h2>
+<p>Make it a habit. Before any other test, ask: where do the terms go? In many problems the answer jumps out, as in $\sum \frac{2n + 1}{5n}$. If you do not see it at once, spend a moment on the limit, because it can save you half a page. If the limit is 0, write "the test for divergence is silent" and move on.</p>
+<p>A good second question is <i>how fast</i> the terms go to 0. The geometric series $\sum r^n$ and the harmonic series are the two landmarks so far. In the next chapter you will get a whole scale of landmarks and ways to compare with them.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading the test backward.</b> Terms that go to 0 prove nothing.</li>
+<li><b>Saying that the sum is the limit of the terms.</b> If the terms go to 3, the series has no sum.</li>
+<li><b>Skipping the case without a limit.</b> $\cos n$ does not go to 0, so $\sum \cos n$ diverges.</li>
+<li><b>Testing the partial sums.</b> The test asks for the limit of $a_n$. The limit of $S_n$ is the sum.</li>
+<li><b>Missing an indeterminate form.</b> $\left(1 - \frac{2}{n}\right)^n$ does not go to 1.</li>
+</ul>
