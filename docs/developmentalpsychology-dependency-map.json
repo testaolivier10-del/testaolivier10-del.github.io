@@ -673,7 +673,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "stages of childbirth explained"
   },
@@ -841,7 +844,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "the sensorimotor stage explained"
   },
@@ -4240,6 +4247,134 @@
    "taughtIn": "prenatal-care",
    "dependsOn": [
     "prenatal-care"
+   ]
+  },
+  {
+   "id": "uterine-contraction",
+   "term": "contraction of the uterus",
+   "aliases": [
+    "uterine contraction",
+    "uterine contractions"
+   ],
+   "taughtIn": "childbirth",
+   "dependsOn": []
+  },
+  {
+   "id": "cervix",
+   "term": "cervix",
+   "aliases": [],
+   "taughtIn": "childbirth",
+   "dependsOn": []
+  },
+  {
+   "id": "dilation",
+   "term": "dilation",
+   "aliases": [
+    "effacement",
+    "dilated"
+   ],
+   "taughtIn": "childbirth",
+   "dependsOn": [
+    "cervix"
+   ]
+  },
+  {
+   "id": "stages-of-labor",
+   "term": "stages of labor",
+   "aliases": [
+    "first stage of labor",
+    "second stage of labor",
+    "third stage of labor"
+   ],
+   "taughtIn": "childbirth",
+   "dependsOn": [
+    "uterine-contraction",
+    "dilation"
+   ]
+  },
+  {
+   "id": "oxytocin",
+   "term": "oxytocin",
+   "aliases": [],
+   "taughtIn": "childbirth",
+   "dependsOn": []
+  },
+  {
+   "id": "cesarean",
+   "term": "cesarean birth",
+   "aliases": [
+    "cesarean",
+    "cesareans",
+    "cesarean section",
+    "C-section"
+   ],
+   "taughtIn": "childbirth",
+   "dependsOn": [
+    "stages-of-labor"
+   ]
+  },
+  {
+   "id": "breech",
+   "term": "breech position",
+   "aliases": [
+    "breech"
+   ],
+   "taughtIn": "childbirth",
+   "dependsOn": []
+  },
+  {
+   "id": "sensorimotor-substages",
+   "term": "substages of the sensorimotor stage",
+   "aliases": [
+    "sensorimotor substage",
+    "sensorimotor substages"
+   ],
+   "taughtIn": "sensorimotor-stage",
+   "dependsOn": []
+  },
+  {
+   "id": "circular-reaction",
+   "term": "circular reaction",
+   "aliases": [
+    "circular reactions",
+    "primary circular reaction",
+    "primary circular reactions",
+    "secondary circular reaction",
+    "secondary circular reactions",
+    "tertiary circular reaction",
+    "tertiary circular reactions"
+   ],
+   "taughtIn": "sensorimotor-stage",
+   "dependsOn": []
+  },
+  {
+   "id": "goal-directed-action",
+   "term": "goal-directed action",
+   "aliases": [
+    "goal-directed",
+    "goal-directed actions"
+   ],
+   "taughtIn": "sensorimotor-stage",
+   "dependsOn": [
+    "circular-reaction"
+   ]
+  },
+  {
+   "id": "mental-representation",
+   "term": "mental representation",
+   "aliases": [
+    "mental representations"
+   ],
+   "taughtIn": "sensorimotor-stage",
+   "dependsOn": []
+  },
+  {
+   "id": "deferred-imitation",
+   "term": "deferred imitation",
+   "aliases": [],
+   "taughtIn": "sensorimotor-stage",
+   "dependsOn": [
+    "mental-representation"
    ]
   }
  ],
