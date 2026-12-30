@@ -349,7 +349,7 @@
    "practice": "1",
    "level": "apply",
    "diff": 2,
-   "q": "The corner of the rectangle has the area $\\Delta f \\cdot \\Delta g$. Why is there no third term in the product rule?",
+   "q": "A rectangle with the sides $f$ and $g$ grows by $\\Delta f$ and $\\Delta g$. It gains two strips and a corner of area $\\Delta f \\cdot \\Delta g$. Why is there no third term in the product rule?",
    "options": [
     "$\\Delta f$ and $\\Delta g$ have opposite signs",
     "The corner is already part of the two strips",
@@ -425,6 +425,10 @@
      {
       "expr": "2sqrt(x)*e^x+sqrt(x)*e^x",
       "why": "$\\sqrt{x} = x^{1/2}$ has the derivative $\\frac{1}{2}x^{-1/2} = \\frac{1}{2\\sqrt{x}}$."
+     },
+     {
+      "expr": "e^x/(2sqrt(x))+sqrt(x*e^x)",
+      "why": "The root was read as covering $e^x$ too. Close it with brackets: sqrt(x)*e^x."
      }
     ]
    }

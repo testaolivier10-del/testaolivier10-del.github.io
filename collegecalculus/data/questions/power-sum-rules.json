@@ -54,8 +54,8 @@
     "lhs": "f'(x) =",
     "mistakes": [
      {
-      "expr": "x^2-2x-1",
-      "why": "The derivative of $-3x$ is $-3$, the slope of that line."
+      "expr": "x^2-2x",
+      "why": "The term $-3x$ has the derivative $-3$, the slope of that line. It does not disappear."
      },
      {
       "expr": "x^2-2x-3+2",
@@ -340,7 +340,7 @@
    "practice": "1",
    "level": "apply",
    "diff": 2,
-   "q": "In the growing square, the area gains $2xh + h^2$. Why is there no trace of $h^2$ in the derivative?",
+   "q": "When the side of a square grows from $x$ to $x + h$, its area gains $2xh + h^2$: two strips and a corner square. Why is there no trace of $h^2$ in the derivative?",
    "options": [
     "The corner square has no area",
     "The corner is counted in both strips",
