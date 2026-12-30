@@ -1,0 +1,201 @@
+{
+ "id": "frq-stress-health-new-dispatchers",
+ "type": "problem",
+ "points": 10,
+ "title": "The first winter at the dispatch center",
+ "units": [
+  "stress-health"
+ ],
+ "topics": [
+  "stress-response",
+  "stress-illness",
+  "coping-support"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Forty-eight new dispatchers",
+  "invented": true,
+  "text": "An emergency dispatch center hires 48 people in the fall. They answer calls about fires and accidents. For six months the researchers record morning cortisol and sick days. By chance, half of the new people get a partner: an experienced dispatcher who eats with them twice a week and can be called after a bad shift. The other half get the usual start. Some shifts are quiet, and some are heavy.",
+  "table": {
+   "caption": "Averages in the sixth month (invented data for practice)",
+   "cols": [
+    "Group",
+    "Strain after quiet shifts (0 to 10)",
+    "Strain after heavy shifts (0 to 10)",
+    "Sick days in six months"
+   ],
+   "rows": [
+    [
+     "With a partner",
+     "2.4",
+     "4.6",
+     "3.0"
+    ],
+    [
+     "Usual start",
+     "2.8",
+     "7.4",
+     "5.0"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "A caller screams, and a new dispatcher’s heart races within two seconds. Her cortisol peaks about half an hour later. Name the two systems at work, in order.",
+   "rubric": [
+    {
+     "point": "First the sympathetic nervous system (nerves and epinephrine).",
+     "accept": [
+      "sympathetic division",
+      "fight-or-flight response"
+     ]
+    },
+    {
+     "point": "Then the HPA axis: hypothalamus, pituitary, adrenal glands, cortisol.",
+     "accept": [
+      "HPA axis",
+      "hypothalamus to pituitary to adrenal glands"
+     ]
+    }
+   ],
+   "sample": "The racing heart comes from the sympathetic nervous system, which acts by nerves within seconds. The cortisol comes from the HPA axis: the hypothalamus signals the pituitary, and the pituitary signals the adrenal glands."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Two new dispatchers get the same call. One thinks, \"I have trained for this.\" The other thinks, \"I will get it wrong.\" Explain the difference in their stress with the two appraisals.",
+   "rubric": [
+    {
+     "point": "Primary appraisal: both see that much is at stake.",
+     "accept": [
+      "the call matters to both"
+     ]
+    },
+    {
+     "point": "Secondary appraisal: one believes that she can handle it (a challenge), the other does not (a threat), so the second feels more stress.",
+     "accept": [
+      "different belief about their own means",
+      "can I cope?"
+     ]
+    }
+   ],
+   "sample": "In the primary appraisal both judge that the call is important. The secondary appraisal differs. The first believes that her training is enough, so the call is a challenge. The second doubts it, so the call is a threat and brings more stress."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "After heavy shifts, by what percent is strain lower with a partner than without? Do the data on quiet and heavy shifts fit the buffering hypothesis?",
+   "rubric": [
+    {
+     "point": "(7.4 − 4.6)/7.4 = 38%.",
+     "accept": [
+      "about 38 percent"
+     ]
+    },
+    {
+     "point": "Yes: the gap is 0.4 after quiet shifts and 2.8 after heavy ones, so support helps most when stress is high.",
+     "accept": [
+      "larger gap under high stress"
+     ]
+    }
+   ],
+   "sample": "$(7.4 - 4.6)/7.4 = 0.38$, or 38% lower. The gap is $2.8 - 2.4 = 0.4$ after quiet shifts and $7.4 - 4.6 = 2.8$ after heavy ones. Support makes the largest difference under high stress, as the buffering hypothesis says.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         7.4,
+         4.6
+        ]
+       },
+       7.4
+      ]
+     },
+     "prob": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           7.4,
+           4.6
+          ]
+         },
+         4.6
+        ]
+       },
+       "why": "You divided by the group with a partner. Compare with the usual start, 7.4."
+      },
+      {
+       "value": 2.8,
+       "why": "That is the gap in points. Divide it by 7.4."
+      }
+     ],
+     "unit": "%",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The groups also differ in sick days. Name one path through the body and one through behavior that could link strain with illness.",
+   "rubric": [
+    {
+     "point": "Body: lasting stress hormones disturb the immune system or keep inflammation and blood pressure up.",
+     "accept": [
+      "immune system",
+      "cortisol over a long time"
+     ]
+    },
+    {
+     "point": "Behavior: for example less sleep, more smoking or drinking, less exercise.",
+     "accept": [
+      "sleeps badly",
+      "skips meals and exercise"
+     ]
+    }
+   ],
+   "sample": "Through the body: when stress lasts, its hormones disturb the immune system, so an infection takes hold more easily. Through behavior: people under strain may sleep less and smoke more, which also makes them ill more often."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "One dispatcher deals with a hard call like this: he asks for the recording to learn from it, and then he plays cards with his sister. Name the two kinds of coping. Then say why this study can support a claim about cause.",
+   "rubric": [
+    {
+     "point": "Asking for the recording is problem-focused, and the cards are emotion-focused.",
+     "accept": [
+      "problem-focused and emotion-focused"
+     ]
+    },
+    {
+     "point": "The partner was given by random assignment, so the groups were alike at the start apart from chance.",
+     "accept": [
+      "randomly assigned",
+      "it is an experiment"
+     ]
+    }
+   ],
+   "sample": "Asking for the recording is problem-focused coping, because it deals with the task itself. Playing cards is emotion-focused, because it eases the feelings. The study can support a causal claim because chance decided who got a partner."
+  }
+ ]
+}

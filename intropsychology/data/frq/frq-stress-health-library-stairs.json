@@ -1,0 +1,205 @@
+{
+ "id": "frq-stress-health-library-stairs",
+ "type": "problem",
+ "points": 10,
+ "title": "Stairs, screens and a tired staff",
+ "units": [
+  "stress-health"
+ ],
+ "topics": [
+  "health-behavior",
+  "positive-psychology",
+  "work-psychology",
+  "work-motivation-leadership"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A city library tries three ideas",
+  "invented": true,
+  "text": "A city library has 90 staff members who sit most of the day. Its director wants them to move more and tries three ideas in three buildings for three months. In the first, posters explain why moving is healthy. In the second, each person fills in a card: \"If ____ happens, then I will take the stairs.\" In the third, the elevator is made slower and the stairs are painted and lit. The table shows how often people take the stairs.",
+  "table": {
+   "caption": "Trips by stairs out of 100 trips between floors (invented data for practice)",
+   "cols": [
+    "Building",
+    "Before",
+    "Month 3",
+    "Three months after the end"
+   ],
+   "rows": [
+    [
+     "Posters",
+     "20",
+     "23",
+     "20"
+    ],
+    [
+     "If-then cards",
+     "20",
+     "38",
+     "32"
+    ],
+    [
+     "Slower elevator, brighter stairs",
+     "20",
+     "54",
+     "53"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What did nearly everyone in the first building probably know and want already? Name the gap that the posters did not close.",
+   "rubric": [
+    {
+     "point": "They knew that moving is healthy, so information added little.",
+     "accept": [
+      "knowledge was not the problem"
+     ]
+    },
+    {
+     "point": "The intention-behavior gap.",
+     "accept": [
+      "the gap between intention and action"
+     ]
+    }
+   ],
+   "sample": "Most people already know that moving is good for them, and many mean to do it. The posters gave more information, but they did not close the intention-behavior gap."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Name the kind of plan on the cards and explain why it works. Give one example of a good card.",
+   "rubric": [
+    {
+     "point": "Implementation intention: the situation acts as a cue that sets off the act.",
+     "accept": [
+      "if-then plan",
+      "the moment reminds the person"
+     ]
+    },
+    {
+     "point": "An example with a clear situation and one act, such as \"If I come back from lunch, then I take the stairs.\"",
+     "accept": [
+      "any clear if and then"
+     ]
+    }
+   ],
+   "sample": "The card is an implementation intention. It ties the act to a situation, and the situation then works as a reminder. Example: \"If I come back from lunch, then I take the stairs to my floor.\""
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What percent of the gain in the second building was left three months after the end? What does this say about habits?",
+   "rubric": [
+    {
+     "point": "Gain 18, left 12: 12/18 = 67%.",
+     "accept": [
+      "two thirds"
+     ]
+    },
+    {
+     "point": "Repeating the act in the same setting has made it partly automatic, so much of it stays.",
+     "accept": [
+      "a habit has begun to form"
+     ]
+    }
+   ],
+   "sample": "The gain was $38 - 20 = 18$, and $32 - 20 = 12$ of it was left: $12/18 = 0.67$, or 67%. For many people the act had begun to become a habit, set off by the usual situation.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         32,
+         20
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         38,
+         20
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.7,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         32,
+         38
+        ]
+       },
+       "why": "You compared all trips. The gain is what lies above the 20 trips from before."
+      },
+      {
+       "value": 12,
+       "why": "That is the number of trips kept. Divide it by the gain of 18."
+      }
+     ],
+     "unit": "%",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The third idea worked best. Which general lesson about health behavior does it teach, and what would a human factors psychologist say against a slow elevator?",
+   "rubric": [
+    {
+     "point": "The setting shapes behavior: making the healthy choice the easy one works without willpower.",
+     "accept": [
+      "change the environment"
+     ]
+    },
+    {
+     "point": "It has to fit all users: people who use a wheelchair, carry loads or have pain need the elevator.",
+     "accept": [
+      "it harms people who cannot take the stairs"
+     ]
+    }
+   ],
+   "sample": "It shows that surroundings steer behavior. When the stairs are pleasant and the elevator is slow, the healthy choice is the easy one. But a design has to fit everyone who uses it. For a person in a wheelchair or with a heavy cart, a slow elevator is just a worse elevator."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "After a year the staff are exhausted and cynical, and many say that they get nothing done. The director orders more stairs. Name the state, and use the job demands-resources model to suggest a better step.",
+   "rubric": [
+    {
+     "point": "Burnout (exhaustion, cynicism, a sense of getting little done).",
+     "accept": [
+      "burnout"
+     ]
+    },
+    {
+     "point": "Lower a demand or add a resource, for example more staff, fewer evening shifts, or a say in planning.",
+     "accept": [
+      "reduce the workload",
+      "give more support or control"
+     ]
+    }
+   ],
+   "sample": "This is burnout. Exercise will not remove its cause. In the job demands-resources model the library should lower demands, for instance with fewer evening shifts, or add resources, such as more staff or a say in the schedule."
+  }
+ ]
+}
