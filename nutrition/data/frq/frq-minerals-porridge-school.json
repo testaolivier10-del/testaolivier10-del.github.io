@@ -1,0 +1,172 @@
+{
+ "id": "frq-minerals-porridge-school",
+ "type": "problem",
+ "points": 8,
+ "title": "A school changes its porridge",
+ "units": [
+  "trace-minerals"
+ ],
+ "topics": [
+  "mineral-bioavailability",
+  "iron",
+  "iron-deficiency-overload"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two bowls of porridge",
+  "invented": true,
+  "text": "A primary school in a hill region serves millet porridge each morning. A nurse finds that many children are iron deficient. The kitchen tests a new bowl: the millet is soaked overnight, and mango is served with it. A lab measures both bowls and the blood of the children before and after six months.",
+  "table": {
+   "caption": "One bowl of porridge, and the average blood values of the children (invented data for practice)",
+   "cols": [
+    "",
+    "Old bowl",
+    "New bowl"
+   ],
+   "rows": [
+    [
+     "Iron in a bowl (mg)",
+     "4.0",
+     "3.6"
+    ],
+    [
+     "Share absorbed",
+     "4%",
+     "10%"
+    ],
+    [
+     "Vitamin C (mg)",
+     "0",
+     "35"
+    ],
+    [
+     "Ferritin after six months (mcg per L)",
+     "9",
+     "19"
+    ],
+    [
+     "Hemoglobin after six months (g per dL)",
+     "11.8",
+     "12.0"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many milligrams of iron does a child absorb from the old bowl, and how many from the new one? To check your number, type the value for the new bowl.",
+   "rubric": [
+    {
+     "point": "Old bowl: $4.0 \\times 0.04 = 0.16$ mg.",
+     "accept": [
+      "0.16 mg"
+     ]
+    },
+    {
+     "point": "New bowl: $3.6 \\times 0.10 = 0.36$ mg.",
+     "accept": [
+      "0.36 mg"
+     ]
+    }
+   ],
+   "sample": "The old bowl gives $4.0 \\times 0.04 = 0.16$ mg. The new bowl gives $3.6 \\times 0.10 = 0.36$ mg, more than twice as much, although it holds less iron.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "absorbed",
+      "args": [
+       3.6,
+       10
+      ]
+     },
+     "prob": false,
+     "unit": "mg",
+     "tol": 0.005,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "absorbed",
+        "args": [
+         4,
+         10
+        ]
+       },
+       "why": "The new bowl holds 3.6 mg."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Explain the two changes in the kitchen that raise the share absorbed.",
+   "rubric": [
+    {
+     "point": "Soaking lets enzymes break down phytate, which had held the iron.",
+     "accept": [
+      "less phytate",
+      "phytate leaves with the water"
+     ]
+    },
+    {
+     "point": "The vitamin C of the mango keeps nonheme iron in a form that is absorbed.",
+     "accept": [
+      "vitamin C helps nonheme iron"
+     ]
+    }
+   ],
+   "sample": "Overnight soaking breaks down part of the phytate, so less iron is bound. The mango brings vitamin C, which keeps the nonheme iron of the millet in a form that the gut can take up."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Ferritin doubled, but hemoglobin hardly changed. Explain this with the stages of iron deficiency.",
+   "rubric": [
+    {
+     "point": "Ferritin shows the stores, and these change first (they fall first when iron is short).",
+     "accept": [
+      "stores"
+     ]
+    },
+    {
+     "point": "Hemoglobin falls last, so in most of the children it had not yet dropped much and had little room to rise.",
+     "accept": [
+      "hemoglobin is the last stage",
+      "most had deficiency without anemia"
+     ]
+    }
+   ],
+   "sample": "Ferritin follows the stores, which are the first to shrink and show the change in the diet. Hemoglobin is protected until the end. Most of these children had small stores without anemia, so their hemoglobin had little room to rise."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "As the stores fill, the share of iron absorbed from the new bowl will slowly fall. Name the hormone behind this and say what it does.",
+   "rubric": [
+    {
+     "point": "Hepcidin.",
+     "accept": [
+      "hepcidin"
+     ]
+    },
+    {
+     "point": "It rises when stores are fuller and closes the exit for iron in the gut cells.",
+     "accept": [
+      "less iron leaves the gut cell"
+     ]
+    }
+   ],
+   "sample": "Hepcidin. The liver makes more of it when stores fill up. It closes the exit of the gut cells, so less iron enters the blood."
+  }
+ ]
+}

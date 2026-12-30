@@ -1,0 +1,221 @@
+{
+ "id": "frq-sport-a-shake-on-trial",
+ "type": "problem",
+ "points": 9,
+ "title": "A shake on trial",
+ "units": [
+  "sports-nutrition"
+ ],
+ "topics": [
+  "protein-exercise",
+  "ergogenic-aids",
+  "fitness-benefits"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Ten weeks in a gym",
+  "invented": true,
+  "text": "A company tests its product \"MuscleMax\", a sweet powder with 30 g of whey protein in a serving. Ninety adults who have not trained before are placed by lot into three groups for ten weeks. Two groups lift weights three times a week. The placebo has the same taste and energy but no protein. The average volunteer weighs 74 kg.",
+  "table": {
+   "caption": "Results after ten weeks (invented data for practice)",
+   "cols": [
+    "Group",
+    "Protein from food (g a day)",
+    "Gain in fat-free mass (kg)",
+    "Gain in leg press (kg)"
+   ],
+   "rows": [
+    [
+     "Weights and MuscleMax",
+     "88",
+     "1.6",
+     "31"
+    ],
+    [
+     "Weights and placebo",
+     "89",
+     "1.3",
+     "29"
+    ],
+    [
+     "MuscleMax, no weights",
+     "87",
+     "0.1",
+     "2"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many grams of protein per kilogram a day did the first group get in all?",
+   "rubric": [
+    {
+     "point": "$88 + 30 = 118$ g a day.",
+     "accept": [
+      "118 g"
+     ]
+    },
+    {
+     "point": "$\\frac{118}{74} = 1.6$ g per kg.",
+     "accept": [
+      "1.6 g per kg"
+     ]
+    }
+   ],
+   "sample": "They got $88 + 30 = 118$ g a day, which is $\\frac{118}{74} = 1.6$ g per kg.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         88,
+         30
+        ]
+       },
+       74
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         88,
+         74
+        ]
+       },
+       "why": "Add the 30 g from the powder."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What percent of the gain in fat-free mass of the first group can be put down to MuscleMax?",
+   "rubric": [
+    {
+     "point": "$1.6 - 1.3 = 0.3$ kg more than with the placebo.",
+     "accept": [
+      "0.3 kg"
+     ]
+    },
+    {
+     "point": "$\\frac{0.3}{1.6} \\times 100 = 19\\%$.",
+     "accept": [
+      "about 19%"
+     ]
+    }
+   ],
+   "sample": "The placebo group gained 1.3 kg, so $1.6 - 1.3 = 0.3$ kg is left for the product. That is $\\frac{0.3}{1.6} \\times 100 = 19\\%$ of the gain.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         1.6,
+         1.3
+        ]
+       },
+       1.6
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         1.3,
+         1.6
+        ]
+       },
+       "why": "That is the part that training gives without the product."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "What does the third group show?",
+   "rubric": [
+    {
+     "point": "Protein without a load builds hardly any muscle: training gives the order to build.",
+     "accept": [
+      "the powder alone does almost nothing",
+      "training is needed"
+     ]
+    }
+   ],
+   "sample": "The third group took the powder without lifting and gained only 0.1 kg. Protein is material. Without the load, the muscle has no reason to build."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The company prints: \"MuscleMax users gained 1.6 kg of muscle!\" Name two things that make this misleading.",
+   "rubric": [
+    {
+     "point": "Most of the gain (1.3 kg) came with the placebo and the same training.",
+     "accept": [
+      "no comparison with the placebo"
+     ]
+    },
+    {
+     "point": "These were beginners who lifted weights, or fat-free mass includes water and is not the same as muscle.",
+     "accept": [
+      "they trained",
+      "beginners gain fast",
+      "fat-free mass is not only muscle"
+     ]
+    }
+   ],
+   "sample": "The placebo group gained 1.3 kg with the same training, and the advertisement leaves this out. It also hides that the users were beginners who lifted three times a week. And fat-free mass includes water, so it is not all muscle."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A member of a college team wants to use MuscleMax. Explain why she should look for a seal of an independent lab, and what it cannot promise.",
+   "rubric": [
+    {
+     "point": "Supplements are not approved before sale and can hold hidden banned drugs. Under strict liability she answers for them.",
+     "accept": [
+      "tainted supplements",
+      "strict liability"
+     ]
+    },
+    {
+     "point": "The seal lowers the risk, but it does not show that the product works (or that each jar is clean).",
+     "accept": [
+      "no proof of effect",
+      "not a full guarantee"
+     ]
+    }
+   ],
+   "sample": "No agency checks a powder before it is sold, and muscle products are among those found with hidden steroids. Under strict liability she would be responsible for a positive test. A seal such as NSF Certified for Sport lowers this risk. It does not show that the product works, and it is no full guarantee."
+  }
+ ]
+}
