@@ -1,0 +1,689 @@
+{
+ "stimuli": {
+  "nitrogen-balance-s1": {
+   "kind": "quantitative",
+   "title": "Four people, one formula",
+   "text": "A clinic estimates nitrogen balance as $\\frac{\\text{protein eaten (g)}}{6.25} - (\\text{urea nitrogen in urine (g)} + 4)$. The 4 g stand for other losses.",
+   "invented": true,
+   "table": {
+    "caption": "Protein and urea nitrogen in one day (invented data for practice)",
+    "cols": [
+     "Person",
+     "Protein eaten (g)",
+     "Urea nitrogen in urine (g)"
+    ],
+    "rows": [
+     [
+      "Jonas, healthy, 31",
+      "75",
+      "8.0"
+     ],
+     [
+      "Mei, six months pregnant",
+      "90",
+      "8.5"
+     ],
+     [
+      "Dario, large burns",
+      "110",
+      "21.6"
+     ],
+     [
+      "Ruth, 84, eats little",
+      "40",
+      "5.0"
+     ]
+    ]
+   }
+  },
+  "nitrogen-balance-s2": {
+   "kind": "quantitative",
+   "title": "Finding the point of balance",
+   "text": "Healthy adults live in a research unit and eat three levels of protein, two weeks each, with enough energy. The table shows their average nitrogen balance at the end of each period.",
+   "invented": true,
+   "table": {
+    "caption": "Balance at three levels of protein (invented data for practice)",
+    "cols": [
+     "Protein (g per kg a day)",
+     "Nitrogen balance (g a day)"
+    ],
+    "rows": [
+     [
+      "0.40",
+      "−1.4"
+     ],
+     [
+      "0.60",
+      "−0.4"
+     ],
+     [
+      "0.80",
+      "+0.6"
+     ]
+    ]
+   }
+  },
+  "nitrogen-balance-s3": {
+   "kind": "quantitative",
+   "title": "The first days on less protein",
+   "text": "A healthy adult ate 100 g of protein a day and now eats 60 g, which brings in 9.6 g of nitrogen. Energy stays the same.",
+   "invented": true,
+   "table": {
+    "caption": "Nitrogen lost after the change (invented data for practice)",
+    "cols": [
+     "Day",
+     "Nitrogen lost (g)"
+    ],
+    "rows": [
+     [
+      "1",
+      "13.5"
+     ],
+     [
+      "2",
+      "11.5"
+     ],
+     [
+      "3",
+      "10.2"
+     ],
+     [
+      "4",
+      "9.6"
+     ],
+     [
+      "5",
+      "9.6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-nitrogen-balance-1",
+   "unit": "protein",
+   "topic": "nitrogen-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a negative nitrogen balance mean?",
+   "options": [
+    "The body has stored too much protein",
+    "The person has a diet without protein, which is the usual way to get there",
+    "The body is losing protein",
+    "The kidneys have stopped making urine"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Nitrogen stands in for protein, because fat and carbohydrate have none.",
+    "options": [
+     "Then more nitrogen would stay than leave.",
+     "It can happen with a high intake as well, for example after severe burns.",
+     "Right: more nitrogen leaves than comes in.",
+     "Then nitrogen would be held back."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nitrogen-balance-2",
+   "unit": "protein",
+   "topic": "nitrogen-balance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Mei's nitrogen balance, in grams?",
+   "stimulus": "nitrogen-balance-s1",
+   "why": {
+    "correct": "$\\frac{90}{6.25} = 14.4$ g in, and $8.5 + 4 = 12.5$ g out. Balance: $14.4 - 12.5 = +1.9$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "nitrogenBalance",
+     "args": [
+      90,
+      8.5
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        14.4,
+        8.5
+       ]
+      },
+      "why": "Add 4 g to what leaves, for losses through skin, stool and hair."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        90,
+        12.5
+       ]
+      },
+      "why": "Turn grams of protein into grams of nitrogen first: divide by 6.25."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nitrogen-balance-3",
+   "unit": "protein",
+   "topic": "nitrogen-balance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Dario's nitrogen balance, in grams? Use a minus sign if it is negative.",
+   "stimulus": "nitrogen-balance-s1",
+   "why": {
+    "correct": "$\\frac{110}{6.25} = 17.6$ g in, and $21.6 + 4 = 25.6$ g out. Balance: $17.6 - 25.6 = -8.0$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "nitrogenBalance",
+     "args": [
+      110,
+      21.6
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "The size is right. More leaves than enters, so the sign is minus."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        17.6,
+        21.6
+       ]
+      },
+      "why": "Add the 4 g of other losses to the nitrogen that leaves."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nitrogen-balance-4",
+   "unit": "protein",
+   "topic": "nitrogen-balance",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Who of the four is in nitrogen equilibrium?",
+   "stimulus": "nitrogen-balance-s1",
+   "options": [
+    "Jonas",
+    "Mei",
+    "Ruth, since the numbers are small",
+    "Dario"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Equilibrium is about the difference, not about the size of the numbers.",
+    "options": [
+     "Right: 12 g in and 12 g out.",
+     "The balance is +1.9 g a day. The body and the baby are building.",
+     "6.4 g enter and 9 g leave. Small numbers can still be out of balance.",
+     "More leaves than enters: 8 g a day are lost."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nitrogen-balance-5",
+   "unit": "protein",
+   "topic": "nitrogen-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Dario eats more protein than the others and loses the most. Why?",
+   "stimulus": "nitrogen-balance-s1",
+   "options": [
+    "The extra protein in the diet is what causes the loss",
+    "The kidneys turn protein into fat",
+    "The formula does not work above 100 g of protein",
+    "Injury speeds up protein breakdown"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Burned skin also leaks protein, and the formula misses that. So the true loss is larger.",
+    "options": [
+     "With less protein in the food the loss would be larger.",
+     "Kidneys do not do that.",
+     "It works in the same way at any intake.",
+     "Right: muscle gives amino acids for repair and defense."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nitrogen-balance-6",
+   "unit": "protein",
+   "topic": "nitrogen-balance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The points lie on a straight line. At what intake, in g per kg, is the average balance zero?",
+   "stimulus": "nitrogen-balance-s2",
+   "why": {
+    "correct": "From 0.60 to 0.80 the balance rises by $1.0$ g. It has to rise by $0.4$ g to reach zero, which is 0.4 of the way: $0.4 \\times 0.20 = 0.08$. So $0.60 + 0.08 = 0.68$ g per kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0.6,
+      {
+       "fn": "mul",
+       "args": [
+        0.2,
+        0.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g per kg",
+    "askUnit": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.7,
+      "why": "That is halfway between two points. The balance at 0.60 is closer to zero than the one at 0.80, so zero lies nearer to 0.60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nitrogen-balance-7",
+   "unit": "protein",
+   "topic": "nitrogen-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which DRI value comes closest to this point, where the average person is in balance?",
+   "stimulus": "nitrogen-balance-s2",
+   "options": [
+    "The RDA",
+    "The EAR",
+    "The UL",
+    "The AMDR, since it is given as a share of energy"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The real EAR for protein is 0.66 g per kg and rests on studies of this kind.",
+    "options": [
+     "It is set above the average need, so that it covers nearly everyone.",
+     "Right: it is the intake that meets the need of half of the people in a group.",
+     "That is an upper limit. Protein has none.",
+     "A share of energy says nothing about grams for each kilogram."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nitrogen-balance-8",
+   "unit": "protein",
+   "topic": "nitrogen-balance",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do such studies give each diet for a week or more before the balance is read?",
+   "stimulus": "nitrogen-balance-s2",
+   "options": [
+    "Protein needs that long to pass through the gut",
+    "The volunteers first have to lose muscle",
+    "The body needs days to adjust its losses",
+    "Urine can be collected once a week and at no other time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Reading too early makes a lower intake look worse than it is.",
+    "options": [
+     "A meal is digested within a day.",
+     "That is not the aim.",
+     "Right: in the first days the balance still reflects the old diet.",
+     "It is collected every day."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nitrogen-balance-9",
+   "unit": "protein",
+   "topic": "nitrogen-balance",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many grams of nitrogen does the body lose over the five days, beyond what comes in?",
+   "stimulus": "nitrogen-balance-s3",
+   "why": {
+    "correct": "Day 1: $13.5 - 9.6 = 3.9$. Day 2: $1.9$. Day 3: $0.6$. Then zero. Sum: $6.4$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        3.9,
+        1.9
+       ]
+      },
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3.9,
+      "why": "That is day 1 alone. Add days 2 and 3."
+     },
+     {
+      "value": 54.4,
+      "why": "That is all the nitrogen lost. Take off the 9.6 g that comes in each day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nitrogen-balance-10",
+   "unit": "protein",
+   "topic": "nitrogen-balance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many grams of body protein is that?",
+   "stimulus": "nitrogen-balance-s3",
+   "why": {
+    "correct": "$6.4 \\times 6.25 = 40$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6.4,
+      6.25
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6.4,
+        6.25
+       ]
+      },
+      "why": "Protein weighs more than its nitrogen, so multiply by 6.25."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nitrogen-balance-11",
+   "unit": "protein",
+   "topic": "nitrogen-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On day 4 the balance is zero again. What has happened?",
+   "stimulus": "nitrogen-balance-s3",
+   "options": [
+    "The person has started to lose muscle quickly",
+    "The body burns fewer amino acids than before",
+    "The body now makes the nitrogen that it needs from its stores of fat",
+    "The person now takes in more protein"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Equilibrium can be reached at many levels of intake, as long as the need is met.",
+    "options": [
+     "At a balance of zero, no protein is lost overall.",
+     "Right: it adjusted to the lower intake.",
+     "One element cannot be made from another in the body.",
+     "Intake stayed at 60 g."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nitrogen-balance-12",
+   "unit": "protein",
+   "topic": "nitrogen-balance",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Follow the nitrogen",
+   "why": {
+    "correct": "More comes in than goes out as long as a body is growing."
+   },
+   "specific": {
+    "frame": "The liver puts nitrogen from amino acids into ___. It leaves the body mostly in the ___. A growing child has a ___ nitrogen balance.",
+    "slots": {
+     "a": {
+      "label": "Waste",
+      "options": [
+       "urea",
+       "glycogen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glycogen is a store of glucose and has no nitrogen."
+      }
+     },
+     "b": {
+      "label": "Way out",
+      "options": [
+       "urine",
+       "breath"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Carbon dioxide leaves by the breath."
+      }
+     },
+     "c": {
+      "label": "Balance",
+      "options": [
+       "positive",
+       "negative"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would mean that the child is losing protein."
+      }
+     }
+    },
+    "model": "The liver puts nitrogen from amino acids into urea. It leaves the body mostly in the urine. A growing child has a positive nitrogen balance."
+   }
+  },
+  {
+   "id": "ntr-nitrogen-balance-13",
+   "unit": "protein",
+   "topic": "nitrogen-balance",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented person loses 11.2 g of nitrogen in a day by all routes. Write the setup for the grams of protein that would replace it. Then give the number.",
+   "why": {
+    "correct": "$11.2 \\times 6.25 = 70$ g of protein."
+   },
+   "setup": {
+    "answer": "11.2 * 6.25",
+    "mistakes": [
+     {
+      "expr": "11.2 * 1 / 6.25",
+      "why": "Protein is 16% nitrogen, so there is more protein than nitrogen. Multiply."
+     },
+     {
+      "expr": "(11.2 + 4) * 6.25",
+      "why": "The 4 g for other losses are already in \"all routes\"."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       11.2,
+       6.25
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "ntr-nitrogen-balance-14",
+   "unit": "protein",
+   "topic": "nitrogen-balance",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A food lab finds 1.92 g of nitrogen in 100 g of an invented flour. How many grams of protein will the label report for 100 g?",
+   "why": {
+    "correct": "$1.92 \\times 6.25 = 12$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.92,
+      6.25
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.92,
+        6.25
+       ]
+      },
+      "why": "Nitrogen is the small part, protein the whole. Multiply by 6.25."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nitrogen-balance-15",
+   "unit": "protein",
+   "topic": "nitrogen-balance",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In 2008, milk in China was found to be thinned with water and mixed with melamine, an industrial chemical rich in nitrogen. Why did the usual protein test miss it?",
+   "options": [
+    "The test measures nitrogen, whatever its source",
+    "Melamine is a protein",
+    "Water raises the protein in milk",
+    "The test measures fat and then works out how much protein there has to be"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many infants became ill. Labs now also test for melamine itself.",
+    "options": [
+     "Right: it turned the nitrogen of the chemical into \"protein\" on paper.",
+     "It is a small molecule without amino acids.",
+     "Water lowers it. That is why the chemical was added.",
+     "It measures nitrogen and multiplies by 6.25."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nitrogen-balance-16",
+   "unit": "protein",
+   "topic": "nitrogen-balance",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who would you expect to be in positive nitrogen balance? Select all that apply.",
+   "options": [
+    "A healthy toddler",
+    "A healthy office worker with a stable weight",
+    "A person in the first week after major surgery",
+    "A person who eats well again after a long illness"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Ask whether the body is adding tissue.",
+    "options": [
+     "Right: growing adds body protein.",
+     "Not right: that person is in equilibrium.",
+     "Not right: such a person usually loses protein.",
+     "Right: lost protein is being rebuilt."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nitrogen-balance-17",
+   "unit": "protein",
+   "topic": "nitrogen-balance",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can a nitrogen balance of zero tell you? Select all that apply.",
+   "options": [
+    "That the person is healthy",
+    "Which organ gains or loses protein",
+    "That the body as a whole is not gaining or losing protein",
+    "That the diet has enough vitamins"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "One number for the whole body hides what goes on inside.",
+    "options": [
+     "Not right: a person who lost much muscle earlier can be in balance now.",
+     "Not right: muscle can shrink while the liver grows, and the sum is still zero.",
+     "Right: that is what it measures.",
+     "Not right: it says nothing about vitamins."
+    ]
+   }
+  }
+ ]
+}
