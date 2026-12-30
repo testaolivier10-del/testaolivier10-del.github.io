@@ -1,0 +1,634 @@
+{
+ "stimuli": {
+  "nutrition-research-s1": {
+   "kind": "quantitative",
+   "title": "Tea and the heart in one city",
+   "text": "In an invented study, researchers ask 10,000 healthy adults how much green tea they drink. They then follow them for 12 years and count new cases of heart disease.",
+   "invented": true,
+   "table": {
+    "caption": "Twelve years of follow-up (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "New heart disease",
+     "Smokers (%)"
+    ],
+    "rows": [
+     [
+      "Daily tea drinkers",
+      "4,000",
+      "160",
+      "11"
+     ],
+     [
+      "Rarely or never drink tea",
+      "6,000",
+      "360",
+      "27"
+     ]
+    ]
+   }
+  },
+  "nutrition-research-s2": {
+   "kind": "quantitative",
+   "title": "Two diets in a hospital ward",
+   "text": "In 2019 scientists at the US National Institutes of Health asked whether ultra-processed food makes people eat more. Twenty adults lived in a hospital ward for four weeks. Each person had two weeks of ultra-processed meals and two weeks of unprocessed meals, in random order. The meals offered had the same energy, sugar, fat, fiber and salt, and people ate as much as they liked.",
+   "source": "Hall and others, Cell Metabolism, 2019; NIH news release, May 2019",
+   "table": {
+    "caption": "Results, averages of 20 people",
+    "cols": [
+     "Diet",
+     "Energy eaten",
+     "Change in body weight in 2 weeks"
+    ],
+    "rows": [
+     [
+      "Ultra-processed",
+      "about 500 kcal a day more",
+      "+0.9 kg"
+     ],
+     [
+      "Unprocessed",
+      "(comparison)",
+      "about −0.9 kg"
+     ]
+    ]
+   }
+  },
+  "nutrition-research-s3": {
+   "kind": "quantitative",
+   "title": "From the dish to the dinner table",
+   "text": "A research team studies an oil from a seed. The table lists its four studies in order.",
+   "invented": true,
+   "table": {
+    "caption": "Four studies of one seed oil (liver fat measured in each) (invented data for practice)",
+    "cols": [
+     "Study",
+     "Who or what",
+     "Result"
+    ],
+    "rows": [
+     [
+      "1",
+      "Human liver cells in a dish",
+      "Fat inside the cells fell 40%"
+     ],
+     [
+      "2",
+      "30 mice, oil as 20% of their food",
+      "Liver fat fell 25%"
+     ],
+     [
+      "3",
+      "Survey of 5,000 adults, one day each",
+      "Users of the oil had 10% less liver fat"
+     ],
+     [
+      "4",
+      "200 adults, oil or a dummy oil by chance, 6 months",
+      "Liver fat fell 3% more with the oil; chance could explain it"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-nutrition-research-1",
+   "unit": "nutrition-science",
+   "topic": "nutrition-research",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a study a randomized controlled trial?",
+   "options": [
+    "The people in it are picked at random from the whole country",
+    "Chance decides who gets the treatment",
+    "The researchers control what questions people may ask",
+    "It follows a large number of people for many years"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Random assignment is the heart of it. It spreads known and unknown differences across the groups.",
+    "options": [
+     "Random picking decides who is in the study. Here chance decides who gets which treatment.",
+     "Right: the groups then start out alike, apart from luck.",
+     "\"Controlled\" means there is a comparison group.",
+     "That fits a cohort study. Trials can be short and small."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-research-2",
+   "unit": "nutrition-science",
+   "topic": "nutrition-research",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What kind of study is this?",
+   "stimulus": "nutrition-research-s1",
+   "options": [
+    "A case-control study, since two groups are compared",
+    "A randomized trial, since the groups differ in tea",
+    "A feeding trial, since tea is something people drink",
+    "A cohort study, since healthy people were followed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask two questions. Did the researchers assign the diet? If not, did they start with the diet or with the disease?",
+    "options": [
+     "Case-control studies begin with people who already have the disease.",
+     "People chose their own tea. Chance did not assign it.",
+     "The researchers served nothing.",
+     "Right: diet is recorded first, and disease comes later."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-research-3",
+   "unit": "nutrition-science",
+   "topic": "nutrition-research",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the risk ratio for heart disease, tea drinkers compared with the others?",
+   "stimulus": "nutrition-research-s1",
+   "why": {
+    "correct": "Risk in tea drinkers: $\\frac{160}{4000} = 4\\%$. In the others: $\\frac{360}{6000} = 6\\%$. Ratio: $\\frac{4}{6} = 0.67$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "riskRatio",
+     "args": [
+      160,
+      4000,
+      360,
+      6000
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        160,
+        360
+       ]
+      },
+      "why": "You divided the counts. The groups differ in size, so find each risk first."
+     },
+     {
+      "value": 1.5,
+      "why": "That compares the others with the tea drinkers. Put the tea drinkers on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-research-4",
+   "unit": "nutrition-science",
+   "topic": "nutrition-research",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which number in the table gives the best reason not to say that tea protects the heart?",
+   "stimulus": "nutrition-research-s1",
+   "options": [
+    "The share of smokers: 11% against 27%",
+    "The number of people: 4,000 against 6,000",
+    "The number of years: 12 years for both groups",
+    "The new cases: 160 against 360 heart patients"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Smoking is linked with both tea drinking and heart disease here. That makes it a confounder.",
+    "options": [
+     "Right: smoking raises the risk of heart disease, and it is more common in the group with more disease.",
+     "Different group sizes are handled by comparing risks.",
+     "Equal time in both groups is what you want.",
+     "That is the result to be explained, not a reason to doubt it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-research-5",
+   "unit": "nutrition-science",
+   "topic": "nutrition-research",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The researchers compare only the nonsmokers in each group. The risk ratio becomes 0.93. What does this suggest?",
+   "stimulus": "nutrition-research-s1",
+   "options": [
+    "Tea protects the heart more strongly in people who do not smoke",
+    "Tea raises the risk of heart disease in people who do not smoke",
+    "Most of the first difference came from smoking, not from tea",
+    "The first ratio was a mistake in arithmetic"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Researchers do this kind of adjusting by calculation, for many confounders at once. It works for the ones that they thought of and measured.",
+    "options": [
+     "A ratio closer to 1 means a smaller difference.",
+     "A ratio above 1 would point that way. This one is just below 1.",
+     "Right: once smoking is out of the picture, little is left.",
+     "0.67 was right for the whole group. It mixed the effect of tea with that of smoking."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-research-6",
+   "unit": "nutrition-science",
+   "topic": "nutrition-research",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the description of two study designs.",
+   "why": {
+    "correct": "Looking back is quick and cheap, and memory is unreliable, above all in people who are ill and searching for a reason."
+   },
+   "specific": {
+    "frame": "Researchers who compare the past diets of people with and without gallstones are running a ___. Its weak point is that people must ___. To show that a diet causes a change, they would rather use a ___.",
+    "slots": {
+     "a": {
+      "label": "First study",
+      "options": [
+       "case-control study",
+       "cohort study"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A cohort study starts with people who are free of the disease and follows them forward."
+      }
+     },
+     "b": {
+      "label": "Weak point",
+      "options": [
+       "remember what they ate",
+       "eat what they are given",
+       "stay for many years"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nobody is given a diet in this design. It looks back.",
+       "2": "That is the burden of a cohort study."
+      }
+     },
+     "c": {
+      "label": "Best for cause",
+      "options": [
+       "randomized controlled trial",
+       "larger survey"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A larger survey gives a more exact link, but still a link."
+      }
+     }
+    },
+    "model": "Researchers who compare the past diets of people with and without gallstones are running a case-control study. Its weak point is that people must remember what they ate. To show that a diet causes a change, they would rather use a randomized controlled trial."
+   }
+  },
+  {
+   "id": "ntr-nutrition-research-7",
+   "unit": "nutrition-science",
+   "topic": "nutrition-research",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Each person ate both diets. What is the main gain from this?",
+   "stimulus": "nutrition-research-s2",
+   "options": [
+    "Each person can eat twice as much food during the study",
+    "Each person is compared with himself or herself",
+    "Each person knows which of the two diets is better",
+    "Each person can go home after the first two weeks"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is called a crossover design. The random order guards against effects of time, such as getting bored with the ward.",
+    "options": [
+     "How much they ate was the result. It was not a benefit of the design.",
+     "Right: age, genes, size and habits are the same on both diets.",
+     "Knowing could bias them. It would not help.",
+     "They stayed four weeks, two on each diet."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-research-8",
+   "unit": "nutrition-science",
+   "topic": "nutrition-research",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "If the gap was 500 kcal a day, how much more energy did a person eat over the 14 days on the ultra-processed diet?",
+   "stimulus": "nutrition-research-s2",
+   "why": {
+    "correct": "$500 \\times 14 = 7{,}000$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      500,
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "askUnit": false,
+    "tol": 20,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        500,
+        28
+       ]
+      },
+      "why": "That covers both diets. The ultra-processed part lasted 14 days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-research-9",
+   "unit": "nutrition-science",
+   "topic": "nutrition-research",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which limit of the study matters most for the claim \"ultra-processed food makes people in general eat more, year after year\"?",
+   "stimulus": "nutrition-research-s2",
+   "options": [
+    "The people ate as much as they wanted at each meal",
+    "The order of the two diets was decided by chance",
+    "The two sets of meals were offered with the same energy",
+    "Twenty people lived in a ward for four weeks"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Tight control gives a clear answer to a narrow question. Whether it holds at home for years needs other studies.",
+    "options": [
+     "That is what let the researchers see the difference.",
+     "Random order is a strength.",
+     "That is a strength: a difference in eating cannot come from a difference in what was served.",
+     "Right: few people, a short time and an unusual place."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-research-10",
+   "unit": "nutrition-science",
+   "topic": "nutrition-research",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A trial tests whether a ginger capsule eases nausea. Why should the control group get a capsule too?",
+   "options": [
+    "To make sure that both groups are paid the same",
+    "To see whether ginger is safe for people to swallow",
+    "So that expecting to feel better acts on both groups alike",
+    "So that the control group also gets a small dose of ginger"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A dummy capsule is a placebo. If neither the people nor the staff know who has which, the trial is called double-blind.",
+    "options": [
+     "Payment has nothing to do with the capsule.",
+     "Safety is watched in the ginger group.",
+     "Right: people often feel better just because they are treated.",
+     "The control capsule holds no ginger."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-research-11",
+   "unit": "nutrition-science",
+   "topic": "nutrition-research",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is it so hard to run a placebo trial of a whole diet, such as \"more fish\"?",
+   "options": [
+    "Fish is not a food that can be given in a research study",
+    "People can see and taste what they are eating",
+    "Diets have no effect that a scientist could measure",
+    "A trial needs a pill, by the definition of a trial"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is one reason why diet research leans on several kinds of study rather than on one perfect kind.",
+    "options": [
+     "It can, and it has been.",
+     "Right: there is no dummy fish, so they know which group they are in.",
+     "Many effects can be measured, such as weight or blood pressure.",
+     "A trial needs random assignment. The treatment can be food, advice or anything else."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-research-12",
+   "unit": "nutrition-science",
+   "topic": "nutrition-research",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which study gives the best evidence about whether the oil lowers liver fat in people?",
+   "stimulus": "nutrition-research-s3",
+   "options": [
+    "Study 1, since it used cells from human beings",
+    "Study 2, since it saw the effect in a living body",
+    "Study 3, since it asked the largest number of people",
+    "Study 4, since chance decided who got the oil"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Size helps, but design comes first.",
+    "options": [
+     "Cells in a dish have no gut, no blood flow and no lunch.",
+     "Mice are not people, and the amount was huge.",
+     "It is a snapshot of people who chose the oil. They may differ in other ways.",
+     "Right: people, random assignment and a dummy oil."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-research-13",
+   "unit": "nutrition-science",
+   "topic": "nutrition-research",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The result shrank from 40% to 3% along the way. What is the most sensible reading?",
+   "stimulus": "nutrition-research-s3",
+   "options": [
+    "Effects in a dish or in mice often fade in people",
+    "The first study was dishonest",
+    "The oil works in people but needs a larger dose than in mice",
+    "Studies in people are less careful than studies in a dish"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Early studies are for finding ideas worth testing. Most of them do not survive the test.",
+    "options": [
+     "Right: doses are lower, bodies are more complex, and people differ.",
+     "Its result can be true for cells and still not hold for people.",
+     "Nothing here tests that. It is a guess for a new study.",
+     "They are harder to do, but Study 4 had a strong design."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-research-14",
+   "unit": "nutrition-science",
+   "topic": "nutrition-research",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In Study 2 a mouse ate 4.0 g of food a day, with 20% of it oil, and weighed 25 g. How many grams of oil a day would a 70 kg person need to eat to match that, weight for weight?",
+   "stimulus": "nutrition-research-s3",
+   "why": {
+    "correct": "Oil per mouse: $4.0 \\times 0.20 = 0.8$ g. Per kilogram: $\\frac{0.8}{0.025} = 32$ g. For 70 kg: $32 \\times 70 = 2{,}240$ g, more than 2 kg of oil a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          0.2
+         ]
+        },
+        0.025
+       ]
+      },
+      70
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 25,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.8,
+        70
+       ]
+      },
+      "why": "You multiplied by 70 without first finding the amount per kilogram of mouse."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-research-15",
+   "unit": "nutrition-science",
+   "topic": "nutrition-research",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Over 20 years a country eats more cheese and builds more swimming pools each year. Which statement is right? Select all that apply.",
+   "options": [
+    "The link shows that cheese makes people want to swim",
+    "The link shows that swimmers buy more cheese than others do",
+    "A third thing, such as rising income, could drive both",
+    "The link is an error, since the two have nothing in common"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A link is a reason to ask a question. It is not the answer.",
+    "options": [
+     "Two things that rise together need not cause each other.",
+     "It is about the country as a whole. It says nothing about who bought what.",
+     "Right: with more money, a country buys more of many things.",
+     "The link can be real and still not be a cause."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-research-16",
+   "unit": "nutrition-science",
+   "topic": "nutrition-research",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a 1 year trial of a very strict diet, 45 of 100 people in the diet group quit, and 8 of 100 in the control group quit. The report describes only the people who finished. Why is that a problem?",
+   "options": [
+    "Those who stayed may differ from those who quit",
+    "The two groups were not the same size to start with",
+    "A trial that loses people is not allowed to publish",
+    "The control group should have lost people as well"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Chance made fair groups at the start. If many leave one group, the groups that are left are no longer fair.",
+    "options": [
+     "Right: people for whom the diet worked badly may be the ones who left.",
+     "Both had 100 people.",
+     "Most trials lose some people. They need to report it and count everyone.",
+     "It did, and a small loss is better than a large one."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-research-17",
+   "unit": "nutrition-science",
+   "topic": "nutrition-research",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Researchers want to know whether a diet low in fiber raises the risk of a rare cancer that takes 25 years to grow. Which plans could give useful evidence? Select all that apply.",
+   "options": [
+    "Compare past diets of people with the cancer and people without it",
+    "Give 40 people a low fiber diet for 6 weeks and count new cancers",
+    "Ask 1,000 people on the street what they think causes the cancer",
+    "Record the diets of 500,000 adults and follow them for 25 years"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Pick the design to fit the question: how common is the outcome, how long does it take, and what is fair to ask of people?",
+    "options": [
+     "Right: a case-control study suits a rare disease.",
+     "Too few people and far too short a time to see one case.",
+     "Opinions are not evidence about cause.",
+     "Right: a very large cohort can catch even a rare disease."
+    ]
+   }
+  }
+ ]
+}
