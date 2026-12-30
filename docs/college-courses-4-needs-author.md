@@ -38,7 +38,7 @@ Doubts for a person, one line each.
 - Nutrition 8.11 and 8.12 (underweight, eating disorders): written without numbers or cases about intake. A clinician should read both before launch, and the help lines (988; SAMHSA 1-800-662-4357 in 7.7) should be checked on that day.
 - Nutrition 8.9 and 8.10: trial results of weight programs, medicines and surgery are told as evidence, without doses or advice. Please read the wording once; the drug approvals are dated December 2026.
 - Nutrition chapters 7 and 8: facts written from memory are listed in the two self reports.
-- Sociology 12.4 and 13.2: call or open each help line (911, 988, 1-800-799-7233, 88788, 1-800-656-4673, 1-800-677-1116) before launch; the numbers were written from general knowledge.
+- Sociology 12.4, 13.2 and 14.6: the help lines (988, 1-800-799-7233, 88788, 1-800-656-4673, 1-800-677-1116, 1-800-422-4453) were read on SAMHSA, Eldercare Locator, Childhelp and NAMI pages on 2026-12-30, some of them stored copies. Call each once on the day of launch.
 - Sociology 12.1, 12.5 and 12.6: gender identity, same-sex marriage and queer theory are told as positions, no side taken. Please read the wording once. The counts of countries in 12.5 change often.
 - Sociology 13.2 and 13.4: one short paragraph on help in dying (with 988), and one line on sterilization laws. Please read the wording once.
 - Sociology chapters 12 and 13: theorists' dates and findings written from general knowledge are listed in the two self reports.
@@ -71,10 +71,10 @@ Doubts for a person, one line each.
 - Sociology 17.1: capitalism and socialism are told with supporters, critics and record (slavery and child labor; famines). Please read the balance once.
 - Sociology 17.4 and 17.5: employee or contractor, pay at the top (Economic Policy Institute, 2025 is a projection) and antitrust law are told as positions. Please read the wording once.
 - Sociology chapters 16 and 17: facts written from general knowledge are listed in the two self reports; the unemployment figures (November 2026) change every month.
-- Sociology 14.6 (violence and stress in families): no descriptive detail and help lines on the page. A person should read it once and call or open Childhelp 1-800-422-4453, 1-800-799-7233, 1-800-677-1116 and 988 before launch; the numbers were written from general knowledge.
-- Sociology 14.3, 14.4 and 14.7: one-parent homes, divorce and the family decline thesis are told as positions, no side taken. Please read the wording once. The 2023 divorce rate for ages 65 and over (6.1) was worked out from a gap in the source's text.
+- Sociology 14.6 (violence and stress in families): no descriptive detail and help lines on the page. A person should read it once.
+- Sociology 14.3, 14.4 and 14.7: one-parent homes, divorce and the family decline thesis are told as positions, no side taken. Please read the wording once.
 - Sociology 15.4 and 15.6: school discipline by race, school choice, tests, lessons on race and gender. Please read the wording once; the count of choice programs (24 in 19 states, GAO, December 2026) comes from Education Week and changes fast.
-- Sociology chapters 14 and 15: facts written from general knowledge are listed in the two self reports.
+- Sociology chapters 13 to 15: facts still from general knowledge are listed in the three accuracy reports.
 - Nutrition 13.3, 13.5 and 13.8: iron poisoning, hemochromatosis, Wilson disease and the table of herbs and medicines. A clinician should read these lines once, and the Poison Control number (1-800-222-1222) should be checked before launch.
 - Nutrition 13.5: copper RDA while breastfeeding is given as 1,300 mcg from general knowledge; a page summary said 1,000. Look at the NIH table.
 - Nutrition 13.7: US and European panels disagree on whether chromium is essential. The page gives both, without a verdict. Please read the wording once.
@@ -101,10 +101,12 @@ Doubts for a person, one line each.
 - Nutrition chapters 15 and 16: facts written from memory are listed in the two self reports.
 - Sociology 18.3: voter ID counts (36 states, 24 photo) are as of June 2025. Update them from a current page before launch; several states voted on such rules in 2026.
 - Sociology chapter 18: democracy ratings, voter ID, power models, the word "terrorism" and state terror are told as positions, no side taken. Please read the wording once.
-- Sociology 19.4: racial gaps in infant deaths, weathering and mistrust are told with the evidence and against a genetic reading. Please read the wording once. Infant rates for 2024 are provisional.
+- Sociology 19.4: racial gaps in infant deaths, weathering and mistrust are told with the evidence and against a genetic reading. Please read the wording once. The 2024 infant rates are now the final ones (June 2026).
 - Sociology 19.5: US rules on insurance aid and Medicaid were changing in 2026. Check the page on the day of launch.
 - Sociology 19.7 (mental health): a clinician should read it once, and 988 should be checked on the day of launch.
 - Sociology chapters 18 and 19: facts written from general knowledge are listed in the two self reports.
+- Sociology chapters 19 and 20: what still comes from general knowledge after the second reading is listed in the two accuracy reports. 19.4 question 14 (college-educated Black mothers) leans on such a fact: open the NCHS report on infant deaths by education first.
+- Sociology 20.4: "Australia has kept children under 16 off many sites since December 2025, and other countries plan age limits". Laws change fast: check on the day of launch.
 - Developmental Psychology 4.4 to 4.7 (alcohol, medicines and smoking in pregnancy, preeclampsia, Rh, pregnancy loss, prenatal testing and disability): a clinician or genetic counselor should read them once.
 - Developmental Psychology 4.5: CDC says most babies with Down syndrome have mothers under 35, NICHD says about half. The question says "about half or more".
 - Introductory Psychology 4.3: the prosopagnosia counts (3,341 people, 31 and 72) come from the Harvard news page; the paper's abstract gives 3,116 people aged 18 to 55. Settle which to print.
