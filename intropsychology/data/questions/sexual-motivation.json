@@ -1,0 +1,617 @@
+{
+ "stimuli": {
+  "sexual-motivation-s1": {
+   "kind": "quantitative",
+   "title": "The gas pedal and the brake",
+   "text": "A questionnaire measures how easily sexual interest is switched on (excitation) and how easily it is held back (inhibition). Each scale runs from 1 to 10, and the average adult scores about 5.",
+   "invented": true,
+   "table": {
+    "caption": "Scores of four adults (invented data for practice)",
+    "cols": [
+     "Person",
+     "Excitation",
+     "Inhibition"
+    ],
+    "rows": [
+     [
+      "Ada",
+      "8",
+      "3"
+     ],
+     [
+      "Ben",
+      "5",
+      "9"
+     ],
+     [
+      "Cleo",
+      "2",
+      "2"
+     ],
+     [
+      "Dov",
+      "8",
+      "8"
+     ]
+    ]
+   }
+  },
+  "sexual-motivation-s2": {
+   "kind": "quantitative",
+   "title": "Who comes to the study?",
+   "text": "All 400 students in a large class fill in a short form. Later they are invited to a study about sexuality, and 100 of them come. The form had asked: \"Are you comfortable talking about sex?\"",
+   "invented": true,
+   "table": {
+    "caption": "Answers on the first form (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Comfortable talking about sex"
+    ],
+    "rows": [
+     [
+      "Came to the study",
+      "100",
+      "84%"
+     ],
+     [
+      "Did not come",
+      "300",
+      "48%"
+     ]
+    ]
+   }
+  },
+  "sexual-motivation-s3": {
+   "kind": "quantitative",
+   "title": "Low or typical?",
+   "text": "Two groups of men take either testosterone or a placebo for twelve weeks. In one group, a medical condition keeps testosterone far below the usual range. In the other, the level is typical. Nobody knows who gets what until the end. Sexual interest is rated from 0 to 10.",
+   "invented": true,
+   "table": {
+    "caption": "Average sexual interest (invented data for practice)",
+    "cols": [
+     "Group",
+     "Treatment",
+     "Before",
+     "After"
+    ],
+    "rows": [
+     [
+      "Far below the usual range",
+      "Testosterone",
+      "2.4",
+      "5.6"
+     ],
+     [
+      "Far below the usual range",
+      "Placebo",
+      "2.5",
+      "3.1"
+     ],
+     [
+      "Typical level",
+      "Testosterone",
+      "5.9",
+      "6.3"
+     ],
+     [
+      "Typical level",
+      "Placebo",
+      "6.0",
+      "6.3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-sexual-motivation-1",
+   "unit": "motivation-emotion",
+   "topic": "sexual-motivation",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Ben finds that his interest vanishes as soon as he is worried about work. Which score explains this best?",
+   "stimulus": "sexual-motivation-s1",
+   "options": [
+    "His low excitation",
+    "His high inhibition",
+    "His high excitation",
+    "His low inhibition"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In the dual control model, \"nothing happens\" may mean a hard brake and not a weak engine.",
+    "options": [
+     "It is 5, which is average.",
+     "Right: a sensitive brake reacts to stress and worry.",
+     "It is average, and a high score would work the other way.",
+     "It is 9 out of 10, the highest in the table."
+    ]
+   }
+  },
+  {
+   "id": "ips-sexual-motivation-2",
+   "unit": "motivation-emotion",
+   "topic": "sexual-motivation",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cleo wants to feel more interest. According to the model, what is least likely to help?",
+   "stimulus": "sexual-motivation-s1",
+   "options": [
+    "Asking a doctor whether a medicine or a hormone plays a part",
+    "More time for closeness and touch",
+    "Removing worries and distractions",
+    "Finding out what she enjoys"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "First find out which system matters, then choose the step. Also ask whether she is troubled at all: a low score is not an illness.",
+    "options": [
+     "A medical cause can lower excitation, so this is worth a question.",
+     "For people whose interest comes in response, this gives it something to respond to.",
+     "Right: this eases the brake, and her brake is hardly on. Her excitation is what is low.",
+     "This works on the side that is low, excitation."
+    ]
+   }
+  },
+  {
+   "id": "ips-sexual-motivation-3",
+   "unit": "motivation-emotion",
+   "topic": "sexual-motivation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ada and Dov have the same excitation. How would they be expected to differ?",
+   "stimulus": "sexual-motivation-s1",
+   "options": [
+    "They do not differ, since the higher score decides",
+    "Dov’s interest depends more on the situation",
+    "Ada has a stronger drive that comes from a lack in the body",
+    "Dov has less interest than Ada, whatever happens around him"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One number for \"sex drive\" would hide this difference.",
+    "options": [
+     "The model says that both systems count.",
+     "Right: he is easily switched on and easily stopped.",
+     "Sexual interest does not fill a lack that threatens life, as thirst does.",
+     "In a relaxed setting, his strong excitation can show."
+    ]
+   }
+  },
+  {
+   "id": "ips-sexual-motivation-4",
+   "unit": "motivation-emotion",
+   "topic": "sexual-motivation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the whole class is comfortable talking about sex?",
+   "stimulus": "sexual-motivation-s2",
+   "why": {
+    "correct": "$84 + 144 = 228$ students, and $228/400 = 0.57$, or 57%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.84,
+          100
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.48,
+          300
+         ]
+        }
+       ]
+      },
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 66,
+      "why": "You took the average of the two percents. The groups differ in size, so count people first."
+     },
+     {
+      "value": 84,
+      "why": "That is the answer for those who came."
+     },
+     {
+      "value": 48,
+      "why": "That is the answer for those who did not come."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-sexual-motivation-5",
+   "unit": "motivation-emotion",
+   "topic": "sexual-motivation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "The researcher reports the habits of the 100 as those of \"students\". What is the problem?",
+   "stimulus": "sexual-motivation-s2",
+   "options": [
+    "A false negative",
+    "Sampling bias",
+    "Random assignment",
+    "Regression toward the mean"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It has troubled this field from its beginnings, including the famous studies of the 1940s and 1960s.",
+    "options": [
+     "That is missing a real effect. Here the sample misleads.",
+     "Right: those who come are more open than the class as a whole.",
+     "No groups were formed for an experiment.",
+     "No extreme group was measured twice."
+    ]
+   }
+  },
+  {
+   "id": "ips-sexual-motivation-6",
+   "unit": "motivation-emotion",
+   "topic": "sexual-motivation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How could the researcher get closer to the truth?",
+   "stimulus": "sexual-motivation-s2",
+   "options": [
+    "Ask in a face-to-face interview so that nobody can lie",
+    "Draw a random sample and let people answer in private",
+    "Drop the people who were not comfortable",
+    "Invite 1,000 students in the same way"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Private answers on a screen bring more reports of sensitive behavior than interviews do.",
+    "options": [
+     "Many people would say less, not more, to a stranger’s face.",
+     "Right: this helps with who takes part and with what they dare to say.",
+     "That would make the tilt worse.",
+     "A larger group of volunteers has the same tilt."
+    ]
+   }
+  },
+  {
+   "id": "ips-sexual-motivation-7",
+   "unit": "motivation-emotion",
+   "topic": "sexual-motivation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the group far below the usual range, how much larger is the gain with testosterone than with placebo?",
+   "stimulus": "sexual-motivation-s3",
+   "why": {
+    "correct": "Testosterone: $5.6 - 2.4 = 3.2$. Placebo: $3.1 - 2.5 = 0.6$. The difference is $2.6$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        5.6,
+        2.4
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        3.1,
+        2.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3.2,
+      "why": "That is the gain with testosterone. Take off the gain that came with a placebo."
+     },
+     {
+      "value": 2.5,
+      "why": "You compared the two values at the end. The groups did not start at the same point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-sexual-motivation-8",
+   "unit": "motivation-emotion",
+   "topic": "sexual-motivation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the whole table suggest?",
+   "stimulus": "sexual-motivation-s3",
+   "options": [
+    "Interest has nothing to do with hormones",
+    "More testosterone means more interest at each level",
+    "Placebos raise interest as much as the hormone does",
+    "The hormone matters most when there is very little of it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It works like oil in an engine: too little is a problem, but extra oil does not make the car faster.",
+    "options": [
+     "The group far below the usual range improved clearly.",
+     "With a typical level, adding more did hardly anything beyond the placebo.",
+     "That holds for one group and not for the other.",
+     "Right: a big effect in the first group and next to none in the second."
+    ]
+   }
+  },
+  {
+   "id": "ips-sexual-motivation-9",
+   "unit": "motivation-emotion",
+   "topic": "sexual-motivation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An advertisement cites this study to sell testosterone to \"any man who feels tired\". What is wrong with that?",
+   "stimulus": "sexual-motivation-s3",
+   "options": [
+    "The study was not blind",
+    "It stretches the result to people whom it does not fit",
+    "Doctors do not prescribe hormones",
+    "The study had no comparison group"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask three things of any health claim: for whom, for what, and compared with what?",
+    "options": [
+     "Nobody knew who got what until the end.",
+     "Right: men with typical levels gained almost nothing, and tiredness was not measured.",
+     "They are, for people with a confirmed shortage, after weighing risks.",
+     "Each group had a placebo arm."
+    ]
+   }
+  },
+  {
+   "id": "ips-sexual-motivation-10",
+   "unit": "motivation-emotion",
+   "topic": "sexual-motivation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In one way, sexual motivation differs from hunger and thirst. Which one?",
+   "options": [
+    "It has no biological side",
+    "It is not affected by learning",
+    "Nobody dies without it",
+    "It works by homeostasis alone, as body temperature does"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That is why simple drive reduction fits it poorly.",
+    "options": [
+     "Hormones, nerves and brain areas are all involved.",
+     "Learning and culture shape it strongly.",
+     "Right: the species depends on it, but a person’s life does not.",
+     "There is no lack in the body that grows day by day until it is filled."
+    ]
+   }
+  },
+  {
+   "id": "ips-sexual-motivation-11",
+   "unit": "motivation-emotion",
+   "topic": "sexual-motivation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In what order did Masters and Johnson describe the phases of the sexual response?",
+   "options": [
+    "Plateau, excitement, orgasm, resolution",
+    "Excitement, plateau, orgasm, resolution",
+    "Desire, excitement, resolution, orgasm",
+    "Attraction, attachment, excitement, orgasm"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "William Masters and Virginia Johnson published their observations of volunteers in 1966.",
+    "options": [
+     "A plateau can come only after a rise.",
+     "Right: the body builds up, stays high, peaks and returns to rest.",
+     "Desire was added later by others, and resolution means the return to rest.",
+     "These words mix feelings for a partner with body changes."
+    ]
+   }
+  },
+  {
+   "id": "ips-sexual-motivation-12",
+   "unit": "motivation-emotion",
+   "topic": "sexual-motivation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which criticism of the response cycle is best founded?",
+   "options": [
+    "It was invented without watching anybody",
+    "It leaves out desire and treats one path as the path",
+    "It says that bodies of women and men have nothing in common",
+    "It is about feelings and ignores the body"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A model of the body leaves room for one of the mind.",
+    "options": [
+     "It was based on laboratory observation of several hundred volunteers.",
+     "Right: many people do not start with desire or pass through the phases in this order.",
+     "It stressed how similar their responses are.",
+     "It is the other way around."
+    ]
+   }
+  },
+  {
+   "id": "ips-sexual-motivation-13",
+   "unit": "motivation-emotion",
+   "topic": "sexual-motivation",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a survey, Jo and Sam, a couple of twelve years, are both content. Jo often thinks of sex out of the blue. Sam rarely does, but usually enjoys it once they are close. How would a psychologist describe Sam?",
+   "options": [
+    "As asexual",
+    "As having mainly responsive desire",
+    "As having a sexual dysfunction",
+    "As having lost interest in Jo"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Differences in how desire starts are a common topic in couple counseling, and neither way is the wrong one.",
+    "options": [
+     "People who are asexual feel little or no sexual attraction. Sam’s interest is there and arrives later.",
+     "Right: interest follows closeness. This is common, above all in long relationships.",
+     "A dysfunction is lasting and troubles the person. Sam is content.",
+     "Nothing in the description says so."
+    ]
+   }
+  },
+  {
+   "id": "ips-sexual-motivation-14",
+   "unit": "motivation-emotion",
+   "topic": "sexual-motivation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about sexual consent are right? Select all that apply.",
+   "options": [
+    "Someone who is very drunk is not able to give it",
+    "A yes to one activity covers the others",
+    "A yes can be taken back at any time",
+    "Silence counts as a yes between partners"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The exact legal wording differs from place to place. The core is the same: free, informed, clear and open to change.",
+    "options": [
+     "Right: consent requires a clear mind.",
+     "Each new step needs agreement of its own.",
+     "Right: agreement to one moment is not agreement to the next.",
+     "Silence can mean fear or confusion. Consent has to be shown."
+    ]
+   }
+  },
+  {
+   "id": "ips-sexual-motivation-15",
+   "unit": "motivation-emotion",
+   "topic": "sexual-motivation",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the first large study of its kind, about 1 percent of British adults chose \"I have never felt sexual attraction to anyone at all\". What follows from this? Select all that apply.",
+   "options": [
+    "About 1 percent of the people on Earth are asexual",
+    "These adults have a hormone problem",
+    "These adults want no close relationships",
+    "Asexuality exists, and it is uncommon"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Anthony Bogaert published the analysis in 2004. The sample was a national probability sample, which is a strength.",
+    "options": [
+     "One country and one question are not enough. Other questions give somewhat different numbers.",
+     "The survey did not measure hormones.",
+     "Many asexual people want love and partnership.",
+     "Right: about 1 in 100 in that survey."
+    ]
+   }
+  },
+  {
+   "id": "ips-sexual-motivation-16",
+   "unit": "motivation-emotion",
+   "topic": "sexual-motivation",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a first date, both people expect the man to pay, to make the first move and to call the next day. Where do these expectations come from, according to script theory?",
+   "options": [
+    "From an instinct of the human species",
+    "From the phases of the response cycle",
+    "From hormone levels",
+    "From learning what \"one does\" in their culture"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Scripts can change. In many places today, whoever asks also pays.",
+    "options": [
+     "The rules differ between cultures and between decades.",
+     "The cycle describes the body, not the etiquette of a date.",
+     "Hormones say nothing about who pays or who calls.",
+     "Right: films, friends and family teach the parts, like roles in a play."
+    ]
+   }
+  },
+  {
+   "id": "ips-sexual-motivation-17",
+   "unit": "motivation-emotion",
+   "topic": "sexual-motivation",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A clinic asks 90 adults with low interest what else is going on in their lives. 54 name lasting stress, 18 name a new medicine, and 18 name neither. For how many in ten is the brake of the dual control model the first thing to look at?",
+   "options": [
+    "2",
+    "6",
+    "8",
+    "5"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The numbers are invented. The habit is real: ask what is going on before you ask what is wrong with a person.",
+    "options": [
+     "That is the share with a new medicine, which may act on the body in other ways.",
+     "Right: 54 of 90 is 60 percent, and stress presses the brake.",
+     "You added the people with a new medicine. A drug may lower excitation instead of pressing the brake.",
+     "Divide 54 by 90. It is more than half."
+    ]
+   }
+  }
+ ]
+}
