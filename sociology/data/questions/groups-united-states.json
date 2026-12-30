@@ -1,0 +1,614 @@
+{
+ "stimuli": {
+  "groups-united-states-s1": {
+   "kind": "quantitative",
+   "title": "Half a century of change",
+   "text": "The table shows racial and ethnic groups as shares of the population of the United States.",
+   "source": "Pew Research Center, 2026, from decennial censuses and the 2024 American Community Survey. Hispanics are of any race; the other groups are not Hispanic",
+   "table": {
+    "caption": "Shares of the population",
+    "cols": [
+     "Year",
+     "White",
+     "Black",
+     "Hispanic",
+     "Asian"
+    ],
+    "rows": [
+     [
+      "1970",
+      "83.5%",
+      "10.9%",
+      "4.4%",
+      "0.7%"
+     ],
+     [
+      "2000",
+      "69.1%",
+      "12.0%",
+      "12.5%",
+      "3.6%"
+     ],
+     [
+      "2024",
+      "56.3%",
+      "11.7%",
+      "20.0%",
+      "6.1%"
+     ]
+    ]
+   }
+  },
+  "groups-united-states-s2": {
+   "kind": "quantitative",
+   "title": "Under one name",
+   "text": "The city of Larch reports that its Asian American households have a median income of \\$92,000, above the city's \\$80,000. A community group splits the figure.",
+   "invented": true,
+   "table": {
+    "caption": "Four groups behind one figure (invented data for practice)",
+    "cols": [
+     "Origin",
+     "Households",
+     "Median income",
+     "Adults with a college degree"
+    ],
+    "rows": [
+     [
+      "Indian",
+      "2,000",
+      "\\$140,000",
+      "78%"
+     ],
+     [
+      "Chinese",
+      "2,400",
+      "\\$96,000",
+      "58%"
+     ],
+     [
+      "Vietnamese",
+      "1,600",
+      "\\$71,000",
+      "33%"
+     ],
+     [
+      "Hmong",
+      "1,000",
+      "\\$52,000",
+      "20%"
+     ]
+    ]
+   }
+  },
+  "groups-united-states-s3": {
+   "kind": "text",
+   "title": "Two flags on the road",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>North of the town of Cedar Fork a sign says that you are entering the land of a Native nation. A second flag flies beside that of the United States.</p><p>The nation has its own council, court and police. It runs a clinic and a school in which children learn the old language. It issues license plates. ‘People think that we are a minority that wants special treatment,’ says a council member. ‘We are a government. We signed treaties. We were here first, and we gave up most of our land in exchange for promises.’</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-groups-united-states-1",
+   "unit": "race-ethnicity",
+   "topic": "groups-united-states",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What was the Great Migration?",
+   "options": [
+    "The move of Black Southerners to cities in the North and West",
+    "The arrival of Europeans at Ellis Island in New York in the years around 1900",
+    "The march of the Cherokee and other nations to land in the West",
+    "The move of families from cities to suburbs in the years after 1945"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Push: segregation, violence and low farm pay. Pull: factory jobs and the vote.",
+    "options": [
+     "Right: about six million people between about 1910 and 1970.",
+     "Millions came there, but the name is used for a move inside the country.",
+     "That was a forced removal in the 1830s.",
+     "That is suburban growth."
+    ]
+   }
+  },
+  {
+   "id": "sgy-groups-united-states-2",
+   "unit": "race-ethnicity",
+   "topic": "groups-united-states",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the population in 2024 falls outside these four groups?",
+   "stimulus": "groups-united-states-s1",
+   "why": {
+    "correct": "$100 - (56.3 + 11.7 + 20.0 + 6.1) = 5.9\\%$. Among them are Native Americans and people of two or more races."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      {
+       "fn": "add",
+       "args": [
+        56.3,
+        11.7,
+        20,
+        6.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 94.1,
+      "why": "That is the sum of the four groups. Take it from 100."
+     },
+     {
+      "value": 0.5,
+      "why": "That is the rest for 1970."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-groups-united-states-3",
+   "unit": "race-ethnicity",
+   "topic": "groups-united-states",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as large was the Hispanic share in 2024 as in 1970?",
+   "stimulus": "groups-united-states-s1",
+   "why": {
+    "correct": "$\\frac{20.0}{4.4} \\approx 4.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      20,
+      4.4
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.08,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 15.6,
+      "why": "That is the rise in percentage points. Divide to compare."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-groups-united-states-4",
+   "unit": "race-ethnicity",
+   "topic": "groups-united-states",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A caption reads, \"The white population shrank by a third.\" What is wrong with it?",
+   "stimulus": "groups-united-states-s1",
+   "options": [
+    "The share fell by much less than a third",
+    "A smaller share can mean more people",
+    "The share of white people has gone up",
+    "The table counts households and not people"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "56.3% of about 340 million is more than 83.5% of about 203 million.",
+    "options": [
+     "From 83.5 to 56.3 is a fall of about a third.",
+     "Right: the whole population grew by more than half in this time.",
+     "It has gone down.",
+     "It shows shares of the population."
+    ]
+   }
+  },
+  {
+   "id": "sgy-groups-united-states-5",
+   "unit": "race-ethnicity",
+   "topic": "groups-united-states",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Hispanic people may be of any race. How does the table deal with this?",
+   "stimulus": "groups-united-states-s1",
+   "options": [
+    "It counts them once, as Hispanic, and not under a race",
+    "It counts them twice, once by origin and once by race",
+    "It leaves out Hispanic people who call themselves white",
+    "It lets each reader decide where they belong"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Other tables count \"Black alone or in combination\" and get larger figures. Read the note first.",
+    "options": [
+     "Right: so the shares can be added without counting anyone twice.",
+     "Then the shares could add up to more than 100.",
+     "They are in the Hispanic column.",
+     "The source line states the rule."
+    ]
+   }
+  },
+  {
+   "id": "sgy-groups-united-states-6",
+   "unit": "race-ethnicity",
+   "topic": "groups-united-states",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of these households belong to a group whose median is below the city's \\$80,000?",
+   "stimulus": "groups-united-states-s2",
+   "why": {
+    "correct": "Vietnamese and Hmong: $1{,}600 + 1{,}000 = 2{,}600$. $\\frac{2{,}600}{7{,}000} = 37\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        1600,
+        1000
+       ]
+      },
+      7000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is two of four groups. Weigh them by their households."
+     },
+     {
+      "value": 2600,
+      "why": "That is the number. Divide it by all 7,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-groups-united-states-7",
+   "unit": "race-ethnicity",
+   "topic": "groups-united-states",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A council member says, \"Asian Americans here do well, so they need no language help at the clinic.\" Which idea names the error?",
+   "stimulus": "groups-united-states-s2",
+   "options": [
+    "The one-drop rule",
+    "Interest convergence",
+    "The model minority stereotype",
+    "De facto segregation"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The Hmong came mostly as refugees after 1975. Many Indians came on visas for skilled work. The starting points differ.",
+    "options": [
+     "That is about ancestry and who counts as Black.",
+     "That is about when rights are granted.",
+     "Right: a good average is turned into a picture of all.",
+     "Nobody is being separated here."
+    ]
+   }
+  },
+  {
+   "id": "sgy-groups-united-states-8",
+   "unit": "race-ethnicity",
+   "topic": "groups-united-states",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which fact best helps to explain the high college rate in the first row, without appeal to culture?",
+   "stimulus": "groups-united-states-s2",
+   "options": [
+    "Families in Larch are proud of their children",
+    "Visa rules favored people with degrees",
+    "The schools of Larch give extra points to some groups",
+    "The first group has the most households"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Sociologists call immigrants like these selected. A group abroad can differ a great deal from the people at home.",
+    "options": [
+     "So are families in each of the four groups.",
+     "Right: those let in were not a cross section of India.",
+     "Most of these adults went to school elsewhere, and the table says nothing of it.",
+     "The second group has more."
+    ]
+   }
+  },
+  {
+   "id": "sgy-groups-united-states-9",
+   "unit": "race-ethnicity",
+   "topic": "groups-united-states",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which idea does the council member explain?",
+   "stimulus": "groups-united-states-s3",
+   "options": [
+    "Tribal sovereignty",
+    "Symbolic ethnicity",
+    "Assimilation",
+    "An ethnic enclave"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In early 2026 the federal list held 575 recognized nations, after the Lumbee Tribe of North Carolina was added.",
+    "options": [
+     "Right: a right to self-government that rests on treaties.",
+     "That is an ethnicity shown at chosen moments.",
+     "The school and the court keep the nation distinct.",
+     "That is a neighborhood of shops and homes, not a government."
+    ]
+   }
+  },
+  {
+   "id": "sgy-groups-united-states-10",
+   "unit": "race-ethnicity",
+   "topic": "groups-united-states",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the speaker mean by \"not a minority, a government\"?",
+   "stimulus": "groups-united-states-s3",
+   "options": [
+    "Native people are more than half of the population",
+    "Native people do not face unequal treatment",
+    "Native people are not citizens of the United States",
+    "The claim rests on treaties and not on being few or poor"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Both can be true: a people may be treated as a minority group and also hold rights as a nation.",
+    "options": [
+     "The speaker says nothing about numbers.",
+     "The point is the source of their rights, not the lack of problems.",
+     "They are, by a law of 1924, and may be citizens of their nation as well.",
+     "Right: political standing is something other than race."
+    ]
+   }
+  },
+  {
+   "id": "sgy-groups-united-states-11",
+   "unit": "race-ethnicity",
+   "topic": "groups-united-states",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A visitor writes, \"In this place Native Americans speak their own language.\" Which correction is the most important?",
+   "stimulus": "groups-united-states-s3",
+   "options": [
+    "No Native languages are spoken today",
+    "The people there speak English as well",
+    "It is one nation of hundreds",
+    "The visitor stayed for too short a time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Name the nation where you can: Navajo, Lumbee, Yurok.",
+    "options": [
+     "Many are, and several nations are reviving theirs.",
+     "This is likely true and a smaller point.",
+     "Right: \"Native American\" is a broad label for many peoples with many languages.",
+     "A long stay would not turn one nation into all."
+    ]
+   }
+  },
+  {
+   "id": "sgy-groups-united-states-12",
+   "unit": "race-ethnicity",
+   "topic": "groups-united-states",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these were done by law in the United States? Select all that apply.",
+   "options": [
+    "Chinese workers were barred from entering",
+    "Japanese Americans were sent to camps in the Second World War",
+    "Irish immigrants were enslaved on plantations",
+    "Italian immigrants were barred from becoming citizens"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "In 1988 Congress apologized for the camps and paid survivors.",
+    "options": [
+     "Right: the act of 1882 did this and stood until 1943.",
+     "Right: about 120,000 people were held, and most were citizens.",
+     "Not right: many were poor and despised. They were not enslaved.",
+     "Not right: they could become citizens. Immigrants from Asia could not."
+    ]
+   }
+  },
+  {
+   "id": "sgy-groups-united-states-13",
+   "unit": "race-ethnicity",
+   "topic": "groups-united-states",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In Little Kabul, shop owners hire cousins, prices are in two languages, and a newcomer finds a job in a day. What is a likely cost of such an enclave?",
+   "options": [
+    "Few ties to the wider job market",
+    "Loss of the language of the homeland",
+    "A lack of any help in the first weeks",
+    "A ban on leaving the neighborhood"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In terms of social networks: much bonding, less bridging.",
+    "options": [
+     "Right: help from inside can become a limit, and pay is often low.",
+     "An enclave tends to keep it.",
+     "Quick help is its main strength.",
+     "People are free to leave."
+    ]
+   }
+  },
+  {
+   "id": "sgy-groups-united-states-14",
+   "unit": "race-ethnicity",
+   "topic": "groups-united-states",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The two thirds of a group who are citizens by birth are often asked for their papers. The group has lived in the Southwest since before 1848. Which group does this describe best?",
+   "options": [
+    "Cuban Americans",
+    "Puerto Ricans",
+    "Hmong Americans",
+    "Mexican Americans"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "After the war of 1846 to 1848 the United States took over about half of Mexico, with the people who lived there.",
+    "options": [
+     "Most families came after 1959, and mostly to Florida.",
+     "They come from an island ruled by the United States since 1898, and all are citizens.",
+     "They came mostly after 1975.",
+     "Right: the border crossed many of their families, not the other way round."
+    ]
+   }
+  },
+  {
+   "id": "sgy-groups-united-states-15",
+   "unit": "race-ethnicity",
+   "topic": "groups-united-states",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement.",
+   "why": {
+    "correct": "A growing part of the Black population are immigrants from Africa and the Caribbean and their children."
+   },
+   "specific": {
+    "frame": "Most Black Americans descend from people who came as ___. After slavery ended, ___ laws segregated the South. Between 1910 and 1970 about six million people left in the ___.",
+    "slots": {
+     "a": {
+      "label": "How they came",
+      "options": [
+       "captives of the slave trade",
+       "workers with contracts"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A few did in the earliest years. Most were enslaved."
+      }
+     },
+     "b": {
+      "label": "Laws",
+      "options": [
+       "Jim Crow",
+       "Chinese exclusion"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That law was about immigrants from China."
+      }
+     },
+     "c": {
+      "label": "The move",
+      "options": [
+       "Great Migration",
+       "Trail of Tears"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That was the removal of the Cherokee."
+      }
+     }
+    },
+    "model": "Most Black Americans descend from captives of the slave trade. After slavery Jim Crow laws segregated the South. About six million people left in the Great Migration."
+   }
+  },
+  {
+   "id": "sgy-groups-united-states-16",
+   "unit": "race-ethnicity",
+   "topic": "groups-united-states",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 1890 a newspaper calls Italian immigrants a danger to the country. In 1990 their great-grandchildren are asked to join each parade. Which term is used for such groups?",
+   "options": [
+    "A model minority of the country",
+    "White ethnics",
+    "A federally recognized people",
+    "A minority group by the rule of one drop"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "They had access to citizenship from the start, which made the path shorter.",
+    "options": [
+     "That stereotype is linked to Asian Americans.",
+     "Right: once outsiders, later part of the white majority.",
+     "That is the standing of Native nations.",
+     "That rule was about African ancestry."
+    ]
+   }
+  },
+  {
+   "id": "sgy-groups-united-states-17",
+   "unit": "race-ethnicity",
+   "topic": "groups-united-states",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One report counts 13.7% Black people in a city, another 11.9%, for the same year. Neither has made a mistake. What is the most likely reason?",
+   "options": [
+    "One of them includes people of two or more races",
+    "One of them was written by a person who did not like the result",
+    "One of them has counted those who moved away in the following year",
+    "One of them has used percents and the other has used whole numbers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A figure on race is complete with year, source and counting rule.",
+    "options": [
+     "Right: \"alone\" and \"alone or in combination\" give two totals.",
+     "The numbers can differ by rule without any ill will.",
+     "Both are for the same year, and a gap this large needs a rule.",
+     "Both are given in percent."
+    ]
+   }
+  }
+ ]
+}
