@@ -1,0 +1,683 @@
+{
+ "stimuli": {
+  "blood-pressure-diet-s1": {
+   "kind": "quantitative",
+   "title": "A morning at the pharmacy",
+   "text": "A pharmacy in Duluth offers free readings. Under the US guideline of 2025, hypertension begins at 130 or higher for the upper number, or 80 or higher for the lower one.",
+   "invented": true,
+   "table": {
+    "caption": "Three readings on three days (mm Hg) (invented data for practice)",
+    "cols": [
+     "Visitor",
+     "Reading 1",
+     "Reading 2",
+     "Reading 3"
+    ],
+    "rows": [
+     [
+      "Ana",
+      "118/74",
+      "122/76",
+      "117/72"
+     ],
+     [
+      "Boris",
+      "136/78",
+      "132/76",
+      "137/77"
+     ],
+     [
+      "Carmen",
+      "124/86",
+      "122/84",
+      "126/88"
+     ],
+     [
+      "Dmitri",
+      "148/92",
+      "126/78",
+      "125/77"
+     ]
+    ]
+   }
+  },
+  "blood-pressure-diet-s2": {
+   "kind": "quantitative",
+   "title": "One month on each level of salt",
+   "text": "In the DASH-Sodium trial, 412 adults ate either a usual American diet or the DASH pattern. Each person ate three levels of sodium for 30 days each, in random order. All food was provided.",
+   "source": "DASH-Sodium trial (2001), as summarized by the American College of Cardiology",
+   "table": {
+    "caption": "Change in systolic pressure",
+    "cols": [
+     "Change in sodium",
+     "Usual diet (mm Hg)",
+     "DASH pattern (mm Hg)"
+    ],
+    "rows": [
+     [
+      "High to medium",
+      "−2.1",
+      "−1.3"
+     ],
+     [
+      "Medium to low",
+      "−4.6",
+      "−1.7"
+     ]
+    ]
+   }
+  },
+  "blood-pressure-diet-s3": {
+   "kind": "quantitative",
+   "title": "Two groups in one study",
+   "text": "An invented study gives the same people a week with little salt and a week with much salt.",
+   "invented": true,
+   "table": {
+    "caption": "Salt and blood pressure (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Average rise with much salt (mm Hg)"
+    ],
+    "rows": [
+     [
+      "Under 45, usual pressure",
+      "40",
+      "2"
+     ],
+     [
+      "Over 60, high pressure",
+      "40",
+      "9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-blood-pressure-diet-1",
+   "unit": "water-electrolytes",
+   "topic": "blood-pressure-diet",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the higher number in \"128 over 76\" show?",
+   "options": [
+    "The pressure while the heart squeezes",
+    "The pressure while the heart rests between beats",
+    "The number of heartbeats in a minute",
+    "The pressure in the veins of the arm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both are given in mm Hg, millimeters of mercury.",
+    "options": [
+     "Right: it is the systolic pressure.",
+     "That is the lower number, the diastolic pressure.",
+     "That is the pulse.",
+     "The cuff measures an artery."
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-pressure-diet-2",
+   "unit": "water-electrolytes",
+   "topic": "blood-pressure-diet",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the average of Boris's three systolic readings?",
+   "stimulus": "blood-pressure-diet-s1",
+   "why": {
+    "correct": "$\\frac{136 + 132 + 137}{3} = 135$ mm Hg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "average",
+     "args": [
+      [
+       136,
+       132,
+       137
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "mm Hg",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "average",
+       "args": [
+        [
+         78,
+         76,
+         77
+        ]
+       ]
+      },
+      "why": "That is the average of the lower numbers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-pressure-diet-3",
+   "unit": "water-electrolytes",
+   "topic": "blood-pressure-diet",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Carmen's upper number is below 130 each time. Is she in the range of hypertension?",
+   "stimulus": "blood-pressure-diet-s1",
+   "options": [
+    "No, since the upper number decides",
+    "Yes, by the lower number",
+    "No, since both numbers have to be high",
+    "Nobody can say without her age"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A doctor confirms this with more readings, best also at home.",
+    "options": [
+     "Either number is enough.",
+     "Right: it is 84 to 88 on three days.",
+     "The guideline says \"or\".",
+     "The same lines count for all adults."
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-pressure-diet-4",
+   "unit": "water-electrolytes",
+   "topic": "blood-pressure-diet",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Dmitri ran to the shop before the first reading. What is the best step?",
+   "stimulus": "blood-pressure-diet-s1",
+   "options": [
+    "Start medicine today",
+    "Take the first reading as the true one, since it is the highest",
+    "Stop measuring, since the numbers vary",
+    "Measure again after some minutes of quiet sitting"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sit for 5 minutes, feet on the floor, arm at the height of the heart.",
+    "options": [
+     "One high reading after a run is not a diagnosis.",
+     "It was taken under poor conditions.",
+     "Blood pressure varies in everybody.",
+     "Right: a run, coffee, stress or a full bladder raise it for a while."
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-pressure-diet-5",
+   "unit": "water-electrolytes",
+   "topic": "blood-pressure-diet",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many mm Hg did systolic pressure fall on the usual diet from the high to the low level? Give a positive number.",
+   "stimulus": "blood-pressure-diet-s2",
+   "why": {
+    "correct": "$2.1 + 4.6 = 6.7$ mm Hg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2.1,
+      4.6
+     ]
+    },
+    "prob": false,
+    "unit": "mm Hg",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        4.6,
+        2.1
+       ]
+      },
+      "why": "The two steps follow each other. Add them."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        1.3,
+        1.7
+       ]
+      },
+      "why": "That is the DASH pattern."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-pressure-diet-6",
+   "unit": "water-electrolytes",
+   "topic": "blood-pressure-diet",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table show about sodium in the two diets?",
+   "stimulus": "blood-pressure-diet-s2",
+   "options": [
+    "Less sodium helped with DASH and did harm without it",
+    "Less sodium had no effect on DASH",
+    "Less sodium lowered it more on the usual diet",
+    "Less sodium lowered it more on DASH"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "DASH had already lowered the pressure, so less was left to gain.",
+    "options": [
+     "It lowered the pressure in both.",
+     "It fell by 1.3 and 1.7.",
+     "Right: 6.7 next to 3.0 mm Hg.",
+     "The numbers are smaller there."
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-pressure-diet-7",
+   "unit": "water-electrolytes",
+   "topic": "blood-pressure-diet",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did the researchers give the levels in random order?",
+   "stimulus": "blood-pressure-diet-s2",
+   "options": [
+    "So that changes over time do not look like an effect of salt",
+    "So that everyone would guess the level",
+    "So that each person ate just one of the three levels",
+    "So that the food would cost less"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Here each person is their own comparison.",
+    "options": [
+     "Right: season or getting used to the study could move the pressure too.",
+     "They tried not to let people guess.",
+     "Each person ate all three.",
+     "Cost has nothing to do with the order."
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-pressure-diet-8",
+   "unit": "water-electrolytes",
+   "topic": "blood-pressure-diet",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What can this trial not show?",
+   "stimulus": "blood-pressure-diet-s2",
+   "options": [
+    "That sodium changes blood pressure",
+    "Whether people keep it up for years at home",
+    "That the pattern matters as well as the sodium",
+    "That the effect comes within 30 days"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A strong test of the effect is not yet a test of daily life.",
+    "options": [
+     "It shows this well.",
+     "Right: all food was provided, for a month at a time.",
+     "Two patterns were compared.",
+     "It did, and the table shows it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-pressure-diet-9",
+   "unit": "water-electrolytes",
+   "topic": "blood-pressure-diet",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which term fits what the table shows?",
+   "stimulus": "blood-pressure-diet-s3",
+   "options": [
+    "Placebo effect",
+    "Taste adaptation",
+    "Osmosis",
+    "Salt sensitivity"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "On average it is stronger with age, in people who already have hypertension, and in people with kidney disease or diabetes.",
+    "options": [
+     "Nothing here points to belief in a treatment.",
+     "That is about what tastes salty.",
+     "Osmosis plays a part, but it is not the name for this difference.",
+     "Right: the same change moves some people more than others."
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-pressure-diet-10",
+   "unit": "water-electrolytes",
+   "topic": "blood-pressure-diet",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What was the average rise over all 80 people, in mm Hg?",
+   "stimulus": "blood-pressure-diet-s3",
+   "why": {
+    "correct": "The groups are the same size: $\\frac{40 \\times 2 + 40 \\times 9}{80} = 5.5$ mm Hg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          40,
+          2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          40,
+          9
+         ]
+        }
+       ]
+      },
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "mm Hg",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "That is the sum of the two. Take the average."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-pressure-diet-11",
+   "unit": "water-electrolytes",
+   "topic": "blood-pressure-diet",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A blogger reads only \"5.5 mm Hg on average\". What gets lost?",
+   "stimulus": "blood-pressure-diet-s3",
+   "options": [
+    "That salt lowers blood pressure in some people",
+    "That the study had 40 people",
+    "That one group rose far more than the other",
+    "That blood pressure has two numbers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask who is in an average before you use it.",
+    "options": [
+     "No group fell.",
+     "It had 80.",
+     "Right: an average can hide two very different groups.",
+     "That is true and not what the average hides here."
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-pressure-diet-12",
+   "unit": "water-electrolytes",
+   "topic": "blood-pressure-diet",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Follow the chain from salt to pressure.",
+   "why": {
+    "correct": "Over the years the artery walls also get stiffer and narrower. That keeps the pressure up."
+   },
+   "specific": {
+    "frame": "Much sodium stays in the blood for a while, and ___ follows it. The blood volume goes ___. The heart pumps more against the vessel walls, and the pressure ___.",
+    "slots": {
+     "a": {
+      "label": "What follows?",
+      "options": [
+       "water",
+       "fat"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fat does not follow sodium."
+      }
+     },
+     "b": {
+      "label": "Blood volume",
+      "options": [
+       "up",
+       "down"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More water in the blood means more volume."
+      }
+     },
+     "c": {
+      "label": "The pressure",
+      "options": [
+       "rises",
+       "falls"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More fluid in the same pipes pushes harder."
+      }
+     }
+    },
+    "model": "Much sodium stays in the blood for a while, and water follows it. The blood volume goes up. The heart pumps more against the vessel walls, and the pressure rises."
+   }
+  },
+  {
+   "id": "ntr-blood-pressure-diet-13",
+   "unit": "water-electrolytes",
+   "topic": "blood-pressure-diet",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a US survey of 2021 to 2023, 47.7% of adults had hypertension, and 20.7% of those had it under control. What percent of all adults had it and did not have it under control?",
+   "why": {
+    "correct": "$100 - 20.7 = 79.3\\%$ are not in control, and $47.7 \\times 0.793 = 37.8\\%$ of all adults."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      47.7,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.207
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        47.7,
+        0.207
+       ]
+      },
+      "why": "That is the share with control."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        47.7,
+        20.7
+       ]
+      },
+      "why": "The two percents have different bases. 20.7% is a part of the 47.7%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-pressure-diet-14",
+   "unit": "water-electrolytes",
+   "topic": "blood-pressure-diet",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "In the same survey 71.6% of people of 60 and older had hypertension. A town has 1,500 people of that age. How many of them would you expect to have it?",
+   "why": {
+    "correct": "$1500 \\times 0.716 = 1074$ people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1500,
+      0.716
+     ]
+    },
+    "prob": false,
+    "tol": 6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1500,
+        0.477
+       ]
+      },
+      "why": "That is the share for adults of all ages."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-pressure-diet-15",
+   "unit": "water-electrolytes",
+   "topic": "blood-pressure-diet",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is high blood pressure called a silent condition?",
+   "options": [
+    "Doctors do not tell people about it",
+    "Most people feel nothing",
+    "It goes away by itself",
+    "It harms nobody"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A headache is not a reliable sign.",
+    "options": [
+     "They do. Many people have not been measured.",
+     "Right: only a reading shows it. About 4 in 10 adults who had it did not know.",
+     "It usually stays for life if nothing changes.",
+     "It is a leading cause of stroke, heart attack and kidney failure."
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-pressure-diet-16",
+   "unit": "water-electrolytes",
+   "topic": "blood-pressure-diet",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes lower blood pressure on average in trials? Select all that apply.",
+   "options": [
+    "Regular physical activity",
+    "Drinking less alcohol, if a person drinks a lot",
+    "Taking a vitamin C pill in place of medicine",
+    "Eating the same food at a later hour"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Losing weight, less sodium, more potassium from food and the DASH pattern also belong on the list.",
+    "options": [
+     "Right: by several mm Hg in people with high pressure.",
+     "Right: heavy drinking raises it.",
+     "Not right: no trial supports that swap.",
+     "Not right: what is eaten and how much sodium it has matter."
+    ]
+   }
+  },
+  {
+   "id": "ntr-blood-pressure-diet-17",
+   "unit": "water-electrolytes",
+   "topic": "blood-pressure-diet",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which lunch comes closest to the DASH pattern? Select all that apply.",
+   "options": [
+    "Instant noodles with sausage and soda",
+    "A large steak with butter and white bread",
+    "Salted pretzels with a diet cola",
+    "Bean and vegetable stew, whole grain bread, yogurt and an orange"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "DASH is a pattern, not a single food.",
+    "options": [
+     "Not right: much sodium, little fruit or vegetables.",
+     "Not right: high in saturated fat and low in plants.",
+     "Not right: salty, and with few nutrients.",
+     "Right: plants, whole grain and dairy with potassium, calcium and fiber."
+    ]
+   }
+  }
+ ]
+}
