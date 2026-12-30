@@ -1,0 +1,59 @@
+<p>Take a flat region and spin it about a line. It sweeps out a solid: a triangle becomes a cone, a half circle becomes a ball, and a wavy edge becomes a vase. Such a solid is a <b>solid of revolution</b>, and the line is its <b>axis of revolution</b>. Finding the volume is volume by slicing with one big advantage: you always know what the slices look like.</p>
+
+<h2>Disks</h2>
+<p>Suppose the region lies between the graph of $f$ and the $x$-axis, and you turn it about the $x$-axis. Cut the solid at the place $x$. The cut is a full circle, and its radius $R$ is the height of the graph, $f(x)$. So the area is $A(x) = \pi f(x)^2$, and</p>
+<p>$$V = \pi\int_a^b R^2\,dx = \pi\int_a^b f(x)^2\,dx$$</p>
+<p>This is the <b>disk method</b>. The square belongs to the function, inside the integral.</p>
+<div class="worked">
+<p><b>Worked problem: a small cup.</b> The region under $y = 2\sqrt{x}$ from 0 to 4 is turned about the $x$-axis. Find the volume.</p>
+<p><b>1. Radius:</b> $R = 2\sqrt{x}$.</p>
+<p><b>2. Area of a slice:</b> $\pi R^2 = \pi \cdot 4x$.</p>
+<p><b>3. Integrate:</b> $\pi\int_0^4 4x\,dx = \pi\left[2x^2\right]_0^4 = 32\pi \approx 100.5$.</p>
+<p><b>4. Compare:</b> the cylinder around the cup has the radius 4 and the length 4, so its volume is $64\pi$. The cup fills half of it. That is plausible.</p>
+</div>
+
+<h2>Washers</h2>
+<p>Now let there be a gap between the region and the axis. Then the solid has a hole, and the slice is a ring. In a hardware store such a flat ring is called a <b>washer</b>. Its area is a large circle minus a small one:</p>
+<p>$$V = \pi\int_a^b \left(R^2 - r^2\right)dx$$</p>
+<p>The <b>outer radius</b> $R$ goes from the axis to the far edge of the region. The inner radius $r$ goes from the axis to the near edge. With $r = 0$ you are back at the disk.</p>
+<figure id="fig-slices" data-fig="disk-washer-slices"><figcaption>Seen from the side, and below seen from the front. The gap between the region and the axis turns into the hole.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a ring-shaped solid.</b> The region between $y = 5 - x$ and $y = \frac{4}{x}$ is turned about the $x$-axis. Find the volume.</p>
+<p><b>1. Ends:</b> the graphs meet at $x = 1$ and $x = 4$.</p>
+<p><b>2. Radii:</b> $R = 5 - x$ (far edge) and $r = \frac{4}{x}$ (near edge).</p>
+<p><b>3. Set up:</b> $V = \pi\int_1^4 \left((5 - x)^2 - \frac{16}{x^2}\right)dx$.</p>
+<p><b>4. Integrate:</b> $\int_1^4 (5 - x)^2\,dx = \left[-\frac{(5 - x)^3}{3}\right]_1^4 = \frac{64 - 1}{3} = 21$, and $\int_1^4 \frac{16}{x^2}\,dx = \left[-\frac{16}{x}\right]_1^4 = 12$.</p>
+<p><b>5. Volume:</b> $\pi(21 - 12) = 9\pi$.</p>
+</div>
+
+<h2>Other axes</h2>
+<p>For an upright axis cut the solid into level slices. Then the radius is a distance in the $x$ direction, so solve the curve for $x$ and integrate with $dy$.</p>
+<p>For an axis such as $y = c$ or $x = c$, measure each radius from that line. A radius is always a distance: the larger number minus the smaller one.</p>
+<table class="compare">
+<thead><tr><th>Axis</th><th>Thickness</th><th>Distance from a point $(x, y)$ of the curve</th></tr></thead>
+<tbody>
+<tr><th>$x$-axis</th><td>$dx$</td><td>$y$ (above the axis)</td></tr>
+<tr><th>$y = c$, below the region</th><td>$dx$</td><td>$y - c$</td></tr>
+<tr><th>$y = c$, above the region</th><td>$dx$</td><td>$c - y$</td></tr>
+<tr><th>$y$-axis</th><td>$dy$</td><td>$x$ (right of the axis)</td></tr>
+<tr><th>$x = c$, left of the region</th><td>$dy$</td><td>$x - c$</td></tr>
+<tr><th>$x = c$, right of the region</th><td>$dy$</td><td>$c - x$</td></tr>
+</tbody>
+</table>
+<p>If the axis lies above the region or to its right, near and far change roles. The curve that was outside may now be inside. A sketch with one strip settles it: draw the strip so that it points straight at the axis. Its near end gives $r$ and its far end gives $R$.</p>
+<div class="worked">
+<p><b>Worked problem: an axis above the region.</b> Turn the region under $y = \frac{x^2}{2}$, from 0 to 2, about the line $y = 3$.</p>
+<p><b>1. Near and far:</b> the axis is above. The near edge is the curve, the far edge is the $x$-axis.</p>
+<p><b>2. Radii:</b> $R = 3 - 0 = 3$ and $r = 3 - \frac{x^2}{2}$.</p>
+<p><b>3. Subtract the squares:</b> $9 - \left(9 - 3x^2 + \frac{x^4}{4}\right) = 3x^2 - \frac{x^4}{4}$.</p>
+<p><b>4. Integrate:</b> $\pi\left[x^3 - \frac{x^5}{20}\right]_0^2 = \pi\left(8 - \frac{8}{5}\right) = \frac{32\pi}{5}$.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>$(R - r)^2$ instead of $R^2 - r^2$.</b> Square each radius, then subtract.</li>
+<li><b>The strip instead of the radius.</b> For a disk that touches the axis they are the same. For a washer they are not.</li>
+<li><b>Lost $\pi$.</b> Round slices have it. Square slices from the page before do not.</li>
+<li><b>The wrong letter.</b> A level axis goes with $dx$, an upright axis with $dy$, as long as you use disks or washers.</li>
+<li><b>An axis through the region.</b> The two sides overlap when they turn. Use the larger distance on each slice, and do not add both.</li>
+</ul>

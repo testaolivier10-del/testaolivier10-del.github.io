@@ -1,0 +1,652 @@
+{
+ "stimuli": {
+  "disk-washer-s1": {
+   "kind": "visual",
+   "title": "One region, four axes",
+   "text": "The region $S$ is bounded by $y = x^3$, the line $y = 8$ and the $y$-axis. The picture shows an upright and a flat strip.",
+   "invented": true,
+   "figure": "disk-washer-region"
+  },
+  "disk-washer-s2": {
+   "kind": "quantitative",
+   "title": "Measuring a tree with a tape",
+   "text": "A forester wraps a tape around a trunk at several heights. The trunk is round at each height.",
+   "invented": true,
+   "table": {
+    "caption": "Measuring a tree with a tape (invented data for practice)",
+    "cols": [
+     "Height (m)",
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "rows": [
+     [
+      "Distance around (m)",
+      "1.8",
+      "1.6",
+      "1.5",
+      "1.4",
+      "1.3",
+      "1.1",
+      "1.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-disk-washer-1",
+   "unit": "area-volume",
+   "topic": "disk-washer",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Turn $S$ about the $y$-axis. What is the volume? Give the exact value.",
+   "stimulus": "disk-washer-s1",
+   "why": {
+    "correct": "The flat strip touches the axis, so the slice is a disk with the radius $\\sqrt[3]{y}$. $\\pi\\int_0^8 y^{2/3}\\,dy = \\pi \\cdot \\frac{3}{5} \\cdot 8^{5/3} = \\pi \\cdot \\frac{3}{5} \\cdot 32 = \\frac{96\\pi}{5}$."
+   },
+   "expr": {
+    "answer": "96pi/5",
+    "vars": [
+     "y"
+    ],
+    "mistakes": [
+     {
+      "expr": "128pi/7",
+      "why": "You integrated $(x^3)^2$. That turns the region under the curve about the $x$-axis."
+     },
+     {
+      "expr": "12pi",
+      "why": "Square the radius: $\\left(y^{1/3}\\right)^2 = y^{2/3}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-disk-washer-2",
+   "unit": "area-volume",
+   "topic": "disk-washer",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Turn $S$ about the $x$-axis. What is the volume? Give the exact value.",
+   "stimulus": "disk-washer-s1",
+   "why": {
+    "correct": "There is a gap between $S$ and the axis: the outer radius is 8 and the inner radius is $x^3$. $\\pi\\int_0^2 (64 - x^6)\\,dx = \\pi\\left(128 - \\frac{128}{7}\\right) = \\frac{768\\pi}{7}$."
+   },
+   "expr": {
+    "answer": "768pi/7",
+    "mistakes": [
+     {
+      "expr": "576pi/7",
+      "why": "You squared the difference $8 - x^3$. Square each radius first, then subtract."
+     },
+     {
+      "expr": "128pi",
+      "why": "That is the full cylinder. The curve cuts a hole into it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-disk-washer-3",
+   "unit": "area-volume",
+   "topic": "disk-washer",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Turn $S$ about the line $y = 8$. What is the volume? Give the exact value.",
+   "stimulus": "disk-washer-s1",
+   "why": {
+    "correct": "Now the region touches the axis, and the radius is $8 - x^3$. $\\pi\\int_0^2 (64 - 16x^3 + x^6)\\,dx = \\pi\\left(128 - 64 + \\frac{128}{7}\\right) = \\frac{576\\pi}{7}$."
+   },
+   "expr": {
+    "answer": "576pi/7",
+    "mistakes": [
+     {
+      "expr": "768pi/7",
+      "why": "That is the volume for the $x$-axis. The radius is now the distance from the curve to $y = 8$."
+     },
+     {
+      "expr": "128pi/7",
+      "why": "$x^3$ is the distance to the $x$-axis. The distance to $y = 8$ is $8 - x^3$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-disk-washer-4",
+   "unit": "area-volume",
+   "topic": "disk-washer",
+   "type": "expr",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Turn $S$ about the line $x = 2$. What is the volume? Give the exact value.",
+   "stimulus": "disk-washer-s1",
+   "why": {
+    "correct": "A flat strip goes from $x = 0$ to $x = \\sqrt[3]{y}$. So the outer radius is 2 and the inner radius is $2 - \\sqrt[3]{y}$. $\\pi\\int_0^8 \\left(4 - (2 - y^{1/3})^2\\right)dy = \\pi\\int_0^8 (4y^{1/3} - y^{2/3})\\,dy = \\pi\\left(48 - \\frac{96}{5}\\right) = \\frac{144\\pi}{5}$."
+   },
+   "expr": {
+    "answer": "144pi/5",
+    "vars": [
+     "y"
+    ],
+    "mistakes": [
+     {
+      "expr": "96pi/5",
+      "why": "That is the volume for the $y$-axis. Measure the radii from $x = 2$."
+     },
+     {
+      "expr": "64pi/5",
+      "why": "That is the hole, $\\pi\\int_0^8 (2 - y^{1/3})^2\\,dy$. Take it away from the full cylinder $32\\pi$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-disk-washer-5",
+   "unit": "area-volume",
+   "topic": "disk-washer",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The distance around the trunk is $c$. Write the area of the cross section in terms of $c$.",
+   "stimulus": "disk-washer-s2",
+   "why": {
+    "correct": "$c = 2\\pi R$ gives $R = \\frac{c}{2\\pi}$. So the area is $\\pi R^2 = \\frac{\\pi c^2}{4\\pi^2} = \\frac{c^2}{4\\pi}$."
+   },
+   "expr": {
+    "answer": "c^2/(4pi)",
+    "lhs": "A =",
+    "vars": [
+     "c"
+    ],
+    "domain": [
+     0.5,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "pi*c^2",
+      "why": "$c$ is the distance around, not the radius."
+     },
+     {
+      "expr": "c^2/(2pi)",
+      "why": "The radius is $\\frac{c}{2\\pi}$. Square the 2 as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-disk-washer-6",
+   "unit": "area-volume",
+   "topic": "disk-washer",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate the volume of the trunk with three midpoints, in cubic meters.",
+   "stimulus": "disk-washer-s2",
+   "why": {
+    "correct": "The middles are at 1, 3 and 5 m, and each piece is 2 m long. $\\frac{2(1.6^2 + 1.4^2 + 1.1^2)}{4\\pi} = \\frac{2 \\cdot 5.73}{4\\pi} \\approx 0.91$ m³."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            {
+             "fn": "pow",
+             "args": [
+              1.6,
+              2
+             ]
+            },
+            {
+             "fn": "pow",
+             "args": [
+              1.4,
+              2
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "pow",
+           "args": [
+            1.1,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "value",
+       "args": [
+        "4pi",
+        0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 0.456,
+      "why": "Each piece is 2 m long, not 1 m."
+     },
+     {
+      "value": 2.865,
+      "why": "You used $c$ like a radius somewhere. The area is $\\frac{c^2}{4\\pi}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-disk-washer-7",
+   "unit": "area-volume",
+   "topic": "disk-washer",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Someone averages the tape readings first and treats the trunk as one cylinder with this average. How does the result compare with the sum over the slices?",
+   "stimulus": "disk-washer-s2",
+   "options": [
+    "It is the same, since the average is fair to each slice",
+    "It is a little too small",
+    "It is a little too large, since the top of the trunk is thin",
+    "It is far too large"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The mean of the squares is never smaller than the square of the mean. Try 1 and 3: the squares average 5, but $2^2 = 4$.",
+    "options": [
+     "It would be fair if the area grew in step with $c$. It grows with $c^2$.",
+     "Right: the thick slices gain more area than the thin ones lose.",
+     "The top is part of the average already.",
+     "The readings do not differ much, so the error is small."
+    ]
+   }
+  },
+  {
+   "id": "ccl-disk-washer-8",
+   "unit": "area-volume",
+   "topic": "disk-washer",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 3 m the bark is 2 cm thick. What area does the ring of bark have in this cross section, in cm²?",
+   "stimulus": "disk-washer-s2",
+   "why": {
+    "correct": "The outer radius is $\\frac{140}{2\\pi} \\approx 22.28$ cm and the inner radius is 20.28 cm. $\\pi(22.28^2 - 20.28^2) \\approx 267$ cm²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "2*pi*x",
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          140,
+          {
+           "fn": "value",
+           "args": [
+            "2pi",
+            0
+           ]
+          }
+         ]
+        },
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        140,
+        {
+         "fn": "value",
+         "args": [
+          "2pi",
+          0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 2.5,
+    "mistakes": [
+     {
+      "value": 12.6,
+      "why": "You squared the difference of the radii. Square each radius first."
+     },
+     {
+      "value": 280,
+      "why": "That is the distance around times 2 cm. It is close, but the inner edge is shorter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-disk-washer-9",
+   "unit": "area-volume",
+   "topic": "disk-washer",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "The region under $y = \\sec x$ from 0 to $\\frac{\\pi}{4}$ is turned about the $x$-axis. Find the volume. Give the exact value.",
+   "why": {
+    "correct": "The slice is a disk with the radius $\\sec x$. $\\pi\\int_0^{\\pi/4} \\sec^2 x\\,dx = \\pi\\left[\\tan x\\right]_0^{\\pi/4} = \\pi$."
+   },
+   "expr": {
+    "answer": "pi",
+    "mistakes": [
+     {
+      "expr": "1",
+      "why": "Each slice is a circle, so $\\pi$ belongs to its area."
+     },
+     {
+      "expr": "pi*sqrt(2)",
+      "why": "You used $\\tan$ wrongly: $\\tan\\frac{\\pi}{4} = 1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-disk-washer-10",
+   "unit": "area-volume",
+   "topic": "disk-washer",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The region under $y = x + \\frac{1}{x}$ from $x = 1$ to $x = 3$ is turned about the $x$-axis. Find the volume. Give the exact value.",
+   "why": {
+    "correct": "$\\left(x + \\frac{1}{x}\\right)^2 = x^2 + 2 + \\frac{1}{x^2}$. $\\pi\\left[\\frac{x^3}{3} + 2x - \\frac{1}{x}\\right]_1^3 = \\pi\\left(\\frac{44}{3} - \\frac{4}{3}\\right) = \\frac{40\\pi}{3}$."
+   },
+   "expr": {
+    "answer": "40pi/3",
+    "domain": [
+     1,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "28pi/3",
+      "why": "You lost the middle term: $2 \\cdot x \\cdot \\frac{1}{x} = 2$."
+     },
+     {
+      "expr": "40/3",
+      "why": "The factor $\\pi$ is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-disk-washer-11",
+   "unit": "area-volume",
+   "topic": "disk-washer",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which solid has the volume $\\pi\\int_0^3 (81 - x^4)\\,dx$?",
+   "options": [
+    "The region between $y = x^2$ and $y = 9$, for $x \\ge 0$, turned about the $x$-axis",
+    "The region under $y = x^2$ from 0 to 3, turned about the $x$-axis",
+    "The region between $y = x^2$ and $y = 9$, turned about the line $y = 9$",
+    "The region under $y = 9 - x^2$ from 0 to 3, turned about the $x$-axis"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Read $81 - x^4$ as $9^2 - (x^2)^2$.",
+    "options": [
+     "Right: outer radius 9, inner radius $x^2$.",
+     "That is a solid without a hole: $\\pi\\int_0^3 x^4\\,dx$.",
+     "There the radius would be $9 - x^2$, squared as a whole.",
+     "That gives $(9 - x^2)^2$ under the integral."
+    ]
+   }
+  },
+  {
+   "id": "ccl-disk-washer-12",
+   "unit": "area-volume",
+   "topic": "disk-washer",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A hole of radius 3 is drilled through the center of a ball of radius 5. What volume is left? Give the exact value.",
+   "why": {
+    "correct": "Lay the hole along the $x$-axis. The ring at $x$ has the outer radius $\\sqrt{25 - x^2}$ and the inner radius 3. The hole ends where $25 - x^2 = 9$, so at $x = \\pm 4$. $\\pi\\int_{-4}^{4} (16 - x^2)\\,dx = \\pi\\left(128 - \\frac{128}{3}\\right) = \\frac{256\\pi}{3}$."
+   },
+   "expr": {
+    "answer": "256pi/3",
+    "mistakes": [
+     {
+      "expr": "128pi/3",
+      "why": "You integrated from 0 to 4. That is one half of the ring."
+     },
+     {
+      "expr": "500pi/3-72pi",
+      "why": "You took away a cylinder of length 8. The caps at its two ends are gone too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-disk-washer-13",
+   "unit": "area-volume",
+   "topic": "disk-washer",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The region between $y = x$ and $y = -2x$, from $x = 0$ to $x = 3$, is turned about the $x$-axis. The volume is $k\\pi$. What is $k$?",
+   "why": {
+    "correct": "The region lies on both sides of the axis, and each point swings all the way around. The lower part sweeps out the radius $2x$ and covers what the upper part sweeps. So the volume is $\\pi\\int_0^3 4x^2\\,dx = 36\\pi$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "4x^2",
+      0,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 27,
+      "why": "There is no hole: the region touches the axis from both sides. The inner radius is 0."
+     },
+     {
+      "value": 81,
+      "why": "The strip is $3x$ long, but the axis lies inside it. The radius is the larger distance, $2x$."
+     },
+     {
+      "value": 45,
+      "why": "You added both solids. The smaller one lies inside the larger one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-disk-washer-14",
+   "unit": "area-volume",
+   "topic": "disk-washer",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The region under $y = f(x) \\gt 0$ is turned about the line $y = -3$. What are the two radii?",
+   "options": [
+    "$f(x) - 3$ outside and 3 inside",
+    "$f(x)$ outside and 3 inside",
+    "$f(x) + 3$ outside and 3 inside",
+    "$f(x) + 3$ outside and 0 inside, since the region touches the $x$-axis"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A radius is a distance: far edge minus axis, near edge minus axis.",
+    "options": [
+     "The axis is below the $x$-axis, so the distances get longer, not shorter.",
+     "$f(x)$ is the distance to the $x$-axis, not to the line $y = -3$.",
+     "Right: both edges of the region are measured from $y = -3$.",
+     "It touches the $x$-axis, but the line of rotation is 3 units lower."
+    ]
+   }
+  },
+  {
+   "id": "ccl-disk-washer-15",
+   "unit": "area-volume",
+   "topic": "disk-washer",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The upper half of the ellipse $\\frac{x^2}{16} + \\frac{y^2}{4} = 1$ is turned about the $x$-axis, like a rugby ball. What is the volume, to one decimal?",
+   "why": {
+    "correct": "$y^2 = 4 - \\frac{x^2}{4}$. $\\pi\\int_{-4}^{4} \\left(4 - \\frac{x^2}{4}\\right)dx = \\pi\\left(32 - \\frac{32}{3}\\right) = \\frac{64\\pi}{3} \\approx 67.0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "integral",
+     "args": [
+      "pi*(4-x^2/4)",
+      -4,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 33.5,
+      "why": "You integrated from 0 to 4. The ball goes from $-4$ to 4."
+     },
+     {
+      "value": 134.0,
+      "why": "You need no root here: use $y^2$ as it stands. And check the limits."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-disk-washer-16",
+   "unit": "area-volume",
+   "topic": "disk-washer",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$R(x) \\gt r(x) \\gt 0$ are the two radii of a solid with a hole. Which statements are true? Select all that apply.",
+   "options": [
+    "The volume is $\\pi\\int (R - r)^2\\,dx$",
+    "The volume is $\\pi\\int R^2\\,dx - \\pi\\int r^2\\,dx$",
+    "If both radii grow by 1, the volume stays the same",
+    "If $r$ gets smaller and $R$ stays, the volume grows"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Think of the ring as a large circle from which a small one is cut out.",
+    "options": [
+     "$(R - r)^2$ is the area of a small square of the strip, not of a ring.",
+     "Right: the full solid minus the hole.",
+     "The strip keeps its length, but it moves farther out and sweeps a larger ring.",
+     "Right: the hole gets smaller."
+    ]
+   }
+  },
+  {
+   "id": "ccl-disk-washer-17",
+   "unit": "area-volume",
+   "topic": "disk-washer",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Choose the slices for a solid of revolution.",
+   "why": {
+    "correct": "Draw the axis first, then one strip that points straight at it."
+   },
+   "specific": {
+    "frame": "To get disks or washers, cut at right angles to the ___. For the x-axis or a line y = c the integral is in ___. A hole appears if there is a gap between the region and the ___.",
+    "slots": {
+     "a": {
+      "label": "Cut",
+      "options": [
+       "axis of revolution",
+       "longest side of the region"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The slice is a circle only if you cut across the axis of revolution."
+      }
+     },
+     "b": {
+      "label": "Variable",
+      "options": [
+       "x",
+       "y"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The slices are lined up along a level axis, so x changes from slice to slice."
+      }
+     },
+     "c": {
+      "label": "Gap",
+      "options": [
+       "axis of revolution",
+       "y-axis in each case"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A gap to another line does not make a hole."
+      }
+     }
+    },
+    "model": "To get disks or washers, cut at right angles to the axis of revolution. For the x-axis or a line y = c the integral is in x. A hole appears if there is a gap between the region and the axis of revolution."
+   }
+  }
+ ]
+}
