@@ -2,47 +2,31 @@
  "stimuli": {
   "foodborne-illness-s1": {
    "kind": "quantitative",
-   "title": "Common is not the same as deadly",
-   "text": "The CDC estimates how many people in the United States get ill each year from germs in food eaten in the country.",
+   "title": "How many end up in the hospital?",
+   "text": "The CDC estimates how many people get ill each year from germs in food eaten in the United States, and how many of them need a hospital.",
    "source": "CDC, Burden of Foodborne Illness (estimates for 2019, published 2025)",
    "table": {
-    "caption": "Yearly estimates for five germs",
+    "caption": "Estimates for three bacteria",
     "cols": [
      "Germ",
-     "Illnesses",
-     "Hospital stays",
-     "Deaths"
+     "Illnesses in a year",
+     "Hospital stays in a year"
     ],
     "rows": [
      [
-      "Norovirus",
-      "5,540,000",
-      "22,400",
-      "174"
-     ],
-     [
-      "Campylobacter",
-      "1,870,000",
-      "13,000",
-      "197"
-     ],
-     [
-      "Salmonella",
-      "1,280,000",
-      "12,500",
-      "238"
+      "Clostridium perfringens",
+      "889,000",
+      "338"
      ],
      [
       "STEC",
       "357,000",
-      "3,150",
-      "66"
+      "3,150"
      ],
      [
-      "Listeria",
-      "1,250",
-      "1,070",
-      "172"
+      "Campylobacter",
+      "1,870,000",
+      "13,000"
      ]
     ]
    }
@@ -130,34 +114,35 @@
    "type": "numeric",
    "practice": "3",
    "level": "apply",
-   "diff": 1,
-   "q": "What percent of the people with a <i>Listeria</i> illness end up in the hospital?",
+   "diff": 2,
+   "q": "How many hospital stays are there for each 1,000 illnesses with STEC?",
    "stimulus": "foodborne-illness-s1",
    "why": {
-    "correct": "$\\frac{1070}{1250} \\times 100 = 86\\%$."
+    "correct": "$\\frac{3150}{357{,}000} \\times 1{,}000 = 8.8$."
    },
    "numeric": {
     "from": {
-     "fn": "pct",
+     "fn": "ratePer",
      "args": [
-      1070,
-      1250
+      3150,
+      357000,
+      1000
      ]
     },
     "prob": false,
-    "unit": "%",
+    "unit": "hospital stays",
     "askUnit": false,
-    "tol": 0.7,
+    "tol": 0.1,
     "mistakes": [
      {
       "from": {
-       "fn": "pct",
+       "fn": "div",
        "args": [
-        172,
-        1250
+        357000,
+        3150
        ]
       },
-      "why": "That is the share who die. The question asks about hospital stays."
+      "why": "That is the number of illnesses for each hospital stay. Turn the fraction round."
      }
     ]
    }
@@ -168,35 +153,37 @@
    "topic": "foodborne-illness",
    "type": "numeric",
    "practice": "2",
-   "level": "apply",
-   "diff": 2,
-   "q": "How many norovirus illnesses are there for each norovirus death?",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many times as likely is a hospital stay after a STEC illness as after a <i>Clostridium perfringens</i> illness?",
    "stimulus": "foodborne-illness-s1",
    "why": {
-    "correct": "$\\frac{5{,}540{,}000}{174} = 31{,}839$, or about 32,000."
+    "correct": "$\\frac{3150/357{,}000}{338/889{,}000} = \\frac{0.00882}{0.00038} = 23$ times."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "riskRatio",
      "args": [
-      5540000,
-      174
+      3150,
+      357000,
+      338,
+      889000
      ]
     },
     "prob": false,
-    "unit": "illnesses",
+    "unit": "times",
     "askUnit": false,
-    "tol": 400,
+    "tol": 0.5,
     "mistakes": [
      {
       "from": {
        "fn": "div",
        "args": [
-        5540000,
-        22400
+        3150,
+        338
        ]
       },
-      "why": "That is illnesses for each hospital stay. Divide by the deaths."
+      "why": "That compares the counts. Divide each by its number of illnesses first."
      }
     ]
    }
@@ -212,19 +199,19 @@
    "q": "Which statement fits the table?",
    "stimulus": "foodborne-illness-s1",
    "options": [
-    "The germ with the most illnesses also causes the most deaths",
-    "Two germs with similar numbers of deaths can differ hugely in illnesses",
-    "STEC sends more people to the hospital than <i>Campylobacter</i>",
-    "<i>Listeria</i> is a common illness in the United States that is seldom serious for those who catch it"
+    "The germ with the most hospital stays also has the highest risk for each ill person",
+    "The rarest of the three illnesses carries the highest risk",
+    "<i>Clostridium perfringens</i> is rare in the United States",
+    "Most people with a <i>Campylobacter</i> illness go to a hospital"
    ],
    "correct": 1,
    "why": {
     "correct": "How often an illness strikes and how hard it strikes are two separate questions.",
     "options": [
-     "Norovirus leads in illnesses, <i>Salmonella</i> in deaths.",
-     "Right: norovirus and <i>Listeria</i> both cause about 170 deaths, from 5.5 million and 1,250 illnesses.",
-     "3,150 is less than 13,000.",
-     "It is rare and severe."
+     "<i>Campylobacter</i> has the most stays, STEC the higher risk.",
+     "Right: STEC leads with about 9 stays for 1,000 illnesses.",
+     "It causes 889,000 illnesses a year.",
+     "About 7 in 1,000 do."
     ]
    }
   },
