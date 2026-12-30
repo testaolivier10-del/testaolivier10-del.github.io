@@ -1,0 +1,578 @@
+{
+ "stimuli": {
+  "research-ethics-s1": {
+   "kind": "quantitative",
+   "title": "On the committee’s table",
+   "text": "You sit on an institutional review board. Four plans arrive on the same day.",
+   "invented": true,
+   "table": {
+    "caption": "Four plans (invented data for practice)",
+    "cols": [
+     "Plan",
+     "What the researchers want to do"
+    ],
+    "rows": [
+     [
+      "1",
+      "Ask adults to fill in a 10 minute survey on hobbies, with no names"
+     ],
+     [
+      "2",
+      "Tell adults that they failed a test of intelligence, which is false, and send them home without explaining"
+     ],
+     [
+      "3",
+      "Pay people who are homeless \\$2,000 to take an untested drug, and mention the risks only if they ask"
+     ],
+     [
+      "4",
+      "Tell adults that a study is about \"judging photos\" when it is about first impressions, and explain everything at the end"
+     ]
+    ]
+   }
+  },
+  "research-ethics-s2": {
+   "kind": "quantitative",
+   "title": "Do people understand what they sign?",
+   "text": "A clinic tests two versions of a consent form. Each is read by 150 adults, who then answer the question, \"Can you quit the study without a penalty?\"",
+   "invented": true,
+   "table": {
+    "caption": "Understanding of a consent form (invented data for practice)",
+    "cols": [
+     "Form",
+     "Length",
+     "Answered correctly"
+    ],
+    "rows": [
+     [
+      "A",
+      "9 pages",
+      "81 of 150"
+     ],
+     [
+      "B",
+      "2 pages, plain words",
+      "132 of 150"
+     ]
+    ]
+   }
+  },
+  "research-ethics-s3": {
+   "kind": "quantitative",
+   "title": "Three studies that changed the rules",
+   "text": "Read the table with care for the people in it.",
+   "source": "CDC, \"About the Untreated Syphilis Study at Tuskegee\"; Milgram (1963); Le Texier (2019), American Psychologist",
+   "table": {
+    "caption": "Three historical studies",
+    "cols": [
+     "Study",
+     "What was done",
+     "What went wrong"
+    ],
+    "rows": [
+     [
+      "Study of untreated syphilis at Tuskegee, 1932 to 1972",
+      "399 Black men with syphilis and 201 without it were observed by the US Public Health Service",
+      "The men were not told the truth about their illness or offered treatment, even after penicillin was in wide use"
+     ],
+     [
+      "Obedience studies, Yale, from 1961",
+      "Volunteers were told to give what they believed were painful shocks to another person. No shocks were given",
+      "Many showed great distress, and those who wished to stop were urged to go on"
+     ],
+     [
+      "Stanford prison study, 1971",
+      "Student volunteers played guards and prisoners",
+      "Prisoners were humiliated, and some who asked to leave were at first refused"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-research-ethics-1",
+   "unit": "research-methods",
+   "topic": "research-ethics",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which plan carries the least risk?",
+   "stimulus": "research-ethics-s1",
+   "options": [
+    "Plan 1",
+    "Plan 2",
+    "Plan 3",
+    "Plan 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A board looks at risk first. Low risk studies get a quicker review.",
+    "options": [
+     "Right: the topic is harmless and no names are collected.",
+     "People go home believing something hurtful and false about themselves.",
+     "An untested drug can do serious harm.",
+     "The risk is low, but people are misled for a while, which needs a good reason."
+    ]
+   }
+  },
+  {
+   "id": "ips-research-ethics-2",
+   "unit": "research-methods",
+   "topic": "research-ethics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would plan 2 need, at the least, before a board could consider it?",
+   "stimulus": "research-ethics-s1",
+   "options": [
+    "A larger group, so that the result is more certain",
+    "A promise that no names will be published",
+    "A higher payment for each person",
+    "A full explanation to each person right after the test"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Even then the board would ask whether the question could be studied without upsetting anyone.",
+    "options": [
+     "More people would then be hurt.",
+     "That protects privacy. It does not undo the hurt.",
+     "Money does not make up for a false belief about oneself.",
+     "Right: people must learn that the result was made up before they leave."
+    ]
+   }
+  },
+  {
+   "id": "ips-research-ethics-3",
+   "unit": "research-methods",
+   "topic": "research-ethics",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is wrong with plan 3? Select all that apply.",
+   "stimulus": "research-ethics-s1",
+   "options": [
+    "The payment may be too large for a person in need to refuse",
+    "Research with people should be done without payment",
+    "People must be told the risks without having to ask",
+    "Drugs may not be tested on people"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Free and informed: plan 3 fails on both.",
+    "options": [
+     "Right: consent is not free when someone cannot afford to say no.",
+     "Payment for time is common and allowed.",
+     "Right: consent has to be informed.",
+     "They must be, before they are used. The rules make it as safe as possible."
+    ]
+   }
+  },
+  {
+   "id": "ips-research-ethics-4",
+   "unit": "research-methods",
+   "topic": "research-ethics",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Under what condition can plan 4 be approved?",
+   "stimulus": "research-ethics-s1",
+   "options": [
+    "If the participants are told the true purpose of the photos at the very start",
+    "If misleading people is needed, the risk is low and they are debriefed",
+    "If the participants are students of the researcher",
+    "If nobody finds out about the deception"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Deception about something that would have led people to refuse, such as pain, is not allowed.",
+    "options": [
+     "Then the study could not measure first impressions, and there would be no deception to approve.",
+     "Right: these are the usual conditions for deception.",
+     "That makes it harder to refuse, which is a new problem.",
+     "Hiding it for good is exactly what is not allowed."
+    ]
+   }
+  },
+  {
+   "id": "ips-research-ethics-5",
+   "unit": "research-methods",
+   "topic": "research-ethics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the people who read form A understood that they could quit?",
+   "stimulus": "research-ethics-s2",
+   "why": {
+    "correct": "81 ÷ 150 = 54%. Almost half had signed without knowing one of their main rights."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      81,
+      150
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 81,
+      "why": "That is the number of people. Divide it by 150."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-research-ethics-6",
+   "unit": "research-methods",
+   "topic": "research-ethics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many percentage points better did form B do?",
+   "stimulus": "research-ethics-s2",
+   "why": {
+    "correct": "132 ÷ 150 = 88%, and 88 − 54 = 34 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        132,
+        150
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        81,
+        150
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 51,
+      "why": "That is the difference in people. Turn both counts into percents of 150."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-research-ethics-7",
+   "unit": "research-methods",
+   "topic": "research-ethics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All 300 people signed. Why is form A still a problem?",
+   "stimulus": "research-ethics-s2",
+   "options": [
+    "A form of 9 pages is not legal",
+    "A signature is not needed for research of this kind in a clinic",
+    "A signature without understanding is not informed consent",
+    "The people who misunderstood should have been left out by the clinic"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Good researchers ask people to explain the study back in their own words.",
+    "options": [
+     "Length alone does not break a rule.",
+     "It often is. The point is what lies behind it.",
+     "Right: the paper is only a record. Consent is what the person knows and freely agrees to.",
+     "The duty to explain clearly lies with the researchers."
+    ]
+   }
+  },
+  {
+   "id": "ips-research-ethics-8",
+   "unit": "research-methods",
+   "topic": "research-ethics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "For how many years did the study at Tuskegee run?",
+   "stimulus": "research-ethics-s3",
+   "why": {
+    "correct": "1972 − 1932 = 40 years. It stopped only after a news report made it public."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1972,
+      1932
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 29,
+      "why": "That counts from 1943, when penicillin had become the treatment of choice, to 1972. The question asks about the whole study."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-research-ethics-9",
+   "unit": "research-methods",
+   "topic": "research-ethics",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The principle of justice says that burdens and benefits of research should be shared fairly. How did the study at Tuskegee break it?",
+   "stimulus": "research-ethics-s3",
+   "options": [
+    "Poor Black men carried all the risk and got none of the benefit",
+    "The researchers did not publish their results in time",
+    "The number of men with the disease and the number without it were unequal",
+    "The study lasted longer than most studies do"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It also broke the other two principles: no respect, since the men were lied to, and great harm.",
+    "options": [
+     "Right: one group, with little power to refuse, was used for the supposed gain of others.",
+     "They published reports for years. That did not help the men.",
+     "Unequal groups are a detail of design, not a matter of justice.",
+     "Its length made the harm worse. The unfairness lay in who was made to bear it."
+    ]
+   }
+  },
+  {
+   "id": "ips-research-ethics-10",
+   "unit": "research-methods",
+   "topic": "research-ethics",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which right did both of the other two studies fail to respect fully?",
+   "stimulus": "research-ethics-s3",
+   "options": [
+    "The right to see the results in print",
+    "The right to stop at any time without pressure",
+    "The right to choose the research question",
+    "The right to be paid at least a certain sum of money"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Today a participant can leave in the middle of a sentence, with no reason given.",
+    "options": [
+     "Neither study is known for that problem.",
+     "Right: in both, people who wanted out were pushed to stay.",
+     "Participants do not have that right.",
+     "Both studies paid. Pay was not the main problem."
+    ]
+   }
+  },
+  {
+   "id": "ips-research-ethics-11",
+   "unit": "research-methods",
+   "topic": "research-ethics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an institutional review board do?",
+   "options": [
+    "It pays for research that it finds useful",
+    "It decides which results are published",
+    "It reviews research with people before it starts",
+    "It repeats studies to see whether they were right"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In the US, a review is required for federally funded research with people, and nearly all universities require it for the rest.",
+    "options": [
+     "Money comes from agencies and foundations.",
+     "Journals do that.",
+     "Right: it weighs risks and benefits and checks the consent process.",
+     "That is replication, done by other researchers."
+    ]
+   }
+  },
+  {
+   "id": "ips-research-ethics-12",
+   "unit": "research-methods",
+   "topic": "research-ethics",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A study of reading includes 9 year olds. Which steps are needed?",
+   "options": [
+    "The consent of the teacher",
+    "The consent of the child, signed twice",
+    "The permission of a parent, and nothing at all from the child",
+    "The permission of a parent and the assent of the child"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Permission from the parent, assent from the child.",
+    "options": [
+     "A teacher cannot decide for a parent.",
+     "A child of 9 cannot legally consent.",
+     "Children who can understand should be asked too.",
+     "Right: the parent decides, and a child who says no is normally not made to take part."
+    ]
+   }
+  },
+  {
+   "id": "ips-research-ethics-13",
+   "unit": "research-methods",
+   "topic": "research-ethics",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which study may a researcher usually work <i>without</i> asking for consent?",
+   "options": [
+    "Testing a new medicine on people who are asleep",
+    "Counting how many people in a public square wear hats",
+    "Reading the private messages of volunteers",
+    "Filming patients in a waiting room at a clinic"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Watching public behavior without identifying anyone is one of the few exceptions.",
+    "options": [
+     "Medical tests need consent beforehand.",
+     "Right: behavior in public, no contact, no names and no risk.",
+     "Private messages need consent.",
+     "Patients expect privacy there, and a film can identify them."
+    ]
+   }
+  },
+  {
+   "id": "ips-research-ethics-14",
+   "unit": "research-methods",
+   "topic": "research-ethics",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A professor gives extra credit to students who take part in her study. What must she also do?",
+   "options": [
+    "Give the credit to those who finish the study and to nobody else",
+    "Offer another way to earn the same credit",
+    "Tell the class who took part and who did not",
+    "Keep the study a secret until the grades are out"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The other way should take about as much time and effort.",
+    "options": [
+     "Then stopping early would cost something, which is pressure to stay.",
+     "Right: a student who says no must not be worse off.",
+     "That would break confidentiality.",
+     "Students need to know what they agree to."
+    ]
+   }
+  },
+  {
+   "id": "ips-research-ethics-15",
+   "unit": "research-methods",
+   "topic": "research-ethics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A report says, \"Data were stored under code numbers. The key that links codes and names is locked away.\" What does this describe?",
+   "options": [
+    "Anonymity",
+    "Debriefing",
+    "Assent",
+    "Confidentiality"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If no key existed and no names had been taken, the data would be anonymous.",
+    "options": [
+     "A key exists, so somebody could still link the data to a name.",
+     "That is the explanation given after the study.",
+     "That is the agreement of a child.",
+     "Right: the researchers could find out who is who, and they protect it."
+    ]
+   }
+  },
+  {
+   "id": "ips-research-ethics-16",
+   "unit": "research-methods",
+   "topic": "research-ethics",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which rules apply to research with animals in the US? Select all that apply.",
+   "options": [
+    "Animals have to agree to take part",
+    "A committee must approve the plan and watch over care",
+    "Pain must be avoided or kept as low as possible",
+    "Any procedure is allowed if the topic is important"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Researchers are also asked to replace animals where they can, to use fewer, and to refine methods. These are called the three Rs.",
+    "options": [
+     "They cannot, which is one reason why others must look out for them.",
+     "Right: the Institutional Animal Care and Use Committee, IACUC.",
+     "Right: with a clear reason for any that remains.",
+     "Importance is weighed against suffering. It does not cancel it."
+    ]
+   }
+  },
+  {
+   "id": "ips-research-ethics-17",
+   "unit": "research-methods",
+   "topic": "research-ethics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"If we tell people that they can quit, too many will quit, and our data will be worse.\" What is the best answer?",
+   "options": [
+    "The right to quit comes before the quality of the data",
+    "Then tell them about it at the end of the study",
+    "Then pay more to those who stay until the end",
+    "That is right, if the study is important enough"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Researchers can lower dropout by making a study shorter, clearer and more pleasant.",
+    "options": [
+     "Right: respect for persons is not traded for a cleaner result.",
+     "By then the right is worthless.",
+     "A large bonus for staying can become pressure to stay.",
+     "Important studies have caused great harm with this argument."
+    ]
+   }
+  }
+ ]
+}
