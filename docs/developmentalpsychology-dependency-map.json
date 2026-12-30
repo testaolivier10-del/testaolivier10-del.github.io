@@ -278,7 +278,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "periods and domains of development explained"
   },
@@ -290,7 +294,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "nature nurture stages and stability explained"
   },
@@ -458,7 +465,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4
    ],
    "searchPhrase": "genes and chromosomes explained"
   },
@@ -1927,7 +1935,13 @@
    "searchPhrase": "mourning across cultures explained"
   }
  ],
- "everydayWords": {},
+ "everydayWords": {
+  "about": "Words a student knows from daily life and high school biology, usable before the topic that teaches them.",
+  "words": [
+   "gene",
+   "genes"
+  ]
+ },
  "concepts": [
   {
    "id": "developmental-psychology",
@@ -1973,6 +1987,239 @@
    "taughtIn": "lifespan-perspective",
    "dependsOn": [
     "lifespan-perspective"
+   ]
+  },
+  {
+   "id": "period-of-development",
+   "term": "period of development",
+   "aliases": [
+    "periods of development",
+    "prenatal period",
+    "infancy",
+    "early childhood",
+    "middle childhood",
+    "adolescence",
+    "early adulthood",
+    "middle adulthood",
+    "late adulthood"
+   ],
+   "taughtIn": "periods-domains",
+   "dependsOn": [
+    "developmental-psychology"
+   ]
+  },
+  {
+   "id": "physical-domain",
+   "term": "physical domain",
+   "aliases": [
+    "physical development"
+   ],
+   "taughtIn": "periods-domains",
+   "dependsOn": [
+    "multidimensional"
+   ]
+  },
+  {
+   "id": "cognitive-domain",
+   "term": "cognitive domain",
+   "aliases": [
+    "cognitive development"
+   ],
+   "taughtIn": "periods-domains",
+   "dependsOn": [
+    "multidimensional"
+   ]
+  },
+  {
+   "id": "psychosocial-domain",
+   "term": "psychosocial domain",
+   "aliases": [
+    "psychosocial development"
+   ],
+   "taughtIn": "periods-domains",
+   "dependsOn": [
+    "multidimensional"
+   ]
+  },
+  {
+   "id": "chronological-age",
+   "term": "chronological age",
+   "aliases": [],
+   "taughtIn": "periods-domains",
+   "dependsOn": []
+  },
+  {
+   "id": "biological-age",
+   "term": "biological age",
+   "aliases": [],
+   "taughtIn": "periods-domains",
+   "dependsOn": [
+    "chronological-age"
+   ]
+  },
+  {
+   "id": "psychological-age",
+   "term": "psychological age",
+   "aliases": [],
+   "taughtIn": "periods-domains",
+   "dependsOn": [
+    "chronological-age"
+   ]
+  },
+  {
+   "id": "social-age",
+   "term": "social age",
+   "aliases": [],
+   "taughtIn": "periods-domains",
+   "dependsOn": [
+    "chronological-age"
+   ]
+  },
+  {
+   "id": "nature-nurture",
+   "term": "nature and nurture",
+   "aliases": [
+    "nature or nurture"
+   ],
+   "taughtIn": "development-issues",
+   "dependsOn": []
+  },
+  {
+   "id": "continuous-development",
+   "term": "continuous development",
+   "aliases": [],
+   "taughtIn": "development-issues",
+   "dependsOn": []
+  },
+  {
+   "id": "discontinuous-development",
+   "term": "discontinuous development",
+   "aliases": [],
+   "taughtIn": "development-issues",
+   "dependsOn": [
+    "continuous-development"
+   ]
+  },
+  {
+   "id": "critical-period",
+   "term": "critical period",
+   "aliases": [
+    "critical periods"
+   ],
+   "taughtIn": "development-issues",
+   "dependsOn": [
+    "plasticity"
+   ]
+  },
+  {
+   "id": "sensitive-period",
+   "term": "sensitive period",
+   "aliases": [
+    "sensitive periods"
+   ],
+   "taughtIn": "development-issues",
+   "dependsOn": [
+    "critical-period"
+   ]
+  },
+  {
+   "id": "mean-level-change",
+   "term": "mean-level change",
+   "aliases": [],
+   "taughtIn": "development-issues",
+   "dependsOn": []
+  },
+  {
+   "id": "rank-order-stability",
+   "term": "rank-order stability",
+   "aliases": [],
+   "taughtIn": "development-issues",
+   "dependsOn": [
+    "mean-level-change"
+   ]
+  },
+  {
+   "id": "gene",
+   "term": "gene",
+   "aliases": [
+    "genes"
+   ],
+   "taughtIn": "genes-chromosomes-dev",
+   "dependsOn": []
+  },
+  {
+   "id": "chromosome",
+   "term": "chromosome",
+   "aliases": [
+    "chromosomes"
+   ],
+   "taughtIn": "genes-chromosomes-dev",
+   "dependsOn": [
+    "gene"
+   ]
+  },
+  {
+   "id": "autosome",
+   "term": "autosome",
+   "aliases": [
+    "autosomes"
+   ],
+   "taughtIn": "genes-chromosomes-dev",
+   "dependsOn": [
+    "chromosome"
+   ]
+  },
+  {
+   "id": "sex-chromosome",
+   "term": "sex chromosome",
+   "aliases": [
+    "sex chromosomes",
+    "X chromosome",
+    "Y chromosome"
+   ],
+   "taughtIn": "genes-chromosomes-dev",
+   "dependsOn": [
+    "chromosome"
+   ]
+  },
+  {
+   "id": "mitosis",
+   "term": "mitosis",
+   "aliases": [],
+   "taughtIn": "genes-chromosomes-dev",
+   "dependsOn": [
+    "chromosome"
+   ]
+  },
+  {
+   "id": "meiosis",
+   "term": "meiosis",
+   "aliases": [],
+   "taughtIn": "genes-chromosomes-dev",
+   "dependsOn": [
+    "chromosome"
+   ]
+  },
+  {
+   "id": "gamete",
+   "term": "gamete",
+   "aliases": [
+    "gametes"
+   ],
+   "taughtIn": "genes-chromosomes-dev",
+   "dependsOn": [
+    "meiosis"
+   ]
+  },
+  {
+   "id": "zygote",
+   "term": "zygote",
+   "aliases": [
+    "zygotes"
+   ],
+   "taughtIn": "genes-chromosomes-dev",
+   "dependsOn": [
+    "gamete"
    ]
   }
  ],
