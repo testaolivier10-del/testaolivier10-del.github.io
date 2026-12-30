@@ -1,0 +1,677 @@
+{
+ "stimuli": {
+  "nutrition-before-pregnancy-s1": {
+   "kind": "quantitative",
+   "title": "Four plans",
+   "text": "Four invented adults tell a clinic that they would like to have a baby within the next year.",
+   "invented": true,
+   "table": {
+    "caption": "Four charts at a first visit (invented data for practice)",
+    "cols": [
+     "Person",
+     "Folic acid now",
+     "Ferritin (usual 15 to 150 mcg per L)",
+     "Also in the chart"
+    ],
+    "rows": [
+     [
+      "Amara",
+      "400 mcg a day",
+      "48",
+      "nothing else"
+     ],
+     [
+      "Bettina",
+      "none",
+      "9",
+      "heavy periods"
+     ],
+     [
+      "Carys",
+      "400 mcg a day",
+      "35",
+      "type 1 diabetes, A1C 9.4%"
+     ],
+     [
+      "Dolores",
+      "none",
+      "61",
+      "takes an acne medicine made from vitamin A"
+     ]
+    ]
+   }
+  },
+  "nutrition-before-pregnancy-s2": {
+   "kind": "quantitative",
+   "title": "A calendar of the first weeks",
+   "text": "Ona finds out that she is pregnant. She counts back and fills in a calendar. Days are counted from conception.",
+   "invented": true,
+   "table": {
+    "caption": "The first seven weeks of Ona (invented data for practice)",
+    "cols": [
+     "Day",
+     "Event"
+    ],
+    "rows": [
+     [
+      "0",
+      "conception"
+     ],
+     [
+      "14",
+      "period is due and does not come"
+     ],
+     [
+      "22",
+      "neural tube starts to close"
+     ],
+     [
+      "25",
+      "pregnancy test is positive"
+     ],
+     [
+      "28",
+      "neural tube is closed"
+     ],
+     [
+      "32",
+      "first folic acid tablet"
+     ],
+     [
+      "46",
+      "first visit at the clinic"
+     ]
+    ]
+   }
+  },
+  "nutrition-before-pregnancy-s3": {
+   "kind": "quantitative",
+   "title": "Who took it in time?",
+   "text": "A region asks 2,000 people who have just given birth whether the pregnancy was planned and whether they took folic acid in the month before it.",
+   "invented": true,
+   "table": {
+    "caption": "Folic acid before pregnancy (invented data for practice)",
+    "cols": [
+     "Pregnancy",
+     "People",
+     "Took folic acid before"
+    ],
+    "rows": [
+     [
+      "Planned",
+      "1,200",
+      "660"
+     ],
+     [
+      "Not planned",
+      "800",
+      "80"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-nutrition-before-pregnancy-1",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "nutrition-before-pregnancy",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "For whom is empty iron storage the first point to treat?",
+   "stimulus": "nutrition-before-pregnancy-s1",
+   "options": [
+    "Amara",
+    "Bettina",
+    "Carys, since diabetes uses up the iron in blood",
+    "Dolores"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pregnancy takes a lot of iron. Starting with empty stores makes anemia later much more likely.",
+    "options": [
+     "Her ferritin of 48 lies in the usual range.",
+     "Right: 9 is low, and heavy periods explain it.",
+     "Her ferritin is 35, in the usual range.",
+     "She has the highest value of the four."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-before-pregnancy-2",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "nutrition-before-pregnancy",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is Dolores asked to stop her acne medicine before she tries to conceive, and to use birth control until then?",
+   "stimulus": "nutrition-before-pregnancy-s1",
+   "options": [
+    "It lowers the calcium in her bones for life",
+    "It would make her baby grow too large",
+    "It can harm organs that form in the first weeks",
+    "It keeps folic acid from being absorbed, so that more tablets would be needed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Acne medicines of this kind are given under strict rules for this very reason. Her doctor sets how long to wait.",
+    "options": [
+     "This is not the reason for the rule.",
+     "The danger is in how organs form.",
+     "Right: high doses of vitamin A type substances cause severe birth defects.",
+     "It does not act on folic acid."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-before-pregnancy-3",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "nutrition-before-pregnancy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Carys takes folic acid already. Why is her A1C the more urgent number?",
+   "stimulus": "nutrition-before-pregnancy-s1",
+   "options": [
+    "High blood glucose early on raises the risk of birth defects",
+    "High blood glucose destroys folic acid tablets",
+    "People with type 1 diabetes are not able to have healthy babies",
+    "A1C shows how full her iron stores are, and they are low"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Glucose crosses to the embryo from the first weeks. That is why the plan starts before pregnancy, not at the first visit in it.",
+    "options": [
+     "Right: bringing it down before conception lowers that risk.",
+     "It does not act on the tablets.",
+     "Many do, above all with good control beforehand.",
+     "A1C is a measure of blood glucose over about three months."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-before-pregnancy-4",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "nutrition-before-pregnancy",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which steps fit what the charts show? Select all that apply.",
+   "stimulus": "nutrition-before-pregnancy-s1",
+   "options": [
+    "Bettina and Dolores start folic acid",
+    "Carys works with her team on blood glucose",
+    "Amara doubles her folic acid to be on the safe side",
+    "Dolores takes iron tablets"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The plan follows the chart. The same pills for everyone would miss two of the four problems.",
+    "options": [
+     "Right: neither takes it, and it should be on board at least a month ahead.",
+     "Right: her A1C is far above the goal.",
+     "More has not been shown to help someone at usual risk.",
+     "Her stores are fine. Iron without a need can do harm."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-before-pregnancy-5",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "nutrition-before-pregnancy",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many days after the closing of the neural tube did Ona take her first tablet?",
+   "stimulus": "nutrition-before-pregnancy-s2",
+   "why": {
+    "correct": "$32 - 28 = 4$ days too late for the tube."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      32,
+      28
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        32,
+        25
+       ]
+      },
+      "why": "You counted from the test. The question asks from the day when the tube is closed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-before-pregnancy-6",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "nutrition-before-pregnancy",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Folate in red blood cells needs about 4 weeks or more to rise. On which day would Ona have had to start for 28 days of tablets before the tube starts to close on day 22? Use a minus sign for days before conception.",
+   "stimulus": "nutrition-before-pregnancy-s2",
+   "why": {
+    "correct": "$22 - 28 = -6$. She would have had to start 6 days before conception. That is why the advice is to start at least a month before."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      22,
+      28
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "The number is right, and the sign is missing: day 6 is after conception."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        28,
+        28
+       ]
+      },
+      "why": "You counted back from day 28. The tube starts to close on day 22."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-before-pregnancy-7",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "nutrition-before-pregnancy",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is a rule such as \"start folic acid at your first visit\" of little use here?",
+   "stimulus": "nutrition-before-pregnancy-s2",
+   "options": [
+    "Clinics have no folic acid",
+    "Folic acid acts after birth",
+    "The first visit takes place before conception, when nobody needs it",
+    "The tube has closed by then"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The most sensitive days pass before most people have seen anyone about the pregnancy.",
+    "options": [
+     "They do. The trouble is the date.",
+     "It acts on cells that divide in the embryo.",
+     "It was on day 46.",
+     "Right: the visit is on day 46, and the tube closed on day 28."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-before-pregnancy-8",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "nutrition-before-pregnancy",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the people with a planned pregnancy took folic acid before it?",
+   "stimulus": "nutrition-before-pregnancy-s3",
+   "why": {
+    "correct": "$\\frac{660}{1200} \\times 100 = 55\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      660,
+      1200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        660,
+        2000
+       ]
+      },
+      "why": "You divided by everyone. The question is about the planned pregnancies."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-before-pregnancy-9",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "nutrition-before-pregnancy",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the whole group took it before pregnancy?",
+   "stimulus": "nutrition-before-pregnancy-s3",
+   "why": {
+    "correct": "$\\frac{660 + 80}{2000} \\times 100 = 37\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        660,
+        80
+       ]
+      },
+      2000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "average",
+       "args": [
+        [
+         55,
+         10
+        ]
+       ]
+      },
+      "why": "You averaged the two percents. The groups differ in size, so add the people first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-before-pregnancy-10",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "nutrition-before-pregnancy",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which measure would reach the 720 people in the lower row who took no folic acid?",
+   "stimulus": "nutrition-before-pregnancy-s3",
+   "options": [
+    "A leaflet for couples who plan a baby",
+    "Folic acid in flour that everyone eats",
+    "Tablets handed out at the birth",
+    "A lecture on folic acid at the visit in the fourth month"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The US has had folic acid in enriched grain since 1998. That year and the reason are in the lesson on folate.",
+    "options": [
+     "These people were not planning one.",
+     "Right: it works without a plan.",
+     "That comes too late for this baby.",
+     "The tube has long been closed."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-before-pregnancy-11",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "nutrition-before-pregnancy",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why could the true shares be lower than the table shows?",
+   "stimulus": "nutrition-before-pregnancy-s3",
+   "options": [
+    "The table counts some people twice",
+    "People with a planned pregnancy were left out",
+    "People may recall what they were supposed to do",
+    "Folic acid was left out of the questions that the interviewers put to the 2,000 people"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is a report from memory. A blood test for folate in early pregnancy would be a check.",
+    "options": [
+     "Nothing in the text points to that.",
+     "They are in the first row.",
+     "Right: they answer months later, and they know what the right answer is.",
+     "It was one of the two questions."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-before-pregnancy-12",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "nutrition-before-pregnancy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does preconception nutrition mean?",
+   "options": [
+    "Eating and health care before a pregnancy starts",
+    "The meals of the first three months of pregnancy",
+    "The food that a newborn gets in the first days",
+    "A set of foods that decides whether the child will be a girl or a boy"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The word means \"before conception\".",
+    "options": [
+     "Right: it covers the months before, for both parents.",
+     "By then the most sensitive weeks have passed.",
+     "That is infant feeding.",
+     "No food does that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-before-pregnancy-13",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "nutrition-before-pregnancy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mirela has PCOS and irregular ovulation. What links PCOS to nutrition?",
+   "options": [
+    "It is caused by too little vitamin C in the diet",
+    "It is an allergy to milk protein",
+    "It makes a person unable to absorb iron",
+    "Many people with it have insulin resistance"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Movement, eating patterns that improve insulin action, and medicines can all help. People of any body size can have PCOS.",
+    "options": [
+     "No such link is known.",
+     "It is a condition of hormones, not of the immune system.",
+     "Absorption is not the problem.",
+     "Right: high insulin makes the ovaries produce more male type hormones, which disturbs ovulation."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-before-pregnancy-14",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "nutrition-before-pregnancy",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the US, enriched flour has 140 mcg of folic acid in 100 g. A slice of white bread holds about 25 g of flour. How many slices would bring 400 mcg? Write the calculation.",
+   "why": {
+    "correct": "One slice has $140 \\times \\frac{25}{100} = 35$ mcg. $\\frac{400}{35} = 11.4$ slices."
+   },
+   "setup": {
+    "answer": "400 / (140 * 25 / 100)",
+    "mistakes": [
+     {
+      "expr": "400 / 140 * 1",
+      "why": "That is the number of 100 g portions of flour. A slice has 25 g."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       400,
+       {
+        "fn": "mul",
+        "args": [
+         140,
+         0.25
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "slices",
+     "askUnit": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "ntr-nutrition-before-pregnancy-15",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "nutrition-before-pregnancy",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the timeline.",
+   "why": {
+    "correct": "Forming comes first, growing later. This is why a lack in week 3 and a lack in week 30 do different harm."
+   },
+   "specific": {
+    "frame": "The neural tube closes by about day ___ after conception. The main organs take shape in the first ___ weeks. From the ninth week on, the developing baby is called a ___.",
+    "slots": {
+     "a": {
+      "label": "Day",
+      "options": [
+       "28",
+       "90",
+       "7"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "By day 90 it has been closed for two months.",
+       "2": "At day 7 the embryo is just settling in the uterus."
+      }
+     },
+     "b": {
+      "label": "Weeks",
+      "options": [
+       "8",
+       "30",
+       "2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "By then the organs have long been there and are growing.",
+       "2": "At two weeks there are layers of cells, not organs."
+      }
+     },
+     "c": {
+      "label": "Name",
+      "options": [
+       "fetus",
+       "embryo",
+       "newborn"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the name for the first eight weeks.",
+       "2": "That is the name after birth."
+      }
+     }
+    },
+    "model": "The tube closes by about day 28, the organs take shape in 8 weeks, and then the baby is called a fetus."
+   }
+  },
+  {
+   "id": "ntr-nutrition-before-pregnancy-16",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "nutrition-before-pregnancy",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A website says that preconception care is for women, since men \"add just one cell\". Which reply is best supported?",
+   "options": [
+    "It is right, since sperm are made before birth and last for life",
+    "It is wrong, since men have to take 400 mcg of folic acid too",
+    "Heavy drinking, tobacco and obesity can lower sperm quality",
+    "It is right, but men should stop eating soy for a year"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Because sperm are renewed over about two and a half months, changes in habits can show in that time.",
+    "options": [
+     "Sperm are made new, over roughly 70 days.",
+     "That advice is for those who could become pregnant.",
+     "Right: and what a couple eats and drinks at home is shared.",
+     "Soy foods have not been shown to lower fertility."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrition-before-pregnancy-17",
+   "unit": "pregnancy-infancy-nutrition",
+   "topic": "nutrition-before-pregnancy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two people conceive in the same week. One starts folic acid on day 5, the other on day 40. Both take it until birth. What differs?",
+   "options": [
+    "The first baby gets more iron",
+    "The second missed the days when the tube closed",
+    "The first takes too much in total",
+    "Nothing, since both take it for most of the pregnancy"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A critical period is about when, not how much.",
+    "options": [
+     "Folic acid holds no iron.",
+     "Right: from day 40 on, folic acid still helps blood formation, but not the tube.",
+     "A usual daily amount for longer is fine.",
+     "The date counts more than the number of tablets."
+    ]
+   }
+  }
+ ]
+}

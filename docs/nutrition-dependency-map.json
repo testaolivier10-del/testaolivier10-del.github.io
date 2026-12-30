@@ -2060,7 +2060,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "low energy availability explained"
   },
@@ -2084,7 +2087,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "nutrition before pregnancy explained"
   },
@@ -10772,6 +10779,130 @@
    "taughtIn": "fluids-exercise",
    "dependsOn": [
     "sodium-glucose-cotransport"
+   ]
+  },
+  {
+   "id": "energy-availability",
+   "term": "energy availability",
+   "aliases": [],
+   "taughtIn": "low-energy-availability",
+   "dependsOn": [
+    "energy-balance"
+   ]
+  },
+  {
+   "id": "low-energy-availability-term",
+   "term": "low energy availability",
+   "aliases": [],
+   "taughtIn": "low-energy-availability",
+   "dependsOn": [
+    "energy-availability"
+   ]
+  },
+  {
+   "id": "reds",
+   "term": "Relative Energy Deficiency in Sport",
+   "aliases": [
+    "REDs",
+    "RED-S"
+   ],
+   "taughtIn": "low-energy-availability",
+   "dependsOn": [
+    "low-energy-availability-term"
+   ]
+  },
+  {
+   "id": "loss-of-periods",
+   "term": "loss of periods from too little energy",
+   "aliases": [
+    "hypothalamic amenorrhea",
+    "amenorrhea"
+   ],
+   "taughtIn": "low-energy-availability",
+   "dependsOn": [
+    "reds"
+   ]
+  },
+  {
+   "id": "stress-fracture",
+   "term": "stress fracture",
+   "aliases": [
+    "stress fractures",
+    "bone stress injury",
+    "bone stress injuries"
+   ],
+   "taughtIn": "low-energy-availability",
+   "dependsOn": [
+    "reds"
+   ]
+  },
+  {
+   "id": "overtraining",
+   "term": "overtraining syndrome",
+   "aliases": [
+    "overtraining"
+   ],
+   "taughtIn": "low-energy-availability",
+   "dependsOn": []
+  },
+  {
+   "id": "athlete-triad",
+   "term": "female athlete triad",
+   "aliases": [
+    "athlete triad"
+   ],
+   "taughtIn": "low-energy-availability",
+   "dependsOn": [
+    "loss-of-periods",
+    "stress-fracture"
+   ]
+  },
+  {
+   "id": "preconception-nutrition",
+   "term": "preconception nutrition",
+   "aliases": [
+    "preconception"
+   ],
+   "taughtIn": "nutrition-before-pregnancy",
+   "dependsOn": []
+  },
+  {
+   "id": "fetus",
+   "term": "fetus",
+   "aliases": [
+    "fetuses"
+   ],
+   "taughtIn": "nutrition-before-pregnancy",
+   "dependsOn": []
+  },
+  {
+   "id": "critical-period-birth",
+   "term": "critical period before birth",
+   "aliases": [
+    "critical period",
+    "critical periods"
+   ],
+   "taughtIn": "nutrition-before-pregnancy",
+   "dependsOn": [
+    "fetus"
+   ]
+  },
+  {
+   "id": "fertility-chance",
+   "term": "fertility (chance to conceive)",
+   "aliases": [],
+   "taughtIn": "nutrition-before-pregnancy",
+   "dependsOn": []
+  },
+  {
+   "id": "pcos",
+   "term": "polycystic ovary syndrome",
+   "aliases": [
+    "PCOS"
+   ],
+   "taughtIn": "nutrition-before-pregnancy",
+   "dependsOn": [
+    "insulin-resistance"
    ]
   }
  ],
