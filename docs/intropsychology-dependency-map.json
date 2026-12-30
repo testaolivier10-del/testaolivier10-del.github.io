@@ -639,7 +639,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4
    ],
    "searchPhrase": "taste and smell explained"
   },
@@ -763,7 +764,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4
    ],
    "searchPhrase": "sleep disorders explained"
   },
@@ -1836,12 +1838,14 @@
    "hormone",
    "hormones",
    "identical twins",
+   "insomnia",
    "perception",
    "perceptions",
    "pupil",
    "pupils",
    "sensation",
-   "sensations"
+   "sensations",
+   "sleepwalking"
   ]
  },
  "concepts": [
@@ -5421,6 +5425,87 @@
    "taughtIn": "why-sleep",
    "dependsOn": [
     "glia"
+   ]
+  },
+  {
+   "id": "insomnia",
+   "term": "insomnia",
+   "aliases": [],
+   "taughtIn": "sleep-disorders",
+   "dependsOn": []
+  },
+  {
+   "id": "cbt-insomnia",
+   "term": "CBT-I",
+   "aliases": [],
+   "taughtIn": "sleep-disorders",
+   "dependsOn": [
+    "insomnia"
+   ]
+  },
+  {
+   "id": "sleep-apnea",
+   "term": "sleep apnea",
+   "aliases": [
+    "obstructive sleep apnea",
+    "apnea"
+   ],
+   "taughtIn": "sleep-disorders",
+   "dependsOn": [
+    "sleep-study"
+   ]
+  },
+  {
+   "id": "narcolepsy",
+   "term": "narcolepsy",
+   "aliases": [],
+   "taughtIn": "sleep-disorders",
+   "dependsOn": [
+    "rem-sleep"
+   ]
+  },
+  {
+   "id": "cataplexy",
+   "term": "cataplexy",
+   "aliases": [],
+   "taughtIn": "sleep-disorders",
+   "dependsOn": [
+    "narcolepsy",
+    "rem-atonia"
+   ]
+  },
+  {
+   "id": "sleepwalking",
+   "term": "sleepwalking",
+   "aliases": [
+    "sleepwalk",
+    "somnambulism"
+   ],
+   "taughtIn": "sleep-disorders",
+   "dependsOn": [
+    "slow-wave-sleep"
+   ]
+  },
+  {
+   "id": "sleep-terror",
+   "term": "sleep terror",
+   "aliases": [
+    "sleep terrors",
+    "night terror",
+    "night terrors"
+   ],
+   "taughtIn": "sleep-disorders",
+   "dependsOn": [
+    "slow-wave-sleep"
+   ]
+  },
+  {
+   "id": "rem-behavior-disorder",
+   "term": "REM sleep behavior disorder",
+   "aliases": [],
+   "taughtIn": "sleep-disorders",
+   "dependsOn": [
+    "rem-atonia"
    ]
   }
  ],
