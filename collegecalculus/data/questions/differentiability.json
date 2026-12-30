@@ -1,0 +1,599 @@
+{
+ "stimuli": {
+  "differentiability-s1": {
+   "kind": "visual",
+   "title": "One graph, several trouble spots",
+   "text": "The graph shows a function $f$ on $[-5, 5]$. At $x = 4$ the curve passes straight up and down for a moment.",
+   "invented": true,
+   "figure": "differentiability-one-graph"
+  },
+  "differentiability-s2": {
+   "kind": "visual",
+   "title": "Joining a ramp",
+   "text": "The side of a skate ramp follows $y = \\frac{x^2}{8}$ for $0 \\le x \\le 4$ and then a straight line $y = mx + b$ for $x \\gt 4$. Lengths are in meters.",
+   "invented": true,
+   "figure": "differentiability-skate-ramp"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-differentiability-1",
+   "unit": "derivative-idea",
+   "topic": "differentiability",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "$f$ is differentiable at $a$. What does that mean?",
+   "options": [
+    "$f(a)$ exists as a number",
+    "$f'(a)$ exists as a number",
+    "$f'(a)$ is not equal to 0",
+    "$f$ is given by one formula near $a$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One limit decides, and it has to be the same number from both sides.",
+    "options": [
+     "Many functions have a value at a corner and no slope there.",
+     "Right: the limit of the difference quotient at $a$ is a real number.",
+     "A slope of 0 is a perfectly good slope.",
+     "A piecewise function can be differentiable at its join."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiability-2",
+   "unit": "derivative-idea",
+   "topic": "differentiability",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "At how many inputs in $(-5, 5)$ is $f$ <b>not</b> differentiable?",
+   "stimulus": "differentiability-s1",
+   "why": {
+    "correct": "A corner at −3, a jump at −1, a sharp point at 1 and a vertical tangent at 4. That makes 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Go through corners, sharp points, breaks and vertical spots one by one."
+     },
+     {
+      "value": 1,
+      "why": "You counted only the break. Smoothness can fail where the graph is continuous."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiability-3",
+   "unit": "derivative-idea",
+   "topic": "differentiability",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At which inputs is $f$ continuous but not differentiable? Select all that apply.",
+   "stimulus": "differentiability-s1",
+   "options": [
+    "$x = -3$",
+    "$x = -1$",
+    "$x = 3$",
+    "$x = 1$",
+    "$x = 4$"
+   ],
+   "correct": [
+    0,
+    3,
+    4
+   ],
+   "why": {
+    "correct": "First ask whether the graph holds together. Then ask whether it has one slope.",
+    "options": [
+     "Right: the pieces meet there, with different slopes.",
+     "The graph jumps, so it is not even continuous.",
+     "The curve passes smoothly, so there is a slope.",
+     "Right: the graph is unbroken but comes to a sharp point.",
+     "Right: the graph is unbroken, and its tangent line is vertical."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiability-4",
+   "unit": "derivative-idea",
+   "topic": "differentiability",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the slope of $f$ just to the right of $x = -3$ (the right-hand derivative there)?",
+   "stimulus": "differentiability-s1",
+   "why": {
+    "correct": "From $(-3, 3)$ to $(-1, 1)$ the line falls 2 over a run of 2, so the slope is −1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        3
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is the slope on the left side of −3."
+     },
+     {
+      "value": 3,
+      "why": "That is the height at −3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiability-5",
+   "unit": "derivative-idea",
+   "topic": "differentiability",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the slopes do near $x = 1$?",
+   "stimulus": "differentiability-s1",
+   "options": [
+    "They go to $\\infty$ on the left and to $-\\infty$ on the right",
+    "They approach 0 from both sides, as at the top of a smooth hill",
+    "They approach 1 on the left and approach −1 on the right",
+    "They go to $\\infty$ on both sides, as they do for a cube root"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A corner has two different directions. A cusp turns back on itself.",
+    "options": [
+     "Right: the curve gets steeper and steeper on the way to the point, and then falls steeply. That is a cusp.",
+     "A smooth hilltop is flat. This top is a sharp point.",
+     "That would be a corner. Here the curve bends toward the vertical.",
+     "The curve falls on the right of 1, so the slopes there are negative."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiability-6",
+   "unit": "derivative-idea",
+   "topic": "differentiability",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use the definition to find $\\frac{dy}{dx}$ for $0 \\lt x \\lt 4$.",
+   "stimulus": "differentiability-s2",
+   "why": {
+    "correct": "$\\frac{(x + h)^2 - x^2}{8h} = \\frac{2x + h}{8}$, which approaches $\\frac{x}{4}$."
+   },
+   "expr": {
+    "answer": "x/4",
+    "lhs": "\\frac{dy}{dx} =",
+    "domain": [
+     0.1,
+     3.9
+    ],
+    "mistakes": [
+     {
+      "expr": "2x",
+      "why": "Keep the 8 in the bottom."
+     },
+     {
+      "expr": "x/8",
+      "why": "$\\frac{2x}{8}$ is $\\frac{x}{4}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiability-7",
+   "unit": "derivative-idea",
+   "topic": "differentiability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which slope $m$ makes the ramp smooth at $x = 4$?",
+   "stimulus": "differentiability-s2",
+   "why": {
+    "correct": "The curve arrives with slope $\\frac{4}{4} = 1$, so the line needs $m = 1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "derivAt",
+     "args": [
+      "x^2/8",
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the height at $x = 4$. Match the slope."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiability-8",
+   "unit": "derivative-idea",
+   "topic": "differentiability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With that slope, which $b$ makes the two parts meet?",
+   "stimulus": "differentiability-s2",
+   "why": {
+    "correct": "At $x = 4$ the curve is 2 m high. $1 \\cdot 4 + b = 2$ gives $b = -2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "The height is 2 at $x = 4$, not at $x = 0$. Solve $4 + b = 2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiability-9",
+   "unit": "derivative-idea",
+   "topic": "differentiability",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose the builder uses the flat line $y = 2$ instead. What happens at $x = 4$?",
+   "stimulus": "differentiability-s2",
+   "options": [
+    "The ramp breaks into two separate parts",
+    "The ramp is smooth, since the heights agree",
+    "The ramp has a corner, with slopes 1 and 0",
+    "The ramp has a vertical tangent line there"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Meeting is continuity. Meeting without an edge is differentiability.",
+    "options": [
+     "Both parts are 2 m high there, so they still meet.",
+     "Heights that agree make it continuous. The slopes are 1 and 0.",
+     "Right: a skater feels it as an edge.",
+     "Both slopes are ordinary numbers."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiability-10",
+   "unit": "derivative-idea",
+   "topic": "differentiability",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which statement is true for each function $f$ and each input $a$?",
+   "options": [
+    "If $f$ is continuous at $a$, it is differentiable at $a$",
+    "If $f$ is differentiable at $a$, it is continuous at $a$",
+    "If $f$ is not differentiable at $a$, it is not continuous at $a$",
+    "If $f$ has a limit at $a$, it is differentiable at $a$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Differentiable is the stronger property. The arrow runs in one direction.",
+    "options": [
+     "$|x|$ at 0 is continuous and has a corner.",
+     "Right: a slope can exist only where the graph holds together.",
+     "$|x|$ at 0 shows that this fails.",
+     "A limit does not even give continuity."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiability-11",
+   "unit": "derivative-idea",
+   "topic": "differentiability",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Let $f(x) = |x^2 - 4|$. Find the right-hand derivative at $x = 2$.",
+   "why": {
+    "correct": "For $x \\gt 2$ the inside is positive, so $\\frac{f(2 + h) - 0}{h} = \\frac{4h + h^2}{h} = 4 + h$, which approaches 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "derivAt",
+     "args": [
+      "x^2-4",
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -4,
+      "why": "That is the left-hand derivative, where the bars change the sign."
+     },
+     {
+      "value": 0,
+      "why": "That is the height $f(2)$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiability-12",
+   "unit": "derivative-idea",
+   "topic": "differentiability",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Is $f(x) = x|x|$ differentiable at 0?",
+   "options": [
+    "No, because $|x|$ has a corner at 0",
+    "No, because it changes its formula at 0",
+    "Yes, and $f'(0) = 1$",
+    "Yes, and $f'(0) = 0$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Go back to the definition when a rule of thumb is not enough.",
+    "options": [
+     "The product can be smoother than its factors. Work out the quotient.",
+     "A change of formula is a suspect, not a proof.",
+     "$\\frac{h|h|}{h} = |h|$, and that does not approach 1.",
+     "Right: $\\frac{h|h| - 0}{h} = |h| \\to 0$ from both sides."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiability-13",
+   "unit": "derivative-idea",
+   "topic": "differentiability",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At how many inputs is $f(x) = |x| + |x - 3|$ not differentiable?",
+   "why": {
+    "correct": "The slope is −2 for $x \\lt 0$, 0 between 0 and 3, and 2 for $x \\gt 3$. It changes suddenly at 0 and at 3, so there are 2 corners."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Each absolute value has its own corner."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiability-14",
+   "unit": "derivative-idea",
+   "topic": "differentiability",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Let $f(x) = x^2$ for $x \\le a$ and $f(x) = 6x - 9$ for $x \\gt a$. For which $a$ is $f$ differentiable at $a$?",
+   "why": {
+    "correct": "Slopes: $2a = 6$ gives $a = 3$. Heights: $a^2 = 9$ and $6 \\cdot 3 - 9 = 9$ agree. The line is tangent to the parabola there."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "The slope of $x^2$ at $a$ is $2a$, not $a$."
+     },
+     {
+      "value": 9,
+      "why": "That is the height where they meet."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiability-15",
+   "unit": "derivative-idea",
+   "topic": "differentiability",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$f(x) = x^2 \\sin\\left(\\frac{1}{x}\\right)$ for $x \\ne 0$, and $f(0) = 0$. What is $f'(0)$?",
+   "options": [
+    "0",
+    "1",
+    "It does not exist",
+    "$\\infty$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One factor $x$ would leave the swings in the quotient. The second one tames them.",
+    "options": [
+     "Right: the quotient is $h \\sin\\left(\\frac{1}{h}\\right)$, squeezed between $-|h|$ and $|h|$.",
+     "That would be the limit of $\\frac{\\sin h}{h}$. Here the quotient is $h \\sin\\left(\\frac{1}{h}\\right)$.",
+     "$\\sin\\left(\\frac{1}{h}\\right)$ alone has no limit, but the factor $h$ shrinks it.",
+     "The quotient stays between $-|h|$ and $|h|$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiability-16",
+   "unit": "derivative-idea",
+   "topic": "differentiability",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "⌊<i>x</i>⌋ is the greatest whole number not above $x$. Where is it differentiable?",
+   "options": [
+    "Nowhere, because it is made of steps",
+    "At each real $x$, with slope 0",
+    "At each $x$ that is not a whole number",
+    "At the whole numbers and nowhere else"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A discontinuity rules out a derivative at that input, and only there.",
+    "options": [
+     "On each step it is constant, and a constant has slope 0.",
+     "At a whole number it jumps, so it is not continuous there.",
+     "Right: there the graph is flat nearby, with slope 0. At the whole numbers it jumps.",
+     "These are the very inputs where it breaks."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiability-17",
+   "unit": "derivative-idea",
+   "topic": "differentiability",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$f$ is continuous at 2, and $f'(2)$ does not exist. Which of these are possible? Select all that apply.",
+   "options": [
+    "The graph has a corner at 2",
+    "The graph has a jump at 2",
+    "The graph has a vertical tangent at 2",
+    "The graph has a horizontal tangent at 2"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Continuity leaves three common kinds of trouble: corner, cusp and vertical tangent.",
+    "options": [
+     "Right: a corner is unbroken and has two slopes.",
+     "A jump would break continuity.",
+     "Right: as with the cube root of $x - 2$.",
+     "Then $f'(2)$ would exist and equal 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-differentiability-18",
+   "unit": "derivative-idea",
+   "topic": "differentiability",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the reason why a differentiable function is continuous.",
+   "why": {
+    "correct": "A number times 0 is 0. That is why the quotient must have a finite limit."
+   },
+   "specific": {
+    "frame": "f(x) − f(a) is the difference quotient times ___. As x → a, the quotient approaches ___ and the other factor approaches ___. So f(x) approaches ___.",
+    "slots": {
+     "a": {
+      "label": "Factor",
+      "options": [
+       "x − a",
+       "f(a)"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Multiply the quotient by its own bottom, $x - a$, to get the top back."
+      }
+     },
+     "b": {
+      "label": "Quotient",
+      "options": [
+       "f′(a), a number",
+       "infinity"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Differentiable means that this limit is a number."
+      }
+     },
+     "c": {
+      "label": "Other factor",
+      "options": [
+       "0",
+       "1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "$x - a$ goes to 0 as $x$ goes to $a$."
+      }
+     },
+     "d": {
+      "label": "Conclusion",
+      "options": [
+       "f(a)",
+       "0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The <i>difference</i> f(x) − f(a) approaches 0, so f(x) approaches f(a)."
+      }
+     }
+    },
+    "model": "f(x) − f(a) is the difference quotient times x − a. As x → a, the quotient approaches f′(a), a number, and the other factor approaches 0. So f(x) approaches f(a)."
+   }
+  }
+ ]
+}

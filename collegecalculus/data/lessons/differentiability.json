@@ -1,0 +1,71 @@
+{
+ "topic": "differentiability",
+ "hook": "Run your finger along the edge of a table. Along a side it glides. At the corner it has to turn all at once, and at that one point nobody can say which way the edge is going. The table has no gap there. It has no direction there.",
+ "prereq": [
+  {
+   "q": "Which limit gives $f'(a)$?",
+   "options": [
+    "$\\lim_{h \\to 0} \\frac{f(a + h) - f(a)}{h}$",
+    "$\\lim_{h \\to 0} \\frac{f(a + h)}{h}$",
+    "$\\lim_{h \\to 0} f(a + h)$"
+   ],
+   "correct": 0,
+   "why": "New height minus old height, over the step.",
+   "review": "derivative-at-point"
+  },
+  {
+   "q": "The left-hand limit of a function at 0 is −1 and the right-hand limit is 1. What is the limit?",
+   "options": [
+    "It does not exist",
+    "0",
+    "1"
+   ],
+   "correct": 0,
+   "why": "The sides must agree.",
+   "review": "one-sided-limits"
+  }
+ ],
+ "figure": {
+  "figure": "differentiability-four-places",
+  "caption": "Zoom in on any of these points and the graph never turns into one slanted or level line."
+ },
+ "chain": [
+  {
+   "cause": "Is $f$ continuous at $a$?",
+   "effect": "if not, there is no derivative, and you are done"
+  },
+  {
+   "cause": "Find the slope from the left",
+   "effect": "this is the left-hand derivative"
+  },
+  {
+   "cause": "Find the slope from the right",
+   "effect": "this is the right-hand derivative"
+  },
+  {
+   "cause": "Compare them",
+   "effect": "one shared number: differentiable. Otherwise: not"
+  }
+ ],
+ "ideas": [
+  "Differentiable at $a$ means that $f'(a)$ is a number. It forces $f$ to be continuous at $a$.",
+  "Continuous does not force differentiable: corners, cusps and vertical tangents are unbroken.",
+  "To make a join smooth, match two things: heights and slopes.",
+  "Absolute values are the usual source of corners, at the zeros of what is inside."
+ ],
+ "misconception": {
+  "wrong": "If the two pieces have the same slope at the join, the function is differentiable there.",
+  "right": "They must meet as well. Two parallel pieces at different heights have the same slope and a jump."
+ },
+ "check": [
+  "ccl-differentiability-1",
+  "ccl-differentiability-2",
+  "ccl-differentiability-3",
+  "ccl-differentiability-4",
+  "ccl-differentiability-5",
+  "ccl-differentiability-10",
+  "ccl-differentiability-11",
+  "ccl-differentiability-14"
+ ],
+ "summary": "A function is differentiable at $a$ when the slopes from the left and from the right are the same number. Then it is also continuous at $a$. The reverse fails at corners, cusps and vertical tangents. For a piecewise function, check that the heights agree first and that the slopes agree second."
+}
