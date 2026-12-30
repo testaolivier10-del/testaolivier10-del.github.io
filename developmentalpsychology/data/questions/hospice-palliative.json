@@ -1,0 +1,576 @@
+{
+ "stimuli": {
+  "hospice-palliative-s1": {
+   "kind": "quantitative",
+   "title": "Who uses hospice?",
+   "text": "The table shows people with Medicare who died in 2024, and the share of them who had hospice care before death.",
+   "source": "Medicare Payment Advisory Commission, Report to the Congress, March 2026, chapter 10",
+   "table": {
+    "caption": "Hospice use before death, 2024",
+    "cols": [
+     "Group",
+     "Share with hospice"
+    ],
+    "rows": [
+     [
+      "All",
+      "52.9%"
+     ],
+     [
+      "Under 65",
+      "29.8%"
+     ],
+     [
+      "85 and over",
+      "65.2%"
+     ],
+     [
+      "White",
+      "55.6%"
+     ],
+     [
+      "Black",
+      "40.9%"
+     ],
+     [
+      "Hispanic",
+      "40.4%"
+     ],
+     [
+      "Asian American",
+      "39.7%"
+     ]
+    ]
+   }
+  },
+  "hospice-palliative-s2": {
+   "kind": "quantitative",
+   "title": "Three people, one question",
+   "text": "A hospital team discusses three patients.",
+   "invented": true,
+   "table": {
+    "caption": "Which care fits? (invented data for practice)",
+    "cols": [
+     "Patient",
+     "Situation"
+    ],
+    "rows": [
+     [
+      "Tadeusz, 58",
+      "Newly found lung cancer. Starts treatment meant to hold it back. Pain, poor sleep, two children at school."
+     ],
+     [
+      "Perpetua, 91",
+      "Severe heart failure. Doctors expect that she will die within months. Wishes no more hospital stays."
+     ],
+     [
+      "Emeka, 34",
+      "Broken leg after a bicycle accident. Healthy otherwise."
+     ]
+    ]
+   }
+  },
+  "hospice-palliative-s3": {
+   "kind": "text",
+   "title": "The kitchen table",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>Agathe's daughter Jarmila pushes the leaflet away. “Hospice means that we give up. And they will give her morphine, and then it goes fast.” The hospice nurse pours herself some water. “May I tell you how a week looks?”</p><p>“I come twice, more often if needed. You can call at night, and somebody answers. An aide helps with washing. We set the medicine so that she has little pain and can still talk to you. The chaplain comes if you want him, and a volunteer sits with her on Wednesdays, so that you can go out. When she has died, we will go on calling you for a year.” Jarmila is silent. “She sleeps so badly,” she says at last. “From the pain.”</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-hospice-palliative-1",
+   "unit": "death-dying",
+   "topic": "hospice-palliative",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points is the share among those of 85 and over higher than among those under 65?",
+   "stimulus": "hospice-palliative-s1",
+   "why": {
+    "correct": "$65.2 - 29.8 = 35.4$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      65.2,
+      29.8
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        65.2,
+        52.9
+       ]
+      },
+      "why": "This compares them with the whole group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-hospice-palliative-2",
+   "unit": "death-dying",
+   "topic": "hospice-palliative",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The shares differ between ethnic groups. Which reading goes beyond the table?",
+   "stimulus": "hospice-palliative-s1",
+   "options": [
+    "White patients used hospice most",
+    "About four in ten Black patients used it",
+    "Black families do not want hospice",
+    "Fewer than half of the Hispanic patients used it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Studies name several reasons: less information, fewer referrals, mistrust that has a history, language, and different wishes.",
+    "options": [
+     "This is in the table: 55.6%.",
+     "This is in the table: 40.9%.",
+     "Right, this goes too far: the table shows use, not wishes.",
+     "This is in the table: 40.4%."
+    ]
+   }
+  },
+  {
+   "id": "dvp-hospice-palliative-3",
+   "unit": "death-dying",
+   "topic": "hospice-palliative",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Among those who used hospice in 2024 the average stay was 99.6 days, and the median 19 days. What does this pair tell us?",
+   "stimulus": "hospice-palliative-s1",
+   "options": [
+    "One of the numbers is an error",
+    "Half stayed under three weeks, while a few very long stays pull the average up",
+    "Most people stayed about 100 days",
+    "People who stayed for 19 days had paid less than those who stayed for the full time of 99.6 days"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many families say later, \"We should have asked sooner.\"",
+    "options": [
+     "Both are correct for the same people.",
+     "Right: with such a lopsided spread the median tells more about the typical person.",
+     "Half of them stayed 19 days or fewer.",
+     "Payment is not in these numbers."
+    ]
+   }
+  },
+  {
+   "id": "dvp-hospice-palliative-4",
+   "unit": "death-dying",
+   "topic": "hospice-palliative",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which care fits Tadeusz now?",
+   "stimulus": "hospice-palliative-s2",
+   "options": [
+    "Palliative care beside the cancer treatment",
+    "Hospice in place of the cancer treatment",
+    "No palliative care until the treatment has failed",
+    "Palliative care, once he has signed that he gives up each treatment against the cancer for good"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In a trial of 2010 with lung cancer patients, those who got early palliative care had better quality of life and less low mood. They also lived somewhat longer, which came as a surprise.",
+    "options": [
+     "Right: it can start on the first day and does not replace treatment.",
+     "He wants treatment, and nobody expects his death within months.",
+     "He has pain, bad nights and worries today.",
+     "No such signature is needed."
+    ]
+   }
+  },
+  {
+   "id": "dvp-hospice-palliative-5",
+   "unit": "death-dying",
+   "topic": "hospice-palliative",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which care fits Perpetua?",
+   "stimulus": "hospice-palliative-s2",
+   "options": [
+    "Rehabilitation, so that she can go back to work",
+    "Intensive care",
+    "No care, since a cure is out of reach",
+    "Hospice, at home if she wishes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If she gets better or changes her mind, she can leave hospice and come back later.",
+    "options": [
+     "This is not what she needs at 91 with a failing heart.",
+     "She has said that she wants no more of it.",
+     "There is a great deal that can be done for her.",
+     "Right: expected time of months, and comfort as the aim."
+    ]
+   }
+  },
+  {
+   "id": "dvp-hospice-palliative-6",
+   "unit": "death-dying",
+   "topic": "hospice-palliative",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do palliative care and hospice share, and in what do they differ?",
+   "stimulus": "hospice-palliative-s2",
+   "options": [
+    "They share nothing",
+    "Both aim at comfort; hospice is for the last months, palliative care for any time in a serious illness",
+    "Both are places to which one has to move",
+    "Hospice is for old people with a cancer, while palliative care is for the young with any other illness"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "So all hospice care is palliative, and not all palliative care is hospice.",
+    "options": [
+     "Both aim at comfort and quality of life.",
+     "Right: hospice is one form of palliative care.",
+     "Both are kinds of care, and mostly given where a person lives or is treated.",
+     "Neither has such a limit."
+    ]
+   }
+  },
+  {
+   "id": "dvp-hospice-palliative-7",
+   "unit": "death-dying",
+   "topic": "hospice-palliative",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does research say about Jarmila's fear that morphine will make it \"go fast\"?",
+   "stimulus": "hospice-palliative-s3",
+   "options": [
+    "She is right, and this is the purpose",
+    "Nobody has looked into it",
+    "In the right amount it does not noticeably shorten life",
+    "It is true for people over 80 and not true for younger patients, who can bear much more of it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "People in hospice die because of their illness. Several studies find that they live about as long as similar patients without hospice, or slightly longer.",
+    "options": [
+     "The purpose is relief.",
+     "It has been studied often.",
+     "Right: the doctors start low and adjust with care. Untreated pain is a burden, too.",
+     "Age calls for care with the amount. The finding holds for older people as well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-hospice-palliative-8",
+   "unit": "death-dying",
+   "topic": "hospice-palliative",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which parts of the nurse's week show that the unit of care is the whole family? Select all that apply.",
+   "stimulus": "hospice-palliative-s3",
+   "options": [
+    "She sets the medicine",
+    "The volunteer sits there so that Jarmila can go out",
+    "She drinks water",
+    "Calls for a year after the death"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Such follow-up is part of hospice in the US.",
+    "options": [
+     "This is for the patient.",
+     "Correct: a caregiver needs rest.",
+     "A pause is good for a talk, but it is not a service.",
+     "Correct: support goes on for those who are left."
+    ]
+   }
+  },
+  {
+   "id": "dvp-hospice-palliative-9",
+   "unit": "death-dying",
+   "topic": "hospice-palliative",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cicely Saunders, who founded St. Christopher's Hospice in London in 1967, spoke of total pain. Agathe's back hurts, she is afraid of being a burden, she has quarreled with her brother, and she asks whether God is angry. What follows from this idea?",
+   "stimulus": "hospice-palliative-s3",
+   "options": [
+    "Pills help with one part; the rest needs people",
+    "She needs more medicine, since a stronger pill reaches each kind of pain in the end",
+    "Her back pain is imaginary",
+    "Each of the four pains has to be treated by the doctor before the next one may be looked at"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why a team includes a social worker and a chaplain beside doctors and nurses.",
+    "options": [
+     "Right: pain can be physical, emotional, social and spiritual at once.",
+     "A pill does not settle a quarrel.",
+     "It is real, and fear can make it worse.",
+     "They are linked, so a team works on them side by side."
+    ]
+   }
+  },
+  {
+   "id": "dvp-hospice-palliative-10",
+   "unit": "death-dying",
+   "topic": "hospice-palliative",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main aim of hospice?",
+   "options": [
+    "Curing the illness",
+    "Shortening life",
+    "Lengthening life at any price",
+    "Comfort and quality of life for a person near the end, and support for the family"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "People can enter it at home, in a care home or in a hospice building.",
+    "options": [
+     "This is what curative treatment is for.",
+     "Hospice does not aim at this.",
+     "Time is not bought with suffering there.",
+     "Right: it neither hastens death nor holds it off."
+    ]
+   }
+  },
+  {
+   "id": "dvp-hospice-palliative-11",
+   "unit": "death-dying",
+   "topic": "hospice-palliative",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which condition does Medicare set for hospice in the United States?",
+   "options": [
+    "The person has to be over 85",
+    "Two doctors expect that the person will live six months or less if the illness runs its usual course",
+    "The person has to have cancer",
+    "The person has to move into a hospice building for the rest of his or her life and give up the home"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "People who live longer than six months can stay in hospice if doctors confirm that the outlook is still the same.",
+    "options": [
+     "Age is not a condition.",
+     "Right: and the person chooses comfort care in place of treatment meant to cure that illness.",
+     "Heart, lung, brain and other diseases count as well.",
+     "Most hospice care is given at home, or in a care home."
+    ]
+   }
+  },
+  {
+   "id": "dvp-hospice-palliative-12",
+   "unit": "death-dying",
+   "topic": "hospice-palliative",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who usually belongs to a hospice team? Select all that apply.",
+   "options": [
+    "Nurse, doctor and aide",
+    "A judge",
+    "Social worker, chaplain and trained volunteers",
+    "A surgeon who operates once a week"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "This is called an interdisciplinary team: people of several professions make one plan.",
+    "options": [
+     "Correct: they look after the body.",
+     "No court is needed.",
+     "Correct: they look after worries, meaning, papers and company.",
+     "Operations meant to cure are not part of hospice."
+    ]
+   }
+  },
+  {
+   "id": "dvp-hospice-palliative-13",
+   "unit": "death-dying",
+   "topic": "hospice-palliative",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a trial, 60 of 150 patients with early palliative care were in hospital in their last month, against 81 of 150 with usual care. How many percentage points lower was the share with palliative care? (invented numbers)",
+   "why": {
+    "correct": "$\\frac{81}{150} = 54\\%$ and $\\frac{60}{150} = 40\\%$, so $54 - 40 = 14$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        81,
+        150
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        60,
+        150
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        81,
+        60
+       ]
+      },
+      "why": "That is a number of patients. Turn both into percents."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-hospice-palliative-14",
+   "unit": "death-dying",
+   "topic": "hospice-palliative",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"Hospice patients live on average as long as others, so hospice does not shorten life.\" The study compared people who had chosen hospice with people who had not. What is its weak point?",
+   "options": [
+    "It measured how long people lived",
+    "Hospice patients are too ill to be studied",
+    "People who choose hospice may differ from others in how ill they are",
+    "A comparison between groups of people tells us nothing about a kind of care, however it is made"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Trials by lot exist for early palliative care, not for hospice, where a lot would be hard to justify.",
+    "options": [
+     "This is what the question is about.",
+     "They can.",
+     "Right: nobody drew lots. Researchers match patients for illness and age to reduce this.",
+     "A good comparison can. It has to be fair."
+    ]
+   }
+  },
+  {
+   "id": "dvp-hospice-palliative-15",
+   "unit": "death-dying",
+   "topic": "hospice-palliative",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Hospice for a child of 8 differs from hospice for a person of 80. In the US children with Medicaid can have hospice and treatment aimed at the illness at the same time. Why might this rule make sense?",
+   "options": [
+    "Parents need not give up hope for a cure in order to get help",
+    "Children feel no pain",
+    "Children do not know that they are ill",
+    "Treatment aimed at the illness is cheaper for children than for people of 80 in nearly each case"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Teams for children also look after brothers and sisters, and use play as a language.",
+    "options": [
+     "Right: and the course of illness in children is often hard to foretell.",
+     "They do, and it has often been underrated.",
+     "Many know a great deal.",
+     "Cost is not the reason."
+    ]
+   }
+  },
+  {
+   "id": "dvp-hospice-palliative-16",
+   "unit": "death-dying",
+   "topic": "hospice-palliative",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Before 1900 most people died at home, by 1960 most in rich countries died in hospitals, and today many die at home again. What explains the last turn best?",
+   "options": [
+    "Hospitals have closed",
+    "Doctors have stopped treating people over 80",
+    "People now die at a younger age than in 1960, when they are strong enough to be looked after at home",
+    "Hospice and home care, and the wish of many to be at home"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Home is not the best place for each person. It depends on symptoms, space and who can help.",
+    "options": [
+     "Most are still there.",
+     "They have not.",
+     "They die older, on average.",
+     "Right: help came to the house, and payment for it as well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-hospice-palliative-17",
+   "unit": "death-dying",
+   "topic": "hospice-palliative",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rosalba looks after her father at home with the help of hospice. At two in the morning he is restless and breathes with long pauses. What is the best thing to do first?",
+   "options": [
+    "Wait for the visit on Thursday",
+    "Call the hospice line, which answers day and night",
+    "Borrow a sleeping medicine from the neighbor",
+    "Leave the room, since she has no training and might do something wrong by touching him"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If hospice is on board, families are told to call the team first. Without it, they can call 911 when they need help at once.",
+    "options": [
+     "Help is there tonight.",
+     "Right: the nurse can say what is usual, what helps, and come if needed.",
+     "The team has set what suits him. Ask them.",
+     "Holding his hand can do no harm."
+    ]
+   }
+  }
+ ]
+}
