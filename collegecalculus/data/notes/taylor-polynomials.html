@@ -44,6 +44,7 @@
 
 <h2>Reading a polynomial backward</h2>
 <p>Suppose $5 + 2(x - 1) - 4(x - 1)^3$ is $T_3$ of some function $f$ with center 1. Then $f(1) = 5$ and $f'(1) = 2$. There is no square term, so $f''(1) = 0$. And $f'''(1) = 3! \cdot (-4) = -24$. You do not need a formula for $f$. The coefficients carry the information about the derivatives at the center, and about nothing else.</p>
+<p>You do not even need a formula to build one. Suppose you know only that $y' = 3y - x$ and $y(0) = 1$. The equation itself gives the slope at the start: $y'(0) = 3 \cdot 1 - 0 = 3$. Now differentiate both sides: $y'' = 3y' - 1$, so $y''(0) = 3 \cdot 3 - 1 = 8$. That is enough for $T_2(x) = 1 + 3x + 4x^2$. For $T_3$ you would differentiate once more. So you can follow a solution near its starting point without solving the equation.</p>
 
 <h2>Slips to watch for</h2>
 <ul>
