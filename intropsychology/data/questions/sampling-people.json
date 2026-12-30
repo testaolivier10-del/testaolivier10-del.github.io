@@ -1,0 +1,594 @@
+{
+ "stimuli": {
+  "sampling-people-s1": {
+   "kind": "quantitative",
+   "title": "Who rides the night bus?",
+   "text": "A city wants to know what its 20,000 night bus riders think of a new schedule. Two students each choose 200 riders. One picks names at random from the list of night passes. The other asks people at the university stop.",
+   "invented": true,
+   "table": {
+    "caption": "Night bus riders and two samples (invented data for practice)",
+    "cols": [
+     "Kind of rider",
+     "All 20,000 riders",
+     "Random picks (200)",
+     "University stop (200)"
+    ],
+    "rows": [
+     [
+      "Night workers",
+      "55%",
+      "108 people",
+      "30 people"
+     ],
+     [
+      "Students",
+      "25%",
+      "53 people",
+      "156 people"
+     ],
+     [
+      "Others",
+      "20%",
+      "39 people",
+      "14 people"
+     ]
+    ]
+   }
+  },
+  "sampling-people-s2": {
+   "kind": "quantitative",
+   "title": "Three polls and one vote",
+   "text": "Before a city vote on a parking fee, three groups run polls. In the vote itself, 52% say yes.",
+   "invented": true,
+   "table": {
+    "caption": "Polls before the vote (invented data for practice)",
+    "cols": [
+     "Poll",
+     "How people were chosen",
+     "People",
+     "Said yes"
+    ],
+    "rows": [
+     [
+      "1",
+      "Readers of a drivers’ magazine who sent in a form",
+      "40,000",
+      "29%"
+     ],
+     [
+      "2",
+      "Random picks from the list of voters",
+      "100",
+      "58%"
+     ],
+     [
+      "3",
+      "Random picks from the list of voters",
+      "1,500",
+      "51%"
+     ]
+    ]
+   }
+  },
+  "sampling-people-s3": {
+   "kind": "quantitative",
+   "title": "Whom has psychology studied?",
+   "text": "In 2008 Jeffrey Arnett looked at who took part in studies in six leading psychology journals. The table compares them with the people of the world.",
+   "source": "Arnett (2008), as reported by Henrich, Heine and Norenzayan, Nature 466, 29 (2010)",
+   "table": {
+    "caption": "Participants and people, early 2000s",
+    "cols": [
+     "Where people live",
+     "Share of participants",
+     "Share of the world’s people"
+    ],
+    "rows": [
+     [
+      "Western industrialized countries",
+      "96%",
+      "12%"
+     ],
+     [
+      "All other countries",
+      "4%",
+      "88%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-sampling-people-1",
+   "unit": "research-methods",
+   "topic": "sampling-people",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the people asked at the university stop are students?",
+   "stimulus": "sampling-people-s1",
+   "why": {
+    "correct": "156 ÷ 200 = 78%. Among all riders, students are only 25%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      156,
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 156,
+      "why": "That is a number of people. Divide it by the 200 who were asked."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-sampling-people-2",
+   "unit": "research-methods",
+   "topic": "sampling-people",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If a sample of 200 matched the population exactly, how many night workers would it contain?",
+   "stimulus": "sampling-people-s1",
+   "why": {
+    "correct": "55% of 200 is 0.55 × 200 = 110. The random picks came close, with 108."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      0.55
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 55,
+      "why": "That is the percent. Take 55% of 200 people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-sampling-people-3",
+   "unit": "research-methods",
+   "topic": "sampling-people",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the population in this study?",
+   "stimulus": "sampling-people-s1",
+   "options": [
+    "The 200 riders whose names were picked at random",
+    "The people waiting at the university stop",
+    "Everyone who lives in the city, whether they ride or not",
+    "All 20,000 riders of the night bus"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask, \"Whom do we want to know about?\" The answer is the population.",
+    "options": [
+     "They are a sample: the part that is studied.",
+     "They are the source of the second sample.",
+     "The question is about riders of the night bus.",
+     "Right: these are the people that the conclusion is about."
+    ]
+   }
+  },
+  {
+   "id": "ips-sampling-people-4",
+   "unit": "research-methods",
+   "topic": "sampling-people",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The second sample says that 80% want buses at 2 a.m., when parties end. What is the best response?",
+   "stimulus": "sampling-people-s1",
+   "options": [
+    "Trust it, because 200 is a good number of people",
+    "Doubt it, because night workers are nearly missing",
+    "Trust it, because the students were asked in person",
+    "Doubt it, because students do not tell the truth"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is sampling bias: the way people were picked made one group far too common.",
+    "options": [
+     "The number is fine. The mix of people is the problem.",
+     "Right: the biggest group of riders is 15% of this sample and 55% of all riders.",
+     "Asking in person does not change who was asked.",
+     "Nothing shows that. The trouble is who was asked, not what they said."
+    ]
+   }
+  },
+  {
+   "id": "ips-sampling-people-5",
+   "unit": "research-methods",
+   "topic": "sampling-people",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which poll was farthest from the vote?",
+   "stimulus": "sampling-people-s2",
+   "options": [
+    "Poll 1, with 40,000 people",
+    "Poll 2, with 100 people",
+    "Poll 3, with 1,500 people",
+    "Polls 2 and 3 missed by the same amount"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The largest poll did worst.",
+    "options": [
+     "Right: 29% against 52%, a miss of 23 points.",
+     "It missed by 6 points.",
+     "It missed by 1 point.",
+     "They missed by 6 points and by 1 point."
+    ]
+   }
+  },
+  {
+   "id": "ips-sampling-people-6",
+   "unit": "research-methods",
+   "topic": "sampling-people",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did poll 1 miss by so much?",
+   "stimulus": "sampling-people-s2",
+   "options": [
+    "It had too many people to count correctly",
+    "Its question was asked in writing",
+    "Its readers drive, and those who care most reply",
+    "It was too early for people to have an opinion"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A biased way of choosing gives a wrong answer, and a bigger sample only gives the same wrong answer more firmly.",
+    "options": [
+     "Large counts are no problem in themselves.",
+     "Nothing suggests that writing changed the answers this much.",
+     "Right: drivers dislike parking fees, and people with strong views send in forms.",
+     "The table says nothing about dates, and the other polls came close."
+    ]
+   }
+  },
+  {
+   "id": "ips-sampling-people-7",
+   "unit": "research-methods",
+   "topic": "sampling-people",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Polls 2 and 3 used the same method. Why was poll 3 closer?",
+   "stimulus": "sampling-people-s2",
+   "options": [
+    "Its people were chosen more fairly",
+    "Larger random samples vary less by chance",
+    "Its people thought harder about the question",
+    "A poll of 100 people is not a random sample"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Random choice removes bias. Size reduces the luck of the draw. You want both.",
+    "options": [
+     "Both used random picks from the same list.",
+     "Right: with 100 people, a few unusual picks can shift the result by several points.",
+     "Nothing in the table is about effort.",
+     "Any size can be random. Small random samples just bounce around more."
+    ]
+   }
+  },
+  {
+   "id": "ips-sampling-people-8",
+   "unit": "research-methods",
+   "topic": "sampling-people",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many people in poll 3 said yes?",
+   "stimulus": "sampling-people-s2",
+   "why": {
+    "correct": "51% of 1,500 is 0.51 × 1,500 = 765 people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1500,
+      0.51
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 51,
+      "why": "That is the percent. Multiply 1,500 by 0.51."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-sampling-people-9",
+   "unit": "research-methods",
+   "topic": "sampling-people",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times too common are people from Western industrialized countries among the participants?",
+   "stimulus": "sampling-people-s3",
+   "why": {
+    "correct": "96 ÷ 12 = 8 times their share of the world."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      96,
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        96,
+        12
+       ]
+      },
+      "why": "That is the gap in percentage points. \"Times\" asks you to divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-sampling-people-10",
+   "unit": "research-methods",
+   "topic": "sampling-people",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does this mean for a finding from these journals that \"people\" do something?",
+   "stimulus": "sampling-people-s3",
+   "options": [
+    "It is false for people outside the West",
+    "It is true for everyone, since brains are alike",
+    "It may or may not hold in the rest of the world",
+    "It should be deleted from textbooks until 2050"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Say whom you studied. \"Adults in Ohio\" is honest. \"People\" may not be.",
+    "options": [
+     "It may be true for them. It has just not been checked.",
+     "Alike does not mean the same, and habits, values and even some kinds of seeing differ.",
+     "Right: it needs to be tested there before anyone says \"people\".",
+     "A finding about some people is still a finding. It needs an honest label."
+    ]
+   }
+  },
+  {
+   "id": "ips-sampling-people-11",
+   "unit": "research-methods",
+   "topic": "sampling-people",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which plan would do most to fix the problem?",
+   "stimulus": "sampling-people-s3",
+   "options": [
+    "Studying ten times as many students at the same colleges",
+    "Asking participants to imagine that they live elsewhere",
+    "Picking students at random from one large university",
+    "Repeating the studies with adults in many countries"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Large projects with laboratories on several continents now do this.",
+    "options": [
+     "A larger slice of the same group does not add the missing groups.",
+     "Imagining a place is not the same as living there.",
+     "That gives a fair picture of that university, not of the world.",
+     "Right: only studying the missing people can show whether they differ."
+    ]
+   }
+  },
+  {
+   "id": "ips-sampling-people-12",
+   "unit": "research-methods",
+   "topic": "sampling-people",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a sample random?",
+   "options": [
+    "The people are picked without any plan, as they walk by",
+    "Each member of the population has the same chance to be picked",
+    "The people in it have nothing in common",
+    "Nobody knows why they were picked"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In daily speech \"random\" means \"no plan\". In research it is a careful plan that uses chance.",
+    "options": [
+     "That is a convenience sample. People who walk by are not like everyone.",
+     "Right: chance, not a person, does the choosing.",
+     "What they have in common does not matter. How they were picked does.",
+     "They may be told. The point is that chance picked them."
+    ]
+   }
+  },
+  {
+   "id": "ips-sampling-people-13",
+   "unit": "research-methods",
+   "topic": "sampling-people",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of 1,200 employees, 300 work nights. A researcher wants a stratified sample of 80 that keeps the mix of day and night staff. How many night workers should be picked?",
+   "options": [
+    "20, picked at random from the night staff",
+    "40, so that the two groups are equal",
+    "80, since the night staff are easy to miss",
+    "20, chosen by the night manager from the staff"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Stratified means in layers: keep each group’s share, then pick at random within it.",
+    "options": [
+     "Right: 300 is a quarter of 1,200, and a quarter of 80 is 20.",
+     "Equal groups would not keep the mix. Night staff are a quarter, not half.",
+     "Then no day workers would be in the sample.",
+     "The number is right, but a manager may pick favorites. Within each group chance should choose."
+    ]
+   }
+  },
+  {
+   "id": "ips-sampling-people-14",
+   "unit": "research-methods",
+   "topic": "sampling-people",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A professor studies how adults handle money by testing 120 first-year students. What is the biggest worry?",
+   "options": [
+    "The sample is too small to calculate an average",
+    "Students will refuse to answer questions on money",
+    "Young students may handle money unlike most adults",
+    "A professor is not allowed to study students"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Convenience samples are common. Their results should be stated for people like those in the sample.",
+    "options": [
+     "An average can be found for any number of people.",
+     "Some might, but there is a larger worry.",
+     "Right: this is a convenience sample, and few of them pay for a home or raise children.",
+     "Many do, with rules that protect the students."
+    ]
+   }
+  },
+  {
+   "id": "ips-sampling-people-15",
+   "unit": "research-methods",
+   "topic": "sampling-people",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A health survey is mailed to 5,000 adults chosen at random, and 600 reply. Which statement is right? Select all that apply.",
+   "options": [
+    "The 600 are a random sample, since the 5,000 were",
+    "The 600 may differ from those who did not reply",
+    "The survey would be fine if it were mailed to 50,000",
+    "Replies do not matter as long as the mailing was fair"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Good survey teams report how many people replied and try hard to reach the rest.",
+    "options": [
+     "The 5,000 were chosen by chance. The 600 chose themselves.",
+     "Right: healthier, older or less busy people may be more likely to answer.",
+     "The same kinds of people would stay silent.",
+     "What counts is who ends up in the data."
+    ]
+   }
+  },
+  {
+   "id": "ips-sampling-people-16",
+   "unit": "research-methods",
+   "topic": "sampling-people",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A team mails a survey to 2,400 adults and 768 of them reply. What is the response rate, in percent?",
+   "why": {
+    "correct": "768 ÷ 2,400 = 32%. Two out of three stayed silent, so the team should ask how they might differ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      768,
+      2400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1632,
+        2400
+       ]
+      },
+      "why": "That is the percent who did <i>not</i> reply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-sampling-people-17",
+   "unit": "research-methods",
+   "topic": "sampling-people",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these describe a convenience sample? Select all that apply.",
+   "options": [
+    "Shoppers who pass the researcher’s table",
+    "Each 50th name on a full list of members",
+    "Followers who click on a poll",
+    "Names drawn by a computer from the voter list"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "If being nearby or being interested got them in, it is a convenience sample.",
+    "options": [
+     "Right: they are easy to reach, and other people had no chance.",
+     "This is a systematic way to cover the whole list.",
+     "Right: they follow the account, and they chose to click.",
+     "This is random sampling."
+    ]
+   }
+  }
+ ]
+}

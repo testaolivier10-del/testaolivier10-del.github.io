@@ -313,7 +313,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    6
    ],
    "searchPhrase": "samples and populations explained"
   },
@@ -474,7 +477,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4
    ],
    "searchPhrase": "brainstem and limbic system explained"
   },
@@ -2323,6 +2327,91 @@
    ]
   },
   {
+   "id": "population",
+   "term": "population",
+   "aliases": [],
+   "taughtIn": "sampling-people",
+   "dependsOn": []
+  },
+  {
+   "id": "sample",
+   "term": "sample",
+   "aliases": [],
+   "taughtIn": "sampling-people",
+   "dependsOn": [
+    "population"
+   ]
+  },
+  {
+   "id": "representative-sample",
+   "term": "representative sample",
+   "aliases": [
+    "representative samples"
+   ],
+   "taughtIn": "sampling-people",
+   "dependsOn": [
+    "sample"
+   ]
+  },
+  {
+   "id": "random-sampling",
+   "term": "random sampling",
+   "aliases": [
+    "random sample",
+    "random samples",
+    "randomly sampled"
+   ],
+   "taughtIn": "sampling-people",
+   "dependsOn": [
+    "representative-sample"
+   ]
+  },
+  {
+   "id": "stratified-sampling",
+   "term": "stratified sampling",
+   "aliases": [
+    "stratified sample",
+    "stratified random sample"
+   ],
+   "taughtIn": "sampling-people",
+   "dependsOn": [
+    "random-sampling"
+   ]
+  },
+  {
+   "id": "convenience-sample",
+   "term": "convenience sample",
+   "aliases": [
+    "convenience sampling"
+   ],
+   "taughtIn": "sampling-people",
+   "dependsOn": [
+    "sample"
+   ]
+  },
+  {
+   "id": "sampling-bias",
+   "term": "sampling bias",
+   "aliases": [
+    "selection bias"
+   ],
+   "taughtIn": "sampling-people",
+   "dependsOn": [
+    "representative-sample"
+   ]
+  },
+  {
+   "id": "weird-samples",
+   "term": "WEIRD samples",
+   "aliases": [
+    "WEIRD"
+   ],
+   "taughtIn": "sampling-people",
+   "dependsOn": [
+    "representative-sample"
+   ]
+  },
+  {
    "id": "neuron",
    "term": "neuron",
    "aliases": [
@@ -2855,6 +2944,100 @@
    "taughtIn": "endocrine-behavior",
    "dependsOn": [
     "hormone"
+   ]
+  },
+  {
+   "id": "brainstem",
+   "term": "brainstem",
+   "aliases": [
+    "brain stem"
+   ],
+   "taughtIn": "brainstem-limbic",
+   "dependsOn": [
+    "central-nervous-system"
+   ]
+  },
+  {
+   "id": "medulla",
+   "term": "medulla",
+   "aliases": [],
+   "taughtIn": "brainstem-limbic",
+   "dependsOn": [
+    "brainstem"
+   ]
+  },
+  {
+   "id": "pons",
+   "term": "pons",
+   "aliases": [],
+   "taughtIn": "brainstem-limbic",
+   "dependsOn": [
+    "brainstem"
+   ]
+  },
+  {
+   "id": "reticular-formation",
+   "term": "reticular formation",
+   "aliases": [],
+   "taughtIn": "brainstem-limbic",
+   "dependsOn": [
+    "brainstem"
+   ]
+  },
+  {
+   "id": "cerebellum",
+   "term": "cerebellum",
+   "aliases": [],
+   "taughtIn": "brainstem-limbic",
+   "dependsOn": []
+  },
+  {
+   "id": "thalamus",
+   "term": "thalamus",
+   "aliases": [],
+   "taughtIn": "brainstem-limbic",
+   "dependsOn": []
+  },
+  {
+   "id": "limbic-system",
+   "term": "limbic system",
+   "aliases": [
+    "limbic"
+   ],
+   "taughtIn": "brainstem-limbic",
+   "dependsOn": [
+    "hypothalamus"
+   ]
+  },
+  {
+   "id": "amygdala",
+   "term": "amygdala",
+   "aliases": [
+    "amygdalae"
+   ],
+   "taughtIn": "brainstem-limbic",
+   "dependsOn": [
+    "limbic-system"
+   ]
+  },
+  {
+   "id": "hippocampus",
+   "term": "hippocampus",
+   "aliases": [
+    "hippocampi"
+   ],
+   "taughtIn": "brainstem-limbic",
+   "dependsOn": [
+    "limbic-system"
+   ]
+  },
+  {
+   "id": "basal-ganglia",
+   "term": "basal ganglia",
+   "aliases": [],
+   "taughtIn": "brainstem-limbic",
+   "dependsOn": [
+    "dopamine"
    ]
   }
  ],
