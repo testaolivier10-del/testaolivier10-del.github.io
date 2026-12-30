@@ -1,0 +1,589 @@
+{
+ "stimuli": {
+  "comparison-tests-s1": {
+   "kind": "visual",
+   "title": "A quotient that settles",
+   "text": "Let $a_n = \\frac{3n^2 + 5n}{\\sqrt{n^7} + n}$ and $b_n = \\frac{1}{n^{3/2}}$. The picture shows $\\frac{a_n}{b_n}$ for $n = 1$ to 40.",
+   "invented": true,
+   "figure": "comparison-tests-quotient"
+  },
+  "comparison-tests-s2": {
+   "kind": "quantitative",
+   "title": "Five series and a scale of benchmarks",
+   "text": "All terms are positive. For each series, find the dominant part first.",
+   "source": "Chosen for practice",
+   "table": {
+    "caption": "Five series and a scale of benchmarks",
+    "cols": [
+     "Name",
+     "Term"
+    ],
+    "rows": [
+     [
+      "F",
+      "$\\frac{1}{n^2 + 3^n}$"
+     ],
+     [
+      "G",
+      "$\\frac{n + 4}{\\sqrt{n^3 + 2}}$"
+     ],
+     [
+      "H",
+      "$\\frac{5 + \\cos n}{n^3}$"
+     ],
+     [
+      "K",
+      "$\\sin\\frac{1}{n}$"
+     ],
+     [
+      "L",
+      "$\\frac{4^n}{7^n - 2^n}$"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-comparison-tests-1",
+   "unit": "convergence-tests",
+   "topic": "comparison-tests",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is $\\frac{1}{n^{3/2}}$ the natural choice for $b_n$?",
+   "stimulus": "comparison-tests-s1",
+   "options": [
+    "It is the largest p-series that converges",
+    "It is smaller than $a_n$ for each $n$, so it is a floor",
+    "The dominant parts of $a_n$ give $\\frac{3n^2}{n^{7/2}}$, and that is $\\frac{3}{n^{3/2}}$",
+    "The exponents 2 and 7 are compared, and $\\frac{2}{7}$ is less than 1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Keep the fastest part on top and below.",
+    "options": [
+     "There is no largest one. $p$ can be as close to 1 as you like.",
+     "That is true here, but a convergent floor would prove nothing.",
+     "Right: on top $n^2$ wins, below $n^{7/2}$ wins. The factor 3 may stay out.",
+     "Subtract exponents: $\\frac{7}{2} - 2 = \\frac{3}{2}$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-comparison-tests-2",
+   "unit": "convergence-tests",
+   "topic": "comparison-tests",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\lim_{n \\to \\infty} \\frac{a_n}{b_n}$.",
+   "stimulus": "comparison-tests-s1",
+   "why": {
+    "correct": "$\\frac{(3n^2 + 5n)\\,n^{3/2}}{n^{7/2} + n} = \\frac{3n^{7/2} + 5n^{5/2}}{n^{7/2} + n} \\to 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "$5n$ is the smaller part on top."
+     },
+     {
+      "value": 4,
+      "why": "That is the quotient for $n = 1$. You need large $n$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-comparison-tests-3",
+   "unit": "convergence-tests",
+   "topic": "comparison-tests",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What follows for $\\sum a_n$?",
+   "stimulus": "comparison-tests-s1",
+   "options": [
+    "It converges, as $\\sum b_n$ does",
+    "It converges, and its sum is 3 times the other one",
+    "It diverges, since the limit 3 is not 0",
+    "Nothing, since the quotient is not constant"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Same behavior, but not the same sum.",
+    "options": [
+     "Right: the limit 3 is positive and finite, and $p = \\frac{3}{2} \\gt 1$.",
+     "The quotient is 3 only far out. The first quotients are larger, so the sums do not have this relation.",
+     "That would be the test for divergence, used on the wrong list.",
+     "It only has to have a limit."
+    ]
+   }
+  },
+  {
+   "id": "ccl-comparison-tests-4",
+   "unit": "convergence-tests",
+   "topic": "comparison-tests",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At $n = 40$ the quotient is still about 3.12. What does this mean for a direct comparison with $\\sum b_n$?",
+   "stimulus": "comparison-tests-s1",
+   "options": [
+    "It fails, so the series has to diverge",
+    "It works with a larger benchmark, such as $\\sum \\frac{5}{n^{3/2}}$",
+    "It works as it stands, since $a_n \\gt b_n$",
+    "It works with a smaller benchmark, such as $\\sum \\frac{2}{n^{3/2}}$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You may multiply a benchmark by any positive number.",
+    "options": [
+     "A comparison that fails says nothing about the series.",
+     "Right: the quotient stays below 5, so $a_n \\le 5b_n$, and $\\sum 5b_n$ converges.",
+     "Lying above a convergent series proves nothing.",
+     "Then $a_n$ still lies above it."
+    ]
+   }
+  },
+  {
+   "id": "ccl-comparison-tests-5",
+   "unit": "convergence-tests",
+   "topic": "comparison-tests",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which series converge? Select all that apply.",
+   "stimulus": "comparison-tests-s2",
+   "options": [
+    "F",
+    "G",
+    "H",
+    "K",
+    "L"
+   ],
+   "correct": [
+    0,
+    2,
+    4
+   ],
+   "why": {
+    "correct": "Three of the five go with a convergent benchmark.",
+    "options": [
+     "Right: it lies below $\\sum \\frac{1}{3^n}$, and also below $\\sum \\frac{1}{n^2}$.",
+     "It behaves like $\\frac{n}{n^{3/2}} = \\frac{1}{\\sqrt{n}}$, with $p = \\frac{1}{2}$.",
+     "Right: its terms are at most $\\frac{6}{n^3}$.",
+     "For small angles the sine is about the angle, so it behaves like $\\frac{1}{n}$.",
+     "Right: it behaves like $\\left(\\frac{4}{7}\\right)^n$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-comparison-tests-6",
+   "unit": "convergence-tests",
+   "topic": "comparison-tests",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "For series K compare with $\\frac{1}{n}$. Find $\\lim_{n \\to \\infty} \\frac{\\sin(1/n)}{1/n}$.",
+   "stimulus": "comparison-tests-s2",
+   "why": {
+    "correct": "With $t = \\frac{1}{n} \\to 0$ this is $\\frac{\\sin t}{t} \\to 1$. The limit is positive and finite, so series K diverges like the harmonic series."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Top and bottom both go to 0. Their quotient does not."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-comparison-tests-7",
+   "unit": "convergence-tests",
+   "topic": "comparison-tests",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Series F lies below $\\sum_{n=1}^\\infty \\frac{1}{3^n}$. Which ceiling does this give for its sum? You may type a fraction.",
+   "stimulus": "comparison-tests-s2",
+   "why": {
+    "correct": "$\\frac{1/3}{1 - 1/3} = \\frac{1}{2}$. The sum of F is smaller than that."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        3
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "The series starts at $n = 1$, so its first term is $\\frac{1}{3}$."
+     },
+     {
+      "value": 0.25,
+      "why": "That is the first term of F. A ceiling has to hold for the whole sum."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-comparison-tests-8",
+   "unit": "convergence-tests",
+   "topic": "comparison-tests",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For series L somebody writes: $\\frac{4^n}{7^n - 2^n} \\lt \\frac{4^n}{7^n}$, so it converges. What is wrong?",
+   "stimulus": "comparison-tests-s2",
+   "options": [
+    "The benchmark diverges",
+    "Geometric series may not be used for a comparison",
+    "The conclusion is wrong, because series L diverges",
+    "The inequality points the other way"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Subtracting below makes the fraction larger. Then use the quotient.",
+    "options": [
+     "$\\sum \\left(\\frac{4}{7}\\right)^n$ is geometric with a ratio below 1.",
+     "They are among the best benchmarks.",
+     "It converges. Only the reason does not hold.",
+     "Right: a smaller bottom makes a larger fraction. The quotient of the two terms goes to 1, and this repairs the proof."
+    ]
+   }
+  },
+  {
+   "id": "ccl-comparison-tests-9",
+   "unit": "convergence-tests",
+   "topic": "comparison-tests",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Let $0 \\le a_n \\le b_n$ for all $n$. Which conclusion is allowed?",
+   "options": [
+    "If $\\sum b_n$ diverges, then $\\sum a_n$ diverges",
+    "If $\\sum b_n$ converges, then $\\sum a_n$ converges",
+    "If $\\sum a_n$ converges, then $\\sum b_n$ converges",
+    "If $a_n \\to 0$, then $\\sum b_n$ converges"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Smaller than convergent, or larger than divergent.",
+    "options": [
+     "$\\frac{1}{n^2} \\le \\frac{1}{n}$ is a counterexample.",
+     "Right: what fits under a finite sum is finite.",
+     "$\\frac{1}{n^2} \\le \\frac{1}{n}$ is a counterexample here too.",
+     "The terms of the smaller series say nothing about the larger one."
+    ]
+   }
+  },
+  {
+   "id": "ccl-comparison-tests-10",
+   "unit": "convergence-tests",
+   "topic": "comparison-tests",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Prove that $\\sum \\frac{\\sqrt{n}}{n + 1}$ diverges by direct comparison.",
+   "why": {
+    "correct": "The easy inequality $\\frac{\\sqrt{n}}{n + 1} \\lt \\frac{1}{\\sqrt{n}}$ points the wrong way. The factor 2 repairs it."
+   },
+   "specific": {
+    "frame": "For all n from 1 on, n + 1 is at most ___. So the term is at least ___. The benchmark is a p-series with ___, so it diverges. The series lies above it and diverges too.",
+    "slots": {
+     "a": {
+      "label": "Bottom",
+      "options": [
+       "2n",
+       "n"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "n + 1 is larger than n. You need something that is larger than n + 1."
+      }
+     },
+     "b": {
+      "label": "Floor",
+      "options": [
+       "1/(2√n)",
+       "1/√n"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "For this the bottom would have to be n, and it is a bit larger."
+      }
+     },
+     "c": {
+      "label": "Benchmark",
+      "options": [
+       "p = 1/2",
+       "p = 2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "√n is n to the power 1/2."
+      }
+     }
+    },
+    "model": "For all n from 1 on, n + 1 is at most 2n. So the term is at least √n/(2n) = 1/(2√n). The benchmark is a p-series with p = 1/2, so it diverges. The series lies above it and diverges too."
+   }
+  },
+  {
+   "id": "ccl-comparison-tests-11",
+   "unit": "convergence-tests",
+   "topic": "comparison-tests",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which benchmark fits $\\sum \\frac{\\sqrt{n^4 + n}}{n^5 - 3}$, starting at $n = 2$?",
+   "options": [
+    "$\\sum \\frac{1}{n^3}$",
+    "$\\sum \\frac{1}{n}$",
+    "$\\sum \\frac{1}{n^5}$",
+    "$\\sum \\frac{1}{n^{2.5}}$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Find the dominant part on top and below, then divide.",
+    "options": [
+     "Right: the root is about $n^2$, and $\\frac{n^2}{n^5} = \\frac{1}{n^3}$.",
+     "You used $n^4$ on top. The root halves the exponent.",
+     "The top grows like $n^2$. You left it out.",
+     "The root covers only the top, not the whole fraction."
+    ]
+   }
+  },
+  {
+   "id": "ccl-comparison-tests-12",
+   "unit": "convergence-tests",
+   "topic": "comparison-tests",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare $\\sum \\frac{6n^3 - n}{2n^4 + 9}$ with $\\sum \\frac{1}{n}$. What is the limit of the quotient of the terms?",
+   "why": {
+    "correct": "$\\frac{6n^3 - n}{2n^4 + 9} \\cdot n = \\frac{6n^4 - n^2}{2n^4 + 9} \\to 3$. So the series diverges like the harmonic series."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "That is the limit of the term itself. Divide by $\\frac{1}{n}$, which means: multiply by $n$."
+     },
+     {
+      "value": 6,
+      "why": "The bottom grows like $2n^4$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-comparison-tests-13",
+   "unit": "convergence-tests",
+   "topic": "comparison-tests",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For $a_n = \\frac{\\ln n}{n^2}$ and $b_n = \\frac{1}{n^{3/2}}$ the quotient $\\frac{a_n}{b_n}$ goes to 0. What follows?",
+   "options": [
+    "$\\sum a_n$ diverges, since the limit has to be positive",
+    "Nothing can be said if the limit is 0",
+    "$\\sum a_n$ converges: from some place on, $a_n \\lt b_n$",
+    "$\\sum a_n$ converges to 0"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A quotient with the limit 0 means that $a_n$ is much smaller. That helps if $\\sum b_n$ converges.",
+    "options": [
+     "The standard case needs a positive limit, but a limit of 0 can still be useful.",
+     "Here something can be said, because the benchmark converges.",
+     "Right: if the quotient goes to 0, it is below 1 far out. And $\\sum b_n$ converges.",
+     "The limit belongs to the quotient, not to a sum."
+    ]
+   }
+  },
+  {
+   "id": "ccl-comparison-tests-14",
+   "unit": "convergence-tests",
+   "topic": "comparison-tests",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to prove that $\\sum \\frac{2^n + n}{5^n}$ converges. Since $n \\le 2^n$, each term is at most $c \\cdot r^n$. Type the smallest such bound that this inequality gives.",
+   "why": {
+    "correct": "$\\frac{2^n + n}{5^n} \\le \\frac{2^n + 2^n}{5^n} = 2\\left(\\frac{2}{5}\\right)^n$. This is geometric with a ratio below 1, so the series converges."
+   },
+   "expr": {
+    "answer": "2*(2/5)^n",
+    "vars": [
+     "n"
+    ],
+    "domain": [
+     1,
+     8
+    ],
+    "lhs": "\\frac{2^n + n}{5^n} \\le",
+    "mistakes": [
+     {
+      "expr": "(2/5)^n",
+      "why": "You left out the part $\\frac{n}{5^n}$. The bound has to cover both parts."
+     },
+     {
+      "expr": "(4/5)^n",
+      "why": "$2^n + 2^n$ is $2 \\cdot 2^n$, not $4^n$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-comparison-tests-15",
+   "unit": "convergence-tests",
+   "topic": "comparison-tests",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$\\sum a_n$ has positive terms and converges. What follows? Select all that apply.",
+   "options": [
+    "$\\sum \\sqrt{a_n}$ converges",
+    "$\\sum a_n^2$ converges",
+    "$\\sum na_n$ converges",
+    "$\\sum \\frac{a_n}{n}$ converges"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Look for an inequality, or for a counterexample among the p-series.",
+    "options": [
+     "For $a_n = \\frac{1}{n^2}$ the roots give the harmonic series.",
+     "Right: far out $a_n \\lt 1$, so $a_n^2 \\lt a_n$.",
+     "For $a_n = \\frac{1}{n^2}$ this is the harmonic series.",
+     "Right: $\\frac{a_n}{n} \\le a_n$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-comparison-tests-16",
+   "unit": "convergence-tests",
+   "topic": "comparison-tests",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The remainder of $\\sum \\frac{1}{n^3 + 4}$ after $n$ terms is smaller than the one of $\\sum \\frac{1}{n^3}$, and that is at most $\\int_n^\\infty x^{-3}\\,dx$. How many terms does this bound need for an error below 0.0005?",
+   "why": {
+    "correct": "$\\frac{1}{2n^2} \\lt 0.0005$ gives $n^2 \\gt 1000$, so $n \\gt 31.6$ and $n = 32$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      31,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "The integral is $\\frac{1}{2n^2}$. You left out the 2."
+     },
+     {
+      "value": 13,
+      "why": "Then a single term is small enough. The remainder has many terms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-comparison-tests-17",
+   "unit": "convergence-tests",
+   "topic": "comparison-tests",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Can you use the direct comparison test for $\\sum \\frac{\\cos n}{n}$ with $\\frac{\\cos n}{n} \\le \\frac{1}{n}$?",
+   "options": [
+    "No: some terms are negative, and the benchmark diverges",
+    "Yes: each term is at most $\\frac{1}{n}$, so it diverges",
+    "Yes: each term is at most $\\frac{1}{n}$, and the terms go to 0",
+    "No: the cosine has no benchmark"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Check the signs first.",
+    "options": [
+     "Right: the test needs terms that are not negative, and a convergent series on top.",
+     "Lying below a divergent series says nothing.",
+     "Neither of the two gives convergence.",
+     "It has bounds, $-1$ and 1. That is not the problem."
+    ]
+   }
+  }
+ ]
+}

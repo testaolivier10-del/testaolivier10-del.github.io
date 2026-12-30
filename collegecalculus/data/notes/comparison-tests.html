@@ -1,0 +1,57 @@
+<p>Does $\sum \frac{1}{n^2 + \sqrt{n}}$ converge? The integral of $\frac{1}{x^2 + \sqrt{x}}$ is no fun. But look at the terms. Each one is a little smaller than $\frac{1}{n^2}$, and $\sum \frac{1}{n^2}$ converges. A sum of smaller positive numbers cannot get larger. So this series converges too, and we are done in two lines. With improper integrals you have used the same idea.</p>
+
+<h2>A ceiling or a floor</h2>
+<p>Let $\sum a_n$ be the series you want to know about. Let $\sum b_n$ be one that you know, a <b>benchmark</b>. No terms may be negative. The <b>direct comparison test</b> says:</p>
+<ul>
+<li>If $a_n \le b_n$ and $\sum b_n$ converges, then $\sum a_n$ converges.</li>
+<li>If $a_n \ge b_n$ and $\sum b_n$ diverges, then $\sum a_n$ diverges.</li>
+</ul>
+<p>The proof is short. The partial sums of $\sum a_n$ rise. In the first case they stay below the sum of the benchmark, so they have a ceiling. In the second case they lie above partial sums without a ceiling. The inequality has to hold only from some place on.</p>
+<figure id="fig-floor" data-fig="comparison-tests-ceiling-floor"><figcaption>Partial sums for n up to 30. The gray dots belong to the benchmark, the colored ones to the series in question.</figcaption></figure>
+<table class="compare">
+<thead><tr><th></th><th>benchmark converges</th><th>benchmark diverges</th></tr></thead>
+<tbody>
+<tr><th>your terms are smaller</th><td>yours converges</td><td>no information</td></tr>
+<tr><th>your terms are larger</th><td>no information</td><td>yours diverges</td></tr>
+</tbody>
+</table>
+<p>Two of the four fields are empty, and that is where most points get lost. "Smaller than something infinite" can be finite or infinite.</p>
+
+<h2>Finding the benchmark</h2>
+<p>Nearly always it is a p-series or a geometric series. To find it, keep only the <b>dominant part</b> on top and below, the part that grows fastest. In $\frac{n + 4}{\sqrt{n^3 + 2}}$ these are $n$ and $n^{3/2}$, so the term behaves like $\frac{1}{n^{1/2}}$. You expect divergence. In $\frac{4^n}{7^n - 2^n}$ they are $4^n$ and $7^n$, so you expect convergence. Now you know what you want to prove.</p>
+<p>Bounded parts such as $\sin n$ or $\arctan n$ are easy guests. $\frac{5 + \cos n}{n^3}$ is at most $\frac{6}{n^3}$. That is all you need.</p>
+<div class="worked">
+<p><b>Worked problem: repair an inequality.</b> Show that $\sum_{n=1}^\infty \frac{n}{n^3 + 8n + 1}$ converges and that $\sum_{n=1}^\infty \frac{n^2}{n^3 + 8n + 1}$ diverges.</p>
+<p><b>1. First series:</b> behaves like $\frac{1}{n^2}$. A larger bottom makes a smaller fraction, so $\frac{n}{n^3 + 8n + 1} \lt \frac{n}{n^3} = \frac{1}{n^2}$. Below a convergent series: it converges.</p>
+<p><b>2. Second series:</b> behaves like $\frac{1}{n}$. The same step gives $\lt \frac{1}{n}$, and that is useless, because we need a floor.</p>
+<p><b>3. Find a floor:</b> for $n \ge 1$, $8n + 1 \le 9n^3$. So the bottom is at most $10n^3$.</p>
+<p><b>4. Then</b> $\frac{n^2}{n^3 + 8n + 1} \ge \frac{1}{10n}$, and $\sum \frac{1}{10n}$ diverges. So the series diverges.</p>
+</div>
+
+<h2>When the inequality is awkward: take a quotient</h2>
+<p>Step 3 was a small trick. Often you can avoid tricks. For positive terms, look at</p>
+<p>$$\lim_{n \to \infty} \frac{a_n}{b_n} = c$$</p>
+<p>If $c$ is a positive finite number, then $\sum a_n$ and $\sum b_n$ both converge or both diverge. This is the <b>limit comparison test for series</b>. Why? Far out the quotient lies between $\frac{c}{2}$ and $2c$. So $a_n$ lies between $\frac{c}{2}b_n$ and $2c\,b_n$, and these two are a floor and a ceiling that behave like $\sum b_n$.</p>
+<figure id="fig-quotient" data-fig="comparison-tests-quotient"><figcaption>The quotient of (3n² + 5n)/(√n⁷ + n) and 1/n^(3/2). It never has to be equal to 3. It only has to settle there.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a minus sign below.</b> Does $\sum_{n=2}^\infty \frac{\sqrt{n} + 3}{2n^2 - n}$ converge?</p>
+<p><b>1. Dominant parts:</b> $\frac{\sqrt{n}}{2n^2} = \frac{1}{2n^{3/2}}$. Take $b_n = \frac{1}{n^{3/2}}$.</p>
+<p><b>2. Quotient:</b> $\frac{(\sqrt{n} + 3)\,n^{3/2}}{2n^2 - n} = \frac{n^2 + 3n^{3/2}}{2n^2 - n} \to \frac{1}{2}$.</p>
+<p><b>3. Benchmark:</b> $p = \frac{3}{2} \gt 1$, so $\sum b_n$ converges.</p>
+<p><b>4. Conclusion:</b> $\frac{1}{2}$ is positive and finite, so the series converges as well.</p>
+</div>
+<p>What if the limit is 0 or infinity? If $c = 0$, your terms are much smaller than $b_n$. This helps if $\sum b_n$ converges: then yours does too. If $c = \infty$, your terms are much larger, and this helps if $\sum b_n$ diverges. In the other cases choose a different benchmark. For $\frac{\ln n}{n^2}$, the benchmark $\frac{1}{n^{3/2}}$ works, because the logarithm is slower than $n^{1/2}$.</p>
+
+<h2>Which of the two, and how to write it</h2>
+<p>Try the direct way first if the inequality is easy to see: a sine or a cosine that you can bound, or an extra positive part below that you can drop. Take the quotient if there are minus signs, roots of sums or many parts. Both ways lead to the same answer, and some classes prefer one of them.</p>
+<p>A full answer has three pieces: the benchmark, the reason why it converges or diverges, and the link between the two series. "By comparison" alone is not a proof. Write, for example: "Each term is at most $\frac{6}{n^3}$, and $\sum \frac{6}{n^3}$ converges as a p-series with $p = 3$. So the series converges by direct comparison."</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using an empty field of the table.</b> Smaller than divergent, or larger than convergent, proves nothing.</li>
+<li><b>Turning the fraction the wrong way.</b> A larger bottom means a smaller term.</li>
+<li><b>Dropping only what you like.</b> $\frac{1}{n^2 - n}$ is <i>larger</i> than $\frac{1}{n^2}$.</li>
+<li><b>Forgetting to name the benchmark and why it converges or diverges.</b> The comparison is only half of the proof.</li>
+<li><b>Using the tests with changing signs.</b> They need terms that are not negative.</li>
+<li><b>Taking $c$ for the quotient of the sums.</b> It describes only the far terms.</li>
+</ul>
