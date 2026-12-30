@@ -1,0 +1,634 @@
+{
+ "stimuli": {
+  "global-classifications-s1": {
+   "kind": "quantitative",
+   "title": "Four countries on paper",
+   "text": "A bank sorts four countries with the World Bank's limits for July 2026 to June 2027. Low income: up to \\$1,175 a person. Lower-middle: up to \\$4,635. Upper-middle: up to \\$14,375. High: above that.",
+   "invented": true,
+   "table": {
+    "caption": "Income, people and years of life (invented data for practice)",
+    "cols": [
+     "Country",
+     "National income",
+     "People",
+     "Life expectancy"
+    ],
+    "rows": [
+     [
+      "Avara",
+      "\\$90 billion",
+      "100 million",
+      "62"
+     ],
+     [
+      "Bolen",
+      "\\$156 billion",
+      "52 million",
+      "70"
+     ],
+     [
+      "Corvia",
+      "\\$100 billion",
+      "8 million",
+      "76"
+     ],
+     [
+      "Dunmar",
+      "\\$30 billion",
+      "1.5 million",
+      "79"
+     ]
+    ]
+   }
+  },
+  "global-classifications-s2": {
+   "kind": "quantitative",
+   "title": "Six countries move up",
+   "text": "On July 1, 2026, the World Bank moved six countries to a higher income group and none to a lower one. The table gives its main reason for four of them.",
+   "source": "World Bank Data Blog, July 1, 2026",
+   "table": {
+    "caption": "Moves in the July 2026 classification",
+    "cols": [
+     "Country",
+     "New group",
+     "Main reason given"
+    ],
+    "rows": [
+     [
+      "Viet Nam",
+      "Upper-middle",
+      "Exports grew by more than 15% in 2024 and in 2025"
+     ],
+     [
+      "Philippines",
+      "Upper-middle",
+      "The economy grew by about 5.8% a year for five years"
+     ],
+     [
+      "Jordan",
+      "Upper-middle",
+      "New accounts found an economy about 10% larger than had been thought"
+     ],
+     [
+      "Togo",
+      "Lower-middle",
+      "A new census cut the estimate of the population by 11.7%"
+     ]
+    ]
+   }
+  },
+  "global-classifications-s3": {
+   "kind": "text",
+   "title": "What should we call them?",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>Two editors at a news site argue about words. Ines says, ‘We should drop ‘Third World’. It comes from the Cold War. It meant the countries that sided neither with the United States nor with the Soviet Union, and then it slid into meaning poor.’</p><p>Rahul says, ‘And ‘developing’? It sounds as if all countries walk along one road and some are late.’ Ines suggests ‘Global South’. Rahul laughs: ‘Australia is as far south as you can get, and it is rich. But at least it reminds readers of a shared history.’ In the end they agree to give the income group and the figure when the story is about money.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-global-classifications-1",
+   "unit": "global-inequality",
+   "topic": "global-classifications",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does GNI per capita tell you about a country?",
+   "options": [
+    "The income of the typical household in its capital",
+    "The value of the land, homes and machines it holds",
+    "Its income in a year, divided by its people",
+    "The share of its people who have a paid job"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "GNI stands for gross national income. Per capita means for each person.",
+    "options": [
+     "It covers the whole country, and an average is not a typical case.",
+     "That would be wealth. Income is a flow over a year.",
+     "Right: it is an average on paper.",
+     "That would be an employment rate."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-classifications-2",
+   "unit": "global-inequality",
+   "topic": "global-classifications",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is GNI per capita in Bolen, in dollars?",
+   "stimulus": "global-classifications-s1",
+   "why": {
+    "correct": "$\\frac{156 \\text{ billion}}{52 \\text{ million}} = \\$3{,}000$ a person, so Bolen is lower-middle income."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      156000,
+      52
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "tol": 5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "The billions and millions leave a thousand: 156,000 million divided by 52 million."
+     },
+     {
+      "value": 8112,
+      "why": "You multiplied. Per person means divide by the people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-classifications-3",
+   "unit": "global-inequality",
+   "topic": "global-classifications",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which group does Corvia belong?",
+   "stimulus": "global-classifications-s1",
+   "options": [
+    "Upper-middle income",
+    "High income",
+    "Lower-middle income",
+    "Low income"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Divide 100 billion by 8 million, then find the limits around the result.",
+    "options": [
+     "Right: its figure is \\$12,500 a person.",
+     "That group starts above \\$14,375, and Corvia has \\$12,500.",
+     "That group ends at \\$4,635.",
+     "That group ends at \\$1,175."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-classifications-4",
+   "unit": "global-inequality",
+   "topic": "global-classifications",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Avara has three times the national income of Dunmar. Why is Avara still in the lowest group?",
+   "stimulus": "global-classifications-s1",
+   "options": [
+    "Its people live shorter lives than those of Dunmar",
+    "Its income has been falling for a number of years",
+    "Its government spends less on roads and schools",
+    "Its income is spread over far more people"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A large economy and a rich population are two different things.",
+    "options": [
+     "Years of life are in the table but do not decide the group.",
+     "The table shows one moment, not a trend.",
+     "Nothing in the table is about spending.",
+     "Right: \\$900 a person against \\$20,000."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-classifications-5",
+   "unit": "global-inequality",
+   "topic": "global-classifications",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A reader says, \"Everyone in Dunmar is better off than everyone in Avara.\" What is missing for this claim?",
+   "stimulus": "global-classifications-s1",
+   "options": [
+    "The size of each country in square miles",
+    "The names of the largest firms in each country",
+    "How income is shared within each country",
+    "The exact year in which each state was founded"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Differences between countries are large. Differences inside them are too.",
+    "options": [
+     "Area does not tell who has the income.",
+     "That would not show how people live.",
+     "Right: an average hides rich people in Avara and poor people in Dunmar.",
+     "History matters, but it does not give today's spread."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-classifications-6",
+   "unit": "global-inequality",
+   "topic": "global-classifications",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which two countries did the move come mostly from better counting?",
+   "stimulus": "global-classifications-s2",
+   "options": [
+    "Viet Nam and the Philippines",
+    "Jordan and Togo",
+    "Viet Nam and Jordan",
+    "The Philippines and Togo"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A line on a chart can jump because the world changed or because the ruler did.",
+    "options": [
+     "In both, output itself grew fast for years.",
+     "Right: one recounted its income and the other its people.",
+     "Viet Nam's exports really did grow.",
+     "The Philippines had about 5.8% growth a year."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-classifications-7",
+   "unit": "global-inequality",
+   "topic": "global-classifications",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose Togo's national income stayed the same while the count of its people fell by 11.7%. By what percent does income per person rise?",
+   "stimulus": "global-classifications-s2",
+   "why": {
+    "correct": "The same income is divided by 0.883 of the people: $\\frac{1}{0.883} = 1.133$, a rise of about 13.3%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          {
+           "fn": "sub",
+           "args": [
+            1,
+            0.117
+           ]
+          }
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 11.7,
+      "why": "The people fell by 11.7%. Dividing by a smaller number raises the result by a little more."
+     },
+     {
+      "value": -11.7,
+      "why": "Fewer people share the same income, so the figure goes up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-classifications-8",
+   "unit": "global-inequality",
+   "topic": "global-classifications",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this case teach about the four income groups?",
+   "stimulus": "global-classifications-s2",
+   "options": [
+    "The groups are worthless, since each figure is an estimate",
+    "A country should stop counting its people so often",
+    "Growth in exports has little to do with moving up",
+    "A change of group is not proof that daily life changed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask of each statistic: what was counted, by whom, and what changed?",
+    "options": [
+     "Estimates can be useful. You need to know how they are made.",
+     "Better counts make the picture more accurate.",
+     "It was the main reason for Viet Nam.",
+     "Right: in Togo nobody was paid more because of the census."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-classifications-9",
+   "unit": "global-inequality",
+   "topic": "global-classifications",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is Rahul's objection to the word \"developing\"?",
+   "stimulus": "global-classifications-s3",
+   "options": [
+    "It is too long for a headline on a small screen",
+    "It was invented by one side in the Cold War",
+    "It assumes that all countries follow one path",
+    "It hides which countries were once colonies"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Names carry theories. You will meet the one behind this word later in the chapter.",
+    "options": [
+     "He says nothing about length.",
+     "Ines says that about \"Third World\".",
+     "Right: some are then seen as late on it.",
+     "He makes that point in favor of \"Global South\"."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-classifications-10",
+   "unit": "global-inequality",
+   "topic": "global-classifications",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does Rahul bring up Australia?",
+   "stimulus": "global-classifications-s3",
+   "options": [
+    "To show that Australia should be counted as poor",
+    "To show that \"Global South\" is not about the map alone",
+    "To show that rich countries were once colonies too",
+    "To show that the income groups are out of date"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The name points to wealth, power and history. Latitude is a rough guide.",
+    "options": [
+     "He calls it rich.",
+     "Right: a rich country in the south does not count as part of it.",
+     "Australia was one, but that is not his point here.",
+     "He has not spoken about the groups yet."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-classifications-11",
+   "unit": "global-inequality",
+   "topic": "global-classifications",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is their final rule a good one for a story about money?",
+   "stimulus": "global-classifications-s3",
+   "options": [
+    "It names a measure that readers can check",
+    "It avoids the need to say that any country is poor",
+    "It treats each country in a group as the same",
+    "It proves that names have no effect on readers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Labels are handy. For a claim about income, use income.",
+    "options": [
+     "Right: a figure with its source is clearer than a label.",
+     "The figure will say it plainly.",
+     "That is a danger of groups, not a strength of the rule.",
+     "Their whole talk is about the effect of names."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-classifications-12",
+   "unit": "global-inequality",
+   "topic": "global-classifications",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A teacher in one country earns the equivalent of \\$4,000 a year at the bank's exchange rate. A basket of goods that costs \\$50 in the United States costs \\$20 there. What is the income in purchasing power parity dollars?",
+   "why": {
+    "correct": "Prices are $\\frac{20}{50}$ of those in the United States, so each dollar buys 2.5 times as much: $4{,}000 \\times 2.5 = \\$10{,}000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4000,
+      {
+       "fn": "div",
+       "args": [
+        50,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "tol": 10,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 1600,
+      "why": "You turned the ratio around. Lower prices make the money worth more, not less."
+     },
+     {
+      "value": 4000,
+      "why": "That is the amount before prices are taken into account."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-classifications-13",
+   "unit": "global-inequality",
+   "topic": "global-classifications",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of ten people in a village, two died before their first birthday (count 0 years) and eight lived to 70. What was the average length of life?",
+   "why": {
+    "correct": "$\\frac{8 \\times 70}{10} = 56$ years, though nobody died at about that age."
+   },
+   "numeric": {
+    "from": {
+     "fn": "average",
+     "args": [
+      [
+       0,
+       0,
+       70,
+       70,
+       70,
+       70,
+       70,
+       70,
+       70,
+       70
+      ]
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 70,
+      "why": "That is the age the eight reached. The two infants count in the average."
+     },
+     {
+      "value": 35,
+      "why": "You averaged 0 and 70. Weigh each age by the number of people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-classifications-14",
+   "unit": "global-inequality",
+   "topic": "global-classifications",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these go into the Human Development Index? Select all that apply.",
+   "options": [
+    "Years of schooling",
+    "Life expectancy at birth",
+    "Number of soldiers",
+    "How free the elections are"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The third part is GNI per capita in purchasing power parity.",
+    "options": [
+     "Right: education is one of its three parts.",
+     "Right: it stands for health.",
+     "Not right: military strength is not part of it.",
+     "Not right: other indexes try to measure democracy."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-classifications-15",
+   "unit": "global-inequality",
+   "topic": "global-classifications",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two countries have the same GNI per capita. One has a Human Development Index of 0.80, the other of 0.68. What follows?",
+   "options": [
+    "The first turns its income into longer lives or more schooling",
+    "The first has a larger economy in total",
+    "The first shares its income more evenly among people",
+    "The second has made an error in its figures"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why the index was made in 1990: income alone misses what it is used for.",
+    "options": [
+     "Right: those are the other two parts of the index.",
+     "The size of the whole economy is not in the index.",
+     "The basic index does not measure how income is shared.",
+     "Different scores at one income are common."
+    ]
+   }
+  },
+  {
+   "id": "sgy-global-classifications-16",
+   "unit": "global-inequality",
+   "topic": "global-classifications",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "The country you are born in shapes life chances as strongly as class within a country does."
+   },
+   "specific": {
+    "frame": "Inside one country, sociologists speak of social stratification. Between countries they speak of ___ stratification. A child's chance of reaching age five depends partly on the country of birth, which is an ___ status.",
+    "slots": {
+     "a": {
+      "label": "Scale",
+      "options": [
+       "global",
+       "occupational"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would rank jobs, not countries."
+      }
+     },
+     "b": {
+      "label": "Kind of status",
+      "options": [
+       "ascribed",
+       "achieved"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nobody earns a place of birth by effort."
+      }
+     }
+    },
+    "model": "Between countries sociologists speak of global stratification. The country of birth is an ascribed status, given and not earned."
+   }
+  },
+  {
+   "id": "sgy-global-classifications-17",
+   "unit": "global-inequality",
+   "topic": "global-classifications",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A nurse in a low-income country and a nurse in Dunmar do the same work with the same skill. One earns ten times what the other does. Which idea explains most of the gap?",
+   "options": [
+    "Status inconsistency",
+    "Conspicuous consumption within the nursing profession",
+    "Global stratification",
+    "Intragenerational mobility"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Studies that compare people doing the same job across countries find very large gaps in what the pay can buy.",
+    "options": [
+     "That is one person ranking high on one scale and low on another.",
+     "That is spending in order to show rank.",
+     "Right: the place of the job, and not the skill, sets the pay.",
+     "That is a move up or down within one working life."
+    ]
+   }
+  }
+ ]
+}
