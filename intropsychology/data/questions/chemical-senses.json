@@ -1,0 +1,599 @@
+{
+ "stimuli": {
+  "chemical-senses-s1": {
+   "kind": "quantitative",
+   "title": "Jelly beans with the nose closed",
+   "text": "Forty students close their eyes and get one jelly bean at a time. Half of the beans are eaten while the nose is held shut. The students answer two questions.",
+   "invented": true,
+   "table": {
+    "caption": "Correct answers (invented data for practice)",
+    "cols": [
+     "Question",
+     "Nose open: correct (%)",
+     "Nose shut: correct (%)"
+    ],
+    "rows": [
+     [
+      "Is it sweet or sour?",
+      "95",
+      "93"
+     ],
+     [
+      "Which fruit is it?",
+      "74",
+      "22"
+     ]
+    ]
+   }
+  },
+  "chemical-senses-s2": {
+   "kind": "quantitative",
+   "title": "What did you hear?",
+   "text": "A video shows a face that says a syllable. The sound track is the same clear \"ba\" in each case. Sixty people say what they heard.",
+   "invented": true,
+   "table": {
+    "caption": "Reports of 60 people (invented data for practice)",
+    "cols": [
+     "Lips on the video",
+     "Report \"ba\"",
+     "Report \"da\" or \"tha\"",
+     "Report other"
+    ],
+    "rows": [
+     [
+      "ba",
+      "58",
+      "1",
+      "1"
+     ],
+     [
+      "ga",
+      "15",
+      "42",
+      "3"
+     ],
+     [
+      "No face, sound alone",
+      "57",
+      "2",
+      "1"
+     ]
+    ]
+   }
+  },
+  "chemical-senses-s3": {
+   "kind": "quantitative",
+   "title": "Three visits to the smell clinic",
+   "text": "Three invented adults say that food has become dull. A clinic tests taste with drops on the tongue and smell with scented pens.",
+   "invented": true,
+   "table": {
+    "caption": "Results (invented data for practice)",
+    "cols": [
+     "Person",
+     "Taste test",
+     "Smell test",
+     "Recent history"
+    ],
+    "rows": [
+     [
+      "Aldo",
+      "Typical",
+      "Very poor",
+      "A cold with a blocked nose"
+     ],
+     [
+      "Bea",
+      "Typical",
+      "Very poor",
+      "A blow to the head, and the nose is clear"
+     ],
+     [
+      "Chen",
+      "Poor on one side of the tongue",
+      "Typical",
+      "An ear operation near a nerve"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-chemical-senses-1",
+   "unit": "sensation-perception",
+   "topic": "chemical-senses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points does naming the fruit fall when the nose is shut?",
+   "stimulus": "chemical-senses-s1",
+   "why": {
+    "correct": "$74 - 22 = 52$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      74,
+      22
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the drop for sweet or sour."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-chemical-senses-2",
+   "unit": "sensation-perception",
+   "topic": "chemical-senses",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does one answer drop so much and the other hardly at all?",
+   "stimulus": "chemical-senses-s1",
+   "options": [
+    "The students stop paying attention when the nose is shut",
+    "Taste gives sweet and sour, and smell gives the fruit",
+    "Naming a fruit takes a better memory than naming sweet or sour",
+    "Holding the nose numbs the taste buds in the middle of the tongue"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Most of what we call the taste of a strawberry is its smell.",
+    "options": [
+     "Sweet or sour still gets 93%.",
+     "Right: the tongue still works. What is missing is the air that carries the scent up from the mouth.",
+     "Memory is the same with the nose open, when 74% get it right.",
+     "Then sweet or sour would become harder too."
+    ]
+   }
+  },
+  {
+   "id": "ips-chemical-senses-3",
+   "unit": "sensation-perception",
+   "topic": "chemical-senses",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "With the nose open and the mouth closed, how does the scent of a jelly bean reach the smell receptors?",
+   "stimulus": "chemical-senses-s1",
+   "options": [
+    "Through the blood after the bean has been swallowed",
+    "Through the front of the nose, as when you sniff a flower",
+    "From the back of the mouth up into the nose",
+    "Through the taste buds and along the same nerve"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "There are two roads to the smell receptors. Food uses the back door.",
+    "options": [
+     "The fruit is noticed within a second or two.",
+     "That route serves things outside the mouth.",
+     "Right: chewing frees scent, and breathing out carries it past the receptors.",
+     "Taste and smell use different receptors and nerves."
+    ]
+   }
+  },
+  {
+   "id": "ips-chemical-senses-4",
+   "unit": "sensation-perception",
+   "topic": "chemical-senses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "With \"ga\" lips, what percent of the people report \"da\" or \"tha\"?",
+   "stimulus": "chemical-senses-s2",
+   "why": {
+    "correct": "$42/60 = 0.70$, or 70%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      42,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        42,
+        57
+       ]
+      },
+      "why": "57 is the number for sound alone who said \"ba\". Divide by all 60 people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-chemical-senses-5",
+   "unit": "sensation-perception",
+   "topic": "chemical-senses",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion do the three rows support?",
+   "stimulus": "chemical-senses-s2",
+   "options": [
+    "What people see changes what they hear",
+    "People guess when they see a face",
+    "Sight is a stronger sense than hearing in each situation",
+    "The sound track of the \"ga\" video is of poor quality"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the McGurk effect. The brain settles on a syllable that fits both the eyes and the ears.",
+    "options": [
+     "Right: the sound is the same in each row, and the reports change with the lips.",
+     "With \"ba\" lips nearly all of them agree.",
+     "For direction or time the balance can differ. Here the brain blends the two.",
+     "The same sound is clear without a face."
+    ]
+   }
+  },
+  {
+   "id": "ips-chemical-senses-6",
+   "unit": "sensation-perception",
+   "topic": "chemical-senses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the row \"sound alone\" needed?",
+   "stimulus": "chemical-senses-s2",
+   "options": [
+    "It shows that people prefer to listen without a face",
+    "It gives the people time to rest between two videos",
+    "It shows that the sound by itself is heard as \"ba\"",
+    "It makes the sample larger than it would be with two rows"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Change one thing, keep the rest, and compare.",
+    "options": [
+     "Nobody was asked about preference.",
+     "A rest is not a comparison.",
+     "Right: it is the comparison that rules out an unclear sound.",
+     "The same 60 people answer in each row."
+    ]
+   }
+  },
+  {
+   "id": "ips-chemical-senses-7",
+   "unit": "sensation-perception",
+   "topic": "chemical-senses",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the most likely reason for Aldo's dull food?",
+   "stimulus": "chemical-senses-s3",
+   "options": [
+    "He has become a supertaster",
+    "The taste buds have died and will grow back within two weeks",
+    "The part of the brain for memory is damaged",
+    "Scent does not reach the receptors"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When food is dull and the tongue is fine, check the nose.",
+    "options": [
+     "A supertaster would find some tastes stronger.",
+     "His taste test is typical.",
+     "Nothing points to that, and a blocked nose is enough.",
+     "Right: the swelling blocks the air. It should pass with the cold."
+    ]
+   }
+  },
+  {
+   "id": "ips-chemical-senses-8",
+   "unit": "sensation-perception",
+   "topic": "chemical-senses",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Bea's nose is clear. Where could the damage be?",
+   "stimulus": "chemical-senses-s3",
+   "options": [
+    "In the thalamus, where the signals for smell arrive before they go anywhere else",
+    "In the cochlea, which lies close to the nose",
+    "In the thin nerve fibers between the nose and the olfactory bulb",
+    "In the taste buds at the tip of the tongue"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The fibers from the nose run through tiny holes in the bone just above it.",
+    "options": [
+     "Smell signals reach other areas before the thalamus.",
+     "The cochlea serves hearing.",
+     "Right: a blow can shear them where they pass through the skull.",
+     "Her taste test is typical."
+    ]
+   }
+  },
+  {
+   "id": "ips-chemical-senses-9",
+   "unit": "sensation-perception",
+   "topic": "chemical-senses",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What risk should Bea keep in mind at home?",
+   "stimulus": "chemical-senses-s3",
+   "options": [
+    "She may not feel that a plate is hot",
+    "She may not notice smoke or a gas leak",
+    "She may not notice that food is too salty",
+    "She may lose her balance on stairs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Losing smell takes more than pleasure. It takes a warning as well.",
+    "options": [
+     "Heat is felt by the skin.",
+     "Right: smell is also a warning system. A gas detector and a smoke alarm help.",
+     "Her sense of taste is typical.",
+     "Balance does not depend on smell."
+    ]
+   }
+  },
+  {
+   "id": "ips-chemical-senses-10",
+   "unit": "sensation-perception",
+   "topic": "chemical-senses",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Chen tastes poorly on one side of the tongue. The operation was in the ear, not the mouth. How does this fit together?",
+   "stimulus": "chemical-senses-s3",
+   "options": [
+    "A nerve for taste runs through the middle ear on its way to the brain",
+    "The ear and the tongue share one area in the occipital lobe",
+    "Taste buds and hair cells are the same cells",
+    "Loud sound in the operating room deadened the taste buds"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "As with a cut optic nerve, healthy receptors are no use if the signals cannot get through.",
+    "options": [
+     "Right: if it is harmed there, the front of the tongue on that side loses taste, though its taste buds were never touched.",
+     "That lobe handles vision.",
+     "They are different receptors for different stimuli.",
+     "Sound does not act on taste receptors."
+    ]
+   }
+  },
+  {
+   "id": "ips-chemical-senses-11",
+   "unit": "sensation-perception",
+   "topic": "chemical-senses",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A poster shows a tongue with one zone each for sweet, salty, sour and bitter. What does the evidence say?",
+   "options": [
+    "Each area with taste buds can detect each basic taste",
+    "Taste buds sit at the tip of the tongue and nowhere else",
+    "The zones exist in children and fade with age",
+    "The zones are right, but umami is missing from the map"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You can test this yourself with a drop of salt water on the tip and on the side of your tongue.",
+    "options": [
+     "Right: the map grew out of a misread chart from 1901. Differences between areas are small.",
+     "They are also at the sides, at the back and in other parts of the mouth.",
+     "No such zones have been found at any age.",
+     "Adding umami would not repair the map. There are no such zones."
+    ]
+   }
+  },
+  {
+   "id": "ips-chemical-senses-12",
+   "unit": "sensation-perception",
+   "topic": "chemical-senses",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these are among the five basic tastes? Select all that apply.",
+   "options": [
+    "Bitter",
+    "Vanilla",
+    "Spicy",
+    "Umami"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Sweet, salty, sour, bitter and umami. Fat is a candidate for a sixth.",
+    "options": [
+     "Right: many poisonous plants are bitter, and most people dislike it at first.",
+     "Vanilla is a smell. It has hardly any taste of its own.",
+     "Chili sets off receptors for heat and pain, not taste receptors.",
+     "Right: the savory taste of broth and ripe cheese."
+    ]
+   }
+  },
+  {
+   "id": "ips-chemical-senses-13",
+   "unit": "sensation-perception",
+   "topic": "chemical-senses",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "We have about 400 kinds of smell receptor. How can we tell far more than 400 smells apart?",
+   "options": [
+    "Each kind of receptor learns new smells as we grow up",
+    "Each smell has its own receptor, and scientists have missed most",
+    "The taste buds help out with the smells that are left over",
+    "Each smell sets off its own mix of receptors"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With 26 letters you can write a great many words.",
+    "options": [
+     "What a receptor responds to is set by its gene. Learning takes place in the brain.",
+     "The genes for these receptors have been counted.",
+     "Taste buds detect a few basic tastes.",
+     "Right: the pattern carries the message, as with the three cones in color vision."
+    ]
+   }
+  },
+  {
+   "id": "ips-chemical-senses-14",
+   "unit": "sensation-perception",
+   "topic": "chemical-senses",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The smell of floor polish takes Rina straight back to her grandmother's hallway. What about the brain helps explain this?",
+   "options": [
+    "Smell signals do not fade, since the nose does not adapt",
+    "Smell signals have a short path to the amygdala and hippocampus",
+    "Smell signals go to the occipital lobe, where pictures are stored",
+    "Smell signals are handled by the left hemisphere, along with speech"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Other cues bring back memories as well. Those from smells often feel old and full of emotion.",
+    "options": [
+     "The nose adapts quickly to a steady smell.",
+     "Right: these take part in emotion and memory. Smell gets there without a first stop in the thalamus.",
+     "The occipital lobe handles vision, and it is not a store of pictures.",
+     "Smell uses both sides."
+    ]
+   }
+  },
+  {
+   "id": "ips-chemical-senses-15",
+   "unit": "sensation-perception",
+   "topic": "chemical-senses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which person has synesthesia rather than a vivid imagination?",
+   "options": [
+    "Luz, who likes to picture a new color to go with each song that she hears",
+    "Kofi, who has seen the letter R as the same green since childhood",
+    "Nia, who sees colored spots after a bright flash",
+    "Marek, who thinks of the sea when he hears the word \"blue\""
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Researchers test people again after months. In synesthesia the pairs hardly change.",
+    "options": [
+     "She chooses the colors, and they change.",
+     "Right: the link is automatic and stays the same for years.",
+     "That is an afterimage, which most people see.",
+     "That is an ordinary association."
+    ]
+   }
+  },
+  {
+   "id": "ips-chemical-senses-16",
+   "unit": "sensation-perception",
+   "topic": "chemical-senses",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "You bite into a slice of pizza. Complete the statement.",
+   "why": {
+    "correct": "Flavor is made in the brain, not on the tongue."
+   },
+   "specific": {
+    "frame": "The salt is detected by ___ on the tongue. The scent of basil reaches receptors high in the ___. Your brain joins them, with the heat and the crunch, into one ___.",
+    "slots": {
+     "a": {
+      "label": "Salt",
+      "options": [
+       "taste buds",
+       "hair cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Hair cells are the receptors of the inner ear."
+      }
+     },
+     "b": {
+      "label": "Basil",
+      "options": [
+       "nose",
+       "throat"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Scent passes the throat, but the receptors sit higher up."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "flavor",
+       "synesthesia"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Joining taste and smell in food happens in everyone and is not synesthesia."
+      }
+     }
+    },
+    "model": "The salt is detected by taste buds. The scent of basil reaches receptors high in the nose. The brain joins them into one flavor."
+   }
+  },
+  {
+   "id": "ips-chemical-senses-17",
+   "unit": "sensation-perception",
+   "topic": "chemical-senses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Tasters rate the same yogurt as sweeter from a white bowl than from a black one. Which design would support \"the color of the bowl changes how sweet it seems\"?",
+   "options": [
+    "Each taster is told beforehand that white bowls make food seem sweeter",
+    "Each taster gets sweet yogurt in white and plain yogurt in black",
+    "Each taster picks a bowl and then rates the yogurt",
+    "Each taster gets both bowls, in mixed order, with the same yogurt"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sensory interaction is a claim about cause, so it needs an experiment.",
+    "options": [
+     "That creates demand characteristics.",
+     "Then the yogurt differs as well as the bowl.",
+     "People who choose white may differ from those who choose black.",
+     "Right: the food is the same and order effects even out."
+    ]
+   }
+  }
+ ]
+}
