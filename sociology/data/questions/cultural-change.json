@@ -1,0 +1,591 @@
+{
+ "stimuli": {
+  "cultural-change-s1": {
+   "kind": "quantitative",
+   "title": "Phones in every pocket",
+   "text": "Pew Research Center asks U.S. adults whether they own a smartphone.",
+   "source": "Pew Research Center, Mobile Fact Sheet (2026). The survey method changed in 2023 and 2024",
+   "table": {
+    "caption": "Smartphone ownership, U.S. adults",
+    "cols": [
+     "Year",
+     "Own a smartphone (%)"
+    ],
+    "rows": [
+     [
+      "2011",
+      "35"
+     ],
+     [
+      "2018",
+      "77"
+     ],
+     [
+      "2021",
+      "85"
+     ],
+     [
+      "2024",
+      "91"
+     ],
+     [
+      "2026",
+      "91"
+     ]
+    ]
+   }
+  },
+  "cultural-change-s2": {
+   "kind": "quantitative",
+   "title": "Cameras on the doorbell",
+   "text": "A town follows doorbell cameras and the rules about them.",
+   "invented": true,
+   "table": {
+    "caption": "Cameras and rules in one town (invented data for practice)",
+    "cols": [
+     "Year",
+     "Homes with a camera (%)",
+     "What happened"
+    ],
+    "rows": [
+     [
+      "2015",
+      "2",
+      "First cameras sold in local shops"
+     ],
+     [
+      "2018",
+      "19",
+      "First quarrel over a camera facing a neighbor's window"
+     ],
+     [
+      "2021",
+      "44",
+      "Most residents say it is polite to tell visitors"
+     ],
+     [
+      "2024",
+      "58",
+      "Town law: a camera may not record inside other homes"
+     ]
+    ]
+   }
+  },
+  "cultural-change-s3": {
+   "kind": "text",
+   "title": "Three branches of one noodle shop",
+   "text": "Read this account.",
+   "source": "Invented passage for practice",
+   "passage": "Mama Lin's began in Taipei. In its Mumbai branch the beef noodles are gone, and the best seller is a paneer broth with green chili. In Berlin the bowls are larger, and there is a table for dogs under the window. In all three cities the red lanterns, the logo and the app are the same. A regular in Mumbai was surprised to hear that the shop was foreign. In Taipei, meanwhile, the Mumbai broth has gone on the menu, under the name \"Bombay winter\"."
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-cultural-change-1",
+   "unit": "culture",
+   "topic": "cultural-change",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is culture lag?",
+   "options": [
+    "The time that a new product takes to reach the shops",
+    "The strain felt by a person who moves to another country",
+    "The gap between rich and poor in who owns new devices first",
+    "A delay between new things and the rules for them"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The thing arrives first. The manners and laws come later.",
+    "options": [
+     "That is about supply. Lag concerns rules, beliefs and habits.",
+     "That is culture shock.",
+     "That is a gap between people, not between things and rules.",
+     "Right: William Ogburn, who named it in 1922, saw things changing faster than rules."
+    ]
+   }
+  },
+  {
+   "id": "sgy-cultural-change-2",
+   "unit": "culture",
+   "topic": "cultural-change",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points a year, on average, did ownership rise from 2011 to 2018?",
+   "stimulus": "cultural-change-s1",
+   "why": {
+    "correct": "$\\frac{77 - 35}{7} = \\frac{42}{7} = 6$ points a year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        77,
+        35
+       ]
+      },
+      7
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points per year",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 42,
+      "why": "That is the whole rise. Divide it by the 7 years."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-cultural-change-3",
+   "unit": "culture",
+   "topic": "cultural-change",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many points a year did it rise from 2018 to 2024? Give one decimal.",
+   "stimulus": "cultural-change-s1",
+   "why": {
+    "correct": "$\\frac{91 - 77}{6} = \\frac{14}{6} = 2.3$ points a year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        91,
+        77
+       ]
+      },
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points per year",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "That is the whole rise. Divide it by the 6 years."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-cultural-change-4",
+   "unit": "culture",
+   "topic": "cultural-change",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the rise slow down?",
+   "stimulus": "cultural-change-s1",
+   "options": [
+    "Few people without one were left",
+    "Smartphones became less useful after the year 2018",
+    "People began to give up the phones that they had",
+    "The first seven years are longer than the last six"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Slow, fast, slow: that is the usual shape.",
+    "options": [
+     "Right: near the top of the curve there is little room to grow, and some people do not want one.",
+     "Nothing in the table suggests that, and ownership kept rising.",
+     "Then the figure would have fallen.",
+     "One year does not explain a drop from 6 points a year to 2.3."
+    ]
+   }
+  },
+  {
+   "id": "sgy-cultural-change-5",
+   "unit": "culture",
+   "topic": "cultural-change",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What should you keep in mind when you compare 2021 with 2024?",
+   "stimulus": "cultural-change-s1",
+   "options": [
+    "The number of adults changed between the two surveys",
+    "Phones were cheaper in 2021 than in 2024",
+    "Those asked in 2021 were not asked again in 2024",
+    "The way of asking changed between the two surveys"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Read the note under the table.",
+    "options": [
+     "The figures are percents, so a larger population does not matter by itself.",
+     "Price could affect ownership. It would not make the comparison unfair.",
+     "For the share in a population, new samples are fine.",
+     "Right: part of a small difference may come from the method."
+    ]
+   }
+  },
+  {
+   "id": "sgy-cultural-change-6",
+   "unit": "culture",
+   "topic": "cultural-change",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many years passed between the first cameras and the town law?",
+   "stimulus": "cultural-change-s2",
+   "why": {
+    "correct": "$2024 - 2015 = 9$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2024,
+      2015
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the time from the first quarrel. The lag starts with the new thing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-cultural-change-7",
+   "unit": "culture",
+   "topic": "cultural-change",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What came first, the custom or the law?",
+   "stimulus": "cultural-change-s2",
+   "options": [
+    "The law, since customs grow out of written rules",
+    "The custom of telling visitors came first",
+    "Both together, since they concern the same camera",
+    "Neither, since cameras are material culture"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Manners often react sooner than parliaments.",
+    "options": [
+     "In this town the order was the reverse.",
+     "Right: an informal norm grew by 2021, and the formal one followed in 2024.",
+     "They are three years apart in the table.",
+     "The cameras are. The custom and the law about them are not."
+    ]
+   }
+  },
+  {
+   "id": "sgy-cultural-change-8",
+   "unit": "culture",
+   "topic": "cultural-change",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A critic says, \"Culture lag makes it sound as if technology simply happens and people must catch up.\" What does the critic want added?",
+   "stimulus": "cultural-change-s2",
+   "options": [
+    "People and firms choose which technology is made",
+    "Laws are passed faster than new devices are made",
+    "Technology has little effect on how people live",
+    "Older people learn to use devices more slowly than the young"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Beliefs can move first too. Demands for cleaner cars came before the cars did.",
+    "options": [
+     "Right: values and interests come before the device as well as after it.",
+     "The table shows the opposite here.",
+     "The critic does not deny the effect. The objection is to a one-way story.",
+     "That may be so, but it is not a criticism of the idea."
+    ]
+   }
+  },
+  {
+   "id": "sgy-cultural-change-9",
+   "unit": "culture",
+   "topic": "cultural-change",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the paneer broth in Mumbai show?",
+   "stimulus": "cultural-change-s3",
+   "options": [
+    "Cultural leveling: food is the same in the three cities",
+    "Culture lag: customs are slow to accept new soup",
+    "Culture shock among the customers in Mumbai",
+    "Glocalization: a chain fitted itself to local food"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Global and local, melted into one word.",
+    "options": [
+     "The logo is the same. The menu differs.",
+     "The soup was made to fit the customs.",
+     "The regulars did not even know that it was foreign.",
+     "Right: a form from abroad took on a local filling."
+    ]
+   }
+  },
+  {
+   "id": "sgy-cultural-change-10",
+   "unit": "culture",
+   "topic": "cultural-change",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does \"Bombay winter\" on the Taipei menu show?",
+   "stimulus": "cultural-change-s3",
+   "options": [
+    "Diffusion runs in one direction, from rich to poor countries",
+    "Taipei has lost its own way of making noodles",
+    "Diffusion can run back to the place of origin",
+    "The chain has stopped being the same business"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Borrowing is rarely one-way, and it rarely leaves things unchanged.",
+    "options": [
+     "Here it ran from Mumbai to Taipei.",
+     "One dish was added. Nothing was lost.",
+     "Right: the broth changed abroad and returned as something new.",
+     "The logo, lanterns and app are shared."
+    ]
+   }
+  },
+  {
+   "id": "sgy-cultural-change-11",
+   "unit": "culture",
+   "topic": "cultural-change",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts in the account support the idea of cultural leveling?",
+   "stimulus": "cultural-change-s3",
+   "options": [
+    "The table for dogs in the Berlin branch",
+    "The same lanterns, logo and app in all three cities",
+    "The missing beef noodles in the Mumbai branch",
+    "The name \"Bombay winter\" on the menu in Taipei"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Leveling and local reshaping often happen in the same shop.",
+    "options": [
+     "That is a local touch.",
+     "Right: in these respects the three places have grown more alike.",
+     "That is a fit with local habits.",
+     "That is an exchange and adds variety."
+    ]
+   }
+  },
+  {
+   "id": "sgy-cultural-change-12",
+   "unit": "culture",
+   "topic": "cultural-change",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Someone puts wheels on a suitcase. Wheels and suitcases had both existed for a long time. What is this?",
+   "options": [
+    "An invention",
+    "A discovery",
+    "Cultural diffusion",
+    "Cultural leveling"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It then took a long time to catch on. Some men are said to have thought that wheels were for people who could not carry a bag.",
+    "options": [
+     "Right: known things were combined in a new way.",
+     "A discovery finds something that was already there, such as a new moon.",
+     "That is the spread of something from place to place.",
+     "That is the growing likeness of cultures."
+    ]
+   }
+  },
+  {
+   "id": "sgy-cultural-change-13",
+   "unit": "culture",
+   "topic": "cultural-change",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A fashion house sells a pattern that belongs to a small people's mourning dress. Which points matter in judging whether this is cultural appropriation? Select all that apply.",
+   "options": [
+    "Whether the people were asked and credited",
+    "Whether the pattern has a sacred or serious meaning to them",
+    "Who has had more power and who earns the money",
+    "Whether the dress sells well",
+    "Whether the pattern looks good in the shop window",
+    "Whether the house is based in a capital city"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Others reply that cultures have always borrowed and that no one owns a style. The disagreement is about where fair exchange ends.",
+    "options": [
+     "Right: permission and credit are at the center of the complaint.",
+     "Right: using a mourning sign as decoration can hurt.",
+     "Right: the idea concerns unequal exchange, not every borrowing.",
+     "Not right: sales show demand and settle nothing about fairness.",
+     "Not right: beauty is not the issue.",
+     "Not right: the address does not matter."
+    ]
+   }
+  },
+  {
+   "id": "sgy-cultural-change-14",
+   "unit": "culture",
+   "topic": "cultural-change",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which question about a new farming method did studies of diffusion teach researchers to ask?",
+   "options": [
+    "Is the method better, since better methods spread by themselves?",
+    "Is the method new, since people like whatever is new?",
+    "Whom do farmers trust, and whom do they see trying it?",
+    "Is the method foreign, since foreign methods are refused?"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Everett Rogers built his work on diffusion on studies of this kind.",
+    "options": [
+     "Many good ideas have spread slowly or not at all.",
+     "Many people wait until others have tried it.",
+     "Right: new things travel along ties between people, not by quality alone.",
+     "Some are refused and many are taken up."
+    ]
+   }
+  },
+  {
+   "id": "sgy-cultural-change-15",
+   "unit": "culture",
+   "topic": "cultural-change",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A grandmother refuses to pay by phone. What would a sociologist look at before calling her backward?",
+   "options": [
+    "How many years she has lived in the same street",
+    "What cash does for her, such as keeping track and staying private",
+    "Whether her grandchildren are ashamed of her",
+    "Which kind of phone would be the easiest one for her to buy"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "People who do not adopt something are not simply late.",
+    "options": [
+     "That says little about why she prefers cash.",
+     "Right: a refusal can have good reasons.",
+     "That is about their feelings, not her reasons.",
+     "That assumes that she ought to change."
+    ]
+   }
+  },
+  {
+   "id": "sgy-cultural-change-16",
+   "unit": "culture",
+   "topic": "cultural-change",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the account of email at work.",
+   "why": {
+    "correct": "Some would say that the rules for email are still being settled."
+   },
+   "specific": {
+    "frame": "Email reached offices before anyone knew how fast one had to answer. That gap is ___. Its spread from universities to offices around the world is ___.",
+    "slots": {
+     "a": {
+      "label": "Gap",
+      "options": [
+       "culture lag",
+       "cultural leveling"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is when cultures grow more alike."
+      }
+     },
+     "b": {
+      "label": "Spread",
+      "options": [
+       "diffusion",
+       "innovation",
+       "co-optation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The invention came earlier. This is its spread.",
+       "2": "That is when a challenge is taken over and sold."
+      }
+     }
+    },
+    "model": "Email reached offices before anyone knew how fast one had to answer. That gap is culture lag. Its spread around the world is diffusion."
+   }
+  },
+  {
+   "id": "sgy-cultural-change-17",
+   "unit": "culture",
+   "topic": "cultural-change",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two sisters argue. One says that streaming makes music everywhere sound alike. The other says that she now hears songs in languages that she had never heard before. Who describes diffusion?",
+   "options": [
+    "The first, since diffusion means that cultures become alike",
+    "The second, since diffusion means that variety grows without end",
+    "Neither, since songs are not things that can spread",
+    "Both of them, with different results"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask what spreads, and what it does when it arrives.",
+    "options": [
+     "That is one possible result. Diffusion is the spread itself.",
+     "That is another possible result.",
+     "Ideas, habits and songs spread as well as objects do.",
+     "Right: the same spread can level some things and mix others."
+    ]
+   }
+  }
+ ]
+}
