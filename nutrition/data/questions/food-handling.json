@@ -1,0 +1,677 @@
+{
+ "stimuli": {
+  "food-handling-s1": {
+   "kind": "quantitative",
+   "title": "Off the grill",
+   "text": "A cook measures the middle of each food with a thermometer.",
+   "source": "USDA Food Safety and Inspection Service (Kitchen Companion), read December 2026. The measured values are invented",
+   "table": {
+    "caption": "Safe temperatures and one invented barbecue",
+    "cols": [
+     "Food",
+     "Measured",
+     "USDA safe temperature"
+    ],
+    "rows": [
+     [
+      "Chicken thighs",
+      "158 °F",
+      "165 °F"
+     ],
+     [
+      "Burgers of ground beef",
+      "161 °F",
+      "160 °F"
+     ],
+     [
+      "Pork chops",
+      "146 °F",
+      "145 °F and a rest of 3 minutes"
+     ],
+     [
+      "Salmon",
+      "139 °F",
+      "145 °F"
+     ]
+    ]
+   }
+  },
+  "food-handling-s2": {
+   "kind": "quantitative",
+   "title": "Rice for the choir",
+   "text": "A choir cooks rice at 5 pm. It stands on the counter in a warm kitchen. A bacterium that survived as spores wakes up and doubles every 30 minutes.",
+   "invented": true,
+   "table": {
+    "caption": "Growth on the counter (invented data for practice)",
+    "cols": [
+     "Time",
+     "Bacteria in a gram"
+    ],
+    "rows": [
+     [
+      "5:00 pm",
+      "50"
+     ],
+     [
+      "6:00 pm",
+      "200"
+     ],
+     [
+      "7:00 pm",
+      "800"
+     ],
+     [
+      "8:00 pm",
+      "?"
+     ]
+    ]
+   }
+  },
+  "food-handling-s3": {
+   "kind": "quantitative",
+   "title": "A camera in the kitchen",
+   "text": "Researchers film 200 volunteers who cook a chicken dish and a salad. A harmless marker virus was put on the raw chicken.",
+   "invented": true,
+   "table": {
+    "caption": "Results of the filming (invented data for practice) (invented data for practice)",
+    "cols": [
+     "What happened",
+     "Volunteers"
+    ],
+    "rows": [
+     [
+      "Used a thermometer",
+      "68"
+     ],
+     [
+      "Washed hands for 20 seconds after touching the chicken",
+      "46"
+     ],
+     [
+      "Rinsed the raw chicken in the sink",
+      "74"
+     ],
+     [
+      "Marker later found in the salad",
+      "52"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-food-handling-1",
+   "unit": "food-safety",
+   "topic": "food-handling",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which foods have to go back on the grill?",
+   "stimulus": "food-handling-s1",
+   "options": [
+    "Chicken and nothing else",
+    "Burgers and pork",
+    "Chicken and salmon",
+    "Pork and salmon"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare each food with its own line, not with one number for the whole grill.",
+    "options": [
+     "One more food is below its line.",
+     "Both are above their lines.",
+     "Right: 158 is below 165, and 139 is below 145.",
+     "The pork has reached 145 °F."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-handling-2",
+   "unit": "food-safety",
+   "topic": "food-handling",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does ground beef need 160 °F, while a beef steak needs 145 °F?",
+   "stimulus": "food-handling-s1",
+   "options": [
+    "Ground beef has more protein",
+    "Grinding mixes germs from the surface into the middle",
+    "A steak is free of germs",
+    "Ground beef is thinner, so it needs a higher temperature to cook through in the same time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same holds for ground pork, veal and lamb.",
+    "options": [
+     "Protein does not decide the safe temperature.",
+     "Right: a whole steak carries its germs on the outside, where the heat is greatest.",
+     "It has them, mostly on the surface.",
+     "Thickness changes the time, not the safe temperature."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-handling-3",
+   "unit": "food-safety",
+   "topic": "food-handling",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the three minutes of rest do for the pork?",
+   "stimulus": "food-handling-s1",
+   "options": [
+    "They let the germs leave with the juice",
+    "They cool the meat down so that germs die of cold",
+    "They add flavor and tenderness, and have nothing to do with safety",
+    "The middle stays hot, which goes on killing germs"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A lower temperature held for longer can kill as many germs as a higher one held briefly.",
+    "options": [
+     "Germs do not leave that way.",
+     "Cold does not kill most germs.",
+     "The rest is part of the safety rule.",
+     "Right: time at a temperature counts, not just the peak."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-handling-4",
+   "unit": "food-safety",
+   "topic": "food-handling",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many bacteria are in a gram at 8:00 pm?",
+   "stimulus": "food-handling-s2",
+   "why": {
+    "correct": "3 hours hold 6 doublings. $50 \\times 2^6 = 50 \\times 64 = 3{,}200$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      50,
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "bacteria",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50,
+        6
+       ]
+      },
+      "why": "Six doublings multiply by $2^6$, not by 6."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        800,
+        2
+       ]
+      },
+      "why": "One hour holds two doublings here, so multiply 800 by 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-handling-5",
+   "unit": "food-safety",
+   "topic": "food-handling",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a refrigerator the same bacterium doubles about once in 24 hours. How many are in a gram after 3 days there, starting with 50?",
+   "stimulus": "food-handling-s2",
+   "why": {
+    "correct": "3 days hold 3 doublings. $50 \\times 2^3 = 400$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      50,
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "bacteria",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50,
+        {
+         "fn": "pow",
+         "args": [
+          2,
+          6
+         ]
+        }
+       ]
+      },
+      "why": "That is the number of doublings on the counter. In the cold there are three."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-handling-6",
+   "unit": "food-safety",
+   "topic": "food-handling",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the comparison show about a refrigerator?",
+   "stimulus": "food-handling-s2",
+   "options": [
+    "It slows growth and does not stop it",
+    "It kills germs within a day",
+    "It has no effect on this bacterium",
+    "It makes food safe for as long as you like"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "That is why leftovers have a time limit even in the cold.",
+    "options": [
+     "Right: 400 after three days, against 3,200 after three hours.",
+     "The number still rises.",
+     "The difference is large.",
+     "The number goes on doubling, day after day."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-handling-7",
+   "unit": "food-safety",
+   "topic": "food-handling",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The choir reheats the rice at 9 pm until it steams. Is it safe now?",
+   "stimulus": "food-handling-s2",
+   "options": [
+    "Yes, since the steam has killed the bacteria and their spores",
+    "Not surely: a heat-stable toxin may be in it",
+    "Yes, since rice is a dry food",
+    "No, since steam brings new spores"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Four hours in the danger zone is twice what the rule allows. It belongs in the trash.",
+    "options": [
+     "A toxin may remain, and spores can survive.",
+     "Right: <i>Bacillus cereus</i> in rice can make one.",
+     "Cooked rice is moist, and germs grow well in it.",
+     "Steam adds none."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-handling-8",
+   "unit": "food-safety",
+   "topic": "food-handling",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "In what percent of the kitchens did the marker reach the salad?",
+   "stimulus": "food-handling-s3",
+   "why": {
+    "correct": "$\\frac{52}{200} \\times 100 = 26\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      52,
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        52,
+        74
+       ]
+      },
+      "why": "Divide by the 200 kitchens, not by those who rinsed the chicken."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-handling-9",
+   "unit": "food-safety",
+   "topic": "food-handling",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the spread from chicken to salad called, and why is the salad the problem?",
+   "stimulus": "food-handling-s3",
+   "options": [
+    "Fermentation, since salad turns sour",
+    "Rest time, since the salad stood on the counter for too long before the meal",
+    "Cross-contamination, since salad gets no heat later",
+    "Intoxication, since the chicken makes a poison"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Raw meat and food that is eaten raw need separate boards, knives and hands.",
+    "options": [
+     "Nothing is fermented here.",
+     "That word belongs to cooked meat.",
+     "Right: germs on the chicken will be cooked, those on the salad will not.",
+     "A marker has only moved from place to place."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-handling-10",
+   "unit": "food-safety",
+   "topic": "food-handling",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do food agencies advise against rinsing raw chicken?",
+   "stimulus": "food-handling-s3",
+   "options": [
+    "Water makes the meat tough",
+    "Rinsing takes away most of the vitamins",
+    "Cold water makes the bacteria grow quickly",
+    "Drops carry germs around the sink, and cooking kills them anyway"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Firm fruits and vegetables are a different case: rinse them under running water.",
+    "options": [
+     "That is about taste, not safety.",
+     "It does not, and that is not the reason.",
+     "They do not grow quickly in the cold.",
+     "Right: rinsing adds risk without a benefit."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-handling-11",
+   "unit": "food-safety",
+   "topic": "food-handling",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the temperature danger zone?",
+   "options": [
+    "40 to 140 °F",
+    "0 to 32 °F",
+    "145 to 165 °F",
+    "32 to 40 °F, the range inside a refrigerator that works well"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cold food belongs at 40 °F or below, hot food at 140 °F or above.",
+    "options": [
+     "Right: 4 to 60 °C.",
+     "That is frozen food.",
+     "Those are cooking temperatures.",
+     "Growth is slow there."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-handling-12",
+   "unit": "food-safety",
+   "topic": "food-handling",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "It is 95 °F at a park. Sliced melon, chicken salad and hot dogs come out of the cooler at noon. By when should the leftovers be back on ice?",
+   "options": [
+    "By 12:20 pm",
+    "By 1 pm",
+    "By 2 pm",
+    "By 4 pm, if the food stood in the shade"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In great heat germs double faster, so the time is cut in half.",
+    "options": [
+     "That is stricter than the rule.",
+     "Right: above 90 °F the limit is one hour.",
+     "Two hours is the limit up to 90 °F.",
+     "Shade does not cool it below 40 °F."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-handling-13",
+   "unit": "food-safety",
+   "topic": "food-handling",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "How should a big pot of soup be cooled for the refrigerator?",
+   "options": [
+    "Leave it on the stove overnight",
+    "Close the lid and wrap it in towels",
+    "Divide it into shallow containers",
+    "Add salt until it is cold"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Hot food may go straight into the refrigerator. Leave a little space for air around it.",
+    "options": [
+     "It spends hours in the danger zone.",
+     "That keeps it warm.",
+     "Right: a thin layer loses heat fast.",
+     "Salt does not cool it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-handling-14",
+   "unit": "food-safety",
+   "topic": "food-handling",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which ways of thawing meat are safe? Select all that apply.",
+   "options": [
+    "On the counter overnight",
+    "In the refrigerator",
+    "In cold water, in a closed bag, with new water every 30 minutes",
+    "In the sun behind a window"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "A microwave works as well, if the meat is cooked right after. Freezing stops growth, but most germs wake up again.",
+    "options": [
+     "The outside sits in the danger zone while the middle is still frozen.",
+     "Right: it stays at 40 °F or below. It takes time.",
+     "Right: cook it right after.",
+     "That is the danger zone at its best for germs."
+    ]
+   }
+  },
+  {
+   "id": "ntr-food-handling-15",
+   "unit": "food-safety",
+   "topic": "food-handling",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the four steps.",
+   "why": {
+    "correct": "Agencies in the US teach these steps as clean, separate, cook and chill."
+   },
+   "specific": {
+    "frame": "___ your hands for 20 seconds. ___ raw meat from food that is eaten raw. Cook to a safe internal temperature and check it with ___. Chill leftovers within ___.",
+    "slots": {
+     "a": {
+      "label": "Step",
+      "options": [
+       "Wash",
+       "Rinse without soap",
+       "Dry"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Soap lifts off grease and germs.",
+       "2": "Drying comes after the washing."
+      }
+     },
+     "b": {
+      "label": "Step",
+      "options": [
+       "Separate",
+       "Mix",
+       "Marinate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That spreads germs.",
+       "2": "It does not keep germs apart."
+      }
+     },
+     "c": {
+      "label": "Tool",
+      "options": [
+       "a thermometer",
+       "a look at the color",
+       "a knife and clear juice"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Burgers can turn brown before they are safe.",
+       "2": "Juice can run clear too early."
+      }
+     },
+     "d": {
+      "label": "Time",
+      "options": [
+       "two hours",
+       "one day",
+       "six hours"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is far too long.",
+       "2": "Many doublings fit into six hours."
+      }
+     }
+    },
+    "model": "Wash, separate, cook with a thermometer, and chill within two hours."
+   }
+  },
+  {
+   "id": "ntr-food-handling-16",
+   "unit": "food-safety",
+   "topic": "food-handling",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A frozen turkey weighs 15 pounds. In a refrigerator it needs about 24 hours for each 5 pounds. How many days does thawing take? Write the calculation.",
+   "why": {
+    "correct": "$\\frac{15}{5} = 3$ periods of 24 hours, so 3 days."
+   },
+   "setup": {
+    "answer": "15 / 5",
+    "mistakes": [
+     {
+      "expr": "15 / 24",
+      "why": "Divide the weight by the 5 pounds that thaw in one day."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       15,
+       5
+      ]
+     },
+     "prob": false,
+     "unit": "days",
+     "askUnit": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "ntr-food-handling-17",
+   "unit": "food-safety",
+   "topic": "food-handling",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"The leftovers have been in the refrigerator for a week, but they smell fine.\" What is the best reply?",
+   "options": [
+    "Smell is a good test, so they can be eaten if they are heated well",
+    "They are fine as long as the lid was closed",
+    "Germs do not grow in cold food",
+    "USDA gives cooked leftovers three to four days, and smell proves little"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Freeze what you will not eat in that time.",
+    "options": [
+     "Germs that make people ill often have no smell, and some toxins survive heat.",
+     "The number of germs still rises.",
+     "<i>Listeria</i> even grows in a refrigerator.",
+     "Right: count the days."
+    ]
+   }
+  }
+ ]
+}

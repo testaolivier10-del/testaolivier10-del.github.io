@@ -2411,7 +2411,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "handling food safely explained"
   },
@@ -12338,6 +12342,74 @@
    "dependsOn": [
     "incubation-period"
    ]
+  },
+  {
+   "id": "temperature-danger-zone",
+   "term": "temperature danger zone",
+   "aliases": [
+    "danger zone"
+   ],
+   "taughtIn": "food-handling",
+   "dependsOn": []
+  },
+  {
+   "id": "two-hour-rule",
+   "term": "two-hour rule",
+   "aliases": [],
+   "taughtIn": "food-handling",
+   "dependsOn": [
+    "temperature-danger-zone"
+   ]
+  },
+  {
+   "id": "safe-internal-temperature",
+   "term": "safe internal temperature",
+   "aliases": [
+    "safe internal temperatures",
+    "safe minimum internal temperature"
+   ],
+   "taughtIn": "food-handling",
+   "dependsOn": [
+    "foodborne-infection"
+   ]
+  },
+  {
+   "id": "rest-time-meat",
+   "term": "rest time (of cooked meat)",
+   "aliases": [],
+   "taughtIn": "food-handling",
+   "dependsOn": [
+    "safe-internal-temperature"
+   ]
+  },
+  {
+   "id": "cross-contamination",
+   "term": "cross-contamination",
+   "aliases": [],
+   "taughtIn": "food-handling",
+   "dependsOn": [
+    "foodborne-infection"
+   ]
+  },
+  {
+   "id": "doubling-time-bacteria",
+   "term": "doubling time (of bacteria)",
+   "aliases": [
+    "doubling time"
+   ],
+   "taughtIn": "food-handling",
+   "dependsOn": [
+    "temperature-danger-zone"
+   ]
+  },
+  {
+   "id": "bacterial-spore",
+   "term": "bacterial spore",
+   "aliases": [
+    "bacterial spores"
+   ],
+   "taughtIn": "food-handling",
+   "dependsOn": []
   }
  ],
  "circularDependencies": []
