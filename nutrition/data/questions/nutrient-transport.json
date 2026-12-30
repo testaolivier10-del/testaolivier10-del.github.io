@@ -1,0 +1,692 @@
+{
+ "stimuli": {
+  "nutrient-transport-s1": {
+   "kind": "quantitative",
+   "title": "Glucose in three veins",
+   "text": "Blood glucose of one adult, measured before breakfast and 45 minutes after a glass of orange juice with toast. Units are mg per dL.",
+   "invented": true,
+   "table": {
+    "caption": "Glucose (mg per dL) (invented data for practice)",
+    "cols": [
+     "Vein",
+     "Before",
+     "45 minutes after"
+    ],
+    "rows": [
+     [
+      "Portal vein",
+      "80",
+      "185"
+     ],
+     [
+      "Vein leaving the liver",
+      "87",
+      "132"
+     ],
+     [
+      "Vein in the arm",
+      "84",
+      "126"
+     ]
+    ]
+   }
+  },
+  "nutrient-transport-s2": {
+   "kind": "quantitative",
+   "title": "Which road did it take?",
+   "text": "A volunteer eats a meal with four labeled nutrients. Fluid from the main lymphatic vessel is collected, and so is blood from the portal vein. The table shows where the absorbed label turned up.",
+   "invented": true,
+   "table": {
+    "caption": "Two roads for four nutrients (invented data for practice)",
+    "cols": [
+     "Labeled nutrient",
+     "In lymph (%)",
+     "In the portal vein (%)"
+    ],
+    "rows": [
+     [
+      "Glucose",
+      "1",
+      "99"
+     ],
+     [
+      "Amino acid",
+      "1",
+      "99"
+     ],
+     [
+      "Fatty acid with 18 carbons",
+      "94",
+      "6"
+     ],
+     [
+      "Fatty acid with 10 carbons",
+      "8",
+      "92"
+     ]
+    ]
+   }
+  },
+  "nutrient-transport-s3": {
+   "kind": "quantitative",
+   "title": "Cloudy plasma",
+   "text": "Two adults eat breakfasts with the same number of kcal. One has toast with butter, and the other has toast with jam. The cloudiness of their blood plasma is measured with a light meter.",
+   "invented": true,
+   "table": {
+    "caption": "Cloudiness of plasma (light meter units) (invented data for practice)",
+    "cols": [
+     "Hours after breakfast",
+     "Butter",
+     "Jam"
+    ],
+    "rows": [
+     [
+      "0",
+      "8",
+      "9"
+     ],
+     [
+      "1",
+      "15",
+      "9"
+     ],
+     [
+      "3",
+      "58",
+      "10"
+     ],
+     [
+      "5",
+      "31",
+      "9"
+     ],
+     [
+      "8",
+      "10",
+      "8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-nutrient-transport-1",
+   "unit": "digestion-absorption",
+   "topic": "nutrient-transport",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does the portal vein take blood from the intestines?",
+   "options": [
+    "Straight to the heart",
+    "To the liver",
+    "To the kidneys",
+    "Back to the stomach and then to the skin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A portal vein links two sets of capillaries: here, those of the gut and those of the liver.",
+    "options": [
+     "That is where most veins lead. This one stops at the liver first.",
+     "Right: the liver sees most nutrients before the rest of the body does.",
+     "The kidneys get their blood from an artery.",
+     "The portal vein drains the stomach. It does not supply it."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-transport-2",
+   "unit": "digestion-absorption",
+   "topic": "nutrient-transport",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many mg per dL did glucose rise in the portal vein?",
+   "stimulus": "nutrient-transport-s1",
+   "why": {
+    "correct": "$185 - 80 = 105$ mg per dL, the largest rise of the three."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      185,
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "mg/dL",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        126,
+        84
+       ]
+      },
+      "why": "That is the vein in the arm. Use the first row."
+     },
+     {
+      "value": 185,
+      "why": "That is the value after the meal. Subtract the value before it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-transport-3",
+   "unit": "digestion-absorption",
+   "topic": "nutrient-transport",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After the meal, blood enters the liver at 185 and leaves it at 132. What did the liver do?",
+   "stimulus": "nutrient-transport-s1",
+   "options": [
+    "It took up part of the glucose",
+    "It made new glucose and added it",
+    "It sent the glucose back to the intestine",
+    "It let the blood pass without any change"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare what goes in with what comes out. The liver softens the rise for the rest of the body.",
+    "options": [
+     "Right: the liver stores some and lets the rest pass.",
+     "Then the blood would leave with more than it came in with.",
+     "Glucose is not returned to the gut.",
+     "The value fell by 53 mg per dL."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-transport-4",
+   "unit": "digestion-absorption",
+   "topic": "nutrient-transport",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Before breakfast the blood leaves the liver with more glucose than it had on the way in. What does that show?",
+   "stimulus": "nutrient-transport-s1",
+   "options": [
+    "The adult ate during the night",
+    "The liver takes glucose out of the blood around the clock",
+    "The gut makes glucose at night",
+    "Between meals the liver releases glucose"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The liver takes up after a meal and gives back between meals.",
+    "options": [
+     "Then the portal vein would have the highest value.",
+     "Then the blood would leave with less.",
+     "The portal vein comes from the gut and has the lowest value.",
+     "Right: it gives back some of what it stored."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-transport-5",
+   "unit": "digestion-absorption",
+   "topic": "nutrient-transport",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which nutrient traveled mainly by lymph?",
+   "stimulus": "nutrient-transport-s2",
+   "options": [
+    "Glucose",
+    "The amino acid",
+    "The fatty acid with 18 carbons",
+    "The fatty acid with 10 carbons"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Most fatty acids in food are long, with 16 or 18 carbons. That is why \"fat goes by lymph\" is a fair rule.",
+    "options": [
+     "Only 1% of it was found in lymph.",
+     "99% of it was in the portal vein.",
+     "Right: 94% of it was in lymph.",
+     "92% of it went by the portal vein."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-transport-6",
+   "unit": "digestion-absorption",
+   "topic": "nutrient-transport",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The meal had 20 g of the 18 carbon fatty acid, and 95% of it was absorbed. How many grams went by lymph?",
+   "stimulus": "nutrient-transport-s2",
+   "why": {
+    "correct": "$20 \\times 0.95 \\times 0.94 = 17.9$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20,
+      {
+       "fn": "mul",
+       "args": [
+        0.95,
+        0.94
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        20,
+        0.94
+       ]
+      },
+      "why": "That forgets that only 95% was absorbed."
+     },
+     {
+      "value": 19,
+      "why": "That is the amount absorbed. Take 94% of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-transport-7",
+   "unit": "digestion-absorption",
+   "topic": "nutrient-transport",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a rare condition, lymphatic vessels of the gut leak, and fat is lost. Some patients are given fat made of 10 carbon fatty acids. Why does that help?",
+   "stimulus": "nutrient-transport-s2",
+   "options": [
+    "Short fatty acids have more energy per gram",
+    "They enter the blood directly",
+    "They repair the walls of the vessels",
+    "They need no digestion or absorption"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read the last row of the table: shorter fatty acids take the blood road.",
+    "options": [
+     "They have a little less. The gain lies elsewhere.",
+     "Right: 92% go by the portal vein and so avoid the leaking vessels.",
+     "They are fuel, not a repair kit.",
+     "They must still be absorbed. They just leave the cell by the other road."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-transport-8",
+   "unit": "digestion-absorption",
+   "topic": "nutrient-transport",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes the plasma cloudy after the butter breakfast?",
+   "stimulus": "nutrient-transport-s3",
+   "options": [
+    "Sugar from the toast that is waiting to be used",
+    "Extra red blood cells",
+    "Drops of butter that slipped through the gut wall whole",
+    "Packages of fat that came by way of the lymph"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Milk is white for the same reason: small drops of fat in water.",
+    "options": [
+     "Dissolved sugar is clear, and the jam breakfast had more of it.",
+     "They are removed before plasma is measured.",
+     "The fat was digested, absorbed and packed again first.",
+     "Right: they scatter light, as the tiny drops in milk do."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-transport-9",
+   "unit": "digestion-absorption",
+   "topic": "nutrient-transport",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the peak at 3 hours and not in the first few minutes?",
+   "stimulus": "nutrient-transport-s3",
+   "options": [
+    "Fat must be digested, packed and sent by lymph",
+    "The light meter needs 3 hours to give a value",
+    "Fat enters the blood as soon as it is swallowed",
+    "The liver holds the fat back for the first 3 hours"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The road is longer and has more steps than the one glucose takes.",
+    "options": [
+     "Right: the stomach also lets fatty meals out slowly.",
+     "It gave a value at 0 and 1 hours as well.",
+     "Then the peak would come right away.",
+     "Packaged fat reaches the blood near the heart, before it gets to the liver."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-transport-10",
+   "unit": "digestion-absorption",
+   "topic": "nutrient-transport",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lab wants to measure fats in the blood as they are between meals. Based on the table, when should blood be drawn after a fatty meal?",
+   "stimulus": "nutrient-transport-s3",
+   "options": [
+    "After about 1 hour",
+    "After about 3 hours",
+    "After 8 hours or more",
+    "At any time, because the meal makes no difference"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is one reason some blood tests are done before breakfast.",
+    "options": [
+     "Cloudiness is already rising.",
+     "That is the peak.",
+     "Right: by then the value is back near its start.",
+     "It changed the value sevenfold."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-transport-11",
+   "unit": "digestion-absorption",
+   "topic": "nutrient-transport",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An adult has 5.2 L of blood, and the heart pumps 5.2 L a minute at rest. Two hours of easy walking raises the flow to 7.8 L a minute. How many times does the whole blood volume pass through the heart in those two hours?",
+   "why": {
+    "correct": "$7.8 \\times 120 = 936$ L in two hours. $\\frac{936}{5.2} = 180$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        7.8,
+        120
+       ]
+      },
+      5.2
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "That uses the resting flow. During the walk it is 7.8 L a minute."
+     },
+     {
+      "value": 936,
+      "why": "That is the volume in liters. Divide by the 5.2 L in the body."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-transport-12",
+   "unit": "digestion-absorption",
+   "topic": "nutrient-transport",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "A person has 3.0 g of bile acids, the parts of bile that coat fat. The whole amount goes around the loop between liver and gut 6 times a day, and 0.6 g a day is lost in stool. What percent is lost on each trip?",
+   "why": {
+    "correct": "$3.0 \\times 6 = 18$ g pass through the gut each day. $\\frac{0.6}{18} \\times 100 = 3.3\\%$ is lost on each trip."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      0.6,
+      {
+       "fn": "mul",
+       "args": [
+        3.0,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.6,
+        3.0
+       ]
+      },
+      "why": "That is the share of the amount in the body lost in a day. Spread it over 6 trips."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-transport-13",
+   "unit": "digestion-absorption",
+   "topic": "nutrient-transport",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An adult has 5.0 L of blood, and 55% of it is plasma. The plasma holds 0.90 g of glucose per liter. How many grams of glucose are in the plasma?",
+   "why": {
+    "correct": "Plasma: $0.55 \\times 5.0 = 2.75$ L. Glucose: $2.75 \\times 0.90 = 2.5$ g, about half a teaspoon. The supply has to be renewed all the time."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5.0,
+      {
+       "fn": "mul",
+       "args": [
+        0.55,
+        0.9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 4.5,
+      "why": "That uses the whole 5.0 L of blood. Only 55% of it is plasma."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5.0,
+        {
+         "fn": "mul",
+         "args": [
+          0.45,
+          0.9
+         ]
+        }
+       ]
+      },
+      "why": "45% is the share of the cells. Plasma is 55%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-transport-14",
+   "unit": "digestion-absorption",
+   "topic": "nutrient-transport",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Trace two nutrients out of a villus.",
+   "why": {
+    "correct": "Two roads leave the villus, one by blood and one by lymph."
+   },
+   "specific": {
+    "frame": "Glucose enters a ___ and reaches the ___ first. Packaged fat enters a ___ and joins the blood near the heart.",
+    "slots": {
+     "a": {
+      "label": "Vessel for glucose",
+      "options": [
+       "capillary",
+       "lacteal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The lacteal is the vessel for packaged fat."
+      }
+     },
+     "b": {
+      "label": "First stop",
+      "options": [
+       "liver",
+       "brain",
+       "kidney"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The brain gets its share later, from an artery.",
+       "2": "The portal vein leads to the liver."
+      }
+     },
+     "c": {
+      "label": "Vessel for fat",
+      "options": [
+       "lacteal",
+       "portal vein"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The packages are too large for the pores of the capillaries that lead there."
+      }
+     }
+    },
+    "model": "Glucose enters a capillary and reaches the liver first. Packaged fat enters a lacteal and joins the blood near the heart."
+   }
+  },
+  {
+   "id": "ntr-nutrient-transport-15",
+   "unit": "digestion-absorption",
+   "topic": "nutrient-transport",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Vitamins A, D, E and K dissolve in fat. Which way do they travel from the gut?",
+   "options": [
+    "By the portal vein, dissolved in plasma",
+    "By lymph, along with packaged fat",
+    "Inside red blood cells",
+    "They stay in the gut and work there"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A nutrient that dissolves in fat goes where the fat goes.",
+    "options": [
+     "They do not dissolve well in water, and plasma is mostly water.",
+     "Right: they ride in the same packages.",
+     "Those carry oxygen.",
+     "They act in many organs, such as the eyes and bones."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-transport-16",
+   "unit": "digestion-absorption",
+   "topic": "nutrient-transport",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the liver are right? Select all that apply.",
+   "options": [
+    "It gets blood from the portal vein and from an artery",
+    "It is the first stop for the fat of a buttered meal",
+    "It holds the food while enzymes work on it",
+    "It changes many medicines before they reach the rest of the body"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The liver is a gatekeeper for what is taken in by the portal vein.",
+    "options": [
+     "Right: nutrients come by one and oxygen mostly by the other.",
+     "Not right: most of that fat goes by lymph and reaches the blood near the heart.",
+     "Not right: food stays in the digestive tract.",
+     "Right: that is why some are given by a shot instead of a pill."
+    ]
+   }
+  },
+  {
+   "id": "ntr-nutrient-transport-17",
+   "unit": "digestion-absorption",
+   "topic": "nutrient-transport",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about lymph are right? Select all that apply.",
+   "options": [
+    "It is pumped around by the heart",
+    "It carries most of the glucose from a meal",
+    "It ends up in the blood",
+    "It is made by the pancreas"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Lymph is a one-way road back to the blood.",
+    "options": [
+     "Not right: squeezing muscles and valves in the vessels move it.",
+     "Not right: glucose goes by the portal vein.",
+     "Right: it empties into large veins near the heart.",
+     "Not right: it is fluid that drains from tissues."
+    ]
+   }
+  }
+ ]
+}
