@@ -1,0 +1,637 @@
+{
+ "stimuli": {
+  "social-media-soc-s1": {
+   "kind": "quantitative",
+   "title": "At the stadium gate",
+   "text": "A program at an invented stadium compares faces with a list of banned people. The table counts visitors who were not on the list.",
+   "invented": true,
+   "table": {
+    "caption": "Wrong stops in one season (invented data for practice)",
+    "cols": [
+     "Group",
+     "Visitors checked",
+     "Stopped by mistake"
+    ],
+    "rows": [
+     [
+      "Lighter-skinned visitors",
+      "8,000",
+      "40"
+     ],
+     [
+      "Darker-skinned visitors",
+      "1,000",
+      "25"
+     ]
+    ]
+   }
+  },
+  "social-media-soc-s2": {
+   "kind": "text",
+   "title": "The post about the bus",
+   "text": "Read about an invented student. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "On the way home from a lost match, Teo, 17, posted a joke for his teammates: ‘Burn the bus, burn the town.’ They laughed. They had sung the line all day. By morning his aunt had asked if he was well. The other school had sent the post to the police. A coach who had been about to offer him a place wrote, ‘We have concerns.’ Teo says, ‘On the bus everybody got it.’"
+  },
+  "social-media-soc-s3": {
+   "kind": "quantitative",
+   "title": "A month with less scrolling",
+   "text": "Researchers in an invented study let chance decide who would cut social media to 20 minutes a day. Everyone rated how happy they were from 0 to 10.",
+   "invented": true,
+   "table": {
+    "caption": "Average happiness (invented data for practice)",
+    "cols": [
+     "Group",
+     "People",
+     "Before",
+     "After four weeks"
+    ],
+    "rows": [
+     [
+      "Cut to 20 minutes",
+      "150",
+      "6.0",
+      "6.5"
+     ],
+     [
+      "Went on as usual",
+      "150",
+      "6.1",
+      "6.2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-social-media-soc-1",
+   "unit": "media-technology",
+   "topic": "social-media-soc",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is sold in surveillance capitalism, according to Shoshana Zuboff?",
+   "options": [
+    "Predictions of what people will do",
+    "The phones that people use to go online, which cost more each year",
+    "The private letters of users",
+    "Shares in the companies"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The users pay no money. They pay with traces: clicks, routes, pauses, likes.",
+    "options": [
+     "Right: records of behavior are the raw material.",
+     "Phones are sold too. This is not what sets the new business apart.",
+     "The business does not need to sell letters. It sells the chance to reach the right person.",
+     "Any corporation can sell shares."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-media-soc-2",
+   "unit": "media-technology",
+   "topic": "social-media-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the darker-skinned visitors were stopped by mistake?",
+   "stimulus": "social-media-soc-s1",
+   "why": {
+    "correct": "$\\frac{25}{1000} = 2.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      25,
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.04,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        25,
+        65
+       ]
+      },
+      "why": "You divided by the number of mistakes. Divide by the visitors in this group."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        40,
+        8000
+       ]
+      },
+      "why": "That is the other group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-media-soc-3",
+   "unit": "media-technology",
+   "topic": "social-media-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as high was their risk of a wrong stop as that of lighter-skinned visitors?",
+   "stimulus": "social-media-soc-s1",
+   "why": {
+    "correct": "$\\frac{2.5\\%}{0.5\\%} = 5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        25,
+        1000
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        40,
+        8000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40,
+        25
+       ]
+      },
+      "why": "You compared the counts. The groups differ in size, so compare the rates."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        2.5,
+        0.5
+       ]
+      },
+      "why": "That is the gap in percentage points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-media-soc-4",
+   "unit": "media-technology",
+   "topic": "social-media-soc",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The maker says, \"Our program is right 99% of the time.\" Why is this no answer to a complaint of bias?",
+   "stimulus": "social-media-soc-s1",
+   "options": [
+    "99% is a false figure",
+    "One average can hide unequal errors",
+    "A program is a machine and is therefore right or wrong by pure chance",
+    "Bias needs a person who dislikes someone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Joy Buolamwini and Timnit Gebru tested three such programs in 2018. The error rate reached 35% for darker-skinned women and stayed below 1% for lighter-skinned men. The makers then improved them.",
+    "options": [
+     "With 65 mistakes among 9,000 visitors it is true.",
+     "Right: most of the visitors checked belong to the group with few mistakes.",
+     "The mistakes fall far more often on one group.",
+     "The results are unequal whether or not anyone wished it."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-media-soc-5",
+   "unit": "media-technology",
+   "topic": "social-media-soc",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the most likely source of such unequal errors?",
+   "stimulus": "social-media-soc-s1",
+   "options": [
+    "Training pictures that showed few darker faces",
+    "A camera that chooses whom to like",
+    "Visitors who look at the camera for too short a time because they are in a hurry",
+    "The size of the stadium"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The past gets into the program through the data. That makes this a cousin of institutional racism: no one has to intend it.",
+    "options": [
+     "Right: a program is worst at what it has seen least.",
+     "Cameras have no likes.",
+     "Both groups pass the same gate.",
+     "It is the same for both groups."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-media-soc-6",
+   "unit": "media-technology",
+   "topic": "social-media-soc",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which idea explains best what went wrong?",
+   "stimulus": "social-media-soc-s2",
+   "options": [
+    "The privacy paradox",
+    "Role strain",
+    "Civil inattention, since people looked at him without speaking",
+    "Context collapse"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The term goes back to Michael Wesch, Alice Marwick and danah boyd. Marwick and boyd also described tricks to fight it: hints for insiders, second accounts, posts that vanish.",
+    "options": [
+     "This is a gap between what people say and do about their data. Teo did not speak of it.",
+     "That is a clash of demands within one role. Here several audiences meet.",
+     "People spoke to him a good deal.",
+     "Right: teammates, family, police and coach all read words meant for one bus."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-media-soc-7",
+   "unit": "media-technology",
+   "topic": "social-media-soc",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How would Erving Goffman describe Teo's evening?",
+   "stimulus": "social-media-soc-s2",
+   "options": [
+    "He gave a bad performance to his teammates",
+    "He had no self to present",
+    "A back-stage line reached a front stage",
+    "His face-to-face skills had been weakened by years of looking at a screen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "On a bus walls and faces tell you who can hear. A screen does not.",
+    "options": [
+     "They were the audience that understood.",
+     "He has several, one for each audience.",
+     "Right: he spoke as one does among teammates, and an audience was listening.",
+     "Nothing in the passage tells us this, and it is not Goffman's point."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-media-soc-8",
+   "unit": "media-technology",
+   "topic": "social-media-soc",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "\"Teo should have been more careful\" is one answer. Which one looks at social structure?",
+   "stimulus": "social-media-soc-s2",
+   "options": [
+    "Teo's teammates should have warned him that night",
+    "Sites are built to spread, and records last",
+    "Seventeen is a difficult age for anybody",
+    "His coach is a strict man"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Both answers can be true together. The second one tells us what could be changed for more than one boy.",
+    "options": [
+     "This moves the blame to other persons.",
+     "Right: the design makes one slip public and permanent for millions of teenagers.",
+     "This may be true. It says nothing about the setting.",
+     "This is one more trait of one person."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-media-soc-9",
+   "unit": "media-technology",
+   "topic": "social-media-soc",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many points more did happiness rise in the group that cut back?",
+   "stimulus": "social-media-soc-s3",
+   "why": {
+    "correct": "$0.5 - 0.1 = 0.4$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        6.5,
+        6.0
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        6.2,
+        6.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "tol": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        6.5,
+        6.0
+       ]
+      },
+      "why": "The other group rose as well. Subtract its change."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        6.5,
+        6.2
+       ]
+      },
+      "why": "The groups did not start at the same level. Compare the changes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-media-soc-10",
+   "unit": "media-technology",
+   "topic": "social-media-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does chance do for this study?",
+   "stimulus": "social-media-soc-s3",
+   "options": [
+    "It makes the effect larger",
+    "It makes sure that each person follows the rules for the whole four weeks",
+    "It makes the 300 people a mirror of the country",
+    "It makes the groups alike at the start"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A survey that finds unhappy teenagers online more often cannot tell which came first.",
+    "options": [
+     "It has no influence on the size of the effect.",
+     "Some may cheat. Chance decides just who is asked to cut.",
+     "That would call for a random sample. This is random assignment.",
+     "Right: then the later difference is probably due to the cut."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-media-soc-11",
+   "unit": "media-technology",
+   "topic": "social-media-soc",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A headline reads, \"Social media makes a generation miserable.\" Why does the study not support it?",
+   "stimulus": "social-media-soc-s3",
+   "options": [
+    "The study found that cutting back made people less happy",
+    "Studies with 300 people have no value",
+    "0.4 of 10 points in four weeks is a small effect",
+    "Happiness cannot be put into figures, and a study of it is a waste of money and time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Reviews of the research find small average effects, larger ones for some people, and open questions about heavy use, sleep and bullying. Scholars still argue over how to read them.",
+    "options": [
+     "They became a little happier.",
+     "For a clear effect of this kind 300 can do.",
+     "Right: it speaks neither of misery nor of a whole generation.",
+     "Ratings are rough, and they do carry information."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-media-soc-12",
+   "unit": "media-technology",
+   "topic": "social-media-soc",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A store puts up cameras. Half of them are empty boxes, and a sign says so without telling which. Thefts fall. Whose idea does this show?",
+   "options": [
+    "Zuboff's, on surveillance capitalism",
+    "Foucault's, on the panopticon",
+    "Durkheim's, on collective effervescence",
+    "Gerbner's, on many hours of television and what they do to a person's view of the world"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Jeremy Bentham designed the prison in the 1780s. Michel Foucault used it in 1975 as a picture of modern power.",
+    "options": [
+     "No data is collected and sold here.",
+     "Right: not knowing if you are watched is enough to make you watch yourself.",
+     "This is the energy of people gathered together.",
+     "No one is watching a program here."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-media-soc-13",
+   "unit": "media-technology",
+   "topic": "social-media-soc",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "\"Everybody lives in a bubble of their own opinions.\" What have studies of real browsing and feeds mostly found?",
+   "options": [
+    "Most people see mixed sources, a small group does not",
+    "Programs show each person nothing but opposing views",
+    "People offline have friends with more mixed views than their contacts online",
+    "Bubbles are found among the young and not among other people"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A bubble may come from the program or from us: homophily, the choice of people like ourselves, is older than any website.",
+    "options": [
+     "Right: strong bubbles exist and are rarer than the talk about them.",
+     "Feeds do lean toward what we like.",
+     "Offline circles are often the more alike of the two.",
+     "Age is not the dividing line that studies found."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-media-soc-14",
+   "unit": "media-technology",
+   "topic": "social-media-soc",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a survey Wen calls privacy \"very important\". That evening he lets a flashlight app read his contacts. What is a fair reading?",
+   "options": [
+    "Wen lied in the survey",
+    "Wen has nothing to hide",
+    "Privacy no longer matters to people, as their behavior proves",
+    "The privacy paradox, helped by the setting"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Some scholars say that people are not careless but resigned: they feel that they have no real choice.",
+    "options": [
+     "People can mean what they say and still tap \"accept\".",
+     "His contacts are other people's data as well.",
+     "Behavior under pressure of time is weak proof of wishes.",
+     "Right: saying no takes work, and the long text hides what is at stake."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-media-soc-15",
+   "unit": "media-technology",
+   "topic": "social-media-soc",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which cases is watching used to care for people as well as to control them? Select all that apply.",
+   "options": [
+    "A school program flags pupils who miss many days, and a counselor calls the family",
+    "A firm records workers' keystrokes and fines the slow ones",
+    "A health office counts new cases of measles by street",
+    "A stranger follows a singer's posts to learn where he sleeps"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "David Lyon stresses these two faces of surveillance. The questions to ask are who watches whom, for what, and who can object.",
+    "options": [
+     "Right: it may lead to help and to pressure.",
+     "Not right: this is control alone.",
+     "Right: it protects people and also tells them to stay at home.",
+     "Not right: this is stalking."
+    ]
+   }
+  },
+  {
+   "id": "sgy-social-media-soc-16",
+   "unit": "media-technology",
+   "topic": "social-media-soc",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences on life online.",
+   "why": {
+    "correct": "All three describe settings built by people, and not traits of the users."
+   },
+   "specific": {
+    "frame": "When a boss and a friend read the same post, contexts ___. When people hear mainly their own views, they are in an echo ___. When a program treats groups unequally, we speak of algorithmic ___.",
+    "slots": {
+     "a": {
+      "label": "Audiences mix",
+      "options": [
+       "collapse",
+       "socialize"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "To socialize is to learn the ways of a group."
+      }
+     },
+     "b": {
+      "label": "Own views",
+      "options": [
+       "chamber",
+       "enclave"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An ethnic enclave is a neighborhood."
+      }
+     },
+     "c": {
+      "label": "Unequal results",
+      "options": [
+       "bias",
+       "management"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is software in the place of a boss."
+      }
+     }
+    },
+    "model": "When a boss and a friend read the same post, contexts collapse. When people hear mainly their own views, they are in an echo chamber. When a program treats groups unequally, we speak of algorithmic bias."
+   }
+  },
+  {
+   "id": "sgy-social-media-soc-17",
+   "unit": "media-technology",
+   "topic": "social-media-soc",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A firm trains a program on its best workers of twenty years, most of them men. It takes out the box for sex. Women are still ranked lower. How can this be?",
+   "options": [
+    "Other details stand in for sex",
+    "The firm put the box back in secret",
+    "Women applied in smaller numbers",
+    "Programs tend to rank people by the order in which they applied"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Leaving a group out of the data does not make a program blind to it. The test is to compare its results group by group.",
+    "options": [
+     "Right: a sports club, a school or a gap in the work history can point to a woman.",
+     "Nothing suggests this, and it is not needed.",
+     "This changes how many are ranked. It does not explain a lower rank for equal skill.",
+     "The program learned from past workers."
+    ]
+   }
+  }
+ ]
+}
