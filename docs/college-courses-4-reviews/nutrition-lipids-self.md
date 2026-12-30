@@ -1,13 +1,13 @@
 # Nutrition chapter 5, lipids: author's report (2026-12-30)
 
-All 10 topics written, 17 questions each (170), 18 figures (each looked at), 2 written problems: `frq-lipids-ferry-fryer` (10 points),
+All 10 topics written, 17 questions each (170), 19 figures (each looked at), 2 written problems: `frq-lipids-ferry-fryer` (10 points),
 `frq-lipids-where-the-cream-got-stuck` (9 points). Content check, `checkFrq`, term order scan and map check pass. `practices` is read from each topic's items.
 
 ## Sources: read this first
 WebSearch gave titles and addresses only, no page text, and no page was opened. **So every real figure below is from general knowledge.** The titles confirm just this: the
 2015 and 2023 FDA documents on partially hydrogenated oils exist; WHO said about half the world is covered on trans fat (June 2024); a review in the Annals of Internal Medicine
 (December 2025) found a benefit of less saturated fat in people at high risk; Cochrane CD011737 exists; ACC/AHA published a lipid guideline on March 13, 2026.
-12 searches used (10 for facts, 2 for lookalikes).
+11 searches used (9 for facts, 2 for lookalikes).
 ## Not confirmed: please check against the source
 - **Shown to students with a source line:** VITAL 2019 (25,871; 386 of 12,933 and 419 of 12,938; interval 0.80 to 1.06). Mensink and Katan 1990 (59 adults; LDL +0.37 and +0.47, HDL −0.17 and 0 mmol/L).
   Mensink, WHO 2016 (84 trials; −2.1, −1.6, −1.3 mg/dL for 1% of energy, converted from −0.055, −0.042, −0.033 mmol/L). NIH ODS omega-3 table. USDA values: egg, shrimp, cheddar,
