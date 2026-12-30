@@ -1053,7 +1053,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "protein recommendations explained"
   },
@@ -1117,7 +1121,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "getting energy from glucose explained"
   },
@@ -6294,6 +6302,61 @@
    ]
   },
   {
+   "id": "protein-requirement",
+   "term": "protein requirement",
+   "aliases": [
+    "protein requirements"
+   ],
+   "taughtIn": "protein-needs",
+   "dependsOn": [
+    "estimated-average-requirement",
+    "nitrogen-balance"
+   ]
+  },
+  {
+   "id": "protein-rda",
+   "term": "RDA for protein (0.8 g per kg)",
+   "aliases": [
+    "protein RDA"
+   ],
+   "taughtIn": "protein-needs",
+   "dependsOn": [
+    "protein-requirement",
+    "recommended-dietary-allowance"
+   ]
+  },
+  {
+   "id": "high-protein-diet",
+   "term": "high-protein diet",
+   "aliases": [
+    "high-protein diets"
+   ],
+   "taughtIn": "protein-needs",
+   "dependsOn": [
+    "protein-rda"
+   ]
+  },
+  {
+   "id": "protein-powder",
+   "term": "protein powder",
+   "aliases": [
+    "protein powders"
+   ],
+   "taughtIn": "protein-needs",
+   "dependsOn": [
+    "protein"
+   ]
+  },
+  {
+   "id": "whey-protein",
+   "term": "whey protein",
+   "aliases": [],
+   "taughtIn": "protein-needs",
+   "dependsOn": [
+    "protein-powder"
+   ]
+  },
+  {
    "id": "metabolism",
    "term": "metabolism (all reactions in the body)",
    "aliases": [],
@@ -6355,6 +6418,75 @@
    "dependsOn": [
     "enzyme",
     "vitamin"
+   ]
+  },
+  {
+   "id": "glycolysis",
+   "term": "glycolysis",
+   "aliases": [],
+   "taughtIn": "glucose-metabolism",
+   "dependsOn": [
+    "metabolic-pathway",
+    "glucose"
+   ]
+  },
+  {
+   "id": "pyruvate",
+   "term": "pyruvate",
+   "aliases": [
+    "pyruvic acid"
+   ],
+   "taughtIn": "glucose-metabolism",
+   "dependsOn": [
+    "glycolysis"
+   ]
+  },
+  {
+   "id": "lactate",
+   "term": "lactate",
+   "aliases": [
+    "lactic acid"
+   ],
+   "taughtIn": "glucose-metabolism",
+   "dependsOn": [
+    "pyruvate"
+   ]
+  },
+  {
+   "id": "acetyl-coa",
+   "term": "acetyl-CoA",
+   "aliases": [
+    "acetyl CoA"
+   ],
+   "taughtIn": "glucose-metabolism",
+   "dependsOn": [
+    "pyruvate",
+    "coenzyme"
+   ]
+  },
+  {
+   "id": "citric-acid-cycle",
+   "term": "citric acid cycle",
+   "aliases": [
+    "Krebs cycle",
+    "TCA cycle"
+   ],
+   "taughtIn": "glucose-metabolism",
+   "dependsOn": [
+    "acetyl-coa",
+    "mitochondrion"
+   ]
+  },
+  {
+   "id": "electron-transport-chain",
+   "term": "electron transport chain",
+   "aliases": [
+    "electron transport"
+   ],
+   "taughtIn": "glucose-metabolism",
+   "dependsOn": [
+    "citric-acid-cycle",
+    "atp"
    ]
   }
  ],

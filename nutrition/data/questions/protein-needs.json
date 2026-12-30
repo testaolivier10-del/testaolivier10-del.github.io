@@ -1,0 +1,731 @@
+{
+ "stimuli": {
+  "protein-needs-s1": {
+   "kind": "quantitative",
+   "title": "Need by age",
+   "text": "The RDA for protein by stage of life.",
+   "source": "Dietary Reference Intakes, National Academies, 2005",
+   "table": {
+    "caption": "RDA for protein",
+    "cols": [
+     "Stage",
+     "RDA (g per kg a day)"
+    ],
+    "rows": [
+     [
+      "Ages 1 to 3",
+      "1.05"
+     ],
+     [
+      "Ages 4 to 13",
+      "0.95"
+     ],
+     [
+      "Ages 14 to 18",
+      "0.85"
+     ],
+     [
+      "Adults",
+      "0.80"
+     ],
+     [
+      "Pregnancy",
+      "1.1"
+     ],
+     [
+      "Breastfeeding",
+      "1.3"
+     ]
+    ]
+   }
+  },
+  "protein-needs-s2": {
+   "kind": "quantitative",
+   "title": "Three adults, three yardsticks",
+   "text": "The AMDR for protein is 10 to 35% of energy. The Dietary Guidelines for Americans, 2025-2030, name a goal of 1.2 to 1.6 g per kg a day.",
+   "invented": true,
+   "table": {
+    "caption": "What three adults eat in a day (invented data for practice)",
+    "cols": [
+     "Adult",
+     "Weight (kg)",
+     "Energy (kcal)",
+     "Protein (g)"
+    ],
+    "rows": [
+     [
+      "Ada",
+      "60",
+      "2,000",
+      "78"
+     ],
+     [
+      "Bo",
+      "90",
+      "2,800",
+      "84"
+     ],
+     [
+      "Cam",
+      "75",
+      "2,250",
+      "54"
+     ]
+    ]
+   }
+  },
+  "protein-needs-s3": {
+   "kind": "quantitative",
+   "title": "Paying for protein",
+   "text": "Prices and sizes are invented but realistic.",
+   "invented": true,
+   "table": {
+    "caption": "Four sources of protein (invented data for practice)",
+    "cols": [
+     "Food",
+     "Protein per serving (g)",
+     "Price per serving"
+    ],
+    "rows": [
+     [
+      "Whey powder, 1 scoop",
+      "24",
+      "\\$1.20"
+     ],
+     [
+      "Lentils, cooked, 1 cup",
+      "18",
+      "\\$0.30"
+     ],
+     [
+      "Greek yogurt, 1 cup",
+      "20",
+      "\\$1.40"
+     ],
+     [
+      "Protein bar",
+      "15",
+      "\\$2.40"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-protein-needs-1",
+   "unit": "protein",
+   "topic": "protein-needs",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the RDA for protein for healthy adults?",
+   "options": [
+    "0.8 g a day",
+    "0.8 g per kg of body weight a day",
+    "0.8 g per pound of body weight a day",
+    "8% of the energy that is eaten in a day"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It dates from the DRI report of 2005.",
+    "options": [
+     "That is less than a sip of milk brings. The unit is missing something.",
+     "Right: a larger body needs more.",
+     "That would be more than twice as much.",
+     "A share of energy says nothing about how much a body needs. The RDA is set by weight."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-needs-2",
+   "unit": "protein",
+   "topic": "protein-needs",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the RDA in grams a day for a child of 9 who weighs 30 kg?",
+   "stimulus": "protein-needs-s1",
+   "why": {
+    "correct": "$0.95 \\times 30 = 28.5$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.95,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.8,
+        30
+       ]
+      },
+      "why": "That is the value for adults. A child of 9 is in the group from 4 to 13."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.05,
+        30
+       ]
+      },
+      "why": "That is the value for ages 1 to 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-needs-3",
+   "unit": "protein",
+   "topic": "protein-needs",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the need per kilogram higher at age 2 than at age 30?",
+   "stimulus": "protein-needs-s1",
+   "options": [
+    "Small children digest almost no protein",
+    "Small children weigh more for their height",
+    "Growth is added to repair",
+    "Children burn protein in place of sugar, since they have no glycogen yet"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In total grams, the adult still needs far more.",
+    "options": [
+     "They digest it well.",
+     "That does not raise the need per kilogram.",
+     "Right: an adult only replaces what is lost, while a child also builds new tissue.",
+     "They have glycogen, and they burn sugar and fat like adults."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-needs-4",
+   "unit": "protein",
+   "topic": "protein-needs",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented woman weighed 62 kg before pregnancy. By how many grams a day does the RDA rise if it goes from the adult value to the one for pregnancy, at that same weight?",
+   "stimulus": "protein-needs-s1",
+   "why": {
+    "correct": "$62 \\times (1.1 - 0.8) = 62 \\times 0.3 = 18.6$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      62,
+      {
+       "fn": "sub",
+       "args": [
+        1.1,
+        0.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        62,
+        1.1
+       ]
+      },
+      "why": "That is the whole RDA in pregnancy. The question asks for the rise."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-needs-5",
+   "unit": "protein",
+   "topic": "protein-needs",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many grams of protein per kg does Ada eat?",
+   "stimulus": "protein-needs-s2",
+   "why": {
+    "correct": "$\\frac{78}{60} = 1.3$ g per kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      78,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "g per kg",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        78
+       ]
+      },
+      "why": "Grams of protein go on top, kilograms below."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        60,
+        0.8
+       ]
+      },
+      "why": "That is the RDA in grams."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-needs-6",
+   "unit": "protein",
+   "topic": "protein-needs",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Who eats less than the RDA?",
+   "stimulus": "protein-needs-s2",
+   "options": [
+    "Ada",
+    "Bo",
+    "Bo and Cam",
+    "Cam"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Multiply each weight by 0.8 and compare.",
+    "options": [
+     "78 g is more than 48 g, the RDA for 60 kg.",
+     "84 g is more than 72 g, the RDA for 90 kg.",
+     "Bo is above it.",
+     "Right: the RDA for 75 kg is 60 g, and 54 g were eaten."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-needs-7",
+   "unit": "protein",
+   "topic": "protein-needs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of Bo's energy comes from protein?",
+   "stimulus": "protein-needs-s2",
+   "why": {
+    "correct": "$84 \\times 4 = 336$ kcal, and $\\frac{336}{2800} \\times 100 = 12\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctKcal",
+     "args": [
+      84,
+      4,
+      2800
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        84,
+        2800
+       ]
+      },
+      "why": "Turn grams into kilocalories first: 4 kcal per gram."
+     },
+     {
+      "from": {
+       "fn": "pctKcal",
+       "args": [
+        84,
+        9,
+        2800
+       ]
+      },
+      "why": "9 kcal per gram is for fat."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-needs-8",
+   "unit": "protein",
+   "topic": "protein-needs",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Bo eats 0.93 g per kg. Is that enough?",
+   "stimulus": "protein-needs-s2",
+   "options": [
+    "It meets the RDA and is below the goal of the guidelines",
+    "No, since the RDA is 1.2 g per kg",
+    "No, since it is below 10% of energy",
+    "Yes, since it lies inside the goal of 1.2 to 1.6 g per kg that the guidelines name"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Say which yardstick you use, and from which year.",
+    "options": [
+     "Right: the two were set for different purposes and give different answers.",
+     "The RDA is 0.80. The figure of 1.2 is in the Dietary Guidelines.",
+     "It is 12%.",
+     "0.93 is less than 1.2."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-needs-9",
+   "unit": "protein",
+   "topic": "protein-needs",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do 10 g of protein from the bar cost, in dollars?",
+   "stimulus": "protein-needs-s3",
+   "why": {
+    "correct": "$\\frac{2.40}{15} = 0.16$ dollars per gram, so 10 g cost $1.60$ dollars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        2.4,
+        15
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "dollars",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2.4,
+        15
+       ]
+      },
+      "why": "That is the price of 1 g. The question asks about 10 g."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        15,
+        2.4
+       ]
+      },
+      "why": "That is grams per dollar."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-needs-10",
+   "unit": "protein",
+   "topic": "protein-needs",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion do the numbers support?",
+   "stimulus": "protein-needs-s3",
+   "options": [
+    "Powder is the cheapest protein in the table",
+    "The bar is better protein, since it costs most",
+    "A gram of protein from lentils costs least",
+    "Everyone who trains needs the powder, since it has the most grams per serving"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The table also leaves out fiber, iron and other things that lentils bring.",
+    "options": [
+     "Lentils cost about a third as much per gram.",
+     "Price does not show quality.",
+     "Right: about 1.7 cents a gram, against 5 cents for the powder.",
+     "The table does not show need. Two more spoons of lentils bring as much."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-needs-11",
+   "unit": "protein",
+   "topic": "protein-needs",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table leave out that a careful buyer of powders would want to know?",
+   "stimulus": "protein-needs-s3",
+   "options": [
+    "How many kcal a gram of protein gives",
+    "Whether an outside lab has tested it",
+    "Whether whey is a protein",
+    "Whether powder counts as food for the body"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In a test of 23 powders and shakes that Consumer Reports published in 2025, about two thirds had more lead in a serving than its own strict daily limit.",
+    "options": [
+     "It is 4 kcal per gram for each of them.",
+     "Right: supplements are not approved before sale, and some powders have held lead.",
+     "It is, and a good one.",
+     "The body treats it as it treats other protein."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-needs-12",
+   "unit": "protein",
+   "topic": "protein-needs",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which number is it?",
+   "why": {
+    "correct": "Three yardsticks for three questions."
+   },
+   "specific": {
+    "frame": "The average need of adults, 0.66 g per kg, is the ___. The value that covers nearly everyone is the ___. The range from 10 to 35% of energy is the ___.",
+    "slots": {
+     "a": {
+      "label": "Average need",
+      "options": [
+       "EAR",
+       "UL"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No upper limit has been set for protein."
+      }
+     },
+     "b": {
+      "label": "Nearly everyone",
+      "options": [
+       "RDA",
+       "Daily Value"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a number for labels, 50 g."
+      }
+     },
+     "c": {
+      "label": "Share of energy",
+      "options": [
+       "AMDR",
+       "EAR"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The EAR is given in grams per kilogram."
+      }
+     }
+    },
+    "model": "The average need of adults, 0.66 g per kg, is the EAR. The value that covers nearly everyone is the RDA. The range from 10 to 35% of energy is the AMDR."
+   }
+  },
+  {
+   "id": "ntr-protein-needs-13",
+   "unit": "protein",
+   "topic": "protein-needs",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An invented adult weighs 187 pounds, and 1 kg is 2.2 pounds. Write the setup for the RDA for protein in grams a day. Then give the number.",
+   "why": {
+    "correct": "$\\frac{187}{2.2} = 85$ kg, and $85 \\times 0.8 = 68$ g."
+   },
+   "setup": {
+    "answer": "187 / 2.2 * 0.8",
+    "mistakes": [
+     {
+      "expr": "187 * 0.8",
+      "why": "Pounds have to be turned into kilograms first."
+     },
+     {
+      "expr": "187 * 2.2 * 0.8",
+      "why": "There are fewer kilograms than pounds, so divide by 2.2."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         187,
+         2.2
+        ]
+       },
+       0.8
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "ntr-protein-needs-14",
+   "unit": "protein",
+   "topic": "protein-needs",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "For whom can a high-protein diet be a real risk? Select all that apply.",
+   "options": [
+    "A healthy adult with healthy kidneys",
+    "A person with chronic kidney disease who is not on dialysis",
+    "A healthy person who lifts weights",
+    "A person who is healing after surgery"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "What is safe for most is not safe for all.",
+    "options": [
+     "Not right: trials have not shown harm to healthy kidneys, though long studies are few.",
+     "Right: such a person often needs less protein and should have medical advice.",
+     "Not right: this group often eats more protein without known harm.",
+     "Not right: needs are higher then."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-needs-15",
+   "unit": "protein",
+   "topic": "protein-needs",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An adult who does not train raises protein from 70 to 140 g a day, and energy stays the same. What follows? Select all that apply.",
+   "options": [
+    "More amino acids are burned, and more urea is made",
+    "Muscle mass doubles",
+    "Carbohydrate or fat has to fall",
+    "The body stores the extra as free amino acids"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The question \"instead of what?\" matters for protein as it does for fat.",
+    "options": [
+     "Right: the need was met before, so most of the extra is used as fuel.",
+     "Not right: without training, extra protein adds little muscle.",
+     "Right: energy is the same, and protein brings 280 kcal more.",
+     "Not right: there is no such store."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-needs-16",
+   "unit": "protein",
+   "topic": "protein-needs",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The DRI panel set no UL for protein. What does that mean?",
+   "options": [
+    "Any amount is safe",
+    "Protein is harmful, and the panel could not agree on how much is too much",
+    "The data were too few to set one",
+    "The RDA is also the upper limit"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Not known\" and \"none\" are two different answers.",
+    "options": [
+     "Missing data are not proof of safety.",
+     "It found too few data to fix a number.",
+     "Right: the panel still advised caution, above all with supplements.",
+     "Many people eat more than the RDA without known harm."
+    ]
+   }
+  },
+  {
+   "id": "ntr-protein-needs-17",
+   "unit": "protein",
+   "topic": "protein-needs",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A label says \"30 g of protein\", and the ingredient list shows collagen as the sole source. What should a buyer keep in mind?",
+   "options": [
+    "Collagen has almost no tryptophan",
+    "Collagen is not a protein, so the label is false",
+    "Collagen has 9 kcal per gram",
+    "Collagen brings more of the essential amino acids than milk does"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for a percent Daily Value for protein. It is corrected for quality.",
+    "options": [
+     "Right: as a sole source it cannot support building, so the grams mislead.",
+     "It is a protein.",
+     "Like other proteins it has 4.",
+     "It brings much less of them."
+    ]
+   }
+  }
+ ]
+}
