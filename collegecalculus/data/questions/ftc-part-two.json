@@ -29,7 +29,7 @@
      ],
      [
       "Cleo",
-      "$\\int_{-1}^{1} \\frac{1}{x^2}\\,dx = \\left[-\\frac{1}{x}\\right]_{-1}^{1} = -1 - 1 = -2$"
+      "$\\int_1^4 \\frac{1}{(x - 2)^2}\\,dx = \\left[-\\frac{1}{x - 2}\\right]_1^4 = -\\frac{1}{2} - 1 = -\\frac{3}{2}$"
      ]
     ]
    }
@@ -251,19 +251,19 @@
    "q": "Cleo found a negative number for a positive function. Why?",
    "stimulus": "ftc-part-two-s2",
    "options": [
-    "She should have used $\\frac{1}{x}$ as the antiderivative",
+    "She should have used $\\frac{1}{x - 2}$ as the antiderivative",
     "The region lies below the axis",
-    "She made a sign error at the lower limit, so that the right value is 2",
-    "The function has a vertical asymptote at 0"
+    "She made a sign error at the lower limit, so that the right value is $\\frac{1}{2}$",
+    "The function has a vertical asymptote at 2"
    ],
    "correct": 3,
    "why": {
     "correct": "Check the condition before you look for an antiderivative.",
     "options": [
-     "The derivative of $-\\frac{1}{x}$ is $\\frac{1}{x^2}$. That part is right.",
-     "$\\frac{1}{x^2}$ is positive.",
-     "$F(-1) = 1$ is correct. The trouble starts earlier.",
-     "Right: it is not continuous on $[-1, 1]$, so the theorem does not apply."
+     "The derivative of $-\\frac{1}{x - 2}$ is $\\frac{1}{(x - 2)^2}$. That part is right.",
+     "$\\frac{1}{(x - 2)^2}$ is positive.",
+     "$F(1) = 1$ is correct. The trouble starts earlier.",
+     "Right: it is not continuous on $[1, 4]$, so the theorem does not apply."
     ]
    }
   },
