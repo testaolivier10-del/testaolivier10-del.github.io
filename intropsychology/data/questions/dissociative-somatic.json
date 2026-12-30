@@ -1,0 +1,593 @@
+{
+ "stimuli": {
+  "dissociative-somatic-s1": {
+   "kind": "quantitative",
+   "title": "Four visits to a doctor",
+   "text": "Four adults see a family doctor on the same day.",
+   "invented": true,
+   "table": {
+    "caption": "Four patients (invented data for practice)",
+    "cols": [
+     "Person",
+     "Complaint",
+     "What the doctor finds",
+     "What the person does"
+    ],
+    "rows": [
+     [
+      "Ada",
+      "Stomach pain for three years",
+      "A mildly irritable bowel",
+      "Reads about it for four hours a day, has seen nine doctors, quit her job"
+     ],
+     [
+      "Bram",
+      "No complaints",
+      "Healthy",
+      "Checks his moles each hour and is sure that he will get cancer"
+     ],
+     [
+      "Chidi",
+      "His left leg went weak after a quarrel at work",
+      "Reflexes are normal, and the left leg presses down with full strength when he lifts the right one",
+      "Is worried and would like to walk again"
+     ],
+     [
+      "Dora",
+      "A stiff back",
+      "A strained muscle",
+      "Takes a week off and does her exercises"
+     ]
+    ]
+   }
+  },
+  "dissociative-somatic-s2": {
+   "kind": "text",
+   "title": "A man without a past",
+   "text": "",
+   "source": "Invented passage for practice",
+   "passage": "<p>In March a man of about 50 walks into a bus station 600 miles from his home. He is calm and polite. He cannot say what he is called or where he lives. He can read, count, order food and explain how to repair a pump. There is no wound, and tests for drugs and stroke are normal. After four days a coworker sees his picture. Two weeks before, his factory had burned down, and he had been blamed. Over the next month most of his memories return, though not those of the journey.</p>"
+  },
+  "dissociative-somatic-s3": {
+   "kind": "quantitative",
+   "title": "An old dispute",
+   "text": "Experts disagree on where dissociative identity disorder comes from. Here are the two main views and some findings.",
+   "source": "Our summary of the research debate",
+   "table": {
+    "caption": "Two views of dissociative identity disorder",
+    "cols": [
+     "",
+     "Trauma view",
+     "Social view"
+    ],
+    "rows": [
+     [
+      "Core idea",
+      "A small child splits off unbearable experiences, and states of identity grow apart",
+      "A suffering and suggestible person comes to see their moods as \"persons\", helped by therapists, books and films"
+     ],
+     [
+      "Points in its favor",
+      "Most patients report severe abuse in childhood, and in some it was confirmed",
+      "Reported cases rose steeply after a film in the 1970s, and most came from a few clinicians"
+     ],
+     [
+      "Weak spot",
+      "Many reports of abuse rest on memory alone",
+      "It explains less well the cases in countries where the idea was unknown"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-dissociative-somatic-1",
+   "unit": "psychological-disorders",
+   "topic": "dissociative-somatic",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match three of the patients.",
+   "stimulus": "dissociative-somatic-s1",
+   "why": {
+    "correct": "Dora has a complaint too, and she deals with it in proportion."
+   },
+   "specific": {
+    "frame": "Ada: {a}. Bram: {b}. Chidi: {c}.",
+    "slots": {
+     "a": {
+      "label": "Ada",
+      "options": [
+       "somatic symptom disorder",
+       "illness anxiety disorder",
+       "no disorder, since she has a real finding"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She has a strong bodily complaint. In illness anxiety there is little or none.",
+       "2": "The finding is mild, and her worry has taken over her life."
+      }
+     },
+     "b": {
+      "label": "Bram",
+      "options": [
+       "illness anxiety disorder",
+       "somatic symptom disorder",
+       "panic disorder"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He has no complaints. It is the fear that fills his day.",
+       "2": "He has no sudden attacks."
+      }
+     },
+     "c": {
+      "label": "Chidi",
+      "options": [
+       "functional neurological disorder",
+       "a stroke",
+       "faking"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The strength comes back when he is not trying to use it. Damage would not allow this.",
+       "2": "Nothing suggests that he pretends. He wants to walk."
+      }
+     }
+    },
+    "model": "Ada: somatic symptom disorder. Bram: illness anxiety disorder. Chidi: functional neurological disorder."
+   }
+  },
+  {
+   "id": "ips-dissociative-somatic-2",
+   "unit": "psychological-disorders",
+   "topic": "dissociative-somatic",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Ada’s sister says, \"It is all in your head.\" Why is this wrong as well as unkind?",
+   "stimulus": "dissociative-somatic-s1",
+   "options": [
+    "The pain is real, whatever its cause",
+    "Her bowel is badly damaged",
+    "The head has nothing to do with pain",
+    "She has seen nine doctors, so she has to be right"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The handbook used to ask if symptoms were \"medically unexplained\". Now it asks how the person deals with them.",
+    "options": [
+     "Right: each pain is made in the brain, hers and yours. The disorder lies in how much it has taken over.",
+     "The finding is mild.",
+     "The brain has everything to do with it.",
+     "Many visits show worry and not damage."
+    ]
+   }
+  },
+  {
+   "id": "ips-dissociative-somatic-3",
+   "unit": "psychological-disorders",
+   "topic": "dissociative-somatic",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Chidi cannot press his left leg down when asked. When he lifts the right leg against the doctor’s hand, the left one presses down hard. Why is this useful?",
+   "stimulus": "dissociative-somatic-s1",
+   "options": [
+    "It proves that he is lying",
+    "It shows that the strength is there",
+    "It shows that a nerve has been cut",
+    "It shows that he uses the right leg too much"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Doctors can show this to the patient: \"Look, the power is there. We will teach your brain to use it again.\"",
+    "options": [
+     "The leg moves without his knowledge. This is the opposite of a trick.",
+     "Right: when one leg is lifted, the other presses down by itself. The strength is there, and he cannot call it up at will.",
+     "Then the leg could not press down at all.",
+     "This is not what the test is about."
+    ]
+   }
+  },
+  {
+   "id": "ips-dissociative-somatic-4",
+   "unit": "psychological-disorders",
+   "topic": "dissociative-somatic",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which diagnosis fits?",
+   "stimulus": "dissociative-somatic-s2",
+   "options": [
+    "Alzheimer’s disease",
+    "Schizophrenia",
+    "Depersonalization",
+    "Dissociative amnesia"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is rare, and doctors have to rule out injury, seizures and drugs first.",
+    "options": [
+     "It begins with new memories, comes slowly, and does not lift in a month.",
+     "No voices, no false beliefs, and he speaks clearly.",
+     "He does not feel unreal. He has lost facts about himself.",
+     "Right: his own life is gone while his general knowledge and skills are there. The name for the travel is fugue."
+    ]
+   }
+  },
+  {
+   "id": "ips-dissociative-somatic-5",
+   "unit": "psychological-disorders",
+   "topic": "dissociative-somatic",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kind of memory was hit hardest?",
+   "stimulus": "dissociative-somatic-s2",
+   "options": [
+    "Procedural memory",
+    "Working memory",
+    "Autobiographical memory",
+    "Semantic memory in general"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In amnesia from injury to the hippocampus the pattern is different: old facts about oneself usually stay, and new ones do not stick.",
+    "options": [
+     "He could still repair a pump.",
+     "He followed the talk and counted without trouble.",
+     "Right: name, home and events of his life.",
+     "He knew what food and pumps are."
+    ]
+   }
+  },
+  {
+   "id": "ips-dissociative-somatic-6",
+   "unit": "psychological-disorders",
+   "topic": "dissociative-somatic",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A skeptic says, \"How convenient, just after he was blamed.\" How should an expert treat this doubt?",
+   "stimulus": "dissociative-somatic-s2",
+   "options": [
+    "Take it seriously and test it",
+    "Leave it to his employer",
+    "Accept it, since memory is lost through wounds",
+    "Reject it, since patients do not lie"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Doubt and kindness go together well.",
+    "options": [
+     "Right: some people do pretend, to escape trouble. Doctors look at the pattern, the story over time and what he gains.",
+     "The employer has an interest of his own.",
+     "Stress can block recall, though it is rare.",
+     "Some do. Most do not."
+    ]
+   }
+  },
+  {
+   "id": "ips-dissociative-somatic-7",
+   "unit": "psychological-disorders",
+   "topic": "dissociative-somatic",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"The rise after the film is just what I would expect,\" says one expert. Whose view is it?",
+   "stimulus": "dissociative-somatic-s3",
+   "options": [
+    "Both views to the same degree",
+    "A view in which genes explain the disorder",
+    "The trauma view",
+    "The social view"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One finding can be read in two ways. Then we need findings on which the views differ.",
+    "options": [
+     "For one it is a prediction, for the other it needs an extra reason.",
+     "No such view is in the table.",
+     "Its supporters answer that the film taught doctors to look.",
+     "Right: if the culture supplies the script, more people will fit it after the film."
+    ]
+   }
+  },
+  {
+   "id": "ips-dissociative-somatic-8",
+   "unit": "psychological-disorders",
+   "topic": "dissociative-somatic",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do both views agree on?",
+   "stimulus": "dissociative-somatic-s3",
+   "options": [
+    "Films should not be made about disorders",
+    "Hypnosis is the best way to find hidden identities",
+    "The suffering is real, and care is needed",
+    "Memory of childhood is reliable"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many researchers now take a middle road: early trauma, a talent for absorption, and the culture together.",
+    "options": [
+     "Neither view says so.",
+     "The social view sees it as a cause of trouble. You know from memory research why.",
+     "Right: they argue about how it arises, and nobody says that these people are simply acting.",
+     "One view leans on such memories. The other doubts them."
+    ]
+   }
+  },
+  {
+   "id": "ips-dissociative-somatic-9",
+   "unit": "psychological-disorders",
+   "topic": "dissociative-somatic",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which study would speak most clearly between the two views?",
+   "stimulus": "dissociative-somatic-s3",
+   "options": [
+    "Count the pages written on each view",
+    "Show the film to more people",
+    "Ask a hundred experienced therapists which of the two views they believe",
+    "Follow children with documented abuse for decades"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such studies are few, because the disorder is rare and the wait is long.",
+    "options": [
+     "Pages do not measure truth.",
+     "This would be of little use, and unwise.",
+     "Belief is no evidence, however many share it.",
+     "Right: then the abuse does not rest on later memory, and one sees who develops the disorder."
+    ]
+   }
+  },
+  {
+   "id": "ips-dissociative-somatic-10",
+   "unit": "psychological-disorders",
+   "topic": "dissociative-somatic",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "You drive home and cannot recall the last five miles. What is this?",
+   "options": [
+    "Everyday dissociation, no disorder",
+    "A functional seizure",
+    "Dissociative amnesia",
+    "A sign of early dementia"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Losing oneself in a novel is another example.",
+    "options": [
+     "Right: attention was elsewhere while a well-learned skill ran by itself.",
+     "You drove well and steered around cars.",
+     "That would wipe out important parts of your own life.",
+     "It happens at each age."
+    ]
+   }
+  },
+  {
+   "id": "ips-dissociative-somatic-11",
+   "unit": "psychological-disorders",
+   "topic": "dissociative-somatic",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "After weeks without sleep, Farah feels as if she sees her hands from far away and the street looks like a stage. She knows that this is not so. Why is it not psychosis?",
+   "options": [
+    "Streets sometimes do look like stages",
+    "It began after a loss of sleep",
+    "It involves her hands and her eyes, but not her ears",
+    "She knows that it is just a feeling"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is common for a moment in fear or exhaustion. It is a disorder when it lasts and causes distress.",
+    "options": [
+     "She describes how it feels, not how it is built.",
+     "Lack of sleep can bring on either one.",
+     "Psychosis can involve any sense.",
+     "Right: in depersonalization and derealization the touch with reality stays."
+    ]
+   }
+  },
+  {
+   "id": "ips-dissociative-somatic-12",
+   "unit": "psychological-disorders",
+   "topic": "dissociative-somatic",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does functional neurological disorder differ from faking?",
+   "options": [
+    "Its signs are weaker",
+    "It is found in children alone",
+    "The person does not produce the signs on purpose",
+    "It goes away when a doctor explains that nothing is wrong"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A picture: the hardware is whole, and the software has crashed.",
+    "options": [
+     "They can be severe, such as blindness or seizures.",
+     "It occurs at each age, most often in young adults.",
+     "Right: the leg really will not move when wanted.",
+     "Something is wrong: the way the system works. A good explanation helps, and training helps more."
+    ]
+   }
+  },
+  {
+   "id": "ips-dissociative-somatic-13",
+   "unit": "psychological-disorders",
+   "topic": "dissociative-somatic",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparison puts OCD and illness anxiety disorder side by side correctly?",
+   "options": [
+    "In both, checking keeps the fear alive",
+    "In both, the person hears voices",
+    "In both, a terrible event has to come first in life",
+    "In both, more medical tests would end the worry"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So the treatments resemble each other as well: less checking, step by step.",
+    "options": [
+     "Right: the iron or the mole, the engine is the same.",
+     "This belongs to psychosis.",
+     "Neither needs one.",
+     "A clear test calms for a day. Then doubt is back."
+    ]
+   }
+  },
+  {
+   "id": "ips-dissociative-somatic-14",
+   "unit": "psychological-disorders",
+   "topic": "dissociative-somatic",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is depersonalization?",
+   "options": [
+    "Forgetting who one is",
+    "Being treated by others as a number",
+    "Feeling outside oneself, like watching a film",
+    "Having several states of identity"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "About half of all adults have felt it for a moment at some time, often when tired or scared.",
+    "options": [
+     "This is dissociative amnesia.",
+     "This is a complaint about an office, not a disorder.",
+     "Right: the person knows that it is a feeling.",
+     "This is dissociative identity disorder."
+    ]
+   }
+  },
+  {
+   "id": "ips-dissociative-somatic-15",
+   "unit": "psychological-disorders",
+   "topic": "dissociative-somatic",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A doctor tells a patient with functional seizures, \"Good news, the tests are normal, you may go.\" Why does this go wrong?",
+   "options": [
+    "He should have been given medicine against epilepsy",
+    "Normal tests are bad news for a patient with seizures",
+    "He leaves with seizures and no explanation",
+    "The tests should have been kept from him"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "How the diagnosis is explained is the first step of the treatment.",
+    "options": [
+     "These seizures do not come from epilepsy, and the medicine would bring side effects without help.",
+     "That no damage was found is good news. It is just not the whole message.",
+     "Right: he will look for another doctor. A name, a reason and a plan would help him.",
+     "Hiding results destroys trust."
+    ]
+   }
+  },
+  {
+   "id": "ips-dissociative-somatic-16",
+   "unit": "psychological-disorders",
+   "topic": "dissociative-somatic",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these can help someone with somatic symptom disorder? Select all that apply.",
+   "options": [
+    "One doctor who sees the person at regular times",
+    "A new round of tests each time worry comes up",
+    "Learning to take up work and friends again in spite of pain",
+    "Hearing that nothing is wrong"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Talking treatments that work on worry and activity have fair evidence.",
+    "options": [
+     "Right: steady contact means that nobody has to feel worse in order to be seen.",
+     "Each round calms for a while and feeds the next worry.",
+     "Right: life grows, and the pain takes up less room.",
+     "The complaint is real, and the person feels sent away."
+    ]
+   }
+  },
+  {
+   "id": "ips-dissociative-somatic-17",
+   "unit": "psychological-disorders",
+   "topic": "dissociative-somatic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a clinic 15 of 250 patients with sudden weakness have functional neurological disorder. The doctors first suspected a stroke in 9 of these 15. What percent of them was that?",
+   "why": {
+    "correct": "$9/15 = 0.60$, or 60%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      9,
+      15
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        15,
+        250
+       ]
+      },
+      "why": "This is the share of all patients who have the disorder."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        9,
+        250
+       ]
+      },
+      "why": "Divide by the 15 with the disorder."
+     }
+    ]
+   }
+  }
+ ]
+}
