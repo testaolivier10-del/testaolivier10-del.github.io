@@ -1,0 +1,774 @@
+{
+ "stimuli": {
+  "hyperbolic-functions-s1": {
+   "kind": "visual",
+   "title": "A rope between two posts",
+   "text": "A rope hangs between two posts, 6 m to the left and 6 m to the right of its lowest point. Its height is $y = 4\\cosh\\frac{x}{4} - 3$, in meters.",
+   "invented": true,
+   "figure": "hyperbolic-functions-rope"
+  },
+  "hyperbolic-functions-s2": {
+   "kind": "quantitative",
+   "title": "Falling through air",
+   "text": "A ball is dropped from a high tower. With air resistance its speed after $t$ seconds follows the model $v(t) = 20\\tanh\\frac{t}{2}$ meters per second. Here $g$ is rounded to 10 m/s².",
+   "invented": true,
+   "table": {
+    "caption": "Speeds from the model (invented data for practice)",
+    "cols": [
+     "$t$ (s)",
+     "0",
+     "1",
+     "2",
+     "4",
+     "6"
+    ],
+    "rows": [
+     [
+      "$v$ (m/s)",
+      "0",
+      "9.24",
+      "15.23",
+      "19.28",
+      "19.90"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-hyperbolic-functions-1",
+   "unit": "more-derivatives",
+   "topic": "hyperbolic-functions",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\frac{dy}{dx}$.",
+   "stimulus": "hyperbolic-functions-s1",
+   "why": {
+    "correct": "$4 \\cdot \\sinh\\frac{x}{4} \\cdot \\frac{1}{4} = \\sinh\\frac{x}{4}$. The constant $-3$ drops out."
+   },
+   "expr": {
+    "answer": "sinh(x/4)",
+    "lhs": "\\frac{dy}{dx} =",
+    "domain": [
+     -6,
+     6
+    ],
+    "mistakes": [
+     {
+      "expr": "4*sinh(x/4)",
+      "why": "The chain rule brings a factor $\\frac{1}{4}$."
+     },
+     {
+      "expr": "-sinh(x/4)",
+      "why": "There is no minus sign here. That belongs to the ordinary cosine."
+     },
+     {
+      "expr": "sinh(x/4)-3",
+      "why": "The derivative of a constant is 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-hyperbolic-functions-2",
+   "unit": "more-derivatives",
+   "topic": "hyperbolic-functions",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How high above the ground is the rope fixed to the posts, in meters? Give two decimals.",
+   "stimulus": "hyperbolic-functions-s1",
+   "why": {
+    "correct": "$4\\cosh 1.5 - 3 = 2\\left(e^{1.5} + e^{-1.5}\\right) - 3 \\approx 9.41 - 3 = 6.41$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "exp",
+           "args": [
+            1.5
+           ]
+          },
+          {
+           "fn": "exp",
+           "args": [
+            -1.5
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "exp",
+           "args": [
+            1.5
+           ]
+          },
+          {
+           "fn": "exp",
+           "args": [
+            -1.5
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Subtract the 3 at the end."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          {
+           "fn": "value",
+           "args": [
+            "cos(x)",
+            1.5
+           ]
+          }
+         ]
+        },
+        3
+       ]
+      },
+      "why": "You used the ordinary cosine. Look for cosh or hyp on the calculator."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-hyperbolic-functions-3",
+   "unit": "more-derivatives",
+   "topic": "hyperbolic-functions",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which angle does the rope make with the horizontal where it meets the right post? Give whole degrees.",
+   "stimulus": "hyperbolic-functions-s1",
+   "why": {
+    "correct": "The slope is $\\sinh 1.5 \\approx 2.129$. The angle is $\\arctan 2.129 \\approx 65$ degrees."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        180,
+        3.141592653589793
+       ]
+      },
+      {
+       "fn": "value",
+       "args": [
+        "arctan(x)",
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            {
+             "fn": "exp",
+             "args": [
+              1.5
+             ]
+            },
+            {
+             "fn": "exp",
+             "args": [
+              -1.5
+             ]
+            }
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 2.129,
+      "why": "That is the slope. Take its arctangent and turn it into degrees."
+     },
+     {
+      "value": 25,
+      "why": "That is the angle with the post. The question asks for the angle with the horizontal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-hyperbolic-functions-4",
+   "unit": "more-derivatives",
+   "topic": "hyperbolic-functions",
+   "type": "expr",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At which $x$ does the rope have the slope $\\frac{3}{4}$? Give the exact value.",
+   "stimulus": "hyperbolic-functions-s1",
+   "why": {
+    "correct": "$\\sinh u = \\frac{3}{4}$ with $u = \\frac{x}{4}$. Then $e^u - e^{-u} = \\frac{3}{2}$. With $w = e^u$: $w^2 - \\frac{3}{2}w - 1 = 0$, so $w = 2$ or $w = -\\frac{1}{2}$. Since $e^u$ is positive, $u = \\ln 2$ and $x = 4\\ln 2 \\approx 2.77$."
+   },
+   "expr": {
+    "answer": "4*ln(2)",
+    "lhs": "x =",
+    "mistakes": [
+     {
+      "expr": "ln(2)",
+      "why": "That is $\\frac{x}{4}$. Multiply by 4."
+     },
+     {
+      "expr": "4*ln(1/2)",
+      "why": "There the slope is negative. The rope climbs to the right of the middle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-hyperbolic-functions-5",
+   "unit": "more-derivatives",
+   "topic": "hyperbolic-functions",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $v'(t)$.",
+   "stimulus": "hyperbolic-functions-s2",
+   "why": {
+    "correct": "$v'(t) = 20 \\cdot \\operatorname{sech}^2\\frac{t}{2} \\cdot \\frac{1}{2} = 10\\operatorname{sech}^2\\frac{t}{2}$. You may also type it as $\\frac{10}{\\cosh^2\\frac{t}{2}}$."
+   },
+   "expr": {
+    "answer": "10/cosh(t/2)^2",
+    "lhs": "v'(t) =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0,
+     6
+    ],
+    "mistakes": [
+     {
+      "expr": "20/cosh(t/2)^2",
+      "why": "The chain rule factor $\\frac{1}{2}$ is missing."
+     },
+     {
+      "expr": "10*tanh(t/2)^2",
+      "why": "The derivative of $\\tanh$ is $\\operatorname{sech}^2$, which is $1 - \\tanh^2$."
+     },
+     {
+      "expr": "10*coth(t/2)",
+      "why": "$\\coth$ is one over $\\tanh$. A derivative is not a reciprocal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-hyperbolic-functions-6",
+   "unit": "more-derivatives",
+   "topic": "hyperbolic-functions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does $v'(0) = 10$ m/s² tell you?",
+   "stimulus": "hyperbolic-functions-s2",
+   "options": [
+    "The ball falls 10 m in the first second",
+    "The ball falls at 10 m/s all the time",
+    "Air resistance is strongest at the start",
+    "At first it falls as if there were no air"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "At speed 0 there is no air resistance, so gravity acts alone.",
+    "options": [
+     "It is a rate of the speed, not a distance.",
+     "The table shows how the speed changes.",
+     "At the start the speed is 0, so the air does not slow the ball yet.",
+     "Right: 10 m/s² is the value of $g$ in this model."
+    ]
+   }
+  },
+  {
+   "id": "ccl-hyperbolic-functions-7",
+   "unit": "more-derivatives",
+   "topic": "hyperbolic-functions",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which speed does the ball get close to after a long time, in m/s?",
+   "stimulus": "hyperbolic-functions-s2",
+   "why": {
+    "correct": "$\\lim_{t \\to \\infty}\\tanh\\frac{t}{2} = 1$, so the speed goes to 20 m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 19.9,
+      "why": "That is the speed after 6 seconds. It still climbs a little."
+     },
+     {
+      "value": 10,
+      "why": "That is the acceleration at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-hyperbolic-functions-8",
+   "unit": "more-derivatives",
+   "topic": "hyperbolic-functions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Use $\\operatorname{sech}^2 u = 1 - \\tanh^2 u$ to find the acceleration at the moment when the speed is 12 m/s. The time is not needed. Answer in m/s².",
+   "stimulus": "hyperbolic-functions-s2",
+   "why": {
+    "correct": "$\\tanh\\frac{t}{2} = \\frac{12}{20} = 0.6$, so $v' = 10(1 - 0.36) = 6.4$ m/s²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            12,
+            20
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s^2",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Square the 0.6 before you subtract it from 1."
+     },
+     {
+      "value": 3.6,
+      "why": "That is $10\\tanh^2$. Subtract from 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-hyperbolic-functions-9",
+   "unit": "more-derivatives",
+   "topic": "hyperbolic-functions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is $\\cosh x$?",
+   "options": [
+    "$\\frac{e^x + e^{-x}}{2}$",
+    "$\\frac{e^x - e^{-x}}{2}$",
+    "$\\cos(hx)$",
+    "$\\frac{e^x + e^{-x}}{e^x - e^{-x}}$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is the average of a growing and a falling exponential.",
+    "options": [
+     "Right: at 0 it is $\\frac{1 + 1}{2} = 1$.",
+     "This is the hyperbolic sine. It is 0 at 0.",
+     "The h is part of the name. It is not a factor.",
+     "This is $\\coth x$, the cosine over the sine."
+    ]
+   }
+  },
+  {
+   "id": "ccl-hyperbolic-functions-10",
+   "unit": "more-derivatives",
+   "topic": "hyperbolic-functions",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Give the exact value of $\\sinh(\\ln 3)$.",
+   "why": {
+    "correct": "$\\frac{e^{\\ln 3} - e^{-\\ln 3}}{2} = \\frac{3 - \\frac{1}{3}}{2} = \\frac{4}{3}$."
+   },
+   "expr": {
+    "answer": "4/3",
+    "lhs": "\\sinh(\\ln 3) =",
+    "mistakes": [
+     {
+      "expr": "3",
+      "why": "$\\sinh$ is not the inverse of $\\ln$. Use the definition with two exponentials."
+     },
+     {
+      "expr": "5/3",
+      "why": "That is the hyperbolic cosine. The sine has a minus sign."
+     },
+     {
+      "expr": "0",
+      "why": "$e^{-\\ln 3} = \\frac{1}{3}$, not 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-hyperbolic-functions-11",
+   "unit": "more-derivatives",
+   "topic": "hyperbolic-functions",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "$\\sinh x = \\frac{5}{12}$. Find $\\cosh x$. Type a fraction or three decimals.",
+   "why": {
+    "correct": "$\\cosh^2 x = 1 + \\sinh^2 x = 1 + \\frac{25}{144} = \\frac{169}{144}$. The hyperbolic cosine is positive, so $\\cosh x = \\frac{13}{12}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            5,
+            12
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "pow",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              5,
+              12
+             ]
+            },
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That uses $\\cos^2 + \\sin^2 = 1$. The hyperbolic identity has a minus sign: $\\cosh^2 - \\sinh^2 = 1$."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        169,
+        144
+       ]
+      },
+      "why": "That is $\\cosh^2 x$. Take the root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-hyperbolic-functions-12",
+   "unit": "more-derivatives",
+   "topic": "hyperbolic-functions",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $f'(x)$ for $f(x) = \\ln(\\cosh x)$. Simplify.",
+   "why": {
+    "correct": "$f'(x) = \\frac{\\sinh x}{\\cosh x} = \\tanh x$."
+   },
+   "expr": {
+    "answer": "tanh(x)",
+    "lhs": "f'(x) =",
+    "domain": [
+     -3,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "1/cosh(x)",
+      "why": "The derivative of the inside, $\\sinh x$, is missing on top."
+     },
+     {
+      "expr": "-tanh(x)",
+      "why": "The derivative of $\\cosh x$ is $+\\sinh x$."
+     },
+     {
+      "expr": "coth(x)",
+      "why": "The inside stays in the bottom, and its derivative goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-hyperbolic-functions-13",
+   "unit": "more-derivatives",
+   "topic": "hyperbolic-functions",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\frac{dy}{dx}$ for $y = x\\sinh x - \\cosh x$. Simplify.",
+   "why": {
+    "correct": "$\\sinh x + x\\cosh x - \\sinh x = x\\cosh x$."
+   },
+   "expr": {
+    "answer": "x*cosh(x)",
+    "lhs": "\\frac{dy}{dx} =",
+    "domain": [
+     -2,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "cosh(x)-sinh(x)",
+      "why": "$x\\sinh x$ is a product, so its derivative has two terms."
+     },
+     {
+      "expr": "2sinh(x)+x*cosh(x)",
+      "why": "The derivative of $\\cosh x$ is $+\\sinh x$, and here it is subtracted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-hyperbolic-functions-14",
+   "unit": "more-derivatives",
+   "topic": "hyperbolic-functions",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about the graphs of $\\sinh x$ and $\\cosh x$ is true?",
+   "options": [
+    "They cross at two points",
+    "Both repeat, with period $2\\pi$",
+    "They come ever closer as $x$ grows",
+    "Both have a lowest point at 0"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Subtract the definitions: $\\frac{e^x + e^{-x}}{2} - \\frac{e^x - e^{-x}}{2} = e^{-x}$.",
+    "options": [
+     "$\\cosh x - \\sinh x = e^{-x}$ is never 0, so they do not cross.",
+     "Despite the names, nothing repeats here. Exponentials grow without bound.",
+     "Right: the gap is $\\cosh x - \\sinh x = e^{-x}$.",
+     "$\\sinh x$ climbs everywhere. It has no lowest point."
+    ]
+   }
+  },
+  {
+   "id": "ccl-hyperbolic-functions-15",
+   "unit": "more-derivatives",
+   "topic": "hyperbolic-functions",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts are the same for hyperbolic functions as for the ordinary trig functions? Select all that apply.",
+   "options": [
+    "The sine is odd and the cosine is even",
+    "The derivative of the cosine is minus the sine",
+    "Sine and cosine lie between −1 and 1",
+    "The derivative of the sine is the cosine",
+    "The squares of sine and cosine add up to 1"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The two families look alike, but signs differ. Go back to the exponentials when in doubt.",
+    "options": [
+     "Right: $\\sinh(-x) = -\\sinh x$ and $\\cosh(-x) = \\cosh x$.",
+     "$\\frac{d}{dx}(\\cosh x) = +\\sinh x$, without a minus sign.",
+     "$\\cosh x$ is at least 1, and both grow without bound.",
+     "Right: $\\frac{d}{dx}(\\sinh x) = \\cosh x$.",
+     "Here the difference is 1: $\\cosh^2 x - \\sinh^2 x = 1$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-hyperbolic-functions-16",
+   "unit": "more-derivatives",
+   "topic": "hyperbolic-functions",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which function satisfies $y'' = 9y$ with $y(0) = 0$ and $y'(0) = 3$?",
+   "options": [
+    "$\\cosh 3x$",
+    "$\\sinh 3x$",
+    "$\\sin 3x$",
+    "$3\\sinh x$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Differentiate twice and compare, then check both values at 0.",
+    "options": [
+     "It satisfies $y'' = 9y$, but its value at 0 is 1.",
+     "Right: $y' = 3\\cosh 3x$ and $y'' = 9\\sinh 3x$.",
+     "Its second derivative is $-9\\sin 3x$, with a minus sign.",
+     "Its second derivative is $3\\sinh x$, which is $y$ and not $9y$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-hyperbolic-functions-17",
+   "unit": "more-derivatives",
+   "topic": "hyperbolic-functions",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Show that $\\cosh^2 x - \\sinh^2 x = 1$ for every $x$.",
+   "why": {
+    "correct": "You could also square both definitions and subtract. Factoring is shorter."
+   },
+   "specific": {
+    "frame": "Factor the left side: {a}. By the definitions the sum is $\\cosh x + \\sinh x$ = {b}, and the difference is $\\cosh x - \\sinh x$ = {c}. Their product is $e^0 = 1$.",
+    "slots": {
+     "a": {
+      "label": "Factors",
+      "options": [
+       "$(\\cosh x + \\sinh x)(\\cosh x - \\sinh x)$",
+       "$(\\cosh x - \\sinh x)^2$",
+       "$(\\cosh x + \\sinh x)^2$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A square of a difference has a middle term. A difference of squares does not.",
+       "2": "A difference of squares factors into a sum times a difference."
+      }
+     },
+     "b": {
+      "label": "The sum",
+      "options": [
+       "$e^x$",
+       "$e^{-x}$",
+       "$2e^x$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In the sum the two halves of $e^{-x}$ cancel.",
+       "2": "Two halves of $e^x$ make one $e^x$."
+      }
+     },
+     "c": {
+      "label": "The difference",
+      "options": [
+       "$e^{-x}$",
+       "$-e^x$",
+       "$0$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The two halves of $e^x$ cancel in the difference.",
+       "2": "$\\cosh x$ and $\\sinh x$ are different functions. Subtract the definitions."
+      }
+     }
+    },
+    "model": "$\\cosh^2 x - \\sinh^2 x = (\\cosh x + \\sinh x)(\\cosh x - \\sinh x) = e^x \\cdot e^{-x} = 1$."
+   }
+  }
+ ]
+}

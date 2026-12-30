@@ -1,0 +1,63 @@
+<p>Hold a necklace by its two ends and let it hang. The curve looks like a parabola, and Galileo thought it was close to one. It is not. The exact curve is built from $e^x$ and $e^{-x}$, and that combination turns up so often in physics that it has its own name and its own key on the calculator.</p>
+
+<h2>Three new names for old functions</h2>
+<p>Take the average of $e^x$ and $e^{-x}$, and half of their difference:</p>
+<p>$$\cosh x = \frac{e^x + e^{-x}}{2}, \quad \sinh x = \frac{e^x - e^{-x}}{2}, \quad \tanh x = \frac{\sinh x}{\cosh x}$$</p>
+<p>These are the <b>hyperbolic cosine</b>, the <b>hyperbolic sine</b> and the <b>hyperbolic tangent</b>. Many people say "cosh", "sinch" and "tanch". Nothing new is hidden in them. When you are stuck, write out the exponentials.</p>
+<figure id="fig-curves" data-fig="hyperbolic-functions-curves"><figcaption>Far to the right $e^{-x}$ hardly counts, so both curves follow $\frac{1}{2}e^x$.</figcaption></figure>
+<ul>
+<li>$\cosh 0 = 1$, and this is the smallest value of $\cosh x$. The function is even.</li>
+<li>$\sinh 0 = 0$. The function is odd and takes every real value once.</li>
+<li>$\tanh x$ lies between −1 and 1, with the horizontal asymptotes $y = 1$ and $y = -1$.</li>
+</ul>
+<figure id="fig-tanh" data-fig="hyperbolic-functions-tanh"><figcaption>The hyperbolic tangent levels off on both sides. It is a good model for things that start fast and then reach a limit.</figcaption></figure>
+<p>Their reciprocals have names as well: $\operatorname{sech} x = \frac{1}{\cosh x}$, $\operatorname{csch} x = \frac{1}{\sinh x}$ and $\coth x = \frac{1}{\tanh x}$.</p>
+
+<h2>Why "sine" and "cosine"?</h2>
+<p>Because the formulas look like trigonometry with a few signs changed. The most important <b>hyperbolic identity</b> is</p>
+<p>$$\cosh^2 x - \sinh^2 x = 1$$</p>
+<p>The point $(\cos t, \sin t)$ runs along the circle $x^2 + y^2 = 1$. The point $(\cosh t, \sinh t)$ runs along the curve $x^2 - y^2 = 1$, called a hyperbola. That is where the word "hyperbolic" comes from. Divide the identity by $\cosh^2 x$ and you get $1 - \tanh^2 x = \operatorname{sech}^2 x$. Two more: $\sinh 2x = 2\sinh x\cosh x$ and $\cosh 2x = \cosh^2 x + \sinh^2 x$.</p>
+<p>The likeness has limits. These functions do not repeat, and $\cosh x$ is never smaller than 1.</p>
+<div class="worked">
+<p><b>Worked problem: one value gives the others.</b> $\tanh x = \frac{3}{5}$. Find $\cosh x$ and $\sinh x$.</p>
+<p><b>1. Identity:</b> $\operatorname{sech}^2 x = 1 - \frac{9}{25} = \frac{16}{25}$.</p>
+<p><b>2. Root:</b> $\cosh x$ is positive, so $\operatorname{sech} x = \frac{4}{5}$ and $\cosh x = \frac{5}{4}$.</p>
+<p><b>3. Sine:</b> $\sinh x = \tanh x \cdot \cosh x = \frac{3}{5} \cdot \frac{5}{4} = \frac{3}{4}$.</p>
+<p><b>4. Check:</b> $\frac{25}{16} - \frac{9}{16} = 1$. Good.</p>
+</div>
+
+<h2>Derivatives</h2>
+<p>Differentiate the definition of $\sinh x$. The derivative of $e^{-x}$ is $-e^{-x}$, so the minus turns into a plus:</p>
+<p>$$\frac{d}{dx}(\sinh x) = \frac{e^x + e^{-x}}{2} = \cosh x$$</p>
+<p>In the same way $\frac{d}{dx}(\cosh x) = \sinh x$. No minus sign appears. The quotient rule does the rest.</p>
+<table class="compare">
+<thead><tr><th>Function</th><th>Derivative</th><th>Trig partner</th></tr></thead>
+<tbody>
+<tr><th>$\sinh x$</th><td>$\cosh x$</td><td>$\sin x$ gives $\cos x$</td></tr>
+<tr><th>$\cosh x$</th><td>$\sinh x$</td><td>$\cos x$ gives $-\sin x$</td></tr>
+<tr><th>$\tanh x$</th><td>$\operatorname{sech}^2 x$</td><td>$\tan x$ gives $\sec^2 x$</td></tr>
+<tr><th>$\operatorname{sech} x$</th><td>$-\operatorname{sech} x\tanh x$</td><td>$\sec x$ gives $+\sec x\tan x$</td></tr>
+<tr><th>$\operatorname{csch} x$</th><td>$-\operatorname{csch} x\coth x$</td><td>$\csc x$ gives $-\csc x\cot x$</td></tr>
+<tr><th>$\coth x$</th><td>$-\operatorname{csch}^2 x$</td><td>$\cot x$ gives $-\csc^2 x$</td></tr>
+</tbody>
+</table>
+<p>The signs differ in just two rows, $\cosh x$ and $\operatorname{sech} x$. If you forget them, look at the graph. For $x \gt 0$ the curve of $\cosh x$ climbs, so its derivative is positive there and has no minus.</p>
+
+<h2>Ropes and chains</h2>
+<figure id="fig-rope" data-fig="hyperbolic-functions-rope"><figcaption>A hanging rope is a hyperbolic cosine. The slope at the distance $x$ from the middle is $\sinh\frac{x}{4}$ here.</figcaption></figure>
+<p>A rope or chain that hangs under its own weight takes the shape $y = a\cosh\frac{x}{a}$, moved up or down as needed. This curve is a <b>catenary</b>, from the Latin word for chain. The number $a$ depends on how tight the rope is: a large $a$ means a flat, tight rope. (The main cable of a suspension bridge is different. It carries a road that is far heavier than itself, and its curve is close to a parabola.)</p>
+<div class="worked">
+<p><b>Worked problem: a chain between two poles.</b> A chain has the shape $y = 10\cosh\frac{x}{10}$, in meters. How steep is it 5 m from its lowest point, and how much higher is it there?</p>
+<p><b>1. Slope:</b> $\frac{dy}{dx} = 10\sinh\frac{x}{10} \cdot \frac{1}{10} = \sinh\frac{x}{10}$. At $x = 5$: $\sinh 0.5 \approx 0.521$.</p>
+<p><b>2. Heights:</b> $10\cosh 0.5 \approx 11.276$ and $10\cosh 0 = 10$.</p>
+<p><b>3. Answer:</b> the chain climbs 52 cm per meter there and is about 1.28 m above its lowest point.</p>
+</div>
+<p>There is one more property to keep in mind. Differentiate $\sinh x$ or $\cosh x$ twice and you are back where you started. Both satisfy $y'' = y$. Sine and cosine satisfy $y'' = -y$. This is why hyperbolic functions appear where something is pushed away from a balance point instead of being pulled back.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Writing $-\sinh x$ for the derivative of $\cosh x$.</b></li>
+<li><b>Using $\cosh^2 x + \sinh^2 x = 1$.</b> The sign is a minus.</li>
+<li><b>Pressing the wrong key.</b> $\cosh 1.5$ is about 2.35. $\cos 1.5$ is about 0.07.</li>
+<li><b>Treating $\sinh^2 x$ as $\sinh(x^2)$.</b> It means $(\sinh x)^2$, as with the ordinary sine.</li>
+</ul>
