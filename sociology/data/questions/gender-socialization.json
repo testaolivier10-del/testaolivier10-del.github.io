@@ -1,0 +1,621 @@
+{
+ "stimuli": {
+  "gender-socialization-s1": {
+   "kind": "quantitative",
+   "title": "The same baby, two names",
+   "text": "Researchers at an invented university asked 200 adults to choose a gift for a coworker's newborn. All saw the same photo and read the same text. By chance, half were told that the baby's name was Nora and half that it was Noah.",
+   "invented": true,
+   "table": {
+    "caption": "Gift chosen, by the name given (invented data for practice)",
+    "cols": [
+     "Gift chosen",
+     "Named Nora (100 adults)",
+     "Named Noah (100 adults)"
+    ],
+    "rows": [
+     [
+      "Soft doll",
+      "41",
+      "12"
+     ],
+     [
+      "Toy truck",
+      "7",
+      "36"
+     ],
+     [
+      "Picture book",
+      "30",
+      "29"
+     ],
+     [
+      "Blanket",
+      "22",
+      "23"
+     ]
+    ]
+   }
+  },
+  "gender-socialization-s2": {
+   "kind": "text",
+   "title": "Thursday at the mending circle",
+   "text": "Theo, 58, a retired bus driver, joins a mending circle at the library. The others are eight women. A visitor takes notes.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Week 1.</b> ‘Did your wife send you?’ asks one woman, and the others laugh kindly. Theo laughs too.<br><b>Week 3.</b> He has patched a jacket. ‘Look at that, for a man!’ The jacket is passed around. A woman's quilt, finished the same day, is not.<br><b>Week 6.</b> A chair is broken. All heads turn to Theo. He says that he has never fixed a chair. A woman named Joy gets out a screwdriver.<br><b>Week 9.</b> His brother calls it ‘your sewing club, princess’. Theo tells him that he is going fishing on Thursdays."
+  },
+  "gender-socialization-s3": {
+   "kind": "quantitative",
+   "title": "Who fixes it in the ads?",
+   "text": "A student codes 200 invented television ads from 1995 and 200 from 2025. For each task she counts the adults shown doing it and notes how many are men.",
+   "invented": true,
+   "table": {
+    "caption": "Adults shown at three tasks in television ads (invented data for practice)",
+    "cols": [
+     "Task shown",
+     "Adults, 1995",
+     "Men, 1995",
+     "Adults, 2025",
+     "Men, 2025"
+    ],
+    "rows": [
+     [
+      "Cooking dinner",
+      "80",
+      "12",
+      "75",
+      "27"
+     ],
+     [
+      "Repairing something",
+      "50",
+      "46",
+      "40",
+      "32"
+     ],
+     [
+      "Caring for a child",
+      "60",
+      "6",
+      "64",
+      "16"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-gender-socialization-1",
+   "unit": "gender-sexuality",
+   "topic": "gender-socialization",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is gender socialization?",
+   "options": [
+    "Learning what one's society expects of women and men",
+    "The growth of the body during the teenage years",
+    "The custom of keeping women and men apart in schools and clubs",
+    "The decision of a couple to have a son or a daughter"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It starts before birth, when the first presents are bought, and it goes on at work and in old age.",
+    "options": [
+     "Right: it is the part of socialization that concerns gender.",
+     "That is biological development. Socialization is learning from others.",
+     "That is separation by gender. It can be one setting for such learning.",
+     "A choice about a child is not the learning of norms."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-socialization-2",
+   "unit": "gender-sexuality",
+   "topic": "gender-socialization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did the share who chose the truck differ between the two names?",
+   "stimulus": "gender-socialization-s1",
+   "why": {
+    "correct": "Each group has 100 adults, so the counts are percents: $36 - 7 = 29$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      36,
+      7
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        36,
+        7
+       ]
+      },
+      "why": "That is how many times as many. The question asks for the difference in points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-socialization-3",
+   "unit": "gender-sexuality",
+   "topic": "gender-socialization",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can the researchers say that the name caused the difference in gifts?",
+   "stimulus": "gender-socialization-s1",
+   "options": [
+    "The adults told them that the name mattered",
+    "Both groups had the same number of people in them",
+    "Chance decided who saw which name",
+    "The two babies in the photos looked very different"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is random assignment in an experiment. A famous study by John and Sandra Condry in 1976 used the same idea: adults who watched one film of a startled baby tended to see anger in a \"boy\" and fear in a \"girl\".",
+    "options": [
+     "No such question was asked, and people may not know their own reasons.",
+     "Equal size helps a comparison. It does not rule out other causes.",
+     "Right: so the two groups of adults should be alike in other ways.",
+     "It was the same photo. That is what makes the test fair."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-socialization-4",
+   "unit": "gender-sexuality",
+   "topic": "gender-socialization",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the rows for the book and the blanket add?",
+   "stimulus": "gender-socialization-s1",
+   "options": [
+    "Adults who chose books were not paying attention to the name",
+    "Some gifts do not carry a gender for these givers",
+    "Most adults chose a book or a blanket for both names, so gender had little effect",
+    "The experiment failed, since two rows show no difference"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Socialization is not all or nothing. Look for the places where expectations bite.",
+    "options": [
+     "They may have read it. It did not change this choice.",
+     "Right: 30 and 29, and 22 and 23, are close to equal.",
+     "In each group about half did. The other half split strongly by name.",
+     "A mix of results is a result. It shows where the name counts."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-socialization-5",
+   "unit": "gender-sexuality",
+   "topic": "gender-socialization",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Nobody in the study told a child how to behave. Why does it still belong to gender socialization?",
+   "stimulus": "gender-socialization-s1",
+   "options": [
+    "Gifts shape what a child gets to practice",
+    "The adults broke a formal rule about gifts",
+    "The baby can tell from the gift what the coworkers think of the parents",
+    "A baby's brain takes on the gender of the first toy that it is given"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "People teach without a plan. In a review of 172 studies, Hugh Lytton and David Romney found in 1991 that parents treated sons and daughters much alike in most ways. The clearest difference was in encouraging \"fitting\" activities.",
+    "options": [
+     "Right: a truck invites some play, a doll another, long before the child can choose.",
+     "There is no written rule, and nobody was punished.",
+     "A newborn cannot. The effect comes through later play.",
+     "Nothing suggests this. The learning is slow and comes from many sources."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-socialization-6",
+   "unit": "gender-sexuality",
+   "topic": "gender-socialization",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which moment is the clearest case of gender policing?",
+   "stimulus": "gender-socialization-s2",
+   "options": [
+    "Joy getting out a screwdriver",
+    "The library giving a room to the mending circle",
+    "Theo saying that he does not know how to fix a chair",
+    "The brother's \"princess\""
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The sanction is informal: a joke. It works. Theo starts to hide where he goes.",
+    "options": [
+     "She steps outside a role, and nobody corrects her.",
+     "This gives the group a place. It corrects no one.",
+     "He is stating a fact about himself.",
+     "Right: it mocks Theo for doing something that is thought to be for women."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-socialization-7",
+   "unit": "gender-sexuality",
+   "topic": "gender-socialization",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In week 3 Theo is praised more than the woman who finished a quilt. What does the praise reveal?",
+   "stimulus": "gender-socialization-s2",
+   "options": [
+    "His patch was the more difficult piece of work of the two",
+    "The women in the circle look down on quilts",
+    "Little was expected of him",
+    "Praise carries no norm, since it is meant kindly"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A positive sanction can teach the same rule as a negative one: this is not your territory.",
+    "options": [
+     "A quilt takes far longer. The notes give no sign that the patch was harder.",
+     "They mend by choice, and nothing suggests contempt.",
+     "Right: \"for a man\" sets a lower bar and marks the skill as belonging to women.",
+     "Kind words carry norms well. That is why they are easy to miss."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-socialization-8",
+   "unit": "gender-sexuality",
+   "topic": "gender-socialization",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"All heads turn to Theo\" in week 6. Which idea fits best?",
+   "stimulus": "gender-socialization-s2",
+   "options": [
+    "Borderwork",
+    "A gender stereotype",
+    "Gender identity",
+    "Socialization by mass media, since films often show men with tools"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A stereotype is applied to a person before anything is known about the person. Joy had the skill.",
+    "options": [
+     "That is about two groups who face each other as women and men. Here one person is singled out.",
+     "Right: they assume that a man can fix chairs without knowing this man.",
+     "Nobody asks how Theo sees himself.",
+     "It may be where the belief came from. The scene shows the belief at work."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-socialization-9",
+   "unit": "gender-sexuality",
+   "topic": "gender-socialization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the adults shown caring for a child in 2025 were men?",
+   "stimulus": "gender-socialization-s3",
+   "why": {
+    "correct": "$\\frac{16}{64} = 25\\%$. In 1995 it was $\\frac{6}{60} = 10\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      16,
+      64
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        6,
+        60
+       ]
+      },
+      "why": "That is 1995. Use the last two columns."
+     },
+     {
+      "value": 16,
+      "why": "That is the number of men. Divide by all 64 adults shown."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-socialization-10",
+   "unit": "gender-sexuality",
+   "topic": "gender-socialization",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which task was the share of men closest to one half in 2025?",
+   "stimulus": "gender-socialization-s3",
+   "options": [
+    "Repairing something",
+    "The three tasks were equally close",
+    "Child care, since the number of men in it rose the fastest",
+    "Cooking dinner"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare shares and not counts, because the number of adults shown differs from row to row.",
+    "options": [
+     "32 of 40 is 80%, which is 30 points from one half.",
+     "The shares are 36%, 80% and 25%.",
+     "Fast growth from a low start still leaves it at 25%.",
+     "Right: 27 of 75 is 36%, against 80% for repairs and 25% for child care."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-socialization-11",
+   "unit": "gender-sexuality",
+   "topic": "gender-socialization",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The student writes, \"Because of these ads, more men now cook.\" What is wrong with this?",
+   "stimulus": "gender-socialization-s3",
+   "options": [
+    "The share of men who cook in the ads went down",
+    "She counted adults, and children would give a truer picture of cooking",
+    "The table shows ads, not kitchens or causes",
+    "The two years are not comparable, since different people appear in them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It might even run the other way: advertisers may follow what buyers already do. Content analysis describes the message. Its effect needs another study.",
+    "options": [
+     "It went up, from 15% to 36%.",
+     "Counting children would not show what ads do to viewers.",
+     "Right: it says what was on the screen and not what anyone did at home.",
+     "Comparing two years is fine for a claim about ads."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-socialization-12",
+   "unit": "gender-sexuality",
+   "topic": "gender-socialization",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An interactionist and a conflict theorist look at a firm where women always take the notes in meetings. Which pair of questions fits?",
+   "options": [
+    "Which hormone causes it? How old is the firm?",
+    "How is it settled each time? Who gains from it?",
+    "What does it do for the unity of the firm? What would Durkheim call it?",
+    "How is it settled each time? What does it do for the stability of the whole firm?"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The person who takes notes speaks less and is seen as a helper. That is small in one meeting and not small over ten years.",
+    "options": [
+     "Neither question is about meaning or power.",
+     "Right: the first looks at the scene, the second at advantage.",
+     "These would come from a functionalist.",
+     "The first part fits an interactionist. The second is a functionalist's question."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-socialization-13",
+   "unit": "gender-sexuality",
+   "topic": "gender-socialization",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A pool-cleaning firm changes its job ad from \"dominant, competitive self-starter\" to \"skilled, reliable, works well alone\". More women apply. What was the first ad an example of?",
+   "options": [
+    "Gendered wording",
+    "A formal rule against hiring women",
+    "Role strain",
+    "Borderwork among the staff of the firm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Danielle Gaucher and coworkers reported in 2011 that ads for jobs held mostly by men used more such words, and that women found the jobs less appealing. This ad is invented.",
+    "options": [
+     "Right: its words are linked with men, though it names no gender.",
+     "Nothing in the ad barred women. That is what makes this hard to see.",
+     "That is tension within one role, for example between two duties of a nurse.",
+     "That happens between groups who meet. This is a text."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-socialization-14",
+   "unit": "gender-sexuality",
+   "topic": "gender-socialization",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are cases of gender socialization in adult life? Select all that apply.",
+   "options": [
+    "A new father is told by his friends that babies are \"her department\"",
+    "A woman grows gray hair at 45",
+    "A male nurse learns to introduce himself twice, since patients take him for the doctor",
+    "A bakery raises the price of bread"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The learning does not stop at eighteen. New roles bring new expectations.",
+    "options": [
+     "Right: friends teach him what a father is expected to do.",
+     "Not right: that is a change in the body.",
+     "Right: he learns how others read a man in his role and how to deal with it.",
+     "Not right: this has no link with gender norms."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-socialization-15",
+   "unit": "gender-sexuality",
+   "topic": "gender-socialization",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the early 1900s some American stores advised pink for boys and blue for girls. Later the custom settled the other way around. What does this show about gender norms?",
+   "options": [
+    "They follow from what the eyes of girls and boys can see",
+    "They were set by law, and stores had to follow them",
+    "They can feel natural and still be recent",
+    "They have no effect, since they change so often"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The historian Jo Paoletti traced this in old catalogs and magazines. It is a good example for the idea of social construction.",
+    "options": [
+     "Eyes did not change, and the custom did.",
+     "It was fashion and advice. No law was involved.",
+     "Right: a rule that seems obvious today was once the reverse.",
+     "A norm can be new and still shape what people buy and how they are judged."
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-socialization-16",
+   "unit": "gender-sexuality",
+   "topic": "gender-socialization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A teacher records whom she calls on during 60 questions. The class has 12 women and 8 men, all adults. She calls on men 36 times. How many more questions per person did a man get than a woman?",
+   "why": {
+    "correct": "Men: $\\frac{36}{8} = 4.5$ each. Women: $\\frac{24}{12} = 2$ each. The difference is 2.5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        36,
+        8
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        24,
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is 36 minus 24, the difference in total. The groups differ in size, so divide by the number of people."
+     },
+     {
+      "value": 4.5,
+      "why": "That is the figure for men. Take away what each woman got."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-gender-socialization-17",
+   "unit": "gender-sexuality",
+   "topic": "gender-socialization",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the sentences.",
+   "why": {
+    "correct": "Belief, expectation, sanction: three steps that support each other."
+   },
+   "specific": {
+    "frame": "A belief that women are bad with machines is a gender ___. The expectation that a wife writes the holiday cards is part of a gender ___. Teasing a man who writes them is gender ___.",
+    "slots": {
+     "a": {
+      "label": "The belief",
+      "options": [
+       "stereotype",
+       "binary"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the sorting of people into two genders."
+      }
+     },
+     "b": {
+      "label": "The expectation",
+      "options": [
+       "role",
+       "identity",
+       "stereotype"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a person's own sense of self.",
+       "2": "A stereotype says what people are like. This says what one should do."
+      }
+     },
+     "c": {
+      "label": "The teasing",
+      "options": [
+       "policing",
+       "expression",
+       "wording"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is how a person shows gender.",
+       "2": "That is about the words of a text such as an ad."
+      }
+     }
+    },
+    "model": "A belief that women are bad with machines is a gender stereotype. The expectation that a wife writes the holiday cards is part of a gender role. Teasing a man who writes them is gender policing."
+   }
+  }
+ ]
+}
