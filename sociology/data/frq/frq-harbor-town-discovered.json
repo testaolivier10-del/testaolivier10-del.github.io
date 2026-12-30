@@ -1,0 +1,228 @@
+{
+ "id": "frq-harbor-town-discovered",
+ "type": "problem",
+ "points": 10,
+ "title": "The harbor town that was discovered",
+ "units": [
+  "social-class"
+ ],
+ "topics": [
+  "cultural-capital",
+  "social-mobility",
+  "poverty",
+  "income-wealth"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Skerry Point, 2005 and 2025",
+  "invented": true,
+  "text": "Skerry Point lived from a fish plant. Then a design firm and a marina came, and people with money moved in. The plant is still there, half its old size. The mayor says, \"Everyone is better off.\" All incomes are in 2025 dollars. Kees Moen has worked at the plant the whole time. His household had \\$30,000 in 2005 and has \\$30,000 now.",
+  "table": {
+   "caption": "Two years compared (invented data for practice)",
+   "cols": [
+    "",
+    "2005",
+    "2025"
+   ],
+   "rows": [
+    [
+     "Share of all income, lowest fifth of households",
+     "6%",
+     "3%"
+    ],
+    [
+     "Share of all income, highest fifth of households",
+     "42%",
+     "54%"
+    ],
+    [
+     "Median household income",
+     "\\$52,000",
+     "\\$70,000"
+    ],
+    [
+     "Professional jobs in town",
+     "400",
+     "900"
+    ],
+    [
+     "Grown children of plant workers in the sample",
+     "120",
+     "110"
+    ],
+    [
+     "Of these, in a professional job",
+     "30",
+     "44"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Work out how many times as much income the highest fifth received as the lowest fifth in each year. Then describe in one sentence what happened to inequality.",
+   "rubric": [
+    {
+     "point": "2005: 42 ÷ 6 = 7 times.",
+     "accept": [
+      "7"
+     ]
+    },
+    {
+     "point": "2025: 54 ÷ 3 = 18 times.",
+     "accept": [
+      "18"
+     ]
+    },
+    {
+     "point": "Inequality of income grew sharply: the gap more than doubled.",
+     "accept": [
+      "income became more unequal"
+     ]
+    }
+   ],
+   "sample": "In 2005 the highest fifth had 42 ÷ 6 = 7 times as much income as the lowest fifth. In 2025 it had 54 ÷ 3 = 18 times as much. Income became much more unequal, even though the median rose.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       54,
+       3
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 51,
+       "why": "You subtracted. Divide 54 by 3 to get how many times as much."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Use a relative poverty line of half the median income. Work out the line for each year and decide whether the Moen household was below it. Then judge the mayor's sentence.",
+   "rubric": [
+    {
+     "point": "Lines: half of 52,000 is \\$26,000, and half of 70,000 is \\$35,000.",
+     "accept": [
+      "26,000 and 35,000"
+     ]
+    },
+    {
+     "point": "The Moens were above the line in 2005 and are below it in 2025.",
+     "accept": [
+      "not poor then, relatively poor now"
+     ]
+    },
+    {
+     "point": "Their income has not fallen, yet they have dropped behind the town, so \"everyone is better off\" does not hold.",
+     "accept": [
+      "same income in absolute terms, worse in relative terms"
+     ]
+    }
+   ],
+   "sample": "Half of the median was \\$26,000 in 2005 and is \\$35,000 now. With \\$30,000 the Moens were above the line and are now below it. In absolute terms nothing has changed for them, since prices are taken into account. In relative terms they have fallen behind. So the sentence \"everyone is better off\" is not right.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.5,
+       70000
+      ]
+     },
+     "prob": false,
+     "unit": "dollars",
+     "askUnit": false,
+     "tol": 10,
+     "mistakes": [
+      {
+       "value": 42000,
+       "why": "That is 60% of the median. The task says half."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What percent of the plant workers' grown children had professional jobs in each year? Name the kind of mobility that the table suggests as a reason for the change, and give the evidence for it.",
+   "rubric": [
+    {
+     "point": "30 of 120 is 25%, and 44 of 110 is 40%.",
+     "accept": [
+      "25% and 40%"
+     ]
+    },
+    {
+     "point": "Structural mobility: the number of professional jobs rose from 400 to 900, so more people could move up.",
+     "accept": [
+      "the mix of jobs changed",
+      "more room at the top"
+     ]
+    }
+   ],
+   "sample": "The share rose from 30 of 120, 25%, to 44 of 110, 40%. This looks like structural mobility. Professional jobs went from 400 to 900, so there were more places to move into. The table does not show whether the ranks became more open.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       44,
+       110
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "value": 44,
+       "why": "That is the number of people. Divide it by the 110 in the sample."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The design firm finds most of its new staff at the sailing club. Explain with two kinds of capital, other than money, why this may keep the children of plant workers out, even if nobody intends it.",
+   "rubric": [
+    {
+     "point": "Social capital: members hear of openings and vouch for each other, and plant workers' children are not there.",
+     "accept": [
+      "ties",
+      "contacts"
+     ]
+    },
+    {
+     "point": "Cultural capital: ease with sailing, small talk or manners is read as a good fit.",
+     "accept": [
+      "know-how that is rewarded",
+      "taste, way of speaking"
+     ]
+    }
+   ],
+   "sample": "News of jobs passes along ties at the club, which is social capital that plant workers' children do not have. Ease with boats and small talk is cultural capital, and the firm may read it as talent or a good fit. Nobody has to mean to shut anyone out."
+  }
+ ]
+}
