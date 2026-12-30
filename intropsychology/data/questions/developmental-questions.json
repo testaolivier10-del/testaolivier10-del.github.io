@@ -1,0 +1,626 @@
+{
+ "stimuli": {
+  "developmental-questions-s1": {
+   "kind": "quantitative",
+   "title": "Who types fastest?",
+   "text": "A company tests how fast adults type on a keyboard. Study A tests three groups on one afternoon in 2025. Study B takes 40 people who were tested at 45 and tests them again at 65.",
+   "invented": true,
+   "table": {
+    "caption": "Mean words typed in a minute (invented data for practice)",
+    "cols": [
+     "Study",
+     "Age 25",
+     "Age 45",
+     "Age 65"
+    ],
+    "rows": [
+     [
+      "A: different people",
+      "62",
+      "50",
+      "32"
+     ],
+     [
+      "B: same 40 people",
+      "not tested",
+      "49",
+      "45"
+     ]
+    ]
+   }
+  },
+  "developmental-questions-s2": {
+   "kind": "quantitative",
+   "title": "Is it a new face?",
+   "text": "Babies of 4 months see a photo of one face again and again, until they look away quickly. Then half of the babies see a new face, and the others see the old one once more.",
+   "invented": true,
+   "table": {
+    "caption": "How long the babies looked (invented data for practice)",
+    "cols": [
+     "Picture",
+     "Mean looking time (seconds)"
+    ],
+    "rows": [
+     [
+      "Old face, first time",
+      "12.0"
+     ],
+     [
+      "Old face, tenth time",
+      "4.2"
+     ],
+     [
+      "New face",
+      "9.5"
+     ],
+     [
+      "Old face, eleventh time",
+      "4.0"
+     ]
+    ]
+   }
+  },
+  "developmental-questions-s3": {
+   "kind": "text",
+   "title": "Three views of Jonas",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>Jonas is 3 and still says very little. At a family dinner his relatives talk about it.</p><p><b>Aunt Lene:</b> \"Leave him alone. Speech comes when the body is ready for it, as teeth do.\"</p><p><b>Grandfather:</b> \"He was a quiet baby, he is a quiet boy, and he will be a quiet man.\"</p><p><b>His father:</b> \"One week he said nothing new, and the next week he was putting words together. It was as if somebody had opened a door.\"</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "ips-developmental-questions-1",
+   "unit": "development",
+   "topic": "developmental-questions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the word \"maturation\" mean in developmental psychology?",
+   "options": [
+    "Getting wiser with each decade of life",
+    "Learning good manners from parents and teachers",
+    "Growth that unfolds from within in a set order",
+    "Reaching a legal age, such as 18 or 21 years"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Maturation sets the order. Experience can speed things up or slow them down.",
+    "options": [
+     "Wisdom comes with experience, if it comes, and has no set order.",
+     "That is learning from others, which is experience.",
+     "Right: children everywhere sit before they stand, whoever teaches them.",
+     "That is a rule of law, not a process of growth."
+    ]
+   }
+  },
+  {
+   "id": "ips-developmental-questions-2",
+   "unit": "development",
+   "topic": "developmental-questions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In Study A, by what percent is the mean at 65 lower than the mean at 45?",
+   "stimulus": "developmental-questions-s1",
+   "why": {
+    "correct": "$(50 - 32)/50 = 0.36$, so 36% lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        50,
+        32
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is the gap in words. Divide it by the mean at 45."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        18,
+        32
+       ]
+      },
+      "why": "Divide by the starting value, the mean at 45, which is 50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-developmental-questions-3",
+   "unit": "development",
+   "topic": "developmental-questions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In Study B, how many words a minute did the same people lose between 45 and 65?",
+   "stimulus": "developmental-questions-s1",
+   "why": {
+    "correct": "$49 - 45 = 4$ words a minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      49,
+      45
+     ]
+    },
+    "prob": false,
+    "unit": "words",
+    "askUnit": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is the gap in Study A. Use the row for the same 40 people."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-developmental-questions-4",
+   "unit": "development",
+   "topic": "developmental-questions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What best explains why the gap is so much larger in Study A?",
+   "stimulus": "developmental-questions-s1",
+   "options": [
+    "Typing speed drops by a third between 45 and 65",
+    "The groups grew up with different amounts of typing",
+    "Study B used a slower keyboard, so that people had less to lose with age",
+    "Study A tested people more than once"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Study A mixes two things: being 65, and being born in 1960.",
+    "options": [
+     "Study B followed real people over these years, and they lost about 4 words.",
+     "Right: many of the 65-year-olds first met a keyboard late. That is a cohort effect.",
+     "Nothing in the text says so, and the scores at 45 are almost equal.",
+     "Study B did that. Study A tested each person once."
+    ]
+   }
+  },
+  {
+   "id": "ips-developmental-questions-5",
+   "unit": "development",
+   "topic": "developmental-questions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Study B has a weakness of its own. Which one is most likely?",
+   "stimulus": "developmental-questions-s1",
+   "options": [
+    "It has no numbers for age 25",
+    "People who were tested before may do better for that reason",
+    "The people of 65 were born in other years than the people of 45, so they had other schools",
+    "It gives no picture of change over time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A longitudinal study avoids cohort differences. It has to deal with practice, dropouts and cost.",
+    "options": [
+     "True, but the question was about 45 to 65.",
+     "Right: practice with the test can hide part of a loss. Those who dropped out may also have been slower.",
+     "They are the same people, so they were born in the same years.",
+     "Following the same people is the best way to see change."
+    ]
+   }
+  },
+  {
+   "id": "ips-developmental-questions-6",
+   "unit": "development",
+   "topic": "developmental-questions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did looking time fall from the first to the tenth view of the old face?",
+   "stimulus": "developmental-questions-s2",
+   "why": {
+    "correct": "$(12.0 - 4.2)/12.0 = 0.65$, a fall of 65%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        12,
+        4.2
+       ]
+      },
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 7.8,
+      "why": "That is the fall in seconds. Divide it by the first value."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4.2,
+        12
+       ]
+      },
+      "why": "That is the share that was left. The question asks how much was lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-developmental-questions-7",
+   "unit": "development",
+   "topic": "developmental-questions",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the last two rows show together?",
+   "stimulus": "developmental-questions-s2",
+   "options": [
+    "The babies know the name of the old face",
+    "The babies like the new face better because it is a prettier one",
+    "The babies were tired at the end",
+    "The babies can tell the two faces apart"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The old face for the eleventh time is the control: it shows what happens without anything new.",
+    "options": [
+     "No name was used, and looking does not show knowledge of names.",
+     "A liking for this face would need a test in which neither face is familiar.",
+     "Tired babies would have looked briefly at the new face too.",
+     "Right: they looked much longer at the new face, so they noticed a difference."
+    ]
+   }
+  },
+  {
+   "id": "ips-developmental-questions-8",
+   "unit": "development",
+   "topic": "developmental-questions",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do researchers measure looking and not ask or test in some other way?",
+   "stimulus": "developmental-questions-s2",
+   "options": [
+    "Looking is something that babies of 4 months already do well",
+    "Parents have to wait outside the room, so that nobody can be asked any questions",
+    "Looking shows exactly what a baby is thinking",
+    "Babies look at little apart from faces"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The method uses habituation: attention drops for what is familiar and returns for what is new.",
+    "options": [
+     "Right: they cannot speak, point or follow instructions, but they control their eyes.",
+     "Parents usually hold the baby. The point is that babies cannot answer.",
+     "It shows that a baby notices a change. What the baby thinks has to be inferred.",
+     "They look at many things, above all at what is new or moving."
+    ]
+   }
+  },
+  {
+   "id": "ips-developmental-questions-9",
+   "unit": "development",
+   "topic": "developmental-questions",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match each speaker with the question of development that he or she touches.",
+   "stimulus": "developmental-questions-s3",
+   "why": {
+    "correct": "The three questions are separate. A person can hold any mix of answers."
+   },
+   "specific": {
+    "frame": "Aunt Lene takes a side on ___. Grandfather takes a side on ___. The father describes something that bears on ___.",
+    "slots": {
+     "a": {
+      "label": "Aunt Lene",
+      "options": [
+       "nature and nurture",
+       "stability and change"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She does not say whether he will stay quiet. She says where speech comes from."
+      }
+     },
+     "b": {
+      "label": "Grandfather",
+      "options": [
+       "stability and change",
+       "continuity and stages"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He does not speak of steps. He says the trait will last."
+      }
+     },
+     "c": {
+      "label": "Father",
+      "options": [
+       "continuity and stages",
+       "nature and nurture"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He names no cause. He describes a jump."
+      }
+     }
+    },
+    "model": "Lene speaks for nature, the grandfather for stability, and the father describes a jump, which fits a theory of stages."
+   }
+  },
+  {
+   "id": "ips-developmental-questions-10",
+   "unit": "development",
+   "topic": "developmental-questions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A researcher records each new word that Jonas says, day by day. She finds that he added one to three words on most days, with no jump. What does this suggest about the father's impression?",
+   "stimulus": "developmental-questions-s3",
+   "options": [
+    "Daily records are less exact than memory",
+    "Speech develops in stages",
+    "Steady change can look like a jump if you check rarely",
+    "The father made up the story to calm his relatives at the dinner"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "How often you measure affects whether development looks like a slope or like a staircase.",
+    "options": [
+     "A written record is more exact than an impression.",
+     "Her record speaks for gradual change here.",
+     "Right: the closer you look, the smoother many changes become.",
+     "There is no sign of that. People notice change in lumps."
+    ]
+   }
+  },
+  {
+   "id": "ips-developmental-questions-11",
+   "unit": "development",
+   "topic": "developmental-questions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Aunt Lene's advice is to wait. What does research on early development add?",
+   "stimulus": "developmental-questions-s3",
+   "options": [
+    "Late talking has many causes, so a hearing check is worthwhile",
+    "Waiting is right, since speech depends on nature alone",
+    "Children who talk late have been neglected",
+    "A child of 3 is too old to learn to speak well, so nothing can be done any more"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A claim such as \"it will come by itself\" is a guess about one child, not evidence.",
+    "options": [
+     "Right: maturation is one possibility. Hearing loss is another, and it can be tested.",
+     "Children need to hear or see language in order to learn it.",
+     "Most late talkers have caring families.",
+     "Children of 3 are in the middle of learning language."
+    ]
+   }
+  },
+  {
+   "id": "ips-developmental-questions-12",
+   "unit": "development",
+   "topic": "developmental-questions",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A team tests the patience of 300 people of 10, 30 and 60 in the same week. What kind of study is this?",
+   "options": [
+    "A case study",
+    "An experiment with random assignment",
+    "Cross-sectional",
+    "Longitudinal"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is quick, but age and year of birth go together.",
+    "options": [
+     "A case study looks at one person or a few in depth.",
+     "Nobody can be assigned to an age.",
+     "Right: different people of different ages, all at one time.",
+     "No person is tested a second time."
+    ]
+   }
+  },
+  {
+   "id": "ips-developmental-questions-13",
+   "unit": "development",
+   "topic": "developmental-questions",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cheerfulness is measured in the same 500 people at 20 and at 50. The average rises by 4 points, and the correlation between the two scores is .60. Which reading is right?",
+   "options": [
+    "Nobody changed, since a correlation of .60 is high",
+    "People grew more cheerful on average, and mostly kept their rank",
+    "The two results contradict each other, so that one of the numbers has to be wrong",
+    "60% of the people stayed the same"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Think of a class photo taken again years later: everyone is taller, and the tall ones are mostly still the tall ones.",
+    "options": [
+     "The average went up, so many people did change.",
+     "Right: the average answers one question, and the correlation answers another.",
+     "They fit together: a whole group can rise while the order stays much the same.",
+     "A correlation is not a share of people."
+    ]
+   }
+  },
+  {
+   "id": "ips-developmental-questions-14",
+   "unit": "development",
+   "topic": "developmental-questions",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A newspaper writes, \"Loneliness peaks at 20 and falls with age,\" based on one survey in one year. Which question matters most?",
+   "options": [
+    "Did the survey also ask about the favorite music of the people who took part in it?",
+    "Is loneliness bad for health?",
+    "Were people who are 70 now also lonely when they were 20?",
+    "Did the newspaper pay for the survey?"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A single survey shows that age groups differ. It does not show that people change.",
+    "options": [
+     "That has no bearing on the claim.",
+     "This is a different question.",
+     "Right: without that, age and generation are mixed.",
+     "It is worth knowing, but it does not solve the problem of age and generation."
+    ]
+   }
+  },
+  {
+   "id": "ips-developmental-questions-15",
+   "unit": "development",
+   "topic": "developmental-questions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A longitudinal study starts with 640 people. After 10 years, 480 of them take the test again. What percent dropped out?",
+   "why": {
+    "correct": "$(640 - 480)/640 = 0.25$, so 25% dropped out."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        640,
+        480
+       ]
+      },
+      640
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        480,
+        640
+       ]
+      },
+      "why": "That is the share that came back. The question asks for those who did not."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-developmental-questions-16",
+   "unit": "development",
+   "topic": "developmental-questions",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are questions for developmental psychology? Select all that apply.",
+   "options": [
+    "Why do some shy children become outgoing teenagers?",
+    "At what age do babies notice that a voice and a face belong together?",
+    "Which of two lamps is seen first by a tired driver?",
+    "How does the way people settle conflicts change from 25 to 65?"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "The field covers the whole of life, not childhood alone.",
+    "options": [
+     "Right: this is stability and change.",
+     "Right: this asks when an ability appears.",
+     "That is perception. Nothing in it is about age or change over a life.",
+     "Right: development goes on through adulthood."
+    ]
+   }
+  },
+  {
+   "id": "ips-developmental-questions-17",
+   "unit": "development",
+   "topic": "developmental-questions",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A theory says, \"All children pass through four steps in the same order, and each step brings a new way of thinking.\" Which findings would count against it? Select all that apply.",
+   "options": [
+    "Some children reach step 2 a year later than others",
+    "Many children skip the second step",
+    "Abilities of step 3 appear bit by bit from step 1 on",
+    "Children at step 4 can solve tasks that they failed at step 2"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Order and kind of change define a stage theory. Exact ages do not.",
+    "options": [
+     "A stage theory usually allows for different speeds.",
+     "Right: the theory says that the order holds for each child.",
+     "Right: that is gradual change and not a new way of thinking.",
+     "This is what the theory predicts."
+    ]
+   }
+  }
+ ]
+}
