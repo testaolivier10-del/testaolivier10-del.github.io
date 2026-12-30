@@ -1,0 +1,703 @@
+{
+ "stimuli": {
+  "starch-glycogen-s1": {
+   "kind": "quantitative",
+   "title": "Three unlabeled powders",
+   "text": "A student has three pure glucose stores and looks up their structure.",
+   "invented": true,
+   "table": {
+    "caption": "Structure of three powders (invented data for practice)",
+    "cols": [
+     "Powder",
+     "Units between branches",
+     "Found in"
+    ],
+    "rows": [
+     [
+      "P",
+      "More than 1,000",
+      "Potato tubers"
+     ],
+     [
+      "Q",
+      "About 25",
+      "Potato tubers"
+     ],
+     [
+      "R",
+      "About 10",
+      "Mussels"
+     ]
+    ]
+   }
+  },
+  "starch-glycogen-s2": {
+   "kind": "quantitative",
+   "title": "Running on the store",
+   "text": "An adult goes 20 hours without food in a study. The table shows glycogen before and after.",
+   "invented": true,
+   "table": {
+    "caption": "Glycogen in one adult (invented data for practice)",
+    "cols": [
+     "Store",
+     "At the start (g)",
+     "After 20 hours (g)"
+    ],
+    "rows": [
+     [
+      "Liver",
+      "90",
+      "18"
+     ],
+     [
+      "Resting leg muscles",
+      "260",
+      "247"
+     ]
+    ]
+   }
+  },
+  "starch-glycogen-s3": {
+   "kind": "quantitative",
+   "title": "Hot, cold and warmed again",
+   "text": "The same potatoes are tested three ways.",
+   "invented": true,
+   "table": {
+    "caption": "Starch in one batch of potatoes (invented data for practice)",
+    "cols": [
+     "Potato",
+     "Starch (g per 100 g)",
+     "Resistant starch (g per 100 g)"
+    ],
+    "rows": [
+     [
+      "Freshly boiled",
+      "17.0",
+      "0.6"
+     ],
+     [
+      "Chilled for a day",
+      "17.0",
+      "2.1"
+     ],
+     [
+      "Chilled, then reheated",
+      "17.0",
+      "1.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-starch-glycogen-1",
+   "unit": "carbohydrates",
+   "topic": "starch-glycogen",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What are starch and glycogen both made of?",
+   "options": [
+    "Many glucose units",
+    "Many fructose units",
+    "Glucose and galactose in turn",
+    "Glucose linked to amino acids"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Plants store glucose as starch. Animals store it as glycogen.",
+    "options": [
+     "Right: both are glucose stores. They differ in how the chains branch.",
+     "A few plants store chains of fructose, but starch and glycogen are not among them.",
+     "That pair makes lactose, which has just two units.",
+     "Amino acids are the units of protein."
+    ]
+   }
+  },
+  {
+   "id": "ntr-starch-glycogen-2",
+   "unit": "carbohydrates",
+   "topic": "starch-glycogen",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which powder is glycogen?",
+   "stimulus": "starch-glycogen-s1",
+   "options": [
+    "P, because its chains are the longest",
+    "P, because it comes from a potato tuber",
+    "R: it branches most",
+    "Q, because its branches are 25 units apart"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Mussels are animals, so their glucose store is glycogen.",
+    "options": [
+     "Long chains with hardly a branch are amylose.",
+     "Plants store starch. Animals store glycogen.",
+     "Right: a branch about every 10 units, and it comes from an animal.",
+     "Closer branches than that are found in glycogen."
+    ]
+   }
+  },
+  {
+   "id": "ntr-starch-glycogen-3",
+   "unit": "carbohydrates",
+   "topic": "starch-glycogen",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Name the two powders from the potato.",
+   "stimulus": "starch-glycogen-s1",
+   "why": {
+    "correct": "The longer name goes with the more complicated, branched shape."
+   },
+   "specific": {
+    "frame": "P is ___ and Q is ___. Together they make up ___.",
+    "slots": {
+     "a": {
+      "label": "Powder P",
+      "options": [
+       "amylose",
+       "amylopectin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Amylopectin branches about every 25 units. P hardly branches."
+      }
+     },
+     "b": {
+      "label": "Powder Q",
+      "options": [
+       "amylopectin",
+       "amylose"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Amylose hardly branches. Q has a branch about every 25 units."
+      }
+     },
+     "c": {
+      "label": "Together",
+      "options": [
+       "starch",
+       "glycogen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glycogen is the store of animals. A potato is a plant."
+      }
+     }
+    },
+    "model": "P is amylose and Q is amylopectin. Together they make up starch."
+   }
+  },
+  {
+   "id": "ntr-starch-glycogen-4",
+   "unit": "carbohydrates",
+   "topic": "starch-glycogen",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Enzymes release glucose from the ends of chains. The student adds the same enzyme to equal weights. Which powder gives glucose fastest, and why?",
+   "stimulus": "starch-glycogen-s1",
+   "options": [
+    "P, because one long chain can be cut without a stop",
+    "R, because it has the most ends",
+    "Q, because plant stores are made to be eaten",
+    "They release it equally fast, because each is pure glucose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Many branches mean a store that can be opened quickly. That suits an animal that may have to run.",
+    "options": [
+     "One long chain has few ends to work on.",
+     "Right: each branch adds an end, so many enzymes can work at once.",
+     "A plant stores starch for its own use.",
+     "The units are the same. The number of ends is not."
+    ]
+   }
+  },
+  {
+   "id": "ntr-starch-glycogen-5",
+   "unit": "carbohydrates",
+   "topic": "starch-glycogen",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the liver glycogen was used?",
+   "stimulus": "starch-glycogen-s2",
+   "why": {
+    "correct": "$90 - 18 = 72$ g was used. $\\frac{72}{90} \\times 100 = 80\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        90,
+        18
+       ]
+      },
+      90
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        18,
+        90
+       ]
+      },
+      "why": "That is the share left."
+     },
+     {
+      "value": 72,
+      "why": "Those are the grams used. Divide by 90 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-starch-glycogen-6",
+   "unit": "carbohydrates",
+   "topic": "starch-glycogen",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many kcal did the liver glycogen supply per hour on average?",
+   "stimulus": "starch-glycogen-s2",
+   "why": {
+    "correct": "$72 \\times 4 = 288$ kcal over 20 hours, so $\\frac{288}{20} = 14.4$ kcal per hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          90,
+          18
+         ]
+        },
+        4
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "kcal/h",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          90,
+          18
+         ]
+        },
+        20
+       ]
+      },
+      "why": "That is grams per hour. Multiply by 4 kcal per gram."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-starch-glycogen-7",
+   "unit": "carbohydrates",
+   "topic": "starch-glycogen",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did the leg store hardly change although blood glucose had to be kept up?",
+   "stimulus": "starch-glycogen-s2",
+   "options": [
+    "Muscle has no enzymes that can break glycogen down",
+    "Muscle glycogen is made of a different sugar",
+    "Leg muscle fills its glycogen from fat while at rest",
+    "Muscle keeps its glucose for itself"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The liver shares. Muscle does not. The legs were resting, so they needed little of their own store.",
+    "options": [
+     "It has them and uses them during work.",
+     "Both stores are glucose.",
+     "Fatty acids cannot be turned into glucose units for glycogen.",
+     "Right: it lacks the last step that would let glucose leave the cell."
+    ]
+   }
+  },
+  {
+   "id": "ntr-starch-glycogen-8",
+   "unit": "carbohydrates",
+   "topic": "starch-glycogen",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the starch in the chilled potato is resistant?",
+   "stimulus": "starch-glycogen-s3",
+   "why": {
+    "correct": "$\\frac{2.1}{17.0} \\times 100 = 12\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      2.1,
+      17
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 2.1,
+      "why": "That is grams per 100 g of potato. Compare it with the 17 g of starch."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-starch-glycogen-9",
+   "unit": "carbohydrates",
+   "topic": "starch-glycogen",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happened in the refrigerator?",
+   "stimulus": "starch-glycogen-s3",
+   "options": [
+    "Part of the starch was turned into sugar and lost",
+    "Some chains packed tightly again",
+    "The potato took up new starch from the cooking water",
+    "The cold destroyed the amylase in the potato"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Heat with water loosens starch, and cooling lets some of it pack again. Bread that goes stale does the same.",
+    "options": [
+     "The total stayed at 17.0 g.",
+     "Right: tightly packed starch is hard for amylase to reach.",
+     "The total did not rise.",
+     "The test is about whether our enzymes can reach the starch."
+    ]
+   }
+  },
+  {
+   "id": "ntr-starch-glycogen-10",
+   "unit": "carbohydrates",
+   "topic": "starch-glycogen",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A headline reads: \"Cold potatoes have no digestible carbs.\" What do the data say?",
+   "stimulus": "starch-glycogen-s3",
+   "options": [
+    "They agree: chilling made the starch resistant",
+    "They disagree, because chilling had no effect",
+    "About 15 of 17 g can still be digested",
+    "They leave this open, because no person ate them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A real effect can be small. Put it next to the total before you repeat a headline.",
+    "options": [
+     "About one eighth of it became resistant.",
+     "Resistant starch rose from 0.6 to 2.1 g.",
+     "Right: $17.0 - 2.1 = 14.9$ g.",
+     "A lab test can still show that most of the starch is not resistant."
+    ]
+   }
+  },
+  {
+   "id": "ntr-starch-glycogen-11",
+   "unit": "carbohydrates",
+   "topic": "starch-glycogen",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Glycogen is stored with about 3 g of water for each gram. How many kcal does 1 kg of glycogen with its water hold? Glycogen has 4 kcal per gram.",
+   "why": {
+    "correct": "One part in four is glycogen: $\\frac{1000}{4} = 250$ g. $250 \\times 4 = 1{,}000$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1000,
+        4
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "tol": 5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        4
+       ]
+      },
+      "why": "That would be dry glycogen. Three quarters of the weight is water."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1000,
+          3
+         ]
+        },
+        4
+       ]
+      },
+      "why": "1 g of glycogen and 3 g of water make 4 g, so divide by 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-starch-glycogen-12",
+   "unit": "carbohydrates",
+   "topic": "starch-glycogen",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Body fat holds about 7,700 kcal per kg, and glycogen with its water about 1,000. Why does this make fat the better long-term store?",
+   "options": [
+    "It packs more energy into less weight",
+    "It can be turned into glucose faster than glycogen",
+    "It is held together with more water than glycogen",
+    "It is found in plants as well as in animals"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Glycogen is a purse, quick to open and small. Fat is the bank.",
+    "options": [
+     "Right: about 8 times as much per kilogram.",
+     "Glycogen is the fast source of glucose.",
+     "Fat is stored with very little water.",
+     "True of oils, but this does not explain the storage."
+    ]
+   }
+  },
+  {
+   "id": "ntr-starch-glycogen-13",
+   "unit": "carbohydrates",
+   "topic": "starch-glycogen",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A cup of cooked rice has 45 g of carbohydrate. Of this, 44 g is starch. What percent is starch?",
+   "why": {
+    "correct": "$\\frac{44}{45} \\times 100 = 98\\%$. The rest is fiber and a trace of sugar."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      44,
+      45
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        45,
+        44
+       ]
+      },
+      "why": "That is the part that is not starch, in grams."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-starch-glycogen-14",
+   "unit": "carbohydrates",
+   "topic": "starch-glycogen",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which foods bring a useful amount of starch? Select all that apply.",
+   "options": [
+    "Lentils",
+    "Beef",
+    "Milk",
+    "Corn"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Look for the parts where a plant stores energy: grains, beans, roots and tubers.",
+    "options": [
+     "Right: beans and lentils store starch in their seeds.",
+     "Not right: muscle glycogen is mostly used up before meat reaches the kitchen.",
+     "Not right: its carbohydrate is lactose.",
+     "Right: like other grains, it stores starch for the seedling."
+    ]
+   }
+  },
+  {
+   "id": "ntr-starch-glycogen-15",
+   "unit": "carbohydrates",
+   "topic": "starch-glycogen",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about glycogen are right? Select all that apply.",
+   "options": [
+    "We get most of our glucose from the glycogen in meat",
+    "An adult has more of it in the muscles than in the liver",
+    "It is a kind of fiber",
+    "It can grow without a limit when we eat more"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The liver is packed more densely, but the muscles weigh far more.",
+    "options": [
+     "Not right: meat holds hardly any by the time it is eaten.",
+     "Right: about 400 g against about 100 g.",
+     "Not right: enzymes in the body take it apart easily.",
+     "Not right: once stores are full, extra energy goes to fat."
+    ]
+   }
+  },
+  {
+   "id": "ntr-starch-glycogen-16",
+   "unit": "carbohydrates",
+   "topic": "starch-glycogen",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An adult has 95 g of glycogen in the liver and 380 g in the muscles. How many kcal of glucose can the stores release straight into the blood?",
+   "why": {
+    "correct": "Only liver glycogen can feed the blood: $95 \\times 4 = 380$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      95,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "kcal",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          95,
+          380
+         ]
+        },
+        4
+       ]
+      },
+      "why": "That counts muscle too. Muscle uses its own glycogen and does not release glucose."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        380,
+        4
+       ]
+      },
+      "why": "That is the muscle store, which stays in the muscle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-starch-glycogen-17",
+   "unit": "carbohydrates",
+   "topic": "starch-glycogen",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An unripe banana is starchy, and a ripe one is sweet. What happened to the starch?",
+   "options": [
+    "It was turned into fiber as the peel went brown",
+    "It evaporated with the water in the fruit",
+    "It stayed the same while sugar came in from the peel",
+    "Plant enzymes cut it into sugars"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same chemistry that happens in your gut happens in a fruit bowl.",
+    "options": [
+     "Fiber is not sweet.",
+     "Starch does not evaporate.",
+     "The sugar comes from the starch inside.",
+     "Right: ripening switches on the banana's own enzymes."
+    ]
+   }
+  }
+ ]
+}
