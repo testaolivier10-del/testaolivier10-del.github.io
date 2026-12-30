@@ -141,3 +141,4 @@ Doubts for a person, one line each.
 - Calculus, typed answers: `√x e^x` without brackets is read as √(x·e^x), so a right answer typed that way is marked wrong (the preview shows it; 5.3 item 12 has a note). Should `√` stop after one number or letter? One change in `ccl-cas.js` for all chapters.
 - Nutrition 12.2 (calcium): the page gives the 2018 advice of the US Preventive Services Task Force on calcium and vitamin D pills. Check whether a final new version (draft on falls and fractures) has replaced it.
 - Calculus, typed answers: `cos √x` and `ln √x` without brackets are sent back with "A function needs something to act on", though 10.8 prints sin √x that way; and 3.14159 passes as the exact value π. Two small changes in `ccl-cas.js`.
+- Calculus, typed answers: `∛` is on many phone keyboards and is refused with a message, while `√` works. Should `ccl-cas.js` read it as `cbrt`?
