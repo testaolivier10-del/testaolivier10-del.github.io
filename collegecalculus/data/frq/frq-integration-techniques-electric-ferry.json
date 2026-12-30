@@ -1,0 +1,158 @@
+{
+ "id": "frq-integration-techniques-electric-ferry",
+ "type": "problem",
+ "points": 9,
+ "title": "A ferry speeds up",
+ "units": [
+  "integration-techniques"
+ ],
+ "topics": [
+  "partial-fractions-linear",
+  "integration-strategy"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": "<p>An electric ferry starts from rest. The motor pushes evenly, and the drag of the water grows with the square of the speed. At the speed $v$, in meters per second, the ferry gains speed at the rate $0.02(36 - v^2)$ meters per second in each second. So a small step $dv$ in speed takes the time $\\frac{1}{0.02(36 - v^2)}\\,dv$ seconds, and in this time the ferry covers the distance $\\frac{v}{0.02(36 - v^2)}\\,dv$ meters. (All numbers are invented for practice.)</p>",
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Write $\\frac{1}{36 - v^2}$ as a sum of simple fractions.",
+   "rubric": [
+    {
+     "point": "Form $\\frac{1}{(6 - v)(6 + v)} = \\frac{A}{6 - v} + \\frac{B}{6 + v}$.",
+     "accept": [
+      "factors $v - 6$ and $v + 6$ with matching signs"
+     ]
+    },
+    {
+     "point": "$A = B = \\frac{1}{12}$.",
+     "accept": [
+      "$-\\frac{1}{12} \\cdot \\frac{1}{v - 6} + \\frac{1}{12} \\cdot \\frac{1}{v + 6}$"
+     ]
+    }
+   ],
+   "sample": "$36 - v^2 = (6 - v)(6 + v)$, so $1 = A(6 + v) + B(6 - v)$. At $v = 6$: $1 = 12A$. At $v = -6$: $1 = 12B$. So $\\frac{1}{36 - v^2} = \\frac{1}{12}\\left(\\frac{1}{6 - v} + \\frac{1}{6 + v}\\right)$."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "How many seconds does the ferry need to reach 5 meters per second? Show the antiderivative.",
+   "rubric": [
+    {
+     "point": "Sets up $\\int_0^5 \\frac{1}{0.02(36 - v^2)}\\,dv = 50\\int_0^5 \\frac{1}{36 - v^2}\\,dv$.",
+     "accept": [
+      "the same integral with the simple fractions"
+     ]
+    },
+    {
+     "point": "Antiderivative $\\frac{50}{12}\\ln\\frac{6 + v}{6 - v}$.",
+     "accept": [
+      "$\\frac{50}{12}(\\ln(6 + v) - \\ln(6 - v))$",
+      "$\\frac{25}{3}\\tanh^{-1}\\frac{v}{6}$"
+     ]
+    },
+    {
+     "point": "$\\frac{25}{6}\\ln 11 \\approx 10.0$ seconds.",
+     "accept": [
+      "9.99 seconds"
+     ]
+    }
+   ],
+   "sample": "$50 \\cdot \\frac{1}{12}\\Big[-\\ln(6 - v) + \\ln(6 + v)\\Big]_0^5 = \\frac{25}{6}\\left(\\ln\\frac{11}{1} - \\ln 1\\right) = \\frac{25}{6}\\ln 11 \\approx 10.0$ seconds.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "integral",
+      "args": [
+       "1/(0.02*(36-x^2))",
+       0,
+       5
+      ]
+     },
+     "prob": false,
+     "tol": 0.06,
+     "mistakes": [
+      {
+       "value": 7.466,
+       "why": "The integral of $\\frac{1}{6 + v}$ gives $\\ln 11 - \\ln 6$, and the one of $\\frac{1}{6 - v}$ gives $\\ln 6 - \\ln 1$. You kept only one of them."
+      },
+      {
+       "value": 6.944,
+       "why": "That is 5 divided by the first gain in speed, 0.72. The gain shrinks as the ferry gets faster."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Which method is fastest for the distance? Find the distance covered until the ferry reaches 5 meters per second.",
+   "rubric": [
+    {
+     "point": "A plain substitution $u = 36 - v^2$, since $v\\,dv = -\\frac{1}{2}du$.",
+     "accept": [
+      "partial fractions, if carried out correctly"
+     ]
+    },
+    {
+     "point": "$25\\ln\\frac{36}{11} \\approx 29.6$ meters.",
+     "accept": [
+      "29.6 m"
+     ]
+    }
+   ],
+   "sample": "With $u = 36 - v^2$ and $v\\,dv = -\\frac{1}{2}du$ the limits 0 and 5 become 36 and 11. So the distance is $50 \\cdot \\frac{1}{2}\\int_{11}^{36} \\frac{1}{u}\\,du = 25\\ln\\frac{36}{11} \\approx 29.6$ meters.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "integral",
+      "args": [
+       "x/(0.02*(36-x^2))",
+       0,
+       5
+      ]
+     },
+     "prob": false,
+     "tol": 0.15,
+     "mistakes": [
+      {
+       "value": 59.28,
+       "why": "$v\\,dv$ is $-\\frac{1}{2}du$. The factor $\\frac{1}{2}$ is missing."
+      },
+      {
+       "value": -29.64,
+       "why": "The limits run from 36 down to 11. Together with the minus sign from $du$ the distance is positive."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "What does the model say about reaching 6 meters per second? And why is the average speed on the way to 5 meters per second larger than 2.5?",
+   "rubric": [
+    {
+     "point": "The time $\\frac{25}{6}\\ln\\frac{6 + v}{6 - v}$ grows without bound as $v \\to 6^-$, so 6 meters per second is approached and not reached.",
+     "accept": [
+      "the gain in speed goes to 0 at 6"
+     ]
+    },
+    {
+     "point": "The average is about $\\frac{29.6}{10.0} \\approx 3.0$. The ferry gains speed quickly at first and slowly later, so it spends more of the time at the higher speeds.",
+     "accept": [
+      "the graph of speed against time is concave down and lies above the line between its ends"
+     ]
+    }
+   ],
+   "sample": "As $v \\to 6^-$, $6 - v$ goes to 0 and the logarithm goes to infinity. So the ferry gets as close to 6 meters per second as you like, but does not reach it. The average speed is $\\frac{29.64}{9.99} \\approx 2.97$ meters per second. With an even gain in speed it would be 2.5. Here the gain is largest at the start, so the ferry passes the low speeds quickly."
+  }
+ ]
+}
