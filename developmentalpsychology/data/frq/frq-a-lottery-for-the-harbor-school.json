@@ -1,0 +1,224 @@
+{
+ "id": "frq-a-lottery-for-the-harbor-school",
+ "type": "problem",
+ "points": 10,
+ "title": "A lottery for the Harbor School",
+ "units": [
+  "early-childhood-cognitive"
+ ],
+ "topics": [
+  "early-education",
+  "executive-function"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "More families than places",
+  "invented": true,
+  "text": "The Harbor School, a new preschool, mixes long projects on the children's own questions with short lessons in small groups. In its first year 240 families applied for 120 places, and a lottery decided. Of the children without a place, 72 went to other centers and 48 stayed at home. All 240 children were tested in spring and again three years later. Teachers in third grade, who did not know who had been at the Harbor School, rated how well each child planned and finished work.",
+  "table": {
+   "caption": "Average results (invented data for practice)",
+   "cols": [
+    "Measure",
+    "Harbor School",
+    "No place"
+   ],
+   "rows": [
+    [
+     "Language score at the end of the year",
+     "58",
+     "50"
+    ],
+    [
+     "Language score three years later",
+     "71",
+     "70"
+    ],
+    [
+     "Rated \"plans and finishes work\" in third grade",
+     "84 of 120",
+     "66 of 120"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Is the Harbor School closer to a child-centered or a teacher-directed program? Give one detail for each side.",
+   "rubric": [
+    {
+     "point": "Child-centered detail: long projects on the children's own questions, as in the Reggio Emilia approach.",
+     "accept": [
+      "projects chosen by children"
+     ]
+    },
+    {
+     "point": "Teacher-directed detail: short lessons in small groups; so it is a mix, closer to child-centered.",
+     "accept": [
+      "lessons led by a teacher"
+     ]
+    }
+   ],
+   "sample": "It is a mix that leans toward child-centered. The long projects on the children's own questions are child-centered, as in Reggio Emilia. The short lessons in small groups are teacher-directed."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Why is the lottery better than comparing children whose parents chose the Harbor School with children whose parents did not?",
+   "rubric": [
+    {
+     "point": "With a lottery the groups are alike on average at the start.",
+     "accept": [
+      "random assignment"
+     ]
+    },
+    {
+     "point": "Without it, differences between families who choose and families who do not could explain the results.",
+     "accept": [
+      "the parents' choice is a third variable"
+     ]
+    }
+   ],
+   "sample": "The lottery makes the two groups alike on average before the school year begins. If parents had chosen, their interest, time or money could explain a difference."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Describe what happens to the language gain, with numbers, and name this pattern. Give one possible reason for it.",
+   "rubric": [
+    {
+     "point": "The lead is 58 − 50 = 8 points at first and 71 − 70 = 1 point three years later.",
+     "accept": [
+      "8 points, then 1 point"
+     ]
+    },
+    {
+     "point": "Fade-out.",
+     "accept": [
+      "fade-out of test score gains"
+     ]
+    },
+    {
+     "point": "A sound reason: the other children learn the same things in school; or later schools do not build on the gain.",
+     "accept": [
+      "the others catch up in kindergarten"
+     ]
+    }
+   ],
+   "sample": "The lead shrinks from 8 points to 1 point. This is fade-out. One reason may be that the other children learn the same things in kindergarten and first grade.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         58,
+         50
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         71,
+         70
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "points",
+     "askUnit": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         58,
+         50
+        ]
+       },
+       "why": "That is the lead at the end of the year. The number to check is by how many points the lead shrank."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Find the percent rated as planning and finishing work in each group. What does this add to the picture, and why does it matter that the teachers did not know the groups?",
+   "rubric": [
+    {
+     "point": "84/120 = 70% and 66/120 = 55%, a gap of 15 percentage points.",
+     "accept": [
+      "70% and 55%"
+     ]
+    },
+    {
+     "point": "A benefit can last outside test scores, for example in executive function.",
+     "accept": [
+      "self-control and planning may last longer than score gains"
+     ]
+    },
+    {
+     "point": "Teachers who knew might rate the Harbor children better because they expect it.",
+     "accept": [
+      "expectations could color the ratings"
+     ]
+    }
+   ],
+   "sample": "70% of the Harbor children and 55% of the others were rated as planning and finishing work, a gap of 15 points. So something may have lasted that the language test did not catch, such as executive function. If teachers had known the groups, their hopes could have colored the ratings.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "pct",
+        "args": [
+         84,
+         120
+        ]
+       },
+       {
+        "fn": "pct",
+        "args": [
+         66,
+         120
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "percentage points",
+     "askUnit": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         84,
+         66
+        ]
+       },
+       "why": "That is the number of children. Turn both into percents of 120."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

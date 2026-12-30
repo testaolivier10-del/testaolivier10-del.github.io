@@ -29,3 +29,5 @@ Doubts for a person, one line each.
 - Sociology 6.1: decide whether the short, plain paragraph on Isabelle and Anna stays.
 - Sociology chapter 9: "most couples in India marry within their caste" and the fall and rise of child poverty by the SPM in 2021 and 2022 were written from general knowledge. The other facts to redo are in `college-courses-4-reviews/sociology-social-class-self.md`.
 - Sociology 9.5 and 9.8: the culture of poverty and false consciousness are told with their critics. Please read the wording once.
+- Developmental Psychology 9.4 (maltreatment, reporting) and 10.6 (autism): a clinician should read both once. 10.6 says that the CDC changed its page on vaccines and autism in November 2025 and that pediatricians disagree: check on the day of launch.
+- Developmental Psychology 9 and 10: main statistics were read in their sources; the remaining facts to check are listed in the two self reports (growth values for boys and the autism counts of 2000 to 2020 first).

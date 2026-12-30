@@ -1,0 +1,237 @@
+{
+ "id": "frq-half-a-year-in-the-fox-group",
+ "type": "problem",
+ "points": 9,
+ "title": "Half a year in the Fox Group: growth, drawings, sleep and a climbing frame",
+ "units": [
+  "early-childhood-physical"
+ ],
+ "topics": [
+  "preschool-growth",
+  "preschool-motor",
+  "preschool-health"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two children and one climbing frame",
+  "invented": true,
+  "text": "The Fox Group is a preschool class of 3 to 5-year-olds. The teacher keeps notes on two children, both 4 years old. Jorun draws people as a circle with two legs. Pelle draws people with a trunk, clothes and fingers. In October the preschool puts deep wood chips under its climbing frame. A second preschool nearby, of the same size, keeps its hard ground.",
+  "table": {
+   "caption": "Notes from September to March (invented data for practice)",
+   "cols": [
+    "Measure",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Jorun: height in September and in March",
+     "99 cm, 102.5 cm"
+    ],
+    [
+     "Pelle: height in September and in March",
+     "108 cm, 109 cm"
+    ],
+    [
+     "Jorun: night sleep and nap",
+     "9 h 15 min and 1 h 15 min"
+    ],
+    [
+     "Pelle: night sleep and nap",
+     "9 h 15 min and no nap"
+    ],
+    [
+     "Falls that needed a doctor, own preschool, half a year before and after",
+     "15 and 6"
+    ],
+    [
+     "Falls that needed a doctor, second preschool, same two half years",
+     "14 and 12"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find how fast each child grew, in cm per year. Which child's growth should be looked at more closely, and why?",
+   "rubric": [
+    {
+     "point": "Jorun: 3.5 cm in half a year = 7 cm per year. Pelle: 1 cm in half a year = 2 cm per year.",
+     "accept": [
+      "7 and 2 cm per year"
+     ]
+    },
+    {
+     "point": "Pelle, although he is taller, since typical growth at this age is about 6 to 8 cm a year.",
+     "accept": [
+      "his pace is far below the typical range",
+      "it is the path and not the height that counts"
+     ]
+    }
+   ],
+   "sample": "Jorun grew 3.5 cm in half a year, a pace of 7 cm per year. Pelle grew 1 cm, a pace of 2 cm per year. Children of 4 typically grow about 6 to 8 cm a year, so Pelle's growth should be looked at, although he is the taller one. First the measurement should be repeated.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         102.5,
+         99
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "unit": "cm",
+     "askUnit": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         102.5,
+         99
+        ]
+       },
+       "why": "That is the gain in half a year. Double it for a year."
+      },
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           109,
+           108
+          ]
+         },
+         2
+        ]
+       },
+       "why": "That is Pelle's pace. Enter the pace of Jorun."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Name the kind of figure that Jorun draws. A visitor says that Pelle must be the more intelligent child. Give one reason why this does not follow.",
+   "rubric": [
+    {
+     "point": "A tadpole person.",
+     "accept": [
+      "tadpole figure"
+     ]
+    },
+    {
+     "point": "A sound reason: drawings vary from day to day, depend on practice and models, or are a weak measure of intelligence; tadpoles are typical at 3 to 4.",
+     "accept": [
+      "one drawing is not a reliable test",
+      "Pelle may have had more practice"
+     ]
+    }
+   ],
+   "sample": "Jorun draws tadpole people, which is typical at about 3 to 4. A drawing is no reliable test of intelligence. It depends on practice, on models and on the day."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Compare each child's sleep with the recommendation for this age.",
+   "rubric": [
+    {
+     "point": "Jorun: 10 h 30 min, within 10 to 13 hours, since naps count.",
+     "accept": [
+      "10.5 hours, enough"
+     ]
+    },
+    {
+     "point": "Pelle: 9 h 15 min, less than 10 hours, so his sleep is short.",
+     "accept": [
+      "9.25 hours, too little"
+     ]
+    }
+   ],
+   "sample": "For ages 3 to 5 the recommendation is 10 to 13 hours in 24, naps included. Jorun gets 10.5 hours, which is within it. Pelle gets 9.25 hours, which counts as short sleep."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "By what percent did falls that needed a doctor change in each preschool? Explain why the second preschool is needed, and name the kind of protection that wood chips give.",
+   "rubric": [
+    {
+     "point": "Own preschool: (6 − 15)/15 = −60%. Second preschool: (12 − 14)/14 = −14%.",
+     "accept": [
+      "a fall of 60% and of about 14%"
+     ]
+    },
+    {
+     "point": "The second preschool shows what would have changed anyway, for example through weather or age, so not all of the 60% is due to the wood chips.",
+     "accept": [
+      "a comparison group for other causes"
+     ]
+    },
+    {
+     "point": "Passive protection: it works without anyone having to remember it.",
+     "accept": [
+      "passive"
+     ]
+    }
+   ],
+   "sample": "Falls that needed a doctor went down by 60% in the own preschool and by about 14% in the second one. The second preschool shows how much changes without wood chips, for example because children play outside less in winter. Wood chips are passive protection. They work even when nobody is looking.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pctChange",
+      "args": [
+       15,
+       6
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         6,
+         15
+        ]
+       },
+       "why": "That is the share that remained. The change is what is missing to 100%, with a minus sign."
+      },
+      {
+       "from": {
+        "fn": "pctChange",
+        "args": [
+         14,
+         12
+        ]
+       },
+       "why": "That is the change in the second preschool."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

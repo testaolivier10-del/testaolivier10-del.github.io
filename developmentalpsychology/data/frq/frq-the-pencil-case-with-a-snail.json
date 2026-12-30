@@ -1,0 +1,189 @@
+{
+ "id": "frq-the-pencil-case-with-a-snail",
+ "type": "problem",
+ "points": 10,
+ "title": "The pencil case with a snail: what do children of 3 and 5 understand?",
+ "units": [
+  "early-childhood-cognitive"
+ ],
+ "topics": [
+  "preoperational-stage",
+  "theory-of-mind",
+  "executive-function",
+  "preschool-language"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Three games with 80 children",
+  "invented": true,
+  "text": "A student plays three games with 40 children of 3 and 40 children of 5. Game 1: a child opens a pencil case and finds a snail shell in it. The case is closed again. \"Your friend Bo has not seen this. What will Bo think is inside?\" Game 2: two equal strips of dough lie on the table, and one is cut into five bits. \"Is there still the same amount of dough?\" Game 3: the child is told to whisper when the student shouts and to shout when the student whispers. One boy of 3 says after game 1, \"I thinked there was pencils!\"",
+  "table": {
+   "caption": "Children with the right answer (invented data for practice)",
+   "cols": [
+    "Game",
+    "3 years (of 40)",
+    "5 years (of 40)"
+   ],
+   "rows": [
+    [
+     "1. Bo will think: pencils",
+     "12",
+     "33"
+    ],
+    [
+     "2. Still the same amount",
+     "4",
+     "19"
+    ],
+    [
+     "3. At least 8 of 10 turns right",
+     "9",
+     "31"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Name what game 1 tests. Find the percent of 3-year-olds who are right, and explain the typical wrong answer.",
+   "rubric": [
+    {
+     "point": "Theory of mind, with a false-belief task.",
+     "accept": [
+      "understanding a false belief"
+     ]
+    },
+    {
+     "point": "12/40 = 30%.",
+     "accept": [
+      "30%"
+     ]
+    },
+    {
+     "point": "They answer \"a snail shell\", from what they know themselves, and do not take into account that Bo has not seen it.",
+     "accept": [
+      "they do not set their own knowledge aside"
+     ]
+    }
+   ],
+   "sample": "Game 1 is a false-belief task and tests theory of mind. 12/40 = 30% of the 3-year-olds are right. The others say that Bo will think of a snail shell. They answer from their own knowledge, though Bo has not looked inside.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       12,
+       40
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         33,
+         40
+        ]
+       },
+       "why": "That is the result at 5 years."
+      },
+      {
+       "value": 12,
+       "why": "That is the number of children. Divide by 40."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "A child of 5 says in game 2, \"This one is more, there are five!\" Name the idea that the child has not grasped and the limit of thinking that shows in the reason.",
+   "rubric": [
+    {
+     "point": "Conservation: the amount stays the same when nothing is added or taken away.",
+     "accept": [
+      "conservation of amount"
+     ]
+    },
+    {
+     "point": "Centration: the child attends to the number of bits and leaves out their size.",
+     "accept": [
+      "centration on number",
+      "irreversibility, if explained: the child does not put the bits back together in thought"
+     ]
+    }
+   ],
+   "sample": "The child has not grasped conservation: the amount of dough stays the same. The reason shows centration. The child attends to the number of bits and leaves out that each is smaller."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Which part of executive function does game 3 ask for most? Why might this skill help in game 1 as well?",
+   "rubric": [
+    {
+     "point": "Inhibitory control: holding back the urge to copy the student.",
+     "accept": [
+      "inhibition of the first response"
+     ]
+    },
+    {
+     "point": "In game 1 the child has to hold back what he or she knows, the snail shell, in order to answer from Bo's view.",
+     "accept": [
+      "the true answer jumps out and has to be held back"
+     ]
+    }
+   ],
+   "sample": "Game 3 asks for inhibitory control, since the urge to copy the student has to be held back. In game 1 the child also has to hold something back, namely the true answer that jumps to mind."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The boy says \"I thinked\". Name this and say what it shows about how children learn grammar.",
+   "rubric": [
+    {
+     "point": "Overregularization.",
+     "accept": [
+      "he overregularizes"
+     ]
+    },
+    {
+     "point": "He has found the rule for the past (-ed) and uses it on an exception; he cannot have copied the form from adults.",
+     "accept": [
+      "children find rules in what they hear"
+     ]
+    }
+   ],
+   "sample": "This is overregularization. The boy has found the rule that adds -ed for the past and uses it on an exception. Adults do not say \"thinked\", so he has built the form himself."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "The student concludes, \"Children suddenly understand minds on their fourth birthday.\" Give one reason from the data or the design why this goes too far.",
+   "rubric": [
+    {
+     "point": "A sound reason: just two ages were tested, so the pace in between is unknown; or 30% are right at 3 and not all at 5, so the change is gradual; or it compares different children at one time.",
+     "accept": [
+      "no data for age 4",
+      "12 of 40 already succeed at 3"
+     ]
+    }
+   ],
+   "sample": "The study has no data on 4-year-olds, so it cannot show when or how fast the change comes. Also, 12 of 40 are right at 3 and 7 of 40 are not at 5, which speaks for a gradual change."
+  }
+ ]
+}
