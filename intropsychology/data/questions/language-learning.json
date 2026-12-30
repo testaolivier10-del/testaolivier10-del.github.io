@@ -1,0 +1,607 @@
+{
+ "stimuli": {
+  "language-learning-s1": {
+   "kind": "quantitative",
+   "title": "One zib, two ...",
+   "text": "Children see a drawing of a creature and hear, \"This is a zib. Now there are two of them. There are two ...\" A second creature is called a \"gutch\". Both words are made up. Each age group has 40 children.",
+   "invented": true,
+   "table": {
+    "caption": "Children who gave the correct plural (invented data for practice)",
+    "cols": [
+     "Age",
+     "Said \"zibs\"",
+     "Said \"gutches\""
+    ],
+    "rows": [
+     [
+      "3",
+      "26",
+      "4"
+     ],
+     [
+      "5",
+      "35",
+      "14"
+     ],
+     [
+      "7",
+      "39",
+      "31"
+     ]
+    ]
+   }
+  },
+  "language-learning-s2": {
+   "kind": "quantitative",
+   "title": "Where does a word end?",
+   "text": "Spoken language has few pauses between words. For two minutes, babies of 8 months hear an unbroken stream of syllables from a computer voice: \"mokilutemokisadumoki...\" Then the researchers count which syllable came after which.",
+   "invented": true,
+   "table": {
+    "caption": "What came next in the stream (invented data for practice)",
+    "cols": [
+     "Syllable",
+     "Followed by",
+     "Times"
+    ],
+    "rows": [
+     [
+      "mo",
+      "ki",
+      "60 of 60"
+     ],
+     [
+      "ki",
+      "lu",
+      "20 of 60"
+     ],
+     [
+      "ki",
+      "sa",
+      "20 of 60"
+     ],
+     [
+      "ki",
+      "te",
+      "20 of 60"
+     ]
+    ]
+   }
+  },
+  "language-learning-s3": {
+   "kind": "quantitative",
+   "title": "Starting early or late",
+   "text": "Adults who moved to a new country take a grammar test in its language. Each has lived there for at least ten years.",
+   "invented": true,
+   "table": {
+    "caption": "Test score by age on arrival (invented data for practice)",
+    "cols": [
+     "Age on arrival",
+     "People",
+     "Mean score (of 100)"
+    ],
+    "rows": [
+     [
+      "0 to 6",
+      "50",
+      "97"
+     ],
+     [
+      "7 to 12",
+      "50",
+      "93"
+     ],
+     [
+      "13 to 18",
+      "50",
+      "84"
+     ],
+     [
+      "19 to 30",
+      "50",
+      "75"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ips-language-learning-1",
+   "unit": "thinking-language",
+   "topic": "language-learning",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In which order do most children pass these steps?",
+   "options": [
+    "Two-word sentences, single words, babbling",
+    "Babbling, two-word sentences, single words",
+    "Single words, babbling, two-word sentences",
+    "Babbling, single words, two-word sentences"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Children who learn a sign language go through steps of the same kind with their hands.",
+    "options": [
+     "This is the reverse order.",
+     "Single words come before words are joined.",
+     "Babbling comes before the first words.",
+     "Right: the order is much the same everywhere, while the ages differ from child to child."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-learning-2",
+   "unit": "thinking-language",
+   "topic": "language-learning",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the 3-year-olds said \"zibs\"?",
+   "stimulus": "language-learning-s1",
+   "why": {
+    "correct": "$26/40 = 0.65$, or 65%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      26,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 26,
+      "why": "That is the number of children. Divide it by 40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-language-learning-3",
+   "unit": "thinking-language",
+   "topic": "language-learning",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the researcher use words that do not exist?",
+   "stimulus": "language-learning-s1",
+   "options": [
+    "Made-up words are easier to pronounce than real ones, even for the youngest children",
+    "The children cannot have heard the plural before",
+    "It keeps the parents from helping",
+    "Real words would have hurt the children's feelings"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Jean Berko Gleason had this idea in 1958. It showed that children learn rules and not just a list of words.",
+    "options": [
+     "They are not easier, and that would not help the study.",
+     "Right: a child who says \"zibs\" has to be using a rule.",
+     "Parents could help with a made-up word as well.",
+     "No such risk exists."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-learning-4",
+   "unit": "thinking-language",
+   "topic": "language-learning",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the numbers for \"gutches\" add?",
+   "stimulus": "language-learning-s1",
+   "options": [
+    "Seven-year-olds have stopped learning grammar",
+    "The word \"gutch\" is ugly, so that children do not want to say it at any age",
+    "The simple rule comes first, and its special case takes years",
+    "Children of 3 know no plurals"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A rule is not learned in one step. It is refined.",
+    "options": [
+     "9 of 40 still missed \"gutches\".",
+     "31 of the 7-year-olds said it.",
+     "Right: many children of 5 can add -s, but the form -es after \"ch\" comes later.",
+     "65% of them made the plural of \"zib\"."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-learning-5",
+   "unit": "thinking-language",
+   "topic": "language-learning",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How often, in percent, is \"ki\" followed by \"sa\"?",
+   "stimulus": "language-learning-s2",
+   "why": {
+    "correct": "$20/60 = 0.33$, about 33%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      20,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the count. Divide it by the 60 times that \"ki\" occurred."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-language-learning-6",
+   "unit": "thinking-language",
+   "topic": "language-learning",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where would a listener who tracks these numbers place a word border?",
+   "stimulus": "language-learning-s2",
+   "options": [
+    "Nowhere, since there are no pauses between the syllables",
+    "Between \"mo\" and \"ki\"",
+    "After \"ki\"",
+    "Before each \"ki\""
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A drop in predictability marks the edge of a word.",
+    "options": [
+     "The numbers give a clue even without pauses.",
+     "This link never breaks: 60 of 60.",
+     "Right: \"ki\" always follows \"mo\", so \"moki\" holds together. What comes after \"ki\" is hard to predict.",
+     "That would split \"moki\"."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-learning-7",
+   "unit": "thinking-language",
+   "topic": "language-learning",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Afterwards the babies listened longer to \"kisa\" than to \"moki\". Researchers take this as learning. Why?",
+   "stimulus": "language-learning-s2",
+   "options": [
+    "They understood what \"kisa\" means",
+    "\"Kisa\" is easier to say",
+    "They had heard \"kisa\" more often",
+    "Babies tend to look longer at what is new to them"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Jenny Saffran and her colleagues reported results of this kind in 1996. This is statistical learning.",
+    "options": [
+     "No syllable had a meaning.",
+     "They were listening, not speaking.",
+     "They had heard it 20 times, and \"moki\" 60 times.",
+     "Right: \"moki\" had become familiar and dull. \"Kisa\" was surprising, although both had been in the stream."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-learning-8",
+   "unit": "thinking-language",
+   "topic": "language-learning",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many points lower is the mean of those who came at 19 to 30 than of those who came at 0 to 6?",
+   "stimulus": "language-learning-s3",
+   "why": {
+    "correct": "$97 - 75 = 22$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      97,
+      75
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "You compared the last two rows. Use the first and the last."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ips-language-learning-9",
+   "unit": "thinking-language",
+   "topic": "language-learning",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which other difference between the groups could explain part of the pattern?",
+   "stimulus": "language-learning-s3",
+   "options": [
+    "The test has a highest score of 100 points, which is the same for each group",
+    "The groups have the same number of people",
+    "Each person has lived there for at least ten years",
+    "Early arrivals had more school years in the new language"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Large studies try to separate the age of starting from the years of practice.",
+    "options": [
+     "The limit is equal for all four groups.",
+     "Equal groups are no reason for a difference in scores.",
+     "This makes the groups more alike.",
+     "Right: age on arrival and schooling go together, so they are confounded."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-learning-10",
+   "unit": "thinking-language",
+   "topic": "language-learning",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A headline says, \"After 18 it is too late to learn a language.\" Do these data support it?",
+   "stimulus": "language-learning-s3",
+   "options": [
+    "Yes, because adults are unable to remember new words",
+    "No, since the adults did better than the children",
+    "No, since late starters scored 75 on average",
+    "Yes, since each later group scores lower"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Adults even start faster than young children in many respects. Young starters more often end up like native speakers.",
+    "options": [
+     "Adults learn words well throughout life.",
+     "They scored lower on average.",
+     "Right: they learned a great deal. A complete command of the grammar just became less common.",
+     "Lower is not the same as nothing."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-learning-11",
+   "unit": "thinking-language",
+   "topic": "language-learning",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A child of 3 says, \"I holded the duck and it bited me.\" What does this show?",
+   "options": [
+    "The child has a language disorder",
+    "The child is in the one-word stage",
+    "The child repeats what adults say",
+    "The child has found the rule for the past tense"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is overregularization. It is a sign of progress, even if \"held\" was right a few months earlier.",
+    "options": [
+     "Such forms are typical at this age.",
+     "This is a sentence with several words.",
+     "Adults say \"held\" and \"bit\".",
+     "Right: nobody says \"holded\" to a child. It is built with the rule \"add -ed\"."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-learning-12",
+   "unit": "thinking-language",
+   "topic": "language-learning",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mother says, \"Tom learned to talk because we repeated words and cheered when he got them right.\" Which fact is hardest for her theory?",
+   "options": [
+    "Children learn the language that is spoken around them",
+    "Children say things that they have never heard",
+    "Children learn more words when adults talk with them more",
+    "Children imitate the accent of their parents"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Imitation and praise play a part, above all for words. They do not explain how the rules are found.",
+    "options": [
+     "This fits the theory: they learn from what they hear.",
+     "Right: \"bited\" cannot be copied, and parents rarely praise grammar.",
+     "This fits as well.",
+     "Copying does explain accents quite well."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-learning-13",
+   "unit": "thinking-language",
+   "topic": "language-learning",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the late 1970s, deaf children in Nicaragua came together in schools for the first time. Within some years, the younger ones had turned their simple shared signs into a language with full grammar. Which idea does this support?",
+   "options": [
+    "Language needs sound",
+    "Adults invent languages, and then children copy them exactly as they are",
+    "Children bring abilities that build structure into a language",
+    "Children learn grammar just by being corrected"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It also shows a need for nurture: the language appeared when the children had each other to talk to.",
+    "options": [
+     "It arose without sound.",
+     "The older pupils' signs were simpler than what the younger ones made of them.",
+     "Right: the grammar went beyond what they were shown. This fits a strong part for nature.",
+     "Nobody there knew the grammar, so nobody could correct it."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-learning-14",
+   "unit": "thinking-language",
+   "topic": "language-learning",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two adults meet a baby. One says in a flat voice, \"The bus is late today.\" The other sings out slowly, \"Look at the BUS! A big, big BUS!\" What will probably happen?",
+   "options": [
+    "The baby attends more to the second adult",
+    "The baby attends to neither, since it does not speak yet",
+    "The baby's speech is delayed by the second adult",
+    "The baby attends more to the first, since the sentence is correct and complete"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is infant-directed speech. It puts the important word at the end and makes it stand out.",
+    "options": [
+     "Right: babies prefer slow, high speech with much melody.",
+     "Babies listen long before they speak.",
+     "No harm of this way of speaking has been shown. It may help the baby find words.",
+     "Babies of this age do not judge grammar."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-learning-15",
+   "unit": "thinking-language",
+   "topic": "language-learning",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Deaf adults who have all signed for 30 years take a grammar test in sign language. Those who began at birth score higher than those who began at age 12. Why is \"30 years for each\" an important detail?",
+   "options": [
+    "It rules out years of practice as the cause",
+    "It shows that sign languages take 30 years to learn",
+    "It proves that the test is easy for both groups",
+    "It makes both groups the same age at the time of the test"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Studies by Elissa Newport and others used comparisons of this kind to argue for a critical period.",
+    "options": [
+     "Right: practice is equal, so the age at the start is a better explanation.",
+     "The number is the length of use and not a requirement.",
+     "The scores differ, so it was not equally easy.",
+     "It does not: with equal years of signing, late starters are 12 years older."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-learning-16",
+   "unit": "thinking-language",
+   "topic": "language-learning",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about children who grow up with two languages are supported by research? Select all that apply.",
+   "options": [
+    "Mixing both languages in one sentence is common and not a sign of confusion",
+    "Their words in the two languages together are about as many as those of other children",
+    "They pass the first milestones years later than other children",
+    "They should learn the second language after the first is complete"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Compare like with like: count the words of both languages.",
+    "options": [
+     "Right: bilingual adults do it too, and it follows rules.",
+     "Right: counting one language alone can make them look behind.",
+     "They reach them at about the same ages.",
+     "Children can learn both from birth."
+    ]
+   }
+  },
+  {
+   "id": "ips-language-learning-17",
+   "unit": "thinking-language",
+   "topic": "language-learning",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the description.",
+   "why": {
+    "correct": "The ages are typical. Healthy children can be months earlier or later."
+   },
+   "specific": {
+    "frame": "At 7 months Ada repeats \"dadada\". This is ___. At 13 months she says \"Up!\" and means \"Pick me up\": the ___ stage. At 22 months she says \"want ball\". This is ___.",
+    "slots": {
+     "a": {
+      "label": "7 months",
+      "options": [
+       "babbling",
+       "statistical learning"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That happens while listening. Here she makes sounds."
+      }
+     },
+     "b": {
+      "label": "13 months",
+      "options": [
+       "one-word",
+       "two-word"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She uses a single word for a whole message."
+      }
+     },
+     "c": {
+      "label": "22 months",
+      "options": [
+       "telegraphic speech",
+       "overregularization"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No rule is used on an exception here."
+      }
+     }
+    },
+    "model": "Repeated syllables are babbling, a single word can carry a whole message, and short sentences of key words are telegraphic."
+   }
+  }
+ ]
+}
