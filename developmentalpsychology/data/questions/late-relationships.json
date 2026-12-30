@@ -1,0 +1,619 @@
+{
+ "stimuli": {
+  "late-relationships-s1": {
+   "kind": "quantitative",
+   "title": "Married, widowed, alone",
+   "text": "People aged 65 and over in the United States who do not live in institutions.",
+   "source": "Administration for Community Living, 2023 Profile of Older Americans (Census Bureau data)",
+   "table": {
+    "caption": "Who lives with whom after 65",
+    "cols": [
+     "Share in 2023",
+     "Women",
+     "Men"
+    ],
+    "rows": [
+     [
+      "Married",
+      "47%",
+      "68%"
+     ],
+     [
+      "Living alone",
+      "33%",
+      "22%"
+     ],
+     [
+      "Living alone, aged 75 and over",
+      "42%",
+      "not given"
+     ]
+    ]
+   }
+  },
+  "late-relationships-s2": {
+   "kind": "quantitative",
+   "title": "Dorota's rings",
+   "text": "Dorota puts the people in her life on three rings, at 66 and again at 81. The inner ring is for people she cannot imagine life without.",
+   "invented": true,
+   "table": {
+    "caption": "Number of people on each ring (invented data for practice)",
+    "cols": [
+     "Ring",
+     "At 66",
+     "At 81"
+    ],
+    "rows": [
+     [
+      "Inner",
+      "5",
+      "4"
+     ],
+     [
+      "Middle",
+      "9",
+      "5"
+     ],
+     [
+      "Outer",
+      "16",
+      "3"
+     ]
+    ]
+   }
+  },
+  "late-relationships-s3": {
+   "kind": "text",
+   "title": "Two kitchens",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>Renzo, 78, and Ulrike, 74, have been a couple for five years. Both were married before, and both lost their partners. They have supper together on most days and spend each August by the lake. At ten in the evening Renzo puts on his hat and walks home, four streets away.</p><p>“My sister thinks that we have quarreled,” says Ulrike. “We have not. I nursed Karl for six years. I love Renzo, and I love my own front door.” Renzo says, “My children like her. They like her even better because the house stays as it is.”</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-late-relationships-1",
+   "unit": "late-adulthood-social",
+   "topic": "late-relationships",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as high is the share living alone among women as among men?",
+   "stimulus": "late-relationships-s1",
+   "why": {
+    "correct": "$33 \\div 22 = 1.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      33,
+      22
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        33,
+        22
+       ]
+      },
+      "why": "That is the gap in percentage points. The question asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-relationships-2",
+   "unit": "late-adulthood-social",
+   "topic": "late-relationships",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are so many more men than women of this age married?",
+   "stimulus": "late-relationships-s1",
+   "options": [
+    "Older men value marriage more",
+    "Women live longer and often married older men",
+    "More women than men get divorced",
+    "Women of 65 and over prefer to live on their own after so many years of looking after other people"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "About 9 million older women and 2.9 million older men were widowed in 2023, according to the same report.",
+    "options": [
+     "Values are not in the table, and they would not explain so large a gap.",
+     "Right: so it is mostly women who outlive a partner. Widowed men also marry again more often.",
+     "Each divorce of a woman and a man makes one of each.",
+     "Some do. But most who live alone are there because a partner died."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-relationships-3",
+   "unit": "late-adulthood-social",
+   "topic": "late-relationships",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A headline says, \"One in three older women is lonely.\" What is wrong with it?",
+   "stimulus": "late-relationships-s1",
+   "options": [
+    "Living alone is not the same as being lonely",
+    "The share is one in five",
+    "The data are about men",
+    "The number is far too low, since old people do not like to admit to being lonely when they are asked"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Loneliness is a feeling, a gap between the closeness one wants and has. A household count cannot show it.",
+    "options": [
+     "Right: one can live alone among friends, and be lonely beside a husband.",
+     "For women it is 33%.",
+     "They are about both.",
+     "It may be that some do not admit it. But this table never asked about feelings."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-relationships-4",
+   "unit": "late-adulthood-social",
+   "topic": "late-relationships",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the whole network shrink?",
+   "stimulus": "late-relationships-s2",
+   "why": {
+    "correct": "From $5 + 9 + 16 = 30$ to $4 + 5 + 3 = 12$: $\\frac{30 - 12}{30} = 60\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        30,
+        12
+       ]
+      },
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        12,
+        30
+       ]
+      },
+      "why": "This is the share that is left."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        30,
+        12
+       ]
+      },
+      "why": "This is the number of people. Divide by 30."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-relationships-5",
+   "unit": "late-adulthood-social",
+   "topic": "late-relationships",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What changed in the make-up of the network?",
+   "stimulus": "late-relationships-s2",
+   "options": [
+    "The three rings shrank by the same part",
+    "Her closest people left her",
+    "She has made many new friends in the outer ring to make up for the ones who have died or moved",
+    "Close people now make up a larger share"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Robert Kahn and Toni Antonucci call such a network a social convoy: people who travel through life with us, some near, some farther off.",
+    "options": [
+     "The outer ring lost 13 of 16, the inner one 1 of 5.",
+     "Four of the five are still there.",
+     "The outer ring went from 16 to 3.",
+     "Right: 4 of 12 (33%), up from 5 of 30 (17%)."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-relationships-6",
+   "unit": "late-adulthood-social",
+   "topic": "late-relationships",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One of the four in the inner ring dies, and another moves to a care home. Why is Dorota more at risk now than she would have been at 66?",
+   "stimulus": "late-relationships-s2",
+   "options": [
+    "She has a weaker character",
+    "At 81 nobody makes new friends",
+    "Few people are left who could step in",
+    "Two losses at 81 hurt more than ten losses at 66, as feelings grow stronger with each year of life"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Isolation is measured by contacts, loneliness by feeling. Both go with worse health on average, so doctors are advised to ask about both.",
+    "options": [
+     "The convoy is thinner. Her character is the same.",
+     "Some people do.",
+     "Right: at 66 a wide middle ring could have taken over errands and calls.",
+     "There is no such rule. What counts is who is left."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-relationships-7",
+   "unit": "late-adulthood-social",
+   "topic": "late-relationships",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is this way of living called?",
+   "stimulus": "late-relationships-s3",
+   "options": [
+    "Living apart together",
+    "Cohabitation",
+    "Singlehood",
+    "A trial separation, which many couples agree on before they decide about a divorce"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is more common in later life, when both have a home, habits, children and savings.",
+    "options": [
+     "Right: a lasting couple with two homes.",
+     "This would mean one home.",
+     "They are a couple.",
+     "They were not separated. They have chosen this from the start."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-relationships-8",
+   "unit": "late-adulthood-social",
+   "topic": "late-relationships",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which reasons for it appear in the passage? Select all that apply.",
+   "stimulus": "late-relationships-s3",
+   "options": [
+    "They do not trust each other",
+    "Keeping one's independence after years of caring",
+    "Religious rules",
+    "Avoiding conflict over what the children will inherit"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "In studies, older women in particular name freedom from housework and from new duties of care.",
+    "options": [
+     "There is no sign of this.",
+     "Correct: \"I nursed Karl for six years.\"",
+     "They are not mentioned.",
+     "Correct: this is behind \"the house stays as it is.\""
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-relationships-9",
+   "unit": "late-adulthood-social",
+   "topic": "late-relationships",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is an open question for such couples, which both should talk about in time?",
+   "stimulus": "late-relationships-s3",
+   "options": [
+    "Who pays for the supper",
+    "Who will help if one of them becomes ill",
+    "Whether they may use the word \"couple\", as they are not married to each other",
+    "Whether Renzo should give up his hat"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A hospital may turn to the children first. The next chapter shows how a person can name in writing who should speak for him or her.",
+    "options": [
+     "A small matter.",
+     "Right: without a shared home or a wedding, neither the duty nor the rights are clear.",
+     "They may, and they do.",
+     "Better not."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-relationships-10",
+   "unit": "late-adulthood-social",
+   "topic": "late-relationships",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does research find about long marriages in later life, on average?",
+   "options": [
+    "They are full of quarrels",
+    "Partners have become strangers",
+    "More warmth and less conflict than at midlife",
+    "Satisfaction falls from the wedding to the golden wedding without a pause at any point"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Laura Carstensen and colleagues filmed couples of 40 to 50 and of 60 to 70 as they talked about a conflict. The older ones showed more affection and less anger.",
+    "options": [
+     "Older couples quarrel less, and more gently.",
+     "Some have. It is not the usual finding.",
+     "Right: the couples that did not get on have mostly parted already, and this is a part of the reason.",
+     "For many it rises again once the children have left home."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-relationships-11",
+   "unit": "late-adulthood-social",
+   "topic": "late-relationships",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A study follows 2,000 people whose partner has died and 2,000 like them whose partner is alive. Within six months 44 of the first group and 30 of the second die. What is the risk ratio? (invented numbers)",
+   "why": {
+    "correct": "$\\frac{44/2000}{30/2000} = \\frac{2.2\\%}{1.5\\%} = 1.47$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "riskRatio",
+     "args": [
+      44,
+      2000,
+      30,
+      2000
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        44,
+        30
+       ]
+      },
+      "why": "That is how many more died. A ratio divides one risk by the other."
+     },
+     {
+      "from": {
+       "fn": "riskRatio",
+       "args": [
+        30,
+        2000,
+        44,
+        2000
+       ]
+      },
+      "why": "This is the other way up. The bereft group goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-relationships-12",
+   "unit": "late-adulthood-social",
+   "topic": "late-relationships",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does such a result, known as the widowhood effect, tell one person who has just lost a partner?",
+   "options": [
+    "That he or she will probably die soon",
+    "That grief is the direct cause of each of these deaths",
+    "Nothing, since results about groups are of no use to anybody who has to make a decision",
+    "That the first months are a time to accept help and to look after one's health"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sleep, meals, medicines and company often break down at once when a partner dies. These can be helped.",
+    "options": [
+     "In this example 98 of 100 were alive after six months.",
+     "Shared habits and a shared home can harm both partners as well.",
+     "They tell doctors and friends when to look in.",
+     "Right: the raised risk is small in absolute terms, and highest early on."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-relationships-13",
+   "unit": "late-adulthood-social",
+   "topic": "late-relationships",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the loss of a partner at 80 differ from one at 35, for most people?",
+   "options": [
+    "It hurts less, because it is expected",
+    "Friends have lived through the same, but health and daily help are lost along with the partner",
+    "It is a nonnormative event at 80 and an age-graded one at 35",
+    "At 80 people have no need of a new circle, as they have already had their life"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A person widowed at 35 is more alone with it, since hardly anybody of that age has been through it. So each has its own weight.",
+    "options": [
+     "Expected does not mean painless.",
+     "Right: it is a common event of that age, and it often ends a system of helping each other.",
+     "It is the other way round.",
+     "They need company as much as before."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-relationships-14",
+   "unit": "late-adulthood-social",
+   "topic": "late-relationships",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about sexuality after 65 is supported by surveys? Select all that apply.",
+   "options": [
+    "Hardly anyone over 65 is interested in it",
+    "Sexual activity harms the heart of most older people",
+    "Many remain active, and a missing partner or poor health is a common reason for stopping",
+    "Sexually transmitted infections do not occur at that age"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "In a national US survey published in 2007, about half of those aged 65 to 74 and about a quarter of those aged 75 to 85 had been sexually active with a partner in the past year.",
+    "options": [
+     "Many are.",
+     "For most it does not. A person with heart trouble can ask the doctor.",
+     "Correct: having a healthy partner matters more than the birthday.",
+     "They do, and reported cases have risen."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-relationships-15",
+   "unit": "late-adulthood-social",
+   "topic": "late-relationships",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Hanneke, 83, never had children. Three friends hold keys to her flat, one drives her to the doctor, and a neighbor's daughter calls her \"Oma.\" A social worker writes \"no family, high risk.\" What did the social worker miss?",
+   "options": [
+    "A strong convoy without relatives",
+    "That people without children live longer",
+    "That she is lying about her friends",
+    "That a woman of 83 needs to move into a home sooner if she has no children to visit her there"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many people who are gay, never married or far from their relatives have built such a circle over decades. It holds best if it includes some younger people.",
+    "options": [
+     "Right: chosen ties can do what relatives do. Ask who comes, not who is related.",
+     "This is not known, and it is not the point.",
+     "Nothing suggests this.",
+     "This does not follow. She has help where she is."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-relationships-16",
+   "unit": "late-adulthood-social",
+   "topic": "late-relationships",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "More people divorce after 50 than in 1990, while the rate among the young has fallen. Which explanation fits both facts?",
+   "options": [
+    "Laws have made divorce impossible for the young",
+    "Older couples quarrel more than any other age group",
+    "The young have stopped falling in love, while people over 50 have begun to do so in larger numbers",
+    "A generation that divorced early often remarried, and second marriages end more often; the young marry later and more carefully"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Longer lives add a reason: at 62 a person may have 25 years ahead and ask how to spend them.",
+    "options": [
+     "They have not.",
+     "They quarrel less, on average.",
+     "There is no evidence for this.",
+     "Right: a cohort carries its history along."
+    ]
+   }
+  },
+  {
+   "id": "dvp-late-relationships-17",
+   "unit": "late-adulthood-social",
+   "topic": "late-relationships",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "Help differs: rides and visits for one, closer ties for the other."
+   },
+   "specific": {
+    "frame": "Being socially isolated means ___. Being lonely means ___. A widow with few contacts who is content is ___.",
+    "slots": {
+     "a": {
+      "label": "Isolated",
+      "options": [
+       "having few contacts",
+       "feeling that nobody understands you"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is a feeling, and belongs to the other word."
+      }
+     },
+     "b": {
+      "label": "Lonely",
+      "options": [
+       "missing closeness, with few contacts or many",
+       "living by oneself"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Many who live alone are not lonely."
+      }
+     },
+     "c": {
+      "label": "She is",
+      "options": [
+       "isolated, but not lonely",
+       "lonely, but not isolated"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is the reverse."
+      }
+     }
+    },
+    "model": "Being socially isolated means having few contacts. Being lonely means missing closeness, with few contacts or many. A widow with few contacts who is content is isolated, but not lonely."
+   }
+  }
+ ]
+}
