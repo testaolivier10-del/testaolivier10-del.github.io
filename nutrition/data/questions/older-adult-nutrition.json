@@ -1,0 +1,658 @@
+{
+ "stimuli": {
+  "older-adult-nutrition-s1": {
+   "kind": "quantitative",
+   "title": "Four neighbors",
+   "text": "A visiting nurse checks four invented people over 75 in one building.",
+   "invented": true,
+   "table": {
+    "caption": "A building with four neighbors (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Person",
+     "Weight now and 6 months ago",
+     "Rises from a chair",
+     "Note"
+    ],
+    "rows": [
+     [
+      "Walter",
+      "66 kg, was 73 kg",
+      "needs his arms",
+      "eats alone since his wife died"
+     ],
+     [
+      "Pearl",
+      "58 kg, was 58 kg",
+      "easily",
+      "gardens; three meals a day"
+     ],
+     [
+      "Ngozi",
+      "81 kg, was 81 kg",
+      "needs two tries",
+      "sits most of the day"
+     ],
+     [
+      "Hugo",
+      "70 kg, was 71 kg",
+      "easily",
+      "coughs each time he drinks tea"
+     ]
+    ]
+   }
+  },
+  "older-adult-nutrition-s2": {
+   "kind": "quantitative",
+   "title": "Protein, training or both",
+   "text": "A hundred and twenty invented adults over 70 are drawn into four groups for 24 weeks. Leg strength is measured as the weight they can push.",
+   "invented": true,
+   "table": {
+    "caption": "Leg strength in four groups (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Group",
+     "Strength, start (kg)",
+     "Strength, week 24 (kg)"
+    ],
+    "rows": [
+     [
+      "No change",
+      "60",
+      "58"
+     ],
+     [
+      "More protein",
+      "60",
+      "60"
+     ],
+     [
+      "Strength training",
+      "60",
+      "75"
+     ],
+     [
+      "Both",
+      "60",
+      "78"
+     ]
+    ]
+   }
+  },
+  "older-adult-nutrition-s3": {
+   "kind": "quantitative",
+   "title": "Lunch alone, lunch together",
+   "text": "A senior center weighs what 20 visitors eat at lunch on days when they eat alone at home and on days when they eat at the center.",
+   "invented": true,
+   "table": {
+    "caption": "Two kinds of lunch (invented data for practice) (invented data for practice)",
+    "cols": [
+     "Per lunch",
+     "At home, alone",
+     "At the center, together"
+    ],
+    "rows": [
+     [
+      "Energy (kcal)",
+      "410",
+      "590"
+     ],
+     [
+      "Protein (g)",
+      "14",
+      "25"
+     ],
+     [
+      "Time at the table (min)",
+      "12",
+      "38"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-older-adult-nutrition-1",
+   "unit": "childhood-aging-nutrition",
+   "topic": "older-adult-nutrition",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of his weight has Walter lost in six months?",
+   "stimulus": "older-adult-nutrition-s1",
+   "why": {
+    "correct": "$\\frac{73 - 66}{73} \\times 100 = 9.6\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        73,
+        66
+       ]
+      },
+      73
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        7,
+        66
+       ]
+      },
+      "why": "Divide by the weight at the start, 73 kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-older-adult-nutrition-2",
+   "unit": "childhood-aging-nutrition",
+   "topic": "older-adult-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the most urgent question about Walter?",
+   "stimulus": "older-adult-nutrition-s1",
+   "options": [
+    "How can he keep the new weight?",
+    "Which diet did he follow, since it works so well?",
+    "Why is he losing weight?",
+    "Does he drink coffee?"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Loss of weight without trying is linked with falls, infections and early death in old age.",
+    "options": [
+     "The loss was not planned, and it is a warning.",
+     "Nothing points to a diet.",
+     "Right: grief, illness, teeth, medicines or money can be behind it. A loss of 5% or more in half a year without trying needs a search for causes.",
+     "It does not explain a loss of 7 kg."
+    ]
+   }
+  },
+  {
+   "id": "ntr-older-adult-nutrition-3",
+   "unit": "childhood-aging-nutrition",
+   "topic": "older-adult-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ngozi has a steady weight. Why does her test with the chair matter?",
+   "stimulus": "older-adult-nutrition-s1",
+   "options": [
+    "Muscle can shrink while fat fills the gap",
+    "A steady weight proves that her muscles are fine",
+    "People of 81 kg are too heavy to stand up",
+    "The chair test measures bone density"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why sarcopenia is tested by strength first: grip, rising from a chair, walking speed.",
+    "options": [
+     "Right: the scale stays the same, and strength shows the loss.",
+     "Weight cannot tell muscle from fat.",
+     "Strength decides it, at any weight.",
+     "A scan does that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-older-adult-nutrition-4",
+   "unit": "childhood-aging-nutrition",
+   "topic": "older-adult-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does Hugo's cough at tea suggest?",
+   "stimulus": "older-adult-nutrition-s1",
+   "options": [
+    "An allergy to tea",
+    "Too little fluid in the body",
+    "A habit without meaning",
+    "Dysphagia, with drops that enter the airway"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A speech-language pathologist can test the swallow. Without care, pneumonia can follow.",
+    "options": [
+     "He would react to the first cup with hives or swelling, not each time with a cough.",
+     "Then he would be thirsty or confused.",
+     "A cough at each drink is a signal.",
+     "Right: thin liquids are the hardest to control."
+    ]
+   }
+  },
+  {
+   "id": "ntr-older-adult-nutrition-5",
+   "unit": "childhood-aging-nutrition",
+   "topic": "older-adult-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent did strength rise with training alone?",
+   "stimulus": "older-adult-nutrition-s2",
+   "why": {
+    "correct": "$\\frac{75 - 60}{60} \\times 100 = 25\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      60,
+      75
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        60,
+        75
+       ]
+      },
+      "why": "That is the start as a share of the end. Divide the gain by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-older-adult-nutrition-6",
+   "unit": "childhood-aging-nutrition",
+   "topic": "older-adult-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best summary of the table?",
+   "stimulus": "older-adult-nutrition-s2",
+   "options": [
+    "Protein is what counts",
+    "Training did most, and protein added a little",
+    "Neither did anything at this age",
+    "Age makes gains in strength impossible after 70"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Real trials agree on training. On extra protein they are mixed, with the clearest benefit in people who ate little of it.",
+    "options": [
+     "Alone it just held the line.",
+     "Right: 15 kg with training, 3 kg more with both.",
+     "Both groups with training gained a lot.",
+     "The gain was 25%."
+    ]
+   }
+  },
+  {
+   "id": "ntr-older-adult-nutrition-7",
+   "unit": "childhood-aging-nutrition",
+   "topic": "older-adult-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the group \"no change\" matter?",
+   "stimulus": "older-adult-nutrition-s2",
+   "options": [
+    "It shows the harm of protein",
+    "It fills the table",
+    "It shows what 24 weeks do on their own",
+    "It proves that the scale used for the test was broken in the first week"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Without it, \"more protein\" would look useless. Compared with a loss, it looks better.",
+    "options": [
+     "It got no extra protein.",
+     "It has a job.",
+     "Right: a loss of 2 kg, so holding steady is already a gain.",
+     "Nothing points to that."
+    ]
+   }
+  },
+  {
+   "id": "ntr-older-adult-nutrition-8",
+   "unit": "childhood-aging-nutrition",
+   "topic": "older-adult-nutrition",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent is the energy of the lunch higher at the center?",
+   "stimulus": "older-adult-nutrition-s3",
+   "why": {
+    "correct": "$\\frac{590 - 410}{410} \\times 100 = 44\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      410,
+      590
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        590,
+        410
+       ]
+      },
+      "why": "That is the difference in kcal. Divide it by 410."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-older-adult-nutrition-9",
+   "unit": "childhood-aging-nutrition",
+   "topic": "older-adult-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which explanation fits the last row best?",
+   "stimulus": "older-adult-nutrition-s3",
+   "options": [
+    "The food at the center is harder to chew",
+    "Older people eat fast at home, since their stomachs empty faster",
+    "The clock at the center runs more slowly than the one at home",
+    "Company keeps people at the table, and they eat along"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Federal programs in the US pay for shared lunches and home-delivered meals for people of 60 and older.",
+    "options": [
+     "Then people would eat less, not more.",
+     "They empty more slowly.",
+     "It is the time that was measured, 38 minutes.",
+     "Right: loneliness is a nutrition problem too."
+    ]
+   }
+  },
+  {
+   "id": "ntr-older-adult-nutrition-10",
+   "unit": "childhood-aging-nutrition",
+   "topic": "older-adult-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The same people were measured in both settings. What does this design rule out, and what not?",
+   "stimulus": "older-adult-nutrition-s3",
+   "options": [
+    "It rules out differences between people, not a different menu",
+    "It rules out each other explanation, such as better food or a walk",
+    "It rules out nothing",
+    "It rules out that people get hungry by walking to the center"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To test company alone, serve the same tray in both places.",
+    "options": [
+     "Right: the center may also cook better food.",
+     "The food, the walk and the time of day can differ.",
+     "Each person is compared with themselves, which is a strength.",
+     "That could still explain a part."
+    ]
+   }
+  },
+  {
+   "id": "ntr-older-adult-nutrition-11",
+   "unit": "childhood-aging-nutrition",
+   "topic": "older-adult-nutrition",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is anabolic resistance?",
+   "options": [
+    "A refusal to eat meat",
+    "A weaker building response of old muscle to protein",
+    "A disease caused by muscle-building drugs",
+    "The strength that muscle keeps in old age"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Training makes muscle respond better again. That is why the two belong together.",
+    "options": [
+     "It is a response of muscle, not a choice.",
+     "Right: more protein or training is needed for the same signal.",
+     "The word anabolic just means \"building\".",
+     "It is close to the opposite."
+    ]
+   }
+  },
+  {
+   "id": "ntr-older-adult-nutrition-12",
+   "unit": "childhood-aging-nutrition",
+   "topic": "older-adult-nutrition",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the table for people over 70.",
+   "why": {
+    "correct": "Fewer calories with the same or higher needs: each bite has to bring more."
+   },
+   "specific": {
+    "frame": "Energy needs go ___. The RDA for vitamin D goes ___ to 20 mcg. For vitamin B12 people over 50 are advised to use ___, since many make too little stomach acid.",
+    "slots": {
+     "a": {
+      "label": "Energy",
+      "options": [
+       "down",
+       "up",
+       "to zero"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Less muscle and movement use less energy.",
+       "2": "No living body uses no energy."
+      }
+     },
+     "b": {
+      "label": "Vitamin D",
+      "options": [
+       "up",
+       "down",
+       "away"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Older skin makes less of it.",
+       "2": "It has not been dropped."
+      }
+     },
+     "c": {
+      "label": "B12",
+      "options": [
+       "fortified foods or a supplement",
+       "more red meat",
+       "more fruit"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The B12 in meat is bound to protein and needs acid.",
+       "2": "Plants hold hardly any."
+      }
+     }
+    },
+    "model": "Less energy, more vitamin D, and B12 from fortified foods or a supplement."
+   }
+  },
+  {
+   "id": "ntr-older-adult-nutrition-13",
+   "unit": "childhood-aging-nutrition",
+   "topic": "older-adult-nutrition",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The RDA for protein is 0.8 g per kg. The Dietary Guidelines for Americans, 2025-2030, advise 1.2 to 1.6. How many grams lie between the RDA and the lower end of the guideline for a person of 65 kg? Write the calculation.",
+   "why": {
+    "correct": "$(1.2 - 0.8) \\times 65 = 26$ g a day."
+   },
+   "setup": {
+    "answer": "(1.2 - 0.8) * 65",
+    "mistakes": [
+     {
+      "expr": "1.2 * 65",
+      "why": "That is the whole amount at 1.2. Take away what the RDA gives."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         1.2,
+         0.8
+        ]
+       },
+       65
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "askUnit": false,
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "ntr-older-adult-nutrition-14",
+   "unit": "childhood-aging-nutrition",
+   "topic": "older-adult-nutrition",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes make an older person more likely to dry out in summer? Select all that apply.",
+   "options": [
+    "Thirst comes later and weaker",
+    "The kidneys save less water",
+    "The skin makes more vitamin D",
+    "The body holds more water in each kilogram"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Fear of the way to the bathroom at night and some medicines add to it. A glass with each meal is a simple habit.",
+    "options": [
+     "Right: the signal is blunted.",
+     "Right: urine is less concentrated.",
+     "It makes less, and this is not about water.",
+     "It holds less, since there is less muscle."
+    ]
+   }
+  },
+  {
+   "id": "ntr-older-adult-nutrition-15",
+   "unit": "childhood-aging-nutrition",
+   "topic": "older-adult-nutrition",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rosalind has dementia. She walks off during meals and forgets to eat. Which help fits best?",
+   "options": [
+    "Large plates three times a day, with firm reminders",
+    "Food locked away between meals, so that hunger grows",
+    "Finger foods and someone who eats along",
+    "A strict low-salt, low-fat diet"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Weight loss is common in dementia. Comfort and pleasure count as much as numbers.",
+    "options": [
+     "Large plates overwhelm, and arguments upset her.",
+     "She may forget hunger as well.",
+     "Right: at a calm table she can copy, and eat while she walks.",
+     "Restriction makes eating less likely now."
+    ]
+   }
+  },
+  {
+   "id": "ntr-older-adult-nutrition-16",
+   "unit": "childhood-aging-nutrition",
+   "topic": "older-adult-nutrition",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In cohorts, people who follow a Mediterranean or similar pattern have less dementia. A three-year trial of one such pattern found no clear difference in thinking compared with a control diet. What is fair to say?",
+   "options": [
+    "The pattern prevents dementia in most people",
+    "A benefit is possible and not proven",
+    "The pattern harms the brain",
+    "Trials are useless for food"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same pattern is well supported for the heart, and what helps blood vessels may help the brain.",
+    "options": [
+     "The trial did not show it.",
+     "Right: cohorts have confounders, and three years may be too short.",
+     "Nothing points to that.",
+     "They are the best check we have."
+    ]
+   }
+  },
+  {
+   "id": "ntr-older-adult-nutrition-17",
+   "unit": "childhood-aging-nutrition",
+   "topic": "older-adult-nutrition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Emil, 79, stays in bed for ten days with the flu. A student of 20 does the same. Why does Emil need months to climb stairs again, and the student does not?",
+   "options": [
+    "He started with less muscle and rebuilds it slowly",
+    "He ate the same as the student",
+    "His bones turned to muscle in bed",
+    "The flu acts on the stairs center of the brain in old people"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why hospitals try to get older patients out of bed and to the table early.",
+    "options": [
+     "Right: small reserves and anabolic resistance together.",
+     "Equal food would not explain a difference.",
+     "One tissue does not turn into another.",
+     "There is no such center."
+    ]
+   }
+  }
+ ]
+}
