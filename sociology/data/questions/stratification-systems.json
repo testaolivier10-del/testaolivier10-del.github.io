@@ -1,0 +1,622 @@
+{
+ "stimuli": {
+  "stratification-systems-s1": {
+   "kind": "quantitative",
+   "title": "Two island countries",
+   "text": "A study follows 500 people in each of two countries. All were born to families in the lowest layer. It checks where they are at age 40.",
+   "invented": true,
+   "table": {
+    "caption": "People born in the lowest layer (invented data for practice)",
+    "cols": [
+     "Country",
+     "Born in the lowest layer",
+     "Still there at 40"
+    ],
+    "rows": [
+     [
+      "Orrin",
+      "500",
+      "485"
+     ],
+     [
+      "Lenna",
+      "500",
+      "260"
+     ]
+    ]
+   }
+  },
+  "stratification-systems-s2": {
+   "kind": "text",
+   "title": "Four voices in a museum",
+   "text": "A museum plays four recordings, each read by an actor.",
+   "source": "Invented passage for practice",
+   "passage": "<b>Voice 1.</b> My father farmed this strip of land for the lord, and so do I. We owe him three days of work a week. He owes us protection. We may not leave without his consent, but he may not sell us away from the land.<br><b>Voice 2.</b> I was sold twice before I was ten. The papers list me between a wagon and two horses.<br><b>Voice 3.</b> I am a weaver because my people are weavers. I will marry a weaver's child. The elders say that it was so before anyone can remember.<br><b>Voice 4.</b> My mother cleaned offices. I went to night school and keep the accounts for a hotel. No law ever stood in my way. The fees did, for six years."
+  },
+  "stratification-systems-s3": {
+   "kind": "quantitative",
+   "title": "After the law changed",
+   "text": "In 1955 an invented country ended its hereditary ranks by law. A survey office kept asking the same two questions.",
+   "invented": true,
+   "table": {
+    "caption": "Sixty years after the ranks were abolished (invented data for practice)",
+    "cols": [
+     "Year",
+     "Married within the old rank",
+     "Same line of work as a parent"
+    ],
+    "rows": [
+     [
+      "1955",
+      "96%",
+      "88%"
+     ],
+     [
+      "1985",
+      "90%",
+      "61%"
+     ],
+     [
+      "2015",
+      "81%",
+      "34%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-stratification-systems-1",
+   "unit": "social-class",
+   "topic": "stratification-systems",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which is an example of social stratification, not just of a difference between persons?",
+   "options": [
+    "One runner in a town race is faster than the others who take part",
+    "A cook likes spicy food and a waiter from the same street does not",
+    "Children of one group get less schooling, year after year",
+    "Two sisters get different grades in the same class"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Stratification ranks layers of people. It is built into how a society works, and it outlives the people in it.",
+    "options": [
+     "That is one person's result on one day.",
+     "That is a difference in taste with no ranking of groups.",
+     "Right: it is about whole groups, and it lasts.",
+     "That is a difference between two persons of the same family."
+    ]
+   }
+  },
+  {
+   "id": "sgy-stratification-systems-2",
+   "unit": "social-class",
+   "topic": "stratification-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In Orrin, what percent of these people had left the lowest layer by age 40?",
+   "stimulus": "stratification-systems-s1",
+   "why": {
+    "correct": "$500 - 485 = 15$ people left, and $\\frac{15}{500} = 3\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        500,
+        485
+       ]
+      },
+      500
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 97,
+      "why": "That is the share who stayed. The question asks who left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-stratification-systems-3",
+   "unit": "social-class",
+   "topic": "stratification-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as likely was a person in Lenna to leave the lowest layer as a person in Orrin?",
+   "stimulus": "stratification-systems-s1",
+   "why": {
+    "correct": "In Lenna 240 left and in Orrin 15. The groups are the same size, so $\\frac{240}{15} = 16$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        500,
+        260
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        500,
+        485
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        485,
+        260
+       ]
+      },
+      "why": "You compared the people who stayed. Compare those who left."
+     },
+     {
+      "value": 45,
+      "why": "That is the gap in percentage points, 48 minus 3. The question asks how many times as likely."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-stratification-systems-4",
+   "unit": "social-class",
+   "topic": "stratification-systems",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do the figures suggest about the two countries?",
+   "stimulus": "stratification-systems-s1",
+   "options": [
+    "Orrin is poorer than Lenna",
+    "Lenna has no layers left, since so many people move between them",
+    "Orrin has more people than Lenna",
+    "Orrin is closer to a closed system than Lenna"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Open and closed are ends of a scale. Most societies lie somewhere in between.",
+    "options": [
+     "The table says nothing about how rich either country is.",
+     "People can move between layers only if there are layers.",
+     "The study took 500 people from each. That is not the population.",
+     "Right: almost nobody born at the bottom of Orrin gets out."
+    ]
+   }
+  },
+  {
+   "id": "sgy-stratification-systems-5",
+   "unit": "social-class",
+   "topic": "stratification-systems",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table leave open?",
+   "stimulus": "stratification-systems-s1",
+   "options": [
+    "Whether people in Lenna are able to leave the lowest layer",
+    "Whether the two groups in the study were the same size",
+    "Why people in Orrin stay where they were born",
+    "Whether someone in Orrin managed to rise"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Counts of movement show how open a system is. To explain it you need the rules behind it.",
+    "options": [
+     "240 of 500 did.",
+     "Both had 500 people.",
+     "Right: a law, a custom, missing schools or lack of work could each be the cause.",
+     "15 people did."
+    ]
+   }
+  },
+  {
+   "id": "sgy-stratification-systems-6",
+   "unit": "social-class",
+   "topic": "stratification-systems",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which voice describes an estate system?",
+   "stimulus": "stratification-systems-s2",
+   "options": [
+    "Voice 2",
+    "Voice 1",
+    "Voice 3",
+    "Voice 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Lord and serf had unequal rights, yet each owed the other something by law or custom.",
+    "options": [
+     "Being sold as property is chattel slavery.",
+     "Right: a serf has fixed duties and some fixed rights, and is tied to the land.",
+     "Work and marriage inside a birth group point to a caste system.",
+     "Schooling and job changes without a legal bar point to a class system."
+    ]
+   }
+  },
+  {
+   "id": "sgy-stratification-systems-7",
+   "unit": "social-class",
+   "topic": "stratification-systems",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What sets Voice 2 apart from Voice 1?",
+   "stimulus": "stratification-systems-s2",
+   "options": [
+    "The law treats the speaker as a thing that someone owns",
+    "The speaker does much harder work than a serf did on the land of a lord",
+    "The speaker was born into a low position",
+    "The speaker lives in a society with ranks"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A serf was unfree but was not, as a rule, sold apart from the land. A person held in chattel slavery had no such protection.",
+    "options": [
+     "Right: the papers list a person beside a wagon and horses.",
+     "Nothing is said about the work, and serfs worked hard too.",
+     "Voice 1 was as well.",
+     "The same is true of the other three voices."
+    ]
+   }
+  },
+  {
+   "id": "sgy-stratification-systems-8",
+   "unit": "social-class",
+   "topic": "stratification-systems",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Voice 3 holds a position that comes with birth. What is the sociological name for it?",
+   "stimulus": "stratification-systems-s2",
+   "options": [
+    "An achieved status",
+    "A master status that outshines the rest",
+    "A role conflict",
+    "An ascribed status"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Closed systems rest on ascribed status. Open ones promise that achieved status will count.",
+    "options": [
+     "The speaker did not reach it through choices or acts.",
+     "That term is about a status that outshines the others in how people treat you. The voice does not say this.",
+     "No clash between two positions is described.",
+     "Right: it was given at birth and not earned."
+    ]
+   }
+  },
+  {
+   "id": "sgy-stratification-systems-9",
+   "unit": "social-class",
+   "topic": "stratification-systems",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Voice 4 says that no law stood in the way, but the fees did. What does this show about class systems?",
+   "stimulus": "stratification-systems-s2",
+   "options": [
+    "They are closed, since the speaker needed six years to finish",
+    "They treat people as property when a fee goes unpaid",
+    "They can be open in law and still hard to climb",
+    "They give the children of cleaners a legal right to a better job"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In a class system, ask two questions: is it allowed, and is it likely?",
+    "options": [
+     "The speaker did move up. Slow is not the same as closed.",
+     "No one owns the speaker. That is a feature of slavery.",
+     "Right: money, time and schooling work as barriers that no rule names.",
+     "The voice mentions no such right."
+    ]
+   }
+  },
+  {
+   "id": "sgy-stratification-systems-10",
+   "unit": "social-class",
+   "topic": "stratification-systems",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did the share with the same line of work as a parent fall from 1955 to 2015?",
+   "stimulus": "stratification-systems-s3",
+   "why": {
+    "correct": "$88 - 34 = 54$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      88,
+      34
+     ]
+    },
+    "prob": false,
+    "unit": "percentage points",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the fall in marriages within the old rank."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          88,
+          34
+         ]
+        },
+        88
+       ]
+      },
+      "why": "That is the fall as a percent of 88. The question asks for points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-stratification-systems-11",
+   "unit": "social-class",
+   "topic": "stratification-systems",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best summary of the table?",
+   "stimulus": "stratification-systems-s3",
+   "options": [
+    "Work opened up faster than marriage did",
+    "The law ended the old ranks at once",
+    "Marriage and work changed at about the same speed",
+    "The law made no difference to how people live"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Jobs can change with a new factory or school. Who sits at the family table changes slowly.",
+    "options": [
+     "Right: 54 points against 15 points in the same sixty years.",
+     "In 1985 nine in ten people still married within them.",
+     "Work fell by 54 points and marriage by 15.",
+     "Both shares fell. The table cannot say how much of that is due to the law, but there was change."
+    ]
+   }
+  },
+  {
+   "id": "sgy-stratification-systems-12",
+   "unit": "social-class",
+   "topic": "stratification-systems",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A minister says, \"The law of 1955 caused the change in work.\" What would help most to test this?",
+   "stimulus": "stratification-systems-s3",
+   "options": [
+    "A larger survey in 2015, with twice as many people in it as before",
+    "The names of the people who wrote the law",
+    "A question on whether people like their jobs",
+    "Figures from before 1955, and from a similar country without such a law"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Factories, cities and schools also change what children do for a living. A before-and-after table cannot separate them.",
+    "options": [
+     "More people make one figure more exact. They do not show a cause.",
+     "That tells you about its origin and not about its effect.",
+     "That is a different subject.",
+     "Right: they would show whether the change was already under way or happened anyway."
+    ]
+   }
+  },
+  {
+   "id": "sgy-stratification-systems-13",
+   "unit": "social-class",
+   "topic": "stratification-systems",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements fit a closed system? Select all that apply.",
+   "options": [
+    "A child's layer is known at birth",
+    "Marriage across layers is forbidden or punished",
+    "Many people end up in a layer other than that of their parents",
+    "Rank follows from exams that anyone may take"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Look for three things: birth, marriage and movement.",
+    "options": [
+     "Right: birth decides.",
+     "Right: this keeps the layers apart for the next generation.",
+     "Not right: movement is the mark of an open system.",
+     "Not right: that would make rank depend on what a person achieves."
+    ]
+   }
+  },
+  {
+   "id": "sgy-stratification-systems-14",
+   "unit": "social-class",
+   "topic": "stratification-systems",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "India's constitution of 1950 banned the treatment of people as untouchable. Why do sociologists still study caste there?",
+   "options": [
+    "The constitution kept the caste ranks as part of the legal order",
+    "Custom can outlast a law, above all in marriage",
+    "A caste is another word for a person's income group",
+    "Hardly anyone in India has moved to a city since 1950"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A law changes rights in a day. Social structure changes over generations, and not in step.",
+    "options": [
+     "It banned discrimination on the ground of caste.",
+     "Right: who marries whom and who lives where are only partly set by law.",
+     "Income varies within every caste. Caste comes with birth.",
+     "Many millions have. City life has loosened some rules more than others."
+    ]
+   }
+  },
+  {
+   "id": "sgy-stratification-systems-15",
+   "unit": "social-class",
+   "topic": "stratification-systems",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "From 1948 until the early 1990s, South African law sorted people by race. The label decided where they could live, study and work, and whom they could marry. Which system does this resemble most?",
+   "options": [
+    "A caste system, since rank came with birth and was fixed",
+    "A class system, since some groups had more money than others",
+    "An estate system, since there were landowners in the country",
+    "An open system, since people held many kinds of jobs"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Apartheid is often described as a caste-like system based on race. Some scholars prefer to keep the word caste for South Asia.",
+    "options": [
+     "Right: people could not work their way out of the label, and marriage across it was banned.",
+     "Money differed, but it was not what set a person's rank.",
+     "Landowners exist in many systems. No duties between lord and serf were set here.",
+     "The law kept many jobs for one group."
+    ]
+   }
+  },
+  {
+   "id": "sgy-stratification-systems-16",
+   "unit": "social-class",
+   "topic": "stratification-systems",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "No real society is fully closed or fully open."
+   },
+   "specific": {
+    "frame": "In a caste system a person's layer is set mainly by ___. In a class system it is set mainly by ___, and movement is ___.",
+    "slots": {
+     "a": {
+      "label": "Caste",
+      "options": [
+       "birth",
+       "exams",
+       "income"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Exams reward what a person does. Caste comes before that.",
+       "2": "A rich and a poor person can belong to the same caste."
+      }
+     },
+     "b": {
+      "label": "Class",
+      "options": [
+       "economic position",
+       "a royal order",
+       "religious rules"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is closer to how a noble title was given.",
+       "2": "Religion may matter in a class society, but it does not set class."
+      }
+     },
+     "c": {
+      "label": "Movement",
+      "options": [
+       "allowed but uneven",
+       "forbidden by law",
+       "equally easy for all"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No law forbids it in a class system.",
+       "2": "Birth still gives some people a head start."
+      }
+     }
+    },
+    "model": "In a caste system a person's layer is set mainly by birth. In a class system it is set mainly by economic position, and movement is allowed but uneven."
+   }
+  },
+  {
+   "id": "sgy-stratification-systems-17",
+   "unit": "social-class",
+   "topic": "stratification-systems",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is a claim about stratification as sociologists use the word? Select all that apply.",
+   "options": [
+    "Families who own land pass on both the land and the respect that comes with it",
+    "My brother is lazy and my sister is not",
+    "People in this town are taller than their grandparents were",
+    "A lottery winner bought a boat"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Groups, unequal shares, and time: a claim about stratification has all three.",
+    "options": [
+     "Right: it links a layer of families to wealth and honor across generations.",
+     "Not right: it compares two persons.",
+     "Not right: height has risen, but no ranking of groups is described.",
+     "Not right: it is one person's luck."
+    ]
+   }
+  }
+ ]
+}

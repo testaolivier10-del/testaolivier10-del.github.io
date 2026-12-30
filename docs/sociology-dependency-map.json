@@ -707,7 +707,10 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "social institutions explained"
   },
@@ -719,7 +722,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4,
+    5
    ],
    "searchPhrase": "the social construction of reality explained"
   },
@@ -1080,7 +1085,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "systems of stratification explained"
   },
@@ -4122,6 +4131,115 @@
    ]
   },
   {
+   "id": "institutionalization",
+   "term": "institutionalization (norms)",
+   "aliases": [
+    "institutionalized practice"
+   ],
+   "taughtIn": "social-institutions",
+   "dependsOn": [
+    "social-institution",
+    "norm"
+   ]
+  },
+  {
+   "id": "institutional-interdependence",
+   "term": "institutional interdependence",
+   "aliases": [
+    "interdependence of institutions"
+   ],
+   "taughtIn": "social-institutions",
+   "dependsOn": [
+    "social-institution"
+   ]
+  },
+  {
+   "id": "path-dependence",
+   "term": "path dependence",
+   "aliases": [
+    "path dependent"
+   ],
+   "taughtIn": "social-institutions",
+   "dependsOn": [
+    "institutionalization"
+   ]
+  },
+  {
+   "id": "agency-social",
+   "term": "agency (sociology)",
+   "aliases": [
+    "structure and agency"
+   ],
+   "taughtIn": "social-institutions",
+   "dependsOn": [
+    "social-structure"
+   ]
+  },
+  {
+   "id": "structuration",
+   "term": "structuration",
+   "aliases": [],
+   "taughtIn": "social-institutions",
+   "dependsOn": [
+    "agency-social"
+   ]
+  },
+  {
+   "id": "social-construction-reality",
+   "term": "social construction of reality",
+   "aliases": [
+    "socially constructed",
+    "social construction"
+   ],
+   "taughtIn": "social-construction",
+   "dependsOn": [
+    "institutionalization",
+    "shared-meaning"
+   ]
+  },
+  {
+   "id": "legitimation",
+   "term": "legitimation",
+   "aliases": [],
+   "taughtIn": "social-construction",
+   "dependsOn": [
+    "institutionalization"
+   ]
+  },
+  {
+   "id": "reification",
+   "term": "reification",
+   "aliases": [
+    "reify",
+    "reified"
+   ],
+   "taughtIn": "social-construction",
+   "dependsOn": [
+    "social-construction-reality"
+   ]
+  },
+  {
+   "id": "thomas-theorem",
+   "term": "Thomas theorem",
+   "aliases": [],
+   "taughtIn": "social-construction",
+   "dependsOn": [
+    "definition-of-situation"
+   ]
+  },
+  {
+   "id": "self-fulfilling-prophecy",
+   "term": "self-fulfilling prophecy",
+   "aliases": [
+    "self-fulfilling prophecies",
+    "self-fulfilling"
+   ],
+   "taughtIn": "social-construction",
+   "dependsOn": [
+    "thomas-theorem"
+   ]
+  },
+  {
    "id": "social-group",
    "term": "social group",
    "aliases": [],
@@ -5276,6 +5394,82 @@
    "taughtIn": "stigma",
    "dependsOn": [
     "medicalization"
+   ]
+  },
+  {
+   "id": "social-stratification",
+   "term": "social stratification",
+   "aliases": [
+    "stratification"
+   ],
+   "taughtIn": "stratification-systems",
+   "dependsOn": [
+    "social-structure",
+    "social-institution"
+   ]
+  },
+  {
+   "id": "caste-system",
+   "term": "caste system",
+   "aliases": [
+    "caste",
+    "castes"
+   ],
+   "taughtIn": "stratification-systems",
+   "dependsOn": [
+    "social-stratification",
+    "ascribed-status"
+   ]
+  },
+  {
+   "id": "estate-system",
+   "term": "estate system",
+   "aliases": [
+    "serfs",
+    "serf"
+   ],
+   "taughtIn": "stratification-systems",
+   "dependsOn": [
+    "social-stratification"
+   ]
+  },
+  {
+   "id": "chattel-slavery",
+   "term": "chattel slavery",
+   "aliases": [],
+   "taughtIn": "stratification-systems",
+   "dependsOn": [
+    "social-stratification"
+   ]
+  },
+  {
+   "id": "class-system",
+   "term": "class system",
+   "aliases": [],
+   "taughtIn": "stratification-systems",
+   "dependsOn": [
+    "social-stratification",
+    "social-class"
+   ]
+  },
+  {
+   "id": "closed-system-strat",
+   "term": "closed system (stratification)",
+   "aliases": [],
+   "taughtIn": "stratification-systems",
+   "dependsOn": [
+    "social-stratification",
+    "ascribed-status"
+   ]
+  },
+  {
+   "id": "open-system-strat",
+   "term": "open system (stratification)",
+   "aliases": [],
+   "taughtIn": "stratification-systems",
+   "dependsOn": [
+    "social-stratification",
+    "achieved-status"
    ]
   }
  ],
