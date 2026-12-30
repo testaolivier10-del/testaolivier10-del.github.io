@@ -1,0 +1,600 @@
+{
+ "stimuli": {
+  "types-societies-s1": {
+   "kind": "quantitative",
+   "title": "Who works the land?",
+   "text": "In some countries most workers still farm, herd or fish. In others hardly anyone does. The figures are estimates for 2023.",
+   "source": "World Bank and ILO, modeled estimates for 2023",
+   "table": {
+    "caption": "Workers who live from the land",
+    "cols": [
+     "Country",
+     "Workers in farming, herding, fishing and forestry (% of all workers)"
+    ],
+    "rows": [
+     [
+      "Burundi",
+      "85.1"
+     ],
+     [
+      "Ethiopia",
+      "62.4"
+     ],
+     [
+      "India",
+      "43.5"
+     ],
+     [
+      "Vietnam",
+      "33.0"
+     ],
+     [
+      "Poland",
+      "7.6"
+     ],
+     [
+      "United States",
+      "1.6"
+     ]
+    ]
+   }
+  },
+  "types-societies-s2": {
+   "kind": "text",
+   "title": "Four ways to make a living",
+   "text": "Read these notes on four invented peoples.",
+   "source": "Invented passage for practice",
+   "passage": "<b>The Oru</b> live in bands of about thirty. They follow ripening berries and fish runs, own what they can carry, and share each large catch among all. <b>The Tammet</b> live from goats and camels. They move between winter and summer pastures and trade milk and wool for grain. <b>The Lisk</b> clear small plots, plant yams with digging sticks and stay for some years until the soil tires. <b>The Dovar</b> plow river land with oxen. A third of the harvest goes to a king, who feeds soldiers, scribes and builders."
+  },
+  "types-societies-s3": {
+   "kind": "quantitative",
+   "title": "Three layers of one village",
+   "text": "Archaeologists dig through a village that people lived in for 2,000 years. They count what they find in each layer.",
+   "invented": true,
+   "table": {
+    "caption": "What the layers hold (invented data for practice)",
+    "cols": [
+     "Layer",
+     "Difference in size between the largest and smallest house (m²)",
+     "Storage pits",
+     "Kinds of workshop"
+    ],
+    "rows": [
+     [
+      "Oldest",
+      "6",
+      "4",
+      "1"
+     ],
+     [
+      "Middle",
+      "15",
+      "22",
+      "3"
+     ],
+     [
+      "Youngest",
+      "90",
+      "61",
+      "9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-types-societies-1",
+   "unit": "society-structure",
+   "topic": "types-societies",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "By what do sociologists sort societies into types such as agrarian and industrial?",
+   "options": [
+    "The number of people who live in the society",
+    "The age of the society and of its oldest traditions",
+    "How happy and moral the people are",
+    "The main way that people get food and goods"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask first: where does dinner come from?",
+    "options": [
+     "Size tends to follow from how people live. It is not the basis of the types.",
+     "Two societies equally old can live in different ways.",
+     "The types carry no judgment of that kind.",
+     "Right: each type is named for how it makes its living."
+    ]
+   }
+  },
+  {
+   "id": "sgy-types-societies-2",
+   "unit": "society-structure",
+   "topic": "types-societies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Out of 500 workers in Vietnam, about how many work on the land or water?",
+   "stimulus": "types-societies-s1",
+   "why": {
+    "correct": "$500 \\times 0.33 = 165$ workers."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      500,
+      0.33
+     ]
+    },
+    "prob": false,
+    "unit": "workers",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 335,
+      "why": "That is the number who do other work."
+     },
+     {
+      "value": 33,
+      "why": "That is the number out of 100. Here you have 500 workers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-types-societies-3",
+   "unit": "society-structure",
+   "topic": "types-societies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as large is the share in Ethiopia as the share in the United States?",
+   "stimulus": "types-societies-s1",
+   "why": {
+    "correct": "$\\frac{62.4}{1.6} = 39$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      62.4,
+      1.6
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 60.8,
+      "why": "That is the gap in percentage points. \"How many times as large\" asks you to divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-types-societies-4",
+   "unit": "society-structure",
+   "topic": "types-societies",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The United States grows more food than its people eat, with 1.6% of its workers. What makes that possible?",
+   "stimulus": "types-societies-s1",
+   "options": [
+    "Machines and fuel do most of the farm work",
+    "Most Americans have large gardens and count as workers in other fields",
+    "Americans eat far less than people in farming countries",
+    "The table leaves out people who work on farms"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Few farmers feeding many others is a mark of industrial and later societies.",
+    "options": [
+     "Right: one worker with a tractor does what once took dozens of people.",
+     "Home gardens supply a small part of the food.",
+     "They do not. Food per person is high.",
+     "Farm workers are just what the table counts."
+    ]
+   }
+  },
+  {
+   "id": "sgy-types-societies-5",
+   "unit": "society-structure",
+   "topic": "types-societies",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A classmate says, \"So Ethiopia is an agrarian society and lives in the past.\" What is the best reply?",
+   "stimulus": "types-societies-s1",
+   "options": [
+    "That is right, since societies pass through the types at a fixed pace",
+    "That is wrong, since 62.4% is less than the share in Burundi",
+    "That is right, since 62.4% is more than half of the workers who live in that country",
+    "It farms, and it also has airlines, phones and universities"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The types are tools for sorting, not a calendar.",
+    "options": [
+     "No timetable exists, and countries have skipped or mixed stages.",
+     "A comparison with Burundi does not answer the claim about the past.",
+     "Being above half says what many people do. It does not place them in another century.",
+     "Right: a country in 2023 mixes several ways of living, all of them present ones."
+    ]
+   }
+  },
+  {
+   "id": "sgy-types-societies-6",
+   "unit": "society-structure",
+   "topic": "types-societies",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which group is a horticultural society?",
+   "stimulus": "types-societies-s2",
+   "options": [
+    "The Oru",
+    "The Tammet",
+    "The Lisk",
+    "The Dovar"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Digging stick or plow is the usual dividing line.",
+    "options": [
+     "They gather and fish. They plant nothing.",
+     "They herd animals and get grain by trade.",
+     "Right: they garden with hand tools and no plow.",
+     "Plows and oxen make them agrarian."
+    ]
+   }
+  },
+  {
+   "id": "sgy-types-societies-7",
+   "unit": "society-structure",
+   "topic": "types-societies",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Among the Oru no one is much richer than anyone else. What in the notes best explains this?",
+   "stimulus": "types-societies-s2",
+   "options": [
+    "They are kinder by nature than people such as the Dovar",
+    "They move often and share, so little can be piled up",
+    "They have a king who divides the berries and the fish",
+    "They have not yet found out that goods can be stored"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Equality here follows from a way of life.",
+    "options": [
+     "The notes say how they live. They say nothing about inborn kindness.",
+     "Right: wealth is hard to build when it has to be carried.",
+     "The king belongs to the Dovar.",
+     "People who live this way know much about storing food. Moving limits how much is worth keeping."
+    ]
+   }
+  },
+  {
+   "id": "sgy-types-societies-8",
+   "unit": "society-structure",
+   "topic": "types-societies",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What allows the Dovar to have scribes and soldiers?",
+   "stimulus": "types-societies-s2",
+   "options": [
+    "A food surplus that others can live on",
+    "A small population with few disputes to settle",
+    "A love of writing that the other three peoples lack",
+    "Herds that travel with the army from one pasture to the next"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Surplus first, then specialists, then larger differences in wealth.",
+    "options": [
+     "Right: some people can stop farming when farmers grow more than they eat.",
+     "Nothing suggests that the Dovar are few or at peace.",
+     "Interest does not feed anyone. Someone has to grow the scribe's bread.",
+     "Moving herds belong to the Tammet."
+    ]
+   }
+  },
+  {
+   "id": "sgy-types-societies-9",
+   "unit": "society-structure",
+   "topic": "types-societies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the number of storage pits grow from the oldest to the youngest layer?",
+   "stimulus": "types-societies-s3",
+   "why": {
+    "correct": "$\\frac{61 - 4}{4} = 14.25$, which is an increase of 1,425%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pctChange",
+     "args": [
+      4,
+      61
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        61,
+        4
+       ]
+      },
+      "why": "That is the later number as a percent of the earlier one. Subtract 100 to get the growth."
+     },
+     {
+      "value": 57,
+      "why": "That is the number of pits added. Divide it by the 4 at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-types-societies-10",
+   "unit": "society-structure",
+   "topic": "types-societies",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The kinds of workshop rise from 1 to 9. What does this suggest?",
+   "stimulus": "types-societies-s3",
+   "options": [
+    "A growing equality among the households of the village",
+    "A return to a life of moving from place to place",
+    "A growing division of labor",
+    "A shortage of food in the youngest layer"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "More kinds of work, more need for one another.",
+    "options": [
+     "House sizes point the other way.",
+     "Workshops and storage pits are signs of staying.",
+     "Right: potters, smiths and weavers had become separate trades.",
+     "Sixty-one storage pits suggest the opposite."
+    ]
+   }
+  },
+  {
+   "id": "sgy-types-societies-11",
+   "unit": "society-structure",
+   "topic": "types-societies",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conclusion goes furthest beyond what the layers show?",
+   "stimulus": "types-societies-s3",
+   "options": [
+    "More food was stored in the youngest layer",
+    "The people of the youngest layer were less content",
+    "Houses differed more in size as time went on",
+    "More trades were practiced in the youngest layer than in the two others"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Things in the ground speak about work and wealth, and only faintly about mood.",
+    "options": [
+     "The number of pits supports this fairly well.",
+     "Right: feelings leave no trace in pits and floor plans.",
+     "The table shows that directly.",
+     "Nine kinds of workshop support this."
+    ]
+   }
+  },
+  {
+   "id": "sgy-types-societies-12",
+   "unit": "society-structure",
+   "topic": "types-societies",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What sets a postindustrial society apart from an industrial one?",
+   "options": [
+    "Most people provide services or handle information",
+    "Goods are no longer made or used there",
+    "Most people have gone back to small farms",
+    "Machines have been given up because of the pollution that they cause"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Daniel Bell made the term well known in 1973.",
+    "options": [
+     "Right: nurses, teachers, coders and clerks outnumber factory workers.",
+     "People own more goods than before. Machines and other countries make them.",
+     "The share in farming keeps falling.",
+     "Machines do more of the work than ever."
+    ]
+   }
+  },
+  {
+   "id": "sgy-types-societies-13",
+   "unit": "society-structure",
+   "topic": "types-societies",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What usually came with the move from gathering to settled farming? Select all that apply.",
+   "options": [
+    "Larger and denser settlements",
+    "Greater differences in wealth",
+    "Shorter working days for farmers",
+    "Fewer kinds of specialized work"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Farming fed more people. That is not the same as an easier life.",
+    "options": [
+     "Right: stored grain can feed many people in one place.",
+     "Right: land and grain can be owned, kept and passed on.",
+     "Not right: the evidence suggests that early farmers often worked more hours, not fewer.",
+     "Not right: a surplus lets more people do other work."
+    ]
+   }
+  },
+  {
+   "id": "sgy-types-societies-14",
+   "unit": "society-structure",
+   "topic": "types-societies",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Your grandmother mended engines in a factory town. The factory closed, and you train as a physical therapist. How would a sociologist connect the two lives?",
+   "options": [
+    "Your grandmother had a talent for engines that you did not inherit",
+    "Your family is unusual, since most work stays in the same families",
+    "Both follow a shift from making goods to services",
+    "Both of you picked a job at random from the same list"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask what jobs were there to choose from.",
+    "options": [
+     "Talent does not explain why the factory closed or why clinics are hiring.",
+     "Work has changed for millions of families.",
+     "Right: two personal choices sit inside one change in how a society works.",
+     "The list itself changed between the two generations."
+    ]
+   }
+  },
+  {
+   "id": "sgy-types-societies-15",
+   "unit": "society-structure",
+   "topic": "types-societies",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "One writer calls the types \"the ladder from savage to civilized\". Which criticism fits best?",
+   "options": [
+    "It has too few steps, since at least ten kinds of farming are known",
+    "It turns a difference in technology into a rank of worth",
+    "It leaves out the names of the kings and the inventors",
+    "It puts industrial societies later than agrarian ones"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ladders of this kind were used in the 1800s to excuse conquest.",
+    "options": [
+     "More steps would leave the ranking in place.",
+     "Right: a way of getting food says nothing about the value of a people.",
+     "Names would not mend the idea of a ladder.",
+     "The rough order in time is right. The judgment is the problem."
+    ]
+   }
+  },
+  {
+   "id": "sgy-types-societies-16",
+   "unit": "society-structure",
+   "topic": "types-societies",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "For most of the time that humans have existed, how did people live?",
+   "options": [
+    "By hunting and gathering",
+    "By herding goats and camels",
+    "By farming with the plow and oxen",
+    "By trading goods in cities"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Farming covers a small slice of the human story.",
+    "options": [
+     "Right: farming began only about 12,000 years ago, and our species is roughly 300,000 years old.",
+     "Herding began after animals were tamed, at about the time of early farming.",
+     "The plow is some thousands of years younger than the first gardens.",
+     "Cities need farmers with a surplus around them."
+    ]
+   }
+  },
+  {
+   "id": "sgy-types-societies-17",
+   "unit": "society-structure",
+   "topic": "types-societies",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the chain.",
+   "why": {
+    "correct": "This chain explains much of what changes from type to type."
+   },
+   "specific": {
+    "frame": "When farmers grow more than they eat, there is a ___. Some people can then do other work, so the ___ grows. Differences in wealth usually become ___.",
+    "slots": {
+     "a": {
+      "label": "More than they eat",
+      "options": [
+       "food surplus",
+       "food shortage"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A shortage means too little."
+      }
+     },
+     "b": {
+      "label": "Other work",
+      "options": [
+       "division of labor",
+       "number of farmers needed for each person"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "With a surplus fewer farmers are needed for each person."
+      }
+     },
+     "c": {
+      "label": "Differences in wealth",
+      "options": [
+       "larger",
+       "smaller"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Stored grain and land can be kept by some and not by others."
+      }
+     }
+    },
+    "model": "When farmers grow more than they eat, there is a food surplus. Some people can then do other work, so the division of labor grows. Differences in wealth usually become larger."
+   }
+  }
+ ]
+}
