@@ -851,7 +851,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "exponential growth and decay explained"
   },
@@ -922,7 +926,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5
    ],
    "searchPhrase": "curve sketching explained"
   },
@@ -3680,6 +3686,63 @@
    ]
   },
   {
+   "id": "exponential-growth-decay",
+   "term": "exponential growth and decay",
+   "aliases": [
+    "exponential growth",
+    "exponential decay"
+   ],
+   "taughtIn": "growth-decay",
+   "dependsOn": [
+    "exponential-function",
+    "relative-rate-of-change",
+    "natural-exponential-rule"
+   ]
+  },
+  {
+   "id": "growth-constant",
+   "term": "growth constant",
+   "aliases": [
+    "decay constant"
+   ],
+   "taughtIn": "growth-decay",
+   "dependsOn": [
+    "exponential-growth-decay"
+   ]
+  },
+  {
+   "id": "doubling-time",
+   "term": "doubling time",
+   "aliases": [],
+   "taughtIn": "growth-decay",
+   "dependsOn": [
+    "growth-constant"
+   ]
+  },
+  {
+   "id": "half-life",
+   "term": "half-life",
+   "aliases": [
+    "half-lives"
+   ],
+   "taughtIn": "growth-decay",
+   "dependsOn": [
+    "growth-constant"
+   ]
+  },
+  {
+   "id": "continuous-compounding",
+   "term": "continuous compounding",
+   "aliases": [
+    "compounded continuously"
+   ],
+   "taughtIn": "growth-decay",
+   "dependsOn": [
+    "growth-constant",
+    "number-e"
+   ]
+  },
+  {
    "id": "absolute-maximum",
    "term": "absolute maximum",
    "aliases": [
@@ -3879,6 +3942,40 @@
    "dependsOn": [
     "concavity-test",
     "local-maximum"
+   ]
+  },
+  {
+   "id": "curve-sketching-plan",
+   "term": "curve sketching plan",
+   "aliases": [],
+   "taughtIn": "curve-sketching",
+   "dependsOn": [
+    "sign-chart",
+    "inflection-point"
+   ]
+  },
+  {
+   "id": "slant-asymptote",
+   "term": "slant asymptote",
+   "aliases": [
+    "slant asymptotes",
+    "oblique asymptote"
+   ],
+   "taughtIn": "curve-sketching",
+   "dependsOn": [
+    "curve-sketching-plan"
+   ]
+  },
+  {
+   "id": "shape-of-an-arc",
+   "term": "four basic arcs",
+   "aliases": [
+    "basic arcs",
+    "basic arc"
+   ],
+   "taughtIn": "curve-sketching",
+   "dependsOn": [
+    "concavity"
    ]
   }
  ],

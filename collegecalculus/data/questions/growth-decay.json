@@ -1,0 +1,762 @@
+{
+ "stimuli": {
+  "growth-decay-s1": {
+   "kind": "visual",
+   "title": "A tracer for a scan",
+   "text": "Hospitals use fluorine-18 for certain scans. Its half-life is about 110 minutes. The graph shows the activity of a sample that starts at 800 MBq (megabecquerels, a measure of how many atoms decay per second).",
+   "invented": true,
+   "figure": "growth-decay-tracer"
+  },
+  "growth-decay-s2": {
+   "kind": "quantitative",
+   "title": "Duckweed on a pond",
+   "text": "Duckweed floats on a pond of 400 m². A student estimates the covered area from photos, one every third day.",
+   "invented": true,
+   "table": {
+    "caption": "Duckweed on a pond (invented data for practice)",
+    "cols": [
+     "Day $t$",
+     "0",
+     "3",
+     "6",
+     "9"
+    ],
+    "rows": [
+     [
+      "Area $A$ (m²)",
+      "40.0",
+      "52.0",
+      "67.6",
+      "87.9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-growth-decay-1",
+   "unit": "derivative-applications",
+   "topic": "growth-decay",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much activity is left after 330 minutes, in MBq?",
+   "stimulus": "growth-decay-s1",
+   "why": {
+    "correct": "330 minutes are three half-lives: $800 \\cdot \\frac{1}{2} \\cdot \\frac{1}{2} \\cdot \\frac{1}{2} = 100$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      800,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "MBq",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        800,
+        3
+       ]
+      },
+      "why": "Halve three times. Do not divide by 3."
+     },
+     {
+      "value": 0,
+      "why": "After each half-life half of the rest is left, so it does not run out after two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-growth-decay-2",
+   "unit": "derivative-applications",
+   "topic": "growth-decay",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the activity as $800e^{kt}$ with $t$ in minutes. Find $k$ to four decimals.",
+   "stimulus": "growth-decay-s1",
+   "why": {
+    "correct": "$e^{110k} = \\frac{1}{2}$, so $k = -\\frac{\\ln 2}{110} \\approx -0.0063$ per minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          2
+         ]
+        },
+        110
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 5e-05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          2
+         ]
+        },
+        110
+       ]
+      },
+      "why": "The activity falls, so $k$ is negative."
+     },
+     {
+      "value": -0.0045,
+      "why": "That is $-\\frac{0.5}{110}$, a steady loss. Use $\\ln 2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-growth-decay-3",
+   "unit": "derivative-applications",
+   "topic": "growth-decay",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "How fast is the activity falling after 110 minutes, in MBq per minute? Give a positive number with two decimals.",
+   "stimulus": "growth-decay-s1",
+   "why": {
+    "correct": "$|y'| = |k| \\cdot y = \\frac{\\ln 2}{110} \\cdot 400 \\approx 2.52$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      400,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          2
+         ]
+        },
+        110
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        800,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "ln",
+           "args": [
+            2
+           ]
+          },
+          110
+         ]
+        }
+       ]
+      },
+      "why": "That is the rate at the start. After 110 minutes 400 MBq are left."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        400,
+        110
+       ]
+      },
+      "why": "That is the average loss over the first 110 minutes, not the rate at that moment."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-growth-decay-4",
+   "unit": "derivative-applications",
+   "topic": "growth-decay",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A scan at 11:40 needs 370 MBq. The sample is made at 8:00. How much activity must it have then, in MBq?",
+   "stimulus": "growth-decay-s1",
+   "why": {
+    "correct": "From 8:00 to 11:40 there are 220 minutes, or two half-lives. So the sample needs $370 \\cdot 2 \\cdot 2 = 1480$ MBq at 8:00."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      370,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "MBq",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 740,
+      "why": "That covers one half-life. There are two."
+     },
+     {
+      "value": 92.5,
+      "why": "You went forward in time. The sample was stronger before."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-growth-decay-5",
+   "unit": "derivative-applications",
+   "topic": "growth-decay",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What in the table points to exponential growth?",
+   "stimulus": "growth-decay-s2",
+   "options": [
+    "The area gets larger with each photo",
+    "The steps are equal: 12.0, 15.6 and 20.3",
+    "Each area is 1.3 times the one before",
+    "The area is about 48 larger after 9 days"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$\\frac{52.0}{40.0} = \\frac{67.6}{52.0} = 1.3$, and $\\frac{87.9}{67.6} \\approx 1.3$.",
+    "options": [
+     "A line or a parabola would do that as well.",
+     "They are not equal. Equal steps would mean a line.",
+     "Right: equal times, equal factors.",
+     "One total does not tell you the shape of the curve."
+    ]
+   }
+  },
+  {
+   "id": "ccl-growth-decay-6",
+   "unit": "derivative-applications",
+   "topic": "growth-decay",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write $A$ as a function of $t$ that fits the table. Use $1.3$ or $e$.",
+   "stimulus": "growth-decay-s2",
+   "why": {
+    "correct": "The factor 1.3 belongs to 3 days, so $A = 40 \\cdot 1.3^{t/3}$. With $e$: $A = 40e^{kt}$, where $k = \\frac{\\ln 1.3}{3} \\approx 0.0875$."
+   },
+   "expr": {
+    "answer": "40*1.3^(t/3)",
+    "lhs": "A =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0,
+     20
+    ],
+    "mistakes": [
+     {
+      "expr": "40*1.3^t",
+      "why": "The factor 1.3 belongs to three days, not to one."
+     },
+     {
+      "expr": "40*1.3^(3t)",
+      "why": "After 3 days the exponent has to be 1. Divide by 3."
+     },
+     {
+      "expr": "40+4t",
+      "why": "That is a line through the first two points. It misses the later ones."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-growth-decay-7",
+   "unit": "derivative-applications",
+   "topic": "growth-decay",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the doubling time, in days? Give one decimal.",
+   "stimulus": "growth-decay-s2",
+   "why": {
+    "correct": "$1.3^{t/3} = 2$ gives $t = \\frac{3\\ln 2}{\\ln 1.3} \\approx 7.9$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        {
+         "fn": "ln",
+         "args": [
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "ln",
+       "args": [
+        1.3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That comes from adding 30% steps. Growth builds on growth."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          2
+         ]
+        },
+        {
+         "fn": "ln",
+         "args": [
+          1.3
+         ]
+        }
+       ]
+      },
+      "why": "That counts periods of three days. Multiply by 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-growth-decay-8",
+   "unit": "derivative-applications",
+   "topic": "growth-decay",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By this model the duckweed would cover 548 m² after 30 days. What do you conclude?",
+   "stimulus": "growth-decay-s2",
+   "options": [
+    "The student must have misread the photos",
+    "The model fails before then: the pond has 400 m²",
+    "The pond will grow with the duckweed",
+    "The growth constant must have been too small"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Exponential growth needs room. It describes the early phase, not the end.",
+    "options": [
+     "The data fit well. The trouble is with going far beyond them.",
+     "Right: when space and light run short, growth slows down.",
+     "The area of the pond is fixed.",
+     "A larger constant would give an even larger area."
+    ]
+   }
+  },
+  {
+   "id": "ccl-growth-decay-9",
+   "unit": "derivative-applications",
+   "topic": "growth-decay",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which functions satisfy $\\frac{dy}{dt} = ky$?",
+   "options": [
+    "$y = y_0 + kt$",
+    "$y = y_0t^k$",
+    "$y = e^{kt} + y_0$",
+    "$y = y_0e^{kt}$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The rate is proportional to the amount, and the exponential function is the one with that property.",
+    "options": [
+     "Its rate is the constant $k$. It does not depend on $y$.",
+     "Its rate is $\\frac{ky}{t}$, not $ky$.",
+     "Its rate is $ke^{kt}$, and that is $k(y - y_0)$.",
+     "Right: the chain rule gives $ky_0e^{kt} = ky$."
+    ]
+   }
+  },
+  {
+   "id": "ccl-growth-decay-10",
+   "unit": "derivative-applications",
+   "topic": "growth-decay",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $y(t)$ if $y' = -0.3y$ and $y(0) = 8$.",
+   "why": {
+    "correct": "$y = y_0e^{kt}$ with $k = -0.3$ and $y_0 = 8$."
+   },
+   "expr": {
+    "answer": "8*e^(-0.3t)",
+    "lhs": "y =",
+    "vars": [
+     "t"
+    ],
+    "domain": [
+     0,
+     8
+    ],
+    "mistakes": [
+     {
+      "expr": "8*e^(0.3t)",
+      "why": "The rate is negative when $y$ is positive. Keep the minus sign."
+     },
+     {
+      "expr": "-0.3*e^(8t)",
+      "why": "The starting value is the factor in front, and the constant $k$ is in the exponent."
+     },
+     {
+      "expr": "8-0.3t",
+      "why": "That is a steady loss. Here the loss is a fraction of what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-growth-decay-11",
+   "unit": "derivative-applications",
+   "topic": "growth-decay",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Living wood holds a steady share of carbon-14. In a wooden beam 70% of that share is left. With a half-life of 5,730 years, how old is the beam? Round to 10 years.",
+   "why": {
+    "correct": "$\\left(\\frac{1}{2}\\right)^{t/5730} = 0.7$, so $t = 5730 \\cdot \\frac{\\ln 0.7}{\\ln 0.5} \\approx 2950$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5730,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            0.7
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "ln",
+         "args": [
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 8,
+    "mistakes": [
+     {
+      "value": 3438,
+      "why": "30% gone is not 60% of a half-life. The loss is not steady."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5730,
+        0.7
+       ]
+      },
+      "why": "The time does not grow with the share that is left. Solve for the exponent."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5730,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "ln",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              1,
+              0.3
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "ln",
+           "args": [
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "70% is left. You used 30%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-growth-decay-12",
+   "unit": "derivative-applications",
+   "topic": "growth-decay",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A quantity grows exponentially. $y = 10$ at $t = 2$ and $y = 80$ at $t = 5$. What was it at $t = 0$?",
+   "why": {
+    "correct": "In 3 units of time it grew by the factor 8, so it doubles in each unit. Going back 2 units from 10 gives $\\frac{10}{4} = 2.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": -36.6667,
+      "why": "You used a line through the two points. Exponential growth has equal factors, not equal steps."
+     },
+     {
+      "value": 5,
+      "why": "That is the amount at $t = 1$. Go back one unit more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-growth-decay-13",
+   "unit": "derivative-applications",
+   "topic": "growth-decay",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An account starts with 1,500 dollars and earns 4% a year, compounded continuously. How much is in it after 5 years? Round to a whole dollar.",
+   "why": {
+    "correct": "$1500e^{0.04 \\cdot 5} = 1500e^{0.2} \\approx 1832$ dollars."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1500,
+      {
+       "fn": "exp",
+       "args": [
+        0.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 1800,
+      "why": "That is simple interest: 4% of the first amount each year."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1500,
+        {
+         "fn": "pow",
+         "args": [
+          1.04,
+          5
+         ]
+        }
+       ]
+      },
+      "why": "That is yearly interest. Continuous compounding uses $e^{rt}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-growth-decay-14",
+   "unit": "derivative-applications",
+   "topic": "growth-decay",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A town grows with $k = 0.05$ per year. By how much does it grow in one full year?",
+   "options": [
+    "By a bit more than 5%",
+    "By 5%, no more and no less",
+    "By a bit less than 5%",
+    "By 0.05%"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The growth constant is the relative rate of change at each instant. The yearly factor is $e^k$.",
+    "options": [
+     "Right: $e^{0.05} \\approx 1.0513$.",
+     "$k$ is the rate at each moment. During the year the growth itself grows.",
+     "New people add to the growth, so the total is higher.",
+     "$0.05$ as a relative rate means 5% per year."
+    ]
+   }
+  },
+  {
+   "id": "ccl-growth-decay-15",
+   "unit": "derivative-applications",
+   "topic": "growth-decay",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "$y = y_0e^{kt}$ with $k \\gt 0$ and $y_0 \\gt 0$. Which statements are true? Select all that apply.",
+   "options": [
+    "The doubling time gets shorter as $y$ grows",
+    "When $y$ has doubled, its rate has doubled too",
+    "$\\frac{y'}{y}$ stays the same",
+    "$y'$ stays the same",
+    "In equal times $y$ grows by equal amounts"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Everything follows from $y' = ky$: the more there is, the faster it grows.",
+    "options": [
+     "It is $\\frac{\\ln 2}{k}$ at each moment.",
+     "Right: the rate is $ky$.",
+     "Right: the relative rate is $k$.",
+     "It grows along with $y$.",
+     "By equal factors. Equal amounts belong to a line."
+    ]
+   }
+  },
+  {
+   "id": "ccl-growth-decay-16",
+   "unit": "derivative-applications",
+   "topic": "growth-decay",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Show that $y' = ky$ has no other solutions than $y = Ce^{kt}$.",
+   "why": {
+    "correct": "Put $t = 0$ and you see what $C$ is: the starting amount $y(0)$."
+   },
+   "specific": {
+    "frame": "Let $y$ be any solution and look at $q(t) = y \\cdot e^{-kt}$. The product rule gives $q'$ = {a}. Put in $y' = ky$: the result is {b}. So $q$ is {c}, and $y = Ce^{kt}$.",
+    "slots": {
+     "a": {
+      "label": "The derivative",
+      "options": [
+       "$y'e^{-kt} - kye^{-kt}$",
+       "$y' \\cdot (-ke^{-kt})$",
+       "$y'e^{-kt} + kye^{-kt}$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A product gives two terms.",
+       "2": "The derivative of $e^{-kt}$ is $-ke^{-kt}$."
+      }
+     },
+     "b": {
+      "label": "After the replacement",
+      "options": [
+       "$0$",
+       "$2kye^{-kt}$",
+       "$kye^{-kt}$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The two terms have opposite signs, so they cancel.",
+       "2": "$y'e^{-kt}$ becomes $kye^{-kt}$, and the same amount is subtracted."
+      }
+     },
+     "c": {
+      "label": "What follows",
+      "options": [
+       "a constant $C$",
+       "equal to 0",
+       "equal to $e^{kt}$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The derivative is 0, not the function.",
+       "2": "A function with derivative 0 on an interval does not change with $t$."
+      }
+     }
+    },
+    "model": "$q' = y'e^{-kt} - kye^{-kt} = kye^{-kt} - kye^{-kt} = 0$, so $q$ is a constant $C$ and $y = Ce^{kt}$."
+   }
+  }
+ ]
+}
