@@ -1,0 +1,643 @@
+{
+ "stimuli": {
+  "what-nutrition-is-s1": {
+   "kind": "quantitative",
+   "title": "A ship at sea",
+   "text": "In this invented record from the age of sail, a crew of 120 lives on dried bread, salted meat and water. The surgeon notes how many sailors have bleeding gums and wounds that will not heal. At week 14 the ship reaches a port and takes on lemons and fresh greens.",
+   "invented": true,
+   "table": {
+    "caption": "Bleeding gums on one voyage (invented data for practice)",
+    "cols": [
+     "Week at sea",
+     "Sailors with bleeding gums"
+    ],
+    "rows": [
+     [
+      "4",
+      "0"
+     ],
+     [
+      "8",
+      "6"
+     ],
+     [
+      "10",
+      "21"
+     ],
+     [
+      "14",
+      "48"
+     ],
+     [
+      "17 (3 weeks after the port)",
+      "3"
+     ]
+    ]
+   }
+  },
+  "what-nutrition-is-s2": {
+   "kind": "quantitative",
+   "title": "What Americans die of",
+   "text": "The table shows five of the leading causes of death in the United States in 2025. In that year 3,096,843 people died.",
+   "source": "CDC, National Center for Health Statistics, Data Brief 581 (December 2026)",
+   "table": {
+    "caption": "Deaths by cause, United States, 2025",
+    "cols": [
+     "Cause",
+     "Deaths in 2025"
+    ],
+    "rows": [
+     [
+      "Heart disease",
+      "695,900"
+     ],
+     [
+      "Cancer",
+      "623,191"
+     ],
+     [
+      "Unintentional injuries",
+      "186,344"
+     ],
+     [
+      "Stroke",
+      "171,519"
+     ],
+     [
+      "Diabetes",
+      "95,369"
+     ]
+    ]
+   }
+  },
+  "what-nutrition-is-s3": {
+   "kind": "quantitative",
+   "title": "Two towns, two problems",
+   "text": "Doctors in two invented towns review the diets and health of 500 adults in each.",
+   "invented": true,
+   "table": {
+    "caption": "Two towns of 500 adults examined (invented data for practice)",
+    "cols": [
+     "Finding",
+     "Town R",
+     "Town S"
+    ],
+    "rows": [
+     [
+      "Main foods",
+      "one kind of maize and little else",
+      "many packaged and restaurant foods"
+     ],
+     [
+      "Adults with a deficiency disease",
+      "85",
+      "4"
+     ],
+     [
+      "Adults with heart disease",
+      "20",
+      "60"
+     ],
+     [
+      "Adults who smoke",
+      "50",
+      "115"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "ntr-what-nutrition-is-1",
+   "unit": "nutrition-science",
+   "topic": "what-nutrition-is",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a nutrient \"essential\"?",
+   "options": [
+    "It is needed in larger amounts than other nutrients",
+    "The body cannot make enough of it for itself",
+    "It is the nutrient that gives the body the most energy",
+    "It is found in most of the foods that people commonly eat"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The word is a test of supply: can the body make it, and make it fast enough?",
+    "options": [
+     "Some essential nutrients are needed in millionths of a gram a day.",
+     "Right: \"essential\" is about the source, not about the amount.",
+     "Many essential nutrients, such as iron, give no energy.",
+     "No food has them all, and many foods lack a given one."
+    ]
+   }
+  },
+  {
+   "id": "ntr-what-nutrition-is-2",
+   "unit": "nutrition-science",
+   "topic": "what-nutrition-is",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the crew had bleeding gums at week 14?",
+   "stimulus": "what-nutrition-is-s1",
+   "why": {
+    "correct": "$\\frac{48}{120} \\times 100 = 40\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      48,
+      120
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 48,
+      "why": "That is the number of sailors. Divide by the crew of 120 to get a percent."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        120,
+        48
+       ]
+      },
+      "why": "You divided the crew by the sick. The part goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-what-nutrition-is-3",
+   "unit": "nutrition-science",
+   "topic": "what-nutrition-is",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which reading fits the whole record best?",
+   "stimulus": "what-nutrition-is-s1",
+   "options": [
+    "The stored food lacked something that fresh food has",
+    "A germ spread through the crew and then died out by itself",
+    "The sailors were short of energy and needed much bigger portions",
+    "Sea air harms the gums, and the port air healed them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the pattern of scurvy, the disease of too little vitamin C. The body stores enough to hide the lack for weeks.",
+    "options": [
+     "Right: the trouble grew on the stored food and fell soon after fresh food came aboard.",
+     "A germ could spread like this, but the fall came just after the food changed, not after everyone had been sick.",
+     "More bread and salted meat would bring more energy but still not the missing substance.",
+     "The ship sailed on after the port, so the air was the same again."
+    ]
+   }
+  },
+  {
+   "id": "ntr-what-nutrition-is-4",
+   "unit": "nutrition-science",
+   "topic": "what-nutrition-is",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did no sailor have bleeding gums at week 4?",
+   "stimulus": "what-nutrition-is-s1",
+   "options": [
+    "The bread still held vitamin C for the first month at sea",
+    "The crew had not yet begun to use up any vitamin C",
+    "Vitamin C is not needed until a voyage passes 4 weeks",
+    "The body starts with a supply that lasts for weeks"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A lack in the diet comes first, a lack in the body next, and signs you can see come last.",
+    "options": [
+     "Dried bread has almost none, even when it is new.",
+     "They used some every day from the start.",
+     "The need is daily. The delay is in the body, not in the need.",
+     "Right: signs appear when the supply falls too low."
+    ]
+   }
+  },
+  {
+   "id": "ntr-what-nutrition-is-5",
+   "unit": "nutrition-science",
+   "topic": "what-nutrition-is",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The surgeon says: \"The lemons prove that lemons are an essential nutrient.\" What is wrong with this?",
+   "stimulus": "what-nutrition-is-s1",
+   "options": [
+    "Lemons do not contain any of the nutrients that the body needs",
+    "One ship and one crew are too few to teach a surgeon anything at all",
+    "A lemon is a food; the nutrient is one substance in it",
+    "Essential nutrients are the ones the body makes for itself"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Foods are mixtures. A nutrient is one of the substances in the mixture, so many different foods can cure the same lack.",
+    "options": [
+     "They do: vitamin C is one.",
+     "One ship gives weak evidence, but it is still a real clue.",
+     "Right: greens and many other fresh foods carry the same substance.",
+     "That is backwards. Those are the nonessential ones."
+    ]
+   }
+  },
+  {
+   "id": "ntr-what-nutrition-is-6",
+   "unit": "nutrition-science",
+   "topic": "what-nutrition-is",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "The body can make all the cholesterol it needs. Which word fits cholesterol?",
+   "options": [
+    "Harmful, because the body has no use at all for it",
+    "Nonessential, because food does not have to supply it",
+    "Essential, because the cells of the body use it",
+    "Deficient, because it can be missing from the diet"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Nonessential\" is a slightly unlucky word. It says nothing about how useful the substance is.",
+    "options": [
+     "Every cell uses cholesterol. Having no need to eat it is a different matter.",
+     "Right: the body uses it but can make it.",
+     "Being used is not enough. Essential means that the body cannot make it.",
+     "A diet without it causes no illness, since the body makes its own."
+    ]
+   }
+  },
+  {
+   "id": "ntr-what-nutrition-is-7",
+   "unit": "nutrition-science",
+   "topic": "what-nutrition-is",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of all deaths in 2025 were from heart disease?",
+   "stimulus": "what-nutrition-is-s2",
+   "why": {
+    "correct": "$\\frac{695{,}900}{3{,}096{,}843} \\times 100 = 22.5\\%$, more than one death in five."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      695900,
+      3096843
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        695900,
+        1772323
+       ]
+      },
+      "why": "You divided by the sum of the five rows. The table leaves out other causes, so use all 3,096,843 deaths."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-what-nutrition-is-8",
+   "unit": "nutrition-science",
+   "topic": "what-nutrition-is",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Heart disease, stroke and diabetes are three diseases in which diet is one of the risk factors. Write the setup for the percent of all deaths that these three caused together. Then give the number.",
+   "stimulus": "what-nutrition-is-s2",
+   "why": {
+    "correct": "$\\frac{695{,}900 + 171{,}519 + 95{,}369}{3{,}096{,}843} \\times 100 = \\frac{962{,}788}{3{,}096{,}843} \\times 100 = 31.1\\%$."
+   },
+   "setup": {
+    "answer": "(695900+171519+95369)/3096843*100",
+    "mistakes": [
+     {
+      "expr": "(695900+171519+95369)/3096843",
+      "why": "That is the fraction. Multiply by 100 for a percent."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         695900,
+         171519,
+         95369
+        ]
+       },
+       3096843
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "ntr-what-nutrition-is-9",
+   "unit": "nutrition-science",
+   "topic": "what-nutrition-is",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A headline says: \"Diet killed 31% of the Americans who died in 2025.\" What is the best objection?",
+   "stimulus": "what-nutrition-is-s2",
+   "options": [
+    "Diet is one of several risk factors for these diseases",
+    "Diet has no part in heart disease, stroke or diabetes",
+    "The three causes add up to far fewer deaths than 31%",
+    "What we eat affects deficiency diseases and no others"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Part of the cause\" and \"the cause\" are different claims. Much of the skill of this subject is keeping them apart.",
+    "options": [
+     "Right: smoking, age, genes and activity matter too, so the deaths cannot all be charged to diet.",
+     "It does have a part. The headline gives it the whole blame.",
+     "The sum is right: about 31% of deaths.",
+     "Diet is linked with slow diseases as well."
+    ]
+   }
+  },
+  {
+   "id": "ntr-what-nutrition-is-10",
+   "unit": "nutrition-science",
+   "topic": "what-nutrition-is",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the table hold no deficiency disease?",
+   "stimulus": "what-nutrition-is-s2",
+   "options": [
+    "Deficiency diseases are not serious enough to kill",
+    "Deficiency diseases are counted with the injuries",
+    "Varied and fortified food makes such deaths rare",
+    "Doctors today can no longer recognize these diseases"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The big nutrition problems of a place change with its food supply. Where food is scarce or limited to a few crops, lacks of iron, iodine and vitamin A remain common.",
+    "options": [
+     "Scurvy and others killed great numbers of people.",
+     "They are illnesses and have their own codes.",
+     "Right: the main diet problems there now show up as slow diseases.",
+     "They can, and mild lacks are still found and treated."
+    ]
+   }
+  },
+  {
+   "id": "ntr-what-nutrition-is-11",
+   "unit": "nutrition-science",
+   "topic": "what-nutrition-is",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are questions for nutrition science? Select all that apply.",
+   "options": [
+    "Why do students buy more vegetables when a canteen moves them to the front?",
+    "How fast does a new fertilizer make wheat grow?",
+    "How much of the iron in lentils gets into the blood?",
+    "Which oven uses the least electricity to bake bread?"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The field runs from the farm gate to the cell: what is in food, what the body does with it, and why people eat it.",
+    "options": [
+     "Right: how people choose food is part of the field.",
+     "That is plant science, unless the question is about what the wheat gives the eater.",
+     "Right: what the body does with food is the heart of the field.",
+     "That is engineering."
+    ]
+   }
+  },
+  {
+   "id": "ntr-what-nutrition-is-12",
+   "unit": "nutrition-science",
+   "topic": "what-nutrition-is",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison of two kinds of illness.",
+   "why": {
+    "correct": "One cause and a quick remedy on one side, many causes and slow growth on the other."
+   },
+   "specific": {
+    "frame": "Rickets comes from too little vitamin D, so it is a ___. Heart disease builds up over years and has many causes, so it is a ___. A family history of heart disease is a ___.",
+    "slots": {
+     "a": {
+      "label": "Rickets",
+      "options": [
+       "deficiency disease",
+       "chronic disease",
+       "risk factor"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Rickets is defined by the lack of one nutrient, and supplying it is the treatment.",
+       "2": "A risk factor raises the chance of a disease. Rickets is itself a disease."
+      }
+     },
+     "b": {
+      "label": "Heart disease",
+      "options": [
+       "chronic disease",
+       "deficiency disease"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No single missing nutrient causes heart disease."
+      }
+     },
+     "c": {
+      "label": "Family history",
+      "options": [
+       "risk factor",
+       "cause that decides the outcome"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Many people with a family history never get the disease. It raises the chance."
+      }
+     }
+    },
+    "model": "Rickets is a deficiency disease. Heart disease is a chronic disease. A family history of heart disease is a risk factor."
+   }
+  },
+  {
+   "id": "ntr-what-nutrition-is-13",
+   "unit": "nutrition-science",
+   "topic": "what-nutrition-is",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as common is deficiency disease in Town R as in Town S?",
+   "stimulus": "what-nutrition-is-s3",
+   "why": {
+    "correct": "Both towns had 500 adults examined, so the counts compare directly: $\\frac{85}{4} = 21$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      85,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 81,
+      "why": "That is the difference. \"How many times\" asks for a ratio, so divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ntr-what-nutrition-is-14",
+   "unit": "nutrition-science",
+   "topic": "what-nutrition-is",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Town R plans to add beans, greens and milk to the maize meals. Which number should change first?",
+   "stimulus": "what-nutrition-is-s3",
+   "options": [
+    "Adults with heart disease",
+    "Adults with a deficiency disease",
+    "Adults who smoke",
+    "Adults examined in the review"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A lack is quick to repair. A disease that took 30 years to grow does not vanish with a new menu.",
+    "options": [
+     "That builds up over years, so it changes slowly.",
+     "Right: supplying the missing nutrients can turn such illness around in weeks or months.",
+     "The plan does not touch smoking.",
+     "That was fixed by the doctors, not by the diet."
+    ]
+   }
+  },
+  {
+   "id": "ntr-what-nutrition-is-15",
+   "unit": "nutrition-science",
+   "topic": "what-nutrition-is",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A doctor says that packaged food explains all the extra heart disease in Town S. Which row gives the strongest reason to doubt \"all\"?",
+   "stimulus": "what-nutrition-is-s3",
+   "options": [
+    "Main foods, because maize is a food in both towns",
+    "Deficiency disease, because it is rarer in Town S",
+    "Heart disease, because 60 is a small number of people",
+    "Smoking, because it is more common in Town S"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When two things differ between the towns, the data cannot say how much belongs to each.",
+    "options": [
+     "The table lists maize for Town R only.",
+     "That is a different kind of illness and does not explain heart disease.",
+     "It is three times the number in Town R, so there is something to explain.",
+     "Right: smoking is another risk factor for heart disease, and it also differs."
+    ]
+   }
+  },
+  {
+   "id": "ntr-what-nutrition-is-16",
+   "unit": "nutrition-science",
+   "topic": "what-nutrition-is",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about risk factors is right? Select all that apply.",
+   "options": [
+    "A person with a risk factor for a disease will get that disease",
+    "A person with no known risk factor is safe from the disease",
+    "Each risk factor can be changed by what a person does",
+    "A risk factor makes a disease more likely in a group of people"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Risk factors describe groups. They shift the odds for one person without settling them.",
+    "options": [
+     "It raises the chance. Many people with it stay well.",
+     "The chance is lower, not zero.",
+     "Age and family history cannot.",
+     "Right: it is a statement about chances."
+    ]
+   }
+  },
+  {
+   "id": "ntr-what-nutrition-is-17",
+   "unit": "nutrition-science",
+   "topic": "what-nutrition-is",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A new substance, Q, is found in tea. Which finding would be the best evidence that Q is an essential nutrient?",
+   "options": [
+    "People fed no Q fall ill, and giving Q back cures them",
+    "People who drink a lot of tea live longer than those who do not",
+    "Q is found in the blood an hour after people have drunk tea",
+    "Cells in a dish grow a little faster when Q is added to them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both halves matter: harm without it, and recovery when that one substance comes back.",
+    "options": [
+     "Right: this is the classic test. Remove it, see harm, return it, see recovery.",
+     "Tea drinkers may differ in many other ways, and tea holds many substances.",
+     "That shows it gets in, not that the body needs it.",
+     "A small effect in a dish does not show that a person needs it from food."
+    ]
+   }
+  }
+ ]
+}
