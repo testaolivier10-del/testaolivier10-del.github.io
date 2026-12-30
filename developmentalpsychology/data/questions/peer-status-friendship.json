@@ -1,0 +1,590 @@
+{
+ "stimuli": {
+  "peer-status-friendship-s1": {
+   "kind": "quantitative",
+   "title": "Three names each",
+   "text": "In a class of 26 each child writes down three classmates she likes to play with and three she does not like to play with. No one learns the results.",
+   "invented": true,
+   "table": {
+    "caption": "How often four children were named (invented data for practice)",
+    "cols": [
+     "Child",
+     "Liked",
+     "Not liked"
+    ],
+    "rows": [
+     [
+      "Anouk",
+      "9",
+      "1"
+     ],
+     [
+      "Birk",
+      "1",
+      "8"
+     ],
+     [
+      "Chandra",
+      "0",
+      "1"
+     ],
+     [
+      "Dov",
+      "8",
+      "7"
+     ]
+    ]
+   }
+  },
+  "peer-status-friendship-s2": {
+   "kind": "text",
+   "title": "What is a friend?",
+   "text": "Read the answers of three children. Then answer the questions.",
+   "source": "Invented interviews for practice",
+   "passage": "<p>Lazar, 6: \"Milo is my friend. He lives next door and he has a trampoline.\"</p><p>Oona, 9: \"A friend helps you when you are stuck, and you help her back. If she does not, she is not a friend.\"</p><p>Samira, 13: \"With Inès I can say things that nobody else knows. She would not laugh.\"</p>"
+  },
+  "peer-status-friendship-s3": {
+   "kind": "quantitative",
+   "title": "Learning to join in",
+   "text": "In an invented trial 80 children from grades 3 and 4 who are disliked by many take part. By lot 40 get twelve meetings of social skills training with classmates who are well liked. The other 40 wait.",
+   "invented": true,
+   "table": {
+    "caption": "How often the children were named as liked (invented data for practice)",
+    "cols": [
+     "Group",
+     "Average \"liked\" before",
+     "Average \"liked\" after 4 months"
+    ],
+    "rows": [
+     [
+      "Training",
+      "1.1",
+      "2.6"
+     ],
+     [
+      "Waiting",
+      "1.2",
+      "1.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-peer-status-friendship-1",
+   "unit": "middle-childhood-social",
+   "topic": "peer-status-friendship",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A child is named by few classmates, neither as liked nor as disliked. What is the status called?",
+   "options": [
+    "Rejected",
+    "Controversial",
+    "Average, since the child gets as many good as bad names",
+    "Neglected"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The word has nothing to do with neglect at home. Many of these children are content and do well.",
+    "options": [
+     "A rejected child is disliked by many.",
+     "Such a child is named often, in both ways.",
+     "Average children get a middling number of both. Here there are few names at all.",
+     "Right: the group hardly mentions the child."
+    ]
+   }
+  },
+  {
+   "id": "dvp-peer-status-friendship-2",
+   "unit": "middle-childhood-social",
+   "topic": "peer-status-friendship",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which status fits Dov?",
+   "stimulus": "peer-status-friendship-s1",
+   "options": [
+    "Popular",
+    "Controversial",
+    "Average",
+    "Rejected, because seven classmates do not like to play with him"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Such children are often lively leaders who also annoy. Few children are in this group, and it changes a lot.",
+    "options": [
+     "Popular children are named as liked by many and as disliked by few.",
+     "Right: many like him and many do not.",
+     "Fifteen names are far more than the average of six.",
+     "Eight others do. Look at both columns."
+    ]
+   }
+  },
+  {
+   "id": "dvp-peer-status-friendship-3",
+   "unit": "middle-childhood-social",
+   "topic": "peer-status-friendship",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Social preference is the number of \"liked\" minus the number of \"not liked\". By how much is Anouk's preference above Birk's?",
+   "stimulus": "peer-status-friendship-s1",
+   "why": {
+    "correct": "Anouk: $9 - 1 = 8$. Birk: $1 - 8 = -7$. The difference is $8 - (-7) = 15$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        9,
+        1
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        9,
+        1
+       ]
+      },
+      "why": "This is Anouk's own preference. Subtract Birk's, which is negative."
+     },
+     {
+      "value": 1,
+      "why": "Birk's value is below zero: $1 - 8 = -7$. Subtracting a negative number adds it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-peer-status-friendship-4",
+   "unit": "middle-childhood-social",
+   "topic": "peer-status-friendship",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Dov and Chandra have nearly the same social preference, 1 and −1. Why is this number not enough?",
+   "stimulus": "peer-status-friendship-s1",
+   "options": [
+    "Negative numbers have no meaning here",
+    "The number counts friends",
+    "It hides how often each was named",
+    "A difference is less exact than a quotient, so that one should divide instead"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Researchers add a second number for this, social impact: liked plus not liked.",
+    "options": [
+     "They do: more dislikes than likes.",
+     "Being liked by many is not the same as having a friend.",
+     "Right: Dov was named 15 times, Chandra once.",
+     "Dividing would not show how often a child is named either."
+    ]
+   }
+  },
+  {
+   "id": "dvp-peer-status-friendship-5",
+   "unit": "middle-childhood-social",
+   "topic": "peer-status-friendship",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some parents worry about the question \"Whom do you not like?\" What is a good reply from the researcher?",
+   "stimulus": "peer-status-friendship-s1",
+   "options": [
+    "Answers are private, and studies found little harm",
+    "The question is needed, so worries do not count",
+    "Children do not think about whom they dislike",
+    "There is no risk of any kind, because children of this age forget such things"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many teams now ask how much each child likes each classmate, on a scale. It avoids naming names.",
+    "options": [
+     "Right: children were not treated worse afterward in the studies that checked.",
+     "A study with children needs permission and care.",
+     "They do, and this is why adults worry.",
+     "Some risk remains. This is why review boards ask for safeguards."
+    ]
+   }
+  },
+  {
+   "id": "dvp-peer-status-friendship-6",
+   "unit": "middle-childhood-social",
+   "topic": "peer-status-friendship",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does Oona add to Lazar's idea?",
+   "stimulus": "peer-status-friendship-s2",
+   "options": [
+    "Living close by",
+    "Sharing secrets",
+    "Being the same age, which matters more to older children than anything else",
+    "Give and take"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Between about 8 and 10 many children see friendship as a fair deal between two people.",
+    "options": [
+     "This is Lazar's reason.",
+     "This comes from Samira.",
+     "She does not mention age.",
+     "Right: both sides have duties."
+    ]
+   }
+  },
+  {
+   "id": "dvp-peer-status-friendship-7",
+   "unit": "middle-childhood-social",
+   "topic": "peer-status-friendship",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which value does Samira describe, and when does it usually grow strong?",
+   "stimulus": "peer-status-friendship-s2",
+   "options": [
+    "Fun, in the preschool years",
+    "Closeness and trust, near the teenage years",
+    "Fairness, at about 8",
+    "Loyalty to a group, which appears as soon as children enter school and meet a class"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Average ages only. Some boys and girls speak like this at 9, others at 16 do not.",
+    "options": [
+     "Fun stays important, but she speaks of something else.",
+     "Right: telling secrets is a mark of friendship from about 11 on.",
+     "This is what Oona has in mind.",
+     "She speaks of one person, not of a group."
+    ]
+   }
+  },
+  {
+   "id": "dvp-peer-status-friendship-8",
+   "unit": "middle-childhood-social",
+   "topic": "peer-status-friendship",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Lazar names a trampoline. May we conclude that his friendship is shallow?",
+   "stimulus": "peer-status-friendship-s2",
+   "options": [
+    "Yes, since he wants the toy",
+    "Yes, since children under 8 have no real friends",
+    "No, his words may say less than he feels",
+    "No, because children say what is true about their feelings when an adult asks them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Watch what the two do: seek each other out, make up after a quarrel, miss each other.",
+    "options": [
+     "He may like both the toy and Milo.",
+     "Mutual friendships exist in preschool.",
+     "Right: explaining a bond is harder than having one.",
+     "They often cannot put it into words."
+    ]
+   }
+  },
+  {
+   "id": "dvp-peer-status-friendship-9",
+   "unit": "middle-childhood-social",
+   "topic": "peer-status-friendship",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much larger was the gain with training than without?",
+   "stimulus": "peer-status-friendship-s3",
+   "why": {
+    "correct": "With training $2.6 - 1.1 = 1.5$. Waiting $1.5 - 1.2 = 0.3$. So $1.5 - 0.3 = 1.2$ names more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        2.6,
+        1.1
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        1.5,
+        1.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        2.6,
+        1.1
+       ]
+      },
+      "why": "This is the gain with training. The waiting group gained as well."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        2.6,
+        1.5
+       ]
+      },
+      "why": "This compares the ends. Compare the gains, since the groups did not start at the same point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-peer-status-friendship-10",
+   "unit": "middle-childhood-social",
+   "topic": "peer-status-friendship",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why were well-liked classmates invited to the meetings?",
+   "stimulus": "peer-status-friendship-s3",
+   "options": [
+    "A reputation has to change in others too",
+    "They need the training most",
+    "So that the groups are equally large",
+    "Because children of this age do not listen to adults, and learn from each other alone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Dislike has two parts: what a child does, and what the group expects. A program that works on both does better.",
+    "options": [
+     "Right: the class may go on seeing the \"old\" child.",
+     "They already have the skills.",
+     "The number of guests does not matter for this.",
+     "They learn from both."
+    ]
+   }
+  },
+  {
+   "id": "dvp-peer-status-friendship-11",
+   "unit": "middle-childhood-social",
+   "topic": "peer-status-friendship",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The children knew which group they were in. What else could explain a part of the gain?",
+   "stimulus": "peer-status-friendship-s3",
+   "options": [
+    "Their level of liking before the trial",
+    "The season of the year",
+    "The larger size of the training group, which had more children to be friends with",
+    "The attention they got each week"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A stronger design gives the second group meetings too, for example to paint together.",
+    "options": [
+     "The two groups began at almost the same point.",
+     "Both groups went through the same four months.",
+     "Both groups had 40 children.",
+     "Right: the waiting group had no meetings of any kind."
+    ]
+   }
+  },
+  {
+   "id": "dvp-peer-status-friendship-12",
+   "unit": "middle-childhood-social",
+   "topic": "peer-status-friendship",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rasmus is seen as \"the popular one\". He decides who sits where and spreads rumors. Few classmates say that they like him. Which statement fits?",
+   "options": [
+    "He is popular in both senses",
+    "High perceived popularity, low liking",
+    "He is neglected",
+    "He has a low standing, because classmates would not follow someone they dislike"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "From late childhood on the two drift apart, and some children use relational aggression to gain standing.",
+    "options": [
+     "Few like him.",
+     "Right: standing and liking are two things.",
+     "A neglected child is hardly noticed.",
+     "They do follow him: he decides where they sit."
+    ]
+   }
+  },
+  {
+   "id": "dvp-peer-status-friendship-13",
+   "unit": "middle-childhood-social",
+   "topic": "peer-status-friendship",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these children is most at risk of later trouble at school and with others? Select all that apply.",
+   "options": [
+    "Tove, who has one good friend and likes to read alone",
+    "Karim, whom many have disliked for two years because he hits and shouts",
+    "Ulla, who is seldom named and seems content",
+    "Pia, who had no one to play with in her first week"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Being disliked for years cuts a child off from the very practice that would help.",
+    "options": [
+     "One good friend does a lot, and liking to be alone is not a problem.",
+     "Correct: lasting rejection with aggression is the strongest warning sign.",
+     "Neglected status by itself predicts little.",
+     "A first week says little."
+    ]
+   }
+  },
+  {
+   "id": "dvp-peer-status-friendship-14",
+   "unit": "middle-childhood-social",
+   "topic": "peer-status-friendship",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can one good friend do for a child whom the class dislikes? Select all that apply.",
+   "options": [
+    "Lower the chance of being picked on",
+    "Make her popular",
+    "Soften loneliness",
+    "Replace the need for skills in dealing with others"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "So adults need not make each child popular. Helping with one friendship is a good aim.",
+    "options": [
+     "Correct: a child with someone at her side is a harder target.",
+     "Friendship and status are different things.",
+     "Correct: one close tie counts more here than the number of names.",
+     "Keeping a friend takes skill too."
+    ]
+   }
+  },
+  {
+   "id": "dvp-peer-status-friendship-15",
+   "unit": "middle-childhood-social",
+   "topic": "peer-status-friendship",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Children who are disliked at 8 have more problems at 14. Does dislike cause the problems?",
+   "options": [
+    "Yes, since dislike came first",
+    "No, because children forget it by 14",
+    "Perhaps, but aggression may lead to both",
+    "No, since a correlation is a sign that there is no cause behind it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Studies that allow for early aggression still find a part that goes with rejection itself.",
+    "options": [
+     "Coming first is needed, but it is not enough.",
+     "Forgetting is not shown, and effects can last without memory.",
+     "Right: it is a third variable that has to be held constant.",
+     "A correlation leaves the cause open."
+    ]
+   }
+  },
+  {
+   "id": "dvp-peer-status-friendship-16",
+   "unit": "middle-childhood-social",
+   "topic": "peer-status-friendship",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In one class 6 of 24 children were called rejected in fall. In spring 4 of these 6 still were, and 2 new ones had joined them. What does this suggest?",
+   "options": [
+    "Status is fairly stable but not fixed",
+    "Rejection lasts for life",
+    "Status changes at random",
+    "Nothing has happened, since there were six in fall and six again in spring"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Follow the children, not just the count. This is what a longitudinal look adds.",
+    "options": [
+     "Right: two of three stayed, and one of three moved out.",
+     "Two children left the group within months.",
+     "Then few of the six would still be there in spring.",
+     "The number is the same, but the children are not."
+    ]
+   }
+  },
+  {
+   "id": "dvp-peer-status-friendship-17",
+   "unit": "middle-childhood-social",
+   "topic": "peer-status-friendship",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Emi, 8, stands beside a jump rope game and says nothing. Each day she goes away again. Which help fits best?",
+   "options": [
+    "Tell the others that they have to let her play",
+    "Tell her to be braver",
+    "Let her play with the teacher instead, so that she has company in each break",
+    "Practice one way of offering to turn the rope"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You know from early childhood which tries work: watch, come close, add something that fits.",
+    "options": [
+     "A forced place does not make her liked.",
+     "It does not say what to do.",
+     "It removes the chance to learn with her peers.",
+     "Right: it is a small step that fits the game."
+    ]
+   }
+  }
+ ]
+}
