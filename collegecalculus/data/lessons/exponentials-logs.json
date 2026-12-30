@@ -1,0 +1,71 @@
+{
+ "topic": "exponentials-logs",
+ "hook": "Fold a sheet of paper in half, and in half again. If you could do it 42 times, the stack would reach the Moon. Multiplying again and again gets out of hand fast, and a logarithm is the tool that brings it back to size.",
+ "prereq": [
+  {
+   "q": "$f(2) = 7$. What is $f^{-1}(7)$ ?",
+   "options": [
+    "2",
+    "$\\frac{1}{7}$",
+    "$\\frac{1}{2}$"
+   ],
+   "correct": 0,
+   "why": "The inverse takes the output back to the input.",
+   "review": "inverse-functions"
+  },
+  {
+   "q": "Which graph is $f(-x)$ ?",
+   "options": [
+    "$f$ flipped left to right",
+    "$f$ flipped upside down",
+    "$f$ moved left by 1"
+   ],
+   "correct": 0,
+   "why": "A minus sign inside flips the graph in the $y$-axis.",
+   "review": "transform-combine"
+  }
+ ],
+ "figure": {
+  "figure": "exponentials-logs-mirror",
+  "caption": "The logarithm is the inverse of the exponential function. So the inputs of one are the outputs of the other."
+ },
+ "chain": [
+  {
+   "cause": "Each step of 1 in $x$ multiplies the output by $b$",
+   "effect": "you have an exponential function $b^x$"
+  },
+  {
+   "cause": "You ask which exponent gives a certain output",
+   "effect": "the answer is a logarithm"
+  },
+  {
+   "cause": "Exponents add when powers are multiplied",
+   "effect": "logs turn products into sums"
+  },
+  {
+   "cause": "$e^x$ has only positive outputs",
+   "effect": "$\\ln x$ accepts only positive inputs"
+  }
+ ],
+ "ideas": [
+  "$y = \\ln x$ means $e^y = x$. So $\\ln e^x = x$ and $e^{\\ln x} = x$ (for $x > 0$).",
+  "$\\ln(xy) = \\ln x + \\ln y$, $\\ln\\frac{x}{y} = \\ln x - \\ln y$, $\\ln x^r = r\\ln x$.",
+  "Any base can be written with $e$: $b^x = e^{x\\ln b}$ and $\\log_b x = \\frac{\\ln x}{\\ln b}$.",
+  "To solve for an exponent, get the power alone and take $\\ln$ of both sides."
+ ],
+ "misconception": {
+  "wrong": "$\\ln(x + 3) = \\ln x + \\ln 3$.",
+  "right": "$\\ln x + \\ln 3 = \\ln(3x)$. The logarithm of a sum cannot be split."
+ },
+ "check": [
+  "ccl-exponentials-logs-2",
+  "ccl-exponentials-logs-3",
+  "ccl-exponentials-logs-4",
+  "ccl-exponentials-logs-5",
+  "ccl-exponentials-logs-10",
+  "ccl-exponentials-logs-11",
+  "ccl-exponentials-logs-13",
+  "ccl-exponentials-logs-15"
+ ],
+ "summary": "An exponential function multiplies by its base at each step, so it takes off at one end and flattens at the other. A logarithm finds the exponent and is the inverse function. The laws of logarithms turn products into sums and powers into factors, which is how you solve for an unknown exponent. Calculus prefers the base e, and its logarithm is ln."
+}

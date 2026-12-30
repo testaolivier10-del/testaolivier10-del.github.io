@@ -1,0 +1,60 @@
+<p>In a power function such as $x^3$ the variable is at the bottom and the exponent is fixed. Turn that around and you get $3^x$, a function of a very different kind. It describes anything that changes by the same <i>factor</i> in each step: money at interest, light in water, a rumor in its first days.</p>
+
+<h2>Equal steps, equal factors</h2>
+<p>A diver goes down into a lake. After 1 m, 64 percent of the light is left. After 2 m it is 64 percent of that, about 41 percent. Each meter multiplies the light by 0.64, so $I(d) = 100(0.64)^d$.</p>
+<p>An <b>exponential function</b> has the form $b^x$, with a base $b \gt 0$ and $b \ne 1$.</p>
+<figure id="fig-bases" data-fig="exponentials-logs-three-bases"><figcaption>A base above 1 climbs, and a larger base climbs faster. A base below 1 falls.</figcaption></figure>
+<p>Do not confuse this with a line. A line that starts at 100 and loses 36 at each step reaches 0 before the third step. The light never gets there. Each step takes away 36 percent of what is <i>left</i>, so the losses shrink: 36, then 23, then 15. To tell the two apart in a table, look at the differences and at the quotients of neighboring outputs. Equal differences mean a line. Equal quotients mean an exponential function.</p>
+<ul>
+<li>Every graph passes through $(0, 1)$, because $b^0 = 1$.</li>
+<li>Outputs are positive, and there is an output for every real $x$.</li>
+<li>One end runs close to the $x$-axis without touching it. The other end climbs without end.</li>
+</ul>
+<p>The rules for exponents do the work: $b^{x+y} = b^x b^y$, $b^{x-y} = \frac{b^x}{b^y}$ and $(b^x)^y = b^{xy}$.</p>
+
+<h2>The number e</h2>
+<p>Put 1 dollar in an imaginary bank that pays 100 percent interest a year. Paid once, you end with 2 dollars. Paid in two halves, you get $1.5^2 = 2.25$. In 12 parts, $\left(1 + \frac{1}{12}\right)^{12} \approx 2.61$. In a million parts, about 2.71828. The amount settles near a fixed number, called the <b>number e</b>:</p>
+<p>$$e \approx 2.71828$$</p>
+<p>Why should anyone want such an odd base? Because it makes calculus simple. You will see that when you study how steep the graph of $e^x$ is. Any other base can be rewritten: $b^x = e^{x\ln b}$.</p>
+
+<h2>Logarithms: asking for the exponent</h2>
+<p>$2^x$ never repeats an output, so it has an inverse. That inverse is a <b>logarithm</b>:</p>
+<p>$$\log_b x = y \quad \text{means} \quad b^y = x$$</p>
+<p>So $\log_2 8 = 3$, because $2^3 = 8$. With base $e$ we write $\ln x$, the <b>natural logarithm</b>. In this course $\log x$ without a base means base 10. Many calculus books use $\log x$ for $\ln x$, so check yours.</p>
+<figure id="fig-mirror" data-fig="exponentials-logs-mirror"><figcaption>$\ln x$ is the mirror image of $e^x$ in the line $y = x$.</figcaption></figure>
+<p>Because they undo each other, $\ln e^x = x$ for every $x$, and $e^{\ln x} = x$ for $x \gt 0$. The logarithm accepts only positive numbers. It gives negative outputs for inputs between 0 and 1.</p>
+
+<h2>The laws of logarithms</h2>
+<table class="compare">
+<thead><tr><th>Inside the log</th><th>Outside</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>product</th><td>$\ln(xy) = \ln x + \ln y$</td><td>$\ln(5e) = \ln 5 + 1$</td></tr>
+<tr><th>quotient</th><td>$\ln\frac{x}{y} = \ln x - \ln y$</td><td>$\ln\frac{1}{4} = -\ln 4$</td></tr>
+<tr><th>power</th><td>$\ln x^r = r\ln x$</td><td>$\ln\sqrt{x} = \frac{1}{2}\ln x$</td></tr>
+</tbody>
+</table>
+<p>There is no law for $\ln(x + y)$. To change the base, divide: $\log_b x = \frac{\ln x}{\ln b}$.</p>
+
+<h2>Solving for an exponent</h2>
+<div class="worked">
+<p><b>Worked problem: the unknown is upstairs.</b> Solve $5 \cdot 2^{3x} - 4 = 26$.</p>
+<p><b>1. Get the power alone:</b> $2^{3x} = 6$.</p>
+<p><b>2. Take logs:</b> $3x\ln 2 = \ln 6$.</p>
+<p><b>3. Divide:</b> $x = \frac{\ln 6}{3\ln 2} \approx \frac{1.792}{2.079} = 0.862$.</p>
+<p><b>4. Check:</b> $2^{2.585} \approx 6$. Good.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: the unknown is in the log.</b> Solve $\ln(x + 1) + \ln(x - 1) = \ln 15$.</p>
+<p><b>1. One logarithm:</b> $\ln\big((x + 1)(x - 1)\big) = \ln 15$.</p>
+<p><b>2. Undo it:</b> $x^2 - 1 = 15$, so $x = 4$ or $x = -4$.</p>
+<p><b>3. Test both in the first equation:</b> $x = -4$ would need $\ln(-3)$, which does not exist. The solution is $x = 4$.</p>
+</div>
+<p>Step 3 is not optional. Joining the logarithms can let in a root that the first equation refuses.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Splitting a sum.</b> $\ln(x + 3)$ stays as it is.</li>
+<li><b>Mixing up $(\ln x)^2$ and $\ln(x^2)$.</b> Only the second equals $2\ln x$ (for $x \gt 0$).</li>
+<li><b>Taking a log too early.</b> In $5 \cdot 2^{3x} = 30$, divide by 5 first.</li>
+<li><b>Losing the bracket in $e^{-kx}$.</b> On a keyboard, type e^(-0.4x).</li>
+</ul>
