@@ -1,0 +1,592 @@
+{
+ "stimuli": {
+  "teen-romance-sexuality-s1": {
+   "kind": "quantitative",
+   "title": "US high school students, 2023",
+   "text": "The Centers for Disease Control and Prevention (CDC) ask a large national sample of students in grades 9 to 12 every two years.",
+   "source": "CDC, Youth Risk Behavior Survey 2023, page of November 2024",
+   "table": {
+    "caption": "National Youth Risk Behavior Survey, 2023",
+    "cols": [
+     "Statement",
+     "Percent"
+    ],
+    "rows": [
+     [
+      "Have ever had sexual intercourse",
+      "32"
+     ],
+     [
+      "Did not use a condom the last time (students who are sexually active)",
+      "48"
+     ],
+     [
+      "Have ever been tested for HIV",
+      "7"
+     ],
+     [
+      "Were tested for a sexually transmitted infection in the past year",
+      "6"
+     ]
+    ]
+   }
+  },
+  "teen-romance-sexuality-s2": {
+   "kind": "text",
+   "title": "A hand-out from health class",
+   "text": "Read the hand-out, written by an invented health teacher. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>Asking first, in everything</b></p><p>You ask before you borrow a jacket. You ask again next week, even if the answer was yes last time. If your friend says “I guess so” and looks away, you do not take it. If someone is asleep, you do not ask, and you do not take it. If your friend says yes because he is afraid of you, that is not a yes.</p><p>The same rules hold for holding hands, for a hug, for a photo and for sex.</p>"
+  },
+  "teen-romance-sexuality-s3": {
+   "kind": "quantitative",
+   "title": "Three decades of births to teenagers",
+   "text": "The table shows births per 1,000 females aged 15 to 19 in the United States.",
+   "source": "Congressional Research Service, report R45184 (birth data of the National Center for Health Statistics)",
+   "table": {
+    "caption": "US teen birth rate",
+    "cols": [
+     "Year",
+     "Births per 1,000"
+    ],
+    "rows": [
+     [
+      "1991",
+      "61.8"
+     ],
+     [
+      "2007",
+      "41.5"
+     ],
+     [
+      "2015",
+      "22.3"
+     ],
+     [
+      "2024",
+      "12.6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-teen-romance-sexuality-1",
+   "unit": "adolescence-social",
+   "topic": "teen-romance-sexuality",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do researchers mean by consent?",
+   "options": [
+    "Not saying no",
+    "A promise for the whole length of a relationship, which begins with the first date",
+    "A free and clear yes that can be taken back",
+    "A rule that applies between strangers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Laws also set an age of consent. Someone below it is not able to give legal consent, whatever he or she says.",
+    "options": [
+     "Silence can come from fear or surprise.",
+     "Consent is given each time and for something specific.",
+     "Right: free, informed, clear, specific, and open to change.",
+     "It applies between partners and married people as well."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-romance-sexuality-2",
+   "unit": "adolescence-social",
+   "topic": "teen-romance-sexuality",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of high school students had <i>not</i> had sexual intercourse?",
+   "stimulus": "teen-romance-sexuality-s1",
+   "why": {
+    "correct": "$100\\% - 32\\% = 68\\%$, about two in three."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      32
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "That is the share who had. Subtract it from 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-romance-sexuality-3",
+   "unit": "adolescence-social",
+   "topic": "teen-romance-sexuality",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Teenagers often guess that \"most people in my grade have\". Why does this matter for prevention?",
+   "stimulus": "teen-romance-sexuality-s1",
+   "options": [
+    "Students who guess wrong are breaking a rule",
+    "What we think others do shapes what seems normal",
+    "It shows that students lied in the survey",
+    "It does not matter, since teenagers do not care about what others in their grade do"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Correcting such guesses is a tool of its own in health programs. It is also used for alcohol.",
+    "options": [
+     "A wrong guess is no offense.",
+     "Right: showing the real number takes away pressure.",
+     "Guesses about others say nothing about one's own answers.",
+     "The topic on peers shows that they care a great deal."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-romance-sexuality-4",
+   "unit": "adolescence-social",
+   "topic": "teen-romance-sexuality",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do researchers ask these questions on an anonymous form and not in an interview at home?",
+   "stimulus": "teen-romance-sexuality-s1",
+   "options": [
+    "To lower social desirability bias",
+    "To save paper",
+    "Because interviews are against the law",
+    "Because parents would then learn how many students in the country have had sex"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Even so, the answers are self-reports. Changes over many years are safer to read than a single number.",
+    "options": [
+     "Right: people shade their answers when someone they know may hear.",
+     "Forms use more paper, not less.",
+     "They are allowed with permission.",
+     "National numbers are published anyway."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-romance-sexuality-5",
+   "unit": "adolescence-social",
+   "topic": "teen-romance-sexuality",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A health department sees the low testing numbers. Which step fits a public health view?",
+   "stimulus": "teen-romance-sexuality-s1",
+   "options": [
+    "Print the names of students who were not tested",
+    "Wait until the students are adults",
+    "Tell students that testing is needed just for people with many partners or with symptoms",
+    "Offer free, confidential tests near schools"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Public health asks what makes the healthy step the easy step.",
+    "options": [
+     "This breaks confidentiality and would drive people away.",
+     "Half of reported cases of the most common infections are in people aged 15 to 24.",
+     "Many infections cause no signs that one notices.",
+     "Right: it lowers the hurdle for everyone who needs one."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-romance-sexuality-6",
+   "unit": "adolescence-social",
+   "topic": "teen-romance-sexuality",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which part of consent does \"you ask again next week\" stand for?",
+   "stimulus": "teen-romance-sexuality-s2",
+   "options": [
+    "A yes counts for one time",
+    "Consent has to be written down",
+    "A person should know what he or she agrees to",
+    "A yes from last week holds until somebody says no"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It also means that a person may stop in the middle.",
+    "options": [
+     "Right: an earlier yes does not cover today.",
+     "The hand-out does not ask for that.",
+     "This is the idea of informed consent. It is not in this sentence.",
+     "This is the opposite."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-romance-sexuality-7",
+   "unit": "adolescence-social",
+   "topic": "teen-romance-sexuality",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"I guess so\", with eyes turned away. How should this be read?",
+   "stimulus": "teen-romance-sexuality-s2",
+   "options": [
+    "As a yes, since the word no was not used",
+    "As a yes that needs a little more pushing",
+    "As not a yes",
+    "As a sign that the friend is a person who does not like to lend things to other people"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In a CDC survey of 2023 about 80% of students with sexual contact said that they had asked for a spoken yes the last time.",
+    "options": [
+     "Doubt is not a clear yes.",
+     "Pushing takes away the freedom.",
+     "Right: stop and ask, or leave it.",
+     "We learn about this moment, not about a trait."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-romance-sexuality-8",
+   "unit": "adolescence-social",
+   "topic": "teen-romance-sexuality",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A jacket seems far from the subject. What is the reason for such an example?",
+   "stimulus": "teen-romance-sexuality-s2",
+   "options": [
+    "Teachers may not speak about sex in any school",
+    "It shows that clothes are part of consent",
+    "It makes the lesson last longer",
+    "A known rule carries over to a new field"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It links to a schema that they have. Piaget would call the step assimilation.",
+    "options": [
+     "Many schools teach it, by state rules.",
+     "What a person wears says nothing about consent.",
+     "Length is not the aim.",
+     "Right: students already feel what is fair about the jacket."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-romance-sexuality-9",
+   "unit": "adolescence-social",
+   "topic": "teen-romance-sexuality",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did the rate fall from 1991 to 2024?",
+   "stimulus": "teen-romance-sexuality-s3",
+   "why": {
+    "correct": "$\\frac{61.8 - 12.6}{61.8} = 79.6\\%$. Four fifths of it are gone."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        61.8,
+        12.6
+       ]
+      },
+      61.8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        61.8,
+        12.6
+       ]
+      },
+      "why": "That is the drop in births per 1,000. Divide it by the starting value."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        12.6,
+        61.8
+       ]
+      },
+      "why": "That is the part that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-romance-sexuality-10",
+   "unit": "adolescence-social",
+   "topic": "teen-romance-sexuality",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which explanation has the best support for the years since about 2007?",
+   "stimulus": "teen-romance-sexuality-s3",
+   "options": [
+    "Teenagers have fewer friends of the other sex",
+    "Better use of contraception, with a smaller part for less sexual activity",
+    "The number of teenagers fell",
+    "Hospitals stopped counting births to mothers under the age of 20 in many of the states"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Schooling, jobs and outlook also count. No single program explains the fall.",
+    "options": [
+     "This is not among the causes that researchers name.",
+     "Right: studies give contraception the larger share.",
+     "The rate is per 1,000, so the number of teenagers does not matter.",
+     "Births are registered in each state."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-romance-sexuality-11",
+   "unit": "adolescence-social",
+   "topic": "teen-romance-sexuality",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "About half of teenage mothers finish high school by 22, against about nine in ten other women. What is the most careful reading?",
+   "stimulus": "teen-romance-sexuality-s3",
+   "options": [
+    "Having a child stops a girl from learning",
+    "School has no use for young mothers",
+    "Birth makes school harder, and poverty came before in many cases",
+    "The number of children is the reason why some girls grow up in poor neighborhoods"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Studies that compare sisters find smaller effects than studies that compare strangers. Child care at school and support from the family help.",
+    "options": [
+     "Half of them finish.",
+     "Finishing helps both mother and child.",
+     "Right: girls from poor homes more often become mothers early and more often leave school. Both parts count.",
+     "The time order is wrong."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-romance-sexuality-12",
+   "unit": "adolescence-social",
+   "topic": "teen-romance-sexuality",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does romance usually change from about 13 to 18? Select all that apply.",
+   "options": [
+    "From groups that go out together to couples",
+    "From years with one partner to a few weeks with many",
+    "From status and fun to trust and support",
+    "From open talks to secrecy"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Many teenagers do not date at all, and do well. In large surveys dating very early goes with more trouble at school, mostly for reasons that came before.",
+    "options": [
+     "Correct: it starts inside the mixed group.",
+     "It is the other way round: early ones last weeks, later ones often a year or more.",
+     "Correct: at first it matters who sees it. Later it matters who the other person is.",
+     "Openness between partners grows."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-romance-sexuality-13",
+   "unit": "adolescence-social",
+   "topic": "teen-romance-sexuality",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which is a sign of an unhealthy relationship? Select all that apply.",
+   "options": [
+    "Two partners disagree about a film and see two different ones",
+    "A partner demands the password and reads the messages each day",
+    "A partner wants an evening with old friends",
+    "A partner says, \"I need to think about it\""
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "In the US the National Teen Dating Abuse Helpline (loveisrespect) answers at 1-866-331-9474.",
+    "options": [
+     "Different wishes are fine.",
+     "Correct: this is control, a form of dating violence.",
+     "Friends outside the couple are healthy.",
+     "Taking time is part of respect."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-romance-sexuality-14",
+   "unit": "adolescence-social",
+   "topic": "teen-romance-sexuality",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do first romances at 13 mostly start inside a group of girls and boys and not between two strangers?",
+   "options": [
+    "Thirteen-year-olds are not interested in one person",
+    "Schools assign students to pairs",
+    "Strangers of the same age are hard to find, and most towns have few of them",
+    "The group gives company, news and safety while they learn"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is Dunphy's account of how groups change, seen from the side of romance.",
+    "options": [
+     "Crushes on one person are very common at this age.",
+     "Schools do no such thing.",
+     "A school is full of them.",
+     "Right: friends pass on messages, give advice and are near if it goes wrong."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-romance-sexuality-15",
+   "unit": "adolescence-social",
+   "topic": "teen-romance-sexuality",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Programs that teach waiting as the one goal were tested in the US with assignment by lot. Teenagers in the programs and in the comparison groups began to have sex at about the same age. What does this show?",
+   "options": [
+    "These programs did not reach their aim in these tests",
+    "Waiting does not protect",
+    "Lessons about sex make teenagers start earlier than they would have started without them",
+    "The programs caused harm in each of the schools"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Reviews find that lessons which cover waiting, relationships and protection do not lead to earlier sex, and that some of them delay it or raise the use of protection.",
+    "options": [
+     "Right: no delay was found.",
+     "Not having sex prevents pregnancy and sexual infections. The question here is whether the lessons lead to waiting.",
+     "No such effect was found, for either kind of program.",
+     "The groups were alike. No harm is shown by that."
+    ]
+   }
+  },
+  {
+   "id": "dvp-teen-romance-sexuality-16",
+   "unit": "adolescence-social",
+   "topic": "teen-romance-sexuality",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the sentences on prevention.",
+   "why": {
+    "correct": "Pills, implants and similar methods prevent pregnancy well, and they do not protect against infections. A doctor or nurse can explain the choices."
+   },
+   "specific": {
+    "frame": "The surest protection against pregnancy and sexual infections is ___. Condoms lower the risk of ___. Using a condom together with a more reliable birth control method is called ___.",
+    "slots": {
+     "a": {
+      "label": "Surest",
+      "options": [
+       "not having sex",
+       "an earlier test"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A test finds an infection. It does not prevent one."
+      }
+     },
+     "b": {
+      "label": "Condoms",
+      "options": [
+       "both pregnancy and infections",
+       "pregnancy, but not infections"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They also lower the risk of HIV and many other infections."
+      }
+     },
+     "c": {
+      "label": "Together",
+      "options": [
+       "dual protection",
+       "emergency care"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This is something else: help after the fact."
+      }
+     }
+    },
+    "model": "The surest protection against pregnancy and sexual infections is not having sex. Condoms lower the risk of both pregnancy and infections. Using a condom together with a more reliable birth control method is called dual protection."
+   }
+  },
+  {
+   "id": "dvp-teen-romance-sexuality-17",
+   "unit": "adolescence-social",
+   "topic": "teen-romance-sexuality",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Studies link warm parents who talk openly about relationships with later first sex and more protection. Which addition makes this claim more careful?",
+   "options": [
+    "Parents should leave the subject to schools",
+    "Teenagers who get on well with their parents may differ in other ways, too",
+    "Parents who talk about it cause early sex",
+    "The link has been found in girls and boys, in many countries, and so it is proved to be a cause"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Long studies and trials with parents point in the same direction, with small to medium effects.",
+    "options": [
+     "The finding points the other way.",
+     "Right: these are correlations, and many short talks fit better than one big one.",
+     "No study in this field supports this.",
+     "A repeated correlation is still a correlation."
+    ]
+   }
+  }
+ ]
+}
