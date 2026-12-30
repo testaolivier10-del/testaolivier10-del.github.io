@@ -1,0 +1,217 @@
+{
+ "id": "frq-definite-integral-buoy-battery",
+ "type": "problem",
+ "points": 9,
+ "title": "A lamp on a buoy",
+ "units": [
+  "definite-integral"
+ ],
+ "topics": [
+  "net-change",
+  "average-value",
+  "substitution-definite"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": "<p>A buoy carries a lamp, a battery and a solar panel. From sunrise at $t = 0$ to sunset at $t = 12$ hours the panel delivers $P(t) = 60\\sin\\left(\\frac{\\pi t}{12}\\right)$ watts. The lamp and the electronics take a constant 20 watts. At sunrise the battery holds 150 watt-hours. (All numbers are invented for practice. One watt for one hour is one watt-hour.)</p>",
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How much energy does the panel deliver from sunrise to sunset? Give the unit.",
+   "rubric": [
+    {
+     "point": "Sets up $\\int_0^{12} 60\\sin\\left(\\frac{\\pi t}{12}\\right)dt$ and substitutes $u = \\frac{\\pi t}{12}$ with the limits 0 and $\\pi$.",
+     "accept": [
+      "finds the antiderivative $-\\frac{720}{\\pi}\\cos\\left(\\frac{\\pi t}{12}\\right)$"
+     ]
+    },
+    {
+     "point": "$\\frac{1440}{\\pi} \\approx 458$ watt-hours.",
+     "accept": [
+      "458 Wh"
+     ]
+    }
+   ],
+   "sample": "With $u = \\frac{\\pi t}{12}$ and $dt = \\frac{12}{\\pi}\\,du$ the limits become 0 and $\\pi$. The energy is $\\frac{720}{\\pi}\\int_0^{\\pi} \\sin u\\,du = \\frac{720}{\\pi} \\cdot 2 = \\frac{1440}{\\pi} \\approx 458$ watt-hours.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1440,
+       3.141592653589793
+      ]
+     },
+     "prob": false,
+     "tol": 1.5,
+     "mistakes": [
+      {
+       "value": 229.2,
+       "why": "The integral of the sine from 0 to $\\pi$ is 2, not 1."
+      },
+      {
+       "value": 720,
+       "why": "That is the largest power, 60 watts, for the whole 12 hours."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the average power of the panel during these 12 hours. Compare it with 30 watts, half of the largest power, and explain the difference with the graph.",
+   "rubric": [
+    {
+     "point": "$\\frac{1}{12} \\cdot \\frac{1440}{\\pi} = \\frac{120}{\\pi} \\approx 38.2$ watts.",
+     "accept": [
+      "the answer to part a divided by 12"
+     ]
+    },
+    {
+     "point": "The average is higher than 30, because the power is above 30 watts for more than half of the time.",
+     "accept": [
+      "the sine arch is concave down and lies above the lines from its ends to its top"
+     ]
+    }
+   ],
+   "sample": "The average is $\\frac{458.4}{12} \\approx 38.2$ watts. That is more than 30. The power is above 30 watts while $\\sin\\left(\\frac{\\pi t}{12}\\right) \\gt \\frac{1}{2}$, which is from $t = 2$ to $t = 10$. That is 8 of the 12 hours."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Let $E(t)$ be the energy in the battery. Write $E(t)$ with an integral for $0 \\le t \\le 12$. How much energy is in the battery at sunset?",
+   "rubric": [
+    {
+     "point": "$E(t) = 150 + \\int_0^t (P(s) - 20)\\,ds$.",
+     "accept": [
+      "another letter for the variable inside",
+      "the two integrals written separately"
+     ]
+    },
+    {
+     "point": "$E(12) = 150 + 458.4 - 240 \\approx 368$ watt-hours.",
+     "accept": [
+      "368 Wh, or a value that follows from a wrong part a"
+     ]
+    }
+   ],
+   "sample": "The battery gains $P(t) - 20$ watts, so $E(t) = 150 + \\int_0^t (P(s) - 20)\\,ds$. At sunset $E(12) = 150 + \\frac{1440}{\\pi} - 20 \\cdot 12 \\approx 368$ watt-hours.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         150,
+         {
+          "fn": "div",
+          "args": [
+           1440,
+           3.141592653589793
+          ]
+         }
+        ]
+       },
+       240
+      ]
+     },
+     "prob": false,
+     "tol": 1.5,
+     "mistakes": [
+      {
+       "value": 218.4,
+       "why": "That is the change. Add the 150 watt-hours from the start."
+      },
+      {
+       "value": 608.4,
+       "why": "The lamp takes 20 watts for 12 hours. Subtract 240."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "At what time is the battery fullest? Justify your answer.",
+   "rubric": [
+    {
+     "point": "$E'(t) = P(t) - 20 = 0$, so $\\sin\\left(\\frac{\\pi t}{12}\\right) = \\frac{1}{3}$.",
+     "accept": [
+      "net rate is zero"
+     ]
+    },
+    {
+     "point": "$t \\approx 1.30$ and $t = 12 - 1.30 \\approx 10.70$ hours.",
+     "accept": [
+      "both solutions"
+     ]
+    },
+    {
+     "point": "$E$ falls before 1.30, rises until 10.70 and falls after that. So the maximum is at 10.70 hours, unless the start value is larger, and it is not: $E(0) = 150$ is less than $E(12) \\approx 368$, which is less than $E(10.70)$.",
+     "accept": [
+      "compares E at 0, at 10.70 (about 381) and at 12"
+     ]
+    }
+   ],
+   "sample": "By part 1 of the fundamental theorem $E'(t) = P(t) - 20$. It is 0 when $\\sin\\left(\\frac{\\pi t}{12}\\right) = \\frac{1}{3}$, at $t = \\frac{12}{\\pi}\\arcsin\\frac{1}{3} \\approx 1.30$ and at $t \\approx 10.70$. Between these times the net rate is positive, outside it is negative. So $E$ has a local maximum at 10.70 hours. The other candidate is the start, with $E(0) = 150$. Since $E(10.70) \\gt E(12) \\approx 368$, the battery is fullest about 10.7 hours after sunrise, with about 381 watt-hours.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       12,
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           12,
+           3.141592653589793
+          ]
+         },
+         {
+          "fn": "value",
+          "args": [
+           "arcsin(x)",
+           {
+            "fn": "div",
+            "args": [
+             1,
+             3
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": 1.298,
+       "why": "Here the battery is emptiest: before this time the lamp takes more than the panel gives."
+      },
+      {
+       "value": 6,
+       "why": "At noon the panel delivers the most, but the battery keeps filling as long as the net rate is positive."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
