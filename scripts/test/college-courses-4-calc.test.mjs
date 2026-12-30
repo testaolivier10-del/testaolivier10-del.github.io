@@ -14,6 +14,7 @@ test('calculus recipes', () => {
 test('typed expressions', () => {
   const ok = (E, t) => Cas.grade({ expr: E }, t).correct;
   assert.ok(ok({ answer: '2x*cos(x^2)' }, 'cos(x^2)*2*x')); assert.ok(!ok({ answer: '2x*cos(x^2)' }, 'cos(x^2)')); assert.ok(ok({ answer: '2*sin(x)*cos(x)' }, 'sin(2x)'));
+  assert.ok(ok({ answer: '(e^x-e^-x)/2' }, 'sinh x')); assert.ok(ok({ answer: 'ln(x+sqrt(x^2+1))' }, 'sinh^-1(x)')); assert.ok(ok({ answer: 'sin(h)', vars: ['h'] }, 'sinh'));
   assert.ok(ok({ answer: 'x^2/2', mode: 'constant' }, '0.5x^2 + C')); assert.ok(!ok({ answer: 'x^2/2', mode: 'constant' }, '0.5x^2')); assert.ok(isProblem({ type: 'expr' }));
 });
 test('nutrition and social data recipes', () => {

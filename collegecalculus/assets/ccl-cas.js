@@ -7,6 +7,7 @@
      3x^2   3*x^2   3·x²   2(x+1)   (x+1)(x-1)   x^-2   x^(1/3)   e^x   e^(2x)
      sin(x)  sin x  sin^2(x) (= (sin x)²)  sin^-1(x) (= arcsin x)  arcsin  asin
      cos tan sec csc cot  arccos arctan  ln  log (base 10)  log_2(x)  exp
+     sinh cosh tanh sech csch coth  sinh^-1(x) = arsinh(x) = arcsinh(x) = asinh(x)  (not when h is a variable: sinh is then sin h)
      sqrt(x)  √x  cbrt  abs(x)  |x|  pi  π  e  and the declared variables
    Implicit multiplication binds like * (left to right), so 1/2x is (1/2)x;
    the live preview shows how an answer was read. A function written without
@@ -32,8 +33,10 @@
 
   var FUNCS = ['arcsin', 'arccos', 'arctan', 'arcsec', 'arccsc', 'arccot', 'asin', 'acos', 'atan',
     'sqrt', 'cbrt', 'sin', 'cos', 'tan', 'sec', 'csc', 'cot', 'exp', 'abs', 'log', 'ln'];
+  var HYP = ['sinh', 'cosh', 'tanh', 'sech', 'csch', 'coth'];
   var ALIAS = { asin: 'arcsin', acos: 'arccos', atan: 'arctan' };
   var INVERSE = { sin: 'arcsin', cos: 'arccos', tan: 'arctan', sec: 'arcsec', csc: 'arccsc', cot: 'arccot' };
+  HYP.forEach(function(f){ var a = 'ar' + f; INVERSE[f] = a; FUNCS.push(f, a, 'arc' + f, 'a' + f); ALIAS['arc' + f] = a; ALIAS['a' + f] = a; });
   var GREEK = { theta: 'θ', alpha: 'α', beta: 'β', phi: 'φ', omega: 'ω' };
   var SUPS = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
 
@@ -75,7 +78,8 @@
   }
   function nameTable(vars, allowC){
     var list = [];
-    FUNCS.forEach(function(f){ list.push({ name: f, kind: 'fn' }); });
+    // With h as a variable (a limit's step), sinh is sin h, as a student means it.
+    FUNCS.forEach(function(f){ if(vars.indexOf('h') < 0 || !/(sinh|cosh|tanh|sech|csch|coth)$/.test(f)) list.push({ name: f, kind: 'fn' }); });
     list.push({ name: 'pi', kind: 'const' });
     Object.keys(GREEK).forEach(function(g){ if(vars.indexOf(g) > -1) list.push({ name: g, kind: 'var' }); });
     vars.forEach(function(v){ if(!GREEK[v]) list.push({ name: v, kind: 'var' }); });
@@ -210,6 +214,9 @@
     exp: Math.exp, abs: Math.abs,
     ln: function(x){ return x <= 0 ? NaN : Math.log(x); }, log: function(x){ return x <= 0 ? NaN : Math.log(x) / Math.LN10; }
   };
+  F.sinh = Math.sinh; F.cosh = Math.cosh; F.tanh = Math.tanh; F.arsinh = Math.asinh; F.arcosh = Math.acosh; F.artanh = Math.atanh;
+  F.sech = function(x){ return 1 / Math.cosh(x); }; F.csch = function(x){ return 1 / Math.sinh(x); }; F.coth = function(x){ return 1 / Math.tanh(x); };
+  F.arsech = function(x){ return x <= 0 ? NaN : Math.acosh(1 / x); }; F.arcsch = function(x){ return Math.asinh(1 / x); }; F.arcoth = function(x){ return Math.atanh(1 / x); };
   var CONST = { pi: Math.PI, e: Math.E };
   function compile(n){
     switch(n.k){
@@ -251,6 +258,7 @@
   /* ---------------------------------------------------------- TeX */
   var TEXFN = { sin: '\\sin', cos: '\\cos', tan: '\\tan', sec: '\\sec', csc: '\\csc', cot: '\\cot', arcsin: '\\arcsin', arccos: '\\arccos',
     arctan: '\\arctan', arcsec: '\\operatorname{arcsec}', arccsc: '\\operatorname{arccsc}', arccot: '\\operatorname{arccot}', ln: '\\ln', log: '\\log', exp: '\\exp' };
+  HYP.forEach(function(f){ TEXFN[f] = '\\operatorname{' + f + '}'; TEXFN['ar' + f] = '\\operatorname{' + f + '}^{-1}'; });
   function numTex(v){
     if(Number.isInteger(v)) return String(v);
     var s = String(+v.toPrecision(12));

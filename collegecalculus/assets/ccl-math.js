@@ -25,7 +25,7 @@
      \int \sum \lim (limits: \int_0^1, \lim_{x \to 2^-}, \sum_{i=1}^{n})
      \left( \right) \left[ \right] \left| \right| \left. \right|_{a}^{b}
      \big| \Big| (evaluation bars)   \sin \cos \tan \sec \csc \cot \ln \log
-     \exp \arcsin \arccos \arctan \max \min \operatorname{name}
+     \exp \arcsin \arccos \arctan \sinh \cosh \tanh \coth \max \min \operatorname{name}
      \text{words} \mathrm{d}   \mathbb{R}   \begin{cases} a & b \\ c & d \end{cases}
      \begin{aligned} ... \end{aligned}   \displaystyle
      Greek \alpha ... \omega, \Delta \Sigma \Pi; \pi \theta \infty \cdot \times \pm \mp
@@ -48,7 +48,7 @@
     mid: '|', lvert: '|', rvert: '|', vert: '|', lbrace: '{', rbrace: '}', '{': '{', '}': '}', '%': '%', '$': '$', '&': '&', '#': '#', '_': '_',
     sim: '∼', equiv: '≡', cap: '∩', cup: '∪', subset: '⊂', div: '÷', ast: '∗', star: '⋆', prime: '′', angle: '∠', triangle: '△', perp: '⊥', parallel: '∥', degree: '°' };
   var IDENT = { infty: '∞', partial: '∂', ell: 'ℓ', emptyset: '∅', varnothing: '∅' };
-  var FUNCS = ['sin', 'cos', 'tan', 'sec', 'csc', 'cot', 'ln', 'log', 'exp', 'arcsin', 'arccos', 'arctan', 'max', 'min', 'det', 'gcd'];
+  var FUNCS = ['sin', 'cos', 'tan', 'sec', 'csc', 'cot', 'ln', 'log', 'exp', 'arcsin', 'arccos', 'arctan', 'sinh', 'cosh', 'tanh', 'coth', 'max', 'min', 'det', 'gcd'];
   var BIG = { int: '∫', sum: '∑', prod: '∏', lim: 'lim', iint: '∬', oint: '∮' };
   var SPACE = { ',': '0.1667em', ':': '0.2222em', '>': '0.2222em', ';': '0.2778em', ' ': '0.25em', quad: '1em', qquad: '2em', '!': '-0.1667em' };
   var BB = { R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ' };
