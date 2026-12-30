@@ -1,0 +1,256 @@
+{
+ "id": "frq-antioxidants-red-oil-in-the-porridge",
+ "type": "problem",
+ "points": 10,
+ "title": "Red oil in the porridge",
+ "units": [
+  "antioxidants-vision"
+ ],
+ "topics": [
+  "vitamin-a",
+  "oxidation-antioxidants"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two boarding schools on a plateau",
+  "invented": true,
+  "text": "In both schools the children, aged 6 to 8, eat white cassava porridge each day and very few vegetables, eggs or milk. One school starts to stir red palm oil into the porridge. The red color is beta-carotene. The other school uses the same amount of clear oil. The RDA at this age is 400 mcg RAE.",
+  "table": {
+   "caption": "The two schools after one school year (invented data for practice)",
+   "cols": [
+    "School",
+    "Children",
+    "Beta-carotene from the porridge (mcg a day)",
+    "Retinol from all food (mcg a day)",
+    "Night blindness at the start",
+    "Night blindness at the end"
+   ],
+   "rows": [
+    [
+     "Red oil",
+     "300",
+     "4,200",
+     "50",
+     "24",
+     "3"
+    ],
+    [
+     "Clear oil",
+     "300",
+     "0",
+     "50",
+     "25",
+     "22"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the daily vitamin A in mcg RAE for a child in each school. Type the number for the school with red oil to check it.",
+   "rubric": [
+    {
+     "point": "Red oil: $\\frac{4200}{12} + 50 = 400$ mcg RAE.",
+     "accept": [
+      "400"
+     ]
+    },
+    {
+     "point": "Clear oil: 50 mcg RAE.",
+     "accept": [
+      "50, since there is no beta-carotene"
+     ]
+    }
+   ],
+   "sample": "With red oil a child gets $\\frac{4200}{12} = 350$ mcg RAE from beta-carotene plus 50 from retinol, 400 in all. With clear oil it is 50.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         4200,
+         12
+        ]
+       },
+       50
+      ]
+     },
+     "prob": false,
+     "unit": "mcg",
+     "askUnit": false,
+     "tol": 3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         4200,
+         50
+        ]
+       },
+       "why": "Beta-carotene from food counts one twelfth. Divide the 4,200 by 12 first."
+      },
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           4200,
+           2
+          ]
+         },
+         50
+        ]
+       },
+       "why": "The factor 2 is for pills. From food it is 12."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Describe what a lack of vitamin A does in the eye, so that a child cannot see at dusk.",
+   "rubric": [
+    {
+     "point": "Retinal, a form of vitamin A, is part of rhodopsin, the protein that catches dim light.",
+     "accept": [
+      "rhodopsin needs vitamin A"
+     ]
+    },
+    {
+     "point": "Without a refill, too little rhodopsin is made, so dim light gives no signal to the brain.",
+     "accept": [
+      "rhodopsin runs short, no signal in dim light"
+     ]
+    }
+   ],
+   "sample": "Rhodopsin in the retina holds retinal, which comes from vitamin A. When the supply runs out, rhodopsin is not restored, and dim light no longer sets off a signal."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Why did the project give the second school clear oil, and not simply nothing?",
+   "rubric": [
+    {
+     "point": "Oil itself brings energy and helps to absorb fat-soluble vitamins, so both schools should get it.",
+     "accept": [
+      "to keep the fat the same",
+      "oil could have an effect of its own"
+     ]
+    },
+    {
+     "point": "Then the difference between the schools goes back to the beta-carotene.",
+     "accept": [
+      "only the pigment differs"
+     ]
+    }
+   ],
+   "sample": "Oil adds energy and helps the absorption of vitamin A. With oil in both schools, the difference in night blindness can be put down to the beta-carotene."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "By what percent did night blindness fall in the school with red oil? Show that the change in the other school does not explain it.",
+   "rubric": [
+    {
+     "point": "$\\frac{24 - 3}{24} \\times 100 = 87.5\\%$.",
+     "accept": [
+      "88%",
+      "87.5%"
+     ]
+    },
+    {
+     "point": "In the other school it fell from 25 to 22, by 12%, which is far less.",
+     "accept": [
+      "only 3 cases fewer, 12%"
+     ]
+    }
+   ],
+   "sample": "It fell by $\\frac{24 - 3}{24} \\times 100 = 87.5\\%$. With clear oil it fell from 25 to 22, which is 12%, so time alone does not explain the change.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           24,
+           3
+          ]
+         },
+         24
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         100,
+         {
+          "fn": "div",
+          "args": [
+           3,
+           24
+          ]
+         }
+        ]
+       },
+       "why": "That is the share that is left. The question asks how much it fell."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A parent fears that a child could be poisoned by so much of the red pigment. Answer with a reason, and say what could happen at most.",
+   "rubric": [
+    {
+     "point": "The body turns less beta-carotene into vitamin A when it has enough, so food does not cause toxicity.",
+     "accept": [
+      "conversion is limited",
+      "the UL is for preformed vitamin A"
+     ]
+    },
+    {
+     "point": "At most the skin turns yellow-orange, which is harmless and fades.",
+     "accept": [
+      "carotenodermia"
+     ]
+    }
+   ],
+   "sample": "The body slows the change of beta-carotene into vitamin A when stores are full, so beta-carotene from food is not toxic. At very high amounts the skin can turn orange, which is harmless."
+  }
+ ]
+}

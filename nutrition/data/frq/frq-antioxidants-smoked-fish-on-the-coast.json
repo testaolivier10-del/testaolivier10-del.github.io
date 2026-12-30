@@ -1,0 +1,203 @@
+{
+ "id": "frq-antioxidants-smoked-fish-on-the-coast",
+ "type": "problem",
+ "points": 9,
+ "title": "Smoked fish on the coast",
+ "units": [
+  "antioxidants-vision"
+ ],
+ "topics": [
+  "cancer-diet",
+  "phytochemicals"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A cohort of fishing towns",
+  "invented": true,
+  "text": "Researchers follow 8,400 adults on a cold coast for 15 years and count cancers of the stomach. They first compare people who eat smoked fish daily with people who seldom do. Then they split both groups by tobacco smoking.",
+  "table": {
+   "caption": "Stomach cancer in 15 years (invented data for practice)",
+   "cols": [
+    "Group",
+    "People",
+    "Cases"
+   ],
+   "rows": [
+    [
+     "Smoked fish daily, all",
+     "2,400",
+     "60"
+    ],
+    [
+     "Smoked fish daily, people who smoke",
+     "1,200",
+     "45"
+    ],
+    [
+     "Smoked fish daily, people who do not smoke",
+     "1,200",
+     "15"
+    ],
+    [
+     "Seldom smoked fish, all",
+     "6,000",
+     "105"
+    ],
+    [
+     "Seldom smoked fish, people who smoke",
+     "1,200",
+     "45"
+    ],
+    [
+     "Seldom smoked fish, people who do not smoke",
+     "4,800",
+     "60"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the risk of stomach cancer in all daily eaters and in all who seldom eat smoked fish, and then the risk ratio.",
+   "rubric": [
+    {
+     "point": "Risks: $\\frac{60}{2400} = 2.5\\%$ and $\\frac{105}{6000} = 1.75\\%$.",
+     "accept": [
+      "0.025 and 0.0175"
+     ]
+    },
+    {
+     "point": "Risk ratio: $\\frac{2.5}{1.75} = 1.43$.",
+     "accept": [
+      "1.4",
+      "43% higher"
+     ]
+    }
+   ],
+   "sample": "The risks are 2.5% and 1.75%. The risk ratio is $\\frac{2.5}{1.75} = 1.43$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "riskRatio",
+      "args": [
+       60,
+       2400,
+       105,
+       6000
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "riskRatio",
+        "args": [
+         105,
+         6000,
+         60,
+         2400
+        ]
+       },
+       "why": "You divided by the daily eaters. Their risk goes on top."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         60,
+         105
+        ]
+       },
+       "why": "These are counts from groups of different size. Compare risks."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Now compare the daily eaters with the others among people who smoke, and then among people who do not. What do you find?",
+   "rubric": [
+    {
+     "point": "People who smoke: 3.75% in both groups, risk ratio 1.",
+     "accept": [
+      "45 of 1,200 in both"
+     ]
+    },
+    {
+     "point": "People who do not smoke: 1.25% in both groups, risk ratio 1.",
+     "accept": [
+      "15 of 1,200 and 60 of 4,800 are the same share"
+     ]
+    }
+   ],
+   "sample": "Among people who smoke, the risk is $\\frac{45}{1200} = 3.75\\%$ in both groups. Among the others it is $\\frac{15}{1200} = \\frac{60}{4800} = 1.25\\%$. In each comparison the risk ratio is 1."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain why the first comparison showed a higher risk. Use the word confounder.",
+   "rubric": [
+    {
+     "point": "Smoking is a confounder: half of the daily eaters smoke, but only one fifth of the others.",
+     "accept": [
+      "daily eaters smoke more often"
+     ]
+    },
+    {
+     "point": "Smoking itself raises the risk of this cancer, so the daily eaters look worse because of tobacco.",
+     "accept": [
+      "the difference comes from smoking"
+     ]
+    }
+   ],
+   "sample": "Smoking is a confounder. Of the daily eaters 50% smoke, of the others 20%. Smoking triples the risk in this table, so the group with more people who smoke has more cancers, whatever they eat."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A newspaper reports: \"Smoked fish raises cancer risk by 43%.\" Write one or two sentences that a fair report would use.",
+   "rubric": [
+    {
+     "point": "It says that the link disappears when smoking is taken into account in this study.",
+     "accept": [
+      "no difference among people with the same smoking habit"
+     ]
+    },
+    {
+     "point": "It gives numbers or limits: the raw risks (2.5% and 1.75%), or that one cohort cannot settle the question.",
+     "accept": [
+      "one study is not the last word",
+      "states absolute risk"
+     ]
+    }
+   ],
+   "sample": "People who ate smoked fish daily had more stomach cancer (2.5% compared with 1.75%), but they also smoked more. Among people with the same smoking habit, this study found no difference, and other studies may see it differently."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "IARC lists a food in Group 1. A reader takes this to mean \"as dangerous as tobacco\". Correct the reader.",
+   "rubric": [
+    {
+     "point": "The group tells how strong the evidence is that something causes cancer, not how large the risk is.",
+     "accept": [
+      "sure is not strong"
+     ]
+    }
+   ],
+   "sample": "Group 1 means that the experts are sure that it causes cancer. It does not say how much it raises the risk, and that can be far less than for tobacco."
+  }
+ ]
+}
