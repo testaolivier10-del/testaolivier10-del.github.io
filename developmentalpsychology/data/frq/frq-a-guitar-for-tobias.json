@@ -1,0 +1,184 @@
+{
+ "id": "frq-a-guitar-for-tobias",
+ "type": "problem",
+ "points": 9,
+ "title": "A guitar for Tobias: dying, deciding and grieving in one family",
+ "units": [
+  "death-dying"
+ ],
+ "topics": [
+  "death-understanding",
+  "dying-process",
+  "hospice-palliative",
+  "end-life-decisions",
+  "grief-bereavement",
+  "grief-culture"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A family and a study",
+  "invented": true,
+  "text": "Arvid, 72, has lung failure. He was in the hospital three times this year, and each time he came home weaker. He understands his illness and says clearly, \"No more breathing machine. I want to be at home.\" His son says, \"Then we would be killing him.\" His grandson Tobias, 5, asks, \"When Grandpa has finished being dead, can he teach me guitar?\" Arvid's closest friend of forty years, Hollis, visits daily. After the death Hollis is not named in the notice, and at work he is refused a day off. The hospice that looks after the family has a grief program. The table shows what happened to people who were offered it by lot.",
+  "table": {
+   "caption": "Strong grief one year after a death (invented data for practice)",
+   "cols": [
+    "Group",
+    "People",
+    "Strong grief after one year"
+   ],
+   "rows": [
+    [
+     "Offered six home visits",
+     "150",
+     "18"
+    ],
+    [
+     "Usual letter and telephone number",
+     "150",
+     "33"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What percent of each group had strong grief after one year, and how large is the difference in percentage points?",
+   "rubric": [
+    {
+     "point": "18/150 = 12% and 33/150 = 22%.",
+     "accept": [
+      "12% and 22%"
+     ]
+    },
+    {
+     "point": "The difference is 10 percentage points.",
+     "accept": [
+      "10 points lower with visits"
+     ]
+    }
+   ],
+   "sample": "With visits it is 18/150 = 12%, with the usual letter 33/150 = 22%. The share is 22 - 12 = 10 percentage points lower with visits.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "pct",
+        "args": [
+         33,
+         150
+        ]
+       },
+       {
+        "fn": "pct",
+        "args": [
+         18,
+         150
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "percentage points",
+     "askUnit": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "value": 15,
+       "why": "This is the number of people. Turn both counts into percents first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Which part of a mature concept of death has Tobias not yet understood? Write one sentence that his parents could say to him.",
+   "rubric": [
+    {
+     "point": "Irreversibility: he thinks that being dead ends.",
+     "accept": [
+      "that death is for good",
+      "he does not see that death cannot be undone"
+     ]
+    },
+    {
+     "point": "A plain and true sentence with the word \"died\" or \"dead\" and without a euphemism.",
+     "accept": [
+      "Grandpa has died. His body stopped working, and he cannot come back."
+     ]
+    }
+   ],
+   "sample": "He does not yet understand irreversibility, since he expects Grandpa to finish being dead. His parents could say, \"Grandpa has died. His body has stopped working, and he will not come back. We are sad, and you can ask us anything.\""
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Name the dying trajectory that fits Arvid, and explain why it makes early talks about his wishes important.",
+   "rubric": [
+    {
+     "point": "Ups and downs (repeated crises with partial recovery), typical of heart or lung failure.",
+     "accept": [
+      "up and down course"
+     ]
+    },
+    {
+     "point": "Nobody can tell which crisis will be the last, so wishes have to be known before the next one.",
+     "accept": [
+      "he may be unable to speak in the next crisis"
+     ]
+    }
+   ],
+   "sample": "His course goes up and down, with crises from which he partly recovers. Because any crisis may be the last, and he may be unable to speak in it, his wishes should be known beforehand."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Respond to the son's sentence, \"Then we would be killing him.\" Use the terms capacity and refusing treatment.",
+   "rubric": [
+    {
+     "point": "Arvid has decision-making capacity (he understands and states a clear choice), so the decision is his.",
+     "accept": [
+      "he can decide for himself"
+     ]
+    },
+    {
+     "point": "Refusing a treatment is a right and is not the same as euthanasia. He would die of his illness, and comfort care goes on.",
+     "accept": [
+      "the illness is the cause of death",
+      "withholding treatment differs from euthanasia"
+     ]
+    }
+   ],
+   "sample": "Arvid understands his illness and says clearly what he wants, so he has capacity and the decision is his. Refusing a breathing machine is refusing treatment, which is his right. He would die of his lung disease and not by an act of the family, and hospice would go on easing his symptoms."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "What kind of grief does Hollis's situation show, and what could someone do that would help?",
+   "rubric": [
+    {
+     "point": "Disenfranchised grief: his loss is not recognized by others. A fitting help names the loss or gives him a place, such as adding his name to the notice, asking about Arvid or giving him the day off.",
+     "accept": [
+      "others do not count his loss, and someone could say that they are sorry",
+      "inviting him to take part in the farewell"
+     ]
+    }
+   ],
+   "sample": "Hollis shows disenfranchised grief, because others do not treat the loss of a friend as a real loss. The family could name him in the notice and ask him to speak at the farewell, and his manager could give him the day."
+  }
+ ]
+}

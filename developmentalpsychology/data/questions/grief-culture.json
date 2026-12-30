@@ -1,0 +1,598 @@
+{
+ "stimuli": {
+  "grief-culture-s1": {
+   "kind": "quantitative",
+   "title": "Four families, four ways",
+   "text": "Customs of mourning differ between communities, and also within them. The table tells what four particular families did.",
+   "invented": true,
+   "table": {
+    "caption": "What four families did (invented data for practice)",
+    "cols": [
+     "Family",
+     "What they did"
+    ],
+    "rows": [
+     [
+      "Cohen, Jewish, Chicago",
+      "Burial the next day. Then seven days at home (shiva): friends bring food, mirrors are covered, a prayer is said each evening."
+     ],
+     [
+      "Rahman, Muslim, Leeds",
+      "The body was washed by relatives and wrapped in white cloth. Burial within a day, facing Mecca. Three days of visits."
+     ],
+     [
+      "Sharma, Hindu, Pune",
+      "Cremation the next day. The eldest child took a leading part. Rites ended on the thirteenth day with a shared meal."
+     ],
+     [
+      "Ortega, Catholic, Oaxaca",
+      "A wake through the night and nine evenings of prayer. In November an altar with marigolds, bread and photographs."
+     ]
+    ]
+   }
+  },
+  "grief-culture-s2": {
+   "kind": "quantitative",
+   "title": "Burial and cremation",
+   "text": "The National Funeral Directors Association gives these figures for the United States.",
+   "source": "National Funeral Directors Association, statistics page, read December 2026 (2026 Cremation and Burial Report)",
+   "table": {
+    "caption": "What happens after a death",
+    "cols": [
+     "",
+     "2026 (projected)",
+     "2045 (projected)"
+    ],
+    "rows": [
+     [
+      "Cremation",
+      "64.3%",
+      "79.3%"
+     ],
+     [
+      "Burial",
+      "29.2%",
+      "not given"
+     ]
+    ]
+   }
+  },
+  "grief-culture-s3": {
+   "kind": "text",
+   "title": "Nobody sent a card",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p>Sefton and Ernestine were married for twenty years and then divorced. They stayed friends. When he dies, her manager says, “But he was your ex-husband,” and does not give her the day off. At the funeral she sits in the ninth row. Nobody speaks to her.</p><p>In the same week Magnus, a care aide, finds the bed of a man empty whom he had washed and fed for four years. “We have a new resident at two,” says the office.</p><p>And Amparo's mother has severe dementia. She is alive and well fed, and does not know her daughter. “I miss her,” says Amparo, “and I have lunch with her.”</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-grief-culture-1",
+   "unit": "death-dying",
+   "topic": "grief-culture",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the four have in common?",
+   "stimulus": "grief-culture-s1",
+   "options": [
+    "Other people come, there are set things to do, and there is an end to the first time",
+    "The body is buried in each case",
+    "Nobody is allowed to cry",
+    "The rites last for one week, after which people in each of the families go back to their work"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Such forms carry people through days in which nobody can think clearly.",
+    "options": [
+     "Right: company, tasks and a calendar appear in very many cultures.",
+     "The Sharma family chose cremation.",
+     "Nothing of this kind is said.",
+     "The table gives three, seven, nine and thirteen days."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-culture-2",
+   "unit": "death-dying",
+   "topic": "grief-culture",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A colleague says of the Rahman family, \"Buried within a day? They want to get it over with.\" What is the better reading?",
+   "stimulus": "grief-culture-s1",
+   "options": [
+    "He is right, since speed shows a lack of feeling",
+    "They had no money for a longer time",
+    "Burying soon is a way of honoring the person who has died",
+    "Doctors require a burial within one day for reasons of public health in most countries"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Judge a custom by what it means to those who keep it.",
+    "options": [
+     "The pace follows a duty and not a feeling.",
+     "Money is not mentioned.",
+     "Right: in Islam, as in Judaism, a prompt burial is a mark of respect.",
+     "They do not."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-culture-3",
+   "unit": "death-dying",
+   "topic": "grief-culture",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You work in a hospital, and a patient has died. What is the best first step with the family?",
+   "stimulus": "grief-culture-s1",
+   "options": [
+    "Look up their religion and follow the list",
+    "Ask: \"Is there something that you would like us to do, or not to do, now?\"",
+    "Do what is usual in the hospital, so that each family is treated alike",
+    "Leave them alone for the first day, as strangers should not take part in what belongs to a family"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Washing the body, a window left open, no examination without need: small things can matter greatly.",
+    "options": [
+     "Lists help one to ask better questions. Families differ within each faith.",
+     "Right: it leaves the answer to them.",
+     "Alike is not the same as well.",
+     "They need to know what is possible, and time may be short."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-culture-4",
+   "unit": "death-dying",
+   "topic": "grief-culture",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent is neither cremation nor burial in the figures for 2026?",
+   "stimulus": "grief-culture-s2",
+   "why": {
+    "correct": "$100 - (64.3 + 29.2) = 6.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      {
+       "fn": "add",
+       "args": [
+        64.3,
+        29.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        64.3,
+        29.2
+       ]
+      },
+      "why": "This is the gap between the two. The question asks for the rest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-culture-5",
+   "unit": "death-dying",
+   "topic": "grief-culture",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these numbers show about customs in general?",
+   "stimulus": "grief-culture-s2",
+   "options": [
+    "That religion has disappeared",
+    "That families feel less than before",
+    "That burial will be forbidden by 2045",
+    "That customs around death change"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cost, moving away from home towns, the environment and changing beliefs are named as reasons.",
+    "options": [
+     "They do not count beliefs.",
+     "Feelings cannot be read from this.",
+     "A forecast of choices is not a law.",
+     "Right: even within one country and one lifetime. In 1960 fewer than one in twenty people in the US were cremated."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-culture-6",
+   "unit": "death-dying",
+   "topic": "grief-culture",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What should one keep in mind about the figure for 2045?",
+   "stimulus": "grief-culture-s2",
+   "options": [
+    "It has been measured",
+    "It is a projection by an industry group and rests on the trend going on",
+    "It holds for the whole world",
+    "It is certainly too low, as such forecasts have in the past been much lower than what really came"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Naming the source and the kind of number belongs to a fair report.",
+    "options": [
+     "Nobody can measure 2045 today.",
+     "Right: useful, and not a fact.",
+     "It is for the United States.",
+     "Nothing in the table shows this."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-culture-7",
+   "unit": "death-dying",
+   "topic": "grief-culture",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Whose grief is disenfranchised, since others do not see it as a real loss? Select all that apply.",
+   "stimulus": "grief-culture-s3",
+   "options": [
+    "Ernestine's",
+    "Magnus's",
+    "Sefton's",
+    "The manager's"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Kenneth Doka coined the term. Losses before birth, of a secret partner or of a pet are other examples.",
+    "options": [
+     "Correct: \"He was your ex-husband.\"",
+     "Correct: he is expected to go on as if nothing had happened.",
+     "He is the one who has died.",
+     "Nothing is said about a loss of his."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-culture-8",
+   "unit": "death-dying",
+   "topic": "grief-culture",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Amparo's loss an example of?",
+   "stimulus": "grief-culture-s3",
+   "options": [
+    "Prolonged grief disorder",
+    "A continuing bond with a person who has died",
+    "Ambiguous loss: her mother is there and not there",
+    "Denial, since she goes on having lunch with a mother who can no longer recognize her"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "No rite marks such a loss, and it has no clear day. This makes it hard to grieve and easy to overlook.",
+    "options": [
+     "Nobody has died, and nothing is said about how she lives.",
+     "Her mother is alive.",
+     "Right: Pauline Boss described it. The other kind is a person who is missing and may be alive.",
+     "She sees very clearly what has gone."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-culture-9",
+   "unit": "death-dying",
+   "topic": "grief-culture",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would help Ernestine and Magnus most, going by the idea of disenfranchised grief?",
+   "stimulus": "grief-culture-s3",
+   "options": [
+    "A longer explanation of why the rules are as they are",
+    "Someone who says that it is a loss, and a small place in the farewell",
+    "To be told that others have lost more",
+    "A diagnosis, because without one nobody in an office is able to understand that a person is sad"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Some care homes light a candle and give the staff ten minutes together. It costs little.",
+    "options": [
+     "It would confirm that their loss does not count.",
+     "Right: what hurts besides the loss is that it is not seen.",
+     "This makes the grief still more hidden.",
+     "Sadness needs no diagnosis to be recognized."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-culture-10",
+   "unit": "death-dying",
+   "topic": "grief-culture",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How do grief and mourning differ, as the words are used in this course?",
+   "options": [
+    "Grief is for a week, mourning for a year",
+    "Mourning is stronger",
+    "Grief is healthy, and mourning is an illness that begins when grief has gone on for too long a time",
+    "Grief is the inner reaction; mourning is how it is shown and shared"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Some books use the words the other way or as one. Look at how an author defines them.",
+    "options": [
+     "They do not differ in length.",
+     "They do not differ in strength.",
+     "Mourning is no illness.",
+     "Right: clothes, rites, days off and visits belong to mourning, and culture shapes it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-culture-11",
+   "unit": "death-dying",
+   "topic": "grief-culture",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the 1980s the anthropologist Unni Wikan met women in Bali who smiled after a death, and women in Egypt who wept for years. What did she conclude?",
+   "options": [
+    "Each group did what was thought to protect health and others there",
+    "Women in Bali feel no grief",
+    "Women in Egypt suffered from an illness",
+    "Feelings after a death are the same around the world, and so are the ways in which people show them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So one cannot read the strength of grief from a face without knowing the rules of the place.",
+    "options": [
+     "Right: in Bali sadness was believed to be catching and to weaken a person, in Cairo tears were believed to be healing.",
+     "They told her in private how hard it was to keep smiling.",
+     "By the measure of their neighbors they did not.",
+     "The way of showing them differed as much as it could."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-culture-12",
+   "unit": "death-dying",
+   "topic": "grief-culture",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A leaflet says, \"In Mexico people celebrate death on the Day of the Dead, so they do not grieve.\" What is wrong?",
+   "options": [
+    "The day is not celebrated in Mexico",
+    "The day is in December",
+    "A feast with the dead is a way of remembering them, and can go along with tears",
+    "The day is about ghosts who have to be kept out of the house, as at Halloween"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is a clear case of a continuing bond that a whole community keeps.",
+    "options": [
+     "It is, and in many other places too.",
+     "It is at the beginning of November.",
+     "Right: humor, food and sadness sit at the same table.",
+     "It is the reverse: the dead of the family are invited."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-culture-13",
+   "unit": "death-dying",
+   "topic": "grief-culture",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which function of a funeral rite is seen most clearly here? \"For a year Rosalba wore black. In the shop people spoke softly to her. After the year she wore blue, and they asked her to the dance.\"",
+   "options": [
+    "Telling people how the person died",
+    "Showing others her place, and giving a sign when a new time begins",
+    "Punishing her for the death",
+    "Helping the shop to sell more clothes in black and, a year later, in other colors"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For some people such rules are a shelter, for others a cage. Often they weigh more on women than on men.",
+    "options": [
+     "The clothes do not say this.",
+     "Right: the community knows how to treat her, and when to call her back.",
+     "Nobody is blaming her.",
+     "A side effect at best."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-culture-14",
+   "unit": "death-dying",
+   "topic": "grief-culture",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which findings about rites and grief are fair to state? Select all that apply.",
+   "options": [
+    "Without a funeral nobody can get over a death",
+    "The more expensive the funeral, the better people feel later",
+    "People tend to find rites helpful when they have a say in them",
+    "One rite is right for the whole of humanity"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "In experiments even small private rituals gave people a feeling of control after a loss. These effects were short and measured in a laboratory.",
+    "options": [
+     "Many do. It can be harder, as in the pandemic of 2020.",
+     "No such link has been shown.",
+     "Correct: a part to play and words that fit matter more than size.",
+     "The variety speaks against it."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-culture-15",
+   "unit": "death-dying",
+   "topic": "grief-culture",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A company gives staff three days off after the death of a relative. Of 90 requests for a spouse, parent or child it granted 90. Of 50 requests for a friend, former partner or grandparent it granted 14. What percent of this second group was refused? (invented numbers)",
+   "why": {
+    "correct": "$\\frac{50 - 14}{50} = \\frac{36}{50} = 72\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        50,
+        14
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        14,
+        50
+       ]
+      },
+      "why": "This is the share that was granted."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        36,
+        140
+       ]
+      },
+      "why": "Divide by the second group alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-culture-16",
+   "unit": "death-dying",
+   "topic": "grief-culture",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Isidora, 15, moved to the US from the Philippines. Her grandmother has died there, and she watches the funeral on a telephone at three in the morning. At school she says, \"I am just tired.\" What would help?",
+   "options": [
+    "A teacher who asks, and some way to take part, such as a candle, a prayer or a letter that is read there",
+    "To be told that she hardly knew her",
+    "Nothing, because she has already seen the funeral on the telephone",
+    "A test for depression in the same week, since teenagers who are tired after a death are usually ill"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Migrants, refugees and soldiers often grieve at a distance. It is one more loss that others may not see.",
+    "options": [
+     "Right: distance cuts people off from the rites that would carry them.",
+     "She may have grown up with her.",
+     "Watching alone at night is not the same as being held.",
+     "Tiredness after such a night needs sleep and company first."
+    ]
+   }
+  },
+  {
+   "id": "dvp-grief-culture-17",
+   "unit": "death-dying",
+   "topic": "grief-culture",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match the words.",
+   "why": {
+    "correct": "The first loss is certain and unseen. The second is seen and uncertain."
+   },
+   "specific": {
+    "frame": "A partner whom nobody knew about has died: the grief may be ___. A soldier is missing, and nobody knows if he is alive: this is ___. A year of black clothes is part of ___.",
+    "slots": {
+     "a": {
+      "label": "Secret partner",
+      "options": [
+       "disenfranchised",
+       "ambiguous"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is certain that the person has died."
+      }
+     },
+     "b": {
+      "label": "Missing",
+      "options": [
+       "an ambiguous loss",
+       "a mourning ritual"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No rite can be held as long as nobody knows."
+      }
+     },
+     "c": {
+      "label": "Black clothes",
+      "options": [
+       "mourning",
+       "a grief disorder"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is a custom and not a symptom."
+      }
+     }
+    },
+    "model": "A partner whom nobody knew about has died: the grief may be disenfranchised. A soldier is missing, and nobody knows if he is alive: this is an ambiguous loss. A year of black clothes is part of mourning."
+   }
+  }
+ ]
+}
