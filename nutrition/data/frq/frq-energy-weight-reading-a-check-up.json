@@ -1,0 +1,208 @@
+{
+ "id": "frq-energy-weight-reading-a-check-up",
+ "type": "problem",
+ "points": 10,
+ "title": "Reading a check-up with care",
+ "units": [
+  "energy-weight"
+ ],
+ "topics": [
+  "bmi-measures",
+  "obesity-health",
+  "body-composition",
+  "weight-management"
+ ],
+ "practices": [
+  "1",
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two people at a check-up",
+  "invented": true,
+  "text": "Two adults come for a check-up at work. The lines for metabolic syndrome are: waist 102 cm or more (men) or 88 cm or more (women); triglycerides 150 mg/dL or more; HDL cholesterol under 40 (men) or 50 (women) mg/dL; blood pressure 130/85 or more in either number; fasting glucose 100 mg/dL or more. Three or more signs count.",
+  "table": {
+   "caption": "Results of the check-up (invented data for practice)",
+   "cols": [
+    "Measure",
+    "Mr. Falk",
+    "Ms. Rao"
+   ],
+   "rows": [
+    [
+     "Height (m)",
+     "1.80",
+     "1.60"
+    ],
+    [
+     "Weight (kg)",
+     "100",
+     "62"
+    ],
+    [
+     "Waist (cm)",
+     "94",
+     "93"
+    ],
+    [
+     "Triglycerides (mg/dL)",
+     "110",
+     "178"
+    ],
+    [
+     "HDL cholesterol (mg/dL)",
+     "52",
+     "43"
+    ],
+    [
+     "Blood pressure (mm Hg)",
+     "118/76",
+     "128/82"
+    ],
+    [
+     "Fasting glucose (mg/dL)",
+     "90",
+     "106"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the BMI of both. To check your number, type the one for Mr. Falk.",
+   "rubric": [
+    {
+     "point": "Mr. Falk: $\\frac{100}{1.80^2} = 30.9$.",
+     "accept": [
+      "30.9",
+      "31"
+     ]
+    },
+    {
+     "point": "Ms. Rao: $\\frac{62}{1.60^2} = 24.2$.",
+     "accept": [
+      "24.2",
+      "24"
+     ]
+    }
+   ],
+   "sample": "Mr. Falk has a BMI of $\\frac{100}{1.80^2} = \\frac{100}{3.24} = 30.9$. Ms. Rao has $\\frac{62}{1.60^2} = \\frac{62}{2.56} = 24.2$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "bmi",
+      "args": [
+       100,
+       1.8
+      ]
+     },
+     "prob": false,
+     "tol": 0.15,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         100,
+         1.8
+        ]
+       },
+       "why": "Square the height first: 1.80 × 1.80 = 3.24."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Who has metabolic syndrome? List the signs.",
+   "rubric": [
+    {
+     "point": "Ms. Rao.",
+     "accept": [
+      "Ms. Rao"
+     ]
+    },
+    {
+     "point": "Waist, triglycerides, HDL cholesterol and fasting glucose: four signs.",
+     "accept": [
+      "waist 93, triglycerides 178, HDL 43, glucose 106"
+     ]
+    }
+   ],
+   "sample": "Ms. Rao has it. Four of her values cross the lines for women: waist 93 cm, triglycerides 178, HDL cholesterol 43 and fasting glucose 106. Mr. Falk has no sign."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "A form sends just people with a BMI of 30 or more to the doctor. What goes wrong here?",
+   "rubric": [
+    {
+     "point": "Ms. Rao is missed, although her values need attention.",
+     "accept": [
+      "the person at risk is not sent"
+     ]
+    },
+    {
+     "point": "BMI does not show where fat lies or how blood values are.",
+     "accept": [
+      "BMI does not measure fat or its place",
+      "BMI is a screening measure and not a diagnosis"
+     ]
+    }
+   ],
+   "sample": "The form sends Mr. Falk, whose values are good, and misses Ms. Rao. BMI is weight for height. It does not show fat around the organs, and it says nothing about blood values."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Give one possible reason why the weight of Mr. Falk is high for his height while his values are good, and one test that could check it.",
+   "rubric": [
+    {
+     "point": "He may have much muscle (or fat mostly under the skin).",
+     "accept": [
+      "large muscle mass",
+      "fat on the hips and not in the belly"
+     ]
+    },
+    {
+     "point": "A DXA scan (or another measure of body composition).",
+     "accept": [
+      "DXA",
+      "skinfolds",
+      "impedance"
+     ]
+    }
+   ],
+   "sample": "He may have a lot of muscle, and his waist of 94 cm fits with that. A DXA scan could tell fat from fat-free mass."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A coworker says to Mr. Falk: \"Start a crash diet, you are obese.\" Name two things that are wrong with this advice.",
+   "rubric": [
+    {
+     "point": "It judges health by size (stigma), although his values are good.",
+     "accept": [
+      "weight stigma",
+      "size is not health"
+     ]
+    },
+    {
+     "point": "Crash diets mostly take off water at first, and the weight usually comes back (or: they can be unsafe).",
+     "accept": [
+      "regain is usual",
+      "a clinician should advise, not a coworker"
+     ]
+    }
+   ],
+   "sample": "It judges his health by his size, although his values are good. And crash diets take off mostly water at first, can be unsafe, and are usually followed by regain. If he has questions, a clinician is the right person to ask."
+  }
+ ]
+}
