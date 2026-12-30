@@ -1,0 +1,59 @@
+<p>The hyperbolic functions are built from exponentials. So it is no surprise that their inverses are built from logarithms. What may surprise you is how simple their derivatives are: a root or a fraction, almost the same as for the arcsine and the arctangent, with a sign changed.</p>
+
+<h2>Three inverses</h2>
+<p>$\sinh x$ climbs everywhere and takes every real value once. So the <b>inverse hyperbolic sine</b> exists for every real $x$:</p>
+<p>$$y = \sinh^{-1} x \quad \text{means} \quad \sinh y = x$$</p>
+<p>$\tanh x$ also climbs everywhere, but its outputs lie between −1 and 1. These are the allowed inputs of the <b>inverse hyperbolic tangent</b>.</p>
+<p>$\cosh x$ is even, so it takes each value above 1 twice. As with the square root, we keep the part with $x \ge 0$. The <b>inverse hyperbolic cosine</b> has the domain $x \ge 1$, and its outputs are 0 or more.</p>
+<figure id="fig-three" data-fig="inverse-hyperbolic-functions-three"><figcaption>P is $\sinh^{-1} x$, Q is $\cosh^{-1} x$ and R is $\tanh^{-1} x$.</figcaption></figure>
+<p>Notation varies a lot. $\sinh^{-1} x$, $\operatorname{arsinh} x$, $\operatorname{arcsinh} x$ and $\operatorname{asinh} x$ all mean the same. The −1 stands for the inverse function. It is not a power.</p>
+
+<h2>The log forms</h2>
+<p>To solve $\sinh y = x$ for $y$, write out the exponentials. You get a quadratic equation for $e^y$, and its positive solution is $x + \sqrt{x^2 + 1}$. The other two work in the same way.</p>
+<table class="compare">
+<thead><tr><th>Function</th><th>Log form</th><th>Domain</th><th>Derivative</th></tr></thead>
+<tbody>
+<tr><th>$\sinh^{-1} x$</th><td>$\ln\left(x + \sqrt{x^2 + 1}\right)$</td><td>every real $x$</td><td>$\frac{1}{\sqrt{x^2 + 1}}$</td></tr>
+<tr><th>$\cosh^{-1} x$</th><td>$\ln\left(x + \sqrt{x^2 - 1}\right)$</td><td>$x \ge 1$</td><td>$\frac{1}{\sqrt{x^2 - 1}}$, $x \gt 1$</td></tr>
+<tr><th>$\tanh^{-1} x$</th><td>$\frac{1}{2}\ln\frac{1 + x}{1 - x}$</td><td>$-1 \lt x \lt 1$</td><td>$\frac{1}{1 - x^2}$</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: an exact value.</b> Write $\cosh^{-1}\frac{5}{3}$ without a hyperbolic function.</p>
+<p><b>1. Log form:</b> $\ln\left(\frac{5}{3} + \sqrt{\frac{25}{9} - 1}\right)$.</p>
+<p><b>2. Root:</b> $\sqrt{\frac{16}{9}} = \frac{4}{3}$.</p>
+<p><b>3. Add:</b> $\frac{5}{3} + \frac{4}{3} = 3$, so the value is $\ln 3$.</p>
+<p><b>4. Check:</b> $\cosh(\ln 3) = \frac{3 + \frac{1}{3}}{2} = \frac{5}{3}$. Good.</p>
+</div>
+
+<h2>The derivatives</h2>
+<p>You could differentiate the log forms. It is quicker to use the inverse. Let $y = \sinh^{-1} x$, so $\sinh y = x$. Then</p>
+<p>$$\cosh y \cdot \frac{dy}{dx} = 1, \quad \text{so} \quad \frac{dy}{dx} = \frac{1}{\cosh y} = \frac{1}{\sqrt{1 + \sinh^2 y}} = \frac{1}{\sqrt{1 + x^2}}$$</p>
+<p>The root comes from $\cosh^2 y - \sinh^2 y = 1$. There is no question about its sign, since $\cosh y$ is always positive. For $\cosh^{-1} x$ the same steps give $\frac{1}{\sinh y} = \frac{1}{\sqrt{x^2 - 1}}$, and for $\tanh^{-1} x$ they give $\frac{1}{\operatorname{sech}^2 y} = \frac{1}{1 - x^2}$.</p>
+<p>Put them next to their trig partners. The letters are the same, and the signs move:</p>
+<ul>
+<li>$\sin^{-1} x$ has $\sqrt{1 - x^2}$ in the bottom, $\sinh^{-1} x$ has $\sqrt{1 + x^2}$.</li>
+<li>$\tan^{-1} x$ has $1 + x^2$ in the bottom, $\tanh^{-1} x$ has $1 - x^2$.</li>
+</ul>
+<p>The domains help you to keep them apart. $\sinh^{-1} x$ exists everywhere, so nothing in its derivative may fail: $x^2 + 1$ is always positive. $\tanh^{-1} x$ stops at $\pm 1$, and there $1 - x^2$ is 0.</p>
+<div class="worked">
+<p><b>Worked problem: with an inside function.</b> Differentiate $y = \cosh^{-1}(x^2 + 1)$ for $x \gt 0$.</p>
+<p><b>1. Inside:</b> $u = x^2 + 1$ with $u' = 2x$.</p>
+<p><b>2. Rule:</b> $\frac{dy}{dx} = \frac{2x}{\sqrt{(x^2 + 1)^2 - 1}}$.</p>
+<p><b>3. Tidy up:</b> $(x^2 + 1)^2 - 1 = x^4 + 2x^2 = x^2(x^2 + 2)$, and its root is $x\sqrt{x^2 + 2}$ for $x \gt 0$.</p>
+<p><b>4. Answer:</b> $\frac{dy}{dx} = \frac{2}{\sqrt{x^2 + 2}}$.</p>
+</div>
+
+<h2>What they are good for</h2>
+<p>In the last topic a ball fell through air with the speed $v = 20\tanh\frac{t}{2}$. The model gives the speed for each time. If you ask for the time that belongs to a speed, you need the inverse: $t = 2\tanh^{-1}\frac{v}{20}$.</p>
+<figure id="fig-fall" data-fig="inverse-hyperbolic-functions-fall"><figcaption>The first 12 m/s take 1.4 seconds. From 12 to 18 m/s takes another 1.6 seconds, and 20 m/s is never reached.</figcaption></figure>
+<p>Their biggest use comes later in the course. When you run derivatives backward, expressions such as $\frac{1}{\sqrt{x^2 + 1}}$ appear all the time. Now you know a function that has this slope.</p>
+<p>The other three inverses, of $\operatorname{sech}$, $\operatorname{csch}$ and $\coth$, are rarely needed. You can always go back: $\operatorname{sech}^{-1} x = \cosh^{-1}\frac{1}{x}$, and so on.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up the signs</b> of the hyperbolic and the ordinary versions. Check the domain.</li>
+<li><b>Splitting the logarithm.</b> $\ln\left(x + \sqrt{x^2 + 1}\right)$ is the log of a sum. It has to stay whole.</li>
+<li><b>Losing the $\frac{1}{2}$</b> in the log form of $\tanh^{-1} x$.</li>
+<li><b>Forgetting the inner derivative.</b> $\sinh^{-1}(2x)$ has a 2 on top.</li>
+</ul>

@@ -1,0 +1,71 @@
+{
+ "topic": "inverse-hyperbolic-functions",
+ "hook": "A skydiver, a raindrop and a dropped ball all speed up quickly at first and then hardly at all. A formula with tanh tells you the speed at each moment. Turn the question around, \"when does it reach this speed?\", and you need its inverse, which turns out to be a logarithm.",
+ "prereq": [
+  {
+   "q": "What is $\\sinh y$?",
+   "options": [
+    "$\\frac{e^y - e^{-y}}{2}$",
+    "$\\frac{e^y + e^{-y}}{2}$",
+    "$\\sin(hy)$"
+   ],
+   "correct": 0,
+   "why": "The hyperbolic sine has the minus sign.",
+   "review": "hyperbolic-functions"
+  },
+  {
+   "q": "If $f(g(x)) = x$, what is $g'(x)$?",
+   "options": [
+    "$\\frac{1}{f'(g(x))}$",
+    "$\\frac{1}{f'(x)}$",
+    "$-f'(g(x))$"
+   ],
+   "correct": 0,
+   "why": "The slope of the inverse is one over the slope of the function at the matching point.",
+   "review": "inverse-function-derivatives"
+  }
+ ],
+ "figure": {
+  "figure": "inverse-hyperbolic-functions-three",
+  "caption": "P exists everywhere, Q from 1 on, R between −1 and 1. Each domain is the range of the function that it undoes."
+ },
+ "chain": [
+  {
+   "cause": "Write $y = \\sinh^{-1} x$ as $\\sinh y = x$",
+   "effect": "a hyperbolic function is left"
+  },
+  {
+   "cause": "Differentiate both sides",
+   "effect": "$\\cosh y\\frac{dy}{dx} = 1$"
+  },
+  {
+   "cause": "Use $\\cosh^2 y = 1 + \\sinh^2 y$",
+   "effect": "$\\cosh y = \\sqrt{1 + x^2}$"
+  },
+  {
+   "cause": "Divide",
+   "effect": "the slope is $\\frac{1}{\\sqrt{x^2 + 1}}$"
+  }
+ ],
+ "ideas": [
+  "$\\sinh^{-1} x = \\ln\\left(x + \\sqrt{x^2 + 1}\\right)$, with the derivative $\\frac{1}{\\sqrt{x^2 + 1}}$.",
+  "$\\cosh^{-1} x = \\ln\\left(x + \\sqrt{x^2 - 1}\\right)$ for $x \\ge 1$, with the derivative $\\frac{1}{\\sqrt{x^2 - 1}}$ for $x \\gt 1$.",
+  "$\\tanh^{-1} x = \\frac{1}{2}\\ln\\frac{1 + x}{1 - x}$ for $|x| \\lt 1$, with the derivative $\\frac{1}{1 - x^2}$.",
+  "If you mix up a sign, ask where the function exists."
+ ],
+ "misconception": {
+  "wrong": "$\\frac{d}{dx}\\left(\\tanh^{-1} x\\right) = \\frac{1}{1 + x^2}$",
+  "right": "That is the ordinary arctangent. The inverse hyperbolic tangent gets steeper toward $\\pm 1$, so its bottom has to go to 0 there: $1 - x^2$."
+ },
+ "check": [
+  "ccl-inverse-hyperbolic-functions-9",
+  "ccl-inverse-hyperbolic-functions-10",
+  "ccl-inverse-hyperbolic-functions-11",
+  "ccl-inverse-hyperbolic-functions-1",
+  "ccl-inverse-hyperbolic-functions-2",
+  "ccl-inverse-hyperbolic-functions-3",
+  "ccl-inverse-hyperbolic-functions-12",
+  "ccl-inverse-hyperbolic-functions-14"
+ ],
+ "summary": "The inverse hyperbolic functions are logarithms in disguise. Their derivatives look like those of the inverse trig functions with a sign changed. Learn the domains: they tell you which sign belongs under the root or in the bottom."
+}

@@ -788,7 +788,11 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    4,
+    5,
+    6
    ],
    "searchPhrase": "inverse hyperbolic functions explained"
   },
@@ -848,7 +852,9 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    3,
+    5
    ],
    "searchPhrase": "extreme values and critical numbers explained"
   },
@@ -3503,6 +3509,121 @@
    "taughtIn": "hyperbolic-functions",
    "dependsOn": [
     "hyperbolic-cosine"
+   ]
+  },
+  {
+   "id": "inverse-hyperbolic-sine",
+   "term": "inverse hyperbolic sine",
+   "aliases": [
+    "arsinh",
+    "arcsinh",
+    "inverse hyperbolic function",
+    "inverse hyperbolic functions"
+   ],
+   "taughtIn": "inverse-hyperbolic-functions",
+   "dependsOn": [
+    "hyperbolic-sine",
+    "inverse-function-rule"
+   ]
+  },
+  {
+   "id": "inverse-hyperbolic-cosine",
+   "term": "inverse hyperbolic cosine",
+   "aliases": [
+    "arcosh",
+    "arccosh"
+   ],
+   "taughtIn": "inverse-hyperbolic-functions",
+   "dependsOn": [
+    "hyperbolic-cosine",
+    "restricted-domain"
+   ]
+  },
+  {
+   "id": "inverse-hyperbolic-tangent",
+   "term": "inverse hyperbolic tangent",
+   "aliases": [
+    "artanh",
+    "arctanh"
+   ],
+   "taughtIn": "inverse-hyperbolic-functions",
+   "dependsOn": [
+    "hyperbolic-tangent"
+   ]
+  },
+  {
+   "id": "absolute-maximum",
+   "term": "absolute maximum",
+   "aliases": [
+    "absolute minimum",
+    "absolute maximum value",
+    "absolute minimum value",
+    "absolute extreme value",
+    "absolute extreme values",
+    "global maximum",
+    "global minimum"
+   ],
+   "taughtIn": "extreme-values",
+   "dependsOn": [
+    "continuous-on-interval"
+   ]
+  },
+  {
+   "id": "local-maximum",
+   "term": "local maximum",
+   "aliases": [
+    "local minimum",
+    "local extreme value",
+    "local extreme values",
+    "relative maximum",
+    "relative minimum"
+   ],
+   "taughtIn": "extreme-values",
+   "dependsOn": [
+    "absolute-maximum"
+   ]
+  },
+  {
+   "id": "extreme-value-theorem",
+   "term": "extreme value theorem",
+   "aliases": [
+    "EVT"
+   ],
+   "taughtIn": "extreme-values",
+   "dependsOn": [
+    "absolute-maximum"
+   ]
+  },
+  {
+   "id": "critical-number",
+   "term": "critical number",
+   "aliases": [
+    "critical numbers",
+    "critical point",
+    "critical points"
+   ],
+   "taughtIn": "extreme-values",
+   "dependsOn": [
+    "local-maximum"
+   ]
+  },
+  {
+   "id": "fermats-theorem",
+   "term": "Fermat's theorem",
+   "aliases": [],
+   "taughtIn": "extreme-values",
+   "dependsOn": [
+    "critical-number"
+   ]
+  },
+  {
+   "id": "closed-interval-method",
+   "term": "closed interval method",
+   "aliases": [],
+   "taughtIn": "extreme-values",
+   "dependsOn": [
+    "extreme-value-theorem",
+    "critical-number"
    ]
   }
  ],

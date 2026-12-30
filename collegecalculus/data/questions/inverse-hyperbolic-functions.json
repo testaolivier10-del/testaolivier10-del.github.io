@@ -1,0 +1,594 @@
+{
+ "stimuli": {
+  "inverse-hyperbolic-functions-s1": {
+   "kind": "visual",
+   "title": "Three graphs",
+   "text": "The curves are the graphs of $\\sinh^{-1} x$, $\\cosh^{-1} x$ and $\\tanh^{-1} x$, in some order. The dashed lines are $x = 1$ and $x = -1$.",
+   "invented": true,
+   "figure": "inverse-hyperbolic-functions-three"
+  },
+  "inverse-hyperbolic-functions-s2": {
+   "kind": "visual",
+   "title": "How long until it falls this fast?",
+   "text": "A ball falls through air with the speed $v = 20\\tanh\\frac{t}{2}$ m/s after $t$ seconds, a model from the topic on hyperbolic functions. Solved for the time, this is $t = 2\\tanh^{-1}\\frac{v}{20}$.",
+   "invented": true,
+   "figure": "inverse-hyperbolic-functions-fall"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-inverse-hyperbolic-functions-1",
+   "unit": "more-derivatives",
+   "topic": "inverse-hyperbolic-functions",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which curve is the graph of $\\tanh^{-1} x$?",
+   "stimulus": "inverse-hyperbolic-functions-s1",
+   "options": [
+    "P",
+    "Q",
+    "R",
+    "None, since it has no inverse"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The domain of an inverse is the range of the function.",
+    "options": [
+     "P exists for each real $x$. That fits the inverse of $\\sinh$, whose outputs are all real numbers.",
+     "Q starts at $x = 1$. That fits the inverse of $\\cosh$, whose outputs are 1 or more.",
+     "Right: $\\tanh$ has outputs between −1 and 1, and these are the inputs of its inverse.",
+     "$\\tanh x$ climbs everywhere, so it is one-to-one."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-hyperbolic-functions-2",
+   "unit": "more-derivatives",
+   "topic": "inverse-hyperbolic-functions",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "P and R both pass through the origin. What do their slopes do there and nearby?",
+   "stimulus": "inverse-hyperbolic-functions-s1",
+   "options": [
+    "Both are 1 at the origin, then P flattens and R steepens",
+    "Both are 1 at the origin, then both flatten",
+    "P has slope 1 and R has slope 2 at the origin",
+    "Both are 0 at the origin, then both steepen"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Put $x = 0$ into the two derivatives, then let $x$ move away from 0.",
+    "options": [
+     "Right: $\\frac{1}{\\sqrt{x^2 + 1}}$ shrinks and $\\frac{1}{1 - x^2}$ grows as you leave 0.",
+     "The slope of R is $\\frac{1}{1 - x^2}$, and its bottom shrinks.",
+     "$\\frac{1}{1 - 0} = 1$ for R as well.",
+     "Both curves climb through the origin. Neither is level there."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-hyperbolic-functions-3",
+   "unit": "more-derivatives",
+   "topic": "inverse-hyperbolic-functions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does Q lie on or above the $x$-axis?",
+   "stimulus": "inverse-hyperbolic-functions-s1",
+   "options": [
+    "Because $\\cosh x$ is never negative",
+    "Because a square root is never negative",
+    "Because logarithms are never negative",
+    "Because we keep $\\cosh x$ on $x \\ge 0$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$\\cosh x$ is even, so it is not one-to-one. We keep the right half, and the inverse gives back numbers that are 0 or more.",
+    "options": [
+     "That tells you about the inputs of Q, which are 1 or more.",
+     "The root in the log form is a part of the formula, not the reason for the choice.",
+     "$\\ln x$ is negative for $x$ between 0 and 1.",
+     "Right: the inputs that we keep become the outputs of the inverse."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-hyperbolic-functions-4",
+   "unit": "more-derivatives",
+   "topic": "inverse-hyperbolic-functions",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How steep is Q at $x = 3$? Give three decimals.",
+   "stimulus": "inverse-hyperbolic-functions-s1",
+   "why": {
+    "correct": "$\\frac{1}{\\sqrt{x^2 - 1}} = \\frac{1}{\\sqrt{8}} \\approx 0.354$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sqrt",
+       "args": [
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "sqrt",
+         "args": [
+          10
+         ]
+        }
+       ]
+      },
+      "why": "That is the slope of P. For the inverse of $\\cosh$ there is a minus sign under the root."
+     },
+     {
+      "value": 0.125,
+      "why": "Take the square root of 8."
+     },
+     {
+      "from": {
+       "fn": "ln",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          3,
+          {
+           "fn": "sqrt",
+           "args": [
+            8
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the height at 3, not the slope."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-hyperbolic-functions-5",
+   "unit": "more-derivatives",
+   "topic": "inverse-hyperbolic-functions",
+   "type": "expr",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "After how many seconds is the speed 12 m/s? Give the exact value.",
+   "stimulus": "inverse-hyperbolic-functions-s2",
+   "why": {
+    "correct": "$2\\tanh^{-1} 0.6 = 2 \\cdot \\frac{1}{2}\\ln\\frac{1 + 0.6}{1 - 0.6} = \\ln 4 \\approx 1.39$ s."
+   },
+   "expr": {
+    "answer": "ln(4)",
+    "lhs": "t =",
+    "mistakes": [
+     {
+      "expr": "ln(4)/2",
+      "why": "The 2 in front cancels the $\\frac{1}{2}$ of the log form."
+     },
+     {
+      "expr": "-ln(4)",
+      "why": "The fraction is $\\frac{1 + x}{1 - x}$, with the plus on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-hyperbolic-functions-6",
+   "unit": "more-derivatives",
+   "topic": "inverse-hyperbolic-functions",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\frac{dt}{dv}$ for $0 \\le v \\lt 20$. Simplify.",
+   "stimulus": "inverse-hyperbolic-functions-s2",
+   "why": {
+    "correct": "$2 \\cdot \\frac{1}{1 - \\frac{v^2}{400}} \\cdot \\frac{1}{20} = \\frac{1}{10} \\cdot \\frac{400}{400 - v^2} = \\frac{40}{400 - v^2}$."
+   },
+   "expr": {
+    "answer": "40/(400-v^2)",
+    "lhs": "\\frac{dt}{dv} =",
+    "vars": [
+     "v"
+    ],
+    "domain": [
+     0,
+     19
+    ],
+    "mistakes": [
+     {
+      "expr": "800/(400-v^2)",
+      "why": "The derivative of the inside, $\\frac{1}{20}$, is missing."
+     },
+     {
+      "expr": "40/(400+v^2)",
+      "why": "The plus sign belongs to the ordinary arctangent."
+     },
+     {
+      "expr": "2/(1-v^2)",
+      "why": "Square the whole inside, $\\frac{v}{20}$, and multiply by its derivative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-hyperbolic-functions-7",
+   "unit": "more-derivatives",
+   "topic": "inverse-hyperbolic-functions",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 18 m/s, about how many seconds does the ball need for each further m/s? Give two decimals.",
+   "stimulus": "inverse-hyperbolic-functions-s2",
+   "why": {
+    "correct": "$\\frac{40}{400 - 324} = \\frac{40}{76} \\approx 0.53$ seconds per m/s. At the start it was just 0.1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      40,
+      {
+       "fn": "sub",
+       "args": [
+        400,
+        {
+         "fn": "pow",
+         "args": [
+          18,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1.9,
+      "why": "That is one over the answer: the gain in speed for each second."
+     },
+     {
+      "from": {
+       "fn": "ln",
+       "args": [
+        19
+       ]
+      },
+      "why": "That is the total time to reach 18 m/s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-hyperbolic-functions-8",
+   "unit": "more-derivatives",
+   "topic": "inverse-hyperbolic-functions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the dashed line at 20 mean for the ball?",
+   "stimulus": "inverse-hyperbolic-functions-s2",
+   "options": [
+    "It reaches 20 m/s after 20 seconds",
+    "Its speed gets as close to 20 m/s as you like, but not there",
+    "It slows down once it has reached 20 m/s",
+    "It hits the ground at a speed of 20 m/s"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "As $v \\to 20$, the time grows without bound.",
+    "options": [
+     "The line marks a speed on the horizontal axis, not a time.",
+     "Right: $\\tanh^{-1}\\frac{v}{20}$ has no value at $v = 20$.",
+     "In this model the speed keeps growing, by less and less.",
+     "The model says nothing about the ground."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-hyperbolic-functions-9",
+   "unit": "more-derivatives",
+   "topic": "inverse-hyperbolic-functions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does $y = \\sinh^{-1} x$ mean?",
+   "options": [
+    "$y = \\frac{1}{\\sinh x}$",
+    "$\\sinh y = x$",
+    "$\\sin(hx) = y$",
+    "$\\sinh x = y$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Books also write $\\operatorname{arsinh} x$ or $\\operatorname{arcsinh} x$ for the same function.",
+    "options": [
+     "That is $\\operatorname{csch} x$. Here the −1 marks the inverse function.",
+     "Right: $y$ is the number whose hyperbolic sine is $x$.",
+     "The h belongs to the name of the function.",
+     "This is the function itself. In its inverse the two letters change places."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-hyperbolic-functions-10",
+   "unit": "more-derivatives",
+   "topic": "inverse-hyperbolic-functions",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Write $\\sinh^{-1}\\frac{3}{4}$ as a logarithm of one whole number.",
+   "why": {
+    "correct": "$\\ln\\left(\\frac{3}{4} + \\sqrt{\\frac{9}{16} + 1}\\right) = \\ln\\left(\\frac{3}{4} + \\frac{5}{4}\\right) = \\ln 2$."
+   },
+   "expr": {
+    "answer": "ln(2)",
+    "lhs": "\\sinh^{-1}\\frac{3}{4} =",
+    "forbid": [
+     "sinh",
+     "sqrt",
+     "/",
+     "."
+    ],
+    "mistakes": [
+     {
+      "expr": "ln(1/2)",
+      "why": "Add the root. Do not subtract: a logarithm needs a positive number here, and $\\sinh y = \\frac{3}{4}$ needs a positive $y$."
+     },
+     {
+      "expr": "ln(3/4)",
+      "why": "The log form is $\\ln\\left(x + \\sqrt{x^2 + 1}\\right)$. The root is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-hyperbolic-functions-11",
+   "unit": "more-derivatives",
+   "topic": "inverse-hyperbolic-functions",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $\\frac{dy}{dx}$ for $y = \\sinh^{-1}(2x)$.",
+   "why": {
+    "correct": "$\\frac{1}{\\sqrt{(2x)^2 + 1}} \\cdot 2 = \\frac{2}{\\sqrt{4x^2 + 1}}$."
+   },
+   "expr": {
+    "answer": "2/sqrt(4x^2+1)",
+    "lhs": "\\frac{dy}{dx} =",
+    "domain": [
+     -0.45,
+     0.45
+    ],
+    "mistakes": [
+     {
+      "expr": "1/sqrt(4x^2+1)",
+      "why": "Multiply by the derivative of the inside, 2."
+     },
+     {
+      "expr": "2/sqrt(1-4x^2)",
+      "why": "The minus sign belongs to the ordinary arcsine."
+     },
+     {
+      "expr": "2/sqrt(2x^2+1)",
+      "why": "Square the whole inside: $(2x)^2 = 4x^2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-hyperbolic-functions-12",
+   "unit": "more-derivatives",
+   "topic": "inverse-hyperbolic-functions",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $f'(x)$ for $f(x) = x\\sinh^{-1} x - \\sqrt{x^2 + 1}$. Simplify as far as you can.",
+   "why": {
+    "correct": "$\\sinh^{-1} x + \\frac{x}{\\sqrt{x^2 + 1}} - \\frac{x}{\\sqrt{x^2 + 1}} = \\sinh^{-1} x$. You can type sinh^-1(x) or arcsinh(x)."
+   },
+   "expr": {
+    "answer": "arsinh(x)",
+    "lhs": "f'(x) =",
+    "domain": [
+     -3,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "x/sqrt(x^2+1)",
+      "why": "The product $x\\sinh^{-1} x$ gives two terms. One of them is $\\sinh^{-1} x$."
+     },
+     {
+      "expr": "1/sqrt(x^2+1)",
+      "why": "The product rule leaves $\\sinh^{-1} x$, and both fractions cancel."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-hyperbolic-functions-13",
+   "unit": "more-derivatives",
+   "topic": "inverse-hyperbolic-functions",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $\\frac{dy}{dx}$ for $y = \\tanh^{-1}(\\sin x)$ on $-\\frac{\\pi}{2} \\lt x \\lt \\frac{\\pi}{2}$. Simplify to one trig function.",
+   "why": {
+    "correct": "$\\frac{1}{1 - \\sin^2 x} \\cdot \\cos x = \\frac{\\cos x}{\\cos^2 x} = \\sec x$."
+   },
+   "expr": {
+    "answer": "sec(x)",
+    "lhs": "\\frac{dy}{dx} =",
+    "domain": [
+     -1.4,
+     1.4
+    ],
+    "mistakes": [
+     {
+      "expr": "sec(x)^2",
+      "why": "Multiply by the derivative of the inside, $\\cos x$."
+     },
+     {
+      "expr": "cos(x)/(1+sin(x)^2)",
+      "why": "For $\\tanh^{-1}$ the bottom is $1 - u^2$."
+     },
+     {
+      "expr": "cos(x)",
+      "why": "You lost the bottom, $1 - \\sin^2 x = \\cos^2 x$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-hyperbolic-functions-14",
+   "unit": "more-derivatives",
+   "topic": "inverse-hyperbolic-functions",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which derivatives are right on the stated intervals? Select all that apply.",
+   "options": [
+    "$\\frac{d}{dx}\\left(\\tanh^{-1} x\\right) = \\frac{1}{1 + x^2}$ for $|x| \\lt 1$",
+    "$\\frac{d}{dx}\\left(\\cosh^{-1} x\\right) = \\frac{1}{\\sqrt{x^2 - 1}}$ for $x \\gt 1$",
+    "$\\frac{d}{dx}\\left(\\sinh^{-1} x\\right) = \\frac{1}{\\sqrt{1 - x^2}}$ for $|x| \\lt 1$",
+    "$\\frac{d}{dx}\\left(\\coth^{-1} x\\right) = \\frac{1}{1 - x^2}$ for $|x| \\gt 1$",
+    "$\\frac{d}{dx}\\left(\\cosh^{-1} x\\right) = -\\frac{1}{\\sqrt{x^2 - 1}}$ for $x \\gt 1$"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Test each formula with the graph: does the function climb or fall, and where does it exist?",
+    "options": [
+     "That is the ordinary arctangent. Here the bottom is $1 - x^2$.",
+     "Right. At $x = 1$ itself the graph is vertical.",
+     "That is the ordinary arcsine.",
+     "Right: the same formula as for $\\tanh^{-1} x$, on the other side of 1. There it is negative.",
+     "The minus sign belongs to the ordinary arccosine. $\\cosh^{-1} x$ climbs."
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-hyperbolic-functions-15",
+   "unit": "more-derivatives",
+   "topic": "inverse-hyperbolic-functions",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For large $x$, $\\sinh^{-1} x$ and $\\ln x$ differ by almost the same amount everywhere. Find $\\lim_{x \\to \\infty}\\left(\\sinh^{-1} x - \\ln x\\right)$ exactly.",
+   "why": {
+    "correct": "$\\ln\\left(x + \\sqrt{x^2 + 1}\\right) - \\ln x = \\ln\\left(1 + \\sqrt{1 + \\frac{1}{x^2}}\\right)$, and this goes to $\\ln(1 + 1) = \\ln 2$."
+   },
+   "expr": {
+    "answer": "ln(2)",
+    "lhs": "\\lim =",
+    "mistakes": [
+     {
+      "expr": "0",
+      "why": "The root is close to $x$, so the inside is close to $2x$ and not to $x$."
+     },
+     {
+      "expr": "2",
+      "why": "The quotient of the two insides goes to 2. The difference of the logarithms goes to $\\ln 2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-inverse-hyperbolic-functions-16",
+   "unit": "more-derivatives",
+   "topic": "inverse-hyperbolic-functions",
+   "type": "specific",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Derive the log form of $\\sinh^{-1} x$.",
+   "why": {
+    "correct": "$\\sqrt{x^2 + 1}$ is larger than $|x|$, so the minus sign would give a negative number."
+   },
+   "specific": {
+    "frame": "Let $y = \\sinh^{-1} x$, so $e^y - e^{-y}$ = {a}. Multiply by $e^y$ and collect: {b}. The quadratic formula gives $e^y = x \\pm \\sqrt{x^2 + 1}$. We keep the plus because {c}. Now take the logarithm.",
+    "slots": {
+     "a": {
+      "label": "From the definition",
+      "options": [
+       "$2x$",
+       "$x$",
+       "$\\frac{x}{2}$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "$\\sinh y$ is half of the difference, so the difference is twice as large.",
+       "2": "$\\frac{e^y - e^{-y}}{2} = x$. Multiply by 2."
+      }
+     },
+     "b": {
+      "label": "The quadratic equation",
+      "options": [
+       "$(e^y)^2 - 2xe^y - 1 = 0$",
+       "$(e^y)^2 - 2xe^y + 1 = 0$",
+       "$(e^y)^2 - 2x - 1 = 0$"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "$e^{-y} \\cdot e^y = 1$ comes with a minus sign.",
+       "2": "The right side is multiplied by $e^y$ as well."
+      }
+     },
+     "c": {
+      "label": "The reason",
+      "options": [
+       "$e^y$ is positive",
+       "$x$ is positive",
+       "a root has one value"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "$x$ may be any real number here.",
+       "2": "Both signs solve the quadratic equation. Another condition decides."
+      }
+     }
+    },
+    "model": "$e^y = x + \\sqrt{x^2 + 1}$, since $x - \\sqrt{x^2 + 1}$ is negative. So $\\sinh^{-1} x = \\ln\\left(x + \\sqrt{x^2 + 1}\\right)$."
+   }
+  }
+ ]
+}
