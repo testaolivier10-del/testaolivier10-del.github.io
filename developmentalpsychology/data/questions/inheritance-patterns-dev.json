@@ -1,0 +1,683 @@
+{
+ "stimuli": {
+  "inheritance-patterns-dev-s1": {
+   "kind": "pedigree",
+   "title": "Hearing in the Okafor family",
+   "invented": true,
+   "text": "A form of deafness present at birth runs in this family. Filled symbols are people with it. It is caused by a recessive allele <i>d</i> of a gene on an autosome. The other allele is <i>D</i>. Everyone else in the family hears.",
+   "pedigree": {
+    "trait": "deafness from birth",
+    "mode": "AR",
+    "people": [
+     {
+      "id": "I-1",
+      "sex": "m"
+     },
+     {
+      "id": "I-2",
+      "sex": "f"
+     },
+     {
+      "id": "II-1",
+      "sex": "f",
+      "affected": true,
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-2",
+      "sex": "m",
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-3",
+      "sex": "f"
+     },
+     {
+      "id": "III-1",
+      "sex": "m",
+      "parents": [
+       "II-2",
+       "II-3"
+      ]
+     },
+     {
+      "id": "III-2",
+      "sex": "f",
+      "affected": true,
+      "parents": [
+       "II-2",
+       "II-3"
+      ]
+     }
+    ]
+   }
+  },
+  "inheritance-patterns-dev-s2": {
+   "kind": "quantitative",
+   "title": "Color vision and the X",
+   "text": "Red-green color vision deficiency makes some reds and greens hard to tell apart. The common forms are recessive, and the genes are on the X chromosome. Write the allele as <i>c</i> and the usual one as <i>C</i>. Rosa has typical color vision and is a carrier. Her partner Emil has typical color vision.",
+   "invented": true,
+   "table": {
+    "caption": "Their possible children (invented data for practice)",
+    "cols": [
+     "",
+     "X<sup><i>C</i></sup> from Emil",
+     "Y from Emil"
+    ],
+    "rows": [
+     [
+      "X<sup><i>C</i></sup> from Rosa",
+      "daughter, typical",
+      "son, typical"
+     ],
+     [
+      "X<sup><i>c</i></sup> from Rosa",
+      "daughter, carrier",
+      "?"
+     ]
+    ]
+   }
+  },
+  "inheritance-patterns-dev-s3": {
+   "kind": "quantitative",
+   "title": "Height in a volleyball club",
+   "text": "A coach collects the adult heights of club members, all women of one country and age group.",
+   "invented": true,
+   "table": {
+    "caption": "Heights in the club (invented data for practice)",
+    "cols": [
+     "Height (cm)",
+     "Members"
+    ],
+    "rows": [
+     [
+      "150 to 154",
+      "3"
+     ],
+     [
+      "155 to 159",
+      "9"
+     ],
+     [
+      "160 to 164",
+      "18"
+     ],
+     [
+      "165 to 169",
+      "19"
+     ],
+     [
+      "170 to 174",
+      "8"
+     ],
+     [
+      "175 to 179",
+      "3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "dvp-inheritance-patterns-dev-1",
+   "unit": "genes-environment",
+   "topic": "inheritance-patterns-dev",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between a genotype and a phenotype?",
+   "options": [
+    "A genotype changes with daily life, a phenotype stays fixed",
+    "A genotype is for males, a phenotype for females",
+    "A genotype is dominant, a phenotype is recessive",
+    "A genotype is the alleles, a phenotype is what shows"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Geno for genes, pheno for what appears.",
+    "options": [
+     "It is closer to the reverse: the alleles stay and the outcome can change.",
+     "Both words apply to everyone.",
+     "Dominant and recessive describe alleles.",
+     "Right: the phenotype grows out of the genotype together with the environment."
+    ]
+   }
+  },
+  {
+   "id": "dvp-inheritance-patterns-dev-2",
+   "unit": "genes-environment",
+   "topic": "inheritance-patterns-dev",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A trait such as height is called polygenic. What does that mean?",
+   "options": [
+    "Many genes each add a small effect",
+    "One gene has many effects in the body",
+    "The gene for it has many recessive copies",
+    "It is passed on through many generations"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Poly means many. Nearly every psychological trait is polygenic.",
+    "options": [
+     "Right: thousands of places in the DNA are linked to height, and food and health matter too.",
+     "That is a different idea. Here many genes act on one trait.",
+     "The word counts genes, not copies of an allele.",
+     "Every inherited trait can be. The word is about the number of genes."
+    ]
+   }
+  },
+  {
+   "id": "dvp-inheritance-patterns-dev-3",
+   "unit": "genes-environment",
+   "topic": "inheritance-patterns-dev",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What are the genotypes of I-1 and I-2?",
+   "stimulus": "inheritance-patterns-dev-s1",
+   "options": [
+    "<i>DD</i> and <i>dd</i>",
+    "<i>DD</i> and <i>Dd</i>",
+    "<i>Dd</i> and <i>Dd</i>",
+    "<i>dd</i> and <i>dd</i>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two hearing parents with a deaf child: each must carry the recessive allele.",
+    "options": [
+     "A person with <i>dd</i> would be deaf, and neither is.",
+     "A <i>DD</i> parent cannot give a <i>d</i>, so II-1 could not be <i>dd</i>.",
+     "Right: both hear, and each gave a <i>d</i> to II-1.",
+     "Both would be deaf."
+    ]
+   }
+  },
+  {
+   "id": "dvp-inheritance-patterns-dev-4",
+   "unit": "genes-environment",
+   "topic": "inheritance-patterns-dev",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the chance, as a percent, that any one child of I-1 and I-2 would be deaf?",
+   "stimulus": "inheritance-patterns-dev-s1",
+   "why": {
+    "correct": "Each parent passes on <i>d</i> half of the time: $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4} = 25\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "crossProb",
+       "args": [
+        "Dd",
+        "Dd",
+        "dd"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the chance of getting <i>d</i> from one parent. It must come from both."
+     },
+     {
+      "value": 75,
+      "why": "That is the chance of a hearing child."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-inheritance-patterns-dev-5",
+   "unit": "genes-environment",
+   "topic": "inheritance-patterns-dev",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "II-2 hears, and he turned out to be a carrier. Before he had children, what was the chance, as a percent, that a hearing child of I-1 and I-2 is a carrier?",
+   "stimulus": "inheritance-patterns-dev-s1",
+   "why": {
+    "correct": "The four equally likely results are <i>DD</i>, <i>Dd</i>, <i>dD</i> and <i>dd</i>. He hears, so <i>dd</i> is out. Of the three left, two are carriers: $\\frac{2}{3} = 67\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      2,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That counts all four results. Cross out <i>dd</i> first, because he hears."
+     },
+     {
+      "value": 25,
+      "why": "That is the chance of <i>dd</i>, which he does not have."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-inheritance-patterns-dev-6",
+   "unit": "genes-environment",
+   "topic": "inheritance-patterns-dev",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "II-2 and II-3 have a deaf daughter. They say, \"We already have one, so the next child will hear.\" What is wrong with that?",
+   "stimulus": "inheritance-patterns-dev-s1",
+   "options": [
+    "The next child will be deaf too, because carriers pass it on",
+    "Each child is a new draw with the same chance",
+    "The chance falls by half with each child",
+    "The couple are unable to have a hearing child"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Chance has no memory. One in four does not mean one of every four children.",
+    "options": [
+     "The chance is 1 in 4 each time.",
+     "Right: every egg and sperm is a fresh draw, so the chance stays 1 in 4.",
+     "Earlier children do not change the eggs and sperm that follow.",
+     "They already have one, III-1."
+    ]
+   }
+  },
+  {
+   "id": "dvp-inheritance-patterns-dev-7",
+   "unit": "genes-environment",
+   "topic": "inheritance-patterns-dev",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What belongs in the empty box?",
+   "stimulus": "inheritance-patterns-dev-s2",
+   "options": [
+    "Son with the deficiency",
+    "Son who is a carrier",
+    "Son with typical vision",
+    "Daughter with the deficiency"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With one X, a single recessive allele is enough to show.",
+    "options": [
+     "Right: his one X carries <i>c</i>, and the Y has no copy of the gene to cover it.",
+     "A carrier has a usual copy as well. He has one X and no second copy.",
+     "That needs an X with <i>C</i>.",
+     "A child who gets the Y develops as a son in this example."
+    ]
+   }
+  },
+  {
+   "id": "dvp-inheritance-patterns-dev-8",
+   "unit": "genes-environment",
+   "topic": "inheritance-patterns-dev",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of their sons are expected to have the deficiency?",
+   "stimulus": "inheritance-patterns-dev-s2",
+   "why": {
+    "correct": "A son gets his X from Rosa. Half of her eggs carry <i>c</i>, so 50% of sons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "crossProb",
+       "args": [
+        "Cc",
+        "CC",
+        "c_"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is the share of all their children. The question asks about sons."
+     },
+     {
+      "value": 100,
+      "why": "Rosa has a usual copy too, and half of her eggs carry it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-inheritance-patterns-dev-9",
+   "unit": "genes-environment",
+   "topic": "inheritance-patterns-dev",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "About 8% of men and 0.5% of women with roots in northern Europe have this deficiency. Why is it so much rarer in women?",
+   "stimulus": "inheritance-patterns-dev-s2",
+   "options": [
+    "Women get both of their X chromosomes from the father",
+    "The allele is harmful to girls before birth",
+    "Women have a gene for color on the Y",
+    "A woman needs the allele on both X chromosomes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If 8% of X chromosomes carry it, about 0.08 × 0.08 = 0.6% of women would have two.",
+    "options": [
+     "They get one from each parent.",
+     "Nothing in the pattern suggests that, and carriers are common.",
+     "Women usually have no Y.",
+     "Right: two copies are far less likely than one, and one usual copy is normally enough."
+    ]
+   }
+  },
+  {
+   "id": "dvp-inheritance-patterns-dev-10",
+   "unit": "genes-environment",
+   "topic": "inheritance-patterns-dev",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Emil's brother has the deficiency and a partner with two usual copies. What should they expect?",
+   "stimulus": "inheritance-patterns-dev-s2",
+   "options": [
+    "Their sons will have the deficiency",
+    "Their daughters will be carriers",
+    "Half of their daughters will have the deficiency",
+    "Their daughters and sons will be free of the allele"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fathers give an X to daughters and a Y to sons.",
+    "options": [
+     "A son gets the father's Y, not his X.",
+     "Right: each daughter gets his one X, with <i>c</i>, and a usual X from her mother.",
+     "The mother gives each daughter a usual copy.",
+     "He passes his X to each daughter."
+    ]
+   }
+  },
+  {
+   "id": "dvp-inheritance-patterns-dev-11",
+   "unit": "genes-environment",
+   "topic": "inheritance-patterns-dev",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the 60 members are from 160 to 169 cm tall?",
+   "stimulus": "inheritance-patterns-dev-s3",
+   "why": {
+    "correct": "$18 + 19 = 37$, and $\\frac{37}{60} = 62\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      37,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        18,
+        60
+       ]
+      },
+      "why": "That is one row. The range covers two rows."
+     },
+     {
+      "value": 37,
+      "why": "That is the number of members. Divide by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-inheritance-patterns-dev-12",
+   "unit": "genes-environment",
+   "topic": "inheritance-patterns-dev",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What in the table suggests that height does not follow a one-gene pattern?",
+   "stimulus": "inheritance-patterns-dev-s3",
+   "options": [
+    "Most members are taller than 150 cm",
+    "The members come from one country and one age group",
+    "Heights run smoothly with most in the middle",
+    "Few members are taller than 175 cm"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many small effects add up to a smooth, hump-shaped spread.",
+    "options": [
+     "The size of the numbers says nothing about the number of genes.",
+     "That describes who was measured.",
+     "Right: one gene with two alleles would tend to give two or three separate groups.",
+     "A thin upper end fits, but it is the smooth hump as a whole that tells."
+    ]
+   }
+  },
+  {
+   "id": "dvp-inheritance-patterns-dev-13",
+   "unit": "genes-environment",
+   "topic": "inheritance-patterns-dev",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A tall mother and a tall father have a daughter of average height. Which explanation fits polygenic inheritance best?",
+   "stimulus": "inheritance-patterns-dev-s3",
+   "options": [
+    "She drew fewer of the height-raising alleles, or grew up in different conditions",
+    "Tallness is recessive, so it skips a generation and will show up in her children",
+    "She inherited height from just one parent, who carried short alleles",
+    "Her genes for height were switched off by her father's"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With many genes, children scatter around what their parents would lead you to expect.",
+    "options": [
+     "Right: parents pass on a random half of their alleles, and food and illness count too.",
+     "Skipping generations is a one-gene pattern. Height involves thousands of places in the DNA.",
+     "She got half of her genes from each.",
+     "Nothing like that is needed to explain an ordinary draw."
+    ]
+   }
+  },
+  {
+   "id": "dvp-inheritance-patterns-dev-14",
+   "unit": "genes-environment",
+   "topic": "inheritance-patterns-dev",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about dominant alleles are correct? Select all that apply.",
+   "options": [
+    "A dominant allele becomes more common with time",
+    "One copy is enough for it to show",
+    "A dominant allele is the healthy version",
+    "It destroys the recessive allele beside it"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Dominant is about what shows. It says nothing about strength, health or numbers.",
+    "options": [
+     "How common an allele is depends on other things. Many conditions with dominant alleles are rare.",
+     "Correct: that is what the word means.",
+     "Some health conditions are dominant, Huntington disease for one.",
+     "The other allele stays and can be passed on."
+    ]
+   }
+  },
+  {
+   "id": "dvp-inheritance-patterns-dev-15",
+   "unit": "genes-environment",
+   "topic": "inheritance-patterns-dev",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In family A a condition shows up in a child although neither parent has it. In family B each affected person has an affected parent, and about half of the children of affected people have it. Which readings fit? Select all that apply.",
+   "options": [
+    "Family A fits a recessive allele on an autosome",
+    "Family B fits a recessive allele on an autosome",
+    "Family B fits a dominant allele",
+    "Family A shows that genes play no part"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Ask first: do affected people have affected parents?",
+    "options": [
+     "Fits: two carriers can have an affected child.",
+     "Recessive conditions usually appear in children of unaffected carriers.",
+     "Fits: one copy from one parent is enough, so half of the children are expected to have it.",
+     "An unaffected parent can carry the allele."
+    ]
+   }
+  },
+  {
+   "id": "dvp-inheritance-patterns-dev-16",
+   "unit": "genes-environment",
+   "topic": "inheritance-patterns-dev",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One parent has type AB blood and the other has type O. The A and B alleles both show when present, and O is recessive. What percent of their children are expected to have type A?",
+   "why": {
+    "correct": "The AB parent gives an A allele to about half of the children and a B allele to the rest. The other parent gives O. Half of the children are AO, which is type A, and half are BO, type B: 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "Only the AB parent has two different alleles to give, so there are two outcomes, not four."
+     },
+     {
+      "value": 100,
+      "why": "Half of the children get B in place of A."
+     }
+    ]
+   }
+  },
+  {
+   "id": "dvp-inheritance-patterns-dev-17",
+   "unit": "genes-environment",
+   "topic": "inheritance-patterns-dev",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about a trait that is linked to one gene.",
+   "why": {
+    "correct": "Carriers have one copy and no condition."
+   },
+   "specific": {
+    "frame": "A person with two different alleles is ___. If the trait does not show in that person, its allele is ___, and the person is a ___.",
+    "slots": {
+     "a": {
+      "label": "Genotype",
+      "options": [
+       "heterozygous",
+       "homozygous"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That means two of the same allele."
+      }
+     },
+     "b": {
+      "label": "Allele",
+      "options": [
+       "recessive",
+       "dominant"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A dominant allele shows with one copy."
+      }
+     },
+     "c": {
+      "label": "Person",
+      "options": [
+       "carrier",
+       "twin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Twins share a pregnancy. The word here is for someone who can pass on an allele that does not show."
+      }
+     }
+    },
+    "model": "A person with two different alleles is heterozygous. If the trait does not show in that person, its allele is recessive, and the person is a carrier."
+   }
+  }
+ ]
+}

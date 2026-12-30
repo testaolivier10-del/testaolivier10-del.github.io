@@ -478,7 +478,8 @@
    "kind": "concept",
    "practices": [
     1,
-    2
+    2,
+    4
    ],
    "searchPhrase": "patterns of inheritance explained"
   },
@@ -2220,6 +2221,104 @@
    "taughtIn": "genes-chromosomes-dev",
    "dependsOn": [
     "gamete"
+   ]
+  },
+  {
+   "id": "allele",
+   "term": "allele",
+   "aliases": [
+    "alleles"
+   ],
+   "taughtIn": "inheritance-patterns-dev",
+   "dependsOn": [
+    "gene"
+   ]
+  },
+  {
+   "id": "genotype",
+   "term": "genotype",
+   "aliases": [
+    "genotypes"
+   ],
+   "taughtIn": "inheritance-patterns-dev",
+   "dependsOn": [
+    "allele"
+   ]
+  },
+  {
+   "id": "phenotype",
+   "term": "phenotype",
+   "aliases": [
+    "phenotypes"
+   ],
+   "taughtIn": "inheritance-patterns-dev",
+   "dependsOn": [
+    "genotype"
+   ]
+  },
+  {
+   "id": "homozygous",
+   "term": "homozygous",
+   "aliases": [],
+   "taughtIn": "inheritance-patterns-dev",
+   "dependsOn": [
+    "allele"
+   ]
+  },
+  {
+   "id": "heterozygous",
+   "term": "heterozygous",
+   "aliases": [],
+   "taughtIn": "inheritance-patterns-dev",
+   "dependsOn": [
+    "allele"
+   ]
+  },
+  {
+   "id": "dominant-recessive",
+   "term": "dominant and recessive alleles",
+   "aliases": [
+    "dominant allele",
+    "recessive allele",
+    "recessive"
+   ],
+   "taughtIn": "inheritance-patterns-dev",
+   "dependsOn": [
+    "allele",
+    "phenotype"
+   ]
+  },
+  {
+   "id": "carrier",
+   "term": "carrier (genetics)",
+   "aliases": [],
+   "taughtIn": "inheritance-patterns-dev",
+   "dependsOn": [
+    "dominant-recessive"
+   ]
+  },
+  {
+   "id": "x-linked",
+   "term": "X-linked inheritance",
+   "aliases": [
+    "X-linked"
+   ],
+   "taughtIn": "inheritance-patterns-dev",
+   "dependsOn": [
+    "sex-chromosome",
+    "dominant-recessive"
+   ]
+  },
+  {
+   "id": "polygenic",
+   "term": "polygenic inheritance",
+   "aliases": [
+    "polygenic"
+   ],
+   "taughtIn": "inheritance-patterns-dev",
+   "dependsOn": [
+    "gene",
+    "phenotype"
    ]
   }
  ],

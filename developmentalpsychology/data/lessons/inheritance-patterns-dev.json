@@ -1,0 +1,72 @@
+{
+ "topic": "inheritance-patterns-dev",
+ "hook": "Two parents hear every whisper. Their daughter is born deaf, for a reason written in their genes. Nothing went wrong in the pregnancy, and nobody in living memory had been deaf. How can a trait hide for generations and then appear?",
+ "prereq": [
+  {
+   "q": "How many copies of most genes does a person have?",
+   "options": [
+    "Two, one from each parent",
+    "One, from either parent",
+    "Four, one from each grandparent"
+   ],
+   "correct": 0,
+   "why": "Chromosomes come in pairs, one member from each parent.",
+   "review": "genes-chromosomes-dev"
+  },
+  {
+   "q": "Which chromosome does a father pass to his daughters but not to his sons?",
+   "options": [
+    "The X",
+    "The Y",
+    "Chromosome 1"
+   ],
+   "correct": 0,
+   "why": "Sons get his Y. Daughters get his X.",
+   "review": "genes-chromosomes-dev"
+  }
+ ],
+ "figure": {
+  "figure": "dvp-two-carriers",
+  "caption": "Each parent gives one of two alleles. Count the four results."
+ },
+ "chain": [
+  {
+   "cause": "A gene has more than one allele",
+   "effect": "two parents can pass on different versions"
+  },
+  {
+   "cause": "A recessive allele sits beside a dominant one",
+   "effect": "it does not show, and the person is a carrier"
+  },
+  {
+   "cause": "Two carriers have a child",
+   "effect": "each time the chance is 1 in 4 that the child gets both recessive copies"
+  },
+  {
+   "cause": "Many genes act on one trait",
+   "effect": "people spread out smoothly instead of falling into types"
+  }
+ ],
+ "ideas": [
+  "Genotype is the alleles. Phenotype is what shows.",
+  "Two carriers: 1/4 affected, 1/2 carriers, 1/4 neither.",
+  "One affected parent, dominant allele: 1/2 for each child.",
+  "X-linked recessive: mostly males, passed on through mothers who carry it.",
+  "Personality, intelligence and height are polygenic and shaped by experience as well."
+ ],
+ "misconception": {
+  "wrong": "With a 1 in 4 chance, a couple with one affected child will have three unaffected ones.",
+  "right": "Each child is a new draw. The chance is 1 in 4 every time, whatever came before."
+ },
+ "check": [
+  "dvp-inheritance-patterns-dev-1",
+  "dvp-inheritance-patterns-dev-2",
+  "dvp-inheritance-patterns-dev-3",
+  "dvp-inheritance-patterns-dev-4",
+  "dvp-inheritance-patterns-dev-5",
+  "dvp-inheritance-patterns-dev-7",
+  "dvp-inheritance-patterns-dev-8",
+  "dvp-inheritance-patterns-dev-14"
+ ],
+ "summary": "Alleles are versions of a gene. A dominant allele shows with one copy, a recessive one needs no dominant copy beside it. Carriers have one recessive allele and no condition. Genes on the X show recessive alleles more often in males. Most traits that psychologists study are polygenic, so they vary smoothly and depend on the environment too."
+}
