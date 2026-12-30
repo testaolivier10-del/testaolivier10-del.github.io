@@ -1,0 +1,674 @@
+{
+ "stimuli": {
+  "segregation-s1": {
+   "kind": "quantitative",
+   "title": "Forty years of numbers",
+   "text": "The table shows the average dissimilarity index for metropolitan areas in the United States.",
+   "source": "John Logan and Brian Stults, Brown University, report of August 12, 2021, from census data",
+   "table": {
+    "caption": "Average dissimilarity index",
+    "cols": [
+     "Groups compared",
+     "1980",
+     "2000",
+     "2020"
+    ],
+    "rows": [
+     [
+      "Black and white",
+      "72.7",
+      "63.3",
+      "55.2"
+     ],
+     [
+      "Hispanic and white",
+      "50.2",
+      "50.6",
+      "45.3"
+     ],
+     [
+      "Asian and white",
+      "40.4",
+      "41.4",
+      "40.0"
+     ]
+    ]
+   }
+  },
+  "segregation-s2": {
+   "kind": "quantitative",
+   "title": "Four neighborhoods in Dunmore",
+   "text": "A small city has 1,000 Black and 4,000 white residents. This is where they live.",
+   "invented": true,
+   "table": {
+    "caption": "Where people live (invented data for practice)",
+    "cols": [
+     "Neighborhood",
+     "Black residents",
+     "White residents",
+     "Part of all Black residents",
+     "Part of all white residents"
+    ],
+    "rows": [
+     [
+      "Riverside",
+      "600",
+      "400",
+      "60%",
+      "10%"
+     ],
+     [
+      "Mill End",
+      "300",
+      "600",
+      "30%",
+      "15%"
+     ],
+     [
+      "Oak Park",
+      "60",
+      "1,400",
+      "6%",
+      "35%"
+     ],
+     [
+      "Heights",
+      "40",
+      "1,600",
+      "4%",
+      "40%"
+     ]
+    ]
+   }
+  },
+  "segregation-s3": {
+   "kind": "text",
+   "title": "Three papers from an attic",
+   "text": "Read the passage. Then answer the questions.",
+   "source": "Invented passage for practice",
+   "passage": "<p><b>From a deed, 1931:</b> ‘No part of this property shall be sold, leased or rented to any person not of the white race.’</p><p><b>From a loan office, 1938:</b> ‘District D-7. Houses fair, streets clean. Shifting to colored. Marked in red. No long loans advised.’</p><p><b>From a notebook of a young couple, 1974:</b> ‘The agent was charming. We asked for the west side. He said nothing was open and drove us east, to ‘people you’ll like’. Our white friends saw four houses on the west side that week.’</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "sgy-segregation-1",
+   "unit": "race-ethnicity",
+   "topic": "segregation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a dissimilarity index of 60 mean?",
+   "options": [
+    "60% of the city's people belong to the larger group",
+    "In 60 of 100 neighborhoods the people belong to one single group",
+    "60% of the people say that they want to live apart",
+    "60% of one group would have to move for an even spread"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many researchers call 60 and above high, 30 to 60 moderate, and less than 30 low.",
+    "options": [
+     "The index is about how groups are spread, not about their size.",
+     "It does not count neighborhoods of one group.",
+     "It measures where people live, not what they wish.",
+     "Right: 0 means evenly mixed, 100 means fully apart."
+    ]
+   }
+  },
+  {
+   "id": "sgy-segregation-2",
+   "unit": "race-ethnicity",
+   "topic": "segregation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many points did the Black and white index fall from 1980 to 2020?",
+   "stimulus": "segregation-s1",
+   "why": {
+    "correct": "$72.7 - 55.2 = 17.5$ points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      72.7,
+      55.2
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "tol": 0.1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 9.4,
+      "why": "That is the fall from 1980 to 2000."
+     },
+     {
+      "value": 24.1,
+      "why": "That is the fall in percent of the first value. The question asks for points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-segregation-3",
+   "unit": "race-ethnicity",
+   "topic": "segregation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which description fits the table best?",
+   "stimulus": "segregation-s1",
+   "options": [
+    "Segregation has ended for each of the three pairs of groups",
+    "The Black and white index fell and stays highest",
+    "Asian and white segregation has fallen the most over the years",
+    "Hispanic and white segregation was highest in the year 1980"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In Milwaukee, Detroit, Chicago and New York the Black and white index was still about 74 to 75 in 2020.",
+    "options": [
+     "All three values are at 40 or more in 2020.",
+     "Right: 17.5 points down in forty years, and above the other two rows.",
+     "It has hardly moved: 40.4 to 40.0.",
+     "The Black and white value was higher in that year."
+    ]
+   }
+  },
+  {
+   "id": "sgy-segregation-4",
+   "unit": "race-ethnicity",
+   "topic": "segregation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "If the Black and white index went on falling at its average yearly pace of 1980 to 2020, how many years after 2020 would it take to reach 30?",
+   "stimulus": "segregation-s1",
+   "why": {
+    "correct": "The pace is $\\frac{17.5}{40} = 0.4375$ points a year. $\\frac{55.2 - 30}{0.4375} \\approx 58$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        55.2,
+        30
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          72.7,
+          55.2
+         ]
+        },
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "tol": 0.7,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 17.5,
+      "why": "That is the fall so far. Turn it into a yearly pace first."
+     },
+     {
+      "value": 126,
+      "why": "You took the time to reach 0. The question asks for 30."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-segregation-5",
+   "unit": "race-ethnicity",
+   "topic": "segregation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the residents of Riverside are Black?",
+   "stimulus": "segregation-s2",
+   "why": {
+    "correct": "$\\frac{600}{600 + 400} = 60\\%$, in a city where one resident in five is Black."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      600,
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the share of Black residents in the whole city."
+     },
+     {
+      "value": 150,
+      "why": "You divided 600 by 400. Divide by all people in Riverside."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-segregation-6",
+   "unit": "race-ethnicity",
+   "topic": "segregation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "The index is half the sum of the gaps between the last two columns. What is it for Dunmore?",
+   "stimulus": "segregation-s2",
+   "why": {
+    "correct": "Gaps: 50, 15, 29, 36. Their sum is 130, and half of it is 65."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          60,
+          10
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          30,
+          15
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          35,
+          6
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          40,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "points",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 130,
+      "why": "You forgot to take half. Without it, each move would count twice."
+     },
+     {
+      "value": 32.5,
+      "why": "You divided by the four neighborhoods. Take half of the sum."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sgy-segregation-7",
+   "unit": "race-ethnicity",
+   "topic": "segregation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose 200 white families move into Riverside, and rents there double. The index falls. What does the index not show?",
+   "stimulus": "segregation-s2",
+   "options": [
+    "Whether Riverside has become more mixed",
+    "Whether the old residents can stay",
+    "Whether groups are spread more evenly",
+    "Whether the city has two groups"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A measure answers one question. Ask what else is changing.",
+    "options": [
+     "The index picks up mixing.",
+     "Right: falling numbers can go with being pushed out.",
+     "This is exactly what it measures.",
+     "It is built on two groups."
+    ]
+   }
+  },
+  {
+   "id": "sgy-segregation-8",
+   "unit": "race-ethnicity",
+   "topic": "segregation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the clause in the deed called?",
+   "stimulus": "segregation-s3",
+   "options": [
+    "A restrictive covenant",
+    "Exclusionary zoning",
+    "Racial steering",
+    "Blockbusting"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In Shelley v. Kraemer, 1948, the Supreme Court barred courts from enforcing such clauses. Old deeds still hold the words.",
+    "options": [
+     "Right: a private contract kept people out by race.",
+     "That is a rule of a town about lots and buildings.",
+     "That is what an agent does when showing homes.",
+     "That is scaring owners into selling."
+    ]
+   }
+  },
+  {
+   "id": "sgy-segregation-9",
+   "unit": "race-ethnicity",
+   "topic": "segregation",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which detail in the second paper shows that race decided, and not the state of the houses?",
+   "stimulus": "segregation-s3",
+   "options": [
+    "The district has a letter and a number, which was common",
+    "The paper was written in a loan office in 1938",
+    "The loan officer advises against long loans",
+    "Fair houses and clean streets are marked in red"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Historians debate how much the maps caused and how much they recorded what lenders did already.",
+    "options": [
+     "All districts had one.",
+     "This tells where and when, not why.",
+     "This is the result. The question is what it was based on.",
+     "Right: the district is refused although its buildings are sound."
+    ]
+   }
+  },
+  {
+   "id": "sgy-segregation-10",
+   "unit": "race-ethnicity",
+   "topic": "segregation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The couple of 1974 suspect racial steering. What would be the best test?",
+   "stimulus": "segregation-s3",
+   "options": [
+    "Ask the agent if he treats his Black and white customers alike",
+    "Count the houses for sale on the west side in 1975",
+    "Send matched Black and white couples to him",
+    "Ask the couple if they liked the houses in the east"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is an audit study. Fair housing groups have used it since the 1970s.",
+    "options": [
+     "He would say yes, and might believe it.",
+     "This does not show who was offered them.",
+     "Right: if the homes shown differ, the reason is hard to deny.",
+     "Their taste is not the question."
+    ]
+   }
+  },
+  {
+   "id": "sgy-segregation-11",
+   "unit": "race-ethnicity",
+   "topic": "segregation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two families earn \\$70,000. One is Black, one is white. In many cities the Black family lives in a neighborhood with more poverty. Why does this matter for the children?",
+   "options": [
+    "Children of the two families have different natural gifts",
+    "Schools, safety, air and contacts come with the address",
+    "The Black family will earn less from the next month on",
+    "Children do not notice where they live until they are grown"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Robert Sampson and Patrick Sharkey have shown how such surroundings are passed on through generations.",
+    "options": [
+     "Nothing supports this, and the address explains much.",
+     "Right: income alone does not buy the same surroundings.",
+     "The case gives both the same income.",
+     "Effects show early, in health and in school."
+    ]
+   }
+  },
+  {
+   "id": "sgy-segregation-12",
+   "unit": "race-ethnicity",
+   "topic": "segregation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which causes of segregation go beyond differences in income? Select all that apply.",
+   "options": [
+    "Agents show homes by the customer's race",
+    "Families remember which suburbs drove people out",
+    "Homes in one suburb cost a million dollars",
+    "A town allows no apartments"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "If income explained it all, rich Black and rich white families would live side by side far more often than they do.",
+    "options": [
+     "Right: race decides, at any income.",
+     "Right: fear and knowledge from the past steer choices.",
+     "Not right: this shuts out by income.",
+     "Not right: this works through price, though it often has racial effects too."
+    ]
+   }
+  },
+  {
+   "id": "sgy-segregation-13",
+   "unit": "race-ethnicity",
+   "topic": "segregation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Thomas Schelling placed coins of two kinds on a board and let each move if fewer than about a third of its neighbors were of its kind. The board soon split into large blocks. What does the model show, and what not?",
+   "options": [
+    "People want full separation; it does not show how they move",
+    "Laws have no effect; it does not show which laws there were",
+    "Coins and people are alike; it does not show the size of a city",
+    "Mild wishes can cause strong separation; not that they did"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A model is a thought made visible. History tells which causes were at work.",
+    "options": [
+     "In the model they are content as a third of the neighbors.",
+     "Laws are left out of the model, so it cannot judge them.",
+     "The likeness is an assumption, not a result.",
+     "Right: it is a possible path, and law and lending were at work in real cities."
+    ]
+   }
+  },
+  {
+   "id": "sgy-segregation-14",
+   "unit": "race-ethnicity",
+   "topic": "segregation",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement.",
+   "why": {
+    "correct": "The act passed a week after Martin Luther King Jr. was killed."
+   },
+   "specific": {
+    "frame": "In the 1930s federal risk maps colored many Black districts red. The practice of refusing loans there is called ___. The Fair Housing Act of ___ banned discrimination in sales and rentals. A town rule that allows just single houses on large lots is ___.",
+    "slots": {
+     "a": {
+      "label": "Refusing loans",
+      "options": [
+       "redlining",
+       "blockbusting"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is scaring white owners into cheap sales."
+      }
+     },
+     "b": {
+      "label": "Year",
+      "options": [
+       "1968",
+       "1896"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In that year the Supreme Court allowed \"separate but equal\"."
+      }
+     },
+     "c": {
+      "label": "Town rule",
+      "options": [
+       "exclusionary zoning",
+       "a restrictive covenant"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That was a clause in a private deed."
+      }
+     }
+    },
+    "model": "Refusing loans in such districts is called redlining. The Fair Housing Act of 1968 banned discrimination in sales and rentals. A rule for large lots alone is exclusionary zoning."
+   }
+  },
+  {
+   "id": "sgy-segregation-15",
+   "unit": "race-ethnicity",
+   "topic": "segregation",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 1955 a man knocks on doors in a white street and says, \"They have bought the corner house. Sell to me now, before your price drops.\" A month later he sells the houses to Black families for much more. What is this?",
+   "options": [
+    "Redlining of the whole district",
+    "Blockbusting",
+    "Exclusionary zoning by the town",
+    "A restrictive covenant on a deed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The Fair Housing Act made it illegal to profit from such scares.",
+    "options": [
+     "That is the refusal of loans or insurance.",
+     "Right: he makes money from fear on one side and from closed doors on the other.",
+     "That is a rule on lots and buildings.",
+     "That would forbid the sale to Black buyers."
+    ]
+   }
+  },
+  {
+   "id": "sgy-segregation-16",
+   "unit": "race-ethnicity",
+   "topic": "segregation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which reading of segregation belongs to a conflict theorist?",
+   "options": [
+    "Owners, lenders and suburbs gained from the lines and guarded them",
+    "People learn from each look and each remark which streets are meant for them and which are not",
+    "Neighborhoods of one group help newcomers to settle and keep a city in working order over the years",
+    "Each family compares prices and moves to the place that gives it the most for what it can afford"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each reading suggests its own evidence: profits, street talk, networks or moves.",
+    "options": [
+     "Right: the question is who profits and who can set the rules.",
+     "This is an interactionist reading.",
+     "This looks for functions, as a functionalist would.",
+     "This is a rational choice reading."
+    ]
+   }
+  },
+  {
+   "id": "sgy-segregation-17",
+   "unit": "race-ethnicity",
+   "topic": "segregation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tract has 4,000 people, and 1,720 of them are below the poverty line. What is its poverty rate, and does it reach the 40% often used to mark concentrated poverty? Give the rate.",
+   "why": {
+    "correct": "$\\frac{1{,}720}{4{,}000} = 43\\%$, so it does."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1720,
+      4000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 57,
+      "why": "That is the share above the line."
+     },
+     {
+      "value": 1720,
+      "why": "That is the number of people. Divide it by 4,000."
+     }
+    ]
+   }
+  }
+ ]
+}
