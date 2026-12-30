@@ -1,0 +1,613 @@
+{
+ "stimuli": {
+  "exponential-derivative-s1": {
+   "kind": "quantitative",
+   "title": "Slopes at zero for four bases",
+   "text": "The table shows $\\frac{a^h - 1}{h}$ for four bases $a$ and smaller and smaller steps $h$. Each number is a secant slope of $y = a^x$ starting at $x = 0$.",
+   "source": "Computed from the formula",
+   "table": {
+    "caption": "Computed secant slopes, rounded to 4 decimals",
+    "cols": [
+     "Base $a$",
+     "$h = 0.1$",
+     "$h = 0.01$",
+     "$h = 0.001$",
+     "$h = 0.0001$"
+    ],
+    "rows": [
+     [
+      "0.5",
+      "-0.6697",
+      "-0.6908",
+      "-0.6929",
+      "-0.6931"
+     ],
+     [
+      "2",
+      "0.7177",
+      "0.6956",
+      "0.6934",
+      "0.6932"
+     ],
+     [
+      "2.5",
+      "0.9596",
+      "0.9205",
+      "0.9167",
+      "0.9163"
+     ],
+     [
+      "3",
+      "1.1612",
+      "1.1047",
+      "1.0992",
+      "1.0987"
+     ]
+    ]
+   }
+  },
+  "exponential-derivative-s2": {
+   "kind": "visual",
+   "title": "A tangent and its triangle",
+   "text": "The graph shows $y = e^x$ and its tangent line at $x = a$. The shaded triangle lies under the tangent, above the $x$-axis, and ends at the vertical line $x = a$.",
+   "invented": true,
+   "figure": "exponential-derivative-tangent"
+  }
+ },
+ "items": [
+  {
+   "id": "ccl-exponential-derivative-1",
+   "unit": "derivative-rules",
+   "topic": "exponential-derivative",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the slope of $y = 2^x$ at $x = 0$? Read it from the table and give two decimals.",
+   "stimulus": "exponential-derivative-s1",
+   "why": {
+    "correct": "The numbers in the row for 2 settle near 0.693, so the slope is about 0.69."
+   },
+   "numeric": {
+    "from": {
+     "fn": "derivAt",
+     "args": [
+      "2^x",
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is the height at 0. The table shows the slopes."
+     },
+     {
+      "value": 0.7177,
+      "why": "That secant uses the largest step. Read toward the smallest step."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponential-derivative-2",
+   "unit": "derivative-rules",
+   "topic": "exponential-derivative",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use your answer to find the slope of $y = 2^x$ at $x = 3$. Give one decimal.",
+   "stimulus": "exponential-derivative-s1",
+   "why": {
+    "correct": "The slope is the slope at 0 times the height: $0.693 \\cdot 2^3 \\approx 5.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "derivAt",
+     "args": [
+      "2^x",
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is $3 \\cdot 2^2$. The power rule does not work when $x$ is the exponent."
+     },
+     {
+      "value": 0.693,
+      "why": "That is the slope at 0. At 3 the graph is 8 times as high and 8 times as steep."
+     },
+     {
+      "value": 8,
+      "why": "That is the height. Multiply it by the slope at 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponential-derivative-3",
+   "unit": "derivative-rules",
+   "topic": "exponential-derivative",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Between which two bases in the table must the number $e$ lie?",
+   "stimulus": "exponential-derivative-s1",
+   "options": [
+    "0.5 and 2",
+    "2 and 2.5",
+    "2.5 and 3",
+    "3 and up"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For $e$ the slope at 0 is exactly 1.",
+    "options": [
+     "Both slopes at 0 are below 1, so the slope 1 is not between them.",
+     "The slopes run from 0.693 to 0.916 and do not reach 1.",
+     "Right: the slope at 0 is 0.916 for 2.5 and 1.099 for 3. The slope 1 lies between.",
+     "For 3 the slope at 0 is above 1 already, and larger bases are steeper."
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponential-derivative-4",
+   "unit": "derivative-rules",
+   "topic": "exponential-derivative",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the rows for 0.5 and 2 show together?",
+   "stimulus": "exponential-derivative-s1",
+   "options": [
+    "$y = 0.5^x$ falls faster than any other curve",
+    "The two graphs have opposite slopes at 0",
+    "The two graphs have the same slope at 0",
+    "$y = 0.5^x$ has negative heights near 0"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Both rows settle near 0.693 in size, and the signs differ.",
+    "options": [
+     "A base closer to 0 falls faster at 0. Compare 0.1, for example.",
+     "Right: $0.5^x = 2^{-x}$, so one graph is the mirror image of the other in the $y$-axis.",
+     "Look at the signs: one is falling and one is rising.",
+     "The heights are positive. The slopes are negative."
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponential-derivative-5",
+   "unit": "derivative-rules",
+   "topic": "exponential-derivative",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Write the slope of the tangent line in terms of $a$.",
+   "stimulus": "exponential-derivative-s2",
+   "why": {
+    "correct": "$\\frac{d}{dx}(e^x) = e^x$, and at $x = a$ this is $e^a$. The slope equals the height of the point."
+   },
+   "expr": {
+    "answer": "e^a",
+    "lhs": "m =",
+    "vars": [
+     "a"
+    ],
+    "domain": [
+     -1,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "a*e^(a-1)",
+      "why": "That is the power rule. It does not apply, because the variable is in the exponent."
+     },
+     {
+      "expr": "e^a*(a-1)",
+      "why": "$a - 1$ is where the line meets the axis. The slope is the derivative at $a$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponential-derivative-6",
+   "unit": "derivative-rules",
+   "topic": "exponential-derivative",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Take $a = 5$. Where does the tangent line cross the $x$-axis?",
+   "stimulus": "exponential-derivative-s2",
+   "why": {
+    "correct": "The line is $y = e^5 + e^5(x - 5)$. It is 0 when $x - 5 = -1$, so $x = 4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The curve is $y = e^x$, not a line through the origin. Set the equation of the tangent equal to 0."
+     },
+     {
+      "value": 6,
+      "why": "The curve rises, so its tangent comes from the lower left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponential-derivative-7",
+   "unit": "derivative-rules",
+   "topic": "exponential-derivative",
+   "type": "expr",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Write the area of the shaded triangle in terms of $a$.",
+   "stimulus": "exponential-derivative-s2",
+   "why": {
+    "correct": "The base runs from $a - 1$ to $a$, so it is 1. The height is $e^a$. The area is $\\frac{1}{2} \\cdot 1 \\cdot e^a$."
+   },
+   "expr": {
+    "answer": "e^a/2",
+    "lhs": "A =",
+    "vars": [
+     "a"
+    ],
+    "domain": [
+     -1,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "e^a",
+      "why": "A triangle has half the area of the rectangle: use $\\frac{1}{2}$."
+     },
+     {
+      "expr": "a*e^a/2",
+      "why": "The base is 1, not $a$: the triangle starts at $a - 1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponential-derivative-8",
+   "unit": "derivative-rules",
+   "topic": "exponential-derivative",
+   "type": "expr",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "One tangent line of $y = e^x$ passes through the origin. What is its slope? Give the exact value.",
+   "stimulus": "exponential-derivative-s2",
+   "why": {
+    "correct": "The tangent at $a$ crosses the $x$-axis at $a - 1$. It passes through the origin when $a = 1$, and there the slope is $e^1 = e$."
+   },
+   "expr": {
+    "answer": "e",
+    "lhs": "m =",
+    "mistakes": [
+     {
+      "expr": "1",
+      "why": "The tangent of slope 1 touches at $(0, 1)$ and passes above the origin."
+     },
+     {
+      "expr": "e^2",
+      "why": "Take $a - 1 = 0$, so $a = 1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponential-derivative-9",
+   "unit": "derivative-rules",
+   "topic": "exponential-derivative",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes $e$ special among all bases?",
+   "options": [
+    "$e^x$ has a derivative, but $3^x$ does not",
+    "$e^x$ grows faster than any other exponential",
+    "The graph of $e^x$ passes through $(0, 1)$",
+    "The graph of $e^x$ has the slope 1 at 0"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With another base an extra constant stays in the derivative.",
+    "options": [
+     "Each $a^x$ with $a \\gt 0$ has a derivative.",
+     "$3^x$ grows faster, for example.",
+     "That holds for each $a^x$.",
+     "Right: so the constant in its derivative is 1, and $e^x$ is its own derivative."
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponential-derivative-10",
+   "unit": "derivative-rules",
+   "topic": "exponential-derivative",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find $f'(x)$ for $f(x) = 3e^x - 2x^5$.",
+   "why": {
+    "correct": "The first term uses the exponential rule and the second the power rule: $f'(x) = 3e^x - 10x^4$."
+   },
+   "expr": {
+    "answer": "3e^x-10x^4",
+    "lhs": "f'(x) =",
+    "mistakes": [
+     {
+      "expr": "3x*e^(x-1)-10x^4",
+      "why": "The exponent $x$ is not a fixed number, so it does not come down."
+     },
+     {
+      "expr": "e^x-10x^4",
+      "why": "The constant factor 3 stays."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponential-derivative-11",
+   "unit": "derivative-rules",
+   "topic": "exponential-derivative",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $\\frac{dy}{dx}$ for $y = e^x + x^e$, where $x \\gt 0$.",
+   "why": {
+    "correct": "In $e^x$ the variable is the exponent: the term stays the same. In $x^e$ the variable is the base and $e$ is a fixed exponent: the power rule gives $e x^{e - 1}$."
+   },
+   "expr": {
+    "answer": "e^x+e*x^(e-1)",
+    "lhs": "\\frac{dy}{dx} =",
+    "domain": [
+     0.5,
+     3
+    ],
+    "mistakes": [
+     {
+      "expr": "e^x+x^e",
+      "why": "$x^e$ is a power function. Use the power rule for it."
+     },
+     {
+      "expr": "x*e^(x-1)+e*x^(e-1)",
+      "why": "$e^x$ is not a power function. It is its own derivative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponential-derivative-12",
+   "unit": "derivative-rules",
+   "topic": "exponential-derivative",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find $g'(x)$ for $g(x) = e^{x + 2} - 4x$. Use a law of exponents first.",
+   "why": {
+    "correct": "$e^{x + 2} = e^2 \\cdot e^x$, and $e^2$ is a constant factor. So $g'(x) = e^2 e^x - 4 = e^{x + 2} - 4$."
+   },
+   "expr": {
+    "answer": "e^(x+2)-4",
+    "lhs": "g'(x) =",
+    "domain": [
+     -2,
+     2
+    ],
+    "mistakes": [
+     {
+      "expr": "(x+2)*e^(x+1)-4",
+      "why": "The exponent does not come down. Split off the constant factor $e^2$."
+     },
+     {
+      "expr": "e^x-4",
+      "why": "The factor $e^2$ stays in front."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponential-derivative-13",
+   "unit": "derivative-rules",
+   "topic": "exponential-derivative",
+   "type": "expr",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which $x$ does $f(x) = e^x - 7x$ have a horizontal tangent line? Give the exact value.",
+   "why": {
+    "correct": "$f'(x) = e^x - 7 = 0$, so $e^x = 7$ and $x = \\ln 7 \\approx 1.95$."
+   },
+   "expr": {
+    "answer": "ln(7)",
+    "lhs": "x =",
+    "mistakes": [
+     {
+      "expr": "7",
+      "why": "Solve $e^x = 7$ for $x$ with a logarithm."
+     },
+     {
+      "expr": "e^7",
+      "why": "The logarithm undoes $e^x$: $x = \\ln 7$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponential-derivative-14",
+   "unit": "derivative-rules",
+   "topic": "exponential-derivative",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is $\\lim_{h \\to 0} \\frac{e^{2 + h} - e^2}{h}$ ?",
+   "options": [
+    "$e^2$",
+    "$1$",
+    "$0$",
+    "$2e$"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Factor the top: $e^2 \\cdot \\frac{e^h - 1}{h} \\to e^2 \\cdot 1$.",
+    "options": [
+     "Right: this is the definition of the derivative of $e^x$ at $x = 2$.",
+     "That is $\\lim_{h \\to 0} \\frac{e^h - 1}{h}$. Here a factor $e^2$ comes out.",
+     "The top goes to 0, and so does the bottom.",
+     "That would come from a power rule with the exponent 2."
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponential-derivative-15",
+   "unit": "derivative-rules",
+   "topic": "exponential-derivative",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For $f(x) = a^x$, why does the factor $a^x$ come out of the limit in $\\lim_{h \\to 0} \\frac{a^x(a^h - 1)}{h}$ ?",
+   "options": [
+    "Because $a^x$ goes to 1",
+    "Because $a^x$ does not depend on $h$",
+    "Because $a^x$ is the same as $a^h$ near 0",
+    "Because $a^x$ is larger than the rest"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The constant multiple law needs a factor that stays fixed while $h$ moves.",
+    "options": [
+     "It goes to 1 when $x \\to 0$. Here $x$ is fixed.",
+     "Right: only $h$ moves, so $a^x$ is a constant for this limit.",
+     "$x$ is a fixed input, and it need not be near 0.",
+     "Size has nothing to do with it. Look at which letter moves."
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponential-derivative-16",
+   "unit": "derivative-rules",
+   "topic": "exponential-derivative",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which functions are equal to their own derivative? Select all that apply.",
+   "options": [
+    "$e^x + 5$",
+    "$-4e^x$",
+    "$x + e^x$",
+    "$e^{x - 3}$",
+    "$e^3$"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "These are the functions $Ce^x$ with a constant $C$.",
+    "options": [
+     "The 5 disappears in the derivative.",
+     "Right: a constant factor stays.",
+     "The derivative is $1 + e^x$.",
+     "Right: it is $e^{-3} \\cdot e^x$, a constant times $e^x$.",
+     "This is a constant, so its derivative is 0."
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponential-derivative-17",
+   "unit": "derivative-rules",
+   "topic": "exponential-derivative",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The tangent line of $y = 4 - 3e^x$ at $x = 0$ crosses the $x$-axis at one point. Find its $x$-coordinate. Type a fraction or three decimals.",
+   "why": {
+    "correct": "At 0 the height is $4 - 3 = 1$ and the slope is $-3$. The line $y = 1 - 3x$ is 0 at $x = \\frac{1}{3}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": -0.3333,
+      "why": "The line starts at the height 1 and falls, so it crosses the axis to the right of 0."
+     },
+     {
+      "value": 1.3333,
+      "why": "The height at 0 is $4 - 3e^0 = 1$, not 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ccl-exponential-derivative-18",
+   "unit": "derivative-rules",
+   "topic": "exponential-derivative",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A number of yeast cells, in thousands, follows $N(t) = 40e^t$ with $t$ in hours. How fast does it grow at the moment when there are 100 thousand cells? Answer in thousands of cells per hour.",
+   "why": {
+    "correct": "$N'(t) = 40e^t = N(t)$. The rate, in thousands per hour, equals the number of thousands present: 100."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1,
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That is the rate at the start, when there are 40 thousand cells."
+     },
+     {
+      "value": 4000,
+      "why": "The factor 40 is already inside $N(t)$."
+     }
+    ]
+   }
+  }
+ ]
+}

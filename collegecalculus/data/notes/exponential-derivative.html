@@ -1,0 +1,56 @@
+<p>The power rule covers $x^2$, where the variable is the base. In $2^x$ the variable is the exponent, and that is a different kind of function. Its derivative turns out to be surprisingly simple. It also explains why mathematicians like the strange number $e$ so much.</p>
+
+<h2>One constant decides it</h2>
+<p>Take $f(x) = a^x$ with a base $a \gt 0$ and go back to the definition:</p>
+<p>$$\frac{a^{x + h} - a^x}{h} = \frac{a^x \cdot a^h - a^x}{h} = a^x \cdot \frac{a^h - 1}{h}$$</p>
+<p>Only $h$ moves in the limit, so $a^x$ is a fixed factor and comes out. What stays inside no longer contains $x$ at all. It is a number that depends on the base alone:</p>
+<p>$$f'(x) = a^x \cdot \lim_{h \to 0} \frac{a^h - 1}{h}$$</p>
+<p>Put $x = 0$ and you see what this number means. It is $f'(0)$, the <b>slope at zero of an exponential</b>. (That the limit exists for each base is proved in more advanced courses. A table makes it easy to believe.) So the derivative is</p>
+<p>$$f'(x) = f'(0) \cdot a^x$$</p>
+<p>In words: the <b>slope is proportional to the height</b>. Where the graph is twice as high, it is twice as steep. No power function does that.</p>
+<div class="worked">
+<p><b>Worked problem: the base 10.</b> Estimate the slope of $y = 10^x$ at $x = 2$.</p>
+<p><b>1. Slope at 0:</b> try small steps. $\frac{10^{0.01} - 1}{0.01} \approx 2.329$ and $\frac{10^{0.0001} - 1}{0.0001} \approx 2.303$. The numbers settle near 2.303.</p>
+<p><b>2. Height at 2:</b> $10^2 = 100$.</p>
+<p><b>3. Multiply:</b> the slope is about $2.303 \cdot 100 = 230.3$.</p>
+<p><b>4. Compare:</b> the power rule would have given $2 \cdot 10^1 = 20$. That is wrong by a wide margin, since $x$ is not the base.</p>
+</div>
+
+<h2>The base that makes the constant 1</h2>
+<figure id="fig-three" data-fig="exponential-derivative-three-bases"><figcaption>All three curves pass through $(0, 1)$. They differ in how steeply they do it.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Base</th><th>Slope at 0</th><th>Derivative</th></tr></thead>
+<tbody>
+<tr><th>2</th><td>about 0.693</td><td>$0.693 \cdot 2^x$</td></tr>
+<tr><th>$e \approx 2.718$</th><td>exactly 1</td><td>$e^x$</td></tr>
+<tr><th>3</th><td>about 1.099</td><td>$1.099 \cdot 3^x$</td></tr>
+</tbody>
+</table>
+<p>For the base 2 the slope at 0 is a bit less than 1, and for 3 it is a bit more. Somewhere between there is a base with the slope exactly 1. That base is the number $e$. Many books take this as the definition of $e$; others start from a limit or from an area. All of these lead to the same number.</p>
+<p>In symbols, $\lim_{h \to 0} \frac{e^h - 1}{h} = 1$. The function $e^x$ is called the <b>natural exponential function</b>, and its rule is the shortest in calculus:</p>
+<p>$$\frac{d}{dx}\left(e^x\right) = e^x$$</p>
+<p>This is the <b>natural exponential rule</b>. The slope at each point of the curve equals the height of that point. At $(0, 1)$ the slope is 1. Where the height is 50, the slope is 50.</p>
+<p>What are the numbers 0.693 and 1.099 exactly? They have a neat formula with logarithms. It comes with the derivatives of logarithms and other bases, in the next chapter.</p>
+
+<h2>Using the rule</h2>
+<p>It joins the rules you have. Constant factors stay, and sums go term by term. A number added in the exponent is a constant factor in disguise: $e^{x + 4} = e^4 \cdot e^x$, and its derivative is $e^{x + 4}$ again. But $e^{4x}$ is not a constant times $e^x$, so it has to wait for the chain rule.</p>
+<div class="worked">
+<p><b>Worked problem: a lowest point.</b> Where does $f(x) = 2e^x - 10x$ have a horizontal tangent line, and how high is the graph there?</p>
+<p><b>1. Differentiate:</b> $f'(x) = 2e^x - 10$.</p>
+<p><b>2. Set it to 0:</b> $e^x = 5$, so $x = \ln 5 \approx 1.61$.</p>
+<p><b>3. Height:</b> $f(\ln 5) = 2 \cdot 5 - 10\ln 5 \approx -6.09$.</p>
+<p><b>4. Picture:</b> left of $\ln 5$ the slope is negative, right of it positive. The graph comes down, levels off and climbs, so this is its lowest point.</p>
+</div>
+
+<h2>A tangent with a base of 1</h2>
+<figure id="fig-tangent" data-fig="exponential-derivative-tangent"><figcaption>Rise $e^a$, run 1: the tangent reaches the axis one unit to the left of $a$.</figcaption></figure>
+<p>The rule has a pretty consequence. Go to any point $(a, e^a)$ and follow the tangent line down to the $x$-axis. The line has to drop by $e^a$, and its slope is $e^a$, so it needs a horizontal distance of exactly 1. Each tangent of $y = e^x$ meets the axis one unit to the left of its point of contact. This gives you a quick way to draw tangents by hand. It also gives a quick check, since a computed tangent that does not meet the axis at $a - 1$ has a slip in it.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Bringing the exponent down.</b> The derivative of $e^x$ is not $xe^{x - 1}$.</li>
+<li><b>Mixing up $x^e$ and $e^x$.</b> The first has a fixed exponent, so the power rule gives $ex^{e - 1}$. The second is its own derivative.</li>
+<li><b>Treating $e^3$ as a function.</b> It is a number near 20.1. Its derivative is 0.</li>
+<li><b>Forgetting the constant for other bases.</b> The derivative of $2^x$ is not $2^x$. The factor 0.693 is missing.</li>
+<li><b>Using the rule on $e^{2x}$ as it stands.</b> The exponent has to be $x$ itself, or $x$ plus a number.</li>
+</ul>
