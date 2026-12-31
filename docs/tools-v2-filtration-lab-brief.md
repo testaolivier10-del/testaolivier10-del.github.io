@@ -84,8 +84,15 @@ open, and the picture moves to the problem's own kidney at Check; the knobs are 
   cylinder and the sentence could disagree by a few mL while the picture was easing (every number on the picture is now eased
   together and the sentence is written from what is drawn).
 
+**Redrawn 2026-12-31 (picture only; model, controls, numbers and problems untouched), to match the Loop of Henle Lab.** A renal corpuscle in
+section in the kidney's cortex: both arterioles come in at the top, cut open inside rings of muscle that thicken and darken as they
+tighten; loops of capillary wrapped in the feet of podocytes, a little fuller at a higher pressure; red cells and proteins held back;
+drops off the loops, round Bowman's space (deeper blue with a blocked ureter) and out through the start of the proximal tubule; a kidney
+with the place marked. Names are pills with leader lines, the cue stands beside its knob on the rail, and the note on an open question no
+longer says "numbers hidden" when they are shown. Sweep at 390 and 1440 (396 checks) and at 320, 768 and 1024 dark with motion off (594): 0 problems.
+
 ## Open
-- The drops of filtrate are a count, not a measured stream: ten drops stand for 240 mL/min.
+- The drops of filtrate are a count, not a measured stream: one drop for every 8 mL/min.
 - Tubuloglomerular feedback is named only in "?"; the macula densa is not drawn.
 - No real phone, no screen reader, no student.
 
