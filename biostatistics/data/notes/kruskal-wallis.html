@@ -18,7 +18,7 @@
 <li>Work out</li>
 </ol>
 <p>$$H = \frac{12}{N(N + 1)} \sum \frac{R_i^2}{n_i} - 3(N + 1)$$</p>
-<p>If the groups are alike, high and low ranks are mixed, all groups have a mean rank near $\frac{N + 1}{2}$, and H is small. The more the mean ranks move apart, the larger H gets. For groups of about 5 or more, H follows a chi-square distribution with (number of groups − 1) degrees of freedom, and the p-value is the area to the right. For smaller groups, programs can give an exact p-value.</p>
+<p>If the groups are alike, high and low ranks are mixed, all groups have a mean rank near $\frac{N + 1}{2}$, and H is small. The more the mean ranks move apart, the larger H gets. For groups of about 5 or more, H roughly follows a chi-square distribution with (number of groups − 1) degrees of freedom, and the p-value is the area to the right. (Some tables ask for more than 5 in each when there are just three groups.) For smaller groups, programs can give an exact p-value.</p>
 
 <div class="worked">
 <p><b>Worked problem: the ants.</b> Test at α = 0.05 whether search time depends on the sky.</p>
@@ -26,7 +26,7 @@
 <p><b>2. Ranks.</b> Open: 1, 2, 4, 6, 8. Filtered: 3, 5, 7, 9, 15. Covered: 10, 11, 12, 13, 14.</p>
 <p><b>3. Rank sums.</b> 21, 39 and 60. Check: they add up to $\frac{15 \times 16}{2} = 120$. Good.</p>
 <p><b>4. Statistic.</b> $H = \frac{12}{15 \times 16} \left(\frac{21^2 + 39^2 + 60^2}{5}\right) - 3 \times 16 = 0.05 \times 1112.4 - 48 = 7.62$.</p>
-<p><b>5. Decide.</b> With 2 df the critical value is 5.99, and p = 0.022. Reject.</p>
+<p><b>5. Decide.</b> With 2 df the critical value is 5.99, and p = 0.022. Reject. Groups of 5 are at the limit for chi-square. The exact p-value, from all ways to deal out the 15 ranks, is 0.013: the same decision.</p>
 <p><b>6. Conclude.</b> Search times tend to be longer under some skies than others. The ants were assigned at random, so the sky is a fair explanation. Which skies differ needs a comparison of pairs.</p>
 </div>
 

@@ -39,7 +39,7 @@ Touch no other file. Do not commit, push, switch branches or start other agents.
 
 ## Work split (one author each; count what is done from `<key>/data/questions/`, not from this list)
 Author brief: `docs/college-courses-3-author.md`. After writing: a second read of every chapter by someone who did not write it (`docs/college-bio-reviewer.md`).
-Then tools, covers, the lead's trial build of every page, and the owner looks. About ten authors at a time (two cores).
+Then tools (done), covers, the lead's trial build of every page, and the owner looks. About ten authors at a time (two cores).
 - Ecology, chapters: 1-2, 3-4, 5-6, 7-8, 9-10, 11-12, 13-14, 15-16, 17-18, 19.
 - General Biology, chapters: 1-2, 3-4, 5-6, 7-8, 9 and 12, 10-11, 13-14, 15-16, 17-18, 19-20, 21-22, 23-24, 25-26, 27-28, 29-30, 31-32, 33-34, 35-36.
 - Biostatistics, chapters: 1-2, 3-4, 5-6, 7, 8, 9-10, 11, 12-13, 14-15, 16-17, 18.
@@ -48,11 +48,6 @@ Then tools, covers, the lead's trial build of every page, and the owner looks. A
 
 Outlines (2026-12-28), from public syllabi of 14 to 18 colleges each: General Biology 36 chapters and 182 topics, Biostatistics 18 and 110, Human Physiology 22 and
 140, Ecology 19 and 115, Immunology 20 and 117. 664 topics. Sources and close calls: `docs/college-courses-3-reviews/<key>-outline.md`.
-
-## Not done by design tonight, for a new session (2026-12-29)
-- **Lookalike search:** the authors searched only a few data sets and written problems, mostly by result titles. The session's search limit (1,000) ran out at about 00:10. Each self report and accuracy
-  report lists what was not searched. Do this pass before launch, written problems first.
-- **Facts from memory:** listed the same way ("Needs a source").
 
 ## Status (2026-12-29, 02:20 CT)
 
@@ -72,12 +67,23 @@ nothing, and about 1,400 pages at phone width and 670 at laptop width opened wit
 - Percent answers: a key with no unit takes 16% for 0.16 in these five graders. The six live college courses and Genetics still refuse it.
 - Sets too close to our own other courses were the readers' most common find; rewritten. The rewritten sets had no third reader.
 
+**Sources and lookalikes (2026-12-31):** done as far as page reading allowed. Every chapter had a source check, health facts and numbers a key
+rests on had a second one. Reports: `docs/college-courses-3-reviews/<key>-*-sources.md`, `*-second-pass*-sources.md`, `lookalikes-a-` and `lookalikes-b-sources.md`.
+- Changed: drug and pregnancy wording, dated approvals, Thailand's population table, blood pressure and hormone sets, and problems too close to a
+  published one (gazelle, newts, apple grafts: replaced; anemia test: new numbers).
+- Not done: most practice data sets were never searched for lookalikes; about half of the problem searches were judged by title; NCBI pages mostly
+  refused; many smaller facts rest on Wikipedia or an abstract. Each report lists its own.
+- For a person: `docs/college-courses-3-needs-author.md`.
+
+**Tools (2026-12-31):** 34 built, each reviewed by someone who did not build it, all PASS: General Biology 7, Biostatistics 6, Human Physiology 7,
+Ecology 7, Immunology 7. Plans, evidence and what was dropped: `docs/college-courses-3-tools/<key>.md`; brief for more: `docs/college-courses-3-tools.md`.
+Nobody used a real phone, a screen reader or a student.
+- Found on the way: Play stood still in tools that round to whole steps. Fixed in `K.player` (`assets/course/tool-kit2.js`). It also hits two LIVE
+  Premium tools until this branch or that fix is merged: AP Calculus BC `taylor-lab` and AP Psychology `development`.
+- Nine courses had Genetics' mauve as their color: fixed in ours. The live `bch.css`, `mbi.css` and `cel.css` still carry `#574A5E`.
+
 **Left, in order:**
-1. Sources: no fact was looked up by the readers (the session's 1,000 searches were used up by the writers). Each
-   `docs/college-courses-3-reviews/<key>-<chapter>-accuracy.md` lists "Needs a source", health facts first, and "Lookalike search still to do",
-   written problems first. Needs a new session (new search allowance).
-2. Tools: none built. Pick with evidence first (`docs/college-science-tools.md`, `docs/tools-v2-standard.md`), about eight a course.
-3. Olivier looks: names, colors, covers, taglines, rank names, the outline, and `docs/college-courses-3-needs-author.md`.
-4. Launch, on his word only: merge main first (`git fetch --unshallow origin main`), then what `scripts/trial-college-3.sh` does on the branch
+1. Olivier looks: names, colors, covers, taglines, rank names, the outline, the tools, and `docs/college-courses-3-needs-author.md`.
+2. Launch, on his word only: merge main first (`git fetch --unshallow origin main`), then what `scripts/trial-college-3.sh` does on the branch
    itself, `BROWSER=1 scripts/ci-local.sh`, the database migration, Polar products, `premium.js`, live flags
-   ("Launch record" in `docs/college-science-courses.md`). All five are on the sitemap hold list.
+   ("Launch record" in `docs/college-science-courses.md`). All five are on the sitemap hold list. These five merge before `claude/college-courses-4`.

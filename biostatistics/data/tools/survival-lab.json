@@ -1,0 +1,18 @@
+{
+ "slug": "survival-lab",
+ "kind": "simulator",
+ "topic": "kaplan-meier",
+ "intro": "<p>Ten people walk along the months after a kidney stone. Some get a new stone, some leave the study. The wall above them is the survival curve. Move one person and see which steps change.</p>",
+ "howItWorksTitle": "How the curve is cut",
+ "howItWorks": "<p><b>An event</b> cuts a step. Count who is still at risk just before it. If 2 of 8 get a new stone, 6 of 8 get past, and the curve goes to 6/8 of where it stood.</p><p><b>Leaving</b> cuts no step. But that person is no longer at risk, so every later event takes a bigger part of what is left.</p><p><b>Two groups</b> are compared by sharing out every event by who is still at risk in each group. This is the log-rank test. All people here are invented.</p>",
+ "contexts": [
+  { "id": "risk", "types": ["risk"], "topic": "kaplan-meier" },
+  { "id": "step", "types": ["step"], "topic": "kaplan-meier" },
+  { "id": "read", "types": ["read"], "topic": "kaplan-meier" },
+  { "id": "median", "types": ["median"], "topic": "kaplan-meier" },
+  { "id": "change", "types": ["change"], "topic": "censoring-life-tables" },
+  { "id": "shortcut", "types": ["shortcut"], "topic": "censoring-life-tables" },
+  { "id": "match", "types": ["match"], "topic": "kaplan-meier" },
+  { "id": "share", "types": ["share"], "topic": "log-rank" }
+ ]
+}

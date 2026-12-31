@@ -1,0 +1,101 @@
+/* Two Signal Lab (immunology/assets/tools/two-signal-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea: violet is the peptide (signal 1), orange is B7 (signal 2), green is CD28, red is CTLA-4,
+   blue is the IL-2 message, purple is PD-L1 and PD-1. */
+:root{--ts-pep:#6D28D9;--ts-b7:#C2410C;--ts-cd28:#15803D;--ts-ctla:#B91C1C;--ts-il2:#1D4ED8;--ts-pd:#7C3AED;
+ --ts-paper:#FFFFFF;--ts-ink:#1F2A33;--ts-grid:#D3DEE6;}
+:root[data-theme="dark"]{--ts-pep:#CDB4FF;--ts-b7:#FFA06A;--ts-cd28:#6FDC98;--ts-ctla:#FF9B9B;--ts-il2:#8AB4FF;
+ --ts-pd:#D8B4FE;--ts-paper:#1C2932;--ts-ink:#EAF1F5;--ts-grid:#3A4A56;}
+.ts-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .ts-stage{flex:1;}
+.ts-stage [hidden]{display:none !important;}
+/* with motion off the site shortens every transition, so a new height would lag a frame */
+.ts-stage .ts-scene,.ts-stage .ts-svg{transition:none !important;}
+.ts-scene{position:relative;flex:1 1 auto;min-height:320px;border-radius:18px;overflow:hidden;background:#EEF3F7;font-family:var(--font-ui);}
+:root[data-theme="dark"] .ts-scene{background:#22303C;}
+.ts-svg{position:absolute;left:0;top:0;display:block;touch-action:pan-y;}
+.ts-svg text{font-family:var(--font-ui);font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none;}
+.ts-wall{fill:#EAF0F4;} :root[data-theme="dark"] .ts-wall{fill:#243039;}
+/* the paracortex of a lymph node */
+.ts-para{fill:#F6E7DC;} :root[data-theme="dark"] .ts-para{fill:#3B3029;}
+.ts-rest{fill:#E3CDBD;} :root[data-theme="dark"] .ts-rest{fill:#4E3F35;}
+.ts-floor{fill:#D9BCA6;} :root[data-theme="dark"] .ts-floor{fill:#5A4639;}
+/* the graph */
+.ts-paper{fill:var(--ts-paper);stroke:var(--ts-grid);}
+.ts-gr{stroke:var(--ts-grid);stroke-width:1.2;fill:none;} .ts-axl{stroke:var(--ts-ink);stroke-width:2;fill:none;}
+.ts-tk{font-size:13px;font-weight:700;fill:var(--ts-ink);} .ts-tt{font-size:14px;font-weight:800;fill:var(--ts-ink);}
+.ts-zs{font-size:12.5px;font-weight:700;fill:var(--ts-ink);opacity:.8;}
+.ts-line{stroke:var(--ts-il2);stroke-width:4.5;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.ts-dot{fill:var(--ts-il2);stroke:var(--ts-paper);stroke-width:2.5;}
+.ts-now{stroke:var(--ts-ink);stroke-width:1.5;stroke-dasharray:3 4;opacity:.5;fill:none;}
+.ts-ref{stroke:var(--ts-ink);stroke-width:1.4;stroke-dasharray:7 5;opacity:.45;fill:none;}
+.ts-ev{stroke-width:2.5;stroke-dasharray:6 5;fill:none;}
+.ts-ev.is-go{stroke:var(--ts-cd28);} .ts-ev.is-bad{stroke:var(--ts-ctla);} .ts-ev.is-brake{stroke:var(--ts-ctla);opacity:.7;}
+.ts-en{font-size:13.5px;font-weight:800;fill:var(--ts-ink);}
+.ts-en.is-go{fill:var(--ts-cd28);} .ts-en.is-bad{fill:var(--ts-ctla);} .ts-en.is-brake{fill:var(--ts-ctla);}
+.ts-en.is-ref{fill:var(--ts-ink);opacity:.7;font-size:12.5px;}
+/* the live cells */
+.ts-field{position:absolute;overflow:hidden;pointer-events:none;}
+.ts-field canvas{position:absolute;left:0;top:0;width:100%;height:100%;}
+.ts-read{position:absolute;display:flex;flex-direction:column;gap:1px;min-width:180px;padding:8px 12px;border-radius:14px;box-sizing:border-box;background:var(--ts-paper);color:var(--ts-ink);box-shadow:0 3px 10px rgba(11,27,51,.2);font:700 13px/1.25 var(--font-ui);pointer-events:none;}
+.ts-read b{font-size:19px;font-weight:900;color:var(--ts-il2);white-space:nowrap;font-variant-numeric:tabular-nums;}
+.ts-read i{font-style:normal;font-weight:800;margin-top:3px;padding-top:3px;border-top:1px solid var(--ts-grid);align-self:stretch;}
+.ts-key{position:absolute;display:flex;flex-wrap:wrap;gap:3px 10px;max-width:250px;padding:3px 10px;border-radius:999px;background:var(--ts-paper);color:var(--ts-ink);font:800 12.5px/1.5 var(--font-ui);pointer-events:none;}
+.ts-key span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:#6D28D9;}
+.ts-key .is-b7::before{background:#C2410C;} .ts-key .is-cd28::before{background:#15803D;border-radius:50%;}
+.ts-key .is-ctla::before{background:#B91C1C;border-radius:50%;} .ts-key .is-il2::before{background:#1D4ED8;border-radius:50%;}
+.ts-key .is-pd::before{background:#7C3AED;}
+/* the settings */
+.ts-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.ts-pre{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto;}
+.ts-p{min-height:40px;padding:0 14px;border:2px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font:800 14px var(--font-ui);cursor:pointer;touch-action:manipulation;}
+.ts-p:hover{border-color:var(--cink);} .ts-p:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.ts-p.is-on{background:#2F4557;border-color:#2F4557;color:#fff;}
+:root[data-theme="dark"] .ts-p.is-on{background:#DDE8EF;border-color:#DDE8EF;color:#14202A;}
+.ts-short{display:none;}
+.ts-play{align-self:flex-start;}
+/* the cause line */
+.ts-stage .tk2-cause{flex:none;min-height:50px;box-sizing:border-box;}
+.ts-stage .is-pep{--cz:#EDE4FE;--cz-ink:#5B21B6;} .ts-stage .is-b7{--cz:#FBEADF;--cz-ink:#8A3B0C;}
+.ts-stage .is-cd28{--cz:#DDF3E4;--cz-ink:#0F5E2C;} .ts-stage .is-ctla{--cz:#FBE2E2;--cz-ink:#8E1414;}
+.ts-stage .is-il2{--cz:#DEE9FF;--cz-ink:#1B3FA8;} .ts-stage .is-pd{--cz:#EFE4FE;--cz-ink:#5B21B6;}
+:root[data-theme="dark"] .ts-stage .is-pep{--cz:rgba(180,140,255,.18);--cz-ink:#D8C5FF;}
+:root[data-theme="dark"] .ts-stage .is-b7{--cz:rgba(255,160,100,.16);--cz-ink:#FFC79B;}
+:root[data-theme="dark"] .ts-stage .is-cd28{--cz:rgba(111,220,152,.14);--cz-ink:#93E8B3;}
+:root[data-theme="dark"] .ts-stage .is-ctla{--cz:rgba(255,155,155,.16);--cz-ink:#FFB3B3;}
+:root[data-theme="dark"] .ts-stage .is-il2{--cz:rgba(138,180,255,.17);--cz-ink:#B3CDFF;}
+:root[data-theme="dark"] .ts-stage .is-pd{--cz:rgba(200,160,255,.17);--cz-ink:#DCC3FF;}
+/* Test yourself */
+.ts-q,.ts-form,.ts-msg,.ts-act{display:flex;flex-direction:column;gap:12px;}
+.ts-msg:empty,.ts-act:empty,.ts-sol:empty{display:none;}
+.ts-in{display:flex;align-items:center;gap:10px;font:750 15px var(--font-ui);color:var(--ink);}
+.ts-in input{flex:0 1 190px;min-width:0;width:100%;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.ts-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .ts-in input.is-no{border-color:var(--bad);} .ts-in input.is-ok{border-color:var(--good);}
+.ts-check{align-self:flex-start;min-width:130px;} .ts-opts{display:flex;flex-direction:column;gap:8px;}
+.ts-ch{min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:750 15px/1.35 var(--font-ui);text-align:left;cursor:pointer;touch-action:manipulation;}
+.ts-ch:hover:not(:disabled){border-color:var(--cink);} .ts-ch:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.ts-ch.is-no{border-color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px;opacity:.75;}
+.ts-ch.is-ok{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good);} .ts-ch:disabled{cursor:default;} .ts-done .ts-ch.is-out{display:none;}
+.ts-msg .tk2-ok-t{margin:0;}
+.ts-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.ts-act .tk2-btn{align-self:stretch;} .ts-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.ts-ref p{margin:8px 0 10px;} .ts-ref h3{margin:16px 0 8px;} .ts-ref sup,.ts-ref sub{line-height:0;font-size:.7em;}
+@media (min-width:1000px){ .ls-root .ts-scene{min-height:460px;} }
+/* a phone on its side: fitHeight() shortens the picture so that all of it is on the screen, so the floors give way */
+@media (max-height:640px) and (orientation:landscape){ .ls-root .ts-scene,.ts-scene{min-height:0;} }
+.ts-scene.is-narrow{border-radius:14px;}
+.is-narrow .ts-tk,.is-narrow .ts-tt,.is-narrow .ts-en{font-size:12.5px;} .is-narrow .ts-zs{font-size:11.5px;}
+.is-narrow .ts-read{min-width:0;width:160px;padding:7px 8px;font-size:12px;} .is-narrow .ts-read b{font-size:16px;}
+.is-tiny .ts-read{width:128px;padding:6px 6px;} .is-tiny .ts-read b{font-size:14px;}
+.is-narrow .ts-key{gap:2px 7px;max-width:none;flex-wrap:nowrap;white-space:nowrap;padding:2px 8px;font-size:11.5px;}
+.is-tiny .ts-key{gap:2px 5px;padding:2px 6px;font-size:10.5px;}
+.is-short .ts-read{gap:0;padding:5px 8px;font-size:11.5px;line-height:1.2;} .is-short .ts-read b{font-size:14px;}
+.is-short .ts-read i{margin-top:1px;padding-top:1px;}
+.is-short .ts-key{gap:2px 7px;flex-wrap:nowrap;white-space:nowrap;max-width:none;padding:1px 8px;font-size:11px;}
+@media (max-width:860px){ .ts-long{display:none;} .ts-short{display:inline;} .ts-p{padding:0 12px;font-size:13.5px;} }
+@media (max-width:640px){ .ts-stage .tk2-cause{min-height:84px;} }
+/* a phone on its side: the dock goes under the stage instead of beside it */
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
+/* Check must never be hidden in the stage's scroll box on a small laptop (tools-v2 known fault) */
+@media (min-width:1000px){ .ls-root.tk2 .ls-stage{max-height:none;} }
+.ts-gr.is-half{opacity:.5;}
+.ts-en.is-cd28{fill:var(--ts-cd28);} .ts-en.is-ctla{fill:var(--ts-ctla);}

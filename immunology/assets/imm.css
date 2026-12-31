@@ -5,14 +5,11 @@
    what this course adds: stimulus panels and sets, numeric answers, charts,
    unit pages, the printable unit sheet and the course home.
 
-   The course color: slate mauve on every page (body.imm; docs/immunology-spec.md decision 5, provisional), the
-   same values as body[data-course="immunology"] in assets/theme.css and IDENTITY.accent in
-   scripts/lib/immunology-build.mjs. A greyed violet, the only low-chroma accent of the sixteen, so it sits clear of
-   Organic Chemistry's indigo, Calculus BC's violet and Statistics' plum. Contrast is in the theme.css comment.
+   The course color on every page (body.imm), the same values as body[data-course="immunology"] in assets/theme.css.
    Then the math layer: formulas (MathML from imm-math.js), data figures (imm-plot.js), pedigrees
    (imm-pedigree.js), typed setups and numbers. */
-body.imm{--ctint:#F0EBF2;--cink:#574A5E;}
-:root[data-theme="dark"] body.imm{--ctint:rgba(190,160,210,0.12);--cink:#DDCFE4;}
+body.imm{--ctint:#F5E8F8;--cink:#7A2E8C;}
+:root[data-theme="dark"] body.imm{--ctint:rgba(205,130,230,0.12);--cink:#E5B8F2;}
 
 /* ============================================================ 0. Math */
 /* Formulas: MathML, in a math font where the device has one. Display
@@ -44,17 +41,17 @@ math.imm-m mtext{font-family:var(--font-body,inherit);}
 .imm-plot-legend text{font:700 12px var(--font-ui);fill:var(--ink);}
 .imm-plot .imm-plot-legend .imm-plot-bar{fill-opacity:.5;}
 .imm-plot text.imm-plot-pylabel{font-weight:800;paint-order:stroke;stroke:var(--white,#fff);stroke-width:3px;}
-.imm-plot .s1{stroke:#574A5E;color:#574A5E;} .imm-plot .s2{stroke:#0072B2;color:#0072B2;} .imm-plot .s3{stroke:#009E73;color:#009E73;}
+.imm-plot .s1{stroke:#7A2E8C;color:#7A2E8C;} .imm-plot .s2{stroke:#0072B2;color:#0072B2;} .imm-plot .s3{stroke:#009E73;color:#009E73;}
 .imm-plot .s4{stroke:#D55E00;color:#D55E00;} .imm-plot .s5{stroke:#7A4F9E;color:#7A4F9E;}
-.imm-plot .imm-plot-pt.s1:not(.is-open){fill:#574A5E;} .imm-plot .imm-plot-pt.s2:not(.is-open){fill:#0072B2;} .imm-plot .imm-plot-pt.s3:not(.is-open){fill:#009E73;}
+.imm-plot .imm-plot-pt.s1:not(.is-open){fill:#7A2E8C;} .imm-plot .imm-plot-pt.s2:not(.is-open){fill:#0072B2;} .imm-plot .imm-plot-pt.s3:not(.is-open){fill:#009E73;}
 .imm-plot .imm-plot-pt.s4:not(.is-open){fill:#D55E00;} .imm-plot .imm-plot-pt.s5:not(.is-open){fill:#7A4F9E;}
-.imm-plot text.s1{fill:#574A5E;stroke:none;} .imm-plot text.s2{fill:#0072B2;stroke:none;} .imm-plot text.s3{fill:#00805C;stroke:none;}
-:root[data-theme="dark"] .imm-plot .s1{stroke:#DDCFE4;color:#DDCFE4;} :root[data-theme="dark"] .imm-plot .s2{stroke:#6BB4E8;color:#6BB4E8;}
+.imm-plot text.s1{fill:#7A2E8C;stroke:none;} .imm-plot text.s2{fill:#0072B2;stroke:none;} .imm-plot text.s3{fill:#00805C;stroke:none;}
+:root[data-theme="dark"] .imm-plot .s1{stroke:#E5B8F2;color:#E5B8F2;} :root[data-theme="dark"] .imm-plot .s2{stroke:#6BB4E8;color:#6BB4E8;}
 :root[data-theme="dark"] .imm-plot .s3{stroke:#52CFA6;color:#52CFA6;} :root[data-theme="dark"] .imm-plot .s4{stroke:#F29A5C;color:#F29A5C;}
 :root[data-theme="dark"] .imm-plot .s5{stroke:#C3A3E0;color:#C3A3E0;}
-:root[data-theme="dark"] .imm-plot .imm-plot-pt.s1:not(.is-open){fill:#DDCFE4;} :root[data-theme="dark"] .imm-plot .imm-plot-pt.s2:not(.is-open){fill:#6BB4E8;}
-:root[data-theme="dark"] .imm-plot text.s1{fill:#DDCFE4;} :root[data-theme="dark"] .imm-plot text.s2{fill:#6BB4E8;} :root[data-theme="dark"] .imm-plot text.s3{fill:#52CFA6;}
-/* Series strokes are for paths, lines and points: a label in a series colour keeps a plain glyph. */
+:root[data-theme="dark"] .imm-plot .imm-plot-pt.s1:not(.is-open){fill:#E5B8F2;} :root[data-theme="dark"] .imm-plot .imm-plot-pt.s2:not(.is-open){fill:#6BB4E8;}
+:root[data-theme="dark"] .imm-plot text.s1{fill:#E5B8F2;} :root[data-theme="dark"] .imm-plot text.s2{fill:#6BB4E8;} :root[data-theme="dark"] .imm-plot text.s3{fill:#52CFA6;}
+/* Series strokes are for paths, lines and points: a label in a series color keeps a plain glyph. */
 .imm-plot text.s4,.imm-plot text.s5,:root[data-theme="dark"] .imm-plot text.s1,:root[data-theme="dark"] .imm-plot text.s2,:root[data-theme="dark"] .imm-plot text.s3,:root[data-theme="dark"] .imm-plot text.s4,:root[data-theme="dark"] .imm-plot text.s5{stroke:none;}
 /* A typed expression: the box, its left-hand side and the live preview. */
 .imm-expr{display:grid;gap:6px;}
@@ -370,7 +367,7 @@ body.imm .table-wrap table.compare{display:table;overflow:visible;}
 .imm-soon{padding:18px 20px;border-radius:var(--radius-lg,18px);background:var(--white);border:var(--bw,2px) solid var(--line);font-weight:700;}
 .imm-hero{padding-top:22px;}
 
-/* Answer marks: a word as well as a colour (A&P decision 81). */
+/* Answer marks: a word as well as a color (A&P decision 81). */
 .imm-mark{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font:900 12px var(--font-ui);vertical-align:middle;}
 .imm-mark.ok{background:var(--good-text,#1B7B5B);color:var(--white,#fff);}
 .imm-mark.no{background:var(--bad-text,#B3261E);color:var(--white,#fff);}
@@ -395,7 +392,7 @@ table.imm-data thead th{background:var(--ctint);color:var(--cink);}
 table.imm-data td{font-variant-numeric:tabular-nums;}
 
 /* Charts drawn by the generator (scripts/lib/immunology-build.mjs chartSvg).
-   Series differ by colour AND marker shape, in light and dark. */
+   Series differ by color AND marker shape, in light and dark. */
 :root{--imm-s1:#0072B2;--imm-s2:#D55E00;--imm-s3:#009E73;--imm-s4:#CC79A7;--imm-s5:#5E5E5E;}
 :root[data-theme="dark"]{--imm-s1:#6CB8EC;--imm-s2:#FF9A5C;--imm-s3:#4FD1AA;--imm-s4:#E7A5CA;--imm-s5:#C9C9C9;}
 .imm-chart{margin:4px 0;}
@@ -429,7 +426,7 @@ table.imm-data td{font-variant-numeric:tabular-nums;}
 .imm-num-notes{margin:6px 0;padding-left:20px;font-size:14px;line-height:1.5;}
 .imm-num-notes li{margin:2px 0;}
 /* "Make it specific" builders, slot by slot (specific items in imm-questions.js and the
-   "Make it specific" builder in pages/justify.js): one labelled select per
+   "Make it specific" builder in pages/justify.js): one labeled select per
    slot, stacked, full width so long wordings stay readable at phone width. */
 .imm-cl{display:flex;flex-direction:column;gap:12px;margin:6px 0;}
 .imm-cl-slot{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font:800 14px var(--font-ui);}

@@ -1,0 +1,17 @@
+{
+ "slug": "predator-prey-lab",
+ "kind": "simulator",
+ "topic": "predator-prey-stability",
+ "intro": "<p>Hares and lynx share a snowy forest. Beside it is the graph of their two numbers, with the line on which each one stands still. Put the point anywhere and let go: it circles, and the forest and the two waves follow. Then change the food of the hares, or give them places to hide, and see whether the swings fade or last.</p>",
+ "howItWorksTitle": "How the tool decides",
+ "howItWorks": "<p><b>Hares</b> breed as long as there is food, and lynx eat them. Under their own line they grow, above it they fall.</p><p><b>Lynx</b> need 250 hares in the open to raise as many kits as there are deaths. With more hares they grow, with fewer they starve.</p><p><b>The circle.</b> Lynx answer late: they still grow after the hares have begun to fall. So the pair never meets the balance head on.</p>",
+ "contexts": [
+  { "id": "next", "types": ["next"], "topic": "predator-prey-stability" },
+  { "id": "moment", "types": ["moment"], "topic": "lotka-volterra-predation" },
+  { "id": "lag", "types": ["lag"], "topic": "lotka-volterra-predation" },
+  { "id": "eq", "types": ["eq"], "topic": "lotka-volterra-predation" },
+  { "id": "change", "types": ["change"], "topic": "lotka-volterra-predation" },
+  { "id": "swing", "types": ["swing"], "topic": "predator-prey-stability" },
+  { "id": "hide", "types": ["hide"], "topic": "predator-prey-stability" }
+ ]
+}

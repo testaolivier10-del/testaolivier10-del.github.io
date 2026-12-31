@@ -1,0 +1,56 @@
+/* Gill Flow Lab (generalbiology/assets/tools/gill-flow-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea: blue water, red blood, gold oxygen (or heat), green the direction. */
+.gf-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .gf-stage{flex:1;}
+.gf-stage [hidden]{display:none !important;}
+.gf-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#3E93B8;font-family:var(--font-ui);}
+.gf-size{transition:none !important;/* with reduced motion the site gives every change a 0.01 ms transition, and the knobs read this width at once */position:absolute;left:0;top:0;pointer-events:none;}
+.gf-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+/* the picture keeps its colors in both themes, and so do its knobs */
+.gf-scene .tk2-drag{--cink:#1F62A5;--white:#fff;--card:#fff;--ink:#1B2A33;} :root[data-theme="dark"] .gf-scene .tk2-dot{background:#fff;}
+.gf-scene .tk2-groove{height:8px;margin-top:-4px;border:0;border-radius:9px;box-shadow:0 0 0 2px rgba(20,40,60,.55);} .gf-scene .is-r .tk2-groove{background:linear-gradient(90deg,#CFE8F6,#1F62A5);} .gf-scene .is-len .tk2-groove{background:linear-gradient(90deg,#FBE0D6,#C2414E);}
+/* the main control: turn the blood around */
+.gf-turn{position:absolute;transform:translate(-100%,-50%);z-index:3;display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 17px 0 13px;border:3px solid #A3182C;border-radius:999px;background:#fff;color:#8A1024;font:900 16px/1 var(--font-ui);white-space:nowrap;cursor:pointer;box-shadow:0 4px 12px rgba(10,30,50,.35);} .gf-turn:hover{background:#FFF0F0;} .gf-turn:active{transform:translate(-100%,-46%);} .gf-turn:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #A3182C;} .gf-scene .tk2-drag .tk2-tag{font-size:15px;white-space:nowrap;}
+.gf-row{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;} .gf-row .gf-pre{flex:1 1 auto;}
+.gf-pre{display:flex;flex-wrap:wrap;gap:8px;}
+.gf-p{min-height:44px;padding:0 15px;border:2px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font:800 15px/1 var(--font-ui);cursor:pointer;white-space:nowrap;} .gf-p:hover{background:var(--ctint);} .gf-p.is-on{border-color:var(--cink);background:var(--ctint);color:var(--cink);} .gf-p:focus-visible{outline:3px solid var(--cink);outline-offset:2px;} .gf-short{display:none;}
+@keyframes gf-fade{from{opacity:.35;} to{opacity:1;}} .gf-scene.is-fade .gf-cv{animation:gf-fade .22s ease-out;}
+/* why */
+.gf-why{flex:none;min-height:43px;}
+.gf-why .tk2-cause{min-height:0;}
+.gf-why .is-way{--cz-ink:#0B6B45;} .gf-why .is-wat{--cz-ink:#1F62A5;} .gf-why .is-o2{--cz-ink:#805300;} .gf-why .is-blood{--cz-ink:#A3182C;}
+:root[data-theme="dark"] .gf-why .is-way{--cz-ink:#86E0B4;} :root[data-theme="dark"] .gf-why .is-wat{--cz-ink:#9CCBFF;} :root[data-theme="dark"] .gf-why .is-o2{--cz-ink:#FFD97A;} :root[data-theme="dark"] .gf-why .is-blood{--cz-ink:#FFA3AC;}
+/* Test yourself */
+.gf-num{display:flex;flex-direction:column;gap:5px;} .gf-lab{font:800 14px var(--font-ui);color:var(--ink);}
+.gf-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
+.gf-in input{width:128px;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.gf-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .gf-num.is-no input{border-color:var(--bad);} .gf-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}
+.gf-q,.gf-form,.gf-msg,.gf-act{display:flex;flex-direction:column;gap:12px;}
+.gf-msg:empty,.gf-act:empty,.gf-sol:empty,.gf-q:empty,.gf-below:empty{display:none;}
+.gf-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.gf-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.gf-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 16px/1.3 var(--font-ui);cursor:pointer;}
+.gf-op small{font:700 13px var(--font-ui);color:var(--muted);margin-left:6px;}
+.gf-op:hover{border-color:var(--cink);} .gf-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .gf-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.gf-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .gf-op input{color-scheme:dark;}
+.gf-op.is-no{border-color:var(--bad);} .gf-op.is-ok{border-color:var(--good);} .gf-op.is-off{opacity:.55;cursor:default;}
+/* on a phone an answered problem keeps its tables; the verdict above them names the answer */
+.gf-below .tk2-ok-t{margin-top:4px;} .gf-below .gf-msg:has(.tk2-ok-t) ~ .gf-form .gf-ops{display:none;}
+.gf-check{align-self:flex-start;min-width:130px;} .gf-check[hidden]{display:none;}
+.gf-msg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;} .gf-msg .tk2-ok-t{margin:0;}
+.gf-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.gf-act .tk2-btn{align-self:stretch;} .gf-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.gf-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.gf-ref p{margin:0 0 10px;} .gf-ref h3{margin:16px 0 8px;}
+@media (min-width:1000px){ .ls-root .gf-scene{min-height:430px;} .gf-why{min-height:50px;} }
+@media (min-width:641px) and (max-width:900px),(min-width:1000px) and (max-width:1240px){ .gf-long{display:none;} .gf-short{display:inline;} }
+@media (max-width:699px){ .gf-turn{font-size:13.5px;padding:0 12px 0 9px;gap:6px;min-height:44px;} }
+@media (max-width:640px){
+  .gf-why{min-height:88px;} .gf-pre{gap:5px;flex-wrap:nowrap;} .gf-p{flex:1 1 auto;padding:0 4px;font-size:12.5px;min-width:44px;} .gf-long{display:none;} .gf-short{display:inline;}
+  .gf-scene{border-radius:14px;min-height:0;} .gf-scene .tk2-drag .tk2-tag{font-size:13.5px;}
+}
+@media (max-width:379px){ .gf-p{font-size:11.5px;padding:0 2px;} }
+/* under 1000 px the question is never a scroll box of its own */
+@media (max-width:999.98px){ .ls-root.tk2.tk2-qs .ls-dock{max-height:none;overflow:visible;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} .gf-stage > .tk2-head{display:none;} .gf-long{display:none;} .gf-short{display:inline;} .gf-p{padding:0 14px;} .gf-row{flex-wrap:nowrap;} .gf-row .gf-pre{gap:6px;flex-wrap:nowrap;} }

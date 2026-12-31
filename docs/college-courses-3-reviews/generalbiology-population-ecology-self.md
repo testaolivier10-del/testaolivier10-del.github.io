@@ -9,7 +9,7 @@
 | 34.5 population-limits-life-history | 17 | 11 | regulation, once-often | 8 |
 | 34.6 human-population-growth | 17 | 9 | pyramids, thailand | 8 |
 
-Written problems: `frq-population-ecology-newts-in-a-quarry` (10 points), `frq-population-ecology-valley-and-reservoir` (8 points).
+Written problems: `frq-population-ecology-newts-in-a-quarry` (10 points; replaced 2026-12-31 by `frq-population-ecology-dormice-in-a-new-wood`), `frq-population-ecology-valley-and-reservoir` (8 points).
 
 ## Facts looked up
 - Milford Sound 6,716 mm and Alexandra 363 mm a year: NIWA, normals 1981 to 2010. The distance, about 130 km, is worked out from coordinates.

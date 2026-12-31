@@ -44,10 +44,10 @@
   "twitch-tetanus-motor-units-s2": {
    "kind": "quantitative",
    "title": "Counting fibers and axons",
-   "text": "The numbers come from human muscles studied after death. Each motor axon stands for one motor unit.",
-   "source": "Feinstein and others, Acta Anatomica 23:127, 1955",
+   "text": "Three model muscles with round numbers. Real muscles differ in the same way, but not by exactly these numbers. Each motor axon stands for one motor unit.",
+   "invented": true,
    "table": {
-    "caption": "Motor units in three muscles",
+    "caption": "Motor units in three model muscles (invented data for practice)",
     "cols": [
      "Muscle",
      "Motor axons",
@@ -55,19 +55,19 @@
     ],
     "rows": [
      [
-      "First dorsal interosseous (moves the index finger)",
-      "119",
-      "40,500"
+      "Finger muscle",
+      "125",
+      "25,000"
      ],
      [
-      "Tibialis anterior (lifts the foot)",
-      "445",
-      "292,500"
+      "Shin muscle",
+      "400",
+      "240,000"
      ],
      [
-      "Medial gastrocnemius (calf)",
-      "579",
-      "946,000"
+      "Calf muscle",
+      "600",
+      "900,000"
      ]
     ]
    }
@@ -232,14 +232,14 @@
    "q": "How many muscle fibers does an average motor unit of the calf muscle have?",
    "stimulus": "twitch-tetanus-motor-units-s2",
    "why": {
-    "correct": "946,000/579 = 1634 fibers for each axon."
+    "correct": "900,000/600 = 1500 fibers for each axon."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      946000,
-      579
+      900000,
+      600
      ]
     },
     "prob": false,
@@ -249,8 +249,8 @@
       "from": {
        "fn": "div",
        "args": [
-        40500,
-        119
+        25000,
+        125
        ]
       },
       "why": "That is the finger muscle. Use the last row."
@@ -269,7 +269,7 @@
    "q": "What percentage of the finger muscle does one average motor unit make up?",
    "stimulus": "twitch-tetanus-motor-units-s2",
    "why": {
-    "correct": "1 of 119 units is 1/119 = 0.0084, or 0.84%."
+    "correct": "1 of 125 units is 1/125 = 0.0080, or 0.80%."
    },
    "numeric": {
     "from": {
@@ -280,7 +280,7 @@
        "fn": "div",
        "args": [
         1,
-        119
+        125
        ]
       }
      ]
@@ -295,7 +295,7 @@
        "fn": "div",
        "args": [
         1,
-        119
+        125
        ]
       },
       "why": "Multiply by 100 to get a percentage."
@@ -323,8 +323,8 @@
    "why": {
     "correct": "Fine control needs many small units. Muscles that move the eye have just a handful of fibers for each axon.",
     "options": [
-     "The calf has over 20 times more fibers.",
-     "Right: each added unit brings about 340 fibers. In the calf it brings more than 1600.",
+     "The calf muscle has 36 times as many fibers.",
+     "Right: each added unit brings about 200 fibers. In the calf it brings about 1500.",
      "Skeletal muscle needs its nerve, whatever the size of the unit.",
      "That depends on the type of fiber."
     ]

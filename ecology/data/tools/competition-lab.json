@@ -1,0 +1,17 @@
+{
+ "slug": "competition-lab",
+ "kind": "simulator",
+ "topic": "competition-isoclines",
+ "intro": "<p>Two kinds of newt share one pond. Beside it is the graph of their two numbers, with one line for each kind. Put the point anywhere and let go: each newt pushes it its own way, and the pond fills to match. Then move the lines and see who stays.</p>",
+ "howItWorksTitle": "How the tool decides",
+ "howItWorks": "<p><b>Room.</b> Each newt counts the places taken in its own way: one for each of its own kind, and α for each rival. When fewer than K are taken it grows, when more are taken it shrinks.</p><p><b>Lines.</b> On its line a newt stands still. The point crosses the lines on its way and stops where neither newt has a push left.</p>",
+ "contexts": [
+  { "id": "move", "types": ["move"], "topic": "competition-isoclines" },
+  { "id": "room", "types": ["room"], "topic": "lotka-volterra-competition" },
+  { "id": "line", "types": ["line"], "topic": "competition-isoclines" },
+  { "id": "out", "types": ["out"], "topic": "competition-isoclines" },
+  { "id": "cross", "types": ["cross"], "topic": "competition-isoclines" },
+  { "id": "start", "types": ["start"], "topic": "competitive-exclusion" },
+  { "id": "save", "types": ["save"], "topic": "lotka-volterra-competition" }
+ ]
+}

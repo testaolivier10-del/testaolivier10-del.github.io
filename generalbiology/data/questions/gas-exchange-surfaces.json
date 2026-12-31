@@ -20,7 +20,7 @@
      ],
      [
       "Water that leaves",
-      "25",
+      "38",
       "58"
      ],
      [
@@ -30,7 +30,7 @@
      ],
      [
       "Blood that leaves",
-      "90",
+      "77",
       "57"
      ]
     ]
@@ -53,7 +53,7 @@
      [
       "Trout in cool water",
       "8",
-      "75"
+      "60"
      ],
      [
       "Mole in air",
@@ -112,14 +112,14 @@
    "q": "What percent of the oxygen in the water does the gill take up in run 1?",
    "stimulus": "gas-exchange-surfaces-s1",
    "why": {
-    "correct": "The water enters with 100 and leaves with 25, so 75% was taken up."
+    "correct": "The water enters with 100 and leaves with 38, so 62% was taken up."
    },
    "numeric": {
     "from": {
      "fn": "sub",
      "args": [
       100,
-      25
+      38
      ]
     },
     "prob": false,
@@ -128,11 +128,11 @@
     "tol": 0.5,
     "mistakes": [
      {
-      "value": 25,
+      "value": 38,
       "why": "That is the part that stays in the water."
      },
      {
-      "value": 90,
+      "value": 77,
       "why": "That is the oxygen level of the blood that leaves, not the share taken from the water."
      }
     ]
@@ -149,7 +149,7 @@
    "q": "How many times as much oxygen does run 1 take from each liter of water as run 2?",
    "stimulus": "gas-exchange-surfaces-s1",
    "why": {
-    "correct": "Run 1 takes 75 and run 2 takes $100 - 58 = 42$. $\\frac{75}{42} = 1.79$, close to 1.8 times."
+    "correct": "Run 1 takes 62 and run 2 takes $100 - 58 = 42$. $\\frac{62}{42} = 1.48$, close to 1.5 times."
    },
    "numeric": {
     "from": {
@@ -159,7 +159,7 @@
        "fn": "sub",
        "args": [
         100,
-        25
+        38
        ]
       },
       {
@@ -178,7 +178,7 @@
       "from": {
        "fn": "div",
        "args": [
-        90,
+        77,
         57
        ]
       },
@@ -189,7 +189,7 @@
        "fn": "div",
        "args": [
         58,
-        25
+        38
        ]
       },
       "why": "You compared what is left in the water. Compare what is gone."
@@ -205,7 +205,7 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "In run 1, blood leaves with 90, although the water that leaves has just 25. How is this possible?",
+   "q": "In run 1, blood leaves with 77, although the water that leaves has just 38. How is this possible?",
    "stimulus": "gas-exchange-surfaces-s1",
    "options": [
     "The gill pumps oxygen into the blood with ATP",
@@ -262,17 +262,17 @@
    "q": "Set up the number of liters of water that the trout must pass over its gills per hour.",
    "stimulus": "gas-exchange-surfaces-s2",
    "why": {
-    "correct": "From each liter the trout gets $8 \\times 0.75 = 6$ mL. $\\frac{60}{6} = 10$ liters per hour."
+    "correct": "From each liter the trout gets $8 \\times 0.60 = 4.8$ mL. $\\frac{60}{4.8} = 12.5$ liters per hour."
    },
    "setup": {
-    "answer": "60/(8*0.75)",
+    "answer": "60/(8*0.60)",
     "mistakes": [
      {
-      "expr": "60/(8*75)",
-      "why": "75% is 0.75 as a decimal. The trout cannot take 75 times the oxygen in a liter."
+      "expr": "60/(8*60)",
+      "why": "60% is 0.60 as a decimal. The trout cannot take 60 times the oxygen in a liter."
      },
      {
-      "expr": "60*8*0.75",
+      "expr": "60*8*0.60",
       "why": "You multiplied by the oxygen per liter. Divide the need by what one liter gives."
      }
     ],
@@ -285,7 +285,7 @@
         "fn": "mul",
         "args": [
          8,
-         0.75
+         0.6
         ]
        }
       ]
@@ -369,7 +369,7 @@
      "They use less. Here both were set to the same use.",
      "Right: stopping and turning a heavy fluid at each breath would be costly.",
      "Warm water holds less oxygen, so they have to breathe more.",
-     "The trout needs 10 liters where the mole needs 1.5."
+     "The trout needs 12.5 liters where the mole needs 1.5."
     ]
    }
   },

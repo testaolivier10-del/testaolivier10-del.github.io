@@ -3,29 +3,21 @@
   "length-tension-force-velocity-s1": {
    "kind": "quantitative",
    "title": "Pulling on a frog muscle fiber",
-   "text": "A single fiber was held at a fixed sarcomere length and stimulated to a tetanus. The corner points of the classic measurement are listed. Between 2.25 and 3.65 µm the force falls in a straight line.",
+   "text": "A single fiber was held at a fixed sarcomere length and stimulated to a tetanus. The table lists both ends of the flat top and the point where the force is gone. Between 2.20 and 3.65 µm the force falls in a straight line. Below 2.05 µm it falls as well, and more steeply below about 1.67 µm.",
    "source": "A. M. Gordon, A. F. Huxley and F. J. Julian, Journal of Physiology 184:170, 1966",
    "table": {
-    "caption": "Active force at five lengths, rounded",
+    "caption": "Active force at three lengths",
     "cols": [
      "Sarcomere length (µm)",
      "Active force (% of maximum)"
     ],
     "rows": [
      [
-      "1.27",
-      "0"
-     ],
-     [
-      "1.67",
-      "84"
-     ],
-     [
-      "2.00",
+      "2.05",
       "100"
      ],
      [
-      "2.25",
+      "2.20",
       "100"
      ],
      [
@@ -135,7 +127,7 @@
    "q": "What active force do you expect at 2.95 µm, in % of the maximum?",
    "stimulus": "length-tension-force-velocity-s1",
    "why": {
-    "correct": "(3.65 − 2.95)/(3.65 − 2.25) = 0.70/1.40 = 0.50, or 50%."
+    "correct": "(3.65 − 2.95)/(3.65 − 2.20) = 0.70/1.45 = 0.48, or 48%."
    },
    "numeric": {
     "from": {
@@ -156,7 +148,7 @@
          "fn": "sub",
          "args": [
           3.65,
-          2.25
+          2.2
          ]
         }
        ]
@@ -176,7 +168,7 @@
         {
          "fn": "div",
          "args": [
-          2.25,
+          2.2,
           2.95
          ]
         }
@@ -222,7 +214,7 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "Set the fiber shorter, from 2.25 to 2.00 µm. The overlap grows, yet the force stays the same. What explains this?",
+   "q": "Set the fiber shorter, from 2.20 to 2.05 µm. The overlap grows, yet the force stays the same. What explains this?",
    "stimulus": "length-tension-force-velocity-s1",
    "options": [
     "Titin pushes the filaments apart",

@@ -1,5 +1,5 @@
 {
- "about": "The Biostatistics app pages. scripts/build-biostatistics.mjs writes each page's shell (head, header, footer, a <div id=\"app\"> mount) from this file; the page's behavior is its script in biostatistics/assets/<script>, which mounts into #app. premium names the Premium feature (BstCore gates it). tools[] are the trainers of docs/biostatistics-spec.md section 5: page biostatistics/tools/<slug>.html, script biostatistics/assets/tools/<slug>.js, model biostatistics/assets/tools/math/<slug>.js (BstMath.<camelSlug>), content biostatistics/data/tools/<slug>.json, validator scripts/lib/biostatistics-tool-checks/<slug>.mjs, test scripts/test/biostatistics-tool-<slug>.test.mjs. topic is the tool's context topic: the tool is built only when its data file exists and that topic is published. FREE OR PREMIUM is set here and only here: a tool with \"premium\": \"tools\" is Premium; cross-builder and chi-square-lab carry none and are free (spec section 5).",
+ "about": "The Biostatistics app pages. scripts/build-biostatistics.mjs writes each page's shell (head, header, footer, a <div id=\"app\"> mount) from this file; the page's behavior is its script in biostatistics/assets/<script>, which mounts into #app. premium names the Premium feature (BstCore gates it). tools[] are the tools planned in docs/college-courses-3-tools/biostatistics.md: page biostatistics/tools/<slug>.html, script biostatistics/assets/tools/<slug>.js, model biostatistics/assets/tools/math/<slug>.js (BstMath.<camelSlug>), content biostatistics/data/tools/<slug>.json, validator scripts/lib/biostatistics-tool-checks/<slug>.mjs, test scripts/test/biostatistics-tool-<slug>.test.mjs. topic is the tool's context topic: the tool is built only when its data file exists and that topic is published. FREE OR PREMIUM is set here and only here: a tool with \"premium\": \"tools\" is Premium; survival-lab carries none and is free (plan: docs/college-courses-3-tools/biostatistics.md).",
  "apps": [
   {
    "slug": "practice",
@@ -83,5 +83,83 @@
    "css": "pages/pages.css"
   }
  ],
- "tools": []
+ "tools": [
+  {
+   "slug": "survival-lab",
+   "kind": "simulator",
+   "name": "Survival Curve Lab",
+   "title": "Survival Curve Lab",
+   "topic": "kaplan-meier",
+   "blurb": "Ten people walk along the months. Move one, and see which steps of the curve change.",
+   "lede": "Ten people walk along the months. Move one, and see which steps of the curve change.",
+   "desc": "Build a Kaplan-Meier survival curve from ten people: move an event or let someone leave early, see which steps change, then compare two groups.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "true-n-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "True n Lab",
+   "title": "True n Lab",
+   "topic": "randomization-replication",
+   "blurb": "The pack does nothing. Count the plants, then the chambers, and see which count is fooled.",
+   "lede": "The pack does nothing. Count the plants, then the chambers, and see which count is fooled.",
+   "desc": "What is n? Spread 60 plants over growth chambers, test a pack that does nothing, and see how pseudoreplication turns shared lamps into false alarms.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "shuffle-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Shuffle Lab",
+   "title": "Shuffle Lab",
+   "topic": "permutation-tests",
+   "blurb": "Shuffle the names on the pots and see how often chance alone makes a gap this big.",
+   "lede": "Shuffle the names on the pots and see how often chance alone makes a gap this big.",
+   "desc": "What is a p-value? Shuffle the names on 16 pots, stack the gaps that chance makes, and read p as a share of deals. A permutation test you can watch.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "odds-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Odds Lab",
+   "title": "Odds Lab",
+   "topic": "odds-odds-ratio",
+   "blurb": "Hold the odds ratio, make the illness common, and watch the risk ratio slide toward 1.",
+   "lede": "Hold the odds ratio, make the illness common, and watch the risk ratio slide toward 1.",
+   "desc": "Odds ratio or risk ratio? Two flocks of 100 birds show why they agree for a rare illness and part for a common one, and why case-control studies use odds.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "cutoff-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Cutoff Lab",
+   "title": "Cutoff Lab",
+   "topic": "roc-likelihood-ratios",
+   "blurb": "Drag the line that makes a test positive and trade missed cases for false alarms.",
+   "lede": "Drag the line that makes a test positive and trade missed cases for false alarms.",
+   "desc": "Sensitivity, specificity and the ROC curve on a floor of 100 people. Move the cutoff, compare tests, and see why a positive result can still be wrong.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "many-tests-lab",
+   "premium": "tools",
+   "kind": "simulator",
+   "name": "Many Tests Lab",
+   "title": "Many Tests Lab",
+   "topic": "multiple-testing",
+   "blurb": "Open 20 drawers, find a “discovery”, and learn how to keep chance out of it.",
+   "lede": "Open 20 drawers, find a “discovery”, and learn how to keep chance out of it.",
+   "desc": "Why 20 tests give a false alarm 64% of the time, and how Bonferroni, Holm and Benjamini-Hochberg set a fair bar. Open the drawers, then lay the beam.",
+   "studio": true,
+   "kit2": true
+  }
+ ]
 }

@@ -1,0 +1,66 @@
+{
+ "slug": "avidity-lab",
+ "kind": "simulator",
+ "topic": "affinity-avidity",
+ "intro": "<p>One binding site holds one epitope, and how tightly it holds is its affinity. A whole antibody has two sites, or ten, and if two of them can reach two epitopes at once the molecule stays put far longer. That is avidity, and it is geometry: drag the epitopes apart and watch the second arm reach, wave, and let go. The curve beside the picture shows what that does to the share of sites filled. Everything here is invented, and none of it is advice about any antibody drug.</p>",
+ "howItWorksTitle": "How the tool decides",
+ "howItWorks": "<p><b>Affinity, one site.</b> The share of sites filled is L / (L + Kd), where L is the free antigen and Kd is the concentration that fills half the sites. A lower Kd is a tighter grip. Typical antibodies lie between about 100 nM and 0.1 nM.</p><p><b>Avidity, the whole molecule.</b> To let go, every arm must be off at the same moment, which is rare. The molecule stays bound many times longer, so it behaves as if its Kd were lower, even though no site has changed. Measured on rods with a set epitope spacing, that factor runs from about 13 to 30 times.</p><p><b>Spacing decides it.</b> The two sites of an IgG sit about 10 to 15 nm apart. Two arms were measured to hold epitopes from about 3 to 17 nm apart, best near 16, and by about 29 nm the molecule behaves as a single site again. So a densely covered virus gives a large gain, and the same epitope spread far apart gives almost none.</p>",
+ "contexts": [
+  {
+   "id": "share",
+   "types": [
+    "share"
+   ],
+   "topic": "affinity-avidity"
+  },
+  {
+   "id": "which",
+   "types": [
+    "which"
+   ],
+   "topic": "affinity-avidity"
+  },
+  {
+   "id": "tight",
+   "types": [
+    "tight"
+   ],
+   "topic": "affinity-avidity"
+  },
+  {
+   "id": "spacing",
+   "types": [
+    "spacing"
+   ],
+   "topic": "affinity-avidity"
+  },
+  {
+   "id": "gain",
+   "types": [
+    "gain"
+   ],
+   "topic": "affinity-avidity"
+  },
+  {
+   "id": "cross",
+   "types": [
+    "cross"
+   ],
+   "topic": "affinity-avidity"
+  },
+  {
+   "id": "marks",
+   "types": [
+    "marks"
+   ],
+   "topic": "affinity-avidity"
+  },
+  {
+   "id": "arms",
+   "types": [
+    "arms"
+   ],
+   "topic": "antibody-isotypes"
+  }
+ ]
+}

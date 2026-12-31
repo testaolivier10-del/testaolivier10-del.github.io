@@ -1,0 +1,17 @@
+{
+ "slug": "harvest-lab",
+ "kind": "simulator",
+ "topic": "harvesting-populations",
+ "intro": "<p>A bay holds up to 900 tonnes of fish. Beside it is the curve of what the stock adds each year, for every size of the stock. Drag the catch and watch the bay, the landing and the curve at once. Then send a bad year through both rules: the same tonnes each year, or the same boats each year.</p>",
+ "howItWorksTitle": "How the tool decides",
+ "howItWorks": "<p><b>Added.</b> What the stock adds in a year is its growth, after all natural deaths. It is nothing in a full bay and largest in a bay that is half full.</p><p><b>Landed.</b> A quota takes the same tonnes from any stock. A boat takes 2.5% of the fish that are there, so its catch falls with the stock.</p><p><b>Balance.</b> The stock grows while more is added than landed, and shrinks while less is.</p>",
+ "contexts": [
+  { "id": "read", "types": ["read"], "topic": "harvesting-populations" },
+  { "id": "grow", "types": ["grow"], "topic": "harvesting-populations" },
+  { "id": "msy", "types": ["msy"], "topic": "harvesting-populations" },
+  { "id": "bal", "types": ["bal"], "topic": "harvesting-populations" },
+  { "id": "share", "types": ["share"], "topic": "harvesting-populations" },
+  { "id": "rule", "types": ["rule"], "topic": "harvesting-populations" },
+  { "id": "books", "types": ["books"], "topic": "harvesting-populations" }
+ ]
+}

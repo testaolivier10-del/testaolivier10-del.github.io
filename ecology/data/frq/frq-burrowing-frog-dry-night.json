@@ -1,0 +1,239 @@
+{
+ "id": "frq-burrowing-frog-dry-night",
+ "type": "problem",
+ "title": "A burrowing frog on a dry night",
+ "units": [
+  "coping-environment"
+ ],
+ "topics": [
+  "thermoregulation",
+  "animal-water-salt",
+  "tolerance-acclimatization"
+ ],
+ "practices": [
+  "2",
+  "1",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Hunting costs water",
+  "invented": true,
+  "text": "A frog of 40 g spends the day buried in moist soil and hunts at night on dry ground. Its skin is thin and wet. In the open it loses 1.2 g of water an hour by evaporation. In the burrow it loses 0.1 g an hour and takes up 0.5 g an hour from the soil through its skin. It never drinks. Once it has lost water worth 15% of its mass, it can hardly jump. Tonight the air is at 27 °C and the frog's body is at 22 °C. The table shows how far such a frog jumps at different body temperatures when it is full of water.",
+  "table": {
+   "caption": "Jumps of one frog (invented data for practice)",
+   "cols": [
+    "Body temperature (°C)",
+    "Length of a jump (cm)"
+   ],
+   "rows": [
+    [
+     "14",
+     "28"
+    ],
+    [
+     "18",
+     "62"
+    ],
+    [
+     "22",
+     "88"
+    ],
+    [
+     "26",
+     "95"
+    ],
+    [
+     "30",
+     "70"
+    ],
+    [
+     "34",
+     "12"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "The frog leaves its burrow full of water. For how many hours can it stay in the open before it has lost 15% of its mass?",
+   "rubric": [
+    {
+     "point": "15% of 40 g is 6.0 g of water.",
+     "accept": [
+      "0.15 × 40 = 6 g"
+     ]
+    },
+    {
+     "point": "6.0/1.2 = 5.0 hours.",
+     "accept": [
+      "5 h"
+     ]
+    }
+   ],
+   "sample": "It can lose $0.15 \\times 40 = 6.0$ g of water. At 1.2 g an hour, that takes 6.0/1.2 = 5.0 hours.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       6,
+       1.2
+      ]
+     },
+     "prob": false,
+     "unit": "h",
+     "askUnit": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         15,
+         1.2
+        ]
+       },
+       "why": "15 is a percent, not grams. Take 15% of 40 g first."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         40,
+         1.2
+        ]
+       },
+       "why": "That is the time to lose its whole mass. It can lose only 15% of it."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The frog comes back after losing 6.0 g. How many hours in the burrow does it need to replace this water? Can it go out for the full time every night?",
+   "rubric": [
+    {
+     "point": "The net gain is 0.5 − 0.1 = 0.4 g an hour, so it needs 6.0/0.4 = 15 hours.",
+     "accept": [
+      "15 h"
+     ]
+    },
+    {
+     "point": "Yes: 5 hours outside and 15 hours in the burrow make 20 hours, which fits into a day.",
+     "accept": [
+      "4 hours are left over",
+      "an answer that follows from the student's own hours"
+     ]
+    }
+   ],
+   "sample": "In the burrow the frog gains $0.5 - 0.1 = 0.4$ g an hour. It needs 6.0/0.4 = 15 hours. Together with 5 hours outside that makes 20 hours, less than a day. So it can hunt for the full time every night, as long as the soil stays moist.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       6,
+       0.4
+      ]
+     },
+     "prob": false,
+     "unit": "h",
+     "askUnit": false,
+     "tol": 0.2,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         6,
+         0.5
+        ]
+       },
+       "why": "You left out the 0.1 g an hour that it still loses in the burrow."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         6,
+         0.6
+        ]
+       },
+       "why": "The loss works against the gain. Subtract it."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Why does water move from the moist soil into the frog? What may happen when the soil dries out over the summer?",
+   "rubric": [
+    {
+     "point": "The body fluids of the frog hold more dissolved salts and other solutes than the water in the soil, so water enters through the skin by osmosis.",
+     "accept": [
+      "water moves toward the higher solute concentration",
+      "the water potential is lower in the frog than in the moist soil"
+     ]
+    },
+    {
+     "point": "Dry soil holds its last water tightly, so the uptake slows, stops or turns into a loss.",
+     "accept": [
+      "the water potential of the soil falls to that of the frog or below it",
+      "the frog can no longer refill"
+     ]
+    }
+   ],
+   "sample": "The fluids in the frog's body hold more solutes than the water in moist soil. So water moves in through the thin skin by osmosis. As the soil dries, the water that is left is held more tightly. The uptake gets slower and stops, and in very dry soil the frog would lose water to the soil."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The frog is 5 °C cooler than the air. Which path of heat keeps it cool, and why does a lizard with dry skin at the same place not cool down like this?",
+   "rubric": [
+    {
+     "point": "Evaporation: water that turns to vapor takes heat from the skin.",
+     "accept": [
+      "evaporative cooling"
+     ]
+    },
+    {
+     "point": "The dry, scaly skin of the lizard lets little water out, so little heat leaves this way and its body stays close to the temperature of the air.",
+     "accept": [
+      "the lizard loses much less water"
+     ]
+    }
+   ],
+   "sample": "Evaporation keeps it cool. Water leaves the wet skin as vapor and takes heat along, while warmer air brings some heat back. The skin of a lizard is dry and lets very little water through. So it loses little heat by evaporation, and at night its body is close to the temperature of the air."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "On a warmer night the frog's body is at 26 °C, and it loses 1.5 g of water an hour. A student says, \"It jumps farther, so a warmer night can only be good for the frog.\" Judge this claim. Use the table and a calculation.",
+   "rubric": [
+    {
+     "point": "The gain is small: jumps of 95 cm in place of 88 cm. The time outside falls to 6.0/1.5 = 4.0 hours.",
+     "accept": [
+      "4 h in place of 5 h"
+     ]
+    },
+    {
+     "point": "The claim is wrong, with a reason: the frog has less time to hunt, or a few degrees more take it past its best temperature, where jumps get shorter fast.",
+     "accept": [
+      "from 30 to 34 °C the jump falls from 70 to 12 cm"
+     ]
+    }
+   ],
+   "sample": "The claim is wrong. The jumps get only a little longer, 95 cm in place of 88 cm. But the frog reaches its limit of 6.0 g after 6.0/1.5 = 4.0 hours, so it loses an hour of hunting. It is also close to its best temperature. If it warmed by a few degrees more, its jumps would get shorter: 70 cm at 30 °C and only 12 cm at 34 °C."
+  }
+ ],
+ "points": 10
+}

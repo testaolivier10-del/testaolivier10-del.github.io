@@ -446,7 +446,7 @@
    "q": "The CDC states that people on such drugs have up to 2,000 times the usual risk of meningococcal disease (page updated March 6, 2026). Suppose the usual risk is 0.2 cases per 100,000 people a year. How many cases per 100,000 a year is the highest risk?",
    "stimulus": "complement-control-s3",
    "why": {
-    "correct": "$0.2 \\times 2{,}000 = 400$ per 100,000, or about 1 in 250 each year. That is why vaccines are given first and doctors stay alert."
+    "correct": "$0.2 \\times 2{,}000 = 400$ per 100,000, or about 1 in 250 each year. That is why vaccines are given first. The risk stays raised even after them, so doctors stay alert."
    },
    "numeric": {
     "from": {
@@ -563,9 +563,9 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "One working copy of the gene for C1 inhibitor should give half of the normal blood level, which is 0.24 g/L. A patient with hereditary angioedema has 0.03 g/L. What percentage of that expected half is missing?",
+   "q": "One working copy of the gene for C1 inhibitor should give half of the normal blood level, which is 0.24 g/L. A patient with hereditary angioedema has 0.05 g/L. What percentage of that expected half is missing?",
    "why": {
-    "correct": "One copy should give 0.12 g/L, and $\\frac{0.12 - 0.03}{0.12} = 75\\%$ of that is missing. Each molecule of C1 inhibitor is used up when it stops an enzyme, so the short supply runs down even further."
+    "correct": "One copy should give 0.12 g/L, and $\\frac{0.12 - 0.05}{0.12} = 58\\%$ of that is missing. In some patients the faulty protein traps the good one inside the cell. C1 inhibitor is also used up when it stops an enzyme."
    },
    "numeric": {
     "from": {
@@ -575,7 +575,7 @@
        "fn": "sub",
        "args": [
         0.12,
-        0.03
+        0.05
        ]
       },
       0.12
@@ -589,14 +589,14 @@
       "from": {
        "fn": "pct",
        "args": [
-        0.21,
+        0.19,
         0.24
        ]
       },
       "why": "That compares with the normal level. One copy should give half of it, 0.12 g/L."
      },
      {
-      "value": 25,
+      "value": 42,
       "why": "That is the share that is there. The question asks for the missing share."
      }
     ]

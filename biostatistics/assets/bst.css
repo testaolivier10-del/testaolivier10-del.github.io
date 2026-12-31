@@ -5,14 +5,11 @@
    what this course adds: stimulus panels and sets, numeric answers, charts,
    unit pages, the printable unit sheet and the course home.
 
-   The course color: slate mauve on every page (body.bst; docs/biostatistics-spec.md decision 5, provisional), the
-   same values as body[data-course="biostatistics"] in assets/theme.css and IDENTITY.accent in
-   scripts/lib/biostatistics-build.mjs. A greyed violet, the only low-chroma accent of the sixteen, so it sits clear of
-   Organic Chemistry's indigo, Calculus BC's violet and Statistics' plum. Contrast is in the theme.css comment.
+   The course color on every page (body.bst), the same values as body[data-course="biostatistics"] in assets/theme.css.
    Then the math layer: formulas (MathML from bst-math.js), data figures (bst-plot.js), pedigrees
    (bst-pedigree.js), typed setups and numbers. */
-body.bst{--ctint:#F0EBF2;--cink:#574A5E;}
-:root[data-theme="dark"] body.bst{--ctint:rgba(190,160,210,0.12);--cink:#DDCFE4;}
+body.bst{--ctint:#ECEAF8;--cink:#4B3F9E;}
+:root[data-theme="dark"] body.bst{--ctint:rgba(165,155,240,0.12);--cink:#C9C2F5;}
 
 /* ============================================================ 0. Math */
 /* Formulas: MathML, in a math font where the device has one. Display
@@ -44,16 +41,16 @@ math.bst-m mtext{font-family:var(--font-body,inherit);}
 .bst-plot-legend text{font:700 12px var(--font-ui);fill:var(--ink);}
 .bst-plot .bst-plot-legend .bst-plot-bar{fill-opacity:.5;}
 .bst-plot text.bst-plot-pylabel{font-weight:800;paint-order:stroke;stroke:var(--white,#fff);stroke-width:3px;}
-.bst-plot .s1{stroke:#574A5E;color:#574A5E;} .bst-plot .s2{stroke:#0072B2;color:#0072B2;} .bst-plot .s3{stroke:#009E73;color:#009E73;}
+.bst-plot .s1{stroke:#4B3F9E;color:#4B3F9E;} .bst-plot .s2{stroke:#0072B2;color:#0072B2;} .bst-plot .s3{stroke:#009E73;color:#009E73;}
 .bst-plot .s4{stroke:#D55E00;color:#D55E00;} .bst-plot .s5{stroke:#7A4F9E;color:#7A4F9E;}
-.bst-plot .bst-plot-pt.s1:not(.is-open){fill:#574A5E;} .bst-plot .bst-plot-pt.s2:not(.is-open){fill:#0072B2;} .bst-plot .bst-plot-pt.s3:not(.is-open){fill:#009E73;}
+.bst-plot .bst-plot-pt.s1:not(.is-open){fill:#4B3F9E;} .bst-plot .bst-plot-pt.s2:not(.is-open){fill:#0072B2;} .bst-plot .bst-plot-pt.s3:not(.is-open){fill:#009E73;}
 .bst-plot .bst-plot-pt.s4:not(.is-open){fill:#D55E00;} .bst-plot .bst-plot-pt.s5:not(.is-open){fill:#7A4F9E;}
-.bst-plot text.s1{fill:#574A5E;stroke:none;} .bst-plot text.s2{fill:#0072B2;stroke:none;} .bst-plot text.s3{fill:#00805C;stroke:none;}
-:root[data-theme="dark"] .bst-plot .s1{stroke:#DDCFE4;color:#DDCFE4;} :root[data-theme="dark"] .bst-plot .s2{stroke:#6BB4E8;color:#6BB4E8;}
+.bst-plot text.s1{fill:#4B3F9E;stroke:none;} .bst-plot text.s2{fill:#0072B2;stroke:none;} .bst-plot text.s3{fill:#00805C;stroke:none;}
+:root[data-theme="dark"] .bst-plot .s1{stroke:#C9C2F5;color:#C9C2F5;} :root[data-theme="dark"] .bst-plot .s2{stroke:#6BB4E8;color:#6BB4E8;}
 :root[data-theme="dark"] .bst-plot .s3{stroke:#52CFA6;color:#52CFA6;} :root[data-theme="dark"] .bst-plot .s4{stroke:#F29A5C;color:#F29A5C;}
 :root[data-theme="dark"] .bst-plot .s5{stroke:#C3A3E0;color:#C3A3E0;}
-:root[data-theme="dark"] .bst-plot .bst-plot-pt.s1:not(.is-open){fill:#DDCFE4;} :root[data-theme="dark"] .bst-plot .bst-plot-pt.s2:not(.is-open){fill:#6BB4E8;}
-:root[data-theme="dark"] .bst-plot text.s1{fill:#DDCFE4;} :root[data-theme="dark"] .bst-plot text.s2{fill:#6BB4E8;} :root[data-theme="dark"] .bst-plot text.s3{fill:#52CFA6;}
+:root[data-theme="dark"] .bst-plot .bst-plot-pt.s1:not(.is-open){fill:#C9C2F5;} :root[data-theme="dark"] .bst-plot .bst-plot-pt.s2:not(.is-open){fill:#6BB4E8;}
+:root[data-theme="dark"] .bst-plot text.s1{fill:#C9C2F5;} :root[data-theme="dark"] .bst-plot text.s2{fill:#6BB4E8;} :root[data-theme="dark"] .bst-plot text.s3{fill:#52CFA6;}
 /* Series strokes are for paths, lines and points: a label in a series colour keeps a plain glyph. */
 .bst-plot text.s4,.bst-plot text.s5,:root[data-theme="dark"] .bst-plot text.s1,:root[data-theme="dark"] .bst-plot text.s2,:root[data-theme="dark"] .bst-plot text.s3,:root[data-theme="dark"] .bst-plot text.s4,:root[data-theme="dark"] .bst-plot text.s5{stroke:none;}
 /* A typed expression: the box, its left-hand side and the live preview. */
