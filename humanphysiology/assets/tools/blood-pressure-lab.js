@@ -228,7 +228,8 @@
     }
 
     /* ---- cue, tour, "?" */
-    var cue = K.cue(layer, { key: 'hph-bp', text: 'Drag to tilt the table up', side: 'above', at: function(){ if(!G) return [40, 40]; return [clamp(mix(G.rail[0], G.rail[2], toPct(S.st.v) / 100), G.room.x + 116, G.room.x + G.room.w - 116), G.rail[1] - 24]; } });
+    // beside the knob, not over it: above the rail it lay on the cut buttons where the picture is short (1024 by 768)
+    var cue = K.cue(layer, { key: 'hph-bp', text: 'Drag to tilt the table up', side: 'right', at: function(){ if(!G) return [40, 40]; return [clamp(mix(G.rail[0], G.rail[2], toPct(S.st.v) / 100), G.rail[0], G.room.x + G.room.w - 230), G.rail[1]]; } });
     var tour = K.tour({ key: 'hph-bp', label: 'Show me how', steps: [
       { id: 'knob', text: 'Drag the knob: the table tips up and blood pools in the legs.', target: function(){ return knob.el.querySelector('.tk2-knob'); } },
       { id: 'cut', text: 'Cut a nerve and push again. That half of the answer is gone.', target: function(){ return cuts.heart; } },

@@ -2,7 +2,7 @@
 
 Status file for `humanphysiology/tools/blood-pressure-lab.html` (chapter `blood-vessels`, topic `baroreceptor-reflex`, also `venous-return`,
 `hemorrhage-shock`, `long-term-blood-pressure`; Premium). Standard: `docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-3-tools/humanphysiology.md`, pick 4.
-Built 2026-12-31; waiting for the independent review.
+Built 2026-12-31. **Independent review 2026-12-31: PASS**, one fix made by the reviewer (below).
 
 ## The one main idea
 **Pressure is output times resistance; the reflex moves both, and wins back most of a push, never all of it.**
@@ -43,6 +43,18 @@ Pressure from output and resistance (three ways round), firing up or down and wh
 - `SITE=/tmp/prev-blood-pressure-lab/site node scripts/tools-v2/blood-pressure-lab-sweep.mjs` at 390, 768, 1024, 1280 and 1440, dark, reduced motion and a phone on its side: 205 to 410 checks a run, 0 problems. It drags the knob to both ends of all three pushes, runs every case, cuts and mends every nerve (checking that the rate or the resistance really stops answering, and only that one), uses the keys, and answers every problem kind right and wrong; at every stop it checks that the picture, the cause line, the screen reader label and the model agree, that the picture keeps its height, and that no question shows its own answer.
 - `node --test scripts/test/humanphysiology-tool-blood-pressure-lab.test.mjs` (9 tests): the rest numbers against the notes, the circulation re-solved by a second solver at 2,000 settings, the direction and size of the answer, each cut, the timing of the two halves, resetting, 800 sentences, and 400 problems of each of the seven kinds re-solved from their words.
 - `node scripts/check-humanphysiology-content.mjs`: 0 failing.
+
+## Independent review, 2026-12-31 (reviewer did not build it): PASS
+Driven as a new student at 320, 390, 768, 1024, 1280, 1440 and a phone on its side, light and dark, with motion off: all six cases, all three pushes to both ends, each nerve cut and mended on the standing case, and every problem kind. No page or console error; nothing scrolls sideways; Check sits on the first screen in all seven kinds at 390, 768, 1024 and 1440 (at 1024 the dock hides 7 to 35 px of its foot under the question, with the frame's "More below"). The tool's own sweep (820 + 410 + 205 checks) and its 9 tests pass.
+
+**Model redone.** The circulation was re-implemented from the brief's equations in the reviewer's own code (Frank-Starling output against the venous return line, bisection on right atrial pressure, the sigmoid drive with its two time constants) and run at 600 settings covering every push, every combination of cuts and resetting: **every number agrees to the last digit** (largest difference 0.0 mmHg). Checked against what the brief claims: rest lands on 60 a minute, 79 mL, 4.77 L/min, 18.6 and 89.8 mmHg; standing gives rate 77, stroke volume 50.5 mL and 88.5 mmHg at the heart, which is the notes' example and within 2 mmHg of rest, while the sensors still feel 77.5; a 500 mL bleed has gain 3.25 and the drug 2.68, both "near 3"; cutting the sensor nerve leaves rate and resistance exactly at rest in every case. The reflex never pushes the wrong way and never makes a push worse. The only oddity is harmless and explained in "?": tilting can leave the pressure **at the heart** up to 0.6 mmHg above rest, which is why the tool measures the tilt push where the sensors sit.
+All seven problem kinds were generated 1,500 times each (10,500 problems) and every key re-solved from the words alone with separate code: **0 disagreements**. Also checked: every "which handle moved" has a stroke volume that really falls and a change too large to be read either way (no case within 3% of no change), every "which link is cut" is readable from the two numbers given, and the gain arithmetic is self-consistent in all three directions.
+
+**One fix made by the reviewer.** The first cue ("Drag to tilt the table up") sat above the rail, and where the picture is short (1024 by 768) it covered the "cut heart nerves" and "cut vessel nerves" buttons. It now stands beside the knob; it touches nothing at any of the seven sizes, with motion on or off.
+
+**Sources to open.** None opened by the reviewer tonight (no page reads were available), so Monahan 2007 (PMC2793874), PMC1890429 table 1, PMC2980462 and the course's own notes figures are taken on the builder's word. Nothing in them looks wrong from the numbers in the tool: the timing split (rate within a beat or two, vessels over 5 to 20 s) matches the time constants used, the tilt response is in the right direction and smaller than the measured one as the brief says, and the 60 to 180 mmHg working range is stated as the course's rather than the measured carotid range.
+
+**Not blocking, for a later round.** The bar "This push, taken out and left" shows the settled split while the trace is still climbing, so for the first seconds it reports an answer the picture has not reached yet; it would read better held back until the trace levels, or labelled "when it settles". On a 320 px phone and on a phone on its side the cue sits below the fold, because the picture itself starts below it.
 
 ## Open
 - One signal for the whole body, so no organ is served differently (Blood Flow Lab is where organs differ); no beat in the pressure, so no pulse pressure and no firing pulse by pulse; no muscle pump, no breathing, no hormones, no kidneys.
