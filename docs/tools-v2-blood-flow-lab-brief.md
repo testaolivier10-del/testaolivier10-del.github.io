@@ -1,7 +1,7 @@
 # Tools v2: Human Physiology Blood Flow Lab (brief and build notes)
 
 Status file for `humanphysiology/tools/blood-flow-lab.html` (chapter `blood-vessels`, topic `blood-flow-resistance`, also `arterioles-blood-flow-control`, `regional-circulations`,
-`circulation-design`; free). Standard: `docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-3-tools/humanphysiology.md`, pick 1. Built 2026-12-30; waiting for the independent review.
+`circulation-design`; free). Standard: `docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-3-tools/humanphysiology.md`, pick 1. Built 2026-12-30. **Independent review 2026-12-31: PASS**, two small fixes made by the reviewer (below).
 
 ## The one main idea
 **Organs sit side by side, so opening or closing one changes the total resistance and, through it, everyone else.**
@@ -48,6 +48,19 @@ the fistula, where the solution says "roughly". A question whose picture would s
 - Steady flow, no beat in the pressure, no reflex (tool 4) and no autoregulation: said under "?". Capillaries and veins of an organ count with its arterioles.
 - "Does the total rise?" has only about 115 different problems; the idea has two answers.
 - No real phone, no screen reader, no student.
+
+## Independent review, 2026-12-31 (reviewer did not build it): PASS
+Driven as a new student at 320, 390, 768, 1024, 1280, 1440 and a phone on its side, light and dark, with motion off; every case, both "stays the same" choices, every knob to both ends, the keys, and every problem kind answered right and wrong. No page or console error at any width; nothing scrolls sideways; the picture keeps its height through every drag; Check is on the first screen in all nine kinds at 390, 768, 1024 and 1440 (the dock's scroll box is overridden under 1000 px, as the brief says).
+
+**Model redone.** The nine kinds were generated 2,000 times each (18,000 problems) and every key re-solved from the words of the problem alone, with the reviewer's own code: the fourth-power law, parallel conductances, the held-output and held-pressure solutions, the lungs as the sum, and for "set it on the picture" the goal band re-reached from the stated solution. **0 disagreements.** Also checked and found right: every stated organ flow matches the model's rest table, the solution line of "what do the others get" names the flow the circuit gives, every "set" target lies inside its own goal band, and no solution asks for a radius outside the knob's range. The tool's own sweep (1,080 + 540 + 270 checks) and its 8 tests pass unchanged.
+
+**Two fixes made by the reviewer.**
+1. The first cue sat on top of a knob: `side: 'above'` put the bubble over the kidneys knob (27 px of 27 at 320, 390, 1024, 1280; 7 to 9 px at 768 and 1440), so the first thing a student saw covered a control. It now stands beside its own knob (right of it on a wide screen, left on a phone) and touches nothing at any of the seven sizes, with motion on or off.
+2. Solving "set it on the picture" said only "The picture shows it." — the one kind where a right answer was never called right. It now reads "Right. That does it.", which is also what the tool's own sweep had been asking for (the sweep failed on all three seeds before the fix).
+
+**Sources to open.** Opened by the reviewer: PMC5032199 (the meal: SMA 0.3 to 1.3 L/min, output +1.1 L/min, exactly as the brief uses it). Not opened tonight, so taken on the builder's word: the Columbia chapter 5 table, the OpenStax rest and mild-exercise table and PubMed 23464839. One link was wrong whatever the table says and is fixed: "?" cited OpenStax 20.2 for the organ table, and 20.2 has no organ table (it is Poiseuille and mean arterial pressure); it now points at 20.4, the section that carries the exercise distribution. The numbers themselves look right to me: rest 5.2 L/min with brain 750 and kidneys 1,100 mL/min is the standard table, and the easy-run ratios give muscle 2.4 L/min, which is the right size for mild work.
+
+**Not blocking, for a later round.** "Does the total rise?" still has about 115 problems, the thinnest kind. The gauge and the one-tube panel on the right only appear at 1,000 px and over; between 640 and 1,000 the total resistance is one small line of text, which is the weakest part of the picture.
 
 ## Files
 `humanphysiology/assets/tools/blood-flow-lab.js`, `.css`, `math/blood-flow-lab.js`, `hph-body.js` (shared drawings: heart, lungs, six organs, arteriole, gauge), `humanphysiology/data/tools/blood-flow-lab.json`,

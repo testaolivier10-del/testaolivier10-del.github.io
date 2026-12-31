@@ -171,7 +171,8 @@
     }
 
     /* ---- cue, tour, "?" */
-    var cue = K.cue(layer, { key: 'hph-bf', text: 'Drag to shut the muscle arterioles', side: 'above', at: function(){ if(!G) return [40, 40]; var y = rowY(4) + G.rh * 0.7; return [knobX('muscle'), y - 16]; } });
+    // beside its knob, on its own row: above it, it lay on the knob of the kidneys
+    var cue = K.cue(layer, { key: 'hph-bf', text: 'Drag to shut muscle', get side(){ return G && G.ph ? 'left' : 'right'; }, at: function(){ return G ? [knobX('muscle'), rail('muscle')[1]] : [40, 40]; } });
     function knobX(k){ var q = rail(k); return mix(q[0], q[2], S.st.r[k] / X.RMAX); }
     var tour = K.tour({ key: 'hph-bf', label: 'Show me how', steps: [
       { id: 'knob', text: 'Drag a knob to open or shut the arterioles of one organ.', target: function(){ return knobs.muscle.el.querySelector('.tk2-knob'); } },
@@ -203,7 +204,7 @@
       form.addEventListener('submit', function(e){ e.preventDefault(); if(q.done) return; var v = X.check(p, answer()); if(v.blank){ msg.innerHTML = '<div class="tk2-note is-info">' + v.why[0] + '</div>'; return; }
         if(q.first == null) q.first = v.ok; if(v.ok){ finish(false); return; } q.tries++; lad.attempt(); msg.innerHTML = '<div class="tk2-note">' + v.why[0] + '</div>'; if(num) num.classList.add('is-no'); ops.forEach(function(l){ if(l.inp.checked) l.classList.add('is-no'); }); });
       function finish(shown){
-        q.done = true; chk.hidden = true; [lad.row, lad.card].forEach(function(x){ x._gone = true; x.remove(); }); var ans = p.type === 'set' ? (shown ? 'The knobs now show one way to do it' : 'The picture shows it') : inp ? nice(p) + ' ' + p.unit : p.options.filter(function(o){ return o.key === p.answer; })[0].t;
+        q.done = true; chk.hidden = true; [lad.row, lad.card].forEach(function(x){ x._gone = true; x.remove(); }); var ans = p.type === 'set' ? (shown ? 'The knobs now show one way to do it' : 'Right. That does it') : inp ? nice(p) + ' ' + p.unit : p.options.filter(function(o){ return o.key === p.answer; })[0].t;
         if(inp){ if(shown) inp.value = nice(p); inp.disabled = true; num.classList.remove('is-no'); num.classList.add('is-ok'); } ops.forEach(function(l){ l.inp.disabled = true; l.classList.remove('is-no'); l.classList.add(l.o.key === p.answer ? 'is-ok' : 'is-off'); }); Z.n++; if(q.first && !shown) Z.right++;
         msg.innerHTML = '<p class="tk2-ok-t" tabindex="-1">' + K.icon('check') + '<span><b>' + (p.type === 'set' ? ans + '. ' : shown ? 'The answer: ' : 'Right. ') + '</b>' + (p.type === 'set' ? '' : ans + '.') + '</span></p>'; sol.innerHTML = p.solution.map(function(x){ return '<li>' + x + '</li>'; }).join(''); act.innerHTML = ''; act.appendChild(btn('Next problem', 'tk2-btn-pri', function(){ newProblem(); focusTask(); })); if(Z.n > 1) act.appendChild(el('p', 'bf-tally', Z.right + ' of ' + Z.n + ' right on the first try'));
         T.record(SLUG, [{ id: SLUG + ':' + p.type + ':answer', correct: !!q.first && !shown, topic: p.topic, practice: p.practice, level: p.level, diff: p.diff, group: p.type }]); T.event('humanphysiology-drill-check', { tool: SLUG, type: p.type, correct: q.first && !shown ? 1 : 0, total: 1 });
