@@ -9,6 +9,7 @@ Planned 2026-12-30. Eight picks in build order; the first is free, the rest Prem
 | `shells-washers-lab` | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-shells-washers-lab-brief.md` |
 | `mixing-tank-lab` | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-mixing-tank-lab-brief.md` |
 | `slice-force-lab` (shown as Slice and Add Lab) | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-slice-force-lab-brief.md` |
+| `surface-slices-lab` | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-surface-slices-lab-brief.md` |
 
 ## For the next builder on this course (first builder's notes, 2026-12-30)
 - The forked adapter `CclTools` works as it is: `T.mount`, `T.studioOf`, `T.record`, model `CclMath.<camelSlug>`. `CclCas` (typed answers) and `CclTex` are on every tool page. Fixed: the checks' `runtime(slug)` now
