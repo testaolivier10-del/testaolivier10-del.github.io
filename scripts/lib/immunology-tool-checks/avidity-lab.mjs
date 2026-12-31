@@ -85,8 +85,10 @@ export function recheck(p, w, errs) {
   } else if (p.type === 'gain') {
     const k = p.ask === 'factor' ? p.kd / p.app : p.kd / p.b * 1e9; if (!near(p.key, k, 1e-6)) bad(`key ${p.key}, by hand ${k}`);
   } else if (p.type === 'tight') {
-    if (!(p.a < p.b)) bad('antibody 1 must be the tighter one');
-    if (right !== 'Antibody 1') bad(`the key is ${right}`);
+    // read both constants from the words the student sees: the tighter one is the key, and it is not always the first
+    const nM = n => { const z = p.text.match(new RegExp(`Antibody ${n} has a (Kd|Ka) of ([\\d.]+)(?: x 10\\^(\\d+))? ?(nM|pM|per M)`)); return !z ? NaN : z[1] === 'Ka' ? 1e9 / (z[2] * 10 ** z[3]) : z[2] * (z[4] === 'pM' ? 1e-3 : 1); };
+    if (!(p.a < p.b)) bad('a must be the lower Kd');
+    if (right !== (nM(1) < nM(2) ? 'Antibody 1' : 'Antibody 2')) bad(`the key is ${right}`);
     const powers = (p.text.match(/10\^(-?\d+)/g) || []); if (p.form === 'kd' && powers.length) bad('a Kd question should not print a power');
   } else if (p.type === 'spacing') {
     const b1 = X.beta(p.from, 'igg'), b2 = X.beta(p.to, 'igg'), up = b2 > b1;

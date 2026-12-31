@@ -36,7 +36,7 @@
     KD: 30e-9,                 // the monovalent Kd of the antibody drawn here, in M (the notes' worked case)
     BETA: [[6, 16.8], [13, 30], [20, 12.8]],   // measured avidity factors, by spacing in nm
     WIN: { igg: [3, 17, 29], igm: [3, 29, 40] },  // from, best reach, where a molecule behaves as one site again
-    BEST: 16,                  // the spacing at which two arms reach best (origami)
+    BEST: 13,                  // the peak of the measured factors on rods (the origami found the best reach near 16)
     PAIRS: 3,                  // how much more ten arms hold than two: a chosen factor
     FLU: { spikes: 450, nm: 10 }, HIV: { spikes: 14, nm: 22 }, VIRUS: 120
   };
@@ -76,7 +76,7 @@
   var SURFACES = [
     { id: 'free', t: 'Single antigens, floating free', short: 'Free', free: true, nm: 0, note: 'nothing to reach: each arm holds its own molecule' },
     { id: 'flu', t: 'A densely covered virus', short: 'Dense', nm: P.FLU.nm, note: 'spikes about ' + P.FLU.nm + ' nm apart, as on an influenza particle' },
-    { id: 'best', t: 'The spacing that fits best', short: 'Best fit', nm: P.BEST, note: 'about ' + P.BEST + ' nm: both arms reach without strain' },
+    { id: 'best', t: 'The spacing that fits best', short: 'Best fit', nm: P.BEST, note: 'about ' + P.BEST + ' nm: both arms reach, and the measured gain is largest' },
     { id: 'far', t: 'The same virus, spikes far apart', short: 'Far apart', nm: P.HIV.nm, note: 'about ' + P.HIV.nm + ' nm apart, as on an HIV particle' },
     { id: 'igm', t: 'IgM on a weak fit', short: 'IgM', nm: 12, ab: 'igm', kd: 3e-7, note: 'ten arms, five pairs, each site weak' },
     { id: 'cross', t: 'A cross-reactive relative', short: 'Cross-reactive', nm: P.FLU.nm, kd: 30e-9 * 4, note: 'the same antibody on a related epitope, with a Kd four times higher' }
@@ -109,7 +109,7 @@
   /* 1. the notes' own equation */
   function genShare(r){
     var q = base('share', 'affinity-avidity', '4', 'apply');
-    var kd = r.between(0.2, 200, 2) * 1e-9, L = r.between(0.1, 300, 2) * 1e-9;
+    var kd, L; do { kd = r.between(0.2, 200, 2) * 1e-9; L = r.between(0.1, 300, 2) * 1e-9; } while(share(L, kd) < 0.02 || share(L, kd) > 0.98);
     q.kd = kd; q.L = L; q.ask = r.pick(['share', 'share', 'free']);
     if(q.ask === 'free'){
       q.key = 100 * (1 - share(L, kd)); q.unit = '%'; q.tol = 0.02;
@@ -133,7 +133,7 @@
     var kd = r.pick([10, 20, 30, 50]) * 1e-9, g = r.pick([30, 60, 100, 200]);
     q.kd = kd; q.g = g; q.kind = kind;
     var S = {
-      virus: { x: 'An IgG and its Fab bind a free protein equally well, at a Kd of ' + conc(kd) + '. On a virus covered with that protein the IgG needs ' + conc(kd / g) + ' for half of the maximum, and the Fab still needs ' + conc(kd) + '. What does the ' + g + 'fold difference show?',
+      virus: { x: 'An IgG and its Fab bind a free protein equally well, at a Kd of ' + conc(kd) + '. On a virus covered with that protein the IgG needs ' + conc(kd / g) + ' for half of the maximum, and the Fab still needs ' + conc(kd) + '. What does this ' + g + ' times lower value show?',
         ok: 'Avidity: the IgG holds with both arms at once, and the Fab has only one', L: [
         ['Affinity: the variable regions of the IgG bind better than those of the Fab', 'They are the same variable regions, and on free protein the two values are equal.'],
         ['Affinity: the virus changes the shape of the epitope', 'Then the Fab would change with it, and it does not.'],
@@ -148,9 +148,9 @@
         ['Nothing is wrong: more arms means more affinity', 'Affinity is one site on one epitope. Counting arms is avidity.'],
         ['The Fab must have been cut badly', 'Nothing in the result needs that. The arms are the same; the hold of the whole molecule is not.'],
         ['The IgM binds a different epitope', 'It carries the same variable regions.']] },
-      spread: { x: 'The same IgG gains ' + g + 'fold on a densely coated surface and almost nothing on a surface with the same epitope spread far apart. Which is it?',
+      spread: { x: 'The same IgG gains ' + g + ' times on a densely coated surface and almost nothing on a surface with the same epitope spread far apart. Which is it?',
         ok: 'Avidity, which needs two epitopes within reach of the two arms', L: [
-        ['Affinity, which falls when the epitopes are spread out', 'A single site does not know what its neighbours do. Its Kd is unchanged.'],
+        ['Affinity, which falls when the epitopes are spread out', 'A single site does not know what its neighbors do. Its Kd is unchanged.'],
         ['Avidity, which does not depend on spacing', 'This experiment is exactly a change of spacing, and the gain went with it.'],
         ['Neither: the surface blocks the antibody', 'Then the dense surface would be worse, not better.']] },
       fab: { x: 'To measure the affinity of an antibody that will be used on a coated surface, what do you put in the tube?',
@@ -165,7 +165,7 @@
     q.hints = ['Affinity is one site on one epitope. Avidity is the whole molecule on its target.', 'Ask what would change if the molecule had only one arm.'];
     q.solution = ['<b>Affinity:</b> measured with a Fab, or with single free antigens, where a second arm has nothing to reach.',
       '<b>Avidity:</b> measured with the whole antibody on a surface that carries the epitope many times.',
-      '<b>Here:</b> ' + { virus: 'the same sites, the same antigen, and only the surface changed, so the ' + g + 'fold is avidity.',
+      '<b>Here:</b> ' + { virus: 'the same sites, the same antigen, and only the surface changed, so the factor of ' + g + ' is avidity.',
         free: 'nothing is linked, so the two arms cannot help each other and only affinity shows.',
         igm: 'ten arms raise the hold of the molecule, not the quality of any one site.',
         spread: 'the spacing was changed and the gain followed it, which is what avidity depends on.',
@@ -182,24 +182,25 @@
     function ka(x){ var e = Math.floor(Math.log(1 / x) / Math.LN10), m = 1 / x / Math.pow(10, e); return 'a Ka of ' + num(m, 1) + ' x 10^' + e + ' per M'; }
     var ta = form === 'ka' ? ka(a) : 'a Kd of ' + conc(a), tb = form === 'ka' ? ka(b2) : 'a Kd of ' + conc(b2);
     if(form === 'mix'){ ta = 'a Kd of ' + conc(a); tb = ka(b2); }
-    q.text = 'Antibody 1 has ' + ta + '. Antibody 2 has ' + tb + '. Which holds its antigen more tightly?';
+    var one = r() < 0.5 ? 1 : 2, two = 3 - one; q.one = one; // the tighter one is not always antibody 1
+    q.text = 'Antibody 1 has ' + (one === 1 ? ta : tb) + '. Antibody 2 has ' + (one === 1 ? tb : ta) + '. Which holds its antigen more tightly?';
     q.todo = 'Choose one.';
     q.options = opts(r, [
-      { t: 'Antibody 1', ok: true },
-      { t: 'Antibody 2', ok: false, why: form === 'kd' ? 'Its Kd is higher, and a higher Kd means it takes more antigen to fill half the sites: a weaker grip.' : 'Check which constant you were given. A higher Ka is a tighter grip, a higher Kd a weaker one.' },
+      { t: 'Antibody ' + one, ok: true },
+      { t: 'Antibody ' + two, ok: false, why: form === 'kd' ? 'Its Kd is higher, and a higher Kd means it takes more antigen to fill half the sites: a weaker grip.' : 'Check which constant you were given. A higher Ka is a tighter grip, a higher Kd a weaker one.' },
       { t: 'They are the same', ok: false, why: 'The two numbers differ by a factor of ' + num(b2 / a, 0) + '.' },
       { t: 'It cannot be said without the antigen concentration', ok: false, why: 'The concentration decides how much is bound, not which antibody binds better. Kd is a property of the pair.' }]);
     q.hints = ['Kd is the free concentration that fills half the sites.', 'A tight antibody needs less antigen, so its Kd is lower. Ka is 1/Kd, so a higher Ka means tighter.'];
     q.solution = ['<b>Read the constant:</b> ' + (form === 'kd' ? 'both are Kd values, so lower is tighter.' : form === 'ka' ? 'both are Ka values, so higher is tighter. Ka = 1/Kd.' : 'one Kd and one Ka. Turn one into the other before comparing: ' + ka(b2) + ' is a Kd of ' + conc(b2) + '.'),
       '<b>Compare:</b> ' + conc(a) + ' against ' + conc(b2) + ', a factor of ' + num(b2 / a, 0) + '.',
-      '<b>So:</b> antibody 1 holds more tightly. The usual slip is to read a high Kd as strong binding.'];
+      '<b>So:</b> antibody ' + one + ' holds more tightly. The usual slip is to read a high Kd as strong binding.'];
     return pickOk(q);
   }
 
   /* 4. what moving the epitopes does */
   function genSpacing(r){
     var q = base('spacing', 'affinity-avidity', '6', 'analyze');
-    var from = r.pick([6, 10, 13, 16]), to = r.pick([24, 26, 29, 32]);
+    var from = r.pick([6, 8, 10, 12, 13, 16]), to = r.pick([29, 31, 33, 36]); /* wide enough that the gain is gone, as the answer says */
     if(r() < 0.4){ var t = from; from = to; to = t; }
     var b1 = beta(from, 'igg'), b2 = beta(to, 'igg'), up = b2 > b1;
     q.from = from; q.to = to;
@@ -210,8 +211,8 @@
       { t: up ? 'It is held less tightly, because the epitopes are further apart' : 'It is held more tightly, because the epitopes are further apart', ok: false, why: 'The two arms of an IgG sit about 10 to 15 nm apart, and bivalent binding is measured from about 3 to 17 nm. ' + (up ? 'Going from ' + from + ' to ' + to + ' nm moves toward that window, not away from it.' : 'Going from ' + from + ' to ' + to + ' nm moves out of that window.') },
       { t: 'Nothing changes, because the Kd of each site is the same', ok: false, why: 'Each site is indeed unchanged. The hold of the whole molecule is not, and that is avidity.' },
       { t: 'Nothing changes, because the antibody binds one epitope at a time anyway', ok: false, why: 'An IgG has two sites and can hold two epitopes at once, if they are within reach.' }]);
-    q.hints = ['The two binding sites of an IgG sit about 10 to 15 nm apart.', 'Two arms were measured to hold from about 3 to 17 nm apart, best near 16, and the gain is gone by about 29 nm.'];
-    q.solution = ['<b>At ' + from + ' nm:</b> the avidity factor is about ' + num(b1, 0) + ' times.', '<b>At ' + to + ' nm:</b> about ' + num(b2, 0) + ' times.',
+    q.hints = ['The two binding sites of an IgG sit about 10 to 15 nm apart.', 'Two arms were measured to hold from about 3 to 17 nm apart, best at about 13 to 16, and the gain is gone by about 29 nm.'];
+    q.solution = ['<b>At ' + from + ' nm:</b> the avidity factor is ' + (b1 < 1.05 ? '' : 'about ') + (b1 < 1.05 ? 'one, so there is no gain.' : num(b1, 0) + ' times.'), '<b>At ' + to + ' nm:</b> ' + (b2 < 1.05 ? 'one, so there is no gain left.' : 'about ' + num(b2, 0) + ' times.'),
       '<b>So:</b> ' + (up ? 'the hold grows, because the spacing moves into the reach of both arms.' : 'the hold falls back toward one site, because the second arm can no longer reach.') + ' Each site keeps its own Kd throughout.'];
     return pickOk(q);
   }
@@ -219,14 +220,14 @@
   /* 5. the apparent Kd of a molecule that holds with two arms */
   function genGain(r){
     var q = base('gain', 'affinity-avidity', '4', 'apply');
-    var kd = r.between(1, 400, 2) * 1e-9, b2 = r.pick([10, 12.8, 16.8, 20, 25, 30, 50, 100, 1500]);
+    var kd = r.between(1, 400, 2) * 1e-9, b2 = r.pick([10, 12.8, 16.8, 20, 25, 30, 50, 100]);
     q.kd = kd; q.b = b2; q.ask = r.pick(['kd', 'kd', 'factor']);
     if(q.ask === 'factor'){
       var app = kd / b2; q.app = app; q.key = b2; q.unit = ''; q.tol = 0.02;
       q.text = 'One site of this antibody has a Kd of ' + conc(kd) + '. The whole antibody on a coated surface behaves as if its Kd were ' + conc(app) + '. By what factor does the second arm improve the apparent Kd?';
       q.todo = 'Type the factor.';
       q.hints = ['The factor is the monovalent Kd divided by the apparent one.', conc(kd) + ' divided by ' + conc(app) + '.'];
-      q.solution = ['<b>Monovalent:</b> ' + conc(kd) + '.', '<b>The whole molecule:</b> ' + conc(app) + '.', '<b>Factor:</b> ' + num(b2, 1) + ' times. It comes from staying bound longer, not from a better fit: the measured factor on rods with a set spacing runs from about 13 to 30 times.'];
+      q.solution = ['<b>Monovalent:</b> ' + conc(kd) + '.', '<b>The whole molecule:</b> ' + conc(app) + '.', '<b>Factor:</b> ' + num(b2, 1) + ' times. It comes from staying bound longer, not from a better fit: on rods with a set spacing factors of about 13 to 30 were measured, and on a virus a hundred is possible.'];
     } else {
       q.key = kd / b2 * 1e9; q.unit = 'nM'; q.tol = 0.02;
       q.text = 'One site of this antibody has a Kd of ' + conc(kd) + '. On a surface where both arms reach, the molecule stays bound about ' + num(b2, 1) + ' times longer. What apparent Kd does the whole molecule show?';
@@ -334,7 +335,7 @@
     if(p.unit === '%' && a.frac && a.unit !== '%') v *= 100;
     if(p.unit === 'nM' && /^p/i.test(a.unit || '')) v /= 1000;
     if(p.unit === 'nM' && /^(m|mol|M)$/.test(a.unit || '')) v *= 1e9;
-    if(Math.abs(key) < 1e-12 ? Math.abs(v) < 1e-12 : Math.abs(v / key - 1) <= tol || (p.unit === '%' && key >= 1 && Math.abs(v - key) <= 0.06)) return { ok: true, why: [] };
+    if(Math.abs(key) < 1e-12 ? Math.abs(v) < 1e-12 : Math.abs(v / key - 1) <= tol || (p.unit === '%' && key >= 1 && Math.abs(v - key) <= (key >= 5 && key <= 95 ? 0.5 : 0.06))) return { ok: true, why: [] };
     if(p.unit === '%' && Math.abs(v - (100 - key)) <= 0.6) return { ok: false, why: ['That is the other share. Read the question again: it asks for the sites that are ' + (p.ask === 'free' ? 'empty' : 'filled') + '.'] };
     if(p.type === 'share' || p.type === 'cross'){
       var kd = p.type === 'cross' ? p.kd * p.f : p.kd;

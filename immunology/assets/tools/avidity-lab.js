@@ -70,12 +70,12 @@
       var m = 10;
       if(g.wide || g.low){ var pw = clamp(W * 0.42, 300, 560); g.plot = [W - pw - m, m, pw, H - m * 2]; g.sur = [0, 0, W - pw - m * 2, H]; }
       else { var ph = clamp(H * 0.42, 150, 280); g.sur = [0, 0, W, H - ph - m]; g.plot = [m, H - ph, W - m * 2, ph - m]; }
-      g.plot.push({ l: g.plot[0] + 46, r: g.plot[0] + g.plot[2] - 14, t: g.plot[1] + 34, b: g.plot[1] + g.plot[3] - 36 });
+      g.plot.push({ l: g.plot[0] + 56, r: g.plot[0] + g.plot[2] - 20, t: g.plot[1] + 34, b: g.plot[1] + g.plot[3] - 36 });
       // the surface box: the particle above, the close up below
-      var s0 = g.sur, top = s0[3] * (g.low ? 0.3 : 0.27);
+      var s0 = g.sur, top = s0[3] * (g.low ? 0.2 : 0.24);
       g.vir = [s0[0], s0[1], s0[2], top];
-      g.zoom = [s0[0] + 6, s0[1] + top, s0[2] - 12, s0[3] - top - (g.low ? 30 : 42)];
-      g.ruler = g.zoom[1] + g.zoom[3] + (g.low ? 14 : 20);
+      g.zoom = [s0[0] + 6, s0[1] + top, s0[2] - 12, s0[3] - top - (g.low ? 34 : 52)];
+      g.ruler = g.zoom[1] + g.zoom[3] + (g.low ? 12 : 20);
       return g;
     }
     function fitHeight(){
@@ -108,9 +108,9 @@
     // nanometers across the close up
     /* the close up is drawn to scale: u pixels to the nanometer, set by the room above the membrane, and the band
        shows as many nanometers as fit across it */
-    function nmPx(){ return clamp(G.zoom[3] / 34, 2, 12); }
-    function span(){ return clamp(G.zoom[2] / nmPx(), 30, 72); }
-    function bandX(){ return G.zoom[0] + (G.zoom[2] - span() * nmPx()) / 2; }
+    function nmPx(){ return clamp(Math.min(G.zoom[2] / 52, G.zoom[3] / 25), 1.6, 20); }
+    function span(){ return G.zoom[2] / nmPx(); }
+    function bandX(){ return G.zoom[0]; }
     function zx(nm){ return bandX() + nm * nmPx(); }
 
     function tx(x, y, t, cls, a, fill){ return '<text x="' + f1(x) + '" y="' + f1(y) + '" class="' + cls + '"' + (a ? ' text-anchor="' + a + '"' : '') + (fill ? ' style="fill:' + fill + '"' : '') + '>' + t + '</text>'; }
@@ -134,7 +134,7 @@
       for(i = 0; i <= 7; i++){ var x = b.l + (b.r - b.l) * i / 7; o += '<path d="M' + f1(x) + ' ' + f1(b.t) + 'V' + f1(b.b) + '" class="av-grid"/>';
         if(G.plot[2] > 330 || i % 2 === 1) o += tx(x, b.b + 14, ['1 pM', '10 pM', '100 pM', '1 nM', '10 nM', '100 nM', '1 \u00b5M', '10 \u00b5M'][i], 'av-tk', 'middle'); }
       o += tx((b.l + b.r) / 2, b.b + 30, 'free antigen', 'av-al', 'middle');
-      o += '<text transform="translate(' + f1(b.l - 34) + ' ' + f1((b.t + b.b) / 2) + ') rotate(-90)" class="av-al" text-anchor="middle">share of sites filled</text>';
+      o += '<text transform="translate(' + f1(b.l - 44) + ' ' + f1((b.t + b.b) / 2) + ') rotate(-90)" class="av-al" text-anchor="middle">share of sites filled</text>';
       function line(kd, cls, w){ var d = '', k; for(k = 0; k <= 70; k++){ var L = Math.pow(10, -12 + 7 * k / 70); d += (k ? 'L' : 'M') + f1(lx(L)) + ' ' + f1(ly(X.share(L, kd))); } return '<path d="' + d + '" class="' + cls + '" style="stroke-width:' + w + '"/>'; }
       o += line(one, 'av-one', 3);
       if(g.beta > 1.02) o += line(two, 'av-two', 4);
@@ -151,8 +151,8 @@
       o += '<circle cx="' + f1(lx(st.L)) + '" cy="' + f1(ly(sh1)) + '" r="5" fill="' + C.one + '"/>';
       if(g.beta > 1.02) o += '<circle cx="' + f1(lx(st.L)) + '" cy="' + f1(ly(sh2)) + '" r="6" fill="' + C.two + '"/>';
       var key = [['one site: ' + f1(Math.round(sh1 * 1000) / 10) + '%', C.one]];
-      if(g.beta > 1.02) key.push([(st.ab === 'igm' ? 'ten arms' : 'both arms') + ': ' + f1(Math.round(sh2 * 1000) / 10) + '%', C.two]);
-      key.forEach(function(z, i2){ var y = b.b - 34 + i2 * 19, x = b.l + 10;
+      if(g.beta > 1.02) key.push([(st.ab === 'igm' ? 'whole IgM' : 'whole IgG') + ': ' + f1(Math.round(sh2 * 1000) / 10) + '%', C.two]);
+      key.forEach(function(z, i2){ var y = b.t + 16 + i2 * 19, x = b.l + 10; /* above the curves, where the plot is empty */
         o += '<path d="M' + f1(x) + ' ' + f1(y - 4) + 'h20" stroke="' + z[1] + '" stroke-width="4"/>' + tx(x + 26, y, z[0], 'av-tt'); });
       return o;
     }
@@ -163,22 +163,24 @@
       var o = curves();
       // the ruler the spacing is dragged along
       if(!st.free){
-        var y = G.ruler, x0 = zx(0), x1 = zx(span());
+        var y = G.ruler, x0 = zx(0), x1 = zx(40);
         o += '<path d="M' + f1(x0) + ' ' + f1(y) + 'H' + f1(x1) + '" class="av-rule"/>';
-        for(var n = 0; n <= span(); n += (span() > 70 ? 10 : 5)) o += '<path d="M' + f1(zx(n)) + ' ' + f1(y - 4) + 'v8" class="av-rule"/>' + (n % (span() > 70 ? 20 : 10) === 0 ? tx(zx(n), y + 18, n, 'av-tk2', 'middle') : '');
-        o += tx(zx(span()) - 2, y - 10, 'nanometers between epitopes', 'av-tk2', 'end');
+        for(var n = 0; n <= 40; n += 5) o += '<path d="M' + f1(zx(n)) + ' ' + f1(y - 4) + 'v8" class="av-rule"/>' + (n % 10 === 0 ? tx(zx(n) + (n ? 0 : 4), y + (G.low ? 17 : 26), n, 'av-tk2', 'middle') : '');
+        o += tx(zx(40) + 26, y + 4, zx(span()) - zx(40) > 165 ? 'nm between epitopes' : 'nm apart', 'av-tk2', 'start');
       }
       gCv.innerHTML = o;
       words();
     }
     function words(){
-      var g = gain(), ab = X.ABS[st.ab], sh1 = X.share(st.L, st.kd), sh2 = X.share(st.L, g.kd), z = X.surface(st.id);
+      var g = gain(), ab = X.ABS[st.ab], sh1 = X.share(st.L, st.kd), sh2 = X.share(st.L, g.kd);
       var L;
-      if(st.free) L = '[[one|Nothing is linked here]]: every antigen floats alone, so each arm holds its own and no arm can help another. ' + ab.name + ' and a single Fab fill the same share, ' + f1(Math.round(sh1 * 1000) / 10) + '%, and both curves lie on top of each other. This is affinity, and it is what a Kd of ' + X.conc(st.kd) + ' means.';
-      else if(ab.arms < 2) L = 'A [[one|Fab has one arm]], so the spacing cannot help it. It fills ' + f1(Math.round(sh1 * 1000) / 10) + '% of its sites whatever the epitopes do, and its Kd stays ' + X.conc(st.kd) + '. Switch to IgG and watch the second arm.';
-      else if(g.beta < 1.05) L = 'At [[miss|' + f1(st.nm) + ' nm apart]] the second arm cannot reach a neighbour, so the molecule hangs on by one arm and lets go as often as a Fab would. Its apparent Kd is back at ' + X.conc(g.kd) + ', and it fills ' + f1(Math.round(sh2 * 1000) / 10) + '% at this concentration.';
-      else if(st.nm > 15) L = 'At [[hold|' + f1(st.nm) + ' nm apart]] the second arm only just reaches, and the molecule is drawn with its arms taut. It still stays bound about [[two|' + X.num(g.beta, g.beta < 10 ? 1 : 0) + ' times longer]] than one arm would, so its apparent Kd is ' + X.conc(g.kd) + ' and it fills ' + f1(Math.round(sh2 * 1000) / 10) + '% here, against ' + f1(Math.round(sh1 * 1000) / 10) + '% for one site. Pull them further apart and the gain goes.';
-      else L = 'At [[hold|' + f1(st.nm) + ' nm apart]] both arms reach, and the molecule stays bound about [[two|' + X.num(g.beta, g.beta < 10 ? 1 : 0) + ' times longer]]. Each site still has a Kd of ' + X.conc(st.kd) + '; the whole molecule behaves as if it were ' + X.conc(g.kd) + ', so at ' + X.conc(st.L) + ' it fills ' + f1(Math.round(sh2 * 1000) / 10) + '% where one arm fills ' + f1(Math.round(sh1 * 1000) / 10) + '%.';
+      var many = X.num(g.beta, g.beta < 10 ? 1 : 0), whole2 = 'Each site still has a Kd of ' + X.conc(st.kd) + ', but the whole molecule acts as if it had ' + X.conc(g.kd) + '.';
+      if(st.free) L = '[[one|Every antigen floats alone]], so no arm can help another: ' + (ab.arms < 2 ? 'a Fab fills ' : ab.name + ' fills just what a Fab fills, ') + f1(Math.round(sh1 * 1000) / 10) + '% of its sites. This is affinity, one site at a time.';
+      else if(ab.arms < 2) L = 'A [[one|Fab has one arm]], so the spacing cannot help it. Its Kd stays ' + X.conc(st.kd) + '.';
+      else if(g.beta < 1.05) L = st.nm < 5 ? 'At [[miss|' + f1(st.nm) + ' nm]] the epitopes stand too close for two arms side by side. The molecule holds on by one arm and lets go as often as a Fab would.' : 'At [[miss|' + f1(st.nm) + ' nm]] the second arm cannot reach a neighbor. The molecule holds on by one arm and lets go as often as a Fab would.';
+      else if(st.ab === 'igm') L = 'At [[hold|' + f1(st.nm) + ' nm]] two or more of the ten arms hold at once, so the molecule stays bound about [[two|' + many + ' times longer]]. ' + whole2;
+      else if(st.nm > 17) L = 'At [[hold|' + f1(st.nm) + ' nm]] the second arm only just reaches, stretched, so the molecule stays bound only about [[two|' + many + ' times longer]]. ' + whole2;
+      else L = 'At [[hold|' + f1(st.nm) + ' nm]] both arms reach, so the molecule stays bound about [[two|' + many + ' times longer]]. ' + whole2;
       cause.say(L);
       svg.setAttribute('aria-label', (st.free ? 'Single antigens floating free' : 'A surface carrying one epitope every ' + f1(st.nm) + ' nanometers') + ', with ' + ab.name + ' drawn on it, and a binding curve. One site fills ' +
         f1(Math.round(sh1 * 1000) / 10) + ' percent at this concentration; the whole molecule fills ' + f1(Math.round(sh2 * 1000) / 10) + ' percent, an avidity factor of ' + X.num(g.beta, 1) + '.');
@@ -186,54 +188,65 @@
 
     /* ================================================================ the scene (canvas) */
     var clk = 0;
-    /* an antibody drawn to scale: two Fab arms on a hinge, the stem below. o.left/o.right: where each arm is caught */
-    function drawAb(c, x, y, u, o){
-      o = o || {};
-      var arm = o.arm || 7 * u, hinge = 3.4 * u, stem = (o.stem || 7) * u, lw = Math.max(1.8, 0.52 * u);
-      c.save(); c.translate(x, y);
-      c.lineCap = 'round'; c.lineJoin = 'round';
-      c.strokeStyle = o.col || C.ab; c.lineWidth = lw * 1.6;
-      c.beginPath(); c.moveTo(0, 0); c.lineTo(0, stem); c.stroke();                      // the stem
-      [[-1, o.left], [1, o.right]].forEach(function(q){
-        var sgn = q[0], at = q[1], ang;
-        if(at != null) ang = Math.atan2(at[1] - (-hinge), at[0] - 0);
-        else ang = (sgn > 0 ? -0.45 : -2.69) + Math.sin(clk * 1.6 + (sgn > 0 ? 0 : 1.7) + (o.ph || 0)) * (o.wave ? 0.45 : 0.12);
-        var ex = Math.cos(ang) * arm, ey = -hinge + Math.sin(ang) * arm, far = at != null ? Math.hypot(at[0], at[1] + hinge) : 0;
-        if(at != null){ ex = at[0]; ey = at[1]; }
-        var taut = far > arm * 1.14, col = at == null ? (o.waveCol || o.col || C.ab) : taut ? '#D97706' : C.hold;
-        c.strokeStyle = col; c.lineWidth = lw * (taut ? 1 : 1.5);
-        c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -hinge); c.lineTo(ex, ey); c.stroke();
-        c.fillStyle = col; c.beginPath(); c.arc(ex, ey, lw * 1.6, 0, 7); c.fill();
-      });
-      c.restore();
+    /* ---- molecules, drawn once for the canvas and once for the SVG of a question. A pen has e(x, y, a, b, turn, fill), l(points, color, width)
+       and p(points, fill). u: pixels to the nanometer. A Fab is about 7 nm long and made of four domains, the Fc is as long again */
+    function inkPen(c){ return {
+      e: function(x, y, a, b, r, f, s2){ c.beginPath(); c.ellipse(x, y, Math.max(0.1, a), Math.max(0.1, b), r || 0, 0, 7); c.fillStyle = f; c.fill(); c.strokeStyle = s2 || 'rgba(8,20,36,.55)'; c.lineWidth = 1; c.stroke(); },
+      l: function(q, col, w){ c.beginPath(); q.forEach(function(z, i){ if(i) c.lineTo(z[0], z[1]); else c.moveTo(z[0], z[1]); }); c.strokeStyle = col; c.lineWidth = w; c.lineCap = c.lineJoin = 'round'; c.stroke(); },
+      p: function(q, f){ c.beginPath(); q.forEach(function(z, i){ if(i) c.lineTo(z[0], z[1]); else c.moveTo(z[0], z[1]); }); c.closePath(); c.fillStyle = f; c.fill(); } }; }
+    function svgPen(){ var o = []; return { o: o,
+      e: function(x, y, a, b, r, f, s2){ o.push('<ellipse cx="' + f1(x) + '" cy="' + f1(y) + '" rx="' + f1(a) + '" ry="' + f1(b) + '" transform="rotate(' + f1((r || 0) * 57.2958) + ' ' + f1(x) + ' ' + f1(y) + ')" fill="' + f + '" stroke="' + (s2 || 'rgba(8,20,36,.55)') + '"/>'); },
+      l: function(q, col, w){ o.push('<polyline points="' + q.map(function(z){ return f1(z[0]) + ',' + f1(z[1]); }).join(' ') + '" fill="none" stroke="' + col + '" stroke-width="' + f1(w) + '" stroke-linecap="round" stroke-linejoin="round"/>'); },
+      p: function(q, f){ o.push('<polygon points="' + q.map(function(z){ return f1(z[0]) + ',' + f1(z[1]); }).join(' ') + '" fill="' + f + '"/>'); } }; }
+    var TONE = { ab: ['#4F83EA', '#A9C4FA'], hold: ['#22A35A', '#9FE3BB'], miss: ['#DC4B4B', '#F5B5B5'], back: ['#2F56A8', '#5F7FC0'] }, ARM = 7.6;
+    function lerp(a, b, t){ return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }
+    // one Fab from the hinge h to its tip q. Farther away than an arm is long, the hinge is stretched to a taut thread
+    function fab(p, h, q, u, tone){
+      var dx = q[0] - h[0], dy = q[1] - h[1], d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d, a = Math.atan2(dy, dx), taut = d > ARM * u * 1.06;
+      p.l([h, [q[0] - ux * 5.4 * u, q[1] - uy * 5.4 * u]], taut ? '#F0A63A' : TONE[tone][0], Math.max(1.4, 0.55 * u));
+      [4.75, 1.6].forEach(function(b){ [[1, 1], [-1, 0]].forEach(function(z){ p.e(q[0] - ux * b * u - uy * z[0] * 0.9 * u, q[1] - uy * b * u + ux * z[0] * 0.9 * u, 1.78 * u, 1.12 * u, a, TONE[tone][z[1]]); }); });
     }
-    /* one spike with its epitope on top */
-    function spike(c, x, y, u, lit){
-      var h = 9 * u;
-      c.strokeStyle = '#2E6B7E'; c.lineWidth = Math.max(2, 2.4 * u); c.lineCap = 'round';
-      c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - h); c.stroke();
-      c.fillStyle = lit ? C.hold : C.ep;
-      c.beginPath(); c.arc(x, y - h, Math.max(2.6, 3.1 * u), 0, 7); c.fill();
+    function fc(p, h, a, u, tone){ var ux = Math.cos(a), uy = Math.sin(a); p.l([h, [h[0] + ux * 2 * u, h[1] + uy * 2 * u]], TONE[tone][0], Math.max(1.4, 0.7 * u)); [2.4, 5.6].forEach(function(b){ [1, -1].forEach(function(z){ p.e(h[0] + ux * b * u - uy * z * 1.05 * u, h[1] + uy * b * u + ux * z * 1.05 * u, 1.75 * u, 1.2 * u, a, TONE[tone][0]); }); }); }
+    function antigen(p, x, y, u, a){ p.e(x + Math.cos(a) * 2.5 * u, y + Math.sin(a) * 2.5 * u, 2.6 * u, 2 * u, a, '#8FA8C2'); p.e(x + Math.cos(a) * 0.4 * u, y + Math.sin(a) * 0.4 * u, 0.75 * u, 0.95 * u, a, C.ep); }
+    // a whole IgG standing alone, stem at angle a; full: which of its two arms carry an antigen
+    function whole(p, h, a, u, full, tone){ fc(p, h, a, u, tone || 'ab'); [-0.68, 0.68].forEach(function(w, i){ var b = a + Math.PI + w, q = [h[0] + Math.cos(b) * ARM * u, h[1] + Math.sin(b) * ARM * u]; if(full && full[i]) antigen(p, q[0], q[1], u, b); fab(p, h, q, u, full && full[i] ? 'hold' : tone || 'ab'); }); }
+    function star(p, x, y, u, full){ for(var i = 0; i < 5; i++){ var a = i / 5 * 2 * Math.PI - Math.PI / 2; whole(p, [x + Math.cos(a) * 10.4 * u, y + Math.sin(a) * 10.4 * u], a + Math.PI, u, full ? [full(i * 2), full(i * 2 + 1)] : null); } p.e(x, y, 3 * u, 3 * u, 0, '#2F5FC0'); }
+    /* the surface from the side, to scale: b the box, nm the spacing drawn, ab the antibody (none: ''), hold 0 to 1: how far the second arm has got home, t the clock.
+       The arms reach down to the epitopes and the stem points away from the surface */
+    function side(p, b, u, nm, ab, hold, t){
+      var y0 = b[1] + b[3] - 3 * u, mid = b[0] + b[2] / 2, bow = Math.min(2.2 * u, b[3] * 0.08), eps = {}, k, i, K0 = Math.floor(b[2] / u / 2 / nm + 0.5);
+      function surfY(x){ var z = (x - b[0]) / b[2] * 2 - 1; return y0 - bow * (1 - z * z); } var L = [], L1 = []; for(i = 0; i <= 40; i++){ var x = b[0] + b[2] * i / 40; L.push([x, surfY(x)]); }
+      p.p(L.concat([[b[0] + b[2], b[1] + b[3] + 2], [b[0], b[1] + b[3] + 2]]), '#4C1D95'); L.forEach(function(z){ L1.push([z[0], z[1] + 0.7 * u]); }); p.l(L1, '#8B5CF6', 1.4 * u);
+      for(k = -K0; k <= K0 + 1; k++){ var ex = mid + (k - 0.5) * nm * u; if(ex > b[0] + 1.2 * u && ex < b[0] + b[2] - 1.2 * u) eps[k] = [ex, surfY(ex) - 5.4 * u]; }
+      function stands(k2, held){ var q = eps[k2], w = Math.min(1.5, nm * 0.42) * u; p.l([[q[0], surfY(q[0])], [q[0], q[1] + 2 * u]], '#3E86A0', Math.max(1.6, 0.9 * u)); p.e(q[0], q[1] + 1.7 * u, w, 1.7 * u, 0, '#5FB0C9'); p.e(q[0], q[1] + 0.3 * u, w * 0.8, 0.75 * u, 0, held ? '#22A35A' : '#F08A24'); }
+      var held = {}, draw = [];
+      if(ab === 'igm'){
+        // five units under one ring, seen from the side: three in front, two behind. Each arm takes the nearest epitope that it can reach
+        var top0 = (eps[0] || [mid, surfY(mid) - 5.4 * u])[1], yd = top0 - 8.9 * u + Math.sin(t * 0.9) * 0.25 * u, arms = []; [[-4.2, 0], [4.2, 0], [-8.4, 1], [0, 1], [8.4, 1]].forEach(function(z){ [-1, 1].forEach(function(sg){ arms.push({ h: [mid + z[0] * u, yd + 1.6 * u], sg: sg, f: z[1], q: null }); }); });
+        [1, 0, 2, -1, 3, -2, 4, -3, 5, -4, 6, -5].forEach(function(k3){ var q = eps[k3]; if(!q) return; var must = k3 === 0 || k3 === 1, best = null, bd = (must ? 99 : 9.4) * u; arms.forEach(function(a){ if(a.q) return; var d = Math.hypot(a.h[0] + a.sg * 1.2 * u - q[0], a.h[1] - q[1]); if(d < bd){ bd = d; best = a; } }); if(best && hold > 0.5){ best.q = q; held[k3] = 1; } });
+        draw.push(function(){ arms.forEach(function(a, n){ var w = 1.5708 - a.sg * 0.28 + Math.sin(t * 1.3 + n) * 0.07, q = a.q || [a.h[0] + Math.cos(w) * ARM * u, a.h[1] + Math.sin(w) * ARM * u * (a.f ? 0.86 : 0.7)]; if(a.q) return; fab(p, a.h, q, u, a.f ? 'ab' : 'back'); }); arms.forEach(function(a){ if(a.q) fab(p, a.h, a.q, u, 'hold'); }); for(var m = 0; m < 5; m++){ var xx = mid + (m - 2) * 4.2 * u; [1, -1].forEach(function(z){ p.e(xx, yd + z * 0.95 * u, 2.3 * u, 1.25 * u, 0, m % 2 ? '#3F6FD0' : TONE.ab[0]); }); } });
+      } else if(ab === 'igg'){
+        var step = Math.max(3, Math.ceil(16 / nm)); for(k = -9; k <= 9; k++) (function(k2){ // pairs, one epitope left free between them; without a second grip one arm to an epitope
+          var A0 = eps[k2 * step], B0 = eps[k2 * step + 1]; if(!A0 || !B0 && hold > 0.05) return; if(!B0) B0 = [A0[0] + nm * u, A0[1]];
+          var half = Math.hypot(B0[0] - A0[0], B0[1] - A0[1]) / 2, up = Math.sqrt(Math.max(2.4 * 2.4 * u * u, ARM * ARM * u * u - half * half)), h1 = [(A0[0] + B0[0]) / 2, (A0[1] + B0[1]) / 2 - up], wob = Math.sin(t * 1.3 + k2) * 0.05, h0 = [A0[0] + 2.4 * u, A0[1] - 7.1 * u], wa = 0.25 + Math.sin(t * 1.9 + k2 * 2) * 0.4, q0 = [h0[0] + Math.cos(wa) * ARM * u, h0[1] + Math.sin(wa) * ARM * u];
+          var cyc = (t * 0.12 + 0.37 * (k2 + 9)) % 1, off = hold < 0.05 && cyc > 0.72 ? Math.sin((cyc - 0.72) / 0.28 * Math.PI) * 5 * u : 0, h = lerp(h0, h1, hold), q = lerp(q0, B0, hold), a = -1.5708 + wob + (1 - hold) * -0.35; h[1] -= off; q[1] -= off; if(!off) held[k2 * step] = 1; if(hold > 0.95) held[k2 * step + 1] = 1;
+          draw.push(function(){ fc(p, h, a, u, 'ab'); fab(p, h, q, u, hold > 0.95 ? 'hold' : 'miss'); fab(p, h, [A0[0], A0[1] - off], u, off ? 'ab' : 'hold'); }); })(k);
+      } else if(ab === 'fab'){
+        var ev = nm < 5 ? 3 : nm < 9 ? 2 : 1; for(k = -12; k <= 12; k++) (function(k2){ var q = eps[k2 * ev]; if(!q) return; var cyc = (t * 0.12 + 0.37 * (k2 + 12)) % 1, off = cyc > 0.7 ? Math.sin((cyc - 0.7) / 0.3 * Math.PI) * 6 * u : 0, w = Math.sin(t * 1.4 + k2) * 0.6 * u; if(!off) held[k2 * ev] = 1; draw.push(function(){ fab(p, [q[0] + w, q[1] - 5.6 * u - off], [q[0], q[1] - off], u, off ? 'ab' : 'hold'); }); })(k);
+      }
+      Object.keys(eps).forEach(function(z){ stands(z, held[z]); }); draw.forEach(function(f){ f(); });
+      return { a: eps[0], b: eps[1], y: y0 + 1.2 * u };
     }
     var FC = FX.canvas(field, { cls: 'av-fc', step: function(dt){ clk += dt; },
       draw: function(c, w, h, tt, dt){
         if(!G || G.plain || !w) return;
         if(!K.reduced()) clk += dt; else clk = 2.2;
-        virus(c); close(c);
+        virus(c); close(c, dt || 0.016);
       } });
     /* the particle, with its surface protein repeated across it */
     function virus(c){
-      var b = G.vir, R = Math.min(b[3] * 0.42, b[2] * 0.15), cx = b[0] + R + 16, cy = b[1] + b[3] * 0.56, i;
-      c.save();
-      if(st.free){
-        for(i = 0; i < 10; i++){
-          var x = b[0] + b[2] * (0.08 + 0.86 * rnd(i, 1)) + Math.sin(clk * 0.5 + i) * 6, y = b[1] + b[3] * (0.3 + 0.55 * rnd(i, 2)) + Math.cos(clk * 0.4 + i * 2) * 5;
-          c.fillStyle = '#7E98B2'; c.beginPath(); c.ellipse(x, y, R * 0.3, R * 0.21, rnd(i, 3) * 3, 0, 7); c.fill();
-          c.fillStyle = C.ep; c.beginPath(); c.arc(x + R * 0.21, y - R * 0.11, Math.max(2.5, R * 0.085), 0, 7); c.fill();
-        }
-        label(c, b[0] + b[2] / 2, b[1] + 15, 'single antigens, floating free');
-        c.restore(); return;
-      }
+      var b = G.vir, R = Math.min(b[3] * 0.42, b[2] * 0.15), cx = b[0] + R + 16, cy = b[1] + b[3] * 0.55, i;
+      if(st.free) return; c.save();
       var n = clamp(Math.round(2 * Math.PI * R / (st.nm * (R / (P.VIRUS / 2)))), 6, 120);
       var g = c.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
       g.addColorStop(0, '#A78BFA'); g.addColorStop(0.6, '#7C3AED'); g.addColorStop(1, '#4C1D95');
@@ -251,97 +264,53 @@
       c.beginPath(); c.arc(cx, cy, R * 1.2, a0, a1); c.stroke(); c.setLineDash([]);
       var zx0 = G.zoom[0], zy0 = G.zoom[1] + 2, zx1 = G.zoom[0] + G.zoom[2];
       var gg = c.createLinearGradient(cx, cy - R, (zx0 + zx1) / 2, zy0);
-      gg.addColorStop(0, 'rgba(255,209,102,.3)'); gg.addColorStop(1, 'rgba(255,209,102,.05)');
+      gg.addColorStop(0, 'rgba(255,209,102,.2)'); gg.addColorStop(1, 'rgba(255,209,102,0)');
       c.fillStyle = gg; c.beginPath();
       c.moveTo(cx + Math.cos(a0) * R * 1.2, cy + Math.sin(a0) * R * 1.2); c.lineTo(zx0, zy0); c.lineTo(zx1, zy0);
       c.lineTo(cx + Math.cos(a1) * R * 1.2, cy + Math.sin(a1) * R * 1.2); c.closePath(); c.fill();
-      label(c, b[0] + b[2] - 8, b[1] + 15, 'about ' + X.com(X.onVirus(st.nm)) + ' epitopes at this spacing', 'right');
-      label(c, clamp(cx, b[0] + 84, b[0] + b[2] - 84), Math.min(cy + R + 16, b[1] + b[3] - 12), 'one particle, ' + P.VIRUS + ' nm across');
+      label(c, cx + R * 1.35 + 14, cy - 11, 'one particle, ' + P.VIRUS + ' nm across', 'left');
+      label(c, cx + R * 1.35 + 14, cy + 11, 'about ' + X.com(X.onVirus(st.nm)) + ' epitopes', 'left');
       c.restore();
     }
-    /* the surface close up, drawn to scale: a slice of the particle's surface, its spikes at the set spacing, and
-       the antibody at the same scale (arms about 7 nm, so the two sites sit 10 to 15 nm apart) */
-    function close(c){
-      var z = G.zoom, u = nmPx(), y0 = z[1] + z[3] - 10, bow = Math.min(z[3] * 0.1, 26), i;
-      c.save();
-      c.beginPath(); c.rect(z[0], z[1] - 4, z[2], z[3] + 14); c.clip();
-      function surfY(x){ var t = (x - z[0]) / z[2] * 2 - 1; return y0 - bow * (1 - t * t); }
-      // the membrane as a slice of the particle
-      var g = c.createLinearGradient(0, y0 - bow - 6, 0, y0 + 26);
-      g.addColorStop(0, '#9A7BE8'); g.addColorStop(0.35, '#6D33D6'); g.addColorStop(1, '#3B1680');
-      c.fillStyle = g; c.beginPath(); c.moveTo(z[0], surfY(z[0]));
-      for(i = 0; i <= 40; i++){ var x2 = z[0] + z[2] * i / 40; c.lineTo(x2, surfY(x2)); }
-      c.lineTo(z[0] + z[2], z[1] + z[3] + 20); c.lineTo(z[0], z[1] + z[3] + 20); c.closePath(); c.fill();
-      c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = 2; c.beginPath(); c.moveTo(z[0], surfY(z[0]));
-      for(i = 0; i <= 40; i++){ var x3 = z[0] + z[2] * i / 40; c.lineTo(x3, surfY(x3)); } c.stroke();
+    /* the surface close up, to scale; for free antigens, the molecules in solution */
+    var vis = 0, grip = 1;
+    function close(c, dt){
+      var z = G.zoom, u = nmPx(), p = inkPen(c), still = K.reduced(), i; c.save();
       if(st.free){
-        // single antigens drifting, each held by one arm
-        for(i = 0; i < 5; i++){
-          var fx = z[0] + z[2] * (0.12 + 0.19 * i) + Math.sin(clk * 0.5 + i) * 5, fy = z[1] + z[3] * (0.42 + 0.14 * rnd(i, 5)) + Math.cos(clk * 0.42 + i) * 5;
-          c.fillStyle = '#7E98B2'; c.beginPath(); c.ellipse(fx, fy, 4.4 * u, 3.1 * u, 0.3, 0, 7); c.fill();
-          c.fillStyle = C.ep; c.beginPath(); c.arc(fx + 3 * u, fy - 1.8 * u, 1.5 * u, 0, 7); c.fill();
-          drawAb(c, fx + 3 * u + 4.9 * u, fy - 1.8 * u + 8.4 * u, u, { left: [-4.9 * u, -8.4 * u], ph: i, col: C.one });
-        }
-        label(c, z[0] + z[2] / 2, z[1] + 14, 'each arm holds its own molecule: no second grip');
-        c.restore(); return;
+        var sh = X.share(st.L, st.kd), b = [G.sur[0], G.sur[1] + 24, G.sur[2], G.sur[3] - 34], u2 = Math.min(b[3] / (st.ab === 'igm' ? 46 : 24), b[2] / (st.ab === 'igm' ? 48 : 62)), cy = b[1] + b[3] / 2, n = st.ab === 'igm' ? 10 : st.ab === 'igg' ? 6 : 5;
+        c.beginPath(); c.rect(G.sur[0], G.sur[1], G.sur[2], G.sur[3]); c.clip();
+        for(i = 0; i < 12; i++) antigen(p, b[0] + b[2] * ((rnd(i, 1) + (still ? 0 : clk * 0.006 * (1 + rnd(i, 4)))) % 1), b[1] + b[3] * (0.08 + 0.84 * rnd(i, 2)) + Math.sin(clk * 0.4 + i * 2) * 5, u2 * 0.8, rnd(i, 3) * 6 + clk * 0.1);
+        var full = function(k){ return ((k * 0.618 + 0.31) % 1) < sh; }; // as many arms carry an antigen as the curve says
+        if(st.ab === 'igm') star(p, b[0] + b[2] / 2, cy, u2, full);
+        else for(i = 0; i < (st.ab === 'igg' ? 3 : 5); i++){ var cx = b[0] + b[2] * (i + 0.5) / (st.ab === 'igg' ? 3 : 5), y = cy + Math.sin(clk * 0.6 + i * 2) * 5; if(st.ab === 'igg') whole(p, [cx, y], 1.5708 + Math.sin(clk * 0.35 + i) * 0.12, u2, [full(i * 2), full(i * 2 + 1)]); else { var q = [cx, y - 3 * u2]; if(full(i)) antigen(p, q[0], q[1], u2, -1.5708); fab(p, [cx, y + 4 * u2], q, u2, full(i) ? 'hold' : 'ab'); } }
+        label(c, G.sur[0] + 12, G.sur[1] + 16, 'single antigens, each floating alone', 'left'); c.restore(); return;
       }
-      var nm = st.nm, eps = [], x;
-      for(x = nm * 0.5; x <= span(); x += nm) eps.push(x);
-      var ab = X.ABS[st.ab], can = ab.arms > 1 && X.beta(nm, st.ab) > 1.05, held = {}, spikeH = 5;
-      // which epitopes carry an antibody: a pair where both arms reach, else one arm at a time
-      var every = can ? 3 : 2, n2 = 0;
-      for(i = 0; i + (can ? 1 : 0) < eps.length; i += every){
-        var e0 = eps[i], e1 = eps[i + 1], x0 = zx(e0), y1 = surfY(x0) - spikeH * u;
-        var ph = (clk * 0.45 + n2 * 0.37) % 1, off = !can && ph > 0.74 ? (ph - 0.74) / 0.26 : 0;
-        if(can){
-          var x1 = zx(e1), hx = (x0 + x1) / 2, yy1 = surfY(x1) - spikeH * u, half = nm / 2;
-          var dy = Math.abs(y1 - yy1) / u, up = half < 6.4 ? Math.sqrt(Math.max(1, 49 - half * half - dy * dy)) : 2.6;              // two 7 nm arms, so the hinge sits this high
-          var hy = Math.min(y1, yy1) - (up - 3.4) * u;
-          held[i] = held[i + 1] = 1;
-          drawAb(c, hx, hy, u, { left: [x0 - hx, y1 - hy], right: [x1 - hx, yy1 - hy], col: C.two, stem: half < 6.6 ? 7 : 3 });
-        } else if(off > 0){
-          drawAb(c, x0 + Math.sin(clk + n2) * 5, y1 - 10.4 * u - off * 9 * u, u, { wave: true, col: C.ab, waveCol: C.miss, ph: n2 });
-        } else {
-          held[i] = 1;
-          drawAb(c, x0 + 3.5 * u, y1 - (6.1 + 3.4) * u, u, { left: [-3.5 * u, 6.1 * u], wave: true, waveCol: C.miss, col: C.ab, ph: n2 });
-        }
-        n2++;
-      }
-      eps.forEach(function(e, k){ var sx = zx(e), sy = surfY(sx);
-        c.strokeStyle = '#3E86A0'; c.lineWidth = Math.max(1.8, 0.55 * u); c.lineCap = 'round';
-        c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx, sy - spikeH * u); c.stroke();
-        c.fillStyle = held[k] ? C.hold : C.ep; c.beginPath(); c.arc(sx, sy - spikeH * u, Math.max(2.4, 0.9 * u), 0, 7); c.fill();
-      });
-      // how far the two arms reach, against how far the next epitope is
-      if(ab.arms > 1 && eps.length > 1 && span() * u > 420){
-        var reach = 15 * u, rx = bandX() + span() * u - reach - 150, ry = y0 + 9;
-        c.strokeStyle = can ? (st.nm > 15 ? '#FBC57A' : '#9BE8B6') : '#FFB3B3'; c.lineWidth = 3; c.lineCap = 'round';
-        c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx + reach, ry); c.moveTo(rx, ry - 5); c.lineTo(rx, ry + 5); c.moveTo(rx + reach, ry - 5); c.lineTo(rx + reach, ry + 5); c.stroke();
-        c.fillStyle = can ? (st.nm > 15 ? '#FBC57A' : '#9BE8B6') : '#FFB3B3'; c.font = '800 11.5px ' + FONT; c.textAlign = 'left'; c.textBaseline = 'middle';
-        c.fillText('both arms, relaxed: 15 nm', rx + reach + 8, ry);
-      }
-      label(c, z[0] + 4, y0 + (G.low ? 4 : 8), 'the surface close up, to scale', 'left');
+      vis = !vis || still ? st.nm : vis + (st.nm - vis) * Math.min(1, dt * 16); var can = X.ABS[st.ab].arms > 1 && X.beta(st.nm, st.ab) > 1.05 ? 1 : 0; grip = still ? can : clamp(grip + (can > grip ? 1 : -1) * Math.min(Math.abs(can - grip), dt * 3.5), 0, 1);
+      c.beginPath(); c.rect(z[0], G.sur[1], z[2], z[1] + z[3] - G.sur[1] + 2); c.clip();
+      var r = side(p, z, u, vis, st.ab, ease(grip), clk);
+      // the spacing, written between the two epitopes in the middle
+      if(r.a && r.b){ p.l([r.a, r.b].map(function(q){ return [q[0], r.y]; }), '#FFE08A', 2.5); [r.a, r.b].forEach(function(q){ p.l([[q[0], r.y - 5], [q[0], r.y + 5]], '#FFE08A', 2.5); }); var t2 = f1(st.nm) + ' nm'; c.font = '900 ' + (G.wide ? 15 : 13) + 'px ' + FONT; var w = c.measureText(t2).width + 14, mx = (r.a[0] + r.b[0]) / 2; c.fillStyle = '#FFE08A'; c.beginPath(); if(c.roundRect) c.roundRect(mx - w / 2, r.y - 11, w, 22, 11); else c.rect(mx - w / 2, r.y - 11, w, 22); c.fill(); c.fillStyle = '#1F2A33'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t2, mx, r.y + 1); }
       c.restore();
     }
     function label(c, x, y, t, al){
-      c.font = '800 ' + (G.wide ? 12.5 : 11.5) + 'px ' + FONT; c.textAlign = al || 'center'; c.textBaseline = 'middle';
-      c.fillStyle = 'rgba(10,25,45,.72)'; var w2 = c.measureText(t).width + 12, x0 = al === 'left' ? x - 4 : x - w2 / 2;
-      c.beginPath(); if(c.roundRect) c.roundRect(x0, y - 9, w2, 18, 9); else c.rect(x0, y - 9, w2, 18); c.fill();
-      c.fillStyle = '#D7E6F3'; c.fillText(t, x, y);
+      c.font = '800 ' + (G.wide ? 12.5 : 11.5) + 'px ' + FONT; c.textAlign = 'left'; c.textBaseline = 'middle';
+      var w2 = c.measureText(t).width, x0 = al === 'left' ? x : al === 'right' ? x - w2 : x - w2 / 2; c.fillStyle = 'rgba(10,25,45,.72)';
+      c.beginPath(); if(c.roundRect) c.roundRect(x0 - 6, y - 9, w2 + 12, 18, 9); else c.rect(x0 - 6, y - 9, w2 + 12, 18); c.fill();
+      c.fillStyle = '#D7E6F3'; c.fillText(t, x0, y);
     }
 
     /* ---- the two drags */
     var kNm = K.handle(layer, { key: 'imm-av', label: 'Nanometers between epitopes', min: 3, max: 40, step: 0.5, value: 10,
       at: function(){ return G && !G.plain ? [zx(clamp(st.nm, 0, span())), G.ruler] : [0, 0]; },
-      pick: function(x){ st.nm = clamp(Math.round((x - G.zoom[0]) / nmPx() * 2) / 2, 3, 40); nmMoved(); return st.nm; },
-      valuetext: function(){ var g = gain(); return f1(st.nm) + ' nanometers apart. ' + (g.beta > 1.05 ? 'Both arms reach, and the molecule holds about ' + X.num(g.beta, 1) + ' times longer' : 'Too far for a second arm'); },
-      tag: function(){ return f1(st.nm) + ' nm'; }, tagSide: function(){ return 'down'; }, chip: false,
+      pick: function(x){ st.nm = clamp(Math.round((x - bandX()) / nmPx() * 2) / 2, 3, 40); nmMoved(); return st.nm; },
+      valuetext: function(){ var g = gain(); return f1(st.nm) + ' nanometers apart. ' + (g.beta > 1.05 ? 'Both arms reach, and the molecule holds about ' + X.num(g.beta, 1) + ' times longer' : (st.nm < 5 ? 'Too close for a second arm' : 'Too far for a second arm')); },
+      chip: false,
       onInput: function(v){ st.nm = v; nmMoved(); }, onEnd: function(){ say(cause.text()); } });
     var kL = K.handle(layer, { key: 'imm-av-l', label: 'How much free antigen there is', min: -12, max: -5, step: 0.05, value: Math.log(P.KD) / Math.LN10, quiet: true,
       at: function(){ return G && !G.plain ? [lx(st.L), ly(X.share(st.L, gain().kd))] : [0, 0]; },
       pick: function(x){ st.L = ulx(x); lMoved(); return Math.log(st.L) / Math.LN10; },
-      valuetext: function(){ return X.conc(st.L) + ' of free antigen. ' + f1(Math.round(X.share(st.L, gain().kd) * 1000) / 10) + ' per cent of the sites filled'; },
-      tag: function(){ return X.conc(st.L); }, tagSide: function(){ return 'up'; },
+      valuetext: function(){ return X.conc(st.L) + ' of free antigen. ' + f1(Math.round(X.share(st.L, gain().kd) * 1000) / 10) + ' percent of the sites filled'; },
+      tag: function(){ return X.conc(st.L); }, tagSide: function(){ return X.share(st.L, gain().kd) > 0.8 ? 'down' : 'up'; },
       onInput: function(v){ st.L = Math.pow(10, v); lMoved(); }, onEnd: function(){ say(cause.text()); } });
     function nmMoved(){ cue.hide(true); tour.did('nm'); st.id = ''; paintCtl(); render(); kNm.place(); kL.place(); if(FC) FC.kick(); }
     function lMoved(){ cue.hide(true); tour.did('L'); render(); kL.place(); kNm.place(); if(FC) FC.kick(); }
@@ -349,9 +318,9 @@
     var cue = K.cue(layer, { key: 'imm-av', text: 'Drag the epitopes apart', side: 'below',
       at: function(){ return G && !G.plain ? [zx(clamp(st.nm, 0, span())), G.ruler + 6] : [0, 0]; } });
     var tour = K.tour({ key: 'imm-av', label: 'Show me how', steps: [
-      { id: 'nm', text: 'Drag the spacing along the ruler. Watch the second arm reach, or wave and let go, and watch the curve beside it move.', target: function(){ return kNm.el; } },
+      { id: 'nm', text: 'Drag the spacing along the ruler. Watch the second arm reach, or wave and let go, and watch the curve beside it move.', target: function(){ return kNm.knob; } },
       { id: 'ab', text: 'Try a Fab, which has one arm, and an IgM, which has ten. Only the whole molecule gains; each site is what it always was.', target: function(){ return abRow; } },
-      { id: 'L', text: 'Drag the dot along the curve to change how much free antigen there is. Half the sites are filled at the Kd: that is what a Kd means.', target: function(){ return kL.el; } }],
+      { id: 'L', text: 'Drag the dot along the curve to change how much free antigen there is. Half the sites are filled at the Kd: that is what a Kd means.', target: function(){ return kL.knob; } }],
       onClose: function(had){ if(had) try{ head.how && head.how.focus(); }catch(e){} } });
     function startTour(){ cue.hide(false); tour.start(true); }
 
@@ -361,7 +330,7 @@
       ref.innerHTML = (S.q ? '' : '<p><button type="button" class="tk2-link" data-how>Show me how</button></p>') +
         '<p><b>Every antibody and surface here is invented</b>, and nothing here is advice: not advice about any antibody drug, and not a picture of any one real antibody.</p>' +
         '<h3 class="ls-title-l">What the picture shows</h3>' +
-        '<p>Above, one virus particle with its surface protein repeated across it. Below, the same surface close up at a nanometer scale, with the antibody drawn to the same scale: two arms about 10 to 15 nm apart on a hinge. An arm that has caught an epitope turns green; an arm that cannot reach one waves, and the molecule lets go. Beside it, the share of sites filled against free antigen, with a line for one site and, when two arms can hold, a second line for the whole molecule. The dot on the curve is yours to drag.</p>' +
+        '<p>Above, one virus particle with its surface protein repeated across it. Below, the same surface close up at a nanometer scale, with the antibody drawn to the same scale: two arms on a hinge, about 7 nm each, and a stem that points away from the surface. An arm that has caught an epitope turns green; an arm that cannot reach one waves, and the molecule lets go. Beside it, the share of sites filled against free antigen, with a line for one site and, when two arms can hold, a second line for the whole molecule. The dot on the curve is yours to drag.</p>' +
         '<h3 class="ls-title-l">What the model does</h3>' +
         T.dataTable(['Part', 'How it works'], [
           ['One site', 'share filled = L / (L + Kd), the course notes\u2019 equation'],
@@ -375,7 +344,7 @@
         '<li>Where two arms can reach at all: on DNA origami, bivalent binding from about 3 to 17 nm, best near 16 nm, about tenfold worse one nanometer further out, and a single site again by 29 nm; a monomeric IgM still held two epitopes 29 nm apart: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6420075">Binding to nanopatterned antigens is dominated by the spatial tolerance of antibodies</a>.</li>' +
         '<li>The two particles: influenza carries about ' + P.FLU.spikes + ' spikes, spaced ' + P.FLU.nm + ' nm or less; HIV about ' + P.HIV.spikes + ' (4 to 35), usually more than 20 nm apart; both are about ' + P.VIRUS + ' nm across; the two binding sites of an IgG sit about 10 to 15 nm apart (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2877745/">Klein and Bjorkman 2010</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6892280">Einav and colleagues 2019</a>).</li></ul>' +
         '<h3 class="ls-title-l">What is simplified</h3>' +
-        '<p>The two measurements above disagree about the far end: the rods showed little loss out to 20 nm, the origami a sharp fall after 17 nm. The curve here follows the measured points and then fades, so the far end is an interpolation, not a measurement. One epitope type, evenly spaced; a real surface is patchy. The hinge is not modelled, the particle is drawn far smaller than ' + P.VIRUS + ' nm would be beside a 15 nm antibody, and the number of epitopes on a particle is worked out from the spacing rather than measured. IgM\u2019s ten sites are treated as arms with a longer reach and one chosen extra factor.</p>' +
+        '<p>The two measurements above disagree about the far end: the rods showed little loss out to 20 nm, the origami a sharp fall after 17 nm. The curve here follows the measured points and then fades, so the far end is an interpolation, not a measurement. One epitope type, evenly spaced; a real surface is patchy. The hinge is drawn as a thread that stretches, the particle is drawn far smaller than ' + P.VIRUS + ' nm would be beside a 15 nm antibody, and the number of epitopes on a particle is worked out from the spacing rather than measured. IgM\u2019s ten sites are treated as arms with a longer reach and one chosen extra factor.</p>' +
         '<p>A molecule with ten arms has higher <b>avidity</b>, never higher affinity. Each site is what it always was.</p>';
     }
     ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ s.close(); setTimeout(startTour, 280); } });
@@ -390,39 +359,26 @@
       for(i = 0; i <= 7; i++){ var x = b.l + (b.r - b.l) * i / 7; o += '<path d="M' + f1(x) + ' ' + f1(b.t) + 'V' + f1(b.b) + '" class="av-grid"/>' +
         (i % 2 === 1 || pane[2] > 400 ? tx(x, b.b + 14, ['1 pM', '10 pM', '100 pM', '1 nM', '10 nM', '100 nM', '1 \u00b5M', '10 \u00b5M'][i], 'av-tk', 'middle') : ''); }
       o += tx((b.l + b.r) / 2, b.b + 30, 'free antigen', 'av-al', 'middle') +
-        '<text transform="translate(' + f1(b.l - 34) + ' ' + f1((b.t + b.b) / 2) + ') rotate(-90)" class="av-al" text-anchor="middle">share of sites filled</text>';
-      kds.forEach(function(z){ var d = '', k; for(k = 0; k <= 70; k++){ var LL = Math.pow(10, -12 + 7 * k / 70); d += (k ? 'L' : 'M') + f1(X2(LL)) + ' ' + f1(Y2(X.share(LL, z[0]))); }
-        o += '<path d="' + d + '" fill="none" stroke="' + z[1] + '" stroke-width="3.5"/>' + (z[2] ? tx(X2(z[0]) + 8, Y2(0.5) - 10 - (z[3] || 0), z[2], 'av-tt', 'start', z[1]) : ''); });
+        '<text transform="translate(' + f1(b.l - 44) + ' ' + f1((b.t + b.b) / 2) + ') rotate(-90)" class="av-al" text-anchor="middle">share of sites filled</text>';
+      kds.forEach(function(z, n9){ var d = '', k; for(k = 0; k <= 70; k++){ var LL = Math.pow(10, -12 + 7 * k / 70); d += (k ? 'L' : 'M') + f1(X2(LL)) + ' ' + f1(Y2(X.share(LL, z[0]))); }
+        o += '<path d="' + d + '" fill="none" stroke="' + z[1] + '" stroke-width="3.5"/>' + (z[2] ? '<path d="M' + f1(b.l + 12) + ' ' + f1(b.t + 14 + n9 * 21) + 'h22" stroke="' + z[1] + '" stroke-width="4"/>' + tx(b.l + 41, b.t + 18 + n9 * 21, z[2], 'av-tt', 'start', z[1]) : ''); });
       o += '<path d="M' + f1(b.l) + ' ' + f1(Y2(0.5)) + 'H' + f1(b.r) + '" class="av-half"/>';
       if(L) o += '<path d="M' + f1(X2(L)) + ' ' + f1(b.t) + 'V' + f1(b.b) + '" class="av-cur"/>' + kds.map(function(z){ return '<circle cx="' + f1(X2(L)) + '" cy="' + f1(Y2(X.share(L, z[0]))) + '" r="6" fill="' + z[1] + '"/>'; }).join('');
       if(marks2) X.marks(kds[0][0]).forEach(function(m){ o += '<circle cx="' + f1(X2(m[0])) + '" cy="' + f1(Y2(m[1])) + '" r="4.5" fill="none" stroke="' + C.one + '" stroke-width="2.5"/>' + tx(X2(m[0]), Y2(m[1]) - 12, f1(Math.round(m[1] * 1000) / 10) + '%', 'av-tk', 'middle'); });
       return o;
     }
-    function qSurface(pane, nm, abId, done){
-      var o = '', b = pane, y0 = b[1] + b[3] * 0.72, per = b[2] / 44, u = clamp(per * 0.42, 0.5, 2.2), x, eps = [];
-      o += '<rect x="' + f1(b[0]) + '" y="' + f1(y0) + '" width="' + f1(b[2]) + '" height="12" fill="#5B21B6"/>';
-      for(x = nm * 0.5; x <= 44; x += nm) eps.push(x);
-      var can = X.ABS[abId].arms > 1 && X.beta(nm, abId) > 1.05;
-      eps.forEach(function(e, k){ var ex = b[0] + e * per;
-        o += '<path d="M' + f1(ex) + ' ' + f1(y0) + 'v' + f1(-9 * u) + '" stroke="#2E6B7E" stroke-width="' + f1(Math.max(2, 2.4 * u)) + '" stroke-linecap="round"/>' +
-          '<circle cx="' + f1(ex) + '" cy="' + f1(y0 - 9 * u) + '" r="' + f1(Math.max(2.6, 3.1 * u)) + '" fill="' + (done && can && k < 2 ? C.hold : C.ep) + '"/>'; });
-      if(eps.length > 1 && done){
-        var x0 = b[0] + eps[0] * per, x1 = b[0] + eps[1] * per, mid = can ? (x0 + x1) / 2 : x0, hy = y0 - 9 * u - 15 * u;
-        o += '<path d="M' + f1(mid) + ' ' + f1(hy) + 'v' + f1(7 * u) + '" stroke="' + (can ? C.two : C.one) + '" stroke-width="' + f1(3 * u) + '" stroke-linecap="round"/>';
-        [[x0, 1], [x1, can]].forEach(function(z){ if(!z[1]) return; o += '<path d="M' + f1(mid) + ' ' + f1(hy) + 'L' + f1(mid) + ' ' + f1(hy - 3.4 * u) + 'L' + f1(z[0]) + ' ' + f1(y0 - 9 * u) + '" fill="none" stroke="' + C.hold + '" stroke-width="' + f1(2.8 * u) + '" stroke-linecap="round" stroke-linejoin="round"/>'; });
-        if(!can) o += '<path d="M' + f1(mid) + ' ' + f1(hy - 3.4 * u) + 'l' + f1(9 * u) + ' ' + f1(-6 * u) + '" stroke="' + C.miss + '" stroke-width="' + f1(2.8 * u) + '" stroke-linecap="round"/>';
-      }
-      o += tx(b[0] + b[2] / 2, y0 + 30, 'one epitope every ' + f1(nm) + ' nm', 'av-tt', 'middle');
-      return o;
+    function qSurface(b, nm, abId, done){
+      var p = svgPen(), u = Math.min(b[2] / 62, (b[3] - 6) / 25), can = X.ABS[abId].arms > 1 && X.beta(nm, abId) > 1.05; side(p, [b[0] + 2, b[1] + 2, b[2] - 4, b[3] - 5], u, nm, done ? abId : '', can ? 1 : 0, 0.4);
+      return p.o.join('') + tx(b[0] + b[2] / 2, b[1] + b[3] - 7, 'one epitope every ' + f1(nm) + ' nm', 'av-tt', 'middle', '#FFFFFF');
     }
     function drawQ(p, done){
       var W = G.W, H = G.H, o = '', pane = [12, 10, W - 24, H - 20];
-      pane.push({ l: pane[0] + 52, r: pane[0] + pane[2] - 14, t: pane[1] + 26, b: pane[1] + pane[3] - 40 });
+      pane.push({ l: pane[0] + 62, r: pane[0] + pane[2] - 22, t: pane[1] + 26, b: pane[1] + pane[3] - 40 });
       o += '<rect x="12" y="10" width="' + f1(W - 24) + '" height="' + f1(H - 20) + '" rx="12" class="av-paper"/>';
-      if(p.type === 'share' || p.type === 'cross') return o + qCurve(pane, [[p.type === 'cross' ? p.kd * p.f : p.kd, C.one, done ? 'Kd' : '']], done ? p.L : 0);
-      if(p.type === 'marks') return o + qCurve(pane, [[p.kd, C.one, done ? 'Kd' : '']], done ? X.need(p.sh, p.kd) : 0, true);
+      if(p.type === 'share' || p.type === 'cross') return o + qCurve(pane, [[p.type === 'cross' ? p.kd * p.f : p.kd, C.one, done ? 'half filled at the Kd, ' + X.conc(p.type === 'cross' ? p.kd * p.f : p.kd) : '']], done ? p.L : 0);
+      if(p.type === 'marks') return o + qCurve(pane, [[p.kd, C.one, '']], done ? X.need(p.sh, p.kd) : 0, true);
       if(p.type === 'gain') return o + qCurve(pane, [[p.kd, C.one, 'one site', 0]].concat(done ? [[p.ask === 'factor' ? p.app : p.kd / p.b, C.two, 'the whole molecule', 22]] : []), 0);
-      if(p.type === 'tight') return o + qCurve(pane, [[p.a, C.two, done ? 'antibody 1' : '', 0], [p.b, C.one, done ? 'antibody 2' : '', 22]], 0);
+      if(p.type === 'tight') return o + qCurve(pane, [[p.a, C.two, done ? 'antibody ' + p.one : '', 22], [p.b, C.one, done ? 'antibody ' + (3 - p.one) : '', 0]], 0);
       if(p.type === 'spacing'){
         var h2 = (H - 40) / 2;
         [[p.from, 14], [p.to, 24 + h2]].forEach(function(z, k){
@@ -437,18 +393,13 @@
         kinds.forEach(function(z, k){
           var b = [20 + k * wq, 24, wq - 10, H - 56];
           o += '<rect x="' + f1(b[0]) + '" y="' + f1(b[1]) + '" width="' + f1(b[2]) + '" height="' + f1(b[3]) + '" rx="10" class="av-paper2"/>' + tx(b[0] + b[2] / 2, b[1] + 18, z[1], 'av-tt', 'middle');
-          var cx = b[0] + b[2] / 2, cy = b[1] + b[3] * 0.56, u = clamp(b[2] / 70, 0.9, 2.4), i;
-          if(z[2] === 10){ for(i = 0; i < 5; i++){ var a = i / 5 * 6.2832 - 1.5708; o += ySvg(cx + Math.cos(a) * 11 * u, cy + Math.sin(a) * 11 * u, u * 0.85, a + 1.5708); } o += '<circle cx="' + f1(cx) + '" cy="' + f1(cy) + '" r="' + f1(5 * u) + '" fill="' + C.ab + '"/>'; }
-          else if(z[2] === 2) o += ySvg(cx, cy + 8 * u, u, 0);
-          else o += '<path d="M' + f1(cx) + ' ' + f1(cy + 8 * u) + 'L' + f1(cx) + ' ' + f1(cy - 2 * u) + 'L' + f1(cx - 6 * u) + ' ' + f1(cy - 9 * u) + '" fill="none" stroke="' + C.ab + '" stroke-width="' + f1(2.8 * u) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+          var cx = b[0] + b[2] / 2, cy = b[1] + b[3] * 0.5, u = Math.min(b[2] / 41, (b[3] - 60) / 41), pn = svgPen(); // one scale for all three
+          if(z[2] === 10) star(pn, cx, cy, u); else if(z[2] === 2) whole(pn, [cx, cy], 1.5708, u); else fab(pn, [cx, cy + 3.6 * u], [cx, cy - 3.6 * u], u, 'ab'); o += pn.o.join('');
           o += tx(b[0] + b[2] / 2, b[1] + b[3] - 14, z[2] === 1 ? 'one site' : z[2] + ' sites', 'av-tk', 'middle');
         });
         return o;
       }
       return o + qCurve(pane, [[P.KD, C.one, '']], 0);
-    }
-    function ySvg(x, y, u, rot){
-      return '<g transform="translate(' + f1(x) + ' ' + f1(y) + ') rotate(' + f1(rot * 57.3) + ')"><path d="M0 0v' + f1(-7 * u) + 'l' + f1(-6 * u) + ' ' + f1(-7 * u) + 'M0 ' + f1(-7 * u) + 'l' + f1(6 * u) + ' ' + f1(-7 * u) + '" fill="none" stroke="' + C.ab + '" stroke-width="' + f1(2.8 * u) + '" stroke-linecap="round" stroke-linejoin="round"/></g>';
     }
     function qAria(p){
       var m = { share: 'A binding curve: share of sites filled against free antigen, on a log axis.', cross: 'A binding curve for the weaker, related epitope.',

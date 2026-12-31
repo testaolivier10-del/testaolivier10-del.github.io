@@ -64,3 +64,19 @@ each case, eight kinds answered wrong and then right. No console errors, no side
 - The evidence for the pick is thin, as the plan said.
 - The particle is drawn far larger than its 120 nm would be beside a 15 nm antibody; only the close up is to scale, and "?" says so.
 - The far end of the avidity curve is an interpolation between two papers that disagree.
+
+## Independent review (2026-12-31): PASS after a rebuild of the picture
+By an agent that did not build it. As built it was **below the visual standard and partly wrong**; the reviewer redrew it. Used in Chrome at 390 (touch, light and dark), 844 by 390, 1024 (dark), 1280 by 720 and 1440, motion on and off.
+- **Picture, was:** stick figures in a scene two thirds empty; the stem of the bound antibody pointed *into* the surface; an IgM was drawn as an IgG with two arms; a Fab had a stem; the caption of the ruler, the numbers under it and one label were covered or cut.
+  **Now:** Fab, IgG and IgM made of their domains, to one scale, arms down on the epitopes and the stem away from the surface; the second arm swings home or waves in red, a stretched hinge is an amber thread; the IgM holds with as many arms as reach; free antigens are carried by as many arms as the curve says; the spacing is written between the two epitopes. The questions use the same drawings.
+- **Model redone** with separate code: the curve, the marks, the factor at 6, 13 and 20 nm.
+- **4,000 problems, 500 of each kind, solved from their words.** Faults, all fixed:
+  - *Which grip is tighter*: the answer was "Antibody 1" every time. Now either (the validator had demanded antibody 1; it now reads both constants from the words).
+  - *What the spacing does*: the answer said that two arms "can no longer reach" at 24 and 26 nm, while the model still gave a factor of 4 and the picture showed both arms holding. The far spacing is now 29 nm or more.
+  - *How much avidity gains*: a factor of 1,500 was refused when worked out from the rounded numbers, and the text called 13 to 30 the measured range. It is gone.
+  - *What share is filled*: shares under 2% were refused after honest rounding. They are gone, and whole percents are taken.
+  - After that: 0 wrong.
+- **Rule 14:** "The spacing that fits best" stood at 16 nm, where the tool's own curve gives 23 times, against 30 at 13 nm. It stands at 13 now, and "?" still tells what the origami found. At 3 nm the sentence said "cannot reach"; the epitopes are too close there.
+- The sentence under the picture is down from four numbers to two; the shares stand in the key of the plot, which no longer lies on the curves. British spellings gone. "Show me how" points at the knobs.
+- Not blocking: on a phone on its side the key of the plot comes close to the curve; "Arms, affinity and avidity" has five questions; the evidence that students struggle is thin, as the plan said.
+- Not opened again (no web in this review): the four papers.
