@@ -5,7 +5,7 @@
 - 12.2, 12.7 and 12.8 (smallpox memory, 2025 Nobel Prize, 2025 device): settled 2026-12-30, see `college-courses-3-reviews/immunology-effector-t-nk-cells-sources.md`.
 - Settled 2026-12-30: chapter 15.4 now gives the measles figures with their dates (CDC 10 December 2026, WHO 27 November 2026). See `immunology-infection-evolution-sources.md`.
 - Not mine, found while checking the map: the alias "blocking antibody" (organ-specific-autoimmunity) and "drift"/"shift" (immune-evasion) match ordinary uses in several earlier topics, which fails `check-immunology-map.mjs`.
-- General Biology 34.6: the Thailand birth and death rates (table and figure) were read through Wikipedia. Confirm at UN World Population Prospects 2024 before they are credited to the United Nations.
+- Settled 2026-12-31: General Biology 34.6 (Thailand) had values of the 2019 revision, read through Wikipedia. Table, figure and three items now use World Population Prospects 2024. See `generalbiology-nervous-system-sources.md`.
 
 ## Immunology chapter 14 (reviewer, 2026-12-29)
 - Settled 2026-12-30: 14.2 says 12 times again, as the WHO sheet of 12 November 2026 does.
