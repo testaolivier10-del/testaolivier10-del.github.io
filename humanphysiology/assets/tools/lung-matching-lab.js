@@ -73,7 +73,10 @@
     function run(){ if(!raf && seen && !document.hidden){ last = 0; raf = requestAnimationFrame(tick); } }
     function tick(t){
       raf = 0; if(!G || stage.hidden) return;
-      var dt = last ? Math.min(0.06, (t - last) / 1000) : 0.016; last = t; clock += dt; airIn += dt * Math.max(0, Math.cos(clock * PACE)); ease(); paint();
+      var dt = last ? Math.min(0.06, (t - last) / 1000) : 0.016; last = t; clock += dt; airIn += dt * Math.max(0, Math.cos(clock * PACE));
+      var was = S.show ? S.show.PO2 : null; ease(); paint();
+      /* while the blood is still changing the sentence is rewritten from what is drawn, so it never runs ahead of it */
+      if(was != null && S.show && Math.abs(was - S.show.PO2) > 0.0005) words();
       if(seen && !document.hidden && (!K.reduced() || moving())) raf = requestAnimationFrame(tick);
     }
 
@@ -306,7 +309,7 @@
       var t = target();
       cv.setAttribute('aria-label', 'Two alveolar sacs of one invented lung, each with its own airway and capillary, and the vein where the two streams meet. ' +
         'The left half: ' + (t.L.dead ? 'no blood' : 'ventilation perfusion ratio ' + X.num(t.L.r, 2) + ', leaving with ' + X.num(t.L.C, 1) + ' milliliters per deciliter') + '. The right half: ' + (t.R.dead ? 'no blood' : 'ratio ' + X.num(t.R.r, 2) + ', leaving with ' + X.num(t.R.C, 1)) + '. Arterial PO2 ' + X.num(t.PO2) + ' millimeters of mercury, saturation ' + X.num(t.S * 100) + ' per cent.');
-      if(S.q) return; cause.say(X.says(S.st)); say(cause.el.textContent); refLater();
+      if(S.q) return; cause.say(X.says(S.st, S.free ? null : { o: S.show || t, moving: moving() })); say(cause.el.textContent); refLater();
     }
 
     /* ---- cue, tour, "?" */

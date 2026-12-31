@@ -74,8 +74,21 @@
 
   /* ---- the line under the picture */
   function rword(r){ return !isFinite(r) ? 'no blood at all' : r < 0.001 ? 'no air at all' : 'V/Q ' + num(r, r < 1 ? 2 : 1); }
-  function says(st){
+  /* shown: the blood the picture is drawing at this moment, and whether it is still moving. With it the sentence
+     describes the lung on screen, and while it moves it names no number at all (rule 14). */
+  function says(st, shown){
     var o = blood(st), L = o.L, R = o.R, w = which(st);
+    if(shown && shown.moving){
+      var air0 = st.o2 ? 'breathing pure oxygen' : 'breathing room air';
+      return 'One invented lung in two halves, ' + air0 + '. The air, the blood and the colors are still changing: watch the two streams meet in the vein.';
+    }
+    if(shown && shown.o){                       // the drawn numbers, with the matched-lung reference kept from the full solution
+      var d = shown.o;
+      o = { L: d.L, R: d.R, C: d.C, S: d.S, PO2: d.PO2, PCO2: d.PCO2 == null ? o.PCO2 : d.PCO2, ideal: d.ideal || o.ideal };
+      L = o.L; R = o.R;
+      if(L.shunt == null) L.shunt = blood(st).L.shunt;
+      if(R.shunt == null) R.shunt = blood(st).R.shunt;
+    }
     var air = st.o2 ? 'breathing pure oxygen' : 'breathing room air';
     var a = 'One invented lung in two halves, ' + air + '. The left half has ' + rword(L.r) + ' and the right ' + rword(R.r) + '.';
     var b;
