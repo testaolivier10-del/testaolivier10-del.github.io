@@ -155,7 +155,7 @@
       var key = [['one site: ' + f1(Math.round(sh1 * 1000) / 10) + '%', C.one]];
       if(g.beta > 1.02) key.push([(st.ab === 'igm' ? 'whole IgM' : 'whole IgG') + ': ' + f1(Math.round(sh2 * 1000) / 10) + '%', C.two]);
       key.forEach(function(z, i2){ var y = b.t + 16 + i2 * 19, x = b.l + 10; /* above the curves, where the plot is empty */
-        o += '<path d="M' + f1(x) + ' ' + f1(y - 4) + 'h20" stroke="' + z[1] + '" stroke-width="4"/>' + tx(x + 26, y, z[0], 'av-tt'); });
+        o += '<path d="M' + f1(x) + ' ' + f1(y - 4) + 'h20" class="' + (z[1] === C.two ? 'av-two' : 'av-one') + '" style="stroke-width:4"/>' + tx(x + 26, y, z[0], 'av-tt'); });
       return o;
     }
     function render(){
@@ -417,7 +417,7 @@
       o += tx((b.l + b.r) / 2, b.b + 30, 'free antigen', 'av-al', 'middle') +
         '<text transform="translate(' + f1(b.l - 44) + ' ' + f1((b.t + b.b) / 2) + ') rotate(-90)" class="av-al" text-anchor="middle">share of sites filled</text>';
       kds.forEach(function(z, n9){ var d = '', k; for(k = 0; k <= 70; k++){ var LL = Math.pow(10, -12 + 7 * k / 70); d += (k ? 'L' : 'M') + f1(X2(LL)) + ' ' + f1(Y2(X.share(LL, z[0]))); }
-        o += '<path d="' + d + '" fill="none" stroke="' + z[1] + '" stroke-width="3.5"/>' + (z[2] ? '<path d="M' + f1(b.l + 12) + ' ' + f1(b.t + 14 + n9 * 21) + 'h22" stroke="' + z[1] + '" stroke-width="4"/>' + tx(b.l + 41, b.t + 18 + n9 * 21, z[2], 'av-tt', 'start', z[1]) : ''); });
+        o += '<path d="' + d + '" class="' + (z[1] === C.two ? 'av-two' : 'av-one') + '" style="stroke-width:3.5"/>' + (z[2] ? '<path d="M' + f1(b.l + 12) + ' ' + f1(b.t + 14 + n9 * 21) + 'h22" class="' + (z[1] === C.two ? 'av-two' : 'av-one') + '" style="stroke-width:4"/>' + tx(b.l + 41, b.t + 18 + n9 * 21, z[2], 'av-tt') : ''); });
       o += '<path d="M' + f1(b.l) + ' ' + f1(Y2(0.5)) + 'H' + f1(b.r) + '" class="av-half"/>';
       if(L) o += '<path d="M' + f1(X2(L)) + ' ' + f1(b.t) + 'V' + f1(b.b) + '" class="av-cur"/>' + kds.map(function(z){ return '<circle cx="' + f1(X2(L)) + '" cy="' + f1(Y2(X.share(L, z[0]))) + '" r="6" fill="' + z[1] + '"/>'; }).join('');
       if(marks2) X.marks(kds[0][0]).forEach(function(m){ o += '<circle cx="' + f1(X2(m[0])) + '" cy="' + f1(Y2(m[1])) + '" r="4.5" fill="none" stroke="' + C.one + '" stroke-width="2.5"/>' + tx(X2(m[0]), Y2(m[1]) - 12, f1(Math.round(m[1] * 1000) / 10) + '%', 'av-tk', 'middle'); });
