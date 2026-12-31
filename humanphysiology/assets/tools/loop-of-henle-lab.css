@@ -1,0 +1,52 @@
+/* Loop of Henle Lab (humanphysiology/assets/tools/loop-of-henle-lab.js). OWNED BY THIS TOOL ONLY.
+   Teal is salt and the rising limb, slate blue is water and the falling limb, sand is the urine and the salty tissue. */
+.lh-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .lh-stage{flex:1;}
+.lh-stage [hidden]{display:none !important;}
+.lh-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#22313F;font-family:var(--font-ui);}
+.lh-svg{transition:none !important;/* with reduced motion the site gives every change a 0.01 ms transition, and the knobs read this width at once */position:absolute;left:0;top:0;pointer-events:none;}
+.lh-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+.lh-row{display:flex;flex-wrap:wrap;gap:8px;flex:none;} .lh-pre{display:flex;flex-wrap:wrap;gap:7px;}
+.lh-b{min-height:44px;padding:0 15px;margin:0;border:2px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font:900 14.5px/1.1 var(--font-ui);cursor:pointer;touch-action:manipulation;} .lh-b:hover,.lh-h:hover{border-color:var(--cink);} .lh-b:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.lh-b[aria-pressed="true"]{border-color:var(--cink);background:var(--ctint);color:var(--cink);}
+/* on the picture: the what-if toggle */
+
+.lh-what[hidden]{display:none;}
+/* the what-if is a quiet second control under the cases, never over the picture's labels */
+.lh-what{min-height:40px;padding:5px 13px;margin:0;border:2px dashed var(--line);border-radius:14px;background:transparent;color:var(--muted);font:800 13px/1.2 var(--font-ui);text-align:left;cursor:pointer;touch-action:manipulation;}
+.lh-what:hover{border-color:var(--cink);color:var(--ink);} .lh-what.is-on{border-style:solid;border-color:var(--cink);background:var(--ctint);color:var(--cink);} .lh-what:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+/* the knob on the loop: white in both themes, as the plot keeps its colors */
+.lh-scene .lh-lever .tk2-dot{color:#145C4C;} .lh-scene .lh-lever .tk2-groove::before{background:rgba(255,246,230,.45);} .lh-scene .lh-lever .tk2-tag{background:#FFF6E6;color:#22303A;}
+/* Test yourself */
+.lh-num{display:flex;flex-direction:column;gap:5px;} .lh-l{font:800 14px var(--font-ui);color:var(--ink);}
+.lh-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
+.lh-in input{width:140px;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.lh-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .lh-num.is-no input{border-color:var(--bad);} .lh-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}
+.lh-q,.lh-form,.lh-msg,.lh-act{display:flex;flex-direction:column;gap:12px;}
+.lh-msg:empty,.lh-act:empty,.lh-sol:empty,.lh-q:empty,.lh-below:empty{display:none;}
+.lh-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.lh-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.lh-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 16px/1.3 var(--font-ui);cursor:pointer;}
+.lh-op small{font:700 13px var(--font-ui);color:var(--muted);margin-left:6px;}
+.lh-op:hover{border-color:var(--cink);} .lh-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .lh-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.lh-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .lh-op input{color-scheme:dark;}
+.lh-op.is-no{border-color:var(--bad);} .lh-op.is-ok{border-color:var(--good);} .lh-op.is-off{opacity:.55;cursor:default;}
+/* on a phone an answered problem keeps its tables; the verdict above them names the answer */
+.lh-below .tk2-ok-t{margin-top:4px;} .lh-below .lh-msg:has(.tk2-ok-t) ~ .lh-form .lh-ops{display:none;}
+.lh-check{align-self:flex-start;min-width:130px;} .lh-check[hidden]{display:none;}
+.lh-msg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;} .lh-msg .tk2-ok-t{margin:0;}
+.lh-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.lh-act .tk2-btn{align-self:stretch;} .lh-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.lh-ref p{margin:0 0 10px;} .lh-ref h3{margin:16px 0 8px;}
+.lh-why{flex:none;min-height:112px;/* three lines at every width: a longer sentence must never resize the picture in the middle of a drag */} .lh-why .is-t{--cz-ink:#8A5A12;} .lh-why .is-u{--cz-ink:#9B2457;} .lh-why .is-s{--cz-ink:#0F6B55;}
+:root[data-theme="dark"] .lh-why .is-t{--cz-ink:#F2CE86;} :root[data-theme="dark"] .lh-why .is-u{--cz-ink:#FFA8C8;} :root[data-theme="dark"] .lh-why .is-s{--cz-ink:#7FE4C6;}
+@media (max-width:1279px) and (min-width:641px){ .lh-row{gap:6px;} .lh-pre{gap:5px;} .lh-b{padding:0 10px;font-size:13.5px;} }
+@media (min-width:1000px){ .ls-root .lh-scene{min-height:560px;} }
+@media (min-width:1000px) and (max-height:820px){ .ls-root .lh-scene{min-height:400px;} }
+@media (max-width:640px){
+  .lh-scene{border-radius:14px;min-height:0;} .lh-pre{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1 1 100%;} .lh-b{padding:4px 6px;font-size:13px;border-radius:14px;min-height:40px;} .lh-what{min-height:36px;padding:0 9px;font-size:12.5px;} .lh-why{min-height:150px;}
+}
+/* On a tablet the frame gives the question a scroll box of 62% of the screen, and four answers hid the Check button in it. */
+@media (max-width:999px){ .tk2-qs .ls-dock{max-height:none;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
