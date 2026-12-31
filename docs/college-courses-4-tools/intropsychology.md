@@ -6,6 +6,7 @@ Seven picks in build order, the first free. 24 web searches. Rules: `docs/colleg
 - `two-draws-lab`: Built and reviewed 2026-12-30: PASS. Brief: `docs/tools-v2-two-draws-lab-brief.md`.
 - `visual-field-lab`: Built 2026-12-30, waiting for review. Brief: `docs/tools-v2-visual-field-lab-brief.md`.
 - `change-blindness-lab`: Built 2026-12-30, waiting for review. Brief: `docs/tools-v2-change-blindness-lab-brief.md` (safety limits and how they are measured).
+- `regression-mean-lab`: Built 2026-12-30, waiting for review. Brief: `docs/tools-v2-regression-mean-lab-brief.md`.
 
 **For the next builder.** The forked adapter works unchanged (`IpsTools.mount`, `IpsMath.<camelSlug>`, records, page events `intropsychology-*`). `scripts/preview-intropsychology.sh` did not run on
 an unpublished course and is fixed. Preview: `BUILD_ONLY=1 PREVIEW_DIR=/tmp/prev-<slug> scripts/preview-intropsychology.sh research-methods`. Sweeps share `scripts/tools-v2/ips-sweep-lib.mjs` (server, real drags,
