@@ -87,6 +87,20 @@ at, plus reduced motion and the "?" sheet: no console errors, nothing overflowin
 - The dial has three stops, with cross-presentation as the third, rather than a separate tab.
 - `parts` is the shallowest kind (nine variants). Everything else has hundreds.
 
+## Independent review, 2026-12-31 (reviewer did not build it): PASS, after one fix
+Driven as a new student at 320, 390, 768, 1024, 1280, 1440 and a phone on its side, light and dark, with motion off: the protein dragged to all three stops, every "take a part out" chip toggled on and off on each of the three routes, the ready-cut peptide, the six cases, the player, and all eight question kinds at 390, 1024 and 1440. No page or console error at any width, nothing scrolls sideways, every chip comes back when it is pressed again, and the three numeric kinds have Check on the first screen everywhere.
+
+**One fix made by the reviewer.** "Run the day" crawled: the player handed back about 0.06 h a frame and the tool rounded the time to the nearest half hour before reading it back, so almost every frame's step was thrown away and the day took minutes instead of the six seconds it is set for (measured: 0.5 h of model time in 12 s). The player now keeps its own place between half hours (`tf`); the day runs in about eight seconds, steps half a day a press with motion off, and the handle, the cases and the quiz all keep their time. (The same fault was found and fixed in `germinal-center-lab`, where Play did not move at all. **Other `K.player` tools round inside `set` and read it back in `get` — AP® Calculus BC `taylor-lab` and AP® Psychology `development` look like the same pattern. For the lead.**)
+
+**Model and problems redone.** All eight kinds were generated 400 times each (3,200 problems) and re-solved from the words alone with the reviewer's own code: **0 disagreements**. That includes every anchor question re-graded against Rasmussen's measured table (P2 M 6.9, L 5.0; P9 V 8.4, L 2.7, I 2.5, M 2.1): the key is the best of the four every time and never a close call (the runner-up is always at least 35% behind). The restriction patterns were re-solved by set logic (what the killed targets share, minus anything the spared target carries): exactly one molecule survives in every one of the 400, and it is the key. The supply arithmetic (4,000 a minute, a quarter destroyed, one in 2,000 giving a peptide, 30 complexes an hour), N − k + 1 and specific killing with the leak taken off both numbers all come out right. Each route and each knockout was also watched in the browser: the traffic stops at exactly the part that was taken out, the pieces pile up in front of it, and the other route runs on.
+
+**Sources to open.** None opened by the reviewer tonight (no page reads were available), so Rasmussen 2014 and the course notes are taken on the builder's word. The anchor table is used consistently and the notes' four-peptide problem comes out as the brief says.
+
+**Not blocking, for a later round.**
+- The picture is the thinnest of the three Immunology tools against the flagship: at 1440 the cytosol is a large empty blue field, and the ER and the endosome are plain outlines beside the germinal center's crowd of drawn cells.
+- `route` and `mice` have 49 and 35 different problems and one answer is right about half the time in each; `parts` has nine, as the brief says.
+- At 1024 by 768 a `route` question leaves 64 px of its options under the frame's "More below".
+
 ## Weak points for the reviewer
 
 - The pipeline rates are invented; the shapes of the two curves are therefore illustrative, and only the supply

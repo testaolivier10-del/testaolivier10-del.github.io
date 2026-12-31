@@ -12,7 +12,7 @@ plain. Add to those: every Kd, rate and count in a tool is sourced on "?" or mar
 | --- | --- |
 | 1 `germinal-center-lab` (free) | Built 2026-12-31. Independent review 2026-12-31: **PASS** after three fixes by the reviewer (Play never moved the rounds; a cause line that the picture contradicted; a key worked out from an unrounded Kd). Model re-read over 25 runs and 5,600 problems re-solved, 0 disagreements: `docs/tools-v2-germinal-center-lab-brief.md` |
 | 2 `two-signal-lab` (Premium) | Built 2026-12-31. Independent review 2026-12-31: **PASS**, no fixes needed (4,200 problems re-solved with 0 disagreements, every case watched through a week, the notes' IL-2 numbers and both Kd values reproduced): `docs/tools-v2-two-signal-lab-brief.md` |
-| 3 `mhc-presentation-lab` (Premium) | Built 2026-12-31, `docs/tools-v2-mhc-presentation-lab-brief.md`. 11 node tests and the content check pass; waiting for the independent review |
+| 3 `mhc-presentation-lab` (Premium) | Built 2026-12-31. Independent review 2026-12-31: **PASS** after one fix by the reviewer ("Run the day" crawled at about a hundredth of its speed); 3,200 problems re-solved with 0 disagreements, every route and knockout driven: `docs/tools-v2-mhc-presentation-lab-brief.md` |
 | 4 `vdj-lab` (Premium) | Built 2026-12-31, `docs/tools-v2-vdj-lab-brief.md`. 10 node tests and the content check pass; waiting for the independent review |
 | 5 `transplant-match-lab` (Premium) | Built 2026-12-31, `docs/tools-v2-transplant-match-lab-brief.md`. 9 node tests and the content check pass; waiting for the independent review |
 | 6, 7 | Planned |

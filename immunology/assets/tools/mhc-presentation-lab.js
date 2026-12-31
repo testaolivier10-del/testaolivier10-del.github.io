@@ -117,7 +117,7 @@
       if(!p) return;
       PRESET = id; cue.hide(true); play.stop();
       for(var k in p.set) st[k] = p.set[k];
-      kR.value(st.route); st.t = END; hT.value(END); fresh();
+      kR.value(st.route); st.t = END; tf = END; hT.value(END); fresh();
       tour.did('route'); say(p.t + '. ' + cause.text()); flash();
     }
     function matchPreset(){
@@ -514,7 +514,7 @@
       valuetext: function(v){ var a = D ? X.at(D, v) : null; return (v < 1 ? d0(v * 60) + ' minutes' : 'hour ' + d0(v)) +
         (a ? ', ' + X.com(a.cls1) + ' class I and ' + X.com(a.cls2) + ' class II complexes' : ''); },
       onStart: function(){ play.stop(); cue.hide(true); },
-      onInput: function(v){ st.t = v; tour.did('time'); render(); if(FC) FC.kick(); },
+      onInput: function(v){ st.t = v; tf = v; tour.did('time'); render(); if(FC) FC.kick(); },
       onEnd: function(){ say(cause.text()); refLater(); } });
     svg.addEventListener('pointerdown', function(e){
       if(!G || S.q || G.plain) return;
@@ -522,9 +522,12 @@
       if(x < G.P[0] || x > G.P[0] + G.P[2] || y < G.P[1] || y > G.P[1] + G.P[3]) return;
       hT.grab(e);
     });
+    var tf = END;                     // where the player stands between half hours; st.t is the half hour that is drawn
     var play = K.player({ min: 0, max: END, speed: 4, labels: { play: 'Run the day', again: 'Run it again' },
-      get: function(){ return st.t; },
-      set: function(v){ st.t = clamp(Math.round(v * 2) / 2, 0, END); hT.value(st.t); render(); if(FC) FC.kick(); },
+      // the player keeps its own place between half hours (tf): reading st.t back would throw away each frame's
+      // step of about 0.06 h, and the day would crawl instead of running
+      get: function(){ return tf; },
+      set: function(v){ tf = clamp(v, 0, END); var n = clamp(Math.round(v * 2) / 2, 0, END); if(n !== st.t){ st.t = n; hT.value(st.t); render(); if(FC) FC.kick(); } },
       stops: function(){ return [0, 6, 12, 18, 24]; },
       hold: 0.3,
       before: function(){ cue.hide(true); tour.did('time'); return true; },
@@ -854,7 +857,7 @@
       if(!quiz && S.mode === 'quiz') S.q = null;
       cue.hide(false); tour.stop(); play.stop(); S.mode = m; if(s.mode() !== m) s.mode(m); dress(quiz);
       if(quiz){ KEEP = { t: st.t }; if(Z.cur && !Z.cur.done){ S.q = Z.cur; openQ(); } else newProblem(); }
-      else { s.root.classList.remove('mp-done'); if(KEEP) st.t = KEEP.t; paintCtl(); layout(true); render(); cue.show(); if(FC) FC.kick(); }
+      else { s.root.classList.remove('mp-done'); if(KEEP){ st.t = KEEP.t; tf = KEEP.t; } paintCtl(); layout(true); render(); cue.show(); if(FC) FC.kick(); }
       refHtml(); if(user) T.event('immunology-tool-mode', { tool: SLUG, mode: m });
     }
 
@@ -879,7 +882,7 @@
     window.__mp = { st: function(){ return st; }, G: function(){ return G; }, q: function(){ return S.q; }, cur: function(){ return cur; },
       run: function(){ return D; }, cause: function(){ return cause.text(); }, preset: preset, route: function(v){ kR.value(v, true); },
       ko: function(id){ koToggle(id); PRESET = matchPreset(); fresh(); }, addPep: function(v){ st.add = v ? 1 : 0; PRESET = matchPreset(); fresh(); },
-      time: function(t){ st.t = clamp(t, 0, END); hT.value(st.t); render(); },
+      time: function(t){ st.t = clamp(t, 0, END); tf = st.t; hT.value(st.t); render(); },
       problem: function(sd2, t){ Z.type = t || ''; newProblem(sd2); }, mode: function(m){ go(m, true); } };
   });
 })();
