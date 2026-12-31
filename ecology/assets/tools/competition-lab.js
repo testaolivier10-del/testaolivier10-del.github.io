@@ -43,11 +43,11 @@
     var kP = K.handle(layer, { key: 'eco-cl-n', label: 'How many of each newt', min: 0, max: X.MAX * 1000 + X.MAX, step: 1, value: 0, chip: false,
       at: function(){ return G && P ? [px(P.n[0]), py(P.n[1])] : [0, 0]; }, pick: function(x, y){ return enc([clamp(ux(x), 0, X.MAX), clamp(uy(y), 0, X.MAX)]); },
       keys: function(v, k, big){ var n = dc(v), d = big ? 10 : 2, q = { ArrowRight: [d, 0], ArrowLeft: [-d, 0], ArrowUp: [0, d], ArrowDown: [0, -d], PageUp: [0, 10], PageDown: [0, -10], Home: [-X.MAX, 0], End: [X.MAX, 0] }[k]; return q ? enc([clamp(n[0] + q[0], 0, X.MAX), clamp(n[1] + q[1], 0, X.MAX)]) : null; },
-      valuetext: function(){ return P ? words(P.n) : ''; }, onInput: function(v){ cue.hide(true); P.n = dc(v); hold('n'); placeAll(); if(!K.reduced()) say(X.during(P.p, P.n)); aria(); paint(); run(); }, onEnd: function(){ P.s0 = P.n.slice(); tour.did('n'); release(kP); } });
+      valuetext: function(){ return P ? words(P.n) : ''; }, onInput: function(v){ cue.hide(true); P.n = dc(v); hold('n'); placeAll(); say(X.during(P.p, P.n)); aria(); paint(); run(); }, onEnd: function(){ P.s0 = P.n.slice(); tour.did('n'); release(kP); } });
     kP.el.classList.add('is-n'); kP.knob.querySelector('.tk2-dot').innerHTML = '<svg class="tk2-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M2.5 12h19M9 5.500l3-3 3 3M9 18.500l3 3 3-3M5.500 9l-3 3 3 3M18.500 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var ENDS = [['x1', 0, 'K₁', 1], ['y1', 1, 'K₁/α₁₂', 1], ['x2', 0, 'K₂/α₂₁', 2], ['y2', 1, 'K₂', 2]], KE = ENDS.map(function(q){
       var h = K.handle(layer, { key: 'eco-cl-e', quiet: true, label: 'Line of newt ' + q[3] + ', its end on the axis of newt ' + (q[1] + 1), min: 20, max: X.MAX, step: 5, value: 100, at: function(v){ return G ? q[1] ? [G.x0 - off(q[0]), py(v)] : [px(v), G.y1 + off(q[0])] : [0, 0]; }, dir: function(){ return q[1] ? 90 : 0; }, pick: function(x, y){ return Math.round(clamp(q[1] ? uy(y) : ux(x), 20, X.MAX) / 5) * 5; },
-        valuetext: function(v){ return Math.round(v) + ' of newt ' + (q[1] + 1); }, onStart: function(){ if(P.hold !== 'e') P.old = X.ends(P.p); }, onInput: function(v){ cue.hide(true); P.e[q[0]] = v; P.p = X.fromEnds(P.e); P.id = ''; P.n = P.s0.slice(); hold('e'); sync(); placeAll(); if(!K.reduced()) say(ruleText(q[3])); aria(); paint(); run(); }, onEnd: function(){ tour.did('e'); release(h); T.event('ecology-tool-use', { tool: SLUG, what: 'end-' + q[0] }); } }); h.el.classList.add('is-e', 'is-' + (q[3] === 1 ? 'a' : 'b')); return h; });
+        valuetext: function(v){ return Math.round(v) + ' of newt ' + (q[1] + 1); }, onStart: function(){ if(P.hold !== 'e') P.old = X.ends(P.p); }, onInput: function(v){ cue.hide(true); P.e[q[0]] = v; P.p = X.fromEnds(P.e); P.id = ''; P.n = P.s0.slice(); hold('e'); sync(); placeAll(); say(ruleText(q[3])); aria(); paint(); run(); }, onEnd: function(){ tour.did('e'); release(h); T.event('ecology-tool-use', { tool: SLUG, what: 'end-' + q[0] }); } }); h.el.classList.add('is-e', 'is-' + (q[3] === 1 ? 'a' : 'b')); return h; });
     function ruleText(i){ var a = i === 1 ? P.p.a12 : P.p.a21, j = 3 - i; return '[[' + (i === 1 ? 'a' : 'b') + '|Newt ' + i + ']] now fills the pond with ' + Math.round(i === 1 ? P.p.K1 : P.p.K2) + ' of its own, and it counts each newt ' + j + ' as ' + fa(a) + ' of itself. Let go to see who stays.'; }
     function fa(a){ return M.fixed(a, a < 1.995 && Math.abs(a * 10 - Math.round(a * 10)) > 0.02 ? 2 : 1); }
     function off(id){ // two knobs at one spot: the second end steps outward, and so does an end on which the point has come to rest
@@ -73,7 +73,7 @@
     function tick(t){
       raf = 0; if(!G || stage.hidden) return; var dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016, still = K.reduced(); last = t; if(!still) now0 += dt;
       if(!S.q && P.hold && !held()){ P.wait -= dt; if(P.wait <= 0){ if(P.hold === 'n') P.s0 = P.n.slice(); start(); } }
-      if(!S.q && P.go && !still){ var y = dt * pace(P.p, P.n), m = Math.ceil(y / 0.05); while(m-- > 0 && P.go) walk(y / Math.ceil(y / 0.05)); kP.place(); if(!P.go) aria(); else if((P.tell = (P.tell || 0) + dt) > 0.12){ P.tell = 0; var w = X.during(P.p, P.n); if(w !== P.said) say(w); } } // the sentence keeps pace with the bars
+      if(!S.q && P.go && !still){ var y = dt * pace(P.p, P.n), m = Math.ceil(y / 0.05); while(m-- > 0 && P.go) walk(y / Math.ceil(y / 0.05)); kP.place(); if(!P.go) aria(); else { var w = X.during(P.p, P.n); if(w !== P.said) say(w); } } // the sentence keeps pace with the bars
       if(S.q){ S.q.t += dt; if(S.q.done) S.q.runs.forEach(function(w){ if(w.wait > 0) w.wait -= dt; else move(w, dt); }); }
       paint(); if(seen && !document.hidden && (!still || P.hold && !S.q)) raf = requestAnimationFrame(tick);
     }
@@ -83,7 +83,7 @@
     /* ================================================================ layout */
     function fitHeight(){
       var vw = window.innerWidth || 1024, vh = window.innerHeight || 800, land = vh < 540 && vw >= 700, ph = vw < 600; if(vw >= 1000){ scene.style.height = ''; return; } if(land){ scene.style.height = '430px'; return; }
-      if(S.q){ scene.style.height = (S.q.view === 'pond' ? 320 : ph ? 560 : 460) + 'px'; return; } var top = scene.getBoundingClientRect().top + (window.scrollY || 0); scene.style.height = (ph ? clamp(Math.round(vh - Math.min(top, vh * 0.4) - 88), 660, 740) : clamp(Math.round(vh - Math.min(top, vh * 0.4) - 104), 700, 800)) + 'px';
+      if(S.q){ scene.style.height = (S.q.view === 'pond' ? 320 : ph ? 560 : 460) + 'px'; return; } var top = scene.getBoundingClientRect().top + (window.scrollY || 0); scene.style.height = (ph ? clamp(Math.round(vh - Math.min(top, vh * 0.4) - 88), 606, 740) : clamp(Math.round(vh - Math.min(top, vh * 0.4) - 104), 700, 800)) + 'px';
     }
     function layout(force){
       if(stage.hidden || !scene.isConnected || !P) return; fitHeight();
@@ -176,7 +176,7 @@
     function problem(c, q){
       var p = q.p, who = p.w.k, d = q.done, still = K.reduced(), u = d ? still ? 1 : ease(q.t / 1) : 0, e = q.e, now = q.at.map(function(n, i){ return q.runs[i] ? q.runs[i].n : n; }), sm = G.small, one = p.w.one;
       if(p.type === 'line'){ now = [d && u > 0.5 ? q.to : q.from]; } if(p.type === 'save' && d) e = { x1: 0 }, ['x1', 'y1', 'x2', 'y2'].forEach(function(k){ e[k] = mix(q.e[k], X.ends(p.z)[k], u); });
-      var most = Math.max.apply(null, q.at.concat([[p.p.K1, 0], [0, p.p.K2]]).concat(p.type === 'line' ? [q.from, q.to] : []).concat(p.n ? [p.n] : []).map(function(n){ return n[0] + n[1]; }).concat([Math.max(p.p.K1, p.p.K2) * 1.25])); G.pic.forEach(function(o, i){ var z = scaleOf(o, most), n = now[i] || now[0]; ripples(c, o); animals(c, o, n, z, who); if(q.at.length > 1){ var t = p.type === 'start' ? up1(p.w.place) + ' ' + 'AB'[i] : 'Start ' + 'AB'[i]; pill(c, t, o.x + o.w - 8, o.y + (o.sm ? 13 : 18), o.tiny ? 11.5 : o.sm ? 12.5 : 15, INK, '#fff', null, 'right'); } tally(c, o, n, z, who); if(q.bars) bars(c, o, p.p, n, who); });
+      var most = Math.max.apply(null, q.at.concat([[p.p.K1, 0], [0, p.p.K2]]).concat(p.type === 'line' ? [q.from, q.to] : []).concat(p.n ? [p.n] : []).map(function(n){ return n[0] + n[1]; }).concat([Math.max(p.p.K1, p.p.K2) * 1.25])); G.pic.forEach(function(o, i){ var z = scaleOf(o, most), n = now[i] || now[0]; ripples(c, o); animals(c, o, n, z, who); if(q.at.length > 1){ var t = p.type === 'start' ? up1(p.w.place) + ' ' + 'AB'[i] : 'Start ' + 'AB'[i]; var slim = p.type === 'start' && o.w < 380; /* no room beside the two counts: the name goes under them */ pill(c, t, slim ? o.x + 8 : o.x + o.w - 8, o.y + (slim ? 37 : o.sm ? 13 : 18), o.tiny ? 11.5 : o.sm ? 12.5 : 15, INK, '#fff', null, slim ? 'left' : 'right'); } tally(c, o, n, z, who); if(q.bars) bars(c, o, p.p, n, who); });
       if(G.pic.length > 1){ c.fillStyle = 'rgba(255,255,255,.9)'; var b = G.box[1]; if(G.nar) c.fillRect(b[0] - 1.5, 0, 3, b[3]); else c.fillRect(0, b[1] - 1.5, b[2], 3); }
       if(!G.card) return; frame(c, who);
       if(p.type === 'line'){

@@ -1,7 +1,7 @@
 # Tools v2: Ecology Competition Lab (brief and build notes)
 
 Status file for `ecology/tools/competition-lab.html` (chapter `competition-species`, topic `competition-isoclines`, also `lotka-volterra-competition`, `competitive-exclusion`; Premium).
-Standard: `docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-3-tools/ecology.md`, pick 4. Built 2026-12-31; waiting for the independent review.
+Standard: `docs/tools-v2-standard.md`. Plan and evidence: `docs/college-courses-3-tools/ecology.md`, pick 4. Built 2026-12-31; reviewed 2026-12-31: PASS.
 
 ## The one main idea
 **Two species stay together when each limits itself more than it limits the other.**
@@ -51,3 +51,19 @@ Lines are shown only where reading them is the task; else the graph is a "?" unt
 ## Files
 `ecology/assets/tools/competition-lab.js`, `.css`, `math/competition-lab.js` (`EcoMath.competitionLab`), two newts and two sunfish in `eco-art.js` (shared), `ecology/data/tools/competition-lab.json`,
 `scripts/lib/ecology-tool-checks/competition-lab.mjs`, `scripts/test/ecology-tool-competition-lab.test.mjs`, `assets/covers/tools/ecology/competition-lab.svg`.
+
+## Independent review (2026-12-31): PASS
+Reviewed by an agent that did not build it, in Chrome at 1440, 1024, 768 and 390, light and dark, motion on and off.
+- **Rules:** all 15 hold. The pond with its animals stands beside the flagship's picture and always holds what the point says.
+- **Fixed, an unfair wrong choice in "What saves the loser".** In 78 of 400 problems one choice marked wrong would have let the loser stay after a better start (the lines then cross with each K outside).
+  Such choices are no longer offered.
+- **Fixed, the sentence lagged and, with motion off, stood still (rule 14).** It was written eight times a second beside bars that move every frame, so the two could disagree by a few places; with motion off
+  the old sentence stayed while the knob was held. Now 1,927 states read over four layouts: 0 in conflict (before: 123).
+- **Fixed, a false sum:** two lines can also fall together with α other than 1. The line then said "just like their own kind" and "69 and 34, together 105". It now has its own sentence.
+- **Fixed:** in "Does the start matter" the names "Lake A" and "Lake B" lay under the counts at 1024 and below; on a phone the sentence was below the first screen.
+- **Model:** all seven kinds solved from their own words with separate code, 600 each. Who stays was found by running both species, and in "What saves the loser" every choice was run: 0 disagreements after the fix.
+- **Known faults:** none left. Check is never inside a scroll box; the lines stay hidden where they would give the answer.
+- **Not perfect:** when the two lines end near each other on a small graph, the marks A and B can lie on an end's label after the answer.
+
+### Sources to open (not opened in this review: no web calls were allowed)
+Bliss, Abraham and Meir 2010; Trenckmann 2017 (37%). Park's beetles are told without numbers. None looks wrong.
