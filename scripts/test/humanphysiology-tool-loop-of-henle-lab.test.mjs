@@ -76,10 +76,19 @@ test('the sentence reads the state and gives no advice', () => {
   }
 });
 
+test('the sentence never claims a step, a climb or a gradient that is not there', () => {
+  const say = st => plain(X.says(st)), at = (o, r, half) => { const s = X.after(X.state(o), r); if (half) X.pump(s); return s; };
+  assert.match(say(X.state()), /Everything is at 300/); assert.doesNotMatch(say(at({}, 0, true)), /Everything is at 300/);
+  for (const o of [{ pumps: false }, { leaky: true }]) for (const r of [0, 3, 40]) for (const h of [false, true]) { const t = say(at(o, r, h)); if (r || h) { assert.doesNotMatch(t, /200 mOsm|climbing|as much as the pumps add/, t); assert.match(t, /no gradient/, t); } }
+  for (const o of [{}, { len: 'short' }, { len: 'long' }]) for (const h of [false, true]) { assert.match(say(at(o, 2, h)), /still climbing/); assert.match(say(at(o, 400, h)), /as far as this loop goes/); }
+  const built = X.steady(X.state(), 400), fast = X.state({ fast: true, I: built.I, A: built.A, D: built.D, rounds: 9 }); assert.match(say(X.after(fast, 2)), /washing down/);
+  assert.ok(X.tip(X.after(fast, 2)) < X.tip(built));
+});
+
 test('problems of each kind, solved again; every kind is deep and no key is lopsided', () => {
   for (const t of X.TYPES) { const errs = [], seen = new Set(), keys = {};
     for (let i = 1; i <= SEEDS; i++) { const p = X.generate(M.rng(i * 65537 + 3), t.value); recheck(X, p, `${t.value} ${i}`, errs); seen.add(p.text); if (p.options) keys[p.answer] = (keys[p.answer] || 0) + 1; }
-    assert.deepEqual(errs.slice(0, 5), []); assert.ok(seen.size > ({ leaves: 3, flat: 3, dilute: 1, after: 60 }[t.value] || SEEDS * 0.4), `${t.value}: only ${seen.size} different problems`);
+    assert.deepEqual(errs.slice(0, 5), []); assert.ok(seen.size > ({ leaves: 5, flat: 5, dilute: 60 }[t.value] || SEEDS * 0.4), `${t.value}: only ${seen.size} different problems`);
     for (const k in keys) assert.ok(keys[k] / SEEDS < 0.75, `${t.value}: ${k} is right ${keys[k]} times of ${SEEDS}`);
   }
 });

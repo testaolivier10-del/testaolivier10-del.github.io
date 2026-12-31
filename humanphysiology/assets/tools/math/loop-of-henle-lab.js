@@ -78,37 +78,36 @@
 
   /* ---- the line under the picture. [[t|...]] the tissue, [[u|...]] the urine, [[s|...]] the salt */
   function says(st){
-    var t = tip(st), o = out(st), u = urine(st), first = st.rounds === 0, near = Math.abs(t - tip(steady(st, 400))) < 12;
-    var a = first ? 'Everything is at ' + num(B.plasma) + ' mOsm/L, like plasma. Pull the lever to pump, let it go to let the fluid move on.'
-      : st.phase === 'pump' ? 'You pumped: at every level the rising limb now sits [[s|' + num(B.step) + ' mOsm/L]] below the tissue beside it, and water left the falling limb until it matched the tissue.'
-      : 'The fluid moved on by one box, new fluid of ' + num(B.plasma) + ' came in at the top, and [[u|' + num(o) + ' mOsm/L]] left the loop.';
-    var b = first ? '' : ' After ' + num(st.rounds) + ' round' + (st.rounds === 1 ? '' : 's') + ' the tissue runs from [[t|' + num(st.I[0]) + ']] in the cortex to [[t|' + num(t) + ' mOsm/L]] at the tip';
-    if(!first){
-      if(!st.pumps) b += ', and with the pumps blocked the blood is washing what is left of it away';
-      else if(st.fast) b += ', and the fast blood flow is washing it away as fast as you make it';
-      else if(st.leaky) b += ', and with water let through the rising limb as well nothing stays dilute, so no gradient is made';
-      else if(near) b += ', which is as far as this loop goes: every round the blood carries off as much as the pumps add';
-      else b += ', and it is still climbing';
-      b += '. The urine ends at [[u|' + num(u) + ' mOsm/L]]' + (st.adh ? ', as concentrated as the tip' : ', because without ADH the duct keeps the water in') + '.';
-    }
+    var t = tip(st), o = out(st), u = urine(st), pumped = st.phase === 'pump', first = st.rounds === 0 && !pumped;
+    if(first) return 'Everything is at ' + num(B.plasma) + ' mOsm/L, like plasma. Pull the lever to pump, let it go to let the fluid move on.';
+    // near: compared with the same half of the round once it has run for ever; flat: no gradient is left to speak of
+    var end = steady(st, 400); if(pumped) pump(end); var near = Math.abs(t - tip(end)) < 12, flat = range(st) < 6;
+    var a = !pumped ? 'The fluid moved on by one box, new fluid of ' + num(B.plasma) + ' came in at the top, and [[u|' + num(o) + ' mOsm/L]] left the loop.'
+      : st.leaky ? 'You pumped, but water followed the salt out of the rising limb, so at every level the limb and the tissue beside it hold the same.'
+      : !st.pumps ? 'The pumps are blocked, so no salt was moved. Water still left the falling limb until it matched the tissue.'
+      : 'You pumped: at every level the rising limb now sits [[s|' + num(B.step) + ' mOsm/L]] below the tissue beside it, and water left the falling limb until it matched the tissue.';
+    var b = (st.rounds ? ' After ' + num(st.rounds) + ' round' + (st.rounds === 1 ? '' : 's') + ' the' : ' The') + ' tissue runs from [[t|' + num(st.I[0]) + ']] in the cortex to [[t|' + num(t) + ' mOsm/L]] at the tip';
+    if(st.leaky) b += flat ? ', so there is no gradient' : ', and what was built is washing away';
+    else if(!st.pumps) b += flat ? ', so there is no gradient left' : ', and with the pumps blocked the blood is washing the rest of it away';
+    else if(near) b += st.fast ? ', and it stays that low: the fast blood carries off as much as the pumps add' : ', which is as far as this loop goes: every round the blood carries off as much as the pumps add';
+    else b += t > tip(end) ? ', and it is washing down' + (st.fast ? ', because fast blood carries off more than the pumps add' : '') : ', and it is still climbing';
+    b += '. The urine ends at [[u|' + num(u) + ' mOsm/L]]' + (st.adh ? ', as concentrated as the tip' : ', because without ADH the duct keeps the water in') + '.';
     return a + b;
   }
 
   /* ================================================================ Test yourself */
   var T0 = 'loop-of-henle-countercurrent', T1 = 'adh-urine-concentration';
   var TYPES = [
-    { value: 'next', label: 'The next step at one level' }, { value: 'leaves', label: 'What leaves this limb' }, { value: 'after', label: 'How far it has climbed' },
-    { value: 'flat', label: 'What flattens the gradient' }, { value: 'urine', label: 'Urine with and without ADH' }, { value: 'dilute', label: 'Where the fluid is most dilute' }
+    { value: 'next', label: 'The next step at one level' }, { value: 'leaves', label: 'What crosses this wall' }, { value: 'after', label: 'Pump, flow, pump again' },
+    { value: 'flat', label: 'What changes the gradient' }, { value: 'urine', label: 'Urine with and without ADH' }, { value: 'dilute', label: 'Dilute or concentrated, and where' }
   ];
   function opts(r, L){ return M.shuffle(r, L.map(function(x){ return { key: x[0], t: x[1] }; })); }
   function whys(L){ var w = {}; L.forEach(function(x){ if(x[2]) w[x[0]] = x[2]; }); return w; }
   function slips(key, tol, L){ var seen = []; return L.filter(function(m){ var ok = isFinite(m.value) && Math.abs(m.value - key) > 2.01 * tol && !seen.some(function(v){ return Math.abs(v - m.value) <= tol; }); if(ok) seen.push(m.value); return ok; }); }
-  var NAMES = ['Nadia', 'Omar', 'Ines', 'Tobias', 'Leila', 'Bram', 'Sofia', 'Kwame'];
-  function who(r){ return r.pick(NAMES); }
   var GEN = {
     // one level, one pump: the average, then half a step each way
     next: function(r){
-      var A = r.int(5, 23) * 25, I = A + r.pick([0, 25, 50, 100, 150, 200]), ask = r.pick(['tissue', 'tissue', 'limb', 'avg']);
+      var A = r.int(7, 28) * 20, I = A + r.int(0, 9) * 20, ask = r.pick(['tissue', 'tissue', 'limb', 'avg']);
       var avg = (A + I) / 2, Inew = avg + B.step / 2, Anew = avg - B.step / 2;
       var key = ask === 'tissue' ? Inew : ask === 'limb' ? Anew : avg, tol = 6;
       return { type: 'next', topic: T0, practice: '2', level: 'apply', diff: 2, ask: ask, A: A, I: I, key: key, tol: tol, unit: 'mOsm/L',
@@ -124,94 +123,125 @@
           'A step of ' + num(B.step) + ' around it: ' + num(Inew) + ' in the tissue and ' + num(Anew) + ' in the rising limb.',
           ask === 'avg' ? 'The average itself is ' + num(key) + '.' : 'So the answer is ' + num(key) + ' mOsm/L. The pump can hold this much of a difference at any one level; the gradient from top to tip is built by repeating it.'] };
     },
-    // which wall lets what through
+    // which wall lets what through. The vessels swap: on the way down the blood loses water AND gains salt, on the way up the reverse
     leaves: function(r){
-      var k = r.pick(['down', 'up', 'duct', 'vasa']), w = who(r);
-      var Q = { down: 'the falling limb', up: 'the rising limb', duct: 'the collecting duct with ADH working', vasa: 'the blood vessels that run beside the loop' };
-      var L = [['water', 'Water, into the salty tissue'], ['salt', 'Salt, into the tissue, while water stays in'], ['both', 'Salt and water together, so the fluid inside does not change'], ['none', 'Nothing crosses the wall here']];
-      var key = { down: 'water', up: 'salt', duct: 'water', vasa: 'both' }[k];
-      L = L.map(function(x){ return x[0] === key ? x : x.concat([{ water: 'Water follows the salt only where the wall lets it through: the falling limb and, with ADH, the collecting duct.',
-        salt: 'Salt is pumped out of the rising limb. The falling limb lets water out instead.', both: 'If salt and water left together, the fluid inside would not change and no gradient could be made. That is what the blood vessels do.',
-        none: 'Every part of this loop lets something through.' }[x[0]]]); });
-      return { type: 'leaves', topic: T0, practice: '3', level: 'recall', diff: k === 'vasa' ? 3 : 1, kind: k, answer: key, key: key,
-        text: 'In an invented kidney, what leaves ' + Q[k] + '?', todo: 'Each wall lets a different thing through. That is the whole trick.',
+      var k = r.pick(['down', 'up', 'duct', 'dry', 'vdown', 'vup']);
+      var Q = { down: 'What mainly crosses the wall of the falling limb?', up: 'What mainly crosses the wall of the rising limb?', duct: 'ADH is high. What mainly crosses the wall of the collecting duct?',
+        dry: 'There is no ADH. What mainly crosses the wall of the last stretches, down to the collecting duct?', vdown: 'What crosses the wall of the blood vessels (vasa recta) on their way down into the salty tissue?', vup: 'What crosses the wall of the blood vessels (vasa recta) on their way back up out of the salty tissue?' };
+      var key = { down: 'water', up: 'salt', duct: 'water', dry: 'salt', vdown: 'in', vup: 'outs' }[k];
+      var TX = { water: 'Water leaves, and the salt stays in', salt: 'Salt leaves, and the water stays in', in: 'Water leaves and salt comes in', outs: 'Salt leaves and water comes in' };
+      var SO = { down: 'The falling limb is full of water channels and lets very little salt through, so water leaves into the salty tissue and the fluid gets more concentrated on the way down.',
+        up: 'The rising limb is watertight and salt leaves it, so the fluid in it gets more dilute on the way up and the tissue around it gets saltier.',
+        duct: 'ADH puts water channels into the duct, so water leaves into the salty tissue. That is how the urine ends up concentrated.',
+        dry: 'Without ADH the duct is nearly watertight, and the last stretches still take back some salt. So the urine ends even more dilute than the fluid that left the loop.',
+        vdown: 'The wall of these vessels lets both through. On the way down the tissue is saltier than the blood, so water leaves the blood and salt enters it.',
+        vup: 'The wall of these vessels lets both through. On the way up the blood is saltier than the tissue, so salt leaves the blood and water comes back in.' };
+      var ves = k === 'vdown' || k === 'vup';
+      var L = ['water', 'salt', 'in', 'outs'].map(function(x){ return x === key ? [x, TX[x]] : [x, TX[x],
+        ves ? (x === 'water' || x === 'salt' ? 'These vessels hold nothing back: both water and salt cross their wall, each toward where there is less of it.' : 'That is the other half of the trip. Compare the blood with the tissue it is running into.')
+          : x === 'in' || x === 'outs' ? 'Trading one for the other is what the blood vessels beside the loop do. This wall mainly lets one of the two through.'
+          : x === 'water' ? 'This wall is nearly watertight, so the water stays in.' : 'This wall is open to water, and the salty tissue outside draws it.']; });
+      return { type: 'leaves', topic: k === 'duct' || k === 'dry' ? T1 : T0, practice: '3', level: 'recall', diff: ves || k === 'dry' ? 3 : 1, kind: k, answer: key, key: key,
+        text: (k === 'dry' ? 'An invented kidney. ' : 'An invented kidney with every part working. ') + Q[k], todo: 'Ask which of the two the wall lets through, and which way it is drawn.',
         options: opts(r, L), whys: whys(L),
-        hints: ['Ask what the wall of that part lets through.', k === 'up' ? 'The rising limb is watertight.' : k === 'down' ? 'The falling limb is full of water channels.' : k === 'duct' ? 'ADH puts water channels into the duct’s wall.' : 'The vessels have to take back everything the tubules give up, without taking the gradient with them.'],
-        solution: [{ down: 'The falling limb lets water out into the salty tissue, so the fluid in it gets more concentrated on the way down.',
-          up: 'The rising limb is watertight and pumps salt out, so the fluid in it gets more dilute on the way up and the tissue around it gets saltier.',
-          duct: 'With ADH the duct lets water out into the salty tissue, which is how the urine ends up concentrated.',
-          vasa: 'The vessels take up salt and water together on the way down and give most of it back on the way up, so they carry the reabsorbed fluid away without washing the gradient out.' }[k],
-          'Swapping the two limbs is the commonest slip: the falling limb drops water, the rising limb lets out salt.'] };
+        hints: ves ? ['These walls let both water and salt through, with no pump.', k === 'vdown' ? 'Going down, the tissue outside is saltier than the blood.' : 'Going up, the tissue outside is less salty than the blood that comes from the tip.']
+          : ['Ask what the wall of that part lets through.', { down: 'The falling limb is full of water channels.', up: 'The rising limb is watertight.', duct: 'ADH puts water channels into the duct’s wall.', dry: 'Without ADH there are almost no water channels, but the salt pumps go on working.' }[k]],
+        solution: [SO[k], ves ? 'So the blood trades with itself around the hairpin, and it leaves only a little saltier than it came: the gradient stays.' : k === 'duct' || k === 'dry' ? 'ADH opens and shuts the way for water. The gradient it uses was made by the loop.' : 'Swapping the two limbs is the commonest slip: the falling limb drops water, the rising limb lets out salt.'] };
     },
-    // how far a given loop has climbed after n rounds, worked by the same rules
+    // pump, flow, pump again at the two deepest levels: small enough to do on paper, and it shows why the tip climbs fastest
     after: function(r){
-      var len = r.pick(['short', 'usual', 'usual', 'long']), n = r.int(2, 14), ask = r.pick(['tip', 'tip', 'range']);
-      var st = after(state({ len: len }), n), key = ask === 'tip' ? tip(st) : range(st), tol = 14;
-      return { type: 'after', topic: T0, practice: '2', level: 'apply', diff: 3, len: len, n: n, ask: ask, key: key, tol: tol, unit: 'mOsm/L', lab: ask === 'tip' ? 'The tissue at the tip' : 'From the cortex to the tip',
-        text: 'An invented loop with ' + B.LEN[len] + ' levels starts with everything at ' + num(B.plasma) + ' mOsm/L. It is pumped and let flow ' + n + ' times, with the blood carrying its usual share away after each round. ' +
-          (ask === 'tip' ? 'What does the tissue at the tip reach?' : 'How much higher is the tip than the cortex?'),
-        todo: 'Each round is one pump and one flow; the blood takes part of it back each time.',
-        slips: slips(key, tol, [{ value: B.plasma + B.step * n, why: 'A round does not add a whole step to the tip: the fluid moves on, and the blood carries part of it off.' },
-          { value: B.plasma + B.step, why: 'That is one step. The point of the loop is that repeating the step builds something larger.' }, { value: ask === 'tip' ? range(st) : tip(st), why: 'That is the other number: one is the value at the tip, the other is the difference from the cortex.' }]),
-        hints: ['Each round the pumps make a step of ' + num(B.step) + ' at every level, then the fluid moves on by one box.', 'Count the rounds on the picture in Explore: this loop reaches ' + num(tip(st)) + ' at the tip after ' + n + '.'],
-        solution: ['Work it as the picture does: pump, flow, and the blood takes its share, ' + n + ' times over.', 'The tissue goes from ' + num(B.plasma) + ' to ' + num(tip(st)) + ' mOsm/L at the tip, with ' + num(st.I[0]) + ' in the cortex.',
-          ask === 'range' ? 'So the gradient from the cortex to the tip is ' + num(key) + ' mOsm/L.' : 'Left running it settles near ' + num(tip(steady(state({ len: len }), 400))) + ', where the blood carries off as much as the pumps add.'] };
+      var len = r.pick(['short', 'usual', 'long']), n = B.LEN[len], ask = r.pick(['tip', 'tip', 'limb', 'above']);
+      var I2 = r.int(20, 34) * 20, A2 = I2 - r.int(0, 4) * 20, I1 = I2 - r.int(1, 5) * 20, A1 = Math.max(200, I1 - r.int(2, 8) * 20);   // 2 is the tip, 1 the level above it
+      var a1 = (A1 + I1) / 2, a2 = (A2 + I2) / 2, h = B.step / 2, t2 = a2 + h, l2 = a2 - h, t1 = a1 + h;
+      var up = (t1 + l2) / 2, tip2 = t2 + h, limb2 = t2 - h, above = up + h;
+      var key = ask === 'tip' ? tip2 : ask === 'limb' ? limb2 : above, tol = 6;
+      // the whole loop for the picture, as it stands at the end: the two levels of the words, and the ones above filled in up to the cortex
+      var I = [], A = [], D = [], i; for(i = 0; i < n; i++) I[i] = i === n - 1 ? tip2 : i === n - 2 ? above : Math.round(320 + (above - 320) * i / (n - 2));
+      for(i = 0; i < n; i++){ A[i] = I[i] - B.step; D[i] = I[i]; }
+      return { type: 'after', topic: T0, practice: '2', level: 'apply', diff: 3, len: len, n: n, ask: ask, A1: A1, I1: I1, A2: A2, I2: I2, key: key, tol: tol, unit: 'mOsm/L',
+        show: { len: len, I: I, A: A, D: D, phase: 'pump', rounds: 1, left: A[0] },
+        lab: ask === 'tip' ? 'The tissue at the tip' : ask === 'limb' ? 'The rising limb at the tip' : 'The tissue one level above the tip',
+        text: 'The two deepest levels of an invented loop with ' + n + ' levels. At the tip: rising limb ' + num(A2) + ' and tissue ' + num(I2) + ' mOsm/L. One level above: rising limb ' + num(A1) + ' and tissue ' + num(I1) + '. The pumps make their step of ' + num(B.step) +
+          ', the fluid moves on by one box, and the pumps make their step again. Leave the blood out of it. ' + { tip: 'What is the tissue at the tip now?', limb: 'What does the rising limb hold at the tip now?', above: 'What is the tissue one level above the tip now?' }[ask],
+        todo: 'Pump: average, then ' + num(h) + ' up and ' + num(h) + ' down. Flow: the falling limb, which matches the tissue, turns the bend into the rising limb.',
+        slips: slips(key, tol, [{ value: ask === 'tip' ? t2 : ask === 'limb' ? l2 : t1, why: 'That is after the first pump. The fluid then moves on, and the pumps work once more.' },
+          { value: ask === 'tip' ? t2 + B.step : ask === 'above' ? up + B.step : t2 - B.step, why: 'The step is shared: half of it goes up and half goes down.' },
+          { value: ask === 'tip' ? limb2 : ask === 'limb' ? tip2 : up - h, why: 'That is the other side of the step.' },
+          { value: ask === 'above' ? tip2 : above, why: 'That is the other level. Read again which one is asked for.' }]),
+        hints: ask === 'above' ? ['First pump: one level above, ' + num(a1) + ' ± ' + num(h) + '; at the tip, ' + num(a2) + ' ± ' + num(h) + '.', 'When the fluid moves on, the rising limb one level above gets the box that was at the tip.']
+          : ['First pump at the tip: the average is (' + num(A2) + ' + ' + num(I2) + ') ÷ 2, then half a step each way.', 'The falling limb matches the tissue. When the fluid moves on, that box turns the bend, so the rising limb at the tip starts level with the tissue.'],
+        solution: ask === 'above' ? ['First pump. One level above: average ' + num(a1) + ', so the tissue goes to ' + num(t1) + '. At the tip: average ' + num(a2) + ', so the rising limb goes to ' + num(l2) + '.',
+            'Flow. The box of ' + num(l2) + ' moves up from the tip, beside tissue of ' + num(t1) + '.', 'Second pump. The average is ' + num(up) + ', so the tissue goes to ' + num(above) + ' and the rising limb to ' + num(up - h) + '.']
+          : ['First pump at the tip: average ' + num(a2) + ', so the tissue goes to ' + num(t2) + ' and the falling limb matches it.', 'Flow. That box of ' + num(t2) + ' turns the bend, so both sides are at ' + num(t2) + '.',
+            'Second pump: ' + num(tip2) + ' in the tissue and ' + num(limb2) + ' in the rising limb. The tip climbs because the fluid that rounds the bend was concentrated on the way down.'] };
     },
-    // what flattens it
+    // what flattens it, and what makes it steeper
     flat: function(r){
-      var k = r.pick(['pump', 'fast', 'short', 'leak']), w = who(r);
-      var L = [['pump', 'The pumps of the rising limb stop working'], ['fast', 'Blood runs through the medulla faster'], ['short', 'The loops are short and do not reach deep'], ['leak', 'Water is let through the rising limb as well']];
-      var WHY = { pump: 'With no pump there is no step at any level, so there is nothing to multiply.', fast: 'Fast blood carries the salt away faster than the pumps put it there.',
-        short: 'A short loop has fewer levels to repeat the step in, so it reaches a lower value at its tip.', leak: 'If water followed the salt out of the rising limb, the fluid in it would never go dilute and no step could be held.' };
-      var text = 'In an invented kidney, ' + { pump: 'the pumps of the rising limb are blocked', fast: 'blood runs through the medulla much faster than usual', short: 'only short loops are left', leak: 'water is let through the wall of the rising limb as well as salt' }[k] + '. What happens to the gradient from the cortex to the tip, and why?';
-      var ANS = { pump: 'It flattens, because no step is made at any level', fast: 'It flattens, because the blood carries the salt away as fast as the pumps add it', short: 'It is smaller, because the step is repeated over fewer levels', leak: 'It flattens, because the rising limb never goes dilute' };
-      var L2 = ['pump', 'fast', 'short', 'leak'].map(function(x){ return x === k ? [x, ANS[x]] : [x, ANS[x], 'That is true of another change. Here ' + WHY[k].charAt(0).toLowerCase() + WHY[k].slice(1)]; });
-      return { type: 'flat', topic: T0, practice: '3', level: 'analyze', diff: 2, kind: k, answer: k, key: k, text: text, todo: 'Ask what the change does to one round: the step, the flow, or the number of levels.',
-        options: opts(r, L2), whys: whys(L2), hints: ['A gradient needs a step at each level, repeated down the loop, and blood slow enough to leave it alone.', 'Which of those three has changed here?'],
-        solution: [WHY[k], 'The gradient is made by repeating a small step, so anything that takes away the step, the levels or the quiet blood flow takes away the gradient.'] };
+      var ALL = ['pump', 'fast', 'short', 'leak', 'long', 'slow'], k = r.pick(ALL);
+      var ASK = { pump: 'the pumps of the rising limb are blocked', fast: 'blood runs through the medulla much faster than usual', short: 'only short loops are left', leak: 'water is let through the wall of the rising limb as well as salt',
+        long: 'the loops reach deeper than usual', slow: 'blood runs through the medulla more slowly than usual' };
+      var ANS = { pump: 'It flattens, because no salt is pumped into the tissue any more', fast: 'It flattens, because the blood carries more salt away', short: 'It is smaller, because the step is repeated over fewer levels', leak: 'It flattens, because water follows the salt out of the rising limb',
+        long: 'It gets larger, because the step is repeated over more levels', slow: 'It gets larger, because the blood carries less salt away' };
+      var WHY = { pump: 'With no pump there is no step at any level, so there is nothing to multiply.', fast: 'Fast blood has less time to trade with itself around the hairpin, so it leaves with more of the salt.',
+        short: 'A short loop has fewer levels to repeat the step in, so it reaches a lower value at its tip.', leak: 'If water follows the salt out of the rising limb, the fluid in it never goes dilute and no step can be held.',
+        long: 'A longer loop repeats the same step over more levels, so its tip gets saltier.', slow: 'Slow blood has more time to give back on the way up what it took in on the way down, so more salt stays.' };
+      var NOT = { pump: 'The pumps still move salt here. Something else has changed.', fast: 'The blood does not run faster here. Read again what has changed.', short: 'The loops are not shorter here. Read again what has changed.', leak: 'The rising limb is still watertight here. Something else has changed.',
+        long: 'The loops are not longer here. Read again what has changed.', slow: 'The blood does not run slower here. Read again what has changed.' };
+      var set = [k].concat(M.shuffle(r, ALL.filter(function(x){ return x !== k; })).slice(0, 3));
+      var L = set.map(function(x){ return x === k ? [x, ANS[x]] : [x, ANS[x], NOT[x]]; });
+      return { type: 'flat', topic: T0, practice: '3', level: 'analyze', diff: 2, kind: k, answer: k, key: k, text: 'In an invented kidney, ' + ASK[k] + ', and nothing else changes. What happens to the gradient from the cortex to the tip, and why?',
+        todo: 'Ask what the change does: to the step, to the number of levels, or to what the blood carries off.',
+        options: opts(r, L), whys: whys(L), hints: ['A gradient needs a step at each level, repeated down the loop, and blood slow enough to leave it alone.', 'Which of those three has changed here?'],
+        solution: [WHY[k], 'The gradient is made by repeating a small step, and it stays only as far as the blood leaves it alone.'] };
     },
-    // the urine at the end, with ADH and without
+    // the urine at the end, with ADH and without, and the volume a day's solute needs at that concentration
     urine: function(r){
-      var len = r.pick(['short', 'usual', 'usual', 'long']), adh = r() < 0.5, n = r.int(6, 60), st = after(state({ len: len, adh: adh }), n);
-      var key = urine(st), tol = 30;
-      return { type: 'urine', topic: T1, practice: '2', level: 'apply', diff: 2, len: len, adh: adh, n: n, key: key, tol: tol, unit: 'mOsm/L', lab: 'The urine',
-        text: 'An invented kidney has pumped and flowed ' + n + ' times. The tissue at the tip is ' + num(tip(st)) + ' mOsm/L and the fluid leaving the loop is ' + num(out(st)) + ' mOsm/L. ' +
-          (adh ? 'ADH is high, so the collecting duct lets water through on its way down past that tissue. What is the urine?' : 'There is no ADH, so the collecting duct is nearly watertight and the last stretches take back more salt. What is the urine?'),
-        todo: adh ? 'With ADH the duct comes to the same value as the tissue it passes.' : 'Without ADH the water stays in the duct.',
-        slips: slips(key, tol, [{ value: adh ? out(st) : tip(st), why: adh ? 'That is the fluid as it leaves the loop. The duct then runs back down past the salty tissue.' : 'The water cannot leave without ADH, so the urine never reaches the tissue’s value.' },
-          { value: B.plasma, why: 'The urine is only near plasma when nothing is working: here the loop has made a gradient.' }]),
-        hints: [adh ? 'With water channels open, the duct can only come to the value of the tissue around it.' : 'With the duct shut to water, the urine stays about as dilute as the fluid that left the loop.', adh ? 'The tissue at the tip is ' + num(tip(st)) + '.' : 'The fluid leaving the loop is ' + num(out(st)) + ', and a little more salt is taken back after that.'],
-        solution: [adh ? 'The duct runs down through tissue that reaches ' + num(tip(st)) + ' mOsm/L, and with ADH water leaves until the urine matches it.' : 'Without ADH the duct keeps its water, so the urine stays near the ' + num(out(st)) + ' mOsm/L that left the loop, and the last stretches take back a little more salt.',
-          'So the urine is about ' + num(key) + ' mOsm/L. The gradient is made by the loop; ADH decides whether the duct uses it.'] };
+      var len = r.pick(['short', 'usual', 'usual']), adh = r() < 0.5, n = r.int(4, 60), ask = r.pick(['conc', 'vol']), day = r.int(9, 18) * 50;
+      var st = after(state({ len: len, adh: adh }), n), T = Math.round(tip(st)), O = Math.round(out(st)), U = adh ? T : O - 50, vol = ask === 'vol', key = vol ? day / U : U, tol = vol ? Math.max(0.02, key * 0.025) : 6;
+      return { type: 'urine', topic: T1, practice: '2', level: 'apply', diff: vol ? 3 : 2, len: len, adh: adh, n: n, ask: ask, day: day, key: key, tol: tol, dec: vol ? 2 : 0, unit: vol ? 'L' : 'mOsm/L', lab: vol ? 'Urine in a day' : 'The urine',
+        show: { len: len, adh: adh, I: st.I, A: st.A, D: st.D, phase: st.phase, rounds: st.rounds, left: st.left },
+        text: 'In an invented kidney the tissue at the tip is ' + num(T) + ' mOsm/L and the fluid leaving the loop is ' + num(O) + ' mOsm/L. ' +
+          (adh ? 'ADH is high, so the collecting duct is wide open to water.' : 'There is no ADH, so the collecting duct is watertight, and the last stretches take back enough salt to lower the fluid by another 50 mOsm/L.') +
+          (vol ? ' This person has to pass ' + num(day) + ' mOsm of solute a day. How many liters of urine does that take?' : ' How concentrated is the urine?'),
+        todo: vol ? 'Find the concentration of the urine first. Then volume = solute ÷ concentration.' : 'Ask first whether water can leave the duct as it runs down past the salty tissue.',
+        slips: slips(key, tol, vol ? [{ value: day / (adh ? O : T), why: adh ? 'With ADH the urine does not stay as it left the loop: water leaves the duct on the way down.' : 'Without ADH the water cannot leave, so the urine never reaches the tissue’s concentration.' },
+            { value: U / day, why: 'Upside down. Divide the solute by the concentration.' }, { value: day / U * 1000, why: 'That is in milliliters. The answer is wanted in liters.' }].concat(adh ? [] : [{ value: day / O, why: 'The last stretches take back more salt after the loop: lower the concentration first.' }])
+          : [{ value: adh ? O : T, why: adh ? 'That is the fluid as it leaves the loop. The duct then runs back down past the salty tissue.' : 'The water cannot leave without ADH, so the urine never reaches the tissue’s value.' },
+            { value: B.plasma, why: 'The urine is only near plasma when nothing is working: here the loop has made a gradient.' }].concat(adh ? [] : [{ value: O, why: 'That is the fluid as it leaves the loop. The last stretches then take back more salt.' }, { value: O + 50, why: 'Taking salt back makes the fluid more dilute, not more concentrated.' }])),
+        hints: [adh ? 'With water channels open, water leaves the duct until it matches the tissue around it.' : 'With the duct shut to water, only salt leaves, so the fluid gets more dilute still.', vol ? 'mOsm ÷ mOsm/L gives liters.' : adh ? 'The last tissue the duct passes is the tip.' : 'Start from the fluid that left the loop and take the last salt off.'],
+        solution: [adh ? 'The duct runs down to tissue of ' + num(T) + ' mOsm/L, and with ADH water leaves until the urine matches it: ' + num(U) + ' mOsm/L.' : 'Without ADH the water stays in, and taking back salt lowers ' + num(O) + ' by 50: ' + num(U) + ' mOsm/L.']
+          .concat(vol ? ['Volume: ' + num(day) + ' ÷ ' + num(U) + ' = ' + num(key, 2) + ' L a day.'] : []).concat(['The loop makes the gradient; ADH decides whether the duct uses it.']) };
     },
-    // where the fluid is most dilute
+    // where the fluid is most dilute, most concentrated, or the same all the way round
     dilute: function(r){
-      var ask = r.pick(['dilute', 'dilute', 'salty']), w = who(r);
-      var L = [['start', 'As it enters the falling limb, at the top'], ['bend', 'At the bend, deepest in the kidney'], ['end', 'As it leaves the rising limb, back up at the top'], ['duct', 'In the collecting duct, at the tip']];
-      var key = ask === 'dilute' ? 'end' : 'bend';
-      var WHY = { start: 'It comes in at ' + num(B.plasma) + ' mOsm/L, like plasma: neither the most dilute nor the most concentrated.',
-        bend: 'At the bend the fluid has lost water all the way down, so it is at its most concentrated.',
-        end: 'The rising limb pumps salt out and keeps its water, so by the top the fluid is at its most dilute, about ' + num(100) + ' mOsm/L.',
-        duct: 'With ADH the duct ends as concentrated as the tip, but that is after the loop, and the tissue is what sets it.' };
+      var ask = r.pick(['dilute', 'dilute', 'salty']), set = r.pick(['on', 'on', 'on', 'off', 'leak']), T = r.int(12, 24) * 50, C = r.int(29, 34) * 10, O = C - B.step;
+      var L = [['start', 'As it enters the falling limb, at the top'], ['bend', 'At the bend, deepest in the kidney'], ['end', 'As it leaves the rising limb, back at the top'], ['same', 'Nowhere: it is the same all the way round']];
+      var key = set !== 'on' ? 'same' : ask === 'dilute' ? 'end' : 'bend', w = ask === 'dilute' ? 'most dilute' : 'most concentrated';
+      var WHY = set === 'on' ? { start: 'It comes in at ' + num(B.plasma) + ' mOsm/L, like plasma: neither the most dilute nor the most concentrated.', bend: 'At the bend the fluid has lost water all the way down, so it is at its most concentrated.',
+          end: 'The rising limb gives up salt and keeps its water, so at the top the fluid is at its most dilute.', same: 'The two limbs let different things through, so the fluid changes on the way down and again on the way up.' }
+        : { start: 'It comes in at ' + num(B.plasma) + ' mOsm/L. Does anything change it after that?', bend: 'For that the tissue at the tip has to be saltier than the fluid. Read what the tissue holds.', end: 'For that salt has to leave the rising limb while the water stays in. Read what has changed.' };
       var L2 = L.map(function(x){ return x[0] === key ? x : x.concat([WHY[x[0]]]); });
-      return { type: 'dilute', topic: T0, practice: '3', level: 'analyze', diff: 2, ask: ask, answer: key, key: key,
-        text: 'Follow one box of fluid round an invented loop of Henle, from the top of the falling limb to the top of the rising limb. Where is it ' + (ask === 'dilute' ? 'most dilute' : 'most concentrated') + '?',
-        todo: 'Water leaves on the way down; salt leaves on the way up.', options: opts(r, L2), whys: whys(L2),
-        hints: ['On the way down the fluid loses water. On the way up it loses salt and keeps its water.', 'Losing water concentrates it; losing salt dilutes it.'],
-        solution: ['Down the falling limb water leaves, so the fluid is at its most concentrated at the bend.', 'Up the rising limb salt leaves and water cannot follow, so the fluid is at its most dilute where it leaves the loop, about 100 mOsm/L.',
-          '"The loop makes the urine concentrated" is the usual slip: the loop hands on dilute fluid, and the collecting duct does the last step.'] };
+      return { type: 'dilute', topic: T0, practice: '3', level: 'analyze', diff: set === 'on' ? 2 : 3, ask: ask, set: set, answer: key, key: key,
+        text: 'Follow one box of fluid round an invented loop of Henle, from the top of the falling limb to the top of the rising limb. ' + { on: 'The pumps are working, and the tissue runs from ' + num(C) + ' in the cortex to ' + num(T) + ' mOsm/L at the tip.',
+          off: 'The pumps have been blocked for hours, and the tissue has come back to ' + num(B.plasma) + ' mOsm/L from top to bottom.', leak: 'Water has been let through the wall of the rising limb for hours, and the tissue is at ' + num(B.plasma) + ' mOsm/L from top to bottom.' }[set] + ' Where is the fluid ' + w + '?',
+        todo: 'Go down first, then up. Ask at each wall what leaves, and whether anything draws it.', options: opts(r, L2), whys: whys(L2),
+        hints: ['Water leaves the falling limb only if the tissue outside is saltier than the fluid.', 'Losing water concentrates the fluid; losing salt while the water stays in dilutes it.'],
+        solution: set === 'on' ? ['Down the falling limb water leaves until the fluid matches the tissue, so it is most concentrated at the bend, about ' + num(T) + ' mOsm/L.', 'Up the rising limb salt leaves and water cannot follow, so it is most dilute where it leaves the loop, about ' + num(O) + ' mOsm/L here.',
+            '"The loop makes the urine concentrated" is the usual slip: the loop hands on dilute fluid, and the collecting duct does the last step.']
+          : ['The fluid comes in at ' + num(B.plasma) + ' and the tissue is at ' + num(B.plasma) + ', so nothing draws water out on the way down.', set === 'off' ? 'With no pump no salt is moved on the way up, so nothing dilutes it either.' : 'On the way up water follows the salt out, so the fluid never goes dilute.', 'It is ' + num(B.plasma) + ' mOsm/L all the way round: no gradient, and no dilute fluid.'] };
     }
   };
   function generate(r, type){ var t = type || r.pick(TYPES).value; return GEN[t](r); }
-  function readNum(s){ s = String(s == null ? '' : s).trim(); if(!s) return null; var m = /^(?:about|=|~|≈)?\s*([-−]?(?:\d{1,3}(?:,\d{3})+|\d+)?(?:\.\d+)?)\s*(mosm\/l|mosm|mosmol\/l)?\.?$/i.exec(s); if(!m || !/\d/.test(m[1])) return NaN; return { v: +m[1].replace(/,/g, '').replace('−', '-'), u: (m[2] || '').toLowerCase() }; }
+  function readNum(s){ s = String(s == null ? '' : s).trim(); if(!s) return null; var m = /^(?:about|=|~|≈)?\s*([-−]?(?:\d{1,3}(?:,\d{3})+|\d+)?(?:\.\d+)?)\s*(mosm\/l|mosmol\/l|mosm\/kg|mosmol\/kg|mosm|liters?|litres?|l|ml)?\.?$/i.exec(s); if(!m || !/\d/.test(m[1])) return NaN; return { v: +m[1].replace(/,/g, '').replace('−', '-'), u: (m[2] || '').toLowerCase() }; }
   function check(p, a){
     if(p.options){ if(!a) return { blank: true, why: ['Choose an answer.'] }; return a === p.answer ? { ok: true, why: [] } : { ok: false, why: [p.whys[a] || 'Not this one.'] }; }
     var n = readNum(a); if(n == null) return { blank: true, why: ['Type a number first.'] }; if(typeof n === 'number') return { blank: true, why: ['This box reads a number, with or without its unit.'] };
-    var x = n.v;
+    var x = n.v; if(p.unit === 'L' && n.u === 'ml') x /= 1000;
+    if(n.u && (p.unit === 'L') !== /^(ml|l)/.test(n.u)) return { blank: true, why: ['The answer is wanted in ' + p.unit + '.'] };
     if(Math.abs(x - p.key) <= p.tol) return { ok: true, why: [] };
     for(var i = 0; i < (p.slips || []).length; i++) if(Math.abs(x - p.slips[i].value) <= Math.max(p.tol * 0.8, Math.abs(p.slips[i].value) * 0.012)) return { ok: false, why: [p.slips[i].why] };
-    if(p.key && Math.abs(x - p.key) <= Math.abs(p.key) * 0.08) return { ok: false, why: ['Close. Work the rounds through once more and keep every digit.'] };
-    return { ok: false, why: [x > p.key ? 'Too large. Work through the rounds once more.' : 'Too small. Work through the rounds once more.'] };
+    if(p.key && Math.abs(x - p.key) <= Math.abs(p.key) * 0.08) return { ok: false, why: ['Close. Work it through once more and keep every digit.'] };
+    return { ok: false, why: [x > p.key ? 'Too large. Work through the steps once more.' : 'Too small. Work through the steps once more.'] };
   }
 
   M.register('loopOfHenleLab', { B: B, PRESETS: PRESETS, TYPES: TYPES, num: num, clamp: clamp, state: state, copy: copy, wash: wash, pump: pump, flow: flow, round: round, steady: steady, after: after,

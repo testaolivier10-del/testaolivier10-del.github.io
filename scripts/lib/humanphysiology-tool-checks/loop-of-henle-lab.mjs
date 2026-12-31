@@ -42,33 +42,34 @@ export function recheck(X, p, w, errs) {
   if (POS_RE.test(L.join(' # '))) bad('names an option by its place');
   if (ADVICE.test(L.join(' '))) bad('gives advice: ' + (L.join(' ').match(ADVICE) || [])[0]);
   if (!/invented/.test(t)) bad('a kidney that is not said to be invented');
-  const key = v => { if (!near(p.key, v, 0.012, 0.6)) bad(`key ${p.key}, solved ${v}`); if (!X.check(p, String(Math.round(p.key))).ok) bad('refuses its own key'); if (X.check(p, String(p.key * 1.8 + 60)).ok) bad('accepts a wrong number'); if (!X.check(p, '').blank || !X.check(p, 'lots').blank) bad('an empty or wordy answer is graded'); for (const s of p.slips || []) if (X.check(p, String(s.value)).ok) bad(`a slip is accepted: ${s.value}`); };
+  const key = v => { if (!near(p.key, v, 1e-6, 1e-6)) bad(`key ${p.key}, solved ${v}`); if (!X.check(p, X.num(p.key, p.dec || 0)).ok || !X.check(p, X.num(p.key, p.dec || 0) + ' ' + p.unit).ok) bad('refuses its own key'); if (X.check(p, String(p.key * 1.8 + 60)).ok) bad('accepts a wrong number'); if (!X.check(p, '').blank || !X.check(p, 'lots').blank) bad('an empty or wordy answer is graded'); for (const s of p.slips || []) if (X.check(p, String(s.value)).ok) bad(`a slip is accepted: ${s.value}`); };
 
   if (p.type === 'next') {
     const m = /rising limb holds ([\d,]+) mOsm\/L and the tissue beside it ([\d,]+)/.exec(t); if (!m) return bad('does not read back');
     const A = +m[1].replace(/,/g, ''), I = +m[2].replace(/,/g, ''), avg = (A + I) / 2;
     key(p.ask === 'tissue' ? avg + X.B.step / 2 : p.ask === 'limb' ? avg - X.B.step / 2 : avg);
   } else if (p.type === 'leaves') {
-    const want = /the falling limb/.test(t) ? 'water' : /the rising limb/.test(t) ? 'salt' : /collecting duct/.test(t) ? 'water' : 'both';
+    const want = /on their way down/.test(t) ? 'in' : /on their way back up/.test(t) ? 'outs' : /falling limb/.test(t) || /ADH is high/.test(t) ? 'water' : /rising limb/.test(t) || /no ADH/.test(t) ? 'salt' : '';
     if (want !== p.answer) bad(`key ${p.answer}, the wall says ${want}`);
   } else if (p.type === 'after') {
-    const m = /with (\d+) levels/.exec(t), r = /let flow (\d+) times/.exec(t); if (!m || !r) return bad('does not read back');
-    if (+m[1] !== X.B.LEN[p.len]) bad('the number of levels in the words is not this loop’s');
-    const st = runAgain(X, { len: p.len }, +r[1]);
-    key(p.ask === 'tip' ? X.tip(st) : X.tip(st) - st.I[0]);
-    if (Math.abs(X.tip(X.after(X.state({ len: p.len }), +r[1])) - X.tip(st)) > 0.5) bad('the model and this file disagree on the rounds');
+    // both rounds done on paper from the four numbers in the words
+    const m = /At the tip: rising limb ([\d,]+) and tissue ([\d,]+) mOsm\/L\. One level above: rising limb ([\d,]+) and tissue ([\d,]+)\./.exec(t); if (!m) return bad('does not read back');
+    const [A2, I2, A1, I1] = m.slice(1).map(x => +x.replace(/,/g, '')), pump = (a, i) => [(a + i) / 2 - 100, (a + i) / 2 + 100];
+    const [la, ta] = pump(A2, I2), [, tb] = pump(A1, I1), [lt, tt] = pump(ta, ta), [, ab] = pump(la, tb);
+    key(/rising limb hold at the tip now/.test(t) ? lt : /tissue at the tip now/.test(t) ? tt : ab);
+    const s = X.state(p.show), n = s.n - 1, end = p.ask === 'tip' ? s.I[n] : p.ask === 'limb' ? s.A[n] : s.I[n - 1];
+    if (Math.abs(end - p.key) > 0.01) bad(`the picture ends at ${end}, the answer is ${p.key}`);
+    if ([...s.I, ...s.A, ...s.D].some(v => !(v >= 0 && v < 1400)) || s.I.some((v, i) => i && v < s.I[i - 1])) bad('the picture of the loop is not a gradient: ' + s.I);
   } else if (p.type === 'flat') {
-    const want = /pumps of the rising limb are blocked/.test(t) ? 'pump' : /blood runs through the medulla much faster/.test(t) ? 'fast' : /only short loops/.test(t) ? 'short' : 'leak';
+    const want = /pumps of the rising limb are blocked/.test(t) ? 'pump' : /much faster/.test(t) ? 'fast' : /only short loops/.test(t) ? 'short' : /reach deeper/.test(t) ? 'long' : /more slowly/.test(t) ? 'slow' : 'leak';
     if (want !== p.answer) bad(`key ${p.answer}, the change says ${want}`);
+    const larger = /larger/.test(p.options.find(o => o.key === p.answer).t); if (larger !== (want === 'long' || want === 'slow')) bad('the direction is wrong');
   } else if (p.type === 'urine') {
-    const tip = +(/tip is ([\d,]+) mOsm/.exec(t) || [])[1].replace(/,/g, ''), out = +(/leaving the loop is ([\d,]+)/.exec(t) || [])[1].replace(/,/g, '');
-    const n = +(/flowed (\d+) times/.exec(t) || [])[1], own = runAgain(X, { len: p.len, adh: p.adh }, n);
-    if (Math.abs(X.tip(own) - tip) > 1) bad(`the tip in the words is ${tip}, solved ${X.tip(own).toFixed(0)}`);
-    const adh = /ADH is high/.test(t);
-    if (adh !== !!p.adh) bad('the words and the state disagree about ADH');
-    key(adh ? Math.max(out, tip) : Math.max(X.B.minUrine, out - 50));
+    const g = re => +((re.exec(t) || [])[1] || 'x').replace(/,/g, ''), tip = g(/tip is ([\d,]+) mOsm/), out = g(/leaving the loop is ([\d,]+)/), less = g(/by another ([\d,]+) mOsm/), day = g(/pass ([\d,]+) mOsm/);
+    const u = /ADH is high/.test(t) ? tip : out - less; key(/liters/.test(t) ? day / u : u);
+    const s = X.state(p.show); if (Math.abs(X.tip(s) - tip) > 0.51 || Math.abs(X.out(s) - out) > 0.51 || Math.abs(X.urine(s) - u) > 1.1) bad(`the picture shows ${X.tip(s)}, ${X.out(s)}, ${X.urine(s)}, the words ${tip}, ${out}, ${u}`);
   } else if (p.type === 'dilute') {
-    const want = /most dilute/.test(t) ? 'end' : 'bend';
+    const m = /tissue runs from (\d+) in the cortex to ([\d,]+)/.exec(t), want = !m ? 'same' : /most dilute/.test(t) ? 'end' : 'bend';
     if (want !== p.answer) bad(`key ${p.answer}, the question asks for ${want}`);
   } else bad('unknown type');
 
