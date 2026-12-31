@@ -124,6 +124,9 @@
                                     colour the idea has in the picture. pre: a tiny grey lead ("Over 60 days:").
                                     take(text): the takeaway sentence in its place (a tinted line with a bulb) until
                                     the next set(). text(): the chain as a sentence (for a live region or a label).
+   K.cause(...).say(text)           PREFERRED for new tools (owner, 2026-12-28: the arrow pills said nothing to him): one or
+                                    two plain sentences on what the student did and what it caused. [[role|words]] gives
+                                    words their idea's colour (--cz-ink set on .is-role). Leave it empty when the picture says it all.
    K.reduced()                      motion off (site toggle or the OS setting).
    K.used(key) / K.markUsed(key)    the first-time hint store (localStorage 'tk2h:' + key). A control with a key pulses
                                     until first used; chip: false keeps the pulse but drops the "Drag" / "Tap" chip
@@ -1211,19 +1214,27 @@
   };
   K.cause = function(o){
     o = o || {};
-    var p = el('p', 'tk2-cause'), parts = [], pre = '';
+    var p = el('p', 'tk2-cause'), parts = [], pre = '', said = '';
     if(o.label) p.setAttribute('aria-label', o.label);
-    function text(){ return (pre ? pre + ' ' : '') + parts.map(function(x, i){ return (i ? (x.join === '+' ? ' and ' : x.join === '-' ? ' minus ' : ', then ') : '') + (x.say || x.t); }).join('') + (parts.length ? '.' : ''); }
+    function text(){ return said || (pre ? pre + ' ' : '') + parts.map(function(x, i){ return (i ? (x.join === '+' ? ' and ' : x.join === '-' ? ' minus ' : ', then ') : '') + (x.say || x.t); }).join('') + (parts.length ? '.' : ''); }
     function set(list, lead){
-      parts = list || []; pre = lead || '';
-      p.classList.remove('is-take');
+      delete p.dataset.said;
+      parts = list || []; pre = lead || ''; said = '';
+      p.classList.remove('is-take', 'is-say');
       var h = (pre ? '<span class="tk2-cz-pre">' + esc(pre) + '</span>' : '') + parts.map(function(x, i){
         return (i ? '<span class="tk2-cz-a" aria-hidden="true">' + (x.join === '+' ? '+' : x.join === '-' ? '\u2212' : '\u2192') + '</span>' : '') + '<span class="tk2-cz is-' + esc(x.role || 'ink') + '">' + esc(x.t) + '</span>';
       }).join('');
       if(p.innerHTML !== h) p.innerHTML = h;
     }
-    function take(t){ if(t == null) return set(parts, pre); p.classList.add('is-take'); p.textContent = t; }
-    return { el: p, set: set, take: take, text: text };
+    function say(t){
+      t = t || '';
+      p.classList.remove('is-take'); p.classList.add('is-say');
+      var h = esc(t).replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g, '<b class="tk2-say is-$1">$2</b>');
+      said = t.replace(/\[\[[\w-]+\|([^\]]+)\]\]/g, '$1');
+      if(p.innerHTML !== h) p.innerHTML = h;
+    }
+    function take(t){ if(t == null) return p.dataset.said ? say(p.dataset.said) : set(parts, pre); p.classList.remove('is-say'); p.classList.add('is-take'); p.textContent = t; }
+    return { el: p, set: set, say: function(t){ p.dataset.said = t || ''; say(t); }, take: take, text: text };
   };
 
   window.LevlKit2 = K;
