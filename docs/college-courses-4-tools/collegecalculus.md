@@ -10,6 +10,7 @@ Planned 2026-12-30. Eight picks in build order; the first is free, the rest Prem
 | `mixing-tank-lab` | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-mixing-tank-lab-brief.md` |
 | `slice-force-lab` (shown as Slice and Add Lab) | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-slice-force-lab-brief.md` |
 | `surface-slices-lab` | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-surface-slices-lab-brief.md` |
+| `partial-slopes-lab` | Built 2026-12-30; waiting for the independent review | `docs/tools-v2-partial-slopes-lab-brief.md` |
 
 ## For the next builder on this course (first builder's notes, 2026-12-30)
 - The forked adapter `CclTools` works as it is: `T.mount`, `T.studioOf`, `T.record`, model `CclMath.<camelSlug>`. `CclCas` (typed answers) and `CclTex` are on every tool page. Fixed: the checks' `runtime(slug)` now
@@ -26,6 +27,8 @@ Planned 2026-12-30. Eight picks in build order; the first is free, the rest Prem
 - With motion off, `.tk2-cue`, `.tk2-tag` and `.tk2-knob` measure one frame late (a kit bug): copy the last rule of `epsilon-delta-lab.css`.
 - Second builder (tools 3 and 4): add your cue key to the `localStorage` line of `ccl-tools-sweep.mjs`, or the cue hides labels. In the test, read every printed integral of Explore back from its TeX: that
   caught a wrong formula the picture did not show. Long formulas in a problem's title need a smaller `math` size (last rule of `slice-force-lab.css`).
+- Third builder (tools 5 and 6): `surface()` works; draw lines on it with `lift` about 0.1. A surface that must be cut exactly at a plane is cut face by face (`clip` in `surface-slices-lab.js`), with a `layer` on each side. For a knob
+  that moves two ways, code both letters into one value (`enc`, `dec` in `partial-slopes-lab.js`). Letters x, y, z have the same colors in both tools' pictures only where the brief says so: 5 uses red, green, blue; 6 uses orange, blue.
 The AP® Calculus tools already do limits by closing in, slope, rules, Riemann sums, accumulation, discs and washers, optimization, series, Taylor and polar well. These eight go where those stop.
 
 | # | Slug | Topic (also) | The one idea | Evidence |
