@@ -48,6 +48,7 @@ questions with other plants show a straight tube, so no picture names the wrong 
   1440 in light and dark. No page errors, no sideways scroll.
 
 ## Open
+- **Not compared side by side with the flagship:** in the local preview Water pollution shows only its Premium card.
 - No real phone, screen reader or student. On a phone on its side the lower knob is below the fold.
 - In the third of a second while a needle still climbs, the sentence already gives the final number.
 

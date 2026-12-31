@@ -8,7 +8,7 @@ Planned 2026-12-30. **Seven picks** in build order; the first is free, the rest 
 | `plant-mass-lab` | Built 2026-12-30, waiting for review | `docs/tools-v2-plant-mass-lab-brief.md` |
 | `random-walk-lab` | Built 2026-12-31, waiting for review | `docs/tools-v2-random-walk-lab-brief.md` |
 | `sugar-flow-lab` | Built 2026-12-31, waiting for review | `docs/tools-v2-sugar-flow-lab-brief.md` |
-| `cell-identity-lab` | Planned | |
+| `cell-identity-lab` | Built 2026-12-31, waiting for review | `docs/tools-v2-cell-identity-lab-brief.md` |
 | `water-pull-lab` | Planned | |
 | `gill-flow-lab` | Planned | |
 | `life-cycle-lab` | Planned | |
@@ -16,7 +16,9 @@ Planned 2026-12-30. **Seven picks** in build order; the first is free, the rest 
 **For the next builder.** The forked adapter works unchanged (`GbiTools.mount`, `GbiMath.<camelSlug>`, records, the `generalbiology-*` events; compared with Developmental Psychology's, only names differ).
 `scripts/preview-generalbiology.sh` is fixed: it stopped because the course has no path file yet. Name chapter ids: `BUILD_ONLY=1 PREVIEW_DIR=/tmp/prev-<slug>/site scripts/preview-generalbiology.sh photosynthesis`;
 its line about `build-paths` is harmless. Plant art (leaf, bean plant, seedling, seed, roots) is `generalbiology/assets/tools/gbi-plant.js`: put `"plant": true` in the tool's `pages.json` entry to load it.
-A room lit by one drawn lamp, molecules on glows and a marked atom: copy from `plant-mass-lab.js`.
+Tools of a paid chapter build only when you name that chapter (`plant-form-transport`, `gene-regulation`), not `photosynthesis`.
+`sugar-flow-lab.js` has a stem cut open along any curve (`curve`, `at`, `band`, `tube`: phloem, xylem, gauges) and a tomato plant with garden and soil: start `water-pull-lab` from it. Add each tool to
+`tools` in `scripts/lib/course-homes.json`. A room lit by one drawn lamp, molecules on glows and a marked atom: copy from `plant-mass-lab.js`.
 
 | # | Slug | Topic (also) | The one idea | Evidence |
 |---|---|---|---|---|
