@@ -43,11 +43,16 @@
 - Lookalike searches still to do for park ticks, apple grafts, the anemia test and dust masks, and for the data sets: `college-courses-3-reviews/ecology-biostatistics-second-pass-sources.md`.
 
 ## General Biology chapters 31 to 36 (source checker, 2026-12-31)
-- Carbon stores and water flows in the two figures of 36.2, and three values of the plant production table in 36.1, are still from memory. The lookalike search for the eight written problems is not done. List: `generalbiology-nervous-system-sources.md`.
+- Carbon stores and water flows in the two figures of 36.2, and three values of the plant production table in 36.1, are still from memory. List: `generalbiology-nervous-system-sources.md`.
 - If Odum 1957 is at hand: the real Silver Springs table (20,810/8,833, 3,368/1,478, 383/67, 21/6) can replace the invented one in 36.1.
 
 ## General Biology chapters 9 to 16 (source check, 2026-12-31)
 - 10.4: compare Mendel's two-trait counts (315:108:101:32) with a copy of the 1866 paper; no copy opened for the checker. The counts of 10.3 match OpenStax.
 - 15.4: editing inside the body was "under review in the US" in late 2026. Update the row when the FDA decides.
-- Lookalike searches not done for the jellyfish samples, rabbit testcross, glowworm thread, duckling salt glands and bat roost problems, and the data sets: see `college-courses-3-reviews/generalbiology-second-pass-a-sources.md`.
+- Settled 2026-12-31: the five lookalike searches left here are done, see `college-courses-3-reviews/lookalikes-a-sources.md`. The data sets are still not searched.
 - Ecology chapters 1 to 7: the facts that keys lean on were settled in a second pass (`college-courses-3-reviews/ecology-biostatistics-second-pass-sources.md`). Lower-risk facts still not opened: `college-courses-3-reviews/ecology-ecology-science-sources.md`.
+
+## Lookalike searches, Human Physiology and General Biology (2026-12-31)
+- 27 written problems were searched once each. 15 of them were judged by result titles only (list: `college-courses-3-reviews/lookalikes-a-sources.md`). No textbook that is behind a login could be compared: someone with the books at hand should look at the blocked bile duct, low glucose, kidney failure and heart failure problems first.
+- `frq-population-ecology-dormice-in-a-new-wood` is new and has had no second reader.
+- The motor unit table (8.4, set 2) is now invented. With Feinstein 1955 in hand, someone could put the real counts back; three items would change.

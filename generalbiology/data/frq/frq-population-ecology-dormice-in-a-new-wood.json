@@ -1,0 +1,267 @@
+{
+ "id": "frq-population-ecology-dormice-in-a-new-wood",
+ "type": "problem",
+ "points": 10,
+ "title": "Dormice in a planted wood",
+ "units": [
+  "population-ecology"
+ ],
+ "topics": [
+  "population-density-survivorship",
+  "exponential-logistic-growth",
+  "population-limits-life-history"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A wood fills with dormice",
+  "text": "A field was planted with hazel and oak. When the trees were tall enough, 36 adult dormice were released there. The table gives the number of adults in later summers, estimated by mark-recapture. In year 16, biologists marked 90 adults with a tiny chip under the skin. Two weeks later they caught 110, and 33 of them carried a chip.",
+  "table": {
+   "caption": "Adult dormice in the wood (invented data for practice)",
+   "cols": [
+    "Year",
+    "Adults",
+    "Young per female in one year that became adults"
+   ],
+   "rows": [
+    [
+     "0",
+     "36",
+     "1.2"
+    ],
+    [
+     "4",
+     "90",
+     "1.0"
+    ],
+    [
+     "8",
+     "176",
+     "0.9"
+    ],
+    [
+     "12",
+     "252",
+     "0.7"
+    ],
+    [
+     "16",
+     "?",
+     "0.6"
+    ],
+    [
+     "20",
+     "310",
+     "0.6"
+    ],
+    [
+     "24",
+     "308",
+     "0.6"
+    ]
+   ]
+  },
+  "invented": true
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Estimate the number of adults in year 16. Show your work. Then name one thing that could make this estimate too high.",
+   "rubric": [
+    {
+     "point": "N = 90 × 110 / 33 = 300.",
+     "accept": [
+      "300"
+     ]
+    },
+    {
+     "point": "For example: chips were lost, marked dormice avoided the traps, or dormice moved in or out during the two weeks.",
+     "accept": [
+      "loss of marks",
+      "trap avoidance"
+     ]
+    }
+   ],
+   "sample": "$N = \\frac{90 \\times 110}{33} = 300$. If some dormice lost their chip within the two weeks, too few marked ones are found, and the estimate is too high.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "markRecapture",
+      "args": [
+       90,
+       110,
+       33
+      ]
+     },
+     "prob": false,
+     "tol": 1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           90,
+           33
+          ]
+         },
+         110
+        ]
+       },
+       "why": "The number with a chip goes below the line."
+      },
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         90,
+         77
+        ]
+       },
+       "why": "That counts just the dormice you have seen."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What was the per capita growth rate from year 0 to year 4, per year? How long would the population take to double at that rate?",
+   "rubric": [
+    {
+     "point": "r = ln(90/36)/4 = 0.23 per year.",
+     "accept": [
+      "0.23",
+      "0.229"
+     ]
+    },
+    {
+     "point": "Doubling time = ln 2 / r = 0.693/0.229 = 3.0 years.",
+     "accept": [
+      "3 years",
+      "0.693/0.229"
+     ]
+    }
+   ],
+   "sample": "$r = \\frac{\\ln(90/36)}{4} = \\frac{0.916}{4} = 0.23$ per year. The doubling time is 0.693/0.229 = 3.0 years.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "rFromCounts",
+      "args": [
+       36,
+       90,
+       4
+      ]
+     },
+     "prob": false,
+     "unit": "per year",
+     "units": [
+      "1/year",
+      "/year"
+     ],
+     "askUnit": false,
+     "tol": 0.004,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "ln",
+        "args": [
+         2.5
+        ]
+       },
+       "why": "Divide by the 4 years."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1.5,
+         4
+        ]
+       },
+       "why": "150% in 4 years is not 37.5% a year when growth builds on growth."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Exponential growth at this rate would give about 1,400 adults in year 16. Which model fits the whole table better? Give the carrying capacity, and explain what the last column says about the cause.",
+   "rubric": [
+    {
+     "point": "The logistic model: growth slows and the number levels off at about 310.",
+     "accept": [
+      "K about 310",
+      "K about 300",
+      "logistic"
+     ]
+    },
+    {
+     "point": "Fewer young per female grow up as density rises: density-dependent.",
+     "accept": [
+      "density-dependent"
+     ]
+    },
+    {
+     "point": "A cause that fits, such as less food per dormouse, or too few holes to nest in.",
+     "accept": [
+      "less food",
+      "too few nest sites",
+      "disease"
+     ]
+    }
+   ],
+   "sample": "The logistic model. The number levels off at about 310, so K is about 310 adults. The young that grow up per female fall from 1.2 to 0.6 as the wood fills, so a density-dependent factor is at work, for example fewer hazelnuts for each dormouse."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Dormice sleep through the winter in nests on the ground. In the winter after year 24 a flood covers the wood, and 75% of the adults drown. Is this factor density-dependent? What does the logistic model predict for the years after?",
+   "rubric": [
+    {
+     "point": "No: a flood would take about the same share at any density.",
+     "accept": [
+      "density-independent"
+     ]
+    },
+    {
+     "point": "The number (about 77) is far below K, so growth per head is high again, and the population climbs back toward 310.",
+     "accept": [
+      "fast growth, then levels off"
+     ]
+    }
+   ],
+   "sample": "No. The flood would drown about the same share whether there were 36 or 308. Afterward about 77 adults are left, well below K. Growth per head is high again, and the population should climb back to about 310."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Hedges link this wood to two smaller woods that also have dormice. A new road would cut the hedges. Explain what could then happen if the planted wood lost all its dormice.",
+   "rubric": [
+    {
+     "point": "The woods form a metapopulation: dormice from the others can settle an empty wood again, but not once the road has cut the way.",
+     "accept": [
+      "metapopulation",
+      "no recolonization"
+     ]
+    }
+   ],
+   "sample": "The three woods together are a metapopulation. With the hedges, young dormice from the other two could settle an empty wood again. If the road stops them from crossing, the wood stays empty."
+  }
+ ]
+}
