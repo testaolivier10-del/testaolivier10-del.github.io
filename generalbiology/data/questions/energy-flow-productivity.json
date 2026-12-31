@@ -2,11 +2,11 @@
  "stimuli": {
   "energy-flow-productivity-s1": {
    "kind": "quantitative",
-   "title": "A clear spring in Florida",
-   "text": "In the 1950s Howard Odum measured the flow of energy through Silver Springs, a warm, clear stream in Florida. The values are in kcal per m² per year.",
-   "source": "Odum 1957, Ecological Monographs",
+   "title": "Energy in a clear spring",
+   "text": "A warm, clear spring feeds a stream full of water plants, snails and fish. The table follows the flow of energy, in kcal per m² per year.",
+   "invented": true,
    "table": {
-    "caption": "Energy flow at Silver Springs",
+    "caption": "Energy flow in the spring (invented data for practice)",
     "cols": [
      "Trophic level",
      "Taken up or fixed",
@@ -15,22 +15,22 @@
     "rows": [
      [
       "producers",
-      "20,810",
-      "8,833"
+      "20,000",
+      "8,000"
      ],
      [
       "primary consumers",
-      "3,368",
-      "1,478"
+      "3,000",
+      "1,200"
      ],
      [
       "secondary consumers",
-      "383",
-      "67"
+      "350",
+      "60"
      ],
      [
       "tertiary consumers",
-      "21",
+      "20",
       "6"
      ]
     ]
@@ -108,14 +108,14 @@
    "q": "How much energy did the producers use in their own respiration, in kcal per m² per year?",
    "stimulus": "energy-flow-productivity-s1",
    "why": {
-    "correct": "$20{,}810 - 8{,}833 = 11{,}977$ kcal per m² per year, more than half of what they fixed."
+    "correct": "$20{,}000 - 8{,}000 = 12{,}000$ kcal per m² per year, more than half of what they fixed."
    },
    "numeric": {
     "from": {
      "fn": "sub",
      "args": [
-      20810,
-      8833
+      20000,
+      8000
      ]
     },
     "prob": false,
@@ -127,8 +127,8 @@
       "from": {
        "fn": "add",
        "args": [
-        20810,
-        8833
+        20000,
+        8000
        ]
       },
       "why": "Respiration is what is missing between fixed and stored. Subtract."
@@ -147,14 +147,14 @@
    "q": "What percent of the new tissue made by producers became new tissue in primary consumers?",
    "stimulus": "energy-flow-productivity-s1",
    "why": {
-    "correct": "$\\frac{1{,}478}{8{,}833} = 0.167$, or 16.7%. This is the trophic efficiency."
+    "correct": "$\\frac{1{,}200}{8{,}000} = 0.15$, or 15%. This is the trophic efficiency."
    },
    "numeric": {
     "from": {
      "fn": "pct",
      "args": [
-      1478,
-      8833
+      1200,
+      8000
      ]
     },
     "prob": false,
@@ -166,18 +166,18 @@
       "from": {
        "fn": "pct",
        "args": [
-        1478,
-        20810
+        1200,
+        20000
        ]
       },
-      "why": "Use what the producers stored, 8,833, not all that they fixed."
+      "why": "Use what the producers stored, 8,000, not all that they fixed."
      },
      {
       "from": {
        "fn": "pct",
        "args": [
-        1478,
-        3368
+        1200,
+        3000
        ]
       },
       "why": "That is the share of the energy taken up that was kept. It compares a level with itself."
@@ -203,12 +203,12 @@
    ],
    "correct": 1,
    "why": {
-    "correct": "Ten percent is a rule of thumb. Here the steps are 17%, 4.5% and 9%.",
+    "correct": "Ten percent is a rule of thumb. Here the steps are 15%, 5% and 10%.",
     "options": [
-     "That is 16.7%, the largest of the three.",
-     "Right: 67 of 1,478 is 4.5%.",
-     "That is 6 of 67, or 9%.",
-     "The three steps are 16.7%, 4.5% and 9%."
+     "That is 15%, the largest of the three.",
+     "Right: 60 of 1,200 is 5%.",
+     "That is 6 of 60, or 10%.",
+     "The three steps are 15%, 5% and 10%."
     ]
    }
   },
