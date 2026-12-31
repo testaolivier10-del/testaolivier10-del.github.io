@@ -65,3 +65,16 @@ Myasthenia, small response to one vesicle and vesicle release at least normal, a
 **Lookalikes.** `frq-muscle-weak-hand`: one search, papers only, no problem like it. `frq-muscle-cyclist-hill`: not searched again (the author's search returned titles only). The data sets were not searched.
 
 **Open.** Malignant hyperthermia and dantrolene, Lambert-Eaton, succinylcholine (health facts, judged right by the reviewer, no page opened); 25 to 30 N/cm²; twitch times; free calcium values; smooth muscle 10 to 100 times slower.
+
+## Chapter 9, motor and autonomic control
+**Softened (NCBI Bookshelf showed only a browser check, and OpenStax 14.5 did not open).** Corticospinal axons that cross, "80 to 90%": now "most". Vagus, "three quarters of all" parasympathetic axons: now "most of the".
+Epinephrine half-life "2 to 3 minutes": now "cleared within minutes"; 9.3 item 14 says "take its half-life as 2.5 min". Phenylephrine is now shown as a nose spray and eye drops (wording only, no source opened).
+
+**Confirmed.** Adrenal medulla, epinephrine to norepinephrine 4 to 1: [OpenStax 17.6](https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands). Transplanted heart: faster at rest, slower rise and lower peak in exercise, leaning on catecholamines
+in the blood: [PMC5210323](https://pmc.ncbi.nlm.nih.gov/articles/PMC5210323); it adds that nerves regrow in part in 40 to 70% late on, and our item says that they have not. Cranial nerves III, VII, IX, X, the receptors, and
+acetylcholine at sweat glands: [OpenStax 15.1](https://openstax.org/books/anatomy-and-physiology-2e/pages/15-1-divisions-of-the-autonomic-nervous-system). It also teaches acetylcholine for vessels of skeletal muscle; we do not.
+
+**Lookalikes.** `frq-motor-ankle-reflex-clock`: [a King's College page](https://ehealth.kcl.ac.uk/tel/numeracy/cstm/13_nerve_conduction.html) times a stretch reflex from two speeds and a synapse (0.5 m, 100 and 70 m/s). That is the standard first step;
+ours has other numbers and goes on to find the slow axon, its speed and two clinical parts. Kept. `frq-autonomic-two-blockers`: the closest hit, [a Maryland problem page](https://science.umd.edu/classroom/zool422/higgins/2-1-99/PHARM_Probs.htm), has no table and no unknown drugs. The other sets were not searched.
+
+**Open.** Automatic grip response at 74 ms, tendon organ effect reversing in walking, signs of upper and lower motor neuron damage, drug table (receptors only): no page opened.
