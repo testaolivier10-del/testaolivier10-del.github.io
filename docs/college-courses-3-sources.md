@@ -22,3 +22,4 @@ Pages: WebFetch only, not the cloud browser (its windows belong to the tool buil
 needs no page, then `sleep 540` in one Bash call and try again, up to eight times. NCBI Bookshelf often returns only a browser check: use PubMed, PMC, OpenStax, MedlinePlus, CDC, NIH, WHO, Merck or
 the journal instead. Never fill a gap from memory because a page would not open.
 Read in small pieces: one topic's notes at a time, never a whole chapter group in one call.
+Open only addresses that a WebSearch of yours returned or that stand on a page you opened. An address typed from memory or built by hand can stop you at a permission prompt for hours while nobody is awake.

@@ -22,5 +22,5 @@ Also list what you considered and dropped, with the reason. Web: 25 searches or 
   of `tool-studio.css` in the tool's own CSS); a first cue that covers a button or is cut off with motion off; a figure or preset that shows the answer to its own problem; British spellings;
   a key from a shortcut while the picture runs the full model.
 - Labels readable at 390 and 1440, the scene filling the stage, no touching labels.
-- Research: WebSearch, WebFetch and the cloud browser only, never the owner's connectors. Commit with explicit paths, never `git reset` or push. Own scratch folder and port, one browser at a time.
+- Research: WebSearch, WebFetch and the cloud browser only (open only addresses a search returned or a page linked: one typed from memory can hang at a permission prompt), never the owner's connectors. Commit with explicit paths, never `git reset` or push. Own scratch folder and port, one browser at a time.
 - `scripts/preview-<key>.sh` may stop because the course has no path file yet: the fixed versions are in the other checkout (`scripts/preview-sociology.sh`).
