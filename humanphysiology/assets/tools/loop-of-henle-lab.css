@@ -16,7 +16,7 @@
 .lh-what{min-height:40px;padding:5px 13px;margin:0;border:2px dashed var(--line);border-radius:14px;background:transparent;color:var(--muted);font:800 13px/1.2 var(--font-ui);text-align:left;cursor:pointer;touch-action:manipulation;}
 .lh-what:hover{border-color:var(--cink);color:var(--ink);} .lh-what.is-on{border-style:solid;border-color:var(--cink);background:var(--ctint);color:var(--cink);} .lh-what:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
 /* the knob on the loop: white in both themes, as the plot keeps its colors */
-.lh-scene .lh-lever .tk2-dot{color:#145C4C;} .lh-scene .lh-lever .tk2-groove::before{background:rgba(255,246,230,.45);} .lh-scene .lh-lever .tk2-tag{background:#FFF6E6;color:#22303A;}
+.lh-scene .lh-lever .tk2-dot.tk2-dot{background:#fff;color:#145C4C;} .lh-scene .lh-lever .tk2-groove::before{background:rgba(255,246,230,.45);} .lh-scene .lh-lever .tk2-tag{display:none;}/* Pump and Flow are written on the plate; a tag here would cover a number */
 /* Test yourself */
 .lh-num{display:flex;flex-direction:column;gap:5px;} .lh-l{font:800 14px var(--font-ui);color:var(--ink);}
 .lh-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}

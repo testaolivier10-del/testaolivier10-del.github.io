@@ -3,6 +3,7 @@
    against one another, and the answer is never on the picture before Check. */
 import { sweep } from './hph-sweep-lib.mjs';
 await sweep('loop-of-henle-lab', async ({ p, tag, ok, open, box, wait, shot, answer, number, reduced }) => {
+  { const go = open; open = async q => { await go(q); for (let i = 0; i < 60 && !await p.evaluate(() => !!(window.__lh && __lh.G())); i++) await p.waitForTimeout(250); }; }     // a busy machine can need longer than the shared wait
   const st = () => p.evaluate(() => JSON.parse(JSON.stringify(__lh.S.st)));
   const agree = async at => {
     await p.waitForTimeout(reduced ? 80 : 420);
@@ -37,6 +38,7 @@ await sweep('loop-of-henle-lab', async ({ p, tag, ok, open, box, wait, shot, ans
   await p.click('.lh-what'); ok(!(await st()).leaky, `${tag}: the what-if did not turn off`);
   for (const t of ['next', 'leaves', 'after', 'flat', 'urine', 'dilute']) for (const seed of [4242, 777, 31]) {
     await open(`?seed=${seed}&type=${t}`); const q = await p.evaluate(() => JSON.parse(JSON.stringify(__lh.S.q.p))); if (seed === 4242) await shot(t);
+    ok(await p.evaluate(() => __lh.walls().split(',')[3] === String(__lh.G().dx)), `${tag} ${t}: the walls are painted for another layout than the fluid`);
     await box(t, '.lh-scene', '.lh-lever .tk2-knob');
     if (q.blind) ok(/hidden/.test(await p.getAttribute('.lh-cv', 'aria-label')), `${tag} ${t}: the label tells the numbers`);
     ok(!(await p.isVisible('.lh-lever .tk2-knob')), `${tag} ${t}: the lever is live inside a question`);

@@ -79,9 +79,11 @@ picture moves to the problem's own loop at Check; the lever is not live in Test 
   ran the wrong way (so pulling up did nothing) and was so long that a short pull did nothing either, and two cases could add up so
   that neither was marked.
 
+## Scene redrawn 2026-12-31 (reviewer: this is a new picture, not the one built first)
+Model, controls, numbers and problems unchanged. A drawn slice of medulla in a cut kidney, with a small kidney that marks where it comes from. Walls are made of cells: thin and flat down, thick with mitochondria and a pump at every level up, square with ADH's water channels in the collecting duct. Tissue and fluid share one color scale (100 to 1300 mOsm/L) and one count: a green grain is 100 mOsm/L. In a pump, salt leaves through the pumps and water through the falling limb (and the duct with ADH); in a flow, every number rides on by one place round the bend (it used to slide the wrong way). The vasa recta run alongside, faster in Fast blood flow, and the duct ends in a drop of urine that deepens with its concentration. Pump and Flow are written on the lever's plate instead of a tag that covered a number. The sweep now also checks that the painted walls belong to the layout shown.
+
 ## Open
 - The tissue column repeats the duct's numbers while ADH is on, because that is what equilibrium means; a reviewer may prefer one of them.
-- The urine is a number at the foot of the duct, not a drawn stream.
 - No real phone, no screen reader, no student.
 
 ## Files
