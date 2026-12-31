@@ -65,3 +65,35 @@ quiet middle, with the emergency line). `?seed=4242&type=sweat` opens one.
 ## Files
 `nutrition/assets/tools/water-sodium-lab.js`, `.css`, `math/water-sodium-lab.js`, `nutrition/data/tools/water-sodium-lab.json`,
 `scripts/lib/nutrition-tool-checks/water-sodium-lab.mjs`, `scripts/test/nutrition-tool-water-sodium-lab.test.mjs`, `assets/covers/tools/nutrition/water-sodium-lab.svg`.
+
+## Independent review, 2026-12-30: BLOCK, fixed the same day, recheck PASS
+Reviewed by someone who built none of these three Nutrition tools. Driven in Chrome at 390, 768 and 1440, light and dark, all five runs, every
+problem kind, reduced motion and keyboard; no console errors at any width.
+
+**What blocked it.** The key of *Up, down or the same* came from the water balance alone (`net = (drink − sweat) × hours`), while the picture
+beside it runs the Edelman relation, in which the sweat also carries sodium out. Re-solving 5,000 of those problems with the tool's own physics:
+**1,444 (29%) disagreed with the key, and 500 (10%) had the opposite sign**, 170 of them by 2 mmol/L or more. The worst are exactly the case the
+tool exists to teach: drinking 1.2 L an hour while sweating 1.4 L an hour for five hours ends near **136 mmol/L**, almost hyponatremia, and the
+key said "Up: the blood is concentrated", with a reason line that told the student more water left than came in so the blood was not thinned.
+
+**The fix (by the reviewer).** The model file now has `naAfter(drink, sweat, hours, sports)`, the same physics as the five runs, and the problem is
+keyed from it: up or down at 2 mmol/L or more from 140, the same within 0.7, and anything in between is thrown away and another problem built, so
+the answer is never a judgement call. The draw now aims at each of the three answers in turn, so none is right more than about a third of the time.
+The hints, the reason lines and the worked answer now carry both halves (water kept or lost, and the millimoles the sweat took out), and when a
+runner finishes lighter with a falling reading the answer says so. The validator re-solves it the same way, independently, and refuses a problem in
+the band. **Recheck:** 18,000 problems across the six kinds re-solved with the reviewer's own code, 0 disagreements; `node --test
+scripts/test/nutrition-tool-water-sodium-lab.test.mjs` 7/7; `node scripts/check-nutrition-content.mjs` 0 failing.
+
+**Also fixed.**
+- **The drag died at 1280**: the cause line reserved two lines on a wide screen, so a longer sentence resized the scene mid drag and the hour
+  control was rebuilt under the pointer. Three lines are reserved at every width now, and the control is not rebuilt while a pointer holds it.
+- **Check in a scroll box** under 1000 px (768×700, 900×620) on the four answer problems: the tool's own CSS lifts the frame's 62% cap in Test
+  yourself, as `income-wealth-lab` does.
+- **British spellings in reader text**: "litres" and "millilitres" are now "liters" and "milliliters" (the answer box still accepts both).
+- **Two label collisions**: "usual 135 to 145" ran into the 140 tick and the dot at hour 0 (it now sits under the top of the band), and on a phone
+  "Run the four hours" covered the top of the sodium axis (it now sits on the road above the chart).
+
+**Checked and sound.** The safety rules hold: no drinking target anywhere in 18,000 problems or on the page, every case problem ends at the
+emergency line, and the "?" sheet keeps the warning about a runner who finishes heavier. The balance, sweat rate, osmosis and case kinds were
+re-solved independently with 0 disagreements (the only flags were balances of ±0.002 L, where the sign is inside the tolerance and the answer is
+0.00 L either way).

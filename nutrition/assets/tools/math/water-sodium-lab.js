@@ -17,8 +17,8 @@
   'use strict';
   var M = G.NtrMath;
   if(!M) return;
-  var RUNNER = { name: 'Kito', mass: 70, tbw: 42, na0: 140, sweatNa: 43, hours: 4, step: 0.1 };   // 70 kg, 42 L of body water, sweat at about 1,000 mg (43 mmol) of sodium a litre
-  var DRINKS = { water: { id: 'water', name: 'water', na: 0 }, sports: { id: 'sports', name: 'a sports drink', na: 20 } };  // 460 mg of sodium a litre is about 20 mmol
+  var RUNNER = { name: 'Kito', mass: 70, tbw: 42, na0: 140, sweatNa: 43, hours: 4, step: 0.1 };   // 70 kg, 42 L of body water, sweat at about 1,000 mg (43 mmol) of sodium a liter
+  var DRINKS = { water: { id: 'water', name: 'water', na: 0 }, sports: { id: 'sports', name: 'a sports drink', na: 20 } };  // 460 mg of sodium a liter is about 20 mmol
   var LOW = 135, HIGH = 145;
   function num(x, d){ var s = +(+x).toFixed(d == null ? 0 : d), t = String(Math.abs(s)).split('.'); t[0] = t[0].replace(/\B(?=(\d{3})+$)/g, ','); return (s < 0 ? '−' : '') + t.join('.'); }
   function cap(t){ return t.charAt(0).toUpperCase() + t.slice(1); }
@@ -51,6 +51,16 @@
     }
     return (CACHE[c.id] = out);
   }
+  /* The same physics as run(), for any pair of rates: what one invented runner's blood sodium reads after some hours.
+     Returns { na, lost }: the reading and the millimoles of sodium the sweat took out. Used to key the "Up, down or the same" problems. */
+  function naAfter(drink, sweat, hrs, sports){
+    var dt = RUNNER.step, w = RUNNER.tbw, nak = RUNNER.na0 * RUNNER.tbw, sNa = RUNNER.sweatNa, dNa = sports ? DRINKS.sports.na : 0, lost = 0, t;
+    for(t = 0; t < hrs - 1e-9; t += dt){
+      var dIn = drink * dt, dSw = sweat * dt, over = w - RUNNER.tbw, dUr = over > 0 ? Math.min(0.2 * dt, over * 0.35 * dt) : 0;
+      w += dIn - dSw - dUr; nak += dIn * dNa - dSw * sNa - dUr * (nak / w) * 0.4; lost += dSw * sNa;
+    }
+    return { na: nak / w, lost: lost, water: w - RUNNER.tbw };
+  }
   function at(c, hours){
     var o = run(c), x = Math.max(0, Math.min(o.t.length - 1, hours / RUNNER.step)), i = Math.floor(x), j = Math.min(o.t.length - 1, i + 1), u = x - i;
     function g(k){ return o[k][i] + (o[k][j] - o[k][i]) * u; }
@@ -76,7 +86,7 @@
     { value: 'way', label: 'Up, down or the same' },
     { value: 'cause', label: 'Water or sodium' },
     { value: 'osmo', label: 'Which way water moves' },
-    { value: 'balance', label: 'Balance in litres' },
+    { value: 'balance', label: 'Balance in liters' },
     { value: 'sweat', label: 'Sweat rate' },
     { value: 'case', label: 'Read the case' }
   ];
@@ -89,17 +99,30 @@
   var GEN = {
     // more water than is lost, or the other way: which way does blood sodium go
     way: function(r){
-      var w = who(r), drink = r.pick([0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.5]), sweat = r.pick([0.3, 0.5, 0.7, 0.9, 1.1, 1.4]), hrs = r.int(2, 5), sports = r() < 0.35;
-      var net = (drink - sweat) * hrs, key = Math.abs(net) < 0.25 ? 'same' : net > 0 ? 'down' : 'up';
-      return { type: 'way', topic: T0, practice: '3', level: 'analyze', diff: 2, drink: drink, sweat: sweat, hrs: hrs, sports: sports, answer: key, key: key,
+      /* The key comes from the tool's own physics, not from the water alone: sweat carries sodium out as well, so a runner who
+         ends a long effort lighter can still read LOW (sweating 1.4 L an hour and drinking 1.2 for five hours ends near 136).
+         The old rule, "more in than out means down", got the sign wrong in one case in ten. Cases that land between the two
+         readings (0.7 to 2 mmol/L from where they started) are thrown away, so the answer is never a judgement call. */
+      var w = who(r), drink, sweat, hrs, sports, o, d, key, guard = 0, want = r.pick(['down', 'up', 'same']);
+      do {
+        drink = r.pick([0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.5]); sweat = r.pick([0.3, 0.5, 0.7, 0.9, 1.1, 1.4]); hrs = r.int(2, 5); sports = r() < 0.35;
+        o = naAfter(drink, sweat, hrs, sports); d = o.na - RUNNER.na0;
+        key = Math.abs(d) <= 0.7 ? 'same' : d < 0 ? 'down' : 'up';
+      } while((key !== want || (Math.abs(d) > 0.7 && Math.abs(d) < 2)) && guard++ < 120);   // the three answers come up equally often, and never from the band between them
+      var net = (drink - sweat) * hrs, lost = Math.round(o.lost), na = Math.round(o.na);
+      var water = net > 0.05 ? 'kept ' + num(net, 1) + ' L of water' : net < -0.05 ? 'lost ' + num(-net, 1) + ' L of water' : 'ended level on water';
+      return { type: 'way', topic: T0, practice: '3', level: 'analyze', diff: 3, drink: drink, sweat: sweat, hrs: hrs, sports: sports, na: o.na, answer: key, key: key,
         text: w.who + ' spends ' + hrs + ' hours on ' + w.ev + ', drinking ' + num(drink, 1) + ' L of ' + (sports ? 'a sports drink' : 'water') + ' an hour and sweating about ' + num(sweat, 1) + ' L an hour. Which way does the sodium in the blood go?',
-        todo: 'An invented person. Sweat holds far less sodium than blood does' + (sports ? ', and a sports drink holds less again.' : '.'),
+        todo: 'An invented person of a fixed size. Two things move: the water that stays or goes, and the sodium that the sweat takes with it.',
         options: opts(r, [['down', 'Down: the blood is thinned'], ['up', 'Up: the blood is concentrated'], ['same', 'It stays about where it was'], ['cant', 'You cannot tell without the blood test']]),
-        whys: { down: key === 'down' ? '' : 'More water left than came in, so the blood is not thinned.', up: key === 'up' ? '' : 'More water came in than left, so the blood is not concentrated.', same: key === 'same' ? '' : 'In and out are ' + num(Math.abs(net), 1) + ' L apart over ' + hrs + ' hours, which is not "about the same".', cant: 'The direction follows from the water that stays, which the question gives: ' + num(drink, 1) + ' L in against ' + num(sweat, 1) + ' L out each hour.' },
-        hints: ['Compare what goes in with what goes out, hour by hour.', num(drink, 1) + ' − ' + num(sweat, 1) + ' = ' + num(drink - sweat, 1) + ' L an hour, so ' + num(net, 1) + ' L over ' + hrs + ' hours.'],
-        solution: ['Water kept: (' + num(drink, 1) + ' − ' + num(sweat, 1) + ') × ' + hrs + ' = ' + num(net, 1) + ' L.',
-          key === 'down' ? 'The same sodium sits in more water, so the concentration falls.' : key === 'up' ? 'The same sodium sits in less water, so the concentration rises. Sweat does take sodium with it, but it is far thinner than blood.' : 'In and out are close, so the concentration hardly moves.',
-          (sports ? 'A sports drink holds about a fifth of the sodium of blood, so it slows this down; it does not stop it. ' : '') + CARE] };
+        whys: { down: key === 'down' ? '' : 'The blood is not thinned here: it ends near ' + na + ' mmol/L.', up: key === 'up' ? '' : 'The blood is not concentrated here: it ends near ' + na + ' mmol/L.',
+          same: key === 'same' ? '' : 'It moves to about ' + na + ' mmol/L, which is a real move from ' + RUNNER.na0 + '.',
+          cant: 'A blood test would settle it, but what goes in and out already decides the direction: ' + num(drink * hrs, 1) + ' L drunk against ' + num(sweat * hrs, 1) + ' L sweated, and ' + num(lost) + ' mmol of sodium gone in that sweat.' },
+        hints: ['Two things move at once: the water (in against out) and the sodium that leaves in the sweat.', 'Over ' + hrs + ' hours the body ' + water + ' and lost about ' + num(lost) + ' mmol of sodium in ' + num(sweat * hrs, 1) + ' L of sweat' + (sports ? ', while the drink put about ' + num(Math.round(drink * hrs * 20)) + ' mmol back' : '') + '.'],
+        solution: ['Water: ' + num(drink, 1) + ' L in and ' + num(sweat, 1) + ' L out each hour, so over ' + hrs + ' hours the body ' + water + '.',
+          'Sodium: ' + num(sweat * hrs, 1) + ' L of sweat at about 43 mmol a liter takes roughly ' + num(Math.round(sweat * hrs * (43))) + ' mmol out' + (sports ? ', and the sports drink puts about ' + num(Math.round(drink * hrs * 20)) + ' mmol back' : '') + '.',
+          'Sodium divided by body water lands near ' + na + ' mmol/L, so it goes ' + (key === 'down' ? 'down' : key === 'up' ? 'up' : 'nowhere much') + '.' + (key === 'down' && net < 0 ? ' Note that this runner finished lighter and the blood still thinned: losing salty sweat and replacing it with water does that.' : ''),
+          CARE] };
     },
     // which of the two moved: the water or the sodium
     cause: function(r){
@@ -108,12 +131,12 @@
         sodium: w.who + ' finishes ' + w.ev + ' 3 kg lighter, with little urine and a dry mouth. The blood sodium is ' + na + ' mmol/L. What has mostly happened?',
         both: w.who + ' drank steadily through ' + w.ev + ' and finished at the same weight as at the start, but the blood sodium is ' + na + ' mmol/L. What has mostly happened?' }[k];
       var key = { water: 'extra', sodium: 'lost', both: 'swap' }[k];
-      return { type: 'cause', topic: T0, practice: '3', level: 'analyze', diff: 3, kind: k, na: na, answer: key, key: key, text: text, todo: 'An invented person. The weight is water: a quick change of a kilogram is a litre.',
+      return { type: 'cause', topic: T0, practice: '3', level: 'analyze', diff: 3, kind: k, na: na, answer: key, key: key, text: text, todo: 'An invented person. The weight is water: a quick change of a kilogram is a liter.',
         options: opts(r, [['extra', 'Too much water was kept, which thinned the blood'], ['lost', 'Water was lost, which concentrated the blood'], ['swap', 'Sodium left in sweat and was replaced by water'], ['salt', 'Too little salt was eaten in the days before']]),
         whys: { extra: key === 'extra' ? '' : 'The weight does not fit: nothing says more water was kept.', lost: key === 'lost' ? '' : 'Losing water raises the concentration, and here it is ' + (na < LOW ? 'low' : 'high') + '.', swap: key === 'swap' ? '' : 'That is the case where the weight hardly changes but the sodium falls.', salt: 'Low blood sodium is mostly a matter of too much water, not of the salt on yesterday\'s food.' },
         hints: ['Weight change over a few hours is water.', k === 'sodium' ? 'Lighter and dry: water left.' : k === 'water' ? 'Heavier: water stayed.' : 'The weight did not move, so water in matched water out. What else left?'],
-        solution: [{ water: 'Two kilograms heavier is about two litres of water kept. The same sodium in more water reads lower: ' + na + ' mmol/L.',
-          sodium: 'Three kilograms lighter is about three litres of water lost. The same sodium in less water reads higher: ' + na + ' mmol/L.',
+        solution: [{ water: 'Two kilograms heavier is about two liters of water kept. The same sodium in more water reads lower: ' + na + ' mmol/L.',
+          sodium: 'Three kilograms lighter is about three liters of water lost. The same sodium in less water reads higher: ' + na + ' mmol/L.',
           both: 'Water in matched water out, so the weight held. Sweat took sodium out and plain water replaced the volume, so the concentration fell to ' + na + ' mmol/L.' }[k],
           'The name for a reading under 135 is hyponatremia, and it is mostly an excess of water. ' + CARE] };
     },
@@ -134,14 +157,14 @@
           high: 'Outside is now saltier than inside, so water leaves the cells and they shrink.',
           brain: 'The brain sits in a hard skull. Most tissues can take some swelling; the brain cannot, so headache, nausea and confusion come first, then seizures.' }[k], CARE] };
     },
-    // a balance in litres, with every way in and out
+    // a balance in liters, with every way in and out
     balance: function(r){
       var w = who(r), drinks = r.int(900, 3200), food = r.int(300, 1000), meta = r.int(250, 350), urine = r.int(600, 2000), skin = r.int(600, 1400), sweat = r.int(0, 1200), stool = r.int(80, 200);
       var key = Math.round((drinks + food + meta - urine - skin - sweat - stool)) / 1000, tol = 0.011;
       return { type: 'balance', topic: T2, practice: '2', level: 'apply', diff: 2, w: w, key: key, tol: tol, unit: 'L', lab: 'Balance (plus or minus)',
-        text: 'An invented day for ' + w.who + '. In: ' + num(drinks) + ' mL of drinks, ' + num(food) + ' mL from food and ' + num(meta) + ' mL made by the body. Out: ' + num(urine) + ' mL of urine, ' + num(skin) + ' mL through skin and lungs, ' + num(sweat) + ' mL of sweat and ' + num(stool) + ' mL in stool. What is the balance, in litres?',
+        text: 'An invented day for ' + w.who + '. In: ' + num(drinks) + ' mL of drinks, ' + num(food) + ' mL from food and ' + num(meta) + ' mL made by the body. Out: ' + num(urine) + ' mL of urine, ' + num(skin) + ' mL through skin and lungs, ' + num(sweat) + ' mL of sweat and ' + num(stool) + ' mL in stool. What is the balance, in liters?',
         todo: 'Give a minus sign if more went out than came in. Two decimals are enough.',
-        slips: slips(key, tol, [{ value: -key, why: 'The sign is the other way round: in minus out.' }, { value: (drinks + food + meta) / 1000, why: 'That is everything that came in. Take the losses off.' }, { value: (urine + skin + sweat + stool) / 1000, why: 'That is everything that went out.' }, { value: key * 1000, why: 'Those are millilitres. The answer wants litres.' }, { value: (drinks - urine) / 1000, why: 'Drinks and urine are not the whole balance: food, the water the body makes, skin, lungs and stool all count.' }]),
+        slips: slips(key, tol, [{ value: -key, why: 'The sign is the other way round: in minus out.' }, { value: (drinks + food + meta) / 1000, why: 'That is everything that came in. Take the losses off.' }, { value: (urine + skin + sweat + stool) / 1000, why: 'That is everything that went out.' }, { value: key * 1000, why: 'Those are milliliters. The answer wants liters.' }, { value: (drinks - urine) / 1000, why: 'Drinks and urine are not the whole balance: food, the water the body makes, skin, lungs and stool all count.' }]),
         hints: ['Add the three ways in, add the four ways out, then take one from the other.', 'In: ' + num(drinks + food + meta) + ' mL. Out: ' + num(urine + skin + sweat + stool) + ' mL.'],
         solution: ['In: ' + num(drinks) + ' + ' + num(food) + ' + ' + num(meta) + ' = ' + num(drinks + food + meta) + ' mL.', 'Out: ' + num(urine) + ' + ' + num(skin) + ' + ' + num(sweat) + ' + ' + num(stool) + ' = ' + num(urine + skin + sweat + stool) + ' mL.', 'Balance: ' + num(drinks + food + meta - urine - skin - sweat - stool) + ' mL, or ' + num(key, 2) + ' L.'] };
     },
@@ -151,7 +174,7 @@
       var after = Math.round((before - lost) * 10) / 10, sweatL = Math.round((before - after + drunk - ur) * 100) / 100, ask = r.pick(['rate', 'rate', 'pct']);
       var pct = Math.round((before - after) / before * 1000) / 10, key = ask === 'rate' ? Math.round(sweatL / hrs * 100) / 100 : pct, tol = ask === 'rate' ? 0.031 : 0.11;
       return { type: 'sweat', topic: T1, practice: '2', level: 'apply', diff: 3, before: before, after: after, drunk: drunk, ur: ur, hrs: hrs, ask: ask, key: key, tol: tol, unit: ask === 'rate' ? 'L/h' : '%', lab: ask === 'rate' ? 'Sweat rate' : 'Weight lost',
-        text: 'An invented runner weighs ' + num(before, 1) + ' kg before ' + w.ev + ' and ' + num(after, 1) + ' kg after. In those ' + num(hrs, hrs % 1 ? 1 : 0) + ' hours ' + (drunk ? num(drunk, 1) + ' L was drunk' : 'nothing was drunk') + ' and ' + (ur ? num(ur, 1) + ' L of urine was passed' : 'no urine was passed') + '. ' + (ask === 'rate' ? 'What was the sweat rate, in litres an hour?' : 'What share of the starting body weight was lost?'),
+        text: 'An invented runner weighs ' + num(before, 1) + ' kg before ' + w.ev + ' and ' + num(after, 1) + ' kg after. In those ' + num(hrs, hrs % 1 ? 1 : 0) + ' hours ' + (drunk ? num(drunk, 1) + ' L was drunk' : 'nothing was drunk') + ' and ' + (ur ? num(ur, 1) + ' L of urine was passed' : 'no urine was passed') + '. ' + (ask === 'rate' ? 'What was the sweat rate, in liters an hour?' : 'What share of the starting body weight was lost?'),
         todo: 'The scale shows the difference between in and out, not the sweat itself. Two decimals are enough.',
         slips: slips(key, tol, ask === 'rate' ? [{ value: Math.round((before - after) / hrs * 100) / 100, why: 'That is the weight change an hour. What was drunk hid part of the sweat, so add it in' + (ur ? ' and take the urine off' : '') + '.' }, { value: Math.round(sweatL * 100) / 100, why: 'That is the whole sweat loss. The question asks for a rate, so divide by the hours.' }, { value: Math.round((before - after - drunk + ur) / hrs * 100) / 100, why: 'The drink should be added, not taken off: it replaced sweat that had already gone.' }]
           : [{ value: Math.round((before - after) / after * 1000) / 10, why: 'Divide by the weight before, not after.' }, { value: before - after, why: 'Those are kilograms. The question asks for a percent of the starting weight.' }, { value: Math.round(sweatL / before * 1000) / 10, why: 'The percent is worked out from the weight change, not from the sweat.' }]),
@@ -179,7 +202,7 @@
   function generate(r, type){ return GEN[type || r.pick(TYPES).value](r); }
   function readNum(s){
     s = String(s == null ? '' : s).trim(); if(!s) return null; s = s.replace(/−|–/g, '-').replace(/(\d),(?=\d{3}(?!\d))/g, '$1');
-    var m = /^(?:about|=|~|≈)?\s*(-?(?:\d+\.?\d*|\.\d+))\s*(?:l|litres?|liters?|l\/h|litres? an hour|%|percent|kg)?\.?$/i.exec(s); return m ? +m[1] : NaN;
+    var m = /^(?:about|=|~|≈)?\s*(-?(?:\d+\.?\d*|\.\d+))\s*(?:l|liters?|litres?|l\/h|lit(?:er|re)s? an hour|%|percent|kg)?\.?$/i.exec(s); return m ? +m[1] : NaN;
   }
   function check(p, a){
     if(p.options){ if(!a) return { blank: true, why: ['Choose an answer.'] }; return a === p.answer ? { ok: true, why: [] } : { ok: false, why: [p.whys[a] || 'Not this one.'] }; }
@@ -193,6 +216,6 @@
   }
 
   M.register('waterSodiumLab', { RUNNER: RUNNER, DRINKS: DRINKS, CASES: CASES, TYPES: TYPES, LOW: LOW, HIGH: HIGH, CARE: CARE,
-    byId: byId, run: run, at: at, cellSwell: cellSwell, massChange: massChange, says: says, num: num,
+    byId: byId, run: run, at: at, naAfter: naAfter, cellSwell: cellSwell, massChange: massChange, says: says, num: num,
     generate: generate, check: check });
 })(typeof window !== 'undefined' ? window : globalThis);

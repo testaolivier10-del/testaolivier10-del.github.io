@@ -12,7 +12,7 @@
 .ws-sel{padding:0 10px 0 14px;color-scheme:light;max-width:62vw;} .ws-chip:hover{background:#EEF3F6;} .ws-chip[aria-pressed="true"]{background:#1E3A5F;border-color:#1E3A5F;color:#fff;}
 .ws-chip:focus-visible,.ws-sel:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;}
 .ws-stage .tk2-play{position:absolute;z-index:4;}
-.ws-why{flex:none;min-height:72px;/* three lines, so the picture keeps its height while the words change */} @media (min-width:1200px){ .ws-why{min-height:52px;} }
+.ws-why{flex:none;min-height:72px;/* three lines at every width, so the picture keeps its height while the words change: a 52px reserve on a wide screen let a two line sentence resize the scene mid drag, which killed the drag */} 
 .ws-why .is-na{--cz-ink:#B3124A;} .ws-why .is-water{--cz-ink:#2E86AB;} .ws-why .is-salt{--cz-ink:#1D5A8A;}
 :root[data-theme="dark"] .ws-why .is-na{--cz-ink:#FF9CBC;} :root[data-theme="dark"] .ws-why .is-water{--cz-ink:#9ED5EE;} :root[data-theme="dark"] .ws-why .is-salt{--cz-ink:#AFCCE4;}
 /* Test yourself */
@@ -40,3 +40,5 @@
 @media (max-width:640px){ .ws-scene{border-radius:14px;min-height:0;} .ws-bar{left:6px;} .ws-chip{font-size:13px;padding:0 10px;} }
 @media (max-width:379px){ .ws-sel{font-size:13px;padding:0 4px 0 9px;max-width:160px;} }
 @media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ws-scene{min-height:0;} .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
+/* On a tablet the frame gives the question a scroll box of 62% of the screen, and a table or four answers hid the Check button in it. */
+@media (max-width: 999px){ .tk2-qs .ls-dock{ max-height: none; } }

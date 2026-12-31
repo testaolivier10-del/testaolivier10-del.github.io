@@ -41,16 +41,21 @@
     }
     var clockBar = null, play = null;
     function timeOn(){ return !S.q; }
+    var dragOn = false;   // a pointer holds the knob: a new layout must not rebuild the control under it, or the drag dies
     function makeTime(){
+      if(dragOn && clockBar && timeOn()){ place();  return; }
       if(clockBar){ clockBar.el.remove(); clockBar = null; } if(play){ play.el.remove(); play = null; } if(!timeOn()) return;
       clockBar = K.progress({ label: 'Hours into the run', big: true, min: 0, max: X.RUNNER.hours, step: 0.05, value: S.t, valuetext: function(v){ return clock(v) + ' into the run'; },
         onInput: function(v){ S.t = v; A.t = v; keep(); first(); tour.did('time'); words(); paint(); } });
+      clockBar.el.addEventListener('pointerdown', function(){ dragOn = true; });
       clockBar.name(clock(S.t) + ' into the run'); stage.insertBefore(clockBar.el, why);
       play = K.player({ min: 0, max: X.RUNNER.hours, speed: 0.75, get: function(){ return S.t; }, set: function(v){ S.t = v; A.t = v; keep(); clockBar.value(v); clockBar.name(clock(v) + ' into the run'); words(); paint(); }, stops: function(){ return [1, 2, 3, 4]; }, hold: 0.6, onHold: function(){ words(); }, labels: { play: 'Run the four hours', pause: 'Pause', again: 'Run it again', next: 'Next hour' } });
       play.el.classList.add('is-sm'); layer.el.appendChild(play.el); place();
     }
     function clock(t){ var h = Math.floor(t), m = Math.round((t - h) * 60); if(m === 60){ h++; m = 0; } return h + ' h ' + (m < 10 ? '0' : '') + m; }
-    function place(){ if(play && G){ play.el.style.left = (G.kit.x + (G.ph ? 8 : 14)) + 'px'; play.el.style.top = (G.ph ? (G.gr ? G.gr.y + 6 : G.kit.y + 6) : G.floor - 54) + 'px'; } }
+    // on a phone the button sits on the road just above the chart: inside the chart it covered the top of the sodium axis
+    function place(){ if(play && G){ play.el.style.left = (G.kit.x + (G.ph ? 8 : 14)) + 'px'; play.el.style.top = (G.ph ? (G.gr ? Math.max(G.kit.y + 6, G.gr.y - 48) : G.kit.y + 6) : G.floor - 54) + 'px'; } }
+    ['pointerup', 'pointercancel'].forEach(function(e){ window.addEventListener(e, function(){ if(dragOn){ dragOn = false; layout(true); } }); });
     function first(){ cue.hide(true); }
 
     /* ================================================================ layout */
@@ -193,7 +198,8 @@
       c.lineWidth = 1.5; c.strokeStyle = '#E2D7BE'; c.stroke();
       c.fillStyle = 'rgba(10,107,74,.12)'; c.fillRect(x0, yOf(X.HIGH), x1 - x0, yOf(X.LOW) - yOf(X.HIGH));
       [X.LOW, X.HIGH].forEach(function(na){ c.strokeStyle = 'rgba(10,107,74,.5)'; c.lineWidth = 1.6; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(x0, yOf(na)); c.lineTo(x1, yOf(na)); c.stroke(); c.setLineDash([]); });
-      text(c, 'usual 135 to 145', x0 + 6, yOf(140), g.ph ? 10 : 11.5, '#0A6B4A', 'left', 900, 'rgba(255,253,246,.9)');
+      // just under the top of the band, not across the middle of it: at 140 the words ran into the 140 tick and into the dot at hour 0
+      text(c, 'usual 135 to 145', x0 + 10, yOf(144), g.ph ? 10 : 11.5, '#0A6B4A', 'left', 900, 'rgba(255,253,246,.9)');
       c.strokeStyle = '#C6B894'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x0, y0 - 4); c.lineTo(x0, y1); c.lineTo(x1, y1); c.stroke();
       [120, 130, 140, 150, 160].forEach(function(na){ text(c, String(na), x0 - 5, yOf(na), g.ph ? 9.5 : 11, '#6B5B3A', 'right', 800); });
       text(c, 'mmol/L', x0 - 5, y0 - (g.ph ? 10 : 14), g.ph ? 9.5 : 11, '#6B5B3A', 'right', 800);
@@ -230,7 +236,7 @@
       var o = now();
       if(S.q){ cv.setAttribute('aria-label', 'A runner on a road, the body beside him as two tanks of water, and one brain cell.'); return; }
       cause.say(X.says(S.c, A.t));
-      var t = 'After ' + clock(A.t) + ', blood sodium is ' + Math.round(o.na) + ' millimoles a litre, and the body holds ' + X.num(Math.abs(o.gain), 1) + ' kilograms ' + (o.gain >= 0 ? 'more' : 'less') + ' water than at the start.';
+      var t = 'After ' + clock(A.t) + ', blood sodium is ' + Math.round(o.na) + ' millimoles a liter, and the body holds ' + X.num(Math.abs(o.gain), 1) + ' kilograms ' + (o.gain >= 0 ? 'more' : 'less') + ' water than at the start.';
       cv.setAttribute('aria-label', t); say(t); if(clockBar) clockBar.name(clock(A.t) + ' into the run'); refLater();
     }
     function narrow(){ return vis() < 1000; }
@@ -248,10 +254,10 @@
       var o = S.q ? null : now(), rows = o ? [[clock(A.t), X.num(o.drunk, 1) + ' L', X.num(o.sweat, 1) + ' L', X.num(o.urine, 2) + ' L', X.num(o.water, 1) + ' L', Math.round(o.na) + ' mmol/L']] : [];
       ref.innerHTML = '<p><button type="button" class="tk2-link" data-how>Show me how</button></p>' +
         (o ? T.dataTable(['Hour', 'Drunk', 'Sweated', 'Urine', 'Body water', 'Blood sodium'], rows, S.c.tab) : '') +
-        '<h3 class="ls-title-l">The words</h3><p><b>Hyponatremia:</b> less than 135 mmol of sodium in a litre of blood. It sounds like a lack of salt, and it is mostly an excess of water.</p>' +
+        '<h3 class="ls-title-l">The words</h3><p><b>Hyponatremia:</b> less than 135 mmol of sodium in a liter of blood. It sounds like a lack of salt, and it is mostly an excess of water.</p>' +
         '<p><b>Osmosis:</b> water crosses membranes easily and sodium does not, so water moves to the side where more is dissolved. When the blood is thinned, water moves into the cells and they swell. The brain sits in a hard skull, so it has nowhere to swell.</p>' +
         '<p><b>This tool gives no drinking target and no plan.</b> Thirst, weight and the setting all matter, and they differ from person to person. ' + X.CARE + ' A person who finishes a long effort heavier than they started, with a headache or confusion, should not be given more to drink.</p>' +
-        '<h3 class="ls-title-l">What is simplified</h3><p>One invented runner of a fixed size (' + X.RUNNER.mass + ' kg, ' + X.RUNNER.tbw + ' L of body water), and his size is never a control. The concentration is the exchangeable sodium plus potassium over the body water, with no account of what the kidneys do with sodium itself, of blood pressure, or of the hormones beyond one rule: while the work is hard, little urine is made (at most 0.2 L an hour here). Sweat is taken at 43 mmol of sodium a litre (about 1,000 mg), and the salty sweat case at 60. A sports drink is taken at 20 mmol a litre (about 460 mg). Real people vary several fold in all of these.</p>' +
+        '<h3 class="ls-title-l">What is simplified</h3><p>One invented runner of a fixed size (' + X.RUNNER.mass + ' kg, ' + X.RUNNER.tbw + ' L of body water), and his size is never a control. The concentration is the exchangeable sodium plus potassium over the body water, with no account of what the kidneys do with sodium itself, of blood pressure, or of the hormones beyond one rule: while the work is hard, little urine is made (at most 0.2 L an hour here). Sweat is taken at 43 mmol of sodium a liter (about 1,000 mg), and the salty sweat case at 60. A sports drink is taken at 20 mmol a liter (about 460 mg). Real people vary several fold in all of these.</p>' +
         '<h3 class="ls-title-l">Where the numbers come from</h3><p>The relation between sodium, potassium and body water is Edelman\'s, in the simplified form of this open review: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8084789/" rel="nofollow">Hyponatremia and the Edelman equation</a>. The sweat and sports drink figures, the 135 to 145 range and the marathon story are the course\'s own (Dehydration and overhydration, Fluids and electrolytes in exercise).</p>';
     }
     ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ s.close(); setTimeout(startTour, 280); } });

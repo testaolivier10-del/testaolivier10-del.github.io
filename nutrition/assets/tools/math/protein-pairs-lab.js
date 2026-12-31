@@ -112,6 +112,20 @@
       var f = two ? pr[0] : r.pick(FOODKEYS), pat = patOf(r), P = two ? mix(pr[0], pr[1], share / 100) : mg(f), s = score(P, pat), keep = M.shuffle(r, AAS.map(function(x){ return x.id; })).slice(0, 4);
       var hide = r() < 0.45; if(!hide && keep.indexOf(s.aa) < 0) keep[0] = s.aa; if(hide) keep = keep.filter(function(id){ return id !== s.aa; }).slice(0, 4); if(keep.length < 4){ AAS.forEach(function(x){ if(keep.length < 4 && keep.indexOf(x.id) < 0 && x.id !== s.aa) keep.push(x.id); }); } keep = AAS.filter(function(x){ return keep.indexOf(x.id) >= 0; }).map(function(x){ return x.id; });
       var low = keep.map(function(id){ return [id, P[id] / pat[id]]; }).sort(function(x, y){ return x[1] - y[1]; });
+      /* The two lowest of the four shown have to be a clear two points apart. Without this, one problem in thirty had them
+         within a point (73.47% against 73.51%), where both round to the same whole percent and the "why" line for the wrong
+         answer read "is at 73% of the pattern. Something else is lower." Swap the runner up for an amino acid that is clear
+         of the lowest; if none of the nine is, drop this problem and build another. */
+      var free = AAS.map(function(x){ return x.id; }).filter(function(id){ return keep.indexOf(id) < 0 && id !== (hide ? s.aa : null); });
+      var tries = 0;
+      while(low[1][1] - low[0][1] < 0.02 && tries++ < 9){
+        var want = null;
+        for(var fi = 0; fi < free.length; fi++) if(P[free[fi]] / pat[free[fi]] - low[0][1] >= 0.02){ want = free[fi]; free.splice(fi, 1); break; }
+        if(want == null) return GEN.limit(r);
+        keep = keep.filter(function(id){ return id !== low[1][0]; }).concat([want]);
+        keep = AAS.filter(function(x){ return keep.indexOf(x.id) >= 0; }).map(function(x){ return x.id; });
+        low = keep.map(function(id){ return [id, P[id] / pat[id]]; }).sort(function(x, y){ return x[1] - y[1]; });
+      }
       var what = two ? 'a gram of protein from a bowl with ' + (100 - share) + '% ' + RAW[pr[0]].name + ' and ' + share + '% ' + RAW[pr[1]].name : 'a gram of ' + RAW[f].name + ' protein';
       return { type: 'limit', topic: T0, practice: '2', level: 'apply', diff: two ? 3 : 2, food: two ? null : f, a: two ? pr[0] : null, b: two ? pr[1] : null, share: two ? share : null, pat: pat.id, rowsOf: keep, answer: low[0][0], key: low[0][0],
         text: 'The table gives four indispensable amino acids in ' + what + ', beside the ' + pat.tab.toLowerCase() + ' scoring pattern. Which of the four runs out first?',

@@ -66,3 +66,32 @@ What cools last (depth, surroundings, which part, and the depth squared), What h
 ## Files
 `nutrition/assets/tools/danger-zone-lab.js`, `.css`, `math/danger-zone-lab.js`, `nutrition/data/tools/danger-zone-lab.json`,
 `scripts/lib/nutrition-tool-checks/danger-zone-lab.mjs`, `scripts/test/nutrition-tool-danger-zone-lab.test.mjs`, `assets/covers/tools/nutrition/danger-zone-lab.svg`.
+
+## Independent review, 2026-12-30: PASS
+Reviewed by someone who built none of these three Nutrition tools. Driven in Chrome at 390, 768 and 1440, light and dark, every preset, every
+problem kind, reduced motion and keyboard; no console errors at any width.
+
+**The science, redone.** The ComBase *Perfringens Predictor* appendix was opened and read: table 1's fitted parameters (b 0.03901, Tmin 12.20,
+c 0.0947, Tmax 54.47, pHmin 4.76, pHs 6.25, awmin 0.9755, NO₂max 191) and equation 1 are exactly what `mu()` computes, the 9 log cap is the
+appendix's, and α₀ 0.01 is the value the appendix gives for an uncured product with 1% NaCl or more. The appendix's validity window (meat heated
+to 70 to 95 °C, pH 5.2 to 8.0) covers the invented soup at 85 °C and pH 6.5. All six problem kinds were re-solved with the reviewer's own code
+over **18,000 problems** (3,000 a kind): 0 disagreements with the key, no slip accepted, no true answer refused. The 40 to 140 °F zone and the
+two hour / one hour rule were checked against an official USDA source (foodsafety.gov, the FSIS page refuses this browser).
+
+**Safety.** Nothing in 18,000 problems, in the five presets' sentences or on the page says a food is safe or unsafe to eat; every `reheat`
+answer ends at the USDA rule, and the validator fails the build on such a claim.
+
+**Fixed by the reviewer (four).**
+1. **The drag died.** At 1200 px and wider the cause line reserved only two lines (52 px), so when the sentence grew to two lines at about hour 8
+   the scene shrank 5 px, the layout ran again and the hour control was rebuilt under the pointer: the drag stopped at hour 8 and never reached 12
+   (measured at 1280 and 1440). The line now reserves three lines at every width, and `makeTime()` refuses to rebuild the control while a pointer
+   holds it (`dragOn`). Checked again: one unbroken drag now runs 0 to 12 h at 390, 768, 1280 and 1440.
+2. **Check in a scroll box.** At 641 to 999 px the frame caps the question card at 62% of the screen, and the four answer problems (`rule`, `slow`,
+   `reheat`) pushed Check below that fold (768×700, 900×620). The tool's own CSS now lifts the cap in Test yourself, as `income-wealth-lab` does.
+3. **A British spelling**: the chart's key read "the surface (grey)", which `check-site` fails on. Now "gray".
+4. **Two labels that touched**: with shallow pans in the fridge, "Inside the fridge, 40 °F" ran into "52 °F in the middle" (it is now on the left
+   of the shelf), and on a phone "One of four pans, 2 inches deep" sat on the chart's title (it is now kept inside the kitchen).
+
+**Left for later, not blocking.** `What cools last` has four stems and `What heat does` four (the names and dishes vary); the other four kinds are
+endless. In Test yourself on a desktop the stage keeps its 330 px picture and leaves a wide empty band below it, which is how every tool on this
+frame behaves, so it is for the frame, not for this tool.

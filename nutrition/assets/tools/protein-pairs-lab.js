@@ -56,14 +56,18 @@
     }
     var share = null;
     function shareOn(){ return !S.q || S.q.p.type === 'least' && !S.q.done; }
+    var dragOn = false;   // a pointer holds the knob: a new layout must not rebuild the control under it, or the drag dies
     function makeShare(){
+      if(dragOn && share && shareOn() && G){  return; }
       if(share){ share.el.remove(); share = null; } if(!shareOn() || !G) return;
       var a = S.q && S.q.p.a ? S.q.p.a : S.pair.a, b = S.q && S.q.p.b ? S.q.p.b : S.pair.b;
       share = K.progress({ label: 'Share of the protein that comes from ' + X.FOODS[b].name, big: true, min: 0, max: 100, step: 1, value: Math.round(S.fb * 100),
         valuetext: function(v){ return v + '% ' + X.FOODS[b].name + ', ' + (100 - v) + '% ' + X.FOODS[a].name; },
         onInput: function(v){ S.fb = v / 100; A.fb = S.fb; keep(); first(); tour.did('share'); if(S.q && S.q.touched) S.q.touched(); words(); paint(); } });
+      share.el.addEventListener('pointerdown', function(){ dragOn = true; });
       share.name(Math.round(S.fb * 100) + '% of the protein from ' + X.FOODS[b].name); stage.insertBefore(share.el, why);
     }
+    ['pointerup', 'pointercancel'].forEach(function(e){ window.addEventListener(e, function(){ if(dragOn){ dragOn = false; layout(true); } }); });
     function first(){ cue.hide(true); }
 
     /* ================================================================ layout */

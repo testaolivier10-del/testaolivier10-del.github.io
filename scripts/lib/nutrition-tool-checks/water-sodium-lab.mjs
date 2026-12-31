@@ -24,8 +24,17 @@ export function recheck(X, p, w, errs) {
   if (p.type === 'way') {
     const m = /drinking ([\d.]+) L of .*? an hour and sweating about ([\d.]+) L an hour/.exec(t), h = /spends (\d+) hours/.exec(t);
     if (!m || !h) return bad('the text does not read back');
-    const net = (+m[1] - +m[2]) * +h[1], key = Math.abs(net) < 0.25 ? 'same' : net > 0 ? 'down' : 'up';
-    if (key !== p.answer) bad(`key ${p.answer}, solved ${key} (net ${net})`);
+    // Solved here from the Edelman relation, the tool's own physics, and not from the water alone: the sweat carries sodium
+    // out too, so a runner who ends lighter can still read low. The water-only rule got the sign wrong in one case in ten.
+    const drink = +m[1], sweat = +m[2], hrs = +h[1], sports = /L of a sports drink/.test(t);
+    let w = 42, nak = 140 * 42;
+    for (let x = 0; x < hrs - 1e-9; x += 0.1) {
+      const dIn = drink * 0.1, dSw = sweat * 0.1, over = w - 42, dUr = over > 0 ? Math.min(0.02, over * 0.035) : 0;
+      w += dIn - dSw - dUr; nak += dIn * (sports ? 20 : 0) - dSw * 43 - dUr * (nak / w) * 0.4;
+    }
+    const d = nak / w - 140, key = Math.abs(d) <= 0.7 ? 'same' : d < 0 ? 'down' : 'up';
+    if (key !== p.answer) bad(`key ${p.answer}, solved ${key} (ends at ${(nak / w).toFixed(1)} mmol/L)`);
+    if (Math.abs(d) > 0.7 && Math.abs(d) < 2) bad(`too near the line to be a fair question (${(nak / w).toFixed(1)} mmol/L)`);
   } else if (p.type === 'cause') {
     const K = { water: 'extra', sodium: 'lost', both: 'swap' }; if (K[p.kind] !== p.answer) bad(`key ${p.answer} for ${p.kind}`);
     const na = +(/sodium is (\d+) mmol\/L/.exec(t) || [])[1];

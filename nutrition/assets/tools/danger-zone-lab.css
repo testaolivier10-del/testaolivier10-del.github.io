@@ -12,7 +12,7 @@
 .dz-sel{padding:0 10px 0 14px;color-scheme:light;max-width:62vw;} .dz-chip:hover{background:#EEF3F6;} .dz-chip[aria-pressed="true"]{background:#1E3A5F;border-color:#1E3A5F;color:#fff;}
 .dz-chip:focus-visible,.dz-sel:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;}
 .dz-stage .tk2-play{position:absolute;z-index:4;}
-.dz-why{flex:none;min-height:72px;/* three lines, so the picture keeps its height while the words change */} @media (min-width:1200px){ .dz-why{min-height:52px;} }
+.dz-why{flex:none;min-height:72px;/* three lines at every width, so the picture keeps its height while the words change: a 52px reserve on a wide screen let a two line sentence resize the scene mid drag, which killed the drag */} 
 .dz-why .is-hot{--cz-ink:#C33A10;} .dz-why .is-germ{--cz-ink:#2C7A3F;}
 :root[data-theme="dark"] .dz-why .is-hot{--cz-ink:#FFA982;} :root[data-theme="dark"] .dz-why .is-germ{--cz-ink:#8BD6A0;}
 /* Test yourself */
@@ -40,3 +40,5 @@
 @media (max-width:640px){ .dz-scene{border-radius:14px;min-height:0;} .dz-bar{left:6px;} .dz-chip{font-size:13px;padding:0 10px;} }
 @media (max-width:379px){ .dz-sel{font-size:13px;padding:0 4px 0 9px;max-width:160px;} }
 @media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .dz-scene{min-height:0;} .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
+/* On a tablet the frame gives the question a scroll box of 62% of the screen, and a table or four answers hid the Check button in it. */
+@media (max-width: 999px){ .tk2-qs .ls-dock{ max-height: none; } }

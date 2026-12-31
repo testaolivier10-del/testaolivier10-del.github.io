@@ -52,15 +52,19 @@
     }
     var clockBar = null, play = null;
     function timeOn(){ return !S.q; }
+    var dragOn = false;   // a pointer holds the knob: a new layout must not rebuild the control under it, or the drag dies
     function makeTime(){
+      if(dragOn && clockBar && timeOn()){ place();  return; }
       if(clockBar){ clockBar.el.remove(); clockBar = null; } if(play){ play.el.remove(); play = null; } if(!timeOn()) return;
       clockBar = K.progress({ label: 'Hours since the pot came off the stove', big: true, min: 0, max: 12, step: 0.05, value: S.t, valuetext: function(v){ return X.clock(v) + ' since the stove'; },
         onInput: function(v){ S.t = v; A.t = v; keep(); first(); tour.did('time'); words(); paint(); } });
+      clockBar.el.addEventListener('pointerdown', function(){ dragOn = true; });
       clockBar.name('Hour ' + X.clock(S.t)); stage.insertBefore(clockBar.el, why);
       play = K.player({ min: 0, max: 12, speed: 2.2, get: function(){ return S.t; }, set: function(v){ S.t = v; A.t = v; keep(); clockBar.value(v); clockBar.name('Hour ' + X.clock(v)); words(); paint(); }, stops: function(){ return [3, 6, 9, 12]; }, hold: 0.6, onHold: function(){ words(); }, labels: { play: 'Run the evening', pause: 'Pause', again: 'Run it again', next: 'Next hours' } });
       play.el.classList.add('is-sm'); layer.el.appendChild(play.el); place();
     }
     function place(){ if(play && G){ play.el.style.left = (G.kit.x + (G.ph ? 8 : 14)) + 'px'; play.el.style.top = (G.floor - (G.ph ? 50 : 54)) + 'px'; } }
+    ['pointerup', 'pointercancel'].forEach(function(e){ window.addEventListener(e, function(){ if(dragOn){ dragOn = false; layout(true); } }); });
     function first(){ cue.hide(true); }
 
     /* ================================================================ layout */
@@ -157,7 +161,8 @@
         c.fillStyle = 'rgba(40,70,90,.18)'; [mx, mx + sh * 0.8, bx2].forEach(function(q, k){ c.beginPath(); c.ellipse(q + sh * 0.25, sy + 1, sh * 0.3, sh * 0.05, 0, 0, 7); c.fill(); }); }
       for(i = 0; i < 12; i++){ c.fillStyle = 'rgba(255,255,255,.5)'; c.beginPath(); c.arc(x0 + 18 + rnd(i, 31) * (x1 - x0 - 36), y0 + 10 + rnd(i, 32) * (y1 - y0 - 20), 1.5 + rnd(i, 33) * 1.3, 0, 7); c.fill(); }
       if(!ice){ [x0 + 5, x1 - 11].forEach(function(q){ c.fillStyle = lin(c, y0, y1, [[0, '#F0F5F8'], [1, '#CBD9E2']]); rr(c, q, y0 + 4, 6, y1 - y0 - 8, 3); c.fill(); }); }
-      chip(c, ice ? 'In the sink, 34 °F' : 'Inside the fridge, 40 °F', (x0 + x1) / 2, y0 + (g.ph ? 13 : 16), COLD, g.ph ? 11 : 12.5, true);
+      // to the left, not over the middle: with shallow pans the shelf sits low and a centred chip ran into the thermometer's reading
+      chip(c, ice ? 'In the sink, 34 °F' : 'Inside the fridge, 40 °F', x0 + 10, y0 + (g.ph ? 13 : 16), COLD, g.ph ? 11 : 12.5, true, 'left');
     }
     /* ---- the food, cut open: every band of the cut takes the colour of the solved temperature there */
     function vessel(c){
@@ -193,7 +198,8 @@
         if(!pans){ c.fillStyle = '#5E6B75'; rr(c, px - 5 - Math.min(20, pw * 0.14), y0 + pH * 0.2, Math.min(20, pw * 0.14), Math.max(8, pH * 0.07), 4); c.fill(); rr(c, px + pw + 5, y0 + pH * 0.2, Math.min(20, pw * 0.14), Math.max(8, pH * 0.07), 4); c.fill(); }
         if(o.mid > 62) steam(c, px + pw / 2, y0 - ry - 4, pw, clamp((o.mid - 62) / 23, 0, 1), K.reduced());
         if(p === 0) G.probe = { x: px + pw * 0.5, y: y0, h: pH, w: pw, ry: ry };
-        if(pans) chip(c, 'One of four pans, 2 inches deep', px + pw / 2, by + (g.ph ? 14 : 18), INK, g.ph ? 10.5 : 12);
+        // kept inside the kitchen: on a phone it used to sit on the chart's title underneath
+        if(pans) chip(c, 'One of four pans, 2 inches deep', px + pw / 2, Math.min(by + (g.ph ? 14 : 18), g.kit.y + g.kit.h - (g.ph ? 10 : 12)), INK, g.ph ? 10.5 : 12);
       }
       // the thermometer probe, pushed into the middle of the first vessel
       var pr = G.probe, deep = pr.y + pr.h * 0.5, up = Math.max(g.kit.y + 14, pr.y - pr.ry - (g.ph ? 30 : 40));
@@ -251,7 +257,7 @@
       if(!S.hide){ line('top', '#9BB7C6', g.ph ? 1.8 : 2.2, [4, 4]); line('mid', HOT, g.ph ? 3 : 3.8); }
       if(!S.hide){ var px = xOf(A.t), py = yOf(X.f(o.mid)); c.fillStyle = o.inZone ? HOT : COLD; c.beginPath(); c.arc(px, py, g.ph ? 5 : 6.5, 0, 7); c.fill(); c.lineWidth = 2.5; c.strokeStyle = '#FFFDF6'; c.stroke();
         c.strokeStyle = 'rgba(90,74,40,.35)'; c.lineWidth = 1.4; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(px, py); c.lineTo(px, y1); c.stroke(); c.setLineDash([]); }
-      text(c, S.hide ? 'The middle, hour by hour' : 'The middle (red) and the surface (grey)', (x0 + x1) / 2, R.y + (g.ph ? 14 : 18), g.ph ? 10.5 : 12.5, '#5B4A28', 'center', 900);
+      text(c, S.hide ? 'The middle, hour by hour' : 'The middle (red) and the surface (gray)', (x0 + x1) / 2, R.y + (g.ph ? 14 : 18), g.ph ? 10.5 : 12.5, '#5B4A28', 'center', 900);
       G.chartX = [x0, x1];
     }
     /* ---- the strip under the scene: how much of the evening has been spent in the zone */

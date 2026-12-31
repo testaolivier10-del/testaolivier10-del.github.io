@@ -64,3 +64,30 @@ PDCAAS (the digestibility is given in the problem), What it does and does not sa
 ## Files
 `nutrition/assets/tools/protein-pairs-lab.js`, `.css`, `math/protein-pairs-lab.js`, `nutrition/data/tools/protein-pairs-lab.json`,
 `scripts/lib/nutrition-tool-checks/protein-pairs-lab.mjs`, `scripts/test/nutrition-tool-protein-pairs-lab.test.mjs`, `assets/covers/tools/nutrition/protein-pairs-lab.svg`.
+
+## Independent review, 2026-12-30: PASS
+Reviewed by someone who built none of these three Nutrition tools. Driven in Chrome at 390, 768 and 1440, light and dark, all five pairs, both
+patterns, every problem kind, reduced motion and keyboard; no console errors at any width.
+
+**The science, redone.** Scoring, mixing and PDCAAS were reimplemented from scratch by the reviewer and swept over **12,928 mixes** (every pair of
+the eight foods, both patterns, every whole percent): the limiting amino acid and the score agree everywhere to 1e-9. The USDA pages for rice
+(169756) and lentils (172420) were opened at FoodData Central and every figure in the model matches the published one. The two patterns are the
+published preschool (1985, the one PDCAAS uses) and adult (2007) patterns. All six problem kinds were re-solved with separate code over **18,000
+problems**: 0 disagreements. Nothing in them asks what the reader eats or says that plant foods must be paired at a meal.
+
+**Fixed by the reviewer (three).**
+1. **Near ties in "Which one runs out."** About one problem in thirty had its two lowest shown amino acids within a point of each other (73.47%
+   against 73.51%), so both round to the same whole percent and the feedback for the wrong one read "is at 73% of the pattern. Something else is
+   lower." The generator now keeps the two lowest at least two points apart (swapping the runner up, or building another problem), checked over
+   4,000 problems: none closer than two points, and the answer never changes when the table's rounded milligrams are used.
+2. **The drag died at 1280** (the same cause-line fault as the other two tools): the line now reserves three lines at every width and the share
+   control is not rebuilt while a pointer holds it.
+3. **Check in a scroll box** under 1000 px: the amino acid table pushed it below the frame's 62% fold at 768×1024 as well as on shorter screens.
+   The tool's own CSS now lifts the cap in Test yourself. On a desktop the dock still scrolls for this one problem kind, but the frame keeps the
+   Check row sticky and on screen.
+
+**The lesson's numbers, settled.** The `protein-quality` notes' worked example named rice and lentils but used invented values and a pattern of
+51 mg of lysine, and reached 100%. It now uses the tool's own USDA profiles and the published pattern: rice 62%, lentils 82%, half and half 91%,
+limited by lysine, with a note that the peak is near 93% where tryptophan takes over, and a pointer to this tool. The question bank's "Flour and
+beans" table stays invented (generic foods, a good set of items keyed to it), but its text now says plainly that the pattern in it is invented too
+and gives the published figure. `node scripts/check-nutrition-content.mjs`: 0 failing.
