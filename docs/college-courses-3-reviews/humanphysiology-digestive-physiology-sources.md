@@ -20,3 +20,25 @@ Bacterial cells 3.8 × 10^13 against 3.0 × 10^13 human cells (Sender). Aselli, 
 ([Michigan slides](https://open.umich.edu/sites/default/files/downloads/012712.RVanDyke.Malabsorption.pdf)). Cholera: salt and sugar drink ([WHO](https://www.who.int/news-room/fact-sheets/detail/cholera)).
 Lookalikes: one grouped search; opened a Michigan small group case, the Michigan slides and a 20 question USMLE quiz. No shared setting, numbers or parts.
 Not opened: number of nerve cells in the gut, stomach drugs set and pancreatic juice set as lookalikes.
+
+## Chapter 19, metabolism-temperature
+Changed:
+| Where | Old | New | Source |
+|---|---|---|---|
+| 19.3 set "The first eight hours", stem and why line of item 12 | no potassium until hour 4, with no comment (it reads like normal care) | says this is late: guidelines add it below 5.0 mEq/L. Table and keys unchanged | [2024 consensus report](https://pmc.ncbi.nlm.nih.gov/articles/PMC11343900) |
+| 19.2 long fast | ketone bodies 5 to 7 mM; brain uses 40 g glucose | 6 to 8 mM; 25 to 45 g | [Owen 1967, paper](https://dm5migu4zj3pb.cloudfront.net/manuscripts/105000/105650/JCI67105650.pdf): three people, 38 to 41 days, ketone bodies about 7.8 mM together, brain 110 to 145 g before and 24 to 33 g after. The 45 is memory (later Cahill figures) |
+| 19.2 item 12 | stays near 6 mM | near 6 to 8 mM; key unchanged | same |
+| 19.6 lesson opening | staff thought the mouse was pregnant | cut; described in 1950 | two Coleman histories opened do not have the story ([PMC4218972](https://pmc.ncbi.nlm.nih.gov/articles/PMC4218972)) |
+
+Confirmed: ADA 2026 limits, two results, shares of types ([ADA](https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183/)). Low glucose: under 70 and under 54 ([ADA](https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178)). Glucose falls before ketoacidosis clears, and K+ falls
+(consensus report; it now follows ketones and pH, not the anion gap, which our set uses as an exercise). Joined mice, all three pairings ([Coleman](https://pmc.ncbi.nlm.nih.gov/articles/PMC2947251)); leptin 1994
+([PMC3749919](https://pmc.ncbi.nlm.nih.gov/articles/PMC3749919)). Energy use level from 20 to 60 ([Pontzer 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8370708/)).
+Not opened: order of the defenses against low glucose (80, 65 to 70, 55, 50; the two Bookshelf pages gave a browser check), drugs that close an open K-ATP channel, LDL half-life, PCSK9 in hamsters, HDL drug trials, skin blood flow, CCK with a cut vagus, life expectancy before insulin.
+
+## Chapter 20, growth-calcium-bone
+Changed: 20.3 calcium absorbed with vitamin D, 30 to 40% is now about 30%, more in pregnancy and growth ([Endotext](https://www.ncbi.nlm.nih.gov/books/NBK279023/); 10 to 15% without it confirmed there). 20.2 bone lost in space, about 1% is now 1 to 2% a month
+([PMC2696527](https://pmc.ncbi.nlm.nih.gov/articles/PMC2696527/)), as in chapter 22.
+Confirmed: Laron syndrome in Ecuador, one cancer and no diabetes among 90 ([PMC3357623](https://pmc.ncbi.nlm.nih.gov/articles/PMC3357623/)); Wadlow 2.72 m, 1940, taller each year to the end ([Wikipedia](https://en.wikipedia.org/wiki/Robert_Wadlow)); calcium in three forms, 50% free and 40% bound
+([Merck](https://www.merckmanuals.com/professional/endocrine-and-metabolic-disorders/electrolyte-disorders/overview-of-disorders-of-calcium-concentration)); PTH gone in minutes (Endotext), range 10 to 65 in [StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK499940/), so our 15 to 65 is one lab's range and no key turns on it.
+Not opened: growth hormone half-life, osteocytes over 90%, T-score limit, the 0.8 albumin correction (given in the question's stem), growth at the lower thigh bone, surgery in the 1880s.
+Lookalikes, chapters 19 and 20: one grouped search; a physiology quiz and a Montana State review sheet opened. See the end of this file.
