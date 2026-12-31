@@ -48,3 +48,17 @@ One year ahead, What one box says, Use λ, Too early or steady, λ from two stag
 ## Files
 `ecology/assets/tools/life-stage-lab.js`, `.css`, `math/life-stage-lab.js` (`EcoMath.lifeStageLab`), turtle, hatchling and eggs in `eco-art.js` (shared), `ecology/data/tools/life-stage-lab.json`,
 `scripts/lib/ecology-tool-checks/life-stage-lab.mjs`, `scripts/test/ecology-tool-life-stage-lab.test.mjs`, `assets/covers/tools/ecology/life-stage-lab.svg`.
+
+## Independent review (2026-12-31): PASS
+By an agent that did not build it, in Chrome at 390 (touch, dark), 768, 844 by 390, 1024, 1280 by 720 and 1440, motion on and off.
+- **Model redone** with separate code (λ as the largest root of the determinant): 0.945 for 1987, 0.965 with every egg saved, 1.061 with the nets, past 1 at 77 of 100 large juveniles. 126 settings of Explore agree within 1e-12.
+- **3,500 problems, 500 of each kind, solved from their words.** Three faults in the questions, all fixed:
+  - *What one box says* offered a true sentence as a wrong choice ("90% of the young die each year" beside a box of 0.1), and "30% move to the next stage" when both juvenile boxes were 0.3. Now each choice is tested: exactly one is true.
+  - *Use λ*, years ago: from 21 turtles the honest answer 196 was refused for the key 200. Counts under 100 are no longer used there.
+  - *Compare two plans* gave births a higher elasticity than juvenile survival, which no life cycle can have. Now never.
+  After that: 0 wrong.
+- **Fixed, the overlap:** subadults and breeders lay three deep and were cut off at the right edge. Every turtle now gives way to the others, stays inside its place, and is drawn a little smaller as numbers grow (`shoal`). Turtles that sink or move up in their light ring may still pass over others for a moment.
+- **Fixed:** the λ flag covered the number of a stage tried before; "1987" lay on the beach grass.
+- "Show me how" (three steps, 390) and "?" (1440) opened and read: right place, right words, nothing cut off. Arrow keys on the slider and the signs, a tap on a matrix box, all seven kinds blank, wrong and right twice at three widths. Check on the first screen, no sideways scroll, no page error.
+- Not blocking: at 844 by 390 the smallest matrix numbers are about 9 px.
+- Not opened again (no web in this review): the 1987 paper and the R copy of its table.
