@@ -42,7 +42,10 @@ await sweep('filtration-lab', async ({ p, tag, ok, open, box, wait, shot, answer
   await p.click('.fl-what'); ok((await st()).autoreg, `${tag}: autoregulation did not turn on`); const on = await agree('autoregulated');
   ok(on.gfr < off.gfr - 20, `${tag}: autoregulation did not hold the filtrate down (${off.gfr.toFixed(0)} then ${on.gfr.toFixed(0)})`);
   await shot('autoreg'); await p.click('.fl-what'); await pull('.fl-pknob', (100 - 60) / 120);
-  for (let i = 1; i <= 6; i++) { await p.click(`.fl-b:nth-child(${i})`); ok(await p.getAttribute(`.fl-b:nth-child(${i})`, 'aria-pressed') === 'true', `${tag}: case ${i} is not marked`); await agree(`case ${i}`); await shot('case' + i); }
+  // in the middle of a case arriving, the sentence carries the numbers that are drawn
+  const moving = async at => { for (let j = 0; j < 4; j++) { const o = await p.evaluate(() => new Promise(k => requestAnimationFrame(() => { const x = __fl.S.show; k({ v: [x.GFR, x.RPF, x.Pg].map(Math.round), t: document.querySelector('.fl-why').textContent }); }))), n = (o.t.replace(/,/g, '').match(/\d+/g) || []).map(Number);
+    ok(o.v.every(v => n.some(x => Math.abs(x - v) <= 1)), `${tag} ${at}: while it moves the picture has ${o.v}, the line says "${o.t}"`); await p.waitForTimeout(90); } };
+  for (let i = 1; i <= 6; i++) { await p.click(`.fl-b:nth-child(${i})`); if (!reduced) await moving(`case ${i}`); ok(await p.getAttribute(`.fl-b:nth-child(${i})`, 'aria-pressed') === 'true', `${tag}: case ${i} is not marked`); await agree(`case ${i}`); await shot('case' + i); }
   await p.focus('.fl-knob input'); await p.keyboard.press('End'); const k1 = await st(); await p.keyboard.press('Home'); const k2 = await st();
   ok((k1.re || k1.ra) !== (k2.re || k2.ra), `${tag}: the keys moved nothing`); await agree('keys');
   for (const t of ['net', 'tap', 'ff', 'load', 'table', 'change']) for (const seed of [4242, 777, 31]) {

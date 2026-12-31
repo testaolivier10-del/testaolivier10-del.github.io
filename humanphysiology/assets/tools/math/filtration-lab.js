@@ -84,9 +84,10 @@
     if(w === 'rest') return 'Blood comes in at ' + num(st.Pa) + ' mmHg, the glomerulus sits at [[p|' + num(o.Pg) + ' mmHg]], and of the [[f|' + num(o.RPF) + ' mL]] of plasma passing each minute [[g|' + num(o.GFR) + ' mL]] is filtered. Squeeze one of the two arterioles.';
     if(st.Pbs > B.Pbs0 + 1) a = 'With urine backed up behind a block the capsule pushes back at ' + num(st.Pbs) + ' mmHg instead of ' + num(B.Pbs0);
     else if(Math.abs(st.C - B.C0) > 0.2) a = 'With the plasma proteins down to ' + num(st.C, 1) + ' g/dL their pull is only ' + num(o.piA) + ' mmHg instead of ' + num(oncotic(B.C0));
-    else if(Math.abs(st.Pa - B.Pa0) > 1) a = 'Arterial pressure is ' + num(st.Pa) + ' mmHg' + (st.autoreg ? ', and the kidney has set its own afferent arteriole to ' + num(auto(st.Pa), 2) + ' of its usual radius' : ', with autoregulation switched off');
+    else if(Math.abs(st.Pa - B.Pa0) > 1) a = 'Arterial pressure is ' + num(st.Pa) + ' mmHg' + (st.autoreg ? ', and the kidney has set its own afferent arteriole to ' + num(auto(st.Pa), 2) + ' of its usual radius to hold the filtrate' : ', with autoregulation switched off');
     else if(Math.abs(st.re - 1) > 0.004 && !(st.tap === 'afferent' && Math.abs(st.ra - 1) > 0.004)) a = 'You ' + (st.re < 1 ? 'squeezed' : 'opened') + ' the efferent arteriole to ' + num(st.re, 2) + ' of its radius, which is the tap after the filter';
     else if(Math.abs(st.ra - 1) > 0.004) a = 'You ' + (st.ra < 1 ? 'squeezed' : 'opened') + ' the afferent arteriole to ' + num(st.ra, 2) + ' of its radius, which is the tap before the filter';
+    else if(st.autoreg) return 'Autoregulation is on, and at ' + num(st.Pa) + ' mmHg there is nothing to correct: [[g|' + num(o.GFR) + ' mL]] a minute is filtered. Change the pressure of the blood coming in and watch the afferent arteriole set itself.';
     else a = 'The two taps are at their usual width';
     var b = '. Plasma flow is [[f|' + num(o.RPF) + ' mL]] a minute' + (Math.abs(dF) < 8 ? '' : ', ' + num(Math.abs(dF)) + ' ' + (dF > 0 ? 'more' : 'less') + ' than at rest') +
       ', the glomerulus sits at [[p|' + num(o.Pg) + ' mmHg]], and ' + (o.GFR < 1 ? 'nothing is filtered at all: the push cannot beat the ' + num(st.Pbs) + ' mmHg of the capsule and the ' + num(o.piA) + ' mmHg of the proteins'

@@ -2,7 +2,7 @@
 
 Status file for `humanphysiology/tools/filtration-lab.html` (chapter `kidney-physiology`, topic `gfr-autoregulation`, also
 `nephron-processes`; Premium). Standard: `docs/tools-v2-standard.md`. Plan and evidence:
-`docs/college-courses-3-tools/humanphysiology.md`, pick 7. Built 2026-12-31; waiting for the independent review.
+`docs/college-courses-3-tools/humanphysiology.md`, pick 7. Built 2026-12-31. **Independent review 2026-12-31: PASS**, with the fixes below.
 
 ## The one main idea
 **A squeeze before the filter and a squeeze after it both lower the blood flow, but they move the pressure inside the filter
@@ -90,6 +90,28 @@ tighten; loops of capillary wrapped in the feet of podocytes, a little fuller at
 drops off the loops, round Bowman's space (deeper blue with a blocked ureter) and out through the start of the proximal tubule; a kidney
 with the place marked. Names are pills with leader lines, the cue stands beside its knob on the rail, and the note on an open question no
 longer says "numbers hidden" when they are shown. Sweep at 390 and 1440 (396 checks) and at 320, 768 and 1024 dark with motion off (594): 0 problems.
+
+## Independent review, 2026-12-31 (reviewer did not build it): PASS
+Driven after the redraw at 320, 390, 768, 1024, 1280 and 1440, light and dark, motion off, by mouse, touch events and keys. Sweeps after the fixes: 1,506
+checks, 0 problems. The model against the reviewer's own march (fourth order, 600 settings): within 1% of the filtrate. All six kinds solved again from
+their words: 3,600 problems, 0 disagreements. The picture is at the level of the best ones: a renal corpuscle in section, muscle that thickens as it tightens.
+
+**Fixed by the reviewer.**
+1. "Which arteriole moved" had four problems in all, always with the same numbers. Each now has its own setting (218 different in 600).
+2. The filtered load of urea was "nearly all taken back"; about half is. Its tolerance let a calcium answer be wrong by 20%.
+3. "?" and this brief gave the fall of the fraction as 20% to 17% at 0.9; the model gives 13%.
+4. A case jumped, and it kept autoregulation on, so no case was marked. A case now sets the whole kidney and eases in, by time and not by frame; the
+   capsule and protein pressures ease with the rest, so the bars always add up. The sweep reads the sentence during the move.
+5. Autoregulation at 100 mmHg changed nothing and did not say why. The sentence now says to change the pressure coming in.
+6. A question stood beside the last problem's kidney, called "your own"; number problems ended on a kidney at rest called "this problem's". Both named right.
+7. Wrong choices in "Up, down or the same" said only "Here it does not rise". They now give the reason to think with. British spellings gone.
+8. The pressure tag lay on the afferent arteriole and its name; it runs inside its own lane now, with the unit. At 320 the sentence outgrew its room.
+
+**The conflict with the notes (filtration fraction, afferent arteriole).** The notes' "about the same" is the usual class answer and should stand. The fall is real in
+direction (less pressure inside, less net push) but this model overstates it, because its net pressure is only 8 mmHg and nothing else adapts. No key depends
+on it: 18,000 problems scanned, none asks for or leans on the afferent fraction, and the validator fails the build if one does.
+
+**Not blocking.** Every change is larger than in a living kidney, for the same reason; "?" says so. "Up, down or the same" has 14 problems, all there are.
 
 ## Open
 - The drops of filtrate are a count, not a measured stream: one drop for every 8 mL/min.

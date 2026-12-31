@@ -45,7 +45,8 @@
 .fl-why{flex:none;min-height:112px;/* three lines at every width: a longer sentence must never resize the picture in the middle of a drag */} .fl-why .is-g{--cz-ink:#0B5E86;} .fl-why .is-f{--cz-ink:#9B2457;} .fl-why .is-p{--cz-ink:#8A5A12;}
 :root[data-theme="dark"] .fl-why .is-g{--cz-ink:#9FD8EE;} :root[data-theme="dark"] .fl-why .is-f{--cz-ink:#FFA8C8;} :root[data-theme="dark"] .fl-why .is-p{--cz-ink:#F2CE86;}
 @media (max-width:1279px) and (min-width:641px){ .fl-row{gap:6px;} .fl-pre{gap:5px;} .fl-b{padding:0 10px;font-size:13.5px;} }
-@media (min-width:1000px){ .ls-root .fl-scene{min-height:530px;} }
+@media (min-width:1000px){ .ls-root .fl-scene{min-height:530px;} .fl-why{min-height:82px;} }
+@media (max-width:360px){ .fl-stage .fl-why{min-height:172px;} }
 @media (min-width:1000px) and (max-height:820px){ .ls-root .fl-scene{min-height:400px;} }
 @media (max-width:640px){
   .fl-scene{border-radius:14px;min-height:0;} .fl-pre{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:1 1 100%;} .fl-b{padding:4px 6px;font-size:13px;border-radius:14px;min-height:40px;} .fl-what{min-height:36px;padding:0 9px;font-size:12.5px;} .fl-why{min-height:150px;}

@@ -23,7 +23,7 @@
     /* ---- the stage */
     var stage = el('div', 'fl-stage'), head = K.head({ purpose: 'Two taps, one filter. Which way does each move it?', how: { label: 'Show me how', onClick: function(){ startTour(); } } });
     var row = el('div', 'fl-row'), pre = el('div', 'fl-pre'); pre.setAttribute('role', 'group'); pre.setAttribute('aria-label', 'Cases');
-    X.PRESETS.forEach(function(p){ var b = el('button', 'fl-b', p.tab); b.type = 'button'; b.addEventListener('click', function(){ first(); S.st = X.state(p.s); if(p.s.tap) S.st.tap = p.s.tap; S.st.autoreg = EX.autoreg; EX = S.st; restart(); use('case-' + p.id); tour.did('case'); }); pre.appendChild(b); p.b = b; });
+    X.PRESETS.forEach(function(p){ var b = el('button', 'fl-b', p.tab); b.type = 'button'; b.addEventListener('click', function(){ first(); S.st = X.state(p.s); EX = S.st; sync(); words(); run(); use('case-' + p.id); tour.did('case'); }); pre.appendChild(b); p.b = b; });
     row.appendChild(pre);
     var auto = el('button', 'fl-what', 'Autoregulation: the kidney holds its own filtrate steady'); auto.type = 'button';
     auto.addEventListener('click', function(){ first(); S.st.autoreg = !S.st.autoreg; EX = S.st; sync(); words(); run(); use('autoreg'); }); row.appendChild(auto);
@@ -45,7 +45,7 @@
     knob.el.classList.add('fl-knob');
     // a quiet second knob: the pressure of the blood arriving
     var pknob = K.drag(layer, { key: 'hph-fl-p', quiet: true, label: 'The pressure of the blood arriving', min: X.B.PaLo, max: X.B.PaHi, step: 5, value: X.B.Pa0, track: [0, 0, 0, 10], chip: false,
-      valuetext: function(v){ return 'Arterial pressure ' + X.num(v) + ' millimeters of mercury'; }, tag: function(v){ return X.num(v); }, tagSide: 'right',
+      valuetext: function(v){ return 'Arterial pressure ' + X.num(v) + ' millimeters of mercury'; }, tag: function(v){ return X.num(v); }, tagSide: 'up',
       onInput: function(v){ first(); S.st.Pa = v; EX = S.st; sync(); words(); run(); use('pressure'); } });
     pknob.el.classList.add('fl-pknob');
     var dragging = false; window.addEventListener('pointerdown', function(e){ if(e.target.closest && e.target.closest('.fl-knob, .fl-pknob')) dragging = true; }, true);
@@ -61,14 +61,14 @@
     function restart(){ S.show = null; sync(); layout(true); words(); run(); }
 
     /* ================================================================ what the picture is showing now */
-    function target(){ return X.solve(S.st); }
+    function target(){ var o = X.solve(S.st); o.Pbs = S.st.Pbs; o.C = S.st.C; return o; }
     // every number on the picture eases from the last setting to this one, and the words are written from what is drawn (rule 14)
-    var KEYS = ['Pg', 'GFR', 'RPF', 'FF', 'pi', 'piA', 'piE', 'net', 'out', 'load', 'ra'];
-    function ease(){
-      var t = target(), k = 0.14, i;
+    var KEYS = ['Pg', 'GFR', 'RPF', 'FF', 'pi', 'piA', 'piE', 'net', 'out', 'load', 'ra', 'Pbs', 'C'];
+    function ease(dt){
+      var t = target(), k = 1 - Math.exp(-(dt || 0.016) * 7), i;
       if(!S.show || K.reduced()){ S.show = {}; for(i = 0; i < KEYS.length; i++) S.show[KEYS[i]] = t[KEYS[i]]; S.show.re = S.st.re; return S.show; }
       for(i = 0; i < KEYS.length; i++){ var q = KEYS[i]; S.show[q] += (t[q] - S.show[q]) * k; if(Math.abs(t[q] - S.show[q]) < Math.abs(t[q]) * 1e-4) S.show[q] = t[q]; }
-      S.show.re += (S.st.re - S.show.re) * k;
+      S.show.re += (S.st.re - S.show.re) * k; S.show.FF = S.show.RPF > 0 ? S.show.GFR / S.show.RPF : 0;
       return S.show;
     }
     function shown(){ return S.show || ease(); }
@@ -77,7 +77,7 @@
     function tick(t){
       raf = 0; if(!G || stage.hidden) return;
       var dt = last ? Math.min(0.06, (t - last) / 1000) : 0.016; last = t; clock += dt;
-      var was = S.show ? S.show.GFR : null; ease(); if(!K.reduced()){ beat[0] += dt * clamp(S.show.RPF / X.REST.RPF, 0.04, 2.4); beat[1] += dt; } paint();
+      var was = S.show ? S.show.GFR : null; ease(dt); if(!K.reduced()){ beat[0] += dt * clamp(S.show.RPF / X.REST.RPF, 0.04, 2.4); beat[1] += dt; } paint();
       if(was != null && S.show && Math.abs(was - S.show.GFR) > 0.005) words();
       if(seen && !document.hidden && !K.reduced()) raf = requestAnimationFrame(tick);
     }
@@ -107,7 +107,7 @@
       g.a = plan(g);
       G = g; bg = null;
       knob.place([g.rail[0], g.rail[1], g.rail[2], g.rail[3]], 'up');
-      pknob.place([g.pw / 2, g.room.y + g.room.h - 30, g.pw / 2, g.room.y + 34], 'right');
+      pknob.place([g.pw / 2, g.room.y + g.room.h - 30, g.pw / 2, g.room.y + 98], 'up');
       chips.style.left = (g.room.x + (ph ? 4 : 10)) + 'px'; chips.style.top = (ph ? 5 : 7) + 'px';
       paint(); if(cue.active()) cue.place();
     }
@@ -244,7 +244,7 @@
     function glom(c, o){
       var g = G, a = g.a, r = g.room, ph = g.ph, hid = hideNums(), re = S.show ? S.show.re : S.st.re, sp = clamp(o.RPF / X.REST.RPF, 0.06, 2.4), i, k;
       // a blocked ureter: the space fills, and the capsule pushes back
-      if(S.st.Pbs > X.B.Pbs0 + 1 && !hid) dot(c, a.x, a.y, a.R - 1, null, 'rgba(46,132,176,.34)');
+      if(o.Pbs > X.B.Pbs0 + 1 && !hid) dot(c, a.x, a.y, a.R - 1, null, 'rgba(46,132,176,' + 0.34 * clamp((o.Pbs - X.B.Pbs0) / (X.B.Pbs0Block - X.B.Pbs0), 0, 1) + ')');
       // the two arterioles first, so that the loops grow out of their ends, and the red cells in them
       var L1 = vessel(c, a.aff, a.ra0, hid ? 1 : o.ra, a.ma, !S.q && S.st.tap === 'afferent'), L2 = vessel(c, a.eff, a.re0, hid ? 1 : re, a.me, !S.q && S.st.tap === 'efferent');
       var big = stamp('big', a.re0 * 1.5, a.re0 * 1.4, function(q){ B.cell(q, 0, 0, a.re0 * 0.62, 1); });
@@ -255,7 +255,7 @@
       // red cells and proteins stay in the loops; the proteins crowd toward the way out as water leaves
       a.front.concat(a.inner).forEach(function(P, n){
         for(i = 0; i < 4; i++){ var u = 0.1 + 0.82 * ((beat[0] * 0.34 + i / 4 + rnd(n, 7)) % 1), q = at(P, u * P.all, (rnd(n * 5 + i, 8) - 0.5) * a.tr * 0.5); put(c, red, q[0], q[1]); }
-        var np = Math.round(clamp(S.st.C / X.B.C0, 0.3, 1.6) * 5), pow = 1 / (1 + 3.2 * clamp(o.FF, 0, 0.6)); if(hid) np = 5;
+        var np = Math.round(clamp(o.C / X.B.C0, 0.3, 1.6) * 5), pow = 1 / (1 + 3.2 * clamp(o.FF, 0, 0.6)); if(hid) np = 5;
         for(i = 0; i < np; i++){ var u2 = 0.1 + 0.82 * Math.pow((beat[0] * 0.34 + (i + 0.4) / np + rnd(n, 9)) % 1, hid ? 1 : pow), q2 = at(P, u2 * P.all, (i % 2 ? 1 : -1) * a.tr * 0.46); put(c, gold, q2[0], q2[1]); }
       });
       c.restore();
@@ -287,7 +287,7 @@ if(r.w > 700) [['protein, held back', G.st.gold], ['filtrate', G.st.drop]].forEa
       var bw = two ? p.w * 0.58 : p.w, x = p.x + (g.ph ? 8 : 14), w = bw - (g.ph ? 16 : 28);
       txt(c, slim ? 'The pushes' : 'What pushes the water', x + w / 2, p.y + (g.ph ? 14 : 18), g.ph ? 11.5 : 14, '#5B4A28', 'center');
       if(hid){ txt(c, 'The forces are filled in', p.x + p.w / 2, p.y + p.h * 0.42, g.ph ? 10.5 : 11.5, '#8A7A58', 'center', 800); txt(c, 'when you check', p.x + p.w / 2, p.y + p.h * 0.42 + 16, g.ph ? 10.5 : 11.5, '#8A7A58', 'center', 800); return; }
-      var MAX = 80, rows = [['Blood pushes out', o.Pg, GOOD], ['Capsule pushes back', -S.st.Pbs, BACK], ['Proteins pull back', -o.pi, BACK]];
+      var MAX = 80, rows = [['Blood pushes out', o.Pg, GOOD], ['Capsule pushes back', -o.Pbs, BACK], ['Proteins pull back', -o.pi, BACK]];
       var y0 = p.y + (g.ph ? 42 : 50), h = g.ph || low ? 15 : 19, gap = two ? Math.min(g.ph ? 41 : 36, (p.h - 56) / 4) : low ? 33 : g.ph ? 30 : 38;
       rows.forEach(function(q, i2){
         var y = y0 + i2 * gap, v = Math.abs(q[1]) / MAX * w;
@@ -323,8 +323,8 @@ if(r.w > 700) [['protein, held back', G.st.gold], ['filtrate', G.st.drop]].forEa
       if(!bg) bg = drawBg(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(bg, 0, 0); c.setTransform(dpr, 0, 0, dpr, 0, 0);
       c.save(); c.beginPath(); var x0 = S.q ? 0 : g.pw - 6; c.rect(x0, g.room.y, (g.ph ? g.W : g.side.x) - x0, g.room.h + 1); c.clip(); glom(c, o); c.restore();
       side(c, o);
-      if(!S.q) { txt(c, 'Blood', g.pw / 2, g.room.y + 19, g.ph ? 10.5 : 12.5, '#FFF6E6', 'center', 800); txt(c, 'in', g.pw / 2, g.room.y + (g.ph ? 31 : 34), g.ph ? 10.5 : 12.5, '#FFF6E6', 'center', 800); }
-      if(S.q) B.pill(c, S.q.done ? 'The picture: this problem’s kidney' : hideNums() ? 'The picture: your own kidney, numbers hidden' : 'The picture: your own kidney', g.ph ? g.W / 2 : g.room.x + g.room.w / 2, g.ph ? 22 : g.rail[1], g.ph ? 10.5 : 13, '#2A1736', '#F0CBE0', 'center', font);
+      if(!S.q) { txt(c, 'Blood', g.pw / 2, g.room.y + 19, g.ph ? 10.5 : 12.5, '#FFF6E6', 'center', 800); txt(c, 'in', g.pw / 2, g.room.y + (g.ph ? 31 : 34), g.ph ? 10.5 : 12.5, '#FFF6E6', 'center', 800); txt(c, 'mmHg', g.pw / 2, g.room.y + (g.ph ? 44 : 50), g.ph ? 9.5 : 11.5, '#E9C9BE', 'center', 800); }
+      if(S.q) B.pill(c, S.q.done && S.q.own ? 'This problem’s kidney' : hideNums() ? 'A kidney at rest, numbers hidden' : 'A kidney at rest', g.ph ? g.W / 2 : g.room.x + g.room.w / 2, g.ph ? 22 : g.rail[1], g.ph ? 10.5 : 13, '#2A1736', '#F0CBE0', 'center', font);
     }
 
     /* ---- words */
@@ -358,7 +358,7 @@ if(r.w > 700) [['protein, held back', G.st.gold], ['filtrate', G.st.drop]].forEa
     function fresh(seed){ var p = X.generate(M.rng(seed), Z.type || undefined); p.blind = p.type === 'tap' || p.type === 'table'; return { p: p, seed: seed, done: false, tries: 0, first: null }; }
     function newProblem(seed){ Z.cur = fresh(seed || 10000 + Math.floor(Math.random() * 89999)); S.q = Z.cur; openQ(); }
     function openQ(){
-      var q = S.q, p = q.p; S.show = null;
+      var q = S.q, p = q.p; S.show = null; S.st = X.state();                           // a question stands beside the kidney at rest, never the last problem's
       s.done(false, 'quiz'); var ty = X.TYPES.filter(function(t){ return t.value === p.type; })[0]; s.task({ kicker: ty.label, title: p.text, todo: p.todo }, 'quiz'); s.caption('', 'quiz');
       det.innerHTML = '<p class="bt-code">Problem code <b>' + q.seed + '</b> <a href="?seed=' + q.seed + (Z.type ? '&amp;type=' + Z.type : '') + '">Link to this problem</a></p>'; card.innerHTML = ''; below.innerHTML = ''; sync(); layout(true); words(); run();
       var form = el('form', 'fl-form'), msg = el('div', 'fl-msg'), sol = el('ol', 'fl-sol'), act = el('div', 'fl-act'), ops = [], inp = null, num = null; form.setAttribute('novalidate', ''); msg.setAttribute('role', 'status');
@@ -373,8 +373,8 @@ if(r.w > 700) [['protein, held back', G.st.gold], ['filtrate', G.st.drop]].forEa
         if(q.first == null) q.first = v.ok; if(v.ok){ finish(false); return; } q.tries++; lad.attempt(); msg.innerHTML = '<div class="tk2-note">' + v.why[0] + '</div>'; if(num) num.classList.add('is-no'); ops.forEach(function(l){ if(l.inp.checked) l.classList.add('is-no'); }); });
       function finish(shown){
         q.done = true; chk.hidden = true; [lad.row, lad.card].forEach(function(x){ x._gone = true; x.remove(); });
-        var dec = p.unit === '%' || p.unit === 'mmol/min' ? 2 : 0, ans = inp ? X.num(p.key, p.key < 10 ? 2 : dec) + (p.unit ? ' ' + p.unit : '') : p.options.filter(function(o){ return o.key === p.answer; })[0].t;
-        if(inp){ if(shown) inp.value = X.num(p.key, p.key < 10 ? 2 : dec); inp.disabled = true; num.classList.remove('is-no'); num.classList.add('is-ok'); }
+        var dec = p.dec != null ? p.dec : p.unit === '%' || p.key < 10 ? 2 : 0, ans = inp ? X.num(p.key, dec) + (p.unit ? ' ' + p.unit : '') : p.options.filter(function(o){ return o.key === p.answer; })[0].t;
+        if(inp){ if(shown) inp.value = X.num(p.key, dec); inp.disabled = true; num.classList.remove('is-no'); num.classList.add('is-ok'); }
         ops.forEach(function(l){ l.inp.disabled = true; l.classList.remove('is-no'); l.classList.add(l.o.key === p.answer ? 'is-ok' : 'is-off'); }); Z.n++; if(q.first && !shown) Z.right++;
         msg.innerHTML = '<p class="tk2-ok-t" tabindex="-1">' + K.icon('check') + '<span><b>' + (shown ? 'The answer: ' : 'Right. ') + '</b>' + ans + '.</span></p>'; sol.innerHTML = p.solution.map(function(x){ return '<li>' + x + '</li>'; }).join('');
         act.innerHTML = ''; act.appendChild(btn('Next problem', 'tk2-btn-pri', function(){ newProblem(); focusTask(); })); if(Z.n > 1) act.appendChild(el('p', 'fl-tally', Z.right + ' of ' + Z.n + ' right on the first try'));
@@ -383,7 +383,7 @@ if(r.w > 700) [['protein, held back', G.st.gold], ['filtrate', G.st.drop]].forEa
         if(p.type === 'tap') S.st = X.state({ ra: p.st.ra, re: p.st.re, tap: p.kind.indexOf('aff') === 0 ? 'afferent' : 'efferent' });
         else if(p.type === 'table') S.st = X.state(p.kind === 'affDown' ? { ra: 0.92, tap: 'afferent' } : p.kind === 'affUp' ? { ra: 1.08, tap: 'afferent' } : p.kind === 'effDown' ? { re: 0.9 } : { re: 1.1 });
         else S.st = X.state();
-        S.show = null;
+        q.own = p.type === 'tap' || p.type === 'table';
         q.place(); sync(); layout(true); words(); run(); seeTop(); var f = msg.querySelector('.tk2-ok-t'); try{ f.focus({ preventScroll: true }); }catch(e){}
       }
     }
